@@ -28,6 +28,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { typedTextDirection } from '../typed-text-direction';
 import { sessionsClient } from './sessions.client';
 import { SessionWhereStep, type SessionWhereChoice } from './SessionWhereStep';
 
@@ -244,7 +245,7 @@ export function SessionStartDialog({
 
     const radio = (selected: boolean, disabled: boolean) =>
         cn(
-            'flex items-center gap-2 rounded-md border px-3 py-2 text-sm text-left',
+            'flex items-center gap-2 rounded-md border px-3 py-2 text-sm text-start',
             selected ? 'border-primary bg-primary/5' : 'border-border dark:border-border-dark',
             disabled && 'opacity-50 cursor-not-allowed',
         );
@@ -414,6 +415,7 @@ export function SessionStartDialog({
                                             ? 'border-danger'
                                             : 'border-border dark:border-border-dark',
                                     )}
+                                    dir={typedTextDirection(cwd)}
                                     data-testid="fleet-session-start-cwd"
                                 />
                             </label>
@@ -427,6 +429,7 @@ export function SessionStartDialog({
                                             key={folder}
                                             type="button"
                                             onClick={() => setCwd(folder)}
+                                            dir="ltr"
                                             className="rounded-full border border-border dark:border-border-dark px-2 py-0.5 font-mono text-xs hover:bg-card-hover dark:hover:bg-card-hover-dark"
                                         >
                                             {folder}

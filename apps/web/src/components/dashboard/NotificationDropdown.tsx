@@ -337,7 +337,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                             {t('notifications.title')}
                             {unreadCount > 0 && (
                                 <span className="ml-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
-                                    ({unreadCount} unread)
+                                    {t('notifications.unreadCount', { count: unreadCount })}
                                 </span>
                             )}
                         </h3>
@@ -346,7 +346,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                 onClick={handleMarkAllAsRead}
                                 className="text-xs text-primary dark:text-primary-dark hover:underline"
                             >
-                                Mark all as read
+                                {t('notifications.markAllRead')}
                             </button>
                         )}
                     </div>

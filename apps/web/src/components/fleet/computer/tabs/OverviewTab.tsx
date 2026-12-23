@@ -66,7 +66,7 @@ export default async function OverviewTab({ node, flags }: FleetComputerTabProps
                                 {label}
                             </dt>
                             <dd
-                                className="text-text dark:text-text-dark truncate text-right"
+                                className="text-text dark:text-text-dark truncate text-end"
                                 title={value}
                             >
                                 {value}

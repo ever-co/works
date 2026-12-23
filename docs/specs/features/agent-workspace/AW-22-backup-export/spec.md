@@ -366,6 +366,16 @@ Everything not in this table is exported in full regardless of age.
     7. The platform-administrator flag.
     8. Vector embeddings and their coordinates, because they are derived and regenerate on demand.
     9. Internal caches and the delivery outbox.
+    10. The title of a conversation when its title or settings carry a protected reply or cannot be
+        read. That conversation appears as id, owner, workspace and dates only.
+    11. The messages, participants and settings of AI chats. Each conversation appears with its
+        title, owner, model and dates.
+    12. Memory facts, events from connected tools, Fleet sessions and machine history, automatic
+        reviews, safety refusals, Work SI records, idea attachment links, reading and onboarding
+        progress, and backup history.
+    13. Model accounts, autonomy, pause and cost ceiling settings, account-wide merge rules, shared
+        views, your own templates, agent plugins, Job Runtime and GitHub Sync settings, connected
+        identities, and integration links.
 - **FR-19** The archive is not encrypted by Ever Works and the interface says so in one sentence
   where the download happens: "This file is not encrypted. It contains your workspace's content,
   though never your passwords, API keys or connection credentials."
@@ -530,7 +540,7 @@ that ship today, plus one banner on the Danger zone page.
 ```
 ┌───────────────────────────────────────────────────────────────────────┐
 │  ▣  Workspace backup                                                  │
-│     A complete copy of everything in this workspace.                  │
+│     A dated backup copy of this workspace.                            │
 │                                                                       │
 │     ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  (skeleton)      │
 │     ░░░░░░░░░░░░░░░░░░░                                               │
@@ -545,7 +555,7 @@ worse than a moment of nothing (FR-43, S-25).
 ```
 ┌───────────────────────────────────────────────────────────────────────┐
 │  ▣  Workspace backup                                                  │
-│     A complete copy of everything in this workspace.                  │
+│     A dated backup copy of this workspace.                            │
 │                                                                       │
 │     You have not taken a backup yet.                                  │
 │                                                                       │
@@ -742,7 +752,7 @@ is permanent."
 | Where                       | Copy                                                                                                                                                                    |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Card heading                | Workspace backup                                                                                                                                                        |
-| Card subtitle               | A complete copy of everything in this workspace.                                                                                                                        |
+| Card subtitle               | A dated backup copy of this workspace.                                                                                                                                  |
 | Primary button              | Create backup                                                                                                                                                           |
 | Button, running             | Preparing…                                                                                                                                                              |
 | Options toggle              | Options                                                                                                                                                                 |
@@ -862,7 +872,7 @@ A reviewer can run this list against a deployed build.
 - [ ] Grepping the whole archive for a known plugin API key, a session token, a password hash, a
       node enrolment secret and a payment identifier returns nothing (FR-18).
 - [ ] Fields that held a secret appear by **name** with no value, and the manifest's exclusions
-      list names all nine categories (FR-18).
+      list names all thirteen categories (FR-18).
 
 **Shape**
 

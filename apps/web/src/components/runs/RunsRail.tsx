@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { RunLedgerGranularity, RunLedgerStatus, RunWindowStats } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { formatCents, formatRunDuration, formatTokens } from './runs.shared';
 
 /**
@@ -32,6 +33,7 @@ export function RunsRail({
 }) {
     const t = useTranslations('dashboard.runsPage');
     const locale = useLocale();
+    const unitText = useDurationUnitText();
     const heading =
         granularity === 'week'
             ? t('rail.headingWeek')
@@ -91,7 +93,7 @@ export function RunsRail({
                     />
                     <Metric
                         label={t('rail.agentTime')}
-                        value={formatRunDuration(stats.totalDurationMs) ?? '—'}
+                        value={formatRunDuration(stats.totalDurationMs, unitText) ?? '—'}
                         testId="runs-rail-agent-time"
                     />
                     <Metric

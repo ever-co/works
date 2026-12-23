@@ -306,7 +306,7 @@ const TYPE_TO_I18N: Record<string, string> = {
 };
 
 /**
- * A translated label keeps the letter case its locale wrote ("Werk erstellt",
+ * A translated label keeps the letter case its locale wrote ("Work erstellt",
  * "Tâche créée"); only the raw value of an unmapped type is capitalized.
  */
 function letterCaseClass(i18nKey: string | undefined): string {

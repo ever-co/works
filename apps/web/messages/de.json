@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Erste Schritte",
         "title": "Willkommen bei Ever Works",
-        "subtitle": "Erstellen und veröffentlichen Sie Ihr erstes Werk in Minuten.",
+        "subtitle": "Erstellen und veröffentlichen Sie Ihr erstes Work in Minuten.",
         "skipButton": "Überspringen",
         "nextButton": "Weiter",
         "stepIndex": "Schritt {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Was ist Ever Works?",
                 "description": "Ever Works ist ein Open-Source-Werkersteller. Erstellen Sie strukturierte Inhaltswerke – Tools, Jobs, Links, Produkte – und veröffentlichen Sie sie als Live-Websites.",
-                "detail": "Lassen Sie uns Sie einrichten. Verbinden Sie Ihre Anbieter unten, dann erstellen Sie Ihr erstes Werk.",
+                "detail": "Lassen Sie uns Sie einrichten. Verbinden Sie Ihre Anbieter unten, dann erstellen Sie Ihr erstes Work.",
                 "feature1": {
                     "title": "KI-gestützter Inhalt",
                     "description": "Generieren und bereichern Sie Werkeinträge automatisch mit Ihrem KI-Anbieter."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git-gestützt",
-                    "description": "Jedes Werk ist ein GitHub-Repository, das Sie besitzen und kontrollieren."
+                    "description": "Jedes Work ist ein GitHub-Repository, das Sie besitzen und kontrollieren."
                 }
             },
             "work": {
                 "title": "Erstellen Sie Ihr erstes Work",
-                "description": "Ein Werk ist Ihr Content-Hub. Fügen Sie Elemente hinzu, konfigurieren Sie das Layout und veröffentlichen Sie es mit einem Klick.",
-                "detail": "Sie sind startklar! Erstellen Sie Ihr erstes Werk, um mit dem Erstellen und Veröffentlichen von Inhalten zu beginnen.",
+                "description": "Ein Work ist Ihr Content-Hub. Fügen Sie Elemente hinzu, konfigurieren Sie das Layout und veröffentlichen Sie es mit einem Klick.",
+                "detail": "Sie sind startklar! Erstellen Sie Ihr erstes Work, um mit dem Erstellen und Veröffentlichen von Inhalten zu beginnen.",
                 "action": "Work erstellen"
             },
             "publish": {
                 "title": "Live schalten",
-                "description": "Verbinden Sie Vercel oder GitHub, um Ihr Werk als öffentliche Website bereitzustellen – keine Hosting-Konfiguration erforderlich.",
+                "description": "Verbinden Sie Vercel oder GitHub, um Ihr Work als öffentliche Website bereitzustellen – keine Hosting-Konfiguration erforderlich.",
                 "action": "Veröffentlichung einrichten"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Modell auswählen",
-                    "description": "Wählen Sie das Codex-Modell aus, das Sie für die End-to-End-Werkerstellung ausführen möchten."
+                    "description": "Wählen Sie das Codex-Modell aus, das Sie für die End-to-End-Generierung von Works ausführen möchten."
                 },
                 "credentials": {
                     "title": "Anmeldedaten hinzufügen",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI Einrichtung",
             "title": "SIM AI in zwei Schritten einrichten",
-            "subtitle": "Fügen Sie Ihren SIM AI API-Schlüssel hinzu und überprüfen Sie die Verbindung, um die Werkerstellung an SIM-Workflows zu delegieren.",
+            "subtitle": "Fügen Sie Ihren SIM AI API-Schlüssel hinzu und überprüfen Sie die Verbindung, um die Generierung von Works an SIM-Workflows zu delegieren.",
             "stepIndex": "Schritt {index}",
             "continueButton": "Fortfahren",
             "steps": {
@@ -826,6 +826,322 @@
                 "seedFailed": "Ihre Starter-Agenten konnten nicht eingerichtet werden. Versuchen Sie es erneut."
             },
             "skipHint": "Optional: Überspringen Sie diesen Schritt, wenn Sie lieber nichts angeben möchten. Ihre Antworten verbessern nur die Vorschläge und können später geändert werden."
+        },
+        "setup": {
+            "badge": "Einrichtung",
+            "title": "Erste Schritte mit Ever Works",
+            "subtitle": "Eine geführte Einrichtung in mehreren Schritten. Sie können jede Auswahl später in den Einstellungen ändern.",
+            "closeWizard": "Assistent schließen",
+            "saveFailed": "Ihr Fortschritt bei der Einrichtung konnte nicht gespeichert werden",
+            "footer": {
+                "back": "Zurück",
+                "next": "Weiter",
+                "finish": "Abschließen",
+                "finishLater": "Später abschließen",
+                "skipStep": "Überspringen",
+                "skipForNow": "Später einrichten",
+                "refresh": "Aktualisieren",
+                "refreshStatus": "Status aktualisieren",
+                "progress": "Schritt {current} von {total}"
+            },
+            "steps": {
+                "welcome": "Willkommen",
+                "ai-choice": "Ihre KI-Auswahl",
+                "ai-config": "KI einrichten",
+                "storage-choice": "Ihr Git-Speicher",
+                "storage-config": "Speicher einrichten",
+                "db-choice": "Ihre Datenbank",
+                "deploy-choice": "Ihre Bereitstellung",
+                "deploy-config": "Bereitstellung einrichten",
+                "desktop-choice": "Wo es läuft",
+                "profile": "Was machen Sie beruflich?",
+                "roster": "Ihre Agenten",
+                "communication": "Kommunikation",
+                "plugins-catalog": "Plugins & Integrationen",
+                "create-work": "Ihr erstes Work erstellen"
+            },
+            "choices": {
+                "ai": {
+                    "description": "Wählen Sie den KI-Anbieter, mit dem Inhalte generiert werden.",
+                    "configDescription": "Fügen Sie unten Ihre Anmeldedaten ein. Überspringen Sie den Schritt, wenn Sie später darauf zurückkommen möchten."
+                },
+                "storage": {
+                    "description": "Wo sollen die Repositories Ihrer Works liegen?",
+                    "configTitle": "Ihr GitHub-Konto verbinden",
+                    "configDescription": "Melden Sie sich mit GitHub an, damit wir die Repositories Ihrer Works erstellen können."
+                },
+                "db": {
+                    "description": "Wo soll die Datenbank Ihres Works liegen? Ever Works DB wird vollständig für Sie verwaltet. Mit „Eigene Datenbank“ geben Sie die Verbindungsdaten auf der Seite „Bereitstellen“ ein, nachdem Ihr Work erstellt wurde.",
+                    "configDescription": "Wählen Sie, wo Ihre Works Daten speichern: in der verwalteten Ever Works DB (für jedes Work wird eine Datenbank angelegt) oder auf Ihrem eigenen Postgres-Server."
+                },
+                "deploy": {
+                    "description": "Wo sollen Ihre Works bereitgestellt werden?",
+                    "configDescription": "Fügen Sie Anmeldedaten für die Bereitstellung hinzu. Sie können das später ändern."
+                },
+                "desktop": {
+                    "title": "Wo Ever Works läuft",
+                    "description": "Bei dieser Auswahl geht es nicht um einen Anbieter. Sie bestimmt, was wir Ihnen nach der Einrichtung als Nächstes zeigen."
+                },
+                "configure": "{name} einrichten",
+                "notInstalled": "Diese Integration ist in dieser Umgebung nicht installiert. Sie können eine andere Option wählen oder den Schritt überspringen und die Integration später unter Einstellungen → Plugins konfigurieren."
+            },
+            "badges": {
+                "default": "Standard",
+                "byok": "BYOK",
+                "planned": "Bald verfügbar"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Nutzen Sie den von Ever Works konfigurierten KI-Anbieter. Keine Einrichtung nötig."
+                    },
+                    "openrouter": {
+                        "description": "Leiten Sie KI-Aufrufe mit Ihrem eigenen API-Schlüssel über OpenRouter."
+                    },
+                    "claude-code": {
+                        "description": "Nutzen Sie Anthropic Claude über die Claude Code CLI. Mit einem OAuth Token verwenden Sie Ihr Pro/Max-Abonnement, ohne Kosten pro Token."
+                    },
+                    "codex": {
+                        "description": "OpenAI Codex CLI mit Anmeldung per Gerätecode."
+                    },
+                    "gemini": {
+                        "description": "Google Gemini mit Ihrem API-Schlüssel aus AI Studio."
+                    },
+                    "grok": {
+                        "description": "xAI Grok mit Ihrem xAI-API-Schlüssel."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Pushen Sie die Repositories Ihrer Works in eine verwaltete GitHub-Organisation von Ever Works.",
+                        "planned": "Bald verfügbar: eine verwaltete GitHub-Organisation von Ever Works für die Repositories Ihrer Works."
+                    },
+                    "user-github": {
+                        "title": "Ihr GitHub",
+                        "description": "Pushen Sie die Repositories Ihrer Works in Ihr eigenes GitHub-Konto oder Ihre eigene Organisation."
+                    },
+                    "user-gitlab": {
+                        "title": "Ihr GitLab",
+                        "planned": "Bald verfügbar: Ihr eigenes GitLab."
+                    },
+                    "user-git": {
+                        "title": "Ihr Git",
+                        "planned": "Bald verfügbar: ein selbst gehosteter Git-Server."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Eine verwaltete Datenbank, die automatisch für Ihr Work angelegt wird. Keine Einrichtung nötig.",
+                        "planned": "Bald verfügbar: eine verwaltete Datenbank, die automatisch für Ihr Work angelegt wird."
+                    },
+                    "custom": {
+                        "title": "Eigene Datenbank",
+                        "description": "Nutzen Sie Ihre eigene Datenbank: Geben Sie bei der Einrichtung die Verbindungszeichenfolge ein (sie gilt für alle Ihre Works, und für jedes Work wird eine Datenbank angelegt)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Stellen Sie Works im Kunden-Cluster von Ever Works bereit ({limit, plural, one {bis zu # aktives Work} other {bis zu # aktive Works}} pro Konto).",
+                        "planned": "Bald verfügbar: verwaltete Bereitstellungen im Kunden-Cluster von Ever Works."
+                    },
+                    "vercel": {
+                        "description": "Stellen Sie Works mit Ihrem API-Token in Ihrem eigenen Vercel-Team bereit."
+                    },
+                    "k8s": {
+                        "description": "Stellen Sie Works in Ihrem eigenen Kubernetes-Cluster bereit: Fügen Sie dafür eine kubeconfig ein."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "Die gehostete Plattform",
+                        "description": "Alles läuft bei Ever Works. Sie müssen nichts installieren."
+                    },
+                    "desktop": {
+                        "title": "Auf meinem Gerät",
+                        "description": "Ever Works Desktop führt die API und die Web-App lokal aus und überwacht beide für Sie."
+                    },
+                    "own-nodes": {
+                        "title": "Auf meinen eigenen Geräten",
+                        "description": "Die Plattform läuft, wo Sie möchten, aber die Arbeit erledigen Ihre Geräte: Registrieren Sie sie als Fleet-Nodes."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Willkommen bei Ever Works",
+                "description": "Ever Works ist eine offene Plattform für KI-Agenten. Sie erstellen damit inhaltsreiche Web-Apps und Git-Repositories und veröffentlichen sie als Live-Websites. Legen Sie Verzeichnisse, Websites, Landingpages, Blogs und Awesome-Listen an, oder gehen Sie weiter mit Missionen, Agenten, Aufgaben und Unternehmen: alles KI-generiert, in Git gespeichert und mit einem Klick bereitgestellt. Diese kurze Einrichtung legt einige Standardwerte fest (KI, Speicher, Bereitstellung). Sie können jeden davon später in den Einstellungen ändern.",
+                "buildTitle": "Erstellen Sie fast alles",
+                "buildDescription": "Verzeichnisse, Websites, Landingpages, Blogs und Awesome-Listen, dazu Missionen, Agenten, Aufgaben und Unternehmen.",
+                "generatedTitle": "KI-generiert & in Git gespeichert",
+                "generatedDescription": "Inhalte, Elemente, Tags und Kategorien werden für Sie generiert und in einem echten Git-Repository versioniert.",
+                "deployTitle": "Bereitstellung mit einem Klick",
+                "deployDescription": "Veröffentlichen Sie in einem verwalteten Cluster von Ever Works oder in Ihrem eigenen: Jedes Projekt geht als Live-Website online.",
+                "next": "So geht es weiter"
+            },
+            "connect": {
+                "title": "Mit Ever Platform verbinden",
+                "optional": "(optional)",
+                "description": "Arbeiten Sie mit anderen Organisationen zusammen, erhalten Sie ein öffentliches Profil mit eigenem Handle, kostenlose Credits und die Anmeldung mit Ever ID, und verwalten Sie Lizenzen und Mitglieder an einem Ort. Ever Works funktioniert auch ohne diese Verbindung in vollem Umfang, und Sie können sie später in den Einstellungen herstellen.",
+                "operator": "Die Verbindung schaltet der Betreiber dieser Installation frei. Wie das geht, steht in den Einstellungen.",
+                "connect": "Verbinden",
+                "notNow": "Nicht jetzt"
+            },
+            "integrations": {
+                "title": "Integrationen für Fortgeschrittene",
+                "description": "Die meisten überspringen diesen Schritt. Sie können jede dieser Integrationen später unter <link>Einstellungen → Plugins</link> verbinden. Klicken Sie auf eine Karte, wenn Sie schon jetzt einen Blick darauf werfen möchten.",
+                "empty": "Derzeit sind keine weiteren Integrationen verfügbar.",
+                "configure": "Konfigurieren",
+                "close": "Schließen"
+            },
+            "quickStart": {
+                "badge": "Schnellstart",
+                "title": "Setzen Sie Ihre Idee um",
+                "description": "Sie haben mit einem Prompt begonnen, deshalb wird Ihr Work mit den Standardwerten unten eingerichtet. Sie können jeden davon später in den Einstellungen ändern.",
+                "progress": "Fortschritt des Schnellstarts",
+                "done": "fertig",
+                "idea": "Ihre Idee",
+                "generate": "Generieren",
+                "generating": "Wird generiert",
+                "open": "Ihr Work öffnen",
+                "ai": "KI",
+                "storage": "Git-Speicher",
+                "hosting": "Hosting",
+                "customize": "Stattdessen Einrichtung anpassen ({count, plural, one {# Schritt} other {# Schritte}})",
+                "close": "Schließen",
+                "intro": "Prüfen Sie Ihren Prompt oder passen Sie ihn an, und starten Sie dann die Generierung. Wir erstellen das Work mit den Einstellungen links und generieren seine Inhalte. Unten können Sie jeden Schritt verfolgen."
+            },
+            "kinds": {
+                "website": "Website",
+                "landing-page": "Landingpage",
+                "blog": "Blog",
+                "directory": "Verzeichnis-Website",
+                "awesome-repo": "Awesome-Repo",
+                "knowledge-base": "Wissensdatenbank",
+                "store": "Shop"
+            },
+            "create": {
+                "headings": {
+                    "first": "Ihr erstes Work erstellen",
+                    "idle": "Bereit zur Generierung",
+                    "running": "Ihr Work wird erstellt",
+                    "start-failed": "Wir konnten die Generierung nicht starten",
+                    "generated": "Ihr Work ist fertig",
+                    "stopped": "Die Generierung wurde gestoppt",
+                    "lost": "Die Generierung wird nicht mehr verfolgt"
+                },
+                "first": "Alles ist bereit. Klicken Sie unten auf die Schaltfläche, um loszulegen. Ihre Auswahl aus den vorherigen Schritten ist gespeichert und gilt für jedes neue Work.",
+                "review": "Wir haben Ihre Auswahl aus dem Assistenten gespeichert. Prüfen Sie den Prompt unten oder passen Sie ihn an, und starten Sie dann die Generierung: Repositories, Elemente und Bereitstellung in einem Durchgang.",
+                "starting": "Ihr Work und sein Repository werden erstellt, danach startet die Generierung. Unten können Sie den Fortschritt verfolgen.",
+                "generating": "Ihr Work ist erstellt, und seine Inhalte werden generiert. Verfolgen Sie den Fortschritt unten, oder öffnen Sie das Work. Die Generierung läuft in beiden Fällen weiter.",
+                "generated": "Alles fertig. Ihr Work wird geöffnet…",
+                "failed": "Ihr Work ist erstellt, aber seine Generierung wurde gestoppt. Das Protokoll unten zeigt, an welcher Stelle.",
+                "cancelled": "Die Generierung wurde abgebrochen.",
+                "lost": "Diese Seite verfolgt die Generierung nicht mehr. Der Hinweis unten erklärt, warum das so ist und was Sie tun können.",
+                "prompt": "Prompt",
+                "kind": "Typ: {kind}",
+                "generateNow": "Jetzt generieren",
+                "createFirst": "Ihr erstes Work erstellen",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Einrichtung von Ever Works Desktop abschließen",
+                        "description": "Ever Works Desktop überwacht die API und die Web-App auf diesem Gerät. Prüfen Sie, ob die Dienste fehlerfrei laufen, und wählen Sie dann die Job-Laufzeitumgebung, die sie verwenden sollen."
+                    },
+                    "own-nodes": {
+                        "title": "Ersten Node hinzufügen",
+                        "description": "Registrieren Sie die Geräte, die Ihre Arbeit ausführen sollen. Stellen Sie hier ein Registrierungstoken aus, und starten Sie dann auf jedem Gerät die App Desktop Node oder den Headless-Node."
+                    }
+                }
+            },
+            "console": {
+                "label": "Generierungskonsole",
+                "elapsed": "Verstrichene Zeit",
+                "progress": "Fortschritt der Generierung",
+                "log": "Generierungsprotokoll",
+                "items": "{count, plural, one {# Element generiert} other {# Elemente generiert}}",
+                "step": "Schritt {current} von {total}: {name}",
+                "phases": {
+                    "idle": "Bereit",
+                    "starting": "Ihr Work wird erstellt…",
+                    "start-failed": "Konnte nicht gestartet werden",
+                    "generating": "Wird generiert…",
+                    "generated": "Fertig",
+                    "failed": "Generierung fehlgeschlagen",
+                    "cancelled": "Abgebrochen",
+                    "lost": "Wird nicht mehr verfolgt"
+                },
+                "noStep": {
+                    "done": "Alle Schritte fertig",
+                    "stopped": "Vor dem ersten Schritt gestoppt",
+                    "lost": "Noch kein Schritt gemeldet",
+                    "waiting": "Warten auf den ersten Schritt…"
+                },
+                "lines": {
+                    "retry": "Neuer Versuch…",
+                    "check": "Ihr Prompt und Ihre Einrichtung werden geprüft",
+                    "create": "Ihr Work und sein Git-Repository werden erstellt (das kann bis zu einer Minute dauern)",
+                    "created": "Work „{name}“ erstellt",
+                    "started": "Generierung gestartet",
+                    "waiting": "Warten, bis der Generator den Job übernimmt…",
+                    "unreachable": "Der Server ist gerade nicht erreichbar, wir versuchen es weiter. Die Generierung Ihres Works läuft trotzdem weiter.",
+                    "done": "Fertig: Ihr Work ist generiert. Es wird jetzt geöffnet…",
+                    "failed": "Generierung fehlgeschlagen: {error}",
+                    "cancelled": "Die Generierung wurde abgebrochen."
+                },
+                "stopped": {
+                    "unauthenticated": "Ihre Sitzung ist beendet, deshalb kann diese Seite den Fortschritt nicht mehr abrufen. Die Generierung selbst läuft weiter.",
+                    "not-found": "Dieses Work ist nicht mehr auffindbar. Möglicherweise wurde es gelöscht.",
+                    "unreachable": "Wird nicht mehr verfolgt: Der Server antwortet seit einiger Zeit nicht. Die Generierung läuft auf dem Server weiter."
+                },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "KI-Anbieter",
+                    "search": "Suche",
+                    "contentExtractor": "Inhalts-Extraktor",
+                    "screenshot": "Screenshot",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "Die Generierung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
+                    "generation": "Die Generierung wurde wegen eines Fehlers gestoppt."
+                },
+                "hints": {
+                    "signIn": "Melden Sie sich erneut an, um Ihr Work auf seiner Seite zu verfolgen. Wenn Sie Ever Works ohne Konto ausprobiert haben, registrieren Sie sich, um Ihre Works zu behalten.",
+                    "missing": "Öffnen Sie das Dashboard, um Ihre Works zu sehen.",
+                    "running": "Die Generierung läuft weiter. Öffnen Sie das Work, um den aktuellen Stand zu sehen, oder prüfen Sie Ihre Verbindung.",
+                    "failed": "Ihr Work wurde erstellt, aber seine Generierung wurde gestoppt. Öffnen Sie das Work, um das vollständige Protokoll zu lesen und die Generierung im Tab „Worker“ erneut zu starten, oder versuchen Sie es hier noch einmal.",
+                    "cancelled": "Die Generierung wurde abgebrochen. Öffnen Sie das Work, um sie im Tab „Worker“ erneut zu starten.",
+                    "demoBusy": "Die Demo-KI ist gerade stark ausgelastet. Warten Sie einige Sekunden, und klicken Sie dann auf „Erneut versuchen“.",
+                    "demoLimit": "Dies ist eine Demo mit Limits. Die Meldung oben nennt das Limit, das Sie erreicht haben. Registrieren Sie sich für ein eigenes Konto, um weiterzumachen, oder öffnen Sie das Dashboard, um sich weiter umzusehen.",
+                    "providers": "Ein Anbieter, den dieses Work braucht, ist noch nicht eingerichtet. Richten Sie ihn unter Einstellungen → Plugins ein, und klicken Sie dann auf „Erneut versuchen“. Ihr Prompt bleibt hier erhalten.",
+                    "quota": "Sie haben die Anzahl aktiver Works erreicht, die Ihr Konto erlaubt. Öffnen Sie das Dashboard, um ein Work zu entfernen, das Sie nicht mehr brauchen, und versuchen Sie es dann erneut.",
+                    "captcha": "Wir konnten diesen Browser nicht überprüfen. Klicken Sie auf „Erneut versuchen“, um die Prüfung zu wiederholen. Wenn sie weiterhin fehlschlägt, erlauben Sie diese Website in Ihrem Inhaltsblocker und versuchen Sie es noch einmal.",
+                    "throttled": "Zu viele Versuche in kurzer Zeit. Warten Sie eine Minute, und versuchen Sie es dann erneut.",
+                    "generic": "Nichts ist verloren: Ihr Prompt ist noch da. Versuchen Sie es erneut. Wenn es weiterhin fehlschlägt, öffnen Sie das Dashboard und erstellen Sie das Work dort."
+                },
+                "openWork": "Ihr Work öffnen",
+                "retry": "Erneut versuchen",
+                "openPlugins": "Plugin-Einstellungen öffnen",
+                "signIn": "Anmelden",
+                "openDashboard": "Zum Dashboard",
+                "openHint": "Sie können Ihr Work jetzt öffnen. Die Generierung läuft dort und im Hintergrund weiter."
+            },
+            "leaving": {
+                "workTitle": "{name} wird geöffnet…",
+                "workDescription": "Ihr Work wird generiert. Fortschritt und Protokoll laufen auf der Seite des Works weiter. Das erste Laden kann einige Sekunden dauern.",
+                "dashboardTitle": "Ihr Dashboard wird geöffnet…",
+                "dashboardDescription": "Ihr Konto wird geladen. Das erste Laden kann einige Sekunden dauern."
+            },
+            "guest": {
+                "starting": "Ihr Arbeitsbereich wird eingerichtet…",
+                "title": "Los geht’s",
+                "retry": "Erneut versuchen",
+                "signUp": "Registrieren",
+                "errors": {
+                    "attempted": "Wir konnten keine Gastsitzung starten. Bitte registrieren Sie sich, um fortzufahren.",
+                    "throttled": "Zu viele Versuche. Bitte versuchen Sie es in Kürze erneut.",
+                    "captcha": "Wir konnten Ihren Browser nicht überprüfen. Bitte registrieren Sie sich, um fortzufahren.",
+                    "error": "Es konnte keine Gastsitzung gestartet werden. Bitte registrieren Sie sich, um fortzufahren."
+                }
+            }
         }
     },
     "dashboard": {
@@ -1047,7 +1363,7 @@
         "title": "Übersicht",
         "connectGithub": {
             "title": "Verbinden Sie Ihr GitHub-Konto",
-            "description": "GitHub ist erforderlich, um Werk-Repositories zu erstellen und zu verwalten. Verbinden Sie Ihr Konto, um loszulegen.",
+            "description": "GitHub ist erforderlich, um Work-Repositories zu erstellen und zu verwalten. Verbinden Sie Ihr Konto, um loszulegen.",
             "connect": "GitHub verbinden",
             "dismiss": "Ich mache das später"
         },
@@ -1168,7 +1484,7 @@
         "missionsPage": {
             "title": "Missionen",
             "subtitle": "Langfristige Ziele, die laufend Ideen (und Works) für Sie erzeugen. Öffnen Sie eine Mission, um Rhythmus, Obergrenze oder automatisches Bauen anzupassen.",
-            "newMission": "+ New Mission",
+            "newMission": "Neue Mission",
             "quickAdd": {
                 "label": "Neue Mission starten",
                 "submitTitle": "Mission erstellen",
@@ -1607,7 +1923,7 @@
         "agentsPage": {
             "title": "Agenten",
             "subtitle": "Ihre KI-Kollegen. Jeder Agent hat eine Seele (wer er ist), Anweisungen und ein Budget und handelt für Missionen, Works oder Ihren gesamten Arbeitsbereich.",
-            "newAgent": "+ Neuer Agent",
+            "newAgent": "Neuer Agent",
             "empty": {
                 "title": "Noch keine Agenten.",
                 "subtitle": "Erstellen Sie Ihren ersten Agenten, um wiederkehrende Arbeit zu delegieren. Agenten mit dem Bereich „Arbeitsbereich“ handeln in Ihrem gesamten Konto; Agenten mit dem Bereich „Mission“ oder „Work“ konzentrieren sich auf ein einziges Ziel."
@@ -2579,7 +2895,7 @@
                 }
             },
             "list": {
-                "newTask": "+ Neue Aufgabe",
+                "newTask": "Neue Aufgabe",
                 "noDescription": "Noch keine Beschreibung",
                 "kanban": "Kanban",
                 "list": "Liste",
@@ -3759,8 +4075,8 @@
                 "attach": "Anhängen",
                 "detach": "Trennen",
                 "detachDialog": {
-                    "title": "Dieses Werk trennen?",
-                    "body": "{title} wird aus dieser Mission entfernt. Das Werk selbst bleibt unverändert — nur die Verknüpfung wird aufgehoben.",
+                    "title": "Dieses Work trennen?",
+                    "body": "{title} wird aus dieser Mission entfernt. Das Work selbst bleibt unverändert — nur die Verknüpfung wird aufgehoben.",
                     "confirm": "Work trennen",
                     "cancel": "Abbrechen",
                     "detaching": "Wird getrennt…",
@@ -3822,7 +4138,7 @@
             },
             "deleteDialog": {
                 "title": "Diese Mission löschen?",
-                "body": "{title} wird dauerhaft gelöscht. Untergeordnete Ideen und Werke bleiben erhalten, aber ihre Rückverknüpfung zu dieser Mission geht verloren. Dies kann nicht rückgängig gemacht werden.",
+                "body": "{title} wird dauerhaft gelöscht. Untergeordnete Ideen und Works bleiben erhalten, aber ihre Rückverknüpfung zu dieser Mission geht verloren. Dies kann nicht rückgängig gemacht werden.",
                 "confirm": "Mission löschen",
                 "cancel": "Abbrechen",
                 "deleting": "Wird gelöscht…",
@@ -4223,7 +4539,9 @@
                 "empty": "Keine neuen Benachrichtigungen",
                 "fetchFailed": "Laden der Benachrichtigungen fehlgeschlagen",
                 "dismissFailed": "Ausblenden der Benachrichtigung fehlgeschlagen",
-                "settingsLink": "Benachrichtigungseinstellungen →"
+                "settingsLink": "Benachrichtigungseinstellungen →",
+                "unreadCount": "({count} ungelesen)",
+                "markAllRead": "Alle als gelesen markieren"
             },
             "help": {
                 "title": "Hilfe & Ressourcen",
@@ -4241,8 +4559,8 @@
                 },
                 "quickTips": {
                     "title": "Schnelle Tipps",
-                    "tip1": "Erstellen Sie Ihr erstes Werk, indem Sie die Schaltfläche „Werk erstellen“ auf der Übersicht klicken.",
-                    "tip2": "Verwenden Sie den KI-Generator, um Ihr Werk automatisch mit relevanten Elementen zu füllen.",
+                    "tip1": "Erstellen Sie Ihr erstes Work, indem Sie die Schaltfläche „Work erstellen“ auf der Übersicht klicken.",
+                    "tip2": "Verwenden Sie den KI-Generator, um Ihr Work automatisch mit relevanten Elementen zu füllen.",
                     "tip3": "Verbinden Sie Ihr GitHub-Konto, um Ihre Werke als Repositories zu synchronisieren und bereitzustellen.",
                     "tip4": "Drücken Sie jederzeit ?, um dieses Hilfe- & Ressourcen-Panel erneut zu öffnen."
                 },
@@ -5080,12 +5398,12 @@
             },
             "empty": {
                 "title": "Noch keine Werke",
-                "description": "Erstellen Sie Ihr erstes KI-gestütztes Werk, um mit der Organisation und Präsentation Ihres Inhalts zu beginnen.",
+                "description": "Erstellen Sie Ihr erstes KI-gestütztes Work, um mit der Organisation und Präsentation Ihres Inhalts zu beginnen.",
                 "action": "Erstes Work erstellen",
                 "notFound": {
                     "title": "Keine Werke gefunden",
                     "withSearch": "Versuchen Sie, Ihre Suchbegriffe anzupassen",
-                    "withoutSearch": "Erstellen Sie Ihr erstes KI-gestütztes Werk, um loszulegen"
+                    "withoutSearch": "Erstellen Sie Ihr erstes KI-gestütztes Work, um loszulegen"
                 }
             },
             "viewMode": {
@@ -5154,14 +5472,14 @@
                 "columnShow": "Anzeigen",
                 "columnPin": "Fixieren",
                 "notLive": "Nicht live — keine Adresse",
-                "exposureOff": "Vom Werk ausgeblendet · In den Einstellungen des Werks aktivieren",
+                "exposureOff": "Vom Work ausgeblendet · In den Einstellungen des Works aktivieren",
                 "pinCounter": "{count} von 6 Fixierungen verwendet",
                 "pinLimit": "Sechs Fixierungen sind das Maximum. Heben Sie zuerst eine auf.",
                 "moveUp": "Nach oben",
                 "moveDown": "Nach unten",
                 "sectionPlatforms": "Ever-Apps",
                 "sectionWorksShort": "Ihre Apps",
-                "exposureOffAction": "Vom Werk ausgeblendet · In den Einstellungen des Werks aktivieren",
+                "exposureOffAction": "Vom Work ausgeblendet · In den Einstellungen des Works aktivieren",
                 "showToggleLabel": "{name} anzeigen",
                 "pinToggleLabel": "{name} fixieren",
                 "dragHandleLabel": "{name} neu anordnen",
@@ -5205,15 +5523,15 @@
                 "sections": {
                     "agent": {
                         "title": "Work-Agent-Planung",
-                        "description": "Lassen Sie den Agenten Build-Anfragen auf hoher Ebene planen, recherchieren und vorbereiten."
+                        "description": "Bereiten Sie aus allgemein formulierten Build-Anfragen freigabereife Work-Pläne vor. Die Live-Ausführung bleibt gesperrt, bis ein Executor verbunden ist."
                     },
                     "guardrails": {
                         "title": "Guardrails",
-                        "description": "Legen Sie Grenzen fest, bevor der Agent Arbeitsaufgaben erstellen, Elemente hinzufügen oder Budgets ausgeben kann."
+                        "description": "Legen Sie verbindliche Grenzen fest, die eine künftige Live-Ausführung einhalten muss, bevor sie Works erstellt, Elemente hinzufügt oder Budget ausgibt."
                     },
                     "queue": {
                         "title": "Build-Anfrage in die Warteschlange einreihen",
-                        "description": "Geben Sie dem Agenten eine allgemeine Anweisung. Sie startet als ausstehend und läuft innerhalb Ihrer Schutzmechanismen."
+                        "description": "Geben Sie dem Agenten eine allgemeine Anweisung. Er erstellt innerhalb Ihrer Guardrails einen Plan, der zur Freigabe bereit ist."
                     },
                     "liveRun": {
                         "title": "Live-Ausführung",
@@ -5221,7 +5539,7 @@
                     },
                     "recentGoals": {
                         "title": "Letzte Build-Anfragen",
-                        "description": "Ausstehende, laufende und abgeschlossene Arbeits-Agent-Anweisungen."
+                        "description": "Ausstehende, laufende und abgeschlossene Work-Agent-Anweisungen."
                     },
                     "autoGenerateIdeas": {
                         "title": "Ideen automatisch generieren",
@@ -5272,7 +5590,7 @@
                     "stop": "Stoppen"
                 },
                 "queue": {
-                    "placeholder": "Erstellen Sie eine Arbeitsaufgabe zu den Top-50-KI-Startups im Gesundheitswesen"
+                    "placeholder": "Erstellen Sie ein Work zu den Top-50-KI-Startups im Gesundheitswesen"
                 },
                 "metrics": {
                     "works": "Works",
@@ -5283,8 +5601,8 @@
                     "liveRun": "Live-Ausführung"
                 },
                 "empty": {
-                    "noActiveRun": "Keine aktive Arbeits-Agent-Ausführung.",
-                    "noGoals": "Noch keine Build-Anfragen des Arbeits-Agenten.",
+                    "noActiveRun": "Keine aktive Work-Agent-Ausführung.",
+                    "noGoals": "Noch keine Build-Anfragen des Work-Agenten.",
                     "waitingForUpdate": "Warten auf das erste Update der Ausführung."
                 },
                 "toasts": {
@@ -5292,7 +5610,7 @@
                     "settingsError": "Einstellungen konnten nicht gespeichert werden",
                     "goalQueued": "Plan des Work-Agenten vorbereitet",
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
-                    "goalCanceled": "Build-Anfrage des Arbeits-Agenten abgebrochen",
+                    "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
                     "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
                 }
             },
@@ -5403,9 +5721,9 @@
                     "title": "Standard-Pipeline",
                     "description": "Wählen Sie, welche Pipeline standardmäßig beim Generieren von Werkeinträgen verwendet wird.",
                     "autoLabel": "Auto",
-                    "autoDescription": "Systemaufgelöste Pipeline für jedes Werk verwenden",
+                    "autoDescription": "Systemaufgelöste Pipeline für jedes Work verwenden",
                     "enforceLabel": "Diesen Standard durchsetzen",
-                    "enforceDescription": "Diese Pipeline immer vorauswählen, auch wenn ein Werk eine eigene Pipeline konfiguriert hat. Sie können Pipelines weiterhin manuell im Formular wechseln.",
+                    "enforceDescription": "Diese Pipeline immer vorauswählen, auch wenn ein Work eine eigene Pipeline konfiguriert hat. Sie können Pipelines weiterhin manuell im Formular wechseln.",
                     "saveFailed": "Fehler beim Speichern der Standard-Pipeline"
                 },
                 "voiceDefault": {
@@ -5423,7 +5741,7 @@
                 "subtitle": "Aktualisieren Sie Ihre Profilinformationen und Avatar",
                 "budgetAlerts": {
                     "title": "E-Mail-Benachrichtigungen für Budgets",
-                    "description": "Sie erhalten eine E-Mail, wenn die monatlichen Ausgaben eines Werks 75 %, 90 % oder 100 % des Limits überschreiten oder das Budget überziehen. Die Benachrichtigung in der App wird unabhängig von dieser Einstellung immer ausgelöst.",
+                    "description": "Sie erhalten eine E-Mail, wenn die monatlichen Ausgaben eines Works 75 %, 90 % oder 100 % des Limits überschreiten oder das Budget überziehen. Die Benachrichtigung in der App wird unabhängig von dieser Einstellung immer ausgelöst.",
                     "toggleLabel": "Sende mir E-Mail-Benachrichtigungen für Budgets"
                 },
                 "fields": {
@@ -5516,7 +5834,7 @@
                     "cannotDisconnect": "Fügen Sie zuerst eine weitere Anmeldemöglichkeit hinzu – Ever ID ist die einzige, die dieses Konto hat.",
                     "setPassword": "Passwort festlegen",
                     "turnedOff": "Die Anmeldung mit Ever ID ist in dieser Installation deaktiviert.",
-                    "appsTitle": "Apps, die Ihre App-Werke sehen können",
+                    "appsTitle": "Apps, die Ihre App Works sehen können",
                     "appLastUsed": "{app} – zuletzt verwendet {ago}",
                     "manageInEverId": "In Ever ID verwalten",
                     "opensInNewTab": "(öffnet in einem neuen Tab)",
@@ -7324,7 +7642,7 @@
         },
         "adminUsage": {
             "title": "Plattform-Nutzung",
-            "description": "Ausgaben über mehrere Benutzer und Werke für den aktuellen Zeitraum. Nur für selbst gehostete Betreiber.",
+            "description": "Ausgaben über mehrere Benutzer und Works für den aktuellen Zeitraum. Nur für selbst gehostete Betreiber.",
             "periodLabel": "{period}",
             "totalSpend": "Gesamtausgaben: {amount}",
             "empty": "Keine Nutzung für diesen Zeitraum erfasst.",
@@ -7515,7 +7833,7 @@
                 "trigger": "Agenten",
                 "heading": "Agenten für dieses Work",
                 "emptyTitle": "Noch keine Agenten",
-                "emptySubtitle": "Erstellen Sie einen Agenten, um diese Aufgabe zu automatisieren.",
+                "emptySubtitle": "Erstellen Sie einen Agenten, um dieses Work zu automatisieren.",
                 "pause": "Agent pausieren",
                 "activate": "Agent aktivieren",
                 "pausedToast": "Agent pausiert",
@@ -7524,20 +7842,20 @@
                 "newAgent": "Neuer Agent",
                 "moreAgents": "+{count} weitere",
                 "assignExisting": "Vorhandenen zuweisen",
-                "assignTitle": "Einen Agenten dieser Aufgabe zuweisen",
-                "assignSubtitle": "Weisen Sie dieser Aufgabe einen Agenten zu, den Sie bereits haben, statt einen neuen zu erstellen.",
+                "assignTitle": "Einen Agenten diesem Work zuweisen",
+                "assignSubtitle": "Weisen Sie diesem Work einen Agenten zu, den Sie bereits haben, statt einen neuen zu erstellen.",
                 "assignSearchPlaceholder": "Agenten suchen…",
                 "assignLoading": "Agenten werden geladen…",
                 "assignNoneAvailable": "Keine weiteren Agenten zum Zuweisen vorhanden.",
                 "assignNoMatches": "Keine Agenten passen zu dieser Suche.",
                 "assignLoadFailed": "Agenten konnten nicht geladen werden",
-                "assignedToast": "{name} dieser Aufgabe zugewiesen",
+                "assignedToast": "{name} diesem Work zugewiesen",
                 "assignFailed": "Agent konnte nicht zugewiesen werden",
                 "assignCancel": "Abbrechen",
                 "assignedLabel": "Zugewiesen",
-                "assignedHint": "Dieser Aufgabe zugewiesen — nicht hier erstellt",
+                "assignedHint": "Diesem Work zugewiesen — nicht hier erstellt",
                 "unassign": "Von diesem Work entfernen",
-                "unassignedToast": "{name} von dieser Aufgabe entfernt",
+                "unassignedToast": "{name} von diesem Work entfernt",
                 "unassignFailed": "Agent konnte nicht entfernt werden"
             },
             "failedToGenerateItems": "Fehler beim Generieren der Elemente. Bitte versuchen Sie es erneut.",
@@ -7579,7 +7897,7 @@
                     "generator": "Work generieren – einmalig oder nach Zeitplan",
                     "deploy": "Work bereitstellen",
                     "tasks": "Aufgaben für dieses Work",
-                    "pullRequests": "Offene Pull Requests in den Repositories dieser Arbeit, mit der Prüfung durch den Agenten",
+                    "pullRequests": "Offene Pull Requests in den Repositories dieses Works, mit der Prüfung durch den Agenten",
                     "builds": "Aus Ihrem Repository gebaute Container-Images"
                 },
                 "tasks": "Aufgaben",
@@ -7592,7 +7910,7 @@
             },
             "members": {
                 "title": "Teammitglieder",
-                "subtitle": "Verwalten Sie, wer Zugriff auf dieses Werk hat und deren Berechtigungen.",
+                "subtitle": "Verwalten Sie, wer Zugriff auf dieses Work hat und deren Berechtigungen.",
                 "inviteMember": "Mitglied einladen",
                 "noMembers": "Noch keine Teammitglieder. Laden Sie jemanden zur Zusammenarbeit ein.",
                 "roles": {
@@ -7604,13 +7922,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Vollständige Kontrolle inklusive Löschung und Mitgliederverwaltung.",
-                    "manager": "Kann Werk bearbeiten und Mitglieder verwalten, aber nicht löschen.",
-                    "editor": "Kann Werkinhalt bearbeiten und Generierungen ausführen.",
-                    "viewer": "Schreibgeschützter Zugriff zum Anzeigen des Werks."
+                    "manager": "Kann das Work bearbeiten und Mitglieder verwalten, aber nicht löschen.",
+                    "editor": "Kann Work-Inhalte bearbeiten und Generierungen ausführen.",
+                    "viewer": "Schreibgeschützter Zugriff zum Anzeigen des Works."
                 },
                 "invite": {
                     "title": "Teammitglied einladen",
-                    "description": "Fügen Sie ein neues Mitglied hinzu, um an diesem Werk zusammenzuarbeiten.",
+                    "description": "Fügen Sie ein neues Mitglied hinzu, um an diesem Work zusammenzuarbeiten.",
                     "emailLabel": "E-Mail-Adresse",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Rolle",
@@ -7657,7 +7975,7 @@
                 },
                 "confirmRemove": {
                     "title": "Mitglied entfernen",
-                    "description": "Sind Sie sicher, dass Sie {username} aus diesem Werk entfernen möchten? Sie verlieren allen Zugriff.",
+                    "description": "Sind Sie sicher, dass Sie {username} aus diesem Work entfernen möchten? Sie verlieren allen Zugriff.",
                     "confirm": "Entfernen",
                     "cancel": "Abbrechen"
                 },
@@ -7773,7 +8091,7 @@
                     },
                     "empty": {
                         "title": "Zuerst eine manuelle Generierung ausführen",
-                        "description": "Schließen Sie einen erfolgreichen manuellen Lauf ab, um automatisches Scheduling freizuschalten. Sobald Ihr Werk Daten hat, halten wir es für Sie frisch.",
+                        "description": "Schließen Sie einen erfolgreichen manuellen Lauf ab, um automatisches Scheduling freizuschalten. Sobald Ihr Work Daten hat, halten wir es für Sie frisch.",
                         "refresh": "Status aktualisieren"
                     },
                     "requiresGeneration": "Mindestens eine Elementgenerierung ausführen, bevor Zeitpläne aktiviert werden."
@@ -7791,7 +8109,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generierung nicht gestartet",
-                    "description": "Starten Sie die Generierung von Elementen für Ihr Werk, um es mit Inhalten zu füllen.",
+                    "description": "Starten Sie die Generierung von Elementen für Ihr Work, um es mit Inhalten zu füllen.",
                     "action": "Work starten"
                 },
                 "generating": {
@@ -7805,7 +8123,7 @@
                 },
                 "generated": {
                     "title": "Generierung abgeschlossen",
-                    "description": "Ihr Werk wurde erfolgreich mit Elementen befüllt.",
+                    "description": "Ihr Work wurde erfolgreich mit Elementen befüllt.",
                     "withWarnings": "Abgeschlossen mit Warnungen:",
                     "viewItems": "Elemente anzeigen",
                     "regenerate": "Neu generieren"
@@ -7849,7 +8167,7 @@
             },
             "comparisons": {
                 "title": "Vergleiche",
-                "subtitle": "A-gegen-B-Vergleichsseiten zwischen Werkelementen",
+                "subtitle": "A-gegen-B-Vergleichsseiten zwischen Elementen in diesem Work",
                 "vs": "gegen",
                 "winner": "Gewinner: {name}",
                 "tie": "Unentschieden",
@@ -8043,15 +8361,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Datenspeicher",
-                        "body": "Die verbindliche Quelle für Ihr Werk. Hier liegen die Metadaten und Inhalte, die die Plattform für Sie pflegt – bei einem Verzeichnis sind das sämtliche Einträge, Kategorien und Tags, bei anderen Werktypen die strukturierten Inhalte hinter den Seiten. Agenten schreiben zuerst hierher, und alles Weitere wird daraus generiert. Der Datenspeicher ändert sich selten und kann gefahrlos von Hand bearbeitet werden."
+                        "body": "Die verbindliche Quelle für Ihr Work. Hier liegen die Metadaten und Inhalte, die die Plattform für Sie pflegt – bei einem Verzeichnis sind das sämtliche Einträge, Kategorien und Tags, bei anderen Work-Typen die strukturierten Inhalte hinter den Seiten. Agenten schreiben zuerst hierher, und alles Weitere wird daraus generiert. Der Datenspeicher ändert sich selten und kann gefahrlos von Hand bearbeitet werden."
                     },
                     "provider": {
                         "title": "{provider}-Repository",
-                        "body": "Eine gut lesbare Fassung Ihres Werks zum Durchstöbern, die die KI aus dem Datenspeicher erzeugt. Sie wird auf {provider} veröffentlicht, aber nirgendwo bereitgestellt – man liest sie direkt auf {provider}. Bei einer Awesome List ist das ein kuratiertes README, bei anderen Werktypen die entsprechende Markdown-Ansicht derselben Inhalte. Die Generierung können Sie in den Einstellungen deaktivieren."
+                        "body": "Eine gut lesbare Fassung Ihres Works zum Durchstöbern, die die KI aus dem Datenspeicher erzeugt. Sie wird auf {provider} veröffentlicht, aber nirgendwo bereitgestellt – man liest sie direkt auf {provider}. Bei einer Awesome List ist das ein kuratiertes README, bei anderen Work-Typen die entsprechende Markdown-Ansicht derselben Inhalte. Die Generierung können Sie in den Einstellungen deaktivieren."
                     },
                     "work": {
                         "title": "Work-Repository",
-                        "body": "Das Hauptergebnis Ihres Werks. Die Plattform nimmt den Datenspeicher, wendet die von Ihnen gewählte Werk-Vorlage an und erzeugt daraus dieses Repository – meist eine bereitstellbare Website oder Web-App, je nach Vorlage aber auch eine mobile App, eine Dokumentationsseite oder ein beliebiges anderes Projekt. Dies ist das Repository, das bereitgestellt wird."
+                        "body": "Das Hauptergebnis Ihres Works. Die Plattform nimmt den Datenspeicher, wendet die von Ihnen gewählte Work-Vorlage an und erzeugt daraus dieses Repository – meist eine bereitstellbare Website oder Web-App, je nach Vorlage aber auch eine mobile App, eine Dokumentationsseite oder ein beliebiges anderes Projekt. Dies ist das Repository, das bereitgestellt wird."
                     },
                     "ariaLabel": "Was ist dieses Repository?"
                 }
@@ -8077,7 +8395,7 @@
             },
             "activity": {
                 "title": "Aktivitäts-Feed",
-                "subtitle": "Alles, was in diesem Werk passiert",
+                "subtitle": "Alles, was in diesem Work passiert",
                 "noActivity": "Noch keine Aktivität",
                 "created": "Work erstellt",
                 "workCreated": "Work erfolgreich erstellt",
@@ -8134,9 +8452,9 @@
             },
             "items": {
                 "title": "Work-Einträge",
-                "subtitle": "Verwalten und organisieren Sie die Einträge in Ihrem Werk",
+                "subtitle": "Verwalten und organisieren Sie die Einträge in Ihrem Work",
                 "noItemsTitle": "Noch keine Einträge",
-                "noItemsDescription": "Ihr Werk enthält noch keine Einträge. Generieren Sie Einträge, um Ihr Werk mit Inhalten zu füllen.",
+                "noItemsDescription": "Ihr Work enthält noch keine Einträge. Generieren Sie Einträge, um Ihr Work mit Inhalten zu füllen.",
                 "generateItems": "Einträge generieren",
                 "searchPlaceholder": "Einträge suchen…",
                 "allCategories": "Alle Kategorien",
@@ -8199,7 +8517,7 @@
                     "screenshotFailed": "Screenshot konnte nicht aufgenommen werden",
                     "screenshotError": "Beim Aufnehmen des Screenshots ist ein Fehler aufgetreten",
                     "featured": "Empfohlener Eintrag",
-                    "featuredHelp": "Diesen Eintrag als empfohlen im Werk markieren",
+                    "featuredHelp": "Diesen Eintrag in diesem Work als empfohlen markieren",
                     "markdown": "Inhalt (Markdown, optional)",
                     "markdownPlaceholder": "# Überschrift\n\nAusführliche Beschreibung. Unterstützt GitHub-Flavored Markdown.",
                     "markdownHelp": "Ausführlicher Hauptinhalt für die Detailseite des Elements. Wenn leer, wird ein Stumpf aus Name, Beschreibung und Quell-URL verwendet. Unterstützt GitHub-Flavored Markdown.",
@@ -8209,7 +8527,7 @@
                     "adding": "Wird hinzugefügt…",
                     "addItem": "Eintrag hinzufügen",
                     "success": "Eintrag erfolgreich hinzugefügt",
-                    "successDescription": "Der Eintrag wurde zu Ihrem Werk hinzugefügt",
+                    "successDescription": "Der Eintrag wurde zu Ihrem Work hinzugefügt",
                     "failed": "Eintrag konnte nicht hinzugefügt werden",
                     "error": "Beim Hinzufügen des Eintrags ist ein Fehler aufgetreten",
                     "errors": {
@@ -8525,7 +8843,7 @@
                     "navigationLabel": "Worker-Registerkarten"
                 },
                 "regenerationWarning": "Regenerierungswarnung",
-                "regenerationWarningDescription": "Dieses Werk wurde bereits generiert. Das Starten einer neuen Generierung ersetzt bestehende Elemente.",
+                "regenerationWarningDescription": "Dieses Work wurde bereits generiert. Das Starten einer neuen Generierung ersetzt bestehende Elemente.",
                 "requiredInfo": "Erforderliche Informationen",
                 "updateConfiguration": "Konfiguration aktualisieren",
                 "promptRequired": "Prompt ist erforderlich",
@@ -8542,10 +8860,10 @@
                 "modelOverridePlaceholder": "z. B. openai/gpt-6.1-sol oder openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Optional. Verwendet standardmäßig das importierte oder vorherige Modell, es sei denn, Sie überschreiben es hier.",
                 "modelOverrideUnavailable": "Wählen Sie zunächst einen konfigurierten KI-Anbieter aus, um ein Modell aus der verfügbaren Liste auszuwählen.",
-                "websiteTemplateHelperText": "Wählen Sie die Werk-Vorlage aus, die beim ersten Erstellen des Werk-Repositorys verwendet werden soll.",
+                "websiteTemplateHelperText": "Wählen Sie die Work-Vorlage aus, die beim ersten Erstellen des Work-Repositorys verwendet werden soll.",
                 "websiteTemplateLockedHelperText": "Die Vorlagenauswahl ist nach der ersten Website-Generierung gesperrt.",
                 "recommended": "Empfohlen",
-                "promptPlaceholder": "Beschreiben Sie, welche Elemente für dieses Werk generiert werden sollen…",
+                "promptPlaceholder": "Beschreiben Sie, welche Elemente für dieses Work generiert werden sollen…",
                 "promptHelperText": "Seien Sie spezifisch bezüglich des Typs von Inhalt, den Sie generieren möchten",
                 "repositoryDescription": "Repository-Beschreibung",
                 "repositoryPlaceholder": "Kurze Beschreibung des Repositories (optional)",
@@ -8556,7 +8874,7 @@
                 "showAdvancedOptions": "Erweiterte Optionen anzeigen",
                 "hideAdvancedOptions": "Erweiterte Optionen ausblenden",
                 "offTopicTitle": "Dieser Prompt scheint ein anderes Thema zu haben",
-                "offTopicDescription": "Er passt offenbar nicht zu „{name}“. Sie können dieses Werk trotzdem aktualisieren oder aus diesem Prompt ein neues Werk erstellen.",
+                "offTopicDescription": "Er passt offenbar nicht zu „{name}“. Sie können dieses Work trotzdem aktualisieren oder aus diesem Prompt ein neues Work erstellen.",
                 "offTopicUpdateAnyway": "Trotzdem aktualisieren",
                 "offTopicCreateNew": "Neues Work erstellen",
                 "cancel": "Abbrechen",
@@ -8605,7 +8923,7 @@
                 "aiFirstGenerationDescription": "Aktivieren Sie AI-Generierung anfänglicher Elemente vor der Web-Suche.",
                 "contentFiltering": "Inhaltsfilterung",
                 "contentFilteringDescription": "Inhaltsqualitätsfilterung aktivieren",
-                "recreateConfirmTitle": "Werkdaten neu erstellen?",
+                "recreateConfirmTitle": "Work-Daten neu erstellen?",
                 "recreateConfirmDescription": "Neu erstellen löscht bestehende Elemente und generiert sie von Grund auf neu. Diese Aktion kann nicht rückgängig gemacht werden.",
                 "confirmRecreate": "Ja, neu erstellen",
                 "recreateInlineTitle": "Neu erstellen entfernt bestehende Elemente",
@@ -8617,7 +8935,7 @@
                 "targetKeywordsDescription": "Schlüsselwörter, die die AI-Suche und Inhaltsgenerierung leiten. Spezifischere Schlüsselwörter liefern bessere Ergebnisse.",
                 "sourceUrlsFieldDescription": "Spezifische URLs zum Extrahieren von Inhalt. Wenn leer, sucht der Generator automatisch im Web.",
                 "generationMethodDescription": "Wählen Sie, ob bestehende Elemente aktualisiert oder alles von Grund auf neu erstellt werden soll.",
-                "websiteRepositoryCreationMethodDescription": "Wie das Werk-Repository erstellt wird. Vorlage ist für die meisten Fälle empfohlen.",
+                "websiteRepositoryCreationMethodDescription": "Wie das Work-Repository erstellt wird. Vorlage ist für die meisten Fälle empfohlen.",
                 "maxSearchQueriesDescription": "Anzahl der Suchanfragen, die die AI generiert, um relevanten Inhalt zu finden (1-50).",
                 "resultsPerQueryDescription": "Maximale Ergebnisse pro Suchanfrage abrufen (1-20).",
                 "maxPagesToProcessDescription": "Maximale Webseiten zur Inhaltsgewinnung verarbeiten (1-100).",
@@ -8812,7 +9130,7 @@
                     "openOnGitHub": "Auf GitHub öffnen",
                     "enableBuildWorkflow": "Build-Workflow aktivieren"
                 },
-                "editAccessRequired": "Sie benötigen Bearbeitungszugriff auf dieses App-Werk, um das zu tun.",
+                "editAccessRequired": "Sie benötigen Bearbeitungszugriff auf dieses App Work, um das zu tun.",
                 "resultPullRequestMerged": "{count, plural, =1 {Synchronisierungs-Pull-Request zusammengeführt (1 Commit)} one {Synchronisierungs-Pull-Request zusammengeführt (# Commit)} other {Synchronisierungs-Pull-Request zusammengeführt (# Commits)}}",
                 "workflowHold": {
                     "title": "Upstream hat {count, plural, =1 {1 Workflow-Datei} one {# Workflow-Datei} other {# Workflow-Dateien}} geändert. Es wurde nichts synchronisiert.",
@@ -9038,7 +9356,7 @@
                 },
                 "budgets": {
                     "title": "Budgets & Nutzung",
-                    "description": "Legen Sie monatliche Ausgabenobergrenzen für dieses Werk fest. Benachrichtigungen werden bei 75 %, 90 % und 100 % ausgelöst; bei 100 % werden neue Plugin-Aufrufe blockiert, es sei denn, eine Überziehung ist erlaubt.",
+                    "description": "Legen Sie monatliche Ausgabenobergrenzen für dieses Work fest. Benachrichtigungen werden bei 75 %, 90 % und 100 % ausgelöst; bei 100 % werden neue Plugin-Aufrufe blockiert, es sei denn, eine Überziehung ist erlaubt.",
                     "periodLabel": "{period} · ausgegeben {spent}",
                     "globalCap": {
                         "heading": "Globales Limit",
@@ -9067,7 +9385,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "z. B. openai",
                         "pluginSelectPlaceholder": "Wählen Sie ein Plugin aus…",
-                        "noEligiblePlugins": "Aktivieren Sie ein KI-, Such-, Screenshot- oder Content-Extractor-Plugin für dieses Werk, um ein plugin-spezifisches Limit festzulegen.",
+                        "noEligiblePlugins": "Aktivieren Sie ein KI-, Such-, Screenshot- oder Content-Extractor-Plugin für dieses Work, um ein plugin-spezifisches Limit festzulegen.",
                         "allPluginsCapped": "Alle berechtigten Plugins haben bereits ein Limit.",
                         "noMatchingPlugins": "Keine Plugins entsprechen dieser Suche.",
                         "capLabel": "Monatliches Limit ({currency})",
@@ -9130,8 +9448,8 @@
                 "generalSettings": "Allgemeine Einstellungen",
                 "appLauncher": {
                     "title": "Im App-Starter anzeigen",
-                    "description": "Listet die Live-Adresse dieses Werks im App-Starter der Mitglieder auf. Die Website wird dadurch weder veröffentlicht noch erhält jemand Zugriff darauf.",
-                    "disabledNotLive": "Verfügbar, sobald dieses Werk eine Live-Adresse hat.",
+                    "description": "Listet die Live-Adresse dieses Works im App-Starter der Mitglieder auf. Die Website wird dadurch weder veröffentlicht noch erhält jemand Zugriff darauf.",
+                    "disabledNotLive": "Verfügbar, sobald dieses Work eine Live-Adresse hat.",
                     "viewerReadOnly": "Nur Bearbeiter können dies ändern.",
                     "resetToDefault": "Auf Standard zurücksetzen",
                     "switchLabel": "Im App-Starter anzeigen",
@@ -9151,25 +9469,51 @@
                 "customHeaderPlaceholder": "Benutzerdefinierten Inhalt zum README-Header hinzufügen",
                 "overwriteDefaultHeader": "Standard-Header überschreiben",
                 "customFooter": "Benutzerdefinierter Footer",
-                "cantDeleteWhileGenerating": "Werk kann während der Generierung von Elementen nicht gelöscht werden.",
+                "cantDeleteWhileGenerating": "Das Work kann während der Generierung von Elementen nicht gelöscht werden.",
                 "customFooterPlaceholder": "Benutzerdefinierten Inhalt zum README-Footer hinzufügen",
                 "overwriteDefaultFooter": "Standard-Footer überschreiben",
                 "dangerZone": "Gefahrenzone",
                 "dangerTitle": "Gefahrenzone",
-                "deleteWarning": "Sobald Sie ein Werk löschen, gibt es kein Zurück. Bitte seien Sie sicher.",
-                "dangerDescription": "Sobald Sie ein Werk löschen, gibt es kein Zurück. Bitte seien Sie sicher.",
+                "deleteWarning": "Sobald Sie ein Work löschen, gibt es kein Zurück. Bitte seien Sie sicher.",
+                "dangerDescription": "Sobald Sie ein Work löschen, gibt es kein Zurück. Bitte seien Sie sicher.",
                 "deleteOptions": "Wählen Sie aus, was gelöscht werden soll:",
                 "deleteDataRepository": "Datenspeicher-Repository löschen",
                 "deleteDataRepositoryDescription": "Das JSON-Daten-Repository von GitHub entfernen",
                 "deleteMarkdownRepository": "Markdown-Repository löschen",
                 "deleteMarkdownRepositoryDescription": "Das Markdown-Repository, das die README enthält, entfernen",
                 "deleteWebsiteRepository": "Work-Repository löschen",
-                "deleteWebsiteRepositoryDescription": "Das bereitgestellte Werk-Repository entfernen",
+                "deleteWebsiteRepositoryDescription": "Das bereitgestellte Work-Repository entfernen",
+                "deleteAppWorkloadsNote": "Die App wird gestoppt und aus {target} entfernt. Gespeicherte Daten bleiben erhalten, sofern Sie nichts anderes wählen.",
+                "deleteAppStoredData": "Auch gespeicherte Daten löschen",
+                "deleteAppStoredDataHelper": "Löscht die Volumes und Datenbanken der App. Das kann nicht rückgängig gemacht werden.",
+                "deleteAppStoredDataTypeToConfirm": "Geben Sie zur Bestätigung {slug} ein",
+                "deleteAppWorkloadsNotRemoved": "Das App Work wurde gelöscht, aber seine App konnte nicht aus {target} entfernt werden: {reason}",
+                "deleteAppFork": "Auch meinen Fork {fullName} auf GitHub löschen",
+                "deleteAppPrivateCopy": "Auch meine private Kopie {fullName} auf GitHub löschen",
+                "deleteAppForkHelper": "Das Löschen eines Repositorys kann nicht rückgängig gemacht werden. Das ursprüngliche Repository wird nie angetastet.",
+                "deleteAppForkTypeToConfirm": "Geben Sie zur Bestätigung {fullName} ein",
+                "deleteAppLinkNote": "Das verknüpfte Repository {fullName} wird nie gelöscht.",
+                "deleteAppRepositoryNotOurs": "Dieses Work hat {fullName} nicht angelegt, deshalb kann das Repository hier nicht gelöscht werden.",
+                "deleteAppTargetNone": "Keines",
+                "deleteAppTargetYourCluster": "Ihrem Cluster",
+                "deleteAppTargetEverWorksApps": "Ever Works Apps",
+                "deleteAppPreviewTitle": "Was mit der laufenden App geschieht",
+                "deleteAppPreviewLoading": "Es wird geprüft, was läuft…",
+                "deleteAppPreviewUnavailable": "Was läuft, konnte gerade nicht geprüft werden. Kann das Entfernen der App nicht gestartet werden, wird nichts gelöscht. Startet es, schlägt dann aber fehl, wird das Work trotzdem gelöscht, und die App läuft möglicherweise weiter.",
+                "deleteAppPreviewNothingDeployed": "Es ist nichts bereitgestellt, daher gibt es in keinem Cluster etwas zu entfernen.",
+                "deleteAppPreviewDeleting": "Eine Löschung läuft bereits. Erneutes Löschen prüft sie noch einmal.",
+                "deleteAppPreviewDeployInProgress": "Eine Bereitstellung läuft. Brechen Sie sie im Tab „Bereitstellen“ ab oder warten Sie, bis sie abgeschlossen ist, bevor Sie löschen.",
+                "deleteAppPreviewRemoves": "Wird aus {target} entfernt",
+                "deleteAppPreviewKeeps": "Bleibt erhalten, sofern Sie nicht auch gespeicherte Daten löschen",
+                "deleteAppPreviewDestroysWithData": "Wird ebenfalls gelöscht, samt Daten",
+                "deleteAppPreviewComponent": "Workload {name}",
+                "deleteAppPreviewManagedDns": "Der Eintrag für die verwaltete Subdomain",
+                "deleteAppPreviewSize": "{size} GiB",
                 "deleteConfirm": "Sind Sie absolut sicher?",
-                "deleteConfirmDetail": "Diese Aktion kann nicht rückgängig gemacht werden. Das Werk und die ausgewählten Repositories werden dauerhaft gelöscht.",
-                "confirmWorkName": "Werkname zur Bestätigung eingeben",
+                "deleteConfirmDetail": "Diese Aktion kann nicht rückgängig gemacht werden. Das Work und die ausgewählten Repositories werden dauerhaft gelöscht.",
+                "confirmWorkName": "Work-Namen zur Bestätigung eingeben",
                 "confirmWorkNameDescription": "Geben Sie \"{name}\" ein, um die Löschung zu bestätigen",
-                "deleteNameMismatch": "Werkname stimmt nicht überein",
+                "deleteNameMismatch": "Work-Name stimmt nicht überein",
                 "deleteButton": "Work löschen",
                 "deleteConfirmButton": "Ja, löschen",
                 "deleteSuccess": "Work erfolgreich gelöscht",
@@ -9182,7 +9526,7 @@
                 "updateFailed": "Fehler beim Aktualisieren der Einstellungen",
                 "deployProvider": {
                     "title": "Bereitsteller",
-                    "description": "Wählen Sie aus, wo Ihr Werk bereitgestellt werden soll",
+                    "description": "Wählen Sie aus, wo Ihr Work bereitgestellt werden soll",
                     "configure": "Konfigurieren",
                     "ready": "Bereit zur Bereitstellung",
                     "notConfigured": "Nicht konfiguriert",
@@ -9219,7 +9563,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Relevanzbewertung",
-                            "description": "Zusätzliche Anweisungen zum Filtern von Webseiten nach Relevanz für Ihr Werkthema.",
+                            "description": "Zusätzliche Anweisungen zum Filtern von Webseiten nach Relevanz für das Thema Ihres Works.",
                             "placeholder": "z. B. Nur Seiten einbeziehen, die sich auf Open-Source-Projekte konzentrieren..."
                         },
                         "itemGeneration": {
@@ -9270,7 +9614,7 @@
                 "communityPrUpdateFailed": "Fehler beim Aktualisieren der Community-PR-Einstellungen",
                 "websiteConfig": {
                     "title": "Website-Konfiguration",
-                    "subtitle": "Passen Sie das Aussehen und Verhalten Ihrer Werk-Website an",
+                    "subtitle": "Passen Sie das Aussehen und Verhalten Ihrer Work-Website an",
                     "loadFailed": "Fehler beim Laden der Website-Einstellungen",
                     "saveSuccess": "Website-Einstellungen erfolgreich gespeichert",
                     "saveFailed": "Fehler beim Speichern der Website-Einstellungen",
@@ -9291,7 +9635,7 @@
                         "siteUrl": {
                             "label": "Website-URL",
                             "placeholder": "https://example.com",
-                            "helper": "Die URL Ihrer Firmen- oder Werk-Website"
+                            "helper": "Die URL Ihrer Firmen- oder Work-Website"
                         },
                         "global": {
                             "title": "Globale Funktionen",
@@ -9373,7 +9717,7 @@
                 },
                 "committer": {
                     "title": "Git-Committer",
-                    "description": "Überschreiben Sie den Committer-Namen und -E-Mail für Git-Commits in diesem Werk. Leer lassen, um Benutzerebene-Einstellungen oder Konto-Standards zu verwenden.",
+                    "description": "Überschreiben Sie den Committer-Namen und -E-Mail für Git-Commits in diesem Work. Leer lassen, um Benutzerebene-Einstellungen oder Konto-Standards zu verwenden.",
                     "nameLabel": "Committer-Name",
                     "emailLabel": "Committer-E-Mail",
                     "save": "Committer speichern",
@@ -9416,7 +9760,7 @@
                 },
                 "providerRepoTitle": "{provider}-Repository",
                 "providerRepoEnableLabel": "{provider}-Repository generieren",
-                "providerRepoEnableDescription": "Eine KI-generierte, lesbare Fassung dieses Werks, veröffentlicht auf {provider}. Sie wird nie bereitgestellt — man liest sie direkt auf {provider}.",
+                "providerRepoEnableDescription": "Eine KI-generierte, lesbare Fassung dieses Works, veröffentlicht auf {provider}. Sie wird nie bereitgestellt — man liest sie direkt auf {provider}.",
                 "providerRepoEnabled": "Generierung des {provider}-Repositorys aktiviert",
                 "providerRepoDisabled": "Generierung des {provider}-Repositorys deaktiviert",
                 "providerRepoUpdateFailed": "Repository-Einstellung konnte nicht aktualisiert werden",
@@ -9694,13 +10038,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Kein Bereitstellungsanbieter",
-                    "description": "Wählen Sie einen Bereitstellungsanbieter aus, um Ihr Werk bereitzustellen.",
+                    "description": "Wählen Sie einen Bereitstellungsanbieter aus, um Ihr Work bereitzustellen.",
                     "selectButton": "Auswählen & Fortfahren",
                     "noProviders": "Keine Bereitstellungsanbieter verfügbar. Installieren Sie zuerst ein Bereitstellungs-Plugin."
                 },
                 "noTokenAlert": {
                     "title": "{provider} Token erforderlich",
-                    "description": "Um Ihr Werk bereitzustellen, müssen Sie Ihr {provider}-API-Token in den Plugin-Einstellungen konfigurieren.",
+                    "description": "Um Ihr Work bereitzustellen, müssen Sie Ihr {provider}-API-Token in den Plugin-Einstellungen konfigurieren.",
                     "unknownProvider": "Bereitstellungsanbieter",
                     "configureButton": "In Plugin-Einstellungen konfigurieren",
                     "getTokenButton": "API-Token abrufen",
@@ -9709,18 +10053,18 @@
                         "step1": "Klicken Sie auf 'API-Token abrufen', um Ihr Provider-Dashboard zu öffnen",
                         "step2": "Erstellen Sie ein neues Token mit Bereitstellungs-Berechtigungen",
                         "step3": "Konfigurieren Sie Ihr {provider}-API-Token in Plugin-Einstellungen > {provider}",
-                        "step4": "Kehren Sie hierher zurück, um Ihr Werk bereitzustellen"
+                        "step4": "Kehren Sie hierher zurück, um Ihr Work bereitzustellen"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Bereitstellung nicht verfügbar",
-                    "description": "Der Werkbesitzer hat die Bereitstellung nicht konfiguriert. Bitte kontaktieren Sie den Werkbesitzer, um die Bereitstellung einzurichten.",
+                    "description": "Der Eigentümer des Works hat die Bereitstellung nicht konfiguriert. Bitte kontaktieren Sie den Eigentümer des Works, um die Bereitstellung einzurichten.",
                     "hint": "Als Kollaborateur können Sie Bereitstellungen auslösen, sobald der Besitzer seinen Bereitstellungsanbieter konfiguriert hat."
                 },
                 "form": {
                     "deployment": {
                         "title": "Work bereitstellen",
-                        "description": "Stellen Sie Ihr Werk-Repository bereit.",
+                        "description": "Stellen Sie Ihr Work-Repository bereit.",
                         "deployButton": "Zu {provider} bereitstellen",
                         "unknownProvider": "Anbieter",
                         "deployingButton": "Wird bereitgestellt…",
@@ -9728,7 +10072,7 @@
                         "successMessage": "Ihre Website wurde erfolgreich bereitgestellt!",
                         "teamSelection": {
                             "title": "Team auswählen",
-                            "description": "Wählen Sie das Team aus, zu dem dieses Werk bereitgestellt werden soll.",
+                            "description": "Wählen Sie das Team aus, zu dem dieses Work bereitgestellt werden soll.",
                             "label": "Team",
                             "placeholder": "Team auswählen",
                             "confirmButton": "Zu Team bereitstellen",
@@ -9755,20 +10099,20 @@
                     },
                     "info": {
                         "deployInfo": "Die Bereitstellung dauert in der Regel 1-3 Minuten. Sie erhalten eine URL, sobald sie abgeschlossen ist.",
-                        "updateInfo": "Updates synchronisieren den Inhalt Ihres Werks mit dem Werk-Repository für die nächste Bereitstellung."
+                        "updateInfo": "Updates synchronisieren den Inhalt Ihres Works mit dem Work-Repository für die nächste Bereitstellung."
                     },
                     "websiteTemplate": {
                         "title": "Automatische Template-Updates",
-                        "description": "Halten Sie Ihr Werk automatisch mit den neuesten Vorlagenänderungen synchron.",
+                        "description": "Halten Sie Ihr Work automatisch mit den neuesten Vorlagenänderungen synchron.",
                         "selectorLabel": "Work-Vorlage",
                         "currentTemplateLabel": "Aktuelle Vorlage",
                         "unknownTemplate": "Geerbter Standard",
-                        "currentHelperText": "Die ausgewählte Vorlage steuert, wie das Werk-Repository initialisiert und aktualisiert wird.",
-                        "switchHelperText": "Das Anwenden einer neuen Vorlage setzt das bestehende Werk-Repository auf die ausgewählte Vorlage zurück, falls es bereits existiert.",
-                        "switchAction": "Vorlage auf Werk-Repository anwenden",
+                        "currentHelperText": "Die ausgewählte Vorlage steuert, wie das Work-Repository initialisiert und aktualisiert wird.",
+                        "switchHelperText": "Das Anwenden einer neuen Vorlage setzt das bestehende Work-Repository auf die ausgewählte Vorlage zurück, falls es bereits existiert.",
+                        "switchAction": "Vorlage auf Work-Repository anwenden",
                         "switchActionIdle": "Vorlage ist auf dem neuesten Stand",
-                        "switchConfirmTitle": "Werk-Vorlage wechseln?",
-                        "switchConfirmDescription": "Falls das Werk-Repository bereits existiert, wird sein Inhalt durch die ausgewählte Vorlage ersetzt. Jeglicher benutzerdefinierter Code in diesem Repository geht verloren.",
+                        "switchConfirmTitle": "Work-Vorlage wechseln?",
+                        "switchConfirmDescription": "Falls das Work-Repository bereits existiert, wird sein Inhalt durch die ausgewählte Vorlage ersetzt. Jeglicher benutzerdefinierter Code in diesem Repository geht verloren.",
                         "switchConfirmButton": "Vorlage wechseln",
                         "switchCancel": "Abbrechen",
                         "autoUpdate": "Automatisch aktualisieren",
@@ -9776,7 +10120,7 @@
                         "useBeta": "Beta-Version des Templates verwenden",
                         "useBetaDescription": "Den Stage-Branch anstelle des stabilen Main-Branchs verwenden.",
                         "redeploy": "Nach Template-Updates neu bereitstellen",
-                        "redeployDescription": "Jedes Template-Update stellt diese Website dann neu bereit. Dabei werden GitHub-Aufrufe gemacht, die auf das Stundenlimit des GitHub-Kontos des Eigentümers angerechnet werden. Solange die Option aus ist, erhält die Website das neue Template mit der nächsten Bereitstellung.",
+                        "redeployDescription": "Jedes Template-Update stellt diese Website dann neu bereit. Dabei werden GitHub-Aufrufe gemacht, die auf das Stundenlimit des GitHub-Kontos des Work-Eigentümers angerechnet werden. Solange die Option aus ist, erhält die Website das neue Template mit der nächsten Bereitstellung.",
                         "lastUpdated": "Zuletzt aktualisiert",
                         "lastChecked": "Zuletzt geprüft",
                         "lastError": "Letzter Fehler",
@@ -9875,6 +10219,30 @@
                     "currentValue": "Festgelegt: {masked}",
                     "notSet": "Nicht festgelegt",
                     "hint": "Wird bei der nächsten Bereitstellung angewendet. Verschlüsselt gespeichert; Werte werden nie wieder vollständig angezeigt."
+                },
+                "runtimeEnv": {
+                    "title": "Datenbank und Umgebung",
+                    "loading": "Wird geladen…",
+                    "loadFailed": "Die Laufzeitumgebung konnte nicht geladen werden",
+                    "switchedToShared": "Auf Ever Works DB umgestellt. Stellen Sie die Website neu bereit, damit die Änderung live wirksam wird.",
+                    "saved": "DATABASE_URL gespeichert. Stellen Sie die Website neu bereit, damit die Änderung live wirksam wird.",
+                    "saveFailed": "Die Datenbankeinstellungen konnten nicht gespeichert werden",
+                    "testSucceeded": "Verbindung erfolgreich.",
+                    "testFailed": "Verbindung fehlgeschlagen.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Für Sie verwaltet",
+                    "customTitle": "Eigene DB",
+                    "customSubtitle": "Selbst mitgebracht",
+                    "sharedActive": "Sie verwenden Ever Works DB",
+                    "sharedNote": "Für dieses Work wird automatisch eine verwaltete Datenbank eingerichtet, Verbindungsdaten sind nicht nötig. Wechseln Sie oben zu „{custom}“, um Ihre eigene zu verwenden.",
+                    "useShared": "Ever Works DB verwenden",
+                    "valueUnavailable": "Der aktuelle Wert ist nicht verfügbar. Versuchen Sie es erneut, um ihn anzuzeigen oder zu ändern.",
+                    "notConfigured": "Nicht konfiguriert. Funktionen, die eine Datenbank brauchen (Anmeldungen, Einreichungen, Favoriten), sind auf dieser Website erst verfügbar, wenn sie festgelegt ist.",
+                    "testButton": "Testen",
+                    "saveButton": "Speichern",
+                    "hint": "Wird beim nächsten Deployment angewendet. Verschlüsselt gespeichert, maskiert angezeigt.",
+                    "managedTitle": "Von Ever Works verwaltet",
+                    "managedNote": "Automatisch von der Plattform erzeugt und nicht bearbeitbar."
                 }
             },
             "kb": {
@@ -10459,12 +10827,12 @@
                     "linkTitle": "Einrichtung wird abgeschlossen",
                     "linkBody": "Ein Pull Request, der .works/works.yml zu {fullName} hinzufügt, wird geöffnet.",
                     "blueprintTitle": "Blueprint {name} wird angewendet",
-                    "blueprintBody": "Ever Works bereitet Ihr App-Werk vor und schreibt .works/works.yml mit den Dateien des Blueprints."
+                    "blueprintBody": "Ever Works bereitet Ihr App Work vor und schreibt .works/works.yml mit den Dateien des Blueprints."
                 },
                 "setupPrClosed": "Der Einrichtungs-Pull-Request wurde ohne Zusammenführen geschlossen.",
                 "timedOut": "Ihr Fork braucht länger als 15 Minuten.",
-                "failedAccess": "Ever Works hat beim Vorbereiten dieses App-Werks den Zugriff auf GitHub verloren.",
-                "failedOther": "Das Vorbereiten dieses App-Werks ist fehlgeschlagen: {reason}",
+                "failedAccess": "Ever Works hat beim Vorbereiten dieses App Works den Zugriff auf GitHub verloren.",
+                "failedOther": "Das Vorbereiten dieses App Works ist fehlgeschlagen: {reason}",
                 "waitingForSetupPr": "Führen Sie den Einrichtungs-Pull-Request zusammen, um abzuschließen.",
                 "tryAgain": "Erneut versuchen",
                 "openOnGitHub": "Auf GitHub öffnen",
@@ -10476,7 +10844,7 @@
                 "failedReasons": {
                     "works_yml_unparseable": ".works/works.yml im Standard-Branch ist kein gültiges YAML. Korrigieren oder entfernen Sie die Datei und versuchen Sie es dann erneut.",
                     "works_yml_not_writable": "Ever Works konnte .works/works.yml nicht aktualisieren, ohne die ganze Datei neu zu schreiben, und hat sie deshalb unverändert gelassen. Die Aktivität dieses Works nennt die Änderung, die Sie von Hand vornehmen müssen: Nehmen Sie sie in der Datei vor und versuchen Sie es dann erneut.",
-                    "works_yml_other_kind": ".works/works.yml deklariert bereits eine andere Art von Werk. Setzen Sie kind: app oder entfernen Sie die Datei und versuchen Sie es dann erneut.",
+                    "works_yml_other_kind": ".works/works.yml deklariert bereits eine andere Art von Work. Setzen Sie kind: app oder entfernen Sie die Datei und versuchen Sie es dann erneut.",
                     "push_rejected": "GitHub hat den Commit, der .works/works.yml hinzufügt, wiederholt abgelehnt.",
                     "provider_unsupported": "Der Git-Anbieter dieses Repositorys kann nicht automatisch eingerichtet werden.",
                     "too_large_for_private_copy": "Das Repository ist zu groß für eine private Kopie. Erstellen Sie stattdessen einen Fork.",
@@ -10523,10 +10891,10 @@
                 },
                 "chat": {
                     "title": "Mit seinem Agenten weiterentwickeln",
-                    "body": "Bitten Sie den Agenten des Werks, die App zu ändern — eine Funktion hinzufügen, einen Fehler beheben, eine Abhängigkeit aktualisieren. Er arbeitet im Werk-Repository und öffnet Pull Requests.",
+                    "body": "Bitten Sie den Agenten des Works, die App zu ändern — eine Funktion hinzufügen, einen Fehler beheben, eine Abhängigkeit aktualisieren. Er arbeitet im Work-Repository und öffnet Pull Requests.",
                     "button": "Über diese App chatten"
                 },
-                "editAccessRequired": "Sie benötigen Bearbeitungszugriff auf dieses App-Werk, um es erneut zu versuchen."
+                "editAccessRequired": "Sie benötigen Bearbeitungszugriff auf dieses App Work, um es erneut zu versuchen."
             },
             "appChange": {
                 "button": "Änderung anfordern",
@@ -10556,7 +10924,7 @@
                 "title": "Builds",
                 "subtitle": "Gebaut auf GitHub-gehosteten Runnern in {repository} · Image {imageRepository}",
                 "subtitleNoImage": "Gebaut auf GitHub-gehosteten Runnern in {repository}",
-                "subtitleGeneric": "Container-Images, die aus dem Repository dieses App-Werks gebaut wurden.",
+                "subtitleGeneric": "Container-Images, die aus dem Repository dieses App Works gebaut wurden.",
                 "startBuild": "Build starten",
                 "starting": "Wird gestartet…",
                 "refresh": "Aktualisieren",
@@ -10566,7 +10934,7 @@
                 "deployable": "Bereitstellbar",
                 "notDeployableLine": "Nicht bereitstellbar — {reason}",
                 "pagination": "{start}–{end} von {total}",
-                "listLabel": "Builds dieses App-Werks",
+                "listLabel": "Builds dieses App Works",
                 "openDetails": "Build #{number} öffnen",
                 "status": {
                     "queued": "In der Warteschlange",
@@ -10736,7 +11104,7 @@
                     "loadFailed": "Builds konnten nicht geladen werden. Versuchen Sie, die Seite neu zu laden.",
                     "rebuildRateLimited": "Sie haben in dieser Stunde zu viele Builds gestartet. Versuchen Sie es in {minutes, plural, =1 {1 Minute} other {# Minuten}} erneut.",
                     "commitNotReachable": "Dieser Commit ist nicht im verfolgten Branch.",
-                    "nothingToBuild": "Dieses App-Werk führt ein veröffentlichtes Image aus, daher gibt es nichts zu bauen.",
+                    "nothingToBuild": "Dieses App Work führt ein veröffentlichtes Image aus, daher gibt es nichts zu bauen.",
                     "notCancellable": "Dieser Build ist bereits abgeschlossen und kann daher nicht abgebrochen werden.",
                     "providerUnavailable": "Derzeit ist kein Build-Anbieter verfügbar. Versuchen Sie es später erneut.",
                     "startFailed": "Ein Build konnte nicht gestartet werden. Versuchen Sie es erneut.",
@@ -10871,7 +11239,7 @@
                     "saveFailed": "Das Ziel konnte nicht gespeichert werden: {reason}",
                     "changeNote": "Das Ändern des Ziels entfernt nichts, was bereits läuft.",
                     "routeUnavailable": "Das Ändern des Ziels ist auf dieser Instanz noch nicht verfügbar.",
-                    "ownerOnly": "Nur der Werkbesitzer kann ändern, wo die App läuft, oder einen neuen Cluster verbinden."
+                    "ownerOnly": "Nur der Eigentümer des Works kann ändern, wo die App läuft, oder einen neuen Cluster verbinden."
                 },
                 "connect": {
                     "title": "Ihren Cluster verbinden",
@@ -10913,7 +11281,7 @@
                     "saveBlocked": "Speichern ist möglich, sobald die Prüfung mit allen erforderlichen Berechtigungen bestanden ist.",
                     "saved": "Cluster verbunden.",
                     "saveFailed": "Die Cluster-Verbindung konnte nicht gespeichert werden: {reason}",
-                    "ownerOnly": "Nur der Werkbesitzer kann einen Cluster verbinden oder dessen Kontext ändern."
+                    "ownerOnly": "Nur der Eigentümer des Works kann einen Cluster verbinden oder dessen Kontext ändern."
                 },
                 "check": {
                     "ok": "Verbunden",
@@ -10935,7 +11303,7 @@
                     "inProgress": "Eine andere Bereitstellung läuft ({id}). Warten Sie, bis sie abgeschlossen ist, und stellen Sie dann erneut bereit.",
                     "preconditionsHeader": "Beheben Sie diese Punkte vor der Bereitstellung:",
                     "workerNotIsolated": "Bereitstellungen können noch nicht starten: Diese Instanz hat keinen isolierten App-Cluster-Worker.",
-                    "notAppWork": "Dieses Werk ist kein App-Werk und kann daher nicht auf diese Weise bereitgestellt werden.",
+                    "notAppWork": "Dieses Work ist kein App Work und kann daher nicht auf diese Weise bereitgestellt werden.",
                     "failed": "Die Bereitstellung konnte nicht angefordert werden: {reason}",
                     "targetNone": "Wählen Sie zuerst, wo die App laufen soll — „Keins“ stellt nichts bereit.",
                     "deploymentId": "Bereitstellung {id}",
@@ -10964,7 +11332,7 @@
                     "quotaExceeded": "Sie haben die Anzahl an Apps erreicht, die Sie auf Ever Works Apps betreiben können.",
                     "managedIneligible": "Diese App kann nicht auf Ever Works Apps laufen.",
                     "managedSandboxUnavailable": "Ever Works Apps kann derzeit keine neuen Apps aufnehmen.",
-                    "appWorkDeleting": "Dieses App-Werk wird gerade gelöscht.",
+                    "appWorkDeleting": "Dieses App Work wird gerade gelöscht.",
                     "paused": "Die App ist pausiert. Setzen Sie sie fort, um bereitzustellen.",
                     "deployInProgress": "Eine andere Bereitstellung läuft.",
                     "cronAuthEnvUnset": "Ein geplanter Aufruf benötigt einen Auth-Wert, der nicht festgelegt ist.",
@@ -11015,7 +11383,7 @@
                     "cancel": "Abbrechen",
                     "confirm": "Bestätigen",
                     "refusals": {
-                        "ownerOnly": "Nur der Owner des App-Werks kann dies bestätigen.",
+                        "ownerOnly": "Nur der Eigentümer des App Works kann dies bestätigen.",
                         "licenseChanged": "Die Lizenz hat sich geändert, während Sie sie geprüft haben. Prüfen Sie die neuen Bedingungen und bestätigen Sie erneut.",
                         "attestationNotRequired": "Diese Lizenz erfordert keine Bestätigung mehr.",
                         "licenseUnavailable": "Die Lizenzbestätigung ist auf dieser Instanz noch nicht verfügbar.",
@@ -11056,7 +11424,7 @@
                         "remove": "Entfernen angefordert.",
                         "cancelDeploy": "Abbruch angefordert."
                     },
-                    "deleteDataOwnerOnly": "Nur der Werkbesitzer kann gespeicherte Daten löschen."
+                    "deleteDataOwnerOnly": "Nur der Eigentümer des Works kann gespeicherte Daten löschen."
                 },
                 "environment": {
                     "title": "Umgebung",
@@ -11198,7 +11566,7 @@
                         "requested": "Die Daten von {kind} werden gelöscht.",
                         "failed": "Die Daten konnten nicht gelöscht werden. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Nur der Werkbesitzer kann diese Daten löschen.",
+                    "deleteDataOwnerOnly": "Nur der Eigentümer des Works kann diese Daten löschen.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -11227,8 +11595,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Nur der Werkbesitzer kann dies tun.",
-                "ownerConfirmCluster": "Ein anderes Mitglied hat diese Cluster-Verbindung gespeichert, daher muss der Werkbesitzer einmal bereitstellen, um sie zu bestätigen.",
+                "ownerRequired": "Nur der Eigentümer des Works kann dies tun.",
+                "ownerConfirmCluster": "Ein anderes Mitglied hat diese Cluster-Verbindung gespeichert, daher muss der Eigentümer des Works einmal bereitstellen, um sie zu bestätigen.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -11476,7 +11844,7 @@
                     "confirmationMismatch": "Der eingegebene Name stimmt nicht überein.",
                     "deleteInProgress": "Die Daten dieser Abhängigkeit werden bereits gelöscht.",
                     "notGenerated": "Dieser Wert wird nicht generiert, daher gibt es nichts zu rotieren.",
-                    "notAppWork": "Dieses Werk ist keine App.",
+                    "notAppWork": "Dieses Work ist keine App.",
                     "targetNone": "Für diese App ist noch kein Bereitstellungsziel festgelegt. Wählen Sie ein Bereitstellungsziel, um ihre Abhängigkeiten bereitzustellen.",
                     "targetNotChecked": "Ihr Cluster hat seine Prüfung noch nicht bestanden. Prüfen Sie die Verbindung und versuchen Sie es dann erneut."
                 }
@@ -11583,7 +11951,7 @@
                 "directory": "Eine kuratierte Verzeichnis-Website mit Suche, Filtern und strukturierten Artikeldaten.",
                 "awesome-repo": "Ein Awesome-Listen-Repo: Markdown-Index, kategorisierte Links und aktualisierbare Metadaten.",
                 "knowledge-base": "Ein Hilfe-Center mit Anleitungen und Referenzartikeln, gruppiert in Abschnitte.",
-                "repo": "Ein bestehendes Code-Repository als Work — Tasks, Goals und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
+                "repo": "Ein bestehendes Code-Repository als Work: Aufgaben, Ziele und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
                 "app": "Betreiben und entwickeln Sie jedes GitHub-Repository weiter — verknüpfen oder forken Sie es und wählen Sie dann, wo es läuft.",
                 "store": "Ein Produktkatalog mit Preisen, Kategorien und Tags, jedes Produkt verlinkt auf seine eigene Seite. Noch ohne Checkout."
             },
@@ -11601,7 +11969,7 @@
             },
             "deployProvider": {
                 "title": "Deploy-Anbieter",
-                "description": "Wählen Sie aus, wo Ihr Werk bereitgestellt werden soll",
+                "description": "Wählen Sie aus, wo Ihr Work bereitgestellt werden soll",
                 "noProviders": "Keine Deploy-Anbieter verfügbar",
                 "notConfigured": "Nicht konfiguriert",
                 "configured": "Bereit zum Bereitstellen",
@@ -11622,7 +11990,7 @@
                 "title": "Mit KI erstellen",
                 "subtitle": "Beschreiben Sie Ihr Work in natürlicher Sprache und lassen Sie die KI das Setup übernehmen",
                 "getStarted": "Loslegen",
-                "formTitle": "Werk mit KI erstellen",
+                "formTitle": "Work mit KI erstellen",
                 "formSubtitle": "Beschreiben Sie Ihr Work und lassen Sie die KI das Setup und die Erstellung der ersten Inhalte übernehmen",
                 "workNameLabel": "Work-Name",
                 "workNamePlaceholder": "z. B. Awesome AI Tools",
@@ -11637,12 +12005,12 @@
                 "slugUseSuggestion": "{suggestion} verwenden",
                 "slugCheckError": "Verfügbarkeit konnte nicht geprüft werden, Sie können aber trotzdem fortfahren",
                 "githubRequired": "Bitte verbinden Sie zuerst Ihr GitHub-Konto.",
-                "promptPlaceholder": "Beschreiben Sie, welches Werk Sie erstellen möchten, welche Einträge es enthalten soll und spezifische Anforderungen…",
+                "promptPlaceholder": "Beschreiben Sie, welche Art von Work Sie erstellen möchten, welche Einträge es enthalten soll und spezifische Anforderungen…",
                 "inspirationText": "Brauchen Sie Inspiration? Probieren Sie eines davon aus:",
                 "examplePrompts": {
                     "0": {
                         "name": "KI-Entwicklertools",
-                        "prompt": "Erstellen Sie ein Werk der besten KI-Tools für Entwickler"
+                        "prompt": "Erstellen Sie ein Work mit den besten KI-Tools für Entwickler"
                     },
                     "1": {
                         "name": "React-Komponenten-Hub",
@@ -11650,7 +12018,7 @@
                     },
                     "2": {
                         "name": "Tools für Remote-Teams",
-                        "prompt": "Generieren Sie ein Werk von Produktivitäts-Apps für Remote-Teams"
+                        "prompt": "Generieren Sie ein Work mit Produktivitäts-Apps für Remote-Teams"
                     },
                     "3": {
                         "name": "Nachhaltige Mode",
@@ -11666,7 +12034,7 @@
                     },
                     "6": {
                         "name": "Tools für Indie-Maker",
-                        "prompt": "Erstellen Sie ein Werk, das Tools und Dienste für Indie-Maker und Solo-Gründer katalogisiert"
+                        "prompt": "Erstellen Sie ein Work, das Tools und Dienste für Indie-Maker und Solo-Gründer katalogisiert"
                     },
                     "7": {
                         "name": "Design-Inspiration",
@@ -11681,12 +12049,12 @@
                     "3": "GitHub-Repository mit ordnungsgemäßer Dokumentation einrichten"
                 },
                 "generateButton": "Mit KI generieren",
-                "generatingButton": "Werk wird generiert…",
+                "generatingButton": "Work wird generiert…",
                 "cancelButton": "Abbrechen",
                 "noteTitle": "Hinweis:",
-                "noteText": "KI-Generierung dauert normalerweise 2-5 Minuten, abhängig von der Komplexität Ihrer Anfrage. Sie werden benachrichtigt, wenn Ihr Werk bereit ist.",
+                "noteText": "KI-Generierung dauert normalerweise 2-5 Minuten, abhängig von der Komplexität Ihrer Anfrage. Sie werden benachrichtigt, wenn Ihr Work bereit ist.",
                 "errors": {
-                    "promptRequired": "Bitte beschreiben Sie, welches Werk Sie erstellen möchten",
+                    "promptRequired": "Bitte beschreiben Sie, welche Art von Work Sie erstellen möchten",
                     "unconfiguredProviders": "{providers} nicht konfiguriert. Besuchen Sie Einstellungen → Plugins, um es vor der Generierung einzurichten.",
                     "nameRequired": "Work-Name ist erforderlich",
                     "slugRequired": "Work-Slug ist erforderlich",
@@ -11699,7 +12067,7 @@
                 "success": {
                     "started": "Work erstellt, Inhalte werden generiert…",
                     "generating": "KI generiert Inhalt. Dies kann ein paar Minuten dauern…",
-                    "created": "Werk erfolgreich erstellt!"
+                    "created": "Work erfolgreich erstellt!"
                 },
                 "advancedSettings": "Erweiterte Einstellungen",
                 "advancedSubtitle": "Organisation und Repository-Einstellungen konfigurieren",
@@ -11707,7 +12075,7 @@
                 "organizationHelp": "Repositories unter einer Organisation statt Ihrem persönlichen Konto erstellen",
                 "organizationNameLabel": "Organisationsname",
                 "organizationNamePlaceholder": "Organisationsname eingeben",
-                "websiteTemplateHelperText": "Wählen Sie die Werk-Vorlage aus, die beim ersten Erstellen des Werk-Repositorys verwendet werden soll."
+                "websiteTemplateHelperText": "Wählen Sie die Work-Vorlage aus, die beim ersten Erstellen des Work-Repositorys verwendet werden soll."
             },
             "repo": {
                 "formTitle": "Neues Work — Repository",
@@ -11731,10 +12099,10 @@
             },
             "manual": {
                 "title": "Manuell erstellen",
-                "subtitle": "Konfigurieren Sie Ihr Werk mit voller Kontrolle über jede Einstellung und Option",
+                "subtitle": "Konfigurieren Sie Ihr Work mit voller Kontrolle über jede Einstellung und Option",
                 "configureNow": "Jetzt konfigurieren",
-                "formTitle": "Werk manuell erstellen",
-                "formSubtitle": "Konfigurieren Sie Ihr Werk mit voller Kontrolle über jede Einstellung",
+                "formTitle": "Work manuell erstellen",
+                "formSubtitle": "Konfigurieren Sie Ihr Work mit voller Kontrolle über jede Einstellung",
                 "proposalBanner": {
                     "title": "Aus einem KI-Vorschlag vorausgefüllt.",
                     "subtitle": "Passen Sie alles vor der Erstellung an."
@@ -11751,10 +12119,10 @@
                 "advancedSettings": "Erweiterte Einstellungen",
                 "advancedSubtitle": "Organisation, benutzerdefinierte Header und mehr",
                 "organizationLabel": "Unter Organisation erstellen",
-                "organizationHelp": "Dieses Werk unter einer GitHub-Organisation statt Ihrem persönlichen Konto erstellen",
+                "organizationHelp": "Dieses Work unter einer GitHub-Organisation statt Ihrem persönlichen Konto erstellen",
                 "organizationNameLabel": "Organisationsname",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "Wählen Sie die Werk-Vorlage aus, die beim ersten Erstellen des Werk-Repositorys verwendet werden soll.",
+                "websiteTemplateHelperText": "Wählen Sie die Work-Vorlage aus, die beim ersten Erstellen des Work-Repositorys verwendet werden soll.",
                 "headerLabel": "Benutzerdefinierter README-Header",
                 "headerPlaceholder": "Benutzerdefinierten Inhalt oben in Ihre README-Datei hinzufügen",
                 "headerOverwrite": "Standard-Header vollständig ersetzen",
@@ -11762,24 +12130,24 @@
                 "footerPlaceholder": "Benutzerdefinierten Inhalt unten in Ihre README-Datei hinzufügen",
                 "footerOverwrite": "Standard-Footer vollständig ersetzen",
                 "createButton": "Work erstellen",
-                "creatingButton": "Werk wird erstellt…",
+                "creatingButton": "Work wird erstellt…",
                 "cancelButton": "Abbrechen",
                 "nameRequired": "Work-Name ist erforderlich",
                 "slugRequired": "Work-Slug ist erforderlich",
                 "descriptionRequired": "Work-Beschreibung ist erforderlich",
                 "createFailed": "Fehler beim Erstellen des Works",
                 "success": {
-                    "created": "Werk erfolgreich erstellt!"
+                    "created": "Work erfolgreich erstellt!"
                 }
             },
             "import": {
                 "title": "Vorhandenes importieren",
-                "subtitle": "Ein Werk aus einem vorhandenen GitHub-Repository importieren",
+                "subtitle": "Ein Work aus einem vorhandenen GitHub-Repository importieren",
                 "importNow": "Jetzt importieren",
                 "aiProviderSettings": "KI-Anbieter",
                 "aiProviderSettingsDescription": "Wählen Sie den KI-Anbieter für das Parsen der README aus",
                 "formTitle": "Work von GitHub importieren",
-                "formSubtitle": "Einträge aus einem vorhandenen GitHub-Repository importieren, um Ihr Werk zu erstellen",
+                "formSubtitle": "Einträge aus einem vorhandenen GitHub-Repository importieren, um Ihr Work zu erstellen",
                 "sync": {
                     "title": "Synchron halten",
                     "description": "Automatisch Updates aus dem Quell-Repository ziehen."
@@ -11838,7 +12206,7 @@
                 "advancedSubtitle": "Organisation und Repository-Einstellungen konfigurieren",
                 "attribution": {
                     "title": "Quellenangabe:",
-                    "text": "Dieses Werk wird {url} als Quelle referenzieren"
+                    "text": "Dieses Work wird {url} als Quelle referenzieren"
                 },
                 "research": {
                     "title": "Import- & Research-Modus",
@@ -11864,7 +12232,7 @@
                         "description": "Wählen Sie, ob Ever Works ein generiertes README-Repository erstellen oder das Quell-README-Repository als Hauptreferenz behalten soll.",
                         "clone": {
                             "title": "Klonen / neu erstellen",
-                            "description": "Ein neues generiertes README-Repository für dieses Werk erstellen. Das Data-Repository und das Werk-Repository werden weiterhin erstellt."
+                            "description": "Ein neues generiertes README-Repository für dieses Work erstellen. Das Data-Repository und das Work-Repository werden weiterhin erstellt."
                         },
                         "reuse": {
                             "title": "Quell-README wiederverwenden",
@@ -11955,7 +12323,7 @@
                     "providerNotConfigured": "{provider} ist nicht konfiguriert. Besuchen Sie Einstellungen → Plugins, um es vor dem Import einzurichten."
                 },
                 "success": {
-                    "started": "Import gestartet! Weiterleitung zu Ihrem Werk…",
+                    "started": "Import gestartet! Weiterleitung zu Ihrem Work…",
                     "linked": "Work erfolgreich verknüpft"
                 },
                 "slugConflict": {
@@ -12026,7 +12394,7 @@
                     "none": "Kein Blueprint — ein Agent ermittelt, wie es ausgeführt wird",
                     "unavailable": "Blueprint-Prüfung nicht verfügbar"
                 },
-                "existingAppWork": "Sie haben bereits ein App-Werk für dieses Repository: {name}.",
+                "existingAppWork": "Sie haben bereits ein App Work für dieses Repository: {name}.",
                 "openExistingAppWork": "Öffnen",
                 "scanIncomplete": "Nicht jedes Konto wurde auf einen bestehenden Fork geprüft.",
                 "modesTitle": "Wie soll Ever Works dieses Repository verwenden?",
@@ -12083,9 +12451,9 @@
                     }
                 },
                 "submit": {
-                    "link": "Verknüpfen und App-Werk erstellen",
-                    "fork": "Forken und App-Werk erstellen",
-                    "private-copy": "Kopieren und App-Werk erstellen"
+                    "link": "Verknüpfen und App Work erstellen",
+                    "fork": "Forken und App Work erstellen",
+                    "private-copy": "Kopieren und App Work erstellen"
                 },
                 "submitPending": "Wird erstellt…",
                 "nameLabel": "Name",
@@ -12094,15 +12462,15 @@
                 "slugHelp": "URL-freundliche Kennung. Wird aus dem Repository-Namen abgeleitet — bearbeiten Sie sie, um sie zu überschreiben.",
                 "invalidSlug": "Verwenden Sie nur Kleinbuchstaben, Ziffern und Bindestriche, zum Beispiel tasks-app",
                 "cancel": "Abbrechen",
-                "createFailed": "Das App-Werk konnte nicht erstellt werden. Versuchen Sie es erneut.",
+                "createFailed": "Das App Work konnte nicht erstellt werden. Versuchen Sie es erneut.",
                 "success": {
-                    "link": "App-Werk erstellt.",
+                    "link": "App Work erstellt.",
                     "fork": "Fork angefordert — wir benachrichtigen Sie, sobald er bereit ist.",
                     "private-copy": "Kopie gestartet — wir benachrichtigen Sie, sobald sie bereit ist."
                 },
                 "reasons": {
                     "invalid_url": "Geben Sie eine GitHub-Repository-URL wie https://github.com/owner/repo ein",
-                    "provider_not_connected": "Verbinden Sie GitHub, um ein App-Werk zu erstellen.",
+                    "provider_not_connected": "Verbinden Sie GitHub, um ein App Work zu erstellen.",
                     "insufficient_scope": "Verbinden Sie GitHub erneut, um Zugriff auf Repositorys zu gewähren.",
                     "not_found": "Wir konnten dieses Repository nicht finden, oder Ihr GitHub-Konto kann es nicht lesen.",
                     "sso_authorization_required": "{owner} verlangt, dass Sie Ever Works für diese Organisation auf GitHub autorisieren.",
@@ -12118,12 +12486,12 @@
                     "uses_lfs": "Verwendet Git LFS, das eine private Kopie nicht übernehmen kann. Forken Sie es stattdessen.",
                     "copy_name_unavailable": "{owner} hat bereits Repositorys mit den Namen {name} bis {name}-copy-5.",
                     "in_use_by_another_account": "Ein anderes Konto verwendet dieses Repository bereits in Ever Works. Bitten Sie dessen Owner, Sie als Mitglied hinzuzufügen.",
-                    "app_work_exists": "Sie haben bereits ein App-Werk für {fullName}: {workName}.",
-                    "create_in_progress": "Dieses App-Werk wird bereits erstellt.",
+                    "app_work_exists": "Sie haben bereits ein App Work für {fullName}: {workName}.",
+                    "create_in_progress": "Dieses App Work wird bereits erstellt.",
                     "rate_limited": "GitHub drosselt die Anfragen Ihres Kontos. Versuchen Sie es um {time} erneut.",
                     "managed_hosting_unavailable": "Demnächst verfügbar — verwaltetes Hosting für Apps ist noch nicht geöffnet.",
                     "cluster_target_unavailable": "Es ist keine Bereitstellungsoption installiert, die Apps ausführen kann.",
-                    "app_works_disabled": "App-Werke sind auf dieser Instanz nicht verfügbar.",
+                    "app_works_disabled": "App Works sind auf dieser Instanz nicht verfügbar.",
                     "blueprint_mismatch": "Der Blueprint für dieses Repository hat sich geändert. Prüfen Sie das Repository erneut."
                 },
                 "catalog": {
@@ -12132,7 +12500,7 @@
                     "listLabel": "App-Blueprints",
                     "loading": "Apps-Katalog wird geladen…",
                     "unavailable": "Der Apps-Katalog ist gerade nicht verfügbar. Fügen Sie stattdessen eine Repository-URL ein.",
-                    "disabled": "App-Werke sind auf dieser Instanz nicht verfügbar.",
+                    "disabled": "App Works sind auf dieser Instanz nicht verfügbar.",
                     "error": "Der Apps-Katalog konnte nicht geladen werden. Versuchen Sie es erneut oder fügen Sie eine Repository-URL ein.",
                     "empty": "Es wurden noch keine App-Blueprints veröffentlicht. Fügen Sie stattdessen eine Repository-URL ein.",
                     "noMatches": "Keine Apps entsprechen Ihrer Suche.",
@@ -12750,7 +13118,7 @@
                 "confirmItems": [
                     "Ihr Konto und Profil",
                     "Alle Ihre Werke",
-                    "Alle Werkelemente und Daten",
+                    "Alle Work-Elemente und Daten",
                     "API-Schlüssel und Integrationen",
                     "Alle zugehörigen Websites"
                 ],
@@ -12779,7 +13147,7 @@
             "welcomeSubtitle": "Fragen Sie nach dem Erstellen von Works, dem Erzeugen von Inhalten oder dem Ordnen Ihrer Daten.",
             "disclosure": "Sie chatten mit dem SI-Assistenten von Ever. Er kann Fehler machen. Wir bewahren diese Unterhaltung auf, bis Sie sie löschen.",
             "disclosureTemporary": "Sie chatten mit dem SI-Assistenten von Ever. Er kann Fehler machen. Diese Unterhaltung wird zusammen mit diesem temporären Konto gelöscht.",
-            "welcomeMessage": "Hallo! Ich kann Ihnen helfen, Werke mit natürlicher Sprache zu erstellen. Fragen Sie z. B. „Erstelle ein Werk für AI-Tools“ oder beschreiben Sie, was Sie brauchen.",
+            "welcomeMessage": "Hallo! Ich kann Ihnen helfen, Works mit natürlicher Sprache zu erstellen. Fragen Sie z. B. „Erstelle ein Work für AI-Tools“ oder beschreiben Sie, was Sie brauchen.",
             "capabilities": {
                 "workCreation": "Work-Erstellung",
                 "workCreationDesc": "Werke aus natürlichen Sprachbeschreibungen erstellen",
@@ -12894,11 +13262,11 @@
             "historyDaysAgo": "{days}T vor",
             "suggestions": {
                 "s1": "Zeige meine Werke",
-                "s2": "Erstelle ein Werk von AI-Tools",
+                "s2": "Erstelle ein Work für AI-Tools",
                 "s3": "Überprüfe meine Git-Verbindung",
                 "s4": "Zeige meine Statistiken"
             },
-            "feelingLucky": "Schlage ein zu erstellendes Werk vor",
+            "feelingLucky": "Schlage ein zu erstellendes Work vor",
             "errors": {
                 "unableToSend": "Nachricht konnte nicht gesendet werden"
             },
@@ -12964,7 +13332,7 @@
                 "cancelled": "Abgebrochen",
                 "started": "{slug} für {work} gestartet.",
                 "startedUnnamed": "{slug} gestartet.",
-                "awaitingOwner": "Für den Eigentümer des App-Werks eingereicht, der entscheidet, wann es losgeht.",
+                "awaitingOwner": "Für den Eigentümer des App Works eingereicht, der entscheidet, wann es losgeht.",
                 "refused": "Die Änderung konnte nicht gestartet werden.",
                 "openTask": "Aufgabe öffnen",
                 "stepRun": "Lauf",
@@ -13039,7 +13407,7 @@
             "saveSettings": "Einstellungen speichern",
             "saveAndVerify": "Speichern & überprüfen",
             "verifiesOnSaveHint": "Durch das Speichern dieses Plugins wird die Verbindung getestet und Cluster-/Kontoinformationen zurückgemeldet.",
-            "verifyClusterHeader": "Verbunden mit Cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Verbunden mit Cluster „{name}“ ({version}).",
             "verifySuccessHeader": "Verbindung überprüft.",
             "verifyNoIngressClasses": "Keine IngressClass auf diesem Cluster gefunden. Installieren Sie ingress-nginx oder Traefik, speichern Sie dann erneut, um zu aktualisieren.",
             "settingsTitle": "Plugin-Einstellungen",
@@ -13074,7 +13442,7 @@
             "cannotDisableSystem": "System-Plugins können nicht deaktiviert werden",
             "disableFailed": "Plugin konnte nicht deaktiviert werden",
             "autoEnableForWorks": "Auch für alle Werke aktivieren",
-            "autoEnableForWorksDescription": "Dieses Plugin wird automatisch in allen Ihren Werken aktiv sein. Sie können es weiterhin pro Werk deaktivieren.",
+            "autoEnableForWorksDescription": "Dieses Plugin wird automatisch in allen Ihren Works aktiv sein. Sie können es weiterhin pro Work deaktivieren.",
             "confirmDisable": "Deaktivierung bestätigen",
             "cancel": "Abbrechen",
             "missingRequiredFields": "Fehlende Pflichtfelder: {fields}",
@@ -13198,7 +13566,7 @@
         },
         "templates": {
             "title": "Vorlagen",
-            "subtitle": "Durchsuchen Sie die integrierten Werk-Vorlagen, verwalten Sie Ihren benutzerdefinierten Katalog und steuern Sie, mit welcher Vorlage neue Werke starten.",
+            "subtitle": "Durchsuchen Sie die integrierten Work-Vorlagen, verwalten Sie Ihren benutzerdefinierten Katalog und steuern Sie, mit welcher Vorlage neue Works starten.",
             "kindSwitcher": {
                 "mission": "Missionsvorlagen",
                 "work": "Work-Vorlagen",
@@ -13452,11 +13820,11 @@
                 "pinnedTitle": "Fixierte Vorlage",
                 "pinnedDescription": "Dieses Work verwendet diese Vorlage weiterhin, auch wenn sich Ihre Standardvorlage später ändert."
             },
-            "noBlueprintsForKind": "Für diese Art von Werk gibt es noch keine Blueprints."
+            "noBlueprintsForKind": "Für diese Art von Work gibt es noch keine Blueprints."
         },
         "workPlugins": {
             "title": "Work-Plugins",
-            "subtitle": "Plugins für dieses Werk konfigurieren",
+            "subtitle": "Plugins für dieses Work konfigurieren",
             "active": "Aktiv",
             "enable": "Aktivieren",
             "disable": "Deaktivieren",
@@ -13475,7 +13843,7 @@
             "noPlugins": "Keine Plugins verfügbar",
             "showAllPlugins": "Alle Plugins anzeigen",
             "capabilityProviders": "Funktionsanbieter",
-            "capabilityProvidersDescription": "Wählen Sie aus, welches Plugin jede Funktion für dieses Werk bereitstellt",
+            "capabilityProvidersDescription": "Wählen Sie aus, welches Plugin jede Funktion für dieses Work bereitstellt",
             "noProvidersAvailable": "Keine Anbieter verfügbar",
             "categories": {
                 "git": "Git",
@@ -13494,11 +13862,11 @@
                 "unableToSend": "Nachricht konnte nicht gesendet werden."
             },
             "settingsModalTitle": "Work-Einstellungen",
-            "settingsModalDescription": "Einstellungen für dieses Werk überschreiben. Nicht gesetzte Felder erben von Ihren Benutzereinstellungen.",
+            "settingsModalDescription": "Einstellungen für dieses Work überschreiben. Nicht gesetzte Felder erben von Ihren Benutzereinstellungen.",
             "inheritedFrom": "Geerbt: {value}",
             "inheritedSecret": "Geerbt: ••••••••",
             "resetToDefaults": "Auf Standard zurücksetzen",
-            "resetConfirm": "Dies löscht alle werkspezifischen Überschreibungen. Einstellungen fallen auf Ihre Benutzerebene-Werte zurück.",
+            "resetConfirm": "Dies löscht alle Work-spezifischen Überschreibungen. Einstellungen fallen auf Ihre Benutzerebene-Werte zurück.",
             "resetSuccess": "Einstellungen auf Standard zurückgesetzt",
             "cancel": "Abbrechen",
             "clickToConfigure": "Zum Konfigurieren klicken",
@@ -13618,7 +13986,7 @@
         },
         "discover": {
             "title": "Entdecken",
-            "subtitle": "KI-kuratierte Arbeitsideen, die auf Sie zugeschnitten sind."
+            "subtitle": "KI-kuratierte Work-Ideen, die auf Sie zugeschnitten sind."
         },
         "triggers": {
             "title": "Eingehende Trigger",
@@ -13909,7 +14277,7 @@
                 "source": "Quelle",
                 "work": "Work",
                 "workNone": "Organisationsweit (kein Work)",
-                "workHint": "Ordnen Sie das Meeting einem Werk zu oder lassen Sie es organisationsweit.",
+                "workHint": "Ordnen Sie das Meeting einem Work zu oder lassen Sie es organisationsweit.",
                 "sourceUrl": "Aufzeichnungslink (optional)",
                 "externalId": "Meeting-ID des Anbieters (optional)",
                 "externalIdHint": "Verhindert ein Duplikat, wenn ein Konnektor dasselbe Meeting später synchronisiert.",
@@ -13978,7 +14346,7 @@
                 "noParticipants": "Keine Teilnehmenden erfasst."
             },
             "edit": {
-                "hint": "Zeiten korrigieren, Meeting umbenennen, Teilnehmendenliste anpassen, auf eine Aufzeichnung verweisen oder es einem Werk zuordnen."
+                "hint": "Zeiten korrigieren, Meeting umbenennen, Teilnehmendenliste anpassen, auf eine Aufzeichnung verweisen oder es einem Work zuordnen."
             },
             "fields": {
                 "title": "Titel",
@@ -14779,7 +15147,8 @@
             "resendVerification": "Verifizierungs-E-Mail erneut senden",
             "help": "Hilfe",
             "deleteAccount": "Ihr Konto löschen",
-            "about": "Info"
+            "about": "Info",
+            "onboarding": "Erste Schritte"
         }
     },
     "api": {
@@ -14822,12 +15191,12 @@
             },
             "oauthRequired": "OAuth-Verbindung erforderlich. Bitte verbinden Sie zuerst Ihr {provider}-Konto.",
             "githubRequired": "GitHub-Verbindung erforderlich. Bitte verbinden Sie zuerst Ihr GitHub-Konto.",
-            "createSuccess": "Werk erfolgreich erstellt!",
+            "createSuccess": "Work erfolgreich erstellt!",
             "createFailed": "Work konnte nicht erstellt werden",
-            "updateSuccess": "Werk erfolgreich aktualisiert!",
+            "updateSuccess": "Work erfolgreich aktualisiert!",
             "updateFailed": "Work konnte nicht aktualisiert werden",
-            "invalidGeneratedData": "Gültige Werkdaten konnten nicht generiert werden",
-            "aiGenerationStarted": "Werkerstellung gestartet! KI generiert Inhalt...",
+            "invalidGeneratedData": "Gültige Work-Daten konnten nicht generiert werden",
+            "aiGenerationStarted": "Work-Erstellung gestartet! KI generiert Inhalt...",
             "generationNotStarted": "Das Work wurde erstellt, aber die Generierung wurde nicht gestartet: {reason}. Öffnen Sie es, um es erneut zu versuchen.",
             "invalidId": "Ungültige Work-ID",
             "deleteSuccess": "Work erfolgreich gelöscht",
@@ -14851,7 +15220,7 @@
                 "invalidUrl": "Geben Sie eine GitHub-Repository-URL wie https://github.com/owner/repo ein",
                 "inspectFailed": "Dieses Repository konnte nicht geprüft werden. Versuchen Sie es erneut."
             },
-            "kindUnavailable": "Diese Art von Werk ist noch nicht verfügbar."
+            "kindUnavailable": "Diese Art von Work ist noch nicht verfügbar."
         },
         "generator": {
             "promptRequired": "Prompt ist erforderlich",
@@ -14917,7 +15286,7 @@
         "deploy": {
             "deployFailed": "Bereitstellung fehlgeschlagen",
             "updateRepositoryFailed": "Repository-Aktualisierung fehlgeschlagen",
-            "updateSettingsFailed": "Werk-Vorlageneinstellungen konnten nicht aktualisiert werden"
+            "updateSettingsFailed": "Work-Vorlageneinstellungen konnten nicht aktualisiert werden"
         }
     },
     "validation": {
@@ -14976,7 +15345,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "Info"
+            "about": "Info",
+            "copyright": "© {year} bis heute, <link>{company}</link> von {owner}. Alle Rechte vorbehalten.",
+            "visit": "Website von {company} besuchen"
         },
         "markdown": {
             "showMore": "Mehr anzeigen",
@@ -17678,6 +18049,7 @@
             "removeUnusedCount": "Ungenutzte entfernen ({count} · {size})",
             "logs": "Protokolle",
             "working": "in Arbeit…",
+            "internalPort": "(intern {port})",
             "ownerOnly": "Nur der Besitzer von {name} kann die Container und Images dort ändern.",
             "notInstalled": "Docker ist auf {name} nicht installiert.",
             "installLink": "So installieren Sie Docker",
@@ -18924,7 +19296,7 @@
             "save": "Mein Konto speichern"
         },
         "strip": {
-            "message": "Sie verwenden ein temporäres Konto. Registrieren Sie sich, um Ihre Werke zu behalten.",
+            "message": "Sie verwenden ein temporäres Konto. Registrieren Sie sich, um Ihre Works zu behalten.",
             "deletedInDays": "Wird in {days, plural, one {# Tag} other {# Tagen}} {hours} Std. gelöscht",
             "deletedInHours": "Wird in {hours} Std. gelöscht",
             "deletedSoon": "Wird in weniger als einer Stunde gelöscht",
@@ -18933,16 +19305,16 @@
         "save": {
             "metaTitle": "Ihr Konto speichern",
             "title": "Ihr Konto speichern",
-            "intro": "Fügen Sie eine E-Mail-Adresse und ein Passwort hinzu, um dieses Konto zu behalten. Nichts wird verschoben: Ihre Werke, ihre Repositories und Ihre Einstellungen bleiben genau dort, wo sie sind.",
-            "deadlineDays": "Andernfalls werden dieses Konto und seine Werke in {days, plural, one {# Tag} other {# Tagen}} {hours} Std. gelöscht.",
-            "deadlineHours": "Andernfalls werden dieses Konto und seine Werke in {hours} Std. gelöscht.",
-            "deadlineSoon": "Andernfalls werden dieses Konto und seine Werke in weniger als einer Stunde gelöscht.",
-            "deadlineUnknown": "Andernfalls werden dieses Konto und seine Werke nach einigen Tagen gelöscht.",
+            "intro": "Fügen Sie eine E-Mail-Adresse und ein Passwort hinzu, um dieses Konto zu behalten. Nichts wird verschoben: Ihre Works, ihre Repositories und Ihre Einstellungen bleiben genau dort, wo sie sind.",
+            "deadlineDays": "Andernfalls werden dieses Konto und seine Works in {days, plural, one {# Tag} other {# Tagen}} {hours} Std. gelöscht.",
+            "deadlineHours": "Andernfalls werden dieses Konto und seine Works in {hours} Std. gelöscht.",
+            "deadlineSoon": "Andernfalls werden dieses Konto und seine Works in weniger als einer Stunde gelöscht.",
+            "deadlineUnknown": "Andernfalls werden dieses Konto und seine Works nach einigen Tagen gelöscht.",
             "worksHeading": "Bleiben bei Ihrem Konto",
             "worksMore": "und {count} weitere",
             "submit": "Mein Konto speichern",
             "submitting": "Wird gespeichert…",
-            "otherAccount": "Wenn Sie sich bei einem anderen Konto anmelden, werden diese Werke nicht dorthin verschoben.",
+            "otherAccount": "Wenn Sie sich bei einem anderen Konto anmelden, werden diese Works nicht dorthin verschoben.",
             "usernameLabel": "Benutzername (optional)",
             "usernamePlaceholder": "max-mustermann",
             "usernameHint": "Lassen Sie das Feld leer, um einen Namen auf Basis Ihrer E-Mail-Adresse zu erhalten. Sie können ihn später ändern.",
@@ -18952,7 +19324,7 @@
             "orSaveWith": "Oder speichern mit",
             "providerNeedsTerms": "Akzeptieren Sie zuerst oben die Nutzungsbedingungen und die Datenschutzerklärung",
             "errors": {
-                "emailTaken": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Verwenden Sie eine andere E-Mail-Adresse, um diese Werke in diesem Konto zu behalten.",
+                "emailTaken": "Für diese E-Mail-Adresse gibt es bereits ein Konto. Verwenden Sie eine andere E-Mail-Adresse, um diese Works in diesem Konto zu behalten.",
                 "notTemporary": "Dieses Konto ist bereits gespeichert oder kann hier nicht gespeichert werden.",
                 "tooManyAttempts": "Zu viele Versuche. Warten Sie eine Weile und versuchen Sie es dann erneut.",
                 "rejected": "Das Konto konnte mit diesen Angaben nicht gespeichert werden. Prüfen Sie sie und versuchen Sie es erneut.",
@@ -18975,28 +19347,28 @@
         },
         "savedSignIn": {
             "title": "Ihr Konto ist gespeichert",
-            "body": "Bestätigen Sie Ihre E-Mail-Adresse, falls Sie dazu aufgefordert werden, und melden Sie sich dann mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Ihre Werke warten auf Sie.",
-            "bodyWithProvider": "Melden Sie sich mit {provider} an. Ihre Werke warten auf Sie."
+            "body": "Bestätigen Sie Ihre E-Mail-Adresse, falls Sie dazu aufgefordert werden, und melden Sie sich dann mit Ihrer E-Mail-Adresse und Ihrem Passwort an. Ihre Works warten auf Sie.",
+            "bodyWithProvider": "Melden Sie sich mit {provider} an. Ihre Works warten auf Sie."
         },
         "saved": {
             "title": "Konto gespeichert",
-            "description": "Ihre Werke bleiben bei Ihnen. Melden Sie sich ab jetzt mit Ihrer E-Mail-Adresse und Ihrem Passwort an.",
-            "descriptionWithProvider": "Ihre Werke bleiben bei Ihnen. Melden Sie sich ab jetzt mit {provider} an."
+            "description": "Ihre Works bleiben bei Ihnen. Melden Sie sich ab jetzt mit Ihrer E-Mail-Adresse und Ihrem Passwort an.",
+            "descriptionWithProvider": "Ihre Works bleiben bei Ihnen. Melden Sie sich ab jetzt mit {provider} an."
         },
         "reminder": {
             "ready": "Ihr Work ist fertig",
-            "kept": "Dieses Werk liegt in einem temporären Konto",
+            "kept": "Dieses Work liegt in einem temporären Konto",
             "description": "Speichern Sie Ihr Konto, um das Werk zu behalten. Temporäre Konten werden nach einigen Tagen gelöscht.",
             "action": "Mein Konto speichern"
         },
         "login": {
             "title": "Sie sind bei einem temporären Konto angemeldet",
-            "body": "Wenn Sie sich bei einem anderen Konto anmelden, bleiben die Werke dieses Kontos zurück und werden mit ihm gelöscht. Speichern Sie zuerst dieses Konto, um sie zu behalten.",
+            "body": "Wenn Sie sich bei einem anderen Konto anmelden, bleiben die Works dieses Kontos zurück und werden mit ihm gelöscht. Speichern Sie zuerst dieses Konto, um sie zu behalten.",
             "action": "Zuerst dieses Konto speichern"
         },
         "signOut": {
             "title": "Von einem temporären Konto abmelden?",
-            "body": "Nach dem Abmelden kommen Sie nicht mehr zu einem temporären Konto zurück, und seine Werke werden mit ihm gelöscht. Speichern Sie zuerst das Konto, um sie zu behalten.",
+            "body": "Nach dem Abmelden kommen Sie nicht mehr zu einem temporären Konto zurück, und seine Works werden mit ihm gelöscht. Speichern Sie zuerst das Konto, um sie zu behalten.",
             "save": "Mein Konto speichern",
             "confirm": "Trotzdem abmelden",
             "cancel": "Abbrechen"
@@ -19078,5 +19450,63 @@
             "stateChanged": "Jemand anderes hat diese Einladung gerade angenommen oder widerrufen.",
             "claimFailed": "Die Einladung konnte nicht eingelöst werden. Bitte versuchen Sie es erneut."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Einladung zur Organisation",
+        "page": {
+            "title": "Sie wurden zu {organizationName} eingeladen",
+            "sentTo": "Diese Einladung ging an <address>{email}</address>. Melden Sie sich mit dieser Adresse an, um sie anzunehmen.",
+            "expires": "Läuft ab am {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Diese Einladung ist abgelaufen",
+                "body": "Einladungen gelten nur für begrenzte Zeit. Bitten Sie die Person, die Sie eingeladen hat, um eine neue."
+            },
+            "revoked": {
+                "title": "Diese Einladung wurde zurückgezogen",
+                "body": "Die Organisation hat diese Einladung zurückgezogen. Wenn Sie das für einen Irrtum halten, wenden Sie sich direkt an sie."
+            },
+            "alreadyAccepted": {
+                "title": "Diese Einladung wurde bereits verwendet",
+                "body": "Jede Einladung kann nur einmal angenommen werden. Wenn Sie schon beigetreten sind, melden Sie sich einfach an."
+            },
+            "notFound": {
+                "title": "Diese Einladung wurde nicht gefunden",
+                "body": "Der Link ist vielleicht unvollständig. Kopieren Sie ihn noch einmal aus Ihrer E-Mail und achten Sie darauf, dass die ganze Adresse dabei ist."
+            },
+            "other": {
+                "title": "Diese Einladung ist nicht verfügbar",
+                "body": "Beim Laden ist etwas schiefgegangen. Öffnen Sie den Link gleich noch einmal."
+            }
+        },
+        "form": {
+            "joined": "Sie sind {organizationName} beigetreten",
+            "alreadyMember": "Sie sind bereits Mitglied von {organizationName}",
+            "goToDashboard": "Zum Dashboard",
+            "accept": "Einladung annehmen",
+            "signIn": "Anmelden",
+            "or": "oder",
+            "createAccount": "Konto erstellen"
+        },
+        "failures": {
+            "emailMismatch": "Diese Einladung gilt für {email}. Sie sind mit einem anderen Konto angemeldet. Melden Sie sich ab und dann mit dieser Adresse wieder an.",
+            "otherOrganization": "Ihr Konto gehört bereits zu einer anderen Organisation. Konten können nicht zwischen Organisationen verschoben werden. Bitten Sie die einladende Person, eine Adresse einzuladen, die noch nicht verwendet wird.",
+            "noEmail": "Ihr Konto hat keine E-Mail-Adresse. Eine Einladung, die an eine E-Mail-Adresse gebunden ist, lässt sich ihm deshalb nicht zuordnen.",
+            "expired": "Diese Einladung ist abgelaufen. Bitten Sie die Person, die Sie eingeladen hat, um eine neue.",
+            "revoked": "Diese Einladung wurde von der Organisation zurückgezogen.",
+            "alreadyAccepted": "Diese Einladung wurde bereits verwendet. Wenn Sie das waren, melden Sie sich einfach an.",
+            "notFound": "Diese Einladung wurde nicht gefunden. Kopieren Sie den Link noch einmal aus Ihrer E-Mail.",
+            "other": "Die Einladung konnte nicht angenommen werden. Wenn Sie noch nicht angemeldet sind, nutzen Sie eine der Möglichkeiten unten."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "E-Mail-Adresse bestätigen",
+        "title": "Diese E-Mail-Adresse bestätigen",
+        "intro": "Diese Adresse wurde hinzugefügt, damit KI-Agenten davon E-Mails senden können. Bestätigen Sie sie nur, wenn Sie das erwartet haben.",
+        "confirm": "Diese Adresse bestätigen",
+        "confirming": "Wird bestätigt…",
+        "confirmed": "Adresse bestätigt. Agenten können jetzt E-Mails von ihr senden.",
+        "invalid": "Dieser Link ist ungültig oder abgelaufen (Links gelten 24 Stunden). Senden Sie einen neuen unter {settings} → {integrations} → {emails}."
     }
 }

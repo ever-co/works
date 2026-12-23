@@ -12,6 +12,7 @@ import {
     type RunLedgerTriggerKind,
     type RunLedgerWindow,
 } from '@ever-works/contracts';
+import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 
 /**
  * Runs ledger (AW-09) — pure, client-safe helpers for the Runs page: the
@@ -256,14 +257,19 @@ export function mergeRefreshedRows(current: RunLedgerRow[], fresh: RunLedgerRow[
 }
 
 /** `1h 04m`, `4m 55s`, `31s` — run-scale durations. */
-export function formatRunDuration(ms: number | null | undefined): string | null {
+export function formatRunDuration(
+    ms: number | null | undefined,
+    unitText: DurationUnitText,
+): string | null {
     if (ms == null || !Number.isFinite(ms) || ms < 0) return null;
     const seconds = Math.floor(ms / 1000);
-    if (seconds < 60) return `${seconds}s`;
+    if (seconds < 60) return unitText(seconds, 'second');
     const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes}m ${String(seconds % 60).padStart(2, '0')}s`;
+    if (minutes < 60) {
+        return `${unitText(minutes, 'minute')} ${unitText(seconds % 60, 'second', { integer: 2 })}`;
+    }
     const hours = Math.floor(minutes / 60);
-    return `${hours}h ${String(minutes % 60).padStart(2, '0')}m`;
+    return `${unitText(hours, 'hour')} ${unitText(minutes % 60, 'minute', { integer: 2 })}`;
 }
 
 /** Elapsed time of a run: its recorded duration, else start → end (or now). */

@@ -34,7 +34,7 @@
 	},
 	"dependencies": {
 		"@officecli/sdk": "^0.1.2",
-		"axios": "^1.22.0"
+		"axios": "^1.23.0"
 	},
 	"peerDependencies": {
 		"@ever-works/plugin": "workspace:*"

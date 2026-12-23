@@ -105,7 +105,7 @@ export function TunnelRowState({
                 onClick={() => void open()}
                 data-testid={`fleet-port-preview-${port.port}`}
             >
-                <ExternalLink className="mr-1 h-3.5 w-3.5" aria-hidden />
+                <ExternalLink className="me-1 h-3.5 w-3.5" aria-hidden />
                 {t('button')}
             </Button>
         );
@@ -122,7 +122,7 @@ export function TunnelRowState({
             <span>{formatBytes(tunnel.bytesIn + tunnel.bytesOut)}</span>
             {tunnel.requestedBy?.startsWith('agent:') && <span>{t('openedByAgent')}</span>}
             <Button size="sm" variant="ghost" disabled={busy} onClick={() => void open()}>
-                <ExternalLink className="mr-1 h-3.5 w-3.5" aria-hidden />
+                <ExternalLink className="me-1 h-3.5 w-3.5" aria-hidden />
                 {t('reopen')}
             </Button>
             <Button size="sm" variant="secondary" disabled={busy} onClick={() => void close()}>

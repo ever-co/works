@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { CheckCircle2, AlertCircle, Loader2, ExternalLink, Clock } from 'lucide-react';
 
@@ -99,6 +100,7 @@ const STATE_LABELS: Record<string, { title: string; message: string }> = {
 
 export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanelProps) {
     const t = useTranslations('dashboard.workDetail.deploy.progress');
+    const unitText = useDurationUnitText();
     const [status, setStatus] = useState<DeployStatus | null>(null);
     const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const [elapsedSeconds, setElapsedSeconds] = useState<number | null>(null);
@@ -222,7 +224,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                         </span>
                         {displayedElapsedSeconds !== null && isInFlight && (
                             <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                                {formatElapsed(displayedElapsedSeconds)}
+                                {formatElapsed(displayedElapsedSeconds, unitText)}
                             </span>
                         )}
                     </div>
@@ -248,9 +250,9 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
     );
 }
 
-function formatElapsed(seconds: number) {
-    if (seconds < 60) return `${seconds}s`;
+function formatElapsed(seconds: number, unitText: DurationUnitText) {
+    if (seconds < 60) return unitText(seconds, 'second');
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins}m ${secs}s`;
+    return `${unitText(mins, 'minute')} ${unitText(secs, 'second')}`;
 }

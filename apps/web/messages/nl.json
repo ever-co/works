@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Aan de slag",
         "title": "Welkom bij Ever Works",
-        "subtitle": "Bouw en publiceer je eerste werk in minuten.",
+        "subtitle": "Bouw en publiceer je eerste Work in minuten.",
         "skipButton": "Overslaan voor nu",
         "nextButton": "Volgende",
         "stepIndex": "Stap {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Wat is Ever Works?",
                 "description": "Ever Works is een open-source werk-builder. Maak gestructureerde contentwerken — tools, banen, links, producten — en publiceer ze als live websites.",
-                "detail": "Laten we je instellen. Verbind je providers hieronder, en maak dan je eerste werk.",
+                "detail": "Laten we je instellen. Verbind je providers hieronder, en maak dan je eerste Work.",
                 "feature1": {
                     "title": "AI-aangedreven content",
                     "description": "Genereer en verrijk werk-items automatisch met je AI-provider."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git-ondersteund",
-                    "description": "Elk werk is een GitHub-repository die jij bezit en beheert."
+                    "description": "Elk Work is een GitHub-repository die jij bezit en beheert."
                 }
             },
             "work": {
                 "title": "Maak je eerste Work",
-                "description": "Een werk is je contenthub. Voeg items toe, configureer de lay-out en publiceer met één klik.",
-                "detail": "Je bent klaar! Maak je eerste werk om te beginnen met bouwen en publiceren van content.",
+                "description": "Een Work is je contenthub. Voeg items toe, configureer de lay-out en publiceer met één klik.",
+                "detail": "Je bent klaar! Maak je eerste Work om te beginnen met bouwen en publiceren van content.",
                 "action": "Work maken"
             },
             "publish": {
                 "title": "Live gaan",
-                "description": "Verbind Vercel of GitHub om je werk als publieke website te deployen — geen hostingconfiguratie nodig.",
+                "description": "Verbind Vercel of GitHub om je Work als publieke website te deployen — geen hostingconfiguratie nodig.",
                 "action": "Publiceren instellen"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Kies een model",
-                    "description": "Kies het Codex-model dat je wilt draaien voor end-to-end werk-generatie."
+                    "description": "Kies het Codex-model dat je wilt draaien voor end-to-end Work-generatie."
                 },
                 "credentials": {
                     "title": "Voeg referenties toe",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI installatie",
             "title": "Stel SIM AI in twee stappen in",
-            "subtitle": "Voeg je SIM AI API-sleutel toe en verifieer de verbinding om werk-generatie te delegeren aan SIM-workflows.",
+            "subtitle": "Voeg je SIM AI API-sleutel toe en verifieer de verbinding om Work-generatie te delegeren aan SIM-workflows.",
             "stepIndex": "Stap {index}",
             "continueButton": "Doorgaan",
             "steps": {
@@ -826,6 +826,322 @@
                 "seedFailed": "Je startagents konden niet worden ingesteld. Probeer het opnieuw."
             },
             "skipHint": "Optioneel: sla dit over als je het liever niet zegt. Je antwoorden verbeteren alleen de suggesties en kunnen later worden gewijzigd."
+        },
+        "setup": {
+            "badge": "Installatie",
+            "title": "Aan de slag met Ever Works",
+            "subtitle": "Een begeleide installatie in meerdere stappen. Je kunt elke keuze later wijzigen in Instellingen.",
+            "closeWizard": "Wizard sluiten",
+            "saveFailed": "Je voortgang in de installatie kon niet worden opgeslagen",
+            "footer": {
+                "back": "Terug",
+                "next": "Volgende",
+                "finish": "Voltooien",
+                "finishLater": "Later voltooien",
+                "skipStep": "Stap overslaan",
+                "skipForNow": "Later instellen",
+                "refresh": "Vernieuwen",
+                "refreshStatus": "Status vernieuwen",
+                "progress": "Stap {current} van {total}"
+            },
+            "steps": {
+                "welcome": "Welkom",
+                "ai-choice": "Je AI-keuze",
+                "ai-config": "AI configureren",
+                "storage-choice": "Je Git-opslag",
+                "storage-config": "Opslag configureren",
+                "db-choice": "Je database",
+                "deploy-choice": "Je deployment",
+                "deploy-config": "Deployment configureren",
+                "desktop-choice": "Waar het draait",
+                "profile": "Wat voor werk doe je?",
+                "roster": "Je agents",
+                "communication": "Communicatie",
+                "plugins-catalog": "Plug-ins en integraties",
+                "create-work": "Maak je eerste Work"
+            },
+            "choices": {
+                "ai": {
+                    "description": "Kies de AI-provider die de content genereert.",
+                    "configDescription": "Plak hieronder je inloggegevens. Sla deze stap over als je er later op wilt terugkomen."
+                },
+                "storage": {
+                    "description": "Waar wil je de repositories van je Works bewaren?",
+                    "configTitle": "Verbind je GitHub-account",
+                    "configDescription": "Log in met GitHub, zodat we de repositories van je Works kunnen maken."
+                },
+                "db": {
+                    "description": "Waar moet de database van je Work staan? Ever Works DB wordt volledig voor je beheerd. Met “Eigen database” vul je de verbindingsgegevens in op de pagina “Deployen” nadat je Work is gemaakt.",
+                    "configDescription": "Kies waar je Works hun gegevens opslaan: in de beheerde Ever Works DB (voor elk Work wordt een database aangemaakt) of op je eigen Postgres-server."
+                },
+                "deploy": {
+                    "description": "Waar wil je je Works deployen?",
+                    "configDescription": "Voeg inloggegevens voor de deployment toe. Je kunt dit later wijzigen."
+                },
+                "desktop": {
+                    "title": "Waar Ever Works draait",
+                    "description": "Bij deze keuze gaat het niet om een provider. Ze bepaalt wat we je na de installatie als volgende laten zien."
+                },
+                "configure": "{name} configureren",
+                "notInstalled": "Deze integratie is niet geïnstalleerd in deze omgeving. Je kunt een andere optie kiezen, of de stap overslaan en de integratie later configureren via Instellingen → Plug-ins."
+            },
+            "badges": {
+                "default": "Standaard",
+                "byok": "BYOK",
+                "planned": "Binnenkort beschikbaar"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Gebruik de AI-provider die Ever Works heeft geconfigureerd. Je hoeft niets in te stellen."
+                    },
+                    "openrouter": {
+                        "description": "Laat AI-aanroepen via OpenRouter lopen met je eigen API-sleutel."
+                    },
+                    "claude-code": {
+                        "description": "Gebruik Anthropic Claude via de Claude Code CLI. Met een OAuth Token gebruik je je Pro/Max-abonnement, zonder kosten per token."
+                    },
+                    "codex": {
+                        "description": "OpenAI Codex CLI, met inloggen via een apparaatcode."
+                    },
+                    "gemini": {
+                        "description": "Google Gemini met je API-sleutel van AI Studio."
+                    },
+                    "grok": {
+                        "description": "xAI Grok met je API-sleutel van xAI."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Push de repositories van je Works naar een beheerde GitHub-organisatie van Ever Works.",
+                        "planned": "Binnenkort beschikbaar: een beheerde GitHub-organisatie van Ever Works voor de repositories van je Works."
+                    },
+                    "user-github": {
+                        "title": "Je GitHub",
+                        "description": "Push de repositories van je Works naar je eigen GitHub-account of GitHub-organisatie."
+                    },
+                    "user-gitlab": {
+                        "title": "Je GitLab",
+                        "planned": "Binnenkort beschikbaar: je eigen GitLab."
+                    },
+                    "user-git": {
+                        "title": "Je Git",
+                        "planned": "Binnenkort beschikbaar: een zelf gehoste Git-server."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Een beheerde database die automatisch voor je Work wordt aangemaakt. Je hoeft niets in te stellen.",
+                        "planned": "Binnenkort beschikbaar: een beheerde database die automatisch voor je Work wordt aangemaakt."
+                    },
+                    "custom": {
+                        "title": "Eigen database",
+                        "description": "Gebruik je eigen database: vul tijdens de installatie de verbindingsreeks in (die geldt voor al je Works, en voor elk Work wordt een database aangemaakt)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Deploy naar het klantencluster van Ever Works ({limit, plural, one {maximaal # actief Work} other {maximaal # actieve Works}} per account).",
+                        "planned": "Binnenkort beschikbaar: beheerde deployments op het klantencluster van Ever Works."
+                    },
+                    "vercel": {
+                        "description": "Deploy naar je eigen Vercel-team met je API-token."
+                    },
+                    "k8s": {
+                        "description": "Deploy naar je eigen Kubernetes-cluster: plak een kubeconfig."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "Het gehoste platform",
+                        "description": "Alles draait bij Ever Works. Je hoeft niets te installeren."
+                    },
+                    "desktop": {
+                        "title": "Op mijn machine",
+                        "description": "Ever Works Desktop voert de API en de webapp lokaal uit en bewaakt ze voor je."
+                    },
+                    "own-nodes": {
+                        "title": "Op mijn eigen machines",
+                        "description": "Het platform draait waar je wilt, maar je eigen machines voeren het werk uit: registreer ze als Fleet-nodes."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Welkom bij Ever Works",
+                "description": "Ever Works is een open platform voor AI-agents. Je bouwt er webapps vol content en Git-repositories mee en publiceert ze daarna als live sites. Maak directory’s, websites, landingspagina’s, blogs en awesome-lijsten, of ga verder met Missies, Agents, Taken en Bedrijven: alles met AI gegenereerd, in Git bewaard en met één klik gedeployd. In deze korte installatie leg je een paar standaardwaarden vast (AI, opslag, deployment). Je kunt ze allemaal later wijzigen in Instellingen.",
+                "buildTitle": "Bouw bijna alles",
+                "buildDescription": "Directory’s, websites, landingspagina’s, blogs en awesome-lijsten, en ook Missies, Agents, Taken en Bedrijven.",
+                "generatedTitle": "Met AI gegenereerd en in Git bewaard",
+                "generatedDescription": "Content, items, tags en categorieën worden voor je gegenereerd en met versiebeheer bewaard in een echte Git-repository.",
+                "deployTitle": "Deployen met één klik",
+                "deployDescription": "Publiceer naar een beheerd cluster van Ever Works of naar je eigen cluster: elk project gaat als live site online.",
+                "next": "Dit komt hierna"
+            },
+            "connect": {
+                "title": "Verbinden met Ever Platform",
+                "optional": "(optioneel)",
+                "description": "Werk samen met andere organisaties, krijg een openbaar profiel met een eigen gebruikersnaam, gratis credits en de mogelijkheid om in te loggen met Ever ID, en beheer licenties en leden op één plek. Ever Works werkt ook volledig zonder deze verbinding, en je kunt later verbinden via Instellingen.",
+                "operator": "De operator van deze installatie schakelt het verbinden in. In Instellingen lees je hoe dat werkt.",
+                "connect": "Verbinden",
+                "notNow": "Niet nu"
+            },
+            "integrations": {
+                "title": "Integraties voor gevorderden",
+                "description": "De meeste mensen slaan dit over. Je kunt elke integratie later verbinden via <link>Instellingen → Plug-ins</link>. Klik op een kaart als je nu alvast wilt kijken.",
+                "empty": "Er zijn op dit moment geen extra integraties beschikbaar.",
+                "configure": "Configureren",
+                "close": "Sluiten"
+            },
+            "quickStart": {
+                "badge": "Snelstart",
+                "title": "Breng je idee tot leven",
+                "description": "Je bent begonnen met een prompt, dus je Work wordt ingesteld met de standaardwaarden hieronder. Je kunt ze allemaal later wijzigen in Instellingen.",
+                "progress": "Voortgang van de snelstart",
+                "done": "klaar",
+                "idea": "Je idee",
+                "generate": "Genereren",
+                "generating": "Bezig met genereren",
+                "open": "Je Work openen",
+                "ai": "AI",
+                "storage": "Git-opslag",
+                "hosting": "Hosting",
+                "customize": "Liever de installatie aanpassen ({count, plural, one {# stap} other {# stappen}})",
+                "close": "Sluiten",
+                "intro": "Controleer je prompt of pas hem aan en start dan de generatie. We maken het Work met de instellingen links en genereren de content. Je kunt elke stap hieronder volgen."
+            },
+            "kinds": {
+                "website": "Website",
+                "landing-page": "Landingspagina",
+                "blog": "Blog",
+                "directory": "Directorywebsite",
+                "awesome-repo": "Awesome-repo",
+                "knowledge-base": "Kennisbank",
+                "store": "Winkel"
+            },
+            "create": {
+                "headings": {
+                    "first": "Maak je eerste Work",
+                    "idle": "Klaar om te genereren",
+                    "running": "Je Work wordt gemaakt",
+                    "start-failed": "We konden de generatie niet starten",
+                    "generated": "Je Work is klaar",
+                    "stopped": "De generatie is gestopt",
+                    "lost": "De generatie wordt niet meer gevolgd"
+                },
+                "first": "Alles staat klaar. Klik op de knop hieronder om te beginnen. Je keuzes uit de vorige stappen zijn opgeslagen en gelden voor elk nieuw Work.",
+                "review": "We hebben je keuzes uit de wizard opgeslagen. Controleer de prompt hieronder of pas hem aan en start dan de generatie: repositories, items en deployment in één keer.",
+                "starting": "Je Work en de bijbehorende repository worden gemaakt, daarna start de generatie. Volg de voortgang hieronder.",
+                "generating": "Je Work bestaat en de content wordt gegenereerd. Volg de voortgang hieronder of open het Work. De generatie loopt in beide gevallen door.",
+                "generated": "Alles is klaar. Je Work wordt geopend…",
+                "failed": "Je Work bestaat, maar de generatie is gestopt. In het log hieronder zie je waar.",
+                "cancelled": "De generatie is geannuleerd.",
+                "lost": "Deze pagina volgt de generatie niet meer. De toelichting hieronder zegt waarom en wat je kunt doen.",
+                "prompt": "Prompt",
+                "kind": "Type: {kind}",
+                "generateNow": "Nu genereren",
+                "createFirst": "Maak je eerste Work",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Installatie van Ever Works Desktop afronden",
+                        "description": "Ever Works Desktop bewaakt de API en de webapp op deze machine. Controleer of de services goed werken en kies dan de job-runtime die ze moeten gebruiken."
+                    },
+                    "own-nodes": {
+                        "title": "Voeg je eerste node toe",
+                        "description": "Registreer de machines die je werk moeten uitvoeren. Maak hier een registratietoken aan en start daarna op elke machine de app Desktop Node of de node zonder interface."
+                    }
+                }
+            },
+            "console": {
+                "label": "Generatieconsole",
+                "elapsed": "Verstreken tijd",
+                "progress": "Voortgang van de generatie",
+                "log": "Generatielog",
+                "items": "{count, plural, one {# item gegenereerd} other {# items gegenereerd}}",
+                "step": "Stap {current} van {total}: {name}",
+                "phases": {
+                    "idle": "Gereed",
+                    "starting": "Je Work wordt gemaakt…",
+                    "start-failed": "Kon niet starten",
+                    "generating": "Bezig met genereren…",
+                    "generated": "Klaar",
+                    "failed": "Generatie mislukt",
+                    "cancelled": "Geannuleerd",
+                    "lost": "Wordt niet meer gevolgd"
+                },
+                "noStep": {
+                    "done": "Alle stappen klaar",
+                    "stopped": "Gestopt vóór de eerste stap",
+                    "lost": "Nog geen stap gemeld",
+                    "waiting": "Wachten op de eerste stap…"
+                },
+                "lines": {
+                    "retry": "Nieuwe poging…",
+                    "check": "Je prompt en je instellingen worden gecontroleerd",
+                    "create": "Je Work en de bijbehorende Git-repository worden gemaakt (dit kan tot een minuut duren)",
+                    "created": "Work “{name}” gemaakt",
+                    "started": "Generatie gestart",
+                    "waiting": "Wachten tot de generator de job oppakt…",
+                    "unreachable": "De server is op dit moment niet bereikbaar, we blijven het proberen. De generatie van je Work loopt hoe dan ook door.",
+                    "done": "Klaar: je Work is gegenereerd. Het wordt nu geopend…",
+                    "failed": "Generatie mislukt: {error}",
+                    "cancelled": "De generatie is geannuleerd."
+                },
+                "stopped": {
+                    "unauthenticated": "Je sessie is beëindigd, dus deze pagina kan de voortgang niet meer lezen. De generatie zelf loopt door.",
+                    "not-found": "Dit Work is niet meer te vinden. Mogelijk is het verwijderd.",
+                    "unreachable": "Wordt niet meer gevolgd: de server reageert al een tijdje niet. De generatie loopt door op de server."
+                },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "AI-provider",
+                    "search": "Zoeken",
+                    "contentExtractor": "Content-extractor",
+                    "screenshot": "Screenshot",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "De generatie kon niet worden gestart. Probeer het opnieuw.",
+                    "generation": "De generatie is gestopt door een fout."
+                },
+                "hints": {
+                    "signIn": "Log opnieuw in om je Work op zijn eigen pagina te volgen. Als je Ever Works zonder account uitprobeerde, registreer je dan om de Works die je maakt te bewaren.",
+                    "missing": "Open het dashboard om je Works te zien.",
+                    "running": "De generatie loopt door. Open het Work om te zien hoe ver het is, of controleer je verbinding.",
+                    "failed": "Je Work is gemaakt, maar de generatie is gestopt. Open het Work om het volledige log te lezen en de generatie opnieuw te starten op het tabblad “Worker”, of probeer het hier opnieuw.",
+                    "cancelled": "De generatie is geannuleerd. Open het Work om de generatie opnieuw te starten op het tabblad “Worker”.",
+                    "demoBusy": "De demo-AI heeft het erg druk. Wacht een paar seconden en klik dan op “Opnieuw proberen”.",
+                    "demoLimit": "Dit is een demo met limieten. De melding hierboven noemt de limiet die je hebt bereikt. Registreer je voor een eigen account om verder te gaan, of open het dashboard om verder rond te kijken.",
+                    "providers": "Een provider die dit Work nodig heeft, is nog niet ingesteld. Stel die in via Instellingen → Plug-ins en klik dan op “Opnieuw proberen”. Je prompt blijft hier staan.",
+                    "quota": "Je hebt het aantal actieve Works bereikt dat je account toestaat. Open het dashboard om een Work te verwijderen dat je niet meer nodig hebt en probeer het dan opnieuw.",
+                    "captcha": "We konden deze browser niet verifiëren. Klik op “Opnieuw proberen” om de controle opnieuw uit te voeren. Als die blijft mislukken, sta deze site dan toe in je contentblocker en probeer het nog een keer.",
+                    "throttled": "Te veel pogingen in korte tijd. Wacht een minuut en probeer het dan opnieuw.",
+                    "generic": "Er is niets verloren: je prompt staat er nog. Probeer het opnieuw. Als het blijft mislukken, open dan het dashboard en maak het Work daar."
+                },
+                "openWork": "Je Work openen",
+                "retry": "Opnieuw proberen",
+                "openPlugins": "Plug-ininstellingen openen",
+                "signIn": "Inloggen",
+                "openDashboard": "Naar het dashboard",
+                "openHint": "Je kunt je Work nu openen. De generatie loopt daar en op de achtergrond door."
+            },
+            "leaving": {
+                "workTitle": "{name} wordt geopend…",
+                "workDescription": "Je Work wordt gegenereerd. De voortgang en het log lopen door op de pagina van het Work. De eerste keer laden kan een paar seconden duren.",
+                "dashboardTitle": "Je dashboard wordt geopend…",
+                "dashboardDescription": "Je account wordt geladen. De eerste keer laden kan een paar seconden duren."
+            },
+            "guest": {
+                "starting": "Je werkruimte wordt ingesteld…",
+                "title": "Laten we beginnen",
+                "retry": "Opnieuw proberen",
+                "signUp": "Registreren",
+                "errors": {
+                    "attempted": "We konden geen gastsessie starten. Registreer je om verder te gaan.",
+                    "throttled": "Te veel pogingen. Probeer het zo meteen opnieuw.",
+                    "captcha": "We konden je browser niet verifiëren. Registreer je om verder te gaan.",
+                    "error": "Er kon geen gastsessie worden gestart. Registreer je om verder te gaan."
+                }
+            }
         }
     },
     "dashboard": {
@@ -1047,7 +1363,7 @@
         "title": "Dashboard",
         "connectGithub": {
             "title": "Verbind je GitHub-account",
-            "description": "GitHub is vereist voor het maken en beheren van werk-repositories. Verbind je account om te beginnen.",
+            "description": "GitHub is vereist voor het maken en beheren van Work-repositories. Verbind je account om te beginnen.",
             "connect": "GitHub verbinden",
             "dismiss": "Dit doe ik later"
         },
@@ -1137,7 +1453,7 @@
         "missionsPage": {
             "title": "Missies",
             "subtitle": "Langlopende Doelen die steeds nieuwe Ideeën (en Works) voor je genereren. Open er een om de frequentie, de limiet of het automatisch bouwen aan te passen.",
-            "newMission": "+ New Mission",
+            "newMission": "Nieuwe missie",
             "empty": {
                 "title": "Nog geen Missies.",
                 "subtitle": "Start er een om de agent een blijvend Doel te geven. Elke Missie genereert Ideeën volgens een schema (of eenmalig), met een eigen limiet voor openstaande Ideeën en een eigen instelling voor automatisch bouwen.",
@@ -1576,7 +1892,7 @@
         "agentsPage": {
             "title": "Agenten",
             "subtitle": "Je AI-collega's. Elke agent heeft een ziel (wie hij is), instructies en een budget, en handelt voor missies, Works of je hele werkruimte.",
-            "newAgent": "+ Nieuwe Agent",
+            "newAgent": "Nieuwe Agent",
             "empty": {
                 "title": "Nog geen Agenten.",
                 "subtitle": "Maak je eerste agent aan om terugkerend werk te delegeren. Agents met de scope Werkruimte handelen in je hele account; agents met de scope Missie of Work blijven gericht op één doel."
@@ -2548,7 +2864,7 @@
                 }
             },
             "list": {
-                "newTask": "+ Nieuwe Taak",
+                "newTask": "Nieuwe Taak",
                 "noDescription": "Nog geen beschrijving",
                 "kanban": "Kanban",
                 "list": "Lijst",
@@ -3728,8 +4044,8 @@
                 "attach": "Koppelen",
                 "detach": "Loskoppelen",
                 "detachDialog": {
-                    "title": "Dit Werk loskoppelen?",
-                    "body": "{title} wordt verwijderd uit deze Missie. Het Werk zelf wordt nooit aangepast — dit verwijdert alleen de verwijzing.",
+                    "title": "Dit Work loskoppelen?",
+                    "body": "{title} wordt verwijderd uit deze Missie. Het Work zelf wordt nooit aangepast — dit verwijdert alleen de verwijzing.",
                     "confirm": "Work loskoppelen",
                     "cancel": "Annuleren",
                     "detaching": "Loskoppelen…",
@@ -3791,7 +4107,7 @@
             },
             "deleteDialog": {
                 "title": "Deze Missie verwijderen?",
-                "body": "{title} wordt permanent verwijderd. Onderliggende Ideeën en Werken blijven behouden, maar hun koppeling terug naar deze Missie gaat verloren. Dit kan niet ongedaan worden gemaakt.",
+                "body": "{title} wordt permanent verwijderd. Onderliggende Ideeën en Works blijven behouden, maar hun koppeling terug naar deze Missie gaat verloren. Dit kan niet ongedaan worden gemaakt.",
                 "confirm": "Missie verwijderen",
                 "cancel": "Annuleren",
                 "deleting": "Verwijderen…",
@@ -4192,7 +4508,9 @@
                 "empty": "Geen nieuwe meldingen",
                 "fetchFailed": "Kon meldingen niet laden",
                 "dismissFailed": "Kon melding niet sluiten",
-                "settingsLink": "Meldingsinstellingen →"
+                "settingsLink": "Meldingsinstellingen →",
+                "unreadCount": "({count} ongelezen)",
+                "markAllRead": "Alles markeren als gelezen"
             },
             "help": {
                 "title": "Help & bronnen",
@@ -4210,8 +4528,8 @@
                 },
                 "quickTips": {
                     "title": "Snelle tips",
-                    "tip1": "Maak je eerste werk door op de knop 'Werk maken' op het dashboard te klikken.",
-                    "tip2": "Gebruik de AI-generator om je werk automatisch te vullen met relevante items.",
+                    "tip1": "Maak je eerste Work door op de knop 'Work maken' op het dashboard te klikken.",
+                    "tip2": "Gebruik de AI-generator om je Work automatisch te vullen met relevante items.",
                     "tip3": "Verbind je GitHub-account om je werken te synchroniseren en als repositories te implementeren.",
                     "tip4": "Druk op elk moment op ? om dit Help & Bronnen-paneel opnieuw te openen."
                 },
@@ -4838,12 +5156,12 @@
             },
             "empty": {
                 "title": "Nog geen werken",
-                "description": "Maak je eerste AI-aangedreven werk om te beginnen met organiseren en tonen van je inhoud.",
+                "description": "Maak je eerste AI-aangedreven Work om te beginnen met organiseren en tonen van je inhoud.",
                 "action": "Maak je eerste Work",
                 "notFound": {
                     "title": "Geen werken gevonden",
                     "withSearch": "Pas je zoektermen aan",
-                    "withoutSearch": "Maak je eerste AI-aangedreven werk om te beginnen"
+                    "withoutSearch": "Maak je eerste AI-aangedreven Work om te beginnen"
                 }
             },
             "viewMode": {
@@ -4913,14 +5231,14 @@
                 "columnShow": "Weergeven",
                 "columnPin": "Vastzetten",
                 "notLive": "Niet live — geen adres",
-                "exposureOff": "Verborgen door het Werk · Zet dit aan in de instellingen van het Werk",
+                "exposureOff": "Verborgen door het Work · Zet dit aan in de instellingen van het Work",
                 "pinCounter": "{count} van 6 pins gebruikt",
                 "pinLimit": "Zes pins is het maximum. Zet er eerst een uit.",
                 "moveUp": "Omhoog",
                 "moveDown": "Omlaag",
                 "sectionPlatforms": "Ever-apps",
                 "sectionWorksShort": "Jouw apps",
-                "exposureOffAction": "Verborgen door het Werk · Zet dit aan in de instellingen van het Werk",
+                "exposureOffAction": "Verborgen door het Work · Zet dit aan in de instellingen van het Work",
                 "showToggleLabel": "{name} weergeven",
                 "pinToggleLabel": "{name} vastzetten",
                 "dragHandleLabel": "{name} herordenen",
@@ -5162,9 +5480,9 @@
                     "title": "Standaardpipeline",
                     "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van werk-items.",
                     "autoLabel": "Automatisch",
-                    "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elk werk",
+                    "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elk Work",
                     "enforceLabel": "Deze standaard afdwingen",
-                    "enforceDescription": "Selecteer altijd deze pipeline vooraf, zelfs als een werk zijn eigen pipeline heeft geconfigureerd. Je kunt pipelines nog steeds handmatig wisselen in het formulier.",
+                    "enforceDescription": "Selecteer altijd deze pipeline vooraf, zelfs als een Work zijn eigen pipeline heeft geconfigureerd. Je kunt pipelines nog steeds handmatig wisselen in het formulier.",
                     "saveFailed": "Kon standaardpipeline niet opslaan"
                 },
                 "voiceDefault": {
@@ -5182,7 +5500,7 @@
                 "subtitle": "Werk je profielinformatie en avatar bij",
                 "budgetAlerts": {
                     "title": "E-mails met budgetmeldingen",
-                    "description": "Ontvang een e-mail wanneer de maandelijkse uitgaven van een werk 75%, 90% of 100% overschrijden of in overschrijding gaan. De melding in de app wordt altijd verstuurd, ongeacht deze instelling.",
+                    "description": "Ontvang een e-mail wanneer de maandelijkse uitgaven van een Work 75%, 90% of 100% overschrijden of in overschrijding gaan. De melding in de app wordt altijd verstuurd, ongeacht deze instelling.",
                     "toggleLabel": "Stuur me budgetmeldingen per e-mail"
                 },
                 "fields": {
@@ -5275,7 +5593,7 @@
                     "cannotDisconnect": "Voeg eerst een andere manier van inloggen toe — Ever ID is de enige die dit account heeft.",
                     "setPassword": "Een wachtwoord instellen",
                     "turnedOff": "Inloggen met Ever ID is uitgeschakeld op deze installatie.",
-                    "appsTitle": "Apps die je app-werken kunnen zien",
+                    "appsTitle": "Apps die je App Works kunnen zien",
                     "appLastUsed": "{app} — laatst gebruikt {ago}",
                     "manageInEverId": "Beheren in Ever ID",
                     "opensInNewTab": "(opent in een nieuw tabblad)",
@@ -7083,7 +7401,7 @@
         },
         "adminUsage": {
             "title": "Platformgebruik",
-            "description": "Uitgaven van alle gebruikers en alle werken voor de huidige periode. Alleen voor zelf-hostende beheerders.",
+            "description": "Uitgaven van alle gebruikers en alle Works voor de huidige periode. Alleen voor zelf-hostende beheerders.",
             "periodLabel": "{period}",
             "totalSpend": "Totale uitgaven: {amount}",
             "empty": "Geen gebruik geregistreerd in deze periode.",
@@ -7351,7 +7669,7 @@
             },
             "members": {
                 "title": "Teamleden",
-                "subtitle": "Beheer wie toegang heeft tot dit werk en hun machtigingen.",
+                "subtitle": "Beheer wie toegang heeft tot dit Work en hun machtigingen.",
                 "inviteMember": "Lid uitnodigen",
                 "noMembers": "Nog geen teamleden. Nodig iemand uit om samen te werken.",
                 "roles": {
@@ -7363,13 +7681,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Volledige controle inclusief verwijdering en lidbeheer.",
-                    "manager": "Kan het werk bewerken en leden beheren, maar niet verwijderen.",
-                    "editor": "Kan inhoud van het werk bewerken en generaties uitvoeren.",
-                    "viewer": "Alleen-lezen toegang om het werk te bekijken."
+                    "manager": "Kan het Work bewerken en leden beheren, maar niet verwijderen.",
+                    "editor": "Kan inhoud van het Work bewerken en generaties uitvoeren.",
+                    "viewer": "Alleen-lezen toegang om het Work te bekijken."
                 },
                 "invite": {
                     "title": "Teamlid uitnodigen",
-                    "description": "Voeg een nieuw lid toe om aan dit werk samen te werken.",
+                    "description": "Voeg een nieuw lid toe om aan dit Work samen te werken.",
                     "emailLabel": "E-mailadres",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Rol",
@@ -7416,7 +7734,7 @@
                 },
                 "confirmRemove": {
                     "title": "Lid verwijderen",
-                    "description": "Weet u zeker dat u {username} uit dit werk wilt verwijderen? Ze verliezen alle toegang.",
+                    "description": "Weet u zeker dat u {username} uit dit Work wilt verwijderen? Ze verliezen alle toegang.",
                     "confirm": "Verwijderen",
                     "cancel": "Annuleren"
                 },
@@ -7532,7 +7850,7 @@
                     },
                     "empty": {
                         "title": "Voer eerst een handmatige generatie uit",
-                        "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra uw werk gegevens heeft, kunnen we het vers houden voor u.",
+                        "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra uw Work gegevens heeft, kunnen we het vers houden voor u.",
                         "refresh": "Status vernieuwen"
                     },
                     "requiresGeneration": "Voer ten minste één itemgeneratie uit voordat u planningen inschakelt."
@@ -7550,7 +7868,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generatie nog niet gestart",
-                    "description": "Start met genereren van items voor uw werk om het met inhoud te vullen.",
+                    "description": "Start met genereren van items voor uw Work om het met inhoud te vullen.",
                     "action": "Work starten"
                 },
                 "generating": {
@@ -7564,7 +7882,7 @@
                 },
                 "generated": {
                     "title": "Generatie voltooid",
-                    "description": "Uw werk is succesvol gevuld met items.",
+                    "description": "Uw Work is succesvol gevuld met items.",
                     "withWarnings": "Voltooid met waarschuwingen:",
                     "viewItems": "Items bekijken",
                     "regenerate": "Opnieuw genereren"
@@ -7608,7 +7926,7 @@
             },
             "comparisons": {
                 "title": "Vergelijkingen",
-                "subtitle": "A vs B vergelijkings pagina's tussen items in dit werk",
+                "subtitle": "A vs B vergelijkingspagina's tussen items in dit Work",
                 "vs": "vs",
                 "winner": "Winnaar: {name}",
                 "tie": "Gelijkspel",
@@ -7836,7 +8154,7 @@
             },
             "activity": {
                 "title": "Activiteitenfeed",
-                "subtitle": "Alles wat er gebeurt in dit werk",
+                "subtitle": "Alles wat er gebeurt in dit Work",
                 "noActivity": "Nog geen activiteit",
                 "created": "Work aangemaakt",
                 "workCreated": "Work is succesvol aangemaakt",
@@ -7893,9 +8211,9 @@
             },
             "items": {
                 "title": "Work-items",
-                "subtitle": "Beheer en organiseer de items in je werk",
+                "subtitle": "Beheer en organiseer de items in je Work",
                 "noItemsTitle": "Nog geen items",
-                "noItemsDescription": "Je werk heeft nog geen items. Genereer items om je werk met inhoud te vullen.",
+                "noItemsDescription": "Je Work heeft nog geen items. Genereer items om je Work met inhoud te vullen.",
                 "generateItems": "Items genereren",
                 "searchPlaceholder": "Zoek items…",
                 "allCategories": "Alle categorieën",
@@ -7958,7 +8276,7 @@
                     "screenshotFailed": "Kon screenshot niet vastleggen",
                     "screenshotError": "Er is een fout opgetreden bij het vastleggen van de screenshot",
                     "featured": "Uitgelicht item",
-                    "featuredHelp": "Markeer dit item als uitgelicht in dit werk",
+                    "featuredHelp": "Markeer dit item als uitgelicht in dit Work",
                     "markdown": "Inhoud (Markdown, optioneel)",
                     "markdownPlaceholder": "# Kop\n\nUitgebreide beschrijving. Ondersteunt GitHub-Flavored Markdown.",
                     "markdownHelp": "Uitgebreide tekst voor de detailpagina van het item. Als dit leeg is, wordt een korte standaardtekst uit naam, beschrijving en bron-URL gebruikt. Ondersteunt GitHub-Flavored Markdown.",
@@ -7968,7 +8286,7 @@
                     "adding": "Toevoegen…",
                     "addItem": "Item toevoegen",
                     "success": "Item succesvol toegevoegd",
-                    "successDescription": "Het item is toegevoegd aan je werk",
+                    "successDescription": "Het item is toegevoegd aan je Work",
                     "failed": "Kon item niet toevoegen",
                     "error": "Er is een fout opgetreden bij het toevoegen van het item",
                     "errors": {
@@ -8284,7 +8602,7 @@
                     "navigationLabel": "Worker-tabbladen"
                 },
                 "regenerationWarning": "Waarschuwing hergeneratie",
-                "regenerationWarningDescription": "Dit werk is al gegenereerd. Het starten van een nieuwe generatie zal bestaande items vervangen.",
+                "regenerationWarningDescription": "Dit Work is al gegenereerd. Het starten van een nieuwe generatie zal bestaande items vervangen.",
                 "requiredInfo": "Vereiste informatie",
                 "updateConfiguration": "Configuratie bijwerken",
                 "promptRequired": "Prompt is vereist",
@@ -8304,7 +8622,7 @@
                 "websiteTemplateHelperText": "Kies de Work-template die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
                 "websiteTemplateLockedHelperText": "De template‑selectie is vergrendeld na de eerste website‑generatie.",
                 "recommended": "Aanbevolen",
-                "promptPlaceholder": "Beschrijf welke items voor dit werk moeten worden gegenereerd...",
+                "promptPlaceholder": "Beschrijf welke items voor dit Work moeten worden gegenereerd...",
                 "promptHelperText": "Wees specifiek over het type content dat je wilt genereren",
                 "repositoryDescription": "Repository-beschrijving",
                 "repositoryPlaceholder": "Korte beschrijving van de repository (optioneel)",
@@ -8315,7 +8633,7 @@
                 "showAdvancedOptions": "Geavanceerde opties tonen",
                 "hideAdvancedOptions": "Geavanceerde opties verbergen",
                 "offTopicTitle": "Deze prompt lijkt over een ander onderwerp te gaan",
-                "offTopicDescription": "Hij lijkt niet bij ‘{name}’ te passen. Je kunt dit werk toch bijwerken of met deze prompt een nieuw werk maken.",
+                "offTopicDescription": "Hij lijkt niet bij ‘{name}’ te passen. Je kunt dit Work toch bijwerken of met deze prompt een nieuw Work maken.",
                 "offTopicUpdateAnyway": "Toch bijwerken",
                 "offTopicCreateNew": "Nieuw Work maken",
                 "cancel": "Annuleren",
@@ -8364,7 +8682,7 @@
                 "aiFirstGenerationDescription": "Schakel AI-generatie van initiële items in vóór webzoekopdracht.",
                 "contentFiltering": "Contentfiltering",
                 "contentFilteringDescription": "Schakel contentkwaliteitsfiltering in",
-                "recreateConfirmTitle": "Werkgegevens opnieuw aanmaken?",
+                "recreateConfirmTitle": "Work-gegevens opnieuw aanmaken?",
                 "recreateConfirmDescription": "Opnieuw aanmaken verwijdert bestaande items en genereert ze vanaf nul. Deze actie kan niet ongedaan worden gemaakt.",
                 "confirmRecreate": "Ja, opnieuw aanmaken",
                 "recreateInlineTitle": "Opnieuw aanmaken verwijdert bestaande items",
@@ -8797,7 +9115,7 @@
                 },
                 "budgets": {
                     "title": "Budgetten en gebruik",
-                    "description": "Stel maandelijkse uitgavenlimieten in voor dit werk. Meldingen gaan af bij 75%, 90% en 100%; bij 100% worden nieuwe plug-in-aanroepen geblokkeerd, tenzij overschrijding is toegestaan.",
+                    "description": "Stel maandelijkse uitgavenlimieten in voor dit Work. Meldingen gaan af bij 75%, 90% en 100%; bij 100% worden nieuwe plug-in-aanroepen geblokkeerd, tenzij overschrijding is toegestaan.",
                     "periodLabel": "{period} · {spent} uitgegeven",
                     "globalCap": {
                         "heading": "Globale limiet",
@@ -8826,7 +9144,7 @@
                         "pluginIdLabel": "Plug-in",
                         "pluginIdPlaceholder": "bijv. openai",
                         "pluginSelectPlaceholder": "Selecteer een plug-in…",
-                        "noEligiblePlugins": "Schakel een AI-, zoek-, screenshot- of content-extractor-plug-in in voor dit werk om een limiet per plug-in in te stellen.",
+                        "noEligiblePlugins": "Schakel een AI-, zoek-, screenshot- of content-extractor-plug-in in voor dit Work om een limiet per plug-in in te stellen.",
                         "allPluginsCapped": "Alle geschikte plug-ins hebben al een limiet.",
                         "noMatchingPlugins": "Geen plug-ins gevonden voor deze zoekopdracht.",
                         "capLabel": "Maandelijkse limiet ({currency})",
@@ -8889,8 +9207,8 @@
                 "generalSettings": "Algemene instellingen",
                 "appLauncher": {
                     "title": "Weergeven in App-launcher",
-                    "description": "Vermeldt het live adres van dit Werk in de App-launcher van leden. Het publiceert de site niet en geeft niemand toegang.",
-                    "disabledNotLive": "Beschikbaar zodra dit Werk een live adres heeft.",
+                    "description": "Vermeldt het live adres van dit Work in de App-launcher van leden. Het publiceert de site niet en geeft niemand toegang.",
+                    "disabledNotLive": "Beschikbaar zodra dit Work een live adres heeft.",
                     "viewerReadOnly": "Alleen editors kunnen dit wijzigen.",
                     "resetToDefault": "Terugzetten naar standaard",
                     "switchLabel": "Weergeven in App-launcher",
@@ -8910,13 +9228,13 @@
                 "customHeaderPlaceholder": "Voeg aangepaste inhoud toe aan de README-kop",
                 "overwriteDefaultHeader": "Standaardkop overschrijven",
                 "customFooter": "Aangepaste voettekst",
-                "cantDeleteWhileGenerating": "Kan het werk niet verwijderen terwijl items worden gegenereerd.",
+                "cantDeleteWhileGenerating": "Kan het Work niet verwijderen terwijl items worden gegenereerd.",
                 "customFooterPlaceholder": "Voeg aangepaste inhoud toe aan de README-voettekst",
                 "overwriteDefaultFooter": "Standaardvoettekst overschrijven",
                 "dangerZone": "Gevarenzone",
                 "dangerTitle": "Gevarenzone",
-                "deleteWarning": "Eenmaal een werk verwijderd, is er geen weg terug. Wees er zeker van.",
-                "dangerDescription": "Eenmaal een werk verwijderd, is er geen weg terug. Wees er zeker van.",
+                "deleteWarning": "Eenmaal een Work verwijderd, is er geen weg terug. Wees er zeker van.",
+                "dangerDescription": "Eenmaal een Work verwijderd, is er geen weg terug. Wees er zeker van.",
                 "deleteOptions": "Selecteer wat te verwijderen:",
                 "deleteDataRepository": "Data-repository verwijderen",
                 "deleteDataRepositoryDescription": "Verwijder de JSON-data-repository van GitHub",
@@ -8924,11 +9242,37 @@
                 "deleteMarkdownRepositoryDescription": "Verwijder de markdown-repository met de README",
                 "deleteWebsiteRepository": "Work-repository verwijderen",
                 "deleteWebsiteRepositoryDescription": "Verwijder de gedeployde Work-repository",
+                "deleteAppWorkloadsNote": "De app wordt gestopt en verwijderd uit {target}. Opgeslagen gegevens blijven bewaard, tenzij je anders kiest.",
+                "deleteAppStoredData": "Ook opgeslagen gegevens verwijderen",
+                "deleteAppStoredDataHelper": "Verwijdert de volumes en databases van de app. Dit kan niet ongedaan worden gemaakt.",
+                "deleteAppStoredDataTypeToConfirm": "Typ {slug} om te bevestigen",
+                "deleteAppWorkloadsNotRemoved": "Het App Work is verwijderd, maar de app kon niet worden verwijderd uit {target}: {reason}",
+                "deleteAppFork": "Ook mijn fork {fullName} op GitHub verwijderen",
+                "deleteAppPrivateCopy": "Ook mijn privékopie {fullName} op GitHub verwijderen",
+                "deleteAppForkHelper": "Het verwijderen van een repository kan niet ongedaan worden gemaakt. De oorspronkelijke repository blijft altijd onaangeroerd.",
+                "deleteAppForkTypeToConfirm": "Typ {fullName} om te bevestigen",
+                "deleteAppLinkNote": "De gekoppelde repository {fullName} wordt nooit verwijderd.",
+                "deleteAppRepositoryNotOurs": "Dit Work heeft {fullName} niet aangemaakt, dus de repository kan hier niet worden verwijderd.",
+                "deleteAppTargetNone": "Geen",
+                "deleteAppTargetYourCluster": "je cluster",
+                "deleteAppTargetEverWorksApps": "Ever Works Apps",
+                "deleteAppPreviewTitle": "Wat er met de draaiende app gebeurt",
+                "deleteAppPreviewLoading": "Controleren wat er draait…",
+                "deleteAppPreviewUnavailable": "Wat er draait, kon nu niet worden gecontroleerd. Als het verwijderen van de app niet kan worden gestart, wordt er niets verwijderd. Als het wel start maar mislukt, wordt het Work toch verwijderd en kan de app blijven draaien.",
+                "deleteAppPreviewNothingDeployed": "Er is niets gedeployd, dus er hoeft niets uit een cluster te worden verwijderd.",
+                "deleteAppPreviewDeleting": "Er loopt al een verwijdering. Opnieuw verwijderen controleert die nog een keer.",
+                "deleteAppPreviewDeployInProgress": "Er loopt een deployment. Annuleer die op het tabblad ‘Deployen’ of wacht tot die klaar is voordat je verwijdert.",
+                "deleteAppPreviewRemoves": "Wordt verwijderd uit {target}",
+                "deleteAppPreviewKeeps": "Blijft bewaard, tenzij je ook opgeslagen gegevens verwijdert",
+                "deleteAppPreviewDestroysWithData": "Wordt ook verwijderd, met de gegevens erin",
+                "deleteAppPreviewComponent": "Workload {name}",
+                "deleteAppPreviewManagedDns": "Het record van het beheerde subdomein",
+                "deleteAppPreviewSize": "{size} GiB",
                 "deleteConfirm": "Weet je het absoluut zeker?",
-                "deleteConfirmDetail": "Deze actie kan niet ongedaan worden gemaakt. Het werk en geselecteerde repositories worden permanent verwijderd.",
-                "confirmWorkName": "Typ werk-naam om te bevestigen",
+                "deleteConfirmDetail": "Deze actie kan niet ongedaan worden gemaakt. Het Work en geselecteerde repositories worden permanent verwijderd.",
+                "confirmWorkName": "Typ Work-naam om te bevestigen",
                 "confirmWorkNameDescription": "Typ \"{name}\" om verwijdering te bevestigen",
-                "deleteNameMismatch": "Werk-naam komt niet overeen",
+                "deleteNameMismatch": "Work-naam komt niet overeen",
                 "deleteButton": "Work verwijderen",
                 "deleteConfirmButton": "Ja, verwijderen",
                 "deleteSuccess": "Work succesvol verwijderd",
@@ -8978,7 +9322,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Relevantiebeoordeling",
-                            "description": "Aanvullende instructies voor het filteren van webpagina's op relevantie voor je werk-onderwerp.",
+                            "description": "Aanvullende instructies voor het filteren van webpagina's op relevantie voor het onderwerp van je Work.",
                             "placeholder": "bijv. Alleen pagina's opnemen die zich richten op open-sourceprojecten..."
                         },
                         "itemGeneration": {
@@ -9029,7 +9373,7 @@
                 "communityPrUpdateFailed": "Kon community PR-instellingen niet bijwerken",
                 "websiteConfig": {
                     "title": "Websiteconfiguratie",
-                    "subtitle": "Pas aan hoe je werk-website eruitziet en zich gedraagt",
+                    "subtitle": "Pas aan hoe je Work-website eruitziet en zich gedraagt",
                     "loadFailed": "Kon website-instellingen niet laden",
                     "saveSuccess": "Website-instellingen succesvol opgeslagen",
                     "saveFailed": "Kon website-instellingen niet opslaan",
@@ -9050,7 +9394,7 @@
                         "siteUrl": {
                             "label": "Site-URL",
                             "placeholder": "https://example.com",
-                            "helper": "De URL van je bedrijf of werk-website"
+                            "helper": "De URL van de website van je bedrijf of Work"
                         },
                         "global": {
                             "title": "Globale functies",
@@ -9132,7 +9476,7 @@
                 },
                 "committer": {
                     "title": "Git-committer",
-                    "description": "Overschrijf de naam en e-mail van de committer voor git-commits in dit werk. Laat leeg om je gebruikersniveau-instellingen of accountstandaarden te gebruiken.",
+                    "description": "Overschrijf de naam en e-mail van de committer voor git-commits in dit Work. Laat leeg om je gebruikersniveau-instellingen of accountstandaarden te gebruiken.",
                     "nameLabel": "Committer-naam",
                     "emailLabel": "Committer-e-mail",
                     "save": "Committer opslaan",
@@ -9459,7 +9803,7 @@
                 },
                 "noTokenAlert": {
                     "title": "{provider} Token vereist",
-                    "description": "Om uw werk uit te rollen, moet u uw {provider} API-token configureren in de plug-ininstellingen.",
+                    "description": "Om uw Work uit te rollen, moet u uw {provider} API-token configureren in de plug-ininstellingen.",
                     "unknownProvider": "Uitrolprovider",
                     "configureButton": "Configureren in plug-ininstellingen",
                     "getTokenButton": "API-token ophalen",
@@ -9468,12 +9812,12 @@
                         "step1": "Klik op 'API-token ophalen' om het dashboard van uw provider te openen",
                         "step2": "Maak een nieuw token aan met uitrolmachtigingen",
                         "step3": "Configureer uw {provider} API-token in Plug-ininstellingen > {provider}",
-                        "step4": "Keer hier terug om uw werk uit te rollen"
+                        "step4": "Keer hier terug om uw Work uit te rollen"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Uitrol niet beschikbaar",
-                    "description": "De werk-eigenaar heeft uitrol niet geconfigureerd. Neem contact op met de werk-eigenaar om uitrol in te stellen.",
+                    "description": "De eigenaar van het Work heeft uitrol niet geconfigureerd. Neem contact op met de eigenaar van het Work om uitrol in te stellen.",
                     "hint": "Als medewerker kunt u uitrollen starten zodra de eigenaar de uitrolprovider heeft geconfigureerd."
                 },
                 "form": {
@@ -9487,7 +9831,7 @@
                         "successMessage": "Uw website is succesvol uitgerold!",
                         "teamSelection": {
                             "title": "Team selecteren",
-                            "description": "Kies het team om dit werk naar uit te rollen.",
+                            "description": "Kies het team om dit Work naar uit te rollen.",
                             "label": "Team",
                             "placeholder": "Selecteer een team",
                             "confirmButton": "Uitrollen naar team",
@@ -9535,7 +9879,7 @@
                         "useBeta": "Beta-versie van sjabloon gebruiken",
                         "useBetaDescription": "Gebruik de stage-branch in plaats van de stabiele main-branch.",
                         "redeploy": "Opnieuw uitrollen na sjabloonupdates",
-                        "redeployDescription": "Elke sjabloonupdate rolt deze site dan opnieuw uit. Daarbij worden GitHub-aanroepen gedaan die meetellen voor de uurlimiet van het GitHub-account van de eigenaar. Zolang dit uit staat, krijgt de site het nieuwe sjabloon bij de volgende uitrol.",
+                        "redeployDescription": "Elke sjabloonupdate rolt deze site dan opnieuw uit. Daarbij worden GitHub-aanroepen gedaan die meetellen voor de uurlimiet van het GitHub-account van de eigenaar van het Work. Zolang dit uit staat, krijgt de site het nieuwe sjabloon bij de volgende uitrol.",
                         "lastUpdated": "Laatst bijgewerkt",
                         "lastChecked": "Laatst gecontroleerd",
                         "lastError": "Laatste fout",
@@ -9634,6 +9978,30 @@
                     "currentValue": "Ingesteld: {masked}",
                     "notSet": "Niet ingesteld",
                     "hint": "Wordt bij de volgende uitrol toegepast. Versleuteld opgeslagen; waarden worden nooit meer volledig getoond."
+                },
+                "runtimeEnv": {
+                    "title": "Database en omgeving",
+                    "loading": "Laden…",
+                    "loadFailed": "De runtime-omgeving kon niet worden geladen",
+                    "switchedToShared": "Overgeschakeld naar Ever Works DB. Implementeer opnieuw om het op de live site toe te passen.",
+                    "saved": "DATABASE_URL opgeslagen. Implementeer opnieuw om het op de live site toe te passen.",
+                    "saveFailed": "De database-instellingen konden niet worden opgeslagen",
+                    "testSucceeded": "Verbinding gelukt.",
+                    "testFailed": "Verbinding mislukt.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Beheerd voor u",
+                    "customTitle": "Eigen DB",
+                    "customSubtitle": "Gebruik uw eigen",
+                    "sharedActive": "U gebruikt Ever Works DB",
+                    "sharedNote": "Voor dit Work wordt automatisch een beheerde database aangemaakt, dus er zijn geen verbindingsgegevens nodig. Schakel hierboven over naar “{custom}” om uw eigen te gebruiken.",
+                    "useShared": "Ever Works DB gebruiken",
+                    "valueUnavailable": "Huidige waarde niet beschikbaar. Probeer het opnieuw om de waarde te bekijken of te wijzigen.",
+                    "notConfigured": "Niet geconfigureerd. Functies die een database nodig hebben (inloggen, inzendingen, favorieten) zijn op deze site niet beschikbaar totdat deze is ingesteld.",
+                    "testButton": "Testen",
+                    "saveButton": "Opslaan",
+                    "hint": "Wordt toegepast bij de volgende implementatie. Versleuteld opgeslagen, gemaskeerd getoond.",
+                    "managedTitle": "Beheerd door Ever Works",
+                    "managedNote": "Automatisch gegenereerd door het platform en niet bewerkbaar."
                 }
             },
             "kb": {
@@ -10630,7 +10998,7 @@
                     "saveFailed": "Kon het doel niet opslaan: {reason}",
                     "changeNote": "Het doel wijzigen verwijdert niets wat al draait.",
                     "routeUnavailable": "Het doel wijzigen is nog niet beschikbaar op deze instantie.",
-                    "ownerOnly": "Alleen de werk-eigenaar kan wijzigen waar de app draait of een nieuw cluster koppelen."
+                    "ownerOnly": "Alleen de eigenaar van het Work kan wijzigen waar de app draait of een nieuw cluster koppelen."
                 },
                 "connect": {
                     "title": "Je cluster koppelen",
@@ -10672,7 +11040,7 @@
                     "saveBlocked": "Opslaan is mogelijk zodra de controle slaagt met alle vereiste rechten.",
                     "saved": "Cluster gekoppeld.",
                     "saveFailed": "Kon de clusterverbinding niet opslaan: {reason}",
-                    "ownerOnly": "Alleen de werk-eigenaar kan een cluster koppelen of de context ervan wijzigen."
+                    "ownerOnly": "Alleen de eigenaar van het Work kan een cluster koppelen of de context ervan wijzigen."
                 },
                 "check": {
                     "ok": "Verbonden",
@@ -10815,7 +11183,7 @@
                         "remove": "Verwijderen aangevraagd.",
                         "cancelDeploy": "Annuleren aangevraagd."
                     },
-                    "deleteDataOwnerOnly": "Alleen de werk-eigenaar kan opgeslagen gegevens verwijderen."
+                    "deleteDataOwnerOnly": "Alleen de eigenaar van het Work kan opgeslagen gegevens verwijderen."
                 },
                 "environment": {
                     "title": "Omgeving",
@@ -10957,7 +11325,7 @@
                         "requested": "De gegevens van {kind} worden verwijderd.",
                         "failed": "De gegevens konden niet worden verwijderd. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Alleen de werk-eigenaar kan deze gegevens verwijderen.",
+                    "deleteDataOwnerOnly": "Alleen de eigenaar van het Work kan deze gegevens verwijderen.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10986,8 +11354,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Alleen de werk-eigenaar kan dit doen.",
-                "ownerConfirmCluster": "Een ander lid heeft deze clusterverbinding opgeslagen, dus de werk-eigenaar moet één keer uitrollen om die te bevestigen.",
+                "ownerRequired": "Alleen de eigenaar van het Work kan dit doen.",
+                "ownerConfirmCluster": "Een ander lid heeft deze clusterverbinding opgeslagen, dus de eigenaar van het Work moet één keer uitrollen om die te bevestigen.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -12510,7 +12878,7 @@
                 "confirmItems": [
                     "Je account en profiel",
                     "Al je werken",
-                    "Alle werk-items en gegevens",
+                    "Alle Work-items en gegevens",
                     "API-sleutels en integraties",
                     "Alle gekoppelde websites"
                 ],
@@ -12539,7 +12907,7 @@
             "welcomeSubtitle": "Vraag naar het maken van Works, het genereren van inhoud of het ordenen van je gegevens.",
             "disclosure": "Je chat met de SI-assistent van Ever. Die kan fouten maken. We bewaren dit gesprek tot je het verwijdert.",
             "disclosureTemporary": "Je chat met de SI-assistent van Ever. Die kan fouten maken. Dit gesprek wordt samen met dit tijdelijke account verwijderd.",
-            "welcomeMessage": "Hoi! Ik kan je helpen werken te maken met natuurlijke taal. Vraag iets als \"Maak een werk voor AI-tools\" of beschrijf wat je nodig hebt.",
+            "welcomeMessage": "Hoi! Ik kan je helpen Works te maken met natuurlijke taal. Vraag iets als \"Maak een Work voor AI-tools\" of beschrijf wat je nodig hebt.",
             "capabilities": {
                 "workCreation": "Work-aanmaak",
                 "workCreationDesc": "Bouw werken op uit natuurlijke taalbeschrijvingen",
@@ -12654,11 +13022,11 @@
             "historyDaysAgo": "{days}d geleden",
             "suggestions": {
                 "s1": "Toon mijn werken",
-                "s2": "Maak een werk van AI-tools",
+                "s2": "Maak een Work voor AI-tools",
                 "s3": "Controleer mijn git-verbinding",
                 "s4": "Toon mijn statistieken"
             },
-            "feelingLucky": "Stel een werk voor om te maken",
+            "feelingLucky": "Stel een Work voor om te maken",
             "errors": {
                 "unableToSend": "Bericht niet kunnen verzenden"
             },
@@ -12799,7 +13167,7 @@
             "saveSettings": "Instellingen opslaan",
             "saveAndVerify": "Opslaan en verifiëren",
             "verifiesOnSaveHint": "Bij het opslaan van deze plug-in wordt de verbinding getest en zie je informatie over het cluster of het account.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Verbonden met cluster “{name}” ({version}).",
             "verifySuccessHeader": "Verbinding geverifieerd.",
             "verifyNoIngressClasses": "Geen IngressClass gevonden op dit cluster. Installeer ingress-nginx of Traefik en sla daarna opnieuw op om te vernieuwen.",
             "settingsTitle": "Plug-ininstellingen",
@@ -12834,7 +13202,7 @@
             "cannotDisableSystem": "Systeemplug-ins kunnen niet worden uitgeschakeld",
             "disableFailed": "Kon plug-in niet uitschakelen",
             "autoEnableForWorks": "Ook inschakelen voor alle werken",
-            "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw werken. U kunt deze nog steeds per werk uitschakelen.",
+            "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw Works. U kunt deze nog steeds per Work uitschakelen.",
             "confirmDisable": "Bevestig uitschakelen",
             "cancel": "Annuleren",
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",
@@ -13216,7 +13584,7 @@
         },
         "workPlugins": {
             "title": "Work-plug-ins",
-            "subtitle": "Configureer plug-ins voor dit werk",
+            "subtitle": "Configureer plug-ins voor dit Work",
             "active": "Actief",
             "enable": "Inschakelen",
             "disable": "Uitschakelen",
@@ -13235,7 +13603,7 @@
             "noPlugins": "Geen plug-ins beschikbaar",
             "showAllPlugins": "Alle plug-ins tonen",
             "capabilityProviders": "Capaciteitsproviders",
-            "capabilityProvidersDescription": "Selecteer welke plug-in elke capaciteit levert voor dit werk",
+            "capabilityProvidersDescription": "Selecteer welke plug-in elke capaciteit levert voor dit Work",
             "noProvidersAvailable": "Geen providers beschikbaar",
             "categories": {
                 "git": "Git",
@@ -13254,11 +13622,11 @@
                 "unableToSend": "Kan bericht niet verzenden."
             },
             "settingsModalTitle": "Work-instellingen",
-            "settingsModalDescription": "Overschrijf instellingen voor dit werk. Ongestelde velden erven van uw gebruikersinstellingen.",
+            "settingsModalDescription": "Overschrijf instellingen voor dit Work. Ongestelde velden erven van uw gebruikersinstellingen.",
             "inheritedFrom": "Geërfd: {value}",
             "inheritedSecret": "Geërfd: ••••••••",
             "resetToDefaults": "Herstellen naar standaardwaarden",
-            "resetConfirm": "Dit wist alle werk-specifieke overschrijvingen. Instellingen vallen terug op uw gebruikersniveauwaarden.",
+            "resetConfirm": "Dit wist alle Work-specifieke overschrijvingen. Instellingen vallen terug op uw gebruikersniveauwaarden.",
             "resetSuccess": "Instellingen hersteld naar standaardwaarden",
             "cancel": "Annuleren",
             "clickToConfigure": "Klik om te configureren",
@@ -13879,7 +14247,7 @@
                 "source": "Bron",
                 "work": "Work",
                 "workNone": "Organisatiebreed (geen Work)",
-                "workHint": "Wijs de vergadering toe aan één Werk of laat haar organisatiebreed.",
+                "workHint": "Wijs de vergadering toe aan één Work of laat haar organisatiebreed.",
                 "sourceUrl": "Link naar opname (optioneel)",
                 "externalId": "Vergader-ID bij de provider (optioneel)",
                 "externalIdHint": "Voorkomt dubbele vergaderingen als een koppeling dezelfde vergadering later synchroniseert.",
@@ -13948,7 +14316,7 @@
                 "noParticipants": "Geen deelnemers vastgelegd."
             },
             "edit": {
-                "hint": "Corrigeer de tijden, hernoem de vergadering, werk de deelnemerslijst bij, koppel een opname of wijs haar toe aan een Werk."
+                "hint": "Corrigeer de tijden, hernoem de vergadering, werk de deelnemerslijst bij, koppel een opname of wijs haar toe aan een Work."
             },
             "fields": {
                 "title": "Titel",
@@ -14780,7 +15148,8 @@
             "resendVerification": "Verificatie-e-mail opnieuw versturen",
             "help": "Hulp",
             "deleteAccount": "Je account verwijderen",
-            "about": "Info"
+            "about": "Info",
+            "onboarding": "Aan de slag"
         }
     },
     "api": {
@@ -14823,12 +15192,12 @@
             },
             "oauthRequired": "OAuth-verbinding vereist. Verbind eerst je {provider}-account.",
             "githubRequired": "GitHub-verbinding vereist. Verbind eerst je GitHub-account.",
-            "createSuccess": "Werk succesvol aangemaakt!",
+            "createSuccess": "Work succesvol aangemaakt!",
             "createFailed": "Work aanmaken mislukt",
-            "updateSuccess": "Werk succesvol bijgewerkt!",
+            "updateSuccess": "Work succesvol bijgewerkt!",
             "updateFailed": "Work bijwerken mislukt",
-            "invalidGeneratedData": "Genereren van geldige werkgegevens mislukt",
-            "aiGenerationStarted": "Werk-aanmaken gestart! AI genereert inhoud...",
+            "invalidGeneratedData": "Genereren van geldige Work-gegevens mislukt",
+            "aiGenerationStarted": "Aanmaken van Work gestart! AI genereert inhoud...",
             "generationNotStarted": "Het Work is aangemaakt, maar de generatie is niet gestart: {reason}. Open het om het opnieuw te proberen.",
             "invalidId": "Ongeldige Work-ID",
             "deleteSuccess": "Work succesvol verwijderd",
@@ -14852,7 +15221,7 @@
                 "invalidUrl": "Voer een GitHub-repository-URL in, zoals https://github.com/owner/repo",
                 "inspectFailed": "Kon deze repository niet controleren. Probeer het opnieuw."
             },
-            "kindUnavailable": "Dit soort werk is nog niet beschikbaar."
+            "kindUnavailable": "Dit soort Work is nog niet beschikbaar."
         },
         "generator": {
             "promptRequired": "Prompt is vereist",
@@ -14977,7 +15346,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "Info"
+            "about": "Info",
+            "copyright": "© {year}-heden, <link>{company}</link> van {owner}. Alle rechten voorbehouden.",
+            "visit": "Website van {company} bezoeken"
         },
         "markdown": {
             "showMore": "Meer tonen",
@@ -17679,6 +18050,7 @@
             "removeUnusedCount": "Ongebruikte verwijderen ({count} · {size})",
             "logs": "Logs",
             "working": "bezig…",
+            "internalPort": "(intern {port})",
             "ownerOnly": "Alleen de eigenaar van {name} kan de containers en images daar wijzigen.",
             "notInstalled": "Docker is niet geïnstalleerd op {name}.",
             "installLink": "Zo installeer je Docker",
@@ -18925,7 +19297,7 @@
             "save": "Mijn account opslaan"
         },
         "strip": {
-            "message": "Je gebruikt een tijdelijk account. Registreer je om je werken te behouden.",
+            "message": "Je gebruikt een tijdelijk account. Registreer je om je Works te behouden.",
             "deletedInDays": "Wordt verwijderd over {days, plural, one {# dag} other {# dagen}} {hours} u",
             "deletedInHours": "Wordt verwijderd over {hours} u",
             "deletedSoon": "Wordt binnen een uur verwijderd",
@@ -18934,16 +19306,16 @@
         "save": {
             "metaTitle": "Je account opslaan",
             "title": "Je account opslaan",
-            "intro": "Voeg een e-mailadres en een wachtwoord toe om dit account te behouden. Er verhuist niets: je werken, hun repositories en je instellingen blijven precies waar ze zijn.",
-            "deadlineDays": "Zonder dat worden dit account en zijn werken over {days, plural, one {# dag} other {# dagen}} {hours} u verwijderd.",
-            "deadlineHours": "Zonder dat worden dit account en zijn werken over {hours} u verwijderd.",
-            "deadlineSoon": "Zonder dat worden dit account en zijn werken binnen een uur verwijderd.",
-            "deadlineUnknown": "Zonder dat worden dit account en zijn werken na een paar dagen verwijderd.",
+            "intro": "Voeg een e-mailadres en een wachtwoord toe om dit account te behouden. Er verhuist niets: je Works, hun repositories en je instellingen blijven precies waar ze zijn.",
+            "deadlineDays": "Zonder dat worden dit account en zijn Works over {days, plural, one {# dag} other {# dagen}} {hours} u verwijderd.",
+            "deadlineHours": "Zonder dat worden dit account en zijn Works over {hours} u verwijderd.",
+            "deadlineSoon": "Zonder dat worden dit account en zijn Works binnen een uur verwijderd.",
+            "deadlineUnknown": "Zonder dat worden dit account en zijn Works na een paar dagen verwijderd.",
             "worksHeading": "Blijven bij je account",
             "worksMore": "en nog {count}",
             "submit": "Mijn account opslaan",
             "submitting": "Opslaan…",
-            "otherAccount": "Als je inlogt op een ander account, worden deze werken niet daarheen verplaatst.",
+            "otherAccount": "Als je inlogt op een ander account, worden deze Works niet daarheen verplaatst.",
             "usernameLabel": "Gebruikersnaam (optioneel)",
             "usernamePlaceholder": "jan-jansen",
             "usernameHint": "Laat dit leeg om er een te krijgen op basis van je e-mailadres. Je kunt hem later wijzigen.",
@@ -18953,7 +19325,7 @@
             "orSaveWith": "Of sla het op met",
             "providerNeedsTerms": "Ga eerst hierboven akkoord met de Gebruiksvoorwaarden en het Privacybeleid",
             "errors": {
-                "emailTaken": "Er bestaat al een account met dit e-mailadres. Gebruik een ander e-mailadres om deze werken op dit account te houden.",
+                "emailTaken": "Er bestaat al een account met dit e-mailadres. Gebruik een ander e-mailadres om deze Works op dit account te houden.",
                 "notTemporary": "Dit account is al opgeslagen, of kan hier niet worden opgeslagen.",
                 "tooManyAttempts": "Te veel pogingen. Wacht even en probeer het dan opnieuw.",
                 "rejected": "Het account kon niet met deze gegevens worden opgeslagen. Controleer ze en probeer het opnieuw.",
@@ -18976,28 +19348,28 @@
         },
         "savedSignIn": {
             "title": "Je account is opgeslagen",
-            "body": "Bevestig je e-mailadres als daarom wordt gevraagd en log daarna in met je e-mailadres en wachtwoord. Je werken wachten op je.",
-            "bodyWithProvider": "Log in met {provider}. Je werken wachten op je."
+            "body": "Bevestig je e-mailadres als daarom wordt gevraagd en log daarna in met je e-mailadres en wachtwoord. Je Works wachten op je.",
+            "bodyWithProvider": "Log in met {provider}. Je Works wachten op je."
         },
         "saved": {
             "title": "Account opgeslagen",
-            "description": "Je werken blijven bij je. Log voortaan in met je e-mailadres en wachtwoord.",
-            "descriptionWithProvider": "Je werken blijven bij je. Log voortaan in met {provider}."
+            "description": "Je Works blijven bij je. Log voortaan in met je e-mailadres en wachtwoord.",
+            "descriptionWithProvider": "Je Works blijven bij je. Log voortaan in met {provider}."
         },
         "reminder": {
             "ready": "Je Work is klaar",
-            "kept": "Dit werk staat op een tijdelijk account",
+            "kept": "Dit Work staat op een tijdelijk account",
             "description": "Sla je account op om het te behouden. Tijdelijke accounts worden na een paar dagen verwijderd.",
             "action": "Mijn account opslaan"
         },
         "login": {
             "title": "Je bent ingelogd op een tijdelijk account",
-            "body": "Als je inlogt op een ander account, blijven de werken van dit account achter en worden ze samen met dit account verwijderd. Sla dit account eerst op om ze te behouden.",
+            "body": "Als je inlogt op een ander account, blijven de Works van dit account achter en worden ze samen met dit account verwijderd. Sla dit account eerst op om ze te behouden.",
             "action": "Eerst dit account opslaan"
         },
         "signOut": {
             "title": "Afmelden bij een tijdelijk account?",
-            "body": "Na het afmelden kun je niet meer terug naar een tijdelijk account, en de werken ervan worden samen met het account verwijderd. Sla het account eerst op om ze te behouden.",
+            "body": "Na het afmelden kun je niet meer terug naar een tijdelijk account, en de Works ervan worden samen met het account verwijderd. Sla het account eerst op om ze te behouden.",
             "save": "Mijn account opslaan",
             "confirm": "Toch afmelden",
             "cancel": "Annuleren"
@@ -19079,5 +19451,63 @@
             "stateChanged": "Iemand anders heeft deze uitnodiging zojuist geaccepteerd of ingetrokken.",
             "claimFailed": "We konden het inwisselen van de uitnodiging niet afronden. Probeer het opnieuw."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Uitnodiging voor een organisatie",
+        "page": {
+            "title": "U bent uitgenodigd voor {organizationName}",
+            "sentTo": "Deze uitnodiging is verstuurd naar <address>{email}</address>. Log in met dat adres om haar te accepteren.",
+            "expires": "Verloopt op {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Deze uitnodiging is verlopen",
+                "body": "Uitnodigingen zijn beperkt geldig. Vraag degene die u uitnodigde om een nieuwe te sturen."
+            },
+            "revoked": {
+                "title": "Deze uitnodiging is geannuleerd",
+                "body": "De organisatie heeft deze uitnodiging ingetrokken. Denkt u dat dit een vergissing is, neem dan rechtstreeks contact met haar op."
+            },
+            "alreadyAccepted": {
+                "title": "Deze uitnodiging is al gebruikt",
+                "body": "Elke uitnodiging kan één keer worden geaccepteerd. Bent u al lid, log dan gewoon in."
+            },
+            "notFound": {
+                "title": "We konden deze uitnodiging niet vinden",
+                "body": "De link is mogelijk onvolledig. Kopieer hem opnieuw uit uw e-mail en controleer of u het hele adres hebt."
+            },
+            "other": {
+                "title": "Deze uitnodiging is niet beschikbaar",
+                "body": "Er ging iets mis bij het laden. Probeer de link zo meteen opnieuw."
+            }
+        },
+        "form": {
+            "joined": "U bent nu lid van {organizationName}",
+            "alreadyMember": "U bent al lid van {organizationName}",
+            "goToDashboard": "Naar het dashboard",
+            "accept": "Uitnodiging accepteren",
+            "signIn": "Inloggen",
+            "or": "of",
+            "createAccount": "een account aanmaken"
+        },
+        "failures": {
+            "emailMismatch": "Deze uitnodiging is voor {email}. U bent ingelogd met een ander account. Log uit en log daarna in met dat adres.",
+            "otherOrganization": "Uw account hoort al bij een andere organisatie. Accounts kunnen niet tussen organisaties worden verplaatst; vraag de afzender om een adres uit te nodigen dat nog niet in gebruik is.",
+            "noEmail": "Uw account heeft geen e-mailadres, dus een uitnodiging die aan een e-mailadres is gekoppeld, kan er niet bij horen.",
+            "expired": "Deze uitnodiging is verlopen. Vraag degene die u uitnodigde om een nieuwe te sturen.",
+            "revoked": "Deze uitnodiging is door de organisatie geannuleerd.",
+            "alreadyAccepted": "Deze uitnodiging is al gebruikt. Was u dat zelf, log dan gewoon in.",
+            "notFound": "We konden deze uitnodiging niet vinden. Kopieer de link opnieuw uit uw e-mail.",
+            "other": "We konden deze uitnodiging niet accepteren. Bent u nog niet ingelogd, gebruik dan een van de opties hieronder."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "E-mailadres bevestigen",
+        "title": "Bevestig dit e-mailadres",
+        "intro": "Dit adres is toegevoegd zodat AI-agenten er e-mail vanaf kunnen sturen. Bevestig het alleen als u dit verwachtte.",
+        "confirm": "Dit adres bevestigen",
+        "confirming": "Bevestigen…",
+        "confirmed": "Adres bevestigd. Agenten kunnen er nu e-mail vanaf sturen.",
+        "invalid": "Deze link is ongeldig of verlopen (links werken 24 uur). Stuur een nieuwe via {settings} → {integrations} → {emails}."
     }
 }

@@ -14,6 +14,7 @@ import {
 } from '@ever-works/contracts';
 import { listNodeCheckoutsAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
+import { typedTextDirection } from '../typed-text-direction';
 import { schedulesClient } from './schedules.client';
 import {
     cadenceFromDraft,
@@ -257,7 +258,10 @@ export function NewNodeScheduleDialog({
                             computer: confirmation.nodeName,
                         })}
                     </p>
-                    <pre className="whitespace-pre-wrap rounded bg-surface-secondary px-2 py-1 font-mono text-xs dark:bg-surface-secondary-dark">
+                    <pre
+                        dir="ltr"
+                        className="whitespace-pre-wrap rounded bg-surface-secondary px-2 py-1 font-mono text-xs dark:bg-surface-secondary-dark"
+                    >
                         {confirmation.command}
                     </pre>
                     <p className="text-xs">
@@ -431,6 +435,7 @@ export function NewNodeScheduleDialog({
                     <label className={kind === 'agent' ? 'hidden' : 'flex flex-col gap-1'}>
                         <span className="text-xs">{t('command')}</span>
                         <textarea
+                            dir="ltr"
                             className="min-h-[3rem] rounded border border-border bg-transparent px-2 py-1 font-mono text-xs dark:border-border-dark"
                             value={command}
                             onChange={(event) => setCommand(event.target.value)}
@@ -445,6 +450,7 @@ export function NewNodeScheduleDialog({
                             value={cwd}
                             onChange={(event) => setCwd(event.target.value)}
                             placeholder={t('folderPlaceholder')}
+                            dir={typedTextDirection(cwd)}
                             data-testid="fleet-schedule-folder"
                         />
                     </label>
@@ -497,6 +503,7 @@ export function NewNodeScheduleDialog({
                             ) : null}
                             {draft.form === 'cron' ? (
                                 <input
+                                    dir="ltr"
                                     className="rounded border border-border bg-transparent px-2 py-1 font-mono text-xs dark:border-border-dark"
                                     value={draft.expr}
                                     onChange={(event) => patch({ expr: event.target.value })}

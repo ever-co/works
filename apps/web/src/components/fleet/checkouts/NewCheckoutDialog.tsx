@@ -154,6 +154,7 @@ export function NewCheckoutDialog({
                 <label className="flex flex-col gap-1">
                     <span className="text-xs">{t('repoUrl')}</span>
                     <input
+                        dir="ltr"
                         className="rounded border border-border bg-transparent px-2 py-1 font-mono text-xs dark:border-border-dark"
                         value={repoUrl}
                         onChange={(event) => setRepoUrl(event.target.value)}
@@ -201,6 +202,7 @@ export function NewCheckoutDialog({
                 <label className="flex flex-col gap-1">
                     <span className="text-xs">{t('sharedFolders')}</span>
                     <input
+                        dir="ltr"
                         className="rounded border border-border bg-transparent px-2 py-1 font-mono text-xs dark:border-border-dark"
                         value={shared}
                         onChange={(event) => setShared(event.target.value)}

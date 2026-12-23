@@ -225,6 +225,32 @@ describe('AgentsController — pause is a real brake (AW-23)', () => {
             expect(activityLog.log).not.toHaveBeenCalled();
         });
 
+        it('answers a pause of a paused Agent as a pause and keeps the reason it was paused for', async () => {
+            service.pause.mockResolvedValue({
+                ...AGENT_DTO,
+                haltReason: 'failures',
+                alreadyPaused: true,
+            });
+
+            const result = await makeController().pause(auth, agentId, {
+                note: 'from a stale tab',
+            });
+
+            expect(result.status).toBe('paused');
+            expect(result.alreadyPaused).toBe(true);
+            expect(halt.halt).not.toHaveBeenCalled();
+            expect(activityLog.log).not.toHaveBeenCalled();
+        });
+
+        it('still stops the run in flight when a pause of a paused Agent asks for it', async () => {
+            service.pause.mockResolvedValue({ ...AGENT_DTO, alreadyPaused: true });
+            agentRuns.findNewestInFlightForAgent.mockResolvedValue({ id: 'run-live' });
+
+            await makeController().pause(auth, agentId, { stopInFlight: true });
+
+            expect(steering.interrupt).toHaveBeenCalledWith('run-live', 'u1');
+        });
+
         it('writes ONE activity row carrying whether a note was given, never the note itself', async () => {
             await makeController().pause(auth, agentId, { note: 'holding until Friday' });
             expect(activityLog.log).toHaveBeenCalledTimes(1);

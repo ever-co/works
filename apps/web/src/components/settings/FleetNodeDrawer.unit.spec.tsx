@@ -18,11 +18,16 @@ import { FleetNodeDrawer } from './FleetNodeDrawer';
  * row, and that the filter chips switch the list and its empty state.
  */
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, values?: Record<string, unknown>) =>
-        values ? `${key}:${Object.values(values).join(',')}` : key,
-    useLocale: () => 'en',
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: () => (key: string, values?: Record<string, unknown>) =>
+            values ? `${key}:${Object.values(values).join(',')}` : key,
+        useLocale: () => 'en',
+        useFormatter: () => format,
+    };
+});
 
 // `Button` pulls in the locale-aware `Link`; next-intl's navigation
 // factory needs a Next runtime that jsdom does not provide.

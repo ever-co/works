@@ -294,7 +294,7 @@ export function SessionReplayPlayer({
                             </bdi>
                         </span>
                         <span
-                            className="ml-auto inline-flex items-center gap-1 text-xs"
+                            className="ms-auto inline-flex items-center gap-1 text-xs"
                             role="group"
                             aria-label={t('speed')}
                         >

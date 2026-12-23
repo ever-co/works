@@ -24,6 +24,21 @@ export function readLocaleBundle(locale: string): AbstractIntlMessages {
     return readJson(locale) as AbstractIntlMessages;
 }
 
+/**
+ * The text at `key`, from the root of the bundle, as a page in `locale` reads it before any value
+ * is filled in.
+ */
+export function rawText(locale: string, key: string): string {
+    let node: unknown = localeMessages(locale);
+    for (const part of key.split('.')) {
+        node = (node as Record<string, unknown>)[part];
+    }
+    if (typeof node !== 'string') {
+        throw new Error(`No text at ${key} in ${locale}`);
+    }
+    return node;
+}
+
 /** The messages a page renders with in `locale`: English under the locale's own copy, merged as `src/i18n/request.ts` does. */
 export function localeMessages(locale: string): Messages {
     const english = readJson('en') as Messages;

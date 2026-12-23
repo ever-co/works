@@ -115,7 +115,7 @@ export function OperationCard({
                 {reconnecting ? (
                     <span className="text-xs text-warning">{t('reconnecting')}</span>
                 ) : null}
-                <span className="ml-auto flex gap-1">
+                <span className="ms-auto flex gap-1">
                     {state === 'running' ? (
                         <Button
                             type="button"
@@ -139,7 +139,10 @@ export function OperationCard({
                 </span>
             </div>
             {state === 'running' && lines.length > 0 ? (
-                <pre className="max-h-32 overflow-auto whitespace-pre-wrap font-mono text-xs text-text-muted dark:text-text-muted-dark">
+                <pre
+                    dir="ltr"
+                    className="max-h-32 overflow-auto whitespace-pre-wrap font-mono text-xs text-text-muted dark:text-text-muted-dark"
+                >
                     {lines.join('\n')}
                 </pre>
             ) : null}

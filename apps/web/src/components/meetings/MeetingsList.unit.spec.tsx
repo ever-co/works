@@ -7,9 +7,14 @@ import React, { type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: () => (key: string) => key,
+        useFormatter: () => format,
+    };
+});
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: ReactNode; href: string }) => (
