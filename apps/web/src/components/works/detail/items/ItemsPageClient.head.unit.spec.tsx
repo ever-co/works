@@ -37,4 +37,10 @@ describe('ItemsPageClient: the head on a phone', () => {
             'flex-wrap',
         );
     });
+
+    it('scrolls the row of views in itself instead of the whole page', () => {
+        render(<ItemsPageClient workId="w-1" />);
+        const views = screen.getByRole('navigation', { name: 'tabs.navigationLabel' });
+        expect(views.parentElement).toHaveClass('max-w-full', 'overflow-x-auto');
+    });
 });
