@@ -8098,6 +8098,97 @@
                     "saving": "Menyimpan...",
                     "saveSuccess": "Pengaturan validasi sumber disimpan",
                     "saveFailed": "Gagal menyimpan pengaturan validasi sumber"
+                },
+                "import": {
+                    "button": "Impor",
+                    "title": "Impor item",
+                    "description": "Unggah file CSV atau Excel. Tidak ada yang ditulis sampai Anda mengonfirmasi impor.",
+                    "close": "Tutup",
+                    "dismiss": "Sembunyikan",
+                    "steps": {
+                        "upload": "Unggah",
+                        "mapping": "Pemetaan",
+                        "preview": "Pratinjau",
+                        "confirm": "Konfirmasi",
+                        "results": "Hasil"
+                    },
+                    "cancel": "Batal",
+                    "back": "Kembali",
+                    "continue": "Lanjutkan",
+                    "confirmImport": "Konfirmasi impor",
+                    "done": "Selesai",
+                    "errors": {
+                        "fileType": "File harus berformat .csv, .xls, atau .xlsx",
+                        "validate": "File tidak dapat diperiksa",
+                        "execute": "Impor tidak dapat dijalankan",
+                        "sample": "Contoh gagal diunduh",
+                        "sampleReason": "Contoh gagal diunduh: {reason}",
+                        "request": "Permintaan gagal ({status})"
+                    },
+                    "upload": {
+                        "checking": "Membaca dan memeriksa file…",
+                        "drop": "Seret file CSV atau Excel ke sini",
+                        "or": "atau",
+                        "browse": "Pilih file",
+                        "limit": "Maksimal {count} baris per unggahan. Hanya CSV / XLSX / XLS.",
+                        "sampleHint": "Butuh titik awal?",
+                        "sampleCsv": "Unduh contoh CSV",
+                        "sampleExcel": "Unduh contoh Excel",
+                        "downloadingCsv": "Mengunduh CSV…",
+                        "downloadingExcel": "Mengunduh Excel…"
+                    },
+                    "mapping": {
+                        "intro": "Petakan setiap kolom di file Anda ke bidang item. Wajib: <code>name</code>, <code>description</code>, <code>source_url</code>, dan <code>category</code> (atau <code>categories</code>).",
+                        "fileColumn": "Kolom file",
+                        "itemField": "Bidang item",
+                        "skip": "(lewati)",
+                        "alreadyMapped": "Sudah dipetakan"
+                    },
+                    "preview": {
+                        "total": "Total baris",
+                        "valid": "Valid",
+                        "invalid": "Tidak valid",
+                        "duplicates": "Duplikat",
+                        "note": "Belum ada yang ditulis. Anda mengonfirmasi impor di langkah berikutnya.",
+                        "row": "Baris",
+                        "status": "Status",
+                        "problems": "Kesalahan / peringatan",
+                        "rowValid": "Valid",
+                        "rowInvalid": "Tidak valid",
+                        "rowDuplicate": "Duplikat",
+                        "duplicateOf": "Duplikat dari item yang sudah ada",
+                        "firstRows": "Menampilkan {shown} baris pertama dari {total}."
+                    },
+                    "confirm": {
+                        "intro": "Siap diimpor. Pilih cara menangani duplikat dan bidang yang kosong, lalu klik <strong>{action}</strong>.",
+                        "duplicates": "Penanganan duplikat",
+                        "skip": "Lewati duplikat (disarankan)",
+                        "update": "Perbarui item yang sudah ada",
+                        "skipHint": "Baris duplikat yang dilewati: {count}",
+                        "updateHint": "Item yang akan ditimpa: {count}",
+                        "status": "Status bawaan untuk item baru",
+                        "pending": "Menunggu",
+                        "published": "Diterbitkan",
+                        "statusHint": "Berlaku untuk baris tanpa status sendiri.",
+                        "summary": "Ringkasan",
+                        "create": "Item yang akan dibuat: <value>{count}</value>",
+                        "createOrUpdate": "Item yang akan dibuat atau diperbarui: <value>{count}</value>",
+                        "invalidRows": "Baris tidak valid yang dilewati: <value>{count}</value>",
+                        "duplicateRows": "Baris duplikat yang dilewati: <value>{count}</value>",
+                        "commitNote": "Satu commit akan ditambahkan ke repositori data. Jika persetujuan otomatis nonaktif, Pull Request akan dibuka sebagai gantinya."
+                    },
+                    "results": {
+                        "completed": "Impor selesai.",
+                        "created": "Dibuat",
+                        "updated": "Diperbarui",
+                        "skipped": "Dilewati",
+                        "errors": "Kesalahan",
+                        "prOpened": "Pull Request #{number} dibuka",
+                        "prNote": "Item akan muncul setelah Pull Request digabungkan.",
+                        "directCommit": "Item langsung di-commit ke branch utama (persetujuan otomatis aktif).",
+                        "rowErrors": "Kesalahan per baris",
+                        "rowError": "<strong>Baris {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "Pengenal maksimal {max} karakter.",
                         "tooMany": "Maksimal {max} pengenal per jenis."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Impor & Ekspor Item",
+                    "description": "Impor dan ekspor item secara massal dalam CSV atau Excel.",
+                    "intro": "Keduanya nonaktif secara bawaan. Aktifkan untuk menampilkan menu Ekspor di halaman item dan panduan impor.",
+                    "exportLabel": "Aktifkan ekspor item",
+                    "importLabel": "Aktifkan impor item",
+                    "maxRows": "Baris maksimal per impor",
+                    "maxRowsHelp": "Batas tertinggi adalah {max} dan nilai bawaannya {standard}. File yang melebihi batas ditolak sebelum ada yang ditulis.",
+                    "save": "Simpan Pengaturan",
+                    "saved": "Pengaturan impor dan ekspor disimpan",
+                    "saveFailed": "Pengaturan tidak dapat disimpan",
+                    "loadFailed": "Pengaturan impor dan ekspor tidak dapat dimuat"
                 }
             },
             "deploy": {

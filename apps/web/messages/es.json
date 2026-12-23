@@ -8339,6 +8339,97 @@
                     "saving": "Guardando...",
                     "saveSuccess": "Configuración de validación de fuente guardada",
                     "saveFailed": "Error al guardar la configuración de validación de fuente"
+                },
+                "import": {
+                    "button": "Importar",
+                    "title": "Importar elementos",
+                    "description": "Sube un archivo CSV o Excel. No se escribe nada hasta que confirmes la importación.",
+                    "close": "Cerrar",
+                    "dismiss": "Descartar",
+                    "steps": {
+                        "upload": "Subida",
+                        "mapping": "Asignación",
+                        "preview": "Vista previa",
+                        "confirm": "Confirmación",
+                        "results": "Resultados"
+                    },
+                    "cancel": "Cancelar",
+                    "back": "Atrás",
+                    "continue": "Continuar",
+                    "confirmImport": "Confirmar importación",
+                    "done": "Listo",
+                    "errors": {
+                        "fileType": "El archivo debe ser .csv, .xls o .xlsx",
+                        "validate": "No se pudo comprobar el archivo",
+                        "execute": "No se pudo ejecutar la importación",
+                        "sample": "No se pudo descargar el ejemplo",
+                        "sampleReason": "No se pudo descargar el ejemplo: {reason}",
+                        "request": "La solicitud falló ({status})"
+                    },
+                    "upload": {
+                        "checking": "Leyendo y comprobando el archivo…",
+                        "drop": "Arrastra aquí un archivo CSV o Excel",
+                        "or": "o",
+                        "browse": "Elegir archivo",
+                        "limit": "Máximo {count} filas por archivo. Solo CSV / XLSX / XLS.",
+                        "sampleHint": "¿Necesitas un punto de partida?",
+                        "sampleCsv": "Descargar ejemplo CSV",
+                        "sampleExcel": "Descargar ejemplo Excel",
+                        "downloadingCsv": "Descargando CSV…",
+                        "downloadingExcel": "Descargando Excel…"
+                    },
+                    "mapping": {
+                        "intro": "Asigna cada columna de tu archivo a un campo del elemento. Obligatorios: <code>name</code>, <code>description</code>, <code>source_url</code> y <code>category</code> (o <code>categories</code>).",
+                        "fileColumn": "Columna del archivo",
+                        "itemField": "Campo del elemento",
+                        "skip": "(omitir)",
+                        "alreadyMapped": "Ya asignado"
+                    },
+                    "preview": {
+                        "total": "Filas en total",
+                        "valid": "Válidas",
+                        "invalid": "No válidas",
+                        "duplicates": "Duplicados",
+                        "note": "Todavía no se ha escrito nada. Confirmas la importación en el siguiente paso.",
+                        "row": "Fila",
+                        "status": "Estado",
+                        "problems": "Errores / avisos",
+                        "rowValid": "Válida",
+                        "rowInvalid": "No válida",
+                        "rowDuplicate": "Duplicada",
+                        "duplicateOf": "Duplicado de un elemento existente",
+                        "firstRows": "Se muestran las primeras {shown} filas de {total}."
+                    },
+                    "confirm": {
+                        "intro": "Todo listo para importar. Elige qué hacer con los duplicados y los campos que faltan y haz clic en <strong>{action}</strong>.",
+                        "duplicates": "Tratamiento de duplicados",
+                        "skip": "Omitir duplicados (recomendado)",
+                        "update": "Actualizar los elementos existentes",
+                        "skipHint": "Filas duplicadas que se omiten: {count}",
+                        "updateHint": "Elementos existentes que se sobrescriben: {count}",
+                        "status": "Estado predeterminado de los elementos nuevos",
+                        "pending": "Pendiente",
+                        "published": "Publicado",
+                        "statusHint": "Se aplica a las filas sin un estado propio.",
+                        "summary": "Resumen",
+                        "create": "Elementos que se crean: <value>{count}</value>",
+                        "createOrUpdate": "Elementos que se crean o actualizan: <value>{count}</value>",
+                        "invalidRows": "Filas no válidas que se omiten: <value>{count}</value>",
+                        "duplicateRows": "Filas duplicadas que se omiten: <value>{count}</value>",
+                        "commitNote": "Se añadirá un único commit al repositorio de datos. Si la aprobación automática está desactivada, se abre una solicitud de extracción."
+                    },
+                    "results": {
+                        "completed": "Importación completada.",
+                        "created": "Creados",
+                        "updated": "Actualizados",
+                        "skipped": "Omitidos",
+                        "errors": "Errores",
+                        "prOpened": "Solicitud de extracción n.º {number} abierta",
+                        "prNote": "Los elementos aparecerán cuando se fusione la solicitud de extracción.",
+                        "directCommit": "Los elementos se guardaron directamente en la rama principal (la aprobación automática está activada).",
+                        "rowErrors": "Errores por fila",
+                        "rowError": "<strong>Fila {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9497,6 +9588,19 @@
                         "tooLong": "Los identificadores pueden tener como máximo {max} caracteres.",
                         "tooMany": "Como máximo {max} identificadores por tipo."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Importación y exportación de elementos",
+                    "description": "Importa y exporta elementos en bloque en CSV o Excel.",
+                    "intro": "Ambas están desactivadas de forma predeterminada. Actívalas para mostrar el menú de exportación en la página de elementos y el asistente de importación.",
+                    "exportLabel": "Activar la exportación de elementos",
+                    "importLabel": "Activar la importación de elementos",
+                    "maxRows": "Máximo de filas por importación",
+                    "maxRowsHelp": "El límite absoluto es {max} y el valor predeterminado es {standard}. Los archivos más grandes se rechazan antes de escribir nada.",
+                    "save": "Guardar configuración",
+                    "saved": "Configuración de importación y exportación guardada",
+                    "saveFailed": "No se pudo guardar la configuración",
+                    "loadFailed": "No se pudo cargar la configuración de importación y exportación"
                 }
             },
             "deploy": {

@@ -8098,6 +8098,97 @@
                     "saving": "保存中...",
                     "saveSuccess": "ソース検証設定が保存されました",
                     "saveFailed": "ソース検証設定の保存に失敗しました"
+                },
+                "import": {
+                    "button": "インポート",
+                    "title": "項目をインポート",
+                    "description": "CSV または Excel ファイルをアップロードしてください。インポートを確定するまで、何も書き込まれません。",
+                    "close": "閉じる",
+                    "dismiss": "非表示",
+                    "steps": {
+                        "upload": "アップロード",
+                        "mapping": "割り当て",
+                        "preview": "プレビュー",
+                        "confirm": "確認",
+                        "results": "結果"
+                    },
+                    "cancel": "キャンセル",
+                    "back": "戻る",
+                    "continue": "続ける",
+                    "confirmImport": "インポートを確定",
+                    "done": "完了",
+                    "errors": {
+                        "fileType": "ファイルは .csv、.xls、.xlsx のいずれかにしてください",
+                        "validate": "ファイルを確認できませんでした",
+                        "execute": "インポートを実行できませんでした",
+                        "sample": "サンプルをダウンロードできませんでした",
+                        "sampleReason": "サンプルをダウンロードできませんでした: {reason}",
+                        "request": "リクエストに失敗しました（{status}）"
+                    },
+                    "upload": {
+                        "checking": "ファイルを読み込んで確認しています…",
+                        "drop": "CSV または Excel ファイルをここにドラッグ",
+                        "or": "または",
+                        "browse": "ファイルを選択",
+                        "limit": "1 回のアップロードは最大 {count} 行です。CSV / XLSX / XLS のみ対応しています。",
+                        "sampleHint": "ひな形が必要ですか？",
+                        "sampleCsv": "CSV のサンプルをダウンロード",
+                        "sampleExcel": "Excel のサンプルをダウンロード",
+                        "downloadingCsv": "CSV をダウンロード中…",
+                        "downloadingExcel": "Excel をダウンロード中…"
+                    },
+                    "mapping": {
+                        "intro": "ファイルの各列を項目のフィールドに割り当ててください。必須: <code>name</code>、<code>description</code>、<code>source_url</code>、<code>category</code>（または <code>categories</code>）。",
+                        "fileColumn": "ファイルの列",
+                        "itemField": "項目のフィールド",
+                        "skip": "（スキップ）",
+                        "alreadyMapped": "割り当て済み"
+                    },
+                    "preview": {
+                        "total": "合計行数",
+                        "valid": "有効",
+                        "invalid": "無効",
+                        "duplicates": "重複",
+                        "note": "まだ何も書き込まれていません。インポートは次のステップで確定します。",
+                        "row": "行",
+                        "status": "ステータス",
+                        "problems": "エラー / 警告",
+                        "rowValid": "有効",
+                        "rowInvalid": "無効",
+                        "rowDuplicate": "重複",
+                        "duplicateOf": "既存の項目と重複",
+                        "firstRows": "全 {total} 行のうち最初の {shown} 行を表示しています。"
+                    },
+                    "confirm": {
+                        "intro": "インポートの準備ができました。重複と不足フィールドの扱いを選び、<strong>{action}</strong> をクリックしてください。",
+                        "duplicates": "重複の扱い",
+                        "skip": "重複をスキップ（推奨）",
+                        "update": "既存の項目を更新",
+                        "skipHint": "スキップする重複行: {count}",
+                        "updateHint": "上書きする既存の項目: {count}",
+                        "status": "新しい項目の既定ステータス",
+                        "pending": "保留中",
+                        "published": "公開済み",
+                        "statusHint": "ステータスが指定されていない行に適用されます。",
+                        "summary": "概要",
+                        "create": "作成する項目: <value>{count}</value>",
+                        "createOrUpdate": "作成または更新する項目: <value>{count}</value>",
+                        "invalidRows": "スキップする無効な行: <value>{count}</value>",
+                        "duplicateRows": "スキップする重複行: <value>{count}</value>",
+                        "commitNote": "データリポジトリにコミットが 1 件追加されます。自動承認がオフの場合は、代わりにプルリクエストが開かれます。"
+                    },
+                    "results": {
+                        "completed": "インポートが完了しました。",
+                        "created": "作成",
+                        "updated": "更新",
+                        "skipped": "スキップ",
+                        "errors": "エラー",
+                        "prOpened": "プルリクエスト #{number} を開きました",
+                        "prNote": "項目は、プルリクエストがマージされると表示されます。",
+                        "directCommit": "項目はメインブランチに直接コミットされました（自動承認がオンです）。",
+                        "rowErrors": "行ごとのエラー",
+                        "rowError": "<strong>{row} 行目:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "識別子は最大 {max} 文字です。",
                         "tooMany": "種類ごとの識別子は最大 {max} 個です。"
                     }
+                },
+                "itemImportExport": {
+                    "title": "項目のインポートとエクスポート",
+                    "description": "CSV または Excel で項目を一括インポート、エクスポートします。",
+                    "intro": "どちらも既定ではオフです。オンにすると、項目ページにエクスポートメニューとインポートウィザードが表示されます。",
+                    "exportLabel": "項目のエクスポートを有効にする",
+                    "importLabel": "項目のインポートを有効にする",
+                    "maxRows": "1 回のインポートの最大行数",
+                    "maxRowsHelp": "上限は {max}、既定値は {standard} です。上限を超えるファイルは、書き込みの前に拒否されます。",
+                    "save": "設定を保存",
+                    "saved": "インポートとエクスポートの設定を保存しました",
+                    "saveFailed": "設定を保存できませんでした",
+                    "loadFailed": "インポートとエクスポートの設定を読み込めませんでした"
                 }
             },
             "deploy": {

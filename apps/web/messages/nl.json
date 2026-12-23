@@ -8098,6 +8098,97 @@
                     "saving": "Opslaan…",
                     "saveSuccess": "Bronvalidatie-instellingen opgeslagen",
                     "saveFailed": "Kon bronvalidatie-instellingen niet opslaan"
+                },
+                "import": {
+                    "button": "Importeren",
+                    "title": "Items importeren",
+                    "description": "Upload een CSV- of Excel-bestand. Er wordt niets geschreven totdat u de import bevestigt.",
+                    "close": "Sluiten",
+                    "dismiss": "Verbergen",
+                    "steps": {
+                        "upload": "Uploaden",
+                        "mapping": "Toewijzing",
+                        "preview": "Voorbeeld",
+                        "confirm": "Bevestigen",
+                        "results": "Resultaten"
+                    },
+                    "cancel": "Annuleren",
+                    "back": "Terug",
+                    "continue": "Doorgaan",
+                    "confirmImport": "Import bevestigen",
+                    "done": "Klaar",
+                    "errors": {
+                        "fileType": "Het bestand moet .csv, .xls of .xlsx zijn",
+                        "validate": "Het bestand kon niet worden gecontroleerd",
+                        "execute": "De import kon niet worden uitgevoerd",
+                        "sample": "Het voorbeeldbestand kon niet worden gedownload",
+                        "sampleReason": "Het voorbeeldbestand kon niet worden gedownload: {reason}",
+                        "request": "Verzoek mislukt ({status})"
+                    },
+                    "upload": {
+                        "checking": "Bestand wordt gelezen en gecontroleerd…",
+                        "drop": "Sleep een CSV- of Excel-bestand hierheen",
+                        "or": "of",
+                        "browse": "Bestand kiezen",
+                        "limit": "Maximaal {count} rijen per upload. Alleen CSV / XLSX / XLS.",
+                        "sampleHint": "Een beginpunt nodig?",
+                        "sampleCsv": "CSV-voorbeeld downloaden",
+                        "sampleExcel": "Excel-voorbeeld downloaden",
+                        "downloadingCsv": "CSV wordt gedownload…",
+                        "downloadingExcel": "Excel wordt gedownload…"
+                    },
+                    "mapping": {
+                        "intro": "Wijs elke kolom in uw bestand toe aan een veld van het item. Verplicht: <code>name</code>, <code>description</code>, <code>source_url</code> en <code>category</code> (of <code>categories</code>).",
+                        "fileColumn": "Kolom in bestand",
+                        "itemField": "Veld van item",
+                        "skip": "(overslaan)",
+                        "alreadyMapped": "Al toegewezen"
+                    },
+                    "preview": {
+                        "total": "Totaal aantal rijen",
+                        "valid": "Geldig",
+                        "invalid": "Ongeldig",
+                        "duplicates": "Duplicaten",
+                        "note": "Er is nog niets geschreven. In de volgende stap bevestigt u de import.",
+                        "row": "Rij",
+                        "status": "Status",
+                        "problems": "Fouten / waarschuwingen",
+                        "rowValid": "Geldig",
+                        "rowInvalid": "Ongeldig",
+                        "rowDuplicate": "Duplicaat",
+                        "duplicateOf": "Duplicaat van een bestaand item",
+                        "firstRows": "De eerste {shown} van {total} rijen worden getoond."
+                    },
+                    "confirm": {
+                        "intro": "Klaar om te importeren. Kies wat er met duplicaten en ontbrekende velden moet gebeuren en klik op <strong>{action}</strong>.",
+                        "duplicates": "Omgaan met duplicaten",
+                        "skip": "Duplicaten overslaan (aanbevolen)",
+                        "update": "Bestaande items bijwerken",
+                        "skipHint": "Dubbele rijen die worden overgeslagen: {count}",
+                        "updateHint": "Bestaande items die worden overschreven: {count}",
+                        "status": "Standaardstatus voor nieuwe items",
+                        "pending": "In afwachting",
+                        "published": "Gepubliceerd",
+                        "statusHint": "Geldt voor rijen zonder eigen status.",
+                        "summary": "Samenvatting",
+                        "create": "Nieuwe items: <value>{count}</value>",
+                        "createOrUpdate": "Nieuwe of bijgewerkte items: <value>{count}</value>",
+                        "invalidRows": "Ongeldige rijen die worden overgeslagen: <value>{count}</value>",
+                        "duplicateRows": "Dubbele rijen die worden overgeslagen: <value>{count}</value>",
+                        "commitNote": "Er wordt één commit toegevoegd aan de data-repository. Staat automatische goedkeuring uit, dan wordt er een pull request geopend."
+                    },
+                    "results": {
+                        "completed": "Import voltooid.",
+                        "created": "Aangemaakt",
+                        "updated": "Bijgewerkt",
+                        "skipped": "Overgeslagen",
+                        "errors": "Fouten",
+                        "prOpened": "Pull request #{number} geopend",
+                        "prNote": "De items verschijnen zodra de pull request is samengevoegd.",
+                        "directCommit": "De items zijn rechtstreeks naar de hoofdbranch gecommit (automatische goedkeuring staat aan).",
+                        "rowErrors": "Fouten per rij",
+                        "rowError": "<strong>Rij {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "ID's mogen maximaal {max} tekens lang zijn.",
                         "tooMany": "Maximaal {max} ID's per soort."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Items importeren en exporteren",
+                    "description": "Items in bulk importeren en exporteren als CSV of Excel.",
+                    "intro": "Beide staan standaard uit. Zet ze aan om het exportmenu op de itempagina en de importwizard te tonen.",
+                    "exportLabel": "Export van items inschakelen",
+                    "importLabel": "Import van items inschakelen",
+                    "maxRows": "Maximaal aantal rijen per import",
+                    "maxRowsHelp": "De bovengrens is {max}, de standaard is {standard}. Grotere bestanden worden geweigerd voordat er iets wordt geschreven.",
+                    "save": "Instellingen opslaan",
+                    "saved": "Instellingen voor import en export opgeslagen",
+                    "saveFailed": "Instellingen konden niet worden opgeslagen",
+                    "loadFailed": "Instellingen voor import en export konden niet worden geladen"
                 }
             },
             "deploy": {

@@ -8339,6 +8339,97 @@
                     "saving": "Enregistrement en cours...",
                     "saveSuccess": "Paramètres de validation des sources enregistrés",
                     "saveFailed": "Échec de l’enregistrement des paramètres de validation des sources"
+                },
+                "import": {
+                    "button": "Importer",
+                    "title": "Importer des éléments",
+                    "description": "Téléversez un fichier CSV ou Excel. Rien n’est écrit tant que vous n’avez pas confirmé l’importation.",
+                    "close": "Fermer",
+                    "dismiss": "Masquer",
+                    "steps": {
+                        "upload": "Téléversement",
+                        "mapping": "Correspondance",
+                        "preview": "Aperçu",
+                        "confirm": "Confirmation",
+                        "results": "Résultats"
+                    },
+                    "cancel": "Annuler",
+                    "back": "Retour",
+                    "continue": "Continuer",
+                    "confirmImport": "Confirmer l’importation",
+                    "done": "Terminé",
+                    "errors": {
+                        "fileType": "Le fichier doit être au format .csv, .xls ou .xlsx",
+                        "validate": "Impossible de vérifier le fichier",
+                        "execute": "Impossible d’exécuter l’importation",
+                        "sample": "Échec du téléchargement de l’exemple",
+                        "sampleReason": "Échec du téléchargement de l’exemple : {reason}",
+                        "request": "Échec de la requête ({status})"
+                    },
+                    "upload": {
+                        "checking": "Lecture et vérification du fichier…",
+                        "drop": "Glissez un fichier CSV ou Excel ici",
+                        "or": "ou",
+                        "browse": "Parcourir",
+                        "limit": "{count} lignes maximum par fichier. CSV / XLSX / XLS uniquement.",
+                        "sampleHint": "Besoin d’un point de départ ?",
+                        "sampleCsv": "Télécharger un exemple CSV",
+                        "sampleExcel": "Télécharger un exemple Excel",
+                        "downloadingCsv": "Téléchargement du CSV…",
+                        "downloadingExcel": "Téléchargement du fichier Excel…"
+                    },
+                    "mapping": {
+                        "intro": "Associez chaque colonne de votre fichier à un champ d’élément. Obligatoires : <code>name</code>, <code>description</code>, <code>source_url</code> et <code>category</code> (ou <code>categories</code>).",
+                        "fileColumn": "Colonne du fichier",
+                        "itemField": "Champ de l’élément",
+                        "skip": "(ignorer)",
+                        "alreadyMapped": "Déjà associé"
+                    },
+                    "preview": {
+                        "total": "Total des lignes",
+                        "valid": "Valides",
+                        "invalid": "Non valides",
+                        "duplicates": "Doublons",
+                        "note": "Rien n’est encore écrit. Vous confirmez l’importation à l’étape suivante.",
+                        "row": "Ligne",
+                        "status": "Statut",
+                        "problems": "Erreurs / avertissements",
+                        "rowValid": "Valide",
+                        "rowInvalid": "Non valide",
+                        "rowDuplicate": "Doublon",
+                        "duplicateOf": "Doublon d’un élément existant",
+                        "firstRows": "Affichage des {shown} premières lignes sur {total}."
+                    },
+                    "confirm": {
+                        "intro": "Prêt pour l’importation. Choisissez comment traiter les doublons et les champs manquants, puis cliquez sur <strong>{action}</strong>.",
+                        "duplicates": "Traitement des doublons",
+                        "skip": "Ignorer les doublons (recommandé)",
+                        "update": "Mettre à jour les éléments existants",
+                        "skipHint": "Lignes en double à ignorer : {count}",
+                        "updateHint": "Éléments existants à remplacer : {count}",
+                        "status": "Statut par défaut des nouveaux éléments",
+                        "pending": "En attente",
+                        "published": "Publié",
+                        "statusHint": "S’applique aux lignes sans statut.",
+                        "summary": "Récapitulatif",
+                        "create": "Éléments à créer : <value>{count}</value>",
+                        "createOrUpdate": "Éléments à créer ou à mettre à jour : <value>{count}</value>",
+                        "invalidRows": "Lignes non valides à ignorer : <value>{count}</value>",
+                        "duplicateRows": "Lignes en double à ignorer : <value>{count}</value>",
+                        "commitNote": "Un seul commit sera ajouté au dépôt de données. Si l’approbation automatique est désactivée, une demande de tirage est ouverte à la place."
+                    },
+                    "results": {
+                        "completed": "Importation terminée.",
+                        "created": "Créés",
+                        "updated": "Mis à jour",
+                        "skipped": "Ignorés",
+                        "errors": "Erreurs",
+                        "prOpened": "Demande de tirage n° {number} ouverte",
+                        "prNote": "Les éléments apparaîtront une fois la demande de tirage fusionnée.",
+                        "directCommit": "Les éléments ont été ajoutés directement à la branche principale (l’approbation automatique est activée).",
+                        "rowErrors": "Erreurs par ligne",
+                        "rowError": "<strong>Ligne {row} :</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9497,6 +9588,19 @@
                         "tooLong": "Les identifiants peuvent contenir au maximum {max} caractères.",
                         "tooMany": "{max} identifiants au maximum par type."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Importation et exportation d’éléments",
+                    "description": "Importer et exporter des éléments en masse au format CSV ou Excel.",
+                    "intro": "Les deux sont désactivées par défaut. Activez-les pour afficher le menu d’exportation sur la page des éléments et l’assistant d’importation.",
+                    "exportLabel": "Activer l’exportation d’éléments",
+                    "importLabel": "Activer l’importation d’éléments",
+                    "maxRows": "Nombre maximal de lignes par importation",
+                    "maxRowsHelp": "La limite absolue est de {max} et la valeur par défaut de {standard}. Un fichier plus grand est refusé avant toute écriture.",
+                    "save": "Enregistrer les paramètres",
+                    "saved": "Paramètres d’importation et d’exportation enregistrés",
+                    "saveFailed": "Impossible d’enregistrer les paramètres",
+                    "loadFailed": "Impossible de charger les paramètres d’importation et d’exportation"
                 }
             },
             "deploy": {

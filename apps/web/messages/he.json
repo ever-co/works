@@ -8339,6 +8339,97 @@
                     "saving": "שומר...",
                     "saveSuccess": "הגדרות אימות המקור נשמרו",
                     "saveFailed": "נכשל בשמירת הגדרות אימות המקור"
+                },
+                "import": {
+                    "button": "ייבוא",
+                    "title": "ייבוא פריטים",
+                    "description": "העלו קובץ CSV או Excel. שום דבר לא נכתב עד שתאשרו את הייבוא.",
+                    "close": "סגירה",
+                    "dismiss": "הסתרה",
+                    "steps": {
+                        "upload": "העלאה",
+                        "mapping": "מיפוי",
+                        "preview": "תצוגה מקדימה",
+                        "confirm": "אישור",
+                        "results": "תוצאות"
+                    },
+                    "cancel": "ביטול",
+                    "back": "חזרה",
+                    "continue": "המשך",
+                    "confirmImport": "אישור הייבוא",
+                    "done": "סיום",
+                    "errors": {
+                        "fileType": "הקובץ חייב להיות ‎.csv, ‎.xls או ‎.xlsx",
+                        "validate": "לא ניתן היה לבדוק את הקובץ",
+                        "execute": "לא ניתן היה לבצע את הייבוא",
+                        "sample": "הורדת קובץ הדוגמה נכשלה",
+                        "sampleReason": "הורדת קובץ הדוגמה נכשלה: {reason}",
+                        "request": "הבקשה נכשלה ({status})"
+                    },
+                    "upload": {
+                        "checking": "קורא ובודק את הקובץ…",
+                        "drop": "גררו לכאן קובץ CSV או Excel",
+                        "or": "או",
+                        "browse": "בחירת קובץ",
+                        "limit": "עד {count} שורות לקובץ. CSV / XLSX / XLS בלבד.",
+                        "sampleHint": "צריכים נקודת התחלה?",
+                        "sampleCsv": "הורדת דוגמת CSV",
+                        "sampleExcel": "הורדת דוגמת Excel",
+                        "downloadingCsv": "מוריד CSV…",
+                        "downloadingExcel": "מוריד Excel…"
+                    },
+                    "mapping": {
+                        "intro": "שייכו כל עמודה בקובץ לשדה של פריט. שדות חובה: <code>name</code>, <code>description</code>, <code>source_url</code> ו-<code>category</code> (או <code>categories</code>).",
+                        "fileColumn": "עמודה בקובץ",
+                        "itemField": "שדה בפריט",
+                        "skip": "(דילוג)",
+                        "alreadyMapped": "כבר משויך"
+                    },
+                    "preview": {
+                        "total": "סך כל השורות",
+                        "valid": "תקינות",
+                        "invalid": "לא תקינות",
+                        "duplicates": "כפילויות",
+                        "note": "עדיין לא נכתב דבר. את הייבוא מאשרים בשלב הבא.",
+                        "row": "שורה",
+                        "status": "סטטוס",
+                        "problems": "שגיאות / אזהרות",
+                        "rowValid": "תקינה",
+                        "rowInvalid": "לא תקינה",
+                        "rowDuplicate": "כפולה",
+                        "duplicateOf": "כפילות של פריט קיים",
+                        "firstRows": "מוצגות {shown} השורות הראשונות מתוך {total}."
+                    },
+                    "confirm": {
+                        "intro": "הכול מוכן לייבוא. בחרו מה לעשות עם כפילויות ושדות חסרים, ולחצו על <strong>{action}</strong>.",
+                        "duplicates": "טיפול בכפילויות",
+                        "skip": "דילוג על כפילויות (מומלץ)",
+                        "update": "עדכון פריטים קיימים",
+                        "skipHint": "שורות כפולות שידולגו: {count}",
+                        "updateHint": "פריטים קיימים שיידרסו: {count}",
+                        "status": "סטטוס ברירת מחדל לפריטים חדשים",
+                        "pending": "בהמתנה",
+                        "published": "פורסם",
+                        "statusHint": "חל על שורות ללא סטטוס משלהן.",
+                        "summary": "סיכום",
+                        "create": "פריטים שייווצרו: <value>{count}</value>",
+                        "createOrUpdate": "פריטים שייווצרו או יעודכנו: <value>{count}</value>",
+                        "invalidRows": "שורות לא תקינות שידולגו: <value>{count}</value>",
+                        "duplicateRows": "שורות כפולות שידולגו: <value>{count}</value>",
+                        "commitNote": "למאגר הנתונים יתווסף commit אחד. אם האישור האוטומטי כבוי, תיפתח במקום זאת בקשת משיכה."
+                    },
+                    "results": {
+                        "completed": "הייבוא הושלם.",
+                        "created": "נוצרו",
+                        "updated": "עודכנו",
+                        "skipped": "דולגו",
+                        "errors": "שגיאות",
+                        "prOpened": "נפתחה בקשת משיכה מספר {number}",
+                        "prNote": "הפריטים יופיעו לאחר מיזוג בקשת המשיכה.",
+                        "directCommit": "הפריטים נשמרו ישירות בענף הראשי (האישור האוטומטי פועל).",
+                        "rowErrors": "שגיאות לפי שורה",
+                        "rowError": "<strong>שורה {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9497,6 +9588,19 @@
                         "tooLong": "מזהה יכול להכיל {max} תווים לכל היותר.",
                         "tooMany": "לכל היותר {max} מזהים לכל סוג."
                     }
+                },
+                "itemImportExport": {
+                    "title": "ייבוא וייצוא פריטים",
+                    "description": "ייבוא וייצוא פריטים בכמות גדולה בפורמט CSV או Excel.",
+                    "intro": "שתי האפשרויות כבויות כברירת מחדל. הפעילו אותן כדי להציג את תפריט הייצוא בדף הפריטים ואת אשף הייבוא.",
+                    "exportLabel": "הפעלת ייצוא פריטים",
+                    "importLabel": "הפעלת ייבוא פריטים",
+                    "maxRows": "מספר השורות המרבי לייבוא",
+                    "maxRowsHelp": "התקרה היא {max} וברירת המחדל היא {standard}. קבצים גדולים יותר נדחים לפני שנכתב דבר.",
+                    "save": "שמור הגדרות",
+                    "saved": "הגדרות הייבוא והייצוא נשמרו",
+                    "saveFailed": "לא ניתן היה לשמור את ההגדרות",
+                    "loadFailed": "לא ניתן היה לטעון את הגדרות הייבוא והייצוא"
                 }
             },
             "deploy": {

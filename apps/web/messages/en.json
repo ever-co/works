@@ -8596,6 +8596,97 @@
                     "saving": "Saving...",
                     "saveSuccess": "Source validation settings saved",
                     "saveFailed": "Failed to save source validation settings"
+                },
+                "import": {
+                    "button": "Import",
+                    "title": "Import items",
+                    "description": "Upload a CSV or Excel file. Nothing is written until you confirm the import.",
+                    "close": "Close",
+                    "dismiss": "Dismiss",
+                    "steps": {
+                        "upload": "Upload",
+                        "mapping": "Mapping",
+                        "preview": "Preview",
+                        "confirm": "Confirm",
+                        "results": "Results"
+                    },
+                    "cancel": "Cancel",
+                    "back": "Back",
+                    "continue": "Continue",
+                    "confirmImport": "Confirm Import",
+                    "done": "Done",
+                    "errors": {
+                        "fileType": "File must be .csv, .xls, or .xlsx",
+                        "validate": "Failed to validate file",
+                        "execute": "Failed to execute import",
+                        "sample": "Sample download failed",
+                        "sampleReason": "Sample download failed: {reason}",
+                        "request": "Request failed ({status})"
+                    },
+                    "upload": {
+                        "checking": "Reading and checking the file…",
+                        "drop": "Drag a CSV or Excel file here",
+                        "or": "or",
+                        "browse": "Browse file",
+                        "limit": "Max {count} rows per upload. CSV / XLSX / XLS only.",
+                        "sampleHint": "Need a starting point?",
+                        "sampleCsv": "Download sample CSV",
+                        "sampleExcel": "Download sample Excel",
+                        "downloadingCsv": "Downloading CSV…",
+                        "downloadingExcel": "Downloading Excel…"
+                    },
+                    "mapping": {
+                        "intro": "Map each column in your file to an item field. Required: <code>name</code>, <code>description</code>, <code>source_url</code>, and <code>category</code> (or <code>categories</code>).",
+                        "fileColumn": "File column",
+                        "itemField": "Item field",
+                        "skip": "(skip)",
+                        "alreadyMapped": "Already mapped"
+                    },
+                    "preview": {
+                        "total": "Total rows",
+                        "valid": "Valid",
+                        "invalid": "Invalid",
+                        "duplicates": "Duplicates",
+                        "note": "Nothing is written yet. You confirm the import in the next step.",
+                        "row": "Row",
+                        "status": "Status",
+                        "problems": "Errors / warnings",
+                        "rowValid": "Valid",
+                        "rowInvalid": "Invalid",
+                        "rowDuplicate": "Duplicate",
+                        "duplicateOf": "Duplicate of existing item",
+                        "firstRows": "Showing the first {shown} rows of {total}."
+                    },
+                    "confirm": {
+                        "intro": "Ready to import. Choose how duplicates and missing fields should be handled, then click <strong>{action}</strong>.",
+                        "duplicates": "Duplicate handling",
+                        "skip": "Skip duplicates (recommended)",
+                        "update": "Update existing items",
+                        "skipHint": "Duplicate rows to skip: {count}",
+                        "updateHint": "Existing items to overwrite: {count}",
+                        "status": "Default status for new items",
+                        "pending": "Pending",
+                        "published": "Published",
+                        "statusHint": "Applied to rows without an explicit status.",
+                        "summary": "Summary",
+                        "create": "Items to create: <value>{count}</value>",
+                        "createOrUpdate": "Items to create or update: <value>{count}</value>",
+                        "invalidRows": "Invalid rows to skip: <value>{count}</value>",
+                        "duplicateRows": "Duplicate rows to skip: <value>{count}</value>",
+                        "commitNote": "A single commit will be added to the data repository. If automatic approval is off, a pull request is opened instead."
+                    },
+                    "results": {
+                        "completed": "Import completed.",
+                        "created": "Created",
+                        "updated": "Updated",
+                        "skipped": "Skipped",
+                        "errors": "Errors",
+                        "prOpened": "Pull request #{number} opened",
+                        "prNote": "Items will appear after the pull request is merged.",
+                        "directCommit": "Items were committed directly to the main branch (automatic approval is on).",
+                        "rowErrors": "Per-row errors",
+                        "rowError": "<strong>Row {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9851,6 +9942,19 @@
                         "tooLong": "Identifiers can be at most {max} characters.",
                         "tooMany": "At most {max} identifiers per kind."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Item Import & Export",
+                    "description": "Bulk CSV / Excel import and export for items.",
+                    "intro": "Both are off by default. Turn them on to show the Export menu on the items page and the bulk import wizard.",
+                    "exportLabel": "Enable item export",
+                    "importLabel": "Enable item import",
+                    "maxRows": "Max rows per import upload",
+                    "maxRowsHelp": "Hard ceiling is {max}. Default is {standard}. Files above the limit are rejected before any write.",
+                    "save": "Save Settings",
+                    "saved": "Item import/export settings saved",
+                    "saveFailed": "Failed to save settings",
+                    "loadFailed": "Failed to load item import/export settings"
                 }
             },
             "deploy": {

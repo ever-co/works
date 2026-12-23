@@ -8098,6 +8098,97 @@
                     "saving": "저장 중...",
                     "saveSuccess": "소스 검증 설정이 저장되었습니다",
                     "saveFailed": "소스 검증 설정 저장에 실패했습니다"
+                },
+                "import": {
+                    "button": "가져오기",
+                    "title": "항목 가져오기",
+                    "description": "CSV 또는 Excel 파일을 업로드하세요. 가져오기를 확인하기 전에는 아무것도 기록되지 않습니다.",
+                    "close": "닫기",
+                    "dismiss": "숨기기",
+                    "steps": {
+                        "upload": "업로드",
+                        "mapping": "매핑",
+                        "preview": "미리 보기",
+                        "confirm": "확인",
+                        "results": "결과"
+                    },
+                    "cancel": "취소",
+                    "back": "이전",
+                    "continue": "계속",
+                    "confirmImport": "가져오기 확인",
+                    "done": "완료",
+                    "errors": {
+                        "fileType": "파일은 .csv, .xls 또는 .xlsx여야 합니다",
+                        "validate": "파일을 확인할 수 없습니다",
+                        "execute": "가져오기를 실행할 수 없습니다",
+                        "sample": "샘플을 다운로드하지 못했습니다",
+                        "sampleReason": "샘플을 다운로드하지 못했습니다: {reason}",
+                        "request": "요청에 실패했습니다({status})"
+                    },
+                    "upload": {
+                        "checking": "파일을 읽고 확인하는 중…",
+                        "drop": "CSV 또는 Excel 파일을 여기로 끌어 놓으세요",
+                        "or": "또는",
+                        "browse": "파일 선택",
+                        "limit": "업로드당 최대 {count}행. CSV / XLSX / XLS만 가능합니다.",
+                        "sampleHint": "시작할 양식이 필요하신가요?",
+                        "sampleCsv": "CSV 샘플 다운로드",
+                        "sampleExcel": "Excel 샘플 다운로드",
+                        "downloadingCsv": "CSV 다운로드 중…",
+                        "downloadingExcel": "Excel 다운로드 중…"
+                    },
+                    "mapping": {
+                        "intro": "파일의 각 열을 항목 필드에 연결하세요. 필수: <code>name</code>, <code>description</code>, <code>source_url</code>, <code>category</code>(또는 <code>categories</code>).",
+                        "fileColumn": "파일의 열",
+                        "itemField": "항목 필드",
+                        "skip": "(건너뛰기)",
+                        "alreadyMapped": "이미 연결됨"
+                    },
+                    "preview": {
+                        "total": "전체 행",
+                        "valid": "유효",
+                        "invalid": "유효하지 않음",
+                        "duplicates": "중복",
+                        "note": "아직 아무것도 기록되지 않았습니다. 다음 단계에서 가져오기를 확인합니다.",
+                        "row": "행",
+                        "status": "상태",
+                        "problems": "오류 / 경고",
+                        "rowValid": "유효",
+                        "rowInvalid": "유효하지 않음",
+                        "rowDuplicate": "중복",
+                        "duplicateOf": "기존 항목과 중복",
+                        "firstRows": "전체 {total}행 중 처음 {shown}행을 표시합니다."
+                    },
+                    "confirm": {
+                        "intro": "가져올 준비가 되었습니다. 중복과 누락된 필드를 어떻게 처리할지 선택한 다음 <strong>{action}</strong>을 클릭하세요.",
+                        "duplicates": "중복 처리",
+                        "skip": "중복 건너뛰기(권장)",
+                        "update": "기존 항목 업데이트",
+                        "skipHint": "건너뛸 중복 행: {count}",
+                        "updateHint": "덮어쓸 기존 항목: {count}",
+                        "status": "새 항목의 기본 상태",
+                        "pending": "대기 중",
+                        "published": "게시됨",
+                        "statusHint": "상태가 지정되지 않은 행에 적용됩니다.",
+                        "summary": "요약",
+                        "create": "생성할 항목: <value>{count}</value>",
+                        "createOrUpdate": "생성하거나 업데이트할 항목: <value>{count}</value>",
+                        "invalidRows": "건너뛸 유효하지 않은 행: <value>{count}</value>",
+                        "duplicateRows": "건너뛸 중복 행: <value>{count}</value>",
+                        "commitNote": "데이터 리포지토리에 커밋 하나가 추가됩니다. 자동 승인이 꺼져 있으면 대신 풀 리퀘스트가 열립니다."
+                    },
+                    "results": {
+                        "completed": "가져오기가 완료되었습니다.",
+                        "created": "생성됨",
+                        "updated": "업데이트됨",
+                        "skipped": "건너뜀",
+                        "errors": "오류",
+                        "prOpened": "풀 리퀘스트 #{number} 열림",
+                        "prNote": "풀 리퀘스트가 병합되면 항목이 표시됩니다.",
+                        "directCommit": "항목이 메인 브랜치에 바로 커밋되었습니다(자동 승인 켜짐).",
+                        "rowErrors": "행별 오류",
+                        "rowError": "<strong>{row}행:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "식별자는 최대 {max}자까지 입력할 수 있습니다.",
                         "tooMany": "유형별 식별자는 최대 {max}개입니다."
                     }
+                },
+                "itemImportExport": {
+                    "title": "항목 가져오기 및 내보내기",
+                    "description": "CSV 또는 Excel로 항목을 한꺼번에 가져오고 내보냅니다.",
+                    "intro": "둘 다 기본적으로 꺼져 있습니다. 켜면 항목 페이지에 내보내기 메뉴와 가져오기 마법사가 표시됩니다.",
+                    "exportLabel": "항목 내보내기 사용",
+                    "importLabel": "항목 가져오기 사용",
+                    "maxRows": "가져오기당 최대 행 수",
+                    "maxRowsHelp": "상한은 {max}, 기본값은 {standard}입니다. 제한을 넘는 파일은 기록 전에 거부됩니다.",
+                    "save": "설정 저장",
+                    "saved": "가져오기 및 내보내기 설정을 저장했습니다",
+                    "saveFailed": "설정을 저장하지 못했습니다",
+                    "loadFailed": "가져오기 및 내보내기 설정을 불러오지 못했습니다"
                 }
             },
             "deploy": {

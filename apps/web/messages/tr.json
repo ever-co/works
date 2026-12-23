@@ -8098,6 +8098,97 @@
                     "saving": "Kaydediliyor...",
                     "saveSuccess": "Kaynak doğrulama ayarları kaydedildi",
                     "saveFailed": "Kaynak doğrulama ayarları kaydedilemedi"
+                },
+                "import": {
+                    "button": "İçe aktar",
+                    "title": "Öğeleri içe aktar",
+                    "description": "Bir CSV veya Excel dosyası yükleyin. Siz içe aktarmayı onaylayana kadar hiçbir şey yazılmaz.",
+                    "close": "Kapat",
+                    "dismiss": "Gizle",
+                    "steps": {
+                        "upload": "Yükleme",
+                        "mapping": "Eşleme",
+                        "preview": "Önizleme",
+                        "confirm": "Onay",
+                        "results": "Sonuçlar"
+                    },
+                    "cancel": "İptal",
+                    "back": "Geri",
+                    "continue": "Devam Et",
+                    "confirmImport": "İçe aktarmayı onayla",
+                    "done": "Bitti",
+                    "errors": {
+                        "fileType": "Dosya .csv, .xls veya .xlsx olmalıdır",
+                        "validate": "Dosya kontrol edilemedi",
+                        "execute": "İçe aktarma çalıştırılamadı",
+                        "sample": "Örnek dosya indirilemedi",
+                        "sampleReason": "Örnek dosya indirilemedi: {reason}",
+                        "request": "İstek başarısız oldu ({status})"
+                    },
+                    "upload": {
+                        "checking": "Dosya okunuyor ve kontrol ediliyor…",
+                        "drop": "Bir CSV veya Excel dosyasını buraya sürükleyin",
+                        "or": "veya",
+                        "browse": "Dosya seç",
+                        "limit": "Yükleme başına en fazla {count} satır. Yalnızca CSV / XLSX / XLS.",
+                        "sampleHint": "Bir başlangıç noktasına mı ihtiyacınız var?",
+                        "sampleCsv": "Örnek CSV indir",
+                        "sampleExcel": "Örnek Excel indir",
+                        "downloadingCsv": "CSV indiriliyor…",
+                        "downloadingExcel": "Excel indiriliyor…"
+                    },
+                    "mapping": {
+                        "intro": "Dosyanızdaki her sütunu bir öğe alanıyla eşleyin. Zorunlu: <code>name</code>, <code>description</code>, <code>source_url</code> ve <code>category</code> (veya <code>categories</code>).",
+                        "fileColumn": "Dosya sütunu",
+                        "itemField": "Öğe alanı",
+                        "skip": "(atla)",
+                        "alreadyMapped": "Zaten eşlendi"
+                    },
+                    "preview": {
+                        "total": "Toplam satır",
+                        "valid": "Geçerli",
+                        "invalid": "Geçersiz",
+                        "duplicates": "Yinelenen",
+                        "note": "Henüz hiçbir şey yazılmadı. İçe aktarmayı sonraki adımda onaylarsınız.",
+                        "row": "Satır",
+                        "status": "Durum",
+                        "problems": "Hatalar / uyarılar",
+                        "rowValid": "Geçerli",
+                        "rowInvalid": "Geçersiz",
+                        "rowDuplicate": "Yinelenen",
+                        "duplicateOf": "Mevcut bir öğenin yinelemesi",
+                        "firstRows": "Toplam {total} satırın ilk {shown} satırı gösteriliyor."
+                    },
+                    "confirm": {
+                        "intro": "İçe aktarmaya hazır. Yinelenenlerle ve eksik alanlarla ne yapılacağını seçin, ardından <strong>{action}</strong> düğmesine tıklayın.",
+                        "duplicates": "Yinelenenlerin işlenmesi",
+                        "skip": "Yinelenenleri atla (önerilir)",
+                        "update": "Mevcut öğeleri güncelle",
+                        "skipHint": "Atlanacak yinelenen satırlar: {count}",
+                        "updateHint": "Üzerine yazılacak mevcut öğeler: {count}",
+                        "status": "Yeni öğelerin varsayılan durumu",
+                        "pending": "Beklemede",
+                        "published": "Yayınlandı",
+                        "statusHint": "Kendi durumu olmayan satırlara uygulanır.",
+                        "summary": "Özet",
+                        "create": "Oluşturulacak öğeler: <value>{count}</value>",
+                        "createOrUpdate": "Oluşturulacak veya güncellenecek öğeler: <value>{count}</value>",
+                        "invalidRows": "Atlanacak geçersiz satırlar: <value>{count}</value>",
+                        "duplicateRows": "Atlanacak yinelenen satırlar: <value>{count}</value>",
+                        "commitNote": "Veri deposuna tek bir commit eklenir. Otomatik onay kapalıysa bunun yerine bir Pull Request açılır."
+                    },
+                    "results": {
+                        "completed": "İçe aktarma tamamlandı.",
+                        "created": "Oluşturuldu",
+                        "updated": "Güncellendi",
+                        "skipped": "Atlandı",
+                        "errors": "Hatalar",
+                        "prOpened": "Pull Request #{number} açıldı",
+                        "prNote": "Öğeler, Pull Request birleştirildikten sonra görünür.",
+                        "directCommit": "Öğeler doğrudan ana dala işlendi (otomatik onay açık).",
+                        "rowErrors": "Satır bazında hatalar",
+                        "rowError": "<strong>Satır {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "Tanımlayıcılar en fazla {max} karakter olabilir.",
                         "tooMany": "Tür başına en fazla {max} tanımlayıcı."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Öğe İçe ve Dışa Aktarma",
+                    "description": "Öğeleri CSV veya Excel olarak toplu içe ve dışa aktarın.",
+                    "intro": "İkisi de varsayılan olarak kapalıdır. Öğeler sayfasında dışa aktarma menüsünü ve içe aktarma sihirbazını göstermek için açın.",
+                    "exportLabel": "Öğe dışa aktarmayı etkinleştir",
+                    "importLabel": "Öğe içe aktarmayı etkinleştir",
+                    "maxRows": "İçe aktarma başına en fazla satır",
+                    "maxRowsHelp": "Üst sınır {max}, varsayılan değer {standard}. Sınırı aşan dosyalar hiçbir şey yazılmadan reddedilir.",
+                    "save": "Ayarları Kaydet",
+                    "saved": "İçe ve dışa aktarma ayarları kaydedildi",
+                    "saveFailed": "Ayarlar kaydedilemedi",
+                    "loadFailed": "İçe ve dışa aktarma ayarları yüklenemedi"
                 }
             },
             "deploy": {

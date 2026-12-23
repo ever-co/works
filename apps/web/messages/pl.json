@@ -8098,6 +8098,97 @@
                     "saving": "Zapisywanie...",
                     "saveSuccess": "Ustawienia walidacji źródeł zapisane",
                     "saveFailed": "Nie udało się zapisać ustawień walidacji źródeł"
+                },
+                "import": {
+                    "button": "Importuj",
+                    "title": "Importuj elementy",
+                    "description": "Prześlij plik CSV lub Excel. Nic nie zostanie zapisane, dopóki nie potwierdzisz importu.",
+                    "close": "Zamknij",
+                    "dismiss": "Odrzuć",
+                    "steps": {
+                        "upload": "Przesyłanie",
+                        "mapping": "Mapowanie",
+                        "preview": "Podgląd",
+                        "confirm": "Potwierdzenie",
+                        "results": "Wyniki"
+                    },
+                    "cancel": "Anuluj",
+                    "back": "Wstecz",
+                    "continue": "Kontynuuj",
+                    "confirmImport": "Potwierdź import",
+                    "done": "Gotowe",
+                    "errors": {
+                        "fileType": "Plik musi mieć format .csv, .xls lub .xlsx",
+                        "validate": "Nie udało się sprawdzić pliku",
+                        "execute": "Nie udało się wykonać importu",
+                        "sample": "Nie udało się pobrać przykładu",
+                        "sampleReason": "Nie udało się pobrać przykładu: {reason}",
+                        "request": "Żądanie nie powiodło się ({status})"
+                    },
+                    "upload": {
+                        "checking": "Odczytywanie i sprawdzanie pliku…",
+                        "drop": "Przeciągnij tutaj plik CSV lub Excel",
+                        "or": "lub",
+                        "browse": "Wybierz plik",
+                        "limit": "Limit wierszy na plik: {count}. Tylko CSV / XLSX / XLS.",
+                        "sampleHint": "Potrzebujesz punktu wyjścia?",
+                        "sampleCsv": "Pobierz przykład CSV",
+                        "sampleExcel": "Pobierz przykład Excel",
+                        "downloadingCsv": "Pobieranie CSV…",
+                        "downloadingExcel": "Pobieranie pliku Excel…"
+                    },
+                    "mapping": {
+                        "intro": "Przypisz każdą kolumnę pliku do pola elementu. Wymagane: <code>name</code>, <code>description</code>, <code>source_url</code> i <code>category</code> (lub <code>categories</code>).",
+                        "fileColumn": "Kolumna pliku",
+                        "itemField": "Pole elementu",
+                        "skip": "(pomiń)",
+                        "alreadyMapped": "Już przypisane"
+                    },
+                    "preview": {
+                        "total": "Wszystkie wiersze",
+                        "valid": "Prawidłowe",
+                        "invalid": "Nieprawidłowe",
+                        "duplicates": "Duplikaty",
+                        "note": "Nic jeszcze nie zapisano. Import potwierdzisz w następnym kroku.",
+                        "row": "Wiersz",
+                        "status": "Status",
+                        "problems": "Błędy / ostrzeżenia",
+                        "rowValid": "Prawidłowy",
+                        "rowInvalid": "Nieprawidłowy",
+                        "rowDuplicate": "Duplikat",
+                        "duplicateOf": "Duplikat istniejącego elementu",
+                        "firstRows": "Pokazano początkowe wiersze: {shown} z {total}."
+                    },
+                    "confirm": {
+                        "intro": "Wszystko gotowe do importu. Wybierz, co zrobić z duplikatami i brakującymi polami, a potem kliknij <strong>{action}</strong>.",
+                        "duplicates": "Obsługa duplikatów",
+                        "skip": "Pomiń duplikaty (zalecane)",
+                        "update": "Zaktualizuj istniejące elementy",
+                        "skipHint": "Zduplikowane wiersze do pominięcia: {count}",
+                        "updateHint": "Istniejące elementy do nadpisania: {count}",
+                        "status": "Domyślny status nowych elementów",
+                        "pending": "Oczekujący",
+                        "published": "Opublikowany",
+                        "statusHint": "Dotyczy wierszy bez własnego statusu.",
+                        "summary": "Podsumowanie",
+                        "create": "Elementy do utworzenia: <value>{count}</value>",
+                        "createOrUpdate": "Elementy do utworzenia lub zaktualizowania: <value>{count}</value>",
+                        "invalidRows": "Nieprawidłowe wiersze do pominięcia: <value>{count}</value>",
+                        "duplicateRows": "Zduplikowane wiersze do pominięcia: <value>{count}</value>",
+                        "commitNote": "Do repozytorium danych trafi jeden commit. Jeśli automatyczne zatwierdzanie jest wyłączone, zamiast tego zostanie otwarty Pull Request."
+                    },
+                    "results": {
+                        "completed": "Import zakończony.",
+                        "created": "Utworzone",
+                        "updated": "Zaktualizowane",
+                        "skipped": "Pominięte",
+                        "errors": "Błędy",
+                        "prOpened": "Otwarto Pull Request #{number}",
+                        "prNote": "Elementy pojawią się po scaleniu Pull Requesta.",
+                        "directCommit": "Elementy zapisano bezpośrednio w głównej gałęzi (automatyczne zatwierdzanie jest włączone).",
+                        "rowErrors": "Błędy w wierszach",
+                        "rowError": "<strong>Wiersz {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "Identyfikatory mogą mieć maksymalnie {max} znaków.",
                         "tooMany": "Maksymalnie {max} identyfikatorów na rodzaj."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Import i eksport elementów",
+                    "description": "Zbiorczy import i eksport elementów w formacie CSV lub Excel.",
+                    "intro": "Obie funkcje są domyślnie wyłączone. Włącz je, aby pokazać menu eksportu na stronie elementów i kreator importu.",
+                    "exportLabel": "Włącz eksport elementów",
+                    "importLabel": "Włącz import elementów",
+                    "maxRows": "Maksymalna liczba wierszy na import",
+                    "maxRowsHelp": "Górny limit to {max}, a wartość domyślna to {standard}. Większe pliki są odrzucane, zanim cokolwiek zostanie zapisane.",
+                    "save": "Zapisz ustawienia",
+                    "saved": "Zapisano ustawienia importu i eksportu",
+                    "saveFailed": "Nie udało się zapisać ustawień",
+                    "loadFailed": "Nie udało się wczytać ustawień importu i eksportu"
                 }
             },
             "deploy": {
