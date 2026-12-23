@@ -301,10 +301,8 @@ describe('loadNpmPackageClient', () => {
         });
 
         it('unpacks a package with many files', async () => {
-            const names = Array.from(
-                { length: 200 },
-                (_, index) => `dist/${index % 10}/${index}.js`,
-            );
+            // `tar` writes 16 files at one time.
+            const names = Array.from({ length: 40 }, (_, index) => `dist/${index % 5}/${index}.js`);
 
             const dest = await unpack(names.map((name) => file(`package/${name}`, name)));
 
