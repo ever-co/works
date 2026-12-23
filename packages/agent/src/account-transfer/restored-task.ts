@@ -1,6 +1,7 @@
 import { TaskStatus } from '../entities/task.entity';
 import type { TaskChatMessage } from '../entities/task-chat-message.entity';
 import { assertTaskChatBody } from '../tasks-domain/task-chat-body';
+import { looksLikeEmailAddress } from '../tasks-domain/task-chat-author-names';
 import { withoutNulCharacters } from '../utils/sanitize.util';
 import type { ExportedTask, ExportedTaskChatMessage } from './agents-skills-tasks-types';
 
@@ -12,8 +13,6 @@ export const RESTORED_AUTHOR_NAME_LIMIT = 80;
 
 /** How many chat messages of one Task an import writes: the newest ones. */
 export const RESTORED_CHAT_MESSAGES_PER_TASK = 500;
-
-const EMAIL_ADDRESS = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * The status a Task of the file keeps when it is imported: done or cancelled. Every other
@@ -93,7 +92,7 @@ function authorPrefix(authorName: unknown): string {
     if (name.length === 0) {
         return '';
     }
-    if (EMAIL_ADDRESS.test(name)) {
+    if (looksLikeEmailAddress(name)) {
         return '';
     }
     const shortened = [...name].slice(0, RESTORED_AUTHOR_NAME_LIMIT).join('');
