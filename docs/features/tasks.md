@@ -209,8 +209,9 @@ On `/tasks`, each Kanban column loads on its own: its first 50 cards, **Show N m
 Columns read **Backlog · To do · In progress · In review · Blocked · Done · Cancelled**.
 
 - **Drag a card** to another column to transition it. Columns that the state machine does not allow simply refuse the drop.
-- **Move →** on a card lists the same legal destinations as a menu.
-- **Run** dispatches the Task to an Agent (see below). With a card focused, pressing **`r`** does the same thing.
+- **Move →** on a card lists the same legal destinations as a menu. The arrow keys, `Enter` and `Escape` work in it, and typing a letter finds a status.
+- **A refused move** puts the card back in its column and says why on the card, for example that the Task still has open blockers. The Task detail page says it too.
+- **Run** dispatches the Task to an Agent (see below). With a card focused, pressing **`r`** does the same thing, except while its **Move →** menu is open.
 - **Run all** appears in the Backlog, Todo and In Progress column headers only, and only while that column holds at least one card. It runs at most **20** Tasks from the top of that column. Each one reports its own outcome — one failing never stops the others — and the column prints a `started/total` summary underneath its header.
 - Cards carrying a branch, a pull request or a change count show a **± diff** affordance that opens a preview of the branch's changes.
 
@@ -323,10 +324,6 @@ The right rail's **Agent** picker on Task detail writes that Task-level Agent, s
 
 :::caution The Work's default Agent is not part of this fan-out
 **Run** will fall back to the Work's default Agent or a Work-scoped Agent; moving the Task to In progress will not. That is why the board opens the agent picker whenever you move a card into In Progress — by drag or from the card's **Move →** menu, both go through the same handler — unless the Task has an assignee row or its own Agent. A Work default alone would move the card and start nothing.
-:::
-
-:::note This path was silently broken until EW-054
-The fan-out used to iterate assignee rows only and give up when there were none. Assignee rows can only be created through the API, so the ordinary flow — pick an Agent on the detail page, move the Task to In progress — moved the card and started nothing, with no error and no log. It now falls back to the Task's own Agent.
 :::
 
 Other things that happen around a run:
