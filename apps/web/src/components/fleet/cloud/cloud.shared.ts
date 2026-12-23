@@ -5,7 +5,6 @@ import {
     FLEET_CLOUD_IDLE_MIN_HOURS,
     FLEET_CLOUD_UNENROLLED_AFTER_MIN,
     clampFleetCloudIdleHours,
-    formatFleetCloudMoney,
     isFleetCloudIdlePolicyMode,
     type FleetCloudIdlePolicy,
     type FleetCloudIdlePolicyMode,
@@ -18,6 +17,7 @@ import {
     type FleetNodeCloudView,
     type FleetNodeView,
 } from '@ever-works/contracts';
+import { formatMoney, WHOLE_AMOUNT } from '@/lib/utils/money';
 
 /**
  * Cloud computers (FL-17) — the pure half of the web surface: what a row, the
@@ -30,13 +30,20 @@ export function isCloudComputer(node: Pick<FleetNodeView, 'cloud' | 'origin'>): 
     return Boolean(node.cloud) || node.origin === 'cloud';
 }
 
-/** `$24` / `$0.036` in the provider's currency. */
-export function money(cents: number, currency?: string): string {
-    return formatFleetCloudMoney(cents, { currency });
+/** `$24`, `$2.84` in the provider's currency: no decimals when there is nothing after the point. */
+export function money(cents: number, currency: string | undefined, locale: string): string {
+    const amount = Number.isFinite(cents) ? cents / 100 : 0;
+    const isWhole = amount >= 1 && Math.abs(amount - Math.round(amount)) < 0.005;
+    return formatMoney(amount, currency ?? 'usd', locale, isWhole ? WHOLE_AMOUNT : undefined);
 }
 
-export function hourly(cents: number, currency?: string): string {
-    return formatFleetCloudMoney(cents, { currency, perHour: true });
+export function hourly(cents: number, currency: string | undefined, locale: string): string {
+    const amount = Number.isFinite(cents) ? cents / 100 : 0;
+    const digits = amount >= 1 ? 2 : 3;
+    return formatMoney(amount, currency ?? 'usd', locale, {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+    });
 }
 
 /** `2 GB`, `512 MB`. */
@@ -190,9 +197,10 @@ export function withOptionDefaults(form: CloudForm, options: FleetCloudOptionsVi
 /** "Create · $24/mo" — the Create button carries the price (spec §0, FR-6). */
 export function createLabelPrice(
     size: FleetCloudSizeView | null,
-    currency?: string,
+    currency: string | undefined,
+    locale: string,
 ): string | null {
-    return size ? money(size.priceMonthlyCents, currency) : null;
+    return size ? money(size.priceMonthlyCents, currency, locale) : null;
 }
 
 /** The current monthly price an `invalid` refusal carried (the price changed, spec U9), or null. */

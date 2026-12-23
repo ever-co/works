@@ -305,8 +305,8 @@ test.describe('Tasks board — reflects API data (seeded UI)', () => {
             .first();
         await expect(card).toBeVisible({ timeout: 30_000 });
         await expect(card.getByText(created.slug, { exact: true })).toBeVisible();
-        // status badge renders `status.replace('_',' ')` → "backlog".
-        await expect(card.getByText('backlog', { exact: true })).toBeVisible();
+        // The status badge names the status in the language of the page.
+        await expect(card.getByText('Backlog', { exact: true })).toBeVisible();
         // no description was provided → placeholder copy.
         await expect(card.getByText('No description yet')).toBeVisible();
     });

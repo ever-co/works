@@ -59,7 +59,7 @@ import { MissionGoalsPanel, type AttachableGoalOption } from './MissionGoalsPane
 import { BudgetSummaryCard } from '@/components/budgets';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
-import { MissionEditDialog } from './MissionEditDialog';
+import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
     Dialog,
@@ -213,6 +213,10 @@ export function MissionDetailClient({
     const [editOpen, setEditOpen] = useState(false);
     const [cloneOpen, setCloneOpen] = useState(false);
     const [cloneTitleDraft, setCloneTitleDraft] = useState('');
+    const copyTitle = t('clone.copyOf', { title: mission.title }).slice(
+        0,
+        MISSION_TITLE_MAX_LENGTH,
+    );
 
     const [deleteOpen, setDeleteOpen] = useState(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -336,7 +340,7 @@ export function MissionDetailClient({
                 try {
                     toast.success(t(key));
                 } catch {
-                    toast.success(`Run now: ${result.status}`);
+                    toast.success(t('toasts.runNowStatus', { status: result.status }));
                 }
             } catch (err) {
                 toast.error(err instanceof Error ? err.message : t('toasts.runNowError'));
@@ -349,7 +353,7 @@ export function MissionDetailClient({
             try {
                 const result = await cloneMissionAction(
                     mission.id,
-                    cloneTitleDraft.trim() || undefined,
+                    cloneTitleDraft.trim() || copyTitle,
                 );
                 toast.success(
                     t('toasts.cloned', {
@@ -860,8 +864,8 @@ export function MissionDetailClient({
                         <Input
                             value={cloneTitleDraft}
                             onChange={(e) => setCloneTitleDraft(e.target.value)}
-                            placeholder={`Copy of ${mission.title}`}
-                            maxLength={200}
+                            placeholder={copyTitle}
+                            maxLength={MISSION_TITLE_MAX_LENGTH}
                         />
                     </label>
                     <DialogFooter>

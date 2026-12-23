@@ -1447,7 +1447,8 @@
                 "ideas": "Pomysły",
                 "works": "Works",
                 "sites": "Strony"
-            }
+            },
+            "add": "Dodaj"
         },
         "missionsPage": {
             "title": "Misje",
@@ -1540,7 +1541,8 @@
                 "apply": "Zastosuj",
                 "reset": "Resetuj",
                 "status": "Status"
-            }
+            },
+            "loadFailed": "Nie udało się wczytać Misji."
         },
         "memoryPage": {
             "files": {
@@ -1668,7 +1670,8 @@
                 "open": "Otwarta",
                 "subtitle": "Co agenci pamiętają ze swoich uruchomień — odrębnie od przesłanych dokumentów.",
                 "title": "Pamięć agentów",
-                "unavailable": "Nie włączono dostawcy pamięci agentów."
+                "unavailable": "Nie włączono dostawcy pamięci agentów.",
+                "unavailableHint": "Aby go użyć, włącz wtyczkę pamięci agentów na stronie {plugins}."
             },
             "review": {
                 "accept": "Akceptuj",
@@ -2861,7 +2864,14 @@
                 "confirmBody": "Zadanie „{title}” zostanie usunięte z tej listy. Samo Zadanie zostaje zachowane i można je dodać ponownie później.",
                 "confirmCancel": "Anuluj",
                 "confirmSubmit": "Usuń",
-                "confirmPending": "Usuwanie…"
+                "confirmPending": "Usuwanie…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Tytuł",
+                    "status": "Status",
+                    "priority": "Priorytet",
+                    "updated": "Zaktualizowano"
+                }
             },
             "list": {
                 "newTask": "Nowe Zadanie",
@@ -3004,7 +3014,7 @@
                     "parkedHint": "To uruchomienie jest wstrzymane. Wznów je, aby kontynuować tę samą sesję, opcjonalnie z nową instrukcją.",
                     "waitingForAnswer": "Agent wstrzymał to uruchomienie z pytaniem do Ciebie.",
                     "answerInInbox": "Odpowiedz w Skrzynce odbiorczej",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Odpowiedz na pytanie tutaj, w rozmowie zadania, lub w Skrzynce odbiorczej, aby kontynuować na tej samej gałęzi. Jeśli chcesz porzucić to uruchomienie, zarchiwizuj pytanie w Skrzynce odbiorczej.",
                     "steerPlaceholder": "Napisz do działającego agenta…",
                     "resumePlaceholder": "Opcjonalna instrukcja do wznowienia…",
                     "steer": "Pokieruj",
@@ -3283,7 +3293,38 @@
                 "section": "Aktywność",
                 "empty": "Nie zarejestrowano jeszcze aktywności dla tego Zadania.",
                 "viewRuns": "Zobacz uruchomienia",
-                "truncated": "Wyświetlono wpisy: {shown} z {total}"
+                "truncated": "Wyświetlono wpisy: {shown} z {total}",
+                "rows": {
+                    "created": "Utworzono",
+                    "deleted": "Usunięto",
+                    "edited": "Edytowano",
+                    "changed": "Zmieniono: {fields}",
+                    "fields": {
+                        "title": "tytuł",
+                        "description": "opis",
+                        "priority": "priorytet",
+                        "labels": "etykiety",
+                        "parentTaskId": "zadanie nadrzędne",
+                        "requireAllApprovers": "reguła zatwierdzania",
+                        "estimateMinutes": "szacunek",
+                        "dueAt": "termin",
+                        "startAt": "data rozpoczęcia"
+                    },
+                    "scheduled": "Uruchomienie zaplanowane na {time}",
+                    "unscheduled": "Usunięto zaplanowane uruchomienie",
+                    "moved": "Przeniesiono z {from} do {to}",
+                    "runStarted": "Uruchomienie rozpoczęte z agentem",
+                    "runWaiting": "Uruchomienie z agentem czeka na start",
+                    "runNotStarted": "Uruchomienie z agentem nie rozpoczęło się",
+                    "assigneeAdded": "Dodano wykonawcę",
+                    "assigneeRemoved": "Usunięto wykonawcę",
+                    "blockerAdded": "Zablokowane przez inne zadanie",
+                    "blockerRemoved": "Już nie jest zablokowane przez inne zadanie",
+                    "instanceCreated": "Powtórzenie rozpoczęte teraz",
+                    "commented": "Dodano komentarz",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Zadanie"
+                }
             },
             "templates": {
                 "workflowsSection": "Moje przepływy pracy",
@@ -3444,7 +3485,20 @@
                 "pickAgent": "Wybierz, który agent ma wykonać to zadanie.",
                 "alreadyInFlight": "Dla tego agenta trwa już inne uruchomienie.",
                 "runFailed": "Uruchomienie nie powiodło się.",
-                "refusedFallback": "Uruchomienie się nie rozpoczęło."
+                "refusedFallback": "Uruchomienie się nie rozpoczęło.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Uruchomienie się nie rozpoczęło: w tej instalacji nie skonfigurowano środowiska wykonawczego zadań w tle. Skonfiguruj je, a potem uruchom zadanie ponownie.",
+                    "agentNotFound": "Uruchomienie się nie rozpoczęło: nie znaleziono tego agenta. Wybierz innego.",
+                    "appChangesPaused": "Operator wstrzymał zmiany w aplikacjach. Twoje zadania i historia są zachowane; spróbuj ponownie, gdy zmiany zostaną wznowione.",
+                    "noCommitPermission": "Ten agent nie może tworzyć commitów, a zmiany w aplikacji zawsze przechodzą przez gałąź.",
+                    "noIsolatedRuntime": "Kod tej aplikacji może działać tylko na jednej z Twoich maszyn albo w izolowanej piaskownicy, a żadna nie jest skonfigurowana.",
+                    "noEligibleMachine": "Żadna z Twoich maszyn nie może teraz przyjąć tej zmiany w aplikacji: żadna nie ma tego, co jest potrzebne. Skonfiguruj maszynę albo uruchom to zadanie w izolowanej piaskownicy.",
+                    "missionAgentCannotOpenPullRequests": "To zadanie należy do misji, a jego Work jest repozytorium. Działa tylko z agentem, który może tworzyć commity i otwierać pull requesty.",
+                    "missionTaskIsolationOff": "To zadanie należy do misji, a jego Work jest repozytorium. Działa tylko wtedy, gdy izolacja zadań tego Work jest włączona.",
+                    "missionAgentsMayMerge": "Zasady scalania tego Work pozwalają agentom scalać własne pull requesty, a misja na to nie zezwala. Jej zadania nie są uruchamiane.",
+                    "missionWorkUnreadable": "Nie udało się odczytać Work tego zadania, więc nic nie zostało uruchomione. Spróbuj ponownie.",
+                    "containmentDowngrade": "Ta maszyna wykonuje zmiany w aplikacji bez izolowanego katalogu domowego. Zezwól na to jeden raz albo uruchom to zadanie w izolowanej piaskownicy."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Rozpoczęto uruchomienie.",
@@ -3473,7 +3527,53 @@
                 "answerRecorded": "Zapisano jako Twoją odpowiedź na pytanie, ale nie dotarła ona do żadnego uruchomienia. Wznów uruchomienie, aby kontynuować.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej."
-            }
+            },
+            "changesSheet": {
+                "title": "Zmiany",
+                "files": "{count, plural, one {1 plik} few {# pliki} many {# plików} other {# plików}}",
+                "label": "Zmiany w Zadaniu",
+                "loading": "Wczytywanie różnic…",
+                "patchOmitted": "Pominięto łatkę: odpowiedź osiągnęła maksymalny rozmiar.",
+                "cappedLink": "Ten podgląd jest skrócony. <link>Otwórz pełne różnice w pull requeście</link>.",
+                "capped": "Ten podgląd jest skrócony. Otwórz gałąź u dostawcy Git, aby zobaczyć pełne różnice.",
+                "empty": "Na tej gałęzi nie ma jeszcze zmian w plikach.",
+                "errors": {
+                    "notFound": "To Zadanie nie ma jeszcze gałęzi ani pull requesta do porównania.",
+                    "providerUnavailable": "Połączony dostawca Git nie udostępnia różnic. Połącz dostawcę, który to obsługuje, albo otwórz pull request bezpośrednio.",
+                    "failed": "Nie udało się wczytać różnic. Spróbuj ponownie za chwilę."
+                }
+            },
+            "runHistory": {
+                "title": "Uruchomienia",
+                "pages": "Strony historii uruchomień",
+                "range": "Uruchomienia {from}–{to}",
+                "viewLogs": "Zobacz logi"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "nie znaleziono u dostawcy Git (usunięty lub niewidoczny już dla połączenia)",
+                "blocked": "zablokowany przez ochronę zmian w App Work, nie scalaj go w tej postaci",
+                "states": {
+                    "open": "otwarty",
+                    "draft": "szkic",
+                    "merged": "scalony",
+                    "closed": "zamknięty",
+                    "notFound": "nie znaleziono"
+                },
+                "refused": "odrzucony",
+                "checks": {
+                    "passing": "kontrole zaliczone",
+                    "failing": "kontrole niezaliczone",
+                    "pending": "kontrole w toku",
+                    "unknown": "nie zgłoszono kontroli"
+                },
+                "failingChecks": "Niezaliczone: {names}"
+            },
+            "templatesPage": {
+                "title": "Szablony zadań",
+                "description": "Gotowe wzory Zadań (selekcja błędów, przegląd tygodnia, lista kontrolna wydania) z ustawionym już statusem, etykietami i podzadaniami."
+            },
+            "taskTitle": "Zadanie"
         },
         "skillsPage": {
             "title": "Umiejętności",
@@ -3559,7 +3659,19 @@
                         "config": "Konfiguracja",
                         "asset": "Zasób"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Strefa niebezpieczeństwa",
+                    "cancel": "Anuluj",
+                    "body": "Usunięcie Umiejętności jest trwałe. Jej powiązania są usuwane automatycznie.",
+                    "confirm": "Potwierdź usunięcie",
+                    "delete": "Usuń tę Umiejętność",
+                    "failed": "Nie udało się usunąć"
+                },
+                "saveFailed": "Nie udało się zapisać",
+                "targetRequired": "Najpierw wybierz obiekt docelowy.",
+                "bindFailed": "Nie udało się powiązać",
+                "unbindFailed": "Nie udało się usunąć powiązania"
             },
             "tabs": {
                 "label": "Sekcje umiejętności",
@@ -3749,6 +3861,12 @@
                 "provenanceCatalogLong": "Zainstalowana z katalogu jako „{slug}”, wersja {version}.",
                 "provenanceCapturedLong": "Szkic utworzony na podstawie uruchomienia.",
                 "openRun": "Otwórz to uruchomienie"
+            },
+            "skillTitle": "Umiejętność",
+            "slashCommands": "Polecenia z ukośnikiem dla umiejętności",
+            "templatesPage": {
+                "title": "Szablony umiejętności",
+                "description": "Teksty Umiejętności do wielokrotnego użytku (konwencje, materiały źródłowe, przewodniki stylu), które Twoi Agenci mogą dołączać przez powiązania."
             }
         },
         "templatesPage": {
@@ -4081,7 +4199,8 @@
                 "description": "Pełny fork: kopiuje metadane oraz nieodrzucone Pomysły (jako oczekujące). Works NIE są klonowane: pozostają dołączone do źródłowej Misji.",
                 "titleLabel": "Tytuł nowej Misji (opcjonalnie)",
                 "cancel": "Anuluj",
-                "confirm": "Sklonuj Misję"
+                "confirm": "Sklonuj Misję",
+                "copyOf": "Kopia: {title}"
             },
             "completeDialog": {
                 "title": "Zakończ tę Misję",
@@ -4125,7 +4244,8 @@
                     "tasks-filed": "Zadania zapisane w App Works lub Repository Works misji.",
                     "no-tasks": "Brak nowych zadań do zapisania w App Works lub Repository Works misji.",
                     "spawned-and-tasks-filed": "Utworzono nowe pomysły i zapisano zadania w App Works lub Repository Works misji."
-                }
+                },
+                "runNowStatus": "Uruchom teraz: {status}"
             },
             "goals": {
                 "title": "Cele",
@@ -4194,6 +4314,13 @@
                 "neverRan": "Nigdy nie uruchomiony",
                 "viaStandingTasks": "Stałe zadania w {name}",
                 "viaStandingTasksUnnamed": "Stałe zadania w dołączonym Work"
+            },
+            "agentsTab": {
+                "title": "Agenci",
+                "newAgent": "Nowy Agent",
+                "pageTitle": "Agenci: Misja",
+                "subtitle": "Agenci przypisani do tej Misji.",
+                "empty": "Do tej Misji nie przypisano jeszcze Agentów."
             }
         },
         "ideasPage": {
@@ -4415,7 +4542,8 @@
                     "deleted": "Pomysł usunięty",
                     "actionError": "Nie udało się wykonać akcji. Spróbuj ponownie."
                 }
-            }
+            },
+            "loadFailed": "Nie udało się wczytać Pomysłów."
         },
         "header": {
             "welcome": "Witaj z powrotem, {username}!",
@@ -5400,10 +5528,31 @@
                 "content-extractor": "Ekstraktory treści",
                 "data-source": "Źródła danych",
                 "git-provider": "Dostawcy Git",
-                "pipeline": "Potok"
+                "pipeline": "Potok",
+                "form": "Formularze",
+                "integration": "Integracje",
+                "utility": "Narzędzia",
+                "theme": "Motywy",
+                "storage": "Magazyn",
+                "database": "Bazy danych",
+                "email-provider": "Dostawcy poczty e-mail",
+                "notification-channel": "Kanały powiadomień",
+                "connector": "Konektory",
+                "vector-store": "Magazyny wektorów",
+                "dns": "Dostawcy DNS",
+                "secret-store-resolver": "Magazyny sekretów",
+                "job-runtime": "Środowiska wykonawcze zadań",
+                "memory": "Frameworki pamięci",
+                "rag": "Potoki RAG",
+                "metrics": "Metryki",
+                "app-dependency": "Zależności aplikacji",
+                "build": "Kompilacje",
+                "identity": "Dostawcy tożsamości",
+                "machine-provider": "Dostawcy maszyn"
             },
             "plugins": {
                 "configure": "Konfiguruj",
+                "configureCategory": "Konfiguracja: {category}",
                 "noPluginsInCategory": "Brak wtyczek w tej kategorii",
                 "requiredSettingsMissing": "Wymagane ustawienia nie są skonfigurowane",
                 "backToCategory": "Powrót do {category}",
@@ -5655,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Zmień",
+                        "actionFor": "Zmień {name}",
                         "title": "Zmień klucz integracji",
                         "description": "Nowy sekret zastąpi obecny dla \"{name}\". Obecny sekret działa nadal przez okres przejściowy, więc możesz zaktualizować drugi system bez przerwy w działaniu.",
                         "graceLabel": "Okres przejściowy",
@@ -5674,7 +5824,8 @@
                         "title": "Unieważnij klucz integracji",
                         "description": "Unieważnić \"{name}\"? Każdy system, który go używa, zostanie natychmiast odłączony. Tej czynności nie można cofnąć.",
                         "cancel": "Anuluj",
-                        "confirm": "Unieważnij"
+                        "confirm": "Unieważnij",
+                        "confirmFor": "Unieważnij {name}"
                     },
                     "messages": {
                         "nameRequired": "Wprowadź nazwę klucza",
@@ -5762,7 +5913,7 @@
                     "maxWorks": "Do {count} Works",
                     "cadences": "Interwały harmonogramu: {count}",
                     "dailyFreeCredits": "Darmowe kredyty dziennie: {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Użycie jest rozliczane z salda kredytów",
                     "seatsIncluded": "{count} członków (pracowników i agentów AI) w cenie",
                     "trial": "{days}-dniowy bezpłatny okres próbny przy pierwszej subskrypcji (kredyty planu Free w okresie próbnym)",
                     "current": "Aktualny plan",
@@ -8188,6 +8339,18 @@
                         "network": "Sprawdź adres URL wdrożonej strony i jej dostępność w sieci.",
                         "parse_error": "Wdróż ponownie stronę katalogu, aby zwracała oczekiwane dane aktywności."
                     }
+                },
+                "sync": {
+                    "success": "Synchronizacja zakończona",
+                    "skipped": "Synchronizacja pominięta",
+                    "failed": "Błąd synchronizacji",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Okresowe sprawdzenie",
+                        "manual": "Ręcznie"
+                    },
+                    "files": "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+                    "reason": "Powód: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# dodany} few {# dodane} many {# dodanych} other {# dodanego}} {updated, plural, =0 {} one {# zaktualizowany} few {# zaktualizowane} many {# zaktualizowanych} other {# zaktualizowanego}}"
@@ -12278,6 +12441,7 @@
                 "connected": "Podłączony",
                 "connecting": "Łączenie...",
                 "connect": "Podłącz",
+                "connectProvider": "Podłącz {provider}",
                 "connectError": "Nie udało się podłączyć",
                 "managed": {
                     "title": "Ever Works Git",
@@ -13276,7 +13440,38 @@
                 "saveFailed": "Zapis nie powiódł się.",
                 "removeLabel": "Usuń {login}"
             },
-            "enableFailed": "Nie udało się włączyć wtyczki"
+            "enableFailed": "Nie udało się włączyć wtyczki",
+            "composio": {
+                "connections": {
+                    "connected": "Połączone",
+                    "connect": "Połącz",
+                    "reconnect": "Połącz ponownie",
+                    "title": "Połączenia Composio",
+                    "refresh": "Odśwież połączenia",
+                    "loading": "Wczytywanie zestawów narzędzi Composio…",
+                    "loadAccountsFailed": "Nie udało się wczytać połączonych kont",
+                    "loadToolkitsFailed": "Nie udało się wczytać zestawów narzędzi",
+                    "authConfigMissing": "Przed połączeniem wpisz identyfikator authConfig (ac_*) dla {toolkit}. Utworzysz go w panelu Composio.",
+                    "connectFailed": "Nie udało się rozpocząć łączenia",
+                    "unsafeRedirect": "Composio zwróciło niebezpieczny adres przekierowania. Połączenie przerwano.",
+                    "empty": "Nie otrzymano zestawów narzędzi. Najpierw ustaw klucz API Composio w ustawieniach wtyczki.",
+                    "authConfigLabel": "authConfigId dla {toolkit}",
+                    "waiting": "Oczekiwanie…"
+                },
+                "triggers": {
+                    "enabled": "Włączone",
+                    "disabled": "Wyłączone",
+                    "title": "Wyzwalacze Composio",
+                    "refresh": "Odśwież wyzwalacze",
+                    "loading": "Wczytywanie wyzwalaczy Composio…",
+                    "loadFailed": "Nie udało się wczytać wyzwalaczy",
+                    "deleteFailed": "Nie udało się usunąć wyzwalacza",
+                    "empty": "Nie ma jeszcze wyzwalaczy. Utwórz wyzwalacz przez <code>POST /api/plugins/composio/triggers</code>, ekran do tego pojawi się później.",
+                    "deliveries": "Dostarczenia: odebrane {received}, odrzucone {rejected}",
+                    "lastFired": "ostatnie wywołanie: {date}",
+                    "delete": "Usuń wyzwalacz {name}"
+                }
+            }
         },
         "templates": {
             "title": "Szablony",
@@ -15037,6 +15232,24 @@
             "seeLicences": "Zobacz licencje",
             "opensInNewTab": "(otwiera się w nowej karcie)",
             "dismiss": "Zamknij"
+        },
+        "adminPluginAllowlist": {
+            "package": "Pakiet",
+            "source": "Źródło",
+            "saving": "Zapisywanie…",
+            "enabled": "Włączone",
+            "disabled": "Wyłączone",
+            "actions": "Akcje",
+            "remove": "Usuń",
+            "title": "Lista dozwolonych wtyczek",
+            "subtitle": "Pakiety innych dostawców, które wolno instalować w trakcie działania (EW-693). Własne wtyczki <code>@ever-works/*</code> są zawsze dozwolone i nie ma ich na tej liście.",
+            "addTitle": "Dodaj pakiet",
+            "packageName": "Nazwa pakietu",
+            "versionRange": "Zakres wersji",
+            "submit": "Dodaj do listy",
+            "required": "Nazwa pakietu i zakres wersji są wymagane.",
+            "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
+            "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?"
         }
     },
     "layout": {
@@ -15469,6 +15682,19 @@
             "descriptionTooLong": "Opis może mieć najwyżej {max} znaków.",
             "saveError": "Nie udało się zapisać zmian. Spróbuj ponownie.",
             "discardConfirm": "Odrzucić niezapisane zmiany?"
+        },
+        "pagination": {
+            "emptyPage": "Brak wyników na tej stronie",
+            "previous": "Poprzednia",
+            "next": "Następna",
+            "showing": "Wyświetlane: {from}-{to}"
+        },
+        "comingSoon": "Wkrótce",
+        "soon": "Wkrótce",
+        "promptChips": {
+            "pick": "Wybierz rodzaj",
+            "previous": "Pokaż poprzednie opcje",
+            "next": "Pokaż następne opcje"
         }
     },
     "organizations": {

@@ -14,6 +14,7 @@ describeAreaStrings({
     ],
     sameAsEnglishIn: {
         'detail.instructions': ['fr'],
+        skillTitle: ['vi'],
         'detail.agent': ['de', 'fr', 'nl', 'pl', 'vi'],
         'detail.mission': ['de', 'fr'],
         'detail.idea': ['es', 'it'],

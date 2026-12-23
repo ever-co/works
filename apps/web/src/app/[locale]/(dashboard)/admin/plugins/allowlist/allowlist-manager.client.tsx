@@ -23,6 +23,7 @@
  */
 
 import { useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 
 interface AllowlistEntry {
     id: string;
@@ -64,6 +65,7 @@ async function postJson<T>(
 }
 
 export function AllowlistManager({ initial }: Props) {
+    const t = useTranslations('dashboard.adminPluginAllowlist');
     const [entries, setEntries] = useState<AllowlistEntry[]>([...initial]);
     const [packageName, setPackageName] = useState('');
     const [versionRange, setVersionRange] = useState('');
@@ -75,7 +77,7 @@ export function AllowlistManager({ initial }: Props) {
         e.preventDefault();
         setError(null);
         if (!packageName || !versionRange) {
-            setError('packageName and versionRange are required.');
+            setError(t('required'));
             return;
         }
         startTransition(() => {
@@ -120,7 +122,7 @@ export function AllowlistManager({ initial }: Props) {
     }
 
     function remove(row: AllowlistEntry) {
-        if (!confirm(`Remove "${row.packageName}" from the allowlist?`)) return;
+        if (!confirm(t('confirmRemove', { name: row.packageName }))) return;
         setError(null);
         startTransition(() => {
             void (async () => {
@@ -140,10 +142,10 @@ export function AllowlistManager({ initial }: Props) {
                 onSubmit={addEntry}
                 className="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900"
             >
-                <h2 className="mb-3 text-base font-medium">Add package</h2>
+                <h2 className="mb-3 text-base font-medium">{t('addTitle')}</h2>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <label className="text-sm">
-                        Package name
+                        {t('packageName')}
                         <input
                             value={packageName}
                             onChange={(e) => setPackageName(e.target.value)}
@@ -152,7 +154,7 @@ export function AllowlistManager({ initial }: Props) {
                         />
                     </label>
                     <label className="text-sm">
-                        Version range
+                        {t('versionRange')}
                         <input
                             value={versionRange}
                             onChange={(e) => setVersionRange(e.target.value)}
@@ -161,7 +163,7 @@ export function AllowlistManager({ initial }: Props) {
                         />
                     </label>
                     <label className="text-sm">
-                        Source
+                        {t('source')}
                         <select
                             value={source}
                             onChange={(e) => setSource(e.target.value as 'npm' | 'github-packages')}
@@ -178,7 +180,7 @@ export function AllowlistManager({ initial }: Props) {
                         disabled={pending}
                         className="rounded bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-black disabled:opacity-50 dark:bg-white dark:text-gray-900"
                     >
-                        {pending ? 'Saving…' : 'Add to allowlist'}
+                        {pending ? t('saving') : t('submit')}
                     </button>
                 </div>
             </form>
@@ -192,18 +194,18 @@ export function AllowlistManager({ initial }: Props) {
             <table className="w-full divide-y divide-gray-200 text-left text-sm dark:divide-gray-700">
                 <thead className="text-xs uppercase text-gray-500 dark:text-gray-400">
                     <tr>
-                        <th className="py-2">Package</th>
-                        <th className="py-2">Version range</th>
-                        <th className="py-2">Source</th>
-                        <th className="py-2">Enabled</th>
-                        <th className="py-2 text-right">Actions</th>
+                        <th className="py-2">{t('package')}</th>
+                        <th className="py-2">{t('versionRange')}</th>
+                        <th className="py-2">{t('source')}</th>
+                        <th className="py-2">{t('enabled')}</th>
+                        <th className="py-2 text-right">{t('actions')}</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                     {entries.length === 0 ? (
                         <tr>
                             <td colSpan={5} className="py-8 text-center text-gray-500">
-                                No allowlist entries yet. Add a package above.
+                                {t('empty')}
                             </td>
                         </tr>
                     ) : (
@@ -223,7 +225,7 @@ export function AllowlistManager({ initial }: Props) {
                                                 : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
                                         }`}
                                     >
-                                        {row.enabled ? 'Enabled' : 'Disabled'}
+                                        {row.enabled ? t('enabled') : t('disabled')}
                                     </button>
                                 </td>
                                 <td className="py-2 text-right">
@@ -233,7 +235,7 @@ export function AllowlistManager({ initial }: Props) {
                                         disabled={pending}
                                         className="text-xs text-red-700 hover:underline dark:text-red-300"
                                     >
-                                        Remove
+                                        {t('remove')}
                                     </button>
                                 </td>
                             </tr>

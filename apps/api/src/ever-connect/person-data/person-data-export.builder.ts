@@ -53,6 +53,8 @@ export interface PersonDataExportDocument {
         readonly email: string | null;
         readonly emailVerified: boolean;
         readonly displayName: string | null;
+        /** The language the account's e-mails are written in; null means English. */
+        readonly locale: string | null;
         readonly avatar: string | null;
         readonly registrationProvider: string;
         readonly isAnonymous: boolean;
@@ -201,6 +203,7 @@ export class PersonDataExportBuilder {
                 email: user.email ?? null,
                 emailVerified: user.emailVerified === true,
                 displayName: user.displayName ?? null,
+                locale: user.locale ?? null,
                 avatar: user.avatar ?? null,
                 registrationProvider: user.registrationProvider,
                 isAnonymous: user.isAnonymous === true,

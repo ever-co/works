@@ -7,6 +7,7 @@ import {
     sendAgentEmailAction,
     type ComposeActionResult,
 } from '@/app/[locale]/(dashboard)/agents/[id]/inbox/compose/actions';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 interface Props {
     agentId: string;
@@ -46,7 +47,7 @@ export function Composer({ agentId }: Props) {
             <header className="flex items-center justify-between">
                 <h1 className="text-2xl font-semibold">{tInbox('compose')}</h1>
                 <a href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
-                    ← {tInbox('back')}
+                    <TextArrow to="back" /> {tInbox('back')}
                 </a>
             </header>
 

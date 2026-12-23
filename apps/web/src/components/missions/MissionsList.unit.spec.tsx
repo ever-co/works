@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: (namespace: string) => (key: string, values?: Record<string, number>) => {
+        const withNumbers = namespace === 'common.pagination' && values;
+        return withNumbers ? `${key} ${Object.values(values).join('-')}` : key;
+    },
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({
@@ -89,7 +92,7 @@ describe('MissionsList (Phase 6 PR Q + quick-add)', () => {
 
     it('renders a load error instead of the empty-state surface', () => {
         render(<MissionsList missions={[]} loadError="API unavailable" />);
-        expect(screen.getByText('Could not load Missions.')).toBeTruthy();
+        expect(screen.getByText('loadFailed')).toBeTruthy();
         expect(screen.getByText('API unavailable')).toBeTruthy();
         expect(screen.queryByText('empty.title')).toBeNull();
     });
@@ -108,11 +111,11 @@ describe('MissionsList (Phase 6 PR Q + quick-add)', () => {
             />,
         );
 
-        expect(screen.getByText('Showing 25-25')).toBeTruthy();
-        expect(screen.getByText('Previous').closest('a')?.getAttribute('href')).toBe(
+        expect(screen.getByText('showing 25-25')).toBeTruthy();
+        expect(screen.getByText('previous').closest('a')?.getAttribute('href')).toBe(
             '/missions?offset=0',
         );
-        expect(screen.getByText('Next').closest('a')?.getAttribute('href')).toBe(
+        expect(screen.getByText('next').closest('a')?.getAttribute('href')).toBe(
             '/missions?offset=48',
         );
     });

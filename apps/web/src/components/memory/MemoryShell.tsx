@@ -38,6 +38,7 @@ import {
     type MemoryFilters,
     type MemoryResponse,
 } from '@/lib/api/memory-types';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 interface MemoryShellProps {
     initial: MemoryResponse;
@@ -616,7 +617,8 @@ function ConsolidatePanel({
         .slice(0, MAX_LISTED)
         .map(([loserId, survivorId]) => ({
             key: loserId,
-            label: `${titleFor(loserId)} → ${titleFor(survivorId)}`,
+            loser: titleFor(loserId),
+            survivor: titleFor(survivorId),
         }));
     const supersededMore = report.details.supersededPairs.length - supersededEntries.length;
 
@@ -676,7 +678,7 @@ function ConsolidatePanel({
                     <ul className="mt-1 flex flex-col gap-0.5">
                         {supersededEntries.map((entry) => (
                             <li key={entry.key} className="truncate">
-                                {entry.label}
+                                <bdi>{entry.loser}</bdi> <TextArrow /> <bdi>{entry.survivor}</bdi>
                             </li>
                         ))}
                         {supersededMore > 0 && (

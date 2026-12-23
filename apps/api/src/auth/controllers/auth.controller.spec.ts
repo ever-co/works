@@ -75,6 +75,7 @@ describe('AuthController', () => {
             | 'validatePasswordResetToken'
             | 'requestMagicLink'
             | 'redeemMagicLink'
+            | 'rememberLocale'
         >
     >;
     let socialAuth: jest.Mocked<Pick<SocialAuthService, 'getConfiguredProviders'>>;
@@ -121,6 +122,7 @@ describe('AuthController', () => {
             validatePasswordResetToken: jest.fn(),
             requestMagicLink: jest.fn(),
             redeemMagicLink: jest.fn(),
+            rememberLocale: jest.fn().mockResolvedValue(undefined),
         } as any;
         socialAuth = { getConfiguredProviders: jest.fn() } as any;
         anonymousAuth = { createAnonymousUser: jest.fn() } as any;
@@ -763,6 +765,114 @@ describe('AuthController', () => {
         });
     });
 
+    describe('the language of the page the person is on', () => {
+        const german = { 'user-agent': 'UA', 'x-ever-locale': 'de' };
+
+        it('is stored at registration, before the confirmation e-mail goes out', async () => {
+            const order: string[] = [];
+            authProvider.signUpEmail.mockResolvedValue({ user: { id: 'u1' } } as any);
+            authService.rememberLocale.mockImplementation(async () => {
+                order.push('rememberLocale');
+            });
+            authService.sendVerificationEmail.mockImplementation(async () => {
+                order.push('sendVerification');
+                return {} as any;
+            });
+
+            await controller.register(
+                { username: 'mara', email: 'mara.lind@example.com', password: 'pw' } as any,
+                { headers: german } as any,
+            );
+
+            expect(authService.rememberLocale).toHaveBeenCalledWith('u1', 'de');
+            expect(order).toEqual(['rememberLocale', 'sendVerification']);
+        });
+
+        it('is stored when an anonymous account starts', async () => {
+            anonymousAuth.createAnonymousUser.mockResolvedValue({
+                user: { id: 'anon-1' },
+                access_token: 't',
+            } as any);
+
+            await controller.anonymous({ ip: '1.2.3.4', headers: german } as any, {} as any);
+
+            expect(authService.rememberLocale).toHaveBeenCalledWith('anon-1', 'de');
+        });
+
+        it('is stored before an anonymous account is saved, so its confirmation e-mail uses it', async () => {
+            const order: string[] = [];
+            authService.rememberLocale.mockImplementation(async () => {
+                order.push('rememberLocale');
+            });
+            claimAccount.claim.mockImplementation(async () => {
+                order.push('claim');
+                return { id: 'anon-1' } as any;
+            });
+
+            await controller.claimAccount(
+                { user: { userId: 'anon-1', isAnonymous: true }, headers: german } as any,
+                { email: 'mara.lind@example.com', password: 'pw' } as any,
+            );
+
+            expect(authService.rememberLocale).toHaveBeenCalledWith('anon-1', 'de');
+            expect(order).toEqual(['rememberLocale', 'claim']);
+        });
+
+        it('is written again at each password sign-in', async () => {
+            authProvider.signInEmail.mockResolvedValue({ user: { id: 'u1' } } as any);
+
+            await controller.login(
+                { headers: german } as any,
+                {
+                    email: 'mara.lind@example.com',
+                    password: 'pw',
+                } as any,
+            );
+
+            expect(authService.rememberLocale).toHaveBeenCalledWith('u1', 'de');
+        });
+
+        it('is written again at a sign-in through an e-mailed link', async () => {
+            authService.redeemMagicLink.mockResolvedValue({ id: 'u1' } as any);
+            authProvider.issueSession.mockResolvedValue({ access_token: 't' } as any);
+
+            await controller.redeemMagicLink({ token: 'tok' } as any, { headers: german } as any);
+
+            expect(authService.rememberLocale).toHaveBeenCalledWith('u1', 'de');
+        });
+
+        it('stays as it is for a client that sends no language, such as the CLI', async () => {
+            authProvider.signInEmail.mockResolvedValue({ user: { id: 'u1' } } as any);
+
+            await controller.login(
+                { headers: { 'user-agent': 'cli' } } as any,
+                {
+                    email: 'mara.lind@example.com',
+                    password: 'pw',
+                } as any,
+            );
+
+            expect(authService.rememberLocale).toHaveBeenCalledWith('u1', null);
+        });
+
+        it('goes with a password reset or sign-in link request, for a person who has none stored', async () => {
+            const dto = { email: 'mara.lind@example.com' } as any;
+
+            await controller.forgotPassword(dto, { headers: german } as any);
+            await controller.requestMagicLink(dto, { headers: german } as any);
+
+            expect(authService.forgotPassword).toHaveBeenCalledWith(dto, 'de');
+            expect(authService.requestMagicLink).toHaveBeenCalledWith(dto, 'de');
+        });
+
+        it('is never touched by a password reset or sign-in link request, which need no session', async () => {
+            await controller.forgotPassword({ email: 'mara.lind@example.com' } as any);
+            await controller.requestMagicLink({ email: 'mara.lind@example.com' } as any);
+
+            expect(authService.rememberLocale).not.toHaveBeenCalled();
+        });
+    });
+
     describe('login (POST /api/auth/login)', () => {
         it('returns provider result and emits user.login activity log', async () => {
             authProvider.signInEmail.mockResolvedValue({
@@ -1106,7 +1216,7 @@ describe('AuthController', () => {
             const dto: any = { email: 'a@b.co', resetCallbackUrl: 'https://app/r' };
             const result = await controller.forgotPassword(dto);
 
-            expect(authService.forgotPassword).toHaveBeenCalledWith(dto);
+            expect(authService.forgotPassword).toHaveBeenCalledWith(dto, null);
             expect(result).toEqual({ message: 'sent' });
         });
     });
@@ -1204,7 +1314,7 @@ describe('AuthController', () => {
 
             const result = await controller.requestMagicLink({ email: 'a@b.co' } as any);
 
-            expect(authService.requestMagicLink).toHaveBeenCalledWith({ email: 'a@b.co' });
+            expect(authService.requestMagicLink).toHaveBeenCalledWith({ email: 'a@b.co' }, null);
             expect(result).toEqual({
                 message: 'If the email is registered, a magic link has been sent',
             });

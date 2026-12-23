@@ -1447,7 +1447,8 @@
                 "ideas": "아이디어",
                 "works": "Works",
                 "sites": "사이트"
-            }
+            },
+            "add": "추가"
         },
         "missionsPage": {
             "title": "미션",
@@ -1540,7 +1541,8 @@
                 },
                 "created": "미션이 생성되었습니다",
                 "error": "미션을 생성하지 못했습니다. 다시 시도해 주세요."
-            }
+            },
+            "loadFailed": "미션을 불러오지 못했습니다."
         },
         "memoryPage": {
             "files": {
@@ -1668,7 +1670,8 @@
                 "open": "열림",
                 "subtitle": "에이전트가 실행에서 기억한 내용 — 업로드된 문서와는 별개입니다.",
                 "title": "에이전트 메모리",
-                "unavailable": "활성화된 에이전트 메모리 공급자가 없습니다."
+                "unavailable": "활성화된 에이전트 메모리 공급자가 없습니다.",
+                "unavailableHint": "사용하려면 {plugins} 페이지에서 에이전트 메모리 플러그인을 활성화하세요."
             },
             "review": {
                 "accept": "수락",
@@ -2861,7 +2864,14 @@
                 "confirmBody": "{title}을(를) 이 목록에서 제거합니다. 작업 자체는 유지되며 나중에 다시 추가할 수 있습니다.",
                 "confirmCancel": "취소",
                 "confirmSubmit": "제거",
-                "confirmPending": "제거 중…"
+                "confirmPending": "제거 중…",
+                "columns": {
+                    "slug": "슬러그",
+                    "title": "제목",
+                    "status": "상태",
+                    "priority": "우선순위",
+                    "updated": "수정일"
+                }
             },
             "list": {
                 "newTask": "새 작업",
@@ -3004,7 +3014,7 @@
                     "parkedHint": "이 실행은 보류 중입니다. 재개하면 같은 세션을 이어가며, 필요하면 새 지시를 함께 보낼 수 있습니다.",
                     "waitingForAnswer": "에이전트가 질문을 남기고 이 실행을 일시중지했습니다.",
                     "answerInInbox": "받은편지함에서 답변하기",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "이 작업의 대화나 받은편지함에서 질문에 답하면 같은 브랜치에서 계속됩니다. 이 실행을 그만두려면 받은편지함에서 질문을 보관하세요.",
                     "steerPlaceholder": "실행 중인 에이전트에게 메시지 보내기…",
                     "resumePlaceholder": "재개할 때 보낼 지시(선택 사항)…",
                     "steer": "방향 지시",
@@ -3283,7 +3293,38 @@
                 "section": "활동",
                 "empty": "이 작업에 기록된 활동이 아직 없습니다.",
                 "viewRuns": "실행 기록 보기",
-                "truncated": "{total}개 항목 중 {shown}개 표시"
+                "truncated": "{total}개 항목 중 {shown}개 표시",
+                "rows": {
+                    "created": "생성됨",
+                    "deleted": "삭제됨",
+                    "edited": "편집됨",
+                    "changed": "변경됨: {fields}",
+                    "fields": {
+                        "title": "제목",
+                        "description": "설명",
+                        "priority": "우선순위",
+                        "labels": "레이블",
+                        "parentTaskId": "상위 작업",
+                        "requireAllApprovers": "승인 규칙",
+                        "estimateMinutes": "예상 시간",
+                        "dueAt": "기한",
+                        "startAt": "시작일"
+                    },
+                    "scheduled": "{time}에 실행 예약됨",
+                    "unscheduled": "예약된 실행 삭제됨",
+                    "moved": "{from}에서 {to}(으)로 이동됨",
+                    "runStarted": "에이전트로 실행 시작됨",
+                    "runWaiting": "에이전트 실행 시작 대기 중",
+                    "runNotStarted": "에이전트 실행이 시작되지 않음",
+                    "assigneeAdded": "담당자 추가됨",
+                    "assigneeRemoved": "담당자 제거됨",
+                    "blockerAdded": "다른 작업에 의해 차단됨",
+                    "blockerRemoved": "더 이상 다른 작업에 의해 차단되지 않음",
+                    "instanceCreated": "반복을 지금 시작함",
+                    "commented": "댓글 추가됨",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "작업"
+                }
             },
             "templates": {
                 "workflowsSection": "내 워크플로",
@@ -3444,7 +3485,20 @@
                 "pickAgent": "이 작업을 실행할 에이전트를 선택하세요.",
                 "alreadyInFlight": "이 에이전트의 실행이 이미 진행 중입니다.",
                 "runFailed": "실행에 실패했습니다.",
-                "refusedFallback": "실행이 시작되지 않았습니다."
+                "refusedFallback": "실행이 시작되지 않았습니다.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "실행이 시작되지 않았습니다. 이 설치 환경에 백그라운드 작업 런타임이 구성되어 있지 않습니다. 런타임을 설정한 다음 작업을 다시 실행하세요.",
+                    "agentNotFound": "실행이 시작되지 않았습니다. 이 에이전트를 찾을 수 없습니다. 다른 에이전트를 선택하세요.",
+                    "appChangesPaused": "운영자가 앱 변경을 일시 중지했습니다. 작업과 기록은 그대로 유지됩니다. 변경이 재개되면 다시 시도하세요.",
+                    "noCommitPermission": "이 에이전트는 커밋할 수 없으며, 앱 변경은 항상 브랜치를 거칩니다.",
+                    "noIsolatedRuntime": "이 앱의 코드는 사용자의 머신 중 하나 또는 격리된 샌드박스에서만 실행할 수 있는데, 설정된 것이 없습니다.",
+                    "noEligibleMachine": "지금은 이 앱 변경을 맡을 수 있는 머신이 없습니다. 필요한 것을 갖춘 머신이 없기 때문입니다. 머신을 설정하거나, 이 작업을 격리된 샌드박스에서 실행하세요.",
+                    "missionAgentCannotOpenPullRequests": "이 작업은 미션에 속하고 해당 Work는 저장소입니다. 커밋하고 풀 리퀘스트를 열 수 있는 에이전트로만 실행됩니다.",
+                    "missionTaskIsolationOff": "이 작업은 미션에 속하고 해당 Work는 저장소입니다. Work의 작업 격리가 켜져 있는 동안에만 실행됩니다.",
+                    "missionAgentsMayMerge": "이 Work의 병합 정책은 에이전트가 자신의 풀 리퀘스트를 병합하도록 허용하지만, 미션은 이를 허용하지 않습니다. 그래서 미션의 작업이 시작되지 않습니다.",
+                    "missionWorkUnreadable": "이 작업의 Work를 읽을 수 없어 아무것도 시작되지 않았습니다. 다시 시도하세요.",
+                    "containmentDowngrade": "이 머신은 격리된 홈 디렉터리 없이 앱 변경을 실행합니다. 한 번 허용하거나, 이 작업을 격리된 샌드박스에서 실행하세요."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "실행을 시작했습니다.",
@@ -3473,7 +3527,53 @@
                 "answerRecorded": "질문에 대한 답변으로 기록했지만 실행에 전달되지 않았습니다. 계속하려면 실행을 재개하세요.",
                 "answerRoutingFailed": "저장했지만 질문에 대한 답변으로 실행에 보낼 수 없었습니다. 받은편지함에서 질문을 확인하고, 아직 열려 있으면 그곳에서 답변하세요.",
                 "answerTooLong": "저장했지만 {limit}자를 초과하여 질문에 대한 답변으로 보내지 않았습니다. 내용을 줄여 다시 보내거나 받은편지함에서 답변하세요."
-            }
+            },
+            "changesSheet": {
+                "title": "변경 사항",
+                "files": "{count, plural, one {1 파일} other {# 파일}}",
+                "label": "작업 변경 사항",
+                "loading": "차이점을 불러오는 중…",
+                "patchOmitted": "패치가 생략되었습니다. 응답이 최대 크기에 도달했습니다.",
+                "cappedLink": "이 미리보기는 일부만 보여 줍니다. <link>풀 리퀘스트에서 전체 차이점 열기</link>",
+                "capped": "이 미리보기는 일부만 보여 줍니다. 전체 차이점을 보려면 Git 제공업체에서 브랜치를 여세요.",
+                "empty": "이 브랜치에는 아직 변경된 파일이 없습니다.",
+                "errors": {
+                    "notFound": "이 작업에는 아직 비교할 브랜치나 풀 리퀘스트가 없습니다.",
+                    "providerUnavailable": "연결된 Git 제공업체는 차이점을 제공할 수 없습니다. 이를 지원하는 제공업체를 연결하거나 풀 리퀘스트를 직접 여세요.",
+                    "failed": "차이점을 불러오지 못했습니다. 잠시 후 다시 시도하세요."
+                }
+            },
+            "runHistory": {
+                "title": "실행 기록",
+                "pages": "실행 기록 페이지",
+                "range": "실행 {from}–{to}",
+                "viewLogs": "로그 보기"
+            },
+            "prPill": {
+                "title": "풀 리퀘스트 #{number}: {state}",
+                "notFoundLong": "Git 제공업체에서 찾을 수 없음(삭제되었거나 이 연결에서 더 이상 보이지 않음)",
+                "blocked": "App Work의 변경 보호로 차단됨, 이 상태로 병합하지 마세요",
+                "states": {
+                    "open": "열림",
+                    "draft": "초안",
+                    "merged": "병합됨",
+                    "closed": "닫힘",
+                    "notFound": "찾을 수 없음"
+                },
+                "refused": "거부됨",
+                "checks": {
+                    "passing": "검사 통과",
+                    "failing": "검사 실패",
+                    "pending": "검사 진행 중",
+                    "unknown": "보고된 검사 없음"
+                },
+                "failingChecks": "실패: {names}"
+            },
+            "templatesPage": {
+                "title": "작업 템플릿",
+                "description": "상태, 라벨, 하위 작업이 이미 설정된 작업 틀입니다(버그 분류, 주간 검토, 릴리스 체크리스트)."
+            },
+            "taskTitle": "작업"
         },
         "skillsPage": {
             "title": "스킬",
@@ -3559,7 +3659,19 @@
                         "config": "구성 파일",
                         "asset": "에셋"
                     }
-                }
+                },
+                "danger": {
+                    "title": "위험 구역",
+                    "cancel": "취소",
+                    "body": "스킬을 삭제하면 되돌릴 수 없습니다. 바인딩도 자동으로 삭제됩니다.",
+                    "confirm": "삭제 확인",
+                    "delete": "이 스킬 삭제",
+                    "failed": "삭제하지 못했습니다"
+                },
+                "saveFailed": "저장하지 못했습니다",
+                "targetRequired": "먼저 대상을 선택하세요.",
+                "bindFailed": "바인딩하지 못했습니다",
+                "unbindFailed": "바인딩을 해제하지 못했습니다"
             },
             "tabs": {
                 "label": "스킬 섹션",
@@ -3749,6 +3861,12 @@
                 "provenanceCatalogLong": "카탈로그에서 “{slug}”(버전 {version})로 설치되었습니다.",
                 "provenanceCapturedLong": "실행에서 작성된 초안입니다.",
                 "openRun": "해당 실행 열기"
+            },
+            "skillTitle": "스킬",
+            "slashCommands": "스킬 슬래시 명령어",
+            "templatesPage": {
+                "title": "스킬 템플릿",
+                "description": "에이전트가 바인딩을 통해 가져다 쓸 수 있는 재사용 가능한 스킬 텍스트입니다(규칙, 참고 자료, 스타일 가이드)."
             }
         },
         "templatesPage": {
@@ -4081,7 +4199,8 @@
                 "description": "전체 포크: 메타데이터와 거절되지 않은 아이디어(대기 중 상태로)를 복사합니다. Works는 복제되지 않으며 원본에 연결된 상태로 남습니다.",
                 "titleLabel": "새 미션의 제목(선택 사항)",
                 "cancel": "취소",
-                "confirm": "미션 복제"
+                "confirm": "미션 복제",
+                "copyOf": "{title} 사본"
             },
             "completeDialog": {
                 "title": "이 미션 완료",
@@ -4125,7 +4244,8 @@
                     "tasks-filed": "미션의 App Works 또는 Repository Works에 작업을 등록했습니다.",
                     "no-tasks": "미션의 App Works 또는 Repository Works에 등록할 새 항목이 없습니다.",
                     "spawned-and-tasks-filed": "새 아이디어를 생성하고 미션의 App Works 또는 Repository Works에 작업을 등록했습니다."
-                }
+                },
+                "runNowStatus": "지금 실행: {status}"
             },
             "goals": {
                 "title": "목표",
@@ -4194,6 +4314,13 @@
                 "neverRan": "실행한 적 없음",
                 "viaStandingTasks": "{name}의 반복 작업",
                 "viaStandingTasksUnnamed": "연결된 Work의 반복 작업"
+            },
+            "agentsTab": {
+                "title": "에이전트",
+                "newAgent": "새 에이전트",
+                "pageTitle": "에이전트: 미션",
+                "subtitle": "이 미션에 속한 에이전트입니다.",
+                "empty": "이 미션에 속한 에이전트가 아직 없습니다."
             }
         },
         "ideasPage": {
@@ -4415,7 +4542,8 @@
                     "deleted": "아이디어를 삭제했습니다",
                     "actionError": "작업을 완료하지 못했습니다. 다시 시도하세요."
                 }
-            }
+            },
+            "loadFailed": "아이디어를 불러오지 못했습니다."
         },
         "header": {
             "welcome": "{username}님, 다시 오신 것을 환영합니다!",
@@ -5400,10 +5528,31 @@
                 "content-extractor": "콘텐츠 추출기",
                 "data-source": "데이터 소스",
                 "git-provider": "Git 공급자",
-                "pipeline": "파이프라인"
+                "pipeline": "파이프라인",
+                "form": "양식",
+                "integration": "통합",
+                "utility": "유틸리티",
+                "theme": "테마",
+                "storage": "스토리지",
+                "database": "데이터베이스",
+                "email-provider": "이메일 공급자",
+                "notification-channel": "알림 채널",
+                "connector": "커넥터",
+                "vector-store": "벡터 저장소",
+                "dns": "DNS 공급자",
+                "secret-store-resolver": "시크릿 저장소",
+                "job-runtime": "작업 런타임",
+                "memory": "메모리 프레임워크",
+                "rag": "RAG 파이프라인",
+                "metrics": "지표",
+                "app-dependency": "앱 종속성",
+                "build": "빌드",
+                "identity": "ID 공급자",
+                "machine-provider": "머신 공급자"
             },
             "plugins": {
                 "configure": "설정",
+                "configureCategory": "{category} 구성",
                 "noPluginsInCategory": "이 카테고리에 플러그인이 없습니다",
                 "requiredSettingsMissing": "필수 설정이 구성되지 않았습니다",
                 "backToCategory": "{category}으로 돌아가기",
@@ -5655,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "교체",
+                        "actionFor": "{name} 교체",
                         "title": "통합 키 교체",
                         "description": "\"{name}\"의 현재 시크릿을 새 시크릿으로 교체합니다. 현재 시크릿은 유예 기간 동안 계속 작동하므로 중단 없이 다른 시스템을 업데이트할 수 있습니다.",
                         "graceLabel": "유예 기간",
@@ -5674,7 +5824,8 @@
                         "title": "통합 키 폐기",
                         "description": "\"{name}\"을(를) 폐기하시겠습니까? 이 키를 사용하는 모든 시스템의 연결이 즉시 끊어집니다. 이 작업은 되돌릴 수 없습니다.",
                         "cancel": "취소",
-                        "confirm": "폐기"
+                        "confirm": "폐기",
+                        "confirmFor": "{name} 폐기"
                     },
                     "messages": {
                         "nameRequired": "키 이름을 입력하세요",
@@ -5762,7 +5913,7 @@
                     "maxWorks": "최대 {count}개의 Work",
                     "cadences": "일정 주기 {count}개",
                     "dailyFreeCredits": "매일 {amount} 상당의 무료 크레딧",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "사용량은 크레딧 잔액에서 청구됩니다",
                     "seatsIncluded": "멤버 {count}명(직원 및 AI 에이전트) 포함",
                     "trial": "첫 구독 시 {days}일 무료 체험 (체험 기간에는 Free 요금제 크레딧)",
                     "current": "현재 플랜",
@@ -8188,6 +8339,18 @@
                         "network": "배포된 사이트의 URL과 네트워크 연결 가능 여부를 확인하세요.",
                         "parse_error": "예상된 활동 페이로드를 반환하도록 디렉터리 사이트를 다시 배포하세요."
                     }
+                },
+                "sync": {
+                    "success": "동기화 완료",
+                    "skipped": "동기화 건너뜀",
+                    "failed": "동기화 실패",
+                    "source": {
+                        "webhook": "웹훅",
+                        "poll": "정기 확인",
+                        "manual": "수동"
+                    },
+                    "files": "{count, plural, other {파일 #개}}",
+                    "reason": "사유: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {#개 추가됨}} {updated, plural, =0 {} other {#개 업데이트됨}}"
@@ -12278,6 +12441,7 @@
                 "connected": "연결됨",
                 "connecting": "연결 중...",
                 "connect": "연결",
+                "connectProvider": "{provider} 연결",
                 "connectError": "연결 실패",
                 "managed": {
                     "title": "Ever Works Git",
@@ -13276,7 +13440,38 @@
                 "saveFailed": "저장 실패.",
                 "removeLabel": "{login} 제거"
             },
-            "enableFailed": "플러그인을 활성화하지 못했습니다"
+            "enableFailed": "플러그인을 활성화하지 못했습니다",
+            "composio": {
+                "connections": {
+                    "connected": "연결됨",
+                    "connect": "연결",
+                    "reconnect": "재연결",
+                    "title": "Composio 연결",
+                    "refresh": "연결 새로 고침",
+                    "loading": "Composio 툴킷을 불러오는 중…",
+                    "loadAccountsFailed": "연결된 계정을 불러오지 못했습니다",
+                    "loadToolkitsFailed": "툴킷을 불러오지 못했습니다",
+                    "authConfigMissing": "연결하기 전에 {toolkit}의 authConfig ID(ac_*)를 입력하세요. ID는 Composio 대시보드에서 만들 수 있습니다.",
+                    "connectFailed": "연결을 시작하지 못했습니다",
+                    "unsafeRedirect": "Composio에서 안전하지 않은 리디렉션 URL을 받았습니다. 연결을 중단했습니다.",
+                    "empty": "받은 툴킷이 없습니다. 먼저 플러그인 설정에서 Composio API 키를 설정하세요.",
+                    "authConfigLabel": "{toolkit}의 authConfigId",
+                    "waiting": "대기 중…"
+                },
+                "triggers": {
+                    "enabled": "활성화됨",
+                    "disabled": "비활성화됨",
+                    "title": "Composio 트리거",
+                    "refresh": "트리거 새로 고침",
+                    "loading": "Composio 트리거를 불러오는 중…",
+                    "loadFailed": "트리거를 불러오지 못했습니다",
+                    "deleteFailed": "트리거를 삭제하지 못했습니다",
+                    "empty": "아직 트리거가 없습니다. <code>POST /api/plugins/composio/triggers</code>로 만드세요. 화면은 나중에 제공됩니다.",
+                    "deliveries": "전달: 수신 {received}, 거부 {rejected}",
+                    "lastFired": "마지막 실행: {date}",
+                    "delete": "트리거 {name} 삭제"
+                }
+            }
         },
         "templates": {
             "title": "템플릿",
@@ -15037,6 +15232,24 @@
             "seeLicences": "라이선스 보기",
             "opensInNewTab": "(새 탭에서 열림)",
             "dismiss": "닫기"
+        },
+        "adminPluginAllowlist": {
+            "package": "패키지",
+            "source": "출처",
+            "saving": "저장 중…",
+            "enabled": "활성화됨",
+            "disabled": "비활성화됨",
+            "actions": "작업",
+            "remove": "제거",
+            "title": "플러그인 허용 목록",
+            "subtitle": "런타임 설치가 허용된 타사 패키지입니다(EW-693). 자사 <code>@ever-works/*</code> 플러그인은 항상 허용되며 여기에 표시되지 않습니다.",
+            "addTitle": "패키지 추가",
+            "packageName": "패키지 이름",
+            "versionRange": "버전 범위",
+            "submit": "허용 목록에 추가",
+            "required": "패키지 이름과 버전 범위는 필수입니다.",
+            "empty": "허용 목록이 아직 비어 있습니다. 위에서 패키지를 추가하세요.",
+            "confirmRemove": "허용 목록에서 \"{name}\"을(를) 제거할까요?"
         }
     },
     "layout": {
@@ -15469,6 +15682,19 @@
             "descriptionTooLong": "설명은 {max}자 이하로 입력하세요.",
             "saveError": "변경 사항을 저장하지 못했습니다. 다시 시도하세요.",
             "discardConfirm": "저장하지 않은 변경 사항을 버릴까요?"
+        },
+        "pagination": {
+            "emptyPage": "이 페이지에 결과가 없습니다",
+            "previous": "이전",
+            "next": "다음",
+            "showing": "{from}-{to} 표시 중"
+        },
+        "comingSoon": "곧 출시",
+        "soon": "출시 예정",
+        "promptChips": {
+            "pick": "종류 선택",
+            "previous": "이전 항목 보기",
+            "next": "다음 항목 보기"
         }
     },
     "organizations": {

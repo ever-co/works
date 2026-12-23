@@ -9,6 +9,7 @@ import type { GenerationStepLog } from '@/lib/api/types-only';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
 import { formatActivitySummary } from './activity-summary';
+import { ActivitySummaryText } from './ActivitySummaryText';
 import { TerminalLogViewer } from '@/components/works/detail/shared/TerminalLogViewer';
 import { CancelGenerationButton } from '@/components/works/detail/generator/CancelGenerationButton';
 import { Link } from '@/i18n/navigation';
@@ -249,7 +250,11 @@ export function ActivityDetailModal({ entry, onClose, onStopRequested }: Activit
                                             {t('columns.summary')}:
                                         </span>{' '}
                                         <span className="text-text dark:text-text-dark">
-                                            {resolvedSummary}
+                                            <ActivitySummaryText
+                                                activity={activity}
+                                                fallback={resolvedSummary}
+                                                linkTask
+                                            />
                                         </span>
                                     </p>
                                 )}

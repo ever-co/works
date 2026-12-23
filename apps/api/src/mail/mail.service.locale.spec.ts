@@ -1,0 +1,147 @@
+const ORIGINAL_ENV = { ...process.env };
+
+import * as fs from 'fs';
+import Handlebars from 'handlebars';
+import type { User } from '@ever-works/agent/entities';
+import { MailService } from './mail.service';
+import { resolveTemplatePath } from './templates';
+import {
+    UserConfirmedEvent,
+    UserCreatedEvent,
+    UserForgotPasswordEvent,
+    UserMagicLinkRequestedEvent,
+} from '../events';
+import type { MailerService } from './providers/mailer.service';
+import type { SendMailOptions } from './types';
+
+const LINK = 'https://app.example.com/callback?token=abc123';
+
+function person(locale: string | null, username: string | null = 'Mara Lind'): User {
+    const user = { id: 'user-7', email: 'mara.lind@example.com', username, locale };
+    return user as unknown as User;
+}
+
+function render(mail: SendMailOptions): string {
+    const content = fs.readFileSync(resolveTemplatePath(mail.template), 'utf8');
+    return Handlebars.compile(content, { strict: true })(mail.context || {});
+}
+
+describe('MailService: the account e-mails in the language of the person', () => {
+    let sendMail: jest.Mock;
+    let service: MailService;
+
+    beforeEach(() => {
+        delete process.env.APP_NAME;
+        delete process.env.NEXT_PUBLIC_APP_NAME;
+        delete process.env.COMPANY_OWNER;
+        delete process.env.NEXT_PUBLIC_COMPANY_OWNER;
+        process.env.WEB_URL = 'https://app.example.com';
+        sendMail = jest.fn().mockResolvedValue(undefined);
+        service = new MailService({ sendMail } as unknown as MailerService);
+    });
+
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
+    afterAll(() => {
+        process.env = ORIGINAL_ENV;
+    });
+
+    function sent(): SendMailOptions {
+        expect(sendMail).toHaveBeenCalledTimes(1);
+        return sendMail.mock.calls[0][0];
+    }
+
+    it('writes the confirmation in the stored language, subject included', async () => {
+        await service.sendSignupConfirmation(new UserCreatedEvent(person('de'), 'abc123', LINK));
+
+        const mail = sent();
+        expect(mail.subject).toBe('Bestätigen Sie Ihr Ever Works-Konto');
+        const html = render(mail);
+        expect(html).toContain('<html lang="de">');
+        expect(html).not.toContain('dir="rtl"');
+    });
+
+    it('writes the welcome e-mail in the stored language', async () => {
+        await service.sendWelcomeEmail(new UserConfirmedEvent(person('ja'), LINK));
+
+        expect(render(sent())).toContain('<html lang="ja">');
+    });
+
+    it('writes an Arabic e-mail from right to left', async () => {
+        await service.sendWelcomeEmail(new UserConfirmedEvent(person('ar'), LINK));
+
+        const html = render(sent());
+        expect(html).toContain('<html lang="ar" dir="rtl">');
+        expect(html).toContain('<div class="container" dir="rtl">');
+        expect(html).toContain('<bdi>Mara Lind</bdi>');
+    });
+
+    it('escapes a name in another language exactly as in English', async () => {
+        const name = `<b>x</b> "Ma'ra" & co`;
+        await service.sendWelcomeEmail(new UserConfirmedEvent(person('de', name), LINK));
+
+        const html = render(sent());
+        expect(html).not.toContain('<b>x</b>');
+        expect(html).toContain('&lt;b&gt;x&lt;/b&gt; &quot;Ma&#x27;ra&quot; &amp; co');
+    });
+
+    it('falls back to English for a language that is not one of ours', async () => {
+        await service.sendWelcomeEmail(new UserConfirmedEvent(person('xx'), LINK));
+
+        expect(sent().subject).toBe('Welcome to Ever Works!');
+    });
+
+    describe('password reset and sign-in link', () => {
+        it('use the language of the page when the person has none stored', async () => {
+            await service.sendForgotPassword(
+                new UserForgotPasswordEvent(person(null), 'abc123', LINK, '1 hour', 60, 'fr'),
+            );
+
+            const mail = sent();
+            expect(mail.subject).toBe('Réinitialisez votre mot de passe Ever Works');
+            expect(mail.context?.expiresIn).toBe('1\u00a0heure');
+        });
+
+        it('keep the stored language over the language of the page', async () => {
+            await service.sendMagicLink(
+                new UserMagicLinkRequestedEvent(
+                    person('de'),
+                    'abc123',
+                    LINK,
+                    '15 minutes',
+                    15,
+                    'fr',
+                ),
+            );
+
+            const mail = sent();
+            expect(render(mail)).toMatch(/<html lang=['"]de['"]>/);
+            expect(mail.context?.expiresIn).toBe('15 Minuten');
+        });
+
+        it('keep the English length of time word for word', async () => {
+            await service.sendMagicLink(
+                new UserMagicLinkRequestedEvent(
+                    person(null),
+                    'abc123',
+                    LINK,
+                    '15 minutes',
+                    15,
+                    null,
+                ),
+            );
+
+            expect(sent().context?.expiresIn).toBe('15 minutes');
+        });
+
+        it('write the length of time in the language of the e-mail', async () => {
+            await service.sendMagicLink(
+                new UserMagicLinkRequestedEvent(person('ar'), 'abc123', LINK, '15 minutes', 15),
+            );
+
+            expect(sent().context?.expiresIn).toBe('15 دقيقة');
+        });
+    });
+});

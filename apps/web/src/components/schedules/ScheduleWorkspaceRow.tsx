@@ -74,7 +74,9 @@ export function ScheduleWorkspaceRow({
                         href={schedule.ownerLink}
                         className="group inline-flex max-w-full items-center gap-1 text-sm font-medium text-text hover:text-primary dark:text-text-dark"
                     >
-                        <span className="truncate">{schedule.ownerName}</span>
+                        <span dir="auto" className="truncate">
+                            {schedule.ownerName}
+                        </span>
                         <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
                     </Link>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">

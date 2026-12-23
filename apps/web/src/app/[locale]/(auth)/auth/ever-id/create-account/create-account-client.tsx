@@ -189,7 +189,7 @@ export function EverIdCreateAccountClient({
                     />
                     <label
                         htmlFor={checkboxId}
-                        className="ml-2 text-xs text-text-secondary dark:text-text-secondary-dark"
+                        className="ms-2 text-xs text-text-secondary dark:text-text-secondary-dark"
                     >
                         {t.rich('termsCheckbox', {
                             terms: (chunks) => (

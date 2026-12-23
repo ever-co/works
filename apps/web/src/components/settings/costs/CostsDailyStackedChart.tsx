@@ -1,7 +1,7 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { Bar, BarChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { formatCents } from '@/lib/api/credits.shared';
 import {
     costsSeriesColor,
     formatCostsDayTick,
@@ -10,6 +10,7 @@ import {
     type CostsDailyBucket,
     type CostsDailySeries,
 } from '@/lib/api/costs.shared';
+import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
 
 interface CostsDailyStackedChartProps {
     series: CostsDailySeries[];
@@ -39,6 +40,7 @@ export function CostsDailyStackedChart({
     unattributedLabel,
     unknownAgentLabel,
 }: CostsDailyStackedChartProps) {
+    const locale = useLocale();
     const labelFor = (entry: CostsDailySeries): string => {
         if (entry.key === COSTS_OTHER_SERIES_KEY) {
             return otherLabel;
@@ -89,10 +91,12 @@ export function CostsDailyStackedChart({
                         width="auto"
                         axisLine={false}
                         tickLine={false}
-                        tickFormatter={(value: number) => `$${(value / 100).toFixed(0)}`}
+                        tickFormatter={(cents: number) =>
+                            formatMoneyCents(cents, 'usd', locale, WHOLE_AMOUNT)
+                        }
                     />
                     <Tooltip
-                        formatter={(value) => formatCents(Number(value))}
+                        formatter={(value) => formatMoneyCents(Number(value), 'usd', locale)}
                         contentStyle={{
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(148, 163, 184, 0.2)',
