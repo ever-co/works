@@ -3,6 +3,8 @@ import { expect, it, vi } from 'vitest';
 import { renderInEnglish } from '@/lib/__tests__/english-texts';
 import { WizardFooter } from './WizardFooter';
 
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
+
 /** "Später einrichten" and "Weiter" beside "Zurück" and the step count are wider than a phone. */
 it('puts the step count on a line of its own and wraps the buttons on a narrow screen', () => {
     renderInEnglish(
