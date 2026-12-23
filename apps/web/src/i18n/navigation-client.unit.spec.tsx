@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const navigationMocks = vi.hoisted(() => ({
@@ -37,7 +37,9 @@ vi.mock('next-intl/navigation', () => ({
     }),
 }));
 
-const { openDocument } = vi.hoisted(() => ({ openDocument: vi.fn() }));
+const { openDocument } = vi.hoisted(() => ({
+    openDocument: vi.fn<(href: string) => Promise<boolean>>(),
+}));
 vi.mock('@/lib/leave-page', () => ({ openDocument }));
 
 vi.mock('next-intl/routing', () => ({
@@ -61,6 +63,7 @@ describe('workspace-aware navigation', () => {
     beforeEach(() => {
         navigationMocks.pathname = '/org/ever/dashboard';
         vi.clearAllMocks();
+        openDocument.mockReturnValue(new Promise(() => {}));
     });
 
     it('keeps a relative app destination in the current Organization namespace', () => {
@@ -129,6 +132,20 @@ describe('workspace-aware navigation', () => {
 
         fireEvent.click(link);
         expect(openDocument).toHaveBeenCalledTimes(1);
+    });
+
+    it('works again when the person has opened another page instead', async () => {
+        navigationMocks.pathname = '/activity';
+        openDocument.mockResolvedValue(false);
+        render(<Link href="/org/ever/tasks/1">Order the seeds</Link>);
+        const link = screen.getByRole('link', { name: 'Order the seeds' });
+
+        fireEvent.click(link);
+        expect(link).toHaveAttribute('aria-busy', 'true');
+        await waitFor(() => expect(link).not.toHaveAttribute('aria-busy'));
+
+        fireEvent.click(link);
+        expect(openDocument).toHaveBeenCalledTimes(2);
     });
 
     it('leaves a click for a new tab, or one the page handles itself, to the browser', () => {

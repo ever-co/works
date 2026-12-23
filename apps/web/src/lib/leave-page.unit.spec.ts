@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const { reachQueueEnd } = vi.hoisted(() => ({ reachQueueEnd: vi.fn<() => Promise<void>>() }));
 vi.mock('@/app/actions/queue-end', () => ({ reachQueueEnd }));
 
-import { waitForEarlierActions } from './leave-page';
+import { openDocument, waitForEarlierActions } from './leave-page';
 
 describe('waitForEarlierActions', () => {
     beforeEach(() => vi.useFakeTimers());
@@ -38,5 +38,38 @@ describe('waitForEarlierActions', () => {
         reachQueueEnd.mockRejectedValue(new Error('offline'));
 
         await expect(waitForEarlierActions()).resolves.toBeUndefined();
+    });
+});
+
+describe('openDocument', () => {
+    const TASK = '/org/acme/tasks/1';
+    const location = { pathname: '/activity', assign: vi.fn() };
+    let answer = () => {};
+
+    beforeEach(() => {
+        location.pathname = '/activity';
+        location.assign.mockClear();
+        vi.stubGlobal('window', { location });
+        reachQueueEnd.mockReturnValue(new Promise<void>((resolve) => (answer = resolve)));
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('opens the address once the actions called before are answered', async () => {
+        const opening = openDocument(TASK);
+        await Promise.resolve();
+        expect(location.assign).not.toHaveBeenCalled();
+
+        answer();
+        await expect(opening).resolves.toBe(true);
+        expect(location.assign).toHaveBeenCalledWith(TASK);
+    });
+
+    it('leaves a person alone who has opened another page during the wait', async () => {
+        const opening = openDocument(TASK);
+        location.pathname = '/settings';
+
+        answer();
+        await expect(opening).resolves.toBe(false);
+        expect(location.assign).not.toHaveBeenCalled();
     });
 });

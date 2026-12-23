@@ -120,7 +120,7 @@ const NewDocumentLink = forwardRef<HTMLAnchorElement, AnchorProps>(function NewD
         event.preventDefault();
         if (isLeaving) return;
         setIsLeaving(true);
-        void openDocument(href);
+        void openDocument(href).then(setIsLeaving);
     };
 
     return (

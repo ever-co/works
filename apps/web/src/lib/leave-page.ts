@@ -19,8 +19,16 @@ export async function waitForEarlierActions(): Promise<void> {
     clearTimeout(timer);
 }
 
-/** Opens an address as a new document, after the saves made on this page. */
-export async function openDocument(href: string): Promise<void> {
+/**
+ * Opens an address as a new document, after the saves made on this page.
+ *
+ * Whoever opens another page during the wait stays there. The answer says whether the address opens.
+ */
+export async function openDocument(href: string): Promise<boolean> {
+    const { pathname } = window.location;
     await waitForEarlierActions();
+    const hasGoneElsewhere = window.location.pathname !== pathname;
+    if (hasGoneElsewhere) return false;
     window.location.assign(href);
+    return true;
 }
