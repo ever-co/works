@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import type { OnboardingCardBadge } from '@ever-works/contracts/api';
@@ -13,12 +14,6 @@ export interface ChoiceCardProps {
     readonly icon?: React.ReactNode;
     readonly onSelect: () => void;
 }
-
-const BADGE_LABEL: Record<OnboardingCardBadge, string> = {
-    default: 'Default',
-    byok: 'BYOK',
-    planned: 'Coming soon',
-};
 
 const BADGE_CLASSES: Record<OnboardingCardBadge, string> = {
     default:
@@ -42,6 +37,7 @@ export function ChoiceCard({
     icon,
     onSelect,
 }: ChoiceCardProps) {
+    const t = useTranslations('onboarding.setup.badges');
     const disabled = !available;
 
     return (
@@ -91,7 +87,7 @@ export function ChoiceCard({
                                         BADGE_CLASSES[badge],
                                     )}
                                 >
-                                    {BADGE_LABEL[badge]}
+                                    {t(badge)}
                                 </span>
                             ))}
                         </div>

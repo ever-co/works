@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -40,6 +41,8 @@ export function WizardFooter({
     onRefresh,
     onNext,
 }: WizardFooterProps) {
+    const t = useTranslations('onboarding.setup.footer');
+
     return (
         <div className="flex items-center justify-between gap-3 px-8 py-3 border-t border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark/30">
             <div className="flex items-center gap-2">
@@ -48,10 +51,10 @@ export function WizardFooter({
                     size="sm"
                     onClick={onBack}
                     disabled={!canGoBack}
-                    aria-label="Back"
+                    aria-label={t('back')}
                 >
                     <ArrowLeft className="h-3.5 w-3.5" />
-                    Back
+                    {t('back')}
                 </Button>
                 {showRefresh ? (
                     <Button
@@ -59,15 +62,15 @@ export function WizardFooter({
                         size="sm"
                         onClick={onRefresh}
                         loading={refreshing}
-                        aria-label="Refresh status"
+                        aria-label={t('refreshStatus')}
                     >
                         <RefreshCw className="h-3.5 w-3.5" />
-                        Refresh
+                        {t('refresh')}
                     </Button>
                 ) : null}
             </div>
             <span className="text-xs text-text-muted dark:text-text-muted-dark tabular-nums">
-                Step {stepIndex + 1} of {totalSteps}
+                {t('progress', { current: stepIndex + 1, total: totalSteps })}
             </span>
             <div className="flex items-center gap-2">
                 {showSkip ? (

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { ArrowRight, Check } from 'lucide-react';
 import { useRouter } from '@/i18n/navigation';
@@ -38,7 +39,8 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import { quickCreateSlugFromPrompt } from '@/lib/works/work-slug.shared';
-import { readPromptHandoff, workKindLabel } from './prompt-handoff';
+import { readPromptHandoff } from './prompt-handoff';
+import { useCatalogCardTexts } from './use-catalog-card-texts';
 import type { StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { useAnonymousAccount } from '@/lib/anonymous/anonymous-account-context';
@@ -85,6 +87,7 @@ export function EverWorksOnboardingWizard({
     onClose,
     onOpenWork,
 }: EverWorksOnboardingWizardProps) {
+    const t = useTranslations('onboarding.setup');
     const mounted = useMounted();
     const router = useRouter();
     // EW-617: set only on the standalone /onboarding page for a temporary account. The wizard
@@ -139,7 +142,7 @@ export function EverWorksOnboardingWizard({
             // progress wasn't saved. Silent failures previously let the user
             // click through the whole wizard with nothing persisted.
             if (!result.success) {
-                toast.error(result.error ?? 'Failed to save your onboarding progress');
+                toast.error(result.error ?? t('saveFailed'));
             }
         },
         trackEvent: (event, props) => {
@@ -289,7 +292,7 @@ export function EverWorksOnboardingWizard({
             correlationId,
         });
         if (!result.success) {
-            throw new Error(result.error ?? 'Failed to start generation');
+            throw new Error(result.error ?? t('console.errors.start'));
         }
         return {
             workId: result.data?.work.id,
@@ -314,14 +317,15 @@ export function EverWorksOnboardingWizard({
     const isConfigStep = isConfigKind(currentStep.kind);
 
     const skipLabel = isConfigStep
-        ? 'Skip step'
+        ? t('footer.skipStep')
         : currentStep.kind === 'plugins-catalog'
-          ? 'Skip — set up later'
+          ? t('footer.skipForNow')
           : flow.isLastStep
-            ? 'Finish later'
-            : 'Skip step';
+            ? t('footer.finishLater')
+            : t('footer.skipStep');
 
-    const nextLabel = flow.isLastStep ? 'Finish' : 'Next';
+    const nextLabel = flow.isLastStep ? t('footer.finish') : t('footer.next');
+    const kindLabel = handoffKind ? t(`kinds.${handoffKind}`) : undefined;
 
     return (
         <Dialog open={open} onOpenChange={(next) => !next && handleDismiss()}>
@@ -370,8 +374,8 @@ export function EverWorksOnboardingWizard({
                                     onLeave={() => flow.finish()}
                                     prompt={flow.state.prompt}
                                     onPromptChange={flow.setPrompt}
-                                    intro="Review or tweak your prompt, then generate. We create the Work with the setup on the left and build its content — you can follow every step below."
-                                    kindLabel={workKindLabel(handoffKind)}
+                                    intro={t('quickStart.intro')}
+                                    kindLabel={kindLabel}
                                     onQuickCreate={flow.state.prompt ? quickCreate : undefined}
                                     // Only the home-page hand-off opens the quick start, so
                                     // this visitor already pressed Start: generate without
@@ -391,7 +395,7 @@ export function EverWorksOnboardingWizard({
                                     deviceAuthStatuses={deviceAuthStatuses}
                                     isStatusLoading={isStatusLoading}
                                     quickCreate={quickCreate}
-                                    kindLabel={workKindLabel(handoffKind)}
+                                    kindLabel={kindLabel}
                                     runHandlers={runHandlers}
                                     connectSuggestion={connectSuggestion}
                                     onPluginConnected={(pluginId) =>
@@ -470,18 +474,26 @@ function QuickStartNav({
     onCustomize: () => void;
     onClose: () => void;
 }) {
+    const t = useTranslations('onboarding.setup.quickStart');
+    const translateCards = useCatalogCardTexts();
     const stages: Array<{ label: string; status: 'done' | 'active' | 'todo' }> = [
-        { label: 'Your idea', status: 'done' },
+        { label: t('idea'), status: 'done' },
         {
-            label: stage === 'generating' ? 'Generating' : 'Generate',
+            label: stage === 'generating' ? t('generating') : t('generate'),
             status: stage === 'open' ? 'done' : 'active',
         },
-        { label: 'Open your Work', status: stage === 'open' ? 'active' : 'todo' },
+        { label: t('open'), status: stage === 'open' ? 'active' : 'todo' },
     ];
     const defaults = [
-        { label: 'AI', value: cardTitle(catalog.ai, state.ai.choice) },
-        { label: 'Git storage', value: cardTitle(catalog.storage, state.storage.choice) },
-        { label: 'Hosting', value: cardTitle(catalog.deploy, state.deploy.choice) },
+        { label: t('ai'), value: cardTitle(translateCards('ai', catalog.ai), state.ai.choice) },
+        {
+            label: t('storage'),
+            value: cardTitle(translateCards('storage', catalog.storage), state.storage.choice),
+        },
+        {
+            label: t('hosting'),
+            value: cardTitle(translateCards('deploy', catalog.deploy), state.deploy.choice),
+        },
     ];
 
     return (
@@ -491,17 +503,16 @@ function QuickStartNav({
         >
             <div className="px-5 pt-8 pb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-white/5 px-2.5 py-1 rounded-full mb-3">
-                    Quick start
+                    {t('badge')}
                 </span>
                 <h2 className="text-sm font-semibold text-text dark:text-text-dark leading-snug">
-                    Build from your idea
+                    {t('title')}
                 </h2>
                 <p className="text-[11px] leading-relaxed mt-1 text-text-muted dark:text-text-muted-dark">
-                    You started with a prompt, so your Work is set up with the defaults below. You
-                    can change any of them later in Settings.
+                    {t('description')}
                 </p>
             </div>
-            <ol className="px-3 pb-2 space-y-0.5" aria-label="Quick start progress">
+            <ol className="px-3 pb-2 space-y-0.5" aria-label={t('progress')}>
                 {stages.map((item, index) => (
                     <li
                         key={item.label}
@@ -522,7 +533,7 @@ function QuickStartNav({
                             )}
                         >
                             {item.status === 'done' ? (
-                                <Check className="h-3.5 w-3.5" aria-label="done" />
+                                <Check className="h-3.5 w-3.5" aria-label={t('done')} />
                             ) : (
                                 index + 1
                             )}
@@ -561,7 +572,7 @@ function QuickStartNav({
                         onClick={onCustomize}
                         className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark hover:underline"
                     >
-                        Customize setup instead ({fullStepCount} steps)
+                        {t('customize', { count: fullStepCount })}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                     </button>
                 </div>
@@ -573,7 +584,7 @@ function QuickStartNav({
                     onClick={onClose}
                     className="w-4/5 mx-auto text-xs py-2.5 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 >
-                    Close
+                    {t('close')}
                 </Button>
             </div>
         </aside>
@@ -601,17 +612,19 @@ function SideNav({
     locked?: boolean;
     onClose: () => void;
 }) {
+    const t = useTranslations('onboarding.setup');
+
     return (
         <aside className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-r border-border dark:border-border-dark">
             <div className="px-5 pt-8 pb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-white/5 px-2.5 py-1 rounded-full mb-3">
-                    Setup
+                    {t('badge')}
                 </span>
                 <h2 className="text-sm font-semibold text-text dark:text-text-dark leading-snug">
-                    Get started with Ever Works
+                    {t('title')}
                 </h2>
                 <p className="text-[11px] leading-relaxed mt-1 text-text-muted dark:text-text-muted-dark">
-                    A guided multi-step walkthrough. You can change any choice later from Settings.
+                    {t('subtitle')}
                 </p>
             </div>
             <nav className="flex-1 px-3 pb-2 space-y-0.5 overflow-y-auto">
@@ -651,7 +664,7 @@ function SideNav({
                                         : 'text-text-secondary dark:text-text-secondary-dark',
                                 )}
                             >
-                                {labelForStep(step)}
+                                {t(`steps.${step.kind}`)}
                             </span>
                         </button>
                     );
@@ -664,7 +677,7 @@ function SideNav({
                     onClick={onClose}
                     className="w-4/5 mx-auto text-xs py-2.5 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 >
-                    Close wizard
+                    {t('closeWizard')}
                 </Button>
             </div>
         </aside>
@@ -698,11 +711,16 @@ function StepBody({
     connectSuggestion: ConnectSuggestion | null;
     onPluginConnected: (pluginId: string) => void;
 }) {
+    const t = useTranslations('onboarding.setup');
+    const translateCards = useCatalogCardTexts();
+
     switch (step.kind) {
         case 'welcome':
             return (
                 <WelcomeStep
-                    upcomingSteps={flow.steps.filter((s) => s.kind !== 'welcome').map(labelForStep)}
+                    upcomingSteps={flow.steps
+                        .filter((s) => s.kind !== 'welcome')
+                        .map((s) => t(`steps.${s.kind}`))}
                     connectSuggestion={connectSuggestion}
                     onConnectNotNow={flow.goNext}
                 />
@@ -710,9 +728,9 @@ function StepBody({
         case 'ai-choice':
             return (
                 <ChoiceStep
-                    title="Your AI choice"
-                    description="Pick the AI provider that powers content generation."
-                    cards={catalog.ai}
+                    title={t('steps.ai-choice')}
+                    description={t('choices.ai.description')}
+                    cards={translateCards('ai', catalog.ai)}
                     selected={flow.state.ai.choice}
                     columns={3}
                     icons={AI_ICONS}
@@ -725,8 +743,8 @@ function StepBody({
             const plugin = pluginsById[pluginId] ?? null;
             return (
                 <ConfigStep
-                    title={`Configure ${plugin?.name ?? pluginId}`}
-                    description="Paste your credentials below. Skip to come back later."
+                    title={t('choices.configure', { name: plugin?.name ?? pluginId })}
+                    description={t('choices.ai.configDescription')}
                     plugin={plugin}
                     connection={connections[pluginId] ?? null}
                     deviceAuthStatus={deviceAuthStatuses[pluginId] ?? null}
@@ -737,9 +755,9 @@ function StepBody({
         case 'storage-choice':
             return (
                 <ChoiceStep
-                    title="Your Git Storage"
-                    description="Where do you want your Work repos to live?"
-                    cards={catalog.storage}
+                    title={t('steps.storage-choice')}
+                    description={t('choices.storage.description')}
+                    cards={translateCards('storage', catalog.storage)}
                     selected={flow.state.storage.choice}
                     icons={STORAGE_ICONS}
                     onSelect={(choice) => flow.setStorageChoice(choice as OnboardingStorageChoice)}
@@ -756,8 +774,8 @@ function StepBody({
             if (dbPlugin) {
                 return (
                     <ConfigStep
-                        title="Your DB Storage"
-                        description="Choose where your Works store data — the managed Ever Works DB (a database is provisioned per Work) or your own Postgres server."
+                        title={t('steps.db-choice')}
+                        description={t('choices.db.configDescription')}
                         plugin={dbPlugin}
                         connection={connections['postgres-db'] ?? null}
                         isStatusLoading={isStatusLoading}
@@ -766,9 +784,9 @@ function StepBody({
             }
             return (
                 <ChoiceStep
-                    title="Your DB Storage"
-                    description="Where should your Work's database live? Ever Works DB is fully managed; with Custom DB you enter connection details on the Deploy page after your Work is created."
-                    cards={catalog.db}
+                    title={t('steps.db-choice')}
+                    description={t('choices.db.description')}
+                    cards={translateCards('db', catalog.db)}
                     selected={flow.state.db?.choice ?? 'ever-works-db'}
                     icons={DB_ICONS}
                     onSelect={(choice) => flow.setDbChoice(choice as OnboardingDbChoice)}
@@ -781,8 +799,8 @@ function StepBody({
             const plugin = pluginsById['github'] ?? null;
             return (
                 <ConfigStep
-                    title="Connect your GitHub"
-                    description="Sign in with GitHub so we can create your Work repos."
+                    title={t('choices.storage.configTitle')}
+                    description={t('choices.storage.configDescription')}
                     plugin={plugin}
                     connection={connections['github'] ?? null}
                     isStatusLoading={isStatusLoading}
@@ -792,9 +810,9 @@ function StepBody({
         case 'deploy-choice':
             return (
                 <ChoiceStep
-                    title="Your deployment"
-                    description="Where do you want your Works to be deployed?"
-                    cards={catalog.deploy}
+                    title={t('steps.deploy-choice')}
+                    description={t('choices.deploy.description')}
+                    cards={translateCards('deploy', catalog.deploy)}
                     selected={flow.state.deploy.choice}
                     columns={3}
                     icons={DEPLOY_ICONS}
@@ -805,9 +823,9 @@ function StepBody({
         case 'desktop-choice':
             return (
                 <ChoiceStep
-                    title="Where Ever Works runs"
-                    description="This one is not about a provider — it decides what we point you at once the wizard is done."
-                    cards={catalog.desktop}
+                    title={t('choices.desktop.title')}
+                    description={t('choices.desktop.description')}
+                    cards={translateCards('desktop', catalog.desktop)}
                     selected={flow.state.desktop?.choice ?? 'cloud'}
                     columns={3}
                     onSelect={(choice) => flow.setDesktopChoice(choice as OnboardingDesktopChoice)}
@@ -819,8 +837,8 @@ function StepBody({
             const plugin = pluginsById[pluginId] ?? null;
             return (
                 <ConfigStep
-                    title={`Configure ${plugin?.name ?? pluginId}`}
-                    description="Add deployment credentials. You can change this later."
+                    title={t('choices.configure', { name: plugin?.name ?? pluginId })}
+                    description={t('choices.deploy.configDescription')}
                     plugin={plugin}
                     connection={connections[pluginId] ?? null}
                     isStatusLoading={isStatusLoading}
@@ -926,39 +944,4 @@ function pluginIdForStep(
     if (step.kind === 'storage-config') return 'github';
     if (step.kind === 'deploy-config') return state.deploy.choice;
     return undefined;
-}
-
-function labelForStep(step: WizardStep): string {
-    switch (step.kind) {
-        case 'welcome':
-            return 'Welcome';
-        case 'ai-choice':
-            return 'Your AI choice';
-        case 'ai-config':
-            return 'Configure AI';
-        case 'storage-choice':
-            return 'Your Git Storage';
-        case 'storage-config':
-            return 'Configure storage';
-        case 'db-choice':
-            return 'Your DB Storage';
-        case 'deploy-choice':
-            return 'Your deployment';
-        case 'deploy-config':
-            return 'Configure deployment';
-        case 'desktop-choice':
-            return 'Where it runs';
-        case 'profile':
-            return 'What do you do';
-        case 'roster':
-            return 'Your agents';
-        case 'communication':
-            return 'Communication';
-        case 'plugins-catalog':
-            return 'Plugins & Integrations';
-        case 'create-work':
-            return 'Create your first Work';
-        default:
-            return step.kind;
-    }
 }
