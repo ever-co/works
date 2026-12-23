@@ -207,7 +207,7 @@ export function GenerationConsole({
                                 : 'text-red-600 dark:text-red-400',
                         )}
                     >
-                        {state.error}
+                        <bdi>{state.error}</bdi>
                     </p>
                     {next ? (
                         <p
@@ -253,7 +253,7 @@ function ConsoleRow({ entry }: { entry: ConsoleLine }) {
                     TONE_TEXT[entry.tone],
                 )}
             >
-                {entry.text}
+                <bdi>{entry.text}</bdi>
             </span>
         </div>
     );

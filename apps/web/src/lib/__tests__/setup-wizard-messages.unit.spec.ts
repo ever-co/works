@@ -1,4 +1,6 @@
+import { expect, it } from 'vitest';
 import { describeAreaStrings } from './area-strings';
+import { localeMessages } from './locale-messages';
 
 /** What a new person reads first: the setup wizard, the window of the first generation and the pages around them. */
 describeAreaStrings({
@@ -19,4 +21,14 @@ describeAreaStrings({
     leafCount: 200,
     numericValues: { limit: 3, count: 3 },
     requirePluralForms: true,
+});
+
+/** Without the marks, the quotation mark or full stop beside an English name jumps to its other end. */
+it.each(['ar', 'he'])('keeps a name and a server message in one piece in %s', (locale) => {
+    const { console: texts, leaving } = localeMessages(locale).onboarding.setup;
+
+    expect(texts.step).toContain('\u2068{name}\u2069');
+    expect(texts.lines.created).toContain('\u2068{name}\u2069');
+    expect(texts.lines.failed).toContain('\u2068{error}\u2069');
+    expect(leaving.workTitle).toContain('\u2068{name}\u2069');
 });
