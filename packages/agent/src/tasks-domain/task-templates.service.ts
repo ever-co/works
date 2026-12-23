@@ -27,6 +27,7 @@ import { normalizeTaskExtraRepos } from './task-extra-repos';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { invalidGitBranchNameReason, protectedTaskBranchReason } from './task-isolation';
+import { withoutNulCharacters } from '../utils/sanitize.util';
 
 export interface TaskTemplateStepInput {
     title: string;
@@ -360,13 +361,17 @@ export class TaskTemplatesService {
             );
         }
 
+        const parentTitle = withoutNulCharacters(input.title).trim();
+        const parentDescription = withoutNulCharacters(
+            this.buildParentDescription(template, input),
+        );
         const result = await this.templates.withTransaction(async (manager: EntityManager) => {
             const parent = await manager.save(
                 manager.create(Task, {
                     userId,
                     slug: `T-${slugNumbers[0]}`,
-                    title: input.title.trim(),
-                    description: this.buildParentDescription(template, input),
+                    title: parentTitle,
+                    description: parentDescription,
                     status: TaskStatus.TODO,
                     priority: input.priority ?? TaskPriority.P2,
                     labels: template.labels ?? null,
@@ -386,8 +391,8 @@ export class TaskTemplatesService {
                     manager.create(Task, {
                         userId,
                         slug: `T-${slugNumbers[i + 1]}`,
-                        title: step.title,
-                        description: this.buildStepDescription(step, input),
+                        title: withoutNulCharacters(step.title),
+                        description: withoutNulCharacters(this.buildStepDescription(step, input)),
                         status: TaskStatus.TODO,
                         priority: input.priority ?? TaskPriority.P2,
                         labels: template.labels ?? null,
