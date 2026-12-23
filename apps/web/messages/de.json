@@ -5749,6 +5749,8 @@
                     "agents": "Agenten",
                     "skills": "Fähigkeiten",
                     "tasks": "Aufgaben",
+                    "willBeSkipped": "{count, plural, one {# wird übersprungen} other {# werden übersprungen}}",
+                    "skippedReason": "Ein Agent oder eine Fähigkeit wird übersprungen, wenn Ihr Konto den Kurznamen bereits verwendet. Eine Fähigkeit, die nur zu einem Teil des Kontos gehörte, etwa zu einem Work, wird ebenfalls übersprungen.",
                     "version": "Formatversion",
                     "missingPlugins": "Diese Plugins sind nicht installiert und werden übersprungen",
                     "conflicts": "Slug-Konflikte",

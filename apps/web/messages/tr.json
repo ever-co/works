@@ -5508,6 +5508,8 @@
                     "agents": "Ajanlar",
                     "skills": "Yetenekler",
                     "tasks": "Görevler",
+                    "willBeSkipped": "{count} tanesi atlanacak",
+                    "skippedReason": "Hesabınız kısa adını zaten kullanıyorsa Ajan veya Yetenek atlanır. Hesabın yalnızca bir bölümüne, örneğin tek bir Work’e ait olan Yetenek de atlanır.",
                     "version": "Biçim Sürümü",
                     "missingPlugins": "Bu eklentiler yüklü değil ve atlanacak",
                     "conflicts": "Slug Çakışmaları",

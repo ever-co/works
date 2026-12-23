@@ -5749,6 +5749,8 @@
                     "agents": "Agents",
                     "skills": "Compétences",
                     "tasks": "Tâches",
+                    "willBeSkipped": "{count} à ignorer",
+                    "skippedReason": "Un Agent ou une Compétence est ignoré quand votre compte utilise déjà son nom court. Une Compétence qui n’appartenait qu’à une partie du compte, par exemple un Work, est aussi ignorée.",
                     "version": "Version du format",
                     "missingPlugins": "Ces plugins ne sont pas installés et seront ignorés",
                     "conflicts": "Conflits de slug",

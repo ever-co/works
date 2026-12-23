@@ -5508,6 +5508,8 @@
                     "agents": "Agents",
                     "skills": "Skills",
                     "tasks": "Tasks",
+                    "willBeSkipped": "{count} sẽ bị bỏ qua",
+                    "skippedReason": "Agent hoặc Skill sẽ bị bỏ qua khi tài khoản của bạn đã dùng tên ngắn của nó. Skill chỉ thuộc về một phần của tài khoản, chẳng hạn một Work, cũng bị bỏ qua.",
                     "version": "Phiên bản định dạng",
                     "missingPlugins": "Các plugin này chưa được cài đặt và sẽ bị bỏ qua",
                     "conflicts": "Xung đột Slug",

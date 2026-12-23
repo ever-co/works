@@ -5508,6 +5508,8 @@
                     "agents": "에이전트",
                     "skills": "기술",
                     "tasks": "작업",
+                    "willBeSkipped": "{count}개는 건너뜁니다",
+                    "skippedReason": "계정에서 이미 쓰고 있는 짧은 이름의 에이전트나 기술은 건너뜁니다. 계정의 일부(예: Work 하나)에만 속했던 기술도 건너뜁니다.",
                     "version": "포맷 버전",
                     "missingPlugins": "설치되지 않은 플러그인은 건너뜁니다",
                     "conflicts": "슬러그 충돌",
