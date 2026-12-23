@@ -14,6 +14,7 @@ import { pauseSchedule, resumeSchedule, runScheduleNow } from '@/app/actions/das
 import { runScheduleNowAskingPastLimit } from '@/components/schedules/run-schedule-now';
 import { useCadenceText } from '@/components/schedules/use-cadence-text';
 import { Button } from '@/components/ui/button';
+import { useMounted } from '@/lib/hooks/use-mounted';
 import { NewNodeScheduleDialog } from './NewNodeScheduleDialog';
 import { ScheduleRunHistory } from './ScheduleRunHistory';
 import { ScheduleUsageCost } from './ScheduleUsageCost';
@@ -103,6 +104,7 @@ export function SchedulesPanel({
             : null,
     );
     const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const mounted = useMounted();
     const computerZone = node.timeZone ?? null;
     const managed = node.consents?.manage === true;
     const supported = node.kind === 'node';
@@ -269,13 +271,15 @@ export function SchedulesPanel({
         );
     }
 
+    const zonesText = computerZone
+        ? t('tab.zones', { computer: node.name, zone: computerZone, viewerZone })
+        : t('tab.zonesUnknown', { computer: node.name, viewerZone });
+
     return (
         <div className="space-y-3" onKeyDown={onKeyDown} data-testid="fleet-schedules-tab">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                    {computerZone
-                        ? t('tab.zones', { computer: node.name, zone: computerZone, viewerZone })
-                        : t('tab.zonesUnknown', { computer: node.name, viewerZone })}
+                    {mounted && zonesText}
                 </p>
                 <div className="flex gap-2">
                     <Button

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import type { FleetNodeView } from '@ever-works/contracts';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { NewNodeScheduleDialog } from './NewNodeScheduleDialog';
@@ -28,13 +30,17 @@ const NODE = {
     timeZone: 'UTC',
 } as unknown as FleetNodeView;
 
-function renderInGerman(node: ReactNode) {
-    vi.stubEnv('TZ', 'UTC');
-    render(
+function inGerman(node: ReactNode) {
+    return (
         <NextIntlClientProvider locale="de" messages={localeMessages('de')}>
             {node}
-        </NextIntlClientProvider>,
+        </NextIntlClientProvider>
     );
+}
+
+function renderInGerman(node: ReactNode) {
+    vi.stubEnv('TZ', 'UTC');
+    render(inGerman(node));
 }
 
 it('says in German how often a computer runs something, and on which day next', async () => {
@@ -112,4 +118,21 @@ it('asks in German before it saves a schedule', async () => {
 
     const confirmation = await screen.findByTestId('fleet-schedule-confirm');
     expect(confirmation).toHaveTextContent('Wann: Montag bis Freitag um 02:00, nach der Uhr');
+});
+
+it('names the time zone of the visitor, without a mismatch to the server page', async () => {
+    client.listAll.mockResolvedValue({ ok: true, data: { commands: [], agentSessions: [] } });
+    const panel = inGerman(<SchedulesPanel node={NODE} nodes={[NODE]} />);
+    vi.stubEnv('TZ', 'Europe/Berlin');
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(panel);
+
+    vi.stubEnv('TZ', 'Asia/Tokyo');
+    const onRecoverableError = vi.fn();
+    await act(async () => {
+        hydrateRoot(container, panel, { onRecoverableError });
+    });
+
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(container).toHaveTextContent('Asia/Tokyo');
 });
