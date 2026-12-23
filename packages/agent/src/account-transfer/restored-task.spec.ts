@@ -2,7 +2,9 @@ import { TaskStatus } from '../entities/task.entity';
 import type { ExportedTask, ExportedTaskChatMessage } from './agents-skills-tasks-types';
 import {
     RESTORED_AUTHOR_NAME_LIMIT,
+    RESTORED_CHAT_MESSAGES_PER_TASK,
     inOldNumberOrder,
+    restoredChatRows,
     restoredCommentBody,
     restoredStatus,
     restoredTime,
@@ -120,5 +122,68 @@ describe('restoredCommentBody', () => {
         expect(restoredCommentBody(comment('   ', 'lena.hart'))).toBeUndefined();
         expect(restoredCommentBody(comment('x'.repeat(16 * 1024 + 1)))).toBeUndefined();
         expect(restoredCommentBody(comment(undefined, 'lena.hart'))).toBeUndefined();
+    });
+});
+
+describe('restoredChatRows', () => {
+    it('writes a person or Agent message as the importer, with the name in front and its own time', () => {
+        const rows = restoredChatRows(
+            't-new',
+            'u-importer',
+            [
+                comment('The benches arrive on Friday.', 'lena.hart'),
+                { ...comment('Booked the van.', 'Scout'), authorType: 'agent' },
+            ],
+            NOW,
+        );
+
+        expect(rows).toEqual([
+            {
+                taskId: 't-new',
+                authorType: 'user',
+                authorId: 'u-importer',
+                body: 'lena.hart: The benches arrive on Friday.',
+                createdAt: new Date('2026-11-02T10:00:00.000Z'),
+            },
+            {
+                taskId: 't-new',
+                authorType: 'user',
+                authorId: 'u-importer',
+                body: 'Scout: Booked the van.',
+                createdAt: new Date('2026-11-02T10:00:00.000Z'),
+            },
+        ]);
+    });
+
+    it('keeps a line of the app a line of the app', () => {
+        const line = {
+            ...comment('Run finished.'),
+            authorType: 'system',
+        } as unknown as ExportedTaskChatMessage;
+
+        const rows = restoredChatRows('t-new', 'u-importer', [line], NOW);
+
+        expect(rows[0]).toMatchObject({
+            authorType: 'system',
+            authorId: null,
+            body: 'Run finished.',
+        });
+    });
+
+    it('takes the newest messages up to the limit and leaves out one that fails the checks', () => {
+        const chat = Array.from({ length: RESTORED_CHAT_MESSAGES_PER_TASK + 2 }, (_, index) =>
+            comment(`Note ${index + 1}`),
+        );
+        chat[RESTORED_CHAT_MESSAGES_PER_TASK + 1] = comment('   ');
+
+        const rows = restoredChatRows('t-new', 'u-importer', chat, NOW);
+
+        expect(rows).toHaveLength(RESTORED_CHAT_MESSAGES_PER_TASK - 1);
+        expect(rows[0].body).toBe('Note 3');
+        expect(rows[rows.length - 1].body).toBe(`Note ${RESTORED_CHAT_MESSAGES_PER_TASK + 1}`);
+    });
+
+    it('writes nothing for a chat that is not a list', () => {
+        expect(restoredChatRows('t-new', 'u-importer', 'none', NOW)).toEqual([]);
     });
 });

@@ -1,4 +1,5 @@
 import { TaskStatus } from '../entities/task.entity';
+import type { TaskChatMessage } from '../entities/task-chat-message.entity';
 import { assertTaskChatBody } from '../tasks-domain/task-chat-body';
 import { withoutNulCharacters } from '../utils/sanitize.util';
 import type { ExportedTask, ExportedTaskChatMessage } from './agents-skills-tasks-types';
@@ -131,4 +132,42 @@ export function restoredCommentBody(message: ExportedTaskChatMessage): string | 
         return named;
     }
     return body;
+}
+
+/** A line the app wrote itself. The export writes every stored author type. */
+function isSystemLine(message: ExportedTaskChatMessage): boolean {
+    const authorType: string = message.authorType;
+    return authorType === 'system';
+}
+
+/**
+ * The chat rows an import writes for a Task: its newest
+ * {@link RESTORED_CHAT_MESSAGES_PER_TASK} messages that pass the comment checks, in their
+ * order, each at its own time. A person's or an Agent's message is written as the importing
+ * person, with the author's name in front; a line the app wrote stays a line of the app.
+ */
+export function restoredChatRows(
+    taskId: string,
+    userId: string,
+    chat: unknown,
+    now: Date,
+): Partial<TaskChatMessage>[] {
+    if (!Array.isArray(chat)) {
+        return [];
+    }
+    const rows: Partial<TaskChatMessage>[] = [];
+    const newest: ExportedTaskChatMessage[] = chat.slice(-RESTORED_CHAT_MESSAGES_PER_TASK);
+    for (const message of newest) {
+        const body = restoredCommentBody(message);
+        if (body === undefined) {
+            continue;
+        }
+        const createdAt = restoredTime(message.createdAt, now);
+        if (isSystemLine(message)) {
+            rows.push({ taskId, authorType: 'system', authorId: null, body, createdAt });
+            continue;
+        }
+        rows.push({ taskId, authorType: 'user', authorId: userId, body, createdAt });
+    }
+    return rows;
 }
