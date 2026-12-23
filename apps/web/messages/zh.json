@@ -12839,7 +12839,38 @@
                 "saveFailed": "保存失败。",
                 "removeLabel": "移除 {login}"
             },
-            "enableFailed": "无法启用插件"
+            "enableFailed": "无法启用插件",
+            "composio": {
+                "connections": {
+                    "connected": "已连接",
+                    "connect": "连接",
+                    "reconnect": "重新连接",
+                    "title": "Composio 连接",
+                    "refresh": "刷新连接",
+                    "loading": "正在加载 Composio 工具包…",
+                    "loadAccountsFailed": "无法加载已连接的账户",
+                    "loadToolkitsFailed": "无法加载工具包",
+                    "authConfigMissing": "连接之前，请输入 {toolkit} 的 authConfig ID（ac_*）。可在 Composio 控制台中创建。",
+                    "connectFailed": "无法发起连接",
+                    "unsafeRedirect": "Composio 返回了不安全的重定向 URL。连接已中止。",
+                    "empty": "未收到任何工具包。请先在插件设置中填写你的 Composio API 密钥。",
+                    "authConfigLabel": "{toolkit} 的 authConfigId",
+                    "waiting": "等待中…"
+                },
+                "triggers": {
+                    "enabled": "已启用",
+                    "disabled": "已禁用",
+                    "title": "Composio 触发器",
+                    "refresh": "刷新触发器",
+                    "loading": "正在加载 Composio 触发器…",
+                    "loadFailed": "无法加载触发器",
+                    "deleteFailed": "无法删除触发器",
+                    "empty": "还没有触发器。请通过 <code>POST /api/plugins/composio/triggers</code> 创建，相应界面将在后续提供。",
+                    "deliveries": "投递：已接收 {received}，已拒绝 {rejected}",
+                    "lastFired": "上次触发：{date}",
+                    "delete": "删除触发器 {name}"
+                }
+            }
         },
         "templates": {
             "title": "模板",

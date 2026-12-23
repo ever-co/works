@@ -12839,7 +12839,38 @@
                 "saveFailed": "Guardar falhou.",
                 "removeLabel": "Remover {login}"
             },
-            "enableFailed": "Falha ao ativar o plugin"
+            "enableFailed": "Falha ao ativar o plugin",
+            "composio": {
+                "connections": {
+                    "connected": "Ligado",
+                    "connect": "Ligar",
+                    "reconnect": "Ligar novamente",
+                    "title": "Conexões do Composio",
+                    "refresh": "Atualizar conexões",
+                    "loading": "Carregando os toolkits do Composio…",
+                    "loadAccountsFailed": "Não foi possível carregar as contas conectadas",
+                    "loadToolkitsFailed": "Não foi possível carregar os toolkits",
+                    "authConfigMissing": "Informe o ID do authConfig (ac_*) de {toolkit} antes de conectar. Crie um no painel do Composio.",
+                    "connectFailed": "Não foi possível iniciar a conexão",
+                    "unsafeRedirect": "O Composio enviou uma URL de redirecionamento não segura. A conexão foi cancelada.",
+                    "empty": "Nenhum toolkit recebido. Defina primeiro sua chave de API do Composio nas configurações do plug-in.",
+                    "authConfigLabel": "authConfigId de {toolkit}",
+                    "waiting": "Aguardando…"
+                },
+                "triggers": {
+                    "enabled": "Ativado",
+                    "disabled": "Desativado",
+                    "title": "Gatilhos do Composio",
+                    "refresh": "Atualizar gatilhos",
+                    "loading": "Carregando os gatilhos do Composio…",
+                    "loadFailed": "Não foi possível carregar os gatilhos",
+                    "deleteFailed": "Não foi possível excluir o gatilho",
+                    "empty": "Ainda não há gatilhos. Crie um com <code>POST /api/plugins/composio/triggers</code>; a interface virá em uma próxima etapa.",
+                    "deliveries": "Entregas: recebidas {received}, rejeitadas {rejected}",
+                    "lastFired": "último disparo: {date}",
+                    "delete": "Excluir o gatilho {name}"
+                }
+            }
         },
         "templates": {
             "title": "Modelos",

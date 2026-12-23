@@ -13639,6 +13639,37 @@
                 "savedSuccess": "Saved organization access.",
                 "saveFailed": "Save failed.",
                 "removeLabel": "Remove {login}"
+            },
+            "composio": {
+                "connections": {
+                    "connected": "Connected",
+                    "connect": "Connect",
+                    "reconnect": "Reconnect",
+                    "title": "Composio connections",
+                    "refresh": "Refresh connections",
+                    "loading": "Loading Composio toolkits…",
+                    "loadAccountsFailed": "Failed to load connected accounts",
+                    "loadToolkitsFailed": "Failed to load toolkits",
+                    "authConfigMissing": "Enter the authConfig id (ac_*) for {toolkit} before connecting. Create one in the Composio dashboard.",
+                    "connectFailed": "Failed to initiate connection",
+                    "unsafeRedirect": "Received an unsafe redirect URL from Composio. Connection aborted.",
+                    "empty": "No toolkits returned. Set your Composio API key in plugin settings first.",
+                    "authConfigLabel": "authConfigId for {toolkit}",
+                    "waiting": "Waiting…"
+                },
+                "triggers": {
+                    "enabled": "Enabled",
+                    "disabled": "Disabled",
+                    "title": "Composio triggers",
+                    "refresh": "Refresh triggers",
+                    "loading": "Loading Composio triggers…",
+                    "loadFailed": "Failed to load triggers",
+                    "deleteFailed": "Failed to delete trigger",
+                    "empty": "No triggers yet. Create one via <code>POST /api/plugins/composio/triggers</code> — UI is coming in a follow-up.",
+                    "deliveries": "Deliveries: {received} received, {rejected} rejected",
+                    "lastFired": "last fired {date}",
+                    "delete": "Delete trigger {name}"
+                }
             }
         },
         "templates": {

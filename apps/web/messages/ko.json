@@ -12839,7 +12839,38 @@
                 "saveFailed": "저장 실패.",
                 "removeLabel": "{login} 제거"
             },
-            "enableFailed": "플러그인을 활성화하지 못했습니다"
+            "enableFailed": "플러그인을 활성화하지 못했습니다",
+            "composio": {
+                "connections": {
+                    "connected": "연결됨",
+                    "connect": "연결",
+                    "reconnect": "재연결",
+                    "title": "Composio 연결",
+                    "refresh": "연결 새로 고침",
+                    "loading": "Composio 툴킷을 불러오는 중…",
+                    "loadAccountsFailed": "연결된 계정을 불러오지 못했습니다",
+                    "loadToolkitsFailed": "툴킷을 불러오지 못했습니다",
+                    "authConfigMissing": "연결하기 전에 {toolkit}의 authConfig ID(ac_*)를 입력하세요. ID는 Composio 대시보드에서 만들 수 있습니다.",
+                    "connectFailed": "연결을 시작하지 못했습니다",
+                    "unsafeRedirect": "Composio에서 안전하지 않은 리디렉션 URL을 받았습니다. 연결을 중단했습니다.",
+                    "empty": "받은 툴킷이 없습니다. 먼저 플러그인 설정에서 Composio API 키를 설정하세요.",
+                    "authConfigLabel": "{toolkit}의 authConfigId",
+                    "waiting": "대기 중…"
+                },
+                "triggers": {
+                    "enabled": "활성화",
+                    "disabled": "비활성화됨",
+                    "title": "Composio 트리거",
+                    "refresh": "트리거 새로 고침",
+                    "loading": "Composio 트리거를 불러오는 중…",
+                    "loadFailed": "트리거를 불러오지 못했습니다",
+                    "deleteFailed": "트리거를 삭제하지 못했습니다",
+                    "empty": "아직 트리거가 없습니다. <code>POST /api/plugins/composio/triggers</code>로 만드세요. 화면은 나중에 제공됩니다.",
+                    "deliveries": "전달: 수신 {received}, 거부 {rejected}",
+                    "lastFired": "마지막 실행: {date}",
+                    "delete": "트리거 {name} 삭제"
+                }
+            }
         },
         "templates": {
             "title": "템플릿",

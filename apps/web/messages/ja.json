@@ -12839,7 +12839,38 @@
                 "saveFailed": "保存に失敗しました。",
                 "removeLabel": "{login} を削除"
             },
-            "enableFailed": "プラグインを有効にできませんでした"
+            "enableFailed": "プラグインを有効にできませんでした",
+            "composio": {
+                "connections": {
+                    "connected": "接続済み",
+                    "connect": "接続",
+                    "reconnect": "再接続",
+                    "title": "Composio の接続",
+                    "refresh": "接続を更新",
+                    "loading": "Composio のツールキットを読み込んでいます…",
+                    "loadAccountsFailed": "接続済みのアカウントを読み込めませんでした",
+                    "loadToolkitsFailed": "ツールキットを読み込めませんでした",
+                    "authConfigMissing": "接続する前に、{toolkit} の authConfig ID（ac_*）を入力してください。ID は Composio のダッシュボードで作成できます。",
+                    "connectFailed": "接続を開始できませんでした",
+                    "unsafeRedirect": "Composio から安全でないリダイレクト URL を受け取りました。接続を中止しました。",
+                    "empty": "ツールキットを取得できませんでした。先にプラグイン設定で Composio の API キーを設定してください。",
+                    "authConfigLabel": "{toolkit} の authConfigId",
+                    "waiting": "待機中…"
+                },
+                "triggers": {
+                    "enabled": "有効",
+                    "disabled": "無効",
+                    "title": "Composio のトリガー",
+                    "refresh": "トリガーを更新",
+                    "loading": "Composio のトリガーを読み込んでいます…",
+                    "loadFailed": "トリガーを読み込めませんでした",
+                    "deleteFailed": "トリガーを削除できませんでした",
+                    "empty": "トリガーはまだありません。<code>POST /api/plugins/composio/triggers</code> で作成してください。画面は今後追加されます。",
+                    "deliveries": "配信: 受信 {received}、拒否 {rejected}",
+                    "lastFired": "最終実行: {date}",
+                    "delete": "トリガー {name} を削除"
+                }
+            }
         },
         "templates": {
             "title": "テンプレート",

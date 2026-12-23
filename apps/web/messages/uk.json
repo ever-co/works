@@ -12839,7 +12839,38 @@
                 "saveFailed": "Збереження не вдалося.",
                 "removeLabel": "Видалити {login}"
             },
-            "enableFailed": "Не вдалося ввімкнути плагін"
+            "enableFailed": "Не вдалося ввімкнути плагін",
+            "composio": {
+                "connections": {
+                    "connected": "Підключено",
+                    "connect": "Підключити",
+                    "reconnect": "Перепідключити",
+                    "title": "Підключення Composio",
+                    "refresh": "Оновити підключення",
+                    "loading": "Завантаження наборів інструментів Composio…",
+                    "loadAccountsFailed": "Не вдалося завантажити під’єднані облікові записи",
+                    "loadToolkitsFailed": "Не вдалося завантажити набори інструментів",
+                    "authConfigMissing": "Перед підключенням введіть ідентифікатор authConfig (ac_*) для {toolkit}. Створити його можна на панелі Composio.",
+                    "connectFailed": "Не вдалося почати підключення",
+                    "unsafeRedirect": "Composio повернув небезпечну адресу перенаправлення. Підключення перервано.",
+                    "empty": "Наборів інструментів не отримано. Спершу задайте ключ API Composio в налаштуваннях плагіна.",
+                    "authConfigLabel": "authConfigId для {toolkit}",
+                    "waiting": "Очікування…"
+                },
+                "triggers": {
+                    "enabled": "Увімкнено",
+                    "disabled": "Вимкнена",
+                    "title": "Тригери Composio",
+                    "refresh": "Оновити тригери",
+                    "loading": "Завантаження тригерів Composio…",
+                    "loadFailed": "Не вдалося завантажити тригери",
+                    "deleteFailed": "Не вдалося видалити тригер",
+                    "empty": "Тригерів поки немає. Створіть тригер через <code>POST /api/plugins/composio/triggers</code>, екран для цього з’явиться пізніше.",
+                    "deliveries": "Доставлення: отримано {received}, відхилено {rejected}",
+                    "lastFired": "останнє спрацювання: {date}",
+                    "delete": "Видалити тригер {name}"
+                }
+            }
         },
         "templates": {
             "title": "Шаблони",

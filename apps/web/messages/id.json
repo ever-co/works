@@ -12839,7 +12839,38 @@
                 "saveFailed": "Gagal menyimpan.",
                 "removeLabel": "Hapus {login}"
             },
-            "enableFailed": "Gagal mengaktifkan plugin"
+            "enableFailed": "Gagal mengaktifkan plugin",
+            "composio": {
+                "connections": {
+                    "connected": "Terhubung",
+                    "connect": "Hubungkan",
+                    "reconnect": "Hubungkan ulang",
+                    "title": "Koneksi Composio",
+                    "refresh": "Segarkan koneksi",
+                    "loading": "Memuat toolkit Composio…",
+                    "loadAccountsFailed": "Akun yang terhubung tidak dapat dimuat",
+                    "loadToolkitsFailed": "Toolkit tidak dapat dimuat",
+                    "authConfigMissing": "Masukkan ID authConfig (ac_*) untuk {toolkit} sebelum menghubungkan. Buat ID tersebut di dasbor Composio.",
+                    "connectFailed": "Koneksi tidak dapat dimulai",
+                    "unsafeRedirect": "Composio mengirim URL pengalihan yang tidak aman. Koneksi dibatalkan.",
+                    "empty": "Tidak ada toolkit yang diterima. Atur dulu kunci API Composio Anda di pengaturan plugin.",
+                    "authConfigLabel": "authConfigId untuk {toolkit}",
+                    "waiting": "Menunggu…"
+                },
+                "triggers": {
+                    "enabled": "Diaktifkan",
+                    "disabled": "Dinonaktifkan",
+                    "title": "Pemicu Composio",
+                    "refresh": "Segarkan pemicu",
+                    "loading": "Memuat pemicu Composio…",
+                    "loadFailed": "Pemicu tidak dapat dimuat",
+                    "deleteFailed": "Pemicu tidak dapat dihapus",
+                    "empty": "Belum ada pemicu. Buat pemicu melalui <code>POST /api/plugins/composio/triggers</code>, layarnya akan menyusul.",
+                    "deliveries": "Pengiriman: {received} diterima, {rejected} ditolak",
+                    "lastFired": "terakhir dipicu: {date}",
+                    "delete": "Hapus pemicu {name}"
+                }
+            }
         },
         "templates": {
             "title": "Template",

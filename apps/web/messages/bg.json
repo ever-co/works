@@ -13079,7 +13079,38 @@
                 "saveFailed": "Запазването неуспешно.",
                 "removeLabel": "Премахни {login}"
             },
-            "enableFailed": "Плъгинът не можа да бъде активиран"
+            "enableFailed": "Плъгинът не можа да бъде активиран",
+            "composio": {
+                "connections": {
+                    "connected": "Свързан",
+                    "connect": "Свържи",
+                    "reconnect": "Свържи отново",
+                    "title": "Връзки с Composio",
+                    "refresh": "Обновяване на връзките",
+                    "loading": "Зареждане на наборите инструменти на Composio…",
+                    "loadAccountsFailed": "Свързаните акаунти не можаха да се заредят",
+                    "loadToolkitsFailed": "Наборите инструменти не можаха да се заредят",
+                    "authConfigMissing": "Въведете идентификатора authConfig (ac_*) за {toolkit}, преди да свържете. Създайте го в таблото на Composio.",
+                    "connectFailed": "Свързването не можа да започне",
+                    "unsafeRedirect": "Composio върна опасен адрес за пренасочване. Свързването е прекратено.",
+                    "empty": "Не са получени набори инструменти. Първо задайте своя API ключ за Composio в настройките на плъгина.",
+                    "authConfigLabel": "authConfigId за {toolkit}",
+                    "waiting": "Изчакване…"
+                },
+                "triggers": {
+                    "enabled": "Включено",
+                    "disabled": "Деактивиран",
+                    "title": "Тригери на Composio",
+                    "refresh": "Обновяване на тригерите",
+                    "loading": "Зареждане на тригерите на Composio…",
+                    "loadFailed": "Тригерите не можаха да се заредят",
+                    "deleteFailed": "Тригерът не можа да се изтрие",
+                    "empty": "Все още няма тригери. Създайте тригер чрез <code>POST /api/plugins/composio/triggers</code>, екранът за това ще дойде по-късно.",
+                    "deliveries": "Доставки: получени {received}, отхвърлени {rejected}",
+                    "lastFired": "последно задействане: {date}",
+                    "delete": "Изтриване на тригера {name}"
+                }
+            }
         },
         "templates": {
             "title": "Шаблони",

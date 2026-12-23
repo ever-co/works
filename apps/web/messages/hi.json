@@ -12839,7 +12839,38 @@
                 "saveFailed": "सहेजने में विफल।",
                 "removeLabel": "{login} हटाएँ"
             },
-            "enableFailed": "प्लगइन सक्षम नहीं किया जा सका"
+            "enableFailed": "प्लगइन सक्षम नहीं किया जा सका",
+            "composio": {
+                "connections": {
+                    "connected": "कनेक्टेड",
+                    "connect": "कनेक्ट करें",
+                    "reconnect": "पुनः कनेक्ट करें",
+                    "title": "Composio कनेक्शन",
+                    "refresh": "कनेक्शन रीफ़्रेश करें",
+                    "loading": "Composio टूलकिट लोड हो रहे हैं…",
+                    "loadAccountsFailed": "कनेक्ट किए गए खाते लोड नहीं हो सके",
+                    "loadToolkitsFailed": "टूलकिट लोड नहीं हो सके",
+                    "authConfigMissing": "कनेक्ट करने से पहले {toolkit} के लिए authConfig आईडी (ac_*) डालें। इसे Composio डैशबोर्ड में बनाएँ।",
+                    "connectFailed": "कनेक्शन शुरू नहीं हो सका",
+                    "unsafeRedirect": "Composio से असुरक्षित रीडायरेक्ट URL मिला। कनेक्शन रोक दिया गया।",
+                    "empty": "कोई टूलकिट नहीं मिला। पहले प्लगइन सेटिंग में अपनी Composio API कुंजी सेट करें।",
+                    "authConfigLabel": "{toolkit} के लिए authConfigId",
+                    "waiting": "प्रतीक्षा हो रही है…"
+                },
+                "triggers": {
+                    "enabled": "सक्षम",
+                    "disabled": "अक्षम",
+                    "title": "Composio ट्रिगर",
+                    "refresh": "ट्रिगर रीफ़्रेश करें",
+                    "loading": "Composio ट्रिगर लोड हो रहे हैं…",
+                    "loadFailed": "ट्रिगर लोड नहीं हो सके",
+                    "deleteFailed": "ट्रिगर हटाया नहीं जा सका",
+                    "empty": "अभी तक कोई ट्रिगर नहीं है। <code>POST /api/plugins/composio/triggers</code> से एक बनाएँ, इसके लिए स्क्रीन बाद में आएगी।",
+                    "deliveries": "डिलीवरी: प्राप्त {received}, अस्वीकृत {rejected}",
+                    "lastFired": "पिछली बार चला: {date}",
+                    "delete": "ट्रिगर {name} हटाएँ"
+                }
+            }
         },
         "templates": {
             "title": "टेम्प्लेट",

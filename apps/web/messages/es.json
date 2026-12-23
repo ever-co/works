@@ -13079,7 +13079,38 @@
                 "saveFailed": "Error al guardar.",
                 "removeLabel": "Eliminar {login}"
             },
-            "enableFailed": "No se pudo habilitar el complemento"
+            "enableFailed": "No se pudo habilitar el complemento",
+            "composio": {
+                "connections": {
+                    "connected": "Conectado",
+                    "connect": "Conectar",
+                    "reconnect": "Reconectar",
+                    "title": "Conexiones de Composio",
+                    "refresh": "Actualizar conexiones",
+                    "loading": "Cargando los toolkits de Composio…",
+                    "loadAccountsFailed": "No se pudieron cargar las cuentas conectadas",
+                    "loadToolkitsFailed": "No se pudieron cargar los toolkits",
+                    "authConfigMissing": "Introduce el identificador authConfig (ac_*) de {toolkit} antes de conectar. Créalo en el panel de Composio.",
+                    "connectFailed": "No se pudo iniciar la conexión",
+                    "unsafeRedirect": "Composio devolvió una URL de redirección no segura. Se canceló la conexión.",
+                    "empty": "No se recibió ningún toolkit. Configura primero tu clave de API de Composio en los ajustes del complemento.",
+                    "authConfigLabel": "authConfigId de {toolkit}",
+                    "waiting": "Esperando…"
+                },
+                "triggers": {
+                    "enabled": "Activado",
+                    "disabled": "Desactivado",
+                    "title": "Disparadores de Composio",
+                    "refresh": "Actualizar disparadores",
+                    "loading": "Cargando los disparadores de Composio…",
+                    "loadFailed": "No se pudieron cargar los disparadores",
+                    "deleteFailed": "No se pudo eliminar el disparador",
+                    "empty": "Aún no hay disparadores. Crea uno con <code>POST /api/plugins/composio/triggers</code>; la interfaz llegará más adelante.",
+                    "deliveries": "Entregas: recibidas {received}, rechazadas {rejected}",
+                    "lastFired": "último disparo: {date}",
+                    "delete": "Eliminar el disparador {name}"
+                }
+            }
         },
         "templates": {
             "title": "Plantillas",

@@ -12839,7 +12839,38 @@
                 "saveFailed": "บันทึกไม่สำเร็จ",
                 "removeLabel": "ลบ {login}"
             },
-            "enableFailed": "ไม่สามารถเปิดใช้งานปลั๊กอินได้"
+            "enableFailed": "ไม่สามารถเปิดใช้งานปลั๊กอินได้",
+            "composio": {
+                "connections": {
+                    "connected": "เชื่อมต่อแล้ว",
+                    "connect": "เชื่อมต่อ",
+                    "reconnect": "เชื่อมต่อใหม่",
+                    "title": "การเชื่อมต่อ Composio",
+                    "refresh": "รีเฟรชการเชื่อมต่อ",
+                    "loading": "กำลังโหลดชุดเครื่องมือของ Composio…",
+                    "loadAccountsFailed": "โหลดบัญชีที่เชื่อมต่อไม่สำเร็จ",
+                    "loadToolkitsFailed": "โหลดชุดเครื่องมือไม่สำเร็จ",
+                    "authConfigMissing": "ป้อนรหัส authConfig (ac_*) ของ {toolkit} ก่อนเชื่อมต่อ สร้างได้ในแดชบอร์ดของ Composio",
+                    "connectFailed": "เริ่มการเชื่อมต่อไม่สำเร็จ",
+                    "unsafeRedirect": "ได้รับ URL เปลี่ยนเส้นทางที่ไม่ปลอดภัยจาก Composio จึงยกเลิกการเชื่อมต่อ",
+                    "empty": "ไม่ได้รับชุดเครื่องมือ ตั้งค่าคีย์ API ของ Composio ในการตั้งค่าส่วนเสริมก่อน",
+                    "authConfigLabel": "authConfigId ของ {toolkit}",
+                    "waiting": "กำลังรอ…"
+                },
+                "triggers": {
+                    "enabled": "เปิดใช้งาน",
+                    "disabled": "ปิดใช้งาน",
+                    "title": "ทริกเกอร์ของ Composio",
+                    "refresh": "รีเฟรชทริกเกอร์",
+                    "loading": "กำลังโหลดทริกเกอร์ของ Composio…",
+                    "loadFailed": "โหลดทริกเกอร์ไม่สำเร็จ",
+                    "deleteFailed": "ลบทริกเกอร์ไม่สำเร็จ",
+                    "empty": "ยังไม่มีทริกเกอร์ สร้างได้ด้วย <code>POST /api/plugins/composio/triggers</code> หน้าจอสำหรับส่วนนี้จะตามมาภายหลัง",
+                    "deliveries": "การส่ง: ได้รับ {received} ปฏิเสธ {rejected}",
+                    "lastFired": "ทำงานล่าสุด: {date}",
+                    "delete": "ลบทริกเกอร์ {name}"
+                }
+            }
         },
         "templates": {
             "title": "เทมเพลต",

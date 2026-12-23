@@ -13079,7 +13079,38 @@
                 "saveFailed": "Speichern fehlgeschlagen.",
                 "removeLabel": "{login} entfernen"
             },
-            "enableFailed": "Das Plugin konnte nicht aktiviert werden"
+            "enableFailed": "Das Plugin konnte nicht aktiviert werden",
+            "composio": {
+                "connections": {
+                    "connected": "Verbunden",
+                    "connect": "Verbinden",
+                    "reconnect": "Erneut verbinden",
+                    "title": "Composio-Verbindungen",
+                    "refresh": "Verbindungen aktualisieren",
+                    "loading": "Composio-Toolkits werden geladen…",
+                    "loadAccountsFailed": "Verbundene Konten konnten nicht geladen werden",
+                    "loadToolkitsFailed": "Toolkits konnten nicht geladen werden",
+                    "authConfigMissing": "Geben Sie vor dem Verbinden die authConfig-ID (ac_*) für {toolkit} ein. Sie legen sie im Composio-Dashboard an.",
+                    "connectFailed": "Die Verbindung konnte nicht gestartet werden",
+                    "unsafeRedirect": "Composio hat eine unsichere Weiterleitungs-URL geliefert. Die Verbindung wurde abgebrochen.",
+                    "empty": "Keine Toolkits erhalten. Hinterlegen Sie zuerst Ihren Composio-API-Schlüssel in den Plugin-Einstellungen.",
+                    "authConfigLabel": "authConfigId für {toolkit}",
+                    "waiting": "Warten…"
+                },
+                "triggers": {
+                    "enabled": "Aktiviert",
+                    "disabled": "Deaktiviert",
+                    "title": "Composio-Auslöser",
+                    "refresh": "Auslöser aktualisieren",
+                    "loading": "Composio-Auslöser werden geladen…",
+                    "loadFailed": "Auslöser konnten nicht geladen werden",
+                    "deleteFailed": "Auslöser konnte nicht gelöscht werden",
+                    "empty": "Noch keine Auslöser. Legen Sie einen über <code>POST /api/plugins/composio/triggers</code> an, eine Oberfläche dafür folgt.",
+                    "deliveries": "Zustellungen: {received} empfangen, {rejected} abgelehnt",
+                    "lastFired": "zuletzt ausgelöst: {date}",
+                    "delete": "Auslöser {name} löschen"
+                }
+            }
         },
         "templates": {
             "title": "Vorlagen",

@@ -12839,7 +12839,38 @@
                 "saveFailed": "Lưu thất bại.",
                 "removeLabel": "Xóa {login}"
             },
-            "enableFailed": "Không thể bật plugin"
+            "enableFailed": "Không thể bật plugin",
+            "composio": {
+                "connections": {
+                    "connected": "Đã kết nối",
+                    "connect": "Kết nối",
+                    "reconnect": "Kết nối lại",
+                    "title": "Kết nối Composio",
+                    "refresh": "Làm mới kết nối",
+                    "loading": "Đang tải bộ công cụ Composio…",
+                    "loadAccountsFailed": "Không tải được các tài khoản đã kết nối",
+                    "loadToolkitsFailed": "Không tải được bộ công cụ",
+                    "authConfigMissing": "Hãy nhập ID authConfig (ac_*) cho {toolkit} trước khi kết nối. Bạn có thể tạo ID này trong bảng điều khiển Composio.",
+                    "connectFailed": "Không bắt đầu được kết nối",
+                    "unsafeRedirect": "Composio trả về một URL chuyển hướng không an toàn. Đã hủy kết nối.",
+                    "empty": "Không nhận được bộ công cụ nào. Trước tiên hãy đặt khóa API Composio trong phần cài đặt plugin.",
+                    "authConfigLabel": "authConfigId cho {toolkit}",
+                    "waiting": "Đang chờ…"
+                },
+                "triggers": {
+                    "enabled": "Đã bật",
+                    "disabled": "Đã tắt",
+                    "title": "Trình kích hoạt Composio",
+                    "refresh": "Làm mới trình kích hoạt",
+                    "loading": "Đang tải trình kích hoạt Composio…",
+                    "loadFailed": "Không tải được trình kích hoạt",
+                    "deleteFailed": "Không xóa được trình kích hoạt",
+                    "empty": "Chưa có trình kích hoạt nào. Hãy tạo bằng <code>POST /api/plugins/composio/triggers</code>, giao diện cho phần này sẽ có sau.",
+                    "deliveries": "Lượt gửi: đã nhận {received}, bị từ chối {rejected}",
+                    "lastFired": "lần kích hoạt gần nhất: {date}",
+                    "delete": "Xóa trình kích hoạt {name}"
+                }
+            }
         },
         "templates": {
             "title": "Mẫu",

@@ -12839,7 +12839,38 @@
                 "saveFailed": "Zapis nie powiódł się.",
                 "removeLabel": "Usuń {login}"
             },
-            "enableFailed": "Nie udało się włączyć wtyczki"
+            "enableFailed": "Nie udało się włączyć wtyczki",
+            "composio": {
+                "connections": {
+                    "connected": "Połączone",
+                    "connect": "Połącz",
+                    "reconnect": "Połącz ponownie",
+                    "title": "Połączenia Composio",
+                    "refresh": "Odśwież połączenia",
+                    "loading": "Wczytywanie zestawów narzędzi Composio…",
+                    "loadAccountsFailed": "Nie udało się wczytać połączonych kont",
+                    "loadToolkitsFailed": "Nie udało się wczytać zestawów narzędzi",
+                    "authConfigMissing": "Przed połączeniem wpisz identyfikator authConfig (ac_*) dla {toolkit}. Utworzysz go w panelu Composio.",
+                    "connectFailed": "Nie udało się rozpocząć łączenia",
+                    "unsafeRedirect": "Composio zwróciło niebezpieczny adres przekierowania. Połączenie przerwano.",
+                    "empty": "Nie otrzymano zestawów narzędzi. Najpierw ustaw klucz API Composio w ustawieniach wtyczki.",
+                    "authConfigLabel": "authConfigId dla {toolkit}",
+                    "waiting": "Oczekiwanie…"
+                },
+                "triggers": {
+                    "enabled": "Włączone",
+                    "disabled": "Wyłączona",
+                    "title": "Wyzwalacze Composio",
+                    "refresh": "Odśwież wyzwalacze",
+                    "loading": "Wczytywanie wyzwalaczy Composio…",
+                    "loadFailed": "Nie udało się wczytać wyzwalaczy",
+                    "deleteFailed": "Nie udało się usunąć wyzwalacza",
+                    "empty": "Nie ma jeszcze wyzwalaczy. Utwórz wyzwalacz przez <code>POST /api/plugins/composio/triggers</code>, ekran do tego pojawi się później.",
+                    "deliveries": "Dostarczenia: odebrane {received}, odrzucone {rejected}",
+                    "lastFired": "ostatnie wywołanie: {date}",
+                    "delete": "Usuń wyzwalacz {name}"
+                }
+            }
         },
         "templates": {
             "title": "Szablony",

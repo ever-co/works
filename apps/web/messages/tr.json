@@ -12839,7 +12839,38 @@
                 "saveFailed": "Kaydetme başarısız.",
                 "removeLabel": "{login} öğesini kaldır"
             },
-            "enableFailed": "Eklenti etkinleştirilemedi"
+            "enableFailed": "Eklenti etkinleştirilemedi",
+            "composio": {
+                "connections": {
+                    "connected": "Bağlandı",
+                    "connect": "Bağlan",
+                    "reconnect": "Yeniden Bağlan",
+                    "title": "Composio bağlantıları",
+                    "refresh": "Bağlantıları yenile",
+                    "loading": "Composio araç setleri yükleniyor…",
+                    "loadAccountsFailed": "Bağlı hesaplar yüklenemedi",
+                    "loadToolkitsFailed": "Araç setleri yüklenemedi",
+                    "authConfigMissing": "Bağlanmadan önce {toolkit} için authConfig kimliğini (ac_*) girin. Bunu Composio panelinde oluşturabilirsiniz.",
+                    "connectFailed": "Bağlantı başlatılamadı",
+                    "unsafeRedirect": "Composio güvenli olmayan bir yönlendirme adresi gönderdi. Bağlantı durduruldu.",
+                    "empty": "Araç seti alınmadı. Önce eklenti ayarlarında Composio API anahtarınızı girin.",
+                    "authConfigLabel": "{toolkit} için authConfigId",
+                    "waiting": "Bekleniyor…"
+                },
+                "triggers": {
+                    "enabled": "Etkin",
+                    "disabled": "Devre dışı",
+                    "title": "Composio tetikleyicileri",
+                    "refresh": "Tetikleyicileri yenile",
+                    "loading": "Composio tetikleyicileri yükleniyor…",
+                    "loadFailed": "Tetikleyiciler yüklenemedi",
+                    "deleteFailed": "Tetikleyici silinemedi",
+                    "empty": "Henüz tetikleyici yok. <code>POST /api/plugins/composio/triggers</code> ile bir tane oluşturun, bunun ekranı daha sonra gelecek.",
+                    "deliveries": "Teslimatlar: {received} alındı, {rejected} reddedildi",
+                    "lastFired": "son tetiklenme: {date}",
+                    "delete": "{name} tetikleyicisini sil"
+                }
+            }
         },
         "templates": {
             "title": "Şablonlar",

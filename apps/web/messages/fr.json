@@ -13079,7 +13079,38 @@
                 "saveFailed": "Échec de l'enregistrement.",
                 "removeLabel": "Supprimer {login}"
             },
-            "enableFailed": "Impossible d’activer le plugin"
+            "enableFailed": "Impossible d’activer le plugin",
+            "composio": {
+                "connections": {
+                    "connected": "Connecté",
+                    "connect": "Se connecter",
+                    "reconnect": "Se reconnecter",
+                    "title": "Connexions Composio",
+                    "refresh": "Actualiser les connexions",
+                    "loading": "Chargement des toolkits Composio…",
+                    "loadAccountsFailed": "Impossible de charger les comptes connectés",
+                    "loadToolkitsFailed": "Impossible de charger les toolkits",
+                    "authConfigMissing": "Saisissez l'identifiant authConfig (ac_*) de {toolkit} avant de vous connecter. Créez-en un dans le tableau de bord Composio.",
+                    "connectFailed": "Impossible de lancer la connexion",
+                    "unsafeRedirect": "Composio a renvoyé une URL de redirection non sûre. La connexion a été interrompue.",
+                    "empty": "Aucun toolkit reçu. Saisissez d'abord votre clé API Composio dans les paramètres du greffon.",
+                    "authConfigLabel": "authConfigId pour {toolkit}",
+                    "waiting": "En attente…"
+                },
+                "triggers": {
+                    "enabled": "Activé",
+                    "disabled": "Désactivé",
+                    "title": "Déclencheurs Composio",
+                    "refresh": "Actualiser les déclencheurs",
+                    "loading": "Chargement des déclencheurs Composio…",
+                    "loadFailed": "Impossible de charger les déclencheurs",
+                    "deleteFailed": "Impossible de supprimer le déclencheur",
+                    "empty": "Aucun déclencheur pour l'instant. Créez-en un avec <code>POST /api/plugins/composio/triggers</code>, l'interface arrive dans une prochaine étape.",
+                    "deliveries": "Livraisons : reçues {received}, rejetées {rejected}",
+                    "lastFired": "dernier déclenchement : {date}",
+                    "delete": "Supprimer le déclencheur {name}"
+                }
+            }
         },
         "templates": {
             "title": "Modèles",

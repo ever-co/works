@@ -12839,7 +12839,38 @@
                 "saveFailed": "Salvataggio fallito.",
                 "removeLabel": "Rimuovi {login}"
             },
-            "enableFailed": "Impossibile abilitare il plugin"
+            "enableFailed": "Impossibile abilitare il plugin",
+            "composio": {
+                "connections": {
+                    "connected": "Connesso",
+                    "connect": "Connetti",
+                    "reconnect": "Riconnetti",
+                    "title": "Connessioni Composio",
+                    "refresh": "Aggiorna le connessioni",
+                    "loading": "Caricamento dei toolkit Composio…",
+                    "loadAccountsFailed": "Impossibile caricare gli account collegati",
+                    "loadToolkitsFailed": "Impossibile caricare i toolkit",
+                    "authConfigMissing": "Inserisci l'ID authConfig (ac_*) di {toolkit} prima di collegarti. Creane uno nella dashboard di Composio.",
+                    "connectFailed": "Impossibile avviare la connessione",
+                    "unsafeRedirect": "Composio ha restituito un URL di reindirizzamento non sicuro. Connessione interrotta.",
+                    "empty": "Nessun toolkit ricevuto. Imposta prima la tua chiave API di Composio nelle impostazioni del plugin.",
+                    "authConfigLabel": "authConfigId per {toolkit}",
+                    "waiting": "In attesa…"
+                },
+                "triggers": {
+                    "enabled": "Attivato",
+                    "disabled": "Disattivato",
+                    "title": "Trigger Composio",
+                    "refresh": "Aggiorna i trigger",
+                    "loading": "Caricamento dei trigger Composio…",
+                    "loadFailed": "Impossibile caricare i trigger",
+                    "deleteFailed": "Impossibile eliminare il trigger",
+                    "empty": "Ancora nessun trigger. Creane uno con <code>POST /api/plugins/composio/triggers</code>, l'interfaccia arriverà in seguito.",
+                    "deliveries": "Consegne: ricevute {received}, rifiutate {rejected}",
+                    "lastFired": "ultima attivazione: {date}",
+                    "delete": "Elimina il trigger {name}"
+                }
+            }
         },
         "templates": {
             "title": "Modelli",

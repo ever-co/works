@@ -12839,7 +12839,38 @@
                 "saveFailed": "Сохранение не удалось.",
                 "removeLabel": "Удалить {login}"
             },
-            "enableFailed": "Не удалось включить плагин"
+            "enableFailed": "Не удалось включить плагин",
+            "composio": {
+                "connections": {
+                    "connected": "Подключено",
+                    "connect": "Подключить",
+                    "reconnect": "Переподключить",
+                    "title": "Подключения Composio",
+                    "refresh": "Обновить подключения",
+                    "loading": "Загрузка наборов инструментов Composio…",
+                    "loadAccountsFailed": "Не удалось загрузить подключённые аккаунты",
+                    "loadToolkitsFailed": "Не удалось загрузить наборы инструментов",
+                    "authConfigMissing": "Перед подключением введите идентификатор authConfig (ac_*) для {toolkit}. Создать его можно в панели Composio.",
+                    "connectFailed": "Не удалось начать подключение",
+                    "unsafeRedirect": "Composio вернул небезопасный адрес перенаправления. Подключение прервано.",
+                    "empty": "Наборы инструментов не получены. Сначала задайте ключ API Composio в настройках плагина.",
+                    "authConfigLabel": "authConfigId для {toolkit}",
+                    "waiting": "Ожидание…"
+                },
+                "triggers": {
+                    "enabled": "Включено",
+                    "disabled": "Отключена",
+                    "title": "Триггеры Composio",
+                    "refresh": "Обновить триггеры",
+                    "loading": "Загрузка триггеров Composio…",
+                    "loadFailed": "Не удалось загрузить триггеры",
+                    "deleteFailed": "Не удалось удалить триггер",
+                    "empty": "Триггеров пока нет. Создайте триггер через <code>POST /api/plugins/composio/triggers</code>, экран для этого появится позже.",
+                    "deliveries": "Доставки: получено {received}, отклонено {rejected}",
+                    "lastFired": "последнее срабатывание: {date}",
+                    "delete": "Удалить триггер {name}"
+                }
+            }
         },
         "templates": {
             "title": "Шаблоны",

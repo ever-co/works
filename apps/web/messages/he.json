@@ -13079,7 +13079,38 @@
                 "saveFailed": "השמירה נכשלה.",
                 "removeLabel": "הסר {login}"
             },
-            "enableFailed": "הפעלת התוסף נכשלה"
+            "enableFailed": "הפעלת התוסף נכשלה",
+            "composio": {
+                "connections": {
+                    "connected": "מחובר",
+                    "connect": "חבר",
+                    "reconnect": "חבר מחדש",
+                    "title": "חיבורי Composio",
+                    "refresh": "רענון החיבורים",
+                    "loading": "טוען ערכות כלים של Composio…",
+                    "loadAccountsFailed": "לא ניתן היה לטעון את החשבונות המחוברים",
+                    "loadToolkitsFailed": "לא ניתן היה לטעון את ערכות הכלים",
+                    "authConfigMissing": "יש להזין את מזהה authConfig ‏(ac_*) של {toolkit} לפני החיבור. אפשר ליצור אותו בלוח הבקרה של Composio.",
+                    "connectFailed": "לא ניתן היה להתחיל את החיבור",
+                    "unsafeRedirect": "התקבלה מ-Composio כתובת הפניה לא בטוחה. החיבור בוטל.",
+                    "empty": "לא התקבלו ערכות כלים. יש להגדיר קודם את מפתח ה-API של Composio בהגדרות התוסף.",
+                    "authConfigLabel": "authConfigId של {toolkit}",
+                    "waiting": "ממתין…"
+                },
+                "triggers": {
+                    "enabled": "מופעל",
+                    "disabled": "מושבת",
+                    "title": "טריגרים של Composio",
+                    "refresh": "רענון הטריגרים",
+                    "loading": "טוען טריגרים של Composio…",
+                    "loadFailed": "לא ניתן היה לטעון את הטריגרים",
+                    "deleteFailed": "לא ניתן היה למחוק את הטריגר",
+                    "empty": "אין עדיין טריגרים. אפשר ליצור אחד באמצעות <code>POST /api/plugins/composio/triggers</code>, מסך לכך יגיע בהמשך.",
+                    "deliveries": "מסירות: התקבלו {received}, נדחו {rejected}",
+                    "lastFired": "הופעל לאחרונה: {date}",
+                    "delete": "מחיקת הטריגר {name}"
+                }
+            }
         },
         "templates": {
             "title": "תבניות",

@@ -13079,7 +13079,38 @@
                 "saveFailed": "فشل في الحفظ.",
                 "removeLabel": "إزالة {login}"
             },
-            "enableFailed": "تعذّر تفعيل الإضافة"
+            "enableFailed": "تعذّر تفعيل الإضافة",
+            "composio": {
+                "connections": {
+                    "connected": "متصل",
+                    "connect": "ربط",
+                    "reconnect": "إعادة الربط",
+                    "title": "اتصالات Composio",
+                    "refresh": "تحديث الاتصالات",
+                    "loading": "جارٍ تحميل مجموعات أدوات Composio…",
+                    "loadAccountsFailed": "تعذّر تحميل الحسابات المتصلة",
+                    "loadToolkitsFailed": "تعذّر تحميل مجموعات الأدوات",
+                    "authConfigMissing": "أدخل معرّف authConfig (بصيغة ac_*) الخاص بـ {toolkit} قبل الاتصال. يمكنك إنشاؤه في لوحة تحكم Composio.",
+                    "connectFailed": "تعذّر بدء الاتصال",
+                    "unsafeRedirect": "أعاد Composio رابط إعادة توجيه غير آمن. أُلغي الاتصال.",
+                    "empty": "لم تُستلم أي مجموعات أدوات. اضبط مفتاح API الخاص بـ Composio في إعدادات الملحق أولًا.",
+                    "authConfigLabel": "authConfigId الخاص بـ {toolkit}",
+                    "waiting": "جارٍ الانتظار…"
+                },
+                "triggers": {
+                    "enabled": "مُفعّل",
+                    "disabled": "معطّل",
+                    "title": "مشغّلات Composio",
+                    "refresh": "تحديث المشغّلات",
+                    "loading": "جارٍ تحميل مشغّلات Composio…",
+                    "loadFailed": "تعذّر تحميل المشغّلات",
+                    "deleteFailed": "تعذّر حذف المشغّل",
+                    "empty": "لا توجد مشغّلات بعد. أنشئ واحدًا عبر <code>POST /api/plugins/composio/triggers</code>، وستتوفر واجهة لذلك لاحقًا.",
+                    "deliveries": "عمليات التسليم: المستلمة {received}، المرفوضة {rejected}",
+                    "lastFired": "آخر تشغيل: {date}",
+                    "delete": "حذف المشغّل {name}"
+                }
+            }
         },
         "templates": {
             "title": "القوالب",
