@@ -5,6 +5,7 @@ import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { ChevronDown, ChevronRight, ExternalLink, Info } from 'lucide-react';
 import { HistoryExpandedDetail } from './HistoryExpandedDetail';
@@ -28,7 +29,7 @@ const statusColor: Record<string, string> = {
 
 const tdClass = 'px-3 py-3 text-xs text-text dark:text-text-dark align-middle tabular-nums';
 
-function formatDuration(seconds?: number | null) {
+function formatDuration(seconds: number | null | undefined, unitText: DurationUnitText) {
     if (!seconds || seconds <= 0) {
         return '—';
     }
@@ -38,14 +39,14 @@ function formatDuration(seconds?: number | null) {
     const secs = seconds % 60;
 
     if (hrs > 0) {
-        return `${hrs}h ${mins}m`;
+        return `${unitText(hrs, 'hour')} ${unitText(mins, 'minute')}`;
     }
 
     if (mins > 0) {
-        return `${mins}m ${secs}s`;
+        return `${unitText(mins, 'minute')} ${unitText(secs, 'second')}`;
     }
 
-    return `${secs}s`;
+    return unitText(secs, 'second');
 }
 
 function formatTokens(tokens?: number | null) {
@@ -245,6 +246,7 @@ function GenerationInfoButton({
 export function HistoryTable({ entries, locale }: HistoryTableProps) {
     const t = useTranslations('dashboard.workDetail.history');
     const tStatus = useTranslations('dashboard.workDetail.status');
+    const unitText = useDurationUnitText();
     const [expandedIds, setExpandedIds] = useState<string[]>([]);
 
     function toggleExpanded(id: string) {
@@ -417,7 +419,7 @@ export function HistoryTable({ entries, locale }: HistoryTableProps) {
                                         </td>
 
                                         <td className={tdClass}>
-                                            {formatDuration(entry.durationInSeconds)}
+                                            {formatDuration(entry.durationInSeconds, unitText)}
                                         </td>
                                         <td className={tdClass}>
                                             {renderMetricCount(entry, entry.newItemsCount, 'new')}
