@@ -2536,7 +2536,24 @@
                 "confirmBody": "{title} をこのリストから外します。タスク自体は残り、後で再び追加できます。",
                 "confirmCancel": "キャンセル",
                 "confirmSubmit": "外す",
-                "confirmPending": "処理中…"
+                "confirmPending": "処理中…",
+                "title": "タスク",
+                "columns": {
+                    "slug": "スラッグ",
+                    "title": "タイトル",
+                    "status": "ステータス",
+                    "priority": "優先度",
+                    "updated": "更新日"
+                },
+                "doneOf": "<count>{done}</count> / {total} 完了",
+                "openTasks": "{count, plural, other {未完了のタスク #件}}",
+                "noTasks": "タスクはまだありません",
+                "allComplete": "すべてのタスクが完了しました",
+                "scope": {
+                    "work": "この Work 内",
+                    "mission": "このミッション内",
+                    "idea": "このアイデア内"
+                }
             },
             "list": {
                 "newTask": "+ 新しいタスク",

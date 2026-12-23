@@ -2536,7 +2536,24 @@
                 "confirmBody": "Задача «{title}» будет убрана из этого списка. Сама Задача сохраняется, её можно добавить снова позже.",
                 "confirmCancel": "Отмена",
                 "confirmSubmit": "Убрать",
-                "confirmPending": "Убираем…"
+                "confirmPending": "Убираем…",
+                "title": "Задачи",
+                "columns": {
+                    "slug": "Слаг",
+                    "title": "Заголовок",
+                    "status": "Статус",
+                    "priority": "Приоритет",
+                    "updated": "Обновлено"
+                },
+                "doneOf": "<count>{done}</count> / {total} выполнено",
+                "openTasks": "{count, plural, one {# открытая задача} few {# открытые задачи} many {# открытых задач} other {# открытой задачи}}",
+                "noTasks": "Задач пока нет",
+                "allComplete": "Все задачи выполнены",
+                "scope": {
+                    "work": "в этом Work",
+                    "mission": "в этой Миссии",
+                    "idea": "в этой Идее"
+                }
             },
             "list": {
                 "newTask": "+ Новая задача",

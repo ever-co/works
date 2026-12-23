@@ -2536,7 +2536,24 @@
                 "confirmBody": "Zadanie „{title}” zostanie usunięte z tej listy. Samo Zadanie zostaje zachowane i można je dodać ponownie później.",
                 "confirmCancel": "Anuluj",
                 "confirmSubmit": "Usuń",
-                "confirmPending": "Usuwanie…"
+                "confirmPending": "Usuwanie…",
+                "title": "Zadania",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Tytuł",
+                    "status": "Status",
+                    "priority": "Priorytet",
+                    "updated": "Zaktualizowano"
+                },
+                "doneOf": "<count>{done}</count> / {total} gotowe",
+                "openTasks": "{count, plural, one {# otwarte zadanie} few {# otwarte zadania} many {# otwartych zadań} other {# otwartego zadania}}",
+                "noTasks": "Nie ma jeszcze zadań",
+                "allComplete": "Wszystkie zadania ukończone",
+                "scope": {
+                    "work": "w tym Work",
+                    "mission": "w tej Misji",
+                    "idea": "w tym Pomyśle"
+                }
             },
             "list": {
                 "newTask": "+ Nowe Zadanie",

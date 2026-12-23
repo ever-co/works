@@ -2567,7 +2567,24 @@
                 "confirmBody": "{title} wird aus dieser Liste entfernt. Die Aufgabe selbst bleibt erhalten und kann später wieder hinzugefügt werden.",
                 "confirmCancel": "Abbrechen",
                 "confirmSubmit": "Entfernen",
-                "confirmPending": "Wird entfernt…"
+                "confirmPending": "Wird entfernt…",
+                "title": "Aufgaben",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Titel",
+                    "status": "Status",
+                    "priority": "Priorität",
+                    "updated": "Aktualisiert"
+                },
+                "doneOf": "<count>{done}</count> / {total} erledigt",
+                "openTasks": "{count, plural, one {# offene Aufgabe} other {# offene Aufgaben}}",
+                "noTasks": "Noch keine Aufgaben",
+                "allComplete": "Alle Aufgaben abgeschlossen",
+                "scope": {
+                    "work": "in diesem Work",
+                    "mission": "in dieser Mission",
+                    "idea": "in dieser Idee"
+                }
             },
             "list": {
                 "newTask": "+ Neue Aufgabe",

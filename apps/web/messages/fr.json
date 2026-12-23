@@ -2567,7 +2567,24 @@
                 "confirmBody": "{title} sera retirée de cette liste. La Tâche elle-même est conservée et peut être rajoutée plus tard.",
                 "confirmCancel": "Annuler",
                 "confirmSubmit": "Retirer",
-                "confirmPending": "Retrait…"
+                "confirmPending": "Retrait…",
+                "title": "Tâches",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Titre",
+                    "status": "Statut",
+                    "priority": "Priorité",
+                    "updated": "Mis à jour"
+                },
+                "doneOf": "<count>{done}</count> / {total} terminées",
+                "openTasks": "{count, plural, one {# tâche ouverte} other {# tâches ouvertes}}",
+                "noTasks": "Aucune tâche pour l'instant",
+                "allComplete": "Toutes les tâches sont terminées",
+                "scope": {
+                    "work": "dans ce Work",
+                    "mission": "dans cette Mission",
+                    "idea": "dans cette Idée"
+                }
             },
             "list": {
                 "newTask": "+ Nouvelle Tâche",

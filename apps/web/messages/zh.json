@@ -2536,7 +2536,24 @@
                 "confirmBody": "{title} 将从此列表中移除。任务本身会保留，之后可以重新添加。",
                 "confirmCancel": "取消",
                 "confirmSubmit": "移除",
-                "confirmPending": "正在移除…"
+                "confirmPending": "正在移除…",
+                "title": "任务",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "标题",
+                    "status": "状态",
+                    "priority": "优先级",
+                    "updated": "更新时间"
+                },
+                "doneOf": "已完成 <count>{done}</count> / {total}",
+                "openTasks": "{count, plural, other {# 个未完成的任务}}",
+                "noTasks": "还没有任务",
+                "allComplete": "所有任务均已完成",
+                "scope": {
+                    "work": "在此 Work 中",
+                    "mission": "在此使命中",
+                    "idea": "在此想法中"
+                }
             },
             "list": {
                 "newTask": "+ 新任务",

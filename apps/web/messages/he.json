@@ -2567,7 +2567,24 @@
                 "confirmBody": "{title} תוסר מהרשימה הזו. המשימה עצמה נשמרת וניתן להוסיף אותה שוב מאוחר יותר.",
                 "confirmCancel": "ביטול",
                 "confirmSubmit": "הסרה",
-                "confirmPending": "מסיר…"
+                "confirmPending": "מסיר…",
+                "title": "משימות",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "כותרת",
+                    "status": "מצב",
+                    "priority": "עדיפות",
+                    "updated": "עודכן"
+                },
+                "doneOf": "<count>{done}</count> / {total} הושלמו",
+                "openTasks": "{count, plural, one {משימה פתוחה אחת} two {שתי משימות פתוחות} other {# משימות פתוחות}}",
+                "noTasks": "אין עדיין משימות",
+                "allComplete": "כל המשימות הושלמו",
+                "scope": {
+                    "work": "ב-Work הזה",
+                    "mission": "ביוזמה הזו",
+                    "idea": "ברעיון הזה"
+                }
             },
             "list": {
                 "newTask": "+ משימה חדשה",

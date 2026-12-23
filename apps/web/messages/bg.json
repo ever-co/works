@@ -2567,7 +2567,24 @@
                 "confirmBody": "{title} ще бъде премахната от този списък. Самата Задача се запазва и може да бъде добавена отново по-късно.",
                 "confirmCancel": "Отказ",
                 "confirmSubmit": "Премахване",
-                "confirmPending": "Премахване…"
+                "confirmPending": "Премахване…",
+                "title": "Задачи",
+                "columns": {
+                    "slug": "Слаг",
+                    "title": "Заглавие",
+                    "status": "Статус",
+                    "priority": "Приоритет",
+                    "updated": "Актуализирано"
+                },
+                "doneOf": "<count>{done}</count> / {total} готови",
+                "openTasks": "{count, plural, one {# отворена задача} other {# отворени задачи}}",
+                "noTasks": "Все още няма задачи",
+                "allComplete": "Всички задачи са завършени",
+                "scope": {
+                    "work": "в този Work",
+                    "mission": "в тази Мисия",
+                    "idea": "в тази Идея"
+                }
             },
             "list": {
                 "newTask": "+ Нова Задача",

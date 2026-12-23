@@ -2536,7 +2536,24 @@
                 "confirmBody": "{title} sẽ được gỡ khỏi danh sách này. Bản thân Task vẫn được giữ lại và có thể thêm lại sau.",
                 "confirmCancel": "Hủy",
                 "confirmSubmit": "Gỡ",
-                "confirmPending": "Đang gỡ…"
+                "confirmPending": "Đang gỡ…",
+                "title": "Tasks",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Tiêu đề",
+                    "status": "Trạng thái",
+                    "priority": "Ưu tiên",
+                    "updated": "Đã cập nhật"
+                },
+                "doneOf": "Đã xong <count>{done}</count> / {total}",
+                "openTasks": "{count, plural, other {# task chưa xong}}",
+                "noTasks": "Chưa có task nào",
+                "allComplete": "Tất cả task đã hoàn thành",
+                "scope": {
+                    "work": "trong Work này",
+                    "mission": "trong Sứ mệnh này",
+                    "idea": "trong Ý tưởng này"
+                }
             },
             "list": {
                 "newTask": "+ Task mới",

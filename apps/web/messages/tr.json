@@ -2536,7 +2536,24 @@
                 "confirmBody": "{title} bu listeden kaldırılacak. Görevin kendisi korunur ve daha sonra yeniden eklenebilir.",
                 "confirmCancel": "İptal",
                 "confirmSubmit": "Kaldır",
-                "confirmPending": "Kaldırılıyor…"
+                "confirmPending": "Kaldırılıyor…",
+                "title": "Görevler",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Başlık",
+                    "status": "Durum",
+                    "priority": "Öncelik",
+                    "updated": "Güncellenme"
+                },
+                "doneOf": "<count>{done}</count> / {total} tamamlandı",
+                "openTasks": "{count, plural, one {# açık görev} other {# açık görev}}",
+                "noTasks": "Henüz görev yok",
+                "allComplete": "Tüm görevler tamamlandı",
+                "scope": {
+                    "work": "bu Work içinde",
+                    "mission": "bu Misyonda",
+                    "idea": "bu Fikirde"
+                }
             },
             "list": {
                 "newTask": "+ Yeni Görev",
