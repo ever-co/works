@@ -5523,6 +5523,7 @@
                     "importSuccess": "Dados importados com sucesso",
                     "importFailed": "Importação concluída com erros",
                     "importError": "Falha ao importar dados",
+                    "applyUnanswered": "O servidor não respondeu. A importação ainda pode estar em andamento: verifique seus Works e tarefas antes de importar este arquivo novamente.",
                     "cancel": "Cancelar",
                     "done": "Concluído",
                     "validationErrors": "Erros de Validação",

@@ -5523,6 +5523,7 @@
                     "importSuccess": "Nhập dữ liệu thành công",
                     "importFailed": "Nhập hoàn tất với lỗi",
                     "importError": "Không thể nhập dữ liệu",
+                    "applyUnanswered": "Máy chủ không phản hồi. Quá trình nhập có thể vẫn đang chạy: hãy kiểm tra Works và Tasks của bạn trước khi nhập lại tệp này.",
                     "cancel": "Hủy",
                     "done": "Xong",
                     "validationErrors": "Lỗi xác thực",
