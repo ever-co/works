@@ -579,7 +579,9 @@ export function KbDocumentContextMenu({
                     error={error}
                     labels={{
                         title: tMenu('deleteConfirmTitle'),
-                        instruction: tMenu('deleteConfirmInstruction'),
+                        instruction: tMenu('deleteConfirmInstruction', {
+                            name: documentName(document),
+                        }),
                         inputLabel: tMenu('deleteConfirmInput'),
                         cancel: tMenu('deleteCancel'),
                         confirm: tMenu('deleteConfirm'),
@@ -1066,6 +1068,11 @@ function InlineRenameDialog({
 // Delete confirm dialog (type-the-name)
 // ---------------------------------------------------------------------------
 
+/** What a person types to confirm that the document may go. */
+function documentName(document: KbDocumentDto): string {
+    return document.title || document.path;
+}
+
 interface DeleteConfirmDialogProps {
     document: KbDocumentDto;
     pending: boolean;
@@ -1090,7 +1097,7 @@ function DeleteConfirmDialog({
     onConfirm,
 }: DeleteConfirmDialogProps) {
     const [typed, setTyped] = useState('');
-    const expected = document.title || document.path;
+    const expected = documentName(document);
     const matches = typed.trim() === expected;
 
     return (
@@ -1111,8 +1118,8 @@ function DeleteConfirmDialog({
                     <h2 className="text-base font-semibold text-text dark:text-text-dark">
                         {labels.title}
                     </h2>
-                    <p className="text-sm text-text-muted dark:text-text-muted-dark/70">
-                        {labels.instruction.replace('{name}', expected)}
+                    <p className="text-sm wrap-anywhere text-text-muted dark:text-text-muted-dark/70">
+                        {labels.instruction}
                     </p>
                 </header>
 
