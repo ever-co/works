@@ -14346,6 +14346,11 @@
                     "timeout": "Timed out",
                     "rolled_back": "Rolled back",
                     "superseded": "Superseded",
+                    "disabled": "Disabled",
+                    "registered": "Registered",
+                    "missing_requirements": "Missing requirements",
+                    "system": "System",
+                    "no_template": "No template",
                     "unknown": "Unknown"
                 },
                 "domainTypes": {
@@ -14379,6 +14384,7 @@
                     "byDomainType": "by domain type",
                     "byDeployProvider": "by deploy provider",
                     "byTemplate": "by website template",
+                    "byTag": "by tag",
                     "byPlugin": "by plugin",
                     "byField": "by {field}",
                     "perDay": "per day",

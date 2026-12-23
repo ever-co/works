@@ -8,7 +8,7 @@ import { ActivityTypeBadge } from './ActivityTypeBadge';
  * APW-12 T49 — the five additive `ActivityActionType` members of FR-49 on the
  * Activity badge, rendered in a locale that is not English.
  *
- * A type `TYPE_TO_I18N` does not name falls through to the raw wire value
+ * A type `ACTIVITY_TYPE_KEYS` does not name falls through to the raw wire value
  * ("identity linked"), invisible in an English screenshot, so the badge is
  * rendered from the real German bundle, the colour is asserted to be one of its
  * own (not the default grey), and the labels are asserted in all 21 bundles.

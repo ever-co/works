@@ -13572,6 +13572,11 @@
                     "timeout": "Time-out",
                     "rolled_back": "Teruggedraaid",
                     "superseded": "Vervangen",
+                    "disabled": "Uitgeschakeld",
+                    "registered": "Geregistreerd",
+                    "missing_requirements": "Vereisten ontbreken",
+                    "system": "Systeem",
+                    "no_template": "Zonder sjabloon",
                     "unknown": "Onbekend"
                 },
                 "domainTypes": {
@@ -13605,6 +13610,7 @@
                     "byDomainType": "per branche",
                     "byDeployProvider": "per deploy-provider",
                     "byTemplate": "per websitesjabloon",
+                    "byTag": "per tag",
                     "byPlugin": "per plug-in",
                     "byField": "per {field}",
                     "perDay": "per dag",

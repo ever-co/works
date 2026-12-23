@@ -13812,6 +13812,11 @@
                     "timeout": "חרגה ממגבלת הזמן",
                     "rolled_back": "הוחזרה לאחור",
                     "superseded": "הוחלפה",
+                    "disabled": "מושבת",
+                    "registered": "רשום",
+                    "missing_requirements": "חסרות דרישות",
+                    "system": "מערכת",
+                    "no_template": "ללא תבנית",
                     "unknown": "לא ידוע"
                 },
                 "domainTypes": {
@@ -13845,6 +13850,7 @@
                     "byDomainType": "לפי תחום",
                     "byDeployProvider": "לפי ספק פריסה",
                     "byTemplate": "לפי תבנית אתר",
+                    "byTag": "לפי תגית",
                     "byPlugin": "לפי תוסף",
                     "byField": "לפי {field}",
                     "perDay": "לפי יום",

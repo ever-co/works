@@ -6,7 +6,7 @@ import { ActivityTypeBadge } from './ActivityTypeBadge';
 
 /**
  * APW-08 T27 — the `app_change` Activity row (an App Work change's delivery chain,
- * `app.change.*`). Without the `TYPE_TO_I18N` entry the badge shows the raw wire value
+ * `app.change.*`). Without the `ACTIVITY_TYPE_KEYS` entry the badge shows the raw wire value
  * "app change" in every locale; with it, `dashboard.activity.filters.types.appChange`.
  * The all-locale presence of the key is pinned by `app-works-evolve-messages.unit.spec.ts`.
  */

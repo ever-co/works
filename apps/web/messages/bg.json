@@ -13812,6 +13812,11 @@
                     "timeout": "Времето изтече",
                     "rolled_back": "Върнато",
                     "superseded": "Заменено",
+                    "disabled": "Деактивирано",
+                    "registered": "Регистрирано",
+                    "missing_requirements": "Липсващи изисквания",
+                    "system": "Система",
+                    "no_template": "Без шаблон",
                     "unknown": "Неизвестно"
                 },
                 "domainTypes": {
@@ -13845,6 +13850,7 @@
                     "byDomainType": "по отрасъл",
                     "byDeployProvider": "по доставчик за разполагане",
                     "byTemplate": "по шаблон на сайта",
+                    "byTag": "по етикет",
                     "byPlugin": "по плъгин",
                     "byField": "по {field}",
                     "perDay": "по дни",

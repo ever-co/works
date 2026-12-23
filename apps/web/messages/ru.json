@@ -13572,6 +13572,11 @@
                     "timeout": "Время истекло",
                     "rolled_back": "Выполнен откат",
                     "superseded": "Заменено",
+                    "disabled": "Отключено",
+                    "registered": "Зарегистрировано",
+                    "missing_requirements": "Требования не выполнены",
+                    "system": "Система",
+                    "no_template": "Без шаблона",
                     "unknown": "Неизвестно"
                 },
                 "domainTypes": {
@@ -13605,6 +13610,7 @@
                     "byDomainType": "по отрасли",
                     "byDeployProvider": "по провайдеру развёртывания",
                     "byTemplate": "по шаблону сайта",
+                    "byTag": "по тегу",
                     "byPlugin": "по плагинам",
                     "byField": "по полю {field}",
                     "perDay": "по дням",
