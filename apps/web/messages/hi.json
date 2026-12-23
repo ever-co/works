@@ -2972,8 +2972,8 @@
                         "parentTaskId": "मूल टास्क",
                         "requireAllApprovers": "स्वीकृति नियम",
                         "estimateMinutes": "अनुमान",
-                        "dueAt": "नियत तारीख",
-                        "startAt": "शुरू होने की तारीख"
+                        "dueAt": "नियत तिथि",
+                        "startAt": "प्रारंभ तिथि"
                     },
                     "scheduled": "{time} के लिए रन निर्धारित",
                     "unscheduled": "निर्धारित रन हटाया गया",

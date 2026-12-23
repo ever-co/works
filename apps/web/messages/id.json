@@ -2972,7 +2972,7 @@
                         "parentTaskId": "tugas induk",
                         "requireAllApprovers": "aturan persetujuan",
                         "estimateMinutes": "perkiraan",
-                        "dueAt": "tanggal jatuh tempo",
+                        "dueAt": "tenggat",
                         "startAt": "tanggal mulai"
                     },
                     "scheduled": "Eksekusi dijadwalkan pada {time}",

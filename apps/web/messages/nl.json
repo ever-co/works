@@ -2972,7 +2972,7 @@
                         "parentTaskId": "bovenliggende taak",
                         "requireAllApprovers": "goedkeuringsregel",
                         "estimateMinutes": "schatting",
-                        "dueAt": "vervaldatum",
+                        "dueAt": "einddatum",
                         "startAt": "startdatum"
                     },
                     "scheduled": "Run gepland voor {time}",

@@ -2999,7 +2999,7 @@
                         "title": "العنوان",
                         "description": "الوصف",
                         "priority": "الأولوية",
-                        "labels": "التسميات",
+                        "labels": "العلامات",
                         "parentTaskId": "المهمة الأم",
                         "requireAllApprovers": "قاعدة الموافقة",
                         "estimateMinutes": "التقدير",

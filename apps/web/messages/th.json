@@ -2972,8 +2972,8 @@
                         "parentTaskId": "งานหลัก",
                         "requireAllApprovers": "กฎการอนุมัติ",
                         "estimateMinutes": "เวลาที่ประมาณ",
-                        "dueAt": "วันครบกำหนด",
-                        "startAt": "วันเริ่ม"
+                        "dueAt": "กำหนดส่ง",
+                        "startAt": "วันที่เริ่ม"
                     },
                     "scheduled": "กำหนดการรันไว้ที่ {time}",
                     "unscheduled": "นำการรันที่กำหนดไว้ออกแล้ว",

@@ -2968,7 +2968,7 @@
                         "title": "título",
                         "description": "descrição",
                         "priority": "prioridade",
-                        "labels": "rótulos",
+                        "labels": "etiquetas",
                         "parentTaskId": "tarefa principal",
                         "requireAllApprovers": "regra de aprovação",
                         "estimateMinutes": "estimativa",

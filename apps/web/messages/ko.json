@@ -2972,7 +2972,7 @@
                         "parentTaskId": "상위 작업",
                         "requireAllApprovers": "승인 규칙",
                         "estimateMinutes": "예상 시간",
-                        "dueAt": "마감일",
+                        "dueAt": "기한",
                         "startAt": "시작일"
                     },
                     "scheduled": "{time}에 실행 예약됨",
