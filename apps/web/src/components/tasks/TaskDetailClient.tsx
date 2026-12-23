@@ -97,8 +97,11 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus[]> = {
     cancelled: ['backlog', 'todo'],
 };
 
-/** A title this long still fits on one line of 17rem. */
+/** A title this long, in Latin letters, still fits on one line of 17rem. */
 const SHORT_TITLE_LENGTH = 24;
+
+/** Each of these letters is as wide as two Latin ones. */
+const WIDE_LETTERS = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
 
 /**
  * The room a title keeps before the buttons beside it move to the next line. A short one needs
@@ -106,7 +109,8 @@ const SHORT_TITLE_LENGTH = 24;
  * stand in a narrow column of four lines there.
  */
 function titleRoom(title: string): string {
-    if (title.length <= SHORT_TITLE_LENGTH) {
+    const wideLetters = title.match(WIDE_LETTERS)?.length ?? 0;
+    if (title.length + wideLetters <= SHORT_TITLE_LENGTH) {
         return 'flex-[999_1_17rem]';
     }
     return 'flex-[999_1_22rem]';

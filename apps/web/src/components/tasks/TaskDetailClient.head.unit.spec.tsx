@@ -85,9 +85,14 @@ describe('TaskDetailClient — the head on a narrow page', () => {
         expect(title.closest('.wrap-break-word')).not.toBeNull();
     });
 
-    it('lets a short title share its line with long button names', () => {
-        renderTask('Compare three soil mixes');
+    it.each([
+        ['a short title', 'Compare three soil mixes', 'flex-[999_1_17rem]'],
+        ['a title one letter longer', 'Compare three paint mixes', 'flex-[999_1_22rem]'],
+        ['a short title in wide letters', '土の配合を三つ比べる', 'flex-[999_1_17rem]'],
+        ['a long title in wide letters', 'ベランダ用の土の配合を比べる', 'flex-[999_1_22rem]'],
+    ])('keeps the room %s needs beside the buttons', (_name, text, room) => {
+        renderTask(text);
         const title = screen.getByRole('heading', { level: 1 });
-        expect(title).toHaveClass('min-w-0', 'flex-[999_1_17rem]');
+        expect(title).toHaveClass('min-w-0', room);
     });
 });
