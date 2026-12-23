@@ -826,6 +826,314 @@
                 "seedFailed": "无法设置您的初始代理。请重试。"
             },
             "skipHint": "选填。如果不想透露，可以跳过。您的回答只用于改进推荐，以后可以更改。"
+        },
+        "setup": {
+            "badge": "初始设置",
+            "title": "开始使用 Ever Works",
+            "subtitle": "我们会一步一步引导您。之后您可以随时在“设置”中更改任何选择。",
+            "closeWizard": "关闭向导",
+            "saveFailed": "未能保存您的设置进度",
+            "footer": {
+                "back": "返回",
+                "next": "下一步",
+                "finish": "完成",
+                "finishLater": "稍后完成",
+                "skipStep": "跳过此步骤",
+                "skipForNow": "跳过，稍后设置",
+                "refresh": "刷新",
+                "refreshStatus": "刷新状态",
+                "progress": "第 {current} 步，共 {total} 步"
+            },
+            "steps": {
+                "welcome": "欢迎",
+                "ai-choice": "选择 AI",
+                "ai-config": "配置 AI",
+                "storage-choice": "Git 存储",
+                "storage-config": "配置存储",
+                "db-choice": "数据库存储",
+                "deploy-choice": "部署位置",
+                "deploy-config": "配置部署",
+                "desktop-choice": "运行位置",
+                "profile": "您从事什么工作",
+                "roster": "您的代理",
+                "communication": "沟通",
+                "plugins-catalog": "插件与集成",
+                "create-work": "创建您的第一个 Work"
+            },
+            "choices": {
+                "ai": {
+                    "description": "选择用于生成内容的 AI 提供商。",
+                    "configDescription": "在下方粘贴您的凭据。您也可以先跳过，稍后再回来设置。"
+                },
+                "storage": {
+                    "description": "您想把 Work 的仓库放在哪里？",
+                    "configTitle": "连接您的 GitHub",
+                    "configDescription": "使用 GitHub 登录，以便我们创建您的 Work 仓库。"
+                },
+                "db": {
+                    "description": "您的 Work 的数据库应该放在哪里？Ever Works DB 是全托管服务；如果选择自定义数据库，请在创建 Work 后到“部署”页面输入连接信息。",
+                    "configDescription": "选择您的 Work 存储数据的位置：托管的 Ever Works DB（为每个 Work 配备一个数据库），或您自己的 Postgres 服务器。"
+                },
+                "deploy": {
+                    "description": "您想把 Work 部署到哪里？",
+                    "configDescription": "添加部署凭据。您之后可以更改。"
+                },
+                "desktop": {
+                    "title": "Ever Works 的运行位置",
+                    "description": "这一步与提供商无关。您的选择决定向导完成后我们接下来为您展示什么。"
+                },
+                "configure": "配置 {name}",
+                "notInstalled": "此环境中未安装该集成。您可以选择其他选项，或先跳过，稍后在“设置 → 插件”中配置。"
+            },
+            "badges": {
+                "default": "默认",
+                "byok": "BYOK",
+                "planned": "即将推出"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "使用由 Ever Works 配置的 AI 提供商。无需设置。"
+                    },
+                    "openrouter": {
+                        "description": "使用您自己的 API 密钥，通过 OpenRouter 调用 AI。"
+                    },
+                    "claude-code": {
+                        "description": "通过 Claude Code CLI 使用 Anthropic Claude。OAuth Token 会使用您的 Pro/Max 订阅，不按 token 另外收费。"
+                    },
+                    "codex": {
+                        "description": "通过设备认证登录，使用 OpenAI Codex CLI。"
+                    },
+                    "gemini": {
+                        "description": "通过您的 AI Studio API 密钥使用 Google Gemini。"
+                    },
+                    "grok": {
+                        "description": "通过您的 xAI API 密钥使用 xAI Grok。"
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "将您的 Work 仓库推送到由 Ever Works 管理的 GitHub 组织。",
+                        "planned": "即将推出：由 Ever Works 管理的 GitHub 组织，用于存放您的 Work 仓库。"
+                    },
+                    "user-github": {
+                        "title": "您的 GitHub",
+                        "description": "将 Work 仓库推送到您自己的 GitHub 账户或组织。"
+                    },
+                    "user-gitlab": {
+                        "title": "您的 GitLab",
+                        "planned": "即将推出：使用您自己的 GitLab。"
+                    },
+                    "user-git": {
+                        "title": "您的 Git",
+                        "planned": "即将推出：使用自托管的 Git 服务器。"
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "托管数据库，自动为您的 Work 配备。无需设置。",
+                        "planned": "即将推出：托管数据库，自动为您的 Work 配备。"
+                    },
+                    "custom": {
+                        "title": "自定义数据库",
+                        "description": "使用您自己的数据库：在初始设置过程中输入连接字符串（用于您的所有 Work，并为每个 Work 创建一个数据库）。"
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "部署到 Ever Works 租户集群（每个账户{limit, plural, other {最多 # 个活跃 Work}}）。",
+                        "planned": "即将推出：在 Ever Works 租户集群上进行托管部署。"
+                    },
+                    "vercel": {
+                        "description": "使用您的 API 令牌部署到您自己的 Vercel 团队。"
+                    },
+                    "k8s": {
+                        "description": "部署到您自己的 Kubernetes 集群：粘贴 kubeconfig 即可。"
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "托管平台",
+                        "description": "一切都在 Ever Works 上运行。无需安装任何东西。"
+                    },
+                    "desktop": {
+                        "title": "在我的机器上",
+                        "description": "Ever Works Desktop 在本地运行 API 和网页应用，并为您监控和管理它们。"
+                    },
+                    "own-nodes": {
+                        "title": "在我自己的多台机器上",
+                        "description": "平台可以在您喜欢的任何地方运行，而工作由您的机器执行：请将它们注册为 Fleet 节点。"
+                    }
+                }
+            },
+            "welcome": {
+                "title": "欢迎使用 Ever Works",
+                "description": "Ever Works 是一个开放的 AI 代理运行平台，用于构建内容丰富的网页应用和 Git 仓库，并将它们发布为线上网站。您可以快速创建目录、网站、落地页、博客和 awesome 列表，还可以进一步使用使命、代理、任务和公司。一切均由 AI 生成、由 Git 管理，并可一键部署。这个简短的初始设置会确定几项默认值（AI、存储、部署）；之后您可以随时在“设置”中更改其中任何一项。",
+                "buildTitle": "几乎什么都能构建",
+                "buildDescription": "目录、网站、落地页、博客和 awesome 列表，以及使命、代理、任务和公司。",
+                "generatedTitle": "AI 生成，Git 管理",
+                "generatedDescription": "内容、项目、标签和分类均自动为您生成，并在真实的 Git 仓库中进行版本管理。",
+                "deployTitle": "一键部署",
+                "deployDescription": "发布到 Ever Works 托管集群，或使用您自己的集群。您构建的每个项目都会成为线上网站。",
+                "next": "接下来的步骤"
+            },
+            "connect": {
+                "title": "连接到 Ever Platform",
+                "optional": "（可选）",
+                "description": "与其他组织协作，获得公开个人资料和用户名、免费积分以及 Ever ID 登录，并在一处管理许可证和成员。不连接也能使用 Ever Works 的全部功能，您之后也可以在“设置”中连接。",
+                "operator": "连接功能由此安装的运维人员启用。具体方法请见“设置”。",
+                "connect": "连接",
+                "notNow": "暂不"
+            },
+            "integrations": {
+                "title": "面向高级用户的集成",
+                "description": "大多数人会跳过这一步。之后您可以在<link>设置 → 插件</link>中接入其中任何一项。如果想现在就看看，请点击卡片。",
+                "empty": "目前没有其他可用的集成。",
+                "configure": "配置",
+                "close": "关闭"
+            },
+            "quickStart": {
+                "badge": "快速开始",
+                "title": "从您的想法开始构建",
+                "description": "您是从提示词开始的，因此您的 Work 已按以下默认值设置。之后您可以在“设置”中更改其中任何一项。",
+                "progress": "快速开始进度",
+                "done": "已完成",
+                "idea": "您的想法",
+                "generate": "生成",
+                "generating": "正在生成",
+                "open": "打开您的 Work",
+                "ai": "AI",
+                "storage": "Git 存储",
+                "hosting": "托管",
+                "customize": "改为自定义初始设置（{count, plural, other {# 个步骤}}）",
+                "close": "关闭",
+                "intro": "查看或调整您的提示词，然后生成。我们会按左侧的设置创建 Work 并构建其内容，您可以在下方跟踪每一步。"
+            },
+            "kinds": {
+                "website": "网站",
+                "landing-page": "落地页",
+                "blog": "博客",
+                "directory": "目录网站",
+                "awesome-repo": "Awesome 仓库",
+                "knowledge-base": "知识库",
+                "store": "商店"
+            },
+            "create": {
+                "headings": {
+                    "first": "创建您的第一个 Work",
+                    "idle": "可以开始生成",
+                    "running": "正在构建您的 Work",
+                    "start-failed": "我们未能启动生成",
+                    "generated": "您的 Work 已就绪",
+                    "stopped": "生成已停止",
+                    "lost": "已停止跟踪生成"
+                },
+                "first": "一切就绪。点击下方按钮开始构建。您之前的选择已保存，所有新的 Work 都会采用这些选择。",
+                "review": "您在向导中的选择已保存。查看或调整下方的提示词，然后生成：仓库、项目和部署一次完成。",
+                "starting": "正在创建您的 Work 及其仓库，随后开始生成。请在下方查看进度。",
+                "generating": "您的 Work 已创建，正在生成内容。您可以在下方查看进度，也可以打开 Work，无论哪种方式，生成都会继续。",
+                "generated": "全部完成。正在打开您的 Work…",
+                "failed": "您的 Work 已创建，但生成已停止。停在哪一步，请见下方日志。",
+                "cancelled": "生成已取消。",
+                "lost": "此页面已停止跟踪生成。原因和处理方法请见下方说明。",
+                "prompt": "提示词",
+                "kind": "类型：{kind}",
+                "generateNow": "立即生成",
+                "createFirst": "创建您的第一个 Work",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "完成桌面版设置",
+                        "description": "Ever Works Desktop 会监控和管理此机器上的 API 和网页应用。请确认各项服务运行正常，然后选择要让它们使用的作业运行时。"
+                    },
+                    "own-nodes": {
+                        "title": "添加您的第一个节点",
+                        "description": "注册用于执行工作的机器。在此签发注册令牌，然后在每台机器上运行 Desktop Node 应用或无界面节点。"
+                    }
+                }
+            },
+            "console": {
+                "label": "生成控制台",
+                "elapsed": "已用时间",
+                "progress": "生成进度",
+                "log": "生成日志",
+                "items": "{count, plural, other {已生成 # 个项目}}",
+                "step": "第 {current} 步，共 {total} 步：{name}",
+                "phases": {
+                    "idle": "就绪",
+                    "starting": "正在创建您的 Work…",
+                    "start-failed": "未能启动",
+                    "generating": "正在生成…",
+                    "generated": "完成",
+                    "failed": "生成失败",
+                    "cancelled": "已取消",
+                    "lost": "已停止跟踪"
+                },
+                "noStep": {
+                    "done": "所有步骤已完成",
+                    "stopped": "在第一步之前已停止",
+                    "lost": "尚未报告任何步骤",
+                    "waiting": "正在等待第一步…"
+                },
+                "lines": {
+                    "retry": "正在重试…",
+                    "check": "正在检查您的提示词和设置",
+                    "create": "正在创建您的 Work 及其 Git 仓库，最长可能需要一分钟",
+                    "created": "已创建 Work“{name}”",
+                    "started": "生成已开始",
+                    "waiting": "正在等待生成器接收作业…",
+                    "unreachable": "目前无法连接到服务器，仍在尝试。无论如何，您的 Work 都会继续生成。",
+                    "done": "完成，您的 Work 已生成。正在打开…",
+                    "failed": "生成失败：{error}",
+                    "cancelled": "生成已取消。"
+                },
+                "stopped": {
+                    "unauthenticated": "您的会话已结束，因此此页面无法再读取进度。生成本身仍在继续。",
+                    "not-found": "已找不到此 Work，它可能已被删除。",
+                    "unreachable": "已停止跟踪：服务器已有一段时间没有响应。生成仍在服务器上继续。"
+                },
+                "errors": {
+                    "start": "生成未能启动。请重试。",
+                    "generation": "生成因错误而停止。"
+                },
+                "hints": {
+                    "signIn": "重新登录后，即可在 Work 的页面上查看进度。如果您之前是在没有账户的情况下试用 Ever Works，请注册以保留您创建的 Work。",
+                    "missing": "打开仪表板查看您的 Work。",
+                    "running": "生成仍在继续。打开 Work 查看进展，或检查您的网络连接。",
+                    "failed": "您的 Work 已创建，但生成已停止。请打开 Work 阅读完整日志，并在其 Worker 选项卡中重新开始生成，也可以在此处重试。",
+                    "cancelled": "生成已取消。请打开 Work，在其 Worker 选项卡中重新开始。",
+                    "demoBusy": "演示 AI 目前负载较高。请等待几秒，然后点击“重试”。",
+                    "demoLimit": "这是一个有限制的演示，上方消息说明了您达到的是哪项限制。要更进一步，请注册您自己的账户；要继续浏览，请打开仪表板。",
+                    "providers": "此 Work 需要的某个提供商尚未设置。请在“设置 → 插件”中设置，然后点击“重试”。您的提示词会保留在这里。",
+                    "quota": "您的活跃 Work 数量已达到账户允许的上限。请打开仪表板移除不再需要的 Work，然后重试。",
+                    "captcha": "我们无法验证此浏览器。点击“重试”会重新进行验证。如果一直失败，请在内容拦截器中允许此网站，然后再试一次。",
+                    "throttled": "短时间内尝试次数过多。请等待一分钟，然后重试。",
+                    "generic": "没有丢失任何内容，您的提示词仍在这里。请重试；如果一直失败，请打开仪表板，在那里创建 Work。"
+                },
+                "openWork": "打开您的 Work",
+                "retry": "重试",
+                "openPlugins": "打开插件设置",
+                "signIn": "登录",
+                "openDashboard": "前往仪表板",
+                "openHint": "您现在就可以打开 Work，生成会在那里和后台继续进行。"
+            },
+            "leaving": {
+                "workTitle": "正在打开 {name}…",
+                "workDescription": "正在生成您的 Work。进度和日志会在 Work 页面上继续显示。首次加载可能需要几秒钟。",
+                "dashboardTitle": "正在打开您的仪表板…",
+                "dashboardDescription": "正在加载您的账户。首次加载可能需要几秒钟。"
+            },
+            "guest": {
+                "starting": "正在准备您的工作区…",
+                "title": "让我们开始吧",
+                "retry": "重试",
+                "signUp": "注册",
+                "errors": {
+                    "attempted": "我们无法启动访客会话。请注册以继续。",
+                    "throttled": "尝试次数过多，请稍后重试。",
+                    "captcha": "我们无法验证您的浏览器。请注册以继续。",
+                    "error": "无法启动访客会话。请注册以继续。"
+                }
+            }
         }
     },
     "dashboard": {
@@ -14540,7 +14848,8 @@
             "resendVerification": "重新发送验证邮件",
             "help": "帮助",
             "deleteAccount": "删除您的账户",
-            "about": "关于"
+            "about": "关于",
+            "onboarding": "开始使用"
         }
     },
     "api": {
