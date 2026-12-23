@@ -5580,9 +5580,9 @@
             },
             "githubApp": {
                 "title": "Instalaciones de GitHub App",
-                "subtitle": "Inspeccione las instalaciones vinculadas a través de la aplicación GitHub de Ever Works y actualice manualmente la instantánea del repositorio antes de que comience el trabajo de incorporación más profundo.",
+                "subtitle": "Inspecciona las instalaciones vinculadas a través de la aplicación GitHub de Ever Works y actualiza manualmente la instantánea del repositorio antes de que comience el trabajo de incorporación más profundo.",
                 "emptyTitle": "Aún no hay instalaciones de GitHub App",
-                "emptyDescription": "Instale la aplicación GitHub de Ever Works en un repositorio u organización, luego complete la redirección de configuración para vincular la instalación a este espacio de trabajo.",
+                "emptyDescription": "Instala la aplicación GitHub de Ever Works en un repositorio u organización y completa la redirección de configuración para vincular la instalación a este espacio de trabajo.",
                 "sync": "Sincronizar",
                 "syncSuccess": "Instalación sincronizada",
                 "syncError": "Error al sincronizar la instalación",
@@ -5596,7 +5596,7 @@
                 "updatedAt": "Última sincronización",
                 "appSlug": "Slug de la aplicación",
                 "repositories": "Repositorios",
-                "noRepositories": "Esta instalación no tiene repositorios almacenados aún. Ejecute sincronizar para actualizar la instantánea desde GitHub.",
+                "noRepositories": "Esta instalación no tiene repositorios almacenados aún. Ejecuta la sincronización para actualizar la instantánea desde GitHub.",
                 "branch": "Rama predeterminada: {branch}",
                 "branchUnknown": "Rama predeterminada no disponible",
                 "private": "Privado",
@@ -7874,7 +7874,7 @@
             "updated": "Actualizado {date}",
             "viewAction": "Ver →",
             "openingTitle": "Abriendo Work",
-            "openingMessage": "Preparando su Work. Los detalles se abrirán en breve. Permanezca en esta página.",
+            "openingMessage": "Preparando tu Work. Los detalles se abrirán en breve. Quédate en esta página.",
             "statusPopup": {
                 "errorTitle": "Generación fallida",
                 "warningsTitle": "Completado con advertencias",
@@ -8122,14 +8122,14 @@
                     "modes": {
                         "direct": {
                             "label": "Invitación directa",
-                            "description": "Agregue un usuario existente como miembro de inmediato por su correo electrónico. Obtendrá el rol asignado inmediatamente."
+                            "description": "Agrega un usuario existente como miembro de inmediato por su correo electrónico. Obtendrá el rol asignado inmediatamente."
                         },
                         "link": {
                             "label": "Enlace de reclamación",
-                            "description": "Genere un enlace de un solo uso para compartir. El destinatario lo canjea para unirse — o reclamar la propiedad, si crea un enlace de reclamación de propietario.",
+                            "description": "Genera un enlace de un solo uso para compartir. El destinatario lo canjea para unirse — o reclamar la propiedad, si creas un enlace de reclamación de propietario.",
                             "submit": "Crear enlace",
                             "createdTitle": "Invitación creada",
-                            "createdDescription": "Enlace de un solo uso que se muestra una sola vez. Compártalo con el destinatario.",
+                            "createdDescription": "Enlace de un solo uso que se muestra una sola vez. Compártelo con el destinatario.",
                             "copy": "Copiar URL",
                             "copied": "¡Copiado!",
                             "done": "Listo"
@@ -8141,7 +8141,7 @@
                         "usernameLabel": "Nombre de usuario del proveedor (p. ej., usuario de GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Dirección de correo electrónico (opcional)",
-                        "emailPlaceholder": "déjelo vacío para entrega manual"
+                        "emailPlaceholder": "déjalo vacío para entrega manual"
                     },
                     "errors": {
                         "notPermitted": "Tu rol en este Work no te permite crear esta invitación. Pide a un propietario del Work que la envíe.",
@@ -9052,7 +9052,7 @@
                 "unconfiguredProviders": "{providers} no configurado. Visita Configuración → Complementos para configurarlo antes de generar.",
                 "operationStartedSuccessfully": "Operación iniciada correctamente",
                 "failedToStartOperation": "Error al iniciar la operación",
-                "templateSwitched": "Plantilla cambiada. Inicie la generación de nuevo para continuar con la nueva plantilla.",
+                "templateSwitched": "Plantilla cambiada. Inicia la generación de nuevo para continuar con la nueva plantilla.",
                 "loadingFormSchema": "Cargando configuración del formulario...",
                 "failedToLoadFormSchema": "Error al cargar la configuración del formulario",
                 "selectOption": "Selecciona una opción",
@@ -9061,8 +9061,8 @@
                 "modelOverride": "Anulación de modelo de IA",
                 "modelOverridePlaceholder": "p. ej. openai/gpt-6.1-sol o openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Opcional. Utiliza el modelo importado o anterior por defecto a menos que lo sobrescribas aquí.",
-                "modelOverrideUnavailable": "Seleccione primero un proveedor de IA configurado para elegir un modelo de la lista disponible.",
-                "websiteTemplateHelperText": "Seleccione la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez.",
+                "modelOverrideUnavailable": "Selecciona primero un proveedor de IA configurado para elegir un modelo de la lista disponible.",
+                "websiteTemplateHelperText": "Selecciona la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez.",
                 "websiteTemplateLockedHelperText": "La selección de plantilla está bloqueada después de la primera generación del sitio web.",
                 "recommended": "Recomendado",
                 "promptPlaceholder": "Describe qué elementos deben generarse para este Work...",
@@ -9281,7 +9281,7 @@
                 "relationPrivateCopy": "Copia privada de {upstream}",
                 "syncNow": "Sincronizar ahora",
                 "syncing": "Sincronizando…",
-                "syncLimitReached": "Ha sincronizado 6 veces esta hora. Vuelva a intentarlo a las {time}.",
+                "syncLimitReached": "Has sincronizado 6 veces esta hora. Vuelve a intentarlo a las {time}.",
                 "alreadyRunning": "Ya hay una sincronización en curso.",
                 "upToDate": "Al día con el repositorio original",
                 "behind": "{count, plural, =1 {1 commit por detrás del repositorio original} other {# commits por detrás del repositorio original}}",
@@ -9296,8 +9296,8 @@
                 "resultFastForwarded": "{count, plural, =1 {1 commit sincronizado desde el repositorio original} other {# commits sincronizados desde el repositorio original}}",
                 "resultPullRequestOpened": "Se abrió una pull request para sincronizar {count} commits",
                 "resultPullRequestUpdated": "Se actualizó la pull request de sincronización ({count} commits)",
-                "resultLicenseChanged": "El repositorio original cambió su licencia a {spdx}. Revise la pull request antes de fusionarla.",
-                "resultLicenseChangedNoSpdx": "El repositorio original cambió su licencia. Revise la pull request antes de fusionarla.",
+                "resultLicenseChanged": "El repositorio original cambió su licencia a {spdx}. Revisa la pull request antes de fusionarla.",
+                "resultLicenseChangedNoSpdx": "El repositorio original cambió su licencia. Revisa la pull request antes de fusionarla.",
                 "resultConflict": "Hay conflictos que resolver — se creó una tarea.",
                 "openTheTask": "Abrir la tarea",
                 "resultFailed": "Falló la sincronización: {reason}",
@@ -9305,7 +9305,7 @@
                 "workflowsDisabled": "{count, plural, =1 {1 flujo de trabajo heredado desactivado} other {# flujos de trabajo heredados desactivados}}",
                 "workflowsShow": "Mostrar",
                 "workflowsHide": "Ocultar",
-                "workflowsNote": "Los flujos de trabajo añadidos después — por una sincronización del repositorio original o una pull request — se desactivan tras cada sincronización. Active uno en GitHub solo si confía en él.",
+                "workflowsNote": "Los flujos de trabajo añadidos después — por una sincronización del repositorio original o una pull request — se desactivan tras cada sincronización. Activa uno en GitHub solo si confías en él.",
                 "readiness": {
                     "preparing": "Preparando",
                     "ready": "Listo",
@@ -9317,13 +9317,13 @@
                 "warnings": {
                     "upstreamArchived": "El repositorio original está archivado — la sincronización está en pausa.",
                     "upstreamUnavailable": "El repositorio original {repo} ya no es accesible. La sincronización está en pausa.",
-                    "forkMissing": "Su fork {repo} ya no existe en GitHub.",
-                    "privateCopyMissing": "Su copia privada {repo} ya no existe en GitHub.",
+                    "forkMissing": "Tu fork {repo} ya no existe en GitHub.",
+                    "privateCopyMissing": "Tu copia privada {repo} ya no existe en GitHub.",
                     "rateLimited": "Se alcanzó el límite de peticiones de GitHub — la sincronización se reintentará a las {time}.",
                     "defaultBranchRenamed": "La rama predeterminada del repositorio original cambió de {old} a {new}.",
                     "privateCopyTooLarge": "El repositorio original ahora es demasiado grande para sincronizarlo con una copia privada.",
-                    "historyRewritten": "El repositorio original reescribió su historial. Cierre la pull request de sincronización y vuelva a sincronizar.",
-                    "needsAdmin": "Necesita acceso de administrador a {repo} para desactivar sus flujos de trabajo.",
+                    "historyRewritten": "El repositorio original reescribió su historial. Cierra la pull request de sincronización y vuelve a sincronizar.",
+                    "needsAdmin": "Necesitas acceso de administrador a {repo} para desactivar sus flujos de trabajo.",
                     "appPermissionMissing": "La aplicación GitHub de Ever Works necesita el permiso {permission} en {repo}.",
                     "notReady": "El repositorio aún no está listo.",
                     "workflowsGated": "GitHub todavía no ha ejecutado flujos de trabajo en este fork.",
@@ -9447,7 +9447,7 @@
                         "envSourceCount": "`{entry}` tiene {count} fuentes de valor; se requiere exactamente una.",
                         "literalSecretValue": "`{entry}` es `secret: true` y aún así tiene un `value` literal.",
                         "generateValidateConflict": "`{entry}` declara una regla `validate` que su generador no puede satisfacer.",
-                        "literalSecretInBuildArgs": "Los argumentos de compilación se almacenan en capas de imagen. Haga referencia a una entrada de entorno con `fromEnv`.",
+                        "literalSecretInBuildArgs": "Los argumentos de compilación se almacenan en capas de imagen. Haz referencia a una entrada de entorno con `fromEnv`.",
                         "secretBuildArg": "El argumento de compilación `{argument}` lee el secreto `{entry}` en una capa de imagen.",
                         "upstreamPrApprovalRequired": "Las solicitudes de extracción (pull requests) upstream siempre necesitan la aprobación de una persona.",
                         "upstreamForbiddenForLink": "Un repositorio enlazado no tiene upstream.",
@@ -10326,7 +10326,7 @@
                         "lastUpdated": "Última actualización",
                         "lastChecked": "Última verificación",
                         "lastError": "Último error",
-                        "inheritedState": "Este Work está heredando su plantilla predeterminada actual.",
+                        "inheritedState": "Este Work está heredando tu plantilla predeterminada actual.",
                         "explicitState": "Este Work está fijado a una selección explícita de plantilla.",
                         "originStandard": "Estándar",
                         "originForked": "Ramificado",
@@ -12371,7 +12371,7 @@
                 "organizationHelp": "Crear repositorios bajo una organización en lugar de tu cuenta personal",
                 "organizationNameLabel": "Nombre de la Organización",
                 "organizationNamePlaceholder": "Ingresa el nombre de la organización",
-                "websiteTemplateHelperText": "Seleccione la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez."
+                "websiteTemplateHelperText": "Selecciona la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez."
             },
             "repo": {
                 "formTitle": "Nuevo Work — Repositorio",
@@ -12418,7 +12418,7 @@
                 "organizationHelp": "Crear este Work bajo una organización de GitHub en lugar de tu cuenta personal",
                 "organizationNameLabel": "Nombre de la Organización",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "Seleccione la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez.",
+                "websiteTemplateHelperText": "Selecciona la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez.",
                 "headerLabel": "Encabezado Personalizado de README",
                 "headerPlaceholder": "Agregar contenido personalizado al inicio de tu archivo README",
                 "headerOverwrite": "Reemplazar el encabezado predeterminado completamente",
@@ -13718,7 +13718,7 @@
                     "unreadable": "Esta pregunta no se puede mostrar",
                     "freeText": "Respuesta de texto libre",
                     "yesNo": "{prompt} (sí/no)",
-                    "pickAny": "{prompt} (elija las que quiera: {options})",
+                    "pickAny": "{prompt} (elige las que quieras: {options})",
                     "inOwnWords": "{prompt} (texto libre)",
                     "approve": "{prompt} (por aprobar: {action})"
                 },
@@ -14105,7 +14105,7 @@
         },
         "templates": {
             "title": "Plantillas",
-            "subtitle": "Explore las plantillas de Work integradas, administre su catálogo personalizado y controle con qué plantilla comienzan los nuevos Works.",
+            "subtitle": "Explora las plantillas de Work integradas, administra tu catálogo personalizado y controla con qué plantilla comienzan los nuevos Works.",
             "kindSwitcher": {
                 "mission": "Plantillas de misión",
                 "work": "Plantillas de Work",
@@ -14118,15 +14118,15 @@
             },
             "hero": {
                 "eyebrow": "Catálogo de plantillas",
-                "catalogHint": "Cualquier plantilla en este catálogo puede convertirse en su predeterminada. Ramifique una plantilla integrada para convertirla en su propio punto de partida."
+                "catalogHint": "Cualquier plantilla en este catálogo puede convertirse en tu predeterminada. Ramifica una plantilla integrada para convertirla en tu propio punto de partida."
             },
             "stats": {
                 "defaultLabel": "Predeterminado activo",
-                "defaultHint": "Los nuevos Works comienzan con esta plantilla a menos que la sobrescriba en un Work concreto.",
+                "defaultHint": "Los nuevos Works comienzan con esta plantilla a menos que la sobrescribas en un Work concreto.",
                 "builtInLabel": "Integrado",
                 "builtInHint": "Plantillas de Ever Works mantenidas.",
                 "customLabel": "Personalizada",
-                "customHint": "Guardado desde sus propios repositorios o fork de GitHub.",
+                "customHint": "Guardado desde tus propios repositorios o fork de GitHub.",
                 "none": "Ningún predeterminado"
             },
             "filters": {
@@ -14142,7 +14142,7 @@
                 "forked": "Ramificado",
                 "customUrl": "URL personalizada",
                 "standardSource": "Estándar de Ever Works",
-                "forkedSource": "Ramificado en su GitHub",
+                "forkedSource": "Ramificado en tu GitHub",
                 "customUrlSource": "Agregado desde URL de GitHub",
                 "default": "Predeterminado",
                 "defaultSelected": "Predeterminado seleccionado",
@@ -14175,9 +14175,9 @@
             },
             "dialog": {
                 "title": "Agregar plantilla personalizada",
-                "description": "Guarde un repositorio de GitHub en su catálogo personal de plantillas. Este primer segmento almacena los metadatos de la plantilla para que pueda seleccionarse en el siguiente flujo de asignación.",
+                "description": "Guarda un repositorio de GitHub en tu catálogo personal de plantillas. Este primer segmento almacena los metadatos de la plantilla para que pueda seleccionarse en el siguiente flujo de asignación.",
                 "editTitle": "Editar plantilla personalizada",
-                "editDescription": "Actualice los detalles de visualización y la imagen de vista previa utilizados para esta plantilla personalizada en su catálogo.",
+                "editDescription": "Actualiza los detalles de visualización y la imagen de vista previa utilizados para esta plantilla personalizada en tu catálogo.",
                 "repositoryUrlLabel": "URL del repositorio de GitHub",
                 "repositoryUrlPlaceholder": "https://github.com/your-org/your-template",
                 "repositoryUrlLockedHelp": "La URL del repositorio de origen no se puede cambiar después de agregar la plantilla.",
@@ -14188,12 +14188,12 @@
                 "frameworkUnspecified": "No especificado",
                 "previewImageLabel": "URL de la imagen de vista previa",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "Opcional. Use una captura de pantalla seleccionada si desea sobrescribir la vista previa del repositorio de GitHub.",
+                "previewImageHelp": "Opcional. Usa una captura de pantalla seleccionada si deseas sobrescribir la vista previa del repositorio de GitHub.",
                 "descriptionLabel": "Descripción breve",
                 "descriptionPlaceholder": "Para qué es ideal esta plantilla",
                 "branchLabel": "Rama predeterminada",
                 "branchPlaceholder": "main",
-                "branchHelp": "Deje vacío para usar main como predeterminado.",
+                "branchHelp": "Déjalo vacío para usar main como predeterminado.",
                 "betaBranchLabel": "Rama beta",
                 "betaBranchPlaceholder": "beta",
                 "betaBranchHelp": "Opcional. Rama utilizada para despliegues beta.",
@@ -14203,22 +14203,22 @@
             },
             "forkDialog": {
                 "title": "Ramificar plantilla estándar",
-                "description": "Cree su propia copia de GitHub de esta plantilla estándar, agréguela a su catálogo y establézcala como predeterminada para nuevos Works.",
+                "description": "Crea tu propia copia de GitHub de esta plantilla estándar, agrégala a tu catálogo y establécela como predeterminada para nuevos Works.",
                 "sourceLabel": "Origen de la plantilla",
                 "targetLabel": "Destino del ramificado",
                 "targetPlaceholder": "Seleccionar una cuenta u organización de GitHub",
                 "targetHelp": "El ramificado se creará bajo {target}.",
                 "personalTarget": "Cuenta personal ({login})",
                 "organizationTarget": "Organización ({login})",
-                "noTargets": "Conecte GitHub y cargue sus organizaciones antes de ramificar una plantilla.",
+                "noTargets": "Conecta GitHub y carga tus organizaciones antes de ramificar una plantilla.",
                 "resultLabel": "Nuevo repositorio",
-                "none": "su cuenta seleccionada",
+                "none": "tu cuenta seleccionada",
                 "cancel": "Cancelar",
                 "submit": "Ramificar y establecer como predeterminado"
             },
             "archiveDialog": {
                 "title": "Archivar plantilla personalizada",
-                "description": "Archive esta plantilla de su catálogo. Solo puede archivar plantillas que no estén actualmente asignadas a ningún Work.",
+                "description": "Archiva esta plantilla de tu catálogo. Solo puedes archivar plantillas que no estén actualmente asignadas a ningún Work.",
                 "templateLabel": "Plantilla",
                 "cancel": "Cancelar",
                 "submit": "Archivar plantilla"
@@ -14226,21 +14226,21 @@
             "empty": {
                 "title": "No se encontraron plantillas",
                 "default": "Aún no hay plantillas que coincidan con esta vista.",
-                "search": "Intente un término de búsqueda diferente o borre el filtro actual.",
+                "search": "Intenta un término de búsqueda diferente o borra el filtro actual.",
                 "resetFilters": "Restablecer filtros"
             },
             "messages": {
                 "repositoryUrlRequired": "Se requiere la URL del repositorio de GitHub.",
-                "repositoryUrlInvalid": "Ingrese una URL válida de repositorio de GitHub, como https://github.com/propietario/repositorio.",
-                "forkTargetRequired": "Seleccione una cuenta u organización de GitHub para el ramificado.",
+                "repositoryUrlInvalid": "Ingresa una URL válida de repositorio de GitHub, como https://github.com/propietario/repositorio.",
+                "forkTargetRequired": "Selecciona una cuenta u organización de GitHub para el ramificado.",
                 "addSuccess": "Plantilla guardada desde la URL de GitHub.",
                 "addFailed": "Error al guardar la plantilla.",
                 "updateSuccess": "Detalles de la plantilla actualizados.",
                 "updateFailed": "Error al actualizar los detalles de la plantilla.",
-                "archiveSuccess": "Plantilla archivada desde su catálogo.",
+                "archiveSuccess": "Plantilla archivada desde tu catálogo.",
                 "archiveFailed": "Error al archivar la plantilla.",
-                "forkSuccess": "Ramificado {repository}, agregado a su catálogo y establecido como su predeterminado.",
-                "forkExisting": "{repository} ya estaba en su catálogo y ahora es su plantilla ramificada predeterminada.",
+                "forkSuccess": "Ramificado {repository}, agregado a tu catálogo y establecido como tu predeterminado.",
+                "forkExisting": "{repository} ya estaba en tu catálogo y ahora es tu plantilla ramificada predeterminada.",
                 "forkFailed": "Error al ramificar la plantilla.",
                 "refreshSuccess": "Catálogo de plantillas actualizado.",
                 "refreshFailed": "Error al actualizar las plantillas.",
@@ -14341,11 +14341,11 @@
             },
             "searchPlaceholder": "Buscar plantillas…",
             "searchAriaLabel": "Buscar plantillas",
-            "groupYourTemplates": "Sus plantillas",
+            "groupYourTemplates": "Tus plantillas",
             "groupBlueprints": "Blueprints",
             "featuredBadge": "Destacado",
             "defaultBadge": "Predeterminado",
-            "empty": "Ninguna plantilla coincide con su búsqueda.",
+            "empty": "Ninguna plantilla coincide con tu búsqueda.",
             "resultCount": "{count, plural, =0 {Sin plantillas} one {# plantilla} other {# plantillas}}",
             "origin": {
                 "standard": "Estándar",
@@ -14355,9 +14355,9 @@
             "state": {
                 "defaultBadge": "Predeterminado heredado",
                 "inheritedTitle": "Usando plantilla predeterminada",
-                "inheritedDescription": "Este Work seguirá su plantilla predeterminada actual hasta que fije una específica.",
+                "inheritedDescription": "Este Work seguirá tu plantilla predeterminada actual hasta que fijes una específica.",
                 "pinnedTitle": "Plantilla fijada",
-                "pinnedDescription": "Este Work seguirá usando esta plantilla incluso si su predeterminado cambia más tarde."
+                "pinnedDescription": "Este Work seguirá usando esta plantilla incluso si tu predeterminada cambia más tarde."
             },
             "noBlueprintsForKind": "Todavía no hay blueprints para este tipo de Work."
         },
