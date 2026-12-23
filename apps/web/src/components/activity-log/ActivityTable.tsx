@@ -4,6 +4,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import { formatActivitySummary } from './activity-summary';
+import { ActivitySummaryText } from './ActivitySummaryText';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTimestamp } from './ActivityTimestamp';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
@@ -347,7 +348,11 @@ export function ActivityTable({ activities, loading, onStopRequested }: Activity
                                         <td className="px-4 py-3 text-xs text-text dark:text-text-dark max-w-md">
                                             <div className="flex items-start justify-between gap-3">
                                                 <div className="min-w-0 flex-1 line-clamp-3 break-words">
-                                                    {resolvedSummary}
+                                                    <ActivitySummaryText
+                                                        activity={hydratedActivity}
+                                                        fallback={resolvedSummary}
+                                                        linkTask
+                                                    />
                                                 </div>
                                                 {activity.actionType === 'generation' &&
                                                 activity.status === 'in_progress' &&
