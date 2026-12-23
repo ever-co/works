@@ -157,6 +157,11 @@ pins 3.1.0 exactly, its newest release included), `@electron/osx-sign` and `@ele
 `build`. Version 6 is an ES module that Node loads through `require`, and it writes the same `Info.plist`. The one
 difference is a key whose value is undefined: 6 leaves it out, 3 wrote the key without a value.
 
+**`domutils` stays on 2 and 3 (added 2026-12-23).** Version 4 no longer exports `isTag`, which `cheerio-select` 2.1.0
+and `css-select` 4 and 5 call on every lookup. With 4 forced, every `cheerio` selector and the build error page of
+Docusaurus (`pretty-error`) throw `adapter.isTag is not a function`. The newest `cheerio`, `cheerio-select` and
+`renderkid` all ask for `domutils` 2 or 3. Re-check when one of them releases a version that takes `domutils` 4.
+
 ### When there is no patched version at all
 
 An override can only move a dependency to a version that exists. Some
