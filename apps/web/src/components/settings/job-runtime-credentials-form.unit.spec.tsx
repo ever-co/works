@@ -209,3 +209,20 @@ describe('Missing credential fields', () => {
         );
     });
 });
+
+describe('Job runtime page', () => {
+    it('shows the inherit banner of the page in German', () => {
+        const german = localeMessages('de');
+        const config = savedConfig('trigger', 'inherit');
+        const page = (
+            <JobRuntimeSettings
+                initialConfig={config}
+                availableProviders={['trigger']}
+                loadError={null}
+            />
+        );
+        render(withLocale(page, 'de', german));
+
+        expect(screen.getByText(jobRuntimeTexts(german).trigger.banner.inherit)).toBeTruthy();
+    });
+});
