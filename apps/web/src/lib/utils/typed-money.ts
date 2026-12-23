@@ -14,7 +14,10 @@ const WIDE_TO_PLAIN = 0xfee0;
 const ARABIC_DIGITS = /[\u0660-\u0669]/g;
 const ARABIC_ZERO = 0x0660;
 
-/** A copied amount brings its dollar sign, spaces and invisible direction marks. */
+/** A copied amount brings spaces and invisible direction marks. */
+const SPACE_AROUND = /^[\s\u200e\u200f]+|[\s\u200e\u200f]+$/g;
+
+/** Every money field takes the dollar sign, whatever its currency. */
 const AROUND_THE_AMOUNT = /^[\s$\u200e\u200f]+|[\s$\u200e\u200f]+$/g;
 
 /** `1.234` and `1,234`: a thousand and more for one person, a little over one for another. */
@@ -59,6 +62,34 @@ function withPlainDigits(value: string): string {
         .replace(/\u066c/g, ',');
 }
 
+/** What the page writes next to an amount in this currency, the longest first: `EUR`, `€`. */
+function currencySigns(currency: string, locale: string): string[] {
+    const code = currency.toUpperCase();
+    try {
+        const signs = (['symbol', 'narrowSymbol'] as const).map((currencyDisplay) => {
+            const format = new Intl.NumberFormat(locale, {
+                style: 'currency',
+                currency: code,
+                currencyDisplay,
+            });
+            const sign = format.formatToParts(0).find((part) => part.type === 'currency');
+            return sign?.value ?? code;
+        });
+        return [code, ...signs].sort((a, b) => b.length - a.length);
+    } catch {
+        return [code];
+    }
+}
+
+function withoutCurrencySign(typed: string, currency: string, locale: string): string {
+    const signs = currencySigns(currency, locale);
+    const inFront = signs.find((sign) => typed.startsWith(sign));
+    if (inFront) return typed.slice(inFront.length);
+    const behind = signs.find((sign) => typed.endsWith(sign));
+    if (behind) return typed.slice(0, -behind.length);
+    return typed;
+}
+
 function isAmount(cents: number | null | undefined): cents is number {
     return typeof cents === 'number';
 }
@@ -72,11 +103,13 @@ export function readTypedMoney(
     value: string,
     locale: string,
     readPlain: PlainAmountReader,
+    currency = 'usd',
 ): TypedMoney {
     const isEmpty = value.trim() === '';
     if (isEmpty) return { kind: 'empty' };
 
-    const typed = withPlainDigits(value).replace(AROUND_THE_AMOUNT, '');
+    const copied = withPlainDigits(value).replace(SPACE_AROUND, '');
+    const typed = withoutCurrencySign(copied, currency, locale).replace(AROUND_THE_AMOUNT, '');
     const oneSign = ONE_SIGN_THREE_DIGITS.exec(typed);
     if (oneSign && writesDecimalsWithComma(locale)) {
         const [, left, right] = oneSign;

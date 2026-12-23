@@ -24,7 +24,11 @@ type SuccessKey = 'capSaved' | 'capRemoved';
 export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
     const t = useTranslations('dashboard.agentsPage.budgets');
     const locale = useLocale();
-    const cap = useMoneyDraft(capInputToCents, { initialCents: snapshot.capCents, minCents: 0 });
+    const cap = useMoneyDraft(capInputToCents, {
+        currency: snapshot.currency,
+        initialCents: snapshot.capCents,
+        minCents: 0,
+    });
     const [error, setError] = useState<string | null>(null);
     const [saving, setSaving] = useState(false);
     const hasCap = snapshot.capCents !== null;

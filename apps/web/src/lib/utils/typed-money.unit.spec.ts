@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { localeNames } from '@/lib/__tests__/locale-messages';
 import { usdInputToCents } from '@/components/settings/fleet-cost-ceiling.shared';
+import { formatMoney } from './money';
 import { moneyDraftText, readTypedMoney, steppedCents, type TypedMoney } from './typed-money';
 
 describe('readTypedMoney', () => {
@@ -134,6 +135,31 @@ describe('readTypedMoney with other ways to write an amount', () => {
 
     it.each(['1,00,00', '1,000,00,000', '1,00,000,5'])('refuses %s', (value) => {
         expect(readTypedMoney(value, 'hi', anyAmount)).toEqual({ kind: 'invalid' });
+    });
+});
+
+describe('readTypedMoney with an amount copied from the page', () => {
+    it.each(['usd', 'eur', 'cad', 'pln'])('reads it back in every language in %s', (currency) => {
+        for (const locale of localeNames()) {
+            const copied = formatMoney(12.5, currency, locale);
+            expect(readTypedMoney(copied, locale, usdInputToCents, currency), copied).toEqual({
+                kind: 'amount',
+                cents: 1250,
+            });
+        }
+    });
+
+    it('refuses the sign of another currency', () => {
+        expect(readTypedMoney('12,50 €', 'de', usdInputToCents, 'usd')).toEqual({
+            kind: 'invalid',
+        });
+    });
+
+    it('takes an unknown currency by its code', () => {
+        expect(readTypedMoney('12,50 CREDITS', 'de', usdInputToCents, 'credits')).toEqual({
+            kind: 'amount',
+            cents: 1250,
+        });
     });
 });
 

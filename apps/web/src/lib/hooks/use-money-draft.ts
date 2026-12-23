@@ -10,6 +10,8 @@ import {
 } from '@/lib/utils/typed-money';
 
 interface MoneyDraftOptions {
+    /** The currency of the amount, whose sign the field takes too. */
+    currency?: string;
     /** The stored amount the field starts with. */
     initialCents?: number | null;
     /** The smallest amount the arrow keys reach. */
@@ -32,7 +34,12 @@ function directionOfKey(key: string): StepDirection | null {
  */
 export function useMoneyDraft(
     readPlain: PlainAmountReader,
-    { initialCents = null, minCents = 1, minimumDecimals = 2 }: MoneyDraftOptions = {},
+    {
+        currency = 'usd',
+        initialCents = null,
+        minCents = 1,
+        minimumDecimals = 2,
+    }: MoneyDraftOptions = {},
 ) {
     const locale = useLocale();
     const textOf = (cents: number | null) => {
@@ -50,14 +57,14 @@ export function useMoneyDraft(
     const changeCents = (cents: number | null) => changeDraft(textOf(cents));
 
     const readDraft = (): TypedMoney => {
-        const typed = readTypedMoney(draft, locale, readPlain);
+        const typed = readTypedMoney(draft, locale, readPlain, currency);
         if (typed.kind === 'unclear') setChoices(typed.choices);
         return typed;
     };
 
     /** One cent up or down, as in a number field. */
     const step = (direction: StepDirection) => {
-        const typed = readTypedMoney(draft, locale, readPlain);
+        const typed = readTypedMoney(draft, locale, readPlain, currency);
         const cents = steppedCents(typed, CENTS_OF_A_STEP[direction], minCents);
         if (cents !== null) changeCents(cents);
     };

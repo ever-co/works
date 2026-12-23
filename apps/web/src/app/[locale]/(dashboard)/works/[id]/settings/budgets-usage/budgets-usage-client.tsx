@@ -348,7 +348,10 @@ function GlobalCapForm({
 }: GlobalCapFormProps) {
     const tGlobal = useTranslations('dashboard.workDetail.settings.budgets.globalCap');
     const locale = useLocale();
-    const cap = useMoneyDraft(dollarsToCents, { initialCents: existing?.monthlyCapCents ?? null });
+    const cap = useMoneyDraft(dollarsToCents, {
+        currency,
+        initialCents: existing?.monthlyCapCents ?? null,
+    });
     const [allowOverage, setAllowOverage] = useState(existing?.allowOverage ?? false);
     const [error, setError] = useState<string | null>(null);
 
@@ -496,7 +499,10 @@ function PluginBudgetRow({
 }: PluginBudgetRowProps) {
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const locale = useLocale();
-    const cap = useMoneyDraft(dollarsToCents, { initialCents: budget.monthlyCapCents });
+    const cap = useMoneyDraft(dollarsToCents, {
+        currency,
+        initialCents: budget.monthlyCapCents,
+    });
     const [allowOverage, setAllowOverage] = useState(budget.allowOverage);
     const [error, setError] = useState<string | null>(null);
 
@@ -623,7 +629,7 @@ function PluginBudgetForm({
     const locale = useLocale();
     const [pluginId, setPluginId] = useState('');
     const [pluginQuery, setPluginQuery] = useState('');
-    const cap = useMoneyDraft(dollarsToCents);
+    const cap = useMoneyDraft(dollarsToCents, { currency });
     const [allowOverage, setAllowOverage] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
