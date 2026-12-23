@@ -15942,7 +15942,7 @@
             "public": "Público"
         },
         "footer": {
-            "build": "Construir",
+            "build": "Compilación",
             "web": "Web",
             "api": "API",
             "about": "Acerca de",
