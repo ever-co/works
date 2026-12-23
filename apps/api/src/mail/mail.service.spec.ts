@@ -32,6 +32,7 @@ afterAll(() => {
     process.env = ORIGINAL_ENV;
 });
 
+import type { Work } from '@ever-works/agent/entities';
 import { MailService } from './mail.service';
 import {
     MemberInvitedEvent,
@@ -158,7 +159,11 @@ describe('MailService (listener layer)', () => {
 
     describe('the other e-mails keep the address out of the mail log', () => {
         const LINK = 'https://app.test/link';
-        const WORK = { id: 'work-1', name: 'Harbor Notes', slug: 'harbor-notes' } as any;
+        const WORK = {
+            id: 'work-1',
+            name: 'Harbor Notes',
+            slug: 'harbor-notes',
+        } as unknown as Work;
         const BUDGET = {
             workName: 'Harbor Notes',
             scopeLabel: 'Work-wide',
