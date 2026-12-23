@@ -284,7 +284,6 @@ describe('TaskWorkspaceService — agent merge path (Wave 3 D4)', () => {
                     mergeMethod: 'squash',
                     policySource: 'work',
                     sha: 'deadbeef',
-                    title: 'Ship the thing',
                 }),
             }),
         );
@@ -376,7 +375,6 @@ describe('TaskWorkspaceService — agent merge path (Wave 3 D4)', () => {
                         reason: expect.stringContaining(reason),
                         policySource: 'organization',
                         prNumber: 7,
-                        title: 'Ship the thing',
                     }),
                 }),
             );

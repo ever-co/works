@@ -50,7 +50,6 @@ import { renderTaskThreadPost, type TaskThreadPost } from './task-thread-posts';
 import { TASK_LIFECYCLE_POSTER, type TaskLifecyclePoster } from './task-lifecycle-poster.port';
 import { pullRequestOpenedPost } from './task-lifecycle-posts';
 import { composeTaskPullRequestText } from './task-pull-request-text';
-import { withTaskTitle } from './task-activity-details';
 import { MergePolicyService } from '../policy/merge-policy.service';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
@@ -2956,7 +2955,7 @@ export class TaskWorkspaceService {
                 status: args.status,
                 summary: args.summary,
                 details: {
-                    ...withTaskTitle(args.details, args.task.title),
+                    ...args.details,
                     resourceType: 'task',
                     resourceId: args.task.id,
                 },
