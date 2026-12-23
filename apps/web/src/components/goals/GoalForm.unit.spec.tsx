@@ -147,6 +147,12 @@ describe('GoalForm — kind switch', () => {
         expect(screen.queryByText('sections.definitionOfDone')).toBeNull();
     });
 
+    it('keeps the target fields inside their card when an option is longer than the screen', () => {
+        render(<GoalForm />);
+        const card = screen.getByText('sections.target').parentElement;
+        expect(card?.querySelector('.grid')).toHaveClass('grid-cols-1');
+    });
+
     it('switching to delivery hides every metric field and shows the Definition of Done', () => {
         render(<GoalForm />);
         switchKind('delivery');

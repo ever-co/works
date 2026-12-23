@@ -3076,6 +3076,15 @@
             "scopedSection": {
                 "addExisting": "Add existing",
                 "newTask": "New Task",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> done",
+                "openCount": "{count, plural, one {# open Task} other {# open Tasks}}",
+                "noneYet": "No Tasks yet",
+                "allComplete": "All Tasks complete",
+                "scopes": {
+                    "workId": "Work-scoped",
+                    "missionId": "Mission-scoped",
+                    "ideaId": "Idea-scoped"
+                },
                 "assignTitle": "Add an existing Task",
                 "assignSubtitle": "Pick a Task from your backlog instead of creating another one.",
                 "assignSearchPlaceholder": "Search Tasks…",
@@ -5017,7 +5026,7 @@
             },
             "empty": {
                 "title": "Nothing scheduled yet",
-                "description": "Recurring tasks, agent heartbeats, work schedules, mission ticks, source validation, and data sync will appear here once you set them up.",
+                "description": "Recurring tasks, agent heartbeats, Work schedules, mission ticks, source validation, and data sync will appear here once you set them up.",
                 "noResults": "No schedules match the current filter."
             },
             "pageSubtitle": "Everything that runs without you",
@@ -5919,6 +5928,12 @@
                     "worksUpdated": "Works updated",
                     "worksSkipped": "Works skipped",
                     "pluginsImported": "Plugins imported",
+                    "agentsImported": "Agents imported",
+                    "agentsSkipped": "Agents skipped",
+                    "skillsImported": "Skills imported",
+                    "skillsSkipped": "Skills skipped",
+                    "tasksImported": "Tasks imported",
+                    "tasksSkipped": "Tasks skipped",
                     "warnings": "Warnings",
                     "errors": "Errors"
                 },
@@ -6680,7 +6695,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "Credentials JSON (reference only)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference.",
+                    "noTenantCredentialsTitle": "No tenant-supplied credentials",
+                    "noTenantCredentialsDescription": "Only the operator configures this provider: it does not accept credentials from a tenant.",
+                    "noSchema": "No credential fields are known for the provider <code>{provider}</code>. Only the operator may be able to configure it.",
+                    "required": "required",
+                    "revealSecret": "Reveal secret",
+                    "hideSecret": "Hide secret"
                 },
                 "trigger": {
                     "banner": {
@@ -6697,6 +6718,53 @@
                         "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
                         "apiUrlLabel": "API URL (self-hosted only)",
                         "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ Redis connection string. Required for BYO / Override.",
+                        "queuePrefixLabel": "Queue prefix",
+                        "queuePrefixHelper": "Redis key prefix that keeps this tenant's queues apart. Leave blank to use a default derived from the tenant."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres connection string",
+                        "connectionStringHelper": "pg-boss connection string. Required for BYO / Override.",
+                        "schemaLabel": "pg-boss schema",
+                        "schemaHelper": "Postgres schema that keeps this tenant's queues apart. Leave blank to use the instance default."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Temporal namespace of this tenant: each tenant has its own.",
+                        "addressLabel": "Temporal address",
+                        "addressHelper": "gRPC endpoint of the tenant's Temporal cluster.",
+                        "tlsCertLabel": "TLS client certificate (PEM)",
+                        "tlsCertHelper": "mTLS client certificate used to connect to the tenant's cluster. Paste the whole PEM block.",
+                        "tlsKeyLabel": "TLS client key (PEM)",
+                        "tlsKeyHelper": "mTLS client key that goes with the certificate above."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publishes events to the tenant's Inngest project. Hosted Inngest only.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Verifies the webhook requests Inngest sends. Hosted Inngest only."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet nodes",
+                    "fields": {
+                        "apiUrlLabel": "Platform API URL",
+                        "apiUrlHelper": "Address the nodes ask for work, for example https://api.ever.works. Nodes only connect out: no port is opened on the machine.",
+                        "leaseTtlSecondsLabel": "Lease TTL (seconds)",
+                        "leaseTtlSecondsHelper": "How long a node keeps a job before it must renew its claim. When a node stops in the middle of a job, the job is offered again after this time.",
+                        "requiredCapabilitiesLabel": "Required capability tags",
+                        "requiredCapabilitiesHelper": "Comma-separated tags a node must have to take this work, for example workspace,git. Leave blank to allow any enrolled node."
                     }
                 },
                 "actions": {
@@ -9256,6 +9324,7 @@
                     "tooShort": "Must be at least {min} characters.",
                     "tooLong": "Must be at most {max} characters.",
                     "patternMismatch": "That doesn't match the pattern this app asks for.",
+                    "patternUnsupported": "The pattern this app asks for can't be used to check the value. Simplify the pattern in the App spec.",
                     "generatedValueUseRotate": "This value is generated. Rotate it to replace it.",
                     "neverRotateNotAcknowledged": "This app says this value must never change. Confirm that you understand before rotating.",
                     "rotateConfirmationMismatch": "The name you typed doesn't match this value's name.",
@@ -13597,7 +13666,7 @@
             "welcomeSubtitle": "Ask about creating Works, generating content or organizing your data.",
             "disclosure": "You're chatting with Ever's SI assistant. It can make mistakes. We keep this conversation until you delete it.",
             "disclosureTemporary": "You're chatting with Ever's SI assistant. It can make mistakes. This conversation is deleted together with this temporary account.",
-            "welcomeMessage": "Hi! I can help you create works using natural language. Ask something like \"Create a Work for AI tools\" or describe what you need.",
+            "welcomeMessage": "Hi! I can help you create Works using natural language. Ask something like \"Create a Work for AI tools\" or describe what you need.",
             "capabilities": {
                 "workCreation": "Work Creation",
                 "workCreationDesc": "Build Works from natural language descriptions",
@@ -13893,7 +13962,7 @@
             "disableFailed": "Failed to disable plugin",
             "enableFailed": "Failed to enable plugin",
             "autoEnableForWorks": "Also enable for all Works",
-            "autoEnableForWorksDescription": "This plugin will be automatically active in all your works. You can still disable it per Work.",
+            "autoEnableForWorksDescription": "This plugin will be automatically active in all your Works. You can still disable it per Work.",
             "confirmDisable": "Confirm Disable",
             "cancel": "Cancel",
             "missingRequiredFields": "Missing required fields: {fields}",
@@ -13985,7 +14054,7 @@
         },
         "templates": {
             "title": "Templates",
-            "subtitle": "Browse built-in Work templates, manage your custom catalog, and control which template new works start from.",
+            "subtitle": "Browse built-in Work templates, manage your custom catalog, and control which template new Works start from.",
             "kindSwitcher": {
                 "mission": "Mission Templates",
                 "work": "Work Templates",
@@ -14429,6 +14498,55 @@
             "campaign": "Campaign",
             "project": "Project",
             "default": "Work"
+        },
+        "mergePolicyCard": {
+            "workTitle": "Merge policy",
+            "workSubtitle": "Whether agents may land the pull requests they open for this Work, and under what conditions. Every field inherits from the organization unless this Work sets it.",
+            "origin": {
+                "here": "Set here",
+                "default": "Platform default",
+                "tenant": "Inherited from tenant",
+                "organization": "Inherited from organization",
+                "work": "Inherited from Work",
+                "agent": "Inherited from agent"
+            },
+            "reset": "Reset to inherit",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agents may merge pull requests",
+                    "hint": "Opening a pull request is a separate Agent permission. This controls landing one."
+                },
+                "requireGreenGate": {
+                    "label": "Require a green quality gate",
+                    "hint": "The run’s acceptance checks must all pass before an agent may merge."
+                },
+                "requireHumanApproval": {
+                    "label": "Require a human approval",
+                    "hint": "An agent finishing its own work is not an approval. Leave this on to keep a person in the loop."
+                },
+                "allowedMergeMethods": {
+                    "label": "Allowed merge methods",
+                    "hint": "An empty selection refuses every agent merge."
+                },
+                "protectedBranches": {
+                    "label": "Protected branches",
+                    "hint": "One per line. Agents may never merge INTO these (case-insensitive)."
+                }
+            },
+            "summary": {
+                "loading": "Loading the effective policy…",
+                "notAllowed": "Agents may open pull requests here, but may not merge them.",
+                "noMethod": "No merge method is allowed, so agents cannot merge here.",
+                "always": "Agents may merge using {methods}.",
+                "afterGate": "Agents may merge using {methods} when the quality gate is green.",
+                "afterApproval": "Agents may merge using {methods} when a human has approved.",
+                "afterGateAndApproval": "Agents may merge using {methods} when the quality gate is green and a human has approved."
+            },
+            "saveBranches": "Save branches",
+            "errors": {
+                "loadFailed": "Could not load the effective merge policy.",
+                "saveFailed": "Could not save the merge policy."
+            }
         },
         "terminal": {
             "stateStarting": "Connecting…",
@@ -16663,7 +16781,21 @@
                     "warn": "Warning",
                     "info": "Note"
                 },
-                "since": "since {time}"
+                "since": "since {time}",
+                "actions": {
+                    "open": "Open",
+                    "answer": "Answer",
+                    "showCommand": "Show command",
+                    "changeLimits": "Change limits",
+                    "clearLimit": "Clear limit now",
+                    "clearLimits": "Clear limits now",
+                    "start": "Start",
+                    "cancelRun": "Cancel workflow run…",
+                    "powerOn": "Power on…",
+                    "powerOff": "Power off…",
+                    "destroy": "Destroy…",
+                    "remove": "Remove…"
+                }
             },
             "computers": {
                 "heading": "Computers",
@@ -17334,6 +17466,11 @@
                 "output": "output",
                 "fullOutput": "Open full output",
                 "truncated": "the middle is kept on the computer"
+            },
+            "neverRuns": {
+                "consent-missing": "NEVER RUNS · needs --manage — run `ever-works-node start --manage` on {computer}",
+                "node-removed": "NEVER RUNS · computer removed — move it to another computer",
+                "node-unsupported": "NEVER RUNS · update the node on {computer}"
             }
         },
         "commands": {

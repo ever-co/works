@@ -94,3 +94,14 @@ describe('TaskTriggersClient — the form checks what the API refuses', () => {
         expect(createInboundTriggerAction).not.toHaveBeenCalled();
     });
 });
+
+describe('TaskTriggersClient: the head on a narrow screen', () => {
+    it('lets the buttons move under the text instead of past the edge', () => {
+        render(
+            <TaskTriggersClient initialTriggers={[]} agents={[]} apiBaseUrl="https://api.test" />,
+        );
+        const buttons = screen.getByTestId('task-triggers-new').parentElement;
+        expect(buttons).toHaveClass('flex-wrap');
+        expect(buttons?.parentElement).toHaveClass('flex-wrap');
+    });
+});
