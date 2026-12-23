@@ -32,6 +32,9 @@ interface PackageEntry {
 const READ_WRITE = 0o666;
 const EXECUTABLE = 0o111;
 
+/** With these warnings `tar` leaves out a file and goes on. All others are harmless, the files are there. */
+const MISSING_FILE_WARNINGS = ['TAR_ENTRY_ERROR', 'TAR_ENTRY_INVALID'];
+
 const logger = new Logger('NpmPackageClient');
 
 /**
@@ -59,6 +62,7 @@ export async function loadNpmPackageClient(): Promise<NpmPackageClient> {
 async function unpack(tarball: Uint8Array, dest: string, executables: string[]): Promise<void> {
     const { extract } = await import('tar');
     const npmIgnores = new Set<string>();
+    const missingFiles: string[] = [];
 
     await extract({
         input: tarball,
@@ -73,8 +77,18 @@ async function unpack(tarball: Uint8Array, dest: string, executables: string[]):
             entry.mode = fileMode(entry, executables);
             return keepWithNpmIgnoreName(entry, npmIgnores);
         },
-        onwarn: (code, message) => logger.warn(`${code}: ${message}`),
+        onwarn: (code, message) => {
+            if (MISSING_FILE_WARNINGS.includes(code)) missingFiles.push(message);
+            else logger.warn(`${code}: ${message}`);
+        },
     });
+
+    if (missingFiles.length > 0) {
+        throw new Error(
+            `The package is incomplete: ${missingFiles.length} of its files could not be unpacked. ` +
+                `First reason: ${missingFiles[0]}`,
+        );
+    }
 }
 
 function fileMode(entry: PackageEntry, executables: string[]): number {
