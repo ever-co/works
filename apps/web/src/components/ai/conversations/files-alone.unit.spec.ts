@@ -24,7 +24,7 @@ function shownText(content: string, attachments: ConversationMessageView['attach
         replyToMessageId: null,
         createdAt: '2026-12-01T09:00:00.000Z',
     };
-    const [part] = outboxRowToUiMessage({ source: 'server', message }).parts;
+    const [part] = outboxRowToUiMessage({ source: 'server', message, retrying: false }).parts;
     return part.type === 'text' && part.text;
 }
 
