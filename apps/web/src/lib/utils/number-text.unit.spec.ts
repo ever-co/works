@@ -24,4 +24,13 @@ describe('compactCount', () => {
     ])('shortens a large count the way %s does', (locale, expected) => {
         expect(compactCount(3_100_000, locale)).toBe(expected);
     });
+
+    it.each([
+        ['de', 48_234, '48.234'],
+        ['de', 1_234, '1234'],
+        ['ja', 1_234, '1234'],
+        ['fr', 48_234, '48,2\u00a0k'],
+    ])('never rounds a count it does not shorten: %s %i', (locale, count, expected) => {
+        expect(compactCount(count, locale)).toBe(expected);
+    });
 });
