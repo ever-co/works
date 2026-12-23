@@ -224,7 +224,7 @@ export function StatsOverview({
                                     strokeWidth={1.4}
                                 />
                             </div>
-                            <p className="text-xl font-semibold tracking-tight tabular-nums text-text dark:text-text-dark leading-none truncate">
+                            <p className="text-xl font-semibold tracking-tight tabular-nums text-text dark:text-text-dark leading-none min-w-0 wrap-anywhere">
                                 {stat.value}
                             </p>
                         </div>

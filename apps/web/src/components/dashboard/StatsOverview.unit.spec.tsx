@@ -17,5 +17,7 @@ describe('StatsOverview: a long amount in a narrow tile', () => {
 
         const amount = screen.getByText(/40,953\.72/);
         expect(amount.parentElement).toHaveClass('flex-wrap');
+        expect(amount).toHaveClass('wrap-anywhere');
+        expect(amount).not.toHaveClass('truncate');
     });
 });
