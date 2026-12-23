@@ -95,9 +95,28 @@ describe('Task activity rows', () => {
             from: 'todo',
             to: 'in_progress',
         });
-        const run = taskRow('task_transitioned', { action: 'run', agentId: 'a1', runId: 'r1' });
-        expect(taskActivityPhrase(run)).toEqual({ key: 'runStarted' });
         expect(taskActivityPhrase(taskRow('task_transitioned', { force: true }))).toBeNull();
+    });
+
+    it('says what the job runtime did with a run: started, waiting or refused', () => {
+        const run = (dispatched: boolean, parked: boolean, runId: string | null) =>
+            taskRow('task_transitioned', {
+                action: 'run',
+                agentId: 'a1',
+                runId,
+                dispatched,
+                parked,
+            });
+
+        expect(taskActivityPhrase(run(true, false, 'r1'))).toEqual({ key: 'runStarted' });
+        expect(taskActivityPhrase(run(false, true, 'r1'))).toEqual({ key: 'runWaiting' });
+        expect(taskActivityPhrase(run(false, false, null))).toEqual({ key: 'runNotStarted' });
+        const unknownOutcome = taskRow('task_transitioned', {
+            action: 'run',
+            agentId: 'a1',
+            runId: 'r1',
+        });
+        expect(taskActivityPhrase(unknownOutcome)).toBeNull();
     });
 
     it('reads an occurrence a person started with Run now', () => {

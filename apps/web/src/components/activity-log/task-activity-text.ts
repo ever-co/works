@@ -27,6 +27,8 @@ type PlainPhraseKey =
     | 'edited'
     | 'unscheduled'
     | 'runStarted'
+    | 'runWaiting'
+    | 'runNotStarted'
     | 'assigneeAdded'
     | 'assigneeRemoved'
     | 'blockerAdded'
@@ -55,8 +57,18 @@ const PLAIN_KINDS: Record<string, PlainPhraseKey> = {
     task_commented: 'commented',
 };
 
+/** Details every Task row may carry: the Task it is about, and its title. */
+const ROW_DETAILS = ['resourceType', 'resourceId', 'title'];
+
+const RUN_DETAILS = ['action', 'agentId', 'runId', 'dispatched', 'parked'];
+
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** True when the row stores nothing beyond the given details and the ones of every Task row. */
+function hasOnlyDetails(details: Record<string, unknown>, known: readonly string[]): boolean {
+    return Object.keys(details).every((name) => known.includes(name) || ROW_DETAILS.includes(name));
 }
 
 function isKnownField(name: string): name is TaskActivityField {
@@ -88,9 +100,27 @@ function updatePhrase(details: Record<string, unknown>): TaskActivityPhrase {
     return { key: 'changed', fields };
 }
 
+/** A run row says what the job runtime did with the run: started it, parked it, or refused it. */
+function runPhrase(details: Record<string, unknown>): TaskActivityPhrase | null {
+    if (!hasOnlyDetails(details, RUN_DETAILS)) {
+        return null;
+    }
+    if (details.dispatched === true) {
+        return { key: 'runStarted' };
+    }
+    if (details.parked === true) {
+        return { key: 'runWaiting' };
+    }
+    const refused = details.dispatched === false && details.parked === false;
+    if (!refused) {
+        return null;
+    }
+    return { key: 'runNotStarted' };
+}
+
 function transitionPhrase(details: Record<string, unknown>): TaskActivityPhrase | null {
     if (details.action === 'run') {
-        return { key: 'runStarted' };
+        return runPhrase(details);
     }
     const from = details.from;
     const to = details.to;
