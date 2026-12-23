@@ -3293,7 +3293,38 @@
                 "section": "アクティビティ",
                 "empty": "このタスクにはまだアクティビティが記録されていません。",
                 "viewRuns": "実行履歴を見る",
-                "truncated": "{total} 件中 {shown} 件を表示"
+                "truncated": "{total} 件中 {shown} 件を表示",
+                "rows": {
+                    "created": "作成",
+                    "deleted": "削除",
+                    "edited": "編集",
+                    "changed": "変更: {fields}",
+                    "fields": {
+                        "title": "タイトル",
+                        "description": "説明",
+                        "priority": "優先度",
+                        "labels": "ラベル",
+                        "parentTaskId": "親タスク",
+                        "requireAllApprovers": "承認ルール",
+                        "estimateMinutes": "見積もり",
+                        "dueAt": "期限",
+                        "startAt": "開始日"
+                    },
+                    "scheduled": "{time} に実行を予定",
+                    "unscheduled": "予定の実行を取り消し",
+                    "moved": "{from} から {to} に移動",
+                    "runStarted": "エージェントで実行を開始",
+                    "runWaiting": "エージェントでの実行は開始待ち",
+                    "runNotStarted": "エージェントでの実行は開始されませんでした",
+                    "assigneeAdded": "担当者を追加",
+                    "assigneeRemoved": "担当者を削除",
+                    "blockerAdded": "別のタスクでブロック中",
+                    "blockerRemoved": "別のタスクによるブロックを解除",
+                    "instanceCreated": "繰り返しを今すぐ開始",
+                    "commented": "コメントを追加",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "タスク"
+                }
             },
             "templates": {
                 "workflowsSection": "マイワークフロー",

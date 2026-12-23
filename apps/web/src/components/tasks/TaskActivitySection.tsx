@@ -4,6 +4,8 @@ import { History } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useDateTimeText } from '@/components/ui/show-datetime';
+import { useActivityTypeLabel } from '@/components/activity-log/ActivityTypeBadge';
+import { useTaskActivityText } from '@/components/activity-log/use-task-activity-text';
 import { ROUTES } from '@/lib/constants';
 import type { TaskActivityRow } from '@/lib/api/tasks';
 
@@ -30,6 +32,8 @@ export function TaskActivitySection({
 }) {
     const t = useTranslations('dashboard.tasksPage.activity');
     const dateTimeText = useDateTimeText();
+    const rowText = useTaskActivityText();
+    const typeLabel = useActivityTypeLabel();
 
     return (
         <section
@@ -68,10 +72,10 @@ export function TaskActivitySection({
                         >
                             <div className="min-w-0">
                                 <p className="text-xs text-text dark:text-text-dark break-words">
-                                    {row.summary}
+                                    {rowText(row) ?? row.summary}
                                 </p>
                                 <span className="text-[10px] font-mono uppercase tracking-wide text-text-muted">
-                                    {row.actionType}
+                                    {typeLabel(row.actionType)}
                                 </span>
                             </div>
                             <time

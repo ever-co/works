@@ -3293,7 +3293,38 @@
                 "section": "Aktywność",
                 "empty": "Nie zarejestrowano jeszcze aktywności dla tego Zadania.",
                 "viewRuns": "Zobacz uruchomienia",
-                "truncated": "Wyświetlono wpisy: {shown} z {total}"
+                "truncated": "Wyświetlono wpisy: {shown} z {total}",
+                "rows": {
+                    "created": "Utworzono",
+                    "deleted": "Usunięto",
+                    "edited": "Edytowano",
+                    "changed": "Zmieniono: {fields}",
+                    "fields": {
+                        "title": "tytuł",
+                        "description": "opis",
+                        "priority": "priorytet",
+                        "labels": "etykiety",
+                        "parentTaskId": "zadanie nadrzędne",
+                        "requireAllApprovers": "reguła zatwierdzania",
+                        "estimateMinutes": "szacunek",
+                        "dueAt": "termin",
+                        "startAt": "data rozpoczęcia"
+                    },
+                    "scheduled": "Uruchomienie zaplanowane na {time}",
+                    "unscheduled": "Usunięto zaplanowane uruchomienie",
+                    "moved": "Przeniesiono z {from} do {to}",
+                    "runStarted": "Uruchomienie rozpoczęte z agentem",
+                    "runWaiting": "Uruchomienie z agentem czeka na start",
+                    "runNotStarted": "Uruchomienie z agentem nie rozpoczęło się",
+                    "assigneeAdded": "Dodano wykonawcę",
+                    "assigneeRemoved": "Usunięto wykonawcę",
+                    "blockerAdded": "Zablokowane przez inne zadanie",
+                    "blockerRemoved": "Już nie jest zablokowane przez inne zadanie",
+                    "instanceCreated": "Powtórzenie rozpoczęte teraz",
+                    "commented": "Dodano komentarz",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Zadanie"
+                }
             },
             "templates": {
                 "workflowsSection": "Moje przepływy pracy",

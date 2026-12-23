@@ -3324,7 +3324,38 @@
                 "section": "Aktivität",
                 "empty": "Für diese Aufgabe wurde noch keine Aktivität erfasst.",
                 "viewRuns": "Ausführungen anzeigen",
-                "truncated": "{shown} von {total} Einträgen angezeigt"
+                "truncated": "{shown} von {total} Einträgen angezeigt",
+                "rows": {
+                    "created": "Erstellt",
+                    "deleted": "Gelöscht",
+                    "edited": "Bearbeitet",
+                    "changed": "Geändert: {fields}",
+                    "fields": {
+                        "title": "Titel",
+                        "description": "Beschreibung",
+                        "priority": "Priorität",
+                        "labels": "Labels",
+                        "parentTaskId": "übergeordnete Aufgabe",
+                        "requireAllApprovers": "Freigaberegel",
+                        "estimateMinutes": "Schätzung",
+                        "dueAt": "Fälligkeitsdatum",
+                        "startAt": "Startdatum"
+                    },
+                    "scheduled": "Lauf geplant für {time}",
+                    "unscheduled": "Geplanter Lauf entfernt",
+                    "moved": "Verschoben von {from} nach {to}",
+                    "runStarted": "Lauf mit einem Agenten gestartet",
+                    "runWaiting": "Lauf mit einem Agenten wartet auf den Start",
+                    "runNotStarted": "Lauf mit einem Agenten nicht gestartet",
+                    "assigneeAdded": "Bearbeiter hinzugefügt",
+                    "assigneeRemoved": "Bearbeiter entfernt",
+                    "blockerAdded": "Durch eine andere Aufgabe blockiert",
+                    "blockerRemoved": "Nicht mehr durch eine andere Aufgabe blockiert",
+                    "instanceCreated": "Wiederholung jetzt gestartet",
+                    "commented": "Kommentar hinzugefügt",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Eine Aufgabe"
+                }
             },
             "templates": {
                 "workflowsSection": "Meine Workflows",

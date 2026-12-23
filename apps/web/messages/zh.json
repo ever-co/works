@@ -3293,7 +3293,38 @@
                 "section": "活动",
                 "empty": "此任务尚无活动记录。",
                 "viewRuns": "查看运行记录",
-                "truncated": "显示 {shown} 条，共 {total} 条"
+                "truncated": "显示 {shown} 条，共 {total} 条",
+                "rows": {
+                    "created": "已创建",
+                    "deleted": "已删除",
+                    "edited": "已编辑",
+                    "changed": "已更改：{fields}",
+                    "fields": {
+                        "title": "标题",
+                        "description": "描述",
+                        "priority": "优先级",
+                        "labels": "标签",
+                        "parentTaskId": "父任务",
+                        "requireAllApprovers": "审批规则",
+                        "estimateMinutes": "预估",
+                        "dueAt": "截止日期",
+                        "startAt": "开始日期"
+                    },
+                    "scheduled": "已计划在 {time} 运行",
+                    "unscheduled": "已移除计划的运行",
+                    "moved": "已从{from}移到{to}",
+                    "runStarted": "已用智能体开始运行",
+                    "runWaiting": "用智能体运行正在等待开始",
+                    "runNotStarted": "未能用智能体开始运行",
+                    "assigneeAdded": "已添加负责人",
+                    "assigneeRemoved": "已移除负责人",
+                    "blockerAdded": "被另一个任务阻塞",
+                    "blockerRemoved": "不再被另一个任务阻塞",
+                    "instanceCreated": "已立即开始一次重复",
+                    "commented": "已添加评论",
+                    "line": "<task>{name}</task>：{what}",
+                    "unnamedTask": "一个任务"
+                }
             },
             "templates": {
                 "workflowsSection": "我的工作流",

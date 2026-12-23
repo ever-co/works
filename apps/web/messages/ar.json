@@ -3324,7 +3324,38 @@
                 "section": "النشاط",
                 "empty": "لم يُسجَّل أي نشاط لهذه المهمة بعد.",
                 "viewRuns": "عرض التشغيلات",
-                "truncated": "عرض {shown} من أصل {total} من الإدخالات"
+                "truncated": "عرض {shown} من أصل {total} من الإدخالات",
+                "rows": {
+                    "created": "تم الإنشاء",
+                    "deleted": "تم الحذف",
+                    "edited": "تم التعديل",
+                    "changed": "تم تغيير: {fields}",
+                    "fields": {
+                        "title": "العنوان",
+                        "description": "الوصف",
+                        "priority": "الأولوية",
+                        "labels": "العلامات",
+                        "parentTaskId": "المهمة الأم",
+                        "requireAllApprovers": "قاعدة الموافقة",
+                        "estimateMinutes": "التقدير",
+                        "dueAt": "تاريخ الاستحقاق",
+                        "startAt": "تاريخ البدء"
+                    },
+                    "scheduled": "تمت جدولة تشغيل في {time}",
+                    "unscheduled": "أُزيل التشغيل المجدول",
+                    "moved": "نُقلت من {from} إلى {to}",
+                    "runStarted": "بدأ تشغيل مع وكيل",
+                    "runWaiting": "تشغيل مع وكيل بانتظار البدء",
+                    "runNotStarted": "لم يبدأ تشغيل مع وكيل",
+                    "assigneeAdded": "تمت إضافة مكلَّف",
+                    "assigneeRemoved": "تمت إزالة مكلَّف",
+                    "blockerAdded": "معطَّلة بسبب مهمة أخرى",
+                    "blockerRemoved": "لم تعد معطَّلة بسبب مهمة أخرى",
+                    "instanceCreated": "بدأ تكرار الآن",
+                    "commented": "تمت إضافة تعليق",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "مهمة"
+                }
             },
             "templates": {
                 "workflowsSection": "سير العمل الخاص بي",

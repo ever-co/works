@@ -3324,7 +3324,38 @@
                 "section": "פעילות",
                 "empty": "עדיין לא תועדה פעילות למשימה הזו.",
                 "viewRuns": "הצג הרצות",
-                "truncated": "מוצגות {shown} מתוך {total} רשומות"
+                "truncated": "מוצגות {shown} מתוך {total} רשומות",
+                "rows": {
+                    "created": "נוצרה",
+                    "deleted": "נמחקה",
+                    "edited": "נערכה",
+                    "changed": "שונה: {fields}",
+                    "fields": {
+                        "title": "כותרת",
+                        "description": "תיאור",
+                        "priority": "עדיפות",
+                        "labels": "תוויות",
+                        "parentTaskId": "משימת אב",
+                        "requireAllApprovers": "כלל האישור",
+                        "estimateMinutes": "הערכה",
+                        "dueAt": "תאריך יעד",
+                        "startAt": "תאריך התחלה"
+                    },
+                    "scheduled": "הרצה תוזמנה ל-{time}",
+                    "unscheduled": "ההרצה המתוזמנת הוסרה",
+                    "moved": "הועברה מ{from} ל{to}",
+                    "runStarted": "הרצה התחילה עם סוכן",
+                    "runWaiting": "הרצה עם סוכן ממתינה להתחלה",
+                    "runNotStarted": "הרצה עם סוכן לא התחילה",
+                    "assigneeAdded": "נוסף אחראי",
+                    "assigneeRemoved": "הוסר אחראי",
+                    "blockerAdded": "חסומה על ידי משימה אחרת",
+                    "blockerRemoved": "כבר לא חסומה על ידי משימה אחרת",
+                    "instanceCreated": "מופע התחיל עכשיו",
+                    "commented": "נוספה תגובה",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "משימה"
+                }
             },
             "templates": {
                 "workflowsSection": "תהליכי העבודה שלי",

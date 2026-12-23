@@ -3293,7 +3293,38 @@
                 "section": "Aktivite",
                 "empty": "Bu Görev için henüz aktivite kaydedilmedi.",
                 "viewRuns": "Çalıştırmaları görüntüle",
-                "truncated": "{total} girdiden {shown} tanesi gösteriliyor"
+                "truncated": "{total} girdiden {shown} tanesi gösteriliyor",
+                "rows": {
+                    "created": "Oluşturuldu",
+                    "deleted": "Silindi",
+                    "edited": "Düzenlendi",
+                    "changed": "Değiştirildi: {fields}",
+                    "fields": {
+                        "title": "başlık",
+                        "description": "açıklama",
+                        "priority": "öncelik",
+                        "labels": "etiketler",
+                        "parentTaskId": "üst görev",
+                        "requireAllApprovers": "onay kuralı",
+                        "estimateMinutes": "tahmin",
+                        "dueAt": "bitiş tarihi",
+                        "startAt": "başlangıç tarihi"
+                    },
+                    "scheduled": "Çalıştırma {time} için planlandı",
+                    "unscheduled": "Planlanan çalıştırma kaldırıldı",
+                    "moved": "Taşındı: {from} → {to}",
+                    "runStarted": "Bir ajanla çalıştırma başlatıldı",
+                    "runWaiting": "Bir ajanla çalıştırma başlamayı bekliyor",
+                    "runNotStarted": "Bir ajanla çalıştırma başlatılmadı",
+                    "assigneeAdded": "Sorumlu eklendi",
+                    "assigneeRemoved": "Sorumlu kaldırıldı",
+                    "blockerAdded": "Başka bir görev tarafından engellendi",
+                    "blockerRemoved": "Artık başka bir görev tarafından engellenmiyor",
+                    "instanceCreated": "Tekrar şimdi başlatıldı",
+                    "commented": "Yorum eklendi",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Bir görev"
+                }
             },
             "templates": {
                 "workflowsSection": "İş akışlarım",

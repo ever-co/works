@@ -3293,7 +3293,38 @@
                 "section": "Aktivitas",
                 "empty": "Belum ada aktivitas yang tercatat untuk Tugas ini.",
                 "viewRuns": "Lihat eksekusi",
-                "truncated": "Menampilkan {shown} dari {total} entri"
+                "truncated": "Menampilkan {shown} dari {total} entri",
+                "rows": {
+                    "created": "Dibuat",
+                    "deleted": "Dihapus",
+                    "edited": "Diedit",
+                    "changed": "Diubah: {fields}",
+                    "fields": {
+                        "title": "judul",
+                        "description": "deskripsi",
+                        "priority": "prioritas",
+                        "labels": "label",
+                        "parentTaskId": "tugas induk",
+                        "requireAllApprovers": "aturan persetujuan",
+                        "estimateMinutes": "perkiraan",
+                        "dueAt": "tenggat",
+                        "startAt": "tanggal mulai"
+                    },
+                    "scheduled": "Eksekusi dijadwalkan pada {time}",
+                    "unscheduled": "Eksekusi terjadwal dihapus",
+                    "moved": "Dipindahkan dari {from} ke {to}",
+                    "runStarted": "Eksekusi dimulai dengan agen",
+                    "runWaiting": "Eksekusi dengan agen menunggu dimulai",
+                    "runNotStarted": "Eksekusi dengan agen tidak dimulai",
+                    "assigneeAdded": "Penerima tugas ditambahkan",
+                    "assigneeRemoved": "Penerima tugas dihapus",
+                    "blockerAdded": "Diblokir oleh tugas lain",
+                    "blockerRemoved": "Tidak lagi diblokir oleh tugas lain",
+                    "instanceCreated": "Pengulangan dimulai sekarang",
+                    "commented": "Komentar ditambahkan",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Sebuah tugas"
+                }
             },
             "templates": {
                 "workflowsSection": "Alur kerja saya",
