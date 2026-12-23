@@ -5483,7 +5483,8 @@
                     "tasks": "Zadania",
                     "taskChat": "Wątki czatu zadań",
                     "taskChatNote": "Wątki czatu mogą znacznie zwiększyć rozmiar. Włączaj je tylko wtedy, gdy ich potrzebujesz.",
-                    "knowledgeBaseNote": "Dokumenty z bazy wiedzy nie są częścią eksportu."
+                    "knowledgeBaseNote": "Dokumenty z bazy wiedzy nie są częścią eksportu.",
+                    "knowledgeBaseSyncNote": "Dokumenty z bazy wiedzy nie są częścią synchronizacji."
                 },
                 "exportButton": "Eksportuj dane",
                 "exporting": "Eksportowanie...",

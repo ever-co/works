@@ -5483,7 +5483,8 @@
                     "tasks": "작업",
                     "taskChat": "작업 채팅 스레드",
                     "taskChatNote": "채팅 스레드를 포함하면 크기가 크게 늘어날 수 있습니다. 필요할 때만 켜세요.",
-                    "knowledgeBaseNote": "지식 베이스 문서는 내보내기에 포함되지 않습니다."
+                    "knowledgeBaseNote": "지식 베이스 문서는 내보내기에 포함되지 않습니다.",
+                    "knowledgeBaseSyncNote": "지식 베이스 문서는 동기화에 포함되지 않습니다."
                 },
                 "exportButton": "데이터 내보내기",
                 "exporting": "내보내는 중...",

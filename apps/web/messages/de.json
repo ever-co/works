@@ -5724,7 +5724,8 @@
                     "tasks": "Aufgaben",
                     "taskChat": "Chatverläufe der Aufgaben",
                     "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen.",
-                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports."
+                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports.",
+                    "knowledgeBaseSyncNote": "Dokumente der Wissensdatenbank sind nicht Teil der Synchronisation."
                 },
                 "exportButton": "Daten exportieren",
                 "exporting": "Exportiere…",

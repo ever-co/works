@@ -5724,7 +5724,8 @@
                     "tasks": "Tâches",
                     "taskChat": "Fils de discussion des tâches",
                     "taskChatNote": "Les fils de discussion peuvent beaucoup alourdir le contenu. Activez-les uniquement si vous en avez besoin.",
-                    "knowledgeBaseNote": "Les documents de la base de connaissances ne font pas partie de l'export."
+                    "knowledgeBaseNote": "Les documents de la base de connaissances ne font pas partie de l'export.",
+                    "knowledgeBaseSyncNote": "Les documents de la base de connaissances ne font pas partie de la synchronisation."
                 },
                 "exportButton": "Exporter les données",
                 "exporting": "Exportation…",

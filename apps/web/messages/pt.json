@@ -5483,7 +5483,8 @@
                     "tasks": "Tarefas",
                     "taskChat": "Conversas das tarefas",
                     "taskChatNote": "As conversas podem aumentar bastante o tamanho. Ative-as só quando precisar delas.",
-                    "knowledgeBaseNote": "Os documentos da base de conhecimento não fazem parte da exportação."
+                    "knowledgeBaseNote": "Os documentos da base de conhecimento não fazem parte da exportação.",
+                    "knowledgeBaseSyncNote": "Os documentos da base de conhecimento não fazem parte da sincronização."
                 },
                 "exportButton": "Exportar Dados",
                 "exporting": "Exportando...",

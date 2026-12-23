@@ -5483,7 +5483,8 @@
                     "tasks": "Tasks",
                     "taskChat": "Chuỗi trò chuyện của Tasks",
                     "taskChatNote": "Chuỗi trò chuyện có thể làm dung lượng tăng lên nhiều. Chỉ bật khi bạn thật sự cần.",
-                    "knowledgeBaseNote": "Tài liệu trong Cơ sở tri thức không có trong bản xuất."
+                    "knowledgeBaseNote": "Tài liệu trong Cơ sở tri thức không có trong bản xuất.",
+                    "knowledgeBaseSyncNote": "Tài liệu trong Cơ sở tri thức không có trong bản đồng bộ."
                 },
                 "exportButton": "Xuất dữ liệu",
                 "exporting": "Đang xuất...",

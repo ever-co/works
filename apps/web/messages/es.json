@@ -5724,7 +5724,8 @@
                     "tasks": "Tareas",
                     "taskChat": "Hilos de chat de las tareas",
                     "taskChatNote": "Los hilos de chat pueden aumentar mucho el tamaño. Actívalos solo cuando los necesites.",
-                    "knowledgeBaseNote": "Los documentos de la base de conocimiento no forman parte de la exportación."
+                    "knowledgeBaseNote": "Los documentos de la base de conocimiento no forman parte de la exportación.",
+                    "knowledgeBaseSyncNote": "Los documentos de la base de conocimiento no forman parte de la sincronización."
                 },
                 "exportButton": "Exportar datos",
                 "exporting": "Exportando...",

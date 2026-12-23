@@ -5483,7 +5483,8 @@
                     "tasks": "Tugas",
                     "taskChat": "Utas obrolan tugas",
                     "taskChatNote": "Utas obrolan bisa membuat ukurannya jauh lebih besar. Aktifkan hanya saat Anda membutuhkannya.",
-                    "knowledgeBaseNote": "Dokumen Basis Pengetahuan tidak termasuk dalam ekspor."
+                    "knowledgeBaseNote": "Dokumen Basis Pengetahuan tidak termasuk dalam ekspor.",
+                    "knowledgeBaseSyncNote": "Dokumen Basis Pengetahuan tidak termasuk dalam sinkronisasi."
                 },
                 "exportButton": "Ekspor Data",
                 "exporting": "Mengekspor...",
