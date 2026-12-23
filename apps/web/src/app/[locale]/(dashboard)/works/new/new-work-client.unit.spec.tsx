@@ -83,10 +83,8 @@ function getTextarea(container: HTMLElement): HTMLTextAreaElement {
  * never touches words the user wrote.
  */
 describe('NewWorkClient chip seeding', () => {
-    const DIRECTORY_SEED =
-        'Directory of AI coding assistants with reviews, pricing tiers, and editor compatibility';
-    const BLOG_SEED =
-        'Personal blog about indie game development with postmortems and tooling tags';
+    const DIRECTORY_SEED = 'dashboard.newPage.examples.directory.codingAssistants';
+    const BLOG_SEED = 'dashboard.newPage.examples.blog.indieGames';
 
     function clickChip(container: HTMLElement, value: string) {
         // `testIdPrefix="new-work-kind"` on this surface's PromptChipsRow.
@@ -101,8 +99,7 @@ describe('NewWorkClient chip seeding', () => {
 
         clickChip(container, 'directory');
 
-        // The `e.g. "…"` wrapper is stripped — what lands in the box is a
-        // prompt the user can send as-is.
+        // The bare sentence without the `e.g. "…"` around it, so the user can send it as it is.
         expect(getTextarea(container).value).toBe(DIRECTORY_SEED);
     });
 
