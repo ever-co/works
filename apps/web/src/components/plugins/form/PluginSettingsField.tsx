@@ -374,13 +374,13 @@ export function PluginSettingsField({
                         autoFocus={isEffectivelyEditing}
                         placeholder={isEffectivelyEditing ? t('enterNewValue') : undefined}
                         variant="form"
-                        className={cn(isSecret && 'pr-10')}
+                        className={cn(isSecret && 'pe-10')}
                     />
                     {isSecret && (
                         <button
                             type="button"
                             onClick={() => setShowSecret(!showSecret)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                         >
                             {showSecret ? (
                                 <EyeOff className="w-4 h-4" />

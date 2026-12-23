@@ -393,7 +393,7 @@ export function MemoryFilesPanel() {
                     {/* Search — a non-empty query searches every folder */}
                     <div className="relative">
                         <Search
-                            className="pointer-events-none absolute left-2 top-1/2 w-3.5 h-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                            className="pointer-events-none absolute start-2 top-1/2 w-3.5 h-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                             strokeWidth={1.5}
                         />
                         <input
@@ -405,7 +405,7 @@ export function MemoryFilesPanel() {
                             aria-label={t('searchPlaceholder')}
                             maxLength={200}
                             className={cn(
-                                'w-44 rounded-lg py-2 pl-7 pr-2 text-xs outline-none transition-colors',
+                                'w-44 rounded-lg py-2 ps-7 pe-2 text-xs outline-none transition-colors',
                                 'bg-card dark:bg-card-primary-dark border border-card-border dark:border-white/9',
                                 'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
                                 'focus:border-primary dark:focus:border-white/20',

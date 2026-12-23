@@ -71,7 +71,7 @@ export const RunsFilters = forwardRef<
         >
             <div className="relative w-64 max-w-full">
                 <Search
-                    className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted"
+                    className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted"
                     aria-hidden
                 />
                 <input
@@ -83,7 +83,7 @@ export const RunsFilters = forwardRef<
                     aria-label={t('search')}
                     aria-describedby={tooShort ? 'runs-search-hint' : undefined}
                     maxLength={200}
-                    className="w-full h-8 pl-7 pr-2 text-xs rounded-lg outline-none bg-card dark:bg-card-primary-dark border border-card-border dark:border-white/9 text-text dark:text-text-dark placeholder-text-muted focus:border-primary"
+                    className="w-full h-8 ps-7 pe-2 text-xs rounded-lg outline-none bg-card dark:bg-card-primary-dark border border-card-border dark:border-white/9 text-text dark:text-text-dark placeholder-text-muted focus:border-primary"
                     data-testid="runs-search"
                 />
             </div>

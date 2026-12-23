@@ -140,14 +140,14 @@ export function PluginModelSelect({
                     {/* Search input */}
                     <div className="p-2 border-b border-border dark:border-border-dark">
                         <div className="relative">
-                            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+                            <Search className="absolute start-2 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                             <input
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder={t('searchPlaceholder')}
                                 className={cn(
-                                    'w-full pl-8 pr-3 py-1.5 text-sm rounded-md',
+                                    'w-full ps-8 pe-3 py-1.5 text-sm rounded-md',
                                     'bg-surface-secondary dark:bg-surface-secondary-dark/30',
                                     'text-text dark:text-text-dark',
                                     'border border-border dark:border-border-dark',

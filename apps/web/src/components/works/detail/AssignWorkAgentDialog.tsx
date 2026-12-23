@@ -122,14 +122,14 @@ export function AssignWorkAgentDialog({
                 </DialogHeader>
 
                 <div className="relative">
-                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark" />
+                    <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark" />
                     <input
                         type="search"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                         placeholder={t('assignSearchPlaceholder')}
                         aria-label={t('assignSearchPlaceholder')}
-                        className="h-8 w-full rounded-lg border border-border dark:border-border-dark bg-transparent pl-8 pr-2 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark"
+                        className="h-8 w-full rounded-lg border border-border dark:border-border-dark bg-transparent ps-8 pe-2 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none focus-visible:border-border-hover dark:focus-visible:border-border-hover-dark"
                     />
                 </div>
 

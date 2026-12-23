@@ -195,14 +195,14 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
             {/* Header with search and add button */}
             <div className="flex flex-col @sm/main:flex-row gap-4 items-start @sm/main:items-center justify-between">
                 <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
                     <Input
                         type="text"
                         placeholder={t('categories.searchPlaceholder')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         variant="form"
-                        className="pl-10"
+                        className="ps-10"
                     />
                 </div>
                 {canEdit && (

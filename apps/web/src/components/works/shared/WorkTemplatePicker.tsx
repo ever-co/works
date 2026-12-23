@@ -291,7 +291,7 @@ export function WorkTemplatePicker({
             {/* Search + scrollable option list — built for hundreds. */}
             <div className="relative">
                 <Search
-                    className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                    className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                     aria-hidden="true"
                 />
                 <input
@@ -303,7 +303,7 @@ export function WorkTemplatePicker({
                     aria-label={t('searchAriaLabel')}
                     data-testid="work-template-search"
                     className={cn(
-                        'w-full rounded-lg border py-2 pl-9 pr-3 text-sm',
+                        'w-full rounded-lg border py-2 ps-9 pe-3 text-sm',
                         'border-border bg-surface text-text placeholder:text-text-muted',
                         'dark:border-border-dark dark:bg-white/4 dark:text-text-dark',
                         'focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary',

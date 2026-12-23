@@ -451,7 +451,7 @@ export function InboxDecisionsClient({
                         ))}
                     </select>
                     <div className="relative">
-                        <Search className="pointer-events-none absolute left-2 top-1/2 w-3.5 h-3.5 -translate-y-1/2 text-text-secondary dark:text-text-secondary-dark" />
+                        <Search className="pointer-events-none absolute start-2 top-1/2 w-3.5 h-3.5 -translate-y-1/2 text-text-secondary dark:text-text-secondary-dark" />
                         <input
                             type="search"
                             value={search}
@@ -459,7 +459,7 @@ export function InboxDecisionsClient({
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder={t('filters.search')}
                             aria-label={t('filters.search')}
-                            className="h-8 w-52 rounded-md border border-border dark:border-border-dark bg-transparent pl-7 pr-2 text-sm text-text dark:text-text-dark"
+                            className="h-8 w-52 rounded-md border border-border dark:border-border-dark bg-transparent ps-7 pe-2 text-sm text-text dark:text-text-dark"
                             data-testid="decisions-filter-search"
                         />
                     </div>

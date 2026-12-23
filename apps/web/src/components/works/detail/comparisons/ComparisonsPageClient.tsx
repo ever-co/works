@@ -561,7 +561,7 @@ export function ComparisonsPageClient({
                                     >
                                         <ComboboxInput
                                             className={cn(
-                                                'w-full bg-transparent border-none outline-none px-3 py-2 pr-8',
+                                                'w-full bg-transparent border-none outline-none px-3 py-2 pe-8',
                                                 'text-sm text-text dark:text-text-dark',
                                                 'placeholder:text-text-muted dark:placeholder:text-text-muted-dark',
                                             )}
@@ -571,7 +571,7 @@ export function ComparisonsPageClient({
                                             onChange={(e) => setQueryA(e.target.value)}
                                             placeholder={t('manualForm.searchPlaceholder')}
                                         />
-                                        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <ComboboxButton className="absolute inset-y-0 end-0 flex items-center pe-3">
                                             {({ open }) => (
                                                 <ChevronDown
                                                     className={cn(
@@ -602,7 +602,7 @@ export function ComparisonsPageClient({
                                                     value={item}
                                                     className={({ active, selected }) =>
                                                         cn(
-                                                            'relative cursor-pointer select-none py-2 pl-10 pr-4',
+                                                            'relative cursor-pointer select-none py-2 ps-10 pe-4',
                                                             'text-text dark:text-text-dark',
                                                             active &&
                                                                 'bg-surface-hover dark:bg-surface-hover-dark',
@@ -635,7 +635,7 @@ export function ComparisonsPageClient({
                                                                 </span>
                                                             )}
                                                             {selected && (
-                                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary dark:text-primary-dark">
+                                                                <span className="absolute inset-y-0 start-0 flex items-center ps-3 text-primary dark:text-primary-dark">
                                                                     <Check className="h-4 w-4" />
                                                                 </span>
                                                             )}
@@ -675,7 +675,7 @@ export function ComparisonsPageClient({
                                     >
                                         <ComboboxInput
                                             className={cn(
-                                                'w-full bg-transparent border-none outline-none px-3 py-2 pr-8',
+                                                'w-full bg-transparent border-none outline-none px-3 py-2 pe-8',
                                                 'text-sm text-text dark:text-text-dark',
                                                 'placeholder:text-text-muted dark:placeholder:text-text-muted-dark',
                                             )}
@@ -685,7 +685,7 @@ export function ComparisonsPageClient({
                                             onChange={(e) => setQueryB(e.target.value)}
                                             placeholder={t('manualForm.searchPlaceholder')}
                                         />
-                                        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <ComboboxButton className="absolute inset-y-0 end-0 flex items-center pe-3">
                                             {({ open }) => (
                                                 <ChevronDown
                                                     className={cn(
@@ -716,7 +716,7 @@ export function ComparisonsPageClient({
                                                     value={item}
                                                     className={({ active, selected }) =>
                                                         cn(
-                                                            'relative cursor-pointer select-none py-2 pl-10 pr-4',
+                                                            'relative cursor-pointer select-none py-2 ps-10 pe-4',
                                                             'text-text dark:text-text-dark',
                                                             active &&
                                                                 'bg-surface-hover dark:bg-surface-hover-dark',
@@ -749,7 +749,7 @@ export function ComparisonsPageClient({
                                                                 </span>
                                                             )}
                                                             {selected && (
-                                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary dark:text-primary-dark">
+                                                                <span className="absolute inset-y-0 start-0 flex items-center ps-3 text-primary dark:text-primary-dark">
                                                                     <Check className="h-4 w-4" />
                                                                 </span>
                                                             )}

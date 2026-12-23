@@ -636,7 +636,7 @@ function KbFacetBar({
             <label className="relative block">
                 <span className="sr-only">{labels.searchLabel}</span>
                 <Search
-                    className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark/60"
+                    className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted dark:text-text-muted-dark/60"
                     aria-hidden="true"
                 />
                 <input
@@ -646,7 +646,7 @@ function KbFacetBar({
                     placeholder={labels.searchPlaceholder}
                     data-testid="kb-workbench-facet-search"
                     className={cn(
-                        'w-full rounded-md border border-border bg-transparent py-1 pl-7 pr-2 text-xs',
+                        'w-full rounded-md border border-border bg-transparent py-1 ps-7 pe-2 text-xs',
                         'text-text placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-primary',
                         'dark:border-border-dark dark:text-text-dark dark:placeholder:text-text-muted-dark/60',
                     )}

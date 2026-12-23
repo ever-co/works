@@ -171,13 +171,13 @@ export function SearchableSelect({
                         {options.length > 6 && (
                             <div className="p-2 border-b border-border dark:border-border-dark">
                                 <div className="relative">
-                                    <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted" />
+                                    <Search className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted" />
                                     <input
                                         autoFocus
                                         type="text"
                                         value={search}
                                         onChange={(event) => setSearch(event.target.value)}
-                                        className="w-full pl-7 pr-2 py-1.5 text-sm rounded-md bg-surface-secondary dark:bg-surface-secondary-dark/30 border border-border dark:border-border-dark focus:outline-none focus:ring-1 focus:ring-primary/50"
+                                        className="w-full ps-7 pe-2 py-1.5 text-sm rounded-md bg-surface-secondary dark:bg-surface-secondary-dark/30 border border-border dark:border-border-dark focus:outline-none focus:ring-1 focus:ring-primary/50"
                                     />
                                 </div>
                             </div>

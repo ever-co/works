@@ -165,7 +165,7 @@ export function FolderPickerDialog({
                     <div className="px-4 pt-3">
                         <div className="relative">
                             <Search
-                                className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                                className="absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                                 strokeWidth={1.5}
                                 aria-hidden="true"
                             />
@@ -188,7 +188,7 @@ export function FolderPickerDialog({
                                 placeholder={t('fileIntoSearch')}
                                 aria-label={t('fileIntoSearch')}
                                 className={cn(
-                                    'w-full rounded-lg border py-2 pl-8 pr-3 text-sm outline-none',
+                                    'w-full rounded-lg border py-2 ps-8 pe-3 text-sm outline-none',
                                     'border-card-border bg-card dark:border-white/9 dark:bg-card-primary-dark',
                                     'text-text dark:text-text-dark focus:border-primary',
                                 )}

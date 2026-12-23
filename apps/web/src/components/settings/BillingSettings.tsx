@@ -216,7 +216,7 @@ function PlanCheckoutSeats({
                     value={value}
                     data-testid={`billing-plan-seats-input-${plan.code}`}
                     onChange={(e) => onChange(e.target.value)}
-                    className="w-20 rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1 text-right text-xs text-text dark:text-text-dark"
+                    className="w-20 rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1 text-end text-xs text-text dark:text-text-dark"
                 />
             </label>
             {extra > 0 ? (

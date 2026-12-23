@@ -4,9 +4,16 @@ import { describe, expect, it } from 'vitest';
 
 const SOURCE = join(__dirname, '..', '..');
 
-/** `pl-9`, `mr-2`, `left-3` or `text-left` keep their side in Arabic and Hebrew. `left-1/2` centres. */
+/**
+ * `pl-9`, `mr-2`, `left-3` or `text-left` keep their side in Arabic and Hebrew. `left-1/2` centres,
+ * and `rtl:text-right` speaks of these languages only.
+ */
 const FIXED_SIDE =
-    /(?<=[\s'"`:])-?(?:(?:left|right|m[lr]|p[lr])-(?!1\/2)(?:[\d.]+|auto|full|px|\[)|text-(?:left|right)\b|(?:border|rounded)-[lr]\b|rounded-[tb][lr]\b)[^\s'"`]*/g;
+    /(?<=[\s'"`:])(?<!\brtl:)-?(?:(?:left|right|m[lr]|p[lr])-(?!1\/2)(?:[\d.]+|auto|full|px|\[)|text-(?:left|right)\b|(?:border|rounded)-[lr]\b|rounded-[tb][lr]\b)[^\s'"`]*/g;
+
+/** The text field itself, and what stands in the middle of its height: an icon, a button, a check mark. */
+const FIELD_PART =
+    /<(?:input|Input|Textarea|ComboboxInput)\b(?:=>|[^>])*>|<\w+\b(?:=>|[^>])*\babsolute\b[^>]*\btop-1\/2\b(?:=>|[^>])*>|<Combobox\w+\b(?:=>|[^>])*>/g;
 
 const TABLE_PART = /<(?:table|caption|thead|tbody|tfoot|tr|th|td)\b(?:=>|[^>])*>/g;
 
@@ -39,6 +46,10 @@ describe('the parts every page is built from', () => {
 
     it('places the cells of a table by the reading direction', () => {
         expect(files.flatMap((file) => fixedSides(file, TABLE_PART))).toEqual([]);
+    });
+
+    it('keeps the icon of a field and the room for it on the same side', () => {
+        expect(files.flatMap((file) => fixedSides(file, FIELD_PART))).toEqual([]);
     });
 
     it('keeps the headings of a table at the start of their column', () => {

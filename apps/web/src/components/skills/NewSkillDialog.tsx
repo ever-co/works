@@ -457,10 +457,10 @@ export function NewSkillDialog({
                             >
                                 {t('invocationLabel')}
                             </label>
-                            <div className="relative max-w-xs">
+                            <div dir="ltr" className="relative max-w-xs">
                                 <span
                                     aria-hidden="true"
-                                    className="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
+                                    className="absolute start-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
                                 >
                                     /
                                 </span>
@@ -474,7 +474,7 @@ export function NewSkillDialog({
                                     autoComplete="off"
                                     spellCheck={false}
                                     maxLength={64}
-                                    className="h-8 pl-5 pr-2 text-xs font-mono"
+                                    className="h-8 ps-5 pe-2 text-xs font-mono"
                                     data-testid="new-skill-invocation-slug"
                                 />
                             </div>

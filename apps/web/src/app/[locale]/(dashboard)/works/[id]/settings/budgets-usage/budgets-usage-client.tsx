@@ -712,7 +712,7 @@ function PluginBudgetForm({
                                 </div>
                                 <ComboboxOptions
                                     className={cn(
-                                        'absolute left-0 top-full z-50 mt-1 w-full overflow-hidden rounded-lg border shadow-lg',
+                                        'absolute start-0 top-full z-50 mt-1 w-full overflow-hidden rounded-lg border shadow-lg',
                                         'border-border dark:border-border-dark',
                                         'bg-surface dark:bg-surface-dark',
                                         'max-h-60 p-1',

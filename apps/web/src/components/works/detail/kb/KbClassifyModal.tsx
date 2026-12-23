@@ -360,7 +360,7 @@ export function KbClassifyModal({
                                         onTitleChange(file.index, event.target.value)
                                     }
                                     className={cn(
-                                        'ml-auto flex-1 rounded border border-border/60',
+                                        'ms-auto flex-1 rounded border border-border/60',
                                         'dark:border-border-dark/60 bg-transparent px-2 py-0.5',
                                     )}
                                 />
