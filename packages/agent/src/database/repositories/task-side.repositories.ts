@@ -418,11 +418,15 @@ export class TaskChatMessageRepository {
             skip: offset,
         });
     }
-    /** The newest `limit` messages of a Task, in the order they were written. */
+    /**
+     * The newest `limit` messages of a Task, in the order they were written. Messages of the
+     * same instant keep the order `findByTaskId` gives them: SQLite stores whole seconds, and
+     * the id is random, so ordering by it as well would mix them up.
+     */
     async findNewestByTaskId(taskId: string, limit: number): Promise<TaskChatMessage[]> {
         const newestFirst = await this.repo.find({
             where: { taskId },
-            order: { createdAt: 'DESC', id: 'DESC' },
+            order: { createdAt: 'DESC' },
             take: limit,
         });
         return newestFirst.reverse();
