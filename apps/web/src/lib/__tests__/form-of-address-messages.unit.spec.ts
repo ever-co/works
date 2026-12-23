@@ -6,11 +6,55 @@ type Messages = { [key: string]: string | Messages };
 
 const MESSAGES_PATH = join(__dirname, '../../../messages/de.json');
 
-const INFORMAL_PRONOUN = /(?<!\p{L})(du|dich|dir|dein|deine[mnrs]?)(?!\p{L})/iu;
+// Not after a hyphen: "--dir" is an option of a command.
+const INFORMAL_PRONOUN = /(?<![\p{L}-])(du|dich|dir|dein|deine[mnrs]?)(?!\p{L})/iu;
 
-// Only where a request can begin: "Kürze" and "Stelle" are also nouns, as in "in Kürze".
-const INFORMAL_REQUEST =
-    /(?:^|[.!?:;–—] |(?<!\p{L})(?:und|oder|bitte) )(aktiviere|ändere|beschreibe|entferne|erledige|erstelle|gib|klicke|kürze|lade|lies|nutze|öffne|prüfe|setze|speichere|stelle|überprüfe|verbinde|verfolge|versuche es|verschiebe|wähle) (?!sie(?!\p{L}))[\p{L}{<„]/iu;
+const REQUESTS = [
+    'aktiviere',
+    'ändere',
+    'beschreibe',
+    'bestätige',
+    'entferne',
+    'erledige',
+    'erstelle',
+    'füge',
+    'gib',
+    'klicke',
+    'kürze',
+    'lade',
+    'lies',
+    'nutze',
+    'öffne',
+    'prüfe',
+    'setze',
+    'speichere',
+    'starte',
+    'stelle',
+    'überprüfe',
+    'verbinde',
+    'verfolge',
+    'versuche es',
+    'verschiebe',
+    'wähle',
+    'warte',
+];
+
+function capitalized(word: string): string {
+    return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+const REQUEST_AT_THE_START = new RegExp(
+    `(?:^|[.!?:;–—] )(${REQUESTS.map(capitalized).join('|')})(?!\\p{L})(?! [Ss]ie(?!\\p{L}))`,
+    'u',
+);
+
+const REQUEST_INSIDE = new RegExp(
+    `(?<!\\p{L})(?:und|oder|[Bb]itte) (${REQUESTS.join('|')})(?!\\p{L})(?! Sie(?!\\p{L}))`,
+    'u',
+);
+
+// "Stelle im Dokument" and "Kürze der Antwort" name a place and a length.
+const NOUN_AT_THE_START = /(?:^|[.!?:;–—] )(Stelle|Kürze) (im|in|der|des)(?!\p{L})/u;
 
 // "Speichere…" says what the page is doing, it asks nothing of the reader.
 const PROGRESS_LABEL = /^\p{Lu}[^.]*(…|\.\.\.)/u;
@@ -47,17 +91,36 @@ function isInformal(text: string): boolean {
     if (PROGRESS_LABEL.test(text)) {
         return false;
     }
-    return INFORMAL_REQUEST.test(text);
+    if (REQUEST_INSIDE.test(text)) {
+        return true;
+    }
+    return REQUEST_AT_THE_START.test(text) && !NOUN_AT_THE_START.test(text);
 }
 
 describe('the German form of address', () => {
-    it('recognizes a text that says du', () => {
-        expect(isInformal('Überprüfe den Inhalt, bevor du die Aufgabe erstellst.')).toBe(true);
-        expect(isInformal('Der Lauf wurde nicht gestartet. Versuche es erneut.')).toBe(true);
-        expect(isInformal('Überprüfen Sie den Inhalt.')).toBe(false);
-        expect(isInformal('Zu viele Versuche. Versuchen Sie es erneut.')).toBe(false);
-        expect(isInformal('Details werden in Kürze geöffnet.')).toBe(false);
-        expect(isInformal('Erstelle Konto…')).toBe(false);
+    it.each([
+        'Überprüfe den Inhalt, bevor du die Aufgabe erstellst.',
+        'Der Lauf wurde nicht gestartet. Versuche es erneut.',
+        'Es hat nicht geklappt. Bitte versuche es.',
+        'Öffne den Eintrag und ändere ihn.',
+        'Stelle den Agenten wieder her.',
+        'Erledige oder entferne sie.',
+    ])('refuses "%s"', (text) => {
+        expect(isInformal(text)).toBe(true);
+    });
+
+    it.each([
+        'Überprüfen Sie den Inhalt.',
+        'Zu viele Versuche. Versuchen Sie es erneut.',
+        'Details werden in Kürze geöffnet.',
+        'Texte an Ort und Stelle bearbeiten',
+        'Stelle im Dokument',
+        'Länge und Kürze der Antwort',
+        'Führen Sie den Befehl mit --dir aus',
+        'Wie verbinde ich GitHub?',
+        'Erstelle Konto…',
+    ])('accepts "%s"', (text) => {
+        expect(isInformal(text)).toBe(false);
     });
 
     it('is Sie in every text the product says to a person', () => {
