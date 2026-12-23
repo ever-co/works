@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -57,6 +58,7 @@ export interface RegisterCompanyDialogProps {
  */
 export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDialogProps) {
     const t = useTranslations('organizations.registerCompany');
+    const tSwitcher = useTranslations('organizations.switcher');
     const { organizations, isLoading, error: orgsError, mutate } = useOrganizations();
 
     const [name, setName] = useState('');
@@ -170,6 +172,7 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
             } else {
                 await persistActiveOrganization(org.slug);
                 onOpenChange(false);
+                toast.info(tSwitcher('switching', { name: org.displayName ?? org.slug }));
                 navigateToWorkspaceDashboard({ kind: 'organization', slug: org.slug });
             }
         } catch (err) {
@@ -200,10 +203,11 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
             setShowUpgradeDialog(false);
             setCreatedOrg(null);
             onOpenChange(false);
+            toast.info(tSwitcher('switching', { name: target.displayName ?? target.slug }));
             navigateToWorkspaceDashboard({ kind: 'organization', slug: target.slug });
             if (didUpgrade) void mutate();
         },
-        [createdOrg, mutate, onOpenChange, t],
+        [createdOrg, mutate, onOpenChange, t, tSwitcher],
     );
 
     const showCreatePanel = !showUpgradeDialog;

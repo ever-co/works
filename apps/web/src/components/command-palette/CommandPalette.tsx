@@ -234,6 +234,9 @@ export function CommandPalette({
                 });
             },
             switchOrganization: (slug) => {
+                const target = organizations.find((org) => org.slug === slug);
+                const name = target?.displayName ?? slug;
+                toast.info(t('organizations.switcher.switching', { name }));
                 persistActiveOrganization(slug)
                     .then(() => navigateToWorkspaceDashboard({ kind: 'organization', slug }))
                     .catch(() => toast.error(t('dashboard.commandPalette.switchWorkspaceFailed')));
