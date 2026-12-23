@@ -9,7 +9,10 @@ function makeSvc(over: any = {}) {
     const assignees = { findByTaskId: jest.fn().mockResolvedValue([]) };
     const reviewers = { findByTaskId: jest.fn().mockResolvedValue([]) };
     const approvers = { findByTaskId: jest.fn().mockResolvedValue([]) };
-    const chat = { findByTaskId: jest.fn().mockResolvedValue([]) };
+    const chat = {
+        findNewestByTaskId: jest.fn().mockResolvedValue([]),
+        countByTaskId: jest.fn().mockResolvedValue(0),
+    };
     const skillFiles = { findBySkillId: jest.fn().mockResolvedValue([]) };
     const deps = {
         agents,
@@ -402,7 +405,7 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
             ],
             total: 1,
         });
-        chat.findByTaskId.mockResolvedValue([
+        chat.findNewestByTaskId.mockResolvedValue([
             {
                 authorType: 'user',
                 authorId: 'u1',
@@ -414,5 +417,72 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
         expect(noChat.tasks?.[0].chat).toBeUndefined();
         const withChat = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
         expect(withChat.tasks?.[0].chat).toHaveLength(1);
+        expect(withChat.tasks?.[0].chatMessagesLeftOut).toBeUndefined();
+        expect(chat.countByTaskId).not.toHaveBeenCalled();
+    });
+
+    it('writes the newest 500 messages of a long chat and how many older ones it left out', async () => {
+        const { svc, tasks, chat } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        chat.findNewestByTaskId.mockResolvedValue(messagesOfDecember(500));
+        chat.countByTaskId.mockResolvedValue(742);
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        expect(chat.findNewestByTaskId).toHaveBeenCalledWith('t-long', 500);
+        const exported = tail.tasks?.[0];
+        expect(exported?.chat).toHaveLength(500);
+        expect(exported?.chat?.[0].body).toBe('Message 1');
+        expect(exported?.chat?.[499].body).toBe('Message 500');
+        expect(exported?.chatMessagesLeftOut).toBe(242);
+    });
+
+    it('writes no left-out count when a chat of exactly 500 messages fits', async () => {
+        const { svc, tasks, chat } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        chat.findNewestByTaskId.mockResolvedValue(messagesOfDecember(500));
+        chat.countByTaskId.mockResolvedValue(500);
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        expect(tail.tasks?.[0].chat).toHaveLength(500);
+        expect(tail.tasks?.[0].chatMessagesLeftOut).toBeUndefined();
     });
 });
+
+function chattyTask() {
+    return {
+        id: 't-long',
+        slug: 'T-7',
+        title: 'Plan the spring fair',
+        description: null,
+        status: 'in_progress',
+        priority: 'p2',
+        labels: null,
+        missionId: null,
+        ideaId: null,
+        workId: null,
+        parentTaskId: null,
+        isRecurring: false,
+        recurrenceRule: null,
+        recurrenceTimezone: null,
+        recurrenceEndsAt: null,
+        recurrenceMaxOccurrences: null,
+        parentRecurringTaskId: null,
+        requireAllApprovers: true,
+        createdAt: new Date('2026-11-01T08:00:00.000Z'),
+        startedAt: null,
+        completedAt: null,
+    };
+}
+
+/** `count` messages, oldest first, as the repository gives them. */
+function messagesOfDecember(count: number) {
+    const start = Date.parse('2026-12-01T08:00:00.000Z');
+    return Array.from({ length: count }, (_, index) => ({
+        authorType: 'user',
+        authorId: 'u1',
+        body: `Message ${index + 1}`,
+        createdAt: new Date(start + index * 60_000),
+    }));
+}
