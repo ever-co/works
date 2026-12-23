@@ -192,9 +192,11 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
 
     return (
         <div className="space-y-6">
-            <header className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-semibold">{t('title')}</h1>
+            <header className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                    <h1 className="hyphens-auto break-words text-2xl font-semibold">
+                        {t('title')}
+                    </h1>
                     <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
                 </div>
                 <button
@@ -211,76 +213,78 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                     <p className="text-sm text-muted-foreground">{t('empty')}</p>
                 </div>
             ) : (
-                <table className="w-full text-sm">
-                    <thead className="border-b text-start text-muted-foreground">
-                        <tr>
-                            <th className="py-2">{t('columns.name')}</th>
-                            <th className="py-2">{t('columns.provider')}</th>
-                            <th className="py-2">{t('columns.verified')}</th>
-                            <th className="py-2"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {channels.map((c) => {
-                            const test = testResults[c.id];
-                            const removeError = removeErrors[c.id];
-                            const testing = pendingTestIds.has(c.id);
-                            const removing = pendingRemoveIds.has(c.id);
-                            return (
-                                <tr key={c.id} className="border-b">
-                                    <td className="py-2 font-medium">{c.name}</td>
-                                    <td className="py-2">{providerLabel(c.pluginId)}</td>
-                                    <td className="py-2">{c.verified ? '✓' : '—'}</td>
-                                    <td className="py-2 text-end">
-                                        <div className="flex items-center justify-end gap-3">
-                                            {removeError && (
-                                                <span className="text-xs text-red-600">
-                                                    ✗ {removeError}
-                                                </span>
-                                            )}
-                                            {test && (
-                                                <span
-                                                    className={
-                                                        test.status === 'ok'
-                                                            ? 'text-xs text-green-600'
-                                                            : 'text-xs text-red-600'
-                                                    }
+                <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <thead className="border-b text-muted-foreground">
+                            <tr>
+                                <th className="py-2 pe-4 text-start">{t('columns.name')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.provider')}</th>
+                                <th className="py-2 pe-4 text-start">{t('columns.verified')}</th>
+                                <th className="py-2"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {channels.map((c) => {
+                                const test = testResults[c.id];
+                                const removeError = removeErrors[c.id];
+                                const testing = pendingTestIds.has(c.id);
+                                const removing = pendingRemoveIds.has(c.id);
+                                return (
+                                    <tr key={c.id} className="border-b">
+                                        <td className="py-2 pe-4 font-medium">{c.name}</td>
+                                        <td className="py-2 pe-4">{providerLabel(c.pluginId)}</td>
+                                        <td className="py-2 pe-4">{c.verified ? '✓' : '—'}</td>
+                                        <td className="py-2 text-end">
+                                            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+                                                {removeError && (
+                                                    <span className="text-xs text-red-600">
+                                                        ✗ {removeError}
+                                                    </span>
+                                                )}
+                                                {test && (
+                                                    <span
+                                                        className={
+                                                            test.status === 'ok'
+                                                                ? 'text-xs text-green-600'
+                                                                : 'text-xs text-red-600'
+                                                        }
+                                                    >
+                                                        {test.status === 'ok' ? '✓ ' : '✗ '}
+                                                        {test.message}
+                                                    </span>
+                                                )}
+                                                <button
+                                                    type="button"
+                                                    className="text-sm text-muted-foreground hover:text-foreground disabled:opacity-50"
+                                                    disabled={testing}
+                                                    onClick={() => handleTest(c.id)}
                                                 >
-                                                    {test.status === 'ok' ? '✓ ' : '✗ '}
-                                                    {test.message}
-                                                </span>
-                                            )}
-                                            <button
-                                                type="button"
-                                                className="text-sm text-muted-foreground hover:text-foreground disabled:opacity-50"
-                                                disabled={testing}
-                                                onClick={() => handleTest(c.id)}
-                                            >
-                                                {buttonText(
-                                                    testing,
-                                                    t('actions.testing'),
-                                                    t('actions.test'),
-                                                )}
-                                            </button>
-                                            <button
-                                                type="button"
-                                                className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
-                                                disabled={removing}
-                                                onClick={() => handleRemove(c.id)}
-                                            >
-                                                {buttonText(
-                                                    removing,
-                                                    t('actions.removing'),
-                                                    t('actions.remove'),
-                                                )}
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
+                                                    {buttonText(
+                                                        testing,
+                                                        t('actions.testing'),
+                                                        t('actions.test'),
+                                                    )}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className="text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
+                                                    disabled={removing}
+                                                    onClick={() => handleRemove(c.id)}
+                                                >
+                                                    {buttonText(
+                                                        removing,
+                                                        t('actions.removing'),
+                                                        t('actions.remove'),
+                                                    )}
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
             )}
 
             {wizardOpen && (
