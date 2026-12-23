@@ -89,8 +89,8 @@ export function GoalForm() {
     const [paramsText, setParamsText] = useState('');
     const [paramsError, setParamsError] = useState<string | null>(null);
     const [comparator, setComparator] = useState<GoalComparator>('gte');
-    const target = useNumberDraft();
     const [unit, setUnit] = useState('');
+    const target = useNumberDraft({ unit });
     const [metricWindow, setMetricWindow] = useState<GoalWindow>('month');
     const [dodText, setDodText] = useState('');
     const [deadline, setDeadline] = useState('');

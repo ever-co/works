@@ -63,9 +63,9 @@ export default function CampaignFormClient() {
 
     const [name, setName] = useState('');
     const [objective, setObjective] = useState('');
-    const target = useNumberDraft({ min: 1 });
     const [refusedTarget, setRefusedTarget] = useState<string | null>(null);
     const [targetUnit, setTargetUnit] = useState('');
+    const target = useNumberDraft({ unit: targetUnit, min: 1 });
     const [channels, setChannels] = useState('');
     const [pending, startTransition] = useTransition();
 

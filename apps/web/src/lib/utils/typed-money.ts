@@ -2,6 +2,7 @@ import { currencySigns } from './money';
 import {
     readWrittenNumber,
     SPACE_AROUND,
+    withoutSigns,
     withPlainDigits,
     type PlainNumberReader,
 } from './typed-number';
@@ -15,15 +16,6 @@ export type TypedMoney =
 
 /** Every money field takes the dollar sign, whatever its currency. */
 const AROUND_THE_AMOUNT = /^[\s$\u200e\u200f]+|[\s$\u200e\u200f]+$/g;
-
-/** Takes off one sign on each side, in small or capital letters: `$12.50 usd`. */
-function withoutCurrencySign(typed: string, currency: string, locale: string): string {
-    const signs = currencySigns(currency, locale).map((sign) => sign.toUpperCase());
-    const inFront = signs.find((sign) => typed.toUpperCase().startsWith(sign)) ?? '';
-    const rest = typed.slice(inFront.length);
-    const behind = signs.find((sign) => rest.toUpperCase().endsWith(sign)) ?? '';
-    return rest.slice(0, rest.length - behind.length);
-}
 
 /**
  * What a person means by the amount they typed. Everything `readPlain` takes keeps its meaning,
@@ -40,7 +32,8 @@ export function readTypedMoney(
     if (isEmpty) return { kind: 'empty' };
 
     const copied = withPlainDigits(value).replace(SPACE_AROUND, '');
-    const typed = withoutCurrencySign(copied, currency, locale).replace(AROUND_THE_AMOUNT, '');
+    const signs = currencySigns(currency, locale);
+    const typed = withoutSigns(copied, signs).replace(AROUND_THE_AMOUNT, '');
     // `Number('')` is 0, so a lone `$` would be an amount of nothing.
     if (typed === '') return { kind: 'invalid' };
 

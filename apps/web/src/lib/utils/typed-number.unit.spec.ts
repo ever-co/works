@@ -93,6 +93,28 @@ describe('readTypedNumber', () => {
         },
     );
 
+    it.each([
+        ['1000 users', 'users', 1000],
+        ['1000 Users', ' users ', 1000],
+        ['12.50 usd', 'usd', 12.5],
+        ['US$1000', 'usd', 1000],
+        ['-5 pts', 'pts', -5],
+    ])('takes %s next to the unit "%s"', (typed, unit, value) => {
+        for (const locale of localeNames()) {
+            const read = readTypedNumber(typed, locale, unit);
+            expect(read, locale).toEqual({ kind: 'number', value });
+        }
+    });
+
+    it.each([
+        ['12 months', 'users'],
+        ['users', 'users'],
+        ['12k', 'k users'],
+        ['$', 'usd'],
+    ])('refuses %s next to the unit "%s"', (typed, unit) => {
+        expect(readTypedNumber(typed, 'en', unit)).toEqual({ kind: 'invalid' });
+    });
+
     it('knows an empty field', () => {
         expect(readTypedNumber('  ', 'de')).toEqual({ kind: 'empty' });
     });

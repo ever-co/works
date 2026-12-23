@@ -319,6 +319,7 @@ describe('GoalForm — kind switch', () => {
             ['en', '1.234', 1.234],
             ['en', '1,234', 1234],
             ['en', '25 %', 25],
+            ['en', '1000 users', 1000],
         ])('sends the target of a %s page typed as %s', async (locale, typed, value) => {
             openWithTarget(locale, typed);
             clickCreate();
