@@ -2875,10 +2875,10 @@
                 "linkedPullRequests": "أيضًا في",
                 "linkedPrPushed": "دُفع الفرع، ولا يوجد طلب سحب بعد",
                 "linkedPrFailed": "دُفع الفرع، وفشل فتح طلب السحب",
-                "linkedPrRefused": "مرفوض بموجب قواعد التغيير في أحد أعمال التطبيقات",
+                "linkedPrRefused": "مرفوض بموجب قواعد التغيير في App Work",
                 "linkedPrRefusedDoNotMerge": "يتضمن طلب السحب هذا الآن تغييرًا ترفضه تلك القواعد. لا تدمجه بحالته الحالية.",
                 "linkedPrNeedsAttention": "يحتاج إلى انتباه",
-                "guardRefusalTitle": "منعت حماية التغييرات في أحد أعمال التطبيقات هذا الفرع"
+                "guardRefusalTitle": "منعت حماية التغييرات في App Work هذا الفرع"
             },
             "gateChip": {
                 "green": "نجحت البوابة",
@@ -3174,7 +3174,7 @@
                 "deployFailed": "فشل النشر: {outcome}.",
                 "followUpOpened": "تم فتح مهمة المتابعة {taskSlug}.",
                 "closedWithoutDeploy": "أُغلق دون نشر.",
-                "answerSent": "أُرسل إلى @{slug} كإجابة عن سؤاله.",
+                "answerSent": "أُرسل إلى ⁦@{slug}⁩ كإجابة عن سؤاله.",
                 "answerSentUnnamed": "أُرسل إلى الوكيل كإجابة عن سؤاله.",
                 "answerRecorded": "سُجّل كإجابتك عن السؤال، لكنه لم يصل إلى أي تشغيل. استأنف التشغيل للمتابعة.",
                 "answerRoutingFailed": "حُفظ، لكن تعذّر إرساله إلى التشغيل كإجابة عن السؤال. تحقق من السؤال في صندوق الوارد وأجب هناك إذا كان لا يزال مفتوحًا.",

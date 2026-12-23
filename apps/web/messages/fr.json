@@ -1242,7 +1242,7 @@
                 "appWorkPlaceholder": "Choisir un App Work",
                 "noAppWorks": "Vous n’avez pas encore d’App Work. Ajoutez-en un depuis Works.",
                 "summary": "Chaque lundi à 08:00 UTC · jusqu’à {count} tâches par semaine · {amount} par exécution",
-                "backlogNote": "Les nouvelles tâches attendent votre approbation dans le Backlog.",
+                "backlogNote": "Les nouvelles tâches attendent votre approbation dans « En attente ».",
                 "suggestedGoals": "Objectifs suggérés (créés en brouillon) :",
                 "rules": "Règles d’app recommandées : modifications de schéma fusionnées par une personne, PR de {lines} lignes au plus",
                 "proposeRules": "Proposer ces règles",
@@ -2546,7 +2546,7 @@
                 "addExisting": "Ajouter une existante",
                 "newTask": "Nouvelle Tâche",
                 "assignTitle": "Ajouter une Tâche existante",
-                "assignSubtitle": "Choisissez une Tâche de votre backlog au lieu d'en créer une autre.",
+                "assignSubtitle": "Choisissez une Tâche dans « En attente » au lieu d’en créer une autre.",
                 "assignSearchPlaceholder": "Rechercher des Tâches…",
                 "assignSearchLabel": "Rechercher des Tâches",
                 "assignLoading": "Chargement des Tâches…",
@@ -2913,7 +2913,7 @@
                 "result": {
                     "green": "Réussi",
                     "red": "Échec",
-                    "timeout": "Délai maximal",
+                    "timeout": "Délai dépassé",
                     "error": "Erreur",
                     "notAdmitted": "Non admis",
                     "missingTool": "Erreur : un outil nécessaire à ce contrôle manque sur cette machine"
@@ -13852,7 +13852,7 @@
             "staleWarning": "Actualisation impossible : le dernier état connu est affiché.",
             "loadUnavailable": "L’activité des jobs est temporairement indisponible.",
             "summary": {
-                "online": "En cours",
+                "online": "Actif",
                 "busy": "Occupé",
                 "offline": "Hors ligne",
                 "none": "Aucun"

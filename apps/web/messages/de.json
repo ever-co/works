@@ -2913,7 +2913,7 @@
                 "result": {
                     "green": "Bestanden",
                     "red": "Fehlgeschlagen",
-                    "timeout": "Zeitlimit",
+                    "timeout": "Zeitüberschreitung",
                     "error": "Fehler",
                     "notAdmitted": "Nicht zugelassen",
                     "missingTool": "Fehler: Auf diesem Gerät fehlt ein Werkzeug, das diese Prüfung braucht"
@@ -3008,7 +3008,7 @@
                 "emptyLink": "Fügen Sie eines unter Einstellungen → Repositorys hinzu"
             },
             "proposeUpstream": {
-                "action": "Upstream vorschlagen",
+                "action": "Dem Upstream-Projekt vorschlagen",
                 "theUpstream": "das Upstream-Projekt",
                 "yourFork": "Ihr Fork",
                 "notAvailableYet": "Diese Änderung kann dem Upstream-Projekt vorgeschlagen werden, aber das Vorbereiten eines Upstream-Pull-Requests ist noch nicht verfügbar.",

@@ -1242,7 +1242,7 @@
                 "appWorkPlaceholder": "Elige un App Work",
                 "noAppWorks": "Aún no tienes ningún App Work. Añade uno desde Works primero.",
                 "summary": "Cada lunes a las 08:00 UTC · hasta {count} tareas por semana · {amount} por ejecución",
-                "backlogNote": "Las tareas nuevas esperan tu aprobación en el Backlog.",
+                "backlogNote": "Las tareas nuevas esperan tu aprobación en «Pendiente».",
                 "suggestedGoals": "Objetivos sugeridos (se crean como borradores):",
                 "rules": "Reglas de app recomendadas: los cambios de esquema los fusiona una persona, PR de {lines} líneas como máximo",
                 "proposeRules": "Proponer estas reglas",
@@ -2546,7 +2546,7 @@
                 "addExisting": "Añadir existente",
                 "newTask": "Nueva Tarea",
                 "assignTitle": "Añadir una Tarea existente",
-                "assignSubtitle": "Elige una Tarea de tu backlog en lugar de crear otra.",
+                "assignSubtitle": "Elige una Tarea de «Pendiente» en lugar de crear otra.",
                 "assignSearchPlaceholder": "Buscar Tareas…",
                 "assignSearchLabel": "Buscar Tareas",
                 "assignLoading": "Cargando Tareas…",
@@ -2913,7 +2913,7 @@
                 "result": {
                     "green": "Superada",
                     "red": "Fallida",
-                    "timeout": "Tiempo límite",
+                    "timeout": "Tiempo agotado",
                     "error": "Error",
                     "notAdmitted": "No admitida",
                     "missingTool": "Error: en esta máquina falta una herramienta que esta comprobación necesita"

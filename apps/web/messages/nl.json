@@ -2882,7 +2882,7 @@
                 "result": {
                     "green": "Geslaagd",
                     "red": "Mislukt",
-                    "timeout": "Tijdslimiet",
+                    "timeout": "Time-out",
                     "error": "Fout",
                     "notAdmitted": "Niet toegelaten",
                     "missingTool": "Fout: op deze machine ontbreekt een tool die deze controle nodig heeft"
@@ -13853,7 +13853,7 @@
             "staleWarning": "Vernieuwen is niet gelukt: de laatst bekende status wordt getoond.",
             "loadUnavailable": "De jobactiviteit is tijdelijk niet beschikbaar.",
             "summary": {
-                "online": "Bezig",
+                "online": "Actief",
                 "busy": "Bezet",
                 "offline": "Offline",
                 "none": "Geen"

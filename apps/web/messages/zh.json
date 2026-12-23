@@ -2897,7 +2897,7 @@
                 "command": "命令",
                 "commandPlaceholder": "例如：pnpm build",
                 "timeout": "超时时间（秒）",
-                "required": "必填",
+                "required": "必需",
                 "remove": "移除",
                 "addCheck": "添加检查",
                 "tooManyChecks": "一个任务最多可以有 {max} 项检查，此任务有 {count} 项。请移除一些，然后保存。",
