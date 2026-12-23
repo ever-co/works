@@ -163,7 +163,6 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
         };
     }, [workId, refreshKey, filterQuery]);
 
-    const loadError = loadFailed ? tUi('listLoadFailed') : null;
     const filtersActive =
         classFilter.length > 0 || sourceFilter.length > 0 || debouncedSearch.length > 0;
 
@@ -304,7 +303,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                     <KbTab
                         workId={workId}
                         loading={loading}
-                        error={loadError}
+                        failed={loadFailed}
                         grouped={grouped}
                         emptyLabel={filtersActive ? t('facets.noMatches') : t('panes.tree.empty')}
                         currentDocPath={currentDocPath ?? null}
@@ -312,6 +311,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                         onDocumentRenamed={onDocumentRenamed}
                         labels={{
                             list: t('title'),
+                            failed: tUi('listLoadFailed'),
                             empty: t('panes.tree.empty'),
                             classLabel: (cls: KbDocumentClass) => t(`classes.${cls}`),
                             statusLabel: (status: KbDocumentStatus) => t(`status.${status}`),
@@ -331,7 +331,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
 interface KbTabProps {
     workId: string;
     loading: boolean;
-    error: string | null;
+    failed: boolean;
     grouped: Map<KbDocumentClass, KbDocumentDto[]>;
     /**
      * Memory facets — "nothing here" and "nothing MATCHES" are different
@@ -345,6 +345,7 @@ interface KbTabProps {
     onDocumentRenamed: (previousPath: string, next: KbDocumentDto) => void;
     labels: {
         list: string;
+        failed: string;
         empty: string;
         classLabel: (cls: KbDocumentClass) => string;
         statusLabel: (status: KbDocumentStatus) => string;
@@ -355,7 +356,7 @@ interface KbTabProps {
 function KbTab({
     workId,
     loading,
-    error,
+    failed,
     grouped,
     emptyLabel,
     currentDocPath,
@@ -373,13 +374,13 @@ function KbTab({
             </p>
         );
     }
-    if (error) {
+    if (failed) {
         return (
             <p
                 data-testid="kb-workbench-tree-error"
                 className="px-2 py-1 text-xs text-red-600 dark:text-red-400"
             >
-                {error}
+                {labels.failed}
             </p>
         );
     }
