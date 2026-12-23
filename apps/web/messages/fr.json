@@ -11893,7 +11893,7 @@
                 },
                 "directory": {
                     "codingAssistants": "Annuaire d’assistants de code IA avec avis, tarifs et éditeurs compatibles",
-                    "agentSkills": "Annuaire de skills d’agents pour Claude Code : catégories, installation, démos",
+                    "agentSkills": "Annuaire de compétences d’agents pour Claude Code : catégories, installation, démos",
                     "remoteCompanies": "Annuaire d’entreprises en télétravail, avec fuseaux horaires, avantages et technologies",
                     "climateTech": "Annuaire de start-up du climat par secteur, avec stade de financement et taille d’équipe",
                     "mcpServers": "Annuaire de serveurs MCP : fonctions, langage, commande d’installation, dépôt source"

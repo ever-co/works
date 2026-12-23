@@ -11893,7 +11893,7 @@
                 },
                 "directory": {
                     "codingAssistants": "Directorio de asistentes de programación con IA, con reseñas, precios y editores compatibles",
-                    "agentSkills": "Directorio de skills de agentes para Claude Code: categorías, instalación, demos",
+                    "agentSkills": "Directorio de habilidades de agentes para Claude Code: categorías, instalación, demos",
                     "remoteCompanies": "Directorio de empresas en remoto, con zonas horarias, ventajas y tecnologías",
                     "climateTech": "Directorio de startups de tecnología climática por sector, con fase de financiación y tamaño del equipo",
                     "mcpServers": "Directorio de servidores MCP: funciones, lenguaje, comando de instalación, repositorio"
@@ -11906,7 +11906,7 @@
                     "designResources": "Lista awesome de recursos de diseño gratuitos para fundadores independientes: iconos, ilustraciones, tipografías"
                 },
                 "knowledge-base": {
-                    "helpCentre": "Centro de ayuda para una app de gestión de proyectos: primeros pasos, facturación, integraciones, problemas",
+                    "helpCentre": "Centro de ayuda para una app de gestión de proyectos: primeros pasos, facturación, integraciones, solución de problemas",
                     "sdk": "Base de conocimiento para nuestro SDK de código abierto: instalación, configuración, referencia de API, preguntas frecuentes",
                     "smartThermostat": "Artículos de ayuda para un termostato inteligente: instalación, Wi-Fi, horarios, códigos de error",
                     "remoteTeam": "Manual para un equipo remoto: incorporación, herramientas, gastos, guardias"

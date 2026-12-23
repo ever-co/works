@@ -11680,7 +11680,7 @@
                 "app": {
                     "ownCopy": "https://github.com/owner/repo — приложение с открытым кодом, собственную копию которого вы хотите",
                     "scheduling": "https://github.com/calcom/cal.com — планирование встреч, которое я хочу запустить на своём кластере",
-                    "analytics": "https://github.com/umami-software/umami — аналитика, которую я хочу размещать и развивать сам"
+                    "analytics": "https://github.com/umami-software/umami — аналитика, которую я хочу размещать и развивать"
                 },
                 "company": {
                     "consultancy": "Acme Inc. — организация для нашего консалтинга",

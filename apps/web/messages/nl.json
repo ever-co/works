@@ -1532,7 +1532,7 @@
                 "startInChat": "Starten in de chat",
                 "examples": {
                     "aiCodingAssistants": "bijv. \"De beste AI-codeerassistenten selecteren en de lijst elke week bijwerken\"",
-                    "climateTech": "bijv. \"Een overzicht bijhouden van klimaattechbedrijven die op afstand werken mogelijk maken\"",
+                    "climateTech": "bijv. \"Een directory bijhouden van klimaattechbedrijven die op afstand werken mogelijk maken\"",
                     "mcpServers": "bijv. \"Elke week nieuwe MCP-servers volgen en de opvallendste markeren\"",
                     "observability": "bijv. \"Elke maand een nieuwe vergelijking van open-source observability-tools voor investeerders publiceren\"",
                     "eslintRules": "bijv. \"Een awesome-lijst met TypeScript-ESLint-regels gelijk houden met de nieuwste releases\"",
@@ -4202,7 +4202,7 @@
                     "aiCodingAgents": "bijv. \"Een selectie van de beste AI-codeeragents die dit jaar zijn verschenen\"",
                     "fintechLanding": "bijv. \"Landingspagina voor mijn fintech-startup met hero, prijzen en call-to-action\"",
                     "reactState": "bijv. \"Awesome-lijst: de beste state-managementbibliotheken voor React, met benchmarks\"",
-                    "mcpDirectory": "bijv. \"Overzicht van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository\"",
+                    "mcpDirectory": "bijv. \"Directory van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository\"",
                     "sdkKnowledgeBase": "bijv. \"Kennisbank voor onze open-source-SDK met zoeken en versies\"",
                     "indieGameBlog": "bijv. \"Blog over indiegameontwikkeling met categorieën voor postmortems en tools\""
                 },
@@ -11606,7 +11606,7 @@
             "examples": {
                 "mission": {
                     "aiCodingAssistants": "De beste AI-codeerassistenten selecteren en de lijst elke week bijwerken",
-                    "climateTech": "Een overzicht bijhouden van klimaattechbedrijven die op afstand werken mogelijk maken",
+                    "climateTech": "Een directory bijhouden van klimaattechbedrijven die op afstand werken mogelijk maken",
                     "mcpServers": "Elke week nieuwe MCP-servers volgen en de opvallendste markeren",
                     "observability": "Elke maand een nieuwe vergelijking van open-source observability-tools voor investeerders publiceren",
                     "eslintRules": "Een awesome-lijst met TypeScript-ESLint-regels gelijk houden met de nieuwste releases"
@@ -11614,20 +11614,20 @@
                 "idea": {
                     "aiCodingAgents": "Een selectie van de beste AI-codeeragents die dit jaar zijn verschenen",
                     "reactState": "Awesome-lijst: de beste state-managementbibliotheken voor React, met benchmarks",
-                    "mcpDirectory": "Overzicht van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository",
+                    "mcpDirectory": "Directory van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository",
                     "sdkKnowledgeBase": "Kennisbank voor onze open-source-SDK met zoeken en versies",
                     "indieGameBlog": "Blog over indiegameontwikkeling met categorieën voor postmortems en tools"
                 },
                 "agent": {
                     "safetyPapers": "Onderzoeksassistent die artikelen over AI-veiligheid ophaalt en elke week samenvat",
-                    "directoryEditor": "Redacteur die de beschrijvingen in ons overzicht in één toon herschrijft",
+                    "directoryEditor": "Redacteur die de beschrijvingen in onze directory in één toon herschrijft",
                     "releaseNotes": "Schrijver van release notes die een repository volgt en concepten voorstelt",
                     "pullRequestTriage": "Agent die nieuwe pull requests uit de community labelt en reviewers voorstelt"
                 },
                 "task": {
                     "missionBacklog": "De backlog van de Missie nalopen en verouderde punten markeren",
-                    "weeklyRefresh": "De wekelijkse gegevensverversing voor het overzicht van AI-tools uitvoeren",
-                    "launchChecklist": "De checklist opstellen voor de lancering van het nieuwe websitesjabloon",
+                    "weeklyRefresh": "De wekelijkse gegevensverversing voor de directory met AI-tools uitvoeren",
+                    "launchChecklist": "De checklist opstellen voor de lancering van de nieuwe websitesjabloon",
                     "pricingSync": "De teksten van de website aanpassen aan de nieuwste prijzen"
                 },
                 "website": {
@@ -11652,11 +11652,11 @@
                     "recipes": "Receptenblog met gestructureerde gegevens, hoeveelheden omrekenen en categoriefilters"
                 },
                 "directory": {
-                    "codingAssistants": "Overzicht van AI-codeerassistenten met beoordelingen, prijzen en ondersteunde editors",
-                    "agentSkills": "Overzicht van agentvaardigheden voor Claude Code: categorieën, installatie, demo’s",
-                    "remoteCompanies": "Overzicht van bedrijven die op afstand werken, met tijdzones, extra’s en technologie",
-                    "climateTech": "Overzicht van klimaatstart-ups per sector, met financieringsfase en teamgrootte",
-                    "mcpServers": "Overzicht van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository"
+                    "codingAssistants": "Directory van AI-codeerassistenten met beoordelingen, prijzen en ondersteunde editors",
+                    "agentSkills": "Directory van agentvaardigheden voor Claude Code: categorieën, installatie, demo’s",
+                    "remoteCompanies": "Directory van bedrijven die op afstand werken, met tijdzones, extra’s en technologie",
+                    "climateTech": "Directory van klimaatstart-ups per sector, met financieringsfase en teamgrootte",
+                    "mcpServers": "Directory van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository"
                 },
                 "awesome-repo": {
                     "reactState": "Awesome-lijst van React-bibliotheken voor state-management, met benchmarks en afwegingen",
@@ -11666,15 +11666,15 @@
                     "designResources": "Awesome-lijst van gratis ontwerpmateriaal voor indie-oprichters: iconen, illustraties, lettertypen"
                 },
                 "knowledge-base": {
-                    "helpCentre": "Helpcentrum voor een projectbeheer-app: aan de slag, facturering, integraties, problemen",
+                    "helpCentre": "Helpcentrum voor een projectbeheer-app: aan de slag, facturering, integraties, problemen oplossen",
                     "sdk": "Kennisbank voor onze open-source-SDK: installatie, configuratie, API-referentie, FAQ",
                     "smartThermostat": "Supportartikelen voor een slimme thermostaat: installatie, wifi, schema’s, foutcodes",
                     "remoteTeam": "Handboek voor een team op afstand: inwerken, hulpmiddelen, onkosten, storingsdienst"
                 },
                 "repo": {
                     "platform": "https://github.com/ever-co/works — de monorepo van het platform",
-                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — het sjabloon voor overzichten",
-                    "service": "https://github.com/my-org/my-service — een servicerepository waarin agents moeten werken",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — de directorysjabloon",
+                    "service": "https://github.com/my-org/my-service — een servicerepository waarin agenten moeten werken",
                     "anyRepository": "https://github.com/my-org/.github — elke GitHub-repository waartoe je toegang hebt"
                 },
                 "app": {

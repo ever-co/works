@@ -11893,7 +11893,7 @@
                 },
                 "directory": {
                     "codingAssistants": "Verzeichnis von KI-Coding-Assistenten mit Bewertungen, Preisstufen und unterstützten Editoren",
-                    "agentSkills": "Verzeichnis von Agent-Skills für Claude Code: Kategorien, Installation, Demos",
+                    "agentSkills": "Verzeichnis von Agentenfähigkeiten für Claude Code: Kategorien, Installation, Demos",
                     "remoteCompanies": "Verzeichnis von Remote-First-Unternehmen mit Zeitzonen, Vorteilen und Tech-Stack",
                     "climateTech": "Verzeichnis von Climate-Tech-Start-ups nach Bereich, mit Finanzierungsphase und Teamgröße",
                     "mcpServers": "Verzeichnis von MCP-Servern: Funktionen, Sprache, Installationsbefehl, Quell-Repository"

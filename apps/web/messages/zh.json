@@ -11612,7 +11612,7 @@
                     "eslintRules": "让 TypeScript ESLint 规则的 awesome 列表与最新版本保持同步"
                 },
                 "idea": {
-                    "aiCodingAgents": "精选今年发布的最佳 AI 编程代理",
+                    "aiCodingAgents": "精选今年发布的最佳 AI 编程智能体",
                     "reactState": "Awesome 列表：附带基准测试的最佳 React 状态管理库",
                     "mcpDirectory": "MCP 服务器目录：功能、语言、安装命令、源码仓库",
                     "sdkKnowledgeBase": "为我们的开源 SDK 打造的知识库，支持搜索和版本管理",

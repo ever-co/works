@@ -11620,13 +11620,13 @@
                 },
                 "agent": {
                     "safetyPapers": "Trợ lý nghiên cứu tìm các bài báo về an toàn AI và tóm tắt hằng tuần",
-                    "directoryEditor": "Biên tập viên viết lại các mô tả trong danh mục của chúng tôi theo một giọng văn thống nhất",
+                    "directoryEditor": "Biên tập viên viết lại các mô tả trong danh bạ của chúng tôi theo một giọng văn thống nhất",
                     "releaseNotes": "Người soạn ghi chú phát hành theo dõi một kho mã và đề xuất bản nháp",
                     "pullRequestTriage": "Agent gắn nhãn cho các pull request mới từ cộng đồng và đề xuất người đánh giá"
                 },
                 "task": {
                     "missionBacklog": "Rà soát danh sách việc của Sứ mệnh và đánh dấu các mục đã cũ",
-                    "weeklyRefresh": "Chạy lần làm mới dữ liệu hằng tuần cho danh mục công cụ AI",
+                    "weeklyRefresh": "Chạy lần làm mới dữ liệu hằng tuần cho danh bạ công cụ AI",
                     "launchChecklist": "Soạn danh sách kiểm tra ra mắt cho mẫu trang web mới",
                     "pricingSync": "Chỉnh nội dung trang web theo thay đổi giá mới nhất"
                 },
@@ -11652,11 +11652,11 @@
                     "recipes": "Blog công thức nấu ăn có dữ liệu có cấu trúc, tính khẩu phần và bộ lọc danh mục"
                 },
                 "directory": {
-                    "codingAssistants": "Danh mục trợ lý lập trình AI có đánh giá, mức giá và trình soạn thảo hỗ trợ",
-                    "agentSkills": "Danh mục skill của agent cho Claude Code: danh mục, cách cài đặt, demo",
-                    "remoteCompanies": "Danh mục công ty làm việc từ xa, có múi giờ, phúc lợi và công nghệ",
-                    "climateTech": "Danh mục startup khí hậu theo lĩnh vực, có giai đoạn gọi vốn và quy mô đội ngũ",
-                    "mcpServers": "Danh mục máy chủ MCP: khả năng, ngôn ngữ, lệnh cài đặt, kho mã nguồn"
+                    "codingAssistants": "Danh bạ trợ lý lập trình AI có đánh giá, mức giá và trình soạn thảo hỗ trợ",
+                    "agentSkills": "Danh bạ skill của agent cho Claude Code: danh mục, cách cài đặt, demo",
+                    "remoteCompanies": "Danh bạ công ty làm việc từ xa, có múi giờ, phúc lợi và công nghệ",
+                    "climateTech": "Danh bạ startup khí hậu theo lĩnh vực, có giai đoạn gọi vốn và quy mô đội ngũ",
+                    "mcpServers": "Danh bạ máy chủ MCP: khả năng, ngôn ngữ, lệnh cài đặt, kho mã nguồn"
                 },
                 "awesome-repo": {
                     "reactState": "Danh sách awesome về thư viện quản lý trạng thái React, có benchmark và ưu nhược điểm",
@@ -11673,7 +11673,7 @@
                 },
                 "repo": {
                     "platform": "https://github.com/ever-co/works — monorepo của nền tảng",
-                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — mẫu danh mục",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — mẫu danh bạ",
                     "service": "https://github.com/my-org/my-service — một kho mã dịch vụ mà các agent sẽ làm việc",
                     "anyRepository": "https://github.com/my-org/.github — bất kỳ kho mã GitHub nào bạn có quyền truy cập"
                 },

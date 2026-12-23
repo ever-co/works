@@ -11660,7 +11660,7 @@
                 },
                 "awesome-repo": {
                     "reactState": "React स्टेट-मैनेजमेंट लाइब्रेरी की awesome सूची, बेंचमार्क और फ़ायदे-नुकसान के साथ",
-                    "eslintRules": "TypeScript ESLint नियमों की awesome सूची, उदाहरणों और कब बंद करें की जानकारी के साथ",
+                    "eslintRules": "TypeScript ESLint नियमों की awesome सूची, उदाहरणों और बंद करने के सुझावों के साथ",
                     "selfHostable": "खुद होस्ट किए जाने वाले ओपन-सोर्स SaaS विकल्पों की awesome सूची, श्रेणियों और Docker के साथ",
                     "agentFrameworks": "एजेंट फ़्रेमवर्क की awesome सूची (LangChain, AutoGen, CrewAI…), फ़ायदे-नुकसान के साथ",
                     "designResources": "इंडी संस्थापकों के लिए मुफ़्त डिज़ाइन संसाधनों की awesome सूची: आइकन, चित्र, फ़ॉन्ट"
@@ -11679,8 +11679,8 @@
                 },
                 "app": {
                     "ownCopy": "https://github.com/owner/repo — एक ओपन-सोर्स ऐप जिसकी आप अपनी कॉपी चाहते हैं",
-                    "scheduling": "https://github.com/calcom/cal.com — शेड्यूलिंग जिसे मैं अपने क्लस्टर पर चलाना चाहता हूँ",
-                    "analytics": "https://github.com/umami-software/umami — एनालिटिक्स जिसे मैं होस्ट और विकसित करना चाहता हूँ"
+                    "scheduling": "https://github.com/calcom/cal.com — शेड्यूलिंग जिसे मुझे अपने क्लस्टर पर चलाना है",
+                    "analytics": "https://github.com/umami-software/umami — एनालिटिक्स जिसे मुझे होस्ट और विकसित करना है"
                 },
                 "company": {
                     "consultancy": "Acme Inc. — हमारी कंसल्टेंसी के लिए एक संगठन",
