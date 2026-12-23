@@ -2545,6 +2545,15 @@
             "scopedSection": {
                 "addExisting": "Añadir existente",
                 "newTask": "Nueva Tarea",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> hechas",
+                "openCount": "{count, plural, one {# Tarea abierta} other {# Tareas abiertas}}",
+                "noneYet": "Aún no hay Tareas",
+                "allComplete": "Todas las Tareas completadas",
+                "scopes": {
+                    "workId": "en este Work",
+                    "missionId": "en esta Misión",
+                    "ideaId": "en esta Idea"
+                },
                 "assignTitle": "Añadir una Tarea existente",
                 "assignSubtitle": "Elige una Tarea de «Pendiente» en lugar de crear otra.",
                 "assignSearchPlaceholder": "Buscar Tareas…",

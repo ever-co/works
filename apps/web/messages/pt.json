@@ -2514,6 +2514,15 @@
             "scopedSection": {
                 "addExisting": "Adicionar existente",
                 "newTask": "Nova Tarefa",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> concluídas",
+                "openCount": "{count, plural, one {# tarefa aberta} other {# tarefas abertas}}",
+                "noneYet": "Ainda não há tarefas",
+                "allComplete": "Todas as tarefas concluídas",
+                "scopes": {
+                    "workId": "neste Work",
+                    "missionId": "nesta Missão",
+                    "ideaId": "nesta Ideia"
+                },
                 "assignTitle": "Adicionar uma Tarefa existente",
                 "assignSubtitle": "Escolha uma Tarefa do seu backlog em vez de criar outra.",
                 "assignSearchPlaceholder": "Pesquisar Tarefas…",

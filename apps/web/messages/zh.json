@@ -2514,6 +2514,15 @@
             "scopedSection": {
                 "addExisting": "添加已有",
                 "newTask": "新任务",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> 已完成",
+                "openCount": "{count, plural, other {# 个未完成的任务}}",
+                "noneYet": "还没有任务",
+                "allComplete": "所有任务已完成",
+                "scopes": {
+                    "workId": "在此 Work 中",
+                    "missionId": "在此使命中",
+                    "ideaId": "在此想法中"
+                },
                 "assignTitle": "添加已有任务",
                 "assignSubtitle": "从积压任务中选择一个任务，而不是再创建一个。",
                 "assignSearchPlaceholder": "搜索任务…",

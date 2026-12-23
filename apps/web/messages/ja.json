@@ -2514,6 +2514,15 @@
             "scopedSection": {
                 "addExisting": "既存を追加",
                 "newTask": "新しいタスク",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> 完了",
+                "openCount": "{count, plural, other {未完了のタスク # 件}}",
+                "noneYet": "タスクはまだありません",
+                "allComplete": "すべてのタスクが完了",
+                "scopes": {
+                    "workId": "この Work 内",
+                    "missionId": "このミッション内",
+                    "ideaId": "このアイデア内"
+                },
                 "assignTitle": "既存のタスクを追加",
                 "assignSubtitle": "新しく作成する代わりに、バックログからタスクを選びます。",
                 "assignSearchPlaceholder": "タスクを検索…",

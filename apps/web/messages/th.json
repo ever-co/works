@@ -2514,6 +2514,15 @@
             "scopedSection": {
                 "addExisting": "เพิ่มงานที่มีอยู่",
                 "newTask": "งานใหม่",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> เสร็จสิ้น",
+                "openCount": "{count, plural, other {งานที่เปิดอยู่ # งาน}}",
+                "noneYet": "ยังไม่มีงาน",
+                "allComplete": "งานทั้งหมดเสร็จสิ้นแล้ว",
+                "scopes": {
+                    "workId": "ใน Work นี้",
+                    "missionId": "ในภารกิจนี้",
+                    "ideaId": "ในไอเดียนี้"
+                },
                 "assignTitle": "เพิ่มงานที่มีอยู่",
                 "assignSubtitle": "เลือกงานจากงานที่รอดำเนินการของคุณ แทนการสร้างงานใหม่",
                 "assignSearchPlaceholder": "ค้นหางาน…",

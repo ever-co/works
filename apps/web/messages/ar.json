@@ -2545,6 +2545,15 @@
             "scopedSection": {
                 "addExisting": "إضافة مهمة موجودة",
                 "newTask": "مهمة جديدة",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> مكتملة",
+                "openCount": "{count, plural, zero {لا مهام مفتوحة} one {مهمة مفتوحة واحدة} two {مهمتان مفتوحتان} few {# مهام مفتوحة} many {# مهمة مفتوحة} other {# مهمة مفتوحة}}",
+                "noneYet": "لا توجد مهام بعد",
+                "allComplete": "اكتملت كل المهام",
+                "scopes": {
+                    "workId": "في هذا الـ Work",
+                    "missionId": "في هذه المبادرة",
+                    "ideaId": "في هذه الفكرة"
+                },
                 "assignTitle": "إضافة مهمة موجودة",
                 "assignSubtitle": "اختر مهمة من قائمة الانتظار بدلاً من إنشاء مهمة جديدة.",
                 "assignSearchPlaceholder": "البحث في المهام…",

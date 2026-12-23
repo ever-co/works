@@ -2545,6 +2545,15 @@
             "scopedSection": {
                 "addExisting": "Добавяне на съществуваща",
                 "newTask": "Нова Задача",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> готови",
+                "openCount": "{count, plural, one {# отворена Задача} other {# отворени Задачи}}",
+                "noneYet": "Все още няма Задачи",
+                "allComplete": "Всички Задачи са завършени",
+                "scopes": {
+                    "workId": "в този Work",
+                    "missionId": "в тази Мисия",
+                    "ideaId": "в тази Идея"
+                },
                 "assignTitle": "Добавяне на съществуваща Задача",
                 "assignSubtitle": "Изберете Задача от „Беклог“, вместо да създавате нова.",
                 "assignSearchPlaceholder": "Търсене на Задачи…",

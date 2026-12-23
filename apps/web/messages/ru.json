@@ -2514,6 +2514,15 @@
             "scopedSection": {
                 "addExisting": "Добавить существующую Задачу",
                 "newTask": "Новая задача",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> выполнено",
+                "openCount": "{count, plural, one {# открытая задача} few {# открытые задачи} many {# открытых задач} other {# открытой задачи}}",
+                "noneYet": "Задач пока нет",
+                "allComplete": "Все задачи выполнены",
+                "scopes": {
+                    "workId": "в этом Work",
+                    "missionId": "в этой Миссии",
+                    "ideaId": "в этой Идее"
+                },
                 "assignTitle": "Добавить существующую Задачу",
                 "assignSubtitle": "Выберите Задачу из своего бэклога вместо создания новой.",
                 "assignSearchPlaceholder": "Поиск Задач…",

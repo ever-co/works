@@ -2514,6 +2514,15 @@
             "scopedSection": {
                 "addExisting": "Додати наявне",
                 "newTask": "Нове завдання",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> виконано",
+                "openCount": "{count, plural, one {# відкрите завдання} few {# відкриті завдання} many {# відкритих завдань} other {# відкритого завдання}}",
+                "noneYet": "Завдань поки немає",
+                "allComplete": "Усі завдання виконано",
+                "scopes": {
+                    "workId": "у цьому Work",
+                    "missionId": "у цій Місії",
+                    "ideaId": "у цій Ідеї"
+                },
                 "assignTitle": "Додати наявне Завдання",
                 "assignSubtitle": "Оберіть Завдання зі свого беклогу замість створення нового.",
                 "assignSearchPlaceholder": "Пошук Завдань…",

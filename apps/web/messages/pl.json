@@ -2514,6 +2514,15 @@
             "scopedSection": {
                 "addExisting": "Dodaj istniejące",
                 "newTask": "Nowe Zadanie",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> ukończone",
+                "openCount": "{count, plural, one {# otwarte zadanie} few {# otwarte zadania} many {# otwartych zadań} other {# otwartego zadania}}",
+                "noneYet": "Nie ma jeszcze zadań",
+                "allComplete": "Wszystkie zadania ukończone",
+                "scopes": {
+                    "workId": "w tym Work",
+                    "missionId": "w tej Misji",
+                    "ideaId": "w tym Pomyśle"
+                },
                 "assignTitle": "Dodaj istniejące Zadanie",
                 "assignSubtitle": "Wybierz Zadanie ze swojego backlogu zamiast tworzyć nowe.",
                 "assignSearchPlaceholder": "Szukaj Zadań…",
