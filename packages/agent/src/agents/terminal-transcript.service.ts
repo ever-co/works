@@ -17,6 +17,7 @@ import {
     RETENTION_FOREVER,
     RETENTION_NONE,
 } from '../subscriptions/credits/entitlements.service';
+import { withoutNulCharacters } from '../utils/sanitize.util';
 import { redactTerminalText } from './terminal-transcript-redaction';
 
 /** One replayable transcript chunk as returned to a client. */
@@ -80,6 +81,18 @@ type RetentionSlot = { days: number; expiresAt: number };
  * worker transport flushes a batch roughly every 150ms and the tier
  * cannot meaningfully change mid-session.
  */
+/**
+ * A chunk's text as it is stored. Terminal output can carry a NUL character,
+ * which PostgreSQL refuses in a text column: one would lose the whole batch.
+ */
+function storableChunkText(text: string, maxChars: number): string {
+    const storable = withoutNulCharacters(text);
+    if (storable.length > maxChars) {
+        return storable.slice(0, maxChars);
+    }
+    return storable;
+}
+
 @Injectable()
 export class TerminalTranscriptService {
     private readonly logger = new Logger(TerminalTranscriptService.name);
@@ -153,7 +166,7 @@ export class TerminalTranscriptService {
                     runId,
                     seq: frame.seq,
                     direction: 'out',
-                    text: text.length > maxChars ? text.slice(0, maxChars) : text,
+                    text: storableChunkText(text, maxChars),
                     byteLength: decoded.byteLength,
                 });
             }
@@ -408,7 +421,7 @@ export class TerminalTranscriptService {
                     fleetSessionId,
                     seq: frame.seq,
                     direction: 'out' as const,
-                    text: text.length > maxChars ? text.slice(0, maxChars) : text,
+                    text: storableChunkText(text, maxChars),
                     byteLength: frame.data.byteLength,
                 });
             }
