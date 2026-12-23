@@ -6,6 +6,12 @@ const RESULT_COUNTS = [
     { key: 'worksUpdated', field: 'worksUpdated' },
     { key: 'worksSkipped', field: 'worksSkipped' },
     { key: 'pluginsImported', field: 'userPluginsImported' },
+    { key: 'agentsImported', field: 'agentsImported' },
+    { key: 'agentsSkipped', field: 'agentsSkipped' },
+    { key: 'skillsImported', field: 'skillsImported' },
+    { key: 'skillsSkipped', field: 'skillsSkipped' },
+    { key: 'tasksImported', field: 'tasksImported' },
+    { key: 'tasksSkipped', field: 'tasksSkipped' },
 ] as const satisfies readonly { key: string; field: keyof ImportResult }[];
 
 /** A message key under `dashboard.settings.data.import`. */

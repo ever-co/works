@@ -28,6 +28,34 @@ describe('importResultCounts', () => {
         ]);
     });
 
+    it('lists the Agents, Skills and Tasks a file restored or skipped', () => {
+        const counts = importResultCounts(
+            resultWith({
+                worksCreated: 1,
+                agentsImported: 2,
+                agentsSkipped: 1,
+                skillsImported: 0,
+                skillsSkipped: 4,
+                tasksImported: 5,
+                tasksSkipped: 0,
+            }),
+        );
+
+        expect(counts).toEqual([
+            { key: 'worksCreated', count: 1 },
+            { key: 'agentsImported', count: 2 },
+            { key: 'agentsSkipped', count: 1 },
+            { key: 'skillsSkipped', count: 4 },
+            { key: 'tasksImported', count: 5 },
+        ]);
+    });
+
+    it('lists no Agent, Skill or Task count for a file that carries none', () => {
+        const counts = importResultCounts(resultWith({ worksUpdated: 3 }));
+
+        expect(counts).toEqual([{ key: 'worksUpdated', count: 3 }]);
+    });
+
     it('lists nothing for an import that changed nothing', () => {
         expect(importResultCounts(resultWith({}))).toEqual([]);
     });
