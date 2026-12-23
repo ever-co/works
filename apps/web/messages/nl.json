@@ -3208,6 +3208,10 @@
                     "unknown": "geen controles gemeld"
                 },
                 "failingChecks": "Mislukt: {names}"
+            },
+            "templatesPage": {
+                "title": "Taaksjablonen",
+                "description": "Kant-en-klare Taakvormen (bugtriage, weekoverzicht, releasechecklist) waarvan status, labels en subtaken al zijn ingesteld."
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "Deze run openen"
             },
             "skillTitle": "Vaardigheid",
-            "slashCommands": "Slash-opdrachten van vaardigheden"
+            "slashCommands": "Slash-opdrachten van vaardigheden",
+            "templatesPage": {
+                "title": "Vaardigheidssjablonen",
+                "description": "Herbruikbare Vaardigheidsteksten (conventies, naslag, stijlgidsen) die je Agenten via bindingen kunnen gebruiken."
+            }
         },
         "templatesPage": {
             "title": "Sjablonen",

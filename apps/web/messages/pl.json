@@ -3208,6 +3208,10 @@
                     "unknown": "nie zgłoszono kontroli"
                 },
                 "failingChecks": "Niezaliczone: {names}"
+            },
+            "templatesPage": {
+                "title": "Szablony zadań",
+                "description": "Gotowe wzory Zadań (selekcja błędów, przegląd tygodnia, lista kontrolna wydania) z ustawionym już statusem, etykietami i podzadaniami."
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "Otwórz to uruchomienie"
             },
             "skillTitle": "Umiejętność",
-            "slashCommands": "Polecenia z ukośnikiem dla umiejętności"
+            "slashCommands": "Polecenia z ukośnikiem dla umiejętności",
+            "templatesPage": {
+                "title": "Szablony umiejętności",
+                "description": "Teksty Umiejętności do wielokrotnego użytku (konwencje, materiały źródłowe, przewodniki stylu), które Twoi Agenci mogą dołączać przez powiązania."
+            }
         },
         "templatesPage": {
             "title": "Szablony",

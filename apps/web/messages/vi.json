@@ -3208,6 +3208,10 @@
                     "unknown": "chưa có kết quả kiểm tra"
                 },
                 "failingChecks": "Không đạt: {names}"
+            },
+            "templatesPage": {
+                "title": "Mẫu Task",
+                "description": "Các mẫu Task dựng sẵn (phân loại lỗi, đánh giá hằng tuần, danh sách kiểm tra phát hành) với trạng thái, nhãn và task con đã được thiết lập."
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "Mở lượt chạy đó"
             },
             "skillTitle": "Skill",
-            "slashCommands": "Lệnh gạch chéo của Skill"
+            "slashCommands": "Lệnh gạch chéo của Skill",
+            "templatesPage": {
+                "title": "Mẫu Skill",
+                "description": "Nội dung Skill dùng lại được (quy ước, tài liệu tham khảo, hướng dẫn phong cách) mà Tác nhân của bạn có thể đưa vào qua ràng buộc."
+            }
         },
         "templatesPage": {
             "title": "Templates",

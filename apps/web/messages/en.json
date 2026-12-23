@@ -3454,6 +3454,10 @@
                     "unknown": "no checks reported"
                 },
                 "failingChecks": "Failing: {names}"
+            },
+            "templatesPage": {
+                "title": "Task templates",
+                "description": "Pre-built Task shapes — bug triage, weekly review, release checklist — with status / labels / sub-tasks already wired up."
             }
         },
         "skillsPage": {
@@ -3745,7 +3749,11 @@
                 "openRun": "Open that run"
             },
             "skillTitle": "Skill",
-            "slashCommands": "Skill slash commands"
+            "slashCommands": "Skill slash commands",
+            "templatesPage": {
+                "title": "Skill templates",
+                "description": "Reusable Skill bodies — conventions, references, style guides — your Agents can pull in via bindings."
+            }
         },
         "templatesPage": {
             "title": "Templates",

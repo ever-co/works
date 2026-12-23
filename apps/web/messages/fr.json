@@ -3239,6 +3239,10 @@
                     "unknown": "aucune vérification signalée"
                 },
                 "failingChecks": "En échec : {names}"
+            },
+            "templatesPage": {
+                "title": "Modèles de tâches",
+                "description": "Des modèles de Tâches prêts à l'emploi (tri des bugs, revue hebdomadaire, liste de contrôle de version) dont le statut, les étiquettes et les sous-tâches sont déjà configurés."
             }
         },
         "skillsPage": {
@@ -3530,7 +3534,11 @@
                 "openRun": "Ouvrir cette exécution"
             },
             "skillTitle": "Compétence",
-            "slashCommands": "Commandes slash des compétences"
+            "slashCommands": "Commandes slash des compétences",
+            "templatesPage": {
+                "title": "Modèles de compétences",
+                "description": "Des textes de Compétences réutilisables (conventions, références, guides de style) que vos Agents peuvent intégrer au moyen d'associations."
+            }
         },
         "templatesPage": {
             "title": "Modèles",

@@ -3208,6 +3208,10 @@
                     "unknown": "没有检查结果"
                 },
                 "failingChecks": "未通过：{names}"
+            },
+            "templatesPage": {
+                "title": "任务模板",
+                "description": "现成的任务模板（缺陷分类、每周回顾、发布清单），状态、标签和子任务均已设置好。"
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "打开该运行"
             },
             "skillTitle": "技能",
-            "slashCommands": "技能斜杠命令"
+            "slashCommands": "技能斜杠命令",
+            "templatesPage": {
+                "title": "技能模板",
+                "description": "可重复使用的技能内容（约定、参考资料、风格指南），你的代理可以通过绑定来引入。"
+            }
         },
         "templatesPage": {
             "title": "模板",

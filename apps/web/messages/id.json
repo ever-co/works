@@ -3208,6 +3208,10 @@
                     "unknown": "tidak ada pemeriksaan yang dilaporkan"
                 },
                 "failingChecks": "Gagal: {names}"
+            },
+            "templatesPage": {
+                "title": "Template tugas",
+                "description": "Bentuk Tugas siap pakai (triase bug, tinjauan mingguan, daftar periksa rilis) dengan status, label, dan subtugas yang sudah diatur."
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "Buka eksekusi itu"
             },
             "skillTitle": "Keterampilan",
-            "slashCommands": "Perintah garis miring untuk keterampilan"
+            "slashCommands": "Perintah garis miring untuk keterampilan",
+            "templatesPage": {
+                "title": "Templat keterampilan",
+                "description": "Teks Keterampilan yang dapat dipakai ulang (konvensi, referensi, panduan gaya) yang dapat disertakan Agen Anda melalui penyambungan."
+            }
         },
         "templatesPage": {
             "title": "Templat",

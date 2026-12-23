@@ -3208,6 +3208,10 @@
                     "unknown": "nenhuma verificação informada"
                 },
                 "failingChecks": "Com falha: {names}"
+            },
+            "templatesPage": {
+                "title": "Modelos de tarefa",
+                "description": "Modelos de Tarefas já prontos (triagem de bugs, revisão semanal, checklist de lançamento), com status, etiquetas e subtarefas já configurados."
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "Abrir essa execução"
             },
             "skillTitle": "Habilidade",
-            "slashCommands": "Comandos de barra das habilidades"
+            "slashCommands": "Comandos de barra das habilidades",
+            "templatesPage": {
+                "title": "Modelos de habilidades",
+                "description": "Textos de Habilidades reutilizáveis (convenções, referências, guias de estilo) que seus Agentes podem incluir por meio de vinculações."
+            }
         },
         "templatesPage": {
             "title": "Modelos",

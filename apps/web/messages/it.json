@@ -3208,6 +3208,10 @@
                     "unknown": "nessun controllo segnalato"
                 },
                 "failingChecks": "Non riusciti: {names}"
+            },
+            "templatesPage": {
+                "title": "Modelli di task",
+                "description": "Modelli di Task già pronti (smistamento dei bug, revisione settimanale, checklist di rilascio) con stato, etichette e sotto-task già configurati."
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "Apri quell'esecuzione"
             },
             "skillTitle": "Competenza",
-            "slashCommands": "Comandi slash delle competenze"
+            "slashCommands": "Comandi slash delle competenze",
+            "templatesPage": {
+                "title": "Modelli di competenze",
+                "description": "Testi di Competenze riutilizzabili (convenzioni, riferimenti, guide di stile) che i tuoi Agenti possono includere tramite collegamenti."
+            }
         },
         "templatesPage": {
             "title": "Modelli",

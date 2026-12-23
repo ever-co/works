@@ -3239,6 +3239,10 @@
                     "unknown": "sin comprobaciones"
                 },
                 "failingChecks": "Con fallos: {names}"
+            },
+            "templatesPage": {
+                "title": "Plantillas de tareas",
+                "description": "Modelos de Tareas ya preparados (clasificación de errores, revisión semanal, lista de publicación) con el estado, las etiquetas y las subtareas configurados."
             }
         },
         "skillsPage": {
@@ -3530,7 +3534,11 @@
                 "openRun": "Abrir esa ejecución"
             },
             "skillTitle": "Habilidad",
-            "slashCommands": "Comandos de barra de las habilidades"
+            "slashCommands": "Comandos de barra de las habilidades",
+            "templatesPage": {
+                "title": "Plantillas de habilidades",
+                "description": "Textos de Habilidades reutilizables (convenciones, referencias, guías de estilo) que tus Agentes pueden incorporar mediante vínculos."
+            }
         },
         "templatesPage": {
             "title": "Plantillas",

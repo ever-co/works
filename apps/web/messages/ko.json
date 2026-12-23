@@ -3208,6 +3208,10 @@
                     "unknown": "보고된 검사 없음"
                 },
                 "failingChecks": "실패: {names}"
+            },
+            "templatesPage": {
+                "title": "작업 템플릿",
+                "description": "상태, 라벨, 하위 작업이 이미 설정된 작업 틀입니다(버그 분류, 주간 검토, 릴리스 체크리스트)."
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "해당 실행 열기"
             },
             "skillTitle": "기술",
-            "slashCommands": "기술 슬래시 명령어"
+            "slashCommands": "기술 슬래시 명령어",
+            "templatesPage": {
+                "title": "기술 템플릿",
+                "description": "에이전트가 바인딩을 통해 가져다 쓸 수 있는 재사용 가능한 기술 텍스트입니다(규칙, 참고 자료, 스타일 가이드)."
+            }
         },
         "templatesPage": {
             "title": "템플릿",

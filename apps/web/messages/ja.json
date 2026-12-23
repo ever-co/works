@@ -3208,6 +3208,10 @@
                     "unknown": "報告されたチェックなし"
                 },
                 "failingChecks": "失敗: {names}"
+            },
+            "templatesPage": {
+                "title": "タスクテンプレート",
+                "description": "ステータス、ラベル、サブタスクが設定済みの、すぐに使えるタスクのひな形です（バグの仕分け、週次レビュー、リリースのチェックリスト）。"
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "その実行を開く"
             },
             "skillTitle": "スキル",
-            "slashCommands": "スキルのスラッシュコマンド"
+            "slashCommands": "スキルのスラッシュコマンド",
+            "templatesPage": {
+                "title": "スキルテンプレート",
+                "description": "エージェントがバインドを通じて取り込める、再利用可能なスキルの文章です（規約、参考資料、スタイルガイド）。"
+            }
         },
         "templatesPage": {
             "title": "テンプレート",

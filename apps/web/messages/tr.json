@@ -3208,6 +3208,10 @@
                     "unknown": "bildirilen kontrol yok"
                 },
                 "failingChecks": "Başarısız: {names}"
+            },
+            "templatesPage": {
+                "title": "Görev şablonları",
+                "description": "Durumu, etiketleri ve alt görevleri önceden ayarlanmış hazır Görev kalıpları (hata ayıklama sıralaması, haftalık değerlendirme, sürüm kontrol listesi)."
             }
         },
         "skillsPage": {
@@ -3499,7 +3503,11 @@
                 "openRun": "O çalıştırmayı aç"
             },
             "skillTitle": "Yetenek",
-            "slashCommands": "Yetenek eğik çizgi komutları"
+            "slashCommands": "Yetenek eğik çizgi komutları",
+            "templatesPage": {
+                "title": "Yetenek şablonları",
+                "description": "Ajanlarınızın bağlantılarla kullanabileceği, yeniden kullanılabilir Yetenek metinleri (kurallar, kaynaklar, stil kılavuzları)."
+            }
         },
         "templatesPage": {
             "title": "Şablonlar",

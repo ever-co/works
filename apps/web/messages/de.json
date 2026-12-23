@@ -3239,6 +3239,10 @@
                     "unknown": "keine Prüfungen gemeldet"
                 },
                 "failingChecks": "Fehlgeschlagen: {names}"
+            },
+            "templatesPage": {
+                "title": "Aufgabenvorlagen",
+                "description": "Fertige Aufgabenformen (Fehlersichtung, Wochenrückblick, Release-Checkliste), bei denen Status, Labels und Unteraufgaben schon eingerichtet sind."
             }
         },
         "skillsPage": {
@@ -3530,7 +3534,11 @@
                 "openRun": "Diese Ausführung öffnen"
             },
             "skillTitle": "Fähigkeit",
-            "slashCommands": "Slash-Befehle der Fähigkeiten"
+            "slashCommands": "Slash-Befehle der Fähigkeiten",
+            "templatesPage": {
+                "title": "Fähigkeitsvorlagen",
+                "description": "Wiederverwendbare Fähigkeitstexte (Konventionen, Referenzen, Styleguides), die Ihre Agenten über Bindungen einbeziehen können."
+            }
         },
         "templatesPage": {
             "title": "Vorlagen",
