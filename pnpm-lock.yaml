@@ -1999,8 +1999,8 @@ importers:
   packages/plugins/codex:
     dependencies:
       tar:
-        specifier: ^8.1.3
-        version: 8.1.3
+        specifier: ^8.1.12
+        version: 8.1.12
     devDependencies:
       '@ever-works/plugin':
         specifier: workspace:*
@@ -3456,8 +3456,8 @@ importers:
         specifier: ^1.0.11
         version: 1.0.11
       tar:
-        specifier: ^8.1.3
-        version: 8.1.3
+        specifier: ^8.1.12
+        version: 8.1.12
     devDependencies:
       '@ever-works/plugin':
         specifier: workspace:*
@@ -21653,8 +21653,8 @@ packages:
     resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
-  tar@8.1.3:
-    resolution: {integrity: sha512-fHIMw03Uyq1N9ZKZhNjz3lEgr/vvZ8FtkVMxkXVSNFnNGZiSeEelLsP3RkVEq8kZbyT7u8schJSKAuMZpyOIEg==}
+  tar@8.1.12:
+    resolution: {integrity: sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w==}
     engines: {node: '>=22'}
 
   tdigest@0.1.2:
@@ -43643,7 +43643,7 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
-  tar@8.1.3: {}
+  tar@8.1.12: {}
 
   tdigest@0.1.2:
     dependencies:
