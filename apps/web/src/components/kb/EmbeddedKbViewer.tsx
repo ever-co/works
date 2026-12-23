@@ -93,7 +93,7 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                     ) : null}
                     <span
                         dir="auto"
-                        className="ml-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60 truncate max-w-[60%]"
+                        className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60 truncate max-w-[60%]"
                     >
                         {doc.path}
                     </span>

@@ -234,7 +234,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                     data-testid="kb-workbench-review-link"
                     aria-label={t('review.navAria', { count: proposedCount })}
                     className={cn(
-                        'ml-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors',
+                        'ms-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors',
                         proposedCount > 0
                             ? 'text-amber-700 hover:bg-amber-500/10 dark:text-amber-300'
                             : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-muted-dark/70 dark:hover:bg-card-primary-dark/40',
@@ -463,7 +463,7 @@ function KbTreeGroup({
                 <span className="ms-auto text-text-muted/60">({docs.length})</span>
             </button>
             {open ? (
-                <ul className="ml-2 flex flex-col gap-0.5 border-l border-border/60 pl-2 dark:border-border-dark/60">
+                <ul className="ms-2 flex flex-col gap-0.5 border-s border-border/60 ps-2 dark:border-border-dark/60">
                     {docs.map((doc) => {
                         const isActive = currentDocPath === doc.path;
                         return (
@@ -689,7 +689,7 @@ function KbFacetBar({
                         type="button"
                         onClick={onClear}
                         data-testid="kb-workbench-facet-clear"
-                        className="ml-auto text-[11px] font-medium text-primary hover:underline"
+                        className="ms-auto text-[11px] font-medium text-primary hover:underline"
                     >
                         {labels.clear}
                     </button>
