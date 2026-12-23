@@ -9,6 +9,7 @@ import {
     appEnvPatternCacheSize,
     clearAppEnvPatternCache,
     compileAppEnvPattern,
+    createAppEnvPatternAllowance,
     isAppEnvPatternError,
     validateAppEnvValue,
 } from '../validation';
@@ -484,6 +485,55 @@ describe('AppEnv validation (T11, plan §4.4:404-411)', () => {
             expect(validateAppEnvValue('P', '', { pattern: '' })).toEqual({ ok: true });
             const notEmpty = validateAppEnvValue('P', 'x', { pattern: '' });
             expect(notEmpty.ok === false && notEmpty.code).toBe('patternMismatch');
+        });
+    });
+
+    describe('how large a pattern may be', () => {
+        const UNSUPPORTED = expect.objectContaining({ code: 'patternUnsupported' });
+        const LONGEST_VALUE = 'a'.repeat(APP_ENV_VALUE_MAX_BYTES);
+
+        it.each(['^[0-9a-f]{64}$', '^[a-z0-9-]{1,80}$', '^https?://[^\\s/?#]+$', '^\\w+$'])(
+            '%s checks a value of the full length',
+            (pattern) => {
+                const result = validateAppEnvValue('APP_LABEL', LONGEST_VALUE, { pattern });
+                expect(result.ok).toBe(pattern === '^\\w+$');
+            },
+        );
+
+        it('a pattern with long counts checks a value as long as its counts', () => {
+            const pattern = '^[a-z]{1,1000}$';
+            expect(validateAppEnvValue('APP_LABEL', 'a'.repeat(1000), { pattern })).toEqual({
+                ok: true,
+            });
+        });
+
+        it('a pattern that is too large is not run', () => {
+            const pattern = '\\w{0,1000}'.repeat(6);
+            expect(() => validateAppEnvValue('APP_LABEL', 'abc', { pattern })).toThrow(UNSUPPORTED);
+        });
+
+        it('a larger pattern is not run on a value that is far longer than its counts', () => {
+            const pattern = '^[a-z]{1,1000}$';
+            expect(() => validateAppEnvValue('APP_LABEL', LONGEST_VALUE, { pattern })).toThrow(
+                UNSUPPORTED,
+            );
+        });
+
+        it('the values of one request share what larger patterns may use', () => {
+            const patternAllowance = createAppEnvPatternAllowance();
+            const check = (pattern: string) =>
+                validateAppEnvValue(
+                    'APP_LABEL',
+                    'a'.repeat(1000),
+                    { pattern },
+                    { patternAllowance },
+                );
+
+            for (let index = 0; index < 7; index += 1) {
+                expect(check('^[a-z]{1,1000}$')).toEqual({ ok: true });
+            }
+            expect(() => check('^[a-z]{1,1000}$')).toThrow(UNSUPPORTED);
+            expect(check('^[a-z]+$')).toEqual({ ok: true });
         });
     });
 
