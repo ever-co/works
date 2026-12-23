@@ -81,6 +81,13 @@ describe('IntegrationKeysSection', () => {
         expect(table.textContent).toContain('scopeCount:{"count":2}');
     });
 
+    it('scrolls a table wider than the page, so the last buttons stay reachable', () => {
+        render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
+        const box = screen.getByTestId('integration-keys-table').parentElement;
+        expect(box).toHaveClass('overflow-x-auto');
+        expect(box).not.toHaveClass('overflow-hidden');
+    });
+
     it('the deep link opens the dialog with the Ever Gauzy preset (all but the opt-in scopes)', () => {
         render(
             <IntegrationKeysSection

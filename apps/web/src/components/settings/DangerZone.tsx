@@ -70,8 +70,8 @@ export function DangerZone({ user }: DangerZoneProps) {
             </div>
             <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark overflow-hidden">
                 <div className="p-5">
-                    <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div className="min-w-0 flex-1 basis-60">
                             <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                                 {t('export.title')}
                             </h3>
@@ -100,10 +100,10 @@ export function DangerZone({ user }: DangerZoneProps) {
                     <div
                         className={cn(
                             'flex items-start gap-4',
-                            showDeleteConfirm ? 'flex-col' : 'justify-between',
+                            showDeleteConfirm ? 'flex-col' : 'flex-wrap justify-between',
                         )}
                     >
-                        <div className="min-w-0 flex-1">
+                        <div className={cn('min-w-0 flex-1', !showDeleteConfirm && 'basis-60')}>
                             <h3 className="text-sm font-semibold text-danger">
                                 {t('delete.title')}
                             </h3>

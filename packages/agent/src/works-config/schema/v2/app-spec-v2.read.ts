@@ -37,7 +37,13 @@ import {
 } from '@ever-works/contracts/app-spec';
 import { RE2JS } from 're2js';
 import { describeIssue } from '../app-spec.issues';
-import { displayPathFor, pointerToPath, type AppSpecRuleContext } from '../app-spec.rules';
+import { APP_SPEC_PATTERN_MAX_SIZE, isAppSpecPatternTooLarge } from '../app-spec.pattern-size';
+import {
+    displayPathFor,
+    isRe2Pattern,
+    pointerToPath,
+    type AppSpecRuleContext,
+} from '../app-spec.rules';
 
 const ON_VALUES = new Set(['true', '1', 'on', 'yes', 'enabled']);
 
@@ -56,9 +62,11 @@ export function readAppSpecV2Switch(env: EnvLike = process.env): boolean {
 /**
  * Whether a pattern of the file finds a whole text, with the engine and the anchoring of the value check at run
  * time (`re2js`, `^(?:…)$`, APW-07), so the shared rules judge a generated value as the platform will. Undefined
- * when the engine cannot read the pattern: the shared rules then report `pattern_unsupported`.
+ * when the engine cannot read the pattern or it is too large: the shared rules then report `pattern_unsupported`,
+ * which {@link issueOf} turns into a warning for a pattern that is only too large.
  */
 function matchesPattern(pattern: string, text: string): boolean | undefined {
+    if (isAppSpecPatternTooLarge(pattern)) return undefined;
     try {
         return RE2JS.compile(`^(?:${pattern})$`).matches(text);
     } catch {
@@ -134,8 +142,45 @@ function displayPathOf(document: Readonly<Record<string, unknown>>, pointer: str
     return pointer.split('/').filter(Boolean).join(' › ');
 }
 
+/** The text at a JSON Pointer of the document, if there is one. */
+function textAt(document: unknown, pointer: string): string | undefined {
+    const keys = pointer
+        .split('/')
+        .slice(1)
+        .map((key) => key.replace(/~1/g, '/').replace(/~0/g, '~'));
+    const value = keys.reduce<unknown>(
+        (at, key) => (at as Record<string, unknown>)?.[key],
+        document,
+    );
+    return typeof value === 'string' ? value : undefined;
+}
+
+/** Whether only the size limit of this product rules a pattern out. The shared rules know no such limit. */
+function isOnlyTooLarge(issue: AppIssue, input: AppSpecV2ReadInput): boolean {
+    if (issue.code !== 'pattern_unsupported') return false;
+    const pattern = textAt(input.document, issue.path);
+    if (pattern === undefined) return false;
+    return isRe2Pattern(pattern) && isAppSpecPatternTooLarge(pattern);
+}
+
+/** This product's own finding, a warning as in version 1: the file stays valid. */
+function tooLargePatternIssueOf(pointer: string, input: AppSpecV2ReadInput): AppSpecV2Issue {
+    const params = { maxSize: APP_SPEC_PATTERN_MAX_SIZE };
+    return {
+        code: 'pattern_unsupported',
+        severity: 'warning',
+        path: pointerToPath(pointer),
+        pointer,
+        displayPath: displayPathOf(input.document, pointer),
+        ...input.positionOf(pointer),
+        params,
+        ...describeIssue('pattern_unsupported', params),
+    };
+}
+
 /** The issue of the shared rules unchanged, with the place in the file and its English sentence. */
 function issueOf(issue: AppIssue, input: AppSpecV2ReadInput): AppSpecV2Issue {
+    if (isOnlyTooLarge(issue, input)) return tooLargePatternIssueOf(issue.path, input);
     return {
         code: issue.code,
         ...(issue.rule === undefined ? {} : { rule: issue.rule }),

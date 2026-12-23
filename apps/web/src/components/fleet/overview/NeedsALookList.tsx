@@ -12,6 +12,7 @@ import { fetchFleetNeedsALookAction, type FleetActionResult } from '@/app/action
 import { absoluteTime, relativeTime } from '../fleet-hub.shared';
 import { captureFleetEvent } from '../fleet-telemetry';
 import { getNeedsALookCommand } from './needs-a-look-commands';
+import { needsALookActionKey } from './needs-a-look-labels';
 
 const SEVERITY_DOT: Readonly<Record<NeedsALookItem['severity'], string>> = {
     critical: 'bg-danger',
@@ -85,6 +86,11 @@ export function NeedsALookList({
                 setError(t('failed'));
             }
         });
+    };
+
+    const actionLabel = (label: string) => {
+        const key = needsALookActionKey(label);
+        return key ? t(`actions.${key}`) : label;
     };
 
     const runCommand = (item: NeedsALookItem) => {
@@ -256,7 +262,7 @@ export function NeedsALookList({
                                         }
                                         data-testid="fleet-needs-a-look-action"
                                     >
-                                        {item.action.label}
+                                        {actionLabel(item.action.label)}
                                     </Link>
                                 ) : command ? (
                                     <button
@@ -266,7 +272,7 @@ export function NeedsALookList({
                                         disabled={isPending || running === item.id}
                                         data-testid="fleet-needs-a-look-action"
                                     >
-                                        {item.action?.label}
+                                        {item.action && actionLabel(item.action.label)}
                                     </button>
                                 ) : null}
                             </li>

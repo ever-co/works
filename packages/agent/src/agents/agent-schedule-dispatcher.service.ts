@@ -26,6 +26,8 @@ export interface AgentDispatchSummary {
     skipped: number;
     failed: number;
     recoveredStuck: number;
+    /** Scheduled Agents that had no next heartbeat and got one back this sweep. */
+    restoredSchedules: number;
     entries: AgentDispatchEntry[];
 }
 
@@ -68,6 +70,7 @@ function emptyDispatchSummary(limit: number): AgentDispatchSummary {
         skipped: 0,
         failed: 0,
         recoveredStuck: 0,
+        restoredSchedules: 0,
         entries: [],
     };
 }
@@ -327,7 +330,7 @@ export class AgentScheduleDispatcherService {
         }
 
         const recoveredStuck = await this.recoverStuckRunning();
-        await this.restoreLostSchedules(limit);
+        const restoredSchedules = await this.restoreLostSchedules(limit);
 
         const heartbeatTrigger = this.resolveTrigger(trigger);
         if (!heartbeatTrigger) {
@@ -337,7 +340,7 @@ export class AgentScheduleDispatcherService {
             this.logger.warn(
                 'No heartbeat trigger can enqueue runs (none passed, none bound), no Agent claimed this sweep',
             );
-            return { ...emptyDispatchSummary(limit), recoveredStuck };
+            return { ...emptyDispatchSummary(limit), recoveredStuck, restoredSchedules };
         }
 
         const due = await this.agentRepository.findDueForHeartbeat(limit);
@@ -348,6 +351,7 @@ export class AgentScheduleDispatcherService {
             skipped: 0,
             failed: 0,
             recoveredStuck,
+            restoredSchedules,
             entries: [],
         };
 
