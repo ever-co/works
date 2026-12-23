@@ -149,7 +149,7 @@ export function useChatAttachments() {
                             url: res.url,
                             mimeType: res.mimeType,
                             ref: {
-                                name: res.filename || file.name,
+                                name: file.name || res.filename,
                                 url: res.url,
                                 mimeType: res.mimeType,
                                 kind: 'upload',

@@ -38,6 +38,9 @@ const FIRST_BLOCK =
 
 const ATTACHMENT_LINE = /^- (.*?)(?: \(([\w.+-]+\/[^()]+)\))? — (\S+)$/;
 
+/** A line break that `sanitizeName` leaves in place. */
+const NEXT_LINE = /\u0085/g;
+
 /**
  * Render attachment references as a fenced block appended to the user turn.
  *
@@ -58,7 +61,7 @@ const ATTACHMENT_LINE = /^- (.*?)(?: \(([\w.+-]+\/[^()]+)\))? — (\S+)$/;
 export function formatAttachmentsBlock(refs: ReadonlyArray<ChatAttachmentRef>): string {
     if (refs.length === 0) return '';
     const lines = refs.map((r) => {
-        const name = sanitizeName(r.name, 200) || 'attachment';
+        const name = sanitizeName(r.name.replace(NEXT_LINE, ' '), 200) || 'attachment';
         const mime = r.mimeType ? ` (${r.mimeType.replace(/[\r\n]+/g, ' ')})` : '';
         const url = (r.url || '').replace(/[\r\n]+/g, ' ');
         return `- ${name}${mime} — ${url}`;
