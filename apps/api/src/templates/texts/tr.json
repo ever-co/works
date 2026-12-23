@@ -18,7 +18,7 @@
         "introNoName": "{appName} hesabınızın şifresini sıfırlamak için bir istek aldık. Yeni bir şifre oluşturmak için aşağıdaki düğmeye tıklayın.",
         "button": "Şifreyi sıfırla",
         "expiry": "Güvenlik nedeniyle bu bağlantının süresi {expiresIn} içinde dolar.",
-        "ignore": "Bu isteği siz mi yapmadınız? Bu e-postayı yok sayabilirsiniz.",
+        "ignore": "Bu isteği siz yapmadınız mı? Bu e-postayı yok sayabilirsiniz.",
         "unchanged": "Yukarıdaki düğmeye tıklamadığınız sürece şifreniz değişmez.",
         "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
     },
@@ -30,7 +30,7 @@
         "introNoName": "{appName} hesabınıza giriş yapmak için aşağıdaki düğmeye tıklayın. Şifreye gerek yok.",
         "button": "{appName} hesabına giriş yap",
         "expiry": "Bu bağlantının süresi {expiresIn} içinde dolar ve yalnızca bir kez kullanılabilir.",
-        "ignore": "Bu isteği siz mi yapmadınız? Bu e-postayı yok sayabilirsiniz.",
+        "ignore": "Bu isteği siz yapmadınız mı? Bu e-postayı yok sayabilirsiniz.",
         "mistake": "Biri e-posta adresinizi yanlışlıkla yazmış olabilir.",
         "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
     },

@@ -37,8 +37,8 @@
     "welcome": {
         "subject": "Chào mừng bạn đến với {appName}!",
         "byline": "của {companyOwner}",
-        "heading": "Tất cả đã xong, {firstName}!",
-        "headingNoName": "Tất cả đã xong!",
+        "heading": "Mọi thứ đã sẵn sàng, {firstName}!",
+        "headingNoName": "Mọi thứ đã sẵn sàng!",
         "intro": "Tài khoản của bạn đã sẵn sàng. Bắt đầu xây dựng với AI chỉ trong vài phút.",
         "stepsTitle": "Bắt đầu với 3 bước đơn giản:",
         "step1Title": "1. Tạo Work đầu tiên của bạn",
