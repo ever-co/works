@@ -835,3 +835,19 @@ describe('FleetNodeDrawer — clear limit now', () => {
         expect(onClearModelThrottle).toHaveBeenCalledWith('claude-code');
     });
 });
+
+describe('FleetNodeDrawer on a phone', () => {
+    it('puts a button that finds no room on the next line instead of outside the panel', () => {
+        renderDrawer();
+
+        expect(screen.getByTestId('fleet-node-limits-clear').parentElement).toHaveClass(
+            'flex-wrap',
+        );
+        const tagRow = screen.getByTestId('fleet-capability-save').parentElement;
+        expect(tagRow).toHaveClass('flex-wrap');
+        expect(tagRow?.firstElementChild).toHaveClass('min-w-40', 'flex-1');
+        expect(tagRow?.firstElementChild).toContainElement(
+            screen.getByTestId('fleet-capability-input'),
+        );
+    });
+});
