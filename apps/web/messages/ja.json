@@ -5051,6 +5051,18 @@
                     "signInRefused": "{provider} でのサインインが拒否されました",
                     "appReadAppWorks": "{app} があなたの App Works を読み取りました",
                     "providerSettingsChanged": "{provider} の設定を変更しました"
+                },
+                "knowledge": {
+                    "moved": "{title}: {from} から {to} に移動",
+                    "edited": "{title}: 編集",
+                    "archived": "{title}: アーカイブ",
+                    "unarchived": "{title}: アーカイブ解除",
+                    "deleted": "{title}: 削除",
+                    "createdFromUpload": "{title}: アップロードしたファイルから作成",
+                    "filed": "{title}: フォルダーに登録",
+                    "unfiled": "{title}: 未分類に移動",
+                    "exported": "{title}: エクスポート",
+                    "linksUpdated": "{title}: {count, plural, other {# 件のドキュメント}}のリンクを更新"
                 }
             },
             "pagination": {

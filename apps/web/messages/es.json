@@ -5292,6 +5292,18 @@
                     "signInRefused": "Inicio de sesión con {provider} rechazado",
                     "appReadAppWorks": "{app} leyó tus App Works",
                     "providerSettingsChanged": "Ajustes de {provider} cambiados"
+                },
+                "knowledge": {
+                    "moved": "{title}: Movido de {from} a {to}",
+                    "edited": "{title}: Editado",
+                    "archived": "{title}: Archivado",
+                    "unarchived": "{title}: Desarchivado",
+                    "deleted": "{title}: Eliminado",
+                    "createdFromUpload": "{title}: Creado a partir de un archivo subido",
+                    "filed": "{title}: Clasificado en una carpeta",
+                    "unfiled": "{title}: Sacado de la carpeta",
+                    "exported": "{title}: Exportado",
+                    "linksUpdated": "{title}: Enlaces actualizados en {count, plural, one {# documento} other {# documentos}}"
                 }
             },
             "pagination": {

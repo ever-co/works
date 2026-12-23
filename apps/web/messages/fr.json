@@ -5292,6 +5292,18 @@
                     "signInRefused": "Connexion avec {provider} refusée",
                     "appReadAppWorks": "{app} a lu vos App Works",
                     "providerSettingsChanged": "Paramètres de {provider} modifiés"
+                },
+                "knowledge": {
+                    "moved": "{title} : Déplacé de {from} à {to}",
+                    "edited": "{title} : Modifié",
+                    "archived": "{title} : Archivé",
+                    "unarchived": "{title} : Désarchivé",
+                    "deleted": "{title} : Supprimé",
+                    "createdFromUpload": "{title} : Créé à partir d’un fichier téléversé",
+                    "filed": "{title} : Classé dans un dossier",
+                    "unfiled": "{title} : Retiré du dossier",
+                    "exported": "{title} : Exporté",
+                    "linksUpdated": "{title} : Liens mis à jour dans {count, plural, one {# document} other {# documents}}"
                 }
             },
             "pagination": {

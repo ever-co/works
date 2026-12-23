@@ -5292,6 +5292,18 @@
                     "signInRefused": "Влизането с {provider} е отказано",
                     "appReadAppWorks": "{app} прочете вашите App Works",
                     "providerSettingsChanged": "Настройките на {provider} са променени"
+                },
+                "knowledge": {
+                    "moved": "{title}: Преместен от {from} в {to}",
+                    "edited": "{title}: Редактиран",
+                    "archived": "{title}: Архивиран",
+                    "unarchived": "{title}: Разархивиран",
+                    "deleted": "{title}: Изтрит",
+                    "createdFromUpload": "{title}: Създаден от качен файл",
+                    "filed": "{title}: Подреден в папка",
+                    "unfiled": "{title}: Премахнат от папката",
+                    "exported": "{title}: Експортиран",
+                    "linksUpdated": "{title}: Връзките са актуализирани в {count, plural, one {# документ} other {# документа}}"
                 }
             },
             "pagination": {

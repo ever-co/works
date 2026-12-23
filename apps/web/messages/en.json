@@ -5623,6 +5623,18 @@
                     "signInRefused": "Sign-in with {provider} refused",
                     "appReadAppWorks": "{app} read your App Works",
                     "providerSettingsChanged": "{provider} settings changed"
+                },
+                "knowledge": {
+                    "moved": "{title}: Moved from {from} to {to}",
+                    "edited": "{title}: Edited",
+                    "archived": "{title}: Archived",
+                    "unarchived": "{title}: Unarchived",
+                    "deleted": "{title}: Deleted",
+                    "createdFromUpload": "{title}: Created from an uploaded file",
+                    "filed": "{title}: Filed in a folder",
+                    "unfiled": "{title}: Taken out of its folder",
+                    "exported": "{title}: Exported",
+                    "linksUpdated": "{title}: Links updated in {count, plural, one {# document} other {# documents}}"
                 }
             },
             "pagination": {

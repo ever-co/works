@@ -5051,6 +5051,18 @@
                     "signInRefused": "Đăng nhập bằng {provider} bị từ chối",
                     "appReadAppWorks": "{app} đã đọc các App Works của bạn",
                     "providerSettingsChanged": "Đã thay đổi cài đặt {provider}"
+                },
+                "knowledge": {
+                    "moved": "{title}: Đã chuyển từ {from} sang {to}",
+                    "edited": "{title}: Đã chỉnh sửa",
+                    "archived": "{title}: Đã lưu trữ",
+                    "unarchived": "{title}: Đã bỏ lưu trữ",
+                    "deleted": "{title}: Đã xóa",
+                    "createdFromUpload": "{title}: Đã tạo từ tệp được tải lên",
+                    "filed": "{title}: Đã xếp vào thư mục",
+                    "unfiled": "{title}: Đã đưa ra khỏi thư mục",
+                    "exported": "{title}: Đã xuất",
+                    "linksUpdated": "{title}: Đã cập nhật liên kết trong {count, plural, other {# tài liệu}}"
                 }
             },
             "pagination": {

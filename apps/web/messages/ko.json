@@ -5051,6 +5051,18 @@
                     "signInRefused": "{provider} 로그인이 거부됨",
                     "appReadAppWorks": "{app}이(가) 내 App Works를 읽음",
                     "providerSettingsChanged": "{provider} 설정 변경됨"
+                },
+                "knowledge": {
+                    "moved": "{title}: {from}에서 {to}(으)로 이동됨",
+                    "edited": "{title}: 편집됨",
+                    "archived": "{title}: 보관됨",
+                    "unarchived": "{title}: 보관 해제됨",
+                    "deleted": "{title}: 삭제됨",
+                    "createdFromUpload": "{title}: 업로드한 파일에서 생성됨",
+                    "filed": "{title}: 폴더에 분류됨",
+                    "unfiled": "{title}: 미분류로 이동됨",
+                    "exported": "{title}: 내보냄",
+                    "linksUpdated": "{title}: 문서 {count, plural, other {#개}}의 링크 업데이트됨"
                 }
             },
             "pagination": {
