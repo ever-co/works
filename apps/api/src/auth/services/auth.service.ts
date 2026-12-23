@@ -205,7 +205,12 @@ export class AuthService {
         }
     }
 
-    async validateSocialUser(socialUser: SocialAuthUser) {
+    /**
+     * `locale`: the language of the web page the sign-in came from (null for other
+     * clients). A new account starts with it, so its welcome e-mail is written in it,
+     * and an existing account takes it again, as at every sign-in from the web.
+     */
+    async validateSocialUser(socialUser: SocialAuthUser, locale: EmailLocale | null = null) {
         const isTrustedEmail = socialUser.emailVerified === true;
         const displayName = socialUser.displayName || socialUser.email.split('@')[0];
 
@@ -260,7 +265,7 @@ export class AuthService {
         if (!user) {
             const hashedPassword = await this.randomHashedPassword();
 
-            user = await this.userRepository.create({
+            const newUser: Partial<User> = {
                 username: socialUser.username || displayName,
                 email: socialUser.email,
                 password: hashedPassword,
@@ -269,7 +274,11 @@ export class AuthService {
                 emailVerified: isTrustedEmail,
                 isActive: true,
                 lastLoginAt: new Date(),
-            });
+            };
+            if (locale) {
+                newUser.locale = locale;
+            }
+            user = await this.userRepository.create(newUser);
 
             if (isTrustedEmail) {
                 this.eventEmitter.emit(
@@ -309,13 +318,17 @@ export class AuthService {
             // Reached through the link, the provider may now report another one.
             const sameEmail =
                 (user.email ?? '').trim().toLowerCase() === socialUser.email.trim().toLowerCase();
-            user = await this.userRepository.updateForSocialAuth(user.id, {
+            const changes: Partial<User> = {
                 username: socialUser.username || user.username || displayName,
                 avatar: socialUser.avatar || user.avatar,
                 registrationProvider: socialUser.provider,
                 emailVerified: user.emailVerified || (isTrustedEmail && sameEmail),
                 lastLoginAt: new Date(),
-            });
+            };
+            if (locale) {
+                changes.locale = locale;
+            }
+            user = await this.userRepository.updateForSocialAuth(user.id, changes);
         }
 
         await this.authAccountRepository.upsertProviderAccount({

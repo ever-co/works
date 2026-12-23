@@ -269,6 +269,51 @@ describe('AuthService', () => {
             expect(result).toBe(created);
         });
 
+        it('starts a new account in the language of the page, before its welcome e-mail goes out', async () => {
+            userRepo.findByEmailForSocialAuth.mockResolvedValue(null);
+            userRepo.create.mockImplementation(async (data) => ({ id: 'u-new', ...data }) as any);
+            authAccountRepo.upsertProviderAccount.mockResolvedValue({} as any);
+            jest.spyOn(bcrypt, 'hash').mockResolvedValue('hashed' as never);
+
+            await service.validateSocialUser(socialUser() as any, 'ar');
+
+            expect(userRepo.create).toHaveBeenCalledWith(expect.objectContaining({ locale: 'ar' }));
+            const welcome = emitter.emit.mock.calls[0][1] as UserConfirmedEvent;
+            expect(welcome.user.locale).toBe('ar');
+        });
+
+        it('creates a new account without a language when the client sent none', async () => {
+            userRepo.findByEmailForSocialAuth.mockResolvedValue(null);
+            userRepo.create.mockResolvedValue({ id: 'u-new' } as any);
+            authAccountRepo.upsertProviderAccount.mockResolvedValue({} as any);
+            jest.spyOn(bcrypt, 'hash').mockResolvedValue('hashed' as never);
+
+            await service.validateSocialUser(socialUser() as any);
+
+            expect(userRepo.create.mock.calls[0][0]).not.toHaveProperty('locale');
+        });
+
+        it('gives an existing account the language of the page it signs in from', async () => {
+            authAccountRepo.findProviderAccountByAccountId.mockResolvedValue({
+                userId: 'u1',
+            } as any);
+            userRepo.findByIdForSocialAuth.mockResolvedValue({
+                id: 'u1',
+                email: 'sa@b.co',
+                emailVerified: true,
+                isActive: true,
+            } as any);
+            userRepo.updateForSocialAuth.mockResolvedValue({ id: 'u1' } as any);
+            authAccountRepo.upsertProviderAccount.mockResolvedValue({} as any);
+
+            await service.validateSocialUser(socialUser() as any, 'de');
+
+            expect(userRepo.updateForSocialAuth).toHaveBeenCalledWith(
+                'u1',
+                expect.objectContaining({ locale: 'de' }),
+            );
+        });
+
         it('does NOT emit UserConfirmedEvent when emailVerified is false', async () => {
             userRepo.findByEmailForSocialAuth.mockResolvedValue(null);
             userRepo.create.mockResolvedValue({ id: 'u-new', email: 'x' } as any);
