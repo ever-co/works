@@ -97,13 +97,17 @@ describe('shareBarWidth', () => {
 
 describe('formatSharePercent', () => {
     it('drops the decimal on whole numbers and keeps one otherwise', () => {
-        expect(formatSharePercent(25)).toBe('25%');
-        expect(formatSharePercent(33.3)).toBe('33.3%');
-        expect(formatSharePercent(33.34)).toBe('33.3%');
+        expect(formatSharePercent(25, 'en')).toBe('25%');
+        expect(formatSharePercent(33.3, 'en')).toBe('33.3%');
+        expect(formatSharePercent(33.34, 'en')).toBe('33.3%');
+    });
+
+    it('writes the decimal sign of the page', () => {
+        expect(formatSharePercent(33.34, 'de')).toBe('33,3%');
     });
 
     it('never renders NaN%', () => {
-        expect(formatSharePercent(Number.NaN)).toBe('0%');
+        expect(formatSharePercent(Number.NaN, 'en')).toBe('0%');
     });
 });
 
