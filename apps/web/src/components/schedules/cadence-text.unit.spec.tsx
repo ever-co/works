@@ -80,7 +80,7 @@ describe('useCadenceText', () => {
         ['de', '17 */2 * * *', 'Alle 2 Stunden, jeweils in Minute 17'],
         ['de', '0 9 1 * *', 'Monatlich am 1. um 09:00'],
         ['fr', '0 9 * * 1,3', 'Lundi et mercredi à 09:00'],
-        ['fr', 'FREQ=WEEKLY;INTERVAL=2;BYDAY=MO', 'Toutes les 2 semaines : lundi'],
+        ['fr', 'FREQ=WEEKLY;INTERVAL=2;BYDAY=MO', 'Toutes les 2 semaines\u00a0: lundi'],
         ['ru', '*/2 * * * *', 'Каждые 2 минуты'],
         ['ru', '*/5 * * * *', 'Каждые 5 минут'],
         ['ru', '0 9 * * 3', 'Каждую среду в 09:00'],
