@@ -165,6 +165,10 @@ export function JobRuntimeSettings({
         config.providerId !== null &&
         !availableProviders.includes(config.providerId);
     const noProvidersAvailable = availableProviders.length === 0;
+    let savedProviderName = t('readout.providerNone');
+    if (config.providerId) {
+        savedProviderName = jobRuntimeProviderLabel(config.providerId, nodeProviderName);
+    }
 
     const handleSave = () => {
         if (needsCredentials && !credentialsSecretRef.trim()) {
@@ -288,10 +292,7 @@ export function JobRuntimeSettings({
 
             <div className="grid grid-cols-1 @lg/main:grid-cols-2 gap-4 p-4 rounded-lg border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40">
                 <Readout label={t('readout.mode')} value={t(`mode.${config.mode}` as never)} />
-                <Readout
-                    label={t('readout.provider')}
-                    value={config.providerId ?? t('readout.providerNone')}
-                />
+                <Readout label={t('readout.provider')} value={savedProviderName} />
                 <Readout
                     label={t('readout.credentialVersion')}
                     value={
