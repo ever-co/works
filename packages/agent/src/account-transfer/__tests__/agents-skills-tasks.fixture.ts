@@ -53,7 +53,7 @@ export function makeTailImporter(existing: { agents?: string[]; skills?: string[
                 const slug = envelope.identity.slug;
                 if (!agentSlugs.has(slug)) {
                     agentSlugs.add(slug);
-                    return { conflictResolution: 'none', finalSlug: slug };
+                    return { conflictResolution: 'none', finalSlug: slug, warnings: [] };
                 }
                 if (options.onConflict === 'skip') {
                     throw new ConflictException(
@@ -62,10 +62,10 @@ export function makeTailImporter(existing: { agents?: string[]; skills?: string[
                 }
                 if (options.onConflict === 'overwrite') {
                     overwritten.push(slug);
-                    return { conflictResolution: 'overwritten', finalSlug: slug };
+                    return { conflictResolution: 'overwritten', finalSlug: slug, warnings: [] };
                 }
                 agentSlugs.add(`${slug}-2`);
-                return { conflictResolution: 'renamed', finalSlug: `${slug}-2` };
+                return { conflictResolution: 'renamed', finalSlug: `${slug}-2`, warnings: [] };
             },
         ),
     };

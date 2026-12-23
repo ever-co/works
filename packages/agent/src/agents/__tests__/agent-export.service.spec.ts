@@ -1,5 +1,10 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
-import { AgentExportService, type AgentExportEnvelope } from '../agent-export.service';
+import {
+    AgentExportService,
+    SCHEDULE_KEPT_WARNING,
+    SCHEDULE_NOT_IMPORTED_WARNING,
+    type AgentExportEnvelope,
+} from '../agent-export.service';
 import {
     AGENT_PERMISSIONS_DEFAULT,
     AgentAvatarMode,
@@ -291,6 +296,95 @@ describe('AgentExportService', () => {
                 expect.objectContaining({ soulMd: '# Hi' }),
             );
         });
+
+        describe('a schedule with no upcoming time', () => {
+            const NEVER = '0 0 31 2 *';
+
+            it('creates the Agent without it and says so', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(null);
+                agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+                const env = baseEnvelope();
+                env.runtime.heartbeatCadence = NEVER;
+
+                const res = await svc.importOne('u1', env);
+
+                expect(agents.create).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        heartbeatCadence: null,
+                        soulMd: '# Hi',
+                        slug: 'ceo',
+                    }),
+                );
+                expect(res.conflictResolution).toBe('none');
+                expect(res.warnings).toEqual([SCHEDULE_NOT_IMPORTED_WARNING]);
+            });
+
+            it('overwrites the rest of the Agent and keeps the schedule it had', async () => {
+                const existing = makeAgent({
+                    id: 'existing-ceo',
+                    status: AgentStatus.ACTIVE,
+                    heartbeatCadence: '0 * * * *',
+                });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                env.runtime.heartbeatCadence = NEVER;
+
+                const res = await svc.importOne('u1', env, { onConflict: 'overwrite' });
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(agents.updateById).toHaveBeenCalledWith(
+                    'existing-ceo',
+                    expect.objectContaining({ soulMd: '# Hi', name: 'CEO' }),
+                );
+                expect('heartbeatCadence' in patch).toBe(false);
+                expect(res.conflictResolution).toBe('overwritten');
+                expect(res.warnings).toEqual([SCHEDULE_KEPT_WARNING]);
+            });
+
+            it('leaves out a schedule that is not a cron expression', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(null);
+                agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+                const env = baseEnvelope();
+                env.runtime.heartbeatCadence = 'every day at nine';
+
+                const res = await svc.importOne('u1', env);
+
+                expect(agents.create).toHaveBeenCalledWith(
+                    expect.objectContaining({ heartbeatCadence: null }),
+                );
+                expect(res.warnings).toEqual([SCHEDULE_NOT_IMPORTED_WARNING]);
+            });
+        });
+
+        it.each([null, 'manual', '*/15 * * * *'])(
+            'keeps the schedule %p as it is, on create and on overwrite',
+            async (cadence) => {
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
+                agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+                const created = baseEnvelope();
+                created.runtime.heartbeatCadence = cadence;
+                const createdResult = await svc.importOne('u1', created);
+                expect(agents.create).toHaveBeenCalledWith(
+                    expect.objectContaining({ heartbeatCadence: cadence }),
+                );
+                expect(createdResult.warnings).toEqual([]);
+
+                const existing = makeAgent({ id: 'existing-ceo' });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const overwritten = baseEnvelope();
+                overwritten.runtime.heartbeatCadence = cadence;
+                const overwrittenResult = await svc.importOne('u1', overwritten, {
+                    onConflict: 'overwrite',
+                });
+                expect(agents.updateById).toHaveBeenCalledWith(
+                    'existing-ceo',
+                    expect.objectContaining({ heartbeatCadence: cadence }),
+                );
+                expect(overwrittenResult.warnings).toEqual([]);
+            },
+        );
 
         it('returns a generic conflict instead of overwriting the same database slug in another Organization', async () => {
             const everScope = {
