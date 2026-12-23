@@ -157,7 +157,7 @@
         "buttonOwner": "Klaim kepemilikan",
         "singleUse": "Tautan ini sekali pakai dan kedaluwarsa pada {expiresAtFormatted}.",
         "ignore": "Jika Anda tidak mengharapkan email ini, abaikan saja.",
-        "copyright": "© {currentYear} {companyOwner}. Hak cipta dilindungi undang-undang."
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
     },
     "organization-invitation": {
         "subject": "Anda diundang ke {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Undangan ini untuk {recipientEmail} dan hanya bisa diterima saat Anda masuk dengan alamat tersebut. Undangan ini kedaluwarsa pada {expiresAtFormatted}.",
         "fallback": "Jika tombol tidak berfungsi, tempel ini di browser Anda:",
         "ignore": "Jika Anda tidak mengharapkan email ini, abaikan saja. Undangan ini tidak dapat digunakan tanpa akses ke kotak surat ini.",
-        "copyright": "© {currentYear} {companyOwner}. Hak cipta dilindungi undang-undang."
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
     },
     "defaults": {
         "inviter": "Seorang rekan tim",
@@ -189,7 +189,7 @@
         "pluginLabel": "Plugin:",
         "capabilityLabel": "Kemampuan:",
         "button": "Buka Anggaran &amp; Penggunaan",
-        "footer": "&copy; {currentYear} {companyOwner}. Anda dapat menonaktifkan email peringatan anggaran di pengaturan profil Anda."
+        "footer": "&copy; {currentYear} {companyOwner} Anda dapat menonaktifkan email peringatan anggaran di pengaturan profil Anda."
     },
     "budget-alert-states": {
         "heading75": "Anda mendekati batas anggaran",
@@ -211,7 +211,7 @@
         "byline": "Notifikasi",
         "reason": "Anda menerima email ini karena notifikasi email untuk {eventTitle} sedang aktif.",
         "change": "Atur notifikasi yang Anda terima",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Masa uji coba gratis Anda berakhir pada {date}",

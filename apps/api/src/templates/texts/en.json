@@ -157,7 +157,7 @@
         "buttonOwner": "Claim ownership",
         "singleUse": "This link is single-use and expires on {expiresAtFormatted}.",
         "ignore": "If you didn't expect this email, you can safely ignore it.",
-        "copyright": "© {currentYear} {companyOwner}. All rights reserved."
+        "copyright": "© {currentYear} {companyOwner} All rights reserved."
     },
     "organization-invitation": {
         "subject": "You've been invited to {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "This invitation is for\n                    {recipientEmail}\n                    and can only be accepted while signed in as that address. It expires on\n                    {expiresAtFormatted}.",
         "fallback": "If the button doesn't work, paste this into your browser:",
         "ignore": "If you didn't expect this email, you can safely ignore it — the invitation\n                    cannot be used without access to this mailbox.",
-        "copyright": "©\n                    {currentYear}\n                    {companyOwner}. All rights reserved."
+        "copyright": "©\n                    {currentYear}\n                    {companyOwner} All rights reserved."
     },
     "defaults": {
         "inviter": "A teammate",
@@ -189,7 +189,7 @@
         "pluginLabel": "Plugin:",
         "capabilityLabel": "Capability:",
         "button": "Open Budgets &amp; Usage",
-        "footer": "&copy;\n                {currentYear}\n                {companyOwner}. You can disable budget-alert emails in your profile settings."
+        "footer": "&copy;\n                {currentYear}\n                {companyOwner} You can disable budget-alert emails in your profile settings."
     },
     "budget-alert-states": {
         "heading75": "You are approaching your budget cap",
@@ -211,7 +211,7 @@
         "byline": "Notification",
         "reason": "You get this because\n                    {eventTitle}\n                    is on for Email.",
         "change": "Change what you hear about",
-        "copyright": "&copy;\n                {currentYear}\n                {companyOwner}."
+        "copyright": "&copy;\n                {currentYear}\n                {companyOwner}"
     },
     "trial-ending": {
         "title": "Your free trial ends on {date}",

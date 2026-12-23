@@ -157,7 +157,7 @@
         "buttonOwner": "Reclamar la propiedad",
         "singleUse": "Este enlace es de un solo uso y caduca el {expiresAtFormatted}.",
         "ignore": "Si no esperabas este correo, puedes ignorarlo sin problema.",
-        "copyright": "© {currentYear} {companyOwner}. Todos los derechos reservados."
+        "copyright": "© {currentYear} {companyOwner} Todos los derechos reservados."
     },
     "organization-invitation": {
         "subject": "Tienes una invitación para unirte a {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Esta invitación es para {recipientEmail} y solo se puede aceptar si inicias sesión con esa dirección. Caduca el {expiresAtFormatted}.",
         "fallback": "Si el botón no funciona, pega este enlace en tu navegador:",
         "ignore": "Si no esperabas este correo, puedes ignorarlo sin problema: la invitación no se puede usar sin acceso a este buzón.",
-        "copyright": "© {currentYear} {companyOwner}. Todos los derechos reservados."
+        "copyright": "© {currentYear} {companyOwner} Todos los derechos reservados."
     },
     "defaults": {
         "inviter": "Alguien de tu equipo",
@@ -189,7 +189,7 @@
         "pluginLabel": "Plugin:",
         "capabilityLabel": "Capacidad:",
         "button": "Abrir Presupuestos y Uso",
-        "footer": "&copy; {currentYear} {companyOwner}. Puedes desactivar los correos de alerta de presupuesto en la configuración de tu perfil."
+        "footer": "&copy; {currentYear} {companyOwner} Puedes desactivar los correos de alerta de presupuesto en la configuración de tu perfil."
     },
     "budget-alert-states": {
         "heading75": "Te estás acercando a tu límite de presupuesto",
@@ -211,7 +211,7 @@
         "byline": "Notificación",
         "reason": "Recibes este correo porque las notificaciones por correo electrónico están activadas para {eventTitle}.",
         "change": "Elegir qué notificaciones recibes",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Tu prueba gratuita termina el {date}",

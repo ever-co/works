@@ -157,7 +157,7 @@
         "buttonOwner": "Reivindicar a propriedade",
         "singleUse": "Este link é de uso único e expira em {expiresAtFormatted}.",
         "ignore": "Se você não esperava este e-mail, pode ignorá-lo.",
-        "copyright": "© {currentYear} {companyOwner}. Todos os direitos reservados."
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
     },
     "organization-invitation": {
         "subject": "Você recebeu um convite para {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Este convite é para {recipientEmail} e só pode ser aceito depois de entrar com esse endereço. Ele expira em {expiresAtFormatted}.",
         "fallback": "Se o botão não funcionar, cole isto no navegador:",
         "ignore": "Se você não esperava este e-mail, pode ignorá-lo. O convite não pode ser usado sem acesso a esta caixa de entrada.",
-        "copyright": "© {currentYear} {companyOwner}. Todos os direitos reservados."
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
     },
     "defaults": {
         "inviter": "Um colega de equipe",
@@ -189,7 +189,7 @@
         "pluginLabel": "Plugin:",
         "capabilityLabel": "Capacidade:",
         "button": "Abrir Orçamentos e uso",
-        "footer": "&copy; {currentYear} {companyOwner}. Você pode desativar os e-mails de alerta de orçamento nas configurações do seu perfil."
+        "footer": "&copy; {currentYear} {companyOwner} Você pode desativar os e-mails de alerta de orçamento nas configurações do seu perfil."
     },
     "budget-alert-states": {
         "heading75": "Você está se aproximando do limite do orçamento",
@@ -211,7 +211,7 @@
         "byline": "Notificação",
         "reason": "Você está recebendo este e-mail porque as notificações por e-mail de {eventTitle} estão ativadas.",
         "change": "Alterar as notificações que você recebe",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Seu teste gratuito termina em {date}",

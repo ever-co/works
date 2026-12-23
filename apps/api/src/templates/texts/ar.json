@@ -157,7 +157,7 @@
         "buttonOwner": "استلام الملكية",
         "singleUse": "هذا الرابط صالح للاستخدام مرة واحدة فقط، وتنتهي صلاحيته في {expiresAtFormatted}.",
         "ignore": "إذا لم تكن تتوقع هذه الرسالة، يمكنك تجاهلها بأمان.",
-        "copyright": "© {currentYear} {companyOwner}. جميع الحقوق محفوظة."
+        "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
     },
     "organization-invitation": {
         "subject": "تمت دعوتك للانضمام إلى {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "هذه الدعوة موجّهة إلى {recipientEmail}، ولا يمكن قبولها إلا بعد تسجيل الدخول بهذا العنوان. تنتهي صلاحيتها في {expiresAtFormatted}.",
         "fallback": "إذا لم يعمل الزر، فالصق هذا الرابط في المتصفح:",
         "ignore": "إذا لم تكن تتوقع هذه الرسالة، يمكنك تجاهلها بأمان. لا يمكن استخدام الدعوة دون الوصول إلى صندوق البريد هذا.",
-        "copyright": "© {currentYear} {companyOwner}. جميع الحقوق محفوظة."
+        "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
     },
     "defaults": {
         "inviter": "أحد زملائك في الفريق",
@@ -189,7 +189,7 @@
         "pluginLabel": "الإضافة:",
         "capabilityLabel": "القدرة:",
         "button": "فتح الميزانيات والاستخدام",
-        "footer": "&copy; {currentYear} {companyOwner}. يمكنك إيقاف رسائل تنبيهات الميزانية من إعدادات ملفك الشخصي."
+        "footer": "&copy; {currentYear} {companyOwner} يمكنك إيقاف رسائل تنبيهات الميزانية من إعدادات ملفك الشخصي."
     },
     "budget-alert-states": {
         "heading75": "أنت تقترب من حد ميزانيتك",
@@ -211,7 +211,7 @@
         "byline": "إشعار",
         "reason": "تصلك هذه الرسالة لأن إشعارات البريد الإلكتروني مفعّلة لحدث {eventTitle}.",
         "change": "اختر الإشعارات التي تصلك",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "تنتهي فترتك التجريبية المجانية في {date}",

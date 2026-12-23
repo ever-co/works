@@ -189,7 +189,7 @@
         "pluginLabel": "插件：",
         "capabilityLabel": "能力：",
         "button": "打开预算与用量",
-        "footer": "&copy; {currentYear} {companyOwner}。您可以在个人资料设置中关闭预算提醒邮件。"
+        "footer": "&copy; {currentYear} {companyOwner} 您可以在个人资料设置中关闭预算提醒邮件。"
     },
     "budget-alert-states": {
         "heading75": "您的用量正在接近预算上限",

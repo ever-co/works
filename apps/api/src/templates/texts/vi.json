@@ -157,7 +157,7 @@
         "buttonOwner": "Nhận quyền sở hữu",
         "singleUse": "Liên kết này chỉ dùng được một lần và hết hạn vào {expiresAtFormatted}.",
         "ignore": "Nếu bạn không mong đợi email này, bạn có thể yên tâm bỏ qua.",
-        "copyright": "© {currentYear} {companyOwner}. Bảo lưu mọi quyền."
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
     },
     "organization-invitation": {
         "subject": "Bạn được mời tham gia {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Lời mời này dành cho {recipientEmail} và chỉ có thể được chấp nhận khi bạn đăng nhập bằng địa chỉ đó. Lời mời hết hạn vào {expiresAtFormatted}.",
         "fallback": "Nếu nút không hoạt động, hãy dán nội dung này vào trình duyệt:",
         "ignore": "Nếu bạn không mong đợi email này, bạn có thể yên tâm bỏ qua. Lời mời không thể được sử dụng nếu không có quyền truy cập vào hộp thư này.",
-        "copyright": "© {currentYear} {companyOwner}. Bảo lưu mọi quyền."
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
     },
     "defaults": {
         "inviter": "Một thành viên trong nhóm",
@@ -189,7 +189,7 @@
         "pluginLabel": "Plugin:",
         "capabilityLabel": "Khả năng:",
         "button": "Mở Ngân sách và mức sử dụng",
-        "footer": "&copy; {currentYear} {companyOwner}. Bạn có thể tắt email cảnh báo ngân sách trong phần cài đặt hồ sơ."
+        "footer": "&copy; {currentYear} {companyOwner} Bạn có thể tắt email cảnh báo ngân sách trong phần cài đặt hồ sơ."
     },
     "budget-alert-states": {
         "heading75": "Bạn đang tiến gần đến hạn mức ngân sách",
@@ -211,7 +211,7 @@
         "byline": "Thông báo",
         "reason": "Bạn nhận được email này vì thông báo qua email cho {eventTitle} đang được bật.",
         "change": "Thay đổi những thông báo bạn nhận",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Thời gian dùng thử miễn phí của bạn kết thúc vào {date}",

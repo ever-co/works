@@ -99,6 +99,20 @@ describe('e-mail texts', () => {
         },
     );
 
+    it.each(EMAIL_LOCALES)(
+        '%s adds no full stop after the company name, which brings its own',
+        (locale) => {
+            const texts = readTexts(locale);
+            for (const template of Object.keys(texts)) {
+                for (const [key, sentence] of Object.entries(texts[template])) {
+                    const where = `${locale} ${template}.${key}`;
+                    const secondStop = /\{companyOwner\}[.\u3002\u0964]/.test(sentence);
+                    expect({ where, secondStop }).toEqual({ where, secondStop: false });
+                }
+            }
+        },
+    );
+
     it.each(TRANSLATED_EMAIL_TEMPLATES)(
         '%s template uses only sentences that exist, and every one of them',
         (template) => {

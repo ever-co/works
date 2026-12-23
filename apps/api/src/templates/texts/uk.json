@@ -157,7 +157,7 @@
         "buttonOwner": "Отримати право власності",
         "singleUse": "Це посилання одноразове й дійсне до {expiresAtFormatted}.",
         "ignore": "Якщо ви не чекали цього листа, просто проігноруйте його.",
-        "copyright": "© {currentYear} {companyOwner}. Усі права захищено."
+        "copyright": "© {currentYear} {companyOwner} Усі права захищено."
     },
     "organization-invitation": {
         "subject": "Вас запросили до організації {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Це запрошення призначене для {recipientEmail}, і прийняти його можна, лише увійшовши з цією адресою. Воно дійсне до {expiresAtFormatted}.",
         "fallback": "Якщо кнопка не працює, вставте це посилання в браузер:",
         "ignore": "Якщо ви не чекали цього листа, просто проігноруйте його. Без доступу до цієї поштової скриньки скористатися запрошенням неможливо.",
-        "copyright": "© {currentYear} {companyOwner}. Усі права захищено."
+        "copyright": "© {currentYear} {companyOwner} Усі права захищено."
     },
     "defaults": {
         "inviter": "Учасник команди",
@@ -189,7 +189,7 @@
         "pluginLabel": "Плагін:",
         "capabilityLabel": "Можливість:",
         "button": "Відкрити Бюджети й використання",
-        "footer": "&copy; {currentYear} {companyOwner}. Листи зі сповіщеннями про бюджет можна вимкнути в налаштуваннях профілю."
+        "footer": "&copy; {currentYear} {companyOwner} Листи зі сповіщеннями про бюджет можна вимкнути в налаштуваннях профілю."
     },
     "budget-alert-states": {
         "heading75": "Ви наближаєтеся до ліміту бюджету",
@@ -211,7 +211,7 @@
         "byline": "Сповіщення",
         "reason": "Ви отримуєте цей лист, тому що для події {eventTitle} увімкнено сповіщення електронною поштою.",
         "change": "Налаштувати, про що ви отримуєте сповіщення",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Ваш безкоштовний пробний період закінчується {date}",

@@ -157,7 +157,7 @@
         "buttonOwner": "Rivendica la proprietà",
         "singleUse": "Questo link si può usare una sola volta e scade il {expiresAtFormatted}.",
         "ignore": "Se non ti aspettavi questa email, puoi ignorarla.",
-        "copyright": "© {currentYear} {companyOwner}. Tutti i diritti riservati."
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
     },
     "organization-invitation": {
         "subject": "Hai ricevuto un invito a unirti a {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Questo invito è per {recipientEmail} e si può accettare solo dopo aver effettuato l'accesso con questo indirizzo. Scade il {expiresAtFormatted}.",
         "fallback": "Se il pulsante non funziona, incolla questo link nel browser:",
         "ignore": "Se non ti aspettavi questa email, puoi ignorarla. Senza accesso a questa casella di posta l'invito non può essere usato.",
-        "copyright": "© {currentYear} {companyOwner}. Tutti i diritti riservati."
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
     },
     "defaults": {
         "inviter": "Un membro del team",
@@ -189,7 +189,7 @@
         "pluginLabel": "Plugin:",
         "capabilityLabel": "Capacità:",
         "button": "Apri Budget e utilizzo",
-        "footer": "&copy; {currentYear} {companyOwner}. Puoi disattivare le email di avviso sul budget nelle impostazioni del tuo profilo."
+        "footer": "&copy; {currentYear} {companyOwner} Puoi disattivare le email di avviso sul budget nelle impostazioni del tuo profilo."
     },
     "budget-alert-states": {
         "heading75": "Ti stai avvicinando al limite di budget",
@@ -211,7 +211,7 @@
         "byline": "Notifica",
         "reason": "Ricevi questa email perché le notifiche via email sono attive per {eventTitle}.",
         "change": "Scegli quali notifiche ricevere",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "La tua prova gratuita termina il {date}",

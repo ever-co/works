@@ -157,7 +157,7 @@
         "buttonOwner": "קבלת הבעלות",
         "singleUse": "אפשר להשתמש בקישור הזה פעם אחת בלבד, ותוקפו יפוג ב-{expiresAtFormatted}.",
         "ignore": "אם לא ציפיתם לאימייל הזה, אפשר פשוט להתעלם ממנו.",
-        "copyright": "© {currentYear} {companyOwner}. כל הזכויות שמורות."
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
     },
     "organization-invitation": {
         "subject": "הוזמנתם להצטרף ל-{organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "ההזמנה הזו מיועדת ל-{recipientEmail}, ואפשר לאשר אותה רק כשמחוברים עם הכתובת הזו. תוקפה יפוג ב-{expiresAtFormatted}.",
         "fallback": "אם הכפתור לא עובד, הדביקו את הקישור הזה בדפדפן:",
         "ignore": "אם לא ציפיתם לאימייל הזה, אפשר פשוט להתעלם ממנו. אי אפשר להשתמש בהזמנה בלי גישה לתיבת הדואר הזו.",
-        "copyright": "© {currentYear} {companyOwner}. כל הזכויות שמורות."
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
     },
     "defaults": {
         "inviter": "אחד מחברי הצוות",
@@ -189,7 +189,7 @@
         "pluginLabel": "תוסף:",
         "capabilityLabel": "יכולת:",
         "button": "פתיחת תקציבים ושימוש",
-        "footer": "&copy; {currentYear} {companyOwner}. אפשר להשבית את התראות התקציב באימייל בהגדרות הפרופיל שלכם."
+        "footer": "&copy; {currentYear} {companyOwner} אפשר להשבית את התראות התקציב באימייל בהגדרות הפרופיל שלכם."
     },
     "budget-alert-states": {
         "heading75": "אתם מתקרבים למגבלת התקציב",
@@ -211,7 +211,7 @@
         "byline": "התראה",
         "reason": "קיבלתם את האימייל הזה כי ההתראות באימייל מופעלות עבור {eventTitle}.",
         "change": "שינוי ההתראות שאתם מקבלים",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "תקופת הניסיון בחינם שלכם מסתיימת ב-{date}",

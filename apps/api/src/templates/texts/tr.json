@@ -157,7 +157,7 @@
         "buttonOwner": "Sahipliği talep et",
         "singleUse": "Bu bağlantı tek kullanımlıktır ve süresi {expiresAtFormatted} tarihinde dolar.",
         "ignore": "Bu e-postayı beklemiyorduysanız yok sayabilirsiniz.",
-        "copyright": "© {currentYear} {companyOwner}. Tüm hakları saklıdır."
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
     },
     "organization-invitation": {
         "subject": "{organizationName} kuruluşuna davet edildiniz",
@@ -171,7 +171,7 @@
         "addressOnly": "Bu davet {recipientEmail} adresi içindir ve yalnızca bu adresle giriş yapmışken kabul edilebilir. Davetin süresi {expiresAtFormatted} tarihinde dolar.",
         "fallback": "Düğme çalışmıyorsa bunu tarayıcınıza yapıştırın:",
         "ignore": "Bu e-postayı beklemiyorduysanız yok sayabilirsiniz. Davet, bu posta kutusuna erişim olmadan kullanılamaz.",
-        "copyright": "© {currentYear} {companyOwner}. Tüm hakları saklıdır."
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
     },
     "defaults": {
         "inviter": "Bir ekip arkadaşınız",
@@ -189,7 +189,7 @@
         "pluginLabel": "Eklenti:",
         "capabilityLabel": "Yetenek:",
         "button": "Bütçeler ve Kullanım bölümünü aç",
-        "footer": "&copy; {currentYear} {companyOwner}. Bütçe uyarısı e-postalarını profil ayarlarınızdan kapatabilirsiniz."
+        "footer": "&copy; {currentYear} {companyOwner} Bütçe uyarısı e-postalarını profil ayarlarınızdan kapatabilirsiniz."
     },
     "budget-alert-states": {
         "heading75": "Bütçe limitinize yaklaşıyorsunuz",
@@ -211,7 +211,7 @@
         "byline": "Bildirim",
         "reason": "{eventTitle} için e-posta bildirimleri açık olduğundan bu e-postayı alıyorsunuz.",
         "change": "Hangi bildirimleri alacağınızı değiştirin",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Ücretsiz deneme süreniz {date} tarihinde sona eriyor",

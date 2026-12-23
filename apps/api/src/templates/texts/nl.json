@@ -157,7 +157,7 @@
         "buttonOwner": "Eigendom claimen",
         "singleUse": "Deze link werkt maar één keer en verloopt op {expiresAtFormatted}.",
         "ignore": "Had je deze e-mail niet verwacht? Dan kun je hem gewoon negeren.",
-        "copyright": "© {currentYear} {companyOwner}. Alle rechten voorbehouden."
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
     },
     "organization-invitation": {
         "subject": "Je bent uitgenodigd voor {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Deze uitnodiging is voor {recipientEmail} en kan alleen worden geaccepteerd als je met dat adres bent ingelogd. Ze verloopt op {expiresAtFormatted}.",
         "fallback": "Werkt de knop niet? Plak deze link in je browser:",
         "ignore": "Had je deze e-mail niet verwacht? Dan kun je hem gewoon negeren. Zonder toegang tot deze mailbox kan de uitnodiging niet worden gebruikt.",
-        "copyright": "© {currentYear} {companyOwner}. Alle rechten voorbehouden."
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
     },
     "defaults": {
         "inviter": "Een teamgenoot",
@@ -189,7 +189,7 @@
         "pluginLabel": "Plug-in:",
         "capabilityLabel": "Mogelijkheid:",
         "button": "Budgetten en gebruik openen",
-        "footer": "&copy; {currentYear} {companyOwner}. Je kunt e-mails met budgetmeldingen uitzetten in je profielinstellingen."
+        "footer": "&copy; {currentYear} {companyOwner} Je kunt e-mails met budgetmeldingen uitzetten in je profielinstellingen."
     },
     "budget-alert-states": {
         "heading75": "Je nadert je budgetlimiet",
@@ -211,7 +211,7 @@
         "byline": "Melding",
         "reason": "Je krijgt dit bericht omdat {eventTitle} voor e-mail is ingeschakeld.",
         "change": "Kies waarover je meldingen krijgt",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Je gratis proefperiode eindigt op {date}",

@@ -189,7 +189,7 @@
         "pluginLabel": "プラグイン：",
         "capabilityLabel": "機能：",
         "button": "予算と使用量を開く",
-        "footer": "&copy; {currentYear} {companyOwner}。予算アラートのメールはプロフィール設定でオフにできます。"
+        "footer": "&copy; {currentYear} {companyOwner} 予算アラートのメールはプロフィール設定でオフにできます。"
     },
     "budget-alert-states": {
         "heading75": "予算上限に近づいています",

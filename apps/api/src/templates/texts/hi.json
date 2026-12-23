@@ -189,7 +189,7 @@
         "pluginLabel": "प्लगइन:",
         "capabilityLabel": "क्षमता:",
         "button": "बजट और उपयोग खोलें",
-        "footer": "&copy; {currentYear} {companyOwner}। आप अपनी प्रोफ़ाइल सेटिंग्स में बजट अलर्ट ईमेल बंद कर सकते हैं।"
+        "footer": "&copy; {currentYear} {companyOwner} आप अपनी प्रोफ़ाइल सेटिंग्स में बजट अलर्ट ईमेल बंद कर सकते हैं।"
     },
     "budget-alert-states": {
         "heading75": "आपका खर्च बजट सीमा के करीब पहुँच रहा है",
@@ -211,7 +211,7 @@
         "byline": "सूचना",
         "reason": "आपको यह ईमेल इसलिए मिला है क्योंकि {eventTitle} के लिए ईमेल सूचनाएँ चालू हैं।",
         "change": "चुनें कि आपको किन बातों की सूचना मिले",
-        "copyright": "&copy; {currentYear} {companyOwner}।"
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "आपका निःशुल्क ट्रायल {date} को समाप्त होगा",

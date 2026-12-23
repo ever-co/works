@@ -157,7 +157,7 @@
         "buttonOwner": "Поемете собствеността",
         "singleUse": "Тази връзка е за еднократна употреба и изтича на {expiresAtFormatted}.",
         "ignore": "Ако не сте очаквали този имейл, можете спокойно да го пренебрегнете.",
-        "copyright": "© {currentYear} {companyOwner}. Всички права запазени."
+        "copyright": "© {currentYear} {companyOwner} Всички права запазени."
     },
     "organization-invitation": {
         "subject": "Поканени сте в {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Тази покана е за {recipientEmail} и може да бъде приета само ако сте влезли с този адрес. Тя изтича на {expiresAtFormatted}.",
         "fallback": "Ако бутонът не работи, поставете това в браузъра си:",
         "ignore": "Ако не сте очаквали този имейл, можете спокойно да го пренебрегнете. Поканата не може да се използва без достъп до тази пощенска кутия.",
-        "copyright": "© {currentYear} {companyOwner}. Всички права запазени."
+        "copyright": "© {currentYear} {companyOwner} Всички права запазени."
     },
     "defaults": {
         "inviter": "Член на екипа",
@@ -189,7 +189,7 @@
         "pluginLabel": "Добавка:",
         "capabilityLabel": "Възможност:",
         "button": "Отворете Бюджети и Използване",
-        "footer": "&copy; {currentYear} {companyOwner}. Можете да изключите имейлите с предупреждения за бюджет от настройките на профила си."
+        "footer": "&copy; {currentYear} {companyOwner} Можете да изключите имейлите с предупреждения за бюджет от настройките на профила си."
     },
     "budget-alert-states": {
         "heading75": "Приближавате лимита на бюджета си",
@@ -211,7 +211,7 @@
         "byline": "Известие",
         "reason": "Получавате това съобщение, защото за {eventTitle} е включено известяване по имейл.",
         "change": "Променете за какво получавате известия",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Безплатният ви пробен период изтича на {date}",

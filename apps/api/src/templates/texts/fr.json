@@ -157,7 +157,7 @@
         "buttonOwner": "Revendiquer la propriété",
         "singleUse": "Ce lien ne peut être utilisé qu’une seule fois et expire le {expiresAtFormatted}.",
         "ignore": "Si vous n’attendiez pas cet e-mail, vous pouvez l’ignorer.",
-        "copyright": "© {currentYear} {companyOwner}. Tous droits réservés."
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
     },
     "organization-invitation": {
         "subject": "Invitation à rejoindre {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Cette invitation est destinée à {recipientEmail} et ne peut être acceptée qu’avec une session ouverte sous cette adresse. Elle expire le {expiresAtFormatted}.",
         "fallback": "Si le bouton ne fonctionne pas, collez ce lien dans votre navigateur :",
         "ignore": "Si vous n’attendiez pas cet e-mail, vous pouvez l’ignorer. L’invitation ne peut pas être utilisée sans accès à cette boîte de réception.",
-        "copyright": "© {currentYear} {companyOwner}. Tous droits réservés."
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
     },
     "defaults": {
         "inviter": "Un membre de votre équipe",
@@ -189,7 +189,7 @@
         "pluginLabel": "Plugin :",
         "capabilityLabel": "Capacité :",
         "button": "Ouvrir Budgets et utilisation",
-        "footer": "&copy; {currentYear} {companyOwner}. Vous pouvez désactiver les e-mails d’alerte budget dans les paramètres de votre profil."
+        "footer": "&copy; {currentYear} {companyOwner} Vous pouvez désactiver les e-mails d’alerte budget dans les paramètres de votre profil."
     },
     "budget-alert-states": {
         "heading75": "Vous approchez de votre plafond de budget",
@@ -211,7 +211,7 @@
         "byline": "Notification",
         "reason": "Vous recevez cet e-mail parce que les e-mails sont activés pour {eventTitle}.",
         "change": "Choisir les notifications que vous recevez",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Votre essai gratuit se termine le {date}",

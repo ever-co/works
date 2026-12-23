@@ -157,7 +157,7 @@
         "buttonOwner": "Стать владельцем",
         "singleUse": "Эта ссылка одноразовая и действует до {expiresAtFormatted}.",
         "ignore": "Если вы не ожидали этого письма, просто проигнорируйте его.",
-        "copyright": "© {currentYear} {companyOwner}. Все права защищены."
+        "copyright": "© {currentYear} {companyOwner} Все права защищены."
     },
     "organization-invitation": {
         "subject": "Вас пригласили в организацию {organizationName}",
@@ -171,7 +171,7 @@
         "addressOnly": "Это приглашение предназначено для {recipientEmail}, и принять его можно, только войдя в аккаунт с этим адресом. Оно действует до {expiresAtFormatted}.",
         "fallback": "Если кнопка не работает, вставьте эту ссылку в браузер:",
         "ignore": "Если вы не ожидали этого письма, просто проигнорируйте его. Без доступа к этому почтовому ящику приглашением воспользоваться нельзя.",
-        "copyright": "© {currentYear} {companyOwner}. Все права защищены."
+        "copyright": "© {currentYear} {companyOwner} Все права защищены."
     },
     "defaults": {
         "inviter": "Участник команды",
@@ -189,7 +189,7 @@
         "pluginLabel": "Плагин:",
         "capabilityLabel": "Возможность:",
         "button": "Открыть Бюджеты и использование",
-        "footer": "&copy; {currentYear} {companyOwner}. Письма с оповещениями о бюджете можно отключить в настройках профиля."
+        "footer": "&copy; {currentYear} {companyOwner} Письма с оповещениями о бюджете можно отключить в настройках профиля."
     },
     "budget-alert-states": {
         "heading75": "Вы приближаетесь к лимиту бюджета",
@@ -211,7 +211,7 @@
         "byline": "Уведомление",
         "reason": "Вы получаете это письмо, потому что для события {eventTitle} включены уведомления по электронной почте.",
         "change": "Выбрать, о чём приходят уведомления",
-        "copyright": "&copy; {currentYear} {companyOwner}."
+        "copyright": "&copy; {currentYear} {companyOwner}"
     },
     "trial-ending": {
         "title": "Ваш бесплатный пробный период заканчивается {date}",
