@@ -1,0 +1,45 @@
+import { render } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import type { ReactElement } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { BudgetSummaryCard } from '@/components/budgets/BudgetSummaryCard';
+import { localeMessages } from './locale-messages';
+
+vi.mock('@/i18n/navigation', () => ({
+    Link: () => null,
+    useRouter: () => ({ refresh: vi.fn() }),
+}));
+
+function textIn(locale: string, content: ReactElement): string | null {
+    const { container } = render(
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
+            {content}
+        </NextIntlClientProvider>,
+    );
+    return container.textContent;
+}
+
+describe('the decimal sign of the page', () => {
+    it.each([
+        ['en', '82.5%'],
+        ['de', '82,5%'],
+    ])('is used for the share of a budget in %s', (locale, percent) => {
+        const card = (
+            <BudgetSummaryCard
+                summary={{
+                    ownerType: 'mission',
+                    ownerId: 'mission-1',
+                    periodStart: '2026-05-01T00:00:00.000Z',
+                    periodEnd: '2026-06-01T00:00:00.000Z',
+                    currentSpendCents: 825,
+                    capCents: 1_000,
+                    currency: 'usd',
+                    percentUsed: 82.5,
+                    allowOverage: true,
+                    blocked: false,
+                }}
+            />
+        );
+        expect(textIn(locale, card)).toContain(percent);
+    });
+});

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { formatMoneyCents } from '@/lib/utils/money';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { fixedText } from '@/lib/utils/number-text';
 import type { OwnerBudgetSummary } from '@/lib/api/missions';
 
 export interface BudgetSummaryCardProps {
@@ -76,7 +77,7 @@ export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
                     </div>
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] tabular-nums text-text-muted dark:text-text-muted-dark">
-                            {t('percentUsed', { percent: percent.toFixed(1) })}
+                            {t('percentUsed', { percent: fixedText(percent, 1, locale) })}
                         </span>
                         <div className="flex items-center gap-1.5">
                             {summary.blocked && (
