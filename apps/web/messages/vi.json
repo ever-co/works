@@ -11463,6 +11463,7 @@
                     "tooShort": "Phải có ít nhất {min} ký tự.",
                     "tooLong": "Chỉ được tối đa {max} ký tự.",
                     "patternMismatch": "Giá trị không khớp với mẫu mà ứng dụng này yêu cầu.",
+                    "patternUnsupported": "Không thể dùng mẫu mà ứng dụng này yêu cầu để kiểm tra giá trị. Hãy đơn giản hóa mẫu trong Spec ứng dụng.",
                     "generatedValueUseRotate": "Giá trị này được tạo tự động. Hãy xoay vòng (rotate) để thay thế nó.",
                     "neverRotateNotAcknowledged": "Ứng dụng này cho biết giá trị này không bao giờ được thay đổi. Hãy xác nhận rằng bạn hiểu điều đó trước khi xoay vòng.",
                     "rotateConfirmationMismatch": "Tên bạn nhập không khớp với tên của giá trị này.",

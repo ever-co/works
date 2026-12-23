@@ -11463,6 +11463,7 @@
                     "tooShort": "Musi mieć co najmniej {min} znaków.",
                     "tooLong": "Może mieć najwyżej {max} znaków.",
                     "patternMismatch": "To nie pasuje do wzorca wymaganego przez tę aplikację.",
+                    "patternUnsupported": "Wzorca wymaganego przez tę aplikację nie można użyć do sprawdzenia wartości. Uprość wzorzec w specyfikacji App.",
                     "generatedValueUseRotate": "Ta wartość jest generowana. Użyj rotacji, aby ją zastąpić.",
                     "neverRotateNotAcknowledged": "Ta aplikacja wymaga, aby ta wartość nigdy się nie zmieniała. Potwierdź, że rozumiesz, zanim wykonasz rotację.",
                     "rotateConfirmationMismatch": "Wpisana nazwa nie pasuje do nazwy tej wartości.",

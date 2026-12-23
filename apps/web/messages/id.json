@@ -11463,6 +11463,7 @@
                     "tooShort": "Minimal {min} karakter.",
                     "tooLong": "Maksimal {max} karakter.",
                     "patternMismatch": "Itu tidak cocok dengan pola yang diminta aplikasi ini.",
+                    "patternUnsupported": "Pola yang diminta aplikasi ini tidak dapat digunakan untuk memeriksa nilai. Sederhanakan pola di spesifikasi App.",
                     "generatedValueUseRotate": "Nilai ini dihasilkan secara otomatis. Rotasi untuk menggantinya.",
                     "neverRotateNotAcknowledged": "Aplikasi ini menyatakan nilai ini tidak boleh berubah. Konfirmasi bahwa Anda memahaminya sebelum merotasi.",
                     "rotateConfirmationMismatch": "Nama yang Anda ketik tidak cocok dengan nama nilai ini.",

@@ -11463,6 +11463,7 @@
                     "tooShort": "至少需要 {min} 个字符。",
                     "tooLong": "最多 {max} 个字符。",
                     "patternMismatch": "不符合此应用要求的格式。",
+                    "patternUnsupported": "此应用要求的格式无法用于检查该值。请在应用规范中简化该格式。",
                     "generatedValueUseRotate": "此值为自动生成。请通过轮换来替换它。",
                     "neverRotateNotAcknowledged": "此应用声明此值绝不能更改。轮换前请确认您已了解这一点。",
                     "rotateConfirmationMismatch": "您输入的名称与此值的名称不匹配。",

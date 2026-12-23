@@ -11463,6 +11463,7 @@
                     "tooShort": "{min}자 이상이어야 합니다.",
                     "tooLong": "{max}자 이하여야 합니다.",
                     "patternMismatch": "이 앱이 요구하는 패턴과 일치하지 않습니다.",
+                    "patternUnsupported": "이 앱이 요구하는 패턴으로는 값을 확인할 수 없습니다. 앱 스펙에서 패턴을 단순하게 바꾸세요.",
                     "generatedValueUseRotate": "이 값은 생성된 값입니다. 교체하려면 로테이션하세요.",
                     "neverRotateNotAcknowledged": "이 앱에서는 이 값을 절대 변경하면 안 된다고 합니다. 로테이션하기 전에 이를 이해했음을 확인하세요.",
                     "rotateConfirmationMismatch": "입력한 이름이 이 값의 이름과 일치하지 않습니다.",
