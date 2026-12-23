@@ -75,7 +75,7 @@ export function SessionActionsLedger({
             <ul className="divide-y divide-border/60 dark:divide-border-dark/60 rounded-md border border-border/60 dark:border-border-dark/60">
                 {data.entries.map((entry) => {
                     const prHref = safeHttpsUrl(entry.prUrl);
-                    const cost = ledgerCostText(entry);
+                    const cost = ledgerCostText(entry, locale);
                     return (
                         <li
                             key={entry.id}

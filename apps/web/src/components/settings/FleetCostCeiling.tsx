@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { CircleDollarSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -29,6 +29,7 @@ import { centsToUsdInput, formatCeilingCents, usdInputToCents } from './fleet-co
  */
 export function FleetCostCeiling() {
     const t = useTranslations('dashboard.settings.fleet.costCeiling');
+    const locale = useLocale();
     const [view, setView] = useState<FleetCostCeilingView | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [draft, setDraft] = useState('');
@@ -69,7 +70,7 @@ export function FleetCostCeiling() {
         submit(cents);
     };
 
-    const effective = view ? formatCeilingCents(view.effectiveDailyCeilingCents) : null;
+    const effective = view ? formatCeilingCents(view.effectiveDailyCeilingCents, locale) : null;
     const sourceLabel = view
         ? view.source === 'owner'
             ? t('sourceOwner')
@@ -123,7 +124,8 @@ export function FleetCostCeiling() {
                             className="text-text dark:text-text-dark"
                             data-testid="fleet-cost-ceiling-today"
                         >
-                            {formatCeilingCents(view.todaySpendCents) ?? '$0.00'}
+                            {formatCeilingCents(view.todaySpendCents, locale) ??
+                                formatCeilingCents(0, locale)}
                         </dd>
                     </div>
                     <div>

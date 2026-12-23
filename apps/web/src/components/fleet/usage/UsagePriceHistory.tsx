@@ -1,9 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetLinkError, FleetUsagePricesView, FleetUsageView } from '@ever-works/contracts';
 import { getFleetUsagePricesAction } from '@/app/actions/fleet/usage';
+import { formatMoney, type MoneyDigits } from '@/lib/utils/money';
+
+/** A price under a dollar shows a tenth of a cent, and no zeros at its end. */
+const SMALL_PRICE: MoneyDigits = { minimumFractionDigits: 0, maximumFractionDigits: 3 };
 
 /**
  * Usage & cost on the fleet (FL-20 P3, spec U8, §0 "price list version
@@ -16,6 +20,7 @@ import { getFleetUsagePricesAction } from '@/app/actions/fleet/usage';
  */
 export function UsagePriceHistory({ view }: { view: FleetUsageView }) {
     const t = useTranslations('fleet.usage.prices');
+    const locale = useLocale();
     const [open, setOpen] = useState(false);
     const [state, setState] = useState<{
         data: FleetUsagePricesView | null;
@@ -36,8 +41,10 @@ export function UsagePriceHistory({ view }: { view: FleetUsageView }) {
         }
     };
 
-    const usd = (value: number) =>
-        `$${value < 1 ? value.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') : value.toFixed(2)}`;
+    const usd = (value: number) => {
+        const digits = value < 1 ? SMALL_PRICE : undefined;
+        return formatMoney(value, 'usd', locale, digits);
+    };
 
     return (
         <section

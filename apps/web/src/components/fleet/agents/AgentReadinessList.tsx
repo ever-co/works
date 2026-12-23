@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle } from 'lucide-react';
 import { describeFleetModelProvider } from '@ever-works/contracts';
 import type {
@@ -366,9 +366,10 @@ function UsageBar({ window }: { window: FleetAgentUsageWindow }) {
  */
 function RunStats({ nodeId, stats }: { nodeId: string; stats: FleetNodeRunStats }) {
     const t = useTranslations('fleet.agents');
+    const locale = useLocale();
     const line = (name: 'last24h' | 'last7d') => {
         const window = stats[name];
-        const cost = window.costCents > 0 ? formatAgentCost(window.costCents) : null;
+        const cost = window.costCents > 0 ? formatAgentCost(window.costCents, locale) : null;
         const counts = runStatsAreFloor(stats, name)
             ? t('runs.countsFloor', { runs: window.runs, failed: window.failed })
             : t('runs.counts', { runs: window.runs, failed: window.failed });
