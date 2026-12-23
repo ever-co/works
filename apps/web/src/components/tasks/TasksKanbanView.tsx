@@ -373,8 +373,8 @@ function TaskKanbanCard({
                 </div>
             )}
 
-            {/* Footer: move menu + updated. In a language with long words the second part takes a
-                line of its own; the move menu counts as wide as its longest word before that. */}
+            {/* Footer: move menu + updated. Where both do not fit into one line, the second part
+                takes a line of its own. */}
             <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2 border-t border-border dark:border-border-dark mt-auto">
                 {targets.length > 0 ? (
                     <div className="grow basis-[min-content]">
