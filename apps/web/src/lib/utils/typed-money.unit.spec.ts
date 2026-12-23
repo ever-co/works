@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { localeNames } from '@/lib/__tests__/locale-messages';
 import { usdInputToCents } from '@/components/settings/fleet-cost-ceiling.shared';
-import { readTypedMoney } from './typed-money';
+import { moneyDraftText, readTypedMoney, steppedCents, type TypedMoney } from './typed-money';
 
 describe('readTypedMoney', () => {
     it.each(['en', 'de', 'fr', 'ja'])(
@@ -84,5 +85,78 @@ describe('readTypedMoney', () => {
         '100.000,01',
     ])('refuses %s instead of guessing', (value) => {
         expect(readTypedMoney(value, 'de', usdInputToCents)).toEqual({ kind: 'invalid' });
+    });
+});
+
+describe('readTypedMoney with the digits of other keyboards', () => {
+    it.each([
+        ['full-width digits', '\uff11\uff12\uff0e\uff15\uff10'],
+        ['full-width digits with a comma', '\uff11\uff12\uff0c\uff15\uff10'],
+        ['Arabic digits', '\u0661\u0662\u066b\u0665\u0660'],
+    ])('reads %s', (_name, value) => {
+        expect(readTypedMoney(value, 'ja', usdInputToCents)).toEqual({
+            kind: 'amount',
+            cents: 1250,
+        });
+    });
+
+    it('reads the thousands sign between Arabic digits', () => {
+        const value = '\u0661\u066c\u0662\u0663\u0664';
+        expect(readTypedMoney(value, 'ar', usdInputToCents)).toEqual({
+            kind: 'amount',
+            cents: 123_400,
+        });
+    });
+});
+
+describe('moneyDraftText', () => {
+    it('shows an amount with two decimals and the decimal sign of the page', () => {
+        expect(moneyDraftText(5000, 'en')).toBe('50.00');
+        expect(moneyDraftText(1, 'en')).toBe('0.01');
+        expect(moneyDraftText(0, 'en')).toBe('0.00');
+        expect(moneyDraftText(5000, 'de')).toBe('50,00');
+        expect(moneyDraftText(5000, 'ar')).toBe('50.00');
+    });
+
+    it('can leave out the decimals of a whole amount', () => {
+        expect(moneyDraftText(5000, 'de', 0)).toBe('50');
+        expect(moneyDraftText(1250, 'de', 0)).toBe('12,5');
+    });
+
+    it.each(localeNames())('is read back as the same amount in %s', (locale) => {
+        for (const cents of [1, 1250, 123_400, 123_450, 9_999_999]) {
+            for (const minimumDecimals of [0, 2]) {
+                const text = moneyDraftText(cents, locale, minimumDecimals);
+                expect(readTypedMoney(text, locale, usdInputToCents), text).toEqual({
+                    kind: 'amount',
+                    cents,
+                });
+            }
+        }
+    });
+});
+
+describe('steppedCents', () => {
+    const amount = (cents: number): TypedMoney => ({ kind: 'amount', cents });
+
+    it('goes one cent up or down', () => {
+        expect(steppedCents(amount(1250), 1, 1)).toBe(1251);
+        expect(steppedCents(amount(1250), -1, 1)).toBe(1249);
+    });
+
+    it('starts an empty field at zero', () => {
+        expect(steppedCents({ kind: 'empty' }, 1, 1)).toBe(1);
+        expect(steppedCents({ kind: 'empty' }, -1, 0)).toBe(0);
+        expect(steppedCents({ kind: 'empty' }, -1, 1)).toBeNull();
+    });
+
+    it('stops at the smallest amount', () => {
+        expect(steppedCents(amount(1), -1, 1)).toBe(1);
+        expect(steppedCents(amount(0), -1, 0)).toBe(0);
+    });
+
+    it('leaves an amount alone that it cannot read', () => {
+        expect(steppedCents({ kind: 'invalid' }, 1, 1)).toBeNull();
+        expect(steppedCents({ kind: 'unclear', choices: [123_400, 123] }, 1, 1)).toBeNull();
     });
 });
