@@ -96,7 +96,7 @@ export function MissionsPreviewSection({ missions, allIdeas }: MissionsPreviewSe
                         )}
                     >
                         <Plus className="w-3.5 h-3.5" />
-                        Add
+                        {t('add')}
                     </Link>
                     {totalMissions > 0 && (
                         <Link

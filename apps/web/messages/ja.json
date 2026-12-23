@@ -1447,7 +1447,8 @@
                 "ideas": "アイデア",
                 "works": "Works",
                 "sites": "サイト"
-            }
+            },
+            "add": "追加"
         },
         "missionsPage": {
             "title": "ミッション",
@@ -1540,7 +1541,8 @@
                 },
                 "created": "ミッションを作成しました",
                 "error": "ミッションを作成できませんでした。もう一度お試しください。"
-            }
+            },
+            "loadFailed": "ミッションを読み込めませんでした。"
         },
         "memoryPage": {
             "files": {
@@ -2861,7 +2863,14 @@
                 "confirmBody": "{title} をこのリストから外します。タスク自体は残り、後で再び追加できます。",
                 "confirmCancel": "キャンセル",
                 "confirmSubmit": "外す",
-                "confirmPending": "処理中…"
+                "confirmPending": "処理中…",
+                "columns": {
+                    "slug": "スラッグ",
+                    "title": "タイトル",
+                    "status": "ステータス",
+                    "priority": "優先度",
+                    "updated": "更新日"
+                }
             },
             "list": {
                 "newTask": "新しいタスク",
@@ -3473,7 +3482,53 @@
                 "answerRecorded": "質問への回答として記録しましたが、実行には届きませんでした。続けるには実行を再開してください。",
                 "answerRoutingFailed": "保存しましたが、質問への回答として実行に送信できませんでした。受信トレイで質問を確認し、まだ未回答の場合はそこで回答してください。",
                 "answerTooLong": "保存しましたが、{limit} 文字を超えているため、質問への回答としては送信されませんでした。短くしてもう一度送信するか、受信トレイで回答してください。"
-            }
+            },
+            "changesSheet": {
+                "title": "変更内容",
+                "files": "{count, plural, one {1ファイル} other {#ファイル}}",
+                "label": "タスクの変更",
+                "loading": "差分を読み込んでいます…",
+                "patchOmitted": "パッチは省略されました。応答がサイズの上限に達しました。",
+                "cappedLink": "このプレビューは一部だけです。<link>プルリクエストですべての差分を開く</link>",
+                "capped": "このプレビューは一部だけです。すべての差分は、Git プロバイダーでブランチを開いて確認してください。",
+                "empty": "このブランチにはまだファイルの変更がありません。",
+                "errors": {
+                    "notFound": "このタスクには、比較できるブランチやプルリクエストがまだありません。",
+                    "providerUnavailable": "接続中の Git プロバイダーは差分を提供できません。対応するプロバイダーを接続するか、プルリクエストを直接開いてください。",
+                    "failed": "差分を読み込めませんでした。少し待ってからもう一度お試しください。"
+                }
+            },
+            "runHistory": {
+                "title": "実行履歴",
+                "pages": "実行履歴のページ",
+                "range": "実行 {from}～{to}",
+                "viewLogs": "ログを表示"
+            },
+            "prPill": {
+                "title": "プルリクエスト #{number}: {state}",
+                "notFoundLong": "Git プロバイダーで見つかりません（削除されたか、この接続からは見えなくなっています）",
+                "blocked": "App Work の変更ガードによりブロックされています。このままマージしないでください",
+                "states": {
+                    "open": "オープン",
+                    "draft": "下書き",
+                    "merged": "マージ済み",
+                    "closed": "クローズ",
+                    "notFound": "見つかりません"
+                },
+                "refused": "拒否",
+                "checks": {
+                    "passing": "チェック合格",
+                    "failing": "チェック失敗",
+                    "pending": "チェック実行中",
+                    "unknown": "報告されたチェックなし"
+                },
+                "failingChecks": "失敗: {names}"
+            },
+            "templatesPage": {
+                "title": "タスクテンプレート",
+                "description": "ステータス、ラベル、サブタスクが設定済みの、すぐに使えるタスクのひな形です（バグの仕分け、週次レビュー、リリースのチェックリスト）。"
+            },
+            "taskTitle": "タスク"
         },
         "skillsPage": {
             "title": "スキル",
@@ -3559,7 +3614,19 @@
                         "config": "設定ファイル",
                         "asset": "アセット"
                     }
-                }
+                },
+                "danger": {
+                    "title": "危険領域",
+                    "cancel": "キャンセル",
+                    "body": "スキルを削除すると元に戻せません。バインドも自動的に削除されます。",
+                    "confirm": "削除を確定",
+                    "delete": "このスキルを削除",
+                    "failed": "削除できませんでした"
+                },
+                "saveFailed": "保存できませんでした",
+                "targetRequired": "先に対象を選択してください。",
+                "bindFailed": "バインドできませんでした",
+                "unbindFailed": "バインドを解除できませんでした"
             },
             "tabs": {
                 "label": "スキルのセクション",
@@ -3749,6 +3816,12 @@
                 "provenanceCatalogLong": "カタログから「{slug}」（バージョン {version}）としてインストールされました。",
                 "provenanceCapturedLong": "実行から作成された下書きです。",
                 "openRun": "その実行を開く"
+            },
+            "skillTitle": "スキル",
+            "slashCommands": "スキルのスラッシュコマンド",
+            "templatesPage": {
+                "title": "スキルテンプレート",
+                "description": "エージェントがバインドを通じて取り込める、再利用可能なスキルの文章です（規約、参考資料、スタイルガイド）。"
             }
         },
         "templatesPage": {
@@ -4081,7 +4154,8 @@
                 "description": "完全フォーク: メタデータと、却下されていないアイデア（保留中として）をコピーします。Works は複製されず、コピー元に紐付けられたままです。",
                 "titleLabel": "新しいミッションのタイトル（任意）",
                 "cancel": "キャンセル",
-                "confirm": "ミッションを複製"
+                "confirm": "ミッションを複製",
+                "copyOf": "{title} のコピー"
             },
             "completeDialog": {
                 "title": "このミッションを完了",
@@ -4125,7 +4199,8 @@
                     "tasks-filed": "ミッションの App Works または Repository Works にタスクを登録しました。",
                     "no-tasks": "ミッションの App Works または Repository Works に登録する新しいものはありません。",
                     "spawned-and-tasks-filed": "新しいアイデアを生成し、ミッションの App Works または Repository Works にタスクを登録しました。"
-                }
+                },
+                "runNowStatus": "今すぐ実行: {status}"
             },
             "goals": {
                 "title": "ゴール",
@@ -4194,6 +4269,13 @@
                 "neverRan": "未実行",
                 "viaStandingTasks": "{name} の定期タスク",
                 "viaStandingTasksUnnamed": "紐付けられた Work の定期タスク"
+            },
+            "agentsTab": {
+                "title": "エージェント",
+                "newAgent": "新しいエージェント",
+                "pageTitle": "エージェント: ミッション",
+                "subtitle": "このミッションに属するエージェントです。",
+                "empty": "このミッションに属するエージェントはまだありません。"
             }
         },
         "ideasPage": {
@@ -4415,7 +4497,8 @@
                     "deleted": "アイデアを削除しました",
                     "actionError": "操作を完了できませんでした。もう一度お試しください。"
                 }
-            }
+            },
+            "loadFailed": "アイデアを読み込めませんでした。"
         },
         "header": {
             "welcome": "おかえりなさい、{username}！",
@@ -13276,7 +13359,38 @@
                 "saveFailed": "保存に失敗しました。",
                 "removeLabel": "{login} を削除"
             },
-            "enableFailed": "プラグインを有効にできませんでした"
+            "enableFailed": "プラグインを有効にできませんでした",
+            "composio": {
+                "connections": {
+                    "connected": "接続済み",
+                    "connect": "接続",
+                    "reconnect": "再接続",
+                    "title": "Composio の接続",
+                    "refresh": "接続を更新",
+                    "loading": "Composio のツールキットを読み込んでいます…",
+                    "loadAccountsFailed": "接続済みのアカウントを読み込めませんでした",
+                    "loadToolkitsFailed": "ツールキットを読み込めませんでした",
+                    "authConfigMissing": "接続する前に、{toolkit} の authConfig ID（ac_*）を入力してください。ID は Composio のダッシュボードで作成できます。",
+                    "connectFailed": "接続を開始できませんでした",
+                    "unsafeRedirect": "Composio から安全でないリダイレクト URL を受け取りました。接続を中止しました。",
+                    "empty": "ツールキットを取得できませんでした。先にプラグイン設定で Composio の API キーを設定してください。",
+                    "authConfigLabel": "{toolkit} の authConfigId",
+                    "waiting": "待機中…"
+                },
+                "triggers": {
+                    "enabled": "有効",
+                    "disabled": "無効",
+                    "title": "Composio のトリガー",
+                    "refresh": "トリガーを更新",
+                    "loading": "Composio のトリガーを読み込んでいます…",
+                    "loadFailed": "トリガーを読み込めませんでした",
+                    "deleteFailed": "トリガーを削除できませんでした",
+                    "empty": "トリガーはまだありません。<code>POST /api/plugins/composio/triggers</code> で作成してください。画面は今後追加されます。",
+                    "deliveries": "配信: 受信 {received}、拒否 {rejected}",
+                    "lastFired": "最終実行: {date}",
+                    "delete": "トリガー {name} を削除"
+                }
+            }
         },
         "templates": {
             "title": "テンプレート",
@@ -15037,6 +15151,24 @@
             "seeLicences": "ライセンスを確認",
             "opensInNewTab": "（新しいタブで開きます）",
             "dismiss": "閉じる"
+        },
+        "adminPluginAllowlist": {
+            "package": "パッケージ",
+            "source": "ソース",
+            "saving": "保存中…",
+            "enabled": "有効",
+            "disabled": "無効",
+            "actions": "操作",
+            "remove": "削除",
+            "title": "プラグインの許可リスト",
+            "subtitle": "実行時のインストールが許可されている、他社製のパッケージです (EW-693)。自社の <code>@ever-works/*</code> プラグインは常に許可されるため、ここには表示されません。",
+            "addTitle": "パッケージを追加",
+            "packageName": "パッケージ名",
+            "versionRange": "バージョン範囲",
+            "submit": "許可リストに追加",
+            "required": "パッケージ名とバージョン範囲は必須です。",
+            "empty": "許可リストはまだ空です。上でパッケージを追加してください。",
+            "confirmRemove": "「{name}」を許可リストから削除しますか？"
         }
     },
     "layout": {
@@ -15469,6 +15601,19 @@
             "descriptionTooLong": "説明は {max} 文字以内で入力してください。",
             "saveError": "変更を保存できませんでした。もう一度お試しください。",
             "discardConfirm": "保存されていない変更を破棄しますか？"
+        },
+        "pagination": {
+            "emptyPage": "このページに結果はありません",
+            "previous": "前へ",
+            "next": "次へ",
+            "showing": "{from}-{to} を表示中"
+        },
+        "comingSoon": "近日公開",
+        "soon": "近日公開",
+        "promptChips": {
+            "pick": "種類を選択",
+            "previous": "前の候補を表示",
+            "next": "次の候補を表示"
         }
     },
     "organizations": {

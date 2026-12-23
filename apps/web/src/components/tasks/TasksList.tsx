@@ -447,7 +447,7 @@ export function TasksList({
                     <p className="text-sm text-text-muted dark:text-text-muted-dark">
                         {statusFilter === 'all'
                             ? t('empty.title')
-                            : `${t('empty.title')} (${statusFilter.replace('_', ' ')})`}
+                            : `${t('empty.title')} (${t(`status.${statusFilter}`)})`}
                     </p>
                     <HelpLink
                         target="tasks#creating-a-task"
@@ -552,7 +552,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                 <span
                     className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ${STATUS_TONES[task.status]}`}
                 >
-                    {task.status.replace('_', ' ')}
+                    {t(`status.${task.status}`)}
                 </span>
                 {/* APW-08 T27 — the delivery chip (the card is one link, so no nested link). */}
                 {task.delivery && <TaskDeliveryChips delivery={task.delivery} linkLive={false} />}
@@ -590,17 +590,24 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
 
 function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
     const t = useTranslations('dashboard.tasksPage.scopedSection');
+    const tStatus = useTranslations('dashboard.tasksPage.status');
     const dateTimeText = useDateTimeText();
     return (
         <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark overflow-hidden">
             <table className="w-full text-sm">
                 <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary">
                     <tr>
-                        <th className="text-left px-4 py-2.5 font-medium">Slug</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Title</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Status</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Priority</th>
-                        <th className="text-left px-4 py-2.5 font-medium">Updated</th>
+                        <th className="text-start px-4 py-2.5 font-medium">{t('columns.slug')}</th>
+                        <th className="text-start px-4 py-2.5 font-medium">{t('columns.title')}</th>
+                        <th className="text-start px-4 py-2.5 font-medium">
+                            {t('columns.status')}
+                        </th>
+                        <th className="text-start px-4 py-2.5 font-medium">
+                            {t('columns.priority')}
+                        </th>
+                        <th className="text-start px-4 py-2.5 font-medium">
+                            {t('columns.updated')}
+                        </th>
                         {scope && (
                             <th className="px-4 py-2.5 font-medium w-10">
                                 <span className="sr-only">{t('rowMenuColumn')}</span>
@@ -638,7 +645,7 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                                             STATUS_DOT[t.status],
                                         )}
                                     />
-                                    {t.status.replace('_', ' ')}
+                                    {tStatus(t.status)}
                                 </span>
                                 {t.delivery && (
                                     <TaskDeliveryChips delivery={t.delivery} className="ml-1.5" />

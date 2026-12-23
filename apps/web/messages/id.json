@@ -1447,7 +1447,8 @@
                 "ideas": "Ide",
                 "works": "Works",
                 "sites": "Situs"
-            }
+            },
+            "add": "Tambah"
         },
         "missionsPage": {
             "title": "Misi",
@@ -1540,7 +1541,8 @@
                 "apply": "Terapkan",
                 "reset": "Atur ulang",
                 "status": "Status"
-            }
+            },
+            "loadFailed": "Misi tidak dapat dimuat."
         },
         "memoryPage": {
             "files": {
@@ -2861,7 +2863,14 @@
                 "confirmBody": "{title} akan dikeluarkan dari daftar ini. Tugas itu sendiri tetap tersimpan dan dapat ditambahkan kembali nanti.",
                 "confirmCancel": "Batal",
                 "confirmSubmit": "Keluarkan",
-                "confirmPending": "Mengeluarkan…"
+                "confirmPending": "Mengeluarkan…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Judul",
+                    "status": "Status",
+                    "priority": "Prioritas",
+                    "updated": "Diperbarui"
+                }
             },
             "list": {
                 "newTask": "Tugas Baru",
@@ -3473,7 +3482,53 @@
                 "answerRecorded": "Dicatat sebagai jawaban Anda atas pertanyaan itu, tetapi tidak sampai ke eksekusi mana pun. Lanjutkan eksekusi untuk meneruskan.",
                 "answerRoutingFailed": "Disimpan, tetapi tidak dapat dikirim ke eksekusi sebagai jawaban atas pertanyaan itu. Periksa pertanyaannya di kotak masuk dan jawab di sana jika masih terbuka.",
                 "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk."
-            }
+            },
+            "changesSheet": {
+                "title": "Perubahan",
+                "files": "{count, plural, one {1 berkas} other {# berkas}}",
+                "label": "Perubahan Tugas",
+                "loading": "Memuat diff…",
+                "patchOmitted": "Patch dilewati: respons mencapai ukuran maksimum.",
+                "cappedLink": "Pratinjau ini dibatasi. <link>Buka diff lengkap di pull request</link>.",
+                "capped": "Pratinjau ini dibatasi. Buka branch di penyedia Git Anda untuk melihat diff lengkap.",
+                "empty": "Belum ada perubahan berkas di branch ini.",
+                "errors": {
+                    "notFound": "Tugas ini belum memiliki branch atau pull request untuk dibandingkan.",
+                    "providerUnavailable": "Penyedia Git yang terhubung tidak dapat memberikan diff. Hubungkan penyedia yang mendukungnya, atau buka pull request secara langsung.",
+                    "failed": "Diff tidak dapat dimuat. Coba lagi sebentar lagi."
+                }
+            },
+            "runHistory": {
+                "title": "Eksekusi",
+                "pages": "Halaman riwayat eksekusi",
+                "range": "Eksekusi {from}–{to}",
+                "viewLogs": "Lihat log"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "tidak ditemukan di penyedia Git (dihapus, atau tidak lagi terlihat oleh koneksi)",
+                "blocked": "diblokir oleh pelindung perubahan App Work, jangan di-merge dalam keadaan ini",
+                "states": {
+                    "open": "terbuka",
+                    "draft": "draf",
+                    "merged": "digabungkan",
+                    "closed": "ditutup",
+                    "notFound": "tidak ditemukan"
+                },
+                "refused": "ditolak",
+                "checks": {
+                    "passing": "pemeriksaan lolos",
+                    "failing": "pemeriksaan gagal",
+                    "pending": "pemeriksaan berjalan",
+                    "unknown": "tidak ada pemeriksaan yang dilaporkan"
+                },
+                "failingChecks": "Gagal: {names}"
+            },
+            "templatesPage": {
+                "title": "Template tugas",
+                "description": "Bentuk Tugas siap pakai (triase bug, tinjauan mingguan, daftar periksa rilis) dengan status, label, dan subtugas yang sudah diatur."
+            },
+            "taskTitle": "Tugas"
         },
         "skillsPage": {
             "title": "Keterampilan",
@@ -3559,7 +3614,19 @@
                         "config": "Konfigurasi",
                         "asset": "Aset"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Zona Bahaya",
+                    "cancel": "Batal",
+                    "body": "Menghapus Keterampilan akan menghilangkannya secara permanen. Penyambungannya ikut terhapus otomatis.",
+                    "confirm": "Konfirmasi penghapusan",
+                    "delete": "Hapus Keterampilan ini",
+                    "failed": "Gagal menghapus"
+                },
+                "saveFailed": "Gagal menyimpan",
+                "targetRequired": "Pilih tujuan terlebih dahulu.",
+                "bindFailed": "Gagal menyambungkan",
+                "unbindFailed": "Gagal melepas sambungan"
             },
             "tabs": {
                 "label": "Bagian Keterampilan",
@@ -3749,6 +3816,12 @@
                 "provenanceCatalogLong": "Dipasang dari katalog sebagai “{slug}”, versi {version}.",
                 "provenanceCapturedLong": "Draf yang dibuat dari sebuah eksekusi.",
                 "openRun": "Buka eksekusi itu"
+            },
+            "skillTitle": "Keterampilan",
+            "slashCommands": "Perintah garis miring untuk keterampilan",
+            "templatesPage": {
+                "title": "Template keterampilan",
+                "description": "Teks Keterampilan yang dapat dipakai ulang (konvensi, referensi, panduan gaya) yang dapat disertakan Agen Anda melalui penyambungan."
             }
         },
         "templatesPage": {
@@ -4081,7 +4154,8 @@
                 "description": "Fork Penuh: menyalin metadata dan Ide yang tidak ditolak (sebagai Tertunda). Works TIDAK dikloning: Works tetap terlampir pada Misi sumber.",
                 "titleLabel": "Judul untuk Misi baru (opsional)",
                 "cancel": "Batal",
-                "confirm": "Kloning Misi"
+                "confirm": "Kloning Misi",
+                "copyOf": "Salinan {title}"
             },
             "completeDialog": {
                 "title": "Selesaikan Misi ini",
@@ -4125,7 +4199,8 @@
                     "tasks-filed": "Tugas dicatat di App Works atau Repository Works Misi.",
                     "no-tasks": "Tidak ada hal baru untuk dicatat di App Works atau Repository Works Misi.",
                     "spawned-and-tasks-filed": "Ide baru dibuat dan Tugas dicatat di App Works atau Repository Works Misi."
-                }
+                },
+                "runNowStatus": "Jalankan sekarang: {status}"
             },
             "goals": {
                 "title": "Sasaran",
@@ -4194,6 +4269,13 @@
                 "neverRan": "Belum pernah berjalan",
                 "viaStandingTasks": "Tugas tetap di {name}",
                 "viaStandingTasksUnnamed": "Tugas tetap di Work yang terlampir"
+            },
+            "agentsTab": {
+                "title": "Agen",
+                "newAgent": "Agen Baru",
+                "pageTitle": "Agen: Misi",
+                "subtitle": "Agen yang termasuk dalam Misi ini.",
+                "empty": "Belum ada Agen dalam Misi ini."
             }
         },
         "ideasPage": {
@@ -4415,7 +4497,8 @@
                     "deleted": "Ide dihapus",
                     "actionError": "Tindakan gagal. Silakan coba lagi."
                 }
-            }
+            },
+            "loadFailed": "Ide tidak dapat dimuat."
         },
         "header": {
             "welcome": "Selamat datang kembali, {username}!",
@@ -13276,7 +13359,38 @@
                 "saveFailed": "Gagal menyimpan.",
                 "removeLabel": "Hapus {login}"
             },
-            "enableFailed": "Gagal mengaktifkan plugin"
+            "enableFailed": "Gagal mengaktifkan plugin",
+            "composio": {
+                "connections": {
+                    "connected": "Terhubung",
+                    "connect": "Hubungkan",
+                    "reconnect": "Hubungkan ulang",
+                    "title": "Koneksi Composio",
+                    "refresh": "Segarkan koneksi",
+                    "loading": "Memuat toolkit Composio…",
+                    "loadAccountsFailed": "Akun yang terhubung tidak dapat dimuat",
+                    "loadToolkitsFailed": "Toolkit tidak dapat dimuat",
+                    "authConfigMissing": "Masukkan ID authConfig (ac_*) untuk {toolkit} sebelum menghubungkan. Buat ID tersebut di dasbor Composio.",
+                    "connectFailed": "Koneksi tidak dapat dimulai",
+                    "unsafeRedirect": "Composio mengirim URL pengalihan yang tidak aman. Koneksi dibatalkan.",
+                    "empty": "Tidak ada toolkit yang diterima. Atur dulu kunci API Composio Anda di pengaturan plugin.",
+                    "authConfigLabel": "authConfigId untuk {toolkit}",
+                    "waiting": "Menunggu…"
+                },
+                "triggers": {
+                    "enabled": "Diaktifkan",
+                    "disabled": "Dinonaktifkan",
+                    "title": "Pemicu Composio",
+                    "refresh": "Segarkan pemicu",
+                    "loading": "Memuat pemicu Composio…",
+                    "loadFailed": "Pemicu tidak dapat dimuat",
+                    "deleteFailed": "Pemicu tidak dapat dihapus",
+                    "empty": "Belum ada pemicu. Buat pemicu melalui <code>POST /api/plugins/composio/triggers</code>, layarnya akan menyusul.",
+                    "deliveries": "Pengiriman: {received} diterima, {rejected} ditolak",
+                    "lastFired": "terakhir dipicu: {date}",
+                    "delete": "Hapus pemicu {name}"
+                }
+            }
         },
         "templates": {
             "title": "Template",
@@ -15037,6 +15151,24 @@
             "seeLicences": "Lihat lisensi",
             "opensInNewTab": "(terbuka di tab baru)",
             "dismiss": "Tutup"
+        },
+        "adminPluginAllowlist": {
+            "package": "Paket",
+            "source": "Sumber",
+            "saving": "Menyimpan…",
+            "enabled": "Diaktifkan",
+            "disabled": "Dinonaktifkan",
+            "actions": "Aksi",
+            "remove": "Hapus",
+            "title": "Daftar plugin yang diizinkan",
+            "subtitle": "Paket pihak ketiga yang boleh dipasang saat aplikasi berjalan (EW-693). Plugin kami sendiri, <code>@ever-works/*</code>, selalu diizinkan dan tidak tercantum di sini.",
+            "addTitle": "Tambah paket",
+            "packageName": "Nama paket",
+            "versionRange": "Rentang versi",
+            "submit": "Tambahkan ke daftar",
+            "required": "Nama paket dan rentang versi wajib diisi.",
+            "empty": "Daftar masih kosong. Tambahkan paket di atas.",
+            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?"
         }
     },
     "layout": {
@@ -15469,6 +15601,19 @@
             "descriptionTooLong": "Deskripsi maksimal {max} karakter.",
             "saveError": "Perubahan tidak dapat disimpan. Coba lagi.",
             "discardConfirm": "Buang perubahan yang belum disimpan?"
+        },
+        "pagination": {
+            "emptyPage": "Tidak ada hasil di halaman ini",
+            "previous": "Sebelumnya",
+            "next": "Berikutnya",
+            "showing": "Menampilkan {from}-{to}"
+        },
+        "comingSoon": "Segera hadir",
+        "soon": "Segera hadir",
+        "promptChips": {
+            "pick": "Pilih jenis",
+            "previous": "Tampilkan pilihan sebelumnya",
+            "next": "Tampilkan pilihan berikutnya"
         }
     },
     "organizations": {

@@ -1447,7 +1447,8 @@
                 "ideas": "רעיונות",
                 "works": "Works",
                 "sites": "אתרים"
-            }
+            },
+            "add": "הוסף"
         },
         "agentsPreview": {
             "title": "סוכנים",
@@ -1571,7 +1572,8 @@
             },
             "menu": {
                 "chat": "שוחח על זה"
-            }
+            },
+            "loadFailed": "לא ניתן היה לטעון את היוזמות."
         },
         "memoryPage": {
             "files": {
@@ -2892,7 +2894,14 @@
                 "confirmBody": "{title} תוסר מהרשימה הזו. המשימה עצמה נשמרת וניתן להוסיף אותה שוב מאוחר יותר.",
                 "confirmCancel": "ביטול",
                 "confirmSubmit": "הסרה",
-                "confirmPending": "מסיר…"
+                "confirmPending": "מסיר…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "כותרת",
+                    "status": "מצב",
+                    "priority": "עדיפות",
+                    "updated": "עודכן"
+                }
             },
             "list": {
                 "newTask": "משימה חדשה",
@@ -3504,7 +3513,53 @@
                 "answerRecorded": "נרשם כתשובה שלך לשאלה, אבל לא הגיע לאף הרצה. כדי להמשיך, יש לחדש את ההרצה.",
                 "answerRoutingFailed": "נשמר, אבל לא ניתן היה לשלוח אותו להרצה כתשובה לשאלה. בדקו את השאלה בתיבת הדואר הנכנס וענו שם אם היא עדיין פתוחה.",
                 "answerTooLong": "נשמר, אבל לא נשלח כתשובה לשאלה: הוא ארוך מ-{limit} תווים. קצרו אותו ושלחו שוב, או ענו בתיבת הדואר הנכנס."
-            }
+            },
+            "changesSheet": {
+                "title": "שינויים",
+                "files": "{count, plural, one {קובץ #} two {שני קבצים} other {# קבצים}}",
+                "label": "שינויים במשימה",
+                "loading": "טוען את ההבדלים…",
+                "patchOmitted": "הטלאי הושמט: התשובה הגיעה לגודל המרבי.",
+                "cappedLink": "התצוגה המקדימה הזו מקוצרת. <link>פתיחת כל ההבדלים בבקשת המשיכה</link>.",
+                "capped": "התצוגה המקדימה הזו מקוצרת. אפשר לפתוח את הענף אצל ספק ה-Git כדי לראות את כל ההבדלים.",
+                "empty": "עדיין אין שינויים בקבצים בענף הזה.",
+                "errors": {
+                    "notFound": "למשימה הזו עדיין אין ענף או בקשת משיכה להשוואה.",
+                    "providerUnavailable": "ספק ה-Git המחובר לא יכול לספק הבדלים. אפשר לחבר ספק שתומך בזה או לפתוח את בקשת המשיכה ישירות.",
+                    "failed": "לא ניתן היה לטעון את ההבדלים. כדאי לנסות שוב בעוד רגע."
+                }
+            },
+            "runHistory": {
+                "title": "הרצות",
+                "pages": "עמודי היסטוריית ההרצות",
+                "range": "הרצות {from} עד {to}",
+                "viewLogs": "הצגת יומנים"
+            },
+            "prPill": {
+                "title": "בקשת משיכה #{number}: {state}",
+                "notFoundLong": "לא נמצאה אצל ספק ה-Git (נמחקה או שאינה גלויה עוד לחיבור)",
+                "blocked": "חסומה על ידי הגנת השינויים של App Work, אין למזג אותה במצבה הנוכחי",
+                "states": {
+                    "open": "פתוחה",
+                    "draft": "טיוטה",
+                    "merged": "מוזגה",
+                    "closed": "סגורה",
+                    "notFound": "לא נמצאה"
+                },
+                "refused": "נדחתה",
+                "checks": {
+                    "passing": "הבדיקות עברו",
+                    "failing": "הבדיקות נכשלו",
+                    "pending": "הבדיקות מתבצעות",
+                    "unknown": "לא דווחו בדיקות"
+                },
+                "failingChecks": "נכשלו: {names}"
+            },
+            "templatesPage": {
+                "title": "תבניות משימה",
+                "description": "תבניות משימה מוכנות (מיון באגים, סקירה שבועית, רשימת בדיקה לשחרור) שבהן הסטטוס, התוויות ותתי-המשימות כבר מוגדרים."
+            },
+            "taskTitle": "משימה"
         },
         "skillsPage": {
             "title": "מיומנויות",
@@ -3637,7 +3692,19 @@
                         "config": "תצורה",
                         "asset": "נכס"
                     }
-                }
+                },
+                "danger": {
+                    "title": "אזור סכנה",
+                    "cancel": "ביטול",
+                    "body": "מחיקת מיומנות היא לצמיתות. הקישורים שלה נמחקים אוטומטית.",
+                    "confirm": "אישור המחיקה",
+                    "delete": "מחיקת המיומנות הזו",
+                    "failed": "המחיקה נכשלה"
+                },
+                "saveFailed": "השמירה נכשלה",
+                "targetRequired": "יש לבחור קודם יעד.",
+                "bindFailed": "הקישור נכשל",
+                "unbindFailed": "ביטול הקישור נכשל"
             },
             "newPage": {
                 "title": "כישור חדש",
@@ -3780,6 +3847,12 @@
                 "provenanceCatalogLong": "הותקנה מהקטלוג בתור „{slug}”, גרסה {version}.",
                 "provenanceCapturedLong": "נוסחה מתוך הרצה.",
                 "openRun": "פתח את ההרצה"
+            },
+            "skillTitle": "מיומנות",
+            "slashCommands": "פקודות לוכסן של מיומנויות",
+            "templatesPage": {
+                "title": "תבניות מיומנויות",
+                "description": "טקסטים של מיומנויות לשימוש חוזר (מוסכמות, חומרי עזר, מדריכי סגנון) שהסוכנים שלך יכולים לשלב באמצעות קישורים."
             }
         },
         "templatesPage": {
@@ -4112,7 +4185,8 @@
                 "description": "פורק מלא: מעתיק את המטא-נתונים ואת הרעיונות שלא נדחו (כממתינות). ה-Works לא משוכפלים: הם נשארים מחוברים ליוזמת המקור.",
                 "titleLabel": "כותרת ליוזמה החדשה (לא חובה)",
                 "cancel": "ביטול",
-                "confirm": "שכפל יוזמה"
+                "confirm": "שכפל יוזמה",
+                "copyOf": "עותק של {title}"
             },
             "completeDialog": {
                 "title": "סיום היוזמה הזו",
@@ -4156,7 +4230,8 @@
                     "tasks-filed": "משימות תויקו ב-App Works או ב-Repository Works של היוזמה.",
                     "no-tasks": "אין שום דבר חדש לתייק ב-App Works או ב-Repository Works של היוזמה.",
                     "spawned-and-tasks-filed": "נוצרו רעיונות חדשים ומשימות תויקו ב-App Works או ב-Repository Works של היוזמה."
-                }
+                },
+                "runNowStatus": "הרצה עכשיו: {status}"
             },
             "goals": {
                 "title": "יעדים",
@@ -4225,6 +4300,13 @@
                 "neverRan": "מעולם לא רץ",
                 "viaStandingTasks": "משימות קבועות ב-{name}",
                 "viaStandingTasksUnnamed": "משימות קבועות ב-Work מחובר"
+            },
+            "agentsTab": {
+                "title": "סוכנים",
+                "newAgent": "סוכן חדש",
+                "pageTitle": "סוכנים: יוזמה",
+                "subtitle": "הסוכנים ששייכים ליוזמה הזו.",
+                "empty": "עדיין אין סוכנים ששייכים ליוזמה הזו."
             }
         },
         "ideasPage": {
@@ -4446,7 +4528,8 @@
                     "deleted": "הרעיון נמחק",
                     "actionError": "הפעולה נכשלה. נסה שוב."
                 }
-            }
+            },
+            "loadFailed": "לא ניתן היה לטעון את הרעיונות."
         },
         "header": {
             "welcome": "ברוך שובך, {username}!",
@@ -13516,7 +13599,38 @@
                 "saveFailed": "השמירה נכשלה.",
                 "removeLabel": "הסר {login}"
             },
-            "enableFailed": "הפעלת התוסף נכשלה"
+            "enableFailed": "הפעלת התוסף נכשלה",
+            "composio": {
+                "connections": {
+                    "connected": "מחובר",
+                    "connect": "חבר",
+                    "reconnect": "חבר מחדש",
+                    "title": "חיבורי Composio",
+                    "refresh": "רענון החיבורים",
+                    "loading": "טוען ערכות כלים של Composio…",
+                    "loadAccountsFailed": "לא ניתן היה לטעון את החשבונות המחוברים",
+                    "loadToolkitsFailed": "לא ניתן היה לטעון את ערכות הכלים",
+                    "authConfigMissing": "יש להזין את מזהה authConfig ‏(ac_*) של {toolkit} לפני החיבור. אפשר ליצור אותו בלוח הבקרה של Composio.",
+                    "connectFailed": "לא ניתן היה להתחיל את החיבור",
+                    "unsafeRedirect": "התקבלה מ-Composio כתובת הפניה לא בטוחה. החיבור בוטל.",
+                    "empty": "לא התקבלו ערכות כלים. יש להגדיר קודם את מפתח ה-API של Composio בהגדרות התוסף.",
+                    "authConfigLabel": "authConfigId של {toolkit}",
+                    "waiting": "ממתין…"
+                },
+                "triggers": {
+                    "enabled": "מופעל",
+                    "disabled": "מושבת",
+                    "title": "טריגרים של Composio",
+                    "refresh": "רענון הטריגרים",
+                    "loading": "טוען טריגרים של Composio…",
+                    "loadFailed": "לא ניתן היה לטעון את הטריגרים",
+                    "deleteFailed": "לא ניתן היה למחוק את הטריגר",
+                    "empty": "אין עדיין טריגרים. אפשר ליצור אחד באמצעות <code>POST /api/plugins/composio/triggers</code>, מסך לכך יגיע בהמשך.",
+                    "deliveries": "מסירות: התקבלו {received}, נדחו {rejected}",
+                    "lastFired": "הופעל לאחרונה: {date}",
+                    "delete": "מחיקת הטריגר {name}"
+                }
+            }
         },
         "templates": {
             "title": "תבניות",
@@ -15036,6 +15150,24 @@
             "seeLicences": "הצג רישיונות",
             "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
             "dismiss": "סגור"
+        },
+        "adminPluginAllowlist": {
+            "package": "חבילה",
+            "source": "מקור",
+            "saving": "שומר…",
+            "enabled": "מופעל",
+            "disabled": "מושבת",
+            "actions": "פעולות",
+            "remove": "הסר",
+            "title": "רשימת התוספים המותרים",
+            "subtitle": "חבילות של צד שלישי שמותר להתקין בזמן ריצה (EW-693). התוספים שלנו, <code>@ever-works/*</code>, מותרים תמיד ואינם מופיעים כאן.",
+            "addTitle": "הוספת חבילה",
+            "packageName": "שם החבילה",
+            "versionRange": "טווח גרסאות",
+            "submit": "הוספה לרשימה",
+            "required": "שם החבילה וטווח הגרסאות נדרשים.",
+            "empty": "הרשימה עדיין ריקה. אפשר להוסיף חבילה למעלה.",
+            "confirmRemove": "להסיר את \"{name}\" מרשימת התוספים המותרים?"
         }
     },
     "layout": {
@@ -15468,6 +15600,19 @@
             "descriptionTooLong": "התיאור יכול להכיל {max} תווים לכל היותר.",
             "saveError": "לא ניתן היה לשמור את השינויים. נא לנסות שוב.",
             "discardConfirm": "לבטל את השינויים שלא נשמרו?"
+        },
+        "pagination": {
+            "emptyPage": "אין תוצאות בדף זה",
+            "previous": "קודם",
+            "next": "הבא",
+            "showing": "מוצגים {from} עד {to}"
+        },
+        "comingSoon": "בקרוב",
+        "soon": "בקרוב",
+        "promptChips": {
+            "pick": "בחירת סוג",
+            "previous": "הצגת האפשרויות הקודמות",
+            "next": "הצגת האפשרויות הבאות"
         }
     },
     "organizations": {

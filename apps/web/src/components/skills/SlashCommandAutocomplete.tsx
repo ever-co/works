@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -195,11 +196,13 @@ export function SlashCommandPopup({
     state: SlashCommandsState;
     className?: string;
 }) {
+    const t = useTranslations('dashboard.skillsPage');
+
     if (!state.open) return null;
     return (
         <div
             role="listbox"
-            aria-label="Skill slash commands"
+            aria-label={t('slashCommands')}
             data-testid="composer-slash-popup"
             className={cn(
                 'absolute bottom-full left-0 right-0 z-50 mb-2 max-h-56 overflow-auto',
