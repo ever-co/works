@@ -176,6 +176,7 @@ type OtherItem = { name: string; slug: string; source_url: string };
             ];
 
             const refused = await submit('Atlas', 'https://example.com/atlas');
+            pushedFirst = [];
             const next = await submit('Compass', 'https://example.com/compass');
 
             expect(refused.status).toBe('error');
