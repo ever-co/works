@@ -12,10 +12,17 @@ vi.mock('@/app/actions/onboarding/roster', () => ({
     acknowledgeRoster: vi.fn(),
 }));
 vi.mock('./RosterIntroduction', () => ({ RosterIntroduction: () => null }));
+vi.mock('@/lib/workspace-navigation', () => ({ navigateToWorkspacePage: vi.fn() }));
+vi.mock('@/lib/hooks/use-workspace-scope', () => ({
+    useWorkspaceScope: () => ({ kind: 'organization', slug: 'garden-club' }),
+}));
+vi.mock('@/lib/hooks/use-organizations', () => ({
+    useOrganizations: () => ({ organizations: [], isLoading: false, error: null, mutate: vi.fn() }),
+}));
 
 import { RosterProvisionProgress } from './RosterProvisionProgress';
 import type { RosterStateResponse } from '@/lib/api/onboarding';
-import type { LaneOutcome } from '@ever-works/contracts/api';
+import type { LaneOutcome, RosterLaneResult } from '@ever-works/contracts/api';
 
 /**
  * The English texts of a partial run that stopped for a reason other than
@@ -70,6 +77,52 @@ describe('RosterProvisionProgress texts in English', () => {
 
         expect(screen.getByTestId('roster-provision-partial')).toHaveTextContent(
             '2 agents were not set up.',
+        );
+    });
+
+    it('names the Agent of the personal workspace on each lane it already fills', () => {
+        const lanes: RosterLaneResult[] = ['research', 'content'].map((laneKey) => ({
+            laneKey: laneKey as RosterLaneResult['laneKey'],
+            templateSlug: 'template',
+            requestedName: `Marie's ${laneKey}`,
+            outcome: 'failed',
+            failureReason: 'filledInOtherWorkspace',
+            filledBy: {
+                agentId: `agent-${laneKey}`,
+                name: `Marie's ${laneKey}`,
+                organizationId: null,
+            },
+        }));
+        render(
+            <RosterProvisionProgress
+                runId="run-1"
+                initialState={{
+                    state: 'failed',
+                    provisioning: {
+                        runId: 'run-1',
+                        blueprintSlug: 'general',
+                        state: 'failed',
+                        startedAt: new Date().toISOString(),
+                        finishedAt: new Date().toISOString(),
+                        lanes,
+                    },
+                    acknowledgedAt: null,
+                    agents: [],
+                    canCreateAgents: true,
+                }}
+            />,
+        );
+
+        const research = screen.getByTestId('roster-provision-lane-research');
+        expect(research).toHaveTextContent(
+            "Already handled by Marie's research in your personal workspace",
+        );
+        expect(screen.getByRole('link', { name: "Marie's content" })).toHaveAttribute(
+            'href',
+            '/agents/agent-content',
+        );
+        expect(screen.getByTestId('roster-provision-lanes')).not.toHaveTextContent(
+            /free name|went wrong/,
         );
     });
 });

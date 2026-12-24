@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { AlertTriangle, Check, CircleDashed, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -8,7 +8,8 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { getRosterState } from '@/app/actions/onboarding/roster';
 import type { RosterStateResponse } from '@/lib/api/onboarding';
-import type { LaneOutcome, RosterLaneResult } from '@ever-works/contracts/api';
+import type { LaneOutcome, RosterLaneHolder, RosterLaneResult } from '@ever-works/contracts/api';
+import { RosterFilledLaneNote } from './RosterFilledLaneNote';
 import { RosterIntroduction } from './RosterIntroduction';
 
 /** How often the panel asks what happened, while a run is still going. */
@@ -155,6 +156,19 @@ export function RosterProvisionProgress({
         return t('outcomes.pending');
     };
 
+    /** A lane another Agent of the person fills names that Agent, with a way to it. */
+    const outcomeText = (lane: RosterLaneResult): ReactNode => {
+        const filledBy = filledByOf(lane);
+        if (filledBy === null) return outcomeLabel(lane);
+        return (
+            <RosterFilledLaneNote
+                filledBy={filledBy}
+                isArchived={lane.failureReason === 'filledByArchivedAgent'}
+                onLeave={onLeave}
+            />
+        );
+    };
+
     return (
         <div
             className="space-y-5 max-w-3xl"
@@ -185,7 +199,7 @@ export function RosterProvisionProgress({
                             {lane.finalName ?? lane.requestedName}
                         </span>
                         <span className="text-xs text-text-muted dark:text-text-muted-dark text-end">
-                            {outcomeLabel(lane)}
+                            {outcomeText(lane)}
                         </span>
                     </li>
                 ))}
@@ -295,6 +309,15 @@ function ranOutOfSeats(lanes: readonly RosterLaneResult[]): boolean {
         const refusedForSeat = lane.outcome === 'failed' && lane.failureReason === 'noSeat';
         return skipped || refusedForSeat;
     });
+}
+
+/** The Agent that keeps a failed lane, when the run named one. */
+function filledByOf(lane: RosterLaneResult): RosterLaneHolder | null {
+    const isFilledElsewhere = lane.failureReason === 'filledInOtherWorkspace';
+    const isFilledByArchived = lane.failureReason === 'filledByArchivedAgent';
+    const namesAHolder = isFilledElsewhere || isFilledByArchived;
+    if (lane.outcome !== 'failed' || !namesAHolder) return null;
+    return lane.filledBy ?? null;
 }
 
 /** The way to the plans, where seats are added. */
