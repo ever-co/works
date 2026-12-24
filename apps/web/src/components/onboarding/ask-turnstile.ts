@@ -1,5 +1,5 @@
-/** Why there is no token. */
-export type CaptchaFailure = 'blocked' | 'unsupported' | 'refused';
+/** Why there is no token. `cancelled`: the page was left, so nothing is to be sent any more. */
+export type CaptchaFailure = 'blocked' | 'unsupported' | 'refused' | 'cancelled';
 
 export interface CaptchaAnswer {
     /** Empty when `failure` says why. */
@@ -145,5 +145,5 @@ export function askTurnstile({ host, sitekey, onAsking }: TurnstileQuestion): Ru
     // `render` may answer before it returns the id of the widget.
     if (settled) removeWidget();
 
-    return { answer, cancel: () => fail('refused') };
+    return { answer, cancel: () => fail('cancelled') };
 }

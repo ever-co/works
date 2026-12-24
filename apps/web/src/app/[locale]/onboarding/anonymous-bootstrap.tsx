@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter, Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { CaptchaBox } from '@/components/onboarding/CaptchaBox';
+import type { CaptchaAnswer } from '@/components/onboarding/ask-turnstile';
 import { useTurnstile } from '@/components/onboarding/use-turnstile';
 import { startAnonymousOnboarding } from '@/app/actions/onboarding/anonymous';
 import {
@@ -17,7 +18,24 @@ import {
 type Phase = 'starting' | 'error';
 
 /** Why there is no guest session; a key of `onboarding.setup.guest.errors`. */
-type GuestError = 'attempted' | 'throttled' | 'captcha' | 'unreachable' | 'error';
+type GuestError =
+    | 'throttled'
+    | 'captcha'
+    | 'blocked'
+    | 'unsupported'
+    | 'cookies'
+    | 'session'
+    | 'unreachable'
+    | 'error';
+
+interface Refusal {
+    readonly reason: GuestError;
+    /** With `throttled`: when the next start is allowed, if the server says so. */
+    readonly minutes?: number;
+}
+
+/** How long the page may take to come back with the session; then the browser did not keep it. */
+const SESSION_WAIT_MS = 20_000;
 
 function readHashParam(hash: string, key: string): string | null {
     if (!hash) return null;
@@ -39,24 +57,43 @@ async function askForGuestSession(
     }
 }
 
+/** Starts one guest: `null` once there is one, or why there is none. */
+async function startGuest(answer: CaptchaAnswer): Promise<Refusal | null> {
+    const corrId = readHashParam(window.location.hash, 'corrId');
+    const result = await askForGuestSession({
+        captchaToken: answer.token || undefined,
+        correlationId: corrId || undefined,
+    });
+    if (result.success) return null;
+
+    // An installation without a captcha needs no token, so the server decides first. Only when it
+    // wants one does it matter that this browser cannot get it.
+    const isCheckStopped = answer.failure === 'blocked' || answer.failure === 'unsupported';
+    if (result.reason === 'captcha' && isCheckStopped) return { reason: answer.failure };
+    return { reason: result.reason ?? 'error', minutes: result.minutes };
+}
+
 export function AnonymousOnboardingBootstrap() {
     const t = useTranslations('onboarding.setup.guest');
     const router = useRouter();
-    const { getToken, box } = useTurnstile();
+    const { solve, box } = useTurnstile();
     const [phase, setPhase] = useState<Phase>('starting');
-    const [guestError, setGuestError] = useState<GuestError>('error');
+    const [refusal, setRefusal] = useState<Refusal>({ reason: 'error' });
     // Guard against React StrictMode's dev double-mount (and any remount)
     // firing two mints and burning the throttle. Mirrors the magic-link
     // redeem client's `redeemedTokens` ref.
     const startedRef = useRef(false);
     // A second press while a start is under way must not start a second guest.
     const runningRef = useRef(false);
+    const sessionWaitRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-    const showError = useCallback((error: GuestError) => {
+    const showError = useCallback((next: Refusal) => {
         runningRef.current = false;
-        setGuestError(error);
+        setRefusal(next);
         setPhase('error');
     }, []);
+
+    useEffect(() => () => clearTimeout(sessionWaitRef.current), []);
 
     // Not in a transition: React holds back every state set inside an async one until it ends, so
     // "Try again" would show nothing and stay clickable while it runs.
@@ -64,35 +101,52 @@ export function AnonymousOnboardingBootstrap() {
         if (runningRef.current) return;
         runningRef.current = true;
 
+        // Without cookies every start would make a guest whose session is lost at once.
+        const hasCookies = await Promise.resolve(navigator.cookieEnabled);
+        if (!hasCookies) {
+            showError({ reason: 'cookies' });
+            return;
+        }
+
         const handoff = handoffOf(window.location.hash);
-        const corrId = readHashParam(window.location.hash, 'corrId');
-        const captchaToken = await getToken(); // '' when Turnstile unavailable
-        const result = await askForGuestSession({
-            captchaToken: captchaToken || undefined,
-            correlationId: corrId || undefined,
-        });
-        if (result.success) {
+        const answer = await solve();
+        if (answer.failure === 'cancelled') {
+            runningRef.current = false;
+            return;
+        }
+        const refused = await startGuest(answer);
+        if (!refused) {
             markGuestStart(handoff);
             // Cookie is set. Re-render THIS url (hash preserved — refresh()
             // never touches the URL) so the server page takes the authed
             // branch and mounts the wizard, which reads #prompt from the hash.
             router.refresh();
+            sessionWaitRef.current = setTimeout(
+                () => showError({ reason: 'session' }),
+                SESSION_WAIT_MS,
+            );
             return;
         }
         clearGuestStartMark();
-        showError(result.reason ?? 'error');
-    }, [getToken, router, showError]);
+        showError(refused);
+    }, [solve, router, showError]);
 
     useEffect(() => {
         if (startedRef.current) return;
         startedRef.current = true;
         if (cameBackWithoutSession(handoffOf(window.location.hash))) {
             // Deferred, so that the effect itself sets no state (react-hooks/set-state-in-effect).
-            queueMicrotask(() => showError('attempted'));
+            queueMicrotask(() => showError({ reason: 'session' }));
             return;
         }
         void start();
     }, [start, showError]);
+
+    const { reason, minutes } = refusal;
+    const errorText =
+        reason === 'throttled' && minutes
+            ? t('errors.throttledFor', { minutes })
+            : t(`errors.${reason}`);
 
     const retry = () => {
         clearGuestStartMark();
@@ -108,9 +162,7 @@ export function AnonymousOnboardingBootstrap() {
                         <h1 className="text-lg font-semibold text-text dark:text-text-dark">
                             {t('title')}
                         </h1>
-                        <p className="text-sm text-text/60 dark:text-text-dark/60">
-                            {t(`errors.${guestError}`)}
-                        </p>
+                        <p className="text-sm text-text/60 dark:text-text-dark/60">{errorText}</p>
                         <div className="flex items-center justify-center gap-3">
                             <button
                                 type="button"

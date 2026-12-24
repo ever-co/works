@@ -1152,11 +1152,15 @@
                 "retry": "Spróbuj ponownie",
                 "signUp": "Zarejestruj się",
                 "errors": {
-                    "attempted": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować.",
-                    "throttled": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
-                    "captcha": "Nie udało się zweryfikować Twojej przeglądarki. Zarejestruj się, aby kontynuować.",
+                    "throttled": "Z Twojego połączenia rozpoczęto zbyt wiele sesji gościa. Spróbuj ponownie później lub zarejestruj się, aby kontynuować teraz.",
+                    "captcha": "Nie udało się potwierdzić, że jesteś człowiekiem. Spróbuj ponownie lub zarejestruj się, aby kontynuować.",
                     "error": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować.",
-                    "unreachable": "Nie możemy teraz połączyć się z naszym serwerem. Spróbuj ponownie za chwilę."
+                    "unreachable": "Nie możemy teraz połączyć się z naszym serwerem. Spróbuj ponownie za chwilę.",
+                    "blocked": "Nie udało się wczytać testu, który odróżnia ludzi od botów. Być może zatrzymuje go bloker reklam lub Twoja sieć. Wyłącz bloker na tej stronie i spróbuj ponownie albo zarejestruj się.",
+                    "unsupported": "Ta przeglądarka nie może uruchomić testu, który odróżnia ludzi od botów. Zaktualizuj ją, użyj innej albo zarejestruj się.",
+                    "cookies": "Zezwól na pliki cookie dla tej strony i spróbuj ponownie.",
+                    "session": "Sesja gościa się rozpoczęła, ale Twoja przeglądarka jej nie zachowała. Zezwól na pliki cookie dla tej strony i spróbuj ponownie.",
+                    "throttledFor": "Z Twojego połączenia rozpoczęto zbyt wiele sesji gościa. Spróbuj ponownie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}} lub zarejestruj się, aby kontynuować teraz."
                 }
             }
         }

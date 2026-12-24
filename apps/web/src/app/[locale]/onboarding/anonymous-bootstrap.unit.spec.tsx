@@ -1,17 +1,21 @@
 import { StrictMode } from 'react';
 import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { englishTexts, renderInEnglish } from '@/lib/__tests__/english-texts';
 
-const mocks = vi.hoisted(() => ({ startAnonymousOnboarding: vi.fn(), refresh: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+    startAnonymousOnboarding: vi.fn(),
+    refresh: vi.fn(),
+    solve: vi.fn(),
+}));
 
 vi.mock('@/app/actions/onboarding/anonymous', () => ({
     startAnonymousOnboarding: mocks.startAnonymousOnboarding,
 }));
 vi.mock('@/components/onboarding/use-turnstile', () => ({
     useTurnstile: () => ({
-        getToken: async () => '',
+        solve: mocks.solve,
         box: { hostRef: { current: null }, asking: false },
     }),
 }));
@@ -27,6 +31,7 @@ const texts = englishTexts('onboarding.setup.guest');
 
 beforeEach(() => {
     vi.clearAllMocks();
+    mocks.solve.mockResolvedValue({ token: '' });
     sessionStorage.clear();
     clearGuestStartMark();
     window.location.hash = '';
@@ -47,6 +52,75 @@ it('names the reason the server gives', async () => {
     renderInEnglish(<AnonymousOnboardingBootstrap />);
 
     expect(await screen.findByText(texts('errors.throttled'))).toBeInTheDocument();
+});
+
+it('says in how many minutes the next start is allowed', async () => {
+    const refused = { success: false, reason: 'throttled', minutes: 12 };
+    mocks.startAnonymousOnboarding.mockResolvedValue(refused);
+
+    renderInEnglish(<AnonymousOnboardingBootstrap />);
+
+    expect(await screen.findByText(/try again in 12 minutes/)).toBeInTheDocument();
+});
+
+describe('a browser that cannot run the captcha', () => {
+    it.each(['blocked', 'unsupported'] as const)('is told so: %s', async (failure) => {
+        mocks.solve.mockResolvedValue({ token: '', failure });
+        const refused = { success: false, reason: 'captcha' };
+        mocks.startAnonymousOnboarding.mockResolvedValue(refused);
+
+        renderInEnglish(<AnonymousOnboardingBootstrap />);
+
+        expect(await screen.findByText(texts(`errors.${failure}`))).toBeInTheDocument();
+    });
+
+    it('still gets its guest where the server wants no captcha', async () => {
+        mocks.solve.mockResolvedValue({ token: '', failure: 'blocked' });
+        mocks.startAnonymousOnboarding.mockResolvedValue({ success: true, userId: 'guest-1' });
+
+        renderInEnglish(<AnonymousOnboardingBootstrap />);
+
+        await waitFor(() => expect(mocks.refresh).toHaveBeenCalledTimes(1));
+    });
+
+    it('sends nothing once the page is left', async () => {
+        mocks.solve.mockResolvedValue({ token: '', failure: 'cancelled' });
+
+        renderInEnglish(<AnonymousOnboardingBootstrap />);
+        await act(async () => {});
+
+        expect(mocks.solve).toHaveBeenCalledTimes(1);
+        expect(mocks.startAnonymousOnboarding).not.toHaveBeenCalled();
+    });
+});
+
+describe('a browser that does not keep the session', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.restoreAllMocks();
+    });
+
+    it('is asked for cookies before a guest is made', async () => {
+        vi.spyOn(navigator, 'cookieEnabled', 'get').mockReturnValue(false);
+
+        renderInEnglish(<AnonymousOnboardingBootstrap />);
+
+        expect(await screen.findByText(texts('errors.cookies'))).toBeInTheDocument();
+        expect(mocks.startAnonymousOnboarding).not.toHaveBeenCalled();
+    });
+
+    it('is told so instead of waiting for ever', async () => {
+        vi.useFakeTimers();
+        mocks.startAnonymousOnboarding.mockResolvedValue({ success: true, userId: 'guest-1' });
+
+        renderInEnglish(<AnonymousOnboardingBootstrap />);
+        await act(() => vi.advanceTimersByTimeAsync(19_000));
+        expect(screen.getByText(texts('starting'))).toBeInTheDocument();
+        await act(() => vi.advanceTimersByTimeAsync(2_000));
+
+        expect(screen.getByText(texts('errors.session'))).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: texts('retry') })).toBeInTheDocument();
+    });
 });
 
 describe('a second start in the same tab', () => {
@@ -90,7 +164,7 @@ describe('a second start in the same tab', () => {
         await waitFor(() => expect(mocks.refresh).toHaveBeenCalledTimes(1));
         arrive('#prompt=a+site&corrId=one');
 
-        await screen.findByText(texts('errors.attempted'));
+        await screen.findByText(texts('errors.session'));
         expect(start).toHaveBeenCalledTimes(1);
 
         await userEvent.click(screen.getByRole('button', { name: texts('retry') }));

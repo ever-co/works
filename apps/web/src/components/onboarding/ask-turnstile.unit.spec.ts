@@ -139,7 +139,7 @@ describe('the answer', () => {
     it('ends when Cloudflare refuses to draw the widget, and when the page is left', async () => {
         const { answer: leftPage, cancel } = ask();
         cancel();
-        await expect(leftPage).resolves.toEqual({ token: '', failure: 'refused' });
+        await expect(leftPage).resolves.toEqual({ token: '', failure: 'cancelled' });
         expect(remove).toHaveBeenCalledWith('widget-1');
 
         window.turnstile!.render = () => {

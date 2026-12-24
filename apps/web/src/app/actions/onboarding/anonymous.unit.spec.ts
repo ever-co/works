@@ -54,6 +54,14 @@ describe('a start that fails', () => {
     it.each([
         { answer: new ApiResponseError('limit', 429), reason: 'throttled' },
         { answer: new ApiResponseError('captcha', 400), reason: 'captcha' },
+        {
+            answer: new ApiResponseError('captcha', 400, 'captcha_expired'),
+            reason: 'captcha',
+        },
+        {
+            answer: new ApiResponseError('captcha', 400, 'captcha_not_configured'),
+            reason: 'error',
+        },
         { answer: new ApiResponseError('gateway', 502), reason: 'unreachable' },
         { answer: new NoAnswerError('no answer', new TypeError('x')), reason: 'unreachable' },
         { answer: new ApiResponseError('fault', 500), reason: 'error' },
@@ -62,6 +70,17 @@ describe('a start that fails', () => {
 
         await expect(startAnonymousOnboarding({})).resolves.toEqual({ success: false, reason });
         expect(mocks.setAuthAccessCookie).not.toHaveBeenCalled();
+    });
+});
+
+it('says when the next start is allowed, in whole minutes', async () => {
+    const limit = new ApiResponseError('limit', 429, 'too_many_starts', { retryAfterSeconds: 61 });
+    mocks.createAnonymous.mockRejectedValue(limit);
+
+    await expect(startAnonymousOnboarding({})).resolves.toEqual({
+        success: false,
+        reason: 'throttled',
+        minutes: 2,
     });
 });
 

@@ -1152,11 +1152,15 @@
                 "retry": "Tekrar dene",
                 "signUp": "Kayıt ol",
                 "errors": {
-                    "attempted": "Misafir oturumu başlatamadık. Devam etmek için lütfen kayıt olun.",
-                    "throttled": "Çok fazla deneme yapıldı. Lütfen kısa süre sonra tekrar deneyin.",
-                    "captcha": "Tarayıcınızı doğrulayamadık. Devam etmek için lütfen kayıt olun.",
+                    "throttled": "Bağlantınızdan çok fazla misafir oturumu başlatıldı. Lütfen daha sonra tekrar deneyin veya şimdi devam etmek için kayıt olun.",
+                    "captcha": "İnsan olduğunuzu doğrulayamadık. Lütfen tekrar deneyin veya devam etmek için kayıt olun.",
                     "error": "Misafir oturumu başlatılamadı. Devam etmek için lütfen kayıt olun.",
-                    "unreachable": "Şu anda sunucumuza ulaşamıyoruz. Lütfen birazdan tekrar deneyin."
+                    "unreachable": "Şu anda sunucumuza ulaşamıyoruz. Lütfen birazdan tekrar deneyin.",
+                    "blocked": "İnsanları botlardan ayıran kontrol yüklenemedi. Bir reklam engelleyici veya ağınız onu durduruyor olabilir. Bu sayfa için engelleyiciyi kapatıp tekrar deneyin veya kayıt olun.",
+                    "unsupported": "Bu tarayıcı, insanları botlardan ayıran kontrolü çalıştıramıyor. Tarayıcıyı güncelleyin, başka birini kullanın veya kayıt olun.",
+                    "cookies": "Bu site için çerezlere izin verin, sonra tekrar deneyin.",
+                    "session": "Misafir oturumunuz başladı ama tarayıcınız onu saklamadı. Bu site için çerezlere izin verin, sonra tekrar deneyin.",
+                    "throttledFor": "Bağlantınızdan çok fazla misafir oturumu başlatıldı. Lütfen {minutes, plural, one {# dakika} other {# dakika}} sonra tekrar deneyin veya şimdi devam etmek için kayıt olun."
                 }
             }
         }

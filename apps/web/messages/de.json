@@ -1152,11 +1152,15 @@
                 "retry": "Erneut versuchen",
                 "signUp": "Registrieren",
                 "errors": {
-                    "attempted": "Wir konnten keine Gastsitzung starten. Bitte registrieren Sie sich, um fortzufahren.",
-                    "throttled": "Zu viele Versuche. Bitte versuchen Sie es in Kürze erneut.",
-                    "captcha": "Wir konnten Ihren Browser nicht überprüfen. Bitte registrieren Sie sich, um fortzufahren.",
+                    "throttled": "Über Ihre Verbindung wurden zu viele Gastsitzungen gestartet. Bitte versuchen Sie es später erneut oder registrieren Sie sich, um jetzt fortzufahren.",
+                    "captcha": "Wir konnten nicht bestätigen, dass Sie ein Mensch sind. Bitte versuchen Sie es erneut oder registrieren Sie sich, um fortzufahren.",
                     "error": "Es konnte keine Gastsitzung gestartet werden. Bitte registrieren Sie sich, um fortzufahren.",
-                    "unreachable": "Wir erreichen unseren Server gerade nicht. Bitte versuchen Sie es gleich noch einmal."
+                    "unreachable": "Wir erreichen unseren Server gerade nicht. Bitte versuchen Sie es gleich noch einmal.",
+                    "blocked": "Die Prüfung, die Menschen von Bots unterscheidet, konnte nicht geladen werden. Vielleicht hält ein Werbeblocker oder Ihr Netzwerk sie auf. Schalten Sie den Blocker für diese Seite aus und versuchen Sie es erneut, oder registrieren Sie sich.",
+                    "unsupported": "Dieser Browser kann die Prüfung, die Menschen von Bots unterscheidet, nicht ausführen. Aktualisieren Sie ihn, nehmen Sie einen anderen oder registrieren Sie sich.",
+                    "cookies": "Erlauben Sie Cookies für diese Website und versuchen Sie es erneut.",
+                    "session": "Ihre Gastsitzung wurde gestartet, aber Ihr Browser hat sie nicht behalten. Erlauben Sie Cookies für diese Website und versuchen Sie es erneut.",
+                    "throttledFor": "Über Ihre Verbindung wurden zu viele Gastsitzungen gestartet. Bitte versuchen Sie es in {minutes, plural, one {# Minute} other {# Minuten}} erneut oder registrieren Sie sich, um jetzt fortzufahren."
                 }
             }
         }

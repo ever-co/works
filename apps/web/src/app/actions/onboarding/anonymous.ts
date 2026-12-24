@@ -16,7 +16,18 @@ const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
 interface StartAnonymousResult {
     success: boolean;
     reason?: 'throttled' | 'captcha' | 'unreachable' | 'error';
+    /** With `throttled`: when the next start is allowed, if the API says so. */
+    minutes?: number;
     userId?: string;
+}
+
+/** `400` answers that are the installation's fault: another try at the captcha changes nothing. */
+const CAPTCHA_SET_UP_CODES = ['captcha_unavailable', 'captcha_not_configured'];
+
+function minutesUntilNextStart(error: ApiResponseError): number | undefined {
+    const seconds = error.details?.retryAfterSeconds;
+    if (typeof seconds !== 'number' || seconds <= 0) return undefined;
+    return Math.ceil(seconds / 60);
 }
 
 /** The gateway in front of the API answers these while the API itself is away. */
@@ -59,9 +70,11 @@ export async function startAnonymousOnboarding(input: {
                 return {
                     success: false,
                     reason: 'throttled',
+                    minutes: minutesUntilNextStart(error),
                 };
             }
-            if (error.statusCode === 400) {
+            const isSetUpFault = CAPTCHA_SET_UP_CODES.includes(error.code ?? '');
+            if (error.statusCode === 400 && !isSetUpFault) {
                 return {
                     success: false,
                     reason: 'captcha',
