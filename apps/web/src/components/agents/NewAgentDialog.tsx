@@ -515,6 +515,9 @@ export function NewAgentDialog({
                         aria-describedby={hasFreeSeats ? FREE_SEATS_HINT_ID : undefined}
                         autoFocus
                     />
+                    {hasFreeSeats && (
+                        <FreeSeatsHint id={FREE_SEATS_HINT_ID} freeSeats={freeSeats} />
+                    )}
                     <input
                         type="text"
                         value={title}
@@ -523,9 +526,6 @@ export function NewAgentDialog({
                         className="w-full mt-2 rounded-md border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark px-3 h-9 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20"
                         maxLength={120}
                     />
-                    {hasFreeSeats && (
-                        <FreeSeatsHint id={FREE_SEATS_HINT_ID} freeSeats={freeSeats} />
-                    )}
                     {/* Teams & Companies spec §4.3 — optional Team +
                         Reports-to placement. Hidden entirely when the
                         page passed no active-org context (or the org

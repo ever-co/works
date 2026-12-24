@@ -39,6 +39,7 @@ describe('NewAgentDialog, seats of the plan', () => {
         const hint = screen.getByText('1 free seat on your plan. This Agent will take one.');
         const name = screen.getByPlaceholderText(en.dashboard.agentsPage.newDialog.namePlaceholder);
         expect(name.getAttribute('aria-describedby')).toBe(hint.id);
+        expect(name.nextElementSibling).toBe(hint);
     });
 
     it('uses the plural forms of the language', () => {

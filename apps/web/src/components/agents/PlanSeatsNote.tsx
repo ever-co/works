@@ -2,11 +2,11 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 
-/** Under the fields of a new Agent: what it takes from the plan. */
+/** Under the name of a new Agent: what it takes from the plan. */
 export function FreeSeatsHint({ id, freeSeats }: { id: string; freeSeats: number }) {
     const t = useTranslations('dashboard.agentsPage.newDialog');
     return (
-        <p id={id} className="mt-2 text-xs text-text-muted dark:text-text-muted-dark">
+        <p id={id} className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
             {t('freeSeats', { count: freeSeats })}
         </p>
     );
