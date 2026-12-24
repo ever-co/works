@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { fleetAPI, type FleetNeedsALookResult } from '@/lib/api/fleet';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { fetchFleetNodeNeedsALookAction } from '@/app/actions/settings/fleet';
 import { formatBytes } from '@/components/dashboard/runner-status.shared';
 import type { FleetComputerTabProps } from '../../registry';
@@ -27,7 +28,7 @@ export default async function OverviewTab({ node, flags }: FleetComputerTabProps
     try {
         look = await fleetAPI.nodeNeedsALook(node.id);
     } catch (error) {
-        lookError = error instanceof Error ? error.message : 'failed';
+        lookError = await loadErrorText(error);
     }
 
     const facts: Array<[string, string]> = [

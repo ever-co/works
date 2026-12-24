@@ -26,6 +26,7 @@ import { MissionType } from '@ever-works/agent/missions';
 import { isSafeWebhookUrl } from '@ever-works/agent/utils';
 // Security: import the typed guardrails DTO so guardrailsOverride is validated against a strict allowlist
 import { WorkAgentGuardrailsDto } from '../../work-agent/dto/work-agent.dto';
+import { SentFileName } from '../../common/sent-file-name.decorator';
 
 // Security (SSRF defense-in-depth): `missionTemplateRepo` is consumed by the Phase 8
 // scaffolder to clone/fetch a template repo. The service-layer
@@ -390,4 +391,7 @@ export class AddMissionAttachmentDto {
     @IsString()
     @Matches(/^[0-9a-f]{64}$/i)
     uploadId: string;
+
+    @SentFileName()
+    filename?: string | null;
 }

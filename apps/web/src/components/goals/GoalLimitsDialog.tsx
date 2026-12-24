@@ -248,7 +248,7 @@ export function GoalLimitsDialog({
                     />
                     {/* Concurrent iterations (slice AH). Empty = one at a
                         time, which is what every Goal did before and what
-                        `toNullableInt` sends as `null`. */}
+                        `null` means to the API. */}
                     <NumberInput
                         label={t('fields.maxConcurrentIterations')}
                         helperText={t('fields.maxConcurrentIterationsHelp')}

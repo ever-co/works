@@ -963,7 +963,9 @@ export function IdeaDetailClient({
                     {/* ── Attachments ──────────────────────────────────── */}
                     <EntityAttachmentsSection
                         initial={attachments}
-                        onAttach={(uploadId) => attachUploadToIdeaAction(idea.id, uploadId)}
+                        onAttach={(uploadId, filename) =>
+                            attachUploadToIdeaAction(idea.id, uploadId, filename)
+                        }
                         onDetach={(attachmentId) =>
                             detachIdeaAttachmentAction(idea.id, attachmentId)
                         }

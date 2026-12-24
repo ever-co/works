@@ -1588,6 +1588,7 @@ export class TasksController {
             body.uploadId,
             body.role ?? 'initial',
             this.scopeContext.getScope(),
+            body.filename,
         );
     }
 
