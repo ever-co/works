@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Input } from '@/components/ui/input';
-import { NumberChoice } from '@/components/ui/number-choice';
+import { NumberInput } from '@/components/ui/number-input';
 import type { FormFieldDefinition } from '@/lib/api/types-only';
-import { useNumberValue, type FieldNumber } from '@/lib/hooks/use-number-value';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { numberText } from '@/lib/utils/typed-number';
 import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 import { takesDecimals } from './takes-decimals';
@@ -38,34 +37,25 @@ function useRefusal({ label, validation }: FormFieldDefinition, value: unknown):
 export function GeneratorNumberField({ field, value, onChange }: GeneratorNumberFieldProps) {
     const inputRef = useRef<HTMLInputElement>(null);
     const { min, max, required } = field.validation ?? {};
-    const draft = useNumberValue({
-        value,
-        fallback: field.defaultValue,
-        min,
-        max,
-        isWhole: !takesDecimals(field),
-        onChange,
-    });
     const refusal = useRefusal(field, value);
 
     // The browser holds the form back and shows the reason at the field, as it does for a number field.
     useEffect(() => inputRef.current?.setCustomValidity(refusal), [refusal]);
 
     return (
-        <div className="space-y-2">
-            <Input
-                {...draft.field}
-                ref={inputRef}
-                label={field.label}
-                onBlur={draft.leave}
-                onStep={draft.step}
-                placeholder={field.placeholder}
-                helperText={field.description}
-                required={required}
-                variant="form"
-                className="rtl:pr-4 rtl:pl-8 rtl:text-right"
-            />
-            <NumberChoice choices={draft.choices} disabled={false} onChoose={draft.choose} />
-        </div>
+        <NumberInput
+            ref={inputRef}
+            label={field.label}
+            value={value}
+            fallback={field.defaultValue}
+            min={min}
+            max={max}
+            isWhole={!takesDecimals(field)}
+            onChange={onChange}
+            placeholder={field.placeholder}
+            helperText={field.description}
+            required={required}
+            variant="form"
+        />
     );
 }
