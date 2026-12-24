@@ -39,7 +39,7 @@ import {
     resolveBlueprintHandoff,
     workspaceOfBlueprintHandoff,
 } from '@/lib/works/blueprint-handoff.server';
-import { currentWorkspace } from '@/lib/current-workspace';
+import { currentWorkspace, inCurrentWorkspace } from '@/lib/current-workspace';
 import { buildWorkspaceHref } from '@/lib/workspace-scope';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -93,7 +93,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
             : null;
 
     if (!proposalId && !initialMode) {
-        redirect(ROUTES.DASHBOARD_NEW);
+        redirect(await inCurrentWorkspace(ROUTES.DASHBOARD_NEW));
     }
     const user = await getAuthFromCookie();
 
@@ -208,7 +208,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
         // If the proposal is already accepted AND has a built Work, send the
         // user to the existing Work instead of starting a duplicate create flow.
         if (proposal?.status === 'accepted' && proposal.acceptedWorkId) {
-            redirect(`/works/${proposal.acceptedWorkId}`);
+            redirect(await inCurrentWorkspace(`/works/${proposal.acceptedWorkId}`));
         }
         // Any other status (pending / queued / building / failed / dismissed, or
         // accepted-without-a-Work) keeps the proposal so the create form opens
