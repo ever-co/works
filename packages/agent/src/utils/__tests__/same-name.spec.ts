@@ -11,6 +11,9 @@ describe('isSameName', () => {
         ['メモ!', 'メモ'],
         ['ガイド', 'ガイド'.normalize('NFD')],
         ['☕', '☕'],
+        ["Rock 'n' Roll", 'Rock ´n´ Roll'],
+        ["Rock 'n' Roll", 'Rock ʼnʼ Roll'],
+        ['𝐀𝐈 Writer', 'AI Writer'],
     ])('takes "%s" and "%s" for one', (one, other) => {
         expect(isSameName(one, other)).toBe(true);
     });
@@ -21,6 +24,9 @@ describe('isSameName', () => {
         ['Version 1.2', 'Version 12'],
         ['Мій', 'Мии'],
         ['☕', '™'],
+        ['10² Rooms', '102 Rooms'],
+        ['½ Off', '12 Off'],
+        ['①', '1'],
     ])('keeps "%s" and "%s" apart', (one, other) => {
         expect(isSameName(one, other)).toBe(false);
     });
