@@ -296,7 +296,7 @@ Exports all account data, writes the structured files to the repository, commits
 
 Under **Also sync**, four boxes add **Agents**, **Skills and their bindings**, **Tasks** and **Task chat threads** to the push. They start unticked, an unticked part is left out, and Task chat threads needs Tasks. The limits are those of an export. A script that calls `POST /api/account/sync/push` can send `includeSecrets`, `includeAgents`, `includeSkills`, `includeTasks` and `includeTaskChat`. Without these fields the API pushes Agents and Skills and leaves Tasks out.
 
-When the export behind a push cannot read a part, such as a Task's chat messages, the repository keeps the copy of that part from the last push instead of an empty one. The manifest's `notRead` and the commit message name each such part, and the next push that can read it writes it again. A part you emptied yourself arrives empty.
+When the export behind a push cannot read a part, such as a Task's chat messages, the repository keeps the copy of that part from the last push instead of an empty one. The manifest's `notRead` and the commit message name each such part, and the next push that can read it writes it again. A part you emptied yourself arrives empty. When you empty a part of a Work, such as all its tags, its comparisons, its template or its schedule, the next push removes that part's file, so a pull from the repository does not bring the part back. A Work whose data repository holds no Work data, for example one deleted and made again on GitHub, empty or with only a README, keeps the files of the last push, and the commit says so. So does a folder that two of your Works with the same short name share.
 
 ### Pull
 

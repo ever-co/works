@@ -621,7 +621,8 @@ export class AuthController {
     })
     @ApiResponse({ status: 200, description: 'Profile successfully updated' })
     async updateProfile(@Request() req, @Body() updateProfileDto: UpdateProfileDto) {
-        return this.authService.updateUserProfile(req.user.userId, updateProfileDto);
+        const isCallerGone = () => req.socket?.destroyed === true;
+        return this.authService.updateUserProfile(req.user.userId, updateProfileDto, isCallerGone);
     }
 
     @UseGuards(AuthSessionGuard)

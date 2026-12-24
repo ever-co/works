@@ -659,6 +659,7 @@
             "noRolesNotice": "Bir başlangıç noktası seçtik. Dilediğinizi değiştirin.",
             "readOnlyNotice": "Bunu ajan ekleme izni olan birinin yapması gerekiyor.",
             "provisionFailed": "Ajanlarınızı kurmaya başlayamadık. Tekrar deneyin.",
+            "alreadyRunning": "Ajanlarınız zaten kuruluyor. Yaklaşık bir dakika bekleyin, ardından sayfayı yeniden yükleyin.",
             "lanes": {
                 "coordination": "Koordinasyon",
                 "research": "Araştırma",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Ajanlarınız kuruluyor…",
             "readyTitle": "Ajanlarınız hazır",
+            "partialHeadline": "Ajanlarınızın bir kısmı hazır",
             "progress": "{done} / {total}",
             "hint": "Bu yaklaşık bir dakika sürer. Siz devam edebilirsiniz, biz arka planda tamamlarız.",
             "meetThem": "Ajanlarınızla tanışın",
             "renamed": "{finalName} adı verildi: zaten {requestedName} adlı bir ajanınız vardı",
             "partialTitle": "{total} ajandan {done} tanesi kuruldu",
-            "partialBody": "Planınızda {remaining} ajan daha için yer var. Oluşturduklarımız çalışmaya hazır.",
+            "partialBody": "{count, plural, one {# ajan kurulamadı.} other {# ajan kurulamadı.}} Oluşturduklarımız çalışmaya hazır.",
+            "seePlans": "Planları gör",
+            "noSeatsPartialBody": "Planınızda boş koltuk kalmadı. Oluşturduğumuz ajanlar çalışmaya hazır. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
+            "noSeatsTitle": "Planınızda boş koltuk yok",
+            "noSeatsBody": "Hiçbir şey oluşturulmadı. Planınızın daha fazla koltuğa ihtiyacı var. Ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
+            "backToTeam": "Ekibime dön",
             "finishNow": "Kurulumu tamamla",
             "failedTitle": "Ajanlarınızı kuramadık",
             "failedBody": "Hiçbir şey oluşturulmadı, yani yarım kalan bir şey de yok. Tekrar deneyin ya da devam edip onları daha sonra Ajanlar sayfasından kurun.",
@@ -2496,7 +2503,8 @@
                     "saved": "{provider} için erişim düzeyi kaydedildi",
                     "appliesNext": "Değişiklikler bu ajanın bir sonraki araç çağrısında geçerli olur. Hiçbir şey yeniden başlatılmaz.",
                     "blockedByExistingRule": "Mevcut bir kural tarafından engellendi: {rules}. Erişim düzeyleri bu ajana eklenmiş bir kuralı asla kaldırmaz. Bu düzeyi kullanmak için aracı yeniden açın."
-                }
+                },
+                "savedNotShown": "Değişiklik kaydedildi, ancak liste yüklenemedi. Görmek için sayfayı yeniden yükleyin."
             },
             "messageAgent": "Mesaj gönder: {agent}",
             "subTabsLabel": "Ajan bölümleri",
@@ -10424,6 +10432,7 @@
                     "label": "DOCX görüntüleyici",
                     "loading": "Word belgesi işleniyor…",
                     "renderFailed": "Bu DOCX sayfa içinde görüntülenemedi ({error}).",
+                    "renderFailedWithoutReason": "Bu DOCX sayfa içinde görüntülenemedi.",
                     "tooLargeTitle": "DOCX, sayfada önizlenemeyecek kadar büyük",
                     "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Word’de açmak için tıklayın.",
                     "download": "DOCX’i indir"
@@ -10432,6 +10441,7 @@
                     "label": "Elektronik tablo görüntüleyici",
                     "loading": "Elektronik tablo işleniyor…",
                     "renderFailed": "Bu XLSX sayfa içinde görüntülenemedi ({error}).",
+                    "renderFailedWithoutReason": "Bu XLSX sayfa içinde görüntülenemedi.",
                     "tooLargeTitle": "Elektronik tablo, sayfada önizlenemeyecek kadar büyük",
                     "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Excel’de açmak için tıklayın.",
                     "download": "XLSX’i indir",
@@ -10486,6 +10496,7 @@
                     "loading": "Atıf yükleniyor…",
                     "missing": "\"{raw}\" atfı bu bilgi tabanında bulunamadı.",
                     "error": "Atıf çözümlenemedi ({error}).",
+                    "errorWithoutReason": "Atıf çözümlenemedi.",
                     "open": "Belgeyi aç",
                     "citedLabel": "Atıf yapılanlar:"
                 },
@@ -10745,8 +10756,11 @@
                         "placeholder": "Bu belge için henüz commit yok.",
                         "placeholderDescription": "Git yansıtma arka plan işi, bir sonraki düzenleme kaydedildikten sonra bu listeyi dolduracak. Bu durum sürerse arka uç uç noktası hâlâ devreye alınıyor olabilir: takip için EW-732’ye bakın.",
                         "restore": "Geri yükle",
+                        "restoreQuestion": "Geçerli metin bu sürümle değiştirilsin mi? Henüz bu listede olmayan metin kaybolur.",
                         "restored": "Geri yüklendi",
+                        "restoredNote": "Belgede artık bu sürümün metni var.",
                         "failed": "Geri yükleme başarısız",
+                        "loadFailed": "Geçmiş yüklenemedi. Yeniden denemek için bu pencereyi kapatıp tekrar açın.",
                         "close": "Kapat"
                     }
                 },
@@ -14297,6 +14311,8 @@
             "resetToDefaults": "Varsayılana Sıfırla",
             "resetConfirm": "Bu, Work'e özel tüm geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
             "resetSuccess": "Ayarlar varsayılana sıfırlandı",
+            "resetError": "Ayarlar sıfırlanamadı. Lütfen tekrar deneyin.",
+            "resetCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlar sıfırlanmadı. Bu kurulumun operatörüne haber verin.",
             "cancel": "İptal",
             "clickToConfigure": "Yapılandırmak için tıklayın",
             "changeModels": "Değiştir",
@@ -15769,7 +15785,8 @@
             "submit": "Listeye ekle",
             "required": "Paket adı ve sürüm aralığı zorunludur.",
             "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
-            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?"
+            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?",
+            "changeFailed": "İzin verilen eklentiler listesi değiştirilemedi. Lütfen yeniden deneyin."
         }
     },
     "layout": {
