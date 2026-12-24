@@ -16,23 +16,23 @@ Ever Works uses TypeORM migrations to manage database schema changes for product
 The migration runner is configured in `apps/api/typeorm.config.ts`:
 
 ```typescript
-export default new DataSource({
-	...(databaseConfig() as any),
+export default new MigrationDataSource({
+	...(databaseConfig() as unknown as DataSourceOptions),
 	migrationsRun: false,
 	migrationsTableName: 'migrations',
 	migrationsTransactionMode: 'all',
-	migrations: [__dirname + '/src/migrations/**/*{.js,.ts}']
+	migrations: [__dirname + '/src/migrations/*{.js,.ts}']
 });
 ```
 
 Key settings:
 
-| Setting                     | Value                 | Purpose                                      |
-| --------------------------- | --------------------- | -------------------------------------------- |
-| `migrationsRun`             | `false`               | The command line runs them when you ask      |
-| `migrationsTableName`       | `migrations`          | Table tracking applied migrations            |
-| `migrationsTransactionMode` | `all`                 | All pending migrations share one transaction |
-| `migrations`                | `src/migrations/**/*` | Glob pattern for migration files             |
+| Setting                     | Value              | Purpose                                      |
+| --------------------------- | ------------------ | -------------------------------------------- |
+| `migrationsRun`             | `false`            | The command line runs them when you ask      |
+| `migrationsTableName`       | `migrations`       | Table tracking applied migrations            |
+| `migrationsTransactionMode` | `all`              | All pending migrations share one transaction |
+| `migrations`                | `src/migrations/*` | Glob pattern for migration files             |
 
 The DataSource reuses the same `databaseConfig()` function used by the application, ensuring migrations target the same database.
 
@@ -64,6 +64,8 @@ The `migration:run` command applies all pending migrations in order. They share 
 ### Revert
 
 The `migration:revert` command undoes the most recently applied migration by running its `down()` method.
+
+`MigrationDataSource` (`apps/api/src/common/migration-data-source.ts`) makes this safe on SQLite. It switches foreign keys off before the transaction starts, so rebuilding a table does not delete the rows that point at it. When the revert would leave a new row pointing at nothing, it is rolled back. On PostgreSQL and MySQL the revert is the one of TypeORM.
 
 ## Multi-Database Support
 

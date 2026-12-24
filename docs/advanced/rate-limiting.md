@@ -72,7 +72,9 @@ The module is registered globally in `ApiModule`:
 // apps/api/src/api.module.ts
 @Module({
 	imports: [
-		ThrottlerModule.forRoot(throttlerConfig)
+		ThrottlerModule.forRootAsync({
+			useFactory: () => buildThrottlerConfig()
+		})
 		// ...
 	],
 	providers: [
@@ -85,6 +87,8 @@ The module is registered globally in `ApiModule`:
 export class ApiModule {}
 ```
 
+`buildThrottlerConfig()` returns the windows above and adds the shared counter when one is set (see [Storage Backends](#storage-backends)).
+
 ## How Multi-Tier Throttling Works
 
 Each incoming request is checked against all three windows simultaneously. A request is only allowed through if it satisfies **all** tiers:
@@ -95,7 +99,7 @@ Each incoming request is checked against all three windows simultaneously. A req
 | Medium | 10s    | 300   | Sustained traffic smoothing               |
 | Long   | 60s    | 1000  | Overall per-minute cap                    |
 
-By default, the Throttler uses the client IP address as the tracking key.
+`UserAwareThrottlerGuard` counts a signed-in caller by user and everyone else by IP address. An integration key has limits of its own.
 
 ## Per-Route Customization
 
@@ -124,30 +128,21 @@ export class AuthController {
 
 ## User-Based Rate Limiting
 
-To rate-limit by authenticated user instead of IP, extend the `ThrottlerGuard`:
+The global guard, `UserAwareThrottlerGuard` (`apps/api/src/config/user-aware-throttler.guard.ts`), already counts by user. It extends `ThrottlerGuard` and decides whom a request counts for. In short:
 
 ```typescript
-import { ThrottlerGuard } from '@nestjs/throttler';
-import { Injectable, ExecutionContext } from '@nestjs/common';
-
 @Injectable()
-export class UserThrottlerGuard extends ThrottlerGuard {
-	protected async getTracker(req: Record<string, any>): Promise<string> {
-		// Use user ID if authenticated, fall back to IP
-		return req.user?.sub || req.ip;
+export class UserAwareThrottlerGuard extends ThrottlerGuard {
+	protected getTracker(req: ThrottledRequest): Promise<string> {
+		// The user when there is one, otherwise the IP address
+		const userId = firstString(req.user?.userId, req.user?.id, req.user?.sub);
+		if (userId) return Promise.resolve(`user:${userId}`);
+		return Promise.resolve(`ip:${req.ip}`);
 	}
 }
 ```
 
-Register as an APP_GUARD replacement or apply per-controller:
-
-```typescript
-@UseGuards(UserThrottlerGuard)
-@Controller('works')
-export class WorksController {
-	// All routes in this controller use user-based throttling
-}
-```
+It runs after `AuthSessionGuard`, so the user is known by then. No controller has to add a guard for this.
 
 ## Sensitive Endpoint Protection
 
@@ -176,19 +171,15 @@ Retry-After: 42          (only on 429 responses)
 
 ## Storage Backends
 
-By default, Throttler uses in-memory storage. For multi-instance deployments, switch to Redis:
+By default, each API process counts in its own memory. With several API replicas, set `THROTTLER_REDIS_URL` to the same Redis on every one of them, so that they share one count:
 
-```typescript
-import { ThrottlerStorageRedisService } from '@nestjs/throttler-storage-redis';
-
-ThrottlerModule.forRoot({
-	throttlers: throttlerConfig.throttlers,
-	storage: new ThrottlerStorageRedisService({
-		host: process.env.REDIS_HOST || 'localhost',
-		port: parseInt(process.env.REDIS_PORT || '6379')
-	})
-});
+```bash
+THROTTLER_REDIS_URL=redis://your-redis.example.com:6379
 ```
+
+This needs no code change. `buildThrottlerConfig()` in `apps/api/src/config/throttler.config.ts` reads the variable and adds the Redis storage, whose package (`@nest-lab/throttler-storage-redis`) is already a dependency of the API.
+
+If this storage cannot be set up when the API starts, the API logs a warning and starts anyway. The Work SI routes that depend on it then answer `503`, and all other routes count in memory (see [Running Work SI and Company SI](../work-si-hosting.md)).
 
 ## Best Practices
 
@@ -221,7 +212,7 @@ Check if the route uses the `@Public()` decorator -- this skips authentication b
 
 ### Multiple instances counting separately
 
-In production with multiple API replicas, each instance maintains its own in-memory counter. Use Redis storage (shown above) so all instances share a single counter pool.
+In production with multiple API replicas, each instance maintains its own in-memory counter. Set `THROTTLER_REDIS_URL` on every replica so all instances share one count (see [Storage Backends](#storage-backends)).
 
 ## Related Documentation
 
