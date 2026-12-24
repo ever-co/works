@@ -16,6 +16,7 @@ import { isRequestLimit } from './request-limit';
 import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
+import { websiteRepositoryRefusalOf } from '../works/website-repository-refusal.shared';
 import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
 import { failureTextKey, failureWithoutReason } from './answer-without-reason';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
@@ -270,6 +271,15 @@ async function callApi<T>(
                 demoKey,
                 demoErrorValues(signUpUrl),
             );
+        }
+
+        // A website repository the API refused to write to reads in the page's language, naming
+        // the repository; a refusal without one keeps the API's sentence.
+        const refusal = websiteRepositoryRefusalOf(errorCode, errorDetails?.repository);
+        if (refusal) {
+            errorMessage = (await getTranslations('api.websiteRepositoryRefusals'))(refusal.key, {
+                repository: refusal.repository,
+            });
         }
 
         // A temporary account reached something it must sign up for first.

@@ -240,6 +240,44 @@ describe('serverFetch demo error codes', () => {
         translationsMock.mockImplementation(async () => (key: string) => key);
     });
 
+    // A refused website repository reached a template switch or Update Repository toast in English.
+    it('words a refused website repository in the page language, naming the repository', async () => {
+        const t = vi.fn((key: string) => key);
+        translationsMock.mockImplementation(async () => t);
+
+        failWith(409, {
+            statusCode: 409,
+            code: 'website_repository_shared',
+            repository: 'mara-lind/bakery-website',
+            message:
+                'Website repository mara-lind/bakery-website is also the website of another Work.',
+        });
+        await expect(
+            serverFetch('/works/w-1/website/switch-template', { method: 'POST', body: '{}' }),
+        ).rejects.toMatchObject({
+            message: 'shared',
+            statusCode: 409,
+            code: 'website_repository_shared',
+        });
+        expect(translationsMock).toHaveBeenCalledWith('api.websiteRepositoryRefusals');
+        expect(t).toHaveBeenCalledWith('shared', { repository: 'mara-lind/bakery-website' });
+        translationsMock.mockImplementation(async () => (key: string) => key);
+    });
+
+    it('keeps the API sentence of a refusal that names no repository', async () => {
+        failWith(409, {
+            statusCode: 409,
+            code: 'website_repository_taken',
+            message: 'Website repository mara-lind/bakery-website already exists.',
+        });
+
+        await expect(
+            serverFetch('/works/w-1/website/switch-template', { method: 'POST', body: '{}' }),
+        ).rejects.toMatchObject({
+            message: 'Website repository mara-lind/bakery-website already exists.',
+        });
+    });
+
     it('leaves every other code, and DEMO_FULL (the login card owns it), untouched', async () => {
         failWith(503, { statusCode: 503, code: 'DEMO_FULL', message: 'The demo is full' });
         await expect(
