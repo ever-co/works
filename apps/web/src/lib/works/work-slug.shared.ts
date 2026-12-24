@@ -155,7 +155,10 @@ export function truncateWorkSlug(slug: string, max = GENERATED_WORK_SLUG_MAX_LEN
 
 /**
  * The {@link slugifyForWork} form of any name, or `<prefix>-<hash>` when nothing of the name
- * survives, so two names in Japanese or Arabic never share a slug. `''` only for a blank name.
+ * survives. `''` only for a blank name.
+ *
+ * Two names can still give one slug ("AI 検索" and "AI 翻訳" are both `ai`): whoever saves under it
+ * has to look whether it is taken.
  */
 export function slugFromName(name: string, prefix: string, maxLength?: number): string {
     const trimmed = name.trim();
