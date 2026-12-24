@@ -754,7 +754,7 @@ The `IDeploymentPlugin` interface uses well-defined types for its operations:
 ```typescript
 interface DeploymentConfig {
 	readonly projectName: string; // Site/project name
-	readonly sourceDir: string; // Work containing built files
+	readonly sourceDir: string; // Folder containing built files
 	readonly buildCommand?: string; // e.g., "npm run build"
 	readonly outputDir?: string; // e.g., "dist" or ".next"
 	readonly env?: Record<string, string>;

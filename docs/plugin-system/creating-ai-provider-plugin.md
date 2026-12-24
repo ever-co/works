@@ -65,7 +65,7 @@ When the platform needs AI -- generating a work listing, running the conversatio
 
 Every AI provider plugin lives in its own work under `packages/plugins/`. The structure is identical across all providers.
 
-### Work Layout
+### Folder Layout
 
 ```
 packages/plugins/my-ai/

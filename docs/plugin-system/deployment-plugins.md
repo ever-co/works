@@ -179,7 +179,7 @@ The Vercel plugin works with the GitHub plugin for a git-based deployment workfl
 ```typescript
 interface DeploymentConfig {
 	projectName: string; // Vercel project name
-	sourceDir: string; // Work containing the code
+	sourceDir: string; // Folder containing the code
 	buildCommand?: string; // Custom build command
 	outputDir?: string; // Build output folder
 	env?: Record<string, string>; // Environment variables
