@@ -63,9 +63,17 @@ import {
 import { resolveTaskIsolation, protectedTaskBranchReason, taskBranchName } from './task-isolation';
 import {
     readTaskBranchCleanupState,
+    TASK_BRANCH_SWEEP_CALL_MS,
+    TASK_BRANCH_SWEEP_LOCK_KEY,
+    TASK_BRANCH_SWEEP_LOCK_MAX_LIFETIME_MS,
+    TASK_BRANCH_SWEEP_LOCK_TTL_MS,
     type TaskBranchCleanupState,
     type TaskBranchCleanupTarget,
+    type TaskBranchSweepOptions,
+    type TaskBranchSweepSummary,
 } from './task-branch-cleanup';
+import { prReadRateLimitedUntil } from './task-pr-read-retry';
+import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import {
     mapAttachmentEdgesToRepos,
     resolveAttachedReposForAgent,
@@ -280,6 +288,9 @@ export class TaskWorkspaceService {
         @Optional()
         @Inject(TASK_LIFECYCLE_POSTER)
         private readonly lifecycle?: TaskLifecyclePoster,
+        // Keeps a second nightly branch clean-up from running beside the first.
+        // Appended LAST + @Optional() (positional-spec arity rule).
+        @Optional() private readonly sweepLock?: DistributedTaskLockService,
     ) {}
 
     /**
@@ -3200,11 +3211,42 @@ export class TaskWorkspaceService {
      * be lost (`readTaskBranchCleanupState`); one that holds unmerged
      * commits stays, whatever the Task's status. A Work whose
      * `taskBranchCleanup` policy is 'manual' keeps all of its branches.
+     *
+     * The worker calls this over HTTP and stops waiting after 45 seconds, so
+     * one call ends itself well before that and says whether it is finished.
+     * The worker then calls again with the same `startedAt`.
      */
-    async sweepStaleBranches(opts: { staleDays: number }): Promise<{ cleaned: number }> {
-        const candidates = await this.tasks.findBranchCleanupCandidates(opts.staleDays);
+    async sweepStaleBranches(opts: TaskBranchSweepOptions): Promise<TaskBranchSweepSummary> {
+        const startedAt = opts.startedAt ?? new Date().toISOString();
+        const sweep = () => this.sweepBranchesOnce({ ...opts, startedAt });
+        if (!this.sweepLock) return sweep();
+        const { result } = await this.sweepLock.runExclusive(TASK_BRANCH_SWEEP_LOCK_KEY, sweep, {
+            ttlMs: TASK_BRANCH_SWEEP_LOCK_TTL_MS,
+            maxLifetimeMs: TASK_BRANCH_SWEEP_LOCK_MAX_LIFETIME_MS,
+            onLocked: () => this.logger.log('branch GC is already running, leaving it to that run'),
+        });
+        return result ?? { cleaned: 0, looked: 0, startedAt, isFinished: true };
+    }
+
+    private async sweepBranchesOnce(
+        opts: TaskBranchSweepOptions & { startedAt: string },
+    ): Promise<TaskBranchSweepSummary> {
+        const { staleDays, startedAt, limit } = opts;
+        const endsAt = Date.now() + TASK_BRANCH_SWEEP_CALL_MS;
+        const candidates = await this.tasks.findBranchCleanupCandidates(staleDays, {
+            startedAt: new Date(startedAt),
+            limit,
+        });
         let cleaned = 0;
+        let looked = 0;
+        let isFinished = true;
         for (const task of candidates) {
+            const isOutOfTime = looked > 0 && Date.now() >= endsAt;
+            if (isOutOfTime) {
+                isFinished = false;
+                break;
+            }
+            looked += 1;
             try {
                 const allBranchesGone = await this.discardFinishedBranches(task);
                 if (allBranchesGone) cleaned += 1;
@@ -3214,11 +3256,16 @@ export class TaskWorkspaceService {
                         error instanceof Error ? error.message : String(error)
                     }`,
                 );
-                await this.recordBranchesKept(task).catch(() => undefined);
+                await this.recordBranchesKept(task, { hasFailed: true }).catch(() => undefined);
+                // The rest of the platform reads with the same quota.
+                if (prReadRateLimitedUntil(error, new Date())) {
+                    this.logger.warn('branch GC stops for tonight: the provider limits requests');
+                    break;
+                }
             }
         }
         if (cleaned > 0) this.logger.log(`branch GC cleaned ${cleaned} task branches`);
-        return { cleaned };
+        return { cleaned, looked, startedAt, isFinished };
     }
 
     /**
@@ -3229,34 +3276,41 @@ export class TaskWorkspaceService {
     private async discardFinishedBranches(task: Task): Promise<boolean> {
         const work = task.workId ? await this.works.findById(task.workId) : null;
         if (!work || work.taskBranchCleanup === 'manual') {
-            await this.recordBranchesKept(task);
+            await this.recordBranchesKept(task, { hasFailed: false });
             return false;
         }
         // EW-P2-4 — a repo-less (Project) Work has no branch to delete.
         const branchTarget = resolveTaskRepository(work);
         if (!branchTarget || !task.branchRef) {
-            await this.recordBranchesKept(task);
+            await this.recordBranchesKept(task, { hasFailed: false });
             return false;
         }
-        const isPrimaryGone = await this.discardFinishedBranch(task, {
-            owner: branchTarget.owner,
-            repo: branchTarget.repo,
-            branch: task.branchRef,
-            baseRef: work.taskIsolationBaseBranch?.trim() || null,
-            prNumber: task.prNumber ?? null,
-            gitOptions: { userId: task.userId, providerId: work.gitProvider, workId: work.id },
-        });
+        const failures: unknown[] = [];
+        const isPrimaryGone = await this.discardFinishedBranch(
+            task,
+            {
+                owner: branchTarget.owner,
+                repo: branchTarget.repo,
+                branch: task.branchRef,
+                baseRef: work.taskIsolationBaseBranch?.trim() || null,
+                prNumber: task.prNumber ?? null,
+                gitOptions: { userId: task.userId, providerId: work.gitProvider, workId: work.id },
+            },
+            failures,
+        );
         // Same reach as the interactive discard: without this, every
         // multi-repo Task leaks one branch per extra repository on
         // every remote, forever — the GC only ever saw the primary.
         const mounts = Array.isArray(task.linkedPullRequests) ? task.linkedPullRequests : [];
         const survivingMounts = await this.discardMountBranches(task, task.userId, mounts, {
             onlyFinished: true,
+            failures,
         });
         const isEveryBranchGone = isPrimaryGone && survivingMounts.length === 0;
-        if (task.branchState === 'merged') {
-            await this.recordMergedBranches(task, isEveryBranchGone);
-            return isEveryBranchGone;
+        const isMerged = task.branchState === 'merged';
+        if (isEveryBranchGone && isMerged) {
+            await this.recordMergedBranches(task);
+            return true;
         }
         if (isEveryBranchGone) {
             await this.tasks.updateById(task.id, {
@@ -3265,7 +3319,10 @@ export class TaskWorkspaceService {
             });
             return true;
         }
-        await this.recordBranchesKept(task, survivingMounts);
+        await this.recordBranchesKept(task, {
+            hasFailed: failures.length > 0,
+            mounts: isMerged ? undefined : survivingMounts,
+        });
         return false;
     }
 
@@ -3273,23 +3330,21 @@ export class TaskWorkspaceService {
      * A merged Task goes on saying "merged", with the links to its pull
      * requests: that is what people look for on it. Only the wait ends.
      */
-    private async recordMergedBranches(task: Task, isEveryBranchGone: boolean): Promise<void> {
-        if (!isEveryBranchGone) {
-            await this.recordBranchesKept(task);
-            return;
-        }
+    private async recordMergedBranches(task: Task): Promise<void> {
         await this.tasks.recordBranchCleanupCheck(task.id, {
             branchCleanupCheckedAt: new Date(),
+            branchCleanupFailedAt: null,
             mergedBranchPendingSince: null,
         });
     }
 
-    /** True when the branch is no longer on its remote. */
+    /** True when the branch is no longer on its remote. Failures are added to `failures`. */
     private async discardFinishedBranch(
         task: Task,
         target: TaskBranchCleanupTarget,
+        failures: unknown[],
     ): Promise<boolean> {
-        const state = await this.readBranchCleanupState(task, target);
+        const state = await this.readBranchCleanupState(task, target, failures);
         if (state === 'gone') return true;
         if (state === 'unfinished' || !this.gitFacade) return false;
         const { owner, repo, branch, gitOptions } = target;
@@ -3302,6 +3357,7 @@ export class TaskWorkspaceService {
             this.logger.warn(
                 `Task ${task.id}: branch GC could not delete ${branch} in ${owner}/${repo}, trying again later: ${message}`,
             );
+            collectSweepFailure(failures, error);
             return false;
         }
     }
@@ -3310,6 +3366,7 @@ export class TaskWorkspaceService {
     private async readBranchCleanupState(
         task: Task,
         target: TaskBranchCleanupTarget,
+        failures: unknown[],
     ): Promise<TaskBranchCleanupState> {
         if (!this.gitFacade) return 'unfinished';
         try {
@@ -3320,6 +3377,7 @@ export class TaskWorkspaceService {
                     error instanceof Error ? error.message : String(error)
                 }`,
             );
+            collectSweepFailure(failures, error);
             return 'unfinished';
         }
     }
@@ -3331,19 +3389,20 @@ export class TaskWorkspaceService {
      */
     private async recordBranchesKept(
         task: Task,
-        mounts?: readonly TaskLinkedPullRequest[],
+        { hasFailed, mounts }: { hasFailed: boolean; mounts?: readonly TaskLinkedPullRequest[] },
     ): Promise<void> {
-        const branchCleanupCheckedAt = new Date();
+        const checkedAt = new Date();
+        const look = {
+            branchCleanupCheckedAt: checkedAt,
+            branchCleanupFailedAt: hasFailed ? checkedAt : null,
+        };
         const isUnchanged = !mounts || haveSameEntries(mounts, task.linkedPullRequests ?? []);
         if (isUnchanged) {
-            await this.tasks.recordBranchCleanupCheck(task.id, { branchCleanupCheckedAt });
+            await this.tasks.recordBranchCleanupCheck(task.id, look);
             return;
         }
         const linkedPullRequests = mounts.length > 0 ? [...mounts] : null;
-        await this.tasks.recordBranchCleanupCheck(task.id, {
-            branchCleanupCheckedAt,
-            linkedPullRequests,
-        });
+        await this.tasks.recordBranchCleanupCheck(task.id, { ...look, linkedPullRequests });
     }
 
     /**
@@ -3371,13 +3430,17 @@ export class TaskWorkspaceService {
      * pointing at it and at the pull request it left open.
      *
      * `onlyFinished` (the nightly sweep, which nobody confirmed) leaves a
-     * branch that holds unmerged commits, and its entry, exactly as they are.
+     * branch that holds unmerged commits, and its entry, exactly as they are,
+     * and adds what went wrong to `failures`.
      */
     private async discardMountBranches(
         task: Task,
         userId: string,
         entries: readonly TaskLinkedPullRequest[],
-        { onlyFinished = false }: { onlyFinished?: boolean } = {},
+        {
+            onlyFinished = false,
+            failures = [],
+        }: { onlyFinished?: boolean; failures?: unknown[] } = {},
     ): Promise<TaskLinkedPullRequest[]> {
         if (entries.length === 0) return [];
         if (!this.gitFacade) {
@@ -3414,14 +3477,15 @@ export class TaskWorkspaceService {
                     task.agentId,
                 );
                 if (onlyFinished) {
-                    const state = await this.readBranchCleanupState(task, {
+                    const target = {
                         owner,
                         repo,
                         branch,
                         baseRef: entry.baseRef,
                         prNumber: entry.prNumber,
                         gitOptions,
-                    });
+                    };
+                    const state = await this.readBranchCleanupState(task, target, failures);
                     if (state === 'unfinished') {
                         survivors.push(entry);
                         continue;
@@ -3448,6 +3512,7 @@ export class TaskWorkspaceService {
                 this.logger.warn(
                     `Task ${task.id}: mount ${repositoryId} branch ${branch} delete failed (continuing): ${message}`,
                 );
+                if (onlyFinished) collectSweepFailure(failures, error);
                 survivors.push(this.mountBranchSurvived(entry, message));
             }
         }
@@ -4423,6 +4488,12 @@ export class TaskWorkspaceService {
             );
         }
     }
+}
+
+/** A rate limit ends the whole sweep, so it goes on up. Any other failure is the Task's own. */
+function collectSweepFailure(failures: unknown[], error: unknown): void {
+    if (prReadRateLimitedUntil(error, new Date())) throw error;
+    failures.push(error);
 }
 
 /** The very same entry objects, in the same order. */

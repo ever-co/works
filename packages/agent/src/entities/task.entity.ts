@@ -351,17 +351,24 @@ export class Task {
     /**
      * When the nightly branch clean-up last looked at this Task's branches and left one in place.
      * It looks at a limited number of Tasks a night, those looked at longest ago first. NULL = not
-     * looked at yet.
+     * looked at yet. Only the clean-up's own query needs it, so other reads leave it out.
      */
-    @PortableDateColumn({ nullable: true })
+    @Column({ type: Date, nullable: true, select: false })
     branchCleanupCheckedAt?: Date | null;
+
+    /**
+     * When that look failed: the provider did not answer, or refused to delete a branch. The
+     * clean-up then comes back the next night instead of a week later. NULL = it did not fail.
+     */
+    @Column({ type: Date, nullable: true, select: false })
+    branchCleanupFailedAt?: Date | null;
 
     /**
      * Since when a merged branch of this Task waits for the nightly clean-up. NULL = none waits:
      * nothing merged, all of them deleted, or merged before this column existed. Those last ones
      * the clean-up leaves alone.
      */
-    @PortableDateColumn({ nullable: true })
+    @Column({ type: Date, nullable: true, select: false })
     mergedBranchPendingSince?: Date | null;
 
     /** Bounded check summary for the pill tooltip (plain text names only). */

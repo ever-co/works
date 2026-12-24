@@ -3,14 +3,17 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DataSource, type Repository } from 'typeorm';
+import { DistributedTaskLockService } from '../../cache/distributed-task-lock.service';
 import { ENTITIES } from '../../database/_entities-inventory';
 import { TaskRepository } from '../../database/repositories/task.repository';
+import { CacheEntry } from '../../entities/cache.entity';
 import {
     Task,
     TaskPriority,
     TaskStatus,
     type TaskLinkedPullRequest,
 } from '../../entities/task.entity';
+import { TASK_BRANCH_SWEEP_LOCK_KEY, type TaskBranchSweepOptions } from '../task-branch-cleanup';
 import { TaskWorkspaceService } from '../task-workspace.service';
 
 /**
@@ -127,8 +130,14 @@ class Provider {
     deleteRefusal: Error | null = null;
     /** The connection cannot see any repository: GitHub answers "not found" to everything. */
     blind = false;
+    /** How long every call takes, on the clock of `elapsedMs`. */
+    msPerCall = 0;
+    elapsedMs = 0;
+    calls = 0;
 
     private repository(owner: string, repo: string): RemoteRepository | null {
+        this.calls += 1;
+        this.elapsedMs += this.msPerCall;
         if (this.outage) throw this.outage;
         if (this.blind) return null;
         return this.repositories.get(`${owner}/${repo}`) ?? null;
@@ -166,6 +175,7 @@ class Provider {
     let provider: Provider;
     let primary: RemoteRepository;
     let taskBranchCleanup: 'on-merge' | 'manual';
+    let sweepLock: DistributedTaskLockService;
 
     beforeAll(async () => {
         dataSource = new DataSource({
@@ -178,6 +188,7 @@ class Provider {
         await dataSource.query('PRAGMA foreign_keys = OFF');
         taskRows = dataSource.getRepository(Task);
         tasks = new TaskRepository(taskRows);
+        sweepLock = new DistributedTaskLockService(dataSource.getRepository(CacheEntry));
     });
 
     afterAll(async () => {
@@ -198,7 +209,8 @@ class Provider {
         rmSync(root, { recursive: true, force: true });
     });
 
-    const sweep = () => {
+    /** The clean-up of the night `nightsLater` nights from now, one call of it. */
+    const sweepCall = (nightsLater = 0, options: Partial<TaskBranchSweepOptions> = {}) => {
         const works = {
             findById: async (id: string) => ({
                 id,
@@ -209,14 +221,23 @@ class Provider {
                 getDataRepo: () => 'widgets',
             }),
         };
-        return new TaskWorkspaceService(
+        const args: ServiceArgs = [
             works as unknown as ServiceArgs[0],
             tasks,
             {} as unknown as ServiceArgs[2],
             undefined,
             provider.facade as unknown as ServiceArgs[4],
-        ).sweepStaleBranches({ staleDays: STALE_DAYS });
+        ];
+        args[14] = sweepLock;
+        const startedAt = new Date(Date.now() + nightsLater * DAY).toISOString();
+        return new TaskWorkspaceService(...args).sweepStaleBranches({
+            staleDays: STALE_DAYS,
+            startedAt,
+            ...options,
+        });
     };
+
+    const sweep = async (nightsLater = 0) => ({ cleaned: (await sweepCall(nightsLater)).cleaned });
 
     async function saveTask(over: Partial<Task> = {}, lastChanged = new Date()): Promise<Task> {
         const row = await taskRows.save(
@@ -234,14 +255,18 @@ class Provider {
                 ...over,
             } as Partial<Task>),
         );
+        await setLastChange(row, lastChanged);
+        return row;
+    }
+
+    async function setLastChange(task: Task, lastChanged: Date): Promise<void> {
         // The update builder would set `updatedAt` to now unless the SET names it.
         await taskRows
             .createQueryBuilder()
             .update(Task)
             .set({ createdAt: lastChanged, updatedAt: lastChanged })
-            .where('id = :id', { id: row.id })
+            .where('id = :id', { id: task.id })
             .execute();
-        return row;
     }
 
     const readTask = (task: Task) => taskRows.findOneByOrFail({ id: task.id });
@@ -288,7 +313,7 @@ class Provider {
             expect(primary.has(BRANCH)).toBe(true);
         });
 
-        it('stays when nobody touched the Task for 14 days, and is looked at again the next night', async () => {
+        it('stays when nobody touched the Task for 14 days, and is looked at again a week later', async () => {
             const lastChanged = new Date(Date.now() - 30 * DAY);
             primary.commitTo(BRANCH);
             const task = await saveTask({ status: TaskStatus.IN_PROGRESS }, lastChanged);
@@ -298,7 +323,7 @@ class Provider {
             expect((await readTask(task)).updatedAt.getTime()).toBe(lastChanged.getTime());
 
             primary.merge(BRANCH);
-            await expect(sweep()).resolves.toEqual({ cleaned: 1 });
+            await expect(sweep(7)).resolves.toEqual({ cleaned: 1 });
             expect(primary.has(BRANCH)).toBe(false);
         });
     });
@@ -406,12 +431,17 @@ class Provider {
 
         it('stays when commits were pushed after the merge', async () => {
             primary.commitTo(BRANCH);
-            const task = await saveMergedTask();
+            const task = await saveMergedTask({ linkedPullRequests: [link] });
 
             await expect(sweep()).resolves.toEqual({ cleaned: 0 });
 
             expect(primary.has(BRANCH)).toBe(true);
-            expect((await readTask(task)).mergedBranchPendingSince).toBeTruthy();
+            const { linkedPullRequests, mergedBranchPendingSince } = await taskRows.findOneOrFail({
+                where: { id: task.id },
+                select: { id: true, linkedPullRequests: true, mergedBranchPendingSince: true },
+            });
+            expect(linkedPullRequests).toEqual([link]);
+            expect(mergedBranchPendingSince).toBeTruthy();
         });
 
         it('is tried again the next night when the provider refuses the delete', async () => {
@@ -420,7 +450,7 @@ class Provider {
             await expect(sweep()).resolves.toEqual({ cleaned: 0 });
 
             provider.deleteRefusal = null;
-            await expect(sweep()).resolves.toEqual({ cleaned: 1 });
+            await expect(sweep(1)).resolves.toEqual({ cleaned: 1 });
 
             expect(primary.has(BRANCH)).toBe(false);
         });
@@ -435,7 +465,7 @@ class Provider {
             expect((await readTask(task)).branchState).toBe('pushed');
 
             provider.outage = null;
-            await expect(sweep()).resolves.toEqual({ cleaned: 1 });
+            await expect(sweep(1)).resolves.toEqual({ cleaned: 1 });
             expect(primary.has(BRANCH)).toBe(false);
         });
 
@@ -447,7 +477,7 @@ class Provider {
             expect((await readTask(task)).branchState).toBe('pushed');
 
             provider.deleteRefusal = null;
-            await expect(sweep()).resolves.toEqual({ cleaned: 1 });
+            await expect(sweep(1)).resolves.toEqual({ cleaned: 1 });
             expect((await readTask(task)).branchState).toBe('cleaned');
         });
 
@@ -457,6 +487,79 @@ class Provider {
 
             await expect(sweep()).resolves.toEqual({ cleaned: 0 });
             expect((await readTask(task)).branchState).toBe('pushed');
+        });
+    });
+
+    describe('the share of one night', () => {
+        const keepBranch = () => primary.commitTo(BRANCH);
+        const saveTasks = async (count: number) => {
+            const longAgo = new Date(Date.now() - DAY);
+            for (let index = 0; index < count; index += 1) {
+                await saveTask({ slug: `T-${index}` }, longAgo);
+            }
+        };
+
+        afterEach(() => jest.restoreAllMocks());
+
+        it('ends a call before the worker stops waiting, and the next call goes on with the rest', async () => {
+            const begin = Date.now();
+            jest.spyOn(Date, 'now').mockImplementation(() => begin + provider.elapsedMs);
+            provider.msPerCall = 2_000;
+            keepBranch();
+            await saveTasks(6);
+
+            const first = await sweepCall();
+
+            expect(first.isFinished).toBe(false);
+            expect(provider.elapsedMs).toBeGreaterThan(25_000);
+            expect(provider.elapsedMs).toBeLessThan(45_000);
+            const { startedAt } = first;
+            const second = await sweepCall(0, { startedAt });
+            expect(second).toMatchObject({ looked: 6 - first.looked, isFinished: true });
+            await expect(sweepCall(0, { startedAt })).resolves.toMatchObject({ looked: 0 });
+        });
+
+        it('looks at no more Tasks than it is asked to', async () => {
+            keepBranch();
+            await saveTasks(3);
+            await expect(sweepCall(0, { limit: 2 })).resolves.toMatchObject({ looked: 2 });
+        });
+
+        it('leaves a kept branch alone for a week, unless its Task changes', async () => {
+            keepBranch();
+            const task = await saveTask({}, new Date(Date.now() - DAY));
+            await expect(sweepCall()).resolves.toMatchObject({ looked: 1 });
+
+            const callsOfOneLook = provider.calls;
+            await expect(sweepCall(1)).resolves.toMatchObject({ looked: 0 });
+            expect(provider.calls).toBe(callsOfOneLook);
+
+            await setLastChange(task, new Date(Date.now() + 60_000));
+            await expect(sweepCall(1)).resolves.toMatchObject({ looked: 1 });
+        });
+
+        it('stops at once when the provider limits requests, and goes on the next night', async () => {
+            await saveTasks(3);
+            provider.outage = Object.assign(new Error('API rate limit exceeded'), { status: 429 });
+
+            await expect(sweepCall()).resolves.toMatchObject({ looked: 1, isFinished: true });
+            expect(provider.calls).toBe(1);
+
+            provider.outage = null;
+            await expect(sweepCall(1)).resolves.toMatchObject({ cleaned: 3, looked: 3 });
+        });
+
+        it('is left to the run that is already at it', async () => {
+            keepBranch();
+            await saveTasks(1);
+
+            const { result } = await sweepLock.runExclusive(TASK_BRANCH_SWEEP_LOCK_KEY, () =>
+                sweepCall(),
+            );
+
+            expect(result).toMatchObject({ looked: 0, isFinished: true });
+            expect(provider.calls).toBe(0);
+            await expect(sweepCall()).resolves.toMatchObject({ looked: 1 });
         });
     });
 
@@ -504,7 +607,7 @@ class Provider {
         expect(afterFirstNight.linkedPullRequests).toEqual([entry]);
 
         mount.merge(BRANCH);
-        await expect(sweep()).resolves.toEqual({ cleaned: 1 });
+        await expect(sweep(7)).resolves.toEqual({ cleaned: 1 });
 
         expect(mount.has(BRANCH)).toBe(false);
         const afterSecondNight = await readTask(task);

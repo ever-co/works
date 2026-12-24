@@ -173,7 +173,7 @@ export interface ExportedTask {
     // cache (`prState`, `ciState`, `ciCheckedAt`, `prChecks` — kanban M5,
     // and the sweep's retry memory `prReadRetryAt` / `prNotFoundSince`),
     // the branch clean-up's memory (`branchCleanupCheckedAt` /
-    // `mergedBranchPendingSince`)
+    // `branchCleanupFailedAt` / `mergedBranchPendingSince`)
     // and the latest-run denorm (`latestRunId`, `latestRunStatus`) are
     // DELIBERATELY absent,
     // and that omission is correct rather than the usual "new column

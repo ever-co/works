@@ -199,29 +199,51 @@ describe('TaskRepository.findBranchCleanupCandidates (real SQLite)', () => {
         expect(await candidateIds()).toEqual([done.id]);
     });
 
-    it('comes to the Tasks it has not looked at for the longest time before the 200 it kept last night', async () => {
+    describe('a Task the clean-up has already looked at', () => {
         const status = TaskStatus.CANCELLED;
-        const keptLastNight = await openPrTask(new Date(), { status });
-        const row = await taskRows.findOneByOrFail({ id: keptLastNight.id });
-        const copies = Array.from({ length: 199 }, (_, index) => ({
-            ...row,
-            id: undefined,
-            slug: `T-kept-${index}`,
-        }));
-        await taskRows.insert(copies as never);
-        await taskRows.update({ status }, { branchCleanupCheckedAt: ago(DAY) });
-        const keptLastWeek = await openPrTask(new Date(), { status });
-        await repository.recordBranchCleanupCheck(keptLastWeek.id, {
-            branchCleanupCheckedAt: ago(7 * DAY),
+        const lookedAt = (task: Task, daysAgo: number, hasFailed = false) =>
+            repository.recordBranchCleanupCheck(task.id, {
+                branchCleanupCheckedAt: ago(daysAgo * DAY),
+                branchCleanupFailedAt: hasFailed ? ago(daysAgo * DAY) : null,
+            });
+
+        it('comes back after a week, or the next night when it changed or the look failed', async () => {
+            const tooSoon = await openPrTask(ago(10 * DAY), { status });
+            const aWeekAgo = await openPrTask(ago(10 * DAY), { status });
+            const changed = await openPrTask(ago(DAY), { status });
+            const failed = await openPrTask(ago(10 * DAY), { status });
+            await lookedAt(tooSoon, 6);
+            await lookedAt(aWeekAgo, 7);
+            await lookedAt(changed, 2);
+            await lookedAt(failed, 1, true);
+
+            expect(await candidateIds()).toEqual([aWeekAgo.id, changed.id, failed.id].sort());
         });
-        const neverLookedAt = await openPrTask(new Date(), { status });
 
-        const candidates = await repository.findBranchCleanupCandidates(STALE_DAYS);
+        it('does not come back within the same night', async () => {
+            const startedAt = ago(60_000);
+            const failed = await openPrTask(new Date(), { status });
+            await lookedAt(failed, 0, true);
 
-        expect(candidates).toHaveLength(200);
-        expect(candidates.slice(0, 2).map((task) => task.id)).toEqual([
-            neverLookedAt.id,
-            keptLastWeek.id,
-        ]);
+            const candidates = await repository.findBranchCleanupCandidates(STALE_DAYS, {
+                startedAt,
+            });
+
+            expect(candidates).toEqual([]);
+        });
+
+        it('waits behind the ones not looked at yet, longest ago first', async () => {
+            const lastWeek = await openPrTask(ago(30 * DAY), { status });
+            const lastMonth = await openPrTask(ago(30 * DAY), { status });
+            const never = await openPrTask(ago(30 * DAY), { status });
+            await lookedAt(lastWeek, 8);
+            await lookedAt(lastMonth, 29);
+
+            const candidates = await repository.findBranchCleanupCandidates(STALE_DAYS, {
+                limit: 2,
+            });
+
+            expect(candidates.map((task) => task.id)).toEqual([never.id, lastMonth.id]);
+        });
     });
 });
