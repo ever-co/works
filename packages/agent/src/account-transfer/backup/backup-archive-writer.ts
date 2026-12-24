@@ -385,7 +385,8 @@ export class BackupArchiveWriter {
         }
         await this.queue;
         this.closed = true;
-        await this.archive.finalize();
+        // `finalize()` never settles once the archive is stopped.
+        await this.unlessAborted(this.archive.finalize());
         await this.finished;
         if (this.aborted) {
             throw this.aborted;

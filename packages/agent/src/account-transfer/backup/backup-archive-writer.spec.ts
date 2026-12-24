@@ -578,6 +578,20 @@ describe('BackupArchiveWriter: a stopped archive reads nothing more', () => {
         expect(parts).toBeLessThan(PARTS);
     });
 
+    it('answers an abort that comes while the end of the archive is written', async () => {
+        const DIRECTORY_OF_THE_ZIP = Buffer.from([0x50, 0x4b, 0x01, 0x02]);
+        const writer = newWriter();
+        writer.stream.on('error', () => undefined);
+        writer.stream.on('data', (chunk: Buffer) => {
+            if (chunk.includes(DIRECTORY_OF_THE_ZIP)) {
+                writer.abort('no space left');
+            }
+        });
+        await writer.addTextEntry('README.md', 'hello');
+
+        await expect(writer.close()).rejects.toThrow('no space left');
+    });
+
     it('closes a file that is offered to a writer already stopped', async () => {
         const writer = newWriter();
         drain(writer.stream).catch(() => undefined);
