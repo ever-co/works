@@ -4,6 +4,7 @@ import {
     Body,
     UseGuards,
     Request,
+    Res,
     Get,
     Put,
     Query,
@@ -60,7 +61,14 @@ import { Throttle } from '@nestjs/throttler';
 import { toHeaders } from '../providers/request-headers';
 import { SocialAuthService } from '../services/social-auth.service';
 import { TermsAcceptanceService } from '../../terms/terms-acceptance.service';
+import {
+    GUEST_START_WINDOW_MS,
+    GuestStartLimitService,
+    guestStartTriesPerHour,
+    TOO_MANY_STARTS,
+} from '../services/guest-start-limit.service';
 import type { AuthenticatedUser } from '../types/auth.types';
+import type { Response } from 'express';
 import { EverIdProvidersInterceptor } from '../interceptors/ever-id-providers.interceptor';
 
 @ApiTags('Auth')
@@ -82,6 +90,7 @@ export class AuthController {
         @Inject(AUTH_PROVIDER)
         private readonly authProvider: AuthProvider,
         private readonly savedAccountSession: SavedAccountSessionService,
+        private readonly guestStartLimit: GuestStartLimitService,
     ) {}
 
     @Public()
@@ -226,8 +235,10 @@ export class AuthController {
     // Security: key on a CONFIGURED throttler tier (`long`); a `default`-keyed
     // override matches no throttler in throttler.config.ts and is ignored,
     // silently falling back to the loose 1000/min global cap.
-    @Throttle({ long: { limit: 5, ttl: 60 * 60 * 1000 } })
-    @ThrottleRefusal('too_many_starts')
+    // This limit counts every try. The guests themselves are counted once the captcha is
+    // accepted (`GuestStartLimitService`), so refused ones do not use up a visitor's starts.
+    @Throttle({ long: { limit: () => guestStartTriesPerHour(), ttl: GUEST_START_WINDOW_MS } })
+    @ThrottleRefusal(TOO_MANY_STARTS)
     @HttpCode(HttpStatus.CREATED)
     @ApiOperation({
         summary: 'Create an anonymous (zero-friction) user',
@@ -245,7 +256,11 @@ export class AuthController {
         description:
             'Rate limit exceeded for this IP: `code` is `too_many_starts`, `retryAfterSeconds` (and the `Retry-After` header) says how long to wait',
     })
-    async anonymous(@Request() req, @Body() body?: CreateAnonymousDto) {
+    async anonymous(
+        @Request() req,
+        @Body() body?: CreateAnonymousDto,
+        @Res({ passthrough: true }) res?: Response,
+    ) {
         const ipAddress = trustedClientIp(req);
         const userAgent =
             typeof req.headers['user-agent'] === 'string'
@@ -279,6 +294,12 @@ export class AuthController {
                 );
                 throw captchaRefusal(code);
             }
+        }
+
+        const refusal = await this.guestStartLimit.take(ipAddress);
+        if (refusal) {
+            res?.setHeader('Retry-After', String(refusal.retryAfterSeconds));
+            throw refusal;
         }
 
         const response = await this.anonymousAuthService.createAnonymousUser({

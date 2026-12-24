@@ -24,6 +24,7 @@ import { UserAwareThrottlerGuard } from '../../config/user-aware-throttler.guard
 import { AnonymousAuthService } from '../services/anonymous-auth.service';
 import { AuthService } from '../services/auth.service';
 import { CAPTCHA_FETCH, CaptchaVerifierService } from '../services/captcha-verifier.service';
+import { GuestStartLimitService } from '../services/guest-start-limit.service';
 import { AuthController } from './auth.controller';
 
 /**
@@ -32,7 +33,14 @@ import { AuthController } from './auth.controller';
  * throttler, controller and captcha verifier; the provider and the account creation are stand-ins.
  */
 describe('POST /api/auth/anonymous over HTTP', () => {
-    const SETTINGS = ['CAPTCHA_PROVIDER', 'CAPTCHA_SECRET'] as const;
+    const SETTINGS = [
+        'CAPTCHA_PROVIDER',
+        'CAPTCHA_SECRET',
+        'ANONYMOUS_STARTS_PER_HOUR',
+        'ANONYMOUS_START_TRIES_PER_HOUR',
+        'E2E_DISABLE_AUTH_THROTTLE',
+        'NODE_ENV',
+    ] as const;
     const saved: Record<string, string | undefined> = {};
     let counter: ThrottlerStorageService;
     let pods: NestExpressApplication[];
@@ -59,6 +67,7 @@ describe('POST /api/auth/anonymous over HTTP', () => {
             providers: [
                 { provide: APP_GUARD, useClass: UserAwareThrottlerGuard },
                 CaptchaVerifierService,
+                GuestStartLimitService,
                 { provide: CAPTCHA_FETCH, useValue: provider },
                 { provide: AnonymousAuthService, useValue: { createAnonymousUser } },
                 { provide: AuthService, useValue: { rememberLocale: async () => undefined } },
@@ -82,6 +91,9 @@ describe('POST /api/auth/anonymous over HTTP', () => {
 
     beforeEach(async () => {
         for (const name of SETTINGS) saved[name] = process.env[name];
+        delete process.env.ANONYMOUS_STARTS_PER_HOUR;
+        delete process.env.ANONYMOUS_START_TRIES_PER_HOUR;
+        delete process.env.E2E_DISABLE_AUTH_THROTTLE;
         process.env.CAPTCHA_PROVIDER = 'turnstile';
         process.env.CAPTCHA_SECRET = 'test-secret';
         warnings = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
@@ -127,5 +139,74 @@ describe('POST /api/auth/anonymous over HTTP', () => {
         expect(logged).toContain('198.51.100.0/24');
         expect(logged).not.toContain('198.51.100.7');
         await start(1, '198.51.100.8').expect(201);
+    });
+
+    it('leaves a visitor all five starts after captchas that expired', async () => {
+        const visitor = '198.51.100.7';
+        for (let index = 0; index < 5; index++) {
+            const refused = await start(index % 2, visitor, 'old').expect(400);
+            expect(refused.body.code).toBe('captcha_expired');
+        }
+
+        for (let index = 0; index < 5; index++) await start(index % 2, visitor).expect(201);
+
+        await start(0, visitor).expect(429);
+        expect(countedAddresses).toHaveLength(5);
+    });
+
+    it('stops a visitor whose captcha keeps failing after twenty tries', async () => {
+        const visitor = '198.51.100.7';
+        for (let index = 0; index < 20; index++) await start(index % 2, visitor, 'old').expect(400);
+
+        const refused = await start(0, visitor, 'old').expect(429);
+
+        expect(refused.body.code).toBe('too_many_starts');
+        expect(countedAddresses).toHaveLength(0);
+    });
+
+    it('hands out no more than five guests when many tries arrive at once on all pods', async () => {
+        const answers = await Promise.all(
+            Array.from({ length: 16 }, (_, index) => start(index % 2, '198.51.100.7')),
+        );
+
+        const statuses = answers.map((answer) => answer.status);
+        expect(statuses.filter((status) => status === 201)).toHaveLength(5);
+        expect(statuses.filter((status) => status === 429)).toHaveLength(11);
+        expect(countedAddresses).toHaveLength(5);
+    });
+
+    it("takes the operator's numbers", async () => {
+        process.env.ANONYMOUS_STARTS_PER_HOUR = '2';
+        process.env.ANONYMOUS_START_TRIES_PER_HOUR = '3';
+        const visitor = '198.51.100.7';
+
+        await start(0, visitor).expect(201);
+        await start(1, visitor).expect(201);
+        await start(0, visitor).expect(429);
+        expect(countedAddresses).toHaveLength(2);
+    });
+
+    it('starts no guest while the shared counter does not answer', async () => {
+        jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+        const increment = counter.increment.bind(counter);
+        jest.spyOn(counter, 'increment').mockImplementation(async (key, ttl, limit, ...rest) => {
+            if (limit === 5) throw new Error('connection lost');
+            return increment(key, ttl, limit, ...rest);
+        });
+
+        await start(0, '198.51.100.7').expect(500);
+
+        expect(countedAddresses).toHaveLength(0);
+        jest.restoreAllMocks();
+    });
+
+    it('lets the e2e switch lift the limit in tests, never in production', async () => {
+        process.env.E2E_DISABLE_AUTH_THROTTLE = 'true';
+        const visitor = '198.51.100.7';
+        for (let index = 0; index < 7; index++) await start(0, visitor).expect(201);
+
+        process.env.NODE_ENV = 'production';
+        for (let index = 0; index < 5; index++) await start(0, visitor).expect(201);
+        await start(0, visitor).expect(429);
     });
 });

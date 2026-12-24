@@ -25,6 +25,7 @@ import type { AnonymousAuthService } from '../services/anonymous-auth.service';
 import type { ClaimAccountService } from '../services/claim-account.service';
 import type { CaptchaVerifierService } from '../services/captcha-verifier.service';
 import type { SocialAuthService } from '../services/social-auth.service';
+import type { GuestStartLimitService } from '../services/guest-start-limit.service';
 import type { ActivityLogService } from '@ever-works/agent/activity-log';
 import type { AuthProvider } from '../providers/auth-provider.abstract';
 import type { TermsAcceptanceService } from '../../terms/terms-acceptance.service';
@@ -168,6 +169,7 @@ describe('AuthController', () => {
                 authProvider as unknown as AuthProvider,
                 sessions.dataSource as never,
             ),
+            { take: async () => null } as unknown as GuestStartLimitService,
         );
     });
 
