@@ -156,14 +156,15 @@ describe('ItemSubmissionService, in a real repository', () => {
     it('leaves an item alone whose file has the older .yaml ending', async () => {
         const folder = path.join(dir, 'data', 'atlas');
         await fs.promises.mkdir(folder, { recursive: true });
-        await fs.promises.writeFile(
-            path.join(folder, 'atlas.yaml'),
-            'name: Atlas\nsource_url: https://example.com/one\n',
-        );
+        const olderFile = path.join(folder, 'atlas.yaml');
+        const content = 'name: Atlas\nsource_url: https://example.com/one\n';
+        await fs.promises.writeFile(olderFile, content);
 
         const two = await submit('Atlas', 'https://example.com/two');
 
         expect(two.item_slug).toBe('atlas-2');
+        expect(await fs.promises.readFile(olderFile, 'utf-8')).toBe(content);
+        expect(fs.existsSync(path.join(folder, 'atlas.yml'))).toBe(false);
     });
 
     it('gives a name without Latin letters the same slug every time', async () => {

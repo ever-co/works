@@ -1091,8 +1091,9 @@ export class DataRepository {
     }
 
     /**
-     * Write an item to a slug nobody uses yet, and answer `false` when the slug is taken. Looking
-     * and writing are one step on disk, so of two calls at the same moment only one gets the slug.
+     * Write an item to a slug nobody uses yet, and answer `false` when the slug is taken. The file
+     * is created only if it is not there, so of two calls at the same moment only one gets the
+     * slug. Files with the older `.yaml` ending are looked up before, because none are written now.
      */
     async writeNewItem(item: ItemData): Promise<boolean> {
         const { slug, ...rest } = item;
