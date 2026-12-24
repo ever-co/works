@@ -18,7 +18,7 @@ import {
 import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
-import { isNonFastForwardPushError } from '../utils/git-push.utils';
+import { canPushAgainAfterPull } from '../utils/git-push.utils';
 import { withOwnCheckouts } from '../utils/own-checkout.utils';
 import { getErrorMessage } from '../utils/error.util';
 
@@ -161,10 +161,10 @@ export class ItemSubmissionService {
 
     /**
      * Commit the item on the default branch and push it. A push refused because somebody pushed
-     * after the pull gets their commits pulled in and is tried once more, with the slug chosen
-     * again, so an item that took the same slug meanwhile keeps it. A commit whose push fails for
-     * good is taken back: the next push from this checkout would otherwise publish an item the
-     * person was told had failed.
+     * after the pull, or because the branch moved while the push was on its way, gets their commits
+     * pulled in and is tried once more, with the slug chosen again, so an item that took the same
+     * slug meanwhile keeps it. A commit whose push fails for good is taken back: the next push from
+     * this checkout would otherwise publish an item the person was told had failed.
      */
     private async publishOnDefaultBranch(publication: ItemPublication): Promise<WrittenItem> {
         for (let attempt = 1; ; attempt += 1) {
@@ -177,7 +177,7 @@ export class ItemSubmissionService {
                 return await this.commitAndPushItem(publication);
             } catch (error) {
                 await this.takeBackCommit(publication, anchor);
-                const canTryAgain = attempt < PUSH_ATTEMPTS && isNonFastForwardPushError(error);
+                const canTryAgain = attempt < PUSH_ATTEMPTS && canPushAgainAfterPull(error);
                 if (!canTryAgain) {
                     throw error;
                 }
