@@ -23,6 +23,10 @@ describe('taxonomyEntryPath', () => {
         expect(address.searchParams.get('currentName')).toBe('Tips & Tricks? #1');
     });
 
+    it('refuses an id that no address can carry', () => {
+        expect(() => taxonomyEntryPath('..', 'Maps')).toThrow('cannot be part of an address');
+    });
+
     it('puts a dash where the id is empty', () => {
         const address = new URL(taxonomyEntryPath('', 'メモ'), 'https://example.com/categories/');
         expect(address.pathname).toBe('/categories/-');

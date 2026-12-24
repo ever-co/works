@@ -19,6 +19,7 @@ import {
     MEETING_TRANSCRIPT_MAX_CHARS,
     type MeetingSource,
 } from '@/lib/api/meetings.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { MeetingWorkOption } from './MeetingsList';
 import { localInputToIso, sourceIconMap } from './meeting-ui';
 import {
@@ -145,7 +146,7 @@ export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
                 toast.success(t('created'));
                 router.push(`/meetings/${meeting.id}`);
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('errors.createFailed'));
+                toast.error(readableErrorMessage(err, t('errors.createFailed')));
             }
         });
     };

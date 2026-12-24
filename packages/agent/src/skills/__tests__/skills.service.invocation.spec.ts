@@ -29,6 +29,7 @@ describe('SkillsService — invocation slugs', () => {
             findById: jest.fn(),
             findByIdAndUser: jest.fn(),
             findByOwnerSlug: jest.fn().mockResolvedValue(null),
+            findTitlesOfOwner: jest.fn(async () => []),
             findByUserIdFiltered: jest.fn(),
             findByUserAndInvocationSlug: jest.fn().mockResolvedValue(null),
             findInvocableByUser: jest.fn().mockResolvedValue([]),

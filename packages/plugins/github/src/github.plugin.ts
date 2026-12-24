@@ -520,9 +520,15 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.createBranch(owner, repo, name, fromRef, token, settings.apiBaseUrl);
 	}
 
-	async deleteBranch(owner: string, repo: string, name: string, token: string): Promise<void> {
+	async deleteBranch(
+		owner: string,
+		repo: string,
+		name: string,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<void> {
 		const settings = await this.getSettings();
-		return this.apiService.deleteBranch(owner, repo, name, token, settings.apiBaseUrl);
+		return this.apiService.deleteBranch(owner, repo, name, token, settings.apiBaseUrl, requestOptions);
 	}
 
 	async getLatestCommit(owner: string, repo: string, branch: string, token: string): Promise<GitCommit | null> {
@@ -530,9 +536,15 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.getLatestCommit(owner, repo, branch, token, settings.apiBaseUrl);
 	}
 
-	async getCommitShaForRef(owner: string, repo: string, ref: string, token: string): Promise<string | null> {
+	async getCommitShaForRef(
+		owner: string,
+		repo: string,
+		ref: string,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<string | null> {
 		const settings = await this.getSettings();
-		return this.apiService.getCommitShaForRef(owner, repo, ref, token, settings.apiBaseUrl);
+		return this.apiService.getCommitShaForRef(owner, repo, ref, token, settings.apiBaseUrl, requestOptions);
 	}
 
 	// IGitProviderPlugin - Pull Request operations
@@ -542,9 +554,15 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.apiService.createPullRequest(options, token, settings.apiBaseUrl);
 	}
 
-	async getPullRequest(owner: string, repo: string, prNumber: number, token: string): Promise<GitPullRequest | null> {
+	async getPullRequest(
+		owner: string,
+		repo: string,
+		prNumber: number,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<GitPullRequest | null> {
 		const settings = await this.getSettings();
-		return this.apiService.getPullRequest(owner, repo, prNumber, token, settings.apiBaseUrl);
+		return this.apiService.getPullRequest(owner, repo, prNumber, token, settings.apiBaseUrl, requestOptions);
 	}
 
 	async mergePullRequest(
@@ -638,10 +656,19 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		repo: string,
 		ancestorSha: string,
 		descendantSha: string,
-		token: string
+		token: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<boolean | null> {
 		const settings = await this.getSettings();
-		return this.apiService.isAncestorCommit(owner, repo, ancestorSha, descendantSha, token, settings.apiBaseUrl);
+		return this.apiService.isAncestorCommit(
+			owner,
+			repo,
+			ancestorSha,
+			descendantSha,
+			token,
+			settings.apiBaseUrl,
+			requestOptions
+		);
 	}
 
 	// Upstream pull requests (APW-09 T2) — the two review reads and the temporary

@@ -28,7 +28,7 @@ export function isOpenCodeStepId(value: string): value is OpenCodeStepId {
 }
 
 /**
- * Base temporary work for all OpenCode operations
+ * Base temporary folder for all OpenCode operations
  */
 // Forward-slash form so downstream `path.posix.join` calls don't treat the
 // drive letter as relative on Windows. Node accepts `/` on Windows for FS ops.

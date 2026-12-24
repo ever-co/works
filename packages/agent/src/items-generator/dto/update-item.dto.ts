@@ -1,4 +1,6 @@
 import {
+    ArrayMaxSize,
+    IsArray,
     IsBoolean,
     IsInt,
     IsNotEmpty,
@@ -44,6 +46,19 @@ export class UpdateItemDto implements IUpdateItemDto {
     @IsInt()
     @Min(0)
     order?: number;
+
+    @ApiPropertyOptional({
+        description:
+            'All tags the item should have, by name. An empty list takes all of them away; left out, the item keeps its tags.',
+        type: [String],
+        maxItems: 50,
+    })
+    @IsOptional()
+    @IsArray()
+    @ArrayMaxSize(50)
+    @IsString({ each: true })
+    @MaxLength(50, { each: true })
+    tags?: string[];
 
     @ApiPropertyOptional({
         description: 'Whether to create a pull request for this change',

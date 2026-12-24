@@ -355,75 +355,78 @@ describe('ItemImportExecutorService', () => {
         expect(result.created).toBe(1);
     });
 
-    it("detects intra-batch slug collisions from name-derived slugs (skip strategy doesn't double-write)", async () => {
-        // Both rows have the same name and no explicit slug — the executor
-        // derives slug='same-name' for both. Without the planning pass, the
-        // second writeItem would silently overwrite the first under
-        // concurrency=5. With the planning pass, the second is classified as
-        // a duplicate and skipped.
-        const work = makeWork();
-        const git = makeGitFacade();
-        const repo = makeDataRepo();
-        dataRepoCreateMock.mockResolvedValue(repo);
-        const service = new ItemImportExecutorService(git as any, itemImportService);
+    describe('rows whose names lead to one slug', () => {
+        const FILE_ROWS = [
+            row(0, { name: 'C', source_url: 'https://c.test' }),
+            row(1, { name: 'C++', source_url: 'https://cpp.test' }),
+            row(2, { name: 'Same Name', source_url: 'https://a.test' }),
+            row(3, { name: 'Same Name', source_url: 'https://b.test' }),
+            row(4, { name: 'Новые заметки', source_url: 'https://new.test' }),
+            row(5, { name: 'Старые заметки', source_url: 'https://old.test' }),
+        ];
 
-        const result = await service.executeImport(work as any, { id: 'u-1' } as any, {
-            rows: [
-                row(0, {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://a.test',
-                    category: 'Tools',
+        async function importInto(
+            items: Array<{ slug: string; name: string; source_url: string }>,
+            duplicate_strategy: 'skip' | 'update',
+            rows = FILE_ROWS,
+        ) {
+            const written: Array<{ slug: string; name: string; source_url: string }> = [];
+            const repo = makeDataRepo({
+                getItems: jest.fn().mockResolvedValue(items),
+                writeItem: jest.fn(async (item) => {
+                    written.push(item);
                 }),
-                row(1, {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://b.test',
-                    category: 'Tools',
-                }),
-            ],
-            duplicate_strategy: 'skip',
+            });
+            dataRepoCreateMock.mockResolvedValue(repo);
+            const service = new ItemImportExecutorService(
+                makeGitFacade() as any,
+                itemImportService,
+            );
+            const result = await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+                rows,
+                duplicate_strategy,
+            });
+            return { result, written };
+        }
+
+        it.each(['skip', 'update'] as const)('adds every one of them (%s)', async (strategy) => {
+            const { result, written } = await importInto([], strategy);
+
+            expect(result).toMatchObject({ created: 6, updated: 0, skipped: 0, errors: [] });
+            expect(written.slice(0, 4).map((item) => item.slug)).toEqual([
+                'c',
+                'c-2',
+                'same-name',
+                'same-name-2',
+            ]);
+            expect(new Set(written.map((item) => item.slug)).size).toBe(6);
         });
 
-        expect(repo.createItemDir).toHaveBeenCalledTimes(1);
-        expect(repo.writeItem).toHaveBeenCalledTimes(1);
-        expect(result.created).toBe(1);
-        expect(result.skipped).toBe(1);
-        expect(result.errors).toHaveLength(0);
-    });
+        it('writes an item once and reports a further row for it', async () => {
+            const { result, written } = await importInto([], 'update', [
+                row(0, { name: 'Atlas', source_url: 'https://a.test', description: 'first' }),
+                row(1, { name: 'Atlas', source_url: 'https://a.test', description: 'second' }),
+            ]);
 
-    it('on `update` strategy, name-derived collisions write twice (create + update) without two creates', async () => {
-        const work = makeWork();
-        const git = makeGitFacade();
-        const repo = makeDataRepo();
-        dataRepoCreateMock.mockResolvedValue(repo);
-        const service = new ItemImportExecutorService(git as any, itemImportService);
-
-        const result = await service.executeImport(work as any, { id: 'u-1' } as any, {
-            rows: [
-                row(0, {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://a.test',
-                    category: 'Tools',
-                }),
-                row(1, {
-                    name: 'Same Name',
-                    description: 'd',
-                    source_url: 'https://b.test',
-                    category: 'Tools',
-                }),
-            ],
-            duplicate_strategy: 'update',
+            expect(written).toEqual([expect.objectContaining({ description: 'first' })]);
+            expect(result).toMatchObject({ created: 1, updated: 0 });
+            expect(result.errors).toEqual([
+                { rowIndex: 1, message: expect.stringContaining('the same item ("atlas")') },
+            ]);
         });
 
-        // First row creates a fresh item directory; the second is treated as
-        // an update (writeItem only). No second createItemDir = no silent
-        // overwrite of a freshly-created sibling.
-        expect(repo.createItemDir).toHaveBeenCalledTimes(1);
-        expect(repo.writeItem).toHaveBeenCalledTimes(2);
-        expect(result.created).toBe(1);
-        expect(result.updated).toBe(1);
+        it('stays the same items when the file is imported again', async () => {
+            const { written: first } = await importInto([], 'update');
+
+            const again = await importInto(first, 'update');
+            const placeOf = (items: typeof first) =>
+                items.map((item) => `${item.slug} ${item.source_url}`).sort();
+            expect(again.result).toMatchObject({ created: 0, updated: 6, errors: [] });
+            expect(placeOf(again.written)).toEqual(placeOf(first));
+
+            const skipped = await importInto(first, 'skip');
+            expect(skipped.result).toMatchObject({ created: 0, updated: 0, skipped: 6 });
+        });
     });
 
     it('rejects rows that pass `valid: true` but fail server-side revalidation (tamper guard)', async () => {

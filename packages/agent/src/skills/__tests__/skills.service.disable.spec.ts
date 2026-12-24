@@ -62,6 +62,7 @@ function build() {
     const skills = {
         findByIdAndUser: jest.fn().mockResolvedValue(makeSkill()),
         findByOwnerSlug: jest.fn().mockResolvedValue(null),
+        findTitlesOfOwner: jest.fn(async () => []),
         findByUserAndInvocationSlug: jest.fn().mockResolvedValue(null),
         create: jest.fn(async (data: Record<string, unknown>) =>
             makeSkill({ ...data, id: 'sk-new' }),

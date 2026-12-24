@@ -139,6 +139,14 @@ describe('kbAPI', () => {
             );
         });
     });
+    describe('getInheritedDocument with a path that leaves its folder', () => {
+        it('refuses it', async () => {
+            const call = kbAPI.getInheritedDocument('work-1', 'org-1', '../legal/terms.md');
+
+            await expect(call).rejects.toThrow('cannot be part of an address');
+            expect(serverFetchMock).not.toHaveBeenCalled();
+        });
+    });
     describe('unarchiveDocument', () => {
         it('POSTs /works/:id/kb/documents/:docId/unarchive with an encoded id and no envelope', async () => {
             const result = { document: { id: 'doc/1' }, restoredToUnfiled: true, changed: true };

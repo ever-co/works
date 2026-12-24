@@ -31,6 +31,80 @@ const SAFE_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
 /** Where a content-kind Work keeps its site copy (see `generators/site-content`). */
 export const SITE_CONTENT_FILE = 'site.yml';
 
+function hasArticle(text: string | undefined): text is string {
+    if (typeof text !== 'string') {
+        return false;
+    }
+    return text.trim().length > 0;
+}
+
+/**
+ * The heading and the middle of an article made of a heading block, anything, and a block of
+ * one link, or null for any other article. Plain string calls keep a long line cheap to read.
+ */
+function defaultArticleBlocks(text: string): { heading: string; middle: string } | null {
+    if (!text.startsWith('# ')) {
+        return null;
+    }
+    const headingEnd = text.indexOf('\n\n');
+    const linkStart = text.lastIndexOf('\n\n');
+    const hasMiddleBlock = headingEnd !== -1 && linkStart >= headingEnd + 2;
+    if (!hasMiddleBlock) {
+        return null;
+    }
+    const heading = text.slice(2, headingEnd);
+    if (heading.includes('\n')) {
+        return null;
+    }
+    if (!isOneLinkLine(text.slice(linkStart + 2))) {
+        return null;
+    }
+    return { heading, middle: text.slice(headingEnd + 2, linkStart) };
+}
+
+/** A single line `[text](target)`, where the text and the target may be empty. */
+function isOneLinkLine(block: string): boolean {
+    if (block.includes('\n')) {
+        return false;
+    }
+    const opensWithText = block.startsWith('[');
+    const closesWithTarget = block.endsWith(')');
+    const joinsTextAndTarget = block.includes('](');
+    return opensWithText && closesWithTarget && joinsTextAndTarget;
+}
+
+/**
+ * Whether `article` holds only the lines the generator, a submission and a community item
+ * write for an item without an article of its own: a heading with its name, its description
+ * and its link, which may be empty. Those lines are no one's text, and the file can be older
+ * than the item, so the form decides, not today's link: between the heading and the link
+ * stands one paragraph, or more only when they are the item's own description, as the
+ * writers put it in. The heading may differ from today's name in its capitals, as after an
+ * import that only changed those.
+ */
+function isDefaultItemArticle(
+    article: string,
+    item: Pick<ItemData, 'name' | 'description'>,
+): boolean {
+    const blocks = defaultArticleBlocks(article.trim());
+    if (!blocks) {
+        return false;
+    }
+    const heading = blocks.heading.trim().toLowerCase();
+    const name = String(item.name ?? '')
+        .trim()
+        .toLowerCase();
+    if (heading !== name) {
+        return false;
+    }
+    const middle = blocks.middle.trim();
+    const isOneParagraph = !middle.includes('\n\n');
+    if (isOneParagraph) {
+        return true;
+    }
+    return middle === String(item.description ?? '').trim();
+}
+
 /**
  * The real, link-free form of `target`: the real path of its deepest existing
  * ancestor with the not-yet-existing tail appended. Answers `null` when a
@@ -683,7 +757,51 @@ export class DataRepository {
         return this.countNonEmptyWorks(this.dataDir);
     }
 
+    /**
+     * An item with its article. An item whose yml holds no article, as an account import wrote
+     * it before, gets the text of its `<slug>.md`, unless that file holds only the default lines
+     * of an item without an article; an article in the yml stays as it is.
+     */
     async getItem(slug: string): Promise<ItemData | null> {
+        const item = await this.readItemFile(slug);
+        if (!item) {
+            return null;
+        }
+        if (hasArticle(item.markdown)) {
+            return item;
+        }
+        const article = await this.readArticleFile(slug);
+        if (!article) {
+            return item;
+        }
+        if (isDefaultItemArticle(article, item)) {
+            return item;
+        }
+        return { ...item, markdown: article };
+    }
+
+    /**
+     * The text of an item's `<slug>.md`, or `undefined` when it has none. A file that cannot
+     * be read, a link out of the repository included, leaves the item without its article
+     * rather than failing the read of the item.
+     */
+    private async readArticleFile(slug: string): Promise<string | undefined> {
+        let article: string | undefined;
+        try {
+            article = await this.getMarkdown(slug);
+        } catch {
+            DataRepository.logger.warn(
+                `The article of item "${slug}" could not be read; the item is read without it.`,
+            );
+            return undefined;
+        }
+        if (!hasArticle(article)) {
+            return undefined;
+        }
+        return article;
+    }
+
+    private async readItemFile(slug: string): Promise<ItemData | null> {
         const ymlPath = path.join(this.getItemPath(slug), `${slug}.yml`);
 
         try {
@@ -1203,7 +1321,13 @@ export class DataRepository {
         updates: Partial<
             Pick<
                 ItemData,
-                'featured' | 'order' | 'source_url' | 'health' | 'source_validation' | 'markdown'
+                | 'featured'
+                | 'order'
+                | 'tags'
+                | 'source_url'
+                | 'health'
+                | 'source_validation'
+                | 'markdown'
             >
         >,
     ): Promise<ItemData | null> {

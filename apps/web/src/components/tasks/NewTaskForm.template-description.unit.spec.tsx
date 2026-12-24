@@ -6,6 +6,7 @@ const { instantiateTaskTemplateAction } = vi.hoisted(() => ({
 }));
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
