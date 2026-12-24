@@ -738,7 +738,25 @@ export class WorkRepository {
         const targetOwner = owner.toLowerCase();
         const targetRepo = repo.toLowerCase();
 
-        const candidates = await this.repository
+        const candidates = await this.otherWorksThatMayName(targetOwner, targetRepo, excludeWorkId);
+
+        return candidates
+            .filter((work) => workNamesRepository(work, targetOwner, targetRepo))
+            .map((work) => work.id);
+    }
+
+    /**
+     * The OTHER Works that may name `<owner>/<repo>` (both lower-cased): SQL narrows on the owner
+     * column, the account username for a Work with no owner, the recorded website full name, or
+     * the repository name appearing in the `simple-json` source record. Over-matches; the caller
+     * resolves each candidate's repositories in memory.
+     */
+    private otherWorksThatMayName(
+        targetOwner: string,
+        targetRepo: string,
+        excludeWorkId: string,
+    ): Promise<Work[]> {
+        return this.repository
             .createQueryBuilder('work')
             .leftJoin('work.user', 'user')
             .select([
@@ -768,10 +786,6 @@ export class WorkRepository {
                 }),
             )
             .getMany();
-
-        return candidates
-            .filter((work) => workNamesRepository(work, targetOwner, targetRepo))
-            .map((work) => work.id);
     }
 
     /**
@@ -1865,10 +1879,7 @@ function applyWorkOrganizationPin(
  */
 function workNamesRepository(work: Work, owner: string, repo: string): boolean {
     const names = (candidateOwner: unknown, candidateRepo: unknown): boolean =>
-        typeof candidateOwner === 'string' &&
-        typeof candidateRepo === 'string' &&
-        candidateOwner.toLowerCase() === owner &&
-        candidateRepo.toLowerCase() === repo;
+        isRepository(candidateOwner, candidateRepo, owner, repo);
 
     const source = work.sourceRepository;
     if (source && names(source.owner, source.repo)) return true;
@@ -1896,4 +1907,19 @@ function workNamesRepository(work: Work, owner: string, repo: string): boolean {
         return true;
     }
     return hasRepositoryRole(work, 'work') && names(work.getRepoOwner('work'), work.getMainRepo());
+}
+
+/** Whether `candidateOwner/candidateRepo` is `<owner>/<repo>` (both already lower-cased). */
+function isRepository(
+    candidateOwner: unknown,
+    candidateRepo: unknown,
+    owner: string,
+    repo: string,
+): boolean {
+    return (
+        typeof candidateOwner === 'string' &&
+        typeof candidateRepo === 'string' &&
+        candidateOwner.toLowerCase() === owner &&
+        candidateRepo.toLowerCase() === repo
+    );
 }
