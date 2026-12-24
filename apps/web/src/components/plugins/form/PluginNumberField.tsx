@@ -1,8 +1,6 @@
 import { useLocale } from 'next-intl';
-import { Input } from '@/components/ui/input';
-import { NumberChoice } from '@/components/ui/number-choice';
+import { NumberInput } from '@/components/ui/number-input';
 import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
-import { useNumberValue } from '@/lib/hooks/use-number-value';
 import { numberText } from '@/lib/utils/typed-number';
 import { isType } from './utils';
 
@@ -19,30 +17,21 @@ interface PluginNumberFieldProps {
  */
 export function PluginNumberField({ schema, value, required, onChange }: PluginNumberFieldProps) {
     const locale = useLocale();
-    const draft = useNumberValue({
-        value,
-        fallback: schema.default,
-        min: schema.minimum,
-        max: schema.maximum,
-        isWhole: isType(schema.type, 'integer'),
-        onChange,
-    });
 
     let placeholder: string | undefined;
     if (schema.default !== undefined) placeholder = numberText(Number(schema.default), locale);
 
     return (
-        <div className="space-y-2">
-            <Input
-                {...draft.field}
-                onBlur={draft.leave}
-                onStep={draft.step}
-                required={required}
-                variant="form"
-                placeholder={placeholder}
-                className="rtl:pr-4 rtl:pl-8 rtl:text-right"
-            />
-            <NumberChoice choices={draft.choices} disabled={false} onChoose={draft.choose} />
-        </div>
+        <NumberInput
+            value={value}
+            fallback={schema.default}
+            min={schema.minimum}
+            max={schema.maximum}
+            isWhole={isType(schema.type, 'integer')}
+            onChange={onChange}
+            required={required}
+            variant="form"
+            placeholder={placeholder}
+        />
     );
 }
