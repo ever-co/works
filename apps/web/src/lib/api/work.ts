@@ -972,7 +972,9 @@ export const workAPI = {
 
     // Get work items
     getItems: async (id: string) => {
-        return serverFetch<APIResponse<{ items: ItemData[] }>>(`/works/${id}/items`);
+        return serverFetch<APIResponse<{ items: ItemData[]; unavailable?: boolean }>>(
+            `/works/${id}/items`,
+        );
     },
 
     // Get work config
@@ -987,7 +989,9 @@ export const workAPI = {
 
     // Get work categories and tags
     getCategoriesTags: async (id: string) => {
-        return serverFetch<APIResponse<WorkCategoriesTags>>(`/works/${id}/categories-tags`);
+        return serverFetch<APIResponse<WorkCategoriesTags & { unavailable?: boolean }>>(
+            `/works/${id}/categories-tags`,
+        );
     },
 
     // Get work generation history

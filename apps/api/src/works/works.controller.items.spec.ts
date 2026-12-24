@@ -30,15 +30,17 @@ jest.mock('../auth', () => ({
     CurrentUser: () => () => undefined,
 }));
 
+import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { WorksController } from './works.controller';
+import { WORK_CACHE_TTL_MS, getWorkFailedSaveCacheKey } from './work-cache.constants';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
 type Mock = jest.Mock;
 
 interface Stubs {
-    cacheManager: { wrap: Mock };
+    cacheManager: { wrap: Mock; get: Mock; set: Mock };
     cacheEntryRepository: { typeormAdapter: { deleteUnscopedEntriesLike: Mock } };
-    workQueryService: Record<string, never>;
+    workQueryService: { workItems: Mock };
     workLifecycleService: Record<string, never>;
     workGenerationService: {
         submitItem: Mock;
@@ -52,7 +54,7 @@ interface Stubs {
     workScheduleService: Record<string, never>;
     workImportService: Record<string, never>;
     repositoryManagementService: Record<string, never>;
-    workOwnershipService: Record<string, never>;
+    workOwnershipService: { ensureCanEdit: Mock; ensureCanView: Mock };
     workAdvancedPromptsService: Record<string, never>;
     workTaxonomyService: Record<string, never>;
     generatorFormSchemaService: Record<string, never>;
@@ -71,11 +73,11 @@ interface Stubs {
 
 function makeStubs(): Stubs {
     return {
-        cacheManager: { wrap: jest.fn() },
+        cacheManager: { wrap: jest.fn(), get: jest.fn(), set: jest.fn() },
         cacheEntryRepository: {
             typeormAdapter: { deleteUnscopedEntriesLike: jest.fn().mockResolvedValue(undefined) },
         },
-        workQueryService: {} as any,
+        workQueryService: { workItems: jest.fn() },
         workLifecycleService: {} as any,
         workGenerationService: {
             submitItem: jest.fn(),
@@ -89,7 +91,10 @@ function makeStubs(): Stubs {
         workScheduleService: {} as any,
         workImportService: {} as any,
         repositoryManagementService: {} as any,
-        workOwnershipService: {} as any,
+        workOwnershipService: {
+            ensureCanEdit: jest.fn().mockResolvedValue(undefined),
+            ensureCanView: jest.fn().mockResolvedValue(undefined),
+        },
         workAdvancedPromptsService: {} as any,
         workTaxonomyService: {} as any,
         generatorFormSchemaService: {} as any,
@@ -204,6 +209,11 @@ describe('WorksController — items mutation endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -244,6 +254,11 @@ describe('WorksController — items mutation endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -288,6 +303,111 @@ describe('WorksController — items mutation endpoints', () => {
                 }),
             );
         });
+    });
+
+    describe('a save that fails halfway', () => {
+        const oldItems = { status: 'success', items: [{ slug: 'pots', tags: ['old'] }] };
+        const newItems = { status: 'success', items: [{ slug: 'pots', tags: ['new'] }] };
+        const cached = new Map<string, unknown>();
+        const clear = () => s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike;
+        const readItems = () => controller.getWorkItems(auth, 'w-1');
+        const failToSave = () =>
+            expect(
+                controller.updateItemMetadata(auth, 'w-1', { item_slug: 'pots' } as any),
+            ).rejects.toThrow('refused');
+
+        beforeEach(async () => {
+            cached.clear();
+            s.cacheManager.get.mockImplementation(async (key: string) => cached.get(key));
+            s.cacheManager.set.mockImplementation(async (key: string, value: unknown) => {
+                cached.set(key, value);
+            });
+            s.cacheManager.wrap.mockImplementation(
+                async (key: string, read: () => Promise<unknown>) => {
+                    if (!cached.has(key)) cached.set(key, await read());
+                    return cached.get(key);
+                },
+            );
+            clear().mockImplementation(async (part: string) => {
+                const hits = [...cached.keys()].filter((key) => key.includes(part));
+                hits.forEach((key) => cached.delete(key));
+            });
+            s.workGenerationService.updateItemMetadata.mockRejectedValue(new Error('refused'));
+            s.workQueryService.workItems.mockResolvedValue(oldItems);
+            await readItems();
+        });
+
+        it('shows the new values on the next read when only the page repository refused them', async () => {
+            await failToSave();
+            s.workQueryService.workItems.mockResolvedValue(newItems);
+
+            await expect(readItems()).resolves.toEqual(newItems);
+
+            s.workQueryService.workItems.mockClear();
+            await expect(readItems()).resolves.toEqual(newItems);
+            expect(s.workQueryService.workItems).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['fails', () => Promise.reject(new BadRequestException('no network'))],
+            [
+                'has no Git account to use',
+                () => Promise.resolve({ status: 'success', items: [], unavailable: true }),
+            ],
+        ])(
+            'shows the last list while the read %s, and the new values as soon as it works',
+            async (_case, read) => {
+                await failToSave();
+                s.workQueryService.workItems.mockImplementation(read);
+                await expect(readItems()).resolves.toEqual(oldItems);
+                await expect(readItems()).resolves.toEqual(oldItems);
+
+                s.workQueryService.workItems.mockResolvedValue(newItems);
+                await expect(readItems()).resolves.toEqual(newItems);
+            },
+        );
+
+        it('shows no last list to a person who may not view the Work any more', async () => {
+            await failToSave();
+            s.workQueryService.workItems.mockRejectedValue(new ForbiddenException('no access'));
+            s.workOwnershipService.ensureCanView.mockRejectedValue(
+                new ForbiddenException('no access'),
+            );
+
+            await expect(readItems()).rejects.toThrow('no access');
+        });
+
+        it('leaves the cached reads alone for a person who may not edit the Work', async () => {
+            s.workOwnershipService.ensureCanEdit.mockRejectedValue(new Error('not found'));
+            s.cacheManager.set.mockClear();
+
+            await failToSave();
+
+            expect(s.workOwnershipService.ensureCanEdit).toHaveBeenCalledWith('w-1', 'auth-1');
+            expect(s.cacheManager.set).not.toHaveBeenCalled();
+        });
+
+        it('answers with the reason of the save when the cache fails too', async () => {
+            s.cacheManager.set.mockRejectedValue(new Error('database away'));
+
+            await failToSave();
+        });
+    });
+
+    it('does not keep an empty list that came from a repository it could not read', async () => {
+        const kept = new Map<string, unknown>();
+        s.cacheManager.wrap.mockImplementation(
+            async (key: string, read: () => Promise<unknown>) => {
+                if (!kept.has(key)) kept.set(key, await read());
+                return kept.get(key);
+            },
+        );
+        const unavailable = { status: 'success', items: [], unavailable: true };
+        const items = { status: 'success', items: [{ slug: 'pots' }] };
+        s.workQueryService.workItems.mockResolvedValueOnce(unavailable).mockResolvedValue(items);
+
+        await expect(controller.getWorkItems(auth, 'w-1')).resolves.toEqual(unavailable);
+        await expect(controller.getWorkItems(auth, 'w-1')).resolves.toEqual(items);
     });
 
     // -----------------------------------------------------------------------
@@ -356,6 +476,11 @@ describe('WorksController — items mutation endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });

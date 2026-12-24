@@ -17,6 +17,9 @@ export type LoadItemsForListResult = {
     categories: Category[];
     tags: Tag[];
     collections: Collection[];
+    /** The repository could not be read, so an empty list here says nothing about the Work. */
+    itemsFailed: boolean;
+    taxonomyFailed: boolean;
 };
 
 // Security: SSRF guard for client-supplied source URLs that the API fetches
@@ -136,12 +139,8 @@ export async function loadItemsForList(workId: string): Promise<LoadItemsForList
     }
 
     const [itemsRes, taxonomyRes] = await Promise.all([
-        workAPI.getItems(workId).catch(() => ({ items: [] as ItemData[] })),
-        workAPI.getCategoriesTags(workId).catch(() => ({
-            categories: [] as Array<string | Category>,
-            tags: [] as Array<string | Tag>,
-            collections: [] as Array<string | Collection>,
-        })),
+        workAPI.getItems(workId).catch(() => null),
+        workAPI.getCategoriesTags(workId).catch(() => null),
     ]);
 
     const normalize = <T extends { id: string; name: string }>(
@@ -150,10 +149,12 @@ export async function loadItemsForList(workId: string): Promise<LoadItemsForList
         raw.map((entry) => (typeof entry === 'string' ? ({ id: entry, name: entry } as T) : entry));
 
     return {
-        items: itemsRes.items ?? [],
-        categories: normalize<Category>(taxonomyRes.categories ?? []),
-        tags: normalize<Tag>(taxonomyRes.tags ?? []),
-        collections: normalize<Collection>(taxonomyRes.collections ?? []),
+        items: itemsRes?.items ?? [],
+        categories: normalize<Category>(taxonomyRes?.categories ?? []),
+        tags: normalize<Tag>(taxonomyRes?.tags ?? []),
+        collections: normalize<Collection>(taxonomyRes?.collections ?? []),
+        itemsFailed: !itemsRes || itemsRes.unavailable === true,
+        taxonomyFailed: !taxonomyRes || taxonomyRes.unavailable === true,
     };
 }
 

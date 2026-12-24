@@ -32,12 +32,13 @@ jest.mock('../auth', () => ({
 
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { WorksController } from './works.controller';
+import { WORK_CACHE_TTL_MS, getWorkFailedSaveCacheKey } from './work-cache.constants';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
 type Mock = jest.Mock;
 
 interface Stubs {
-    cacheManager: { wrap: Mock };
+    cacheManager: { wrap: Mock; get: Mock; set: Mock };
     cacheEntryRepository: { typeormAdapter: { deleteUnscopedEntriesLike: Mock } };
     workQueryService: { getWork: Mock };
     workLifecycleService: Record<string, never>;
@@ -74,7 +75,7 @@ interface Stubs {
 
 function makeStubs(): Stubs {
     return {
-        cacheManager: { wrap: jest.fn() },
+        cacheManager: { wrap: jest.fn(), get: jest.fn(), set: jest.fn() },
         cacheEntryRepository: {
             typeormAdapter: { deleteUnscopedEntriesLike: jest.fn().mockResolvedValue(undefined) },
         },
@@ -236,6 +237,11 @@ describe('WorksController — comparisons + community-pr + source-validation end
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -506,6 +512,11 @@ describe('WorksController — comparisons + community-pr + source-validation end
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });

@@ -171,12 +171,12 @@ import { ActivityLogService, workDeletedActivity } from '@ever-works/agent/activ
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
 import type { User } from '@ever-works/agent/entities';
 import {
-    WORK_CACHE_TTL_MS,
     getWorkCategoriesTagsCacheKey,
     getWorkConfigCacheKey,
     getWorkCountCacheKey,
     getWorkItemsCacheKey,
 } from './work-cache.constants';
+import { markFailedSave, readWorkThroughCache } from './work-read-cache';
 
 /**
  * Body shape for `POST /api/works/:id/import-items` (Phase 3 execute).
@@ -302,6 +302,53 @@ export class WorksController {
 
     private async invalidateWorkCaches(workId: string): Promise<void> {
         await this.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike(workId);
+    }
+
+    /**
+     * Runs a save. Afterwards the cached reads of the Work are cleared, or read again when the save
+     * failed: the data repository can hold the change by then, while a later step was refused.
+     */
+    private async saveAndInvalidate<T>(
+        workId: string,
+        userId: string,
+        save: () => Promise<T>,
+    ): Promise<T> {
+        let result: T;
+        try {
+            result = await save();
+        } catch (error) {
+            await this.readAgainAfterFailedSave(workId, userId);
+            throw error;
+        }
+        await this.invalidateWorkCaches(workId);
+        return result;
+    }
+
+    /**
+     * The save may have failed before it checked who asks, so only a Work this person can edit is
+     * read again. The caller hears about the failed save only.
+     */
+    private async readAgainAfterFailedSave(workId: string, userId: string): Promise<void> {
+        try {
+            await this.workOwnershipService.ensureCanEdit(workId, userId);
+            await markFailedSave(this.cacheManager, workId);
+        } catch (error) {
+            this.logger.debug(`Cached reads of a Work kept after a failed save: ${error}`);
+        }
+    }
+
+    private async readWork<T extends object>(
+        workId: string,
+        userId: string,
+        cacheKey: string,
+        read: (user: User) => Promise<T>,
+    ): Promise<T> {
+        return readWorkThroughCache<T>(this.cacheManager, {
+            workId,
+            cacheKey,
+            read: async () => read(await this.authService.getUser(userId)),
+            ensureCanView: () => this.workOwnershipService.ensureCanView(workId, userId),
+        });
     }
 
     @Get('works')
@@ -952,13 +999,8 @@ export class WorksController {
     async getWorkItems(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkItemsCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workItems(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workItems(id, user),
         );
     }
 
@@ -1228,13 +1270,13 @@ export class WorksController {
         }
         const { work } = await this.workOwnershipService.ensureCanEdit(id, user.id);
 
-        const result = await this.itemImportExecutor.executeImport(work, user, {
-            rows: body.rows,
-            duplicate_strategy: duplicateStrategy,
-            default_status: defaultStatus,
-        });
-
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.itemImportExecutor.executeImport(work, user, {
+                rows: body.rows,
+                duplicate_strategy: duplicateStrategy,
+                default_status: defaultStatus,
+            }),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1259,13 +1301,8 @@ export class WorksController {
     async getWorkConfig(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkConfigCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workConfig(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workConfig(id, user),
         );
     }
 
@@ -1284,8 +1321,9 @@ export class WorksController {
         @Body() dto: UpdateWebsiteSettingsDto,
     ) {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.workQueryService.updateWebsiteSettings(id, user, dto);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workQueryService.updateWebsiteSettings(id, user, dto),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1304,13 +1342,8 @@ export class WorksController {
     async getWorkStatus(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkCountCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workCount(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workCount(id, user),
         );
     }
 
@@ -1325,13 +1358,8 @@ export class WorksController {
     async getWorkCategoriesTags(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkCategoriesTagsCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workCategoriesTags(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workCategoriesTags(id, user),
         );
     }
 
@@ -1679,8 +1707,9 @@ export class WorksController {
         @Body() submitItemDto: SubmitItemDto,
     ): Promise<SubmitItemResponseDto> {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.workGenerationService.submitItem(id, submitItemDto, user);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workGenerationService.submitItem(id, submitItemDto, user),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1705,8 +1734,9 @@ export class WorksController {
         @Body() removeItemDto: RemoveItemDto,
     ): Promise<RemoveItemResponseDto> {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.workGenerationService.removeItem(id, removeItemDto, user);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workGenerationService.removeItem(id, removeItemDto, user),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1734,8 +1764,9 @@ export class WorksController {
         @Body() updateItemDto: UpdateItemDto,
     ) {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.workGenerationService.updateItemMetadata(id, updateItemDto, user);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workGenerationService.updateItemMetadata(id, updateItemDto, user),
+        );
 
         this.activityLogService
             .log({
@@ -1771,12 +1802,9 @@ export class WorksController {
         @Body() checkItemHealthDto: CheckItemHealthDto,
     ): Promise<CheckItemHealthResponseDto> {
         const user = await this.authService.getUser(auth.userId);
-        const result = await this.itemHealthService.checkItem(
-            id,
-            checkItemHealthDto.item_slug,
-            user,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.itemHealthService.checkItem(id, checkItemHealthDto.item_slug, user),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2310,8 +2338,9 @@ export class WorksController {
         @Param('id') id: string,
         @Body() dto: CreateCategoryDto,
     ) {
-        const result = await this.workTaxonomyService.createCategory(id, dto, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.createCategory(id, dto, auth.userId),
+        );
 
         this.activityLogService
             .log({
@@ -2337,14 +2366,9 @@ export class WorksController {
         @Body() dto: UpdateCategoryDto,
         @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.updateCategory(
-            id,
-            categoryId,
-            dto,
-            auth.userId,
-            currentName,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.updateCategory(id, categoryId, dto, auth.userId, currentName),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2370,13 +2394,9 @@ export class WorksController {
         @Param('categoryId') categoryId: string,
         @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.deleteCategory(
-            id,
-            categoryId,
-            auth.userId,
-            currentName,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.deleteCategory(id, categoryId, auth.userId, currentName),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2401,8 +2421,9 @@ export class WorksController {
         @Param('id') id: string,
         @Body() dto: CreateTagDto,
     ) {
-        const result = await this.workTaxonomyService.createTag(id, dto, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.createTag(id, dto, auth.userId),
+        );
 
         this.activityLogService
             .log({
@@ -2428,14 +2449,9 @@ export class WorksController {
         @Body() dto: UpdateTagDto,
         @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.updateTag(
-            id,
-            tagId,
-            dto,
-            auth.userId,
-            currentName,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.updateTag(id, tagId, dto, auth.userId, currentName),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2461,13 +2477,9 @@ export class WorksController {
         @Param('tagId') tagId: string,
         @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.deleteTag(
-            id,
-            tagId,
-            auth.userId,
-            currentName,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.deleteTag(id, tagId, auth.userId, currentName),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2491,8 +2503,9 @@ export class WorksController {
         @Param('id') id: string,
         @Body() dto: CreateCollectionDto,
     ) {
-        const result = await this.workTaxonomyService.createCollection(id, dto, auth.userId);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.createCollection(id, dto, auth.userId),
+        );
 
         this.activityLogService
             .log({
@@ -2518,14 +2531,15 @@ export class WorksController {
         @Body() dto: UpdateCollectionDto,
         @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.updateCollection(
-            id,
-            collectionId,
-            dto,
-            auth.userId,
-            currentName,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.updateCollection(
+                id,
+                collectionId,
+                dto,
+                auth.userId,
+                currentName,
+            ),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2551,13 +2565,9 @@ export class WorksController {
         @Param('collectionId') collectionId: string,
         @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.deleteCollection(
-            id,
-            collectionId,
-            auth.userId,
-            currentName,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.workTaxonomyService.deleteCollection(id, collectionId, auth.userId, currentName),
         );
-        await this.invalidateWorkCaches(id);
 
         this.activityLogService
             .log({
@@ -2597,8 +2607,9 @@ export class WorksController {
             throw new BadRequestException('Community PR processing is not enabled for this work.');
         }
 
-        const itemsAdded = await this.communityPrProcessorService.processWork(work);
-        await this.invalidateWorkCaches(id);
+        const itemsAdded = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.communityPrProcessorService.processWork(work),
+        );
 
         this.activityLogService
             .log({
@@ -2701,8 +2712,9 @@ export class WorksController {
         const user = await this.authService.getUser(auth.userId);
         await this.workOwnershipService.ensureCanEdit(id, user.id);
 
-        const result = await this.comparisonGenerationService.generateNextComparison(id, user.id);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.comparisonGenerationService.generateNextComparison(id, user.id),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -2741,13 +2753,14 @@ export class WorksController {
             throw new BadRequestException('Cannot compare an item with itself');
         }
 
-        const result = await this.comparisonGenerationService.generateManualComparison(
-            id,
-            user.id,
-            body.itemASlug,
-            body.itemBSlug,
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.comparisonGenerationService.generateManualComparison(
+                id,
+                user.id,
+                body.itemASlug,
+                body.itemBSlug,
+            ),
         );
-        await this.invalidateWorkCaches(id);
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -2781,8 +2794,9 @@ export class WorksController {
         const user = await this.authService.getUser(auth.userId);
         await this.workOwnershipService.ensureCanEdit(id, user.id);
 
-        const result = await this.comparisonGenerationService.deleteComparison(id, user.id, slug);
-        await this.invalidateWorkCaches(id);
+        const result = await this.saveAndInvalidate(id, auth.userId, () =>
+            this.comparisonGenerationService.deleteComparison(id, user.id, slug),
+        );
         this.activityLogService
             .log({
                 userId: auth.userId,
