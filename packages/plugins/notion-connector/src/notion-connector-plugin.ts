@@ -653,8 +653,8 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 
 	/**
 	 * The first page Notion answers for a database, from the data source the
-	 * sweep stopped at; `undefined` when Notion refuses the database or that
-	 * data source.
+	 * sweep stopped at. A data source Notion refuses is left out and the next one
+	 * is read; `undefined` when no data source of the database can be read.
 	 */
 	private async readDatabase(
 		client: NotionClientLike,
@@ -680,21 +680,26 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			sourceIndex = dataSourceIds.indexOf(resume.dataSourceId);
 		}
 		let after = resume.after;
+		let pagesUsed = resume.pagesUsed;
 		if (sourceIndex === -1) {
 			// A sweep saved before data sources, or a source gone since, reads
 			// this database again from its first source.
 			sourceIndex = 0;
 			after = undefined;
 		}
-		const dataSourceId = dataSourceIds[sourceIndex];
-		try {
-			const page = await queryDataSource(client, dataSourceId, since, after);
-			return { dataSourceIds, sourceIndex, page, pagesUsed: resume.pagesUsed };
-		} catch (err) {
-			if (!isUnreadableDatabaseError(err)) throw err;
-			skipped.push({ databaseId, dataSourceId, reason: notionErrorMessage(err) });
-			return undefined;
+		for (; sourceIndex < dataSourceIds.length; sourceIndex += 1) {
+			const dataSourceId = dataSourceIds[sourceIndex];
+			try {
+				const page = await queryDataSource(client, dataSourceId, since, after);
+				return { dataSourceIds, sourceIndex, page, pagesUsed };
+			} catch (err) {
+				if (!isUnreadableDatabaseError(err)) throw err;
+				skipped.push({ databaseId, dataSourceId, reason: notionErrorMessage(err) });
+			}
+			after = undefined;
+			pagesUsed = 0;
 		}
+		return undefined;
 	}
 
 	/** The events of a page read from a database, and the cursor of what the sweep reads next. */

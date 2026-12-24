@@ -415,6 +415,31 @@ describe('NotionConnectorPlugin', () => {
 			expect(warn).toHaveBeenCalledTimes(1);
 		});
 
+		it('goes on with the next data source of a database when Notion refuses one', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
+			databasesRetrieveMock.mockResolvedValue({ data_sources: [{ id: 'orders' }, { id: 'returns' }] });
+			dataSourcesQueryMock.mockRejectedValueOnce({ code: 'restricted_resource', message: 'No access' });
+			dataSourcesQueryMock.mockResolvedValueOnce({
+				results: [makePage('return-1', '2026-07-24T10:00:00.000Z')],
+				has_more: false,
+				next_cursor: null
+			});
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(dataSourcesQueryMock.mock.calls.map((call) => call[0].data_source_id)).toEqual([
+				'orders',
+				'returns'
+			]);
+			expect(res.events.map((event) => event.subject.externalId)).toEqual(['return-1']);
+			expect(JSON.parse(res.nextCursor as string)).toMatchObject({ m: 'db', d: 'db-b', b: 0 });
+			expect(warn).toHaveBeenCalledWith(
+				'notion-connector: skipped data source orders of database db-a, this connection cannot read it (No access)'
+			);
+		});
+
 		it('fails the pull when no configured database can be read, and reads the window once one is shared', async () => {
 			const warn = vi.fn();
 			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
