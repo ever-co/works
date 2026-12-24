@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
+    ConversationAttachmentRef,
     ConversationAttachmentView,
     ConversationFailureCode,
     ConversationMessageView,
@@ -13,12 +14,24 @@ import {
     sendConversationMessage,
     type ConversationActionResult,
 } from '@/app/actions/dashboard/conversations';
+import { readableFileName } from '@/lib/ai/attachments';
 
 /** Where failed sends are kept so they survive a reload (FR-43). */
 export const CHAT_OUTBOX_STORAGE_KEY = 'chat-outbox';
 
 /** A send refusal the composer explains; `offline` is only knowable in the browser. */
 export type OutboxFailureCode = ConversationFailureCode | 'offline';
+
+/**
+ * What the API stores of a file. Its type and URL are read back from the upload, never taken
+ * from the client. The name goes along: the upload keeps the one its content first came with.
+ */
+function toAttachmentRef(attachment: ConversationAttachmentView): ConversationAttachmentRef {
+    const { uploadId } = attachment;
+    const filename = readableFileName(attachment.filename ?? '');
+    if (!filename) return { uploadId };
+    return { uploadId, filename };
+}
 
 /**
  * A message the person sent that the server has not stored — still on its
@@ -293,9 +306,7 @@ export function useConversationOutbox({
                 if (carried.length > 0) writeOutbox(key, [...readOutbox(key), ...carried]);
             }
 
-            // The API stores references only; names and URLs are read back
-            // from the upload, never taken from the client.
-            const attachments = (entry.attachments ?? []).map(({ uploadId }) => ({ uploadId }));
+            const attachments = (entry.attachments ?? []).map(toAttachmentRef);
             const result = await sendConversationMessage(key, {
                 body: entry.body,
                 clientMessageId: entry.clientMessageId,
