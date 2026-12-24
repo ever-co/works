@@ -74,7 +74,7 @@ export function DashboardHeader({
                 'border-b',
                 'bg-white dark:bg-surface-dark',
                 'border-border dark:border-border-dark',
-                onboardingBadge && 'relative pb-10 @min-[40rem]/main:pb-0',
+                onboardingBadge && 'relative pb-10 @3xl/main:pb-0',
             )}
         >
             <div className="px-4 @sm/main:px-6 @3xl/main:px-8">
@@ -104,7 +104,7 @@ export function DashboardHeader({
                         {onboardingBadge && (
                             <div
                                 data-testid="header-onboarding-badge"
-                                className="absolute bottom-2 start-4 flex max-w-[calc(100%-2rem)] items-center overflow-hidden rounded-full border border-border bg-surface-secondary/70 text-xs text-text-secondary shadow-sm @sm/main:start-6 @min-[40rem]/main:static @min-[40rem]/main:max-w-none dark:border-border-dark dark:bg-surface-secondary-dark/60 dark:text-text-secondary-dark"
+                                className="absolute bottom-2 start-4 flex max-w-[calc(100%-2rem)] items-center overflow-hidden rounded-full border border-border bg-surface-secondary/70 text-xs text-text-secondary shadow-sm @sm/main:start-6 @3xl/main:static @3xl/main:max-w-none dark:border-border-dark dark:bg-surface-secondary-dark/60 dark:text-text-secondary-dark"
                             >
                                 <button
                                     type="button"

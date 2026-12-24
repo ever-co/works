@@ -43,15 +43,11 @@ describe('DashboardHeader with the onboarding badge', () => {
     it('makes the header taller for the badge on a narrow page only', () => {
         renderHeader(true);
 
-        expect(screen.getByRole('banner')).toHaveClass(
-            'relative',
-            'pb-10',
-            '@min-[40rem]/main:pb-0',
-        );
+        expect(screen.getByRole('banner')).toHaveClass('relative', 'pb-10', '@3xl/main:pb-0');
         expect(screen.getByTestId('header-onboarding-badge')).toHaveClass(
             'absolute',
             'bottom-2',
-            '@min-[40rem]/main:static',
+            '@3xl/main:static',
         );
     });
 
