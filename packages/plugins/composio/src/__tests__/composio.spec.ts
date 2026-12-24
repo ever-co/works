@@ -454,8 +454,9 @@ describe('ComposioPlugin', () => {
 
 			const result = await plugin.validateConnection({ apiKey: 'test-key' });
 			expect(result.success).toBe(true);
-			expect(result.message).toMatch(/Connected to Composio/i);
-			expect(result.message).toContain('1 toolkit(s) visible');
+			expect(result.message).toBe(
+				'Connected to Composio, the API key works. Set a default toolkit + user to verify a specific connection.'
+			);
 		});
 
 		it('reports ACTIVE account for the default toolkit + user', async () => {
@@ -470,6 +471,23 @@ describe('ComposioPlugin', () => {
 
 			expect(result.success).toBe(true);
 			expect(result.message).toMatch(/ACTIVE GMAIL connection/i);
+		});
+
+		it('says the key works, without a toolkit count, when the default user has no ACTIVE account', async () => {
+			mockToolkitsGet.mockResolvedValueOnce([{ slug: 'GMAIL' }]);
+			mockConnectedAccountsList.mockResolvedValueOnce({ items: [] });
+
+			const result = await plugin.validateConnection({
+				apiKey: 'test-key',
+				defaultUserId: 'alice@example.com',
+				defaultToolkit: 'GMAIL'
+			});
+
+			expect(result.success).toBe(true);
+			expect(result.message).toBe(
+				'Connected to Composio, the API key works, but no ACTIVE connected account for user "alice@example.com" ' +
+					'on toolkit "GMAIL". Connect it in the Composio dashboard.'
+			);
 		});
 
 		it('flattens wrapped settings values', async () => {
