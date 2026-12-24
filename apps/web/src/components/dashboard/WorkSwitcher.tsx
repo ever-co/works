@@ -96,7 +96,7 @@ function workspaceLabelOfWork(
         return null;
     }
 
-    return { name: organization.name, icon: Building2 };
+    return { name: organization.displayName ?? organization.slug, icon: Building2 };
 }
 
 function lieInSeveralWorkspaces(works: readonly Work[]): boolean {

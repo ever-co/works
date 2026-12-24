@@ -46,8 +46,8 @@ vi.mock('@/lib/hooks/use-dashboard-current-work', () => ({ useDashboardCurrentWo
 vi.mock('@/lib/hooks/use-organizations', () => ({
     useOrganizations: () => ({
         organizations: [
-            { id: 'org-balcony', slug: 'balcony-club', name: 'Balcony club' },
-            { id: 'org-reading', slug: 'reading-club', name: 'Reading club' },
+            { id: 'org-balcony', slug: 'balcony-club', displayName: 'Balcony club' },
+            { id: 'org-reading', slug: 'reading-club', displayName: 'Reading club' },
         ],
     }),
 }));
