@@ -27,7 +27,7 @@ describeAreaStrings({
     root: 'notifications-v2.channels',
     sameAsEnglishIn: {
         'columns.name': ['de'],
-        'columns.provider': ['nl'],
+        'columns.provider': ['it', 'nl'],
         'fields.webhookUrl': ['ja', 'zh'],
     },
     notRendered: ['actions.edit', 'actions.disable', 'testResult.delivered'],

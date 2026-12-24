@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
 interface KbSearchPaletteProps {
@@ -152,7 +153,7 @@ export function KbSearchPalette({
     const navigateToDoc = useCallback(
         (doc: KbDocumentDto) => {
             setOpen(false);
-            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`);
+            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`);
         },
         [router, workId],
     );
