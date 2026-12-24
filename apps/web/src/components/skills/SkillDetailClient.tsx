@@ -167,7 +167,8 @@ function BodyEditor({ skill }: { skill: Skill }) {
             await updateSkillAction(skill.id, { instructionsMd: next });
             setStatus('saved');
         } catch (err) {
-            setError(err instanceof Error ? err.message : t('saveFailed'));
+            // The heading already says that the save failed, so this line is only for a reason.
+            setError(readableErrorMessage(err, ''));
             setStatus('error');
         }
     }
@@ -248,7 +249,7 @@ function InvocationSlugSection({ skill }: { skill: Skill }) {
                     setValue(next);
                     setStatus('saved');
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('saveFailed'));
+                    setError(readableErrorMessage(err, t('saveFailed')));
                     setStatus('error');
                 }
             })();
@@ -398,7 +399,7 @@ function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles
                 await deleteSkillFileAction(skillId, fileId);
             } catch (err) {
                 setFiles(before);
-                setError(err instanceof Error ? err.message : t('deleteFailed'));
+                setError(readableErrorMessage(err, t('deleteFailed')));
             }
         })();
     };
@@ -610,7 +611,7 @@ function BindingsPanel({
                 await deleteBindingAction(bindingId);
             } catch (err) {
                 setBindings(before);
-                setError(err instanceof Error ? err.message : t('unbindFailed'));
+                setError(readableErrorMessage(err, t('unbindFailed')));
             }
         })();
     };
@@ -1031,7 +1032,7 @@ function DangerZone({ skillId }: { skillId: string }) {
                     // now the Skills block on the Agents tab.
                     router.push(ROUTES.DASHBOARD_AGENTS_SKILLS);
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('failed'));
+                    setError(readableErrorMessage(err, t('failed')));
                     setConfirming(false);
                 }
             })();
