@@ -53,8 +53,9 @@ function renderSettings(initialSettings: Record<string, unknown>) {
 
 describe('usePluginSettings choice errors', () => {
     it('names the allowed choices by the labels the dropdown shows', async () => {
-        const { result, onSave } = renderSettings({ authMode: 'oauth' });
+        const { result, onSave } = renderSettings({});
 
+        act(() => result.current.handleFieldChange('authMode', 'oauth', false));
         await act(async () => {
             await result.current.handleSave();
         });
@@ -66,8 +67,9 @@ describe('usePluginSettings choice errors', () => {
     });
 
     it('keeps the stored values for a field whose choices have no labels', async () => {
-        const { result } = renderSettings({ format: 'bmp' });
+        const { result } = renderSettings({});
 
+        act(() => result.current.handleFieldChange('format', 'bmp', false));
         await act(async () => {
             await result.current.handleSave();
         });
@@ -127,9 +129,10 @@ describe('usePluginSettings numbers', () => {
     });
 
     it.each([
-        ['scale', 15, 'Scale must be at most 3'],
-        ['retries', 50, 'Retries must be at most 10'],
-    ])('names a stored %s of %s, which the API would refuse', async (key, value, message) => {
+        ['scale', 15],
+        ['retries', 50],
+        ['authMode', 'invoice'],
+    ])('saves another setting next to a stored %s of %s', async (key, value) => {
         const { result, onSave } = renderSettings({ [key]: value });
 
         act(() => result.current.handleFieldChange('format', 'png', false));
@@ -137,7 +140,22 @@ describe('usePluginSettings numbers', () => {
             await result.current.handleSave();
         });
 
-        expect(result.current.validationError).toBe(message);
+        expect(result.current.validationError).toBeNull();
+        expect(onSave).toHaveBeenCalledExactlyOnceWith({
+            settings: { format: 'png' },
+            secretSettings: undefined,
+        });
+    });
+
+    it('names a stored value outside its limits when it is changed to another one', async () => {
+        const { result, onSave } = renderSettings({ retries: 50 });
+
+        act(() => result.current.handleFieldChange('retries', 40, false));
+        await act(async () => {
+            await result.current.handleSave();
+        });
+
+        expect(result.current.validationError).toBe('Retries must be at most 10');
         expect(onSave).not.toHaveBeenCalled();
     });
 });

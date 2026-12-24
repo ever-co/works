@@ -155,13 +155,15 @@ export function usePluginSettings({
         setSaveMessage(null);
     }, []);
 
+    /** What the schema refuses of the changed values. The API keeps a stored value as it is. */
     const validateConstraints = useCallback((): string[] => {
         const allValues = { ...settings, ...secretSettings };
         const errors = validateSettingsConstraints(allValues, visibleProperties, {
             nameChoice: choiceLabel,
         });
-        return errors.map((e) => e.message);
-    }, [settings, secretSettings, visibleProperties]);
+        const changed = errors.filter((e) => modifiedFields.has(e.field));
+        return changed.map((e) => e.message);
+    }, [settings, secretSettings, visibleProperties, modifiedFields]);
 
     /** The fields that hold a number nobody can read yet, such as an unanswered `1.234`. */
     const unreadableNumbers = useCallback((): string[] => {
