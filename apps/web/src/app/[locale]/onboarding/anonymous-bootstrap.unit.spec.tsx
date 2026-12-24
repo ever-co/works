@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { englishTexts, renderInEnglish } from '@/lib/__tests__/english-texts';
@@ -10,7 +10,10 @@ vi.mock('@/app/actions/onboarding/anonymous', () => ({
     startAnonymousOnboarding: mocks.startAnonymousOnboarding,
 }));
 vi.mock('@/components/onboarding/use-turnstile', () => ({
-    useTurnstile: () => ({ getToken: async () => '', ready: true }),
+    useTurnstile: () => ({
+        getToken: async () => '',
+        ready: true,
+    }),
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: () => null,
@@ -91,6 +94,22 @@ describe('a second start in the same tab', () => {
         expect(start).toHaveBeenCalledTimes(1);
 
         await userEvent.click(screen.getByRole('button', { name: texts('retry') }));
+        await waitFor(() => expect(start).toHaveBeenCalledTimes(2));
+    });
+
+    it('shows that it is trying again, and starts one guest however often it is pressed', async () => {
+        start.mockResolvedValueOnce({ success: false, reason: 'throttled' });
+        start.mockReturnValue(new Promise(() => {}));
+        arrive('#prompt=a+site&corrId=one');
+        const retry = await screen.findByRole('button', { name: texts('retry') });
+
+        act(() => {
+            retry.click();
+            retry.click();
+        });
+
+        expect(screen.getByRole('status')).toHaveTextContent(texts('starting'));
+        expect(screen.queryByRole('button', { name: texts('retry') })).toBeNull();
         await waitFor(() => expect(start).toHaveBeenCalledTimes(2));
     });
 
