@@ -81,10 +81,13 @@ export function withoutSigns(typed: string, signs: readonly string[]): string {
     return rest.slice(0, rest.length - behind.length);
 }
 
+/** `1` or `-`, for a metric without a unit. Taken off, it would leave another number. */
+const UNIT_LIKE_A_NUMBER = /^[\d\s.,'\u2019+\-\u2212]*$/;
+
 /** `usd` can be written `$` too, any other unit only the way it is. */
 function signsOfUnit(unit: string, locale: string): string[] {
     const name = unit.trim();
-    if (name === '') return [];
+    if (UNIT_LIKE_A_NUMBER.test(name)) return [];
     return currencySigns(name, locale);
 }
 
