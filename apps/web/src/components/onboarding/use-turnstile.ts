@@ -15,10 +15,10 @@ import { loadTurnstile } from './turnstile-script';
  * Clean traffic never sees anything. When Cloudflare wants a click, its box appears in the
  * `<CaptchaBox>` the caller renders, so every caller has to render one where the person looks.
  *
- * Empty sitekey ⇒ no script is loaded, the hook is `ready` at once and the
- * token is an empty string, so the server falls through
- * to its no-op captcha path. This is every installation outside
- * `ever.works`: the built-in key is bound to Ever's own hostnames.
+ * Empty sitekey ⇒ no script is loaded, the hook is `ready` at once and the token is an empty
+ * string, so the server falls through to its no-op captcha path. This is every installation outside
+ * `ever.works` (the built-in key is bound to Ever's own hostnames), unless it sets its own
+ * `NEXT_PUBLIC_TURNSTILE_SITEKEY` when the web app is built.
  */
 
 // Public Turnstile sitekey for the `ever.works` / `app.ever.works` /
@@ -27,9 +27,11 @@ import { loadTurnstile } from './turnstile-script';
 // widget's allowed-domains list, so the sitekey is safe to embed.
 export const TURNSTILE_SITEKEY = '0x4AAAAAADQBelkvZYTPpR4t';
 
-/** The built-in key on Ever's own hosts, none on a self-hosted installation. */
-function builtInSitekey(): string {
+/** The installation's own key, else the built-in one on Ever's own hosts, else none. */
+function defaultSitekey(): string {
     if (typeof window === 'undefined') return '';
+    const ownSitekey = process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY?.trim();
+    if (ownSitekey) return ownSitekey;
     return isEverHostedDeployment(window.location.origin) ? TURNSTILE_SITEKEY : '';
 }
 
@@ -41,7 +43,7 @@ export interface CaptchaBoxState {
     readonly asking: boolean;
 }
 
-export function useTurnstile(sitekey: string = builtInSitekey()) {
+export function useTurnstile(sitekey: string = defaultSitekey()) {
     const hostRef = useRef<HTMLDivElement | null>(null);
     const cancelRef = useRef<(() => void) | null>(null);
     const [ready, setReady] = useState(false);

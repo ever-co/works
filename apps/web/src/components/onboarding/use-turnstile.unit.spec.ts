@@ -115,3 +115,33 @@ describe('useTurnstile: whose site key', () => {
         },
     );
 });
+
+describe('the site key of an installation', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+        delete window.turnstile;
+    });
+
+    async function sitekeyInUse(): Promise<string | undefined> {
+        const render = vi.fn((_host: HTMLElement, _options: { sitekey: string }) => 'widget');
+        window.turnstile = { render, remove: vi.fn() };
+        const { result, unmount } = renderHook(() => {
+            const turnstile = useTurnstile();
+            turnstile.box.hostRef.current ??= document.createElement('div');
+            return turnstile;
+        });
+        const answer = result.current.solve();
+        await act(async () => {});
+        const sitekey = render.mock.calls.at(0)?.[1].sitekey;
+        unmount();
+        await answer;
+        return sitekey;
+    }
+
+    it('is its own one, and none without it outside our own hosts', async () => {
+        expect(await sitekeyInUse()).toBeUndefined();
+
+        vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITEKEY', 'own-key');
+        expect(await sitekeyInUse()).toBe('own-key');
+    });
+});
