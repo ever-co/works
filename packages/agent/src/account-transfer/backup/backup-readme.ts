@@ -74,7 +74,7 @@ Field reference: ${input.formatReferenceUrl}
 const OMISSION_TEXTS: ReadonlyArray<readonly [BackupOmissionReason, string]> = [
     ['size_limit', 'too large'],
     ['file_missing', 'gone'],
-    ['unreadable', 'damaged or cut short'],
+    ['unreadable', 'not fully read'],
 ];
 
 /** How many files are not whole and why, and where their names are. */

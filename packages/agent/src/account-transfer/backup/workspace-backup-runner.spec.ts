@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
-import { Readable } from 'node:stream';
+import { Readable, Writable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import JSZip from 'jszip';
 import type { DataSource } from 'typeorm';
 import { BACKUP_DOMAINS } from '@ever-works/contracts';
@@ -1027,7 +1028,7 @@ describe('WorkspaceBackupRunner', () => {
                         { id: 'up2', name: '2.pdf', sizeBytes: 60_000, reason: 'unreadable' },
                     ],
                 });
-                expect(readme).toContain('Missing files: 1 damaged or cut short');
+                expect(readme).toContain('Missing files: 1 not fully read');
                 expect(await sizeOf('files/up1/1.pdf')).toBe(60_000);
                 expect(await sizeOf('files/up2/2.pdf')).toBe(sizeInArchive);
                 expect(await sizeOf('files/up3/3.pdf')).toBe(60_000);
@@ -1088,44 +1089,33 @@ describe('WorkspaceBackupRunner', () => {
             expect(await sizeOf('files/up1/1.pdf')).toBe(PART.length);
         });
 
-        it('fails with a reason when every file breaks, and stops asking for more', async () => {
-            const { h, result } = await backUp(25, () => breakingAfter(0));
-
-            expect(result).toEqual({
-                status: 'failed',
-                reason: 'storage_unavailable',
-                backupId: 'b1',
-            });
-            expect(h.terminal()).toMatchObject({
-                failureReason: 'storage_unavailable',
-                failureDetail: 'storage went away',
-            });
-            expect(h.storage.readObject).toHaveBeenCalledTimes(10);
-        });
-
-        it('goes on when a whole file comes in between', async () => {
-            const { result, open } = await backUp(19, (file) =>
-                file === 10 ? whole() : breakingAfter(0),
+        it('goes on when twelve files in a row break between whole ones', async () => {
+            const { result, open } = await backUp(20, (file) =>
+                file >= 5 && file <= 16 ? breakingAfter(0) : whole(),
             );
-
             expect(result.status).toBe('ready_with_gaps');
-            expect((await open()).files.omitted).toHaveLength(18);
+
+            const { files } = await open();
+            expect(files.included).toBe(8);
+            expect(files.omitted).toHaveLength(12);
         });
 
         it.each([
-            ['are gone', { status: 404 }],
-            ['may not be read', { status: 403 }],
-        ])(
-            'goes on when many files in a row %s, because the storage answers',
-            async (_why, answer) => {
-                const { result, open } = await backUp(25, () => {
-                    throw Object.assign(new Error('refused'), answer);
-                });
+            ['breaks off', () => breakingAfter(0)],
+            [
+                'answers an error',
+                () => {
+                    throw Object.assign(new Error('Service Unavailable'), { status: 503 });
+                },
+            ],
+        ])('finishes and lists all files when the storage %s for each', async (_what, read) => {
+            const { result, open } = await backUp(25, read);
+            expect(result.status).toBe('ready_with_gaps');
 
-                expect(result.status).toBe('ready_with_gaps');
-                expect((await open()).files.omitted).toHaveLength(25);
-            },
-        );
+            const { files } = await open();
+            expect(files.included).toBe(0);
+            expect(files.omitted).toHaveLength(25);
+        });
 
         it('fails at once when the storage refuses the archive half way', async () => {
             const h = harness({
@@ -1156,6 +1146,27 @@ describe('WorkspaceBackupRunner', () => {
             });
             expect(h.terminal()?.failureDetail).toBe('no space left');
             expect((h.storage.readObject as jest.Mock).mock.calls.length).toBeLessThan(25);
+        });
+
+        it('gives the same reason when the storage refuses the end of the archive', async () => {
+            const DIRECTORY_OF_THE_ZIP = Buffer.from([0x50, 0x4b, 0x01, 0x02]);
+            const h = harness({
+                rows: uploads(2),
+                putArchive: jest.fn().mockImplementation(async (source: Readable) => {
+                    const disk = new Writable({
+                        write(chunk: Buffer, _encoding, done) {
+                            const isEnd = chunk.includes(DIRECTORY_OF_THE_ZIP);
+                            done(isEnd ? new Error('no space left') : null);
+                        },
+                    });
+                    await pipeline(source, disk);
+                }) as unknown as BackupStorage['putArchive'],
+            });
+
+            const result = await h.runner.run('b1', OPTIONS);
+
+            expect(result.reason).toBe('storage_unavailable');
+            expect(h.terminal()?.failureDetail).toBe('no space left');
         });
     });
 

@@ -293,7 +293,7 @@ describe('buildReadme', () => {
 
         expect(text).toContain(
             'Missing files: 1 too large (`size_limit`), 1 gone (`file_missing`), ' +
-                '2 damaged or cut short (`unreadable`). See `files.omitted` in `manifest.json`.',
+                '2 not fully read (`unreadable`). See `files.omitted` in `manifest.json`.',
         );
         expect(countReadmeWords(text)).toBeLessThan(400);
     });

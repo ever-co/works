@@ -208,8 +208,8 @@ and size:
   either nothing of this file or only its beginning, so do not treat what is under `files/` as the
   whole file. Its line in `checksums.txt` covers the part that is there.
 
-`README.md` in the archive says how many files each reason applies to. When the storage refuses the
-archive itself, or ten files in a row, the backup fails with the reason `storage_unavailable` instead.
+`README.md` in the archive says how many files each reason applies to. The backup only fails, with the
+reason `storage_unavailable`, when the storage does not take the archive itself.
 
 Only one backup of a workspace runs at a time: starting a second adopts the first rather than
 doubling the work. The record is kept after the bytes are deleted so the history list stays
