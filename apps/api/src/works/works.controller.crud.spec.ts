@@ -90,7 +90,7 @@ import {
     getWorkCategoriesTagsCacheKey,
     getWorkConfigCacheKey,
     getWorkCountCacheKey,
-    getWorkFailedSaveCacheKey,
+    getWorkFreshReadsCacheKey,
     getWorkItemsCacheKey,
     WORK_CACHE_TTL_MS,
 } from './work-cache.constants';
@@ -945,7 +945,7 @@ describe('WorksController — core CRUD endpoints', () => {
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
             expect(s.cacheManager.set).toHaveBeenCalledWith(
-                getWorkFailedSaveCacheKey('w-1'),
+                getWorkFreshReadsCacheKey('w-1'),
                 expect.any(String),
                 WORK_CACHE_TTL_MS,
             );
