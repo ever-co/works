@@ -1,4 +1,4 @@
-import { createTranslator } from 'next-intl';
+import { createTranslator, type AbstractIntlMessages } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import { localeMessages, localeNames } from '@/lib/__tests__/locale-messages';
 import { FORMER_SCREEN_NAMES } from './former-screen-names';
@@ -32,6 +32,22 @@ function foundScreens(locale: string, query: string): string[] {
     return (screenSection?.rows ?? []).map((row) => row.key.replace('screen:', ''));
 }
 
+function screenTitle(locale: string, screenId: string): string {
+    const translator = createTranslator({ locale, messages: localeMessages(locale) });
+    const screen = screens.find(({ id }) => id === screenId);
+    return screen?.title(translator as unknown as PaletteTranslator) ?? '';
+}
+
+function textsOf(messages: AbstractIntlMessages, prefix = ''): [string, string][] {
+    return Object.entries(messages).flatMap(([key, value]) => {
+        const path = `${prefix}${key}`;
+        if (typeof value === 'string') {
+            return [[path, value] as [string, string]];
+        }
+        return textsOf(value as AbstractIntlMessages, `${path}.`);
+    });
+}
+
 const formerNames = Object.entries(FORMER_SCREEN_NAMES).flatMap(([locale, byScreen]) =>
     Object.entries(byScreen).flatMap(([screenId, names]) =>
         names.map((name) => ({ locale, screenId, name })),
@@ -49,6 +65,29 @@ describe('former names of the palette screens', () => {
 
     it.each(formerNames)('$locale: "$name" still finds $screenId', ({ locale, screenId, name }) => {
         expect(foundScreens(locale, name)).toContain(screenId);
+    });
+
+    it.each(formerNames)('$locale: $screenId is not called "$name" again', (former) => {
+        expect(screenTitle(former.locale, former.screenId)).not.toBe(former.name);
+    });
+
+    // On a button "Deploy" is a verb, "Worker" is also a program of a Fleet computer and "Memory"
+    // the memory of one, so these words may stand elsewhere.
+    const otherMeanings = ['work.deploy', 'work.generator', 'work.kb'];
+    // The English "Works" of this message is a verb.
+    const verbPath = 'dashboard.settings.admin.everId.checkOk';
+    const nouns = formerNames.filter(({ screenId }) => !otherMeanings.includes(screenId));
+
+    it.each(nouns)('$locale: no other label says "$name" for $screenId', (former) => {
+        const englishTitle = screenTitle('en', former.screenId);
+        const translated = new Map(textsOf(localeMessages(former.locale)));
+        const oldLabels = textsOf(localeMessages('en'))
+            .filter(([, text]) => text === englishTitle)
+            .map(([path]) => path)
+            .filter((path) => path !== verbPath)
+            .filter((path) => translated.get(path) === former.name);
+
+        expect(oldLabels).toEqual([]);
     });
 
     it('does not offer a former name of another language', () => {
