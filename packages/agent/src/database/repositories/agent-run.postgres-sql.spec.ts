@@ -62,6 +62,8 @@ describe('AgentRunRepository — Postgres SQL for time-ordered reads', () => {
                       entities: ENTITIES,
                   })
                 : new DataSource({ type, database: ':memory:', entities: ENTITIES });
+        // The sweeps ask the database for its clock before they read.
+        Object.assign(dataSource, { query: async () => [{ stored_now: new Date() }] });
         await (dataSource as unknown as { buildMetadatas(): Promise<void> }).buildMetadatas();
         const orm = dataSource.getRepository(AgentRun);
         const allColumns = dataSource

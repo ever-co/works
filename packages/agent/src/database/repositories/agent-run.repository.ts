@@ -19,6 +19,7 @@ import { Work } from '../../entities/work.entity';
 import { RUN_COST_SETTLER, type RunCostSettler } from '../run-cost-settler';
 import { AGENT_RUN_TERMINAL_EVENT, type AgentRunTerminalEvent } from '../agent-run-terminal.event';
 import { ownershipSqlPredicate, ownershipWhereWith, type OwnershipScope } from '../ownership-scope';
+import { databaseClockOffsetMs } from '../database-clock';
 import { addInsertionOrderTieBreak, isSqliteFamilyDriver } from '../insertion-order';
 import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key';
 import type { SubAgentScope } from '@ever-works/contracts';
@@ -119,6 +120,16 @@ export function advisoryLockObjectId(scopeKey: string): number {
         hash = Math.imul(hash, 0x01000193);
     }
     return hash | 0;
+}
+
+function shifted(moment: Date, byMs: number): Date {
+    return new Date(moment.getTime() + byMs);
+}
+
+/** Rows as read from the database, with `createdAt` in the server's time. */
+function inServerTime<T extends { createdAt: Date }>(rows: T[], offsetMs: number): T[] {
+    if (offsetMs === 0) return rows;
+    return rows.map((row) => ({ ...row, createdAt: shifted(row.createdAt, -offsetMs) }));
 }
 
 @Injectable()
@@ -728,6 +739,9 @@ export class AgentRunRepository {
      * which is also what keeps the notification one-per-run instead of
      * one-per-tick: the flag write and the notification happen together,
      * and a flagged row never comes back through this query.
+     *
+     * `cutoff` and the returned `createdAt` are in the server's time (see
+     * `database-clock.ts`), so the caller can tell how long a run has waited.
      */
     async findQueuedTooLong(
         cutoff: Date,
@@ -740,6 +754,7 @@ export class AgentRunRepository {
             'id' | 'agentId' | 'userId' | 'taskId' | 'workId' | 'queuedReason' | 'createdAt'
         >[]
     > {
+        const offset = await databaseClockOffsetMs(this.repository.manager);
         const query = this.repository
             .createQueryBuilder('run')
             .select([
@@ -753,16 +768,17 @@ export class AgentRunRepository {
             ])
             .where('run.status = :queued', { queued: 'queued' })
             .andWhere('run.attentionReason IS NULL')
-            .andWhere('run.createdAt <= :cutoff', { cutoff });
+            .andWhere('run.createdAt <= :cutoff', { cutoff: shifted(cutoff, offset) });
         if (exemptQueuedReasons.length > 0) {
             query.andWhere(
                 '(run.queuedReason IS NULL OR run.queuedReason NOT IN (:...exemptQueuedReasons))',
                 { exemptQueuedReasons: [...exemptQueuedReasons] },
             );
         }
-        return addInsertionOrderTieBreak(query.orderBy('run.createdAt', 'ASC'), 'ASC')
+        const rows = await addInsertionOrderTieBreak(query.orderBy('run.createdAt', 'ASC'), 'ASC')
             .limit(limit)
             .getMany();
+        return inServerTime(rows, offset);
     }
 
     /**
