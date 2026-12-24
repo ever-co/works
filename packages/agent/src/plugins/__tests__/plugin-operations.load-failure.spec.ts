@@ -97,7 +97,10 @@ describe('PluginOperationsService: settings of a plugin that cannot be loaded', 
     });
 
     it('still saves them for a plugin whose onLoad failed, which may need them', async () => {
-        const { service, workRows } = createService({ onLoadFails: true });
+        const { service, workRows } = createService({
+            onLoadFails: true,
+            members: { validateSettings: () => ({ valid: true }) },
+        });
 
         await service.updateWorkPluginSettings('work-1', PLUGIN_ID, 'user-1', settings);
 
