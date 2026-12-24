@@ -160,12 +160,15 @@ Ever Works Git storage has one exception. Only the platform can delete a reposit
 
 Each entry of `kept_repositories` has the `repository` (`owner/name`) and a `reason`:
 
-| Reason                 | Meaning                                                                                            |
-| ---------------------- | -------------------------------------------------------------------------------------------------- |
-| `not_proven`           | Nothing proves that this Work created it. The person can delete it on GitHub.                      |
-| `used_by_another_work` | Another Work uses it.                                                                              |
-| `platform_storage`     | Not proven either, and it is in the platform's own organization, so only support can remove it.    |
-| `not_confirmed`        | GitHub does not answer for it, could not be asked, or did not delete it, so it may still be there. |
+| Reason                        | Meaning                                                                                                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `not_proven`                  | Nothing proves that this Work created it. The person can delete it on GitHub.                                                                                    |
+| `used_by_another_work`        | Another Work uses it.                                                                                                                                            |
+| `platform_storage`            | Not proven either, and it is in the platform's own organization, so only support can remove it.                                                                  |
+| `not_confirmed`               | GitHub does not answer for it, could not be asked, or did not delete it, so it may still be there.                                                               |
+| `recorded_under_another_name` | The Work recorded it as its website under another account or name than the one it resolves to now. The delete leaves it, and the person can delete it on GitHub. |
+
+A website recorded under another account or name is listed next to the repository the Work resolves to, which follows the rules above. In the platform's own organization it is listed as `platform_storage`. A reader that does not know a reason still names the repository: the page with its general sentence, the command line with the name alone.
 
 Repository deletion errors for individual repositories are caught, logged and answered in `kept_repositories` as `not_confirmed`, but do not prevent the overall deletion from proceeding. Only `HttpException` errors are re-thrown.
 
