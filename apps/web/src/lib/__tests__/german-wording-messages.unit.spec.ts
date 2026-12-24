@@ -38,4 +38,11 @@ describe('German wording', () => {
         expect(message).toMatch(/wird verarbeitet…$/i);
         expect(message).not.toMatch(/^Bearbeite\b/);
     });
+
+    it.each([
+        ['promoteToRecurring', 'In eine wiederkehrende Aufgabe umwandeln'],
+        ['demote', 'In eine einmalige Aufgabe umwandeln'],
+    ])('says what the %s button of a Task makes of it', (button, text) => {
+        expect(german(`dashboard.tasksPage.recurring.${button}`)).toBe(text);
+    });
 });

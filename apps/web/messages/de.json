@@ -3089,8 +3089,8 @@
             },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
-                "promoteToRecurring": "Zu wiederkehrenden Aufgabe heraufstufen",
-                "demote": "Einmalig herabstufen",
+                "promoteToRecurring": "In eine wiederkehrende Aufgabe umwandeln",
+                "demote": "In eine einmalige Aufgabe umwandeln",
                 "daily": "Täglich",
                 "weekly": "Wöchentlich",
                 "monthly": "Monatlich",
