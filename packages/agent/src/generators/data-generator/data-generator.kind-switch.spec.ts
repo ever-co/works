@@ -97,6 +97,7 @@ describe('DataGeneratorService kind switch', () => {
             createItemDir: jest.fn(),
             writeItem: jest.fn(),
             writeItemMarkdown: jest.fn(),
+            writeItemWithArticle: jest.fn(DataRepository.prototype.writeItemWithArticle),
             // getExistingData (tolerant read for recreate)
             getCategories: jest.fn().mockResolvedValue([]),
             getTags: jest.fn().mockResolvedValue([]),
@@ -384,6 +385,38 @@ describe('DataGeneratorService kind switch', () => {
             .map(([item]) => item)
             .find((item: { slug: string }) => item.slug === 'soil-basics');
         expect(plain).not.toHaveProperty('price');
+    });
+
+    it('writes the same article to both files of an item', async () => {
+        pipelineOrchestrator.execute.mockResolvedValueOnce({
+            ...resultWith(),
+            outputs: {
+                ...resultWith().outputs,
+                items: [{ ...post, markdown: 'Sign in with sk-abc123xyz98765.' }],
+            },
+        });
+
+        await service.initialize(workOf('directory'), user, recreate);
+
+        const [[written]] = (dataRepo.writeItem as jest.Mock).mock.calls;
+        const [[, article]] = (dataRepo.writeItemMarkdown as jest.Mock).mock.calls;
+        expect(written.markdown).toBe(article);
+        expect(article).not.toContain('sk-abc123xyz98765');
+    });
+
+    it('writes the default lines of an item without an article to its article file only', async () => {
+        const { markdown: _article, ...withoutArticle } = post;
+        pipelineOrchestrator.execute.mockResolvedValueOnce({
+            ...resultWith(),
+            outputs: { ...resultWith().outputs, items: [withoutArticle] },
+        });
+
+        await service.initialize(workOf('directory'), user, recreate);
+
+        const [[written]] = (dataRepo.writeItem as jest.Mock).mock.calls;
+        const [[, lines]] = (dataRepo.writeItemMarkdown as jest.Mock).mock.calls;
+        expect(written).not.toHaveProperty('markdown');
+        expect(lines).toMatch(/^# Soil basics\n\n/);
     });
 
     it('never writes a price for a directory item, not even one the pipeline returned', async () => {

@@ -2113,7 +2113,13 @@ export class DataGeneratorService {
                 `Redacted ${redactions} secret-like value(s) from item "${item.slug}" markdown before commit.`,
             );
         }
-        await Promise.all([data.writeItem(item), data.writeItemMarkdown(item, md)]);
+        if (!item.markdown) {
+            // The default lines are no one's text: they go to the `.md` only, where reading the
+            // item takes them for no article, and the yml stays without `markdown`.
+            await Promise.all([data.writeItem(item), data.writeItemMarkdown(item, md)]);
+            return;
+        }
+        await data.writeItemWithArticle(item, md);
     }
 
     private getPRDetails(work: Work) {
