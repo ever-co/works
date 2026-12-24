@@ -13782,6 +13782,18 @@
             "noSettings": "Bu eklentinin yapılandırılabilir ayarı yok",
             "couldNotLoad": "Bu eklenti bu sunucuda yüklenemedi. Bu kurulumun operatörüne haber verin.",
             "notSavedCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlarınız kaydedilmedi. Bu kurulumun operatörüne haber verin.",
+            "eventSource": {
+                "notReading": "Olaylar okunmuyor",
+                "notReadingAll": "Bazı olaylar okunmuyor",
+                "sinceDate": "{date} tarihinden beri {name} üzerinden yeni olay okunmadı.",
+                "notAllSince": "{date} tarihinden beri {name} üzerinden bazı olaylar okunmadı.",
+                "never": "{name} üzerinden henüz hiç olay okunmadı.",
+                "credentialRejected": "Hizmet, anahtarı veya token değerini reddetti. Aşağıya yenisini girip kaydedin. Sonraki deneme birkaç dakika içinde yapılır.",
+                "permissionMissing": "Anahtar çalışıyor ama bu olayları okuma izni yok. Eksik izni hizmette verin veya aşağıya başka bir anahtar girin.",
+                "rateLimited": "Hizmet, ne sıklıkla sorgulanabileceğini sınırlıyor. Okuma kendiliğinden devam eder, bir şey yapmanız gerekmez.",
+                "unreachable": "Hizmete ulaşılamıyor. Yanıt verdiği anda okuma kendiliğinden devam eder. Bu durum sürerse aşağıdaki ayarları kontrol edin.",
+                "failed": "Okuma sırasında bir sorun oluştu. Aşağıdaki ayarları kontrol edip kaydedin. İşe yaramazsa bu kurulumun operatörüne haber verin."
+            },
             "builtIn": "Dahili",
             "system": "Sistem",
             "docs": "Belgeler",

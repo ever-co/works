@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import type { IngestedEventEnvelope } from '@ever-works/contracts';
+import { readEventSourceFailure, type IngestedEventEnvelope } from '@ever-works/contracts';
 import type { EventSourcePullInput, EventSourcePullResult } from '@ever-works/plugin';
 import type { UserPluginRepository } from '../../plugins/repositories/user-plugin.repository';
 import type { PluginRegistryService } from '../../plugins/services/plugin-registry.service';
@@ -21,6 +21,7 @@ const after = <T>(ms: number, answer: T) =>
 describe('how long one event source keeps the others waiting', () => {
     let pullOf: Record<string, Pull>;
     let cursors: Map<string, SaveIngestCursorData>;
+    let metadataOf: Record<string, Record<string, unknown>>;
     let taken: string[];
     let warn: jest.SpyInstance;
     let channel: string;
@@ -31,6 +32,7 @@ describe('how long one event source keeps the others waiting', () => {
         warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => {});
         pullOf = {};
         cursors = new Map();
+        metadataOf = {};
         taken = [];
         channel = 'garden';
 
@@ -57,7 +59,19 @@ describe('how long one event source keeps the others waiting', () => {
             } as unknown as PluginSettingsService,
             {
                 findByPlugin: async () =>
-                    ['mara', 'tom'].map((userId) => ({ userId, pluginId: PLUGIN, enabled: true })),
+                    ['mara', 'tom'].map((userId) => ({
+                        userId,
+                        pluginId: PLUGIN,
+                        enabled: true,
+                        metadata: metadataOf[userId],
+                    })),
+                changeMetadata: async (
+                    userId: string,
+                    _pluginId: string,
+                    change: (metadata: object) => Record<string, unknown>,
+                ) => {
+                    metadataOf[userId] = change(metadataOf[userId] ?? {});
+                },
             } as unknown as UserPluginRepository,
         );
     });
@@ -78,6 +92,21 @@ describe('how long one event source keeps the others waiting', () => {
         await expect(pull).resolves.toMatchObject({ pulled: 1, errors: 1 });
         expect(cursors.has('mara')).toBe(false);
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('Took longer than 120 seconds'));
+    });
+
+    it('tells the person that the service cannot be reached, not to check the settings', async () => {
+        pullOf.mara = () => new Promise(() => {});
+        pullOf.tom = async () => ({ events: [] });
+
+        const pull = service.pullSources();
+        await jest.advanceTimersByTimeAsync(5 * MINUTE);
+        await pull;
+
+        expect(readEventSourceFailure(metadataOf.mara)).toMatchObject({
+            reason: 'unreachable',
+            count: 1,
+        });
+        expect(readEventSourceFailure(metadataOf.tom)).toBeNull();
     });
 
     it('gets a page through that needs longer than the limit, and asks for it only once', async () => {

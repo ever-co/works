@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserPluginEntity } from '../entities/user-plugin.entity';
+import { changeUserPluginMetadata } from './user-plugin-metadata';
 
 /**
  * Repository for managing UserPluginEntity persistence.
@@ -120,6 +121,15 @@ export class UserPluginRepository {
             updateData.secretSettings = secretSettings;
         }
         return this.updateByUserAndPlugin(userId, pluginId, updateData);
+    }
+
+    /** Changes `metadata` without undoing what another writer stored meanwhile. */
+    async changeMetadata(
+        userId: string,
+        pluginId: string,
+        change: (metadata: Record<string, unknown>) => Record<string, unknown>,
+    ): Promise<Record<string, unknown> | null> {
+        return changeUserPluginMetadata(this.repository, { userId, pluginId }, change);
     }
 
     /**

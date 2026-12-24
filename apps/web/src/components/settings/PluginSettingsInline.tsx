@@ -9,6 +9,10 @@ import { Button } from '@/components/ui/button';
 import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import { Save, Check, AlertCircle, Server } from 'lucide-react';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import {
+    EventSourceFailureLabel,
+    EventSourceFailureNotice,
+} from '@/components/plugins/EventSourceFailure';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
 import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { PluginSettingsField } from '@/components/plugins/form/PluginSettingsField';
@@ -172,6 +176,7 @@ export function PluginSettingsInline({
                             {t('enabled')}
                         </span>
                     )}
+                    <EventSourceFailureLabel plugin={plugin} className="text-xs" />
                     {plugin.capabilities
                         .filter((cap) => cap !== plugin.category)
                         .slice(0, 2)
@@ -199,6 +204,8 @@ export function PluginSettingsInline({
     return (
         <CollapsibleCard header={headerContent} defaultExpanded={defaultExpanded}>
             <div className="p-5 space-y-5">
+                <EventSourceFailureNotice plugin={plugin} />
+
                 {/* OAuth Connection Section */}
                 {hasOAuth && (
                     <PluginOAuthConnection
