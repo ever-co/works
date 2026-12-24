@@ -12,6 +12,12 @@ export class PluginSaveError extends Error {
     }
 }
 
-export function isPluginLoadFailure(error: unknown): boolean {
+function isPluginLoadFailure(error: unknown): boolean {
     return error instanceof PluginSaveError && error.code === PLUGIN_LOAD_FAILED;
+}
+
+/** The text of `dashboard.plugins` that says why settings were not saved. */
+export function saveFailureText(error: unknown): 'notSavedCouldNotLoad' | 'saveError' {
+    if (isPluginLoadFailure(error)) return 'notSavedCouldNotLoad';
+    return 'saveError';
 }

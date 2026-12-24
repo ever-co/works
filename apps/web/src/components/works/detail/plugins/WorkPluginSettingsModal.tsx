@@ -20,7 +20,7 @@ import { InheritedValueHint } from './InheritedValueHint';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { updateWorkPluginSettings } from '@/app/actions/plugins';
 import { RotateCcw, Save, Check } from 'lucide-react';
-import { PluginSaveError } from '@/lib/plugin-save-error';
+import { PluginSaveError, saveFailureText } from '@/lib/plugin-save-error';
 
 interface WorkPluginSettingsModalProps {
     open: boolean;
@@ -36,9 +36,11 @@ export function WorkPluginSettingsModal({
     plugin,
 }: WorkPluginSettingsModalProps) {
     const t = useTranslations('dashboard.workPlugins');
+    const tPlugins = useTranslations('dashboard.plugins');
     const router = useRouter();
     const [showResetConfirm, setShowResetConfirm] = useState(false);
     const [isResetting, setIsResetting] = useState(false);
+    const [resetError, setResetError] = useState<string | null>(null);
     const [modifiedFields, setModifiedFields] = useState<Set<string>>(new Set());
     const inheritedSettings = plugin.resolvedSettings || plugin.settings;
     const workSettings = useMemo(() => plugin.workSettings || {}, [plugin.workSettings]);
@@ -119,6 +121,11 @@ export function WorkPluginSettingsModal({
         // We rely on saveSuccess being set after a successful save
     };
 
+    const showResetError = (error: unknown) => {
+        console.error('Failed to reset settings:', error);
+        setResetError(tPlugins(saveFailureText(error)));
+    };
+
     const handleReset = async () => {
         const settingsToReset: Record<string, null> = {};
         const secretSettingsToReset: Record<string, null> = {};
@@ -144,6 +151,7 @@ export function WorkPluginSettingsModal({
         }
 
         setIsResetting(true);
+        setResetError(null);
         try {
             const result = await updateWorkPluginSettings(workId, plugin.pluginId, {
                 settings: Object.keys(settingsToReset).length > 0 ? settingsToReset : undefined,
@@ -157,10 +165,10 @@ export function WorkPluginSettingsModal({
                 setShowResetConfirm(false);
                 onOpenChange(false);
             } else {
-                console.error('Failed to reset settings:', result.error);
+                showResetError(new PluginSaveError(result));
             }
         } catch (error) {
-            console.error('Failed to reset settings:', error);
+            showResetError(error);
         } finally {
             setIsResetting(false);
         }
@@ -227,6 +235,11 @@ export function WorkPluginSettingsModal({
                         <p className="text-sm text-text dark:text-text-dark mb-2">
                             {t('resetConfirm')}
                         </p>
+                        {resetError && (
+                            <p role="alert" className="text-sm text-danger mb-2">
+                                {resetError}
+                            </p>
+                        )}
                         <div className="flex gap-2">
                             <Button
                                 size="sm"
