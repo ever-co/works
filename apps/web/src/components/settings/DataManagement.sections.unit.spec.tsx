@@ -84,6 +84,19 @@ describe('export and sync sections in the page language', () => {
         expect(screen.queryByText(/v2 payload/)).not.toBeInTheDocument();
     });
 
+    it('says in German that Knowledge Base documents are not part of the sync', async () => {
+        renderIn('de');
+
+        const syncSections = await screen.findByRole('group', {
+            name: 'Zusätzlich synchronisieren',
+        });
+        expect(
+            within(syncSections).getByText(
+                'Dokumente der Wissensdatenbank sind nicht Teil der Synchronisation.',
+            ),
+        ).toBeInTheDocument();
+    });
+
     it('reads plainly in English', async () => {
         renderIn('en');
 

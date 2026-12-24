@@ -43,16 +43,38 @@ describe('waitForEarlierActions', () => {
 
 describe('openDocument', () => {
     const TASK = '/org/acme/tasks/1';
-    const location = { pathname: '/activity', assign: vi.fn() };
+    const location = {
+        href: 'http://localhost:3000/activity',
+        pathname: '/activity',
+        assign: vi.fn(),
+    };
     let answer = () => {};
 
+    // The clock stands still, so that no answer can come from the five seconds running out.
     beforeEach(() => {
+        vi.useFakeTimers();
         location.pathname = '/activity';
         location.assign.mockClear();
         vi.stubGlobal('window', { location });
         reachQueueEnd.mockReturnValue(new Promise<void>((resolve) => (answer = resolve)));
     });
-    afterEach(() => vi.unstubAllGlobals());
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+        document.body.replaceChildren();
+    });
+
+    function clickLink(href: string, click: MouseEventInit = {}, download?: string): void {
+        const link = document.createElement('a');
+        link.href = href;
+        if (download) link.download = download;
+        link.innerHTML = '<span>Open</span>';
+        link.addEventListener('click', (event) => event.preventDefault());
+        document.body.append(link);
+        link.firstElementChild?.dispatchEvent(
+            new MouseEvent('click', { bubbles: true, cancelable: true, ...click }),
+        );
+    }
 
     it('opens the address once the actions called before are answered', async () => {
         const opening = openDocument(TASK);
@@ -71,5 +93,47 @@ describe('openDocument', () => {
         answer();
         await expect(opening).resolves.toBe(false);
         expect(location.assign).not.toHaveBeenCalled();
+    });
+
+    it('gives way to a link clicked during the wait, before the browser shows its address', async () => {
+        const opening = openDocument(TASK);
+        clickLink('/settings');
+
+        await expect(opening).resolves.toBe(false);
+        answer();
+        await Promise.resolve();
+        expect(location.assign).not.toHaveBeenCalled();
+    });
+
+    it('opens the address chosen last when the person comes back to the first one', async () => {
+        const OTHER_TASK = '/org/other/tasks/2';
+        const first = openDocument(TASK);
+        clickLink(OTHER_TASK);
+        const second = openDocument(OTHER_TASK);
+        await expect(first).resolves.toBe(false);
+        clickLink(TASK);
+        const third = openDocument(TASK);
+
+        answer();
+        await expect(Promise.all([second, third])).resolves.toEqual([false, true]);
+        expect(location.assign.mock.calls).toEqual([[TASK]]);
+    });
+
+    it('goes on after a download, which a save may start by itself, or a jump on the page', async () => {
+        const opening = openDocument(TASK);
+        clickLink('blob:http://localhost:3000/1', {}, 'account.json');
+        clickLink('/activity#today');
+
+        answer();
+        await expect(opening).resolves.toBe(true);
+    });
+
+    it('goes on after a second click on the same address, or a click for a new tab', async () => {
+        const opening = openDocument(TASK);
+        clickLink(TASK);
+        clickLink('/settings', { ctrlKey: true });
+
+        answer();
+        await expect(opening).resolves.toBe(true);
     });
 });

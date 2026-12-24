@@ -56,7 +56,7 @@ export function SettingsNavItem({
                     {content}
                 </button>
                 {isExpanded && (
-                    <div className="ml-4 pl-4 border-l border-border dark:border-border-dark mt-1 space-y-1">
+                    <div className="ms-4 ps-4 border-s border-border dark:border-border-dark mt-1 space-y-1">
                         {children}
                     </div>
                 )}

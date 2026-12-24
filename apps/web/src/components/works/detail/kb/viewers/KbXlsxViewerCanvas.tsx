@@ -143,7 +143,7 @@ export function KbXlsxViewerCanvas({
                 <a
                     href={url}
                     download={filename}
-                    className="ml-1 underline hover:no-underline"
+                    className="ms-1 underline hover:no-underline"
                     rel="noopener noreferrer"
                 >
                     {t('download')}

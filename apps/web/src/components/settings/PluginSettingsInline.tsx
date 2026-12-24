@@ -364,7 +364,7 @@ function ValidationDetailsPanel({ details }: { details: Record<string, unknown> 
                     : clusterName || serverVersion || t('verifySuccessHeader')}
             </div>
             {ingressClasses.length > 0 ? (
-                <ul className="text-xs text-text-muted dark:text-text-muted-dark space-y-0.5 pl-6 list-disc">
+                <ul className="text-xs text-text-muted dark:text-text-muted-dark space-y-0.5 ps-6 list-disc">
                     {ingressClasses.map((c) => (
                         <li key={c.name}>
                             <span className="font-mono">{c.name}</span>
@@ -376,7 +376,7 @@ function ValidationDetailsPanel({ details }: { details: Record<string, unknown> 
                     ))}
                 </ul>
             ) : (
-                <p className="text-xs text-warning dark:text-warning pl-6">
+                <p className="text-xs text-warning dark:text-warning ps-6">
                     {t('verifyNoIngressClasses')}
                 </p>
             )}

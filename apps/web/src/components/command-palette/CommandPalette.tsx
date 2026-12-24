@@ -526,7 +526,7 @@ export function CommandPalette({
                                 <span
                                     data-testid="command-palette-filter-chip"
                                     data-filter={filter}
-                                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/10 py-0.5 pl-2 pr-1 text-xs font-medium text-primary"
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/10 py-0.5 ps-2 pe-1 text-xs font-medium text-primary"
                                 >
                                     {filterLabel(t, filter)}
                                     <button

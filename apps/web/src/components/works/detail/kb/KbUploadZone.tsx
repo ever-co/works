@@ -10,6 +10,8 @@ import {
 } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { UploadError } from '@/lib/api/uploads';
+import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
 import { cn } from '@/lib/utils/cn';
 import { percentText } from '@/lib/utils/number-text';
 import { Button } from '@/components/ui/button';
@@ -68,6 +70,7 @@ interface UploadEntry {
  */
 export function KbUploadZone({ workId, targetClass }: KbUploadZoneProps) {
     const t = useTranslations('dashboard.workDetail.kb.upload');
+    const uploadErrorMessage = useUploadErrorMessage();
     const router = useRouter();
     const [entries, setEntries] = useState<UploadEntry[]>([]);
     const [dragActive, setDragActive] = useState(false);
@@ -169,6 +172,7 @@ export function KbUploadZone({ workId, targetClass }: KbUploadZoneProps) {
                     file,
                     entryId,
                     updateEntry,
+                    uploadErrorMessage,
                     onSuccess: () => {
                         if (refreshScheduled.current) return;
                         refreshScheduled.current = true;
@@ -180,7 +184,7 @@ export function KbUploadZone({ workId, targetClass }: KbUploadZoneProps) {
                 });
             }
         },
-        [pendingFiles, workId, updateEntry, router],
+        [pendingFiles, workId, updateEntry, uploadErrorMessage, router],
     );
 
     return (
@@ -386,10 +390,21 @@ function uploadOne(args: {
     file: File;
     entryId: string;
     updateEntry: (id: string, patch: Partial<UploadEntry>) => void;
+    uploadErrorMessage: (error: UploadError) => string;
     onSuccess: (documentId: string | null) => void;
 }): Promise<void> {
-    const { workId, targetClass, title, description, tags, file, entryId, updateEntry, onSuccess } =
-        args;
+    const {
+        workId,
+        targetClass,
+        title,
+        description,
+        tags,
+        file,
+        entryId,
+        updateEntry,
+        uploadErrorMessage,
+        onSuccess,
+    } = args;
     return new Promise<void>((resolve) => {
         const form = new FormData();
         form.append('file', file);
@@ -415,11 +430,13 @@ function uploadOne(args: {
             updateEntry(entryId, { status: 'uploading', progress });
         });
         xhr.addEventListener('error', () => {
-            updateEntry(entryId, { status: 'failed', error: 'Network error' });
+            const error = new UploadError('Network error', 0, 'network');
+            updateEntry(entryId, { status: 'failed', error: uploadErrorMessage(error) });
             resolve();
         });
         xhr.addEventListener('abort', () => {
-            updateEntry(entryId, { status: 'failed', error: 'Upload aborted' });
+            const error = new UploadError('Upload aborted', 0, 'aborted');
+            updateEntry(entryId, { status: 'failed', error: uploadErrorMessage(error) });
             resolve();
         });
         xhr.addEventListener('load', () => {
@@ -445,9 +462,10 @@ function uploadOne(args: {
                     if (typeof candidate === 'string') message = candidate.slice(0, 200);
                     else if (Array.isArray(candidate)) message = candidate.join(', ').slice(0, 200);
                 }
+                const refusal = new UploadError(`HTTP ${xhr.status}`, xhr.status, 'rejected');
                 updateEntry(entryId, {
                     status: 'failed',
-                    error: message ?? `HTTP ${xhr.status}`,
+                    error: message ?? uploadErrorMessage(refusal),
                 });
             }
             resolve();
