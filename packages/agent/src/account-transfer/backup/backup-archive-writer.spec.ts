@@ -422,11 +422,10 @@ describe('BackupArchiveWriter: rows travel to the compressor in blocks', () => {
         const adding = writer.addJsonlEntry(FILE, rows());
         const rejected = expect(adding).rejects.toThrow('cancelled by the owner');
         let before = -1;
-        while (read !== before) {
+        while (read === 0 || read !== before) {
             before = read;
             await new Promise((resolve) => setTimeout(resolve, 200));
         }
-        expect(read).toBeGreaterThan(0);
         expect(read).toBeLessThan(ROWS / 2);
 
         last = read;
