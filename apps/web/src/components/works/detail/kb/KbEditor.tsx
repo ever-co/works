@@ -269,7 +269,7 @@ export function KbEditor({
             >
                 <h2
                     data-testid="kb-document-title"
-                    className="mr-2 text-lg font-semibold text-text dark:text-text-dark"
+                    className="me-2 text-lg font-semibold text-text dark:text-text-dark"
                 >
                     {doc.title || doc.path}
                 </h2>
@@ -304,7 +304,7 @@ export function KbEditor({
                         🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                     </span>
                 ) : null}
-                <span className="ml-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
                     {doc.path}
                 </span>
             </header>

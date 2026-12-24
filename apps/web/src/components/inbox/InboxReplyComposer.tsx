@@ -145,7 +145,7 @@ export function InboxReplyComposer({
                                 <span className="block text-sm text-text dark:text-text-dark">
                                     {option.label}
                                     {option.recommended && (
-                                        <span className="ml-2 text-xs text-blue-700 dark:text-blue-300">
+                                        <span className="ms-2 text-xs text-blue-700 dark:text-blue-300">
                                             {t('reply.recommended')}
                                         </span>
                                     )}

@@ -5,6 +5,7 @@ jest.mock('../generators/data-generator/data-repository', () => ({
 }));
 
 import { DataSource } from 'typeorm';
+import type { AccountImportSkipCounter } from './account-import-skips';
 import { AccountImportService } from './account-import.service';
 import {
     agentRow,
@@ -71,6 +72,7 @@ describe('AccountImportService', () => {
             workPluginRepository?: unknown;
             pluginRegistry?: unknown;
             agentsSkillsTasksImport?: unknown;
+            importSkipCounter?: Pick<AccountImportSkipCounter, 'countSkippedOnImport'>;
         } = {},
     ) {
         const queryRunner = makeQueryRunner();
@@ -146,6 +148,7 @@ describe('AccountImportService', () => {
             gitFacade as any,
             (overrides.pluginRegistry ?? pluginRegistry) as any,
             overrides.agentsSkillsTasksImport as any,
+            overrides.importSkipCounter as AccountImportSkipCounter | undefined,
         );
         if (overrides.workPluginRepository) {
             // A real repository: assert what is ACTIVE afterwards, not an argument list.
@@ -266,6 +269,44 @@ describe('AccountImportService', () => {
             expect(result).toMatchObject({ agentCount: 2, skillCount: 1, taskCount: 0 });
         });
 
+        it('says how many of the Agents and Skills the import will skip', async () => {
+            const countSkippedOnImport = jest.fn().mockResolvedValue({ agents: 1, skills: 2 });
+            const { service, mocks } = makeService({ importSkipCounter: { countSkippedOnImport } });
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const payload = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            payload.data.agents = [agentRow('ceo'), agentRow('devops')];
+            payload.data.skills = [skillRow('release-notes')];
+
+            const result = await service.previewImport('user-1', payload);
+
+            expect(result).toMatchObject({ agentCount: 2, agentsSkipped: 1, skillsSkipped: 2 });
+            expect(countSkippedOnImport).toHaveBeenCalledWith(
+                'user-1',
+                expect.objectContaining({ agents: payload.data.agents }),
+            );
+        });
+
+        it('keeps the preview without the skipped counts when counting them fails', async () => {
+            const countSkippedOnImport = jest.fn().mockRejectedValue(new Error('database gone'));
+            const { service, mocks } = makeService({ importSkipCounter: { countSkippedOnImport } });
+            mocks.workRepository.findByUser.mockResolvedValue([]);
+            const payload = {
+                ...makePayload([makeWork({ slug: 'a' })]),
+                version: 2,
+            } as AccountExportPayload;
+            payload.data.agents = [agentRow('ceo')];
+
+            const result = await service.previewImport('user-1', payload);
+
+            expect(result.valid).toBe(true);
+            expect(result.agentCount).toBe(1);
+            expect(result).not.toHaveProperty('agentsSkipped');
+            expect(result).not.toHaveProperty('skillsSkipped');
+        });
+
         it('adds no Agents, Skills or Tasks count to a preview whose file restores none', async () => {
             const { service, mocks } = makeService();
             mocks.workRepository.findByUser.mockResolvedValue([]);
@@ -283,6 +324,8 @@ describe('AccountImportService', () => {
                 expect(result).not.toHaveProperty('agentCount');
                 expect(result).not.toHaveProperty('skillCount');
                 expect(result).not.toHaveProperty('taskCount');
+                expect(result).not.toHaveProperty('agentsSkipped');
+                expect(result).not.toHaveProperty('skillsSkipped');
             }
         });
 

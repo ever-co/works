@@ -81,6 +81,10 @@ describe('run-failed producer', () => {
             kind: 'run-failed',
             title: 'The last Agent run on build-01 failed',
             detail: "The latest could not start: the computer's disk is full. The computer's job history has the full message.",
+            message: {
+                code: 'runs-failed',
+                facts: { name: 'build-01', count: 1, more: false, cause: 'disk-full' },
+            },
             action: { label: 'Open', route: `/fleet/computers/${NODE_A}?tab=settings` },
             since: at(5),
         });

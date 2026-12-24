@@ -186,7 +186,7 @@ export function PluginModelSelect({
                                         {model.name || model.id}
                                     </span>
                                     {model.capabilities?.maxContextLength && (
-                                        <span className="text-xs text-text-muted dark:text-text-muted-dark ml-2 shrink-0">
+                                        <span className="text-xs text-text-muted dark:text-text-muted-dark ms-2 shrink-0">
                                             {t('context', {
                                                 value: formatContextLength(
                                                     model.capabilities.maxContextLength,

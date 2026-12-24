@@ -11,6 +11,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { AmountChoice } from '@/components/ui/amount-choice';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
@@ -20,6 +21,7 @@ import { Select } from '@/components/ui/select';
 // erased at compile time and stay safe to take from the barrel.
 import { GOAL_EXECUTION_TARGETS } from '@/lib/api/goals.shared';
 import { type Goal, type GoalExecutionTarget, type UpdateGoalLimitsInput } from '@/lib/api/goals';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
 import { updateGoalLimitsAction } from './actions';
 
 /**
@@ -63,6 +65,14 @@ function toNullableInt(value: string): number | null | undefined {
     return Math.round(parsed);
 }
 
+/** Zero is a real cap: it stops the loop. */
+function spendCapToCents(value: string): number | null {
+    const dollars = Number(value);
+    const isValidCap = Number.isFinite(dollars) && dollars >= 0;
+    if (!isValidCap) return null;
+    return Math.round(dollars * 100);
+}
+
 function toNullableText(value: string): string | null {
     const trimmed = value.trim();
     return trimmed === '' ? null : trimmed;
@@ -95,9 +105,11 @@ export function GoalLimitsDialog({
     const pinDeleted = unlistedPin !== null && unlistedPin === missingAgentId;
     const [pending, startTransition] = useTransition();
 
-    const [spendCapUsd, setSpendCapUsd] = useState(
-        goal.spendCapCents === null ? '' : String(goal.spendCapCents / 100),
-    );
+    const spendCap = useMoneyDraft(spendCapToCents, {
+        initialCents: goal.spendCapCents,
+        minCents: 0,
+        minimumDecimals: 0,
+    });
     const [wallClock, setWallClock] = useState(
         goal.wallClockLimitHours === null ? '' : String(goal.wallClockLimitHours),
     );
@@ -120,20 +132,7 @@ export function GoalLimitsDialog({
     const [workerModel, setWorkerModel] = useState(goal.workerModelHint ?? '');
     const [assignedAgent, setAssignedAgent] = useState<string>(goal.assignedAgentId ?? '');
 
-    const submit = () => {
-        const spendDollars = spendCapUsd.trim();
-        let spendCapCents: number | null | undefined;
-        if (spendDollars === '') {
-            spendCapCents = null;
-        } else {
-            const parsed = Number(spendDollars);
-            if (!Number.isFinite(parsed) || parsed < 0) {
-                toast.error(t('errors.spendCap'));
-                return;
-            }
-            spendCapCents = Math.round(parsed * 100);
-        }
-
+    const save = (spendCapCents: number | null) => {
         const input: UpdateGoalLimitsInput = {
             spendCapCents,
             wallClockLimitHours: toNullableInt(wallClock),
@@ -165,6 +164,18 @@ export function GoalLimitsDialog({
                 toast.error(err instanceof Error ? err.message : t('toasts.error'));
             }
         });
+    };
+
+    const submit = () => {
+        const typed = spendCap.readDraft();
+        if (typed.kind === 'invalid') toast.error(t('errors.spendCap'));
+        if (typed.kind === 'empty') save(null);
+        if (typed.kind === 'amount') save(typed.cents);
+    };
+
+    const chooseSpendCap = (cents: number) => {
+        spendCap.changeCents(cents);
+        save(cents);
     };
 
     return (
@@ -214,15 +225,21 @@ export function GoalLimitsDialog({
                             </p>
                         </div>
                     ) : null}
-                    <Input
-                        label={t('fields.spendCap')}
-                        helperText={t('fields.spendCapHelp')}
-                        type="number"
-                        min={0}
-                        step="0.01"
-                        value={spendCapUsd}
-                        onChange={(e) => setSpendCapUsd(e.target.value)}
-                    />
+                    <div className="space-y-2">
+                        <Input
+                            label={t('fields.spendCap')}
+                            helperText={t('fields.spendCapHelp')}
+                            {...spendCap.field}
+                            onStep={spendCap.step}
+                            className="rtl:pr-4 rtl:pl-8 rtl:text-right"
+                        />
+                        <AmountChoice
+                            choices={spendCap.choices}
+                            currency="usd"
+                            disabled={pending}
+                            onChoose={chooseSpendCap}
+                        />
+                    </div>
                     <Input
                         label={t('fields.wallClock')}
                         helperText={t('fields.wallClockHelp')}

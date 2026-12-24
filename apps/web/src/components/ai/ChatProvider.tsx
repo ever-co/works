@@ -25,6 +25,7 @@ import { createChatConversation } from '@/lib/api/chat-conversation.client';
 import {
     toUserMessage,
     useWaitingMessages,
+    writtenMessage,
     type OutgoingMessage,
     type UnsentMessage,
 } from './use-waiting-messages';
@@ -500,10 +501,11 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     // end up in the same one.
     const startRef = useRef<Promise<void> | null>(null);
     const startConversation = useCallback(
-        ({ text, attachments }: OutgoingMessage): Promise<void> => {
+        (message: OutgoingMessage): Promise<void> => {
             // Title from the TEXT only. A conversation titled after a
             // filename tells the user nothing useful in the history
             // list, and the attachment block is machine-shaped.
+            const { text, attachments } = writtenMessage(message);
             const seed = text || attachments[0]?.name || '';
             const normalised = seed.replace(/\s+/g, ' ').trim();
             const title =

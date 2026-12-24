@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import arabic from '../../../messages/ar.json';
+import hebrew from '../../../messages/he.json';
 
 /**
  * Shared Ever shell, A3 — the three picture tiles in Settings: Sidebar, Top
@@ -43,6 +45,22 @@ describe('AppLauncherPlacementTiles', () => {
                 screen.getByTestId(`app-launcher-placement-preview-${placement}`),
             ).toBeInTheDocument();
         }
+    });
+
+    it('turns the drawings with the page, but not the logo in them', () => {
+        render(<AppLauncherPlacementTiles />);
+
+        for (const placement of ['sidebar', 'header', 'rail']) {
+            const drawing = screen.getByTestId(`app-launcher-placement-preview-${placement}`);
+            expect(drawing).toHaveClass('rtl:-scale-x-100');
+            const logo = drawing.querySelector('[data-testid="ever-mark"]');
+            expect(logo?.parentElement).toHaveClass('rtl:-scale-x-100');
+        }
+    });
+
+    it('calls the rail by the side it is on in Arabic and Hebrew', () => {
+        expect(arabic.dashboard.settings.appLauncher.placementRail).toBe('الشريط الأيمن');
+        expect(hebrew.dashboard.settings.appLauncher.placementRail).toBe('פס ימני');
     });
 
     it('marks the stored choice and saves a new one as it is picked', () => {

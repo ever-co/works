@@ -52,3 +52,52 @@ it('names the buttons in German, and keeps a word it does not know', () => {
         ]),
     );
 });
+
+it('writes an item in German, with the computer it names', () => {
+    const facts = { name: 'garden-pc', count: 3 };
+    const item: NeedsALookItem = {
+        ...itemWithButton('Open'),
+        nodeId: 'node-of-another-page',
+        title: 'Restarted, 3 sessions ended without a result',
+        message: { code: 'sessions-ended', facts },
+    };
+
+    render(
+        <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+            <NeedsALookList
+                initial={{ items: [item], partial: false }}
+                initialError={null}
+                nodes={[]}
+            />
+        </NextIntlClientProvider>,
+    );
+
+    expect(screen.getByText('garden-pc')).toBeInTheDocument();
+    expect(
+        screen.getByText('Neu gestartet, 3 Sitzungen endeten ohne Ergebnis'),
+    ).toBeInTheDocument();
+});
+
+it('starts an Arabic sentence from the right when it begins with a name', () => {
+    const facts = { name: 'garden-pc', provider: 'Claude Code' };
+    const written: NeedsALookItem = {
+        ...itemWithButton('Answer'),
+        detail: 'Balcony page',
+        message: { code: 'session-waiting', facts },
+    };
+    const unknown: NeedsALookItem = { ...itemWithButton('Open'), title: 'Fan is loud' };
+
+    render(
+        <NextIntlClientProvider locale="ar" messages={localeMessages('ar')} timeZone="UTC">
+            <NeedsALookList
+                initial={{ items: [written, unknown], partial: false }}
+                initialError={null}
+                nodes={[]}
+            />
+        </NextIntlClientProvider>,
+    );
+
+    expect(screen.getByText(/Claude Code/)).not.toHaveAttribute('dir');
+    expect(screen.getByText('Balcony page')).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByText('Fan is loud')).toHaveAttribute('dir', 'ltr');
+});

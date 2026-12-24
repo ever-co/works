@@ -56,7 +56,7 @@ export function ChatProviderSelector({
                 type="button"
                 onClick={() => !isStreaming && setOpen((p) => !p)}
                 className={cn(
-                    'inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-lg text-[11px] font-medium',
+                    'inline-flex items-center gap-1.5 ps-1.5 pe-2 py-1 rounded-lg text-[11px] font-medium',
                     'border border-border dark:border-white/8',
                     'text-text-secondary dark:text-text-secondary-dark',
                     'hover:bg-surface-secondary dark:hover:bg-white/[0.04]',

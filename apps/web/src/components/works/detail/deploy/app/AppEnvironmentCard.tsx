@@ -146,7 +146,7 @@ export function AppEnvironmentCard({ workId, initialEnv = null }: AppEnvironment
                         type="button"
                         size="sm"
                         variant="ghost"
-                        className="ml-auto"
+                        className="ms-auto"
                         onClick={() => setImporting(true)}
                         data-testid="app-env-import-open"
                     >
