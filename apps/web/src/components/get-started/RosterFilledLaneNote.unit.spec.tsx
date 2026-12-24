@@ -3,9 +3,10 @@ import { fireEvent, screen } from '@testing-library/react';
 import { renderInEnglish as render } from '@/lib/__tests__/english-texts';
 import type { WorkspaceScope } from '@/lib/workspace-scope';
 
-const { navigateToWorkspacePage, currentWorkspace } = vi.hoisted(() => ({
+const { navigateToWorkspacePage, currentWorkspace, organizationsLoad } = vi.hoisted(() => ({
     navigateToWorkspacePage: vi.fn(),
     currentWorkspace: { scope: { kind: 'personal' } as WorkspaceScope },
+    organizationsLoad: { isLoading: false },
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -30,7 +31,7 @@ vi.mock('@/lib/hooks/use-workspace-scope', () => ({
 vi.mock('@/lib/hooks/use-organizations', () => ({
     useOrganizations: () => ({
         organizations: [{ id: 'org-garden', slug: 'garden-club', displayName: 'Garden Club' }],
-        isLoading: false,
+        isLoading: organizationsLoad.isLoading,
         error: null,
         mutate: vi.fn(),
     }),
@@ -46,6 +47,7 @@ describe('RosterFilledLaneNote', () => {
     beforeEach(() => {
         navigateToWorkspacePage.mockReset();
         currentWorkspace.scope = { kind: 'personal' };
+        organizationsLoad.isLoading = false;
     });
 
     it('from an Organization, leads to the Agent of the personal workspace without naming the tab', () => {
@@ -124,5 +126,17 @@ describe('RosterFilledLaneNote', () => {
         fireEvent.click(link);
 
         expect(onLeave).toHaveBeenCalledTimes(1);
+    });
+
+    it('says nothing about another organization while the Organizations are loading', () => {
+        organizationsLoad.isLoading = true;
+        render(
+            <RosterFilledLaneNote
+                filledBy={{ agentId: 'agent-1', name: 'Research', organizationId: 'org-elsewhere' }}
+                isArchived={false}
+            />,
+        );
+
+        expect(document.body).not.toHaveTextContent('another organization');
     });
 });

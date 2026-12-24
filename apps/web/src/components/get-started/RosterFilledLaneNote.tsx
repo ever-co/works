@@ -30,7 +30,7 @@ export interface RosterFilledLaneNoteProps {
  */
 export function RosterFilledLaneNote({ filledBy, isArchived, onLeave }: RosterFilledLaneNoteProps) {
     const t = useTranslations('onboarding.provisioning.failures');
-    const { organizations } = useOrganizations();
+    const { organizations, isLoading } = useOrganizations();
     const here = useWorkspaceScope() ?? PERSONAL;
     const organization = holderOrganization(filledBy, organizations);
     const holderWorkspace = workspaceOf(filledBy, organization);
@@ -46,6 +46,8 @@ export function RosterFilledLaneNote({ filledBy, isArchived, onLeave }: RosterFi
         return <>{t.rich('filledInPersonal', { name: filledBy.name, agent })}</>;
     }
     if (organization === null) {
+        // Until the person's Organizations have loaded, which one holds the Agent is not known.
+        if (isLoading) return null;
         return <>{t('filledInOtherOrganization', { name: filledBy.name })}</>;
     }
     const organizationName = organization.displayName ?? organization.slug;
