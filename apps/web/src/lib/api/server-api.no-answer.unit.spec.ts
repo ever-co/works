@@ -175,6 +175,15 @@ describe('serverFetch with an answer that gives no reason', () => {
         );
     });
 
+    it('keeps the code of an unexpected error', async () => {
+        const answer = { message: 'Internal server error', code: 'RUN_LOST' };
+        fetchMock.mockResolvedValue(Response.json(answer, { status: 500 }));
+
+        const error = await errorOf(serverFetch('/goals'));
+
+        expect(error).toMatchObject({ message: FAILED, code: 'RUN_LOST' });
+    });
+
     it('writes the status of a gateway page to the log', async () => {
         fetchMock.mockResolvedValue(gatewayPage(502));
 
