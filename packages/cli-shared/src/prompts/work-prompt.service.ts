@@ -81,6 +81,9 @@ export interface Work {
 	deploymentStartedAt?: string;
 	deployProvider?: string;
 	userRole?: WorkMemberRole;
+	sourceRepository?: {
+		relatedRepositories?: Partial<Record<'data' | 'work' | 'website', { owner?: string; repo?: string }>> | null;
+	} | null;
 }
 
 export interface GitProviderChoice {

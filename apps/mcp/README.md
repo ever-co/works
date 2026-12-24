@@ -135,7 +135,7 @@ The authoritative list is `src/openapi-tools/whitelist.ts`; the tables below cov
 | ---------------------- | ------------------------------------------------------------------- |
 | `submit_item`          | Add a single item to a work, or correct one with `replace_existing` |
 | `remove_item`          | Remove an item from a work                                          |
-| `update_item`          | Update item metadata (featured, order)                              |
+| `update_item`          | Update item metadata (featured, order, tags)                        |
 | `extract_item_details` | Extract item details from a URL using AI                            |
 
 ### Deploy (4)

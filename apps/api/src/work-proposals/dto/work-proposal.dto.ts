@@ -18,6 +18,7 @@ import {
 import { WorkProposalSource, WorkProposalStatus } from '@ever-works/agent/user-research';
 import { IdeaFailureKind } from '@ever-works/agent/entities';
 import { IDEA_BUILDABLE_WORK_KINDS } from '@ever-works/contracts';
+import { SentFileName } from '../../common/sent-file-name.decorator';
 
 export class ListWorkProposalsQueryDto {
     @ApiProperty({
@@ -235,6 +236,9 @@ export class AddWorkProposalAttachmentDto {
     @IsString()
     @Matches(/^[0-9a-f]{64}$/i)
     uploadId: string;
+
+    @SentFileName()
+    filename?: string | null;
 }
 
 // `BuildWorkProposalResponseDto` is declared AFTER

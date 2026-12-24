@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 import { formatWorksConfigProviders } from '../../shared/works-config';
 import type { RepositoryTarget } from '@/lib/api/types-only';
 import { workSupportsSourceSync } from '@/lib/works/work-settings-update.shared';
+import { workAccount } from '@/lib/works/work-account.shared';
 
 export function SourceSettings() {
     const t = useTranslations('dashboard.workDetail.settings');
@@ -30,7 +31,7 @@ export function SourceSettings() {
 
     const sourceTypeLabel = getSourceTypeLabel(sourceRepository.type, t);
     const supportsSourceSync = workSupportsSourceSync(work, sourceRepository.type);
-    const fallbackOwner = work.owner || sourceRepository.owner;
+    const fallbackOwner = workAccount(work) || sourceRepository.owner;
 
     const websiteTarget = getConfiguredWebsiteTarget(
         relatedWebsiteRepository,

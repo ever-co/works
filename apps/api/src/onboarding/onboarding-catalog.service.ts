@@ -162,7 +162,7 @@ export class OnboardingCatalogService {
                 choice: 'custom',
                 title: 'Custom DB',
                 description:
-                    'Bring your own database — enter the connection string during setup (used for all your Works; a database is created per Work).',
+                    'Bring your own database. You enter its connection details on the Deploy page of each Work.',
                 default: false,
                 available: true,
                 badges: ['byok'],

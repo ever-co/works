@@ -67,7 +67,7 @@ Each generation run creates a `WorkGenerationHistory` record with timestamps, st
 
 The lower-level orchestration service that manages pipeline execution for data generation:
 
-- **`initialize(work, user)`** -- set up a new data repository with config and work structure.
+- **`initialize(work, user)`** -- set up a new data repository with config and folder structure.
 - **`initializeWithImportedData(work, user, importData)`** -- initialize from imported data (used by the import system).
 - **`generate(work, user, options)`** -- run the generation pipeline, writing results to the data repository.
 - **`saveCategories(...)` / `saveTags(...)` / `saveCollections(...)`** -- persist taxonomy data to the data repository.
@@ -92,7 +92,7 @@ interface GenerationStats {
 
 ### `DataRepository`
 
-A file-system abstraction over a Git-cloned data repository. Provides methods to read/write items, categories, tags, collections, and configuration in the standard Ever Works data format (YAML config, item works with `data.json` and `content.md`).
+A file-system abstraction over a Git-cloned data repository. Provides methods to read/write items, categories, tags, collections, and configuration in the standard Ever Works data format (YAML config, item folders with `data.json` and `content.md`).
 
 ### `MarkdownGeneratorService`
 

@@ -398,6 +398,23 @@ describe('SessionDetailClient', () => {
         );
     });
 
+    it('says what to do when a production build hid why a control action failed', async () => {
+        const user = userEvent.setup();
+        cancelAgentRunAction.mockRejectedValue(
+            new Error('An error occurred in the Server Components render. The message is hidden.'),
+        );
+
+        render(
+            <SessionDetailClient initialDetail={detail()} agentName="Builder" taskTitle={null} />,
+        );
+
+        await user.click(screen.getByTestId('session-detail-cancel'));
+
+        const shown = await screen.findByTestId('session-detail-control-error');
+        expect(shown).toHaveTextContent('controlFailed');
+        expect(shown).not.toHaveTextContent('Server Components');
+    });
+
     it('falls back to the changed-file COUNT when no explicit paths were captured', () => {
         render(
             <SessionDetailClient

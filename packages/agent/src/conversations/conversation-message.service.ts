@@ -13,7 +13,7 @@ import {
     ConversationRepository,
     type ConversationMessageCursor,
 } from '../database/repositories/conversation.repository';
-import type { OwnershipScope } from '../database/ownership-scope';
+import { ownershipRelationScopeOf, type OwnershipScope } from '../database/ownership-scope';
 import type { Conversation } from '../entities/conversation.entity';
 import type { ConversationMessage } from '../entities/conversation-message.entity';
 import { JOB_RUNTIME_NOT_CONFIGURED_REASON } from '../tasks-domain/task-dispatcher';
@@ -476,6 +476,11 @@ export class ConversationMessageService {
             this.conversations.findMessagesPaged(conversation.id, REPLY_CONTEXT_MESSAGES),
         ]);
         if (hasDisplayOnlyContext([conversation, triggering, recent])) return null;
+        const scope = ownershipRelationScopeOf(conversation);
+        const [answered, earlier] = await Promise.all([
+            this.describeAttachments(triggering ? [triggering] : [], scope),
+            this.describeAttachments(recent, scope),
+        ]);
         return {
             conversation: {
                 id: conversation.id,
@@ -487,8 +492,8 @@ export class ConversationMessageService {
                 tenantId: conversation.tenantId ?? null,
                 organizationId: conversation.organizationId ?? null,
             },
-            triggering,
-            recent,
+            triggering: answered[0] ?? null,
+            recent: earlier,
         };
     }
 
@@ -509,12 +514,17 @@ export class ConversationMessageService {
         parsed: { agentIds: string[]; agentVisibleBody: string },
     ): Promise<ConversationReach[]> {
         let reach: ConversationReach[];
+        const [described] = await this.describeAttachments(
+            [message],
+            ownershipRelationScopeOf(conversation),
+        );
         try {
             reach = await this.dispatch.dispatch({
                 conversation,
                 message,
                 userId,
                 agentVisibleBody: parsed.agentVisibleBody,
+                attachedFiles: described.attachments ?? undefined,
                 mentionedAgentIds: parsed.agentIds,
             });
         } catch (err) {

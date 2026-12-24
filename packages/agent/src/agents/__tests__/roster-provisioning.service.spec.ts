@@ -54,7 +54,7 @@ interface Harness {
     agents: { update: jest.Mock; resume: jest.Mock };
     agentRepository: { findByUserAndLanes: jest.Mock };
     collaborators: { upsert: jest.Mock };
-    checklists: { patch: jest.Mock };
+    checklists: { patch: jest.Mock; findStoredProvisioning: jest.Mock };
     skillBinder: { attach: jest.Mock };
 }
 
@@ -89,7 +89,10 @@ function harness(
         ),
     };
     const collaborators = { upsert: jest.fn(async () => ({})) };
-    const checklists = { patch: jest.fn(async () => ({})) };
+    const checklists = {
+        patch: jest.fn(async () => ({})),
+        findStoredProvisioning: jest.fn(async () => null),
+    };
     const skillBinder = { attach: jest.fn(async () => undefined) };
 
     const service = new TestableService(

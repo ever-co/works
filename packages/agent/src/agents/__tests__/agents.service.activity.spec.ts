@@ -29,6 +29,7 @@ function makeService(activityLog?: Pick<ActivityLogService, 'log'>) {
     const agents = {
         findByIdAndUser: jest.fn(),
         findByUserIdAndSlug: jest.fn().mockResolvedValue(null),
+        findNamesInScope: jest.fn(async () => []),
         create: jest.fn(async (row: Partial<Agent>) =>
             makeAgent({ ...row, status: AgentStatus.DRAFT }),
         ),

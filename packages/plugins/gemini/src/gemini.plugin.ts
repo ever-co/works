@@ -353,7 +353,7 @@ export class GeminiPlugin implements IPlugin, IPipelinePlugin, IFormSchemaProvid
 				'- Connect with a Google AI Studio Gemini API key.',
 				'',
 				'Authentication is configured from Ever Works user settings rather than shared host login state.',
-				'The runtime uses an isolated per-user Gemini home/config work instead of the machine user home.',
+				'The runtime uses an isolated per-user Gemini home/config folder instead of the machine user home.',
 				'## Usage',
 				'',
 				'1. Save your Gemini API key in plugin settings.',

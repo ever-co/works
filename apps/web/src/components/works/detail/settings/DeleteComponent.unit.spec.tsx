@@ -234,6 +234,76 @@ describe('DeleteComponent — the name of each repository a box deletes', () => 
         expect(boxes[1]).toHaveAccessibleName(/deleteWebsiteRepository/);
     });
 
+    /**
+     * The data was imported from `acme/recipes`, so the API answers `acme` as the owner; the README
+     * and the website are Marie's own.
+     */
+    const IMPORTED = {
+        ...RECIPES,
+        owner: 'acme',
+        sourceRepository: {
+            type: 'data_repo',
+            relatedRepositories: { data: { owner: 'acme', repo: 'recipes' } },
+        },
+        repositoryNames: {
+            data: 'acme/recipes',
+            markdown: 'marie/recipes',
+            website: 'marie/recipes-website',
+        },
+    } as unknown as Work;
+
+    it('shows the names the API answers when the data belongs to another account', async () => {
+        render(<DeleteComponent work={IMPORTED} />);
+        await openDeleteDialog();
+
+        const boxes = screen.getAllByRole('checkbox');
+        const names = [
+            /deleteDataRepository.*acme\/recipes$/,
+            /deleteMarkdownRepository.*marie\/recipes$/,
+            /deleteWebsiteRepository.*marie\/recipes-website$/,
+        ];
+        expect(boxes).toHaveLength(names.length);
+        names.forEach((name, index) => {
+            expect(boxes[index]).toHaveAccessibleName(name);
+        });
+    });
+
+    it('deletes the README repository alone when only its box is ticked', async () => {
+        vi.mocked(deleteWork).mockResolvedValue({ success: true } as never);
+        render(<DeleteComponent work={IMPORTED} />);
+        await openDeleteDialog();
+        fireEvent.click(screen.getByRole('checkbox', { name: /marie\/recipes$/ }));
+        confirmWorkName('Recipes');
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+
+        await waitFor(() => expect(deleteWork).toHaveBeenCalledTimes(1));
+        expect(deleteWork).toHaveBeenLastCalledWith('w-recipes', {
+            delete_data_repository: false,
+            delete_markdown_repository: true,
+            delete_website_repository: false,
+        });
+    });
+
+    it('has one box when the API answers one name for the data and the README', async () => {
+        const shared = {
+            ...IMPORTED,
+            repositoryNames: {
+                data: 'example-cloud/marie-recipes',
+                markdown: 'Example-Cloud/Marie-Recipes',
+                website: 'marie/recipes-website',
+            },
+        } as unknown as Work;
+        render(<DeleteComponent work={shared} />);
+        await openDeleteDialog();
+
+        const boxes = screen.getAllByRole('checkbox');
+        expect(boxes).toHaveLength(2);
+        expect(boxes[0]).toHaveAccessibleName(
+            /deleteDataAndMarkdownRepository.*example-cloud\/marie-recipes$/,
+        );
+        expect(boxes[1]).toHaveAccessibleName(/deleteWebsiteRepository.*marie\/recipes-website$/);
+    });
+
     it('asks once for that repository, and for nothing when its box is not ticked', async () => {
         vi.mocked(deleteWork).mockResolvedValue({ success: true } as never);
         render(<DeleteComponent work={ONE_REPOSITORY} />);
