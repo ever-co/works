@@ -118,7 +118,7 @@ interface Stubs {
     workScheduleService: Record<string, never>;
     workImportService: Record<string, never>;
     repositoryManagementService: Record<string, never>;
-    workOwnershipService: Record<string, never>;
+    workOwnershipService: { ensureCanEdit: Mock };
     workAdvancedPromptsService: Record<string, never>;
     workTaxonomyService: Record<string, never>;
     generatorFormSchemaService: Record<string, never>;
@@ -163,7 +163,7 @@ function makeStubs(): Stubs {
         workScheduleService: {} as any,
         workImportService: {} as any,
         repositoryManagementService: {} as any,
-        workOwnershipService: {} as any,
+        workOwnershipService: { ensureCanEdit: jest.fn().mockResolvedValue(undefined) },
         workAdvancedPromptsService: {} as any,
         workTaxonomyService: {} as any,
         generatorFormSchemaService: {} as any,
@@ -934,8 +934,9 @@ describe('WorksController — core CRUD endpoints', () => {
             expect(result).toEqual({ ok: true });
         });
 
-        it('does not invalidate caches or log when updateWebsiteSettings rejects', async () => {
+        it('does not invalidate caches or log when updateWebsiteSettings refuses the person', async () => {
             s.workQueryService.updateWebsiteSettings.mockRejectedValue(new Error('forbidden'));
+            s.workOwnershipService.ensureCanEdit.mockRejectedValue(new Error('forbidden'));
 
             await expect(controller.updateWebsiteSettings(auth, 'w-1', {} as any)).rejects.toThrow(
                 'forbidden',

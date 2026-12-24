@@ -44,7 +44,7 @@ interface Stubs {
     workScheduleService: Record<string, never>;
     workImportService: Record<string, never>;
     repositoryManagementService: Record<string, never>;
-    workOwnershipService: Record<string, never>;
+    workOwnershipService: { ensureCanEdit: Mock };
     workAdvancedPromptsService: Record<string, never>;
     workTaxonomyService: {
         createCategory: Mock;
@@ -85,7 +85,7 @@ function makeStubs(): Stubs {
         workScheduleService: {} as any,
         workImportService: {} as any,
         repositoryManagementService: {} as any,
-        workOwnershipService: {} as any,
+        workOwnershipService: { ensureCanEdit: jest.fn().mockResolvedValue(undefined) },
         workAdvancedPromptsService: {} as any,
         workTaxonomyService: {
             createCategory: jest.fn(),
@@ -208,7 +208,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(order).toEqual(['service', 'cache']);
         });
 
-        it('does NOT invalidate caches or log when createCategory rejects', async () => {
+        it('invalidates caches but does NOT log when createCategory rejects', async () => {
             s.workTaxonomyService.createCategory.mockRejectedValue(new Error('duplicate'));
 
             await expect(
@@ -216,7 +216,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             ).rejects.toThrow('duplicate');
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -262,7 +262,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             );
         });
 
-        it('does NOT invalidate caches or log when updateCategory rejects', async () => {
+        it('invalidates caches but does NOT log when updateCategory rejects', async () => {
             s.workTaxonomyService.updateCategory.mockRejectedValue(new Error('not found'));
 
             await expect(controller.updateCategory(auth, 'w-1', 'c-1', {} as any)).rejects.toThrow(
@@ -270,7 +270,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -302,13 +302,13 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(result).toEqual({ removed: true });
         });
 
-        it('does NOT invalidate caches or log when deleteCategory rejects', async () => {
+        it('invalidates caches but does NOT log when deleteCategory rejects', async () => {
             s.workTaxonomyService.deleteCategory.mockRejectedValue(new Error('in use'));
 
             await expect(controller.deleteCategory(auth, 'w-1', 'c-1')).rejects.toThrow('in use');
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -338,7 +338,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(result).toEqual({ id: 't-1', name: 'open-source' });
         });
 
-        it('does NOT invalidate caches or log when createTag rejects', async () => {
+        it('invalidates caches but does NOT log when createTag rejects', async () => {
             s.workTaxonomyService.createTag.mockRejectedValue(new Error('duplicate'));
 
             await expect(controller.createTag(auth, 'w-1', { name: 'x' } as any)).rejects.toThrow(
@@ -346,7 +346,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -509,7 +509,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(result).toEqual({ ok: true });
         });
 
-        it('does NOT invalidate caches or log when deleteCollection rejects', async () => {
+        it('invalidates caches but does NOT log when deleteCollection rejects', async () => {
             s.workTaxonomyService.deleteCollection.mockRejectedValue(new Error('referenced'));
 
             await expect(controller.deleteCollection(auth, 'w-1', 'col-1')).rejects.toThrow(
@@ -517,7 +517,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });

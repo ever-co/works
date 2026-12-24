@@ -38,7 +38,7 @@ type Mock = jest.Mock;
 interface Stubs {
     cacheManager: { wrap: Mock };
     cacheEntryRepository: { typeormAdapter: { deleteUnscopedEntriesLike: Mock } };
-    workQueryService: Record<string, never>;
+    workQueryService: { workItems: Mock };
     workLifecycleService: Record<string, never>;
     workGenerationService: {
         submitItem: Mock;
@@ -52,7 +52,7 @@ interface Stubs {
     workScheduleService: Record<string, never>;
     workImportService: Record<string, never>;
     repositoryManagementService: Record<string, never>;
-    workOwnershipService: Record<string, never>;
+    workOwnershipService: { ensureCanEdit: Mock };
     workAdvancedPromptsService: Record<string, never>;
     workTaxonomyService: Record<string, never>;
     generatorFormSchemaService: Record<string, never>;
@@ -75,7 +75,7 @@ function makeStubs(): Stubs {
         cacheEntryRepository: {
             typeormAdapter: { deleteUnscopedEntriesLike: jest.fn().mockResolvedValue(undefined) },
         },
-        workQueryService: {} as any,
+        workQueryService: { workItems: jest.fn() },
         workLifecycleService: {} as any,
         workGenerationService: {
             submitItem: jest.fn(),
@@ -89,7 +89,7 @@ function makeStubs(): Stubs {
         workScheduleService: {} as any,
         workImportService: {} as any,
         repositoryManagementService: {} as any,
-        workOwnershipService: {} as any,
+        workOwnershipService: { ensureCanEdit: jest.fn().mockResolvedValue(undefined) },
         workAdvancedPromptsService: {} as any,
         workTaxonomyService: {} as any,
         generatorFormSchemaService: {} as any,
@@ -197,13 +197,13 @@ describe('WorksController — items mutation endpoints', () => {
             );
         });
 
-        it('does not invalidate caches or log when submitItem rejects', async () => {
+        it('invalidates caches but does not log when submitItem rejects', async () => {
             s.workGenerationService.submitItem.mockRejectedValue(new Error('quota'));
 
             await expect(controller.submitItem(auth, 'w-1', {} as any)).rejects.toThrow('quota');
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -235,7 +235,7 @@ describe('WorksController — items mutation endpoints', () => {
             expect(result).toEqual({ removed: true });
         });
 
-        it('does not invalidate caches or log when removeItem rejects', async () => {
+        it('invalidates caches but does not log when removeItem rejects', async () => {
             s.workGenerationService.removeItem.mockRejectedValue(new Error('not found'));
 
             await expect(controller.removeItem(auth, 'w-1', {} as any)).rejects.toThrow(
@@ -243,7 +243,7 @@ describe('WorksController — items mutation endpoints', () => {
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -286,6 +286,64 @@ describe('WorksController — items mutation endpoints', () => {
                 expect.objectContaining({
                     details: { itemSlug: 'item-2', featured: undefined, order: undefined },
                 }),
+            );
+        });
+    });
+
+    describe('a save that fails halfway', () => {
+        const cached = new Map<string, unknown>();
+        const clear = () => s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike;
+
+        beforeEach(() => {
+            cached.clear();
+            s.cacheManager.wrap.mockImplementation(
+                async (key: string, read: () => Promise<unknown>) => {
+                    if (!cached.has(key)) cached.set(key, await read());
+                    return cached.get(key);
+                },
+            );
+            clear().mockImplementation(async (part: string) => {
+                const hits = [...cached.keys()].filter((key) => key.includes(part));
+                hits.forEach((key) => cached.delete(key));
+            });
+        });
+
+        it('shows the new values on the next read when only the page repository refused them', async () => {
+            let dataRepository = [{ slug: 'pots', tags: ['old'] }];
+            s.workQueryService.workItems.mockImplementation(async () => dataRepository);
+            s.workGenerationService.updateItemMetadata.mockImplementation(async () => {
+                dataRepository = [{ slug: 'pots', tags: ['new'] }];
+                throw new Error('page repository refused the push');
+            });
+            await controller.getWorkItems(auth, 'w-1');
+
+            await expect(
+                controller.updateItemMetadata(auth, 'w-1', { item_slug: 'pots' } as any),
+            ).rejects.toThrow('page repository refused the push');
+
+            await expect(controller.getWorkItems(auth, 'w-1')).resolves.toEqual([
+                { slug: 'pots', tags: ['new'] },
+            ]);
+        });
+
+        it('clears nothing for a person who may not edit the Work', async () => {
+            s.workGenerationService.updateItemMetadata.mockRejectedValue(new Error('not found'));
+            s.workOwnershipService.ensureCanEdit.mockRejectedValue(new Error('not found'));
+
+            await expect(controller.updateItemMetadata(auth, '%', {} as any)).rejects.toThrow(
+                'not found',
+            );
+
+            expect(s.workOwnershipService.ensureCanEdit).toHaveBeenCalledWith('%', 'auth-1');
+            expect(clear()).not.toHaveBeenCalled();
+        });
+
+        it('answers with the reason of the save when the clearing fails too', async () => {
+            s.workGenerationService.updateItemMetadata.mockRejectedValue(new Error('refused'));
+            clear().mockRejectedValue(new Error('database away'));
+
+            await expect(controller.updateItemMetadata(auth, 'w-1', {} as any)).rejects.toThrow(
+                'refused',
             );
         });
     });
@@ -347,7 +405,7 @@ describe('WorksController — items mutation endpoints', () => {
             );
         });
 
-        it('does not invalidate caches or log when checkItem rejects', async () => {
+        it('invalidates caches but does not log when checkItem rejects', async () => {
             s.itemHealthService.checkItem.mockRejectedValue(new Error('timeout'));
 
             await expect(
@@ -355,7 +413,7 @@ describe('WorksController — items mutation endpoints', () => {
             ).rejects.toThrow('timeout');
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });

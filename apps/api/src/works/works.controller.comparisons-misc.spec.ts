@@ -225,7 +225,7 @@ describe('WorksController — comparisons + community-pr + source-validation end
             expect(result).toEqual({ itemsAdded: 7 });
         });
 
-        it('does not log when processWork rejects (cache also not invalidated)', async () => {
+        it('does not log when processWork rejects (caches are invalidated)', async () => {
             s.workRepository.findById.mockResolvedValue({
                 id: 'w-1',
                 communityPrEnabled: true,
@@ -235,7 +235,7 @@ describe('WorksController — comparisons + community-pr + source-validation end
             await expect(controller.processCommunityPrs(auth, 'w-1')).rejects.toThrow('boom');
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -495,7 +495,7 @@ describe('WorksController — comparisons + community-pr + source-validation end
             expect(result).toBe(fake);
         });
 
-        it('does NOT log or invalidate when deleteComparison rejects', async () => {
+        it('invalidates caches but does NOT log when deleteComparison rejects', async () => {
             s.comparisonGenerationService.deleteComparison.mockRejectedValue(
                 new Error('not found'),
             );
@@ -505,7 +505,7 @@ describe('WorksController — comparisons + community-pr + source-validation end
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).not.toHaveBeenCalled();
+            ).toHaveBeenCalledWith('w-1');
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
