@@ -2386,7 +2386,7 @@
                 "title": "MCP-servers",
                 "subtitle": "Kies welke MCP-verbindingen deze agent kan gebruiken. Tenantbrede verbindingen worden overgeërfd, tenzij je ze hier overschrijft.",
                 "activeCount": "Actief: {count}",
-                "empty": "Geen MCP-verbindingen geconfigureerd. Voeg er een toe via Instellingen → Connections.",
+                "empty": "Geen MCP-verbindingen geconfigureerd. Voeg er een toe via Instellingen → Verbindingen.",
                 "inherited": "Overgeërfd",
                 "overridden": "Overschreven",
                 "connectionDisabled": "Verbinding uitgeschakeld",
@@ -2429,7 +2429,7 @@
                     "connectionDisabled": "Verbinding uitgeschakeld",
                     "revert": "Terugzetten naar overgeërfd",
                     "manage": "MCP-servers beheren",
-                    "empty": "Geen MCP-verbindingen geconfigureerd. Voeg er een toe via Instellingen → Connections."
+                    "empty": "Geen MCP-verbindingen geconfigureerd. Voeg er een toe via Instellingen → Verbindingen."
                 },
                 "repositories": {
                     "title": "Repositories",
@@ -2446,7 +2446,7 @@
                     "description": "Het runtimerecept waarmee deze agent draait. Alleen gepubliceerde omgevingen kunnen worden toegewezen.",
                     "none": "Geen (standaard)",
                     "manage": "Omgevingen beheren",
-                    "empty": "Nog geen gepubliceerde omgevingen. Maak er een aan via Instellingen → Environments.",
+                    "empty": "Nog geen gepubliceerde omgevingen. Maak er een aan via Instellingen → Omgevingen.",
                     "saved": "Omgeving bijgewerkt"
                 },
                 "initScript": {

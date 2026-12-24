@@ -2417,7 +2417,7 @@
                 "title": "Serveurs MCP",
                 "subtitle": "Choisissez les connexions MCP que cet agent peut utiliser. Les connexions de l'ensemble du locataire sont héritées, sauf modification ici.",
                 "activeCount": "Actives : {count}",
-                "empty": "Aucune connexion MCP configurée. Ajoutez-en une dans Paramètres → Connections.",
+                "empty": "Aucune connexion MCP configurée. Ajoutez-en une dans Paramètres → Connexions.",
                 "inherited": "Héritée",
                 "overridden": "Modifiée",
                 "connectionDisabled": "Connexion désactivée",
@@ -2460,7 +2460,7 @@
                     "connectionDisabled": "Connexion désactivée",
                     "revert": "Rétablir la valeur héritée",
                     "manage": "Gérer les serveurs MCP",
-                    "empty": "Aucune connexion MCP configurée. Ajoutez-en une dans Paramètres → Connections."
+                    "empty": "Aucune connexion MCP configurée. Ajoutez-en une dans Paramètres → Connexions."
                 },
                 "repositories": {
                     "title": "Dépôts",
@@ -2477,7 +2477,7 @@
                     "description": "La recette d'exécution avec laquelle cet agent fonctionne. Seuls les environnements publiés peuvent être assignés.",
                     "none": "Aucun (par défaut)",
                     "manage": "Gérer les environnements",
-                    "empty": "Aucun environnement publié pour l'instant. Créez-en un dans Paramètres → Environments.",
+                    "empty": "Aucun environnement publié pour l'instant. Créez-en un dans Paramètres → Environnements.",
                     "saved": "Environnement mis à jour"
                 },
                 "initScript": {

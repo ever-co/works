@@ -2386,7 +2386,7 @@
                 "title": "Serwery MCP",
                 "subtitle": "Wybierz, z których połączeń MCP może korzystać ten agent. Połączenia całego konta są dziedziczone, chyba że zostaną tu nadpisane.",
                 "activeCount": "Aktywne: {count}",
-                "empty": "Nie skonfigurowano połączeń MCP. Dodaj połączenie w Ustawienia → Connections.",
+                "empty": "Nie skonfigurowano połączeń MCP. Dodaj połączenie w Ustawienia → Połączenia.",
                 "inherited": "Dziedziczone",
                 "overridden": "Nadpisane",
                 "connectionDisabled": "Połączenie wyłączone",
@@ -2429,7 +2429,7 @@
                     "connectionDisabled": "Połączenie wyłączone",
                     "revert": "Przywróć wartość dziedziczoną",
                     "manage": "Zarządzaj serwerami MCP",
-                    "empty": "Nie skonfigurowano połączeń MCP. Dodaj połączenie w Ustawienia → Connections."
+                    "empty": "Nie skonfigurowano połączeń MCP. Dodaj połączenie w Ustawienia → Połączenia."
                 },
                 "repositories": {
                     "title": "Repozytoria",
@@ -2446,7 +2446,7 @@
                     "description": "Przepis na środowisko uruchomieniowe, w którym działa ten agent. Można przypisać tylko opublikowane środowiska.",
                     "none": "Brak (domyślnie)",
                     "manage": "Zarządzaj środowiskami",
-                    "empty": "Nie ma jeszcze opublikowanych środowisk. Utwórz środowisko w Ustawienia → Environments.",
+                    "empty": "Nie ma jeszcze opublikowanych środowisk. Utwórz środowisko w Ustawienia → Środowiska.",
                     "saved": "Środowisko zaktualizowane"
                 },
                 "initScript": {

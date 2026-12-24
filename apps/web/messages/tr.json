@@ -2386,7 +2386,7 @@
                 "title": "MCP sunucuları",
                 "subtitle": "Bu ajanın hangi MCP bağlantılarını kullanabileceğini seçin. Kiracının tamamı için geçerli bağlantılar, burada geçersiz kılınmadıkça devralınır.",
                 "activeCount": "{count} etkin",
-                "empty": "Yapılandırılmış MCP bağlantısı yok. Ayarlar → Connections bölümünden bir tane ekleyin.",
+                "empty": "Yapılandırılmış MCP bağlantısı yok. Ayarlar → Bağlantılar bölümünden bir tane ekleyin.",
                 "inherited": "Devralınan",
                 "overridden": "Geçersiz kılma",
                 "connectionDisabled": "Bağlantı devre dışı",
@@ -2429,7 +2429,7 @@
                     "connectionDisabled": "Bağlantı devre dışı",
                     "revert": "Devralınana sıfırla",
                     "manage": "MCP sunucularını yönet",
-                    "empty": "Yapılandırılmış MCP bağlantısı yok. Ayarlar → Connections bölümünden bir tane ekleyin."
+                    "empty": "Yapılandırılmış MCP bağlantısı yok. Ayarlar → Bağlantılar bölümünden bir tane ekleyin."
                 },
                 "repositories": {
                     "title": "Depolar",
@@ -2446,7 +2446,7 @@
                     "description": "Bu ajanın içinde çalıştığı çalışma zamanı tarifi. Yalnızca yayımlanmış ortamlar atanabilir.",
                     "none": "Yok (varsayılan)",
                     "manage": "Ortamları yönet",
-                    "empty": "Henüz yayımlanmış ortam yok. Ayarlar → Environments bölümünden bir tane oluşturun.",
+                    "empty": "Henüz yayımlanmış ortam yok. Ayarlar → Ortamlar bölümünden bir tane oluşturun.",
                     "saved": "Ortam güncellendi"
                 },
                 "initScript": {
@@ -4650,7 +4650,7 @@
                     "a1s3": "İnceleyin, sonra yayımlamadan önce dilediğinizi düzenleyin veya yeniden oluşturun.",
                     "q2": "GitHub'ı nasıl bağlarım?",
                     "a2": "Works'ünüzü depo olarak eşitlemek ve dağıtmak için bağlayın:",
-                    "a2s1": "Ayarlar → Entegrasyonlar’ı açın ve GitHub’da Bağla’ya tıklayın.",
+                    "a2s1": "Ayarlar → Entegrasyonlar’ı açın ve GitHub’da Bağlan’a tıklayın.",
                     "a2s2": "Ever Works’e izin verin ve bir hesap ya da kuruluş seçin.",
                     "a2s3": "Work’ünüzden eşitlenecek veya dağıtılacak depoyu seçin.",
                     "q3": "Öğeleri ürettikten sonra düzenleyebilir miyim?",

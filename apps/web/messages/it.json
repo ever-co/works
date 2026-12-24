@@ -2386,7 +2386,7 @@
                 "title": "Server MCP",
                 "subtitle": "Scegli quali connessioni MCP può usare questo agente. Le connessioni dell'intero tenant vengono ereditate, a meno che non vengano modificate qui.",
                 "activeCount": "Attive: {count}",
-                "empty": "Nessuna connessione MCP configurata. Aggiungine una in Impostazioni → Connections.",
+                "empty": "Nessuna connessione MCP configurata. Aggiungine una in Impostazioni → Connessioni.",
                 "inherited": "Ereditata",
                 "overridden": "Modificata",
                 "connectionDisabled": "Connessione disattivata",
@@ -2429,7 +2429,7 @@
                     "connectionDisabled": "Connessione disattivata",
                     "revert": "Ripristina al valore ereditato",
                     "manage": "Gestisci server MCP",
-                    "empty": "Nessuna connessione MCP configurata. Aggiungine una in Impostazioni → Connections."
+                    "empty": "Nessuna connessione MCP configurata. Aggiungine una in Impostazioni → Connessioni."
                 },
                 "repositories": {
                     "title": "Repository",
@@ -2446,7 +2446,7 @@
                     "description": "La ricetta di runtime con cui viene eseguito questo agente. Si possono assegnare solo ambienti pubblicati.",
                     "none": "Nessuno (predefinito)",
                     "manage": "Gestisci ambienti",
-                    "empty": "Ancora nessun ambiente pubblicato. Creane uno in Impostazioni → Environments.",
+                    "empty": "Ancora nessun ambiente pubblicato. Creane uno in Impostazioni → Ambienti.",
                     "saved": "Ambiente aggiornato"
                 },
                 "initScript": {

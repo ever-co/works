@@ -2386,7 +2386,7 @@
                 "title": "Server MCP",
                 "subtitle": "Pilih koneksi MCP mana yang dapat digunakan agen ini. Koneksi untuk seluruh tenant diwarisi kecuali ditimpa di sini.",
                 "activeCount": "{count} aktif",
-                "empty": "Belum ada koneksi MCP yang dikonfigurasi. Tambahkan di Pengaturan → Connections.",
+                "empty": "Belum ada koneksi MCP yang dikonfigurasi. Tambahkan di Pengaturan → Koneksi.",
                 "inherited": "Warisan",
                 "overridden": "Penimpaan",
                 "connectionDisabled": "Koneksi dinonaktifkan",
@@ -2429,7 +2429,7 @@
                     "connectionDisabled": "Koneksi dinonaktifkan",
                     "revert": "Setel ulang ke warisan",
                     "manage": "Kelola server MCP",
-                    "empty": "Belum ada koneksi MCP yang dikonfigurasi. Tambahkan di Pengaturan → Connections."
+                    "empty": "Belum ada koneksi MCP yang dikonfigurasi. Tambahkan di Pengaturan → Koneksi."
                 },
                 "repositories": {
                     "title": "Repositori",
@@ -2446,7 +2446,7 @@
                     "description": "Resep runtime tempat agen ini berjalan. Hanya lingkungan yang telah dipublikasikan yang dapat ditetapkan.",
                     "none": "Tidak ada (default)",
                     "manage": "Kelola lingkungan",
-                    "empty": "Belum ada lingkungan yang dipublikasikan. Buat satu di Pengaturan → Environments.",
+                    "empty": "Belum ada lingkungan yang dipublikasikan. Buat satu di Pengaturan → Lingkungan.",
                     "saved": "Lingkungan diperbarui"
                 },
                 "initScript": {

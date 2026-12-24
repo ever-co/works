@@ -2417,7 +2417,7 @@
                 "title": "MCP-Server",
                 "subtitle": "Wählen Sie aus, welche MCP-Verbindungen dieser Agent nutzen darf. Mandantenweite Verbindungen werden geerbt, sofern sie hier nicht überschrieben werden.",
                 "activeCount": "Aktiv: {count}",
-                "empty": "Keine MCP-Verbindungen konfiguriert. Fügen Sie eine unter Einstellungen → Connections hinzu.",
+                "empty": "Keine MCP-Verbindungen konfiguriert. Fügen Sie eine unter Einstellungen → Verbindungen hinzu.",
                 "inherited": "Geerbt",
                 "overridden": "Überschrieben",
                 "connectionDisabled": "Verbindung deaktiviert",
@@ -2460,7 +2460,7 @@
                     "connectionDisabled": "Verbindung deaktiviert",
                     "revert": "Auf geerbt zurücksetzen",
                     "manage": "MCP-Server verwalten",
-                    "empty": "Keine MCP-Verbindungen konfiguriert. Fügen Sie eine unter Einstellungen → Connections hinzu."
+                    "empty": "Keine MCP-Verbindungen konfiguriert. Fügen Sie eine unter Einstellungen → Verbindungen hinzu."
                 },
                 "repositories": {
                     "title": "Repositorys",
@@ -2477,7 +2477,7 @@
                     "description": "Das Laufzeitrezept, mit dem dieser Agent läuft. Es können nur veröffentlichte Umgebungen zugewiesen werden.",
                     "none": "Keine (Standard)",
                     "manage": "Umgebungen verwalten",
-                    "empty": "Noch keine veröffentlichten Umgebungen. Erstellen Sie eine unter Einstellungen → Environments.",
+                    "empty": "Noch keine veröffentlichten Umgebungen. Erstellen Sie eine unter Einstellungen → Umgebungen.",
                     "saved": "Umgebung aktualisiert"
                 },
                 "initScript": {
@@ -3395,7 +3395,7 @@
                 "loading": "Repositorys werden geladen…",
                 "loadError": "Ihre Repositorys konnten nicht geladen werden.",
                 "empty": "Noch keine Repositorys in Ihrer Registry.",
-                "emptyLink": "Fügen Sie eines unter Einstellungen → Repositorys hinzu"
+                "emptyLink": "Fügen Sie eines unter Einstellungen → Repositories hinzu"
             },
             "proposeUpstream": {
                 "action": "Dem Upstream-Projekt vorschlagen",

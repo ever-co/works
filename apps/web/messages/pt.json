@@ -2386,7 +2386,7 @@
                 "title": "Servidores MCP",
                 "subtitle": "Escolha quais conexões MCP este agente pode usar. As conexões de toda a conta são herdadas, a menos que sejam substituídas aqui.",
                 "activeCount": "Ativas: {count}",
-                "empty": "Nenhuma conexão MCP configurada. Adicione uma em Configurações → Connections.",
+                "empty": "Nenhuma conexão MCP configurada. Adicione uma em Configurações → Conexões.",
                 "inherited": "Herdada",
                 "overridden": "Substituída",
                 "connectionDisabled": "Conexão desativada",
@@ -2429,7 +2429,7 @@
                     "connectionDisabled": "Conexão desativada",
                     "revert": "Redefinir para herdado",
                     "manage": "Gerenciar servidores MCP",
-                    "empty": "Nenhuma conexão MCP configurada. Adicione uma em Configurações → Connections."
+                    "empty": "Nenhuma conexão MCP configurada. Adicione uma em Configurações → Conexões."
                 },
                 "repositories": {
                     "title": "Repositórios",
@@ -2446,7 +2446,7 @@
                     "description": "A receita do ambiente em que este agente é executado. Somente ambientes publicados podem ser atribuídos.",
                     "none": "Nenhum (padrão)",
                     "manage": "Gerenciar ambientes",
-                    "empty": "Ainda não há ambientes publicados. Crie um em Configurações → Environments.",
+                    "empty": "Ainda não há ambientes publicados. Crie um em Configurações → Ambientes.",
                     "saved": "Ambiente atualizado"
                 },
                 "initScript": {
