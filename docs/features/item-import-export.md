@@ -115,6 +115,8 @@ A row is an item you already have when it has that item's `slug`, its `source_ur
 
 Different names can lead to the same slug: "C", "C++" and "C#" all give `c`. The first one gets `c` and the next ones `c-2` and `c-3`, so none of them takes the place of another. Two rows with one name and two source URLs are two items as well. A name without Latin letters gets a slug such as `item-3f9a1c07be`. Importing the same file again finds the same items by their source URL.
 
+When the signs disagree, the `slug` counts first, then the source URL together with the name, then the name, then the source URL alone. With `Update existing items` each item is written once per file: a second row for the same item is reported with its row number and not written, and a row with another name becomes an item of its own.
+
 ### Header aliases
 
 You do not have to rename your spreadsheet's headers before uploading. The auto-mapper matches these (case-insensitive, whitespace-trimmed), and you can override anything it gets wrong in the wizard's Mapping step:

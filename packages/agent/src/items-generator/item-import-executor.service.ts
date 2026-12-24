@@ -154,6 +154,7 @@ export class ItemImportExecutorService {
         const identities = new ImportIdentities(
             existingItems,
             validRows.map((row) => row.data),
+            input.duplicate_strategy,
         );
 
         for (const row of validRows) {
@@ -168,9 +169,16 @@ export class ItemImportExecutorService {
                 });
                 continue;
             }
-            const { slug, duplicate } = identities.identify(revalidated.data);
+            const { slug, duplicate, isRepeat } = identities.identify(revalidated.data);
             if (duplicate && input.duplicate_strategy === 'skip') {
                 skippedCount += 1;
+                continue;
+            }
+            if (isRepeat) {
+                errors.push({
+                    rowIndex: row.rowIndex,
+                    message: `Not written: an earlier row of the file is the same item ("${slug}")`,
+                });
                 continue;
             }
 
@@ -208,11 +216,7 @@ export class ItemImportExecutorService {
                 });
             }
         };
-        // An update can aim at an item that this file adds, so the new items go first.
-        const creates = plan.filter((entry) => entry.kind === 'create');
-        const updates = plan.filter((entry) => entry.kind === 'update');
-        await pMap(creates, writeEntry, { concurrency: WRITE_CONCURRENCY });
-        await pMap(updates, writeEntry, { concurrency: WRITE_CONCURRENCY });
+        await pMap(plan, writeEntry, { concurrency: WRITE_CONCURRENCY });
 
         const wrote = createdCount + updatedCount;
         if (wrote === 0) {

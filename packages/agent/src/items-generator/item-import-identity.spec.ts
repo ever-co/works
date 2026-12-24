@@ -1,14 +1,21 @@
 import { ImportIdentities, type ImportExistingItem } from './item-import-identity';
-import type { ImportRowData } from './item-import-export.types';
+import type { ImportDuplicateStrategy, ImportRowData } from './item-import-export.types';
 
 const ATLAS = { slug: 'atlas', name: 'Atlas', source_url: 'https://atlas.example.com' };
+const EXCEL = { slug: 'excel', name: 'Excel', source_url: 'https://excel.example.com' };
+const WORD = { slug: 'word', name: 'Word', source_url: 'https://word.example.com' };
+const OFFICE = 'https://office.example.com';
 
 function row(name: string, sourceUrl: string, slug?: string): ImportRowData {
     return { name, description: 'd', source_url: sourceUrl, slug };
 }
 
-function identify(existing: ImportExistingItem[], rows: ImportRowData[]) {
-    const identities = new ImportIdentities(existing, rows);
+function identify(
+    existing: ImportExistingItem[],
+    rows: ImportRowData[],
+    strategy?: ImportDuplicateStrategy,
+) {
+    const identities = new ImportIdentities(existing, rows, strategy);
     return rows.map((entry) => identities.identify(entry));
 }
 
@@ -24,7 +31,7 @@ describe('ImportIdentities', () => {
 
         expect(identity).toEqual({
             slug: 'atlas',
-            duplicate: { source_url: ATLAS.source_url },
+            duplicate: { slug: 'atlas', source_url: ATLAS.source_url },
         });
     });
 
@@ -91,10 +98,71 @@ describe('ImportIdentities', () => {
 
         expect(identities).toEqual([
             { slug: 'new' },
-            { slug: 'new', duplicate: { source_url: 'https://new.example.com' } },
+            { slug: 'new', duplicate: { slug: 'new', source_url: 'https://new.example.com' } },
             { slug: 'shared' },
             { slug: 'shared', duplicate: { slug: 'shared' } },
         ]);
+    });
+
+    it('goes by the name when the source URL is the one of another item', () => {
+        const [identity] = identify([EXCEL, WORD], [row('Excel', WORD.source_url)]);
+
+        expect(identity).toEqual({ slug: 'excel', duplicate: { slug: 'excel' } });
+    });
+
+    describe('with the update strategy', () => {
+        const placesOf = (existing: ImportExistingItem[], rows: ImportRowData[]) =>
+            identify(existing, rows, 'update').map(({ slug, duplicate, isRepeat }) => {
+                if (isRepeat) {
+                    return `repeat ${slug}`;
+                }
+                return duplicate ? `update ${slug}` : `create ${slug}`;
+            });
+
+        it.each([
+            [
+                'two items that get one source URL',
+                [row('Excel', OFFICE), row('Word', OFFICE)],
+                ['update excel', 'update word'],
+            ],
+            [
+                'two items that swap their source URLs',
+                [row('Excel', WORD.source_url), row('Word', EXCEL.source_url)],
+                ['update excel', 'update word'],
+            ],
+            [
+                'an item that moves and a new one at its old source URL',
+                [row('Excel', OFFICE), row('Slides', EXCEL.source_url)],
+                ['update excel', 'create slides'],
+            ],
+            [
+                'the same with the new one first',
+                [row('Slides', EXCEL.source_url), row('Excel', OFFICE)],
+                ['create slides', 'update excel'],
+            ],
+            [
+                'a new name at the source URL of an item',
+                [row('Excel 365', EXCEL.source_url)],
+                ['update excel'],
+            ],
+            [
+                'new items that share a source URL',
+                [row('Forms', OFFICE), row('Slides', OFFICE), row('Teams', OFFICE)],
+                ['create forms', 'create slides', 'create teams'],
+            ],
+            [
+                'one item twice',
+                [row('Excel', EXCEL.source_url), row(' excel', EXCEL.source_url)],
+                ['update excel', 'repeat excel'],
+            ],
+            [
+                'one slug for two names',
+                [row('Excel', OFFICE, 'excel'), row('Slides', 'https://s.example.com', 'excel')],
+                ['update excel', 'create excel-2'],
+            ],
+        ])('%s', (_case, rows, places) => {
+            expect(placesOf([EXCEL, WORD], rows)).toEqual(places);
+        });
     });
 
     it('gives names without Latin letters a slug each, the same one every time', () => {

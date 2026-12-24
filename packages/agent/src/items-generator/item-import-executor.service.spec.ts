@@ -368,6 +368,7 @@ describe('ItemImportExecutorService', () => {
         async function importInto(
             items: Array<{ slug: string; name: string; source_url: string }>,
             duplicate_strategy: 'skip' | 'update',
+            rows = FILE_ROWS,
         ) {
             const written: Array<{ slug: string; name: string; source_url: string }> = [];
             const repo = makeDataRepo({
@@ -382,7 +383,7 @@ describe('ItemImportExecutorService', () => {
                 itemImportService,
             );
             const result = await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
-                rows: FILE_ROWS,
+                rows,
                 duplicate_strategy,
             });
             return { result, written };
@@ -399,6 +400,19 @@ describe('ItemImportExecutorService', () => {
                 'same-name-2',
             ]);
             expect(new Set(written.map((item) => item.slug)).size).toBe(6);
+        });
+
+        it('writes an item once and reports a further row for it', async () => {
+            const { result, written } = await importInto([], 'update', [
+                row(0, { name: 'Atlas', source_url: 'https://a.test', description: 'first' }),
+                row(1, { name: 'Atlas', source_url: 'https://a.test', description: 'second' }),
+            ]);
+
+            expect(written).toEqual([expect.objectContaining({ description: 'first' })]);
+            expect(result).toMatchObject({ created: 1, updated: 0 });
+            expect(result.errors).toEqual([
+                { rowIndex: 1, message: expect.stringContaining('the same item ("atlas")') },
+            ]);
         });
 
         it('stays the same items when the file is imported again', async () => {

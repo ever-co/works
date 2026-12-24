@@ -1,6 +1,10 @@
 import type { ItemData } from '@ever-works/contracts';
 import { slugifyOrHash, slugifyText } from '../utils/text.utils';
-import type { ImportDuplicateMatch, ImportRowData } from './item-import-export.types';
+import type {
+    ImportDuplicateMatch,
+    ImportDuplicateStrategy,
+    ImportRowData,
+} from './item-import-export.types';
 
 export type ImportExistingItem = Pick<ItemData, 'slug' | 'source_url'> & { name?: string };
 
@@ -8,6 +12,8 @@ export interface ImportRowIdentity {
     /** The place of the row: the item it duplicates, or a slug nobody uses yet. */
     slug: string;
     duplicate?: ImportDuplicateMatch;
+    /** The item was already written by an earlier row of this file, which must not be lost. */
+    isRepeat?: boolean;
 }
 
 interface Holder {
@@ -16,10 +22,23 @@ interface Holder {
     isFromFile: boolean;
 }
 
+type FileRow = Pick<ImportRowData, 'name' | 'slug' | 'source_url'>;
+
 function comparableName(name: string | undefined): string {
     return String(name ?? '')
         .trim()
         .toLowerCase();
+}
+
+function slugVariant(slug: string, variant: number): string {
+    if (variant === 1) {
+        return slug;
+    }
+    return `${slug}-${variant}`;
+}
+
+function nameWithUrl(name: string | undefined, sourceUrl: string | undefined): string {
+    return JSON.stringify([comparableName(name), sourceUrl]);
 }
 
 /**
@@ -29,75 +48,123 @@ function comparableName(name: string | undefined): string {
  * A row is an item that exists when it has its slug, its source URL or, without a slug of its own,
  * its name. Two different names can still lead to one slug ("C", "C++" and "C#", or two Russian
  * names), and then the later row gets the next free number instead of the place of the other item.
+ *
+ * With the `update` strategy a duplicate is written over the item, so there each item takes one
+ * row of the file at most: a further row with the same name is a repeat, one with another name is
+ * an item of its own.
  */
 export class ImportIdentities {
     private readonly holders = new Map<string, Holder>();
     private readonly slugsByUrl = new Map<string, string[]>();
-    private readonly urlsInFile: ReadonlySet<string>;
     private readonly slugsInFile: ReadonlySet<string>;
+    private readonly namesInFile: ReadonlySet<string>;
+    private readonly namesWithUrlInFile: ReadonlySet<string>;
 
     constructor(
         existingItems: ReadonlyArray<ImportExistingItem>,
-        rows: ReadonlyArray<Pick<ImportRowData, 'slug' | 'source_url'>>,
+        rows: ReadonlyArray<FileRow>,
+        private readonly strategy: ImportDuplicateStrategy = 'skip',
     ) {
         for (const item of existingItems) {
             if (item.slug) {
                 this.addHolder(item.slug, item.name, item.source_url, false);
             }
         }
-        this.urlsInFile = new Set(rows.flatMap((row) => row.source_url || []));
-        this.slugsInFile = new Set(rows.flatMap((row) => row.slug || []));
+        this.slugsInFile = new Set(rows.map((row) => slugifyText(row.slug ?? '')));
+        this.namesInFile = new Set(rows.map((row) => comparableName(row.name)));
+        this.namesWithUrlInFile = new Set(rows.map((row) => nameWithUrl(row.name, row.source_url)));
     }
 
-    /** Which item the row is. Its place is taken for the rows after it, so call it once per row. */
+    /** Which item the row is. A row that is written counts for the rows after it, so ask once. */
     identify(row: ImportRowData): ImportRowIdentity {
         const identity = this.decide(row);
-        this.addHolder(identity.slug, row.name, row.source_url, true);
+        const isSkipped = identity.duplicate !== undefined && this.strategy === 'skip';
+        if (!isSkipped && !identity.isRepeat) {
+            this.addHolder(identity.slug, row.name, row.source_url, true);
+        }
         return identity;
     }
 
     private decide(row: ImportRowData): ImportRowIdentity {
         const ownSlug = row.slug ? slugifyText(row.slug) : '';
-        if (ownSlug && this.holders.has(ownSlug)) {
-            return { slug: ownSlug, duplicate: this.matchOf(row, ownSlug) };
-        }
-
         const wantedSlug = ownSlug || slugifyOrHash(row.name, 'item');
-        const slugOfUrl = this.slugWithUrlOf(row, wantedSlug);
-        if (slugOfUrl) {
-            return { slug: slugOfUrl, duplicate: this.matchOf(row, wantedSlug) };
+
+        for (const slug of this.itemsLike(row, ownSlug, wantedSlug)) {
+            const duplicate = this.matchOf(row, slug);
+            if (!this.isWritten(slug)) {
+                return { slug, duplicate };
+            }
+            if (this.hasNameOf(slug, row)) {
+                return { slug, duplicate, isRepeat: true };
+            }
         }
-        if (ownSlug) {
-            return { slug: ownSlug };
-        }
-        return this.identifyByName(row, wantedSlug);
+        return { slug: this.freeSlug(wantedSlug, ownSlug) };
     }
 
-    private identifyByName(row: ImportRowData, wantedSlug: string): ImportRowIdentity {
-        let candidate = wantedSlug;
-        for (let variant = 2; ; variant += 1) {
+    /** The items the row can be, the surest one first. */
+    private itemsLike(row: ImportRowData, ownSlug: string, wantedSlug: string): string[] {
+        const found: string[] = [];
+        if (this.holders.has(ownSlug)) {
+            found.push(ownSlug);
+        }
+
+        const withUrl = this.slugsByUrl.get(row.source_url) ?? [];
+        const withUrlAndName = withUrl.filter((slug) => this.hasNameOf(slug, row));
+        found.push(...withUrlAndName.filter((slug) => !this.isWritten(slug)));
+        found.push(...withUrlAndName.filter((slug) => this.isWritten(slug)));
+
+        const withName = ownSlug ? undefined : this.slugKnownByName(row, wantedSlug);
+        if (withName) {
+            found.push(withName);
+        }
+
+        const withUrlOnly = withUrl.filter((slug) => this.canBeRenamed(slug));
+        if (withUrlOnly.includes(wantedSlug)) {
+            found.push(wantedSlug);
+        }
+        found.push(...withUrlOnly.toReversed());
+        return found;
+    }
+
+    private isWritten(slug: string): boolean {
+        return this.strategy === 'update' && this.holders.get(slug)?.isFromFile === true;
+    }
+
+    private hasNameOf(slug: string, row: ImportRowData): boolean {
+        return comparableName(this.holders.get(slug)?.name) === comparableName(row.name);
+    }
+
+    /** An update gives the item the row's name, so it leaves an item whose name is in the file. */
+    private canBeRenamed(slug: string): boolean {
+        if (this.strategy !== 'update') {
+            return true;
+        }
+        return !this.namesInFile.has(comparableName(this.holders.get(slug)?.name));
+    }
+
+    private slugKnownByName(row: ImportRowData, wantedSlug: string): string | undefined {
+        for (let variant = 1; ; variant += 1) {
+            const candidate = slugVariant(wantedSlug, variant);
             const holder = this.holders.get(candidate);
-            const isFree = !holder && !this.slugsInFile.has(candidate);
-            if (isFree) {
-                return { slug: candidate };
-            }
             if (holder && this.isKnownByName(holder, row)) {
-                return { slug: candidate, duplicate: { slug: candidate } };
+                return candidate;
             }
-            candidate = `${wantedSlug}-${variant}`;
+            if (!holder && !this.slugsInFile.has(candidate)) {
+                return undefined;
+            }
         }
     }
 
     /**
      * An item of the Work with the name of the row is the same item with a new source URL, unless
-     * the file has a row for that item's own URL. Two rows of one file with one name and two URLs
-     * are two items.
+     * the file has another row with that name and the item's own URL. Two rows of one file with one
+     * name and two URLs are two items.
      */
     private isKnownByName(holder: Holder, row: ImportRowData): boolean {
         if (holder.isFromFile) {
             return false;
         }
-        if (holder.sourceUrl && this.urlsInFile.has(holder.sourceUrl)) {
+        if (this.namesWithUrlInFile.has(nameWithUrl(row.name, holder.sourceUrl))) {
             return false;
         }
         if (holder.name === undefined) {
@@ -106,27 +173,20 @@ export class ImportIdentities {
         return comparableName(holder.name) === comparableName(row.name);
     }
 
-    /** Several items can share a source URL. The one with the name or the slug of the row wins. */
-    private slugWithUrlOf(row: ImportRowData, wantedSlug: string): string | undefined {
-        const slugs = this.slugsByUrl.get(row.source_url) ?? [];
-        const withSameName = slugs.find(
-            (slug) => comparableName(this.holders.get(slug)?.name) === comparableName(row.name),
-        );
-        if (withSameName) {
-            return withSameName;
+    /** The first slug nobody uses. One that a row of the file asks for is left to that row. */
+    private freeSlug(wantedSlug: string, ownSlug: string): string {
+        for (let variant = 1; ; variant += 1) {
+            const candidate = slugVariant(wantedSlug, variant);
+            const isAskedFor = candidate !== ownSlug && this.slugsInFile.has(candidate);
+            if (!this.holders.has(candidate) && !isAskedFor) {
+                return candidate;
+            }
         }
-        if (slugs.includes(wantedSlug)) {
-            return wantedSlug;
-        }
-        return slugs[slugs.length - 1];
     }
 
     private matchOf(row: ImportRowData, slug: string): ImportDuplicateMatch {
-        const match: ImportDuplicateMatch = {};
-        if (this.holders.has(slug)) {
-            match.slug = slug;
-        }
-        if (this.slugsByUrl.has(row.source_url)) {
+        const match: ImportDuplicateMatch = { slug };
+        if (this.slugsByUrl.get(row.source_url)?.includes(slug)) {
             match.source_url = row.source_url;
         }
         return match;
@@ -138,12 +198,14 @@ export class ImportIdentities {
         sourceUrl: string | undefined,
         isFromFile: boolean,
     ): void {
-        this.holders.set(slug, { name, sourceUrl, isFromFile });
-        if (!sourceUrl) {
-            return;
+        const formerUrl = this.holders.get(slug)?.sourceUrl;
+        if (formerUrl) {
+            const others = this.slugsByUrl.get(formerUrl)?.filter((other) => other !== slug);
+            this.slugsByUrl.set(formerUrl, others ?? []);
         }
-        const slugs = this.slugsByUrl.get(sourceUrl) ?? [];
-        if (!slugs.includes(slug)) {
+        this.holders.set(slug, { name, sourceUrl, isFromFile });
+        if (sourceUrl) {
+            const slugs = this.slugsByUrl.get(sourceUrl) ?? [];
             this.slugsByUrl.set(sourceUrl, [...slugs, slug]);
         }
     }
