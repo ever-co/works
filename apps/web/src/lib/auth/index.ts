@@ -138,7 +138,10 @@ function isNetworkError(error: unknown): boolean {
     return error instanceof TypeError && error.message === 'fetch failed';
 }
 
-const getAuthFromCookieImpl = async (redirectOnDemoExpiry: boolean): Promise<AuthUser | null> => {
+const getAuthFromCookieImpl = async (
+    redirectOnDemoExpiry: boolean,
+    throwsWithoutAnswer = false,
+): Promise<AuthUser | null> => {
     const auth = await getAuthFromRequest();
     if (!auth.isAuthenticated || auth.isExpired) {
         return null;
@@ -167,7 +170,7 @@ const getAuthFromCookieImpl = async (redirectOnDemoExpiry: boolean): Promise<Aut
         return normalizeProfileUser(await authAPI.getProfile());
     } catch (error) {
         if (await clearAuthCookieOnUnauthorized(error, redirectOnDemoExpiry)) return null;
-        if (isNetworkError(error)) {
+        if (!throwsWithoutAnswer && isNetworkError(error)) {
             console.warn(
                 'API unreachable during auth validation (opaque token); treating session as unauthenticated.',
             );
@@ -203,6 +206,13 @@ export const getAuthFromCookie = cache(() => getAuthFromCookieImpl(true));
  * demo-expiry route handler checks with it too, on its way there.
  */
 export const getAuthFromCookieOnSignIn = cache(() => getAuthFromCookieImpl(false));
+
+/**
+ * {@link getAuthFromCookie} for the guest start: identical, except it throws when the API does not
+ * answer. `null` means there that a new guest is needed, and that guest's session would replace a
+ * good one.
+ */
+export const getAuthFromCookieOrThrow = cache(() => getAuthFromCookieImpl(true, true));
 
 export const getAuthFromAPI = cache(getAuthFromAPIImpl);
 

@@ -11141,6 +11141,7 @@
             "forbidden": "Bị cấm: Bạn không có quyền thực hiện hành động này.",
             "serverError": "Lỗi máy chủ: {message}",
             "unexpected": "Đã xảy ra lỗi máy chủ không mong muốn.",
+            "noAnswer": "Máy chủ không phản hồi. Hãy thử lại sau giây lát.",
             "apiError": "Lỗi API: {status} {statusText}",
             "loginFailed": "Đăng nhập thất bại",
             "registerFailed": "Đăng ký thất bại",

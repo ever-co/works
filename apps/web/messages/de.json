@@ -11140,6 +11140,7 @@
             "forbidden": "Verboten: Sie haben keine Berechtigung für diese Aktion.",
             "serverError": "Serverfehler: {message}",
             "unexpected": "Unerwarteter Serverfehler aufgetreten.",
+            "noAnswer": "Der Server hat nicht geantwortet. Versuchen Sie es gleich noch einmal.",
             "apiError": "API-Fehler: {status} {statusText}",
             "loginFailed": "Anmeldung fehlgeschlagen",
             "registerFailed": "Registrierung fehlgeschlagen",
