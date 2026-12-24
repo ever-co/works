@@ -2,6 +2,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import * as fs from 'node:fs';
 import * as crypto from 'node:crypto';
+import type { Socket } from 'node:net';
 import git from 'isomorphic-git';
 import { Agent as HttpAgent } from 'node:http';
 import { Agent as HttpsAgent } from 'node:https';
@@ -53,8 +54,25 @@ const GIT_HTTP_TIMEOUT_MS = Number(process.env.GIT_HTTP_TIMEOUT_MS ?? 300_000);
  */
 export const ADD_ALL_BATCH_SIZE = 500;
 
-const gitHttpAgent = new HttpAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS });
-const gitHttpsAgent = new HttpsAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS });
+/**
+ * Makes `GIT_HTTP_TIMEOUT_MS` hold on a connection that is used again, too.
+ *
+ * While a connection waits for its next request, Node lowers its deadline to the keep-alive time the server
+ * announced, less one second, and does not raise it when the next request takes the connection. After
+ * `Keep-Alive: timeout=5` a push had four seconds to be answered, then counted as timed out and went out
+ * again. Only the connection in use gets our deadline back: a waiting one still closes before the server does.
+ */
+function keepTimeoutOnReuse<GitAgent extends HttpAgent>(agent: GitAgent): GitAgent {
+	const reuseSocket = agent.reuseSocket.bind(agent);
+	agent.reuseSocket = (socket, request) => {
+		reuseSocket(socket, request);
+		(socket as Socket).setTimeout(GIT_HTTP_TIMEOUT_MS || 0);
+	};
+	return agent;
+}
+
+const gitHttpAgent = keepTimeoutOnReuse(new HttpAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS }));
+const gitHttpsAgent = keepTimeoutOnReuse(new HttpsAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS }));
 
 /**
  * Drop-in replacement for the raw `isomorphic-git/http/node` client that injects the agents above.
