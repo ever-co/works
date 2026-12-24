@@ -10,6 +10,15 @@ const REACT_HIDDEN_ERROR_TEXTS = [
     'An error occurred in the Server Components render.',
 ] as const;
 
+/**
+ * Next's texts for a server action the web app did not answer: something in front of it did, or
+ * the page was opened before a new version. English in every language.
+ */
+const NEXT_UNANSWERED_ACTION_TEXTS = [
+    /^An unexpected response was received from the server\.$/,
+    /^Server Action "[^"]*" was not found on the server\./,
+] as const;
+
 /** The `digest` of a `redirect()` or `notFound()` thrown on the server starts with this. */
 const NEXT_SIGNAL_DIGEST_PREFIX = 'NEXT_';
 
@@ -22,6 +31,10 @@ function isNextSignal(error: Error): boolean {
 
 function isReactHiddenErrorText(message: string): boolean {
     return REACT_HIDDEN_ERROR_TEXTS.some((text) => message.includes(text));
+}
+
+function isUnansweredActionText(message: string): boolean {
+    return NEXT_UNANSWERED_ACTION_TEXTS.some((text) => text.test(message));
 }
 
 /**
@@ -46,5 +59,6 @@ export function readableErrorMessage(error: unknown, fallback: string): string {
     if (error.message.trim() === '') return fallback;
     if (isHiddenServerError(error)) return fallback;
     if (isLostConnection(error)) return fallback;
+    if (isUnansweredActionText(error.message)) return fallback;
     return error.message;
 }
