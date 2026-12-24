@@ -17,6 +17,8 @@ import { Work } from '../../entities/work.entity';
 import { Mission } from '../../entities/mission.entity';
 import { User } from '../../entities/user.entity';
 import { WorkProposal } from '../../entities/work-proposal.entity';
+import { WorkGenerationHistory } from '../../entities/work-generation-history.entity';
+import { GenerateStatusType } from '../../entities/types';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { config } from '../../config';
 import { redactGenerationText } from '../../utils/error-text-redaction';
@@ -686,6 +688,18 @@ export class WorkRepository {
             // row wraps it. `updateWork` refuses to let the column drift.
             return typeof data.owner === 'string' && data.owner.toLowerCase() === targetOwner;
         });
+    }
+
+    /**
+     * Whether a generation run of this Work ever finished well, as its history records it. The
+     * website create reads it for a Work from before the website record: such a Work had a
+     * website, so a repository it finds under that name is not taken for somebody else's.
+     */
+    async hasFinishedGeneration(workId: string): Promise<boolean> {
+        const finished = await this.repository.manager.count(WorkGenerationHistory, {
+            where: { workId, status: GenerateStatusType.GENERATED },
+        });
+        return finished > 0;
     }
 
     /**
