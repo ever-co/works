@@ -224,6 +224,12 @@ vi.mock('@ever-works/agent/app-works', async () => {
 // `beforeAll`: 4-6 s of the ~11 s that import still took locally. With it mocked, the import takes
 // ~1-1.7 s. Stage run 41605694347 timed the original import out at 120 s.
 vi.mock('@ever-works/agent/utils', async () => ({
+    // The REAL list of files (dependency-free source module), like the brief above.
+    attachedFilesBlock: (
+        await vi.importActual<typeof import('../../../agent/src/utils/attached-files')>(
+            '../../../agent/src/utils/attached-files',
+        )
+    ).attachedFilesBlock,
     neutralizeUntrustedLine: (
         await vi.importActual<typeof import('../../../agent/src/utils/untrusted-content')>(
             '../../../agent/src/utils/untrusted-content',
@@ -275,7 +281,10 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
         updateGateResults: ReturnType<typeof vi.fn>;
     };
     let runner: { execute: ReturnType<typeof vi.fn>; checkBudget: ReturnType<typeof vi.fn> };
-    let tasks: { getOne: ReturnType<typeof vi.fn> };
+    let tasks: {
+        getOne: ReturnType<typeof vi.fn>;
+        describeInputFiles: ReturnType<typeof vi.fn>;
+    };
     let taskChat: { post: ReturnType<typeof vi.fn> };
     let gateRunner: { runChecks: ReturnType<typeof vi.fn> };
     let gateJudge: { judge: ReturnType<typeof vi.fn> };
@@ -343,7 +352,7 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
             // default so non-budget tests never trip on it.
             checkBudget: vi.fn().mockResolvedValue({ allowed: true, reason: 'no-budget' }),
         };
-        tasks = { getOne: vi.fn() };
+        tasks = { getOne: vi.fn(), describeInputFiles: vi.fn().mockResolvedValue([]) };
         taskChat = { post: vi.fn().mockResolvedValue(undefined) };
         gateRunner = { runChecks: vi.fn() };
         // Judgment layer G2 — the judge never has an opinion unless a test
@@ -590,6 +599,47 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
             // Author-written fields sit inside the nonce-fenced Task brief.
             expect(arg.immediateInput).toMatch(/<task_brief id="[0-9a-f]{12}">\nTitle: /);
             expect(arg.immediateInput).toMatch(/Task to accomplish/);
+        });
+    });
+
+    describe('the files of the Task', () => {
+        const input = (): string => runner.execute.mock.calls[0][0].immediateInput;
+
+        it('names them after the brief, outside of it', async () => {
+            tasks.describeInputFiles.mockResolvedValueOnce([
+                { filename: 'offer.pdf', mimeType: 'application/pdf', sizeBytes: 2048 },
+            ]);
+
+            await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+            expect(tasks.describeInputFiles).toHaveBeenCalledWith(OWNER, OWNED_TASK_ID);
+            const [brief, files] = input().split('</task_brief');
+            expect(brief).not.toContain('offer.pdf');
+            expect(files).toContain('belong to this Task');
+            expect(files).toContain('- offer.pdf (application/pdf, 2048 bytes)');
+        });
+
+        it('says nothing about files when the Task has none', async () => {
+            await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+            expect(input()).not.toContain('attached_files');
+        });
+
+        it('runs with the brief alone when the files cannot be read', async () => {
+            tasks.describeInputFiles.mockRejectedValueOnce(new Error('Method not allowed'));
+
+            const result = await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+            expect(result).toMatchObject({ status: 'completed' });
+            expect(input()).toContain('Owned Task');
+        });
+
+        it('does not ask for them in a REVIEW run', async () => {
+            isAgentReviewRunScopeMock.mockReturnValue(true);
+
+            await registeredConfig.run(basePayload(OWNED_TASK_ID));
+
+            expect(tasks.describeInputFiles).not.toHaveBeenCalled();
         });
     });
 
