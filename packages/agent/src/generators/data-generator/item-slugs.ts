@@ -29,6 +29,24 @@ const isSameName: ItemMatch = (one, other) => {
     return name !== '' && name === comparableText(other.name);
 };
 
+/**
+ * A name without what is often written in two ways: "Next.js" and "NextJS", "Acme, Inc." and
+ * "Acme Inc", "Café" and "Cafe". `+` and `#` stay, because "C", "C++" and "C#" are different.
+ */
+function plainName(name: string | undefined): string {
+    return comparableText(name)
+        .normalize('NFD')
+        .replace(/(\p{Script=Latin})\p{M}+/gu, '$1')
+        .normalize('NFC')
+        .replace(/(?<!\d)\.|\.(?!\d)/g, '')
+        .replace(/[^\p{L}\p{M}\p{N}+#.]/gu, '');
+}
+
+const isSimilarName: ItemMatch = (one, other) => {
+    const name = plainName(one.name);
+    return name !== '' && name === plainName(other.name);
+};
+
 const isSameSource: ItemMatch = (one, other) => {
     const source = normalizeUrl(String(one.source_url ?? ''));
     return source !== '' && source === normalizeUrl(String(other.source_url ?? ''));
@@ -46,7 +64,13 @@ const isSameNameAndSource: ItemMatch = (one, other) =>
     isSameName(one, other) && isSameSource(one, other);
 
 /** From the surest sign that two items are one to the weakest. */
-const MATCHES: readonly ItemMatch[] = [isSameNameAndSource, isSameName, isSameSource, isRenamed];
+const MATCHES: readonly ItemMatch[] = [
+    isSameNameAndSource,
+    isSameName,
+    isSameSource,
+    isRenamed,
+    isSimilarName,
+];
 
 export function slugOfItem(item: SluggedItem): string {
     return slugifyText(item.slug || item.name || '');
@@ -91,8 +115,21 @@ class ExistingItems {
     /** The slugs an item may have been stored under before. */
     placesOf(item: SluggedItem): string[] {
         const base = baseSlugOf(item);
-        const places = [base, slugOfItem(item), ...(this.variants.get(base) ?? [])];
+        const copies = (this.variants.get(base) ?? []).filter((slug) =>
+            this.isCopyFor(item, base, slug),
+        );
+        const places = [base, slugOfItem(item), ...copies];
         return places.filter((slug) => slug !== '' && this.bySlug.has(slug));
+    }
+
+    /**
+     * `c-2` of "C#" got its number because `c` was taken. The number of `windows-11` belongs to the
+     * name "Windows 11", so that slug is no place for an item called "Windows".
+     */
+    private isCopyFor(item: SluggedItem, base: string, slug: string): boolean {
+        const existing = this.bySlug.get(slug) ?? {};
+        const slugOfName = baseSlugOf({ name: existing.name });
+        return slugOfName === base || isSimilarName(existing, item);
     }
 }
 
@@ -102,8 +139,8 @@ class ExistingItems {
  * Different names can lead to one slug: "C", "C++" and "C#" all give `c`, and a name without a
  * Latin letter gives none. Such an item gets a slug of its own (`c-2`, `item-<hash>`), so it never
  * takes the place of another one. An item the Work has already is known again by its name, its
- * source, or by its slug and description, and keeps its slug. Two items of one run with the same name are one
- * item, also when the run found two addresses for it.
+ * source, or by its slug and description, and keeps its slug. Two items of one run with the same
+ * name are one item, also when the run found two addresses for it.
  */
 export function assignItemSlugs(
     items: readonly SluggedItem[],
@@ -115,7 +152,7 @@ export function assignItemSlugs(
 
     const isOpenTo = (slug: string, item: SluggedItem): boolean => {
         const holder = takenBy.get(slug);
-        return !holder || isSameName(holder, item);
+        return !holder || isSameName(holder, item) || isSimilarName(holder, item);
     };
     const place = (index: number, slug: string): void => {
         slugs.set(index, slug);

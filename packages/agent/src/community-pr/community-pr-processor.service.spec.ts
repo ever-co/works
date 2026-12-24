@@ -1286,9 +1286,14 @@ describe('CommunityPrProcessorService', () => {
 
         it('adds different items whose names lead to one slug', async () => {
             const dataRepo = makeDataRepoMock();
-            const existing = { slug: 'c', name: 'C', source_url: 'https://c.example' };
-            dataRepo.getItems.mockResolvedValue([existing]);
-            dataRepo.itemExists.mockImplementation(async (slug: string) => slug === 'c');
+            const existing = [
+                { slug: 'c', name: 'C', source_url: 'https://c.example' },
+                { slug: 'acme-inc', name: 'Acme, Inc.', source_url: 'https://acme.example' },
+            ];
+            dataRepo.getItems.mockResolvedValue(existing);
+            dataRepo.itemExists.mockImplementation(async (slug: string) =>
+                existing.some((item) => item.slug === slug),
+            );
             dataRepoCreateMock.mockResolvedValue(dataRepo);
             const gitFacade = {
                 listPullRequests: jest.fn().mockResolvedValue([makePr()]),
@@ -1314,6 +1319,7 @@ describe('CommunityPrProcessorService', () => {
                     result: {
                         items: [
                             proposed('C', 'c'),
+                            proposed('Acme Inc', 'www.acme'),
                             proposed('C#', 'csharp'),
                             proposed('メモ', 'm'),
                         ],

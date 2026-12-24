@@ -91,6 +91,47 @@ describe('assignItemSlugs', () => {
         expect(assignItemSlugs(run, { existing })).toEqual(['maps-2']);
     });
 
+    it('leaves an item alone whose own name ends in a number', () => {
+        const existing = [itemOf('Windows 11', 'windows', { slug: 'windows-11' })];
+        const run = [itemOf('Windows', 'windows')];
+
+        expect(assignItemSlugs(run, { existing })).toEqual(['windows']);
+        expect(assignItemSlugs(run, { existing, isRecreate: true })).toEqual(['windows']);
+    });
+
+    it('finds an item again that was sent with the slug of another one', () => {
+        const existing = [
+            itemOf('Maps', 'maps', { slug: 'atlas' }),
+            itemOf('Globe', 'globe', { slug: 'atlas-2' }),
+        ];
+
+        const slugs = assignItemSlugs([itemOf('Globe', 'globe', { slug: 'atlas' })], { existing });
+
+        expect(slugs).toEqual(['atlas-2']);
+    });
+
+    it.each([
+        ['Acme, Inc.', 'Acme Inc'],
+        ['Next.js', 'NextJS'],
+        ["Joe's Diner", 'Joe’s Diner'],
+        ['Café Milano', 'Cafe\u0301 Milano'],
+    ])('takes "%s" and "%s" for one item, at two addresses too', (one, other) => {
+        const [slug] = assignItemSlugs([itemOf(one, 'one')], { existing: [] });
+        const existing = [itemOf(one, 'one', { slug })];
+
+        expect(assignItemSlugs([itemOf(other, 'two')], { existing })).toEqual([slug]);
+        const run = [itemOf(one, 'one'), itemOf(other, 'two')];
+        expect(assignItemSlugs(run, { existing: [] })).toEqual([slug, slug]);
+    });
+
+    it('does not take "Python 3.1" for "Python 31"', () => {
+        const existing = [itemOf('Python 3.1', 'one', { slug: 'python-31' })];
+
+        expect(assignItemSlugs([itemOf('Python 31', 'two')], { existing })).toEqual([
+            'python-31-2',
+        ]);
+    });
+
     it('takes one name in one run for one item', () => {
         const run = [itemOf('Atlas', 'one'), itemOf('Atlas', 'two')];
 
