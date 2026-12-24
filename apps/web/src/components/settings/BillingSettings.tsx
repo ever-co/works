@@ -337,15 +337,10 @@ export function BillingSettings({
     const paygUiEnabled = canConfigurePayg(overview, paymentsEnabled);
     const [payg, setPayg] = useState<PaygState | null>(overview?.payg ?? null);
     const [paygOn, setPaygOn] = useState(overview?.payg?.enabled ?? false);
-    const [paygCap, setPaygCap] = useState(
-        overview?.payg ? String(overview.payg.monthlyCapCredits) : '',
-    );
+    const [paygCap, setPaygCap] = useState<FieldNumber>(overview?.payg?.monthlyCapCredits ?? null);
     const [paygSaving, setPaygSaving] = useState(false);
-    const paygCapNumber = Number(paygCap);
-    const paygCapEstimateCents =
-        payg && Number.isFinite(paygCapNumber) && paygCapNumber > 0
-            ? estimatePaygCents(paygCapNumber, payg.tiers)
-            : null;
+    const hasPaygCap = typeof paygCap === 'number' && paygCap > 0;
+    const paygCapEstimateCents = payg && hasPaygCap ? estimatePaygCents(paygCap, payg.tiers) : null;
     const periodDateText = (value: string | null | undefined): string | null => {
         if (!value) return null;
         return dateTimeText(value, SHORT_DATE);
@@ -353,22 +348,24 @@ export function BillingSettings({
     const paygPeriodEndLabel = periodDateText(payg?.periodEnd);
 
     const handleSavePayg = useCallback(async () => {
+        const numbers = numbersToSave({
+            cap: { label: t('payg.capLabel'), value: paygCap, isNeeded: paygOn, isHidden: !paygOn },
+        });
+        if (numbers === null) return;
         setPaygSaving(true);
         try {
-            const cap = Number(paygCap);
             const result = await updatePaygAction(
                 paygOn
                     ? {
                           enabled: true,
-                          monthlyCapCredits:
-                              Number.isFinite(cap) && cap > 0 ? Math.round(cap) : undefined,
+                          monthlyCapCredits: numbers.cap ?? undefined,
                       }
                     : { enabled: false },
             );
             if (result.success && result.payg) {
                 setPayg(result.payg);
                 setPaygOn(result.payg.enabled);
-                setPaygCap(String(result.payg.monthlyCapCredits));
+                setPaygCap(result.payg.monthlyCapCredits);
                 toast.success(t('payg.saved'));
             } else {
                 toast.error(result.error ?? t('payg.saveError'));
@@ -376,7 +373,7 @@ export function BillingSettings({
         } finally {
             setPaygSaving(false);
         }
-    }, [paygCap, paygOn, t]);
+    }, [paygCap, paygOn, numbersToSave, t]);
 
     // ── Seats (billing spec §3.6) — employees OR agents ───────────────
     const [seats, setSeats] = useState<SeatsState | null>(initialSeats);
@@ -1468,18 +1465,19 @@ export function BillingSettings({
                         <div className="flex flex-wrap items-end gap-3">
                             <label className="flex flex-col gap-1 text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('payg.capLabel')}
-                                <input
-                                    type="number"
-                                    min={payg.minMonthlyCapCredits}
-                                    max={payg.maxMonthlyCapCredits}
-                                    step="100"
-                                    inputMode="numeric"
-                                    value={paygCap}
-                                    disabled={!paygOn}
-                                    data-testid="billing-payg-cap"
-                                    onChange={(e) => setPaygCap(e.target.value)}
-                                    className="w-40 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark disabled:opacity-50"
-                                />
+                                <div className="w-40">
+                                    <NumberInput
+                                        value={paygCap}
+                                        onChange={setPaygCap}
+                                        min={payg.minMonthlyCapCredits}
+                                        max={payg.maxMonthlyCapCredits}
+                                        step={100}
+                                        isWhole
+                                        disabled={!paygOn}
+                                        data-testid="billing-payg-cap"
+                                        className={cn(FIELD_STYLE, 'disabled:opacity-50')}
+                                    />
+                                </div>
                             </label>
                             {paygCapEstimateCents !== null ? (
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
