@@ -15862,6 +15862,8 @@
             "deleteSuccess": "Work eliminato con successo",
             "deletePending": "Eliminazione in corso… L'App viene rimossa da dove è in esecuzione. Il Work scomparirà al termine.",
             "deleteKeptRepositories": "{count, plural, one {Non possiamo confermare che {names} appartenga solo a questo Work, quindi il repository resta su GitHub, dove puoi eliminarlo tu.} other {Non possiamo confermare che {names} appartengano solo a questo Work, quindi i repository restano su GitHub, dove puoi eliminarli tu.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {Abbiamo conservato {names} perché un altro Work usa il repository.} other {Abbiamo conservato {names} perché un altro Work usa i repository.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {Non possiamo confermare che {names} appartenga solo a questo Work, quindi il repository resta nell’organizzazione GitHub di Ever Works. Contatta il supporto per farlo eliminare.} other {Non possiamo confermare che {names} appartengano solo a questo Work, quindi i repository restano nell’organizzazione GitHub di Ever Works. Contatta il supporto per farli eliminare.}}",
             "deleteFailed": "Impossibile eliminare il Work",
             "fetchFailed": "Impossibile recuperare Works",
             "organization": {

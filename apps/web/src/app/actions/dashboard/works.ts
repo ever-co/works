@@ -20,7 +20,7 @@ import {
 } from '@/lib/api';
 import type { Work } from '@/lib/api/types-only';
 import { marketplaceInstallClaim } from '@/lib/works/blueprint-handoff.shared';
-import type { AppDeletionPreviewResponse } from '@/lib/api/work';
+import type { AppDeletionPreviewResponse, KeptRepository } from '@/lib/api/work';
 import type {
     MergePolicyOverride,
     TaskAcceptanceCheck,
@@ -1059,17 +1059,31 @@ export async function getAppDeletionPreview(workId: string): Promise<{
     }
 }
 
-/** One sentence about the repositories the person asked to delete that stay on GitHub. */
-async function describeKeptRepositories(fullNames: string[]): Promise<string | undefined> {
-    if (fullNames.length === 0) {
+const KEPT_REPOSITORIES_SENTENCES = [
+    { reason: 'not_proven', key: 'deleteKeptRepositories' },
+    { reason: 'used_by_another_work', key: 'deleteKeptRepositoriesUsed' },
+    { reason: 'platform_storage', key: 'deleteKeptRepositoriesSupport' },
+] as const;
+
+/** One sentence for each reason a repository the person asked to delete is still there. */
+async function describeKeptRepositories(kept: KeptRepository[]): Promise<string | undefined> {
+    if (kept.length === 0) {
         return undefined;
     }
 
     const t = await getTranslations('actions.works');
     const locale = await getLocale();
     const list = new Intl.ListFormat(locale, { type: 'conjunction' });
-    const names = list.format(fullNames.map(isolateLeftToRight));
-    return t('deleteKeptRepositories', { count: fullNames.length, names });
+    const sentences: string[] = [];
+    for (const { reason, key } of KEPT_REPOSITORIES_SENTENCES) {
+        const matching = kept.filter((entry) => entry.reason === reason);
+        if (matching.length === 0) {
+            continue;
+        }
+        const names = list.format(matching.map((entry) => isolateLeftToRight(entry.repository)));
+        sentences.push(t(key, { count: matching.length, names }));
+    }
+    return sentences.join(' ') || undefined;
 }
 
 export async function deleteWork(workId: string, options?: DeleteWorkDto) {

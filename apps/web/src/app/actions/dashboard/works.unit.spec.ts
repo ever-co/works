@@ -1257,7 +1257,10 @@ describe('deleteWork — the repositories that stay on GitHub', () => {
     it('names each of them in one note', async () => {
         deleteWorkMock.mockResolvedValue({
             status: 'success',
-            kept_repositories: ['marie/recipes-data', 'marie/recipes'],
+            kept_repositories: [
+                { repository: 'marie/recipes-data', reason: 'not_proven' },
+                { repository: 'marie/recipes', reason: 'not_proven' },
+            ],
         });
         const { deleteWork } = await import('./works');
 
@@ -1269,6 +1272,28 @@ describe('deleteWork — the repositories that stay on GitHub', () => {
             message: 'deleteSuccess',
             keptRepositoriesNote: `deleteKeptRepositories:${JSON.stringify({ count: 2, names })}`,
         });
+    });
+
+    it('has a sentence of its own for another Work and for the storage of Ever Works', async () => {
+        deleteWorkMock.mockResolvedValue({
+            status: 'success',
+            kept_repositories: [
+                { repository: 'cloud/marie-recipes', reason: 'used_by_another_work' },
+                { repository: 'cloud/recipes-website', reason: 'platform_storage' },
+            ],
+        });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID, { delete_data_repository: true });
+
+        const used = { count: 1, names: '\u2066cloud/marie-recipes\u2069' };
+        const support = { count: 1, names: '\u2066cloud/recipes-website\u2069' };
+        expect(result.keptRepositoriesNote).toBe(
+            [
+                `deleteKeptRepositoriesUsed:${JSON.stringify(used)}`,
+                `deleteKeptRepositoriesSupport:${JSON.stringify(support)}`,
+            ].join(' '),
+        );
     });
 
     it('adds no note when the API kept none, or does not say', async () => {

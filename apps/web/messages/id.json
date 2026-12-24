@@ -15862,6 +15862,8 @@
             "deleteSuccess": "Work berhasil dihapus",
             "deletePending": "Menghapus… Aplikasi sedang dihapus dari tempatnya berjalan. Work akan hilang setelah proses itu selesai.",
             "deleteKeptRepositories": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} hanya milik Work ini, jadi repositori itu tetap ada di GitHub dan dapat Anda hapus sendiri di sana.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, other {Kami mempertahankan {names} karena Work lain menggunakan repositori itu.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} hanya milik Work ini, jadi repositori itu tetap ada di organisasi GitHub Ever Works. Hubungi dukungan untuk menghapusnya.}}",
             "deleteFailed": "Gagal menghapus Work",
             "fetchFailed": "Gagal mengambil Works",
             "organization": {
