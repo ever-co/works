@@ -15759,7 +15759,7 @@
             "forbidden": "Verboden: je hebt geen toestemming om deze actie uit te voeren.",
             "serverError": "Serverfout: {message}",
             "unexpected": "Onverwachte serverfout opgetreden.",
-            "noAnswer": "De server reageerde niet. Laad de pagina opnieuw om het nog eens te proberen.",
+            "noAnswer": "De server reageerde niet. Probeer het over een ogenblik opnieuw.",
             "apiError": "API-fout: {status} {statusText}",
             "loginFailed": "Inloggen mislukt",
             "registerFailed": "Registreren mislukt",

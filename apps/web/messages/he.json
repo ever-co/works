@@ -15758,7 +15758,7 @@
             "forbidden": "אסור: אין לך הרשאה לבצע פעולה זו.",
             "serverError": "שגיאת שרת: {message}",
             "unexpected": "אירעה שגיאת שרת בלתי צפויה.",
-            "noAnswer": "השרת לא הגיב. טען מחדש את הדף כדי לנסות שוב.",
+            "noAnswer": "השרת לא הגיב. נסה שוב בעוד רגע.",
             "apiError": "שגיאת API: {status} {statusText}",
             "loginFailed": "התחברות נכשלה",
             "registerFailed": "נכשל ביצירת חשבון",

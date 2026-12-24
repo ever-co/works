@@ -15759,7 +15759,7 @@
             "forbidden": "Proibido: Você não tem permissão para realizar esta ação.",
             "serverError": "Erro do servidor: {message}",
             "unexpected": "Ocorreu um erro inesperado do servidor.",
-            "noAnswer": "O servidor não respondeu. Recarregue a página para tentar novamente.",
+            "noAnswer": "O servidor não respondeu. Tente novamente em instantes.",
             "apiError": "Erro de API: {status} {statusText}",
             "loginFailed": "Falha no login",
             "registerFailed": "Falha ao registrar",

@@ -15759,7 +15759,7 @@
             "forbidden": "허용되지 않음: 이 작업을 수행할 권한이 없습니다.",
             "serverError": "서버 오류: {message}",
             "unexpected": "예상치 못한 서버 오류가 발생했습니다.",
-            "noAnswer": "서버가 응답하지 않았습니다. 페이지를 새로 고쳐 다시 시도하세요.",
+            "noAnswer": "서버가 응답하지 않았습니다. 잠시 후 다시 시도하세요.",
             "apiError": "API 오류: {status} {statusText}",
             "loginFailed": "로그인 실패",
             "registerFailed": "등록 실패",

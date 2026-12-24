@@ -48,7 +48,7 @@ describe('settledLoadErrorText', () => {
     it('gives the text for a part that was not', async () => {
         const [result] = await Promise.allSettled([Promise.reject(LOST_CONNECTION)]);
         await expect(settledLoadErrorText(result)).resolves.toBe(
-            'The server did not answer. Reload the page to try again.',
+            'The server did not answer. Try again in a moment.',
         );
     });
 });
