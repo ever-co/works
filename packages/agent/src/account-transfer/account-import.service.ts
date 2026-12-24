@@ -1,4 +1,5 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
+import pMap from 'p-map';
 import { DataSource } from 'typeorm';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { WorkMemberRepository } from '../database/repositories/work-member.repository';
@@ -29,6 +30,7 @@ import type {
     ImportConflict,
     ConflictResolution,
     ImportResult,
+    ImportRepositoryToCreate,
     ExportedWork,
     ExportedWorkPlugin,
 } from './types';
@@ -93,6 +95,9 @@ const EVER_WORKS_GIT_STORAGE = 'ever-works-git';
 const GIT_PROVIDERS_SETTINGS = 'Settings > Git Providers';
 
 const CONNECT_GIT_PROVIDER = `no Git account is connected. Connect one in ${GIT_PROVIDERS_SETTINGS}, then import the file again.`;
+
+/** How many repositories the import check asks about at once, so a large file stays quick. */
+const FORECAST_CONCURRENCY = 6;
 
 /**
  * Import-specific kind normalization. `normalizeCreateWorkKind` maps
@@ -480,6 +485,12 @@ export class AccountImportService {
             }
         }
 
+        const repositories = await this.forecastRepositories(
+            userId,
+            payload.data.works,
+            existingWorks,
+        );
+
         const preview: ImportPreview = {
             valid: true,
             errors: [],
@@ -493,6 +504,12 @@ export class AccountImportService {
             conflicts,
             missingPlugins,
         };
+        if (repositories.toCreate.length > 0) {
+            preview.repositoriesToCreate = repositories.toCreate;
+        }
+        if (repositories.withoutGitAccount.length > 0) {
+            preview.worksWithoutGitAccount = repositories.withoutGitAccount;
+        }
         const tail = readImportTail(payload);
         if (tail) {
             preview.agentCount = tail.agents.length;
@@ -1470,15 +1487,199 @@ export class AccountImportService {
         if (!isRepositoryNotFoundError(error)) {
             return false;
         }
+        const presence = await this.dataRepositoryPresence(owner, repo, gitOptions);
+        return presence === 'absent';
+    }
+
+    /**
+     * Whether `owner/repo` exists, as the import asks before it creates a data repository and as
+     * its check asks to say so beforehand: one call, so the two can differ only when the
+     * repository changes in between.
+     */
+    private async dataRepositoryPresence(
+        owner: string,
+        repo: string,
+        gitOptions: { userId: string; providerId: string },
+    ): Promise<DataRepositoryPresence> {
         try {
             const exists = await this.gitFacade.repositoryExists(owner, repo, gitOptions);
-            return !exists;
-        } catch (checkError) {
+            if (exists) {
+                return 'present';
+            }
+            return 'absent';
+        } catch (error) {
+            if (error instanceof NoGitCredentialsError) {
+                return 'no-git-account';
+            }
             this.logger.warn(
-                `Could not confirm whether ${owner}/${repo} exists after a not-found clone: ${getErrorMessage(checkError)}`,
+                `Could not confirm whether ${owner}/${repo} exists: ${getErrorMessage(error)}`,
             );
-            return false;
+            return 'unknown';
         }
+    }
+
+    /**
+     * The data repositories applying `works` will create, and the Works whose content stays out
+     * for lack of a Git account. It follows the import Work by Work: the Work it makes under a
+     * short name no other Work has, the Work "Overwrite" finds when an earlier import left its
+     * content out, and the Work "Import with new slug" makes. A check that fails leaves its Work
+     * out of the count and never stops the preview.
+     */
+    private async forecastRepositories(
+        userId: string,
+        works: ExportedWork[],
+        existingWorks: Work[],
+    ): Promise<RepositoryForecast> {
+        const forecast: RepositoryForecast = { toCreate: [], withoutGitAccount: [] };
+        try {
+            const user = await this.userRepository.findById(userId);
+            const withContent = works.filter((dir) => hasRepositoryContent(dir));
+            const logins = await this.gitLogins(userId, withContent);
+            for (const dir of withContent) {
+                if (logins.withoutAccount.has(String(dir.gitProvider))) {
+                    forecast.withoutGitAccount.push(dir.slug);
+                }
+            }
+            const candidates = await this.repositoryCandidates(
+                userId,
+                user?.username ?? '',
+                withContent.filter((dir) => logins.byProvider.has(String(dir.gitProvider))),
+                existingWorks,
+            );
+            const answers = await pMap(
+                candidates,
+                (candidate) => this.forecastRepository(userId, candidate, logins),
+                { concurrency: FORECAST_CONCURRENCY },
+            );
+            forecast.toCreate = answers.filter((answer) => answer !== null);
+        } catch (error) {
+            this.logger.warn(
+                `Could not tell which repositories the import creates: ${getErrorMessage(error)}`,
+            );
+        }
+        return forecast;
+    }
+
+    /** The connected Git login for each provider of `works`, read once per provider. */
+    private async gitLogins(userId: string, works: ExportedWork[]): Promise<GitLogins> {
+        const logins: GitLogins = { byProvider: new Map(), withoutAccount: new Set() };
+        const providers = new Set(works.map((dir) => dir.gitProvider));
+        for (const providerId of providers) {
+            const key = String(providerId);
+            try {
+                const gitUser = await this.gitFacade.getUser({ userId, providerId });
+                logins.byProvider.set(key, gitUser.login);
+            } catch (error) {
+                if (error instanceof NoGitCredentialsError) {
+                    logins.withoutAccount.add(key);
+                    continue;
+                }
+                this.logger.warn(
+                    `Could not read the Git login for ${key}: ${getErrorMessage(error)}`,
+                );
+            }
+        }
+        return logins;
+    }
+
+    /** In file order, every Work for which the import could create a data repository. */
+    private async repositoryCandidates(
+        userId: string,
+        username: string,
+        works: ExportedWork[],
+        existingWorks: Work[],
+    ): Promise<RepositoryCandidate[]> {
+        const slugCounts = countSlugs(existingWorks);
+        const madeInFile = new Set<string>();
+        const candidates: RepositoryCandidate[] = [];
+        for (const dir of works) {
+            const fileOwner = fileOwnerOf(dir, username);
+            const isInUse = slugCounts.has(dir.slug);
+            if (!isInUse) {
+                const isMadeEarlierInFile = madeInFile.has(dir.slug);
+                madeInFile.add(dir.slug);
+                if (!isMadeEarlierInFile) {
+                    candidates.push({ dir, workSlug: dir.slug, owner: fileOwner });
+                }
+                continue;
+            }
+            const overwritten = await this.overwriteCandidate(userId, fileOwner, dir, slugCounts);
+            if (overwritten) {
+                candidates.push(overwritten);
+            }
+            const renamedSlug = `${dir.slug}-imported`;
+            if (!slugCounts.has(renamedSlug)) {
+                candidates.push({
+                    dir,
+                    workSlug: renamedSlug,
+                    owner: fileOwner,
+                    onStrategy: 'rename',
+                });
+            }
+        }
+        return candidates;
+    }
+
+    /** The Work "Overwrite" lands in, when the import would create its data repository. */
+    private async overwriteCandidate(
+        userId: string,
+        fileOwner: string,
+        dir: ExportedWork,
+        slugCounts: Map<string, number>,
+    ): Promise<RepositoryCandidate | null> {
+        const earlier = await this.findEarlierWork(userId, fileOwner, dir.slug);
+        const work = earlier.work;
+        const hasOthers = earlier.others.length > 0;
+        if (work === null || hasOthers) {
+            return null;
+        }
+        const isOnPlatformStorage = work.storageProvider === EVER_WORKS_GIT_STORAGE;
+        const isNameShared = (slugCounts.get(dir.slug) ?? 0) > 1;
+        if (isOnPlatformStorage || isNameShared) {
+            return null;
+        }
+        const importedFromOwner = await this.workRepository.findImportedFromOwner(work.id);
+        if (!awaitsImportedContent(work, importedFromOwner)) {
+            return null;
+        }
+        return {
+            dir,
+            workSlug: work.slug,
+            owner: work.getRepoOwner?.() || work.owner,
+            onStrategy: 'overwrite',
+            isOrganization: work.organization,
+        };
+    }
+
+    /** The repository the import would create for `candidate`, under the account it would use. */
+    private async forecastRepository(
+        userId: string,
+        candidate: RepositoryCandidate,
+        logins: GitLogins,
+    ): Promise<ImportRepositoryToCreate | null> {
+        const providerId = candidate.dir.gitProvider;
+        const login = logins.byProvider.get(String(providerId));
+        const repo = `${candidate.workSlug}-data`;
+        const presence = await this.dataRepositoryPresence(candidate.owner, repo, {
+            userId,
+            providerId,
+        });
+        const isAbsent = presence === 'absent';
+        if (!isAbsent || !login) {
+            return null;
+        }
+        let account = login;
+        if (candidate.isOrganization) {
+            account = candidate.owner;
+        }
+        const toCreate: ImportRepositoryToCreate = {
+            slug: candidate.dir.slug,
+            repository: `${account}/${repo}`,
+        };
+        if (candidate.onStrategy) {
+            toCreate.onStrategy = candidate.onStrategy;
+        }
+        return toCreate;
     }
 
     /**
@@ -1722,6 +1923,39 @@ export class AccountImportService {
             (result.worksWithoutContent ??= []).push(dir.slug);
         }
     }
+}
+
+type DataRepositoryPresence = 'absent' | 'present' | 'unknown' | 'no-git-account';
+
+/** What the import check tells about repositories before anything is applied. */
+interface RepositoryForecast {
+    toCreate: ImportRepositoryToCreate[];
+    withoutGitAccount: string[];
+}
+
+/** The connected Git login of each provider; a provider without a connected account apart. */
+interface GitLogins {
+    byProvider: Map<string, string>;
+    withoutAccount: Set<string>;
+}
+
+/** A Work of the file for which the import could create a data repository. */
+interface RepositoryCandidate {
+    dir: ExportedWork;
+    /** The short name of the Work the import writes into. */
+    workSlug: string;
+    /** The owner the import looks the repository up under. */
+    owner: string;
+    onStrategy?: 'overwrite' | 'rename';
+    isOrganization?: boolean;
+}
+
+function countSlugs(works: Work[]): Map<string, number> {
+    const counts = new Map<string, number>();
+    for (const work of works) {
+        counts.set(work.slug, (counts.get(work.slug) ?? 0) + 1);
+    }
+    return counts;
 }
 
 /** What the import knows about the Work whose content it writes. */
