@@ -6159,6 +6159,25 @@
                     "confirmed": "Pagamento confirmado. Obrigado.",
                     "settling": "Pagamento recebido. Ele ainda está sendo processado; esta página vai mostrá-lo em breve.",
                     "licenceBody": "Sua licença comercial {name} foi registrada com este pagamento. Ela vale para a instalação que você mesmo opera; seu plano e seus créditos neste serviço hospedado não mudam."
+                },
+                "refusals": {
+                    "paidPlan": "Os planos pagos são ativados pelo faturamento e você não pode atribuí-los por conta própria.",
+                    "changesOff": "A mudança de plano não está disponível nesta instalação.",
+                    "planNotFound": "Plano não encontrado.",
+                    "cardPaymentsOff": "Os pagamentos com cartão ainda não estão ativados nesta instalação.",
+                    "packGone": "Esse pacote de créditos não está mais disponível.",
+                    "planNotForSale": "Esse plano não está disponível para compra.",
+                    "rechargeNeedsCard": "Adicione uma forma de pagamento antes de ativar a recarga automática.",
+                    "rechargeInvalid": "Essas configurações de recarga automática não são válidas.",
+                    "paygNeedsCard": "Adicione uma forma de pagamento antes de ativar o pagamento conforme o uso.",
+                    "capOutOfRange": "Esse limite mensal está fora do intervalo permitido.",
+                    "seatsInUse": "São menos assentos do que você já usa.",
+                    "seatsNotSold": "Este plano não oferece assentos adicionais.",
+                    "nothingToCancel": "Não há nenhuma assinatura ativa para cancelar.",
+                    "alreadyEnded": "Esta assinatura já terminou.",
+                    "noBillingAccount": "Ainda não há uma conta de faturamento para gerenciar.",
+                    "methodGone": "Essa forma de pagamento não está mais disponível.",
+                    "lastMethod": "Adicione outra forma de pagamento antes de remover a última em um plano pago."
                 }
             },
             "usage": {

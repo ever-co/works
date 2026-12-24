@@ -6159,6 +6159,25 @@
                     "confirmed": "Pembayaran dikonfirmasi, terima kasih.",
                     "settling": "Pembayaran diterima. Pembayaran masih diproses; halaman ini akan segera menampilkannya.",
                     "licenceBody": "Lisensi komersial {name} Anda tercatat pada pembayaran ini. Lisensi ini berlaku untuk instalasi yang Anda jalankan sendiri; paket dan kredit Anda di layanan hosting ini tidak berubah."
+                },
+                "refusals": {
+                    "paidPlan": "Paket berbayar diaktifkan melalui penagihan dan tidak dapat Anda tetapkan sendiri.",
+                    "changesOff": "Perubahan paket tidak tersedia pada instalasi ini.",
+                    "planNotFound": "Paket tidak ditemukan.",
+                    "cardPaymentsOff": "Pembayaran dengan kartu belum diaktifkan pada instalasi ini.",
+                    "packGone": "Paket kredit itu tidak tersedia lagi.",
+                    "planNotForSale": "Paket itu tidak tersedia untuk dibeli.",
+                    "rechargeNeedsCard": "Tambahkan metode pembayaran sebelum mengaktifkan isi ulang otomatis.",
+                    "rechargeInvalid": "Pengaturan isi ulang otomatis itu tidak valid.",
+                    "paygNeedsCard": "Tambahkan metode pembayaran sebelum mengaktifkan bayar sesuai pemakaian.",
+                    "capOutOfRange": "Batas bulanan itu di luar rentang yang diizinkan.",
+                    "seatsInUse": "Jumlah itu lebih sedikit dari kursi yang sudah Anda gunakan.",
+                    "seatsNotSold": "Paket ini tidak menjual kursi tambahan.",
+                    "nothingToCancel": "Tidak ada langganan aktif untuk dibatalkan.",
+                    "alreadyEnded": "Langganan ini sudah berakhir.",
+                    "noBillingAccount": "Belum ada akun penagihan untuk dikelola.",
+                    "methodGone": "Metode pembayaran itu tidak tersedia lagi.",
+                    "lastMethod": "Tambahkan metode pembayaran lain sebelum menghapus yang terakhir pada paket berbayar."
                 }
             },
             "usage": {
