@@ -1,3 +1,4 @@
+import { ConflictException } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 import { GenerateStatusType } from '@ever-works/agent/entities';
 import type { DataGeneratorService } from '@ever-works/agent/generators';
@@ -149,5 +150,66 @@ describe('TriggerGenerationOrchestrator: the website step', () => {
             'history-1',
             expect.objectContaining({ warnings: ['one item had no image', left] }),
         );
+    });
+});
+
+describe('TriggerGenerationOrchestrator: a website repository the run refuses', () => {
+    // The status kept only the English sentence, so no screen could word the refusal in the
+    // person's language or name its repository there.
+    const sentence =
+        'Website repository mara-lind/bakery-website is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.';
+    const details = {
+        errorCode: 'website_repository_shared',
+        errorRepository: 'mara-lind/bakery-website',
+    };
+    const refusal = () =>
+        new ConflictException({
+            status: 'error',
+            code: 'website_repository_shared',
+            repository: 'mara-lind/bakery-website',
+            message: sentence,
+        });
+
+    it('keeps its code and its repository on the status next to its sentence', async () => {
+        const { orchestrator, websiteGenerator, workOperations } = build({
+            success: true,
+            prUpdate: null,
+            stats: { newItemsCount: 0, updatedItemsCount: 0, totalItemsCount: 0 },
+            hasExistingItems: false,
+            siteContentWritten: true,
+            warnings: [],
+        });
+        websiteGenerator.initialize.mockRejectedValue(refusal());
+
+        await expect(
+            orchestrator.run({ work, user, dto: {} as never, historyId: 'history-1' }),
+        ).rejects.toThrow(sentence);
+
+        expect(workOperations.updateGenerateStatus).toHaveBeenCalledWith(
+            'work-1',
+            expect.objectContaining({
+                status: GenerateStatusType.ERROR,
+                error: sentence,
+                ...details,
+            }),
+        );
+    });
+
+    it('keeps them when the failure hook writes the status again', async () => {
+        const { orchestrator, workOperations } = build({ success: true });
+
+        await orchestrator.handleFailure({
+            work,
+            historyId: 'history-1',
+            errorMessage: sentence,
+            errorDetails: details,
+        });
+
+        expect(workOperations.updateGenerateStatus).toHaveBeenCalledWith('work-1', {
+            status: GenerateStatusType.ERROR,
+            error: sentence,
+            ...details,
+            step: null,
+        });
     });
 });

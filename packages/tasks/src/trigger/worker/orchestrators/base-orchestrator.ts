@@ -2,7 +2,11 @@ import { Logger, Optional } from '@nestjs/common';
 import { Work, User, GenerateStatusType } from '@ever-works/agent/entities';
 import { WorkOperationsService } from '@ever-works/agent/work-operations';
 import { NotificationService } from '@ever-works/agent/notifications';
-import { classifyGenerationError, notifyForClassifiedError } from '@ever-works/agent/services';
+import {
+    classifyGenerationError,
+    notifyForClassifiedError,
+    type RunErrorDetails,
+} from '@ever-works/agent/services';
 import { calculateDurationSeconds } from '@ever-works/agent/utils';
 
 export type OrchestratorTerminalOptions = {
@@ -13,6 +17,8 @@ export type OrchestratorTerminalOptions = {
 
 export type OrchestratorFailureOptions = OrchestratorTerminalOptions & {
     errorMessage: string;
+    /** The code and the repository of the error, which the run's own catch also kept. */
+    errorDetails?: RunErrorDetails;
 };
 
 export abstract class BaseOrchestrator {
@@ -47,6 +53,7 @@ export abstract class BaseOrchestrator {
         historyId,
         historyStartedAt,
         errorMessage,
+        errorDetails,
     }: OrchestratorFailureOptions): Promise<void> {
         // Always attempt to write the terminal state for both work and history.
         // We cannot rely on work.status === ERROR implying history.status === ERROR:
@@ -63,6 +70,7 @@ export abstract class BaseOrchestrator {
             duration,
             status: GenerateStatusType.ERROR,
             message: errorMessage,
+            details: errorDetails,
         });
 
         await this.workOperations.emitGenerationCompleted(work.id);
@@ -115,12 +123,14 @@ export abstract class BaseOrchestrator {
         duration: number;
         status: GenerateStatusType;
         message: string;
+        details?: RunErrorDetails;
     }): Promise<void> {
         await Promise.all([
             this.workOperations.recordGenerationFinishTime(opts.workId, opts.finishedAt),
             this.workOperations.updateGenerateStatus(opts.workId, {
                 status: opts.status,
                 error: opts.message,
+                ...opts.details,
                 step: null,
             }),
             this.workOperations.updateGenerationHistory(opts.workId, opts.historyId, {

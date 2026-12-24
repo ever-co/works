@@ -12,7 +12,11 @@ import { CreateItemsGeneratorDto } from '@ever-works/agent/items-generator';
 import { WorkOperationsService, buildStatsUpdate } from '@ever-works/agent/work-operations';
 import { GenerationLogCollector } from '@ever-works/agent/generators';
 import { NotificationService } from '@ever-works/agent/notifications';
-import { normalizeGeneratorError } from '@ever-works/agent/services';
+import {
+    normalizeGeneratorError,
+    runErrorDetails,
+    type RunErrorDetails,
+} from '@ever-works/agent/services';
 import {
     calculateDurationSeconds,
     createGenerationCancelledError,
@@ -203,6 +207,7 @@ export class TriggerGenerationOrchestrator extends BaseOrchestrator {
                 this.workOperations.updateGenerateStatus(work.id, {
                     status: failure.status,
                     error: failure.errorMessage,
+                    ...failure.details,
                     warnings: generationWarnings,
                     recentLogs: logCollector.getRecentLogs(),
                 }),
@@ -237,6 +242,7 @@ export class TriggerGenerationOrchestrator extends BaseOrchestrator {
     ): {
         status: GenerateStatusType;
         errorMessage: string;
+        details?: RunErrorDetails;
         logMessage: string;
         logLevel: 'warn' | 'error';
         wasCancelled: boolean;
@@ -266,6 +272,7 @@ export class TriggerGenerationOrchestrator extends BaseOrchestrator {
         return {
             status: GenerateStatusType.ERROR,
             errorMessage,
+            details: runErrorDetails(error),
             logMessage: `Generation failed: ${errorMessage}`,
             logLevel: 'error',
             wasCancelled: false,

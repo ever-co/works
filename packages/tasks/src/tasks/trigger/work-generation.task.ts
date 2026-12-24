@@ -1,7 +1,11 @@
 import { logger, task } from '@trigger.dev/sdk';
 import { WorkGenerationPayload } from '@ever-works/agent/tasks';
 import { GenerateStatusType } from '@ever-works/agent/entities';
-import { WorkScheduleService, normalizeGeneratorError } from '@ever-works/agent/services';
+import {
+    WorkScheduleService,
+    normalizeGeneratorError,
+    runErrorDetails,
+} from '@ever-works/agent/services';
 import { TriggerGenerationOrchestrator } from '../../trigger/worker/orchestrators/trigger-generation.orchestrator';
 import { TenantRuntimeBindingResolverService } from '../../trigger/worker/services/tenant-runtime-binding-resolver.service';
 import { withWorkerContext } from '../../trigger/worker/utils/worker-context.utils';
@@ -54,6 +58,7 @@ export const workGenerationTask = task<'work-generation', WorkGenerationPayload>
                     historyId: payload.historyId,
                     historyStartedAt: payload.historyStartedAt,
                     errorMessage,
+                    errorDetails: runErrorDetails(error),
                 });
 
                 if (payload.triggerSource === 'schedule' && payload.scheduleId) {
