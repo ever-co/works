@@ -73,6 +73,7 @@ function makeDataRepoMock() {
             { id: 'ai', name: 'AI', slug: 'ai' },
             { id: 'dev', name: 'Dev', slug: 'dev' },
         ]),
+        getItems: jest.fn().mockResolvedValue([]),
         itemExists: jest.fn().mockResolvedValue(false),
         createItemDir: jest.fn().mockResolvedValue(undefined),
         writeItem: jest.fn().mockResolvedValue(undefined),
@@ -1281,6 +1282,53 @@ describe('CommunityPrProcessorService', () => {
             // Skip applies to createItemDir AND writeItemMarkdown too
             expect(dataRepo.createItemDir).toHaveBeenCalledTimes(1);
             expect(dataRepo.writeItemMarkdown).toHaveBeenCalledTimes(1);
+        });
+
+        it('adds different items whose names lead to one slug', async () => {
+            const dataRepo = makeDataRepoMock();
+            const existing = { slug: 'c', name: 'C', source_url: 'https://c.example' };
+            dataRepo.getItems.mockResolvedValue([existing]);
+            dataRepo.itemExists.mockImplementation(async (slug: string) => slug === 'c');
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const gitFacade = {
+                listPullRequests: jest.fn().mockResolvedValue([makePr()]),
+                getPullRequestFiles: jest
+                    .fn()
+                    .mockResolvedValue([{ filename: 'a.yml', status: 'added', patch: '+ added' }]),
+                cloneOrPull: jest.fn().mockResolvedValue('/tmp/repo'),
+                add: jest.fn().mockResolvedValue(undefined),
+                commit: jest.fn().mockResolvedValue(undefined),
+                push: jest.fn().mockResolvedValue(undefined),
+                createPullRequestComment: jest.fn().mockResolvedValue(undefined),
+                closePullRequest: jest.fn().mockResolvedValue(undefined),
+            };
+            const proposed = (name: string, address: string) => ({
+                name,
+                description: 'a',
+                source_url: `https://${address}.example`,
+                category: 'AI',
+                tags: [],
+            });
+            const aiFacade = {
+                askJson: jest.fn().mockResolvedValue({
+                    result: {
+                        items: [
+                            proposed('C', 'c'),
+                            proposed('C#', 'csharp'),
+                            proposed('メモ', 'm'),
+                        ],
+                    },
+                }),
+            };
+            const { service } = makeService({ gitFacade, aiFacade });
+
+            await service.processWork(makeWork() as any);
+
+            const written = dataRepo.writeItem.mock.calls.map(([item]) => [item.name, item.slug]);
+            expect(written).toEqual([
+                ['C#', 'c-2'],
+                ['メモ', expect.stringMatching(/^item-[0-9a-f]{10}$/)],
+            ]);
         });
 
         it('returns ignored/0 when EVERY proposed item has a duplicate slug', async () => {
