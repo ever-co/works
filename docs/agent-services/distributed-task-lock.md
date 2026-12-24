@@ -61,15 +61,15 @@ Whatever string you pass as `key` is automatically prefixed with `task-lock:` be
 ### Acquisition
 
 ```ts
-private async tryAcquire(key, ttlMs, maxLifetimeMs): Promise<string | null> {
+private async tryAcquire(key, ttlMs): Promise<string | null> {
     const token = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-    // 1. Sweep expired or absurdly old rows for this key
+    // 1. Sweep an expired row of this key
     await this.cacheEntryRepository
         .createQueryBuilder()
         .delete()
         .where('key = :key', { key: lockKey })
-        .andWhere('(expiresAt < :now OR createdAt < :staleBefore)', { now, staleBefore })
+        .andWhere('expiresAt < :now', { now })
         .execute();
 
     // 2. Try to INSERT the row — PRIMARY KEY collision = locked
@@ -77,7 +77,7 @@ private async tryAcquire(key, ttlMs, maxLifetimeMs): Promise<string | null> {
         await this.cacheEntryRepository.insert({
             key: lockKey,
             value: token,
-            expiresAt: Math.min(now + ttlMs, now + maxLifetimeMs),
+            expiresAt: now + ttlMs, // `ttlMs` is never longer than `maxLifetimeMs`
         });
         return token;
     } catch {
@@ -91,7 +91,7 @@ private async tryAcquire(key, ttlMs, maxLifetimeMs): Promise<string | null> {
 
 The atomicity comes from the `cache_entries` PRIMARY KEY on `key`. Two concurrent inserts can't both succeed; the loser learns "lock held" by retrying a SELECT.
 
-The pre-INSERT DELETE is idempotent — it only removes rows whose `expiresAt < now()` or whose `createdAt` is older than the absolute max lifetime (24h). This is what reclaims locks abandoned by crashed workers, without ever touching a live holder's row.
+The pre-INSERT DELETE is idempotent — it only removes a row whose `expiresAt` has passed. This is what reclaims locks abandoned by crashed workers, without ever touching a live holder's row. `createdAt` plays no part: the database writes it without a time zone, so a server whose zone is ahead of the database's would read it hours too early and take a lock that is still held.
 
 ### The Token
 
@@ -149,7 +149,7 @@ The release runs in a `finally` block, so it fires whether `fn` returned, threw,
 | `refreshIntervalMs` | `max(30 s, ttlMs / 3)` | —                              |
 | `maxLifetimeMs`     | 24 hours               | 24 hours (`MAX_STALE_LOCK_MS`) |
 
-The 24-hour ceiling is also the staleness threshold for the pre-acquire sweep — any lock row older than that is treated as abandoned regardless of `expiresAt`.
+The 24-hour ceiling also bounds `expiresAt`: neither the acquisition nor a refresh sets it further ahead than `maxLifetimeMs` after the start, so the lock of a crashed worker is given up after a day at the latest.
 
 ## Usage Example
 
