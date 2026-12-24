@@ -68,6 +68,10 @@ describe('FL-03 producers — each fires exactly in its condition (ACC-FL03-05)'
                     kind: 'disk-low',
                     title: 'Disk is 94% full · 6 GiB left, the node stops at 5 GiB',
                     detail: 'Below its floor the node refuses new work. Free up space on the workspace volume.',
+                    message: {
+                        code: 'disk-critical',
+                        facts: { freeBytes: 6 * GIB, floorBytes: 5 * GIB, percent: 94 },
+                    },
                     action: { label: 'Open', route: '/fleet/computers/n1?tab=overview' },
                     // Stable: the instant the platform first saw the disk low.
                     since: '2026-10-18T07:00:00.000Z',
@@ -150,6 +154,10 @@ describe('FL-03 producers — each fires exactly in its condition (ACC-FL03-05)'
                     kind: 'node-throttled',
                     title: "Waiting for Claude Code's limit to reset at Mon 19 Oct 01:00 UTC",
                     detail: "You've hit your weekly limit",
+                    message: {
+                        code: 'model-limit',
+                        facts: { provider: 'Claude Code', until: '2026-10-19T01:00:00.000Z' },
+                    },
                     action: {
                         label: 'Clear limit now',
                         command: FLEET_CLEAR_MODEL_THROTTLE_COMMAND,
@@ -251,6 +259,15 @@ describe('FL-03 producers — each fires exactly in its condition (ACC-FL03-05)'
                     kind: 'node-quarantined',
                     title: 'design-mac stopped itself: process tree unproven',
                     detail: `On design-mac, after checking that no earlier job is still running there, run: ${FLEET_NODE_CLEAR_QUARANTINE_COMMAND}`,
+                    message: {
+                        code: 'quarantined',
+                        facts: {
+                            name: 'design-mac',
+                            reason: 'process tree unproven',
+                            command:
+                                'ever-works-node clear-quarantine --confirm-process-tree-stopped',
+                        },
+                    },
                     action: { label: 'Show command', route: '/fleet/computers/n1?tab=overview' },
                     since: '2026-10-18T03:14:00.000Z',
                 },
@@ -297,6 +314,10 @@ describe('FL-03 producers — each fires exactly in its condition (ACC-FL03-05)'
                     kind: 'consent-missing',
                     title: 'win-lab only reports health. Start it with --work, --attend or --manage to do more.',
                     detail: `For example, on win-lab run: ${CONSENT_MISSING_START_COMMAND}`,
+                    message: {
+                        code: 'reports-health-only',
+                        facts: { name: 'win-lab', command: 'ever-works-node start --work' },
+                    },
                     action: { label: 'Show command', route: '/fleet/computers/n1?tab=overview' },
                     since: '2026-10-01T00:00:00.000Z',
                 },

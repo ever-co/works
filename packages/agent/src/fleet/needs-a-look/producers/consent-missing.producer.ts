@@ -35,6 +35,10 @@ export function consentMissingItems(
             kind: 'consent-missing',
             title: `${node.name} only reports health. Start it with --work, --attend or --manage to do more.`,
             detail: `For example, on ${node.name} run: ${CONSENT_MISSING_START_COMMAND}`,
+            message: {
+                code: 'reports-health-only',
+                facts: { name: node.name, command: CONSENT_MISSING_START_COMMAND },
+            },
             action: { label: 'Show command', route: computerRoute(node.id) },
             since: firstInstant(context.now, node.createdAt, node.lastHeartbeatAt),
         });
