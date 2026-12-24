@@ -11,6 +11,7 @@ import {
 } from '@headlessui/react';
 import { toast } from 'sonner';
 import { useLocale, useTranslations } from 'next-intl';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
 import { formatMoneyCents } from '@/lib/utils/money';
 import { moneyDraftText } from '@/lib/utils/typed-money';
@@ -355,10 +356,10 @@ function GlobalCapForm({
     const [allowOverage, setAllowOverage] = useState(existing?.allowOverage ?? false);
     const [error, setError] = useState<string | null>(null);
 
-    const percent =
-        existing && existing.monthlyCapCents > 0
-            ? Math.min(150, Math.round((spendCents / existing.monthlyCapCents) * 100))
-            : 0;
+    let percent = 0;
+    if (existing) {
+        percent = shownShareOfCap(spendCents, existing.monthlyCapCents);
+    }
     // Derive isOver from raw cents — `percent` is rounded, so 99.6%
     // would flip the bar red one tick before the cap is actually hit.
     const isOver = existing != null && spendCents >= existing.monthlyCapCents;
@@ -506,10 +507,7 @@ function PluginBudgetRow({
     const [allowOverage, setAllowOverage] = useState(budget.allowOverage);
     const [error, setError] = useState<string | null>(null);
 
-    const percent =
-        budget.monthlyCapCents > 0
-            ? Math.min(150, Math.round((spendCents / budget.monthlyCapCents) * 100))
-            : 0;
+    const percent = shownShareOfCap(spendCents, budget.monthlyCapCents);
 
     const save = (cents: number) => {
         const patch: { monthlyCapCents?: number; allowOverage?: boolean } = {};
