@@ -606,6 +606,15 @@ describe('WorkRepository', () => {
                 where: { userId: 'u1', slug: 'site' },
             });
         });
+
+        it('countByUserAndSlug counts the Works of that short name under every owner', async () => {
+            repository.count.mockResolvedValueOnce(2);
+            await expect(service.countByUserAndSlug('u1', 'site')).resolves.toBe(2);
+
+            expect(repository.count).toHaveBeenCalledWith({
+                where: { userId: 'u1', slug: 'site' },
+            });
+        });
     });
 
     describe('countByUserAndWebsiteTemplateId', () => {

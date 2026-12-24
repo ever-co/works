@@ -1119,6 +1119,11 @@ export class WorkRepository {
         return count > 0;
     }
 
+    /** How many of the person's Works have this short name, under any owner. */
+    async countByUserAndSlug(userId: string, slug: string): Promise<number> {
+        return this.repository.count({ where: { userId, slug } });
+    }
+
     async countByUserAndWebsiteTemplateId(
         userId: string,
         websiteTemplateId: string,

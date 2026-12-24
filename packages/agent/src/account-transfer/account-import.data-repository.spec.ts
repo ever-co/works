@@ -35,7 +35,7 @@ describe("AccountImportService, a moved Work's data repository", () => {
     let clone: string;
     let work: Record<string, unknown> & { owner: string };
     let gitFacade: Record<string, jest.Mock>;
-    let workRepository: { update: jest.Mock };
+    let workRepository: { update: jest.Mock; countByUserAndSlug: jest.Mock };
 
     const user = { id: 'user-2', username: 'nadia', email: 'nadia@example.com' };
     const exported = {
@@ -68,7 +68,10 @@ describe("AccountImportService, a moved Work's data repository", () => {
             commit: jest.fn().mockResolvedValue('sha-1'),
             push: jest.fn().mockResolvedValue(undefined),
         };
-        workRepository = { update: jest.fn().mockResolvedValue(undefined) };
+        workRepository = {
+            update: jest.fn().mockResolvedValue(undefined),
+            countByUserAndSlug: jest.fn().mockResolvedValue(1),
+        };
     });
 
     afterEach(async () => {
@@ -270,6 +273,20 @@ describe("AccountImportService, a moved Work's data repository", () => {
         expect(result.worksWithoutContent).toEqual(['atlases']);
         expect(result.warnings).toEqual([
             'The content of work "atlases" is in your file but not in a repository yet: a repository named "nadia/atlases-data" already exists in your Git account and was not written into. Rename or remove it, then import the file again.',
+        ]);
+    });
+
+    it('creates nothing for a Work whose short name another of her Works has', async () => {
+        workRepository.countByUserAndSlug.mockResolvedValue(2);
+
+        const result = await importContent();
+
+        expect(workRepository.countByUserAndSlug).toHaveBeenCalledWith('user-2', 'atlases');
+        expect(gitFacade.createRepository).not.toHaveBeenCalled();
+        expect(workRepository.update).not.toHaveBeenCalled();
+        expect(result.worksWithoutContent).toEqual(['atlases']);
+        expect(result.warnings).toEqual([
+            'The content of work "atlases" is in your file but not in a repository yet: another of your Works has the short name "atlases", so no data repository was created for this one. Import the file again and choose "Import with new slug" for it.',
         ]);
     });
 

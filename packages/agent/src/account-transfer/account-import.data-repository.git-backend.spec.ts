@@ -42,7 +42,7 @@ const NEW_DATA: Coordinates = { owner: NEW_LOGIN, repo: 'atlases-data' };
     let root: string;
     let remotes: BareRemotes;
     let server: Server;
-    let workRepository: { update: jest.Mock };
+    let workRepository: { update: jest.Mock; countByUserAndSlug: jest.Mock };
     let work: Record<string, unknown> & { owner: string };
 
     const user = { id: 'user-2', username: NEW_LOGIN, email: 'nadia@example.com' };
@@ -69,7 +69,10 @@ const NEW_DATA: Coordinates = { owner: NEW_LOGIN, repo: 'atlases-data' };
         remotes = new BareRemotes(root);
         await fs.mkdir(remotes.gitRoot, { recursive: true });
         server = await serveGitHttpBackend(remotes.gitRoot);
-        workRepository = { update: jest.fn().mockResolvedValue(undefined) };
+        workRepository = {
+            update: jest.fn().mockResolvedValue(undefined),
+            countByUserAndSlug: jest.fn().mockResolvedValue(1),
+        };
         work = { id: 'work-1', slug: 'atlases', userId: 'user-2', owner: OLD_DATA.owner };
         work.getRepoOwner = () => work.owner;
     });

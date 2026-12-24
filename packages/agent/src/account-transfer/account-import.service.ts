@@ -1391,7 +1391,23 @@ export class AccountImportService {
                 throw error;
             }
         }
+        const slug = work.slug || dir.slug;
+        const isNameShared = await this.hasOtherWorkOfName(work.userId || user.id, slug);
+        if (isNameShared) {
+            leaveContentOut(result, slug, sharedNameReason(slug));
+            return null;
+        }
         return this.createDataRepository(work, dir, owner, repo, committer, gitOptions, result);
+    }
+
+    /**
+     * Two Works of one person with one short name would both resolve to the repository it
+     * creates, and moving the second to the new login would give it the owner and short name of
+     * the first.
+     */
+    private async hasOtherWorkOfName(userId: string, slug: string): Promise<boolean> {
+        const count = await this.workRepository.countByUserAndSlug(userId, slug);
+        return count > 1;
     }
 
     /**
@@ -1667,6 +1683,10 @@ export class AccountImportService {
 /** A create call answers an id only for a repository it made; one it found has none. */
 function wasCreatedNow(repository: GitRepository): boolean {
     return typeof repository.id === 'string' && repository.id.trim().length > 0;
+}
+
+function sharedNameReason(slug: string): string {
+    return `another of your Works has the short name "${slug}", so no data repository was created for this one. Import the file again and choose "Import with new slug" for it.`;
 }
 
 /** The Work's repository content did not arrive; `reason` says why and what to do next. */
