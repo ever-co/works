@@ -21,7 +21,7 @@ import { WorkOperationsService } from '@src/work-operations';
 import { getWorkOwner } from '../../utils/work.utils';
 import { recordCreatedContentRepository } from '../../works/content-repository-ownership';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
-import { assertCreatedRepositoryTarget } from '../../utils/git-repository.utils';
+import { assertContentRepositoryTarget } from '../../utils/git-repository.utils';
 import { throwIfGenerationCancelled } from '../../utils/generation-cancellation.utils';
 import { redactSecrets } from '../../utils/secret-scan';
 import { redactErrorText } from '../../utils/error-text-redaction';
@@ -247,7 +247,7 @@ export class MarkdownGeneratorService {
         const mainRepo = work.getMainRepo();
 
         // Create repository through facade
-        const markdownRepository = assertCreatedRepositoryTarget(
+        const markdownRepository = assertContentRepositoryTarget(
             await this.gitFacade.createRepository(
                 {
                     name: mainRepo,
