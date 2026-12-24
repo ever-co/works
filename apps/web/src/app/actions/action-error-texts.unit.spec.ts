@@ -45,6 +45,7 @@ vi.mock('next-intl/server', async () => {
 });
 
 import { rawText } from '@/lib/__tests__/locale-messages';
+import { WorkMemberRole } from '@/lib/api/enums';
 import { getActivityFeed } from './dashboard/activity-feed';
 import {
     addDomain,
@@ -108,8 +109,11 @@ describe('what an action answers when something went wrong', () => {
     }
 
     it.each<Case>([
-        [`${MEMBERS}.invite.errors.failed`, () => inviteMember('w', 'a@example.com', 'editor')],
-        [`${MEMBERS}.errors.updateFailed`, () => updateMemberRole('w', 'm', 'editor')],
+        [
+            `${MEMBERS}.invite.errors.failed`,
+            () => inviteMember('w', 'a@example.com', WorkMemberRole.EDITOR),
+        ],
+        [`${MEMBERS}.errors.updateFailed`, () => updateMemberRole('w', 'm', WorkMemberRole.EDITOR)],
         [`${MEMBERS}.errors.removeFailed`, () => removeMember('w', 'm')],
         [`${TAXONOMY}.categories.createFailed`, () => createCategory('w', {})],
         [`${TAXONOMY}.categories.updateFailed`, () => updateCategory('w', 'c', {})],
