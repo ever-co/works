@@ -55,6 +55,9 @@ export const ROSTER_PROVISION_LIMITS = Object.freeze({
     maxNameSuffix: 9,
 });
 
+/** Tries of one progress write that another delivery of the same job keeps beating. */
+const PROGRESS_WRITE_ATTEMPTS = 3;
+
 /** Provisioning states that mean "a run is going right now". */
 export const ROSTER_IN_FLIGHT_STATES: ReadonlySet<RosterProvisionState> =
     new Set<RosterProvisionState>(['queued', 'creating', 'binding']);
@@ -220,7 +223,8 @@ export class RosterProvisioningService {
             if (held0) {
                 lanes[index] = { ...lane, outcome: 'reused', agentId: held0.id };
                 record = this.buildRecord(input, 'creating', startedAt, lanes, null);
-                await this.persist(input, record);
+                const endedReused = await this.writeProgress(input, record);
+                if (endedReused) return endedReused;
                 continue;
             }
 
@@ -228,16 +232,19 @@ export class RosterProvisioningService {
             lanes[index] = outcome;
             if (outcome.outcome === 'skippedNoSeat') seatsExhausted = true;
             record = this.buildRecord(input, 'creating', startedAt, lanes, null);
-            await this.persist(input, record);
+            const endedCreating = await this.writeProgress(input, record);
+            if (endedCreating) return endedCreating;
         }
 
         record = this.buildRecord(input, 'binding', startedAt, lanes, null);
-        await this.persist(input, record);
+        const endedBeforeBinding = await this.writeProgress(input, record);
+        if (endedBeforeBinding) return endedBeforeBinding;
         await this.bind(input, scope, lanes, specs);
 
         const finishedAt = new Date();
         record = this.buildRecord(input, terminalState(lanes), startedAt, lanes, finishedAt);
-        await this.persist(input, record);
+        const endedElsewhere = await this.writeProgress(input, record);
+        if (endedElsewhere) return endedElsewhere;
         return record;
     }
 
@@ -472,6 +479,47 @@ export class RosterProvisioningService {
         if (taken) return null;
         const replaced = await this.readStoredRun(input);
         return replaced?.record ?? current ?? first;
+    }
+
+    /**
+     * Write progress while the record still belongs to this run: it names
+     * this run and the run has not ended.
+     *
+     * A runtime that retries a call which outlived its wait hands the same
+     * job over a second time while the first delivery is still working, and
+     * both write the same run. Whichever ends first keeps its record; the
+     * other stops at its next write and returns that record, so a finished
+     * run is never written over, and neither is a newer run the person
+     * started meanwhile. The write is a compare-and-set on the text just
+     * read, retried when the other delivery wrote in between.
+     *
+     * Returns the record that ends this job, or null when it goes on. When
+     * the record cannot be read the write is the plain one it always was.
+     */
+    private async writeProgress(
+        input: RosterProvisionInput,
+        record: RosterProvisionRecord,
+    ): Promise<RosterProvisionRecord | null> {
+        for (let attempt = 0; attempt < PROGRESS_WRITE_ATTEMPTS; attempt += 1) {
+            const stored = await this.readStoredRun(input);
+            if (!stored || !this.checklists) {
+                await this.persist(input, record);
+                return null;
+            }
+            const current = stored.record;
+            const ownRunStillGoing = isOwnRunStillGoing(current, input.runId);
+            if (current && !ownRunStillGoing) return current;
+            try {
+                const written = await this.checklists.startProvisioningIfUnchanged(stored, record);
+                if (written) return null;
+            } catch (error) {
+                this.logger.warn(`Could not persist provisioning progress: ${describe(error)}`);
+                return null;
+            }
+        }
+        // The record kept changing under this write. The next one carries the
+        // same lanes, as after any lost progress write.
+        return null;
     }
 
     private async readStoredRun(input: RosterProvisionInput): Promise<StoredProvisioning | null> {

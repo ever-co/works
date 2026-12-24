@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { ConflictException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import type { RosterProvisionRecord } from '@ever-works/contracts/api';
 import { agentTestDatabaseEngines } from '../../database/__tests__/agent-database-engines.test-helpers';
@@ -17,6 +18,19 @@ import {
  */
 class TestableService extends RosterProvisioningService {
     protected override async sleep(): Promise<void> {}
+}
+
+/** A point a job waits at until the test opens it, telling the test it got there. */
+function gate() {
+    let open = () => {};
+    let arrive = () => {};
+    const opened = new Promise<void>((resolve) => (open = resolve));
+    const reached = new Promise<void>((resolve) => (arrive = resolve));
+    const pass = async () => {
+        arrive();
+        await opened;
+    };
+    return { open: () => open(), reached, pass };
 }
 
 describe.each(agentTestDatabaseEngines())(
@@ -146,6 +160,69 @@ describe.each(agentTestDatabaseEngines())(
             expect(again.templates.createFromTemplate).not.toHaveBeenCalled();
             const row = await checklists.find(userId, null);
             expect(row?.provisioning).toEqual(done);
+        });
+
+        // A retried call that outlived its wait hands the job over again while
+        // the first delivery still works. The second one's creates lose to the
+        // first's Agents; its record must not replace the first's finished one.
+        it('keeps the finished run of the first delivery when a second one ran beside it', async () => {
+            const userId = randomUUID();
+            const run = await press(userId);
+            const first = worker();
+            const second = worker();
+            const firstGate = gate();
+            const secondGate = gate();
+            first.templates.createFromTemplate.mockImplementationOnce(
+                async (_userId: string, slug: string, created: { name?: string }) => {
+                    await firstGate.pass();
+                    return { id: 'agent-first', name: created.name ?? slug };
+                },
+            );
+            second.templates.createFromTemplate.mockImplementation(async () => {
+                await secondGate.pass();
+                throw new ConflictException('An Agent named "Ada" already exists in this scope.');
+            });
+
+            const firstJob = first.service.execute(jobOf(userId, run));
+            await firstGate.reached;
+            const secondJob = second.service.execute(jobOf(userId, run));
+            await secondGate.reached;
+            firstGate.open();
+            const finished = await firstJob;
+            secondGate.open();
+            const secondResult = await secondJob;
+
+            expect(finished.state).toBe('ready');
+            expect(secondResult).toEqual(finished);
+            expect(second.collaborators.upsert).not.toHaveBeenCalled();
+            const row = await checklists.find(userId, null);
+            expect(row?.provisioning).toEqual(finished);
+        });
+
+        it('stops a delivery still going when the person started a newer run', async () => {
+            const userId = randomUUID();
+            const oldRun = await press(userId);
+            const old = worker();
+            const oldGate = gate();
+            old.templates.createFromTemplate.mockImplementationOnce(
+                async (_userId: string, slug: string, created: { name?: string }) => {
+                    await oldGate.pass();
+                    return { id: 'agent-old', name: created.name ?? slug };
+                },
+            );
+
+            const oldJob = old.service.execute(jobOf(userId, oldRun));
+            await oldGate.reached;
+            await finish(userId, oldRun);
+            const newRun = await press(userId);
+            oldGate.open();
+            const result = await oldJob;
+
+            expect(result).toEqual(newRun);
+            expect(old.templates.createFromTemplate).toHaveBeenCalledTimes(1);
+            expect(old.collaborators.upsert).not.toHaveBeenCalled();
+            const row = await checklists.find(userId, null);
+            expect(row?.provisioning).toEqual(newRun);
         });
 
         it('runs the job of the run the record names, to the end', async () => {
