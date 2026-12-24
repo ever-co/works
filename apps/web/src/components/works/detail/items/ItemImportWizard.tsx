@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { downloadFromUrl } from './downloadFromUrl';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { TextArrow } from '@/components/ui/text-arrow';
 
 interface ItemImportWizardProps {
@@ -174,7 +175,7 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                 );
                 return data;
             } catch (e) {
-                setError(e instanceof Error ? e.message : t('errors.validate'));
+                setError(readableErrorMessage(e, t('errors.validate')));
                 return null;
             } finally {
                 setIsWorking(false);
@@ -210,11 +211,12 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
         try {
             await downloadFromUrl(`/api/works/${workId}/import-items/sample?format=${format}`);
         } catch (e) {
-            toast.error(
-                e instanceof Error
-                    ? t('errors.sampleReason', { reason: e.message })
-                    : t('errors.sample'),
-            );
+            const reason = readableErrorMessage(e, '');
+            if (reason) {
+                toast.error(t('errors.sampleReason', { reason }));
+            } else {
+                toast.error(t('errors.sample'));
+            }
         } finally {
             setDownloadingSample(null);
         }
@@ -245,7 +247,7 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
             setExecutionResult(result);
             setStep('results');
         } catch (e) {
-            setError(e instanceof Error ? e.message : t('errors.execute'));
+            setError(readableErrorMessage(e, t('errors.execute')));
         } finally {
             setIsWorking(false);
         }

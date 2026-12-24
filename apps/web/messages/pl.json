@@ -6843,6 +6843,7 @@
                 "test": "Testuj",
                 "testOk": "OK, liczba narzędzi: {count} ({tools})",
                 "testFailed": "Test połączenia nie powiódł się.",
+                "addFailed": "Nie udało się dodać połączenia. Sprawdź adres i dane dostępu, a potem spróbuj ponownie.",
                 "delete": "Usuń",
                 "form": {
                     "provider": "Typ połączenia",

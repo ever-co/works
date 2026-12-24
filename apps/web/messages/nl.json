@@ -6843,6 +6843,7 @@
                 "test": "Testen",
                 "testOk": "Gelukt: {count} tools ({tools})",
                 "testFailed": "Verbindingstest mislukt.",
+                "addFailed": "De verbinding kon niet worden toegevoegd. Controleer het adres en de toegangsgegevens en probeer het opnieuw.",
                 "delete": "Verwijderen",
                 "form": {
                     "provider": "Type verbinding",
