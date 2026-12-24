@@ -1,3 +1,9 @@
+import { DataSource } from 'typeorm';
+import { ENTITIES } from '../../database/_entities-inventory';
+import { TaskAttachmentRepository } from '../../database/repositories/task-side.repositories';
+import { WorkKnowledgeUploadRepository } from '../../database/repositories/work-knowledge-upload.repository';
+import { TaskAttachment } from '../../entities/task-attachment.entity';
+import { WorkKnowledgeUpload } from '../../entities/work-knowledge-upload.entity';
 import { readTaskInputFiles } from '../task-input-files';
 
 const TASK = { id: 'task-1', workId: 'work-1' };
@@ -63,5 +69,69 @@ describe('readTaskInputFiles', () => {
 
         expect(files).toEqual([]);
         expect(attachments.findByTaskId).not.toHaveBeenCalled();
+    });
+});
+
+/** On in-memory better-sqlite3 with the real repositories. */
+describe('which files a Task names', () => {
+    const WORK = '11111111-1111-4111-8111-111111111111';
+    const OTHER_WORK = '22222222-2222-4222-8222-222222222222';
+    const OFFER_TASK = '33333333-3333-4333-8333-333333333333';
+    const OTHER_TASK = '44444444-4444-4444-8444-444444444444';
+    let dataSource: DataSource;
+
+    const attach = async (taskId: string, workId: string, originalFilename: string) => {
+        const stored = await dataSource.getRepository(WorkKnowledgeUpload).save({
+            workId,
+            storageProvider: 'local-fs',
+            storagePath: `kb/${originalFilename}`,
+            originalFilename,
+            mimeType: 'text/plain',
+            fileSize: 12,
+            sha256: 'a'.repeat(64),
+        });
+        await dataSource.getRepository(TaskAttachment).save({ taskId, uploadId: stored.id });
+    };
+
+    const namesOf = async (taskId: string): Promise<Array<string | null | undefined>> => {
+        const files = await readTaskInputFiles(
+            { id: taskId, workId: WORK },
+            {
+                attachments: new TaskAttachmentRepository(dataSource.getRepository(TaskAttachment)),
+                uploads: new WorkKnowledgeUploadRepository(
+                    dataSource.getRepository(WorkKnowledgeUpload),
+                ),
+            },
+        );
+        return files.map((file) => file.filename);
+    };
+
+    beforeEach(async () => {
+        dataSource = new DataSource({
+            type: 'better-sqlite3',
+            database: ':memory:',
+            entities: ENTITIES,
+            synchronize: true,
+        });
+        await dataSource.initialize();
+        // The Task and the Work themselves are not what is under test.
+        await dataSource.query('PRAGMA foreign_keys = OFF');
+    });
+
+    afterEach(async () => {
+        await dataSource.destroy();
+    });
+
+    it('names its own files, not those of another Task of the same Work', async () => {
+        await attach(OFFER_TASK, WORK, 'offer.txt');
+        await attach(OTHER_TASK, WORK, 'salaries.txt');
+
+        expect(await namesOf(OFFER_TASK)).toEqual(['offer.txt']);
+    });
+
+    it('never gives the name of a file from another Work', async () => {
+        await attach(OFFER_TASK, OTHER_WORK, 'salaries.txt');
+
+        expect(await namesOf(OFFER_TASK)).toEqual([null]);
     });
 });
