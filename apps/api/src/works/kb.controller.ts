@@ -606,10 +606,18 @@ export class KbController {
     @ApiOperation({
         summary: 'Restore a KB document to a prior Git commit',
         description:
-            'Reads the body at the supplied commit SHA from the Work data repo, applies it to the document row, and enqueues a fresh Git mirror so the head commit moves forward with the restored content. This restores a BODY from history; to bring an archived document back to the shelf use `/unarchive`.',
+            'Reads the body at the supplied commit SHA from the Work data repo, applies it to the document row, and enqueues a fresh Git mirror so the head commit moves forward with the restored content. The text it replaces is committed first when the repo does not have it yet. This restores a BODY from history; to bring an archived document back to the shelf use `/unarchive`.',
     })
     @ApiResponse({ status: 200, description: 'KB document restored' })
     @ApiResponse({ status: 404, description: 'Document or commit not found' })
+    @ApiResponse({
+        status: 409,
+        description: 'The document was changed meanwhile. Nothing was restored.',
+    })
+    @ApiResponse({
+        status: 503,
+        description: 'The current text could not be committed first. Nothing was restored.',
+    })
     async restoreDocument(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', new ParseUUIDPipe()) workId: string,
