@@ -325,6 +325,24 @@ export class ItemSubmissionService {
     }
 
     /**
+     * Run `use` on the shared copy of the Work's data repository for a change sent as a pull
+     * request, as the README step after it switches that copy to the change's branch, and on a copy
+     * of its own for a change published straight away, the only way that takes a commit back.
+     */
+    private async inDataCheckoutFor<T>(
+        work: Work,
+        user: User,
+        sentAsPullRequest: boolean,
+        use: (dest: string) => Promise<T>,
+    ): Promise<T> {
+        if (sentAsPullRequest) {
+            const dest = await this.pullSharedDataCheckout(work, user);
+            return use(dest);
+        }
+        return this.inOwnDataCheckout(work, user, use);
+    }
+
+    /**
      * Submit a single item to a work's data repo.
      *
      * Credential / attribution split: the **work owner's** git
@@ -627,7 +645,8 @@ export class ItemSubmissionService {
         this.logger.debug(`Removing item for work: ${work.slug}, item slug: ${itemSlug}`);
 
         try {
-            return await this.inOwnDataCheckout(work, user, (dest) =>
+            const sentAsPullRequest = removeItemDto.create_pull_request === true;
+            return await this.inDataCheckoutFor(work, user, sentAsPullRequest, (dest) =>
                 this.removeInCheckout(work, user, removeItemDto, itemSlug, dest),
             );
         } catch (error) {
@@ -822,7 +841,8 @@ export class ItemSubmissionService {
         this.logger.debug(`Updating item metadata for work: ${work.slug}, item slug: ${itemSlug}`);
 
         try {
-            return await this.inOwnDataCheckout(work, user, (dest) =>
+            const sentAsPullRequest = updateItemDto.create_pull_request === true;
+            return await this.inDataCheckoutFor(work, user, sentAsPullRequest, (dest) =>
                 this.updateInCheckout(work, user, updateItemDto, itemSlug, dest),
             );
         } catch (error) {

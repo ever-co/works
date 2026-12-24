@@ -1275,7 +1275,7 @@ describe('ItemSubmissionService', () => {
             expect(result.item_slug).toBe('missing');
         });
 
-        it('removes the item in a copy of the data repository of its own', async () => {
+        it('removes the item published straight away in a copy of the data repository of its own', async () => {
             const dataRepo = makeDataRepoMock({
                 getItem: jest.fn().mockResolvedValue({ name: 'Tool A', slug: 'tool-a' }),
             });
@@ -1297,6 +1297,27 @@ describe('ItemSubmissionService', () => {
                 'best-tools-data',
                 clone.checkoutKey,
             );
+        });
+
+        it('removes the item as a pull request from the shared copy, which the README step switches to its branch', async () => {
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue({ name: 'Tool A', slug: 'tool-a' }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            const result = await service.removeItem(
+                makeWork() as any,
+                makeUser() as any,
+                { item_slug: 'tool-a', create_pull_request: true } as any,
+            );
+
+            const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+            expect(result.status).toBe('success');
+            expect(result.pr_branch_name).toBeTruthy();
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            expect(clone.checkoutKey).toBeUndefined();
+            expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
         });
 
         it('returns error envelope when getItem returns null even after itemExists==true', async () => {
@@ -1694,7 +1715,7 @@ describe('ItemSubmissionService', () => {
             expect(result.message).toContain("'missing' not found");
         });
 
-        it('updates the item in a copy of the data repository of its own', async () => {
+        it('updates the item published straight away in a copy of the data repository of its own', async () => {
             const item = { name: 'Tool A', slug: 'tool-a', source_url: 'https://example.com' };
             const dataRepo = makeDataRepoMock({
                 getItem: jest.fn().mockResolvedValue(item),
@@ -1718,6 +1739,28 @@ describe('ItemSubmissionService', () => {
                 'best-tools-data',
                 clone.checkoutKey,
             );
+        });
+
+        it('updates the item as a pull request from the shared copy, as before', async () => {
+            const item = { name: 'Tool A', slug: 'tool-a', source_url: 'https://example.com' };
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue(item),
+                updateItemMetadata: jest.fn().mockResolvedValue({ ...item, featured: true }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            const result = await service.updateItem(
+                makeWork() as any,
+                makeUser() as any,
+                { item_slug: 'tool-a', featured: true, create_pull_request: true } as any,
+            );
+
+            const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+            expect(result.status).toBe('success');
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            expect(clone.checkoutKey).toBeUndefined();
+            expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
         });
 
         it('returns error envelope when getItem rejects (caught → null)', async () => {
