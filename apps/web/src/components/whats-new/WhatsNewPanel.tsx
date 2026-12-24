@@ -79,14 +79,14 @@ export function WhatsNewPanel({
 
                 <div className="fixed inset-0 overflow-hidden">
                     <div className="absolute inset-0 overflow-hidden">
-                        <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full sm:pl-10">
+                        <div className="pointer-events-none fixed inset-y-0 end-0 flex max-w-full sm:ps-10">
                             <TransitionChild
                                 enter="transform transition ease-in-out duration-300"
-                                enterFrom="translate-x-full"
+                                enterFrom="translate-x-full rtl:-translate-x-full"
                                 enterTo="translate-x-0"
                                 leave="transform transition ease-in-out duration-200"
                                 leaveFrom="translate-x-0"
-                                leaveTo="translate-x-full"
+                                leaveTo="translate-x-full rtl:-translate-x-full"
                             >
                                 <DialogPanel className="pointer-events-auto w-screen sm:w-[420px]">
                                     <div

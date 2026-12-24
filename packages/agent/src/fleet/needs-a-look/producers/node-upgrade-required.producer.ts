@@ -46,6 +46,15 @@ export function nodeUpgradeRequiredItems(
             kind: 'node-upgrade-required',
             title: `${node.name} runs ${version}; this deployment needs ${floor}. It takes no work until it is upgraded.`,
             detail: `On ${node.name}, run: ${FLEET_NODE_UPGRADE_COMMAND} — then restart the node service.`,
+            message: {
+                code: 'upgrade-required',
+                facts: {
+                    name: node.name,
+                    version: node.version ?? undefined,
+                    minVersion: node.minNodeVersion ?? undefined,
+                    command: FLEET_NODE_UPGRADE_COMMAND,
+                },
+            },
             action: { label: 'Show command', route: computerSettingsRoute(node.id) },
             since: firstInstant(context.now, node.lastHeartbeatAt, node.createdAt),
         });

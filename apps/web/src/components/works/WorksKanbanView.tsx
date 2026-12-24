@@ -191,7 +191,7 @@ function KanbanCard({ work, col }: KanbanCardProps) {
             <div className="flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
                 <StatusBadge work={work} col={col} />
                 {work.updatedAt && (
-                    <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ml-2">
+                    <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ms-2">
                         <ShowDateTime value={work.updatedAt} customFormatter={formatDate} />
                     </span>
                 )}

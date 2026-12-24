@@ -113,7 +113,7 @@ export function SourceBadge({ source, className }: { source: string; className?:
         <span
             data-testid="meeting-source-badge"
             className={cn(
-                'inline-flex shrink-0 items-center gap-1 rounded-full border py-0.5 pl-1.5 pr-2 text-[11px] font-medium',
+                'inline-flex shrink-0 items-center gap-1 rounded-full border py-0.5 ps-1.5 pe-2 text-[11px] font-medium',
                 SOURCE_STYLES[source] ?? UNKNOWN_SOURCE_STYLE,
                 className,
             )}

@@ -3,11 +3,10 @@
 import { useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import {
-    getRecordVisibilityAction,
-    setRecordTeamsResultAction,
-} from '@/app/actions/record-visibility';
+import { setRecordTeamsResultAction } from '@/app/actions/record-visibility';
 import type { RecordAggregate, RecordVisibilityView } from '@/lib/record-visibility';
+import { loadRecordVisibility } from './load-record-visibility';
+import { RecordTeamsPlaceholder } from './RecordVisibilityPlaceholders';
 
 /**
  * Record visibility (EW-P1-3, spec §1) — show and edit the Teams a record sits on (the
@@ -27,27 +26,24 @@ export function RecordTeamsEditor({
 }) {
     const t = useTranslations('recordVisibility.teams');
     const [view, setView] = useState<RecordVisibilityView | null>(null);
+    const [hasFailed, setHasFailed] = useState(false);
     const [selected, setSelected] = useState<string[]>([]);
     const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
     const [pending, startTransition] = useTransition();
 
     useEffect(() => {
-        let cancelled = false;
-        getRecordVisibilityAction(aggregate, id)
-            .then((loaded) => {
-                if (cancelled || !loaded) return;
-                setView(loaded);
-                setSelected(loaded.teamIds);
-            })
-            .catch(() => {
-                if (!cancelled) setMessage({ kind: 'error', text: t('error') });
-            });
-        return () => {
-            cancelled = true;
+        const showLoaded = (loaded: RecordVisibilityView) => {
+            setView(loaded);
+            setSelected(loaded.teamIds);
         };
-    }, [aggregate, id, t]);
+        return loadRecordVisibility(aggregate, id, showLoaded, () => setHasFailed(true));
+    }, [aggregate, id]);
 
-    if (!view) return null;
+    if (!view) {
+        // The visibility above reads the same answer and says when it could not load.
+        if (hasFailed) return null;
+        return <RecordTeamsPlaceholder />;
+    }
 
     const teams = view.organizationTeams ?? [];
     const dirty =

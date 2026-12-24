@@ -113,7 +113,7 @@ export function TaskWorkflowTemplatesList({
                                     {template.description}
                                 </p>
                             )}
-                            <ol className="list-decimal pl-4 space-y-0.5">
+                            <ol className="list-decimal ps-4 space-y-0.5">
                                 {template.steps.map((step) => (
                                     <li
                                         key={step.id}
@@ -127,7 +127,7 @@ export function TaskWorkflowTemplatesList({
                                             />
                                         )}
                                         {step.agentTemplateSlug && (
-                                            <span className="ml-1.5 font-mono text-[10px] text-text-muted">
+                                            <span className="ms-1.5 font-mono text-[10px] text-text-muted">
                                                 <GitBranch
                                                     className="inline-block w-3 h-3 me-0.5 align-text-bottom"
                                                     aria-hidden

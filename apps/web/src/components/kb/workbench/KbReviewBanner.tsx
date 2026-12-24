@@ -52,11 +52,11 @@ export function KbReviewBanner({ workId, document: doc }: KbReviewBannerProps) {
                     }
                     return;
                 }
-                setError(result.error ?? 'Action failed');
+                setError(result.error ?? t('workbench.contextMenu.updateFailed'));
                 setBusy(null);
             })();
         },
-        [workId, doc.id, doc.path, router],
+        [workId, doc.id, doc.path, router, t],
     );
 
     // Additive by construction: `null` / `accepted` renders nothing, so

@@ -335,7 +335,7 @@ export function EverWorksOnboardingWizard({
                 {quickStart ? null : (
                     <div
                         className={cn(
-                            'left-0 right-0 h-[3px] bg-border dark:bg-border-dark z-10',
+                            'start-0 end-0 h-[3px] bg-border dark:bg-border-dark z-10',
                             // Under the strip when there is one, instead of painting over its top edge.
                             saveAccountStrip ? 'relative' : 'absolute top-0 rounded-t-lg',
                         )}

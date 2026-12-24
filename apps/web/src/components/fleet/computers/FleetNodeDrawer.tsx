@@ -25,12 +25,13 @@ import { formatBytes } from '@/components/dashboard/runner-status.shared';
 import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { AgentReadinessList } from '@/components/fleet/agents/AgentReadinessList';
 import { summarizeNodeAgents } from '@/components/fleet/agents/agent-readiness.shared';
-import { CeilingAmountChoice } from '@/components/settings/CeilingAmountChoice';
 import {
     centsToUsdInput,
     formatCeilingCents,
+    usdInputToCents,
 } from '@/components/settings/fleet-cost-ceiling.shared';
-import { useCeilingDraft } from '@/components/settings/use-ceiling-draft';
+import { AmountChoice } from '@/components/ui/amount-choice';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
 import {
     draftToLimitCeiling,
     FLEET_NODE_LIMIT_FIELDS,
@@ -144,7 +145,7 @@ export function FleetNodeDrawer({
     const [jobFilter, setJobFilter] = useState<FleetJobFilter>('all');
     // Fleet cost accounting (EW-777): the per-node daily ceiling, edited
     // in dollars and sent as whole cents.
-    const ceilingInput = useCeilingDraft();
+    const ceilingInput = useMoneyDraft(usdInputToCents);
 
     // Re-seed the editor whenever a different node (or fresher data for
     // the same node) arrives, so the form never shows another machine's
@@ -210,6 +211,7 @@ export function FleetNodeDrawer({
     const saveCeiling = () => {
         const typed = ceilingInput.readDraft();
         if (typed.kind === 'invalid') toast.error(t('costCeiling.invalid'));
+        if (typed.kind === 'empty') onSaveCostCeiling(null);
         if (typed.kind === 'amount') onSaveCostCeiling(typed.cents);
     };
     const chooseCeiling = (cents: number) => {
@@ -637,8 +639,9 @@ export function FleetNodeDrawer({
                                 {t('costCeiling.clear')}
                             </Button>
                         </div>
-                        <CeilingAmountChoice
+                        <AmountChoice
                             choices={ceilingInput.choices}
+                            currency="usd"
                             disabled={isPending}
                             onChoose={chooseCeiling}
                         />

@@ -16,6 +16,7 @@ import {
 } from './JobRuntimeCredentialsForm';
 import { PROVIDERS_WITHOUT_CREDENTIALS } from './job-runtime-schemas';
 import { providerIconMap } from './job-runtime-provider-icons';
+import { jobRuntimeProviderLabel } from './job-runtime-provider-labels';
 import {
     Dialog,
     DialogClose,
@@ -51,26 +52,6 @@ interface JobRuntimeSettingsProps {
      */
     availableProviders: TenantJobRuntimeProviderId[];
     loadError: string | null;
-}
-
-const PROVIDER_LABELS: Record<TenantJobRuntimeProviderId, string> = {
-    trigger: 'Trigger.dev',
-    temporal: 'Temporal',
-    bullmq: 'BullMQ',
-    pgboss: 'pg-boss',
-    inngest: 'Inngest',
-    node: 'Fleet nodes',
-};
-
-/**
- * Provider names are product names and stay as they are, except the Fleet nodes, which the page
- * names in its own language.
- */
-function providerLabel(providerId: TenantJobRuntimeProviderId, nodeProviderName: string): string {
-    if (providerId === 'node') {
-        return nodeProviderName;
-    }
-    return PROVIDER_LABELS[providerId] ?? providerId;
 }
 
 const MODE_OPTIONS: { value: TenantJobRuntimeMode; labelKey: string }[] = [
@@ -116,7 +97,7 @@ export function JobRuntimeSettings({
         () =>
             availableProviders.map((value) => ({
                 value,
-                label: providerLabel(value, nodeProviderName),
+                label: jobRuntimeProviderLabel(value, nodeProviderName),
             })),
         [availableProviders, nodeProviderName],
     );
@@ -184,6 +165,10 @@ export function JobRuntimeSettings({
         config.providerId !== null &&
         !availableProviders.includes(config.providerId);
     const noProvidersAvailable = availableProviders.length === 0;
+    let savedProviderName = t('readout.providerNone');
+    if (config.providerId) {
+        savedProviderName = jobRuntimeProviderLabel(config.providerId, nodeProviderName);
+    }
 
     const handleSave = () => {
         if (needsCredentials && !credentialsSecretRef.trim()) {
@@ -290,7 +275,7 @@ export function JobRuntimeSettings({
                     <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
                     <p className="text-sm text-text dark:text-text-dark">
                         {t('messages.providerNoLongerAllowed', {
-                            provider: providerLabel(config.providerId, nodeProviderName),
+                            provider: jobRuntimeProviderLabel(config.providerId, nodeProviderName),
                         })}
                     </p>
                 </div>
@@ -307,10 +292,7 @@ export function JobRuntimeSettings({
 
             <div className="grid grid-cols-1 @lg/main:grid-cols-2 gap-4 p-4 rounded-lg border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40">
                 <Readout label={t('readout.mode')} value={t(`mode.${config.mode}` as never)} />
-                <Readout
-                    label={t('readout.provider')}
-                    value={config.providerId ?? t('readout.providerNone')}
-                />
+                <Readout label={t('readout.provider')} value={savedProviderName} />
                 <Readout
                     label={t('readout.credentialVersion')}
                     value={

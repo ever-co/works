@@ -353,7 +353,7 @@ export function WorkAgentSettings({
                         description={t('sections.agent.description')}
                     />
 
-                    <div className="pl-11 grid gap-4 @3xl/main:grid-cols-2">
+                    <div className="ps-11 grid gap-4 @3xl/main:grid-cols-2">
                         <ToggleRow
                             label={t('fields.enabled')}
                             checked={localPreferences.enabled}
@@ -390,7 +390,7 @@ export function WorkAgentSettings({
                         description={t('sections.guardrails.description')}
                     />
 
-                    <div className="pl-11 grid gap-3 @3xl/main:grid-cols-2">
+                    <div className="ps-11 grid gap-3 @3xl/main:grid-cols-2">
                         <NumberField
                             label={t('fields.maxWorksPerRun')}
                             value={localPreferences.guardrails.maxWorksPerRun}
@@ -433,7 +433,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4">
+                    <div className="ps-11 pt-4">
                         <Button size="sm" onClick={savePreferences} disabled={isSaving}>
                             {t('actions.saveSettings')}
                         </Button>
@@ -452,9 +452,9 @@ export function WorkAgentSettings({
                         description={t('sections.autoGenerateIdeas.description')}
                     />
 
-                    <AccountRequiredNote action="schedule" className="ml-11 mb-4" />
+                    <AccountRequiredNote action="schedule" className="ms-11 mb-4" />
 
-                    <div className="pl-11 grid gap-3 @3xl/main:grid-cols-2">
+                    <div className="ps-11 grid gap-3 @3xl/main:grid-cols-2">
                         <NumberField
                             label={t('fields.autoGenerateCadenceMinutes')}
                             value={cadenceMinutes}
@@ -471,7 +471,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4 flex flex-wrap items-center gap-2">
+                    <div className="ps-11 pt-4 flex flex-wrap items-center gap-2">
                         <Button
                             size="sm"
                             onClick={() => saveAutoGeneratePrefs(false)}
@@ -502,7 +502,7 @@ export function WorkAgentSettings({
                         description={t('sections.autoBuildWorks.description')}
                     />
 
-                    <div className="pl-11 grid gap-3 @3xl/main:grid-cols-2">
+                    <div className="ps-11 grid gap-3 @3xl/main:grid-cols-2">
                         <NumberField
                             label={t('fields.autoBuildThrottlePerDay')}
                             value={autoBuildThrottle}
@@ -519,7 +519,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4 flex flex-wrap items-center gap-2">
+                    <div className="ps-11 pt-4 flex flex-wrap items-center gap-2">
                         <Button
                             size="sm"
                             onClick={() => saveAutoBuildPrefs(false)}
@@ -550,7 +550,7 @@ export function WorkAgentSettings({
                         description={t('sections.autoRetry.description')}
                     />
 
-                    <div className="pl-11 grid gap-3 @3xl/main:grid-cols-3">
+                    <div className="ps-11 grid gap-3 @3xl/main:grid-cols-3">
                         <NumberField
                             label={t('fields.maxAutoRetries')}
                             value={maxAutoRetries}
@@ -575,7 +575,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4 flex flex-wrap items-center gap-2">
+                    <div className="ps-11 pt-4 flex flex-wrap items-center gap-2">
                         <Button
                             size="sm"
                             onClick={() => saveAutoRetryPrefs(false)}
@@ -606,7 +606,7 @@ export function WorkAgentSettings({
                         description={t('sections.accountBudgets.description')}
                     />
 
-                    <div className="pl-11 space-y-3">
+                    <div className="ps-11 space-y-3">
                         <ToggleRow
                             label={t('fields.accountWideCapEnabled')}
                             checked={accountCapEnabled}
@@ -628,7 +628,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4 flex flex-wrap items-center gap-2">
+                    <div className="ps-11 pt-4 flex flex-wrap items-center gap-2">
                         <Button
                             size="sm"
                             onClick={() => saveAccountBudgetPrefs(false)}
@@ -656,7 +656,7 @@ export function WorkAgentSettings({
                         description={t('sections.queue.description')}
                     />
 
-                    <div className="pl-11 space-y-3">
+                    <div className="ps-11 space-y-3">
                         <textarea
                             value={instruction}
                             onChange={(event) => setInstruction(event.target.value)}
@@ -704,7 +704,7 @@ export function WorkAgentSettings({
                             title={t('sections.liveRun.title')}
                             description={t('sections.liveRun.description')}
                         />
-                        <div className="pl-11 space-y-3">
+                        <div className="ps-11 space-y-3">
                             <LiveRun
                                 activeRun={activeRun}
                                 logs={logs}
@@ -726,7 +726,7 @@ export function WorkAgentSettings({
                             title={t('sections.recentGoals.title')}
                             description={t('sections.recentGoals.description')}
                         />
-                        <div className="pl-11 space-y-3">
+                        <div className="ps-11 space-y-3">
                             {buildRequests.length === 0 ? (
                                 <p className="text-sm text-text-muted dark:text-text-muted-dark">
                                     {t('empty.noGoals')}

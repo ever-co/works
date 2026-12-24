@@ -374,6 +374,7 @@ export function InboxClient({
                                         </DropdownMenuTrigger>
                                         <DropdownMenuContent align="end">
                                             <DropdownMenuItem
+                                                className="gap-2"
                                                 onClick={() => void handleToggleRead(item)}
                                             >
                                                 <MailOpen className="w-4 h-4" />
@@ -382,6 +383,7 @@ export function InboxClient({
                                                     : t('rowMenu.markUnread')}
                                             </DropdownMenuItem>
                                             <DropdownMenuItem
+                                                className="gap-2"
                                                 onClick={() =>
                                                     void handleArchive(item, view !== 'archived')
                                                 }
@@ -396,6 +398,7 @@ export function InboxClient({
                                                     : t('rowMenu.archive')}
                                             </DropdownMenuItem>
                                             <DropdownMenuItem
+                                                className="gap-2"
                                                 onClick={() => void handleDelete(item)}
                                             >
                                                 <Trash2 className="w-4 h-4" />

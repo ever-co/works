@@ -1,5 +1,6 @@
 import type { AppLauncherPlacement } from '@/lib/app-launcher/placement';
 import { EverMark } from '@/components/app-launcher/EverMark';
+import { cn } from '@/lib/utils/cn';
 
 /**
  * A wireframe of the dashboard with the App Launcher in one of its three
@@ -7,6 +8,7 @@ import { EverMark } from '@/components/app-launcher/EverMark';
  * geometry is Ever Teams' (`core/components/common/app-switcher-preview.tsx`),
  * so the same choice looks the same in both products; the colours are this
  * app's tokens. It follows the active theme: it shows a position, not a palette.
+ * In Arabic and Hebrew the sidebar and the rail are on the right, so the drawing is turned.
  */
 
 const VIEW_WIDTH = 290;
@@ -58,7 +60,16 @@ type Point = Readonly<{ x: number; y: number }>;
 function Mark({ x, y }: Point) {
     const half = MARK_SIZE / 2;
     return (
-        <EverMark spinning={false} x={x - half} y={y - half} width={MARK_SIZE} height={MARK_SIZE} />
+        // Turned back in a turned drawing: the mark is a logo.
+        <g className="origin-center [transform-box:fill-box] rtl:-scale-x-100">
+            <EverMark
+                spinning={false}
+                x={x - half}
+                y={y - half}
+                width={MARK_SIZE}
+                height={MARK_SIZE}
+            />
+        </g>
     );
 }
 
@@ -237,7 +248,7 @@ export function AppLauncherPlacementPreview({
         <svg
             aria-hidden="true"
             focusable="false"
-            className={className}
+            className={cn('rtl:-scale-x-100', className)}
             viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
             data-testid={`app-launcher-placement-preview-${placement}`}
         >

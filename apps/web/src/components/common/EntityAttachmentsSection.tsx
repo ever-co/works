@@ -462,7 +462,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                 {/* Role chip (Tasks upgrades) — corner badge. */}
                                 {r.badge && (
                                     <span
-                                        className="absolute top-1.5 left-1.5 z-10 rounded bg-card/90 dark:bg-card-primary-dark/90 border border-border/60 dark:border-border-dark/60 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark"
+                                        className="absolute top-1.5 start-1.5 z-10 rounded bg-card/90 dark:bg-card-primary-dark/90 border border-border/60 dark:border-border-dark/60 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark"
                                         data-testid={testId ? `${testId}-badge` : undefined}
                                     >
                                         {r.badge}
@@ -498,7 +498,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                     title={tPanel('detach')}
                                     aria-label={tPanel('detachFile', { filename })}
                                     data-testid={testId ? `${testId}-detach-${r.id}` : undefined}
-                                    className="absolute top-1.5 right-1.5 grid h-7 w-7 place-items-center rounded-md bg-card/90 dark:bg-card-primary-dark/90 text-text-muted opacity-0 shadow-sm backdrop-blur transition-opacity hover:text-danger group-hover:opacity-100 focus-visible:opacity-100 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="absolute top-1.5 end-1.5 grid h-7 w-7 place-items-center rounded-md bg-card/90 dark:bg-card-primary-dark/90 text-text-muted opacity-0 shadow-sm backdrop-blur transition-opacity hover:text-danger group-hover:opacity-100 focus-visible:opacity-100 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     <Trash2 className="w-3.5 h-3.5" />
                                 </button>

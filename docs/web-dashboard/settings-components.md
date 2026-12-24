@@ -120,16 +120,17 @@ Lists, creates and revokes API keys:
 
 Server actions used: `createApiKey`, `revokeApiKey`.
 
-The expiration options are defined as a constant:
+The lifetimes are defined as a constant:
 
 ```typescript
-const EXPIRATION_OPTIONS = [
-	{ value: '', label: 'Never' },
-	{ value: '30', label: '30 days' },
-	{ value: '90', label: '90 days' },
-	{ value: '365', label: '1 year' }
+const LIFETIMES = [
+	{ days: '30', length: 30, unit: 'day' },
+	{ days: '90', length: 90, unit: 'day' },
+	{ days: '365', length: 1, unit: 'year' }
 ] as const;
 ```
+
+`keyLifetime(length, unit, locale)` writes each one in the page language: "30 days" in English, "30 Tage" in German. "Never" comes from the translation files.
 
 ```tsx
 <ApiKeysSettings initialKeys={existingKeys} />

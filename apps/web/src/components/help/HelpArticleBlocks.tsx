@@ -177,7 +177,7 @@ export function HelpArticleBlocks({
 
     const renderItems = (items: HelpListItem[], key: string) =>
         items.map((item, index) => (
-            <li key={`${key}-${index}`} className="pl-1">
+            <li key={`${key}-${index}`} className="ps-1">
                 {renderInline(item.content, `${key}-${index}-c`)}
                 {item.children.length > 0 && (
                     <div className="mt-2 space-y-2">
@@ -216,13 +216,13 @@ export function HelpArticleBlocks({
                 }
                 case 'orderedList':
                     return (
-                        <ol key={key} className="list-decimal space-y-1.5 pl-5">
+                        <ol key={key} className="list-decimal space-y-1.5 ps-5">
                             {renderItems(block.items, key)}
                         </ol>
                     );
                 case 'unorderedList':
                     return (
-                        <ul key={key} className="list-disc space-y-1.5 pl-5">
+                        <ul key={key} className="list-disc space-y-1.5 ps-5">
                             {renderItems(block.items, key)}
                         </ul>
                     );

@@ -389,7 +389,7 @@ export function AgentSessionsClient({
                                 {workId
                                     ? (workNames[workId] ?? `${workId.slice(0, 8)}…`)
                                     : t('noWork')}
-                                <span className="ml-2 font-mono normal-case">({rows.length})</span>
+                                <span className="ms-2 font-mono normal-case">({rows.length})</span>
                             </h3>
                             <ul className="space-y-2">
                                 {rows.map((session) => (
