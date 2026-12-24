@@ -6234,7 +6234,7 @@
                 },
                 "cluster": {
                     "title": "Node kluster Anda",
-                    "description": "Inventaris node langsung dan hanya-baca dari kluster yang Anda konfigurasi sendiri di pengaturan instalasi. Kluster bersama yang dioperasikan platform tidak pernah ditampilkan di sini.",
+                    "description": "Inventaris node langsung dan hanya-baca dari kluster yang Anda konfigurasi sendiri di pengaturan penyebaran. Kluster bersama yang dioperasikan platform tidak pernah ditampilkan di sini.",
                     "empty": "Tidak ada kluster yang Anda konfigurasi sendiri yang terhubung, atau node-nya tidak dapat dibaca saat ini.",
                     "roles": "Peran"
                 },

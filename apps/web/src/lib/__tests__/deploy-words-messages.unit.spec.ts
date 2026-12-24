@@ -18,6 +18,8 @@ const WORDS: Record<string, DeployWords> = {
 const LEFT_OUT = 'dashboard.workDetail.appDeploy.';
 
 const DEPLOYING = /deploy/i;
+// Where people connect their own clusters and providers, to put their sites online.
+const DEPLOYMENT_SETTINGS = /\bdeployment settings\b/i;
 const THIS_INSTALLATION = /\b(?:this|same Ever Works|your own) deployment\b/i;
 
 function textsOf(messages: AbstractIntlMessages, prefix = ''): [string, string][] {
@@ -55,5 +57,15 @@ describe.each(Object.entries(WORDS))('the words for deploying in %s', (locale, w
 
         expect(texts.length).toBeGreaterThan(0);
         expect(otherWords).toEqual([]);
+    });
+
+    it('does not call the settings for deploying the settings of an installation', () => {
+        const texts = textsWhereEnglishSays(locale, DEPLOYMENT_SETTINGS);
+        const mixedUp = texts
+            .filter(([, text]) => words.installation.test(text))
+            .map(([path, text]) => `${path}: ${text}`);
+
+        expect(texts.length).toBeGreaterThan(0);
+        expect(mixedUp).toEqual([]);
     });
 });
