@@ -57,8 +57,14 @@ vi.mock('@/lib/api/chat-conversation.client', () => ({
 const toastError = vi.hoisted(() => vi.fn());
 vi.mock('sonner', () => ({ toast: { error: toastError } }));
 
+import { formatAttachmentsBlock } from '@/lib/ai/attachments';
 import { ChatInput } from './ChatInput';
 import { ChatProvider, useChatContext } from './ChatProvider';
+
+/** As the start page and the create pages send it: the file is in the text. */
+const PROMPT_WITH_FILE = `Plan my garden${formatAttachmentsBlock([
+    { name: 'garden-plan.png', url: '/api/uploads/u1/plan.png', kind: 'upload' },
+])}`;
 
 function Chat() {
     const { messages, status, sendMessage, stop, unsent, takeUnsent, resetChat } = useChatContext();
@@ -69,6 +75,7 @@ function Chat() {
         <>
             <output data-testid="thread">{text.join(' | ')}</output>
             <button onClick={() => sendMessage('A suggestion')}>suggestion</button>
+            <button onClick={() => sendMessage(PROMPT_WITH_FILE)}>prompt with a file</button>
             <button onClick={resetChat}>new chat</button>
             <ChatInput
                 isStreaming={status === 'submitted'}
@@ -148,6 +155,16 @@ describe('the first message of a chat, while its conversation is still being cre
         expect(thread()).toBe('');
         expect(field().value).toBe('How is my fleet?');
         expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();
+    });
+
+    it('gives text and file of a prompt from another page back apart', async () => {
+        const conversation = slowConversation();
+        await act(async () => fireEvent.click(screen.getByText('prompt with a file')));
+        expect(createConversation.mock.calls[0][0].title).toBe('Plan my garden');
+
+        await conversation.fails();
+        expect(field().value).toBe('Plan my garden');
+        expect(screen.getByText('garden-plan.png')).toBeInTheDocument();
     });
 
     it('comes back when the person stops it, and the next one uses the same conversation', async () => {

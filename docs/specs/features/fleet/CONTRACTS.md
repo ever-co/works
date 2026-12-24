@@ -691,7 +691,8 @@ The `health` snapshot (heartbeat field and `FleetNode.health`) is one sample plu
 ### 4.6 "Needs a look" item (not a table — computed; shape shared by producers)
 
 ```
-{ id, nodeId, severity: 'info'|'warn'|'critical', kind, title, detail, action?: { label, route|command }, since }
+{ id, nodeId, severity: 'info'|'warn'|'critical', kind, title, detail, message?: { code, facts },
+  action?: { label, route|command }, since }
 kinds: disk-low · node-throttled · node-quarantined · node-upgrade-required · runner-stopped ·
        job-unassignable · session-needs-you · session-unconfirmed · service-failed · schedule-failed · cloud-idle ·
        helper-untrusted · consent-missing · agent-not-ready · run-failed
@@ -702,6 +703,11 @@ carry them out (the fetch or workspace failed, the run crashed, its lease ran ou
 reports such a run done. Computed from the newest ten finished runs, raised only while the latest failure is under
 24 hours old, and cleared by the next run that finishes. The detail names the node's classified provision cause when the
 run message carries one (` (cause: <value>)`), in fixed words, never the message itself.
+
+`message` says the same as `title` and `detail` for a client that writes the sentence in the reader's language: a stable
+`code` with the plain facts of the sentence (names, counts, bytes, cents, instants), typed per code in
+`packages/contracts/src/fleet/fleet-needs-a-look-message.types.ts`. It holds no fact that the sentence does not hold. A
+client that does not know the code, or gets no `message` at all (an older API), shows `title` and `detail`.
 
 ### 4.7 Git line (jsonb snapshot, used by sessions and checkouts)
 

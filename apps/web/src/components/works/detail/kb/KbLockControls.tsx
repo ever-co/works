@@ -80,7 +80,7 @@ export function KbLockControls({ doc }: KbLockControlsProps) {
 
             if (!result.success || !result.data) {
                 setState(previous);
-                setError(result.error ?? 'Lock action failed');
+                setError(result.error ?? t('workbench.contextMenu.updateFailed'));
                 return;
             }
             // API is the source of truth — sync from the returned row
@@ -91,7 +91,7 @@ export function KbLockControls({ doc }: KbLockControlsProps) {
             });
             router.refresh();
         });
-    }, [state, doc.workId, doc.id, doc.path, router]);
+    }, [state, doc.workId, doc.id, doc.path, router, t]);
 
     const onModeChange = useCallback(
         (mode: KbLockMode) => {
@@ -110,14 +110,14 @@ export function KbLockControls({ doc }: KbLockControlsProps) {
                 });
                 if (!result.success || !result.data) {
                     setState(previous);
-                    setError(result.error ?? 'Lock action failed');
+                    setError(result.error ?? t('workbench.contextMenu.updateFailed'));
                     return;
                 }
                 setState({ locked: result.data.locked, lockMode: result.data.lockMode });
                 router.refresh();
             });
         },
-        [state, doc.workId, doc.id, doc.path, router],
+        [state, doc.workId, doc.id, doc.path, router, t],
     );
 
     const lockLabel = state.locked

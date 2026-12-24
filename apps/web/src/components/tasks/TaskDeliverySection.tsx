@@ -680,7 +680,7 @@ export function TaskDeliverySection({
                 <DialogContent className="max-w-md">
                     <DialogClose onClose={() => (closing ? undefined : setConfirmOpen(false))} />
                     <DialogHeader className="mb-0">
-                        <DialogTitle className="text-base font-semibold text-text dark:text-text-dark pr-6">
+                        <DialogTitle className="text-base font-semibold text-text dark:text-text-dark pe-6">
                             {t('closeConfirm')}
                         </DialogTitle>
                     </DialogHeader>
@@ -720,7 +720,7 @@ export function TaskDeliverySection({
                         onClose={() => (creatingFix ? undefined : setFixConfirmOpen(false))}
                     />
                     <DialogHeader className="mb-0">
-                        <DialogTitle className="text-base font-semibold text-text dark:text-text-dark pr-6">
+                        <DialogTitle className="text-base font-semibold text-text dark:text-text-dark pe-6">
                             {t('createFixTaskConfirm')}
                         </DialogTitle>
                     </DialogHeader>

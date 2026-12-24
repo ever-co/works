@@ -185,7 +185,7 @@ function ChatEditor({ workId, initial }: { workId: string; initial: DirectoryCha
             className="min-w-0 space-y-5 text-sm text-text dark:text-text-dark"
         >
             <fieldset className="flex items-center gap-4">
-                <legend className="float-left mr-auto font-medium">{t('visibility')}</legend>
+                <legend className="float-left me-auto font-medium">{t('visibility')}</legend>
                 {[true, false].map((value) => (
                     <label className="flex cursor-pointer items-center gap-2" key={String(value)}>
                         <input

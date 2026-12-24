@@ -403,7 +403,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                                         {t('templates.label')}
                                     </div>
                                     <div
-                                        className="grid max-h-56 grid-cols-1 gap-2 overflow-y-auto pr-1"
+                                        className="grid max-h-56 grid-cols-1 gap-2 overflow-y-auto pe-1"
                                         data-testid="org-template-list"
                                     >
                                         <TemplateCard

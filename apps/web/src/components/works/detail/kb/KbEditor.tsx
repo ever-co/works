@@ -175,7 +175,8 @@ export function KbEditor({
         const body = readMarkdown(editor);
         if (typeof body !== 'string') {
             setStatus('error');
-            setError('Could not serialize editor content as Markdown.');
+            console.error('Could not serialize the editor content as Markdown.');
+            setError(t('workbench.contextMenu.updateFailed'));
             return;
         }
         if (body === lastSavedBodyRef.current) {
@@ -201,10 +202,10 @@ export function KbEditor({
                 setStatus('saved');
             } else {
                 setStatus('error');
-                setError(result.error ?? 'Failed to save');
+                setError(result.error ?? t('workbench.contextMenu.updateFailed'));
             }
         });
-    }, [editor, doc.id, workId]);
+    }, [editor, doc.id, workId, t]);
 
     // Subscribe to editor updates → arm the autosave debounce.
     useEffect(() => {
@@ -268,7 +269,7 @@ export function KbEditor({
             >
                 <h2
                     data-testid="kb-document-title"
-                    className="mr-2 text-lg font-semibold text-text dark:text-text-dark"
+                    className="me-2 text-lg font-semibold text-text dark:text-text-dark"
                 >
                     {doc.title || doc.path}
                 </h2>
@@ -303,7 +304,7 @@ export function KbEditor({
                         🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                     </span>
                 ) : null}
-                <span className="ml-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
                     {doc.path}
                 </span>
             </header>

@@ -580,7 +580,7 @@ function InactivePanel({ task }: { task: Task }) {
             <p className="text-[11px] font-mono break-all text-text-muted dark:text-text-muted-dark">
                 {t('rulePreview')}: {ruleString || '—'}
                 {!isValidRule && ruleString && (
-                    <span className="text-danger ml-2">· {t('ruleInvalid')}</span>
+                    <span className="text-danger ms-2">· {t('ruleInvalid')}</span>
                 )}
             </p>
             <div className="flex items-center gap-2 pt-2 border-t border-border/40 dark:border-border-dark/40">

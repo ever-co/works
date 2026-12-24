@@ -117,7 +117,7 @@ export function DashboardHeader({
                                 <button
                                     type="button"
                                     onClick={onboardingBadge.onDismiss}
-                                    className="border-l border-border px-2 py-1.5 text-text-muted transition-colors hover:bg-surface hover:text-text dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-surface-dark dark:hover:text-text-dark"
+                                    className="border-s border-border px-2 py-1.5 text-text-muted transition-colors hover:bg-surface hover:text-text dark:border-border-dark dark:text-text-muted-dark dark:hover:bg-surface-dark dark:hover:text-text-dark"
                                     aria-label={t('onboarding.dismiss')}
                                 >
                                     <X className="h-3.5 w-3.5" />
