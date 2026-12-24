@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "您的套餐已没有空余席位。已创建的智能体可以开始工作了。如果套餐由其他人付费，请让对方添加席位。",
             "noSeatsTitle": "您的套餐没有空余席位",
             "noSeatsBody": "没有创建任何内容。您的套餐需要更多席位。如果套餐由其他人付费，请让对方添加席位。",
+            "heldElsewhereTitle": "这些角色都已有人负责",
+            "heldElsewhereBody": "没有创建任何智能体。上方每一行都写明了已在负责这项工作的智能体。",
             "backToTeam": "返回我的团队",
             "finishNow": "完成设置",
             "failedTitle": "无法设置您的智能体",

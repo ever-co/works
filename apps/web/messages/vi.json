@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Gói của bạn đã hết chỗ trống. Các Agent đã tạo đã sẵn sàng làm việc. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ.",
             "noSeatsTitle": "Gói của bạn không còn chỗ trống",
             "noSeatsBody": "Chưa có gì được tạo. Gói của bạn cần thêm chỗ. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ.",
+            "heldElsewhereTitle": "Tất cả các vai trò này đã có người đảm nhận",
+            "heldElsewhereBody": "Không có Agent nào được tạo. Mỗi dòng ở trên cho biết Agent nào đã đảm nhận việc này.",
             "backToTeam": "Quay lại nhóm của tôi",
             "finishNow": "Hoàn tất thiết lập",
             "failedTitle": "Không thiết lập được các Agent của bạn",

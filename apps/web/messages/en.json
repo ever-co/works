@@ -805,6 +805,8 @@
             "noSeatsPartialBody": "Your plan has no more free seats. The ones we made are ready to work. If someone else pays for the plan, ask them to add seats.",
             "noSeatsTitle": "Your plan has no free seats",
             "noSeatsBody": "Nothing was created. Your plan needs more seats. If someone else pays for it, ask them to add some.",
+            "heldElsewhereTitle": "All of these roles are already filled",
+            "heldElsewhereBody": "No agents were created. Each row above says which agent already does the job.",
             "backToTeam": "Back to my team",
             "seePlans": "See plans",
             "finishLater": "Finish this later",

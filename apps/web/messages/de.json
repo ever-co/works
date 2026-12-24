@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Ihr Plan hat keine freien Plätze mehr. Die bereits erstellten Agenten sind einsatzbereit. Wenn jemand anderes den Plan bezahlt, bitten Sie diese Person, Plätze hinzuzufügen.",
             "noSeatsTitle": "Ihr Plan hat keine freien Plätze",
             "noSeatsBody": "Es wurde nichts erstellt. Ihr Plan braucht mehr Plätze. Wenn jemand anderes ihn bezahlt, bitten Sie diese Person, Plätze hinzuzufügen.",
+            "heldElsewhereTitle": "Alle diese Rollen sind bereits besetzt",
+            "heldElsewhereBody": "Es wurden keine Agenten erstellt. Jede Zeile oben nennt den Agenten, der die Aufgabe bereits übernimmt.",
             "backToTeam": "Zurück zu meinem Team",
             "finishNow": "Einrichtung abschließen",
             "failedTitle": "Ihre Agenten konnten nicht eingerichtet werden",

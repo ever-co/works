@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Tu plan no tiene más asientos libres. Los agentes que hemos creado están listos para trabajar. Si otra persona paga el plan, pídele que añada asientos.",
             "noSeatsTitle": "Tu plan no tiene asientos libres",
             "noSeatsBody": "No se ha creado nada. Tu plan necesita más asientos. Si otra persona lo paga, pídele que añada asientos.",
+            "heldElsewhereTitle": "Todos estos roles ya están cubiertos",
+            "heldElsewhereBody": "No se ha creado ningún agente. Cada fila de arriba indica qué agente ya hace el trabajo.",
             "backToTeam": "Volver a mi equipo",
             "finishNow": "Terminar la configuración",
             "failedTitle": "No pudimos configurar tus agentes",
