@@ -7290,6 +7290,25 @@
                     "confirmed": "Payment confirmed — thank you.",
                     "settling": "Payment received. It is still settling; this page will reflect it shortly.",
                     "licenceBody": "Your {name} commercial licence is recorded against this payment. It applies to the deployment you run yourself — your plan and credits on this hosted service are unchanged."
+                },
+                "refusals": {
+                    "paidPlan": "Paid plans are activated through billing and cannot be self-assigned.",
+                    "changesOff": "Plan changes are not available on this deployment.",
+                    "planNotFound": "Plan not found.",
+                    "cardPaymentsOff": "Card payments are not enabled on this deployment yet.",
+                    "packGone": "That credit pack is no longer available.",
+                    "planNotForSale": "That plan is not available for purchase.",
+                    "rechargeNeedsCard": "Add a payment method before enabling auto-recharge.",
+                    "rechargeInvalid": "Those auto-recharge settings are not valid.",
+                    "paygNeedsCard": "Add a payment method before enabling pay-as-you-go.",
+                    "capOutOfRange": "That monthly cap is outside the allowed range.",
+                    "seatsInUse": "That is fewer seats than you are already using.",
+                    "seatsNotSold": "This plan does not sell additional seats.",
+                    "nothingToCancel": "There is no active subscription to cancel.",
+                    "alreadyEnded": "This subscription has already ended.",
+                    "noBillingAccount": "There is no billing account to manage yet.",
+                    "methodGone": "That payment method is no longer available.",
+                    "lastMethod": "Add another payment method before removing the last one on a paid plan."
                 }
             },
             "usage": {

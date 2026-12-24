@@ -6151,6 +6151,25 @@
                     "confirmed": "Đã xác nhận thanh toán, cảm ơn bạn.",
                     "settling": "Đã nhận thanh toán. Giao dịch vẫn đang được xử lý; trang này sẽ sớm cập nhật.",
                     "licenceBody": "Giấy phép thương mại {name} của bạn đã được ghi nhận cho khoản thanh toán này. Giấy phép áp dụng cho bản triển khai do bạn tự vận hành; gói và tín dụng của bạn trên dịch vụ được lưu trữ này không thay đổi."
+                },
+                "refusals": {
+                    "paidPlan": "Các gói trả phí được kích hoạt qua thanh toán và bạn không thể tự gán cho mình.",
+                    "changesOff": "Bản cài đặt này không hỗ trợ đổi gói.",
+                    "planNotFound": "Không tìm thấy gói.",
+                    "cardPaymentsOff": "Bản cài đặt này chưa bật thanh toán bằng thẻ.",
+                    "packGone": "Gói tín dụng đó không còn nữa.",
+                    "planNotForSale": "Gói đó không được bán.",
+                    "rechargeNeedsCard": "Hãy thêm phương thức thanh toán trước khi bật tự động nạp.",
+                    "rechargeInvalid": "Cài đặt tự động nạp đó không hợp lệ.",
+                    "paygNeedsCard": "Hãy thêm phương thức thanh toán trước khi bật trả theo mức dùng.",
+                    "capOutOfRange": "Hạn mức hằng tháng đó nằm ngoài phạm vi cho phép.",
+                    "seatsInUse": "Số đó ít hơn số chỗ bạn đang dùng.",
+                    "seatsNotSold": "Gói này không bán thêm chỗ.",
+                    "nothingToCancel": "Không có gói đăng ký nào đang hoạt động để hủy.",
+                    "alreadyEnded": "Gói đăng ký này đã kết thúc.",
+                    "noBillingAccount": "Chưa có tài khoản thanh toán nào để quản lý.",
+                    "methodGone": "Phương thức thanh toán đó không còn dùng được.",
+                    "lastMethod": "Hãy thêm phương thức thanh toán khác trước khi xóa phương thức cuối cùng của gói trả phí."
                 }
             },
             "usage": {

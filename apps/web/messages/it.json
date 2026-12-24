@@ -6151,6 +6151,25 @@
                     "confirmed": "Pagamento confermato. Grazie.",
                     "settling": "Pagamento ricevuto. È ancora in fase di elaborazione; questa pagina lo mostrerà a breve.",
                     "licenceBody": "La tua licenza commerciale {name} è registrata su questo pagamento. Si applica al deployment che gestisci tu; il tuo piano e i tuoi crediti su questo servizio in hosting restano invariati."
+                },
+                "refusals": {
+                    "paidPlan": "I piani a pagamento si attivano tramite la fatturazione e non puoi assegnarteli autonomamente.",
+                    "changesOff": "Il cambio di piano non è disponibile su questa installazione.",
+                    "planNotFound": "Piano non trovato.",
+                    "cardPaymentsOff": "I pagamenti con carta non sono ancora attivi su questa installazione.",
+                    "packGone": "Quel pacchetto di crediti non è più disponibile.",
+                    "planNotForSale": "Quel piano non è disponibile per l'acquisto.",
+                    "rechargeNeedsCard": "Aggiungi un metodo di pagamento prima di attivare la ricarica automatica.",
+                    "rechargeInvalid": "Queste impostazioni della ricarica automatica non sono valide.",
+                    "paygNeedsCard": "Aggiungi un metodo di pagamento prima di attivare il pagamento a consumo.",
+                    "capOutOfRange": "Quel limite mensile non rientra nell'intervallo consentito.",
+                    "seatsInUse": "Sono meno posti di quelli che usi già.",
+                    "seatsNotSold": "Questo piano non offre posti aggiuntivi.",
+                    "nothingToCancel": "Non c'è alcun abbonamento attivo da annullare.",
+                    "alreadyEnded": "Questo abbonamento è già terminato.",
+                    "noBillingAccount": "Non c'è ancora un account di fatturazione da gestire.",
+                    "methodGone": "Quel metodo di pagamento non è più disponibile.",
+                    "lastMethod": "Aggiungi un altro metodo di pagamento prima di rimuovere l'ultimo in un piano a pagamento."
                 }
             },
             "usage": {

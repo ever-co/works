@@ -6392,6 +6392,25 @@
                     "confirmed": "Paiement confirmé. Merci.",
                     "settling": "Paiement reçu. Il est encore en cours de traitement ; cette page l'affichera sous peu.",
                     "licenceBody": "Votre licence commerciale {name} est enregistrée pour ce paiement. Elle s'applique au déploiement que vous gérez vous-même ; votre forfait et vos crédits sur ce service hébergé restent inchangés."
+                },
+                "refusals": {
+                    "paidPlan": "Les forfaits payants s'activent via la facturation et vous ne pouvez pas vous les attribuer.",
+                    "changesOff": "Le changement de forfait n'est pas disponible sur cette installation.",
+                    "planNotFound": "Forfait introuvable.",
+                    "cardPaymentsOff": "Les paiements par carte ne sont pas encore activés sur cette installation.",
+                    "packGone": "Ce pack de crédits n'est plus disponible.",
+                    "planNotForSale": "Ce forfait n'est pas disponible à l'achat.",
+                    "rechargeNeedsCard": "Ajoutez un moyen de paiement avant d'activer la recharge automatique.",
+                    "rechargeInvalid": "Ces réglages de recharge automatique ne sont pas valides.",
+                    "paygNeedsCard": "Ajoutez un moyen de paiement avant d'activer la facturation à l'usage.",
+                    "capOutOfRange": "Ce plafond mensuel est en dehors de la plage autorisée.",
+                    "seatsInUse": "Ce nombre de sièges est inférieur à celui que vous utilisez déjà.",
+                    "seatsNotSold": "Ce forfait ne propose pas de sièges supplémentaires.",
+                    "nothingToCancel": "Aucun abonnement actif à résilier.",
+                    "alreadyEnded": "Cet abonnement est déjà terminé.",
+                    "noBillingAccount": "Il n'y a pas encore de compte de facturation à gérer.",
+                    "methodGone": "Ce moyen de paiement n'est plus disponible.",
+                    "lastMethod": "Ajoutez un autre moyen de paiement avant de retirer le dernier d'un forfait payant."
                 }
             },
             "usage": {

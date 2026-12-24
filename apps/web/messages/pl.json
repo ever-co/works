@@ -6151,6 +6151,25 @@
                     "confirmed": "Płatność potwierdzona. Dziękujemy.",
                     "settling": "Płatność otrzymana. Jest jeszcze rozliczana; ta strona wkrótce to pokaże.",
                     "licenceBody": "Twoja licencja komercyjna {name} została zapisana przy tej płatności. Dotyczy wdrożenia, które prowadzisz samodzielnie; Twój plan i kredyty w tej usłudze hostowanej się nie zmieniają."
+                },
+                "refusals": {
+                    "paidPlan": "Płatne plany aktywuje się przez rozliczenia i nie można przypisać ich sobie samodzielnie.",
+                    "changesOff": "Zmiana planu nie jest dostępna w tej instalacji.",
+                    "planNotFound": "Nie znaleziono planu.",
+                    "cardPaymentsOff": "Płatności kartą nie są jeszcze włączone w tej instalacji.",
+                    "packGone": "Ten pakiet kredytów nie jest już dostępny.",
+                    "planNotForSale": "Tego planu nie można kupić.",
+                    "rechargeNeedsCard": "Dodaj metodę płatności, zanim włączysz automatyczne doładowanie.",
+                    "rechargeInvalid": "Te ustawienia automatycznego doładowania są nieprawidłowe.",
+                    "paygNeedsCard": "Dodaj metodę płatności, zanim włączysz płatność za użycie.",
+                    "capOutOfRange": "Ten limit miesięczny wykracza poza dozwolony zakres.",
+                    "seatsInUse": "To mniej miejsc, niż już używasz.",
+                    "seatsNotSold": "Ten plan nie oferuje dodatkowych miejsc.",
+                    "nothingToCancel": "Nie ma aktywnej subskrypcji do anulowania.",
+                    "alreadyEnded": "Ta subskrypcja już się zakończyła.",
+                    "noBillingAccount": "Nie ma jeszcze konta rozliczeniowego, którym można zarządzać.",
+                    "methodGone": "Ta metoda płatności nie jest już dostępna.",
+                    "lastMethod": "Dodaj inną metodę płatności, zanim usuniesz ostatnią w płatnym planie."
                 }
             },
             "usage": {

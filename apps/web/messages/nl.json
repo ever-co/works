@@ -6151,6 +6151,25 @@
                     "confirmed": "Betaling bevestigd. Bedankt.",
                     "settling": "Betaling ontvangen. Deze wordt nog verwerkt; deze pagina toont dat binnenkort.",
                     "licenceBody": "Je commerciële licentie {name} is aan deze betaling gekoppeld. Ze geldt voor de installatie die je zelf draait; je abonnement en credits op deze gehoste dienst blijven ongewijzigd."
+                },
+                "refusals": {
+                    "paidPlan": "Betaalde abonnementen worden via de facturering geactiveerd; je kunt ze niet zelf toewijzen.",
+                    "changesOff": "Abonnementswijzigingen zijn op deze installatie niet beschikbaar.",
+                    "planNotFound": "Abonnement niet gevonden.",
+                    "cardPaymentsOff": "Kaartbetalingen zijn op deze installatie nog niet ingeschakeld.",
+                    "packGone": "Dat tegoedpakket is niet meer beschikbaar.",
+                    "planNotForSale": "Dat abonnement is niet te koop.",
+                    "rechargeNeedsCard": "Voeg een betaalmethode toe voordat je automatisch opwaarderen inschakelt.",
+                    "rechargeInvalid": "Die instellingen voor automatisch opwaarderen zijn ongeldig.",
+                    "paygNeedsCard": "Voeg een betaalmethode toe voordat je betalen naar gebruik inschakelt.",
+                    "capOutOfRange": "Die maandlimiet valt buiten het toegestane bereik.",
+                    "seatsInUse": "Dat zijn minder plaatsen dan je al gebruikt.",
+                    "seatsNotSold": "Bij dit abonnement kun je geen extra plaatsen kopen.",
+                    "nothingToCancel": "Er is geen actief abonnement om op te zeggen.",
+                    "alreadyEnded": "Dit abonnement is al beëindigd.",
+                    "noBillingAccount": "Er is nog geen factureringsaccount om te beheren.",
+                    "methodGone": "Die betaalmethode is niet meer beschikbaar.",
+                    "lastMethod": "Voeg een andere betaalmethode toe voordat je de laatste verwijdert bij een betaald abonnement."
                 }
             },
             "usage": {
