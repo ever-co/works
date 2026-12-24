@@ -44,7 +44,7 @@ const REPOSITORY_CHECKBOXES = [
 const APP_CHECKBOXES = ['deleteAppStoredData', 'deleteAppFork'];
 
 function makeWork(kind: string): Work {
-    return { id: 'w1', name: 'Platform', kind } as unknown as Work;
+    return { id: 'w1', name: 'Platform', slug: 'platform', kind } as unknown as Work;
 }
 
 /**
@@ -206,6 +206,55 @@ describe('DeleteComponent — the name of each repository a box deletes', () => 
         expect(boxes).toHaveLength(names.length);
         names.forEach((name, index) => {
             expect(boxes[index]).toHaveAccessibleName(name);
+        });
+    });
+
+    /** Ever Works Git storage: one repository for the data and the README, recorded for both. */
+    const ONE_REPOSITORY = {
+        ...RECIPES,
+        owner: 'example-cloud',
+        sourceRepository: {
+            type: 'data_repo',
+            relatedRepositories: {
+                data: { owner: 'example-cloud', repo: 'marie-recipes' },
+                work: { owner: 'Example-Cloud', repo: 'Marie-Recipes' },
+            },
+        },
+    } as unknown as Work;
+
+    it('has one box for a repository that holds both the data and the README', async () => {
+        render(<DeleteComponent work={ONE_REPOSITORY} />);
+        await openDeleteDialog();
+
+        const boxes = screen.getAllByRole('checkbox');
+        expect(boxes).toHaveLength(2);
+        expect(boxes[0]).toHaveAccessibleName(
+            /deleteDataAndMarkdownRepository.*deleteDataAndMarkdownRepositoryDescription.*example-cloud\/marie-recipes$/,
+        );
+        expect(boxes[1]).toHaveAccessibleName(/deleteWebsiteRepository/);
+    });
+
+    it('asks once for that repository, and for nothing when its box is not ticked', async () => {
+        vi.mocked(deleteWork).mockResolvedValue({ success: true } as never);
+        render(<DeleteComponent work={ONE_REPOSITORY} />);
+        await openDeleteDialog();
+        confirmWorkName('Recipes');
+
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+        await waitFor(() => expect(deleteWork).toHaveBeenCalledTimes(1));
+        expect(deleteWork).toHaveBeenLastCalledWith('w-recipes', {
+            delete_data_repository: false,
+            delete_markdown_repository: false,
+            delete_website_repository: false,
+        });
+
+        fireEvent.click(screen.getByRole('checkbox', { name: /deleteDataAndMarkdownRepository/ }));
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+        await waitFor(() => expect(deleteWork).toHaveBeenCalledTimes(2));
+        expect(deleteWork).toHaveBeenLastCalledWith('w-recipes', {
+            delete_data_repository: true,
+            delete_markdown_repository: false,
+            delete_website_repository: false,
         });
     });
 

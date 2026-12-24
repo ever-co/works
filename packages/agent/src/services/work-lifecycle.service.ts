@@ -124,6 +124,7 @@ import {
     contentRepositoryTarget,
     decideContentRepositoryDeletion,
     isInOrganization,
+    mayHaveContentRepository,
     type ContentRepositoryRole,
 } from '@src/works/content-repository-ownership';
 import {
@@ -3020,12 +3021,19 @@ export class WorkLifecycleService {
         const keptNotes: string[] = [];
         // The ones among them that were asked for and could have been deleted (`kept_repositories`).
         const keptRepositories: KeptRepositoryDto[] = [];
-        const keepContentRepository = (decision: WebsiteRepositoryDeletionDecision): void => {
-            if (decision.unanswered) {
+        const keepContentRepository = (
+            decision: WebsiteRepositoryDeletionDecision,
+            role: ContentRepositoryRole,
+        ): void => {
+            if (decision.unanswered && !mayHaveContentRepository(work, role)) {
                 return;
             }
             keptNotes.push(`${decision.target.fullName} (kept: ${decision.reason})`);
             keptRepositories.push(keptRepository(decision));
+        };
+        const noteFailedRemoval = (repository: string, error: unknown): void => {
+            keptNotes.push(`${repository} (its removal failed: ${describeFailureCode(error)})`);
+            keptRepositories.push({ repository, reason: 'not_confirmed' });
         };
 
         // APW-01 T39 (FR-37 … FR-40b, Resolution R-15) — the App Work delete
@@ -3080,9 +3088,10 @@ export class WorkLifecycleService {
                         }
 
                         this.logger.error('Failed to delete data repository:', error);
+                        noteFailedRemoval(decision.target.fullName, error);
                     }
                 } else {
-                    keepContentRepository(decision);
+                    keepContentRepository(decision, 'data');
                 }
             } else if (isAppWorkKind(work.kind) && deleteWorkDto.delete_data_repository === true) {
                 keptNotes.push(
@@ -3117,9 +3126,10 @@ export class WorkLifecycleService {
                         }
 
                         this.logger.error('Failed to delete markdown repository:', error);
+                        noteFailedRemoval(decision.target.fullName, error);
                     }
                 } else {
-                    keepContentRepository(decision);
+                    keepContentRepository(decision, 'work');
                 }
             }
 
@@ -3153,10 +3163,14 @@ export class WorkLifecycleService {
                     this.logger.error('Failed to delete website repository:', error);
                     // FR-40: the Work is still deleted, but the caller is told
                     // which repository remains and why.
-                    keptNotes.push(
-                        `${work.getRepoOwner('website')}/${work.getWebsiteRepo()} ` +
-                            `(its removal failed: ${describeFailureCode(error)})`,
-                    );
+                    const repository = `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`;
+                    if (isAppWorkKind(work.kind)) {
+                        keptNotes.push(
+                            `${repository} (its removal failed: ${describeFailureCode(error)})`,
+                        );
+                    } else {
+                        noteFailedRemoval(repository, error);
+                    }
                 }
             } else if (hasRepositoryRole(work, 'website') && websiteRoleRemoval.keepBecause) {
                 keptNotes.push(
@@ -3717,7 +3731,7 @@ export class WorkLifecycleService {
         const keepBecause = `kept: ${decision.reason}`;
         // A reserved name without an id: this Work never made a website repository.
         const neverMade = hasWebsiteRepositoryReservation(work);
-        if (neverMade || decision.unanswered) {
+        if (neverMade) {
             return { remove: false, keepBecause };
         }
         return { remove: false, keepBecause, kept: keptRepository(decision) };
@@ -3857,6 +3871,9 @@ function keptRepository(decision: WebsiteRepositoryDeletionDecision): KeptReposi
     const repository = decision.target.fullName;
     if (decision.usedByAnotherWork) {
         return { repository, reason: 'used_by_another_work' };
+    }
+    if (decision.unanswered) {
+        return { repository, reason: 'not_confirmed' };
     }
     if (isInOrganization(decision.target, config.everWorks.git.getOrg())) {
         return { repository, reason: 'platform_storage' };

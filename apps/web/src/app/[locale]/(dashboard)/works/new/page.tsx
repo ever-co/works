@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import { getAuthFromCookie } from '@/lib/auth';
 import {
@@ -40,12 +39,8 @@ import {
     resolveBlueprintHandoff,
     workspaceOfBlueprintHandoff,
 } from '@/lib/works/blueprint-handoff.server';
-import {
-    BROWSER_WORKSPACE_SCOPE_HEADER,
-    buildWorkspaceHref,
-    parseWorkspaceSelector,
-    type WorkspaceScope,
-} from '@/lib/workspace-scope';
+import { currentWorkspace, inCurrentWorkspace } from '@/lib/current-workspace';
+import { buildWorkspaceHref } from '@/lib/workspace-scope';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -74,15 +69,6 @@ interface NewWorkPageProps {
     }>;
 }
 
-/** The workspace the visitor is in, as the proxy read it from the address. */
-async function currentWorkspace(): Promise<WorkspaceScope> {
-    try {
-        return parseWorkspaceSelector((await headers()).get(BROWSER_WORKSPACE_SCOPE_HEADER));
-    } catch {
-        return { kind: 'personal' };
-    }
-}
-
 const KUBERNETES_DEPLOY_PROVIDER_ID = 'k8s';
 const VALID_CREATION_MODES: CreationMode[] = ['ai', 'manual', 'import'];
 export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
@@ -107,7 +93,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
             : null;
 
     if (!proposalId && !initialMode) {
-        redirect(ROUTES.DASHBOARD_NEW);
+        redirect(await inCurrentWorkspace(ROUTES.DASHBOARD_NEW));
     }
     const user = await getAuthFromCookie();
 
@@ -222,7 +208,7 @@ export default async function NewWorkPage({ searchParams }: NewWorkPageProps) {
         // If the proposal is already accepted AND has a built Work, send the
         // user to the existing Work instead of starting a duplicate create flow.
         if (proposal?.status === 'accepted' && proposal.acceptedWorkId) {
-            redirect(`/works/${proposal.acceptedWorkId}`);
+            redirect(await inCurrentWorkspace(`/works/${proposal.acceptedWorkId}`));
         }
         // Any other status (pending / queued / building / failed / dismissed, or
         // accepted-without-a-Work) keeps the proposal so the create form opens
