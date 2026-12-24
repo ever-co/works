@@ -13,7 +13,13 @@ import {
 import { UserRepository } from '../database/repositories/user.repository';
 import { WorkAdvancedPromptsRepository } from '../database/repositories/work-advanced-prompts.repository';
 import { WorkScheduleRepository } from '../database/repositories/work-schedule.repository';
+import type { GitRepository } from '@ever-works/plugin';
 import { GitFacadeService } from '../facades/git.facade';
+import {
+    assertCreatedRepositoryTarget,
+    isRepositoryNotFoundError,
+} from '../utils/git-repository.utils';
+import { cloneFreshRepository } from '../utils/fresh-repository-clone.utils';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { UserPluginEntity } from '../plugins/entities/user-plugin.entity';
 import type {
@@ -77,6 +83,12 @@ import {
  * filesystem while leaving every legitimate export unchanged.
  */
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** The storage whose one repository the platform makes itself; an import never creates it. */
+const EVER_WORKS_GIT_STORAGE = 'ever-works-git';
+
+/** The Git connection settings, as the person finds them in the app. */
+const GIT_PROVIDERS_SETTINGS = 'Settings > Git Providers';
 
 /**
  * Import-specific kind normalization. `normalizeCreateWorkKind` maps
@@ -1331,6 +1343,145 @@ export class AccountImportService {
         return requested.filter((capability) => declared.has(capability));
     }
 
+    /**
+     * The clone the import writes a Work's content into, or `null` when that content stays out,
+     * with the reason in `result.warnings`. A data repository that does not exist, the normal
+     * case of a move to a new account, is created the way the first generation creates it.
+     * Any other clone failure throws, as before.
+     */
+    private async openDataRepository(
+        work: any,
+        dir: ExportedWork,
+        user: any,
+        committer: any,
+        result: ImportResult,
+    ): Promise<string | null> {
+        const owner = work.getRepoOwner?.() || dir.owner || user.username;
+        const repo = `${work.slug || dir.slug}-data`;
+        const gitOptions = { userId: user.id || work.userId, providerId: dir.gitProvider };
+        try {
+            return await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+        } catch (error) {
+            const isAbsent = await this.isAbsentDataRepository(
+                error,
+                work,
+                owner,
+                repo,
+                gitOptions,
+            );
+            if (!isAbsent) {
+                throw error;
+            }
+        }
+        return this.createDataRepository(work, dir, owner, repo, committer, gitOptions, result);
+    }
+
+    /**
+     * Only a clone answered "not found", which the provider confirms, counts: an error that
+     * says anything else, or a check that fails, keeps the import's earlier path. A Work on
+     * Ever Works Git storage never gets a repository from here.
+     */
+    private async isAbsentDataRepository(
+        error: unknown,
+        work: any,
+        owner: string,
+        repo: string,
+        gitOptions: { userId: string; providerId: string },
+    ): Promise<boolean> {
+        if (work.storageProvider === EVER_WORKS_GIT_STORAGE) {
+            return false;
+        }
+        if (!isRepositoryNotFoundError(error)) {
+            return false;
+        }
+        try {
+            const exists = await this.gitFacade.repositoryExists(owner, repo, gitOptions);
+            return !exists;
+        } catch (checkError) {
+            this.logger.warn(
+                `Could not confirm whether ${owner}/${repo} exists after a not-found clone: ${getErrorMessage(checkError)}`,
+            );
+            return false;
+        }
+    }
+
+    /**
+     * Creates the Work's data repository under the person's Git account, points the Work at it
+     * and clones it. A repository of that name that already exists there is never written into.
+     */
+    private async createDataRepository(
+        work: any,
+        dir: ExportedWork,
+        owner: string,
+        repo: string,
+        committer: any,
+        { userId, providerId }: { userId: string; providerId: string },
+        result: ImportResult,
+    ): Promise<string | null> {
+        const slug = work.slug || dir.slug;
+        const gitOptions = { userId, providerId, workId: work.id };
+        let answered: GitRepository;
+        try {
+            answered = await this.gitFacade.createRepository(
+                {
+                    name: repo,
+                    description: `machine-readable data for ${slug}`,
+                    organization: work.organization ? owner : undefined,
+                    isPrivate: true,
+                },
+                gitOptions,
+            );
+        } catch (error) {
+            leaveContentOut(
+                result,
+                slug,
+                `the repository "${repo}" could not be created (${getErrorMessage(error)}). Check in ${GIT_PROVIDERS_SETTINGS} that your connection may create repositories, then import the file again.`,
+            );
+            return null;
+        }
+        if (!wasCreatedNow(answered)) {
+            leaveContentOut(
+                result,
+                slug,
+                `a repository named "${answered.fullName}" already exists in your Git account and was not written into. Rename or remove it, then import the file again.`,
+            );
+            return null;
+        }
+        let expectedOwner = answered.owner;
+        if (work.organization) {
+            expectedOwner = owner;
+        }
+        const created = assertCreatedRepositoryTarget(
+            answered,
+            expectedOwner,
+            repo,
+            'Data repository',
+        );
+        this.logger.log(`Created data repository ${created.fullName} for imported work "${slug}"`);
+        (result.createdRepositories ??= []).push(created.fullName);
+        await this.pointWorkAtOwner(work, created.owner);
+        return cloneFreshRepository(
+            this.gitFacade,
+            {
+                owner: created.owner,
+                repo: created.name,
+                committer,
+                ...gitOptions,
+            },
+            this.logger,
+        );
+    }
+
+    /** The Work's repositories now live under `owner`, the account its new repository was made in. */
+    private async pointWorkAtOwner(work: any, owner: string): Promise<void> {
+        const current = work.getRepoOwner?.() || work.owner;
+        if (current === owner) {
+            return;
+        }
+        await this.workRepository.update(work.id, { owner });
+        work.owner = owner;
+    }
+
     private async importWorkRepoData(
         work: any,
         dir: ExportedWork,
@@ -1348,14 +1499,11 @@ export class AccountImportService {
         }
 
         try {
-            const repoOwner = work.getRepoOwner?.() || dir.owner || user.username;
-            const dataRepo = `${work.slug || dir.slug}-data`;
             const committer = user.asCommitter?.() || { name: user.username, email: user.email };
-
-            const dest = await this.gitFacade.cloneOrPull(
-                { owner: repoOwner, repo: dataRepo, committer },
-                { userId: user.id || work.userId, providerId: dir.gitProvider },
-            );
+            const dest = await this.openDataRepository(work, dir, user, committer, result);
+            if (!dest) {
+                return;
+            }
 
             const data = await DataRepository.create(dest);
             await data.ensureWorksExist();
@@ -1462,4 +1610,17 @@ export class AccountImportService {
             );
         }
     }
+}
+
+/** A create call answers an id only for a repository it made; one it found has none. */
+function wasCreatedNow(repository: GitRepository): boolean {
+    return typeof repository.id === 'string' && repository.id.trim().length > 0;
+}
+
+/** The Work's repository content did not arrive; `reason` says why and what to do next. */
+function leaveContentOut(result: ImportResult, slug: string, reason: string): void {
+    result.warnings.push(
+        `The content of work "${slug}" is in your file but not in a repository yet: ${reason}`,
+    );
+    (result.worksWithoutContent ??= []).push(slug);
 }
