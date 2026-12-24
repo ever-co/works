@@ -3668,7 +3668,9 @@
                     "save": "Lưu",
                     "saving": "Đang lưu…",
                     "savedNote": "Đã lưu",
-                    "saveFailed": "Lưu thất bại"
+                    "saveFailed": "Lưu thất bại",
+                    "commandInvalid": "Lệnh này chỉ có thể gồm các chữ cái từ a đến z, chữ số và dấu gạch nối. Lệnh bắt đầu bằng một chữ cái hoặc chữ số.",
+                    "commandTaken": "Một Skill khác của bạn đã dùng {command}. Hãy chọn lệnh khác."
                 },
                 "files": {
                     "title": "Tệp",

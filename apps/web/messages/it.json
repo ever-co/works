@@ -3668,7 +3668,9 @@
                     "save": "Salva",
                     "saving": "Salvataggio…",
                     "savedNote": "Salvato",
-                    "saveFailed": "Salvataggio non riuscito"
+                    "saveFailed": "Salvataggio non riuscito",
+                    "commandInvalid": "Questo comando può contenere solo le lettere dalla a alla z, cifre e trattini. Inizia con una lettera o una cifra.",
+                    "commandTaken": "Un'altra delle tue competenze usa già {command}. Scegli un altro comando."
                 },
                 "files": {
                     "title": "File",

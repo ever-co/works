@@ -3668,7 +3668,9 @@
                     "save": "保存",
                     "saving": "保存中…",
                     "savedNote": "已保存",
-                    "saveFailed": "保存失败"
+                    "saveFailed": "保存失败",
+                    "commandInvalid": "此命令只能包含字母 a 到 z、数字和连字符，并以字母或数字开头。",
+                    "commandTaken": "您的另一个技能已在使用 {command}。请选择其他命令。"
                 },
                 "files": {
                     "title": "文件",

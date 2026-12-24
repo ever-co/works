@@ -3668,7 +3668,9 @@
                     "save": "Salvar",
                     "saving": "Salvando…",
                     "savedNote": "Salvo",
-                    "saveFailed": "Falha ao salvar"
+                    "saveFailed": "Falha ao salvar",
+                    "commandInvalid": "Este comando só pode ter as letras de a a z, números e hifens. Ele começa com uma letra ou um número.",
+                    "commandTaken": "Outra das suas habilidades já usa {command}. Escolha outro comando."
                 },
                 "files": {
                     "title": "Arquivos",
