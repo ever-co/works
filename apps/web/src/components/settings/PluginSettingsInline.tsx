@@ -318,19 +318,40 @@ export function PluginSettingsInline({
                             )}
                         </div>
                     </div>
-                ) : plugin.state === 'error' ? (
-                    <div className="py-4 text-center">
-                        <PluginLoadFailure />
-                    </div>
-                ) : !hasOAuth && !hasDeviceAuth ? (
-                    <div className="py-4 text-center">
-                        <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {t('noSettings')}
-                        </p>
-                    </div>
-                ) : null}
+                ) : (
+                    <NoFieldsNote
+                        couldNotLoad={plugin.state === 'error'}
+                        hasConnection={hasOAuth || hasDeviceAuth}
+                    />
+                )}
             </div>
         </CollapsibleCard>
+    );
+}
+
+/** Stands in place of the fields when a plugin has none. */
+function NoFieldsNote({
+    couldNotLoad,
+    hasConnection,
+}: {
+    couldNotLoad: boolean;
+    hasConnection: boolean;
+}) {
+    const t = useTranslations('dashboard.plugins');
+
+    if (couldNotLoad) {
+        return (
+            <div className="py-4 text-center">
+                <PluginLoadFailure />
+            </div>
+        );
+    }
+    if (hasConnection) return null;
+
+    return (
+        <div className="py-4 text-center">
+            <p className="text-sm text-text-muted dark:text-text-muted-dark">{t('noSettings')}</p>
+        </div>
     );
 }
 
