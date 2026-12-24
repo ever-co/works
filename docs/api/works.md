@@ -70,14 +70,16 @@ curl -X POST http://localhost:3100/api/works/:id/generate \
 
 ## Item Management
 
-| Method | Endpoint                             | Description                           |
-| ------ | ------------------------------------ | ------------------------------------- |
-| `POST` | `/api/works/:id/submit-item`         | Add a new item to the work            |
-| `POST` | `/api/works/:id/remove-item`         | Remove an item                        |
-| `POST` | `/api/works/:id/update-item`         | Update item metadata                  |
-| `POST` | `/api/extract-item-details`          | Extract item details from a URL       |
-| `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk |
-| `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items       |
+| Method | Endpoint                             | Description                                                           |
+| ------ | ------------------------------------ | --------------------------------------------------------------------- |
+| `POST` | `/api/works/:id/submit-item`         | Add a new item to the work, or write over one with `replace_existing` |
+| `POST` | `/api/works/:id/remove-item`         | Remove an item                                                        |
+| `POST` | `/api/works/:id/update-item`         | Update item metadata                                                  |
+| `POST` | `/api/extract-item-details`          | Extract item details from a URL                                       |
+| `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk                                 |
+| `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items                                       |
+
+A new item never replaces another one. When its slug is taken it gets the next free one, for example `atlas-2`, and the answer carries it in `item_slug`. The same name with the same `source_url` is the same item and is written again. `update-item` changes `featured`, `order`, `source_url` and `markdown`; for the other fields, send the item to `submit-item` again, with its `slug` and `replace_existing: true` when its name or `source_url` changes too. The whole item is written then, so read it with `GET /api/works/:id/items` first and send all of its fields: every field you leave out (tags, brand, images, the article) is lost. The answer says in `replaced` whether an item was written over.
 
 ### Fill Item Relations
 
@@ -124,6 +126,8 @@ The domain type affects image routing and badge generation strategies.
 | `POST`   | `/api/works/:id/collections`               | Create a collection |
 | `PUT`    | `/api/works/:id/collections/:collectionId` | Update a collection |
 | `DELETE` | `/api/works/:id/collections/:collectionId` | Delete a collection |
+
+Names without Latin letters can share one id: "メモ" has the id `""` and "Новые заметки" and "Старые заметки" both have `-`. The `PUT` and `DELETE` routes take the optional query `currentName` for that, the name the entry has now, for example `DELETE /api/works/:id/categories/-?currentName=メモ`. Use `-` in the path for an empty id. Without `currentName` an id that several entries with different names share answers `409`, and nothing is changed.
 
 :::note
 The `GET /api/works/:id/categories-tags` endpoint (listed under [Work Data](#work-data)) returns categories, tags, and collections in a single response. See the [Collections feature doc](/features/collections) for full CRUD examples.

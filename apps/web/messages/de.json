@@ -505,7 +505,7 @@
                     "status": {
                         "title": "Geräteauthentifizierungsstatus",
                         "fallback": "Geräteauthentifizierung für dieses Plugin starten oder aktualisieren.",
-                        "backendHint": "Geräteauthentifizierung wird in einem verwalteten Backend-Arbeitsbereich für Ihr Benutzerkonto gespeichert. Sie muss auf demselben Ever Works-Deployment abgeschlossen und verwendet werden.",
+                        "backendHint": "Geräteauthentifizierung wird in einem verwalteten Backend-Arbeitsbereich für Ihr Benutzerkonto gespeichert. Sie muss auf derselben Ever Works-Installation abgeschlossen und verwendet werden.",
                         "deviceCode": "Gerätecode",
                         "verificationUrl": "Verifizierungs-URL"
                     },
@@ -871,7 +871,7 @@
                     "configDescription": "Melden Sie sich mit GitHub an, damit wir die Repositories Ihrer Works erstellen können."
                 },
                 "db": {
-                    "description": "Wo soll die Datenbank Ihres Works liegen? Ever Works DB wird vollständig für Sie verwaltet. Mit „Eigene Datenbank“ geben Sie die Verbindungsdaten auf der Seite „Bereitstellen“ ein, nachdem Ihr Work erstellt wurde.",
+                    "description": "Wo soll die Datenbank Ihres Works liegen? Ever Works DB wird vollständig für Sie verwaltet. Mit „Eigene Datenbank“ geben Sie die Verbindungsdaten auf der Seite „Bereitstellung“ ein, nachdem Ihr Work erstellt wurde.",
                     "configDescription": "Wählen Sie, wo Ihre Works Daten speichern: in der verwalteten Ever Works DB (für jedes Work wird eine Datenbank angelegt) oder auf Ihrem eigenen Postgres-Server."
                 },
                 "deploy": {
@@ -3085,12 +3085,14 @@
                 "extraRepos": "Auch in",
                 "extraReposUpdateError": "Die zusätzlichen Repositorys konnten nicht aktualisiert werden",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Gelöschtes Konto",
+                "deletedAgentAuthor": "Gelöschter Agent",
                 "postFailed": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
             },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
-                "promoteToRecurring": "Zu wiederkehrenden Aufgabe heraufstufen",
-                "demote": "Einmalig herabstufen",
+                "promoteToRecurring": "In eine wiederkehrende Aufgabe umwandeln",
+                "demote": "In eine einmalige Aufgabe umwandeln",
                 "daily": "Täglich",
                 "weekly": "Wöchentlich",
                 "monthly": "Monatlich",
@@ -3115,7 +3117,7 @@
                 "rulePreview": "Regelvorschau",
                 "ruleInvalid": "ungültig",
                 "cancel": "Abbrechen",
-                "inactiveHint": "Diese Aufgabe wiederholt sich nicht. Stufen Sie sie zu einer wiederkehrenden Vorlage hoch, um nach Zeitplan neue Instanzen zu erzeugen.",
+                "inactiveHint": "Diese Aufgabe wiederholt sich nicht. Wandeln Sie sie in eine wiederkehrende Aufgabe um, damit nach Zeitplan neue Instanzen entstehen.",
                 "rule": "Regel",
                 "nextAt": "Nächste am",
                 "ends": "Endet",
@@ -3923,7 +3925,8 @@
                 "agent": "Agent",
                 "skill": "Fähigkeit",
                 "task": "Aufgabe"
-            }
+            },
+            "notAvailable": "Mit dieser Vorlage können Sie noch nicht beginnen."
         },
         "catalogPage": {
             "title": "Was Sie tun können",
@@ -4762,7 +4765,7 @@
             },
             "notInBuild": {
                 "title": "Dieser Artikel ist in diesem Build nicht enthalten.",
-                "body": "Diese Bereitstellung läuft mit {version}. Der aufgerufene Artikel wurde möglicherweise erst später hinzugefügt oder wurde entfernt.",
+                "body": "Diese Installation läuft mit {version}. Der aufgerufene Artikel wurde möglicherweise erst später hinzugefügt oder wurde entfernt.",
                 "bodyUnknownVersion": "Der aufgerufene Artikel wurde möglicherweise erst später hinzugefügt oder wurde entfernt.",
                 "suggestions": "Meinten Sie?",
                 "browseAll": "Alle Artikel durchsuchen"
@@ -5672,7 +5675,7 @@
                     "missionDefaultOutstandingCap": "Standard-Obergrenze offener Ideen pro Mission (-1 = unbegrenzt)",
                     "maxAutoRetries": "Max. Wiederholungen (0–5)",
                     "backoffSeconds": "Anfängliche Wartezeit (Sekunden, 10–3600)",
-                    "exponentialBackoffFactor": "Wartezeit-Faktor (1.0–4.0)",
+                    "exponentialBackoffFactor": "Wartezeit-Faktor (1,0–4,0)",
                     "accountWideCapEnabled": "Monatliche Obergrenze festlegen",
                     "accountWideMonthlyCap": "Monatliche Ausgabenobergrenze (USD)",
                     "accountWideAllowOverage": "Überziehung über die Obergrenze hinaus erlauben (mit Warnung)"
@@ -5707,7 +5710,8 @@
                     "goalQueued": "Plan des Work-Agenten vorbereitet",
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
                     "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
-                    "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
+                    "cancelError": "Build-Anfrage konnte nicht abgebrochen werden",
+                    "numberNeeded": "{field}: Geben Sie einen Wert von {min} bis {max} ein"
                 },
                 "statuses": {
                     "pending": "Ausstehend",
@@ -6187,7 +6191,7 @@
             "billing": {
                 "title": "Abrechnung",
                 "subtitle": "Verwalten Sie Ihren Plan, Ihre Credits, Ihre Zahlungsmethode und Ihre Rechnungen.",
-                "disabledNotice": "Die Abrechnung ist in dieser Umgebung nicht aktiviert. Die Pläne werden nur zur Information angezeigt; alle Konten nutzen den Free-Tarif.",
+                "disabledNotice": "Die Abrechnung ist in dieser Installation nicht aktiviert. Die Pläne werden nur zur Information angezeigt; alle Konten nutzen den Free-Tarif.",
                 "loadError": "Einige Abrechnungsdaten konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
                 "currentPlan": {
                     "title": "Aktueller Plan",
@@ -6252,7 +6256,7 @@
                     "presetCredits": "Sie erhalten {credits} Credits",
                     "customAmount": "Eigener Betrag ($)",
                     "comingSoon": "Zahlungen sind bald verfügbar",
-                    "comingSoonBody": "Aufladungen per Karte sind in dieser Umgebung noch nicht verfügbar. Ihr Guthaben erfasst weiterhin Zuteilungen und Nutzung.",
+                    "comingSoonBody": "Aufladungen per Karte sind in dieser Installation noch nicht verfügbar. Ihr Guthaben erfasst weiterhin Zuteilungen und Nutzung.",
                     "packPrice": "{price} einmalig",
                     "packBonus": "+{percent} % Bonus",
                     "redirecting": "Weiterleitung…",
@@ -6397,6 +6401,25 @@
                     "confirmed": "Zahlung bestätigt. Vielen Dank.",
                     "settling": "Zahlung eingegangen. Sie wird noch verbucht; diese Seite zeigt sie in Kürze an.",
                     "licenceBody": "Ihre kommerzielle Lizenz {name} ist mit dieser Zahlung erfasst. Sie gilt für die Installation, die Sie selbst betreiben. Ihr Plan und Ihre Credits in diesem gehosteten Dienst bleiben unverändert."
+                },
+                "refusals": {
+                    "paidPlan": "Kostenpflichtige Pläne werden über die Abrechnung aktiviert und können nicht selbst zugewiesen werden.",
+                    "changesOff": "Planwechsel sind auf dieser Installation nicht verfügbar.",
+                    "planNotFound": "Plan nicht gefunden.",
+                    "cardPaymentsOff": "Kartenzahlungen sind auf dieser Installation noch nicht aktiviert.",
+                    "packGone": "Dieses Guthabenpaket ist nicht mehr verfügbar.",
+                    "planNotForSale": "Dieser Plan kann nicht gekauft werden.",
+                    "rechargeNeedsCard": "Fügen Sie eine Zahlungsmethode hinzu, bevor Sie die automatische Aufladung aktivieren.",
+                    "rechargeInvalid": "Diese Einstellungen für die automatische Aufladung sind ungültig.",
+                    "paygNeedsCard": "Fügen Sie eine Zahlungsmethode hinzu, bevor Sie die nutzungsabhängige Abrechnung aktivieren.",
+                    "capOutOfRange": "Diese monatliche Obergrenze liegt außerhalb des zulässigen Bereichs.",
+                    "seatsInUse": "Das sind weniger Plätze, als Sie bereits nutzen.",
+                    "seatsNotSold": "Dieser Plan bietet keine zusätzlichen Plätze an.",
+                    "nothingToCancel": "Es gibt kein aktives Abonnement, das gekündigt werden kann.",
+                    "alreadyEnded": "Dieses Abonnement ist bereits beendet.",
+                    "noBillingAccount": "Es gibt noch kein Abrechnungskonto, das Sie verwalten können.",
+                    "methodGone": "Diese Zahlungsmethode ist nicht mehr verfügbar.",
+                    "lastMethod": "Fügen Sie eine andere Zahlungsmethode hinzu, bevor Sie bei einem kostenpflichtigen Plan die letzte entfernen."
                 }
             },
             "usage": {
@@ -6677,13 +6700,13 @@
                     "effectiveLabel": "Geltende Obergrenze",
                     "noCeiling": "Keine",
                     "sourceOwner": "Von Ihnen festgelegt",
-                    "sourceDefault": "Standard der Bereitstellung",
+                    "sourceDefault": "Standard der Installation",
                     "sourceNone": "Keine Obergrenze konfiguriert",
                     "todaySpend": "Ausgaben heute ({day} UTC)",
                     "trippedOn": "Zuletzt ausgelöst",
                     "inputLabel": "Fleet-weite Obergrenze pro Tag (USD)",
-                    "inputPlaceholder": "z. B. 25.00, leer lassen für keine Obergrenze",
-                    "hint": "Ganze Cent, höchstens {max} pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Bereitstellung zurück.",
+                    "inputPlaceholder": "z. B. 25,00, leer lassen für keine Obergrenze",
+                    "hint": "Ganze Cent, höchstens {max} pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Installation zurück.",
                     "save": "Speichern",
                     "clear": "Löschen",
                     "saved": "Fleet-Kostenobergrenze gespeichert",
@@ -6691,8 +6714,8 @@
                     "invalid": "Geben Sie einen positiven Dollarbetrag bis 100000 ein oder lassen Sie das Feld leer",
                     "whichAmount": "Welchen Betrag meinen Sie?",
                     "nodeTitle": "Tägliche Kostenobergrenze für diesen Node",
-                    "nodeHint": "Modellausgaben, die dieser Node pro UTC-Tag melden darf, in USD. Wird sie überschritten, wird dieser Node für den Rest des Tages entleert; nach Mitternacht UTC geht er von selbst wieder in Betrieb, sofern Sie ihn nicht selbst deaktiviert haben. Ein leeres Feld übernimmt den Standard der Bereitstellung. Eine Obergrenze auf einem Node, dessen CLI keinen Preis meldet (Codex), wirkt restriktiv: Bereits der erste Abschluss entleert ihn.",
-                    "nodeInherit": "Übernimmt den Standard der Bereitstellung",
+                    "nodeHint": "Modellausgaben, die dieser Node pro UTC-Tag melden darf, in USD. Wird sie überschritten, wird dieser Node für den Rest des Tages entleert; nach Mitternacht UTC geht er von selbst wieder in Betrieb, sofern Sie ihn nicht selbst deaktiviert haben. Ein leeres Feld übernimmt den Standard der Installation. Eine Obergrenze auf einem Node, dessen CLI keinen Preis meldet (Codex), wirkt restriktiv: Bereits der erste Abschluss entleert ihn.",
+                    "nodeInherit": "Übernimmt den Standard der Installation",
                     "nodeTripped": "Am {day} durch die Obergrenze entleert",
                     "nodeSaved": "Node-Kostenobergrenze gespeichert",
                     "nodeCleared": "Node-Kostenobergrenze gelöscht"
@@ -7230,7 +7253,7 @@
             "agentPlugins": {
                 "title": "Agent-Plugins",
                 "description": "Pakete im offenen Agent-Plugins-Format steuern Fähigkeiten und MCP-Server zu diesem Workspace bei. Sie funktionieren in jedem Client, der den Standard unterstützt.",
-                "disabled": "Die Unterstützung für Agent-Plugins ist in dieser Umgebung deaktiviert. Ein Betreiber kann sie aktivieren mit:",
+                "disabled": "Die Unterstützung für Agent-Plugins ist in dieser Installation deaktiviert. Ein Betreiber kann sie aktivieren mit:",
                 "loadFailed": "Installierte Pakete konnten nicht geladen werden. Das ist ein Verbindungsproblem und kein Hinweis darauf, dass nichts installiert ist.",
                 "scanning": "Durchsucht {roots}",
                 "searchPlaceholder": "Pakete und Fähigkeiten durchsuchen",
@@ -8097,7 +8120,7 @@
                 "history": "Verlauf",
                 "comparisons": "Vergleiche",
                 "plugins": "Plugins",
-                "deploy": "Bereitstellen",
+                "deploy": "Bereitstellung",
                 "members": "Mitglieder",
                 "settings": "Einstellungen",
                 "kb": "Memory",
@@ -8251,7 +8274,8 @@
                         "notConfigured": "nicht konfiguriert"
                     },
                     "providers": {
-                        "title": "Aktive Anbieter für nächsten Lauf"
+                        "title": "Aktive Anbieter für nächsten Lauf",
+                        "sessionBudget": "Budget pro Sitzung: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonnement",
@@ -8468,7 +8492,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Erweiterte Analyse",
                     "sources": "Quellen"
-                }
+                },
+                "notAWebAddress": "Das ist keine Webadresse, deshalb lässt sie sich nicht öffnen."
             },
             "history": {
                 "title": "Generierungsverlauf",
@@ -9438,7 +9463,7 @@
                         "domains": "Domains",
                         "smoke": "Smoke-Tests",
                         "checks": "Checks",
-                        "agents": "Agents",
+                        "agents": "Agenten",
                         "upstream": "Upstream"
                     },
                     "issues": {
@@ -9740,7 +9765,7 @@
                 "deleteAppPreviewUnavailable": "Was läuft, konnte gerade nicht geprüft werden. Kann das Entfernen der App nicht gestartet werden, wird nichts gelöscht. Startet es, schlägt dann aber fehl, wird das Work trotzdem gelöscht, und die App läuft möglicherweise weiter.",
                 "deleteAppPreviewNothingDeployed": "Es ist nichts bereitgestellt, daher gibt es in keinem Cluster etwas zu entfernen.",
                 "deleteAppPreviewDeleting": "Eine Löschung läuft bereits. Erneutes Löschen prüft sie noch einmal.",
-                "deleteAppPreviewDeployInProgress": "Eine Bereitstellung läuft. Brechen Sie sie im Tab „Bereitstellen“ ab oder warten Sie, bis sie abgeschlossen ist, bevor Sie löschen.",
+                "deleteAppPreviewDeployInProgress": "Eine Bereitstellung läuft. Brechen Sie sie im Tab „Bereitstellung“ ab oder warten Sie, bis sie abgeschlossen ist, bevor Sie löschen.",
                 "deleteAppPreviewRemoves": "Wird aus {target} entfernt",
                 "deleteAppPreviewKeeps": "Bleibt erhalten, sofern Sie nicht auch gespeicherte Daten löschen",
                 "deleteAppPreviewDestroysWithData": "Wird ebenfalls gelöscht, samt Daten",
@@ -10337,17 +10362,17 @@
                     "deployment": {
                         "title": "Work bereitstellen",
                         "description": "Stellen Sie Ihr Work-Repository bereit.",
-                        "deployButton": "Zu {provider} bereitstellen",
+                        "deployButton": "Bei {provider} bereitstellen",
                         "unknownProvider": "Anbieter",
                         "deployingButton": "Wird bereitgestellt…",
                         "deployingStateButton": "Wird bereitgestellt ({state})…",
                         "successMessage": "Ihre Website wurde erfolgreich bereitgestellt!",
                         "teamSelection": {
                             "title": "Team auswählen",
-                            "description": "Wählen Sie das Team aus, zu dem dieses Work bereitgestellt werden soll.",
+                            "description": "Wählen Sie das Team aus, für das dieses Work bereitgestellt werden soll.",
                             "label": "Team",
                             "placeholder": "Team auswählen",
-                            "confirmButton": "Zu Team bereitstellen",
+                            "confirmButton": "Für das Team bereitstellen",
                             "cancelButton": "Abbrechen"
                         }
                     },
@@ -10512,7 +10537,7 @@
                     "notConfigured": "Nicht konfiguriert. Funktionen, die eine Datenbank brauchen (Anmeldungen, Einreichungen, Favoriten), sind auf dieser Website erst verfügbar, wenn sie festgelegt ist.",
                     "testButton": "Testen",
                     "saveButton": "Speichern",
-                    "hint": "Wird beim nächsten Deployment angewendet. Verschlüsselt gespeichert, maskiert angezeigt.",
+                    "hint": "Wird bei der nächsten Bereitstellung angewendet. Verschlüsselt gespeichert, maskiert angezeigt.",
                     "managedTitle": "Von Ever Works verwaltet",
                     "managedNote": "Automatisch von der Plattform erzeugt und nicht bearbeitbar."
                 }
@@ -11159,7 +11184,7 @@
                     "blueprint": "Blueprint: {id}",
                     "unavailable": "Die App-Details konnten gerade nicht geladen werden.",
                     "builds": "Builds",
-                    "deploy": "Bereitstellen",
+                    "deploy": "Bereitstellung",
                     "upstreamTab": "Upstream",
                     "blueprintLabel": "Blueprint"
                 },
@@ -12077,7 +12102,7 @@
                 "status": {
                     "pending": "Ausstehend",
                     "awaitingConfig": "Benötigt Ihre Einstellungen",
-                    "provisioning": "Wird bereitgestellt",
+                    "provisioning": "Wird eingerichtet",
                     "ready": "Bereit",
                     "degraded": "Beeinträchtigt",
                     "failed": "Fehlgeschlagen",
@@ -12105,7 +12130,7 @@
                     "volumeNotReady": "Das Volume wurde nicht innerhalb von {minutes} Minuten bereit.",
                     "extensionUnavailable": "Erweiterungen nicht verfügbar: {names}.",
                     "platformServerRefused": "Dieser Server enthält Plattformdaten von Ever Works. Wählen Sie einen anderen.",
-                    "deadlineExceeded": "Die Bereitstellung wurde nicht rechtzeitig abgeschlossen.",
+                    "deadlineExceeded": "Die Einrichtung wurde nicht rechtzeitig abgeschlossen.",
                     "namespaceNotOwned": "Dieser Namespace gehört zu einer anderen App. Wählen Sie einen anderen.",
                     "namespaceBaselineMissing": "Dem Namespace fehlen seine grundlegenden Limits und Richtlinien.",
                     "clusterPermissionMissing": "Ever Works hat keine Berechtigung, diese Abhängigkeit in Ihrem Cluster zu erstellen.",
@@ -12120,7 +12145,7 @@
                     "deleteInProgress": "Die Daten dieser Abhängigkeit werden bereits gelöscht.",
                     "notGenerated": "Dieser Wert wird nicht generiert, daher gibt es nichts zu rotieren.",
                     "notAppWork": "Dieses Work ist keine App.",
-                    "targetNone": "Für diese App ist noch kein Bereitstellungsziel festgelegt. Wählen Sie ein Bereitstellungsziel, um ihre Abhängigkeiten bereitzustellen.",
+                    "targetNone": "Für diese App ist noch kein Bereitstellungsziel festgelegt. Wählen Sie ein Bereitstellungsziel, um ihre Abhängigkeiten einzurichten.",
                     "targetNotChecked": "Ihr Cluster hat seine Prüfung noch nicht bestanden. Prüfen Sie die Verbindung und versuchen Sie es dann erneut."
                 }
             },
@@ -12166,7 +12191,7 @@
                 "directory": "Eine kuratierte Verzeichnis-Website mit Suche, Filtern und strukturierten Artikeldaten.",
                 "awesome-repo": "Ein Awesome-Listen-Repo: Markdown-Index, kategorisierte Links und aktualisierbare Metadaten.",
                 "knowledge-base": "Ein Hilfe-Center mit Anleitungen und Referenzartikeln, gruppiert in Abschnitte.",
-                "repo": "Ein bestehendes Code-Repository als Work: Aufgaben, Ziele und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
+                "repo": "Ein bestehendes Code-Repository als Work: Aufgaben, Ziele und Fleet-Läufe hängen daran. Nichts wird generiert oder bereitgestellt.",
                 "company": "Registrieren Sie ein neues Unternehmen. Es wird zu einer Organisation in Ihrem Konto.",
                 "app": "Betreiben und entwickeln Sie jedes GitHub-Repository weiter — verknüpfen oder forken Sie es und wählen Sie dann, wo es läuft.",
                 "store": "Ein Produktkatalog mit Preisen, Kategorien und Tags, jedes Produkt verlinkt auf seine eigene Seite. Noch ohne Checkout."
@@ -12182,7 +12207,8 @@
                 "ideaCreated": "Idee hinzugefügt",
                 "agentDraft": "Agenteneinstellung wird geöffnet — zum Erstellen fertigstellen.",
                 "taskDraft": "Aufgabeneinstellung wird geöffnet — zum Erstellen fertigstellen.",
-                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut."
+                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut.",
+                "attachmentsNotLinked": "{count, plural, one {# Anhang konnte nicht mit der Mission verknüpft werden. Er bleibt in Ihren Uploads gespeichert.} other {# Anhänge konnten nicht mit der Mission verknüpft werden. Sie bleiben in Ihren Uploads gespeichert.}}"
             },
             "cards": {
                 "ai": {
@@ -12319,7 +12345,7 @@
                 "directory": "Eine kuratierte Verzeichnis-Website mit Suche, Filtern und strukturierten Artikeldaten.",
                 "awesome-repo": "Ein Awesome-Listen-Repo: Markdown-Index, kategorisierte Links und aktualisierbare Metadaten.",
                 "knowledge-base": "Ein Hilfe-Center mit Anleitungen und Referenzartikeln, gruppiert in Abschnitte.",
-                "repo": "Ein bestehendes Code-Repository als Work: Aufgaben, Ziele und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
+                "repo": "Ein bestehendes Code-Repository als Work: Aufgaben, Ziele und Fleet-Läufe hängen daran. Nichts wird generiert oder bereitgestellt.",
                 "app": "Betreiben und entwickeln Sie jedes GitHub-Repository weiter — verknüpfen oder forken Sie es und wählen Sie dann, wo es läuft.",
                 "store": "Ein Produktkatalog mit Preisen, Kategorien und Tags, jedes Produkt verlinkt auf seine eigene Seite. Noch ohne Checkout."
             },
@@ -12333,12 +12359,12 @@
             },
             "sidebar": {
                 "selectedProvider": "Git-Anbieter",
-                "selectedDeployProvider": "Deploy-Anbieter"
+                "selectedDeployProvider": "Bereitstellungsanbieter"
             },
             "deployProvider": {
-                "title": "Deploy-Anbieter",
+                "title": "Bereitstellungsanbieter",
                 "description": "Wählen Sie aus, wo Ihr Work bereitgestellt werden soll",
-                "noProviders": "Keine Deploy-Anbieter verfügbar",
+                "noProviders": "Keine Bereitstellungsanbieter verfügbar",
                 "notConfigured": "Nicht konfiguriert",
                 "configured": "Bereit zum Bereitstellen",
                 "configureLink": "Konfigurieren"
@@ -12447,7 +12473,7 @@
             },
             "repo": {
                 "formTitle": "Neues Work — Repository",
-                "formSubtitle": "Registrieren Sie ein bestehendes Code-Repository als Work. Nichts wird generiert oder deployt: Aufgaben, Ziele und Fleet-Läufe arbeiten einfach in diesem Repository.",
+                "formSubtitle": "Registrieren Sie ein bestehendes Code-Repository als Work. Nichts wird generiert oder bereitgestellt: Aufgaben, Ziele und Fleet-Läufe arbeiten einfach in diesem Repository.",
                 "urlLabel": "Repository-URL",
                 "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Ein GitHub-Repository, auf das Sie Zugriff haben. Es wird unverändert zum Daten-Repository des Works.",
@@ -12710,6 +12736,7 @@
                 "objectiveLabel": "Vorhaben",
                 "objectivePlaceholder": "25 qualifizierte Demos mit Platform-Engineering-Teams buchen",
                 "targetLabel": "Zielwert (optional)",
+                "targetInvalid": "Geben Sie eine ganze Zahl ab 1 ein oder lassen Sie das Feld leer.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "Demos",
                 "channelsLabel": "Kanäle (optional)",
@@ -12812,7 +12839,7 @@
                     },
                     "your-cluster": {
                         "title": "Ihr Cluster",
-                        "description": "Betreiben Sie es in Ihrem eigenen Kubernetes-Cluster. Die Verbindung fügen Sie im Tab „Bereitstellen“ hinzu."
+                        "description": "Betreiben Sie es in Ihrem eigenen Kubernetes-Cluster. Die Verbindung fügen Sie im Tab „Bereitstellung“ hinzu."
                     },
                     "ever-works-apps": {
                         "title": "Ever Works Apps",
@@ -12938,11 +12965,11 @@
             "title": "API & Token",
             "subtitle": "Verwalten Sie Ihre API-Schlüssel und Drittanbieter-Integrationen",
             "deployment": {
-                "title": "Deployment-Integration",
-                "subtitle": "Konfigurieren Sie Deployment-Provider in den Plugin-Einstellungen",
+                "title": "Bereitstellungsintegration",
+                "subtitle": "Konfigurieren Sie Bereitstellungsanbieter in den Plugin-Einstellungen",
                 "connected": "Verbunden",
                 "notConnected": "Nicht verbunden",
-                "connectedMessage": "Ihr Deployment-Provider ist konfiguriert. Sie können jetzt Works bereitstellen.",
+                "connectedMessage": "Ihr Bereitstellungsanbieter ist konfiguriert. Sie können jetzt Works bereitstellen.",
                 "disconnect": "Trennen",
                 "disconnecting": "Entferne...",
                 "apiTokenLabel": "API-Token",
@@ -13558,10 +13585,10 @@
             "gitNotConnectedDesc": "Verbinden Sie Ihren Git-Provider, um Works zu erstellen und zu verwalten.",
             "connectGithub": "GitHub verbinden",
             "gitConnectedAs": "Verbunden als {username} über {provider}",
-            "deployNotConfigured": "Deploy-Provider nicht konfiguriert",
-            "deployNotConfiguredDesc": "Konfigurieren Sie einen Deployment-Provider, um die Websites Ihrer Works zu veröffentlichen.",
-            "configureDeployProvider": "Deploy-Provider konfigurieren",
-            "deployConfigured": "Deploy-Provider konfiguriert ({provider})",
+            "deployNotConfigured": "Bereitstellungsanbieter nicht konfiguriert",
+            "deployNotConfiguredDesc": "Konfigurieren Sie einen Bereitstellungsanbieter, um die Websites Ihrer Works zu veröffentlichen.",
+            "configureDeployProvider": "Bereitstellungsanbieter konfigurieren",
+            "deployConfigured": "Bereitstellungsanbieter konfiguriert ({provider})",
             "opened": "Geöffnet",
             "toolLabels": {
                 "listWorks": "Works werden abgerufen",
@@ -13573,7 +13600,7 @@
                 "getScheduleStatus": "Zeitplan wird geprüft",
                 "syncWork": "Work wird synchronisiert",
                 "checkGitConnection": "Git wird geprüft",
-                "checkDeployConnection": "Deploy-Verbindung wird geprüft",
+                "checkDeployConnection": "Verbindung zur Bereitstellung wird geprüft",
                 "listGitProviders": "Anbieter werden geprüft",
                 "listAvailablePipelines": "Pipelines werden geladen",
                 "createWorkManual": "Work wird erstellt",
@@ -14058,6 +14085,7 @@
             "confirmDisable": "Deaktivierung bestätigen",
             "cancel": "Abbrechen",
             "missingRequiredFields": "Fehlende Pflichtfelder: {fields}",
+            "invalidNumbers": "Geben Sie eine gültige Zahl ein: {fields}",
             "saveError": "Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.",
             "enableFirstToSave": "Aktivieren Sie dieses Plugin zuerst, dann speichern Sie seine Einstellungen.",
             "goToPluginSettings": "Zu Plugin-Einstellungen",
@@ -14090,7 +14118,7 @@
                 "clusterIngressClassEmpty": "Keing Ingress-Controller erkannt. Installieren Sie ingress-nginx, Traefik oder einen anderen Controller in Ihrem Cluster, speichern Sie dann erneut, um diese Liste zu aktualisieren.",
                 "githubPackagesOAuthConnect": "Mit GitHub autorisieren (read:packages)",
                 "githubPackagesOAuthFailed": "GitHub-Autorisierung konnte nicht gestartet werden. Versuchen Sie es erneut oder fügen Sie manuell einen PAT hinzu.",
-                "githubPackagesTokenTooBroad": "Dieses Token hat zusätzlich {scopes} und wird daher nicht mehr für Deployments verwendet. Autorisieren Sie erneut mit GitHub, um es durch ein Nur-Lese-Token zu ersetzen.",
+                "githubPackagesTokenTooBroad": "Dieses Token hat zusätzlich {scopes} und wird daher nicht mehr für Bereitstellungen verwendet. Autorisieren Sie erneut mit GitHub, um es durch ein Nur-Lese-Token zu ersetzen.",
                 "githubConnectHint": "Verbinden Sie im Dashboard ein GitHub-Konto, bevor Sie dieses Plugin konfigurieren.",
                 "personalAccount": "(persönlich)",
                 "organizations": "Organisationen",
@@ -14120,7 +14148,7 @@
                 "pending": "Ausstehend",
                 "notConnected": "Nicht verbunden",
                 "description": "Verbinden Sie {plugin} für diesen Ever Works-Benutzer mit einem Device-Code-Flow.",
-                "backendHint": "Diese Authentifizierung wird in einem verwalteten Backend-Workspace für Ihr Benutzerkonto gespeichert und ist nur von dieser Ever Works-Bereitstellung nutzbar.",
+                "backendHint": "Diese Authentifizierung wird in einem verwalteten Backend-Workspace für Ihr Benutzerkonto gespeichert und ist nur von dieser Ever Works-Installation nutzbar.",
                 "deviceCode": "Gerätecode",
                 "verificationUrl": "Verifizierungs-URL",
                 "start": "Starten",
@@ -14174,6 +14202,13 @@
                     "lastFired": "zuletzt ausgelöst: {date}",
                     "delete": "Auslöser {name} löschen"
                 }
+            },
+            "clusterSource": {
+                "shared": "Gemeinsamer Kunden-Cluster von Ever Works",
+                "internal": "Interner Cluster von Ever Works (nur für Admins)",
+                "internalHint": "Das Repository der Website muss in der GitHub-Organisation ever-works liegen.",
+                "own": "Eigener Cluster: eigene kubeconfig einfügen",
+                "ownHint": "Fügen Sie unten Ihre eigene kubeconfig ein."
             }
         },
         "templates": {
@@ -14615,7 +14650,7 @@
             "createDescription": "Sie erhalten eine signierte Webhook-URL und ein Geheimnis. Externe Systeme senden per POST, um eine Aufgabe zu erstellen.",
             "form": {
                 "name": "Name",
-                "namePlaceholder": "Deployment-Benachrichtigungen",
+                "namePlaceholder": "Benachrichtigungen zur Bereitstellung",
                 "description": "Beschreibung",
                 "descriptionPlaceholder": "Was löst diesen Trigger aus?",
                 "taskTitle": "Vorlage für Aufgabentitel",
@@ -14689,7 +14724,7 @@
             },
             "form": {
                 "name": "Name",
-                "namePlaceholder": "Deployment-Benachrichtigungen",
+                "namePlaceholder": "Benachrichtigungen zur Bereitstellung",
                 "description": "Beschreibung",
                 "descriptionPlaceholder": "Was löst diesen Trigger aus?",
                 "source": "Quelle",
@@ -15788,7 +15823,7 @@
             "items": "Einträge",
             "generator": "Worker",
             "settings": "Einstellungen",
-            "deploy": "Bereitstellen",
+            "deploy": "Bereitstellung",
             "members": "Mitglieder",
             "history": "Verlauf",
             "comparisons": "Vergleiche",
@@ -15819,6 +15854,10 @@
             "forbidden": "Verboten: Sie haben keine Berechtigung für diese Aktion.",
             "serverError": "Serverfehler: {message}",
             "unexpected": "Unerwarteter Serverfehler aufgetreten.",
+            "noAnswer": "Der Server hat nicht geantwortet. Versuchen Sie es gleich noch einmal.",
+            "noAnswerToChange": "Der Server hat nicht geantwortet. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
+            "serverFailed": "Auf dem Server ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal.",
+            "serverFailedToChange": "Auf dem Server ist etwas schiefgelaufen. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
             "apiError": "API-Fehler: {status} {statusText}",
             "loginFailed": "Anmeldung fehlgeschlagen",
             "registerFailed": "Registrierung fehlgeschlagen",
@@ -16000,7 +16039,8 @@
             "noMatches": "Keine Treffer für „{query}“",
             "nothingToChoose": "Nichts zur Auswahl vorhanden",
             "customValue": "Eigenen Wert eingeben…",
-            "setValue": "Übernehmen"
+            "setValue": "Übernehmen",
+            "whichNumber": "Welche Zahl meinen Sie?"
         },
         "theme": {
             "toggle": "Theme umschalten",
@@ -17297,22 +17337,22 @@
             "sessions": {
                 "title": "Sitzungen kommen mit {epic}.",
                 "body": "Sitzungen auf Ihren Computern: Starten Sie einen Agenten oder eine Shell und kehren Sie von überall dorthin zurück.",
-                "switchedOff": "Sitzungen sind in dieser Umgebung deaktiviert."
+                "switchedOff": "Sitzungen sind in dieser Installation deaktiviert."
             },
             "checkouts": {
                 "title": "Checkouts kommen mit {epic}.",
                 "body": "Die Klone und Worktrees auf Ihren Computern, was sich darin geändert hat und welche Sie aufräumen können.",
-                "switchedOff": "Checkouts sind in dieser Umgebung deaktiviert."
+                "switchedOff": "Checkouts sind in dieser Installation deaktiviert."
             },
             "commands": {
                 "title": "Befehle kommen mit {epic}.",
                 "body": "Führen Sie einen Befehl auf einem oder vielen Computern aus und lesen Sie die Ausgabe aller Computer nebeneinander.",
-                "switchedOff": "Befehle sind in dieser Umgebung deaktiviert."
+                "switchedOff": "Befehle sind in dieser Installation deaktiviert."
             },
             "usage": {
                 "title": "Die Nutzung kommt mit {epic}.",
                 "body": "Hier wird angezeigt, was Ihre Computer verbrauchen: Tokens und Kosten pro Sitzung und pro Computer. Der Fleet-Hub selbst verbraucht keine Tokens oder Credits.",
-                "switchedOff": "Die Nutzung ist in dieser Umgebung deaktiviert."
+                "switchedOff": "Die Nutzung ist in dieser Installation deaktiviert."
             },
             "session": {
                 "title": "Sitzungsseiten kommen mit {epic}.",
@@ -17358,8 +17398,8 @@
                     "diskCriticalNext": "Unter seiner Untergrenze lehnt der Node neue Arbeit ab. Schaffen Sie Platz auf dem Volume mit den Arbeitsordnern.",
                     "diskLowNext": "Weniger als ein Zehntel des Volumes mit den Arbeitsordnern ist frei.",
                     "quarantinedNext": "Prüfen Sie auf {name}, dass dort kein früherer Job mehr läuft, und führen Sie dann aus: {command}",
-                    "upgradeRequired": "Führt ever-works-node {version} aus; diese Umgebung benötigt {minVersion} oder neuer. Nimmt bis zur Aktualisierung keine Arbeit an.",
-                    "upgradeRequiredUnknown": "Führt ein älteres ever-works-node aus, als diese Umgebung benötigt. Nimmt bis zur Aktualisierung keine Arbeit an.",
+                    "upgradeRequired": "Führt ever-works-node {version} aus; diese Installation benötigt {minVersion} oder neuer. Nimmt bis zur Aktualisierung keine Arbeit an.",
+                    "upgradeRequiredUnknown": "Führt ein älteres ever-works-node aus, als diese Installation benötigt. Nimmt bis zur Aktualisierung keine Arbeit an.",
                     "upgradeNext": "Führen Sie auf {name} {command} aus und starten Sie dann den Node-Dienst neu.",
                     "healthOnly": "Meldet nur den Zustand. Für mehr starten Sie den Node mit {flags}.",
                     "healthOnlyNext": "Führen Sie auf {name} zum Beispiel aus: {command}",
@@ -17380,7 +17420,7 @@
                         "repositoryCacheCorrupt": "Der Repository-Cache des Computers ist beschädigt oder gesperrt",
                         "permissionDenied": "Der Computer hat das Schreiben in den Arbeitsordner verweigert"
                     },
-                    "agentNotReady": "Kann keine Agents ausführen: {causes}",
+                    "agentNotReady": "Kann keine Agenten ausführen: {causes}",
                     "agentCauses": {
                         "notInstalled": "{count, plural, one {{names} ist nicht installiert} other {{names} sind nicht installiert}}",
                         "sessionExpired": "{count, plural, one {{names} ist abgemeldet (Sitzung abgelaufen)} other {{names} sind abgemeldet (Sitzung abgelaufen)}}",
@@ -17544,7 +17584,7 @@
             "error": "Der Zustand konnte nicht geladen werden.",
             "tryAgain": "Erneut versuchen",
             "footprint": "Der Verlauf wird 7 Tage lang pro Minute und 90 Tage lang pro Stunde aufbewahrt: etwa 10.000 Messwerte pro Woche und Computer.",
-            "historyOff": "Der Verlauf ist in dieser Umgebung deaktiviert.",
+            "historyOff": "Der Verlauf ist in dieser Installation deaktiviert.",
             "refreshNow": "Jetzt aktualisieren",
             "refreshUnavailable": "„Jetzt aktualisieren“ kommt mit der Node-Verbindung. Die nächste automatische Prüfung erfolgt innerhalb einer Minute.",
             "refreshOffline": "{name} ist offline",
@@ -17575,7 +17615,7 @@
             "refreshNotConnected": "{name} ist gerade nicht verbunden · nächste automatische Prüfung in {seconds} s",
             "refreshNotConnectedSoon": "{name} ist gerade nicht verbunden · nächste automatische Prüfung jeden Moment",
             "refreshKillSwitch": "Live-Aktionen sind pausiert, solange alle Computer gestoppt sind",
-            "refreshLinkDisabled": "Diese Umgebung akzeptiert noch keine Node-Verbindungen. Die nächste automatische Prüfung erfolgt innerhalb einer Minute.",
+            "refreshLinkDisabled": "Diese Installation akzeptiert noch keine Node-Verbindungen. Die nächste automatische Prüfung erfolgt innerhalb einer Minute.",
             "refreshCommand": "ever-works-node start --work"
         },
         "wake": {
@@ -17621,7 +17661,7 @@
                 "mem": "Arbeitsspeicher",
                 "disk": "Festplatte"
             },
-            "off": "Der Verlauf ist in dieser Umgebung deaktiviert.",
+            "off": "Der Verlauf ist in dieser Installation deaktiviert.",
             "empty": "Noch keine Messwerte: Der erste kommt, wenn sich der Computer das nächste Mal meldet.",
             "loading": "Verlauf wird geladen…",
             "error": "Der Verlauf konnte nicht geladen werden.",
@@ -17662,7 +17702,7 @@
                 "reconnectingSince": "wird wiederhergestellt… (zuletzt verbunden {time})",
                 "notOpen": "nicht offen",
                 "notOpenNoConsent": "nicht offen: Dieser Computer meldet nur seinen Zustand",
-                "refused": "von dieser Umgebung nicht akzeptiert",
+                "refused": "von dieser Installation nicht akzeptiert",
                 "unsupportedKind": "für diese Art von Computer noch nicht verfügbar"
             },
             "bytes": "{bytes} über diese Verbindung",
@@ -17698,9 +17738,9 @@
             "required": "Upgrade erforderlich",
             "runs": "Auf {name} läuft ever-works-node {version}.",
             "runsUnknown": "{name} hat seine Node-Version nicht gemeldet.",
-            "needs": "Diese Umgebung benötigt {floor} oder neuer.",
+            "needs": "Diese Installation benötigt {floor} oder neuer.",
             "body": "Der Computer meldet weiterhin seinen Zustand, übernimmt aber keine Arbeit, bis er aktualisiert wird.",
-            "current": "Die Mindestversion dieser Umgebung ({floor}) ist erfüllt.",
+            "current": "Die Mindestversion dieser Installation ({floor}) ist erfüllt.",
             "runThis": "Führen Sie auf {name} diesen Befehl aus:",
             "thenRestart": "Starten Sie danach den Node-Dienst auf {name} neu.",
             "copyLabel": "Upgrade-Befehl kopieren",
@@ -17793,7 +17833,7 @@
             },
             "placeholder": {
                 "notShipped": "{tabId, select, desktop {{tab} kommt} docker {{tab} kommt} other {{tab} kommen}} mit {epic}.",
-                "switchedOff": "{tabId, select, desktop {{tab} ist} docker {{tab} ist} other {{tab} sind}} in dieser Umgebung deaktiviert.",
+                "switchedOff": "{tabId, select, desktop {{tab} ist} docker {{tab} ist} other {{tab} sind}} in dieser Installation deaktiviert.",
                 "consentMissing": "Starten Sie den Node auf {node} mit {flag}, um den Tab {tab} zu verwenden.",
                 "kindCannot": "Für diese Art von Computer noch nicht verfügbar.",
                 "copy": "Kopieren",

@@ -15,6 +15,7 @@ import {
     validateRequiredSettings,
     sanitizeSettingsForSave,
 } from '@ever-works/plugin/api';
+import { holdsUnreadableNumber } from '@/lib/utils/unreadable-number';
 import { choiceLabel } from '@/components/plugins/form/utils';
 
 interface UsePluginSettingsOptions {
@@ -161,10 +162,24 @@ export function usePluginSettings({
         return errors.map((e) => e.message);
     }, [settings, secretSettings, visibleProperties]);
 
+    /** The fields that hold a number nobody can read yet, such as an unanswered `1.234`. */
+    const unreadableNumbers = useCallback((): string[] => {
+        const allValues = { ...settings, ...secretSettings };
+        return Object.entries(visibleProperties)
+            .filter(([key]) => holdsUnreadableNumber(allValues[key]))
+            .map(([key, property]) => property.title || key);
+    }, [settings, secretSettings, visibleProperties]);
+
     const handleSave = useCallback(async () => {
         const missingFields = validateRequiredFields();
         if (missingFields.length > 0) {
             setValidationError(t('missingRequiredFields', { fields: missingFields.join(', ') }));
+            return;
+        }
+
+        const unreadableFields = unreadableNumbers();
+        if (unreadableFields.length > 0) {
+            setValidationError(t('invalidNumbers', { fields: unreadableFields.join(', ') }));
             return;
         }
 
@@ -265,6 +280,7 @@ export function usePluginSettings({
         }
     }, [
         validateRequiredFields,
+        unreadableNumbers,
         validateConstraints,
         settings,
         secretSettings,

@@ -6,6 +6,7 @@ import { AuthUser } from '@/lib/auth';
 import { logout } from '@/app/actions/auth';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES, getSiteConfig } from '@/lib/constants';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import {
     Home,
@@ -143,7 +144,7 @@ export function DashboardSidebar({
     temporaryAccount = false,
     appLauncherEnabled = false,
 }: DashboardSidebarProps) {
-    const pathname = usePathname();
+    const pathname = withoutWorkspacePrefix(usePathname());
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [avatarError, setAvatarError] = useState(false);
@@ -191,7 +192,13 @@ export function DashboardSidebar({
         icon: LucideIcon | typeof HumanAgentIcon;
         matchPrefixes?: string[];
     }> = [
-        { name: t('navigation.dashboard'), href: ROUTES.DASHBOARD, icon: Home },
+        // The home page of an Organization is `/org/<slug>/dashboard`.
+        {
+            name: t('navigation.dashboard'),
+            href: ROUTES.DASHBOARD,
+            icon: Home,
+            matchPrefixes: [ROUTES.DASHBOARD, '/dashboard'],
+        },
         // Inbox (operator message center) — the one surface carrying
         // messages ADDRESSED TO the human: blocking agent questions
         // (a run is parked until the reply), approval requests,

@@ -1,0 +1,223 @@
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import git from 'isomorphic-git';
+import { DataRepository } from '../generators/data-generator/data-repository';
+import { ItemSubmissionService } from './item-submission.service';
+
+const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
+
+/** New items written into a real git repository, one after the other. */
+describe('ItemSubmissionService, in a real repository', () => {
+    let dir: string;
+    let service: ItemSubmissionService;
+
+    const work = {
+        id: 'work-1',
+        slug: 'field-notes',
+        user: { id: 'owner-1' },
+        gitProvider: 'github',
+        getDataRepo: () => 'field-notes-data',
+        getRepoOwner: () => 'acme',
+        resolveCommitter: () => AUTHOR,
+    };
+
+    const gitFacade = {
+        cloneOrPull: async () => dir,
+        getMainBranch: async () => 'main',
+        switchBranch: async (_provider: string, _dir: string, branch: string) => branch,
+        add: (_provider: string, repoDir: string, filepath: string) =>
+            git.add({ fs, dir: repoDir, filepath }),
+        commit: (_provider: string, repoDir: string, message: string) =>
+            git.commit({ fs, dir: repoDir, message, author: AUTHOR }),
+        push: async () => undefined,
+    };
+
+    beforeEach(async () => {
+        dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'item-submission-'));
+        await git.init({ fs, dir, defaultBranch: 'main' });
+        service = new ItemSubmissionService(
+            gitFacade as never,
+            { isAvailable: () => false, capture: jest.fn() } as never,
+        );
+    });
+
+    afterEach(async () => {
+        await fs.promises.rm(dir, { recursive: true, force: true });
+    });
+
+    async function submit(name: string, sourceUrl: string, more: Record<string, unknown> = {}) {
+        const item = {
+            name,
+            description: `About ${name}`,
+            source_url: sourceUrl,
+            category: 'notes',
+            pay_and_publish_now: true,
+            ...more,
+        };
+        return service.submitItem(work as never, { id: 'user-1' } as never, item as never);
+    }
+
+    async function committedItems(): Promise<Record<string, string>> {
+        const files = await git.listFiles({ fs, dir, ref: 'HEAD' });
+        const slugs = files
+            .filter((file) => /^data\/.+\.yml$/.test(file))
+            .map((file) => path.basename(file, '.yml'));
+        const repository = await DataRepository.create(dir);
+        const items = await Promise.all(slugs.map((slug) => repository.getItem(slug)));
+        return Object.fromEntries(items.map((item) => [item?.slug, item?.name]));
+    }
+
+    it.each([
+        ['メモ', '地図'],
+        ['Новая заметка', 'Старая заметка'],
+        ['ملاحظة جديدة', 'خريطة'],
+    ])('keeps "%s" when "%s" is added after it', async (first, second) => {
+        const one = await submit(first, 'https://example.com/one');
+        const two = await submit(second, 'https://example.com/two');
+
+        expect(one.status).toBe('success');
+        expect(two.status).toBe('success');
+        expect(Object.values(await committedItems()).sort()).toEqual([first, second].sort());
+    });
+
+    it('keeps an item when another one with the same name comes from another source', async () => {
+        const one = await submit('Atlas', 'https://example.com/one');
+        const two = await submit('Atlas', 'https://example.com/two');
+
+        expect(one.item_slug).toBe('atlas');
+        expect(two.item_slug).toBe('atlas-2');
+        expect(await committedItems()).toEqual({ atlas: 'Atlas', 'atlas-2': 'Atlas' });
+    });
+
+    it.each([
+        ['Notepad', 'Notepad++', 'notepad-2'],
+        ['Disney', 'Disney+', 'disney-2'],
+        ['C', 'C#', 'c-2'],
+        ['AI 検索', 'AI 翻訳', 'ai--2'],
+    ])('keeps "%s" when "%s" from the same page is added', async (first, second, slug) => {
+        await submit(first, 'https://example.com/list');
+        const two = await submit(second, 'https://example.com/list');
+
+        expect(two.item_slug).toBe(slug);
+        expect(Object.values(await committedItems()).sort()).toEqual([first, second].sort());
+    });
+
+    it('takes the next free name when a slug that was asked for belongs to another item', async () => {
+        await submit('Atlas', 'https://example.com/one', { slug: 'maps' });
+        const two = await submit('Globe', 'https://example.com/two', { slug: 'maps' });
+
+        expect(two.item_slug).toBe('maps-2');
+        expect(await committedItems()).toEqual({ maps: 'Atlas', 'maps-2': 'Globe' });
+    });
+
+    it('writes an item that is sent again from the same source to its own place', async () => {
+        await submit('Atlas', 'https://example.com/one');
+        const again = await submit('Atlas', 'https://example.com/one', {
+            description: 'A better text',
+        });
+
+        expect(again.item_slug).toBe('atlas');
+        const repository = await DataRepository.create(dir);
+        expect((await repository.getItem('atlas'))?.description).toBe('A better text');
+        expect(await committedItems()).toEqual({ atlas: 'Atlas' });
+    });
+
+    it('knows the source again when only the host is in capitals or a slash ends it', async () => {
+        await submit('Atlas', 'https://example.com/maps');
+        const again = await submit('Atlas', 'https://EXAMPLE.com/maps/');
+
+        expect(again.item_slug).toBe('atlas');
+        expect(await committedItems()).toEqual({ atlas: 'Atlas' });
+    });
+
+    it('takes an item without a source for the same one only when all of it is the same', async () => {
+        const one = await submit('Atlas', '');
+        const repeated = await submit('Atlas', '');
+        const other = await submit('Atlas', '', { description: 'A book' });
+
+        expect([one.item_slug, repeated.item_slug]).toEqual(['atlas', 'atlas']);
+        expect(other.item_slug).toBe('atlas-2');
+    });
+
+    it('gives two calls at the same moment two slugs', async () => {
+        const results = await Promise.all([
+            submit('Atlas', 'https://example.com/one'),
+            submit('Atlas', 'https://example.com/two'),
+        ]);
+
+        const slugs = results.map((result) => result.item_slug);
+        expect(slugs.sort()).toEqual(['atlas', 'atlas-2']);
+        const repository = await DataRepository.create(dir);
+        const sources = (await repository.getItems()).map((item) => item?.source_url);
+        expect(sources.sort()).toEqual(['https://example.com/one', 'https://example.com/two']);
+    });
+
+    it('leaves an item alone whose file has the older .yaml ending', async () => {
+        const folder = path.join(dir, 'data', 'atlas');
+        await fs.promises.mkdir(folder, { recursive: true });
+        const olderFile = path.join(folder, 'atlas.yaml');
+        const content = 'name: Atlas\nsource_url: https://example.com/one\n';
+        await fs.promises.writeFile(olderFile, content);
+
+        const two = await submit('Atlas', 'https://example.com/two');
+
+        expect(two.item_slug).toBe('atlas-2');
+        expect(await fs.promises.readFile(olderFile, 'utf-8')).toBe(content);
+        expect(fs.existsSync(path.join(folder, 'atlas.yml'))).toBe(false);
+    });
+
+    it('writes over the item with the slug when the caller asks for it', async () => {
+        await submit('Atals', 'https://example.com/one', { slug: 'atlas' });
+        const corrected = await submit('Atlas', 'https://example.com/two', {
+            slug: 'atlas',
+            replace_existing: true,
+        });
+
+        expect(corrected).toMatchObject({ status: 'success', item_slug: 'atlas', replaced: true });
+        expect(await committedItems()).toEqual({ atlas: 'Atlas' });
+    });
+
+    it('goes by the name when the item to write over is named without a slug', async () => {
+        await submit('Atlas', 'https://example.com/one');
+        const moved = await submit('Atlas', 'https://example.com/two', { replace_existing: true });
+
+        expect(moved).toMatchObject({ item_slug: 'atlas', replaced: true });
+        expect(await committedItems()).toEqual({ atlas: 'Atlas' });
+    });
+
+    it('reaches an item whose slug is only a hyphen', async () => {
+        const folder = path.join(dir, 'data', '-');
+        await fs.promises.mkdir(folder, { recursive: true });
+        await fs.promises.writeFile(path.join(folder, '-.yml'), 'name: Новая заметка\n');
+
+        const corrected = await submit('Новая карта', 'https://example.com/one', {
+            slug: '-',
+            replace_existing: true,
+        });
+
+        expect(corrected).toMatchObject({ item_slug: '-', replaced: true });
+    });
+
+    it('adds the item when there is none to write over', async () => {
+        const added = await submit('Atlas', 'https://example.com/one', { replace_existing: true });
+
+        expect(added).toMatchObject({ status: 'success', item_slug: 'atlas', replaced: false });
+    });
+
+    it('says that a corrected name without that wish became a second item', async () => {
+        await submit('Atals', 'https://example.com/one', { slug: 'atlas' });
+        const second = await submit('Atlas', 'https://example.com/one', { slug: 'atlas' });
+
+        expect(second).toMatchObject({ item_slug: 'atlas-2', replaced: false });
+        expect(await committedItems()).toEqual({ atlas: 'Atals', 'atlas-2': 'Atlas' });
+    });
+
+    it('gives a name without Latin letters the same slug every time', async () => {
+        const one = await submit('メモ', 'https://example.com/one');
+        const again = await submit('メモ', 'https://example.com/one');
+
+        expect(one.item_slug).toMatch(/^item-[a-z0-9]+$/);
+        expect(again.item_slug).toBe(one.item_slug);
+    });
+});

@@ -34,7 +34,7 @@ describeAreaStrings({
 describeAreaStrings({
     name: 'Sign-in errors from the server',
     root: 'api.errors',
-    leafCount: 15,
+    leafCount: 19,
 });
 
 describeAreaStrings({

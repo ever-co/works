@@ -139,7 +139,7 @@ export function MeetingsList({
             */}
             <form
                 action={isPanel ? catalogHref : undefined}
-                className="mb-5 flex flex-col gap-2 @lg/main:flex-row @lg/main:items-end"
+                className="mb-5 flex flex-col gap-2 @lg/main:flex-row @lg/main:flex-wrap @lg/main:items-end"
             >
                 <div className="min-w-40">
                     <span className="mb-1 block text-xs text-text-secondary dark:text-text-secondary-dark">

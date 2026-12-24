@@ -3054,6 +3054,8 @@
                 "extraRepos": "Ayrıca şurada",
                 "extraReposUpdateError": "Ek depolar güncellenemedi",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Silinmiş hesap",
+                "deletedAgentAuthor": "Silinmiş ajan",
                 "postFailed": "Mesaj gönderilemedi. Tekrar deneyin."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Ajan",
                 "skill": "Yetenek",
                 "task": "Görev"
-            }
+            },
+            "notAvailable": "Bu şablonla henüz başlayamazsınız."
         },
         "catalogPage": {
             "title": "Neler yapabilirsiniz",
@@ -5431,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Misyon başına varsayılan açık Fikir limiti (-1 = sınırsız)",
                     "maxAutoRetries": "En fazla yeniden deneme (0–5)",
                     "backoffSeconds": "İlk geri çekilme süresi (saniye, 10–3600)",
-                    "exponentialBackoffFactor": "Geri çekilme çarpanı (1.0–4.0)",
+                    "exponentialBackoffFactor": "Geri çekilme çarpanı (1,0–4,0)",
                     "accountWideCapEnabled": "Aylık limit belirle",
                     "accountWideMonthlyCap": "Aylık harcama limiti (USD)",
                     "accountWideAllowOverage": "Limitin aşılmasına izin ver (uyarıyla)"
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Work ajanı planı hazırlandı",
                     "goalError": "Oluşturma isteği sıraya alınamadı",
                     "goalCanceled": "Work ajanı oluşturma isteği iptal edildi",
-                    "cancelError": "Oluşturma isteği iptal edilemedi"
+                    "cancelError": "Oluşturma isteği iptal edilemedi",
+                    "numberNeeded": "{field}: {min} ile {max} arasında bir değer girin"
                 },
                 "statuses": {
                     "pending": "Beklemede",
@@ -6156,6 +6160,25 @@
                     "confirmed": "Ödeme onaylandı, teşekkürler.",
                     "settling": "Ödeme alındı. İşlem hâlâ tamamlanıyor; bu sayfa kısa süre içinde bunu yansıtacak.",
                     "licenceBody": "{name} ticari lisansınız bu ödemeyle kaydedildi. Lisans, kendi çalıştırdığınız dağıtım için geçerlidir; bu barındırılan hizmetteki planınız ve kredileriniz değişmedi."
+                },
+                "refusals": {
+                    "paidPlan": "Ücretli planlar faturalama üzerinden etkinleştirilir, bunları kendinize atayamazsınız.",
+                    "changesOff": "Bu kurulumda plan değişikliği yapılamaz.",
+                    "planNotFound": "Plan bulunamadı.",
+                    "cardPaymentsOff": "Bu kurulumda kartla ödeme henüz etkin değil.",
+                    "packGone": "Bu kredi paketi artık sunulmuyor.",
+                    "planNotForSale": "Bu plan satın alınamaz.",
+                    "rechargeNeedsCard": "Otomatik yüklemeyi etkinleştirmeden önce bir ödeme yöntemi ekleyin.",
+                    "rechargeInvalid": "Bu otomatik yükleme ayarları geçerli değil.",
+                    "paygNeedsCard": "Kullandıkça öde seçeneğini etkinleştirmeden önce bir ödeme yöntemi ekleyin.",
+                    "capOutOfRange": "Bu aylık üst sınır izin verilen aralığın dışında.",
+                    "seatsInUse": "Bu sayı, kullanmakta olduğunuz koltuklardan az.",
+                    "seatsNotSold": "Bu planda ek koltuk satılmaz.",
+                    "nothingToCancel": "İptal edilecek etkin bir abonelik yok.",
+                    "alreadyEnded": "Bu abonelik zaten sona erdi.",
+                    "noBillingAccount": "Henüz yönetilecek bir faturalama hesabı yok.",
+                    "methodGone": "Bu ödeme yöntemi artık kullanılamıyor.",
+                    "lastMethod": "Ücretli bir planda son ödeme yöntemini kaldırmadan önce başka bir yöntem ekleyin."
                 }
             },
             "usage": {
@@ -6441,7 +6464,7 @@
                     "todaySpend": "Bugünkü harcama ({day} UTC)",
                     "trippedOn": "Son tetiklenme",
                     "inputLabel": "Filo genelinde günlük tavan (USD)",
-                    "inputPlaceholder": "örn. 25.00; tavan istemiyorsanız boş bırakın",
+                    "inputPlaceholder": "örn. 25,00; tavan istemiyorsanız boş bırakın",
                     "hint": "Tam sent, günde en fazla {max}. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
                     "save": "Kaydet",
                     "clear": "Temizle",
@@ -8010,7 +8033,8 @@
                         "notConfigured": "yapılandırılmadı"
                     },
                     "providers": {
-                        "title": "Sonraki çalıştırma için aktif sağlayıcılar"
+                        "title": "Sonraki çalıştırma için aktif sağlayıcılar",
+                        "sessionBudget": "Oturum başına bütçe: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonelik",
@@ -8227,7 +8251,8 @@
                     "article": "Makale",
                     "extendedAnalysis": "Genişletilmiş Analiz",
                     "sources": "Kaynaklar"
-                }
+                },
+                "notAWebAddress": "Bu bir web adresi değil, bu yüzden açılmaz."
             },
             "history": {
                 "title": "Oluşturma Geçmişi",
@@ -11941,7 +11966,8 @@
                 "ideaCreated": "Fikir eklendi",
                 "submitError": "Oluşturulamadı. Lütfen yeniden deneyin.",
                 "agentDraft": "Ajan kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
-                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın."
+                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
+                "attachmentsNotLinked": "{count, plural, one {# ek Misyona bağlanamadı. Yüklemelerinizde kayıtlı kalır.} other {# ek Misyona bağlanamadı. Yüklemelerinizde kayıtlı kalırlar.}}"
             },
             "cards": {
                 "ai": {
@@ -12470,6 +12496,7 @@
                 "objectiveLabel": "Amaç",
                 "objectivePlaceholder": "Platform mühendisliği ekipleriyle 25 nitelikli demo ayarlamak",
                 "targetLabel": "Hedef değer (isteğe bağlı)",
+                "targetInvalid": "1 veya daha büyük bir tam sayı girin ya da boş bırakın.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo",
                 "channelsLabel": "Kanallar (isteğe bağlı)",
@@ -13818,6 +13845,7 @@
             "confirmDisable": "Devre Dışı Bırakmayı Onayla",
             "cancel": "İptal",
             "missingRequiredFields": "Eksik zorunlu alanlar: {fields}",
+            "invalidNumbers": "Geçerli bir sayı girin: {fields}",
             "saveError": "Ayarlar kaydedilemedi. Lütfen tekrar deneyin.",
             "enableFirstToSave": "Önce bu eklentiyi etkinleştirin, ardından ayarlarını kaydedin.",
             "goToPluginSettings": "Eklenti ayarlarına git",
@@ -13934,6 +13962,13 @@
                     "lastFired": "son tetiklenme: {date}",
                     "delete": "{name} tetikleyicisini sil"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works'ün paylaşılan müşteri kümesi",
+                "internal": "Ever Works'ün iç kümesi (yalnızca yöneticiler)",
+                "internalHint": "Web sitesinin deposu, GitHub'daki ever-works organizasyonunda olmalıdır.",
+                "own": "Özel: kendi kubeconfig dosyanızı yapıştırın",
+                "ownHint": "Kendi kubeconfig dosyanızı aşağıya yapıştırın."
             }
         },
         "templates": {
@@ -15820,6 +15855,10 @@
             "forbidden": "Yasak: Bu eylemi gerçekleştirmek için izniniz yok.",
             "serverError": "Sunucu hatası: {message}",
             "unexpected": "Beklenmeyen sunucu hatası oluştu.",
+            "noAnswer": "Sunucu yanıt vermedi. Biraz sonra tekrar deneyin.",
+            "noAnswerToChange": "Sunucu yanıt vermedi. Tekrar denemeden önce değişikliğinizin kaydedilip kaydedilmediğini kontrol edin.",
+            "serverFailed": "Sunucuda bir şeyler ters gitti. Biraz sonra tekrar deneyin.",
+            "serverFailedToChange": "Sunucuda bir şeyler ters gitti. Tekrar denemeden önce değişikliğinizin kaydedilip kaydedilmediğini kontrol edin.",
             "apiError": "API Hatası: {status} {statusText}",
             "loginFailed": "Oturum açma başarısız",
             "registerFailed": "Kayıt başarısız",
@@ -16001,7 +16040,8 @@
             "noMatches": "“{query}” için eşleşme yok",
             "nothingToChoose": "Seçilecek bir şey yok",
             "customValue": "Özel bir değer girin…",
-            "setValue": "Ayarla"
+            "setValue": "Ayarla",
+            "whichNumber": "Hangi sayıyı kastediyorsunuz?"
         },
         "theme": {
             "toggle": "Tema değiştir",

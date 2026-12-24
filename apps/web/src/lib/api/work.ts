@@ -1,6 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import { serverFetch, serverMutation, ApiResponseError } from './server-api';
+import { taxonomyEntryPath } from '../works/taxonomy-entry.shared';
 import {
     GenerateStatusType,
     WorkScheduleCadence,
@@ -1303,18 +1304,23 @@ export const workAPI = {
         });
     },
 
-    updateCategory: async (id: string, categoryId: string, data: Partial<Category>) => {
+    updateCategory: async (
+        id: string,
+        categoryId: string,
+        data: Partial<Category>,
+        currentName?: string,
+    ) => {
         return serverMutation<APIResponse<{ category: Category }>>({
-            endpoint: `/works/${id}/categories/${categoryId}`,
+            endpoint: `/works/${id}/categories/${taxonomyEntryPath(categoryId, currentName)}`,
             data,
             method: 'PUT',
             wrapInData: false,
         });
     },
 
-    deleteCategory: async (id: string, categoryId: string) => {
+    deleteCategory: async (id: string, categoryId: string, currentName?: string) => {
         return serverMutation<APIResponse<{ message: string }>>({
-            endpoint: `/works/${id}/categories/${categoryId}`,
+            endpoint: `/works/${id}/categories/${taxonomyEntryPath(categoryId, currentName)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,
@@ -1331,18 +1337,18 @@ export const workAPI = {
         });
     },
 
-    updateTag: async (id: string, tagId: string, data: Partial<Tag>) => {
+    updateTag: async (id: string, tagId: string, data: Partial<Tag>, currentName?: string) => {
         return serverMutation<APIResponse<{ tag: Tag }>>({
-            endpoint: `/works/${id}/tags/${tagId}`,
+            endpoint: `/works/${id}/tags/${taxonomyEntryPath(tagId, currentName)}`,
             data,
             method: 'PUT',
             wrapInData: false,
         });
     },
 
-    deleteTag: async (id: string, tagId: string) => {
+    deleteTag: async (id: string, tagId: string, currentName?: string) => {
         return serverMutation<APIResponse<{ message: string }>>({
-            endpoint: `/works/${id}/tags/${tagId}`,
+            endpoint: `/works/${id}/tags/${taxonomyEntryPath(tagId, currentName)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,
@@ -1359,18 +1365,23 @@ export const workAPI = {
         });
     },
 
-    updateCollection: async (id: string, collectionId: string, data: Partial<Collection>) => {
+    updateCollection: async (
+        id: string,
+        collectionId: string,
+        data: Partial<Collection>,
+        currentName?: string,
+    ) => {
         return serverMutation<APIResponse<{ collection: Collection }>>({
-            endpoint: `/works/${id}/collections/${collectionId}`,
+            endpoint: `/works/${id}/collections/${taxonomyEntryPath(collectionId, currentName)}`,
             data,
             method: 'PUT',
             wrapInData: false,
         });
     },
 
-    deleteCollection: async (id: string, collectionId: string) => {
+    deleteCollection: async (id: string, collectionId: string, currentName?: string) => {
         return serverMutation<APIResponse<{ message: string }>>({
-            endpoint: `/works/${id}/collections/${collectionId}`,
+            endpoint: `/works/${id}/collections/${taxonomyEntryPath(collectionId, currentName)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,

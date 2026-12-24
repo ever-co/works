@@ -505,7 +505,7 @@
                     "status": {
                         "title": "Status de Autenticação de Dispositivo",
                         "fallback": "Inicie ou atualize a autenticação de dispositivo para este plugin.",
-                        "backendHint": "A autenticação de dispositivo é armazenada em um workspace de backend gerenciado para sua conta de usuário. Ela deve ser concluída e usada na mesma implantação do Ever Works.",
+                        "backendHint": "A autenticação de dispositivo é armazenada em um workspace de backend gerenciado para sua conta de usuário. Ela deve ser concluída e usada na mesma instalação do Ever Works.",
                         "deviceCode": "Código do Dispositivo",
                         "verificationUrl": "URL de Verificação"
                     },
@@ -3054,6 +3054,8 @@
                 "extraRepos": "Também em",
                 "extraReposUpdateError": "Falha ao atualizar os repositórios adicionais",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Conta excluída",
+                "deletedAgentAuthor": "Agente excluído",
                 "postFailed": "Não foi possível enviar a mensagem. Tente novamente."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agente",
                 "skill": "Habilidade",
                 "task": "Tarefa"
-            }
+            },
+            "notAvailable": "Você ainda não pode começar por este modelo."
         },
         "catalogPage": {
             "title": "O que você pode fazer",
@@ -4731,7 +4734,7 @@
             },
             "notInBuild": {
                 "title": "Esse artigo não existe nesta compilação.",
-                "body": "Esta implantação está na versão {version}. O artigo que você tentou abrir pode ter sido adicionado depois ou removido.",
+                "body": "Esta instalação está na versão {version}. O artigo que você tentou abrir pode ter sido adicionado depois ou removido.",
                 "bodyUnknownVersion": "O artigo que você tentou abrir pode ter sido adicionado depois ou removido.",
                 "suggestions": "Você quis dizer?",
                 "browseAll": "Ver todos os artigos"
@@ -5431,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Limite padrão de Ideias pendentes por Missão (-1 = ilimitado)",
                     "maxAutoRetries": "Máximo de novas tentativas (0–5)",
                     "backoffSeconds": "Espera inicial (segundos, 10–3600)",
-                    "exponentialBackoffFactor": "Fator de espera (1.0–4.0)",
+                    "exponentialBackoffFactor": "Fator de espera (1,0–4,0)",
                     "accountWideCapEnabled": "Definir um limite mensal",
                     "accountWideMonthlyCap": "Limite de gasto mensal (USD)",
                     "accountWideAllowOverage": "Permitir excedente além do limite (com aviso)"
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Plano do Agente Work preparado",
                     "goalError": "Falha ao colocar a solicitação de build na fila",
                     "goalCanceled": "Solicitação de build do Agente Work cancelada",
-                    "cancelError": "Falha ao cancelar a solicitação de build"
+                    "cancelError": "Falha ao cancelar a solicitação de build",
+                    "numberNeeded": "{field}: digite um valor de {min} a {max}"
                 },
                 "statuses": {
                     "pending": "Pendente",
@@ -5946,7 +5950,7 @@
             "billing": {
                 "title": "Cobrança",
                 "subtitle": "Gerencie seu plano, créditos, forma de pagamento e faturas.",
-                "disabledNotice": "A cobrança não está ativada nesta implantação. Os planos são exibidos apenas como referência; todas as contas usam o plano Free.",
+                "disabledNotice": "A cobrança não está ativada nesta instalação. Os planos são exibidos apenas como referência; todas as contas usam o plano Free.",
                 "loadError": "Não foi possível carregar alguns dados de cobrança. Atualize a página para tentar novamente.",
                 "currentPlan": {
                     "title": "Plano atual",
@@ -6011,7 +6015,7 @@
                     "presetCredits": "Você receberá {credits} créditos",
                     "customAmount": "Valor personalizado ($)",
                     "comingSoon": "Pagamentos em breve",
-                    "comingSoonBody": "Recargas com cartão ainda não estão disponíveis nesta implantação. Seu saldo continua registrando concessões e uso.",
+                    "comingSoonBody": "Recargas com cartão ainda não estão disponíveis nesta instalação. Seu saldo continua registrando concessões e uso.",
                     "packPrice": "{price} pagamento único",
                     "packBonus": "+{percent}% de bônus",
                     "redirecting": "Redirecionando…",
@@ -6146,16 +6150,35 @@
                 "licence": {
                     "title": "Licença comercial (auto-hospedada)",
                     "subtitle": "Execute o Ever Works na sua própria infraestrutura com uma licença comercial.",
-                    "explainer": "Uma licença comercial perpétua para uma implantação que você mesmo opera. Ela dispensa a obrigação da AGPLv3 na sua própria instalação e não altera seu plano neste serviço hospedado.",
+                    "explainer": "Uma licença comercial perpétua para uma instalação que você mesmo opera. Ela a dispensa da obrigação da AGPLv3 e não altera seu plano neste serviço hospedado.",
                     "buyLifetime": "Comprar licença vitalícia: {price}",
-                    "confirmBody": "Você está comprando uma licença perpétua avulsa para a SUA PRÓPRIA implantação. Seu plano e seus créditos neste serviço hospedado continuam exatamente como estão.",
+                    "confirmBody": "Você está comprando uma licença perpétua avulsa para a SUA PRÓPRIA instalação. Seu plano e seus créditos neste serviço hospedado continuam exatamente como estão.",
                     "confirmCta": "Continuar para o pagamento",
                     "cancel": "Cancelar"
                 },
                 "checkoutReturn": {
                     "confirmed": "Pagamento confirmado. Obrigado.",
                     "settling": "Pagamento recebido. Ele ainda está sendo processado; esta página vai mostrá-lo em breve.",
-                    "licenceBody": "Sua licença comercial {name} foi registrada com este pagamento. Ela vale para a implantação que você mesmo opera; seu plano e seus créditos neste serviço hospedado não mudam."
+                    "licenceBody": "Sua licença comercial {name} foi registrada com este pagamento. Ela vale para a instalação que você mesmo opera; seu plano e seus créditos neste serviço hospedado não mudam."
+                },
+                "refusals": {
+                    "paidPlan": "Os planos pagos são ativados pela página Cobrança e você não pode atribuí-los por conta própria.",
+                    "changesOff": "A mudança de plano não está disponível nesta instalação.",
+                    "planNotFound": "Plano não encontrado.",
+                    "cardPaymentsOff": "Os pagamentos com cartão ainda não estão ativados nesta instalação.",
+                    "packGone": "Esse pacote de créditos não está mais disponível.",
+                    "planNotForSale": "Esse plano não está disponível para compra.",
+                    "rechargeNeedsCard": "Adicione uma forma de pagamento antes de ativar a recarga automática.",
+                    "rechargeInvalid": "Essas configurações de recarga automática não são válidas.",
+                    "paygNeedsCard": "Adicione uma forma de pagamento antes de ativar o pagamento conforme o uso.",
+                    "capOutOfRange": "Esse limite mensal está fora do intervalo permitido.",
+                    "seatsInUse": "São menos assentos do que você já usa.",
+                    "seatsNotSold": "Este plano não oferece assentos adicionais.",
+                    "nothingToCancel": "Não há nenhuma assinatura ativa para cancelar.",
+                    "alreadyEnded": "Esta assinatura já terminou.",
+                    "noBillingAccount": "Ainda não há uma conta de cobrança para gerenciar.",
+                    "methodGone": "Essa forma de pagamento não está mais disponível.",
+                    "lastMethod": "Adicione outra forma de pagamento antes de remover a última em um plano pago."
                 }
             },
             "usage": {
@@ -6436,13 +6459,13 @@
                     "effectiveLabel": "Teto em vigor",
                     "noCeiling": "Nenhum",
                     "sourceOwner": "Definido por você",
-                    "sourceDefault": "Padrão da implantação",
+                    "sourceDefault": "Padrão da instalação",
                     "sourceNone": "Nenhum teto configurado",
                     "todaySpend": "Gasto hoje ({day} UTC)",
                     "trippedOn": "Último acionamento",
                     "inputLabel": "Teto diário para todo o Fleet (USD)",
-                    "inputPlaceholder": "ex.: 25.00 (deixe vazio para não ter teto)",
-                    "hint": "Centavos inteiros, no máximo {max} por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
+                    "inputPlaceholder": "ex.: 25,00 (deixe vazio para não ter teto)",
+                    "hint": "Centavos inteiros, no máximo {max} por dia. Vazio apaga o seu valor e volta ao padrão da instalação.",
                     "save": "Salvar",
                     "clear": "Limpar",
                     "saved": "Teto de custo do Fleet salvo",
@@ -6450,8 +6473,8 @@
                     "invalid": "Informe um valor positivo em dólares de até 100000 ou deixe o campo vazio",
                     "whichAmount": "Qual valor você quer dizer?",
                     "nodeTitle": "Teto de custo diário deste nó",
-                    "nodeHint": "Gasto com modelos que este nó pode informar por dia UTC, em USD. Ao ultrapassá-lo, este nó é drenado pelo resto do dia; depois da meia-noite UTC ele volta ao serviço sozinho, a menos que você mesmo o tenha desativado. Vazio herda o padrão da implantação. Um teto em um nó cujo CLI não informa preço (Codex) é aplicado por precaução: a primeira conclusão já drena o nó.",
-                    "nodeInherit": "Herda o padrão da implantação",
+                    "nodeHint": "Gasto com modelos que este nó pode informar por dia UTC, em USD. Ao ultrapassá-lo, este nó é drenado pelo resto do dia; depois da meia-noite UTC ele volta ao serviço sozinho, a menos que você mesmo o tenha desativado. Vazio herda o padrão da instalação. Um teto em um nó cujo CLI não informa preço (Codex) é aplicado por precaução: a primeira conclusão já drena o nó.",
+                    "nodeInherit": "Herda o padrão da instalação",
                     "nodeTripped": "Drenado pelo teto em {day}",
                     "nodeSaved": "Teto de custo do nó salvo",
                     "nodeCleared": "Teto de custo do nó removido"
@@ -6989,7 +7012,7 @@
             "agentPlugins": {
                 "title": "Plugins de agente",
                 "description": "Pacotes no formato aberto Agent Plugins contribuem com habilidades e servidores MCP para este espaço de trabalho. Funcionam em qualquer cliente compatível com o padrão.",
-                "disabled": "O suporte a plugins de agente está desativado nesta implantação. Um operador pode ativá-lo definindo:",
+                "disabled": "O suporte a plugins de agente está desativado nesta instalação. Um operador pode ativá-lo definindo:",
                 "loadFailed": "Não foi possível carregar os pacotes instalados. Isto é um problema de ligação, não um sinal de que nada está instalado.",
                 "scanning": "A analisar {roots}",
                 "searchPlaceholder": "Pesquisar pacotes e habilidades",
@@ -7856,7 +7879,7 @@
                 "history": "Histórico",
                 "comparisons": "Comparações",
                 "plugins": "Plugins",
-                "deploy": "Implantar",
+                "deploy": "Implantação",
                 "members": "Membros",
                 "settings": "Configurações",
                 "kb": "Memory",
@@ -8010,7 +8033,8 @@
                         "notConfigured": "não configurado"
                     },
                     "providers": {
-                        "title": "Provedores ativos para próxima execução"
+                        "title": "Provedores ativos para próxima execução",
+                        "sessionBudget": "Orçamento por sessão: {amount}"
                     },
                     "billing": {
                         "subscription": "Assinatura",
@@ -8227,7 +8251,8 @@
                     "article": "Artigo",
                     "extendedAnalysis": "Análise Estendida",
                     "sources": "Fontes"
-                }
+                },
+                "notAWebAddress": "Este não é um endereço da web, por isso não abre."
             },
             "history": {
                 "title": "Histórico de Geração",
@@ -9499,7 +9524,7 @@
                 "deleteAppPreviewUnavailable": "Não foi possível verificar agora o que está em execução. Se a remoção do app não puder ser iniciada, nada é excluído. Se ela começar, mas falhar, o Work é excluído mesmo assim e o app pode continuar em execução.",
                 "deleteAppPreviewNothingDeployed": "Nada está implantado, então não há nada a remover de um cluster.",
                 "deleteAppPreviewDeleting": "Já há uma exclusão em andamento. Excluir de novo faz uma nova verificação.",
-                "deleteAppPreviewDeployInProgress": "Há uma Implantação em andamento. Cancele-a na aba \"Implantar\" ou aguarde a conclusão antes de excluir.",
+                "deleteAppPreviewDeployInProgress": "Há uma Implantação em andamento. Cancele-a na aba \"Implantação\" ou aguarde a conclusão antes de excluir.",
                 "deleteAppPreviewRemoves": "Removido de {target}",
                 "deleteAppPreviewKeeps": "Mantido, a menos que você também exclua os dados armazenados",
                 "deleteAppPreviewDestroysWithData": "Também excluído, com seus dados",
@@ -10918,7 +10943,7 @@
                     "blueprint": "Blueprint: {id}",
                     "unavailable": "Não foi possível carregar os detalhes do aplicativo agora.",
                     "builds": "Builds",
-                    "deploy": "Implantar",
+                    "deploy": "Implantação",
                     "upstreamTab": "Repositório de origem",
                     "blueprintLabel": "Blueprint"
                 },
@@ -11941,7 +11966,8 @@
                 "ideaCreated": "Ideia adicionada",
                 "submitError": "Não foi possível criar. Tente novamente.",
                 "agentDraft": "Abrindo a configuração do Agente: conclua para criar.",
-                "taskDraft": "Abrindo a configuração da Tarefa: conclua para criar."
+                "taskDraft": "Abrindo a configuração da Tarefa: conclua para criar.",
+                "attachmentsNotLinked": "{count, plural, one {Não foi possível vincular # anexo à missão. Ele continua salvo nos seus envios.} many {Não foi possível vincular # de anexos à missão. Eles continuam salvos nos seus envios.} other {Não foi possível vincular # anexos à missão. Eles continuam salvos nos seus envios.}}"
             },
             "cards": {
                 "ai": {
@@ -12470,6 +12496,7 @@
                 "objectiveLabel": "Resultado esperado",
                 "objectivePlaceholder": "Agendar 25 demonstrações qualificadas com equipes de engenharia de plataforma",
                 "targetLabel": "Meta (opcional)",
+                "targetInvalid": "Digite um número inteiro igual ou maior que 1 ou deixe em branco.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demonstrações",
                 "channelsLabel": "Canais (opcional)",
@@ -12572,7 +12599,7 @@
                     },
                     "your-cluster": {
                         "title": "Seu cluster",
-                        "description": "Execute-o no seu próprio cluster Kubernetes. Você adicionará a conexão na aba Implantar."
+                        "description": "Execute-o no seu próprio cluster Kubernetes. Você adicionará a conexão na aba Implantação."
                     },
                     "ever-works-apps": {
                         "title": "Ever Works Apps",
@@ -13818,6 +13845,7 @@
             "confirmDisable": "Confirmar Desativação",
             "cancel": "Cancelar",
             "missingRequiredFields": "Campos obrigatórios em falta: {fields}",
+            "invalidNumbers": "Digite um número válido: {fields}",
             "saveError": "Falha ao guardar as definições. Tente novamente.",
             "enableFirstToSave": "Ative primeiro este plugin, depois guarde as suas definições.",
             "goToPluginSettings": "Ir para as definições do plugin",
@@ -13880,7 +13908,7 @@
                 "pending": "Pendente",
                 "notConnected": "Não ligado",
                 "description": "Ligue o {plugin} para este utilizador Ever Works com um fluxo de código de dispositivo.",
-                "backendHint": "Esta autenticação está armazenada num espaço de trabalho backend gerido para a sua conta de utilizador e só é utilizável a partir desta implementação Ever Works.",
+                "backendHint": "Esta autenticação está armazenada num espaço de trabalho backend gerido para a sua conta de utilizador e só é utilizável a partir desta instalação Ever Works.",
                 "deviceCode": "Código do Dispositivo",
                 "verificationUrl": "URL de Verificação",
                 "start": "Iniciar",
@@ -13934,6 +13962,13 @@
                     "lastFired": "último disparo: {date}",
                     "delete": "Excluir o gatilho {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cluster compartilhado da Ever Works para clientes",
+                "internal": "Cluster interno da Ever Works (somente administradores)",
+                "internalHint": "O repositório do site precisa estar na organização ever-works no GitHub.",
+                "own": "Próprio: cole o seu kubeconfig",
+                "ownHint": "Cole o seu kubeconfig abaixo."
             }
         },
         "templates": {
@@ -14585,7 +14620,7 @@
             "createDescription": "Você recebe uma URL de webhook assinada e um segredo. Sistemas externos enviam um POST para criar uma Tarefa.",
             "form": {
                 "name": "Nome",
-                "namePlaceholder": "Notificações de deploy",
+                "namePlaceholder": "Notificações de implantação",
                 "description": "Descrição",
                 "descriptionPlaceholder": "O que dispara este gatilho?",
                 "taskTitle": "Modelo de título da tarefa",
@@ -14659,7 +14694,7 @@
             },
             "form": {
                 "name": "Nome",
-                "namePlaceholder": "Notificações de deploy",
+                "namePlaceholder": "Notificações de implantação",
                 "description": "Descrição",
                 "descriptionPlaceholder": "O que dispara este gatilho?",
                 "source": "Origem",
@@ -15789,7 +15824,7 @@
             "items": "Itens",
             "generator": "Worker",
             "settings": "Configurações",
-            "deploy": "Implantar",
+            "deploy": "Implantação",
             "members": "Membros",
             "history": "Histórico",
             "comparisons": "Comparações",
@@ -15820,6 +15855,10 @@
             "forbidden": "Proibido: Você não tem permissão para realizar esta ação.",
             "serverError": "Erro do servidor: {message}",
             "unexpected": "Ocorreu um erro inesperado do servidor.",
+            "noAnswer": "O servidor não respondeu. Tente novamente em instantes.",
+            "noAnswerToChange": "O servidor não respondeu. Verifique se a sua alteração está lá antes de tentar novamente.",
+            "serverFailed": "Algo deu errado no servidor. Tente novamente em instantes.",
+            "serverFailedToChange": "Algo deu errado no servidor. Verifique se a sua alteração está lá antes de tentar novamente.",
             "apiError": "Erro de API: {status} {statusText}",
             "loginFailed": "Falha no login",
             "registerFailed": "Falha ao registrar",
@@ -16001,7 +16040,8 @@
             "noMatches": "Nenhum resultado para “{query}”",
             "nothingToChoose": "Nenhuma opção disponível",
             "customValue": "Inserir um valor personalizado…",
-            "setValue": "Aplicar"
+            "setValue": "Aplicar",
+            "whichNumber": "Qual número você quer dizer?"
         },
         "theme": {
             "toggle": "Alternar tema",
@@ -17298,22 +17338,22 @@
             "sessions": {
                 "title": "As sessões chegam com {epic}.",
                 "body": "Sessões nos seus computadores: inicie um agente ou um shell e volte a ele de qualquer lugar.",
-                "switchedOff": "As sessões estão desativadas nesta implantação."
+                "switchedOff": "As sessões estão desativadas nesta instalação."
             },
             "checkouts": {
                 "title": "Os checkouts chegam com {epic}.",
                 "body": "Os clones e worktrees nos seus computadores, o que mudou em cada um e os que você pode limpar.",
-                "switchedOff": "Os checkouts estão desativados nesta implantação."
+                "switchedOff": "Os checkouts estão desativados nesta instalação."
             },
             "commands": {
                 "title": "Os comandos chegam com {epic}.",
                 "body": "Execute um comando em um ou em vários computadores e leia a saída de cada um lado a lado.",
-                "switchedOff": "Os comandos estão desativados nesta implantação."
+                "switchedOff": "Os comandos estão desativados nesta instalação."
             },
             "usage": {
                 "title": "O uso chega com {epic}.",
                 "body": "O que os seus computadores gastam, em tokens e custo por sessão e por computador, aparecerá aqui. A página do Fleet em si não gasta tokens nem créditos.",
-                "switchedOff": "O uso está desativado nesta implantação."
+                "switchedOff": "O uso está desativado nesta instalação."
             },
             "session": {
                 "title": "As páginas de sessão chegam com {epic}.",
@@ -17359,8 +17399,8 @@
                     "diskCriticalNext": "Abaixo do limite mínimo, o nó recusa novos trabalhos. Libere espaço no volume dos workspaces.",
                     "diskLowNext": "Menos de um décimo do volume dos workspaces está livre.",
                     "quarantinedNext": "No computador {name}, depois de verificar que nenhum job anterior ainda está em execução, execute: {command}",
-                    "upgradeRequired": "Usa o ever-works-node {version}; esta implantação precisa da versão {minVersion} ou mais recente. Não aceita trabalho até ser atualizado.",
-                    "upgradeRequiredUnknown": "Usa uma versão do ever-works-node mais antiga do que esta implantação precisa. Não aceita trabalho até ser atualizado.",
+                    "upgradeRequired": "Usa o ever-works-node {version}; esta instalação precisa da versão {minVersion} ou mais recente. Não aceita trabalho até ser atualizado.",
+                    "upgradeRequiredUnknown": "Usa uma versão do ever-works-node mais antiga do que esta instalação precisa. Não aceita trabalho até ser atualizado.",
                     "upgradeNext": "No computador {name}, execute {command} e depois reinicie o serviço do nó.",
                     "healthOnly": "Só informa o próprio estado. Inicie-o com {flags} para fazer mais.",
                     "healthOnlyNext": "Por exemplo, no computador {name}, execute: {command}",
@@ -17545,7 +17585,7 @@
             "error": "Não foi possível carregar a saúde.",
             "tryAgain": "Tentar novamente",
             "footprint": "O histórico é mantido por 7 dias minuto a minuto e por 90 dias hora a hora: cerca de 10.000 amostras por semana por computador.",
-            "historyOff": "O histórico está desativado nesta implantação.",
+            "historyOff": "O histórico está desativado nesta instalação.",
             "refreshNow": "Atualizar agora",
             "refreshUnavailable": "“Atualizar agora” vai funcionar quando houver conexão com o nó. A próxima verificação automática será em até um minuto.",
             "refreshOffline": "O computador {name} está desconectado",
@@ -17576,7 +17616,7 @@
             "refreshNotConnected": "Sem conexão com o computador {name} no momento · próxima verificação automática em {seconds} s",
             "refreshNotConnectedSoon": "Sem conexão com o computador {name} no momento · próxima verificação automática a qualquer momento",
             "refreshKillSwitch": "As ações ao vivo estão pausadas enquanto todos os computadores estão parados",
-            "refreshLinkDisabled": "Esta implantação ainda não aceita conexões de nós. A próxima verificação automática será em até um minuto.",
+            "refreshLinkDisabled": "Esta instalação ainda não aceita conexões de nós. A próxima verificação automática será em até um minuto.",
             "refreshCommand": "ever-works-node start --work"
         },
         "wake": {
@@ -17622,7 +17662,7 @@
                 "mem": "Memória",
                 "disk": "Disco"
             },
-            "off": "O histórico está desativado nesta implantação.",
+            "off": "O histórico está desativado nesta instalação.",
             "empty": "Nenhuma medição ainda: a primeira chega no próximo contato do computador.",
             "loading": "Carregando o histórico…",
             "error": "Não foi possível carregar o histórico.",
@@ -17663,7 +17703,7 @@
                 "reconnectingSince": "reconectando… (última conexão: {time})",
                 "notOpen": "não aberta",
                 "notOpenNoConsent": "não aberta: este computador só informa a própria saúde",
-                "refused": "não aceita por esta implantação",
+                "refused": "não aceita por esta instalação",
                 "unsupportedKind": "ainda não disponível neste tipo de computador"
             },
             "bytes": "{bytes} nesta conexão",
@@ -17699,9 +17739,9 @@
             "required": "Atualização necessária",
             "runs": "O computador {name} executa o ever-works-node {version}.",
             "runsUnknown": "O computador {name} não informou a versão do nó.",
-            "needs": "Esta implantação precisa da versão {floor} ou mais recente.",
+            "needs": "Esta instalação precisa da versão {floor} ou mais recente.",
             "body": "O nó continua informando a saúde, mas não aceita trabalho até ser atualizado.",
-            "current": "A versão atende ao mínimo desta implantação ({floor}).",
+            "current": "A versão atende ao mínimo desta instalação ({floor}).",
             "runThis": "Execute isto no computador {name}:",
             "thenRestart": "Depois, reinicie o serviço do nó no computador {name}.",
             "copyLabel": "Copiar o comando de atualização",
@@ -17794,7 +17834,7 @@
             },
             "placeholder": {
                 "notShipped": "{tabId, select, desktop {{tab} chega} docker {{tab} chega} other {{tab} chegam}} com {epic}.",
-                "switchedOff": "{tabId, select, desktop {A aba {tab} está desativada} docker {A aba {tab} está desativada} other {A aba {tab} está desativada}} nesta implantação.",
+                "switchedOff": "{tabId, select, desktop {A aba {tab} está desativada} docker {A aba {tab} está desativada} other {A aba {tab} está desativada}} nesta instalação.",
                 "consentMissing": "Inicie o nó com {flag} no computador {node} para usar a aba {tab}.",
                 "kindCannot": "Ainda não disponível neste tipo de computador.",
                 "copy": "Copiar",

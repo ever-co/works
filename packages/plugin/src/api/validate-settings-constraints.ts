@@ -40,7 +40,8 @@ export function validateSettingsConstraints(
 
 		const label = propSchema.title || key;
 
-		if (propSchema.type === 'number' && typeof val === 'number') {
+		const isNumeric = propSchema.type === 'number' || propSchema.type === 'integer';
+		if (isNumeric && typeof val === 'number') {
 			if (propSchema.minimum !== undefined && val < propSchema.minimum) {
 				errors.push({ field: key, message: `${label} must be at least ${propSchema.minimum}` });
 			}

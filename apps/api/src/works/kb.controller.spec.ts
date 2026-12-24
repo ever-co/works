@@ -734,3 +734,36 @@ describe('KbController — PATCH carries the editor’s base body fingerprint', 
         expect(parseKbBaseContentHash(undefined)).toBeUndefined();
     });
 });
+
+describe('KbController: the file name of a download', () => {
+    async function dispositionFor(filename: string): Promise<string> {
+        const kb = {
+            getUploadBytes: jest.fn().mockResolvedValue({
+                buffer: Buffer.from('x'),
+                mimeType: 'application/pdf',
+                filename,
+            }),
+        };
+        const controller = new KbController(kb as unknown as KnowledgeBaseService);
+        const headers: Record<string, string | number> = {};
+        const res = {
+            setHeader: (name: string, value: string | number) => {
+                headers[name] = value;
+            },
+            send: jest.fn(),
+        };
+        const auth = { userId: 'u-1' } as AuthenticatedUser;
+        await controller.downloadUpload(auth, WORK_ID, DOC_ID, res as never);
+        return String(headers['Content-Disposition']);
+    }
+
+    it('leaves the header of a plain name as it was', async () => {
+        await expect(dispositionFor('plan".pdf')).resolves.toBe('inline; filename="plan_.pdf"');
+    });
+
+    it('sends a name beyond ASCII in full', async () => {
+        await expect(dispositionFor('план.pdf')).resolves.toBe(
+            `inline; filename="_.pdf"; filename*=UTF-8''%D0%BF%D0%BB%D0%B0%D0%BD.pdf`,
+        );
+    });
+});

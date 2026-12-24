@@ -137,6 +137,13 @@ describe('Job runtime credentials form', () => {
         expect(screen.queryByText(JOB_RUNTIME_PROVIDER_MODE_BANNERS.trigger?.byo ?? '')).toBeNull();
     });
 
+    it('puts the long name of a setting below its label on a phone', () => {
+        renderForm('pgboss', localeMessages('de'));
+
+        const labelRow = screen.getByText('PGBOSS_CONNECTION_STRING').parentElement;
+        expect(labelRow).toHaveClass('flex-wrap');
+    });
+
     it('names the required mark and the reveal button in German', async () => {
         const user = userEvent.setup();
         renderForm('trigger', german);
