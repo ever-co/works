@@ -55,9 +55,9 @@ Before any import begins, the platform analyzes the source repository to underst
 
 **Structure inspection.** For data repos, the analyzer counts items (subfolders inside `data/`) and categories (entries in `categories.yml`). For Awesome READMEs, it estimates item count from list links and category count from section headers. This gives the user a preview of what the import will contain.
 
-**Ecosystem detection.** The analyzer checks whether companion repositories exist using the naming convention: `{slug}-data`, `{slug}`, `{slug}-website`. This is particularly useful for linking workflows where a user already has a partial ecosystem.
+**Ecosystem detection.** The analyzer checks whether companion repositories exist using the naming convention: `{slug}-data`, `{slug}`, `{slug}-website`. This is particularly useful for linking workflows where a user already has a partial ecosystem. A companion repository GitHub does not answer for is never read as missing: the link stops and says to try again, so it never sets up a second one beside it.
 
-**Slug conflict checking.** Before creating new repositories, the system checks whether repos with the target slug already exist on the user's git account. If conflicts are found, it suggests alternatives by appending numeric suffixes (`my-dir-2` through `my-dir-10`), or a timestamp suffix as a last resort.
+**Slug conflict checking.** Before creating new repositories, the system checks whether repos with the target slug already exist on the user's git account. If conflicts are found, it suggests alternatives by appending numeric suffixes (`my-dir-2` through `my-dir-10`), or a timestamp suffix as a last resort. When GitHub does not answer whether a name is taken (a time-out, a rate limit, an outage), the import stops before anything is created and says to try again in a few minutes: a name is never read as free without an answer.
 
 ### Phase 2 — Work Creation
 
