@@ -6475,7 +6475,7 @@
                 },
                 "cluster": {
                     "title": "Ihre Cluster-Nodes",
-                    "description": "Schreibgeschütztes Live-Inventar der Nodes von Clustern, die Sie selbst in den Einstellungen der Installation konfiguriert haben. Von der Plattform betriebene gemeinsame Cluster werden hier nie aufgeführt.",
+                    "description": "Schreibgeschütztes Live-Inventar der Nodes von Clustern, die Sie selbst in den Bereitstellungseinstellungen konfiguriert haben. Von der Plattform betriebene gemeinsame Cluster werden hier nie aufgeführt.",
                     "empty": "Kein selbst konfigurierter Cluster ist verbunden, oder seine Nodes konnten gerade nicht gelesen werden.",
                     "roles": "Rollen"
                 },

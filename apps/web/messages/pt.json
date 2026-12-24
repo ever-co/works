@@ -6234,7 +6234,7 @@
                 },
                 "cluster": {
                     "title": "Nós do seu cluster",
-                    "description": "Inventário ao vivo, somente leitura, dos nós dos clusters que você mesmo configurou nas configurações da instalação. Clusters compartilhados operados pela plataforma nunca aparecem aqui.",
+                    "description": "Inventário ao vivo, somente leitura, dos nós dos clusters que você mesmo configurou nas configurações de implantação. Clusters compartilhados operados pela plataforma nunca aparecem aqui.",
                     "empty": "Nenhum cluster configurado por você está conectado, ou não foi possível ler os nós dele agora.",
                     "roles": "Funções"
                 },
