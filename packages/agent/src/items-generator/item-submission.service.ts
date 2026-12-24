@@ -405,16 +405,21 @@ export class ItemSubmissionService {
         touched.push(data.getItemFolder(slug));
 
         await data.createItemDir(item);
-        await data.writeItem(item);
 
         const keepsArticle =
             replaced !== null &&
             publication.leftOut.includes('markdown') &&
             (await this.hasOwnArticle(data, replaced, slug));
-        if (!keepsArticle) {
-            const markdown = item.markdown || defaultArticle(item);
-            await data.writeItemMarkdown(item, markdown);
+        if (keepsArticle) {
+            await data.writeItem(item);
+            return { item, replaced };
         }
+        if (item.markdown) {
+            await data.writeItemWithArticle(item, item.markdown);
+            return { item, replaced };
+        }
+        await data.writeItem(item);
+        await data.writeItemMarkdown(item, defaultArticle(item));
         return { item, replaced };
     }
 

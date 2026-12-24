@@ -13,6 +13,10 @@ jest.mock('../generators/data-generator/data-repository', () => {
 import { ItemSubmissionService } from './item-submission.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
 
+const { DataRepository: RealDataRepository } = jest.requireActual<
+    typeof import('../generators/data-generator/data-repository')
+>('../generators/data-generator/data-repository');
+
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
 
 interface UserLike {
@@ -138,6 +142,7 @@ function makeDataRepoMock(
         writeNewItem: jest.fn().mockResolvedValue(true),
         writeItem: jest.fn().mockResolvedValue(undefined),
         writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
+        writeItemWithArticle: jest.fn(RealDataRepository.prototype.writeItemWithArticle),
         getItemFolder: jest.fn((slug: string) => `data/${slug}`),
         itemExists: jest.fn().mockResolvedValue(true),
         getItem: jest.fn(),

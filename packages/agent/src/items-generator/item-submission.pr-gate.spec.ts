@@ -10,6 +10,10 @@ jest.mock('../generators/data-generator/data-repository', () => ({
 import { ItemSubmissionService } from './item-submission.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
 
+const { DataRepository: RealDataRepository } = jest.requireActual<
+    typeof import('../generators/data-generator/data-repository')
+>('../generators/data-generator/data-repository');
+
 /**
  * Quality gates (audit W3 M3) — `createPullRequest` was ungated outside the
  * worker. `ItemSubmissionService` owns three of those call sites (submit /
@@ -73,6 +77,7 @@ function makeDataRepo(overrides: Record<string, jest.Mock> = {}) {
         writeNewItem: jest.fn().mockResolvedValue(true),
         writeItem: jest.fn().mockResolvedValue(undefined),
         writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
+        writeItemWithArticle: jest.fn(RealDataRepository.prototype.writeItemWithArticle),
         getItemFolder: jest.fn((slug: string) => `data/${slug}`),
         itemExists: jest.fn().mockResolvedValue(true),
         getItem: jest.fn(),
