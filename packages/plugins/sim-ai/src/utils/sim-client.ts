@@ -4,8 +4,10 @@ import {
 	executeOnOlderRoute,
 	isNotFoundAnswer,
 	isUnknownRoute,
+	readV2Deployment,
 	type OlderExecutionResult,
-	type SimServer
+	type SimServer,
+	type WorkflowDeploymentState
 } from './older-sim-api.js';
 
 export interface SimExecutionResult {
@@ -40,7 +42,7 @@ export class SimClientWrapper {
 		try {
 			const isReady = await this.client.validateWorkflow(workflowId);
 			if (!isReady) {
-				const status = await this.client.getWorkflowStatus(workflowId);
+				const status = await this.readDeploymentState(workflowId);
 				if (!status.isDeployed) {
 					throw new Error(
 						`Workflow "${workflowId}" is not deployed. Deploy it from the SIM dashboard first.`
@@ -110,6 +112,21 @@ export class SimClientWrapper {
 			if (error instanceof SimStudioError) throw this.wrapSimError(error);
 			throw error;
 		}
+	}
+
+	/**
+	 * The status route the SDK reads predates the v2 API; a server that only serves v2 answers it
+	 * with a bare 404, and then the v2 deployment resource says the same without starting a run.
+	 */
+	private async readDeploymentState(workflowId: string): Promise<WorkflowDeploymentState> {
+		try {
+			return await this.client.getWorkflowStatus(workflowId);
+		} catch (error) {
+			if (!isUnknownRoute(error)) {
+				throw error;
+			}
+		}
+		return readV2Deployment(this.server, workflowId);
 	}
 
 	/**

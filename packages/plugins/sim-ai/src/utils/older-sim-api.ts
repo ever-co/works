@@ -13,6 +13,11 @@ export interface OlderExecutionResult {
 	error?: string;
 }
 
+export interface WorkflowDeploymentState {
+	isDeployed: boolean;
+	needsRedeployment: boolean;
+}
+
 interface SendOptions {
 	method: 'GET' | 'POST';
 	body?: string;
@@ -31,6 +36,7 @@ interface ErrorEnvelope {
 
 const NOT_FOUND = 404;
 const TOO_MANY_REQUESTS = 429;
+const READ_TIMEOUT_MS = 30_000;
 
 /**
  * A 404 that carries none of Sim's error codes: the server has no such route, which is how a Sim
@@ -70,6 +76,21 @@ export async function executeOnOlderRoute(
 		throw await errorFromAnswer(response);
 	}
 	return (await response.json()) as OlderExecutionResult;
+}
+
+/** Reads whether the workflow is deployed through the v2 API, without starting a run. */
+export async function readV2Deployment(server: SimServer, workflowId: string): Promise<WorkflowDeploymentState> {
+	const url = `${server.baseUrl}/api/v2/workflows/${encodeURIComponent(workflowId)}/deployment`;
+	const response = await sendToServer(url, server.apiKey, { method: 'GET', timeoutMs: READ_TIMEOUT_MS });
+	if (!response.ok) {
+		throw await errorFromAnswer(response);
+	}
+	const answer = (await response.json()) as { data?: Partial<WorkflowDeploymentState> };
+	const data = answer.data ?? {};
+	return {
+		isDeployed: data.isDeployed === true,
+		needsRedeployment: data.needsRedeployment === true
+	};
 }
 
 async function sendToServer(url: string, apiKey: string, options: SendOptions): Promise<Response> {

@@ -175,4 +175,37 @@ describe('SimClientWrapper through the installed Sim SDK', () => {
 			expect(refusedHosts()).toEqual([]);
 		});
 	});
+
+	describe('Test connection', () => {
+		it.each([
+			['the routes from before the v2 API', OLDER_SERVER],
+			['only the v2 API', V2_SERVER],
+			['both APIs', BOTH_SERVER]
+		])('finds the deployed workflow on a server with %s without starting a run', async (_kind, routes) => {
+			const client = await clientFor(routes);
+
+			await expect(client.validateWorkflow(WORKFLOW_ID)).resolves.toBeUndefined();
+			expect(routesSeen().filter((route) => route.startsWith('POST'))).toEqual([]);
+			expect(refusedHosts()).toEqual([]);
+		});
+
+		it('reports a workflow the v2 API knows but has not deployed', async () => {
+			const client = await clientFor({
+				...V2_SERVER,
+				[V2_DEPLOYMENT]: () => ({
+					body: { data: { id: WORKFLOW_ID, isDeployed: false, needsRedeployment: false } }
+				})
+			});
+
+			await expect(client.validateWorkflow(WORKFLOW_ID)).rejects.toThrow('is not deployed');
+		});
+
+		it('reports a refused key without asking the v2 API', async () => {
+			const client = await clientFor({ [STATUS]: () => ({ status: 401, body: { error: 'Unauthorized' } }) });
+
+			await expect(client.validateWorkflow(WORKFLOW_ID)).rejects.toThrow('Unauthorized');
+			expect(routesSeen()).not.toContain(V2_DEPLOYMENT);
+			expect(refusedHosts()).toEqual([]);
+		});
+	});
 });
