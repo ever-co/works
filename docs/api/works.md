@@ -21,6 +21,25 @@ All endpoints require [authentication](./authentication.md).
 | `PUT`  | `/api/works/:id`        | Update a work                                   |
 | `POST` | `/api/works/:id/delete` | Delete a work, and its repositories on request  |
 
+### Repository Names
+
+`GET /api/works` and `GET /api/works/:id` answer `repositoryNames`, the full names of the repositories a work resolves to:
+
+```json
+{
+	"owner": "acme",
+	"repositoryNames": {
+		"data": "acme/recipes",
+		"markdown": "marie/recipes",
+		"website": "marie/recipes-website"
+	}
+}
+```
+
+- `POST /api/works/:id/delete` goes by these names. When `data` and `markdown` are the same name, one repository holds both.
+- A name is `null` when the kind of the work has no such repository. A name does not say that the repository exists.
+- `owner` is the account of the data repository only. In the example the data was imported from another account, so the other two names cannot be made from it.
+
 ## Work Data
 
 | Method | Endpoint                          | Description                        |

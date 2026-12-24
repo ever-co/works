@@ -8,7 +8,15 @@ import type { WorkDeploymentRepository } from '@src/database/repositories/work-d
 import type { WorkCustomDomainRepository } from '@src/database/repositories/work-custom-domain.repository';
 import { WorkDeployment, DeploymentEnvironment } from '@src/entities/work-deployment.entity';
 import { WorkCustomDomain } from '@src/entities/work-custom-domain.entity';
+import { Work } from '@src/entities/work.entity';
 import { cpuMs } from '../../../test/cpu-time';
+
+/** The names a Work resolves to; the tests below that read them use the entity itself. */
+const REPOSITORY_NAMES = {
+    getDataRepo: () => 'my-work-data',
+    getMainRepo: () => 'my-work',
+    getWebsiteRepo: () => 'my-work-website',
+};
 
 describe('WorkQueryService', () => {
     const user = { id: 'user-1' } as any;
@@ -267,6 +275,7 @@ describe('WorkQueryService', () => {
             owner: 'ever-works',
             itemsCount: 0,
             generateStatus: { status: GenerateStatusType.ERROR },
+            ...REPOSITORY_NAMES,
             getRepoOwner: jest.fn().mockReturnValue('ever-works'),
         } as any;
 
@@ -299,6 +308,7 @@ describe('WorkQueryService', () => {
             owner: 'ever-works',
             itemsCount: 0,
             generateStatus: { status: GenerateStatusType.GENERATED },
+            ...REPOSITORY_NAMES,
             getRepoOwner: jest.fn().mockReturnValue('ever-works'),
         } as any;
 
@@ -334,6 +344,7 @@ describe('WorkQueryService', () => {
             generationStartedAt: new Date('2026-05-01T10:00:00.000Z'),
             generationFinishedAt: new Date('2026-05-01T10:05:00.000Z'),
             itemsCount: 12,
+            ...REPOSITORY_NAMES,
             getRepoOwner: jest.fn().mockReturnValue('ever-works'),
         } as any;
         const deployment = Object.assign(new WorkDeployment(), {
@@ -387,6 +398,7 @@ describe('WorkQueryService', () => {
             website: 'https://ready-site.ever.works',
             deploymentState: 'READY',
             itemsCount: 1,
+            ...REPOSITORY_NAMES,
             getRepoOwner: jest.fn().mockReturnValue('ever-works'),
         } as any;
         const deployment = Object.assign(new WorkDeployment(), {
@@ -529,6 +541,7 @@ describe('WorkQueryService', () => {
             name: 'My Work',
             itemsCount: 5,
             generateStatus: { status: GenerateStatusType.GENERATED },
+            ...REPOSITORY_NAMES,
             getRepoOwner: jest.fn().mockReturnValue('work-owner'),
         } as any;
 
@@ -668,6 +681,7 @@ describe('WorkQueryService', () => {
             owner: 'ever-works',
             slug: 'my-work',
             name: 'My Work',
+            ...REPOSITORY_NAMES,
             getRepoOwner: jest.fn().mockReturnValue('ever-works'),
         } as any;
 
@@ -696,6 +710,7 @@ describe('WorkQueryService', () => {
             owner: 'ever-works',
             slug: 'my-work',
             name: 'My Work',
+            ...REPOSITORY_NAMES,
             getRepoOwner(this: { owner: string }) {
                 return this.owner;
             },
@@ -728,6 +743,108 @@ describe('WorkQueryService', () => {
 
         expect(claimTransfers.followCompletedTransfers).toHaveBeenCalledWith(work);
         expect(result.work).toEqual(expect.objectContaining({ id: 'work-1', owner: 'alice' }));
+        expect(result.work.repositoryNames).toEqual({
+            data: 'alice/my-work-data',
+            markdown: 'alice/my-work',
+            website: 'alice/my-work-website',
+        });
+    });
+
+    describe('the repositories a Work resolves to', () => {
+        type RelatedRepositories = Partial<
+            Record<'data' | 'work' | 'website', { owner: string; repo: string }>
+        >;
+
+        function buildWork(related: RelatedRepositories | null, fields: Partial<Work> = {}): Work {
+            const work = Object.assign(new Work(), {
+                id: 'work-1',
+                userId: user.id,
+                owner: 'marie',
+                slug: 'recipes',
+                name: 'Recipes',
+                kind: 'directory',
+                ...fields,
+            });
+            if (related) {
+                work.sourceRepository = {
+                    relatedRepositories: related,
+                } as Work['sourceRepository'];
+            }
+            return work;
+        }
+
+        async function readBoth(build: () => Work) {
+            ownershipService.ensureAccess = jest.fn().mockResolvedValue({
+                work: build(),
+                role: WorkMemberRole.OWNER,
+            });
+            workMemberRepository.getAccessibleWorkIds.mockResolvedValue([]);
+            workMemberRepository.getMemberRolesForWorks.mockResolvedValue(new Map());
+            workRepository.findAllAccessible.mockResolvedValue([build()]);
+            workRepository.countAllAccessible.mockResolvedValue(1);
+            generationHistoryRepository.findLatestPositiveItemCounts.mockResolvedValue(new Map());
+
+            const { work: detail } = await service.getWork('work-1', user);
+            const { works } = await service.getWorks({}, user);
+            return { detail, listed: works[0] };
+        }
+
+        it('names the README and the website under their own account when the data was imported from another one', async () => {
+            const { detail, listed } = await readBoth(() =>
+                buildWork({ data: { owner: 'acme', repo: 'recipes' } }),
+            );
+
+            const names = {
+                data: 'acme/recipes',
+                markdown: 'marie/recipes',
+                website: 'marie/recipes-website',
+            };
+            expect(detail.repositoryNames).toEqual(names);
+            expect(listed.repositoryNames).toEqual(names);
+        });
+
+        it('keeps the account of the data repository as the owner of the answer', async () => {
+            const { detail, listed } = await readBoth(() =>
+                buildWork({ data: { owner: 'acme', repo: 'recipes' } }),
+            );
+
+            expect(detail.owner).toBe('acme');
+            expect(listed.owner).toBe('acme');
+        });
+
+        it('names every repository after the slug when none is recorded', async () => {
+            const { detail, listed } = await readBoth(() => buildWork(null));
+
+            const names = {
+                data: 'marie/recipes-data',
+                markdown: 'marie/recipes',
+                website: 'marie/recipes-website',
+            };
+            expect(detail.repositoryNames).toEqual(names);
+            expect(listed.repositoryNames).toEqual(names);
+        });
+
+        it('answers one name for the data and the README when they share a repository', async () => {
+            const shared = { owner: 'example-cloud', repo: 'marie-recipes' };
+            const { detail } = await readBoth(() => buildWork({ data: shared, work: shared }));
+
+            expect(detail.repositoryNames).toEqual({
+                data: 'example-cloud/marie-recipes',
+                markdown: 'example-cloud/marie-recipes',
+                website: 'marie/recipes-website',
+            });
+        });
+
+        it.each([
+            ['app', { data: null, markdown: null, website: 'marie/recipes-website' }],
+            ['repo', { data: 'marie/recipes-data', markdown: null, website: null }],
+            ['project', { data: null, markdown: null, website: null }],
+        ])('names no repository a Work of kind %s does not have', async (kind, names) => {
+            const { detail, listed } = await readBoth(() => buildWork(null, { kind }));
+
+            expect(detail.repositoryNames).toEqual(names);
+            expect(listed.repositoryNames).toEqual(names);
+        });
     });
 
     /**
@@ -752,7 +869,11 @@ describe('WorkQueryService', () => {
 
         function grantAccess(work: Record<string, unknown>): void {
             ownershipService.ensureAccess = jest.fn().mockResolvedValue({
-                work: { getRepoOwner: jest.fn().mockReturnValue('ever-works'), ...work },
+                work: {
+                    ...REPOSITORY_NAMES,
+                    getRepoOwner: jest.fn().mockReturnValue('ever-works'),
+                    ...work,
+                },
                 role: WorkMemberRole.EDITOR,
             });
         }
