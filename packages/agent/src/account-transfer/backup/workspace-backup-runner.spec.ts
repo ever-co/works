@@ -949,6 +949,145 @@ describe('WorkspaceBackupRunner', () => {
         });
     });
 
+    describe('attachments whose storage breaks', () => {
+        const PART = Buffer.alloc(20_000, 'a');
+
+        function uploads(count: number): Record<string, Record<string, unknown>[]> {
+            const rows = Object.fromEntries(
+                referencedEntities().map((entity) => [entity, [] as Record<string, unknown>[]]),
+            );
+            rows.UserUpload = Array.from({ length: count }, (_, i) => ({
+                id: `up${i + 1}`,
+                userId: 'u1',
+                organizationId: 'org-1',
+                storagePath: `u1/${i + 1}.pdf`,
+                originalFilename: `${i + 1}.pdf`,
+                fileSize: 60_000,
+            }));
+            return rows;
+        }
+
+        const served = (stream: Readable) => ({ stream, mimeType: 'application/pdf' });
+        const whole = () => served(Readable.from([PART, PART, PART]));
+        const breakingAfter = (parts: number) =>
+            served(
+                Readable.from(
+                    (async function* () {
+                        for (let i = 0; i < parts; i += 1) yield PART;
+                        throw new Error('storage went away');
+                    })(),
+                ),
+            );
+
+        /** Runs a backup of `count` files and opens the archive it uploaded. */
+        async function backUp(count: number, read: (file: number) => unknown) {
+            const chunks: Buffer[] = [];
+            const h = harness({
+                rows: uploads(count),
+                putArchive: jest.fn().mockImplementation(async (source: Readable) => {
+                    for await (const chunk of source) chunks.push(chunk as Buffer);
+                    return { key: 'u1/archive.zip', backend: 'fixture-backend' };
+                }) as unknown as BackupStorage['putArchive'],
+            });
+            (h.storage.readObject as jest.Mock).mockImplementation(async (key: string) =>
+                read(Number(/(\d+)\.pdf$/.exec(key)![1])),
+            );
+            const result = await h.runner.run('b1', OPTIONS);
+
+            const open = async () => {
+                const zip = await JSZip.loadAsync(Buffer.concat(chunks));
+                const manifest = JSON.parse(await zip.file('manifest.json')!.async('string'));
+                return {
+                    files: manifest.files,
+                    readme: await zip.file('README.md')!.async('string'),
+                    sizeOf: async (name: string) =>
+                        (await zip.file(name)?.async('nodebuffer'))?.length,
+                };
+            };
+            return { h, result, open };
+        }
+
+        it.each([
+            ['half way', 2, 40_000],
+            ['before its first byte', 0, undefined],
+        ])(
+            'finishes without a file that breaks %s, and names it',
+            async (_when, parts, sizeInArchive) => {
+                const { h, result, open } = await backUp(3, (file) =>
+                    file === 2 ? breakingAfter(parts) : whole(),
+                );
+                expect(result.status).toBe('ready_with_gaps');
+
+                const { files, readme, sizeOf } = await open();
+                expect(files).toEqual({
+                    included: 2,
+                    bytes: 120_000,
+                    omitted: [
+                        { id: 'up2', name: '2.pdf', sizeBytes: 60_000, reason: 'unreadable' },
+                    ],
+                });
+                expect(readme).toContain('Missing files: 1 damaged or cut short');
+                expect(await sizeOf('files/up1/1.pdf')).toBe(60_000);
+                expect(await sizeOf('files/up2/2.pdf')).toBe(sizeInArchive);
+                expect(await sizeOf('files/up3/3.pdf')).toBe(60_000);
+                expect(h.terminal()).toMatchObject({ fileCount: 2, omittedFileCount: 1 });
+            },
+        );
+
+        it.each([
+            ['the local disk', new Error('Upload not found: u1/1.pdf'), 'file_missing'],
+            ['a disk read', Object.assign(new Error('open'), { code: 'ENOENT' }), 'file_missing'],
+            [
+                'object storage',
+                Object.assign(new Error('The specified key does not exist.'), {
+                    $metadata: { httpStatusCode: 404 },
+                }),
+                'file_missing',
+            ],
+            [
+                'a repository',
+                Object.assign(new Error('Not Found'), { status: 404 }),
+                'file_missing',
+            ],
+            [
+                'large file storage',
+                new Error('LFS object download failed: HTTP 404: gone'),
+                'file_missing',
+            ],
+            [
+                'object storage that may not list',
+                Object.assign(new Error('Access Denied'), { $metadata: { httpStatusCode: 403 } }),
+                'unreadable',
+            ],
+            ['a broken connection', new Error('read ECONNRESET'), 'unreadable'],
+        ])('tells a missing file from an unreadable one: %s', async (_from, error, reason) => {
+            const { open } = await backUp(1, () => {
+                throw error;
+            });
+
+            expect((await open()).files.omitted).toEqual([
+                { id: 'up1', name: '1.pdf', sizeBytes: 60_000, reason },
+            ]);
+        });
+
+        it('never calls a file gone when its beginning is in the archive', async () => {
+            const { open } = await backUp(1, () =>
+                served(
+                    Readable.from(
+                        (async function* () {
+                            yield PART;
+                            throw new Error('part not found');
+                        })(),
+                    ),
+                ),
+            );
+
+            const { files, sizeOf } = await open();
+            expect(files.omitted[0].reason).toBe('unreadable');
+            expect(await sizeOf('files/up1/1.pdf')).toBe(PART.length);
+        });
+    });
+
     it('stops between pages, not only between domains, once the row leaves running', async () => {
         // `shouldStop()` was dead code: `cancelled.value` was written at
         // exactly one place, a domain boundary, immediately before the

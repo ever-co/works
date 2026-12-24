@@ -8,6 +8,7 @@ import {
     type BackupDomainKey,
     type BackupDomainStatus,
     type BackupOmission,
+    type BackupOmissionReason,
     type BackupTrimReport,
 } from '@ever-works/contracts';
 import { WorkspaceBackupRepository } from '../../database/repositories/workspace-backup.repository';
@@ -55,6 +56,8 @@ import type {
  *   other fourteen, the coverage summary showing the shortfall (spec FR-17,
  *   S-13). This is only cheap because the domains do not share a
  *   transaction.
+ * - **A file that breaks costs that file.** It is listed in the manifest with
+ *   its name, size and reason, and the copy goes on.
  * - **It reports for itself.** A heartbeat after every domain and every page
  *   means a worker that dies is noticed in ten minutes by the sweeper rather
  *   than leaving a backup at "running" forever (spec FR-5, S-14). On top of
@@ -735,7 +738,7 @@ export class WorkspaceBackupRunner {
             );
         }
 
-        const omissions = await this.copyFiles(
+        const { omissions, includedBytes } = await this.copyFiles(
             queuedFiles,
             writer,
             storage,
@@ -762,7 +765,7 @@ export class WorkspaceBackupRunner {
             includeFullHistory: row.includeFullHistory,
             outcomes,
             filesIncluded: queuedFiles.length - omissions.length,
-            fileBytes: writer.attachmentBytes,
+            fileBytes: includedBytes,
             omissions,
             archiveBytes: writer.bytesWritten,
         });
@@ -1280,8 +1283,9 @@ export class WorkspaceBackupRunner {
         storage: BackupStorage,
         heartbeat: () => Promise<void>,
         shouldStop: () => boolean,
-    ): Promise<BackupOmission[]> {
+    ): Promise<{ omissions: BackupOmission[]; includedBytes: number }> {
         const omissions: BackupOmission[] = [];
+        let includedBytes = 0;
 
         for (const file of queued) {
             // One report per file. With a 2 GiB attachment budget over a
@@ -1303,35 +1307,34 @@ export class WorkspaceBackupRunner {
 
             const verdict = writer.canAcceptFile(file.sizeBytes);
             if (!verdict.accepted) {
-                omissions.push({
-                    id: file.id,
-                    name: file.filename,
-                    sizeBytes: file.sizeBytes,
-                    reason: verdict.reason ?? 'size_limit',
-                });
+                omissions.push(omissionOf(file, verdict.reason ?? 'size_limit'));
                 continue;
             }
 
+            let reason: BackupOmissionReason;
             try {
                 const object = await storage.readObject(file.storageKey);
-                await writer.addFileEntry(
+                const entry = await writer.addFileEntry(
                     `files/${file.id}/${this.safeName(file.filename)}`,
                     object.stream,
                     file.sizeBytes,
                 );
-            } catch {
-                // The metadata row is already written; the bytes simply are
-                // not there any more. Say so rather than failing the archive.
-                omissions.push({
-                    id: file.id,
-                    name: file.filename,
-                    sizeBytes: file.sizeBytes,
-                    reason: 'file_missing',
-                });
+                if (entry.error === undefined) {
+                    includedBytes += entry.bytes;
+                    continue;
+                }
+                // Its beginning is in the archive, whatever the storage says.
+                reason = 'unreadable';
+            } catch (error) {
+                reason = omissionReasonFor(error);
             }
+
+            // The metadata row is already written; the bytes simply are not
+            // all there. Say so rather than failing the archive.
+            omissions.push(omissionOf(file, reason));
         }
 
-        return omissions;
+        return { omissions, includedBytes };
     }
 
     /** Keep a stored filename from becoming a path when it lands in the zip. */
@@ -1363,6 +1366,30 @@ export class WorkspaceBackupRunner {
         }
         return 'domain_failed';
     }
+}
+
+function omissionOf(file: QueuedBackupFile, reason: BackupOmissionReason): BackupOmission {
+    return { id: file.id, name: file.filename, sizeBytes: file.sizeBytes, reason };
+}
+
+/**
+ * Is the file gone, or can it not be read? Each backend reports a file it
+ * does not have in its own way: an error code on disk, an HTTP status
+ * elsewhere, sometimes only the message.
+ */
+function omissionReasonFor(error: unknown): BackupOmissionReason {
+    const failure = (error ?? {}) as {
+        code?: unknown;
+        status?: unknown;
+        message?: unknown;
+        $metadata?: { httpStatusCode?: unknown };
+    };
+    const status = failure.$metadata?.httpStatusCode ?? failure.status;
+    const isGone =
+        status === 404 ||
+        failure.code === 'ENOENT' ||
+        /not found|HTTP 404/i.test(String(failure.message));
+    return isGone ? 'file_missing' : 'unreadable';
 }
 
 /**
