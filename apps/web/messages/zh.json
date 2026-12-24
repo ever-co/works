@@ -8,15 +8,15 @@
             "generic": "发生意外错误。请稍后重试。",
             "invalidCredentials": "输入的电子邮件或密码不正确。",
             "emailNotVerified": "请先验证您的电子邮件地址，然后再登录。",
-            "accountLocked": "出于安全原因，您的帐户已被锁定。",
+            "accountLocked": "出于安全原因，您的账户已被锁定。",
             "sessionExpired": "您的会话已过期。请再次登录。",
             "networkError": "无法连接。请检查您的互联网连接。",
             "oauth": {
                 "missingCode": "缺少授权码。请再次尝试登录。",
                 "invalidState": "无效的授权状态。请再次尝试登录。",
                 "unsupportedProvider": "不支持此身份验证提供商。",
-                "providerConflict": "此提供商帐户已链接到另一个用户。如果这是意外情况，请使用其他帐户或联系支持。",
-                "existingAccountUnverified": "使用此电子邮件地址的帐户已存在，但该邮箱从未经过验证，因此我们无法将此次登录与该帐户关联。如果该帐户是您创建的，请使用当时的方式登录。如果不是，请联系支持。",
+                "providerConflict": "此提供商账户已链接到另一个用户。如果这是意外情况，请使用其他账户或联系支持。",
+                "existingAccountUnverified": "使用此电子邮件地址的账户已存在，但该邮箱从未经过验证，因此我们无法将此次登录与该账户关联。如果该账户是您创建的，请使用当时的方式登录。如果不是，请联系支持。",
                 "callbackFailed": "无法完成身份验证。请重试。"
             },
             "resetPassword": {
@@ -52,15 +52,15 @@
                 "transactionInvalid": "此次登录已过期或已被使用。请重新开始。",
                 "signInExpired": "Ever ID 拒绝了此次登录，因为耗时过长或已被使用。请重新开始。",
                 "emailNotVerified": "请先在 Ever ID 中验证您的电子邮件地址，然后重试。",
-                "emailInUse": "已有 Ever Works 帐户使用此电子邮件地址。请按平常的方式登录该帐户，然后在 设置 → 安全 中关联 Ever ID。",
-                "signUpNotAllowed": "此处无法使用 Ever ID 创建新帐户。请向管理员申请邀请。",
-                "subjectLinked": "此 Ever ID 已关联到另一个 Ever Works 帐户。请先在那里解除关联。",
-                "userHasIssuer": "此帐户已关联了一个 Ever ID。请先解除关联。",
+                "emailInUse": "已有 Ever Works 账户使用此电子邮件地址。请按平常的方式登录该账户，然后在 设置 → 安全 中关联 Ever ID。",
+                "signUpNotAllowed": "此处无法使用 Ever ID 创建新账户。请向管理员申请邀请。",
+                "subjectLinked": "此 Ever ID 已关联到另一个 Ever Works 账户。请先在那里解除关联。",
+                "userHasIssuer": "此账户已关联了一个 Ever ID。请先解除关联。",
                 "reauthRequired": "为了您的安全，关联 Ever ID 前请重新登录。",
                 "sessionRequired": "请使用密码登录后再执行此操作。",
-                "lastSignInMethod": "请先添加另一种登录方式——Ever ID 是此帐户唯一的登录方式。",
+                "lastSignInMethod": "请先添加另一种登录方式——Ever ID 是此账户唯一的登录方式。",
                 "notConnected": "请先在 设置 → 安全 中关联 Ever ID。",
-                "accountDisabled": "此帐户已被停用。请联系管理员。",
+                "accountDisabled": "此账户已被停用。请联系管理员。",
                 "everIdSignedOut": "您已从 Ever ID 退出登录。",
                 "tokenInQuery": "该链接无效。请从应用中重新开始。",
                 "insufficientScope": "该应用无权查看此内容。",
@@ -70,7 +70,7 @@
         },
         "login": {
             "title": "欢迎回来",
-            "subtitle": "登录您的帐户以继续",
+            "subtitle": "登录您的账户以继续",
             "form": {
                 "email": {
                     "label": "电子邮件地址",
@@ -91,7 +91,7 @@
                 "github": "GitHub"
             },
             "signUp": {
-                "text": "没有帐户？",
+                "text": "没有账户？",
                 "link": "注册"
             },
             "errors": {
@@ -114,7 +114,7 @@
                 },
                 "success": {
                     "title": "请查看您的收件箱",
-                    "message": "如果存在与 {email} 对应的帐户，我们刚刚已向该地址发送了登录链接。链接将在 15 分钟后失效。",
+                    "message": "如果存在与 {email} 对应的账户，我们刚刚已向该地址发送了登录链接。链接将在 15 分钟后失效。",
                     "resend": "再发送一个链接"
                 },
                 "errors": {
@@ -130,9 +130,9 @@
                     "missingToken": "此登录链接缺少令牌。请请求新的链接以继续。"
                 }
             },
-            "accountDeleted": "您的帐户已删除。我们已向您的电子邮件地址发送了确认邮件。",
+            "accountDeleted": "您的账户已删除。我们已向您的电子邮件地址发送了确认邮件。",
             "deleteAccount": {
-                "text": "想要删除您的帐户？",
+                "text": "想要删除您的账户？",
                 "link": "请求删除链接"
             }
         },
@@ -140,7 +140,7 @@
             "title": "忘记密码？",
             "subtitle": "别担心，我们会发送重置说明",
             "successTitle": "请查看您的邮件",
-            "successSubtitle": "如果存在与该地址对应的帐户，密码重置说明很快就会送达",
+            "successSubtitle": "如果存在与该地址对应的账户，密码重置说明很快就会送达",
             "form": {
                 "email": {
                     "label": "电子邮件地址",
@@ -150,8 +150,8 @@
                 "submitting": "正在发送..."
             },
             "success": {
-                "title": "如果帐户存在，重置说明已发送",
-                "message": "如果存在与 {email} 对应的帐户，我们已向该地址发送了密码重置说明。如果该地址未注册，则不会收到任何邮件，请仔细检查是否有拼写错误。",
+                "title": "如果账户存在，重置说明已发送",
+                "message": "如果存在与 {email} 对应的账户，我们已向该地址发送了密码重置说明。如果该地址未注册，则不会收到任何邮件，请仔细检查是否有拼写错误。",
                 "checkSpam": "如果您没有看到邮件，请检查垃圾邮件文件夹。"
             },
             "errors": {
@@ -159,7 +159,7 @@
             },
             "backToLogin": "返回登录",
             "noAccount": {
-                "text": "没有帐户？",
+                "text": "没有账户？",
                 "link": "注册"
             }
         },
@@ -209,7 +209,7 @@
             "backToLogin": "返回登录"
         },
         "register": {
-            "title": "创建您的帐户",
+            "title": "创建您的账户",
             "subtitle": "今天开始构建精彩的 Works",
             "form": {
                 "name": {
@@ -237,8 +237,8 @@
                     "privacyLink": "隐私政策",
                     "required": "请先接受服务条款和隐私政策"
                 },
-                "submit": "创建帐户",
-                "submitting": "正在创建帐户..."
+                "submit": "创建账户",
+                "submitting": "正在创建账户..."
             },
             "socialSignUp": {
                 "divider": "或使用以下方式注册",
@@ -246,7 +246,7 @@
                 "github": "GitHub"
             },
             "signIn": {
-                "text": "已有帐户？",
+                "text": "已有账户？",
                 "link": "登录"
             },
             "errors": {
@@ -256,7 +256,7 @@
                 "termsNotAccepted": "请接受服务条款和隐私政策以继续。",
                 "termsUnavailable": {
                     "title": "无法加载条款",
-                    "message": "我们无法加载您需要接受的服务条款和隐私政策，因此帐户创建已暂停。请稍后重试。",
+                    "message": "我们无法加载您需要接受的服务条款和隐私政策，因此账户创建已暂停。请稍后重试。",
                     "retry": "重试"
                 }
             }
@@ -275,8 +275,8 @@
             "successTitle": "请查看您的邮件",
             "successSubtitle": "如果该地址仍需验证，新的链接很快就会送达",
             "success": {
-                "title": "如果帐户需要验证，验证链接已发送",
-                "message": "如果存在与 {email} 对应且尚未验证的帐户，我们已向该地址发送了新的验证链接。如果该地址未注册或已通过验证，则不会收到任何邮件，请仔细检查是否有拼写错误。",
+                "title": "如果账户需要验证，验证链接已发送",
+                "message": "如果存在与 {email} 对应且尚未验证的账户，我们已向该地址发送了新的验证链接。如果该地址未注册或已通过验证，则不会收到任何邮件，请仔细检查是否有拼写错误。",
                 "checkSpam": "如果您没有看到邮件，请检查垃圾邮件文件夹。",
                 "linkExpiry": "验证链接的有效期为 24 小时。"
             },
@@ -286,7 +286,7 @@
             "alreadyVerified": "已经验证过了？",
             "backToLogin": "返回登录",
             "noAccount": {
-                "text": "没有帐户？",
+                "text": "没有账户？",
                 "link": "注册"
             }
         },
@@ -298,16 +298,16 @@
             "signUpWith": "使用 <wordmark>Ever ID</wordmark> 注册",
             "consentRequired": "请接受上方的条款以继续。",
             "createAccount": {
-                "title": "创建您的 Ever Works 帐户",
+                "title": "创建您的 Ever Works 账户",
                 "signedInAs": "已以 {name} · {email} 身份登录 Ever ID",
                 "signedInAsEmail": "已以 {email} 身份登录 Ever ID",
-                "submit": "创建帐户",
+                "submit": "创建账户",
                 "cancel": "取消",
-                "linkedTo": "此帐户将关联到 ever.co/{handle}"
+                "linkedTo": "此账户将关联到 ever.co/{handle}"
             },
             "accountExists": {
-                "title": "您已有 Ever Works 帐户",
-                "body": "已有 Ever Works 帐户使用 {email}。请按平常的方式登录该帐户，然后在 设置 → 安全 中关联 Ever ID。",
+                "title": "您已有 Ever Works 账户",
+                "body": "已有 Ever Works 账户使用 {email}。请按平常的方式登录该账户，然后在 设置 → 安全 中关联 Ever ID。",
                 "forgotPassword": "忘记密码？",
                 "goToSignIn": "前往登录"
             },
@@ -318,7 +318,7 @@
             "termsChanged": "条款已更新。请刷新页面，然后接受条款以继续。",
             "termsUnavailable": {
                 "title": "无法加载条款",
-                "message": "我们无法加载您需要接受的服务条款和隐私政策，因此帐户创建已暂停。请稍后重试。",
+                "message": "我们无法加载您需要接受的服务条款和隐私政策，因此账户创建已暂停。请稍后重试。",
                 "retry": "重试"
             },
             "pendingExpired": "耗时过长。请重新开始。"
@@ -505,7 +505,7 @@
                     "status": {
                         "title": "设备认证状态",
                         "fallback": "为此插件启动或刷新设备认证。",
-                        "backendHint": "设备认证存储在为您用户帐户管理的后端工作区中。它必须在相同的 Ever Works 部署上完成和使用。",
+                        "backendHint": "设备认证存储在为您用户账户管理的后端工作区中。它必须在相同的 Ever Works 部署上完成和使用。",
                         "deviceCode": "设备代码",
                         "verificationUrl": "验证 URL"
                     },
@@ -1362,20 +1362,20 @@
         },
         "title": "仪表板",
         "connectGithub": {
-            "title": "连接您的 GitHub 帐户",
-            "description": "创建和管理 Work 仓库需要 GitHub。请连接您的帐户以开始使用。",
+            "title": "连接您的 GitHub 账户",
+            "description": "创建和管理 Work 仓库需要 GitHub。请连接您的账户以开始使用。",
             "connect": "连接 GitHub",
             "dismiss": "我稍后做"
         },
         "toasts": {
             "newUser": {
                 "title": "欢迎来到 {companyName}！🎉",
-                "description": "您的帐户已成功创建。请检查您的电子邮件以验证帐户。"
+                "description": "您的账户已成功创建。请检查您的电子邮件以验证账户。"
             },
             "emailVerification": {
                 "title": "验证您的电子邮件",
                 "description": "我们已向您的电子邮件地址发送验证链接。请检查您的收件箱和垃圾邮件文件夹。",
-                "pendingDescription": "您现在可以继续使用帐户，但在下次登录之前需要确认此地址。我们已通过电子邮件向您发送链接。请检查收件箱和垃圾邮件文件夹，或在个人资料设置中重新发送。",
+                "pendingDescription": "您现在可以继续使用账户，但在下次登录之前需要确认此地址。我们已通过电子邮件向您发送链接。请检查收件箱和垃圾邮件文件夹，或在个人资料设置中重新发送。",
                 "action": "重新发送电子邮件"
             },
             "verified": {
@@ -1383,17 +1383,17 @@
                 "description": "您的电子邮件地址已验证。现在您可以完全访问所有功能。"
             },
             "oauthConnected": {
-                "title": "帐户已连接",
-                "description": "您的帐户已成功连接到 {provider}。",
+                "title": "账户已连接",
+                "description": "您的账户已成功连接到 {provider}。",
                 "defaultProvider": "Git 提供商"
             },
             "oauthConflict": {
-                "title": "提供商帐户已链接",
-                "description": "此 {provider} 帐户已链接到另一个 Ever Works 用户。"
+                "title": "提供商账户已链接",
+                "description": "此 {provider} 账户已链接到另一个 Ever Works 用户。"
             },
             "oauthConnectFailed": {
                 "title": "连接失败",
-                "description": "无法连接您的 {provider} 帐户。请重试。"
+                "description": "无法连接您的 {provider} 账户。请重试。"
             }
         },
         "proposals": {
@@ -4599,7 +4599,7 @@
                     "title": "快速提示",
                     "tip1": "通过点击仪表板上的“创建 Work”按钮创建您的第一个 Work。",
                     "tip2": "使用 AI 生成器自动用相关项目填充您的 Work。",
-                    "tip3": "连接您的 GitHub 帐户，以将 Works 作为仓库同步和部署。",
+                    "tip3": "连接您的 GitHub 账户，以将 Works 作为仓库同步和部署。",
                     "tip4": "随时按 ? 键即可重新打开此“帮助与资源”面板。"
                 },
                 "shortcuts": {
@@ -5295,7 +5295,7 @@
         },
         "settings": {
             "title": "设置",
-            "subtitle": "管理您的帐户设置和偏好",
+            "subtitle": "管理您的账户设置和偏好",
             "tabs": {
                 "profile": "个人资料",
                 "preferences": "偏好设置",
@@ -5490,7 +5490,7 @@
             },
             "data": {
                 "exportTitle": "导出数据",
-                "exportDescription": "以 JSON 文件形式下载您的帐户数据，包括 Works、插件设置和个人资料信息。",
+                "exportDescription": "以 JSON 文件形式下载您的账户数据，包括 Works、插件设置和个人资料信息。",
                 "includeSecrets": "包含机密设置（API 密钥、令牌）—以掩码值导出",
                 "secretsWarning": "机密设置将以掩码值导出。导入前，您需要手动用真实凭据替换它们。",
                 "sections": {
@@ -5512,7 +5512,7 @@
                 "importDescription": "从以前导出的 JSON 文件导入数据。您可以解决具有匹配 slug 的 Works 冲突。",
                 "importButton": "导入数据",
                 "syncTitle": "GitHub 同步",
-                "syncDescription": "将您的帐户配置同步到私有 GitHub 存储库，用于备份和实例间迁移。",
+                "syncDescription": "将您的账户配置同步到私有 GitHub 存储库，用于备份和实例间迁移。",
                 "import": {
                     "dropzone": "将 JSON 导出文件拖放到此处，或点击浏览",
                     "selectFile": "选择文件",
@@ -5528,7 +5528,7 @@
                     "skills": "技能",
                     "tasks": "任务",
                     "willBeSkipped": "将跳过 {count} 个",
-                    "skippedReason": "如果您的帐户已在使用某个智能体或技能的简称，它将被跳过。只属于帐户某一部分（例如某个 Work）的技能也会被跳过。",
+                    "skippedReason": "如果您的账户已在使用某个智能体或技能的简称，它将被跳过。只属于账户某一部分（例如某个 Work）的技能也会被跳过。",
                     "version": "格式版本",
                     "missingPlugins": "这些插件未安装，将被跳过",
                     "conflicts": "Slug 冲突",
@@ -5566,7 +5566,7 @@
                 "sync": {
                     "loading": "正在加载同步状态...",
                     "connectGitHub": "连接 GitHub",
-                    "connectGitHubDescription": "在 Git 提供商设置中连接您的 GitHub 帐户以启用同步。",
+                    "connectGitHubDescription": "在 Git 提供商设置中连接您的 GitHub 账户以启用同步。",
                     "setupSync": "设置 GitHub 同步",
                     "createNewRepo": "创建新的私有存储库 (ever-works-config)",
                     "or": "或",
@@ -5681,7 +5681,7 @@
                 },
                 "committer": {
                     "title": "Git 提交者",
-                    "description": "覆盖 git 提交中使用的名称和电子邮件。留空以使用您的帐户名称 ({defaultName}) 和电子邮件 ({defaultEmail})。",
+                    "description": "覆盖 git 提交中使用的名称和电子邮件。留空以使用您的账户名称 ({defaultName}) 和电子邮件 ({defaultEmail})。",
                     "nameLabel": "提交者名称",
                     "emailLabel": "提交者电子邮件"
                 },
@@ -5697,7 +5697,7 @@
             },
             "security": {
                 "title": "安全设置",
-                "subtitle": "管理您的帐户安全和身份验证",
+                "subtitle": "管理您的账户安全和身份验证",
                 "changePassword": {
                     "title": "更改密码",
                     "currentPassword": "当前密码",
@@ -5724,7 +5724,7 @@
                 },
                 "twoFactor": {
                     "title": "双因素身份验证",
-                    "subtitle": "为您的帐户添加额外的安全层",
+                    "subtitle": "为您的账户添加额外的安全层",
                     "action": "即将推出"
                 },
                 "sessions": {
@@ -5740,18 +5740,18 @@
                     "notConnected": "未关联",
                     "connect": "关联 Ever ID",
                     "disconnect": "解除关联",
-                    "cannotDisconnect": "请先添加另一种登录方式——Ever ID 是此帐户唯一的登录方式。",
+                    "cannotDisconnect": "请先添加另一种登录方式——Ever ID 是此账户唯一的登录方式。",
                     "setPassword": "设置密码",
                     "turnedOff": "此安装已关闭 Ever ID 登录。",
                     "appsTitle": "可以查看您的 App Works 的应用",
                     "appLastUsed": "{app} — 上次使用：{ago}",
                     "manageInEverId": "在 Ever ID 中管理",
                     "opensInNewTab": "（在新标签页中打开）",
-                    "confirmTitle": "将 Ever ID 关联到此帐户？",
+                    "confirmTitle": "将 Ever ID 关联到此账户？",
                     "everIdLabel": "Ever ID",
                     "everWorksLabel": "Ever Works",
                     "emailsDiffer": "这两个电子邮件地址不同。仅当两者都属于您时才进行关联。",
-                    "confirmBody": "之后您可以使用 Ever ID 登录此帐户。",
+                    "confirmBody": "之后您可以使用 Ever ID 登录此账户。",
                     "confirm": "关联",
                     "cancel": "取消",
                     "backToSecurity": "返回安全设置",
@@ -5764,8 +5764,8 @@
                 }
             },
             "oauth": {
-                "title": "已连接帐户",
-                "subtitle": "连接您的外部帐户以增强功能",
+                "title": "已连接账户",
+                "subtitle": "连接您的外部账户以增强功能",
                 "github": {
                     "name": "GitHub",
                     "connected": "使用 GitHub 存储库创建和管理 Works",
@@ -5777,10 +5777,10 @@
                         "connect": "连接",
                         "reconnect": "重新连接",
                         "disconnect": "断开连接",
-                        "confirmDisconnect": "您确定要断开您的 GitHub 帐户吗？"
+                        "confirmDisconnect": "您确定要断开您的 GitHub 账户吗？"
                     },
                     "messages": {
-                        "disconnected": "GitHub 帐户已断开",
+                        "disconnected": "GitHub 账户已断开",
                         "connectError": "连接 GitHub 失败",
                         "disconnectError": "断开 GitHub 失败"
                     }
@@ -7058,7 +7058,7 @@
                         "configured": "完整",
                         "notConfigured": "不完整",
                         "missing": "缺少的设置",
-                        "newAccounts": "新帐户",
+                        "newAccounts": "新账户",
                         "signUpAllowed": "可以使用 Ever ID 创建",
                         "signUpNotAllowed": "无法使用 Ever ID 创建",
                         "localClients": "终端客户端",
@@ -7071,7 +7071,7 @@
                         "allowedIssuers": "允许的颁发者",
                         "apiAudience": "API 受众",
                         "localClientIds": "终端客户端 ID",
-                        "signUpAllowed": "新帐户",
+                        "signUpAllowed": "新账户",
                         "clockSkewSeconds": "时钟偏差容差",
                         "displayName": "显示名称",
                         "localClients": "终端客户端",
@@ -7348,7 +7348,7 @@
                             "names": "个人或公司名称",
                             "emails": "电子邮件地址",
                             "addresses": "邮寄地址、IP 地址或主机名",
-                            "identifiers": "帐户、租户、组织或 Work 标识符",
+                            "identifiers": "账户、租户、组织或 Work 标识符",
                             "content": "Work、文档、提示词或消息的内容",
                             "amounts": "单条记录或金额",
                             "text": "任何自由文本或 URL",
@@ -7401,7 +7401,7 @@
                         "alreadyConnected": "此安装已连接。",
                         "notConnected": "此安装未连接到 Ever Platform。必须先由平台管理员进行连接。",
                         "alreadyLinked": "此组织或 Ever Platform 上的对应组织已关联。",
-                        "tenantAlreadyLinked": "此帐户的另一个组织已关联。只能关联一个组织。",
+                        "tenantAlreadyLinked": "此账户的另一个组织已关联。只能关联一个组织。",
                         "notLinked": "此组织未关联。",
                         "productMismatch": "该代码是为其他产品创建的。请在 app.ever.co 中为 Ever Works 创建代码。",
                         "platformUnreachable": "无法连接到 Ever Platform。未做任何更改。请重试。",
@@ -7413,7 +7413,7 @@
                     },
                     "entitlement": {
                         "title": "权益",
-                        "description": "Ever Platform 显示的此帐户权益：套餐以及已开启的 Ever Platform 功能。这些信息读取自一份签名文档，并在保存前经过校验。Ever Works 本身并不依赖它。",
+                        "description": "Ever Platform 显示的此账户权益：套餐以及已开启的 Ever Platform 功能。这些信息读取自一份签名文档，并在保存前经过校验。Ever Works 本身并不依赖它。",
                         "none": "尚未读取任何文档。",
                         "status": "状态",
                         "statusValid": "有效",
@@ -7458,13 +7458,13 @@
                     "unlinked": "关联已移除。",
                     "cancel": "取消",
                     "notConnected": "此安装尚未连接到 Ever Platform。必须先由平台管理员进行连接，才能关联组织。",
-                    "adminOnly": "只有此组织的管理员才能关联它或移除其关联：帐户所有者，或在此组织中具有管理员或所有者角色的成员。",
+                    "adminOnly": "只有此组织的管理员才能关联它或移除其关联：账户所有者，或在此组织中具有管理员或所有者角色的成员。",
                     "codeLabel": "关联码",
                     "codeHelp": "粘贴在以下网站的组织中为 Ever Works 创建的关联码：",
                     "link": "关联",
                     "linking": "正在关联…",
                     "linked": "组织已关联。",
-                    "whatIsSent": "关联时会发送：代码、此帐户的 ID 以及组织的简称（slug）。不会发送任何其他名称、电子邮件地址或内容。"
+                    "whatIsSent": "关联时会发送：代码、此账户的 ID 以及组织的简称（slug）。不会发送任何其他名称、电子邮件地址或内容。"
                 }
             },
             "webhooksPage": {
@@ -12692,7 +12692,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} 未连接",
-                    "subtitle": "连接您的 {provider} 帐户以创建 Works",
+                    "subtitle": "连接您的 {provider} 账户以创建 Works",
                     "connectButton": "连接 {provider}",
                     "connectingButton": "连接中..."
                 }
@@ -12713,7 +12713,7 @@
             },
             "settings": {
                 "title": "Git 提供商连接",
-                "subtitle": "连接您的 git 提供商帐户以导入仓库、创建 Works 和管理您的项目。",
+                "subtitle": "连接您的 git 提供商账户以导入仓库、创建 Works 和管理您的项目。",
                 "connectedCount": "{count, plural, =0 {没有提供商已连接} =1 {1 个提供商已连接} other {# 个提供商已连接}}",
                 "noProvidersConnected": "没有提供商已连接",
                 "canImport": "您可以导入和管理仓库",
@@ -12727,7 +12727,7 @@
                 "connecting": "连接中...",
                 "organizations": "组织 ({count})",
                 "organizationsNote": "仅显示您已授予访问权限的组织。",
-                "connectDescription": "连接您的 {provider} 帐户以导入仓库和管理您的项目。",
+                "connectDescription": "连接您的 {provider} 账户以导入仓库和管理您的项目。",
                 "selectedProvider": "选定的提供商",
                 "confirmDisconnect": "您确定要断开 {provider} 的连接吗？",
                 "disconnected": "{provider} 已断开连接",
@@ -13261,7 +13261,7 @@
                 "closeSidebar": "关闭侧边栏"
             },
             "profileMenu": {
-                "accountSettings": "帐户设置",
+                "accountSettings": "账户设置",
                 "preferences": "偏好设置",
                 "helpDocs": "帮助与文档",
                 "support": "支持",
@@ -13283,12 +13283,12 @@
                 "action": "导出数据（即将推出）"
             },
             "delete": {
-                "title": "删除帐户",
-                "subtitle": "永久删除您的帐户和所有相关数据。此操作无法撤销。",
-                "button": "删除我的帐户",
+                "title": "删除账户",
+                "subtitle": "永久删除您的账户和所有相关数据。此操作无法撤销。",
+                "button": "删除我的账户",
                 "confirmTitle": "⚠️ 这将永久删除：",
                 "confirmItems": [
-                    "您的帐户和个人资料",
+                    "您的账户和个人资料",
                     "您的所有 Works",
                     "所有 Work 项目和数据",
                     "API 密钥和集成",
@@ -13296,7 +13296,7 @@
                 ],
                 "confirmLabel": "输入您的电子邮件 {email} 以确认",
                 "confirmPlaceholder": "输入您的电子邮件",
-                "confirmButton": "是的，删除我的帐户",
+                "confirmButton": "是的，删除我的账户",
                 "deleting": "删除中...",
                 "cancel": "取消",
                 "emailLinkHint": "想通过电子邮件确认，或者无法登录？",
@@ -13304,10 +13304,10 @@
             },
             "messages": {
                 "confirmEmail": "请输入正确的电子邮件以确认",
-                "deleteSuccess": "帐户删除成功",
-                "deleteFailed": "删除帐户失败",
+                "deleteSuccess": "账户删除成功",
+                "deleteFailed": "删除账户失败",
                 "unexpectedError": "发生意外错误",
-                "previewFailed": "无法加载将被删除的内容。您仍然可以删除帐户。",
+                "previewFailed": "无法加载将被删除的内容。您仍然可以删除账户。",
                 "billingCancelFailed": "我们无法在支付服务商处取消您的订阅，因此未删除任何内容。请在几分钟后重试。"
             }
         },
@@ -16039,7 +16039,7 @@
                 "required": "令牌不能为空"
             },
             "terms": {
-                "required": "您必须接受服务条款和隐私政策才能创建帐户。"
+                "required": "您必须接受服务条款和隐私政策才能创建账户。"
             },
             "name": {
                 "minLength": "全名至少需要 {length} 个字符"
@@ -20356,12 +20356,12 @@
             "accept": "接受邀请",
             "signIn": "登录",
             "or": "或",
-            "createAccount": "创建帐户"
+            "createAccount": "创建账户"
         },
         "failures": {
-            "emailMismatch": "此邀请是发给 {email} 的。您当前使用的是其他帐户。请退出登录，然后使用该地址重新登录。",
-            "otherOrganization": "您的帐户已属于另一个组织。帐户不能在组织之间转移；请让发送者邀请一个尚未使用的地址。",
-            "noEmail": "您的帐户没有电子邮件地址，因此无法与绑定邮箱的邀请匹配。",
+            "emailMismatch": "此邀请是发给 {email} 的。您当前使用的是其他账户。请退出登录，然后使用该地址重新登录。",
+            "otherOrganization": "您的账户已属于另一个组织。账户不能在组织之间转移；请让发送者邀请一个尚未使用的地址。",
+            "noEmail": "您的账户没有电子邮件地址，因此无法与绑定邮箱的邀请匹配。",
             "expired": "此邀请已过期。请让邀请您的人重新发送一份。",
             "revoked": "该组织已取消此邀请。",
             "alreadyAccepted": "此邀请已被使用。如果是您本人操作，直接登录即可。",
