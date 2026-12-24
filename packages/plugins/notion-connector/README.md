@@ -12,8 +12,10 @@ Capabilities: `connector`, `connector-notion`, `event-source`.
   Integration tokens without comment capabilities fail with a clear,
   actionable error (grant "Insert comments" and share the page).
 - **Event source** — `pullEvents()` sweeps pages created/edited since the
-  platform watermark — per configured database (`databases.query` with a
-  server-side `last_edited_time` filter) or workspace-wide (`search`,
+  platform watermark — per configured database, source by source (Notion
+  API 2025-09-03: `databases.retrieve` lists its data sources, then
+  `dataSources.query` with a server-side `last_edited_time` filter) or
+  workspace-wide (`search`,
   newest-first with client-side windowing) — normalized into
   `IngestedEventEnvelope`s (`notion.page`) for the event-ingest spine. Each
   envelope carries the page URL as `sourceUrl` so Memory/Activity rows link
