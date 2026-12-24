@@ -2,6 +2,7 @@ import {
     FLEET_AGENT_REASON_CODES,
     anyFleetAgentReady,
     isFleetAgentUsageWindowCurrent,
+    shownShareOfCap,
 } from '@ever-works/contracts';
 import type {
     FleetAgentFailureKind,
@@ -93,6 +94,16 @@ export function agentUsageBarClass(
     return 'bg-info';
 }
 
+const WHOLE_WINDOW_PERCENT = 100;
+
+/**
+ * A usage figure the way a person reads it: rounded, and never the whole window while some of it
+ * is left (99.6% reads 99%), so the agent does not look used up while it can still run.
+ */
+export function agentUsageShownPercent(usedPercent: number): number {
+    return shownShareOfCap(usedPercent, WHOLE_WINDOW_PERCENT);
+}
+
 /** A usage figure as a bar width, 0-100; null when the CLI gave no figure. */
 export function agentUsageBarWidth(
     window: Pick<FleetAgentUsageWindow, 'usedPercent' | 'limited'>,
@@ -100,7 +111,7 @@ export function agentUsageBarWidth(
     if (typeof window.usedPercent !== 'number' || !Number.isFinite(window.usedPercent)) {
         return window.limited ? 100 : null;
     }
-    return Math.min(100, Math.max(0, Math.round(window.usedPercent)));
+    return Math.min(100, Math.max(0, agentUsageShownPercent(window.usedPercent)));
 }
 
 /** Usage windows this build has a word for; any other token is shown as it is. */

@@ -317,6 +317,26 @@ describe('AgentReadinessList', () => {
         expect(screen.getByTestId('agent-usage-weekly_opus')).toHaveTextContent('resetsIn.day:3');
     });
 
+    it('says 99% for a window used at 99.6%, which the agent can still run in', () => {
+        render(
+            <AgentReadinessList
+                node={node({
+                    agentReadiness: report([
+                        agent({
+                            usage: [{ window: 'weekly', usedPercent: 99.6, resetsAt: null }],
+                            usageObservedAt: new Date(NOW - 3_600_000).toISOString(),
+                        }),
+                    ]),
+                })}
+                compact
+            />,
+        );
+
+        const bar = screen.getByRole('progressbar');
+        expect(bar).toHaveAttribute('aria-valuenow', '99');
+        expect(bar).toHaveAttribute('aria-label', 'usage:window.weekly,99');
+    });
+
     it('says how old the usage reading is, and stops showing a window that has rolled over (review item 8)', () => {
         const withUsage = (observedAt: string) =>
             node({

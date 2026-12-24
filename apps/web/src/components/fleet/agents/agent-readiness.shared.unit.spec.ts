@@ -18,6 +18,7 @@ import {
     agentStatusTone,
     agentUsageBarClass,
     agentUsageBarWidth,
+    agentUsageShownPercent,
     agentUsageWindowKey,
     currentAgentUsage,
     formatAgentCost,
@@ -505,6 +506,22 @@ describe('usage bars', () => {
         expect(agentUsageBarWidth({ usedPercent: -3 })).toBe(0);
         expect(agentUsageBarWidth({ usedPercent: null, limited: true })).toBe(100);
         expect(agentUsageBarWidth({ usedPercent: null })).toBeNull();
+    });
+
+    it.each([
+        [42.4, 42],
+        [99.6, 99],
+        [100, 100],
+        [140, 140],
+    ])(
+        'reads a window used at %s percent as %s, never the whole window while some is left',
+        (used, shown) => {
+            expect(agentUsageShownPercent(used)).toBe(shown);
+        },
+    );
+
+    it('draws a window used at 99.6% short of a full bar', () => {
+        expect(agentUsageBarWidth({ usedPercent: 99.6 })).toBe(99);
     });
 
     it('names the windows it knows and leaves any other token to be shown as it is', () => {

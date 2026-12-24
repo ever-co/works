@@ -24,6 +24,7 @@ import {
     agentStatusTone,
     agentUsageBarClass,
     agentUsageBarWidth,
+    agentUsageShownPercent,
     agentUsageWindowKey,
     currentAgentUsage,
     formatAgentCost,
@@ -332,7 +333,7 @@ function UsageBar({ window }: { window: FleetAgentUsageWindow }) {
     const figure = window.limited
         ? t('usageLimited', { window: label })
         : typeof window.usedPercent === 'number'
-          ? t('usage', { window: label, percent: Math.round(window.usedPercent) })
+          ? t('usage', { window: label, percent: agentUsageShownPercent(window.usedPercent) })
           : label;
 
     return (
