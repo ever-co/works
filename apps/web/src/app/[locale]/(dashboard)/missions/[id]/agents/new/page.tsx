@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { NewAgentDialog } from '@/components/agents';
 import { createAgentAction } from '@/app/actions/agents';
+import { getFreeSeats } from '@/lib/api/free-seats';
 import { missionsAPI } from '@/lib/api/missions';
 
 type Params = Promise<{ id: string; locale: string }>;
@@ -22,12 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function NewMissionAgentPage({ params }: { params: Params }) {
     const { id } = await params;
-    const mission = await missionsAPI.get(id);
+    const [mission, freeSeats] = await Promise.all([missionsAPI.get(id), getFreeSeats()]);
     if (!mission) notFound();
     return (
         <NewAgentDialog
             createAgent={createAgentAction}
             pinned={{ scope: 'mission', missionId: id, parentLabel: mission.title }}
+            freeSeats={freeSeats}
         />
     );
 }
