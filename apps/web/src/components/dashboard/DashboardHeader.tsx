@@ -79,7 +79,7 @@ export function DashboardHeader({
         >
             <div className="px-4 @sm/main:px-6 @3xl/main:px-8">
                 <div className="flex items-center justify-between h-16">
-                    <div className="flex min-w-0 flex-1 items-center gap-1 @md/main:gap-3">
+                    <div className="flex min-w-0 flex-1 items-center gap-1 @lg/main:gap-3">
                         {!isSidebarOpen && (
                             <Tooltip content={t('tooltips.openSidebar')} position="bottom">
                                 <button
@@ -140,10 +140,10 @@ export function DashboardHeader({
                     */}
                     <CommandPaletteTrigger
                         variant="icon"
-                        className={cn('@md/main:mx-1', searchIconHiddenFrom(isSidebarOpen))}
+                        className={cn('@lg/main:mx-1', searchIconHiddenFrom(isSidebarOpen))}
                     />
 
-                    <div className="flex shrink-0 items-center gap-2 @md/main:gap-4">
+                    <div className="flex shrink-0 items-center gap-2 @lg/main:gap-4">
                         {whatsNew && (
                             // Before the bell: "about the product" reads left of
                             // "about your workspace".
