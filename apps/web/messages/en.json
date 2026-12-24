@@ -7318,6 +7318,10 @@
                     "noBillingAccount": "There is no billing account to manage yet.",
                     "methodGone": "That payment method is no longer available.",
                     "lastMethod": "Add another payment method before removing the last one on a paid plan."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Billing is not reachable right now. Nothing was changed. Please try again in a few minutes.",
+                    "mayHaveChanged": "Billing did not answer in time. The change may still have gone through, so check your billing page before you try again."
                 }
             },
             "usage": {
@@ -10071,6 +10075,8 @@
                 "deleteDataRepositoryDescription": "Remove the JSON data repository from GitHub",
                 "deleteMarkdownRepository": "Delete markdown repository",
                 "deleteMarkdownRepositoryDescription": "Remove the markdown repository containing the README",
+                "deleteDataAndMarkdownRepository": "Delete data and markdown repository",
+                "deleteDataAndMarkdownRepositoryDescription": "Remove the one repository on GitHub that has both the JSON data and the README",
                 "deleteWebsiteRepository": "Delete Work repository",
                 "deleteWebsiteRepositoryDescription": "Remove the deployed Work repository",
                 "deleteAppWorkloadsNote": "The app is stopped and removed from {target}. Stored data is kept unless you choose otherwise.",
@@ -16081,6 +16087,7 @@
             "deleteKeptRepositories": "{count, plural, one {We can't confirm that {names} belongs to this Work alone, so it stays on GitHub, where you can delete it yourself.} other {We can't confirm that {names} belong to this Work alone, so they stay on GitHub, where you can delete them yourself.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {We kept {names} because another Work uses it.} other {We kept {names} because another Work uses them.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {We can't confirm that {names} belongs to this Work alone, so it stays in the Ever Works GitHub organization. Contact support to have it removed.} other {We can't confirm that {names} belong to this Work alone, so they stay in the Ever Works GitHub organization. Contact support to have them removed.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {We couldn't confirm that {names} was deleted from GitHub, so it may still be there.} other {We couldn't confirm that {names} were deleted from GitHub, so they may still be there.}}",
             "deleteFailed": "Failed to delete Work",
             "fetchFailed": "Failed to fetch Works",
             "organization": {

@@ -130,6 +130,19 @@ describe('EnvironmentsService — create', () => {
         await expect(svc.create(USER, { name: '---' })).rejects.toBeInstanceOf(BadRequestException);
     });
 
+    it('gives a name in another alphabet a slug of its own', async () => {
+        const repo = makeRepo();
+        const svc = makeService(repo);
+
+        await svc.create(USER, { name: 'データ' });
+        await svc.create(USER, { name: '新しい データ' });
+
+        const slugs = repo.create.mock.calls.map(([row]) => row.slug);
+        expect(slugs[0]).toMatch(/^environment-[0-9a-f]{10}$/);
+        expect(slugs[1]).toMatch(/^environment-[0-9a-f]{10}$/);
+        expect(slugs[0]).not.toBe(slugs[1]);
+    });
+
     it('409s on a duplicate slug for the same user', async () => {
         const repo = makeRepo();
         repo.findByUserIdAndSlug.mockResolvedValue(makeRow());

@@ -1161,6 +1161,7 @@ export class WorksController {
         const itemsResult = await this.workQueryService.workItems(id, user);
         const existingItems = (itemsResult.items ?? []).map((item) => ({
             slug: item.slug,
+            name: item.name,
             source_url: item.source_url,
         }));
 

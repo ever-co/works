@@ -2,6 +2,7 @@ import { redirect } from '@/i18n/navigation';
 import { getLocale } from 'next-intl/server';
 import { buildMeetingsHref, parseMeetingsSearchParams } from '@/lib/api/meetings-page-params';
 import { ROUTES } from '@/lib/constants';
+import { inCurrentWorkspace } from '@/lib/current-workspace';
 
 /**
  * `/meetings` (index) — retired as a standalone page by the navigation
@@ -24,8 +25,6 @@ export default async function MeetingsIndexRedirect({
 }) {
     const query = parseMeetingsSearchParams(await searchParams);
     const locale = await getLocale();
-    redirect({
-        locale,
-        href: buildMeetingsHref(ROUTES.DASHBOARD_MEMORY, query, '#meetings'),
-    });
+    const href = buildMeetingsHref(ROUTES.DASHBOARD_MEMORY, query, '#meetings');
+    redirect({ locale, href: await inCurrentWorkspace(href) });
 }

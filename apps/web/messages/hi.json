@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "प्रबंधित करने के लिए अभी कोई बिलिंग खाता नहीं है।",
                     "methodGone": "वह भुगतान विधि अब उपलब्ध नहीं है।",
                     "lastMethod": "सशुल्क प्लान पर आखिरी भुगतान विधि हटाने से पहले दूसरी जोड़ें।"
+                },
+                "noAnswer": {
+                    "nothingChanged": "बिलिंग अभी उपलब्ध नहीं है। कुछ भी नहीं बदला गया। कुछ मिनट बाद फिर से कोशिश करें।",
+                    "mayHaveChanged": "बिलिंग ने समय पर जवाब नहीं दिया। हो सकता है कि बदलाव फिर भी हो गया हो, इसलिए फिर से कोशिश करने से पहले अपना बिलिंग पेज देखें।"
                 }
             },
             "usage": {
@@ -9501,6 +9505,8 @@
                 "deleteDataRepositoryDescription": "GitHub से JSON डेटा रिपॉजिटरी हटाएं",
                 "deleteMarkdownRepository": "मार्कडाउन रिपॉजिटरी हटाएं",
                 "deleteMarkdownRepositoryDescription": "README युक्त मार्कडाउन रिपॉजिटरी हटाएं",
+                "deleteDataAndMarkdownRepository": "डेटा और मार्कडाउन रिपॉजिटरी हटाएं",
+                "deleteDataAndMarkdownRepositoryDescription": "GitHub से वह एक रिपॉजिटरी हटाएं जिसमें JSON डेटा और README दोनों हैं",
                 "deleteWebsiteRepository": "Work रिपॉजिटरी हटाएं",
                 "deleteWebsiteRepositoryDescription": "डिप्लॉय की गई Work रिपॉजिटरी हटाएं",
                 "deleteAppWorkloadsNote": "ऐप को रोककर {target} से हटा दिया जाता है। जब तक आप कुछ और न चुनें, संग्रहीत डेटा रखा जाता है।",
@@ -15903,6 +15909,7 @@
             "deleteKeptRepositories": "{count, plural, one {हम पुष्टि नहीं कर सकते कि {names} केवल इसी Work की है, इसलिए यह रिपॉजिटरी GitHub पर बनी रहेगी, जहाँ आप इसे खुद हटा सकते हैं।} other {हम पुष्टि नहीं कर सकते कि {names} केवल इसी Work की हैं, इसलिए ये रिपॉजिटरी GitHub पर बनी रहेंगी, जहाँ आप इन्हें खुद हटा सकते हैं।}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {हमने {names} को रखा है, क्योंकि कोई दूसरा Work इस रिपॉजिटरी का उपयोग करता है।} other {हमने {names} को रखा है, क्योंकि कोई दूसरा Work इन रिपॉजिटरी का उपयोग करता है।}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {हम पुष्टि नहीं कर सकते कि {names} केवल इसी Work की है, इसलिए यह रिपॉजिटरी Ever Works के GitHub संगठन में बनी रहेगी। इसे हटवाने के लिए समर्थन से संपर्क करें।} other {हम पुष्टि नहीं कर सकते कि {names} केवल इसी Work की हैं, इसलिए ये रिपॉजिटरी Ever Works के GitHub संगठन में बनी रहेंगी। इन्हें हटवाने के लिए समर्थन से संपर्क करें।}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {हम पुष्टि नहीं कर सके कि {names} GitHub से हटाई गई है, इसलिए यह रिपॉजिटरी अब भी वहाँ हो सकती है।} other {हम पुष्टि नहीं कर सके कि {names} GitHub से हटाई गई हैं, इसलिए ये रिपॉजिटरी अब भी वहाँ हो सकती हैं।}}",
             "deleteFailed": "Work हटाने में विफल",
             "fetchFailed": "Works लाने में विफल",
             "organization": {

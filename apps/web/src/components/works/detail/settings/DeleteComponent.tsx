@@ -77,7 +77,8 @@ function RepositoryBoxDescription({ text, fullName }: { text: string; fullName: 
  *      only when the stored-data box is ticked AND the typed slug matches.
  *
  * Every other kind keeps the legacy three-checkbox dialog: the kind's provisioned
- * roles still decide which boxes exist (`WORK_KIND_CAPABILITIES`), and the legacy
+ * roles still decide which boxes exist (`WORK_KIND_CAPABILITIES`), one box covers the data and
+ * the markdown repository when they are the same one, and the legacy
  * `delete_website_repository` / `delete_markdown_repository` flags are still what
  * they always were for them. Each box names its repository, and the API deletes it
  * only with the proof that this Work created it; the toast names the ones that stay.
@@ -103,6 +104,21 @@ export function DeleteComponent({ work }: { work: Work }) {
     const canDeleteDataRepository = provisioned.data && !isRepositoryWorkKind(work.kind);
     const offersRepositoryOptions =
         canDeleteDataRepository || provisioned.work || provisioned.website;
+    const dataRepository = generatedRepositoryFullName(work, 'data', `${work.slug}-data`);
+    const mainRepository = generatedRepositoryFullName(work, 'work', work.slug);
+    // Ever Works Git storage keeps the data and the README in one repository. The API deletes it
+    // for either flag, so it gets one box.
+    const sameRepository = dataRepository.toLowerCase() === mainRepository.toLowerCase();
+    const isOneRepository = canDeleteDataRepository && provisioned.work && sameRepository;
+    const offersMarkdownBox = provisioned.work && !isOneRepository;
+    const dataBox = {
+        label: t('deleteDataRepository'),
+        description: t('deleteDataRepositoryDescription'),
+    };
+    if (isOneRepository) {
+        dataBox.label = t('deleteDataAndMarkdownRepository');
+        dataBox.description = t('deleteDataAndMarkdownRepositoryDescription');
+    }
 
     // ── APW-01 T39 — the App Work surface ────────────────────────────────────
     const isAppWork = (work.kind ?? '').trim().toLowerCase() === 'app';
@@ -519,22 +535,18 @@ export function DeleteComponent({ work }: { work: Work }) {
                                                     delete_data_repository: e.target.checked,
                                                 }))
                                             }
-                                            label={t('deleteDataRepository')}
+                                            label={dataBox.label}
                                             description={
                                                 <RepositoryBoxDescription
-                                                    text={t('deleteDataRepositoryDescription')}
-                                                    fullName={generatedRepositoryFullName(
-                                                        work,
-                                                        'data',
-                                                        `${work.slug}-data`,
-                                                    )}
+                                                    text={dataBox.description}
+                                                    fullName={dataRepository}
                                                 />
                                             }
                                             variant="form"
                                         />
                                     </div>
                                 )}
-                                {provisioned.work && (
+                                {offersMarkdownBox && (
                                     <div className="px-4 py-3">
                                         <Checkbox
                                             checked={
@@ -550,11 +562,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                                             description={
                                                 <RepositoryBoxDescription
                                                     text={t('deleteMarkdownRepositoryDescription')}
-                                                    fullName={generatedRepositoryFullName(
-                                                        work,
-                                                        'work',
-                                                        work.slug,
-                                                    )}
+                                                    fullName={mainRepository}
                                                 />
                                             }
                                             variant="form"

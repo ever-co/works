@@ -367,7 +367,7 @@ export function WorkSwitcher() {
                     <div
                         className={cn(
                             'flex min-h-10 items-center gap-1.5 rounded-lg border px-2 py-2',
-                            '@md/main:gap-2 @md/main:px-3',
+                            '@lg/main:gap-2 @lg/main:px-3',
                             'border-border dark:border-border-dark',
                             'bg-surface dark:bg-surface-dark',
                             'transition-colors',
@@ -413,7 +413,7 @@ export function WorkSwitcher() {
 
                         <ComboboxButton
                             className={cn(
-                                '-mx-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md @md/main:mx-0',
+                                '-mx-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md @lg/main:mx-0',
                                 'text-text-muted dark:text-text-muted-dark',
                                 'hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                             )}

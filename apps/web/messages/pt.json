@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "Ainda não há uma conta de cobrança para gerenciar.",
                     "methodGone": "Essa forma de pagamento não está mais disponível.",
                     "lastMethod": "Adicione outra forma de pagamento antes de remover a última em um plano pago."
+                },
+                "noAnswer": {
+                    "nothingChanged": "A cobrança não está acessível no momento. Nada foi alterado. Tente novamente em alguns minutos.",
+                    "mayHaveChanged": "A cobrança não respondeu a tempo. A alteração ainda pode ter sido feita, então verifique sua página de cobrança antes de tentar novamente."
                 }
             },
             "usage": {
@@ -9501,6 +9505,8 @@
                 "deleteDataRepositoryDescription": "Remover o repositório de dados JSON do GitHub",
                 "deleteMarkdownRepository": "Excluir repositório markdown",
                 "deleteMarkdownRepositoryDescription": "Remover o repositório markdown contendo o README",
+                "deleteDataAndMarkdownRepository": "Excluir repositório de dados e markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Remover do GitHub o repositório único que contém os dados JSON e o README",
                 "deleteWebsiteRepository": "Excluir repositório do Work",
                 "deleteWebsiteRepositoryDescription": "Remover o repositório do Work implantado",
                 "deleteAppWorkloadsNote": "O app é parado e removido de {target}. Os dados armazenados são mantidos, a menos que você escolha o contrário.",
@@ -15903,6 +15909,7 @@
             "deleteKeptRepositories": "{count, plural, one {Não podemos confirmar que {names} pertence apenas a este Work, então o repositório continua no GitHub, onde você mesmo pode excluí-lo.} other {Não podemos confirmar que {names} pertencem apenas a este Work, então os repositórios continuam no GitHub, onde você mesmo pode excluí-los.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {Mantivemos {names} porque outro Work usa o repositório.} other {Mantivemos {names} porque outro Work usa os repositórios.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {Não podemos confirmar que {names} pertence apenas a este Work, então o repositório continua na organização do Ever Works no GitHub. Entre em contato com o suporte para removê-lo.} other {Não podemos confirmar que {names} pertencem apenas a este Work, então os repositórios continuam na organização do Ever Works no GitHub. Entre em contato com o suporte para removê-los.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {Não foi possível confirmar que {names} foi excluído do GitHub, então o repositório ainda pode estar lá.} other {Não foi possível confirmar que {names} foram excluídos do GitHub, então os repositórios ainda podem estar lá.}}",
             "deleteFailed": "Falha ao excluir o Work",
             "fetchFailed": "Falha ao buscar Works",
             "organization": {

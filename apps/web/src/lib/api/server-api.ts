@@ -15,7 +15,7 @@ import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
 import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
-import { failureWithoutReason, type FailureWithoutReason } from './answer-without-reason';
+import { failureTextKey, failureWithoutReason } from './answer-without-reason';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
 
 export class ApiResponseError extends Error {
@@ -137,15 +137,6 @@ async function withNoAnswerText(
     const t = await getTranslations('api.errors');
     if (changesNothing) return new NoAnswerError(t('noAnswer'), error);
     return new NoAnswerError(t('noAnswerToChange'), error);
-}
-
-/**
- * The text for a failure without a reason. A change may have been made although the server failed,
- * so its text asks to look first.
- */
-function textKeyOf(failure: FailureWithoutReason, changesNothing: boolean) {
-    if (changesNothing) return failure;
-    return `${failure}ToChange` as const;
 }
 
 /**
@@ -325,7 +316,7 @@ async function callApi<T>(
         if (!errorDetails) console.error('API Error:', apiError);
 
         throw new ApiResponseError(
-            t(textKeyOf(failure, changesNothing)),
+            t(failureTextKey(failure, changesNothing)),
             response.status,
             errorCode,
             errorDetails,

@@ -79,6 +79,7 @@ export const billingAPI = {
         return serverFetch<CreditCheckoutResponse>('/credits/checkout', {
             method: 'POST',
             body: JSON.stringify({ packId }),
+            changesNothing: true,
         });
     },
 
@@ -114,6 +115,7 @@ export const billingAPI = {
         return serverFetch<PlanCheckoutResponse>('/billing/checkout/plan', {
             method: 'POST',
             body: JSON.stringify(body),
+            changesNothing: true,
         });
     },
 
@@ -182,7 +184,10 @@ export const billingAPI = {
      * The return URL is built by the API from its own WEB_URL.
      */
     async billingPortal(): Promise<BillingPortalResponse> {
-        return serverFetch<BillingPortalResponse>('/billing/portal', { method: 'POST' });
+        return serverFetch<BillingPortalResponse>('/billing/portal', {
+            method: 'POST',
+            changesNothing: true,
+        });
     },
 
     // ── Payment methods (billing PRD §3.3, audit B10 + B25) ─────────
@@ -202,6 +207,7 @@ export const billingAPI = {
         return serverFetch<PaymentMethodSetupResponse>('/billing/payment-methods/setup-session', {
             method: 'POST',
             body: JSON.stringify({}),
+            changesNothing: true,
         });
     },
 
