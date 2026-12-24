@@ -71,9 +71,9 @@ export class ExportUnreadParts {
     }
 
     /**
-     * The data repository of the Work `workSlug` holds nothing at all, as one made again
-     * empty: a copy made before keeps its own content rather than take that for a Work the
-     * person emptied.
+     * The data repository of the Work `workSlug` holds no Work data, as one made again empty
+     * or with only a README: a copy made before keeps its own content rather than take that
+     * for a Work the person emptied.
      */
     foundEmptyRepository(workSlug: string): void {
         this.emptyRepositories.push(workSlug);
@@ -88,7 +88,7 @@ export class ExportUnreadParts {
         return [...this.placed];
     }
 
-    /** The Works whose data repository holds nothing at all, in the order they were found. */
+    /** The Works whose data repository holds no Work data, in the order they were found. */
     get worksWithEmptyRepository(): string[] {
         return [...this.emptyRepositories];
     }

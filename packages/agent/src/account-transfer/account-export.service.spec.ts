@@ -23,7 +23,7 @@ const dataRepoCreateMock = DataRepository.create as jest.Mock;
 describe('AccountExportService', () => {
     function makeData(overrides: Record<string, jest.Mock> = {}) {
         return {
-            holdsNothing: jest.fn().mockResolvedValue(false),
+            holdsNoWorkData: jest.fn().mockResolvedValue(false),
             getItems: jest.fn().mockResolvedValue([]),
             getCategories: jest.fn().mockResolvedValue([]),
             getTags: jest.fn().mockResolvedValue([]),
@@ -833,8 +833,10 @@ describe('AccountExportService', () => {
             ]);
         });
 
-        it('names no part of a Work whose data repository holds nothing, and keeps the Work for the sync', async () => {
-            const { service } = setupOneWork({ holdsNothing: jest.fn().mockResolvedValue(true) });
+        it('names no part of a Work whose data repository holds no Work data, and keeps the Work for the sync', async () => {
+            const { service } = setupOneWork({
+                holdsNoWorkData: jest.fn().mockResolvedValue(true),
+            });
             const unread = new ExportUnreadParts();
 
             const result = await service.exportAccountData('user-1', {}, unread);
@@ -847,8 +849,8 @@ describe('AccountExportService', () => {
         });
 
         it('takes a checkout removed while it is read for content it could not read', async () => {
-            const holdsNothing = jest.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
-            const { service } = setupOneWork({ holdsNothing });
+            const holdsNoWorkData = jest.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
+            const { service } = setupOneWork({ holdsNoWorkData });
             const unread = new ExportUnreadParts();
 
             await service.exportAccountData('user-1', {}, unread);

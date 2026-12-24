@@ -576,7 +576,7 @@ export class AccountExportService {
             );
 
             const data = await DataRepository.create(dest);
-            if (await data.holdsNothing()) {
+            if (await data.holdsNoWorkData()) {
                 if (hasRepositoryRole(dir, 'data')) {
                     unread.foundEmptyRepository(dir.slug);
                 }
@@ -637,7 +637,7 @@ export class AccountExportService {
                 );
                 exportedComparisons.push({ ...comp, markdown: md } as ExportedComparison);
             }
-            if (await data.holdsNothing()) {
+            if (await data.holdsNoWorkData()) {
                 throw new Error(
                     `the checkout of ${repoOwner}/${dataRepo} was removed while it was read`,
                 );
