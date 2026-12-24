@@ -735,10 +735,12 @@ export class TaskPrStatusService {
             }
             // Keep the branch chip honest too — a landed PR is a merged branch.
             if (status.state === 'merged' && task.branchState !== 'merged') {
-                await this.tasks
-                    .updateById(task.id, { branchState: 'merged' })
-                    .catch(() => undefined);
-                Object.assign(task, { branchState: 'merged' });
+                const merged = {
+                    branchState: 'merged' as const,
+                    mergedBranchPendingSince: checkedAt,
+                };
+                await this.tasks.updateById(task.id, merged).catch(() => undefined);
+                Object.assign(task, merged);
             }
             Object.assign(task, patch);
 

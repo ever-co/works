@@ -2792,7 +2792,10 @@ export class TaskWorkspaceService {
                 });
             }
 
-            await this.tasks.updateById(task.id, { branchState: 'merged' });
+            await this.tasks.updateById(task.id, {
+                branchState: 'merged',
+                mergedBranchPendingSince: new Date(),
+            });
             await this.postSystemMessage(
                 { task, userId, agentId },
                 [
@@ -3303,7 +3306,13 @@ export class TaskWorkspaceService {
             onlyFinished: true,
             failures,
         });
-        if (isPrimaryGone && survivingMounts.length === 0) {
+        const isEveryBranchGone = isPrimaryGone && survivingMounts.length === 0;
+        const isMerged = task.branchState === 'merged';
+        if (isEveryBranchGone && isMerged) {
+            await this.recordMergedBranches(task);
+            return true;
+        }
+        if (isEveryBranchGone) {
             await this.tasks.updateById(task.id, {
                 branchState: 'cleaned',
                 linkedPullRequests: null,
@@ -3312,9 +3321,21 @@ export class TaskWorkspaceService {
         }
         await this.recordBranchesKept(task, {
             hasFailed: failures.length > 0,
-            mounts: survivingMounts,
+            mounts: isMerged ? undefined : survivingMounts,
         });
         return false;
+    }
+
+    /**
+     * A merged Task goes on saying "merged", with the links to its pull
+     * requests: that is what people look for on it. Only the wait ends.
+     */
+    private async recordMergedBranches(task: Task): Promise<void> {
+        await this.tasks.recordBranchCleanupCheck(task.id, {
+            branchCleanupCheckedAt: new Date(),
+            branchCleanupFailedAt: null,
+            mergedBranchPendingSince: null,
+        });
     }
 
     /** True when the branch is no longer on its remote. Failures are added to `failures`. */

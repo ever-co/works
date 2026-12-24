@@ -690,6 +690,10 @@ export class TaskRepository {
      * `not_found` existed (every read moved `updatedAt`), and it still
      * does not.
      *
+     * A Task that says `merged` belongs here only while its branch waits
+     * for the clean-up (`mergedBranchPendingSince`): those merged before the
+     * clean-up deleted merged branches never waited, and stay.
+     *
      * Ordered by the clean-up's own last look, never looked at first: it
      * keeps every branch that holds unmerged commits, and without an order
      * the same kept ones could take all the places every night.
@@ -708,9 +712,11 @@ export class TaskRepository {
         return this.repository
             .createQueryBuilder('task')
             .where('task.branchRef IS NOT NULL')
-            .andWhere('task.branchState IN (:...live)', {
-                live: ['created', 'pushed', 'pr-open', 'conflict'],
-            })
+            .andWhere(
+                '(task.branchState IN (:...live) OR (task.branchState = :merged' +
+                    ' AND task.mergedBranchPendingSince IS NOT NULL))',
+                { live: ['created', 'pushed', 'pr-open', 'conflict'], merged: 'merged' },
+            )
             .andWhere(
                 '(task.status IN (:...terminal) OR (task.updatedAt < :cutoff' +
                     ' AND (task.prState IS NULL OR task.prState <> :prNotFound)' +
@@ -737,7 +743,8 @@ export class TaskRepository {
     }
 
     /**
-     * The branch clean-up looked at this Task and left a branch in place.
+     * The branch clean-up looked at this Task, and either left a branch in
+     * place or deleted the branch of one that says `merged`.
      * Keeps `updatedAt` (a sweep write, as `updatePrStatusCache`): the look
      * is no sign of life, and moving it would hide an abandoned Task from
      * the clean-up for as long as a change made by a person does.
@@ -745,7 +752,7 @@ export class TaskRepository {
     async recordBranchCleanupCheck(
         taskId: string,
         patch: Pick<Task, 'branchCleanupCheckedAt' | 'branchCleanupFailedAt'> &
-            Partial<Pick<Task, 'linkedPullRequests'>>,
+            Partial<Pick<Task, 'linkedPullRequests' | 'mergedBranchPendingSince'>>,
     ): Promise<void> {
         const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
         await this.repository
