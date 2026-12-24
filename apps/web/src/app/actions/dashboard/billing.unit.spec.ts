@@ -50,6 +50,7 @@ vi.mock('@/lib/api/credits', () => ({ subscriptionsAPI: { changePlan } }));
 vi.mock('@/lib/api/billing', () => ({ billingAPI: billing }));
 
 import { ApiResponseError } from '@/lib/api/server-api';
+import { NoAnswerError } from '@/lib/no-answer-error';
 import * as actions from './billing';
 
 const BILLING = 'dashboard.settings.billing';
@@ -142,6 +143,14 @@ const ACTIONS = [
     },
 ];
 
+/** Actions that only open a page of the payment provider. */
+const OPENS_A_PAGE = new Set([
+    'startCreditCheckoutAction',
+    'startPlanCheckoutAction',
+    'openBillingPortalAction',
+    'startPaymentMethodSetupAction',
+]);
+
 const REFUSALS = ACTIONS.flatMap(({ name, api, run, reasons }) =>
     Object.entries(reasons).map(([status, reason]) => ({
         name,
@@ -184,6 +193,18 @@ describe('a failed billing action', () => {
         },
     );
 
+    it.each(ACTIONS)(
+        '$name does not blame the account when the payment provider did not answer',
+        async ({ name, api, run }) => {
+            api.mockRejectedValue(
+                new ApiResponseError('Payment method not found', 409, 'billing_provider_no_answer'),
+            );
+
+            const text = OPENS_A_PAGE.has(name) ? 'nothingChanged' : 'mayHaveChanged';
+            expect((await run()).error).toBe(rawText('de', `${BILLING}.noAnswer.${text}`));
+        },
+    );
+
     it.each([
         ['billing_provider_refused', 409, 'currentPlan.cancelError'],
         ['billing_provider_error', 409, 'currentPlan.cancelError'],
@@ -198,6 +219,13 @@ describe('a failed billing action', () => {
         const result = await actions.cancelSubscriptionAction();
 
         expect(result.error).toBe(rawText('de', `${BILLING}.${text}`));
+    });
+
+    it('says that the change may be there when the API itself did not answer', async () => {
+        const text = 'Der Server hat nicht geantwortet.';
+        billing.setSeats.mockRejectedValue(new NoAnswerError(text, new TypeError('fetch failed')));
+
+        expect((await actions.updateSeatsAction(2)).error).toBe(text);
     });
 
     it('says in English what it said before', async () => {
