@@ -617,10 +617,12 @@ export class GitHubSyncService {
         }
         const kept: Record<string, unknown> = { ...row };
         for (const key of keys) {
-            if (Object.prototype.hasOwnProperty.call(earlier, key)) {
-                kept[key] = earlier[key];
-            } else {
+            if (!Object.prototype.hasOwnProperty.call(earlier, key)) {
                 delete kept[key];
+                continue;
+            }
+            if (hasSameForm(earlier[key], row[key])) {
+                kept[key] = earlier[key];
             }
         }
         return kept as T;
@@ -900,6 +902,17 @@ function keptComparisonSlugs(places: readonly UnreadPlace[], workSlug: string): 
         slugs.add(place.slug);
     }
     return slugs;
+}
+
+/**
+ * An earlier value takes the place of the export's only in the same form, a list of objects
+ * for a list, so a file edited by hand cannot stop every later push.
+ */
+function hasSameForm(earlier: unknown, given: unknown): boolean {
+    if (Array.isArray(given)) {
+        return Array.isArray(earlier) && earlier.every(isJsonObject);
+    }
+    return typeof earlier === typeof given;
 }
 
 function isJsonObject(value: unknown): value is Record<string, unknown> {

@@ -231,6 +231,18 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
         ]);
     });
 
+    it('writes the chat as the export gives it when the earlier copy holds an entry that is no message', async () => {
+        const { push } = makeSync();
+        await push({ tasks: [taskWithChat('Book the room', ['Booked it.'])] });
+        const taskPath = path.join(repoDir, 'tasks', 'T-5.json');
+        const edited = { ...readRepoFile('tasks', 'T-5.json'), chat: [null] };
+        fs.writeFileSync(taskPath, JSON.stringify(edited), 'utf-8');
+
+        await push({ tasks: [taskWithChat('Book the room', [])], failedReads: [chatNotRead] });
+
+        expect(readRepoFile('tasks', 'T-5.json').chat).toEqual([]);
+    });
+
     it('writes a part it could not read as the export gives it when no earlier copy exists', async () => {
         const { push } = makeSync();
 
