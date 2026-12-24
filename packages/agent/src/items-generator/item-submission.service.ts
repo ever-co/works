@@ -280,6 +280,51 @@ export class ItemSubmissionService {
     }
 
     /**
+     * Where the Work's data repository is cloned from: the work owner's credentials, since they set
+     * up the repositories, and the current user as committer, for attribution.
+     */
+    private dataCheckoutOf(work: Work, user: User) {
+        const workOwner = work.user as User;
+        const clone = {
+            owner: work.getRepoOwner(),
+            repo: work.getDataRepo(),
+            committer: work.resolveCommitter(user),
+        };
+        const gitOptions = {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
+        return { clone, gitOptions };
+    }
+
+    /** The copy of the Work's data repository that its submissions share, pulled. */
+    private pullSharedDataCheckout(work: Work, user: User): Promise<string> {
+        const { clone, gitOptions } = this.dataCheckoutOf(work, user);
+        return this.gitFacade.cloneOrPull(clone, gitOptions);
+    }
+
+    /**
+     * Run `use` on a copy of the Work's data repository that only this call uses, removed
+     * afterwards. A refused commit is taken back with a forced checkout, which in a copy shared by
+     * the Work's submissions would also remove what another one has written and not committed yet.
+     */
+    private inOwnDataCheckout<T>(
+        work: Work,
+        user: User,
+        use: (dest: string) => Promise<T>,
+    ): Promise<T> {
+        const { clone, gitOptions } = this.dataCheckoutOf(work, user);
+        return withOwnCheckouts(
+            this.gitFacade,
+            `work:${work.id}:item-submission`,
+            [clone],
+            gitOptions,
+            ([dest]) => use(dest),
+        );
+    }
+
+    /**
      * Submit a single item to a work's data repo.
      *
      * Credential / attribution split: the **work owner's** git
@@ -299,38 +344,6 @@ export class ItemSubmissionService {
      *   `.works/works.yml` has `autoapproval: true`.
      * - In all other cases the change goes to a PR.
      */
-    /**
-     * Run `use` on a copy of the Work's data repository that only this call uses, removed
-     * afterwards. A refused commit is taken back with a forced checkout, which in a copy shared by
-     * the Work's submissions would also remove what another one has written and not committed yet.
-     */
-    private inOwnDataCheckout<T>(
-        work: Work,
-        user: User,
-        use: (dest: string) => Promise<T>,
-    ): Promise<T> {
-        // Use work owner's credentials (they set up the repos)
-        // but use current user as committer for attribution
-        const workOwner = work.user as User;
-        const clone = {
-            owner: work.getRepoOwner(),
-            repo: work.getDataRepo(),
-            committer: work.resolveCommitter(user),
-        };
-        const gitOptions = {
-            userId: workOwner.id,
-            providerId: work.gitProvider,
-            workId: work.id,
-        };
-        return withOwnCheckouts(
-            this.gitFacade,
-            `work:${work.id}:item-submission`,
-            [clone],
-            gitOptions,
-            ([dest]) => use(dest),
-        );
-    }
-
     async submitItem(
         work: Work,
         user: User,
@@ -339,22 +352,7 @@ export class ItemSubmissionService {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
         try {
-            // Use work owner's credentials (they set up the repos)
-            // but use current user as committer for attribution
-            const workOwner = work.user as User;
-            const committer = work.resolveCommitter(user);
-
-            const repo = work.getDataRepo();
-            const owner = work.getRepoOwner();
-
-            const gitOptions = {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            };
-
-            // Clone or pull the data repository
-            const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+            const dest = await this.pullSharedDataCheckout(work, user);
             const config = await this.readDataConfig(dest);
 
             // A pull request is made from the shared copy, as before: the README step that follows
