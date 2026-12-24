@@ -11,6 +11,7 @@ const HOUR = 60 * MINUTE;
 const SERVERS = [
     { place: 'Bangkok, seven hours ahead of the database', offset: -7 * HOUR },
     { place: 'New York, five hours behind the database', offset: 5 * HOUR },
+    { place: 'the time zone of the database', offset: 0 },
 ];
 
 /** SQLite has no clock of its own, so the tests write `createdAt` the way another database would. */
@@ -56,6 +57,17 @@ describe('AgentRunRepository when server and database are in different time zone
         );
         return run.id;
     }
+
+    it('keeps the limits to the minute when both are in one time zone', async () => {
+        await queuedRun(59 * MINUTE, 0);
+        const waiting = await queuedRun(61 * MINUTE, 0);
+
+        const late = await runs.findQueuedTooLong(ago(HOUR), 10);
+        const stuck = await runs.findStuckNonTerminal(ago(HOUR), 10);
+
+        expect(late.map((run) => run.id)).toEqual([waiting]);
+        expect(stuck.map((run) => run.id)).toEqual([waiting]);
+    });
 
     describe('findQueuedTooLong, with a limit of one hour', () => {
         it.each(SERVERS)('leaves a new run alone on a server in $place', async ({ offset }) => {
