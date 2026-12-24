@@ -16649,6 +16649,7 @@
             "organizationHint": "Semua orang di organisasi.",
             "saving": "Menyimpan…",
             "error": "Visibilitas tidak dapat diubah.",
+            "loading": "Memuat visibilitas…",
             "loadError": "Visibilitas tidak dapat dimuat."
         },
         "teams": {

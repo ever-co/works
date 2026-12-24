@@ -16648,6 +16648,7 @@
             "organizationHint": "Alle in der Organisation.",
             "saving": "Wird gespeichert…",
             "error": "Die Sichtbarkeit konnte nicht geändert werden.",
+            "loading": "Sichtbarkeit wird geladen…",
             "loadError": "Die Sichtbarkeit konnte nicht geladen werden."
         },
         "teams": {

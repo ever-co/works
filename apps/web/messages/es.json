@@ -16648,6 +16648,7 @@
             "organizationHint": "Todas las personas de la organización.",
             "saving": "Guardando…",
             "error": "No se pudo cambiar la visibilidad.",
+            "loading": "Cargando la visibilidad…",
             "loadError": "No se pudo cargar la visibilidad."
         },
         "teams": {

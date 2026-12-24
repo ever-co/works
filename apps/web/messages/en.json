@@ -16827,6 +16827,7 @@
             "organizationHint": "Everyone in the organization.",
             "saving": "Saving…",
             "error": "Could not change the visibility.",
+            "loading": "Loading visibility…",
             "loadError": "Could not load the visibility."
         },
         "teams": {

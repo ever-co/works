@@ -16649,6 +16649,7 @@
             "organizationHint": "Mọi người trong tổ chức.",
             "saving": "Đang lưu…",
             "error": "Không thể thay đổi phạm vi hiển thị.",
+            "loading": "Đang tải phạm vi hiển thị…",
             "loadError": "Không thể tải phạm vi hiển thị."
         },
         "teams": {
