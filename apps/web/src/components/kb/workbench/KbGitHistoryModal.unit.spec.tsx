@@ -6,7 +6,7 @@ import type { KbDocumentDto } from '@ever-works/contracts';
 import { localeMessages, rawText } from '@/lib/__tests__/locale-messages';
 
 const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ refresh }) }));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ refresh }) }));
 
 import { KbGitHistoryModal } from './KbGitHistoryModal';
 
