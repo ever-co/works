@@ -17,9 +17,9 @@ import type { User } from '../../entities/user.entity';
  * repository of the same name (without an id) and the template is then force-pushed over it,
  * while a website repository name is derived from the slug and managed storage keeps every
  * account's repositories in one org. So the website create records the repository it MADE,
- * and reuses one it FOUND only when it is provably this Work's (or, for a Work from before the
- * record, when no other Work names it). GitHub and the database are mocks; nothing is pushed
- * anywhere.
+ * and reuses one it FOUND only when it is provably this Work's, when it is empty, or, for a Work
+ * from before the record, when no other Work names it and it shows it is this Work's website.
+ * GitHub and the database are mocks; nothing is pushed anywhere.
  */
 
 const ORG = 'ever-works-cloud';
@@ -38,7 +38,26 @@ const TEMPLATE = {
 interface WorkState {
     websiteRepositoryFullName?: string | null;
     websiteRepositoryId?: string | null;
+    /** false: a Work made in the app, with no source repository. */
+    imported?: boolean;
 }
+
+const SOURCE = {
+    url: `https://github.com/${ORG}/alice-tools`,
+    owner: ORG,
+    repo: 'alice-tools',
+    type: 'data_repo',
+    importedAt: new Date('2026-12-01T00:00:00.000Z'),
+    relatedRepositories: {
+        data: { owner: ORG, repo: 'alice-tools' },
+        work: { owner: ORG, repo: 'alice-tools' },
+    },
+};
+
+/** A commit of the template's own history, as the setup pushes it into a website. */
+const TEMPLATE_COMMIT = '1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d';
+/** A commit somebody made in their own repository. */
+const OWN_COMMIT = '9f8e7d6c5b4a39281706f5e4d3c2b1a098765432';
 
 function managedWork(state: WorkState = {}): Work {
     const work = {
@@ -50,17 +69,7 @@ function managedWork(state: WorkState = {}): Work {
         user: { id: 'user-1' },
         websiteRepositoryFullName: state.websiteRepositoryFullName ?? null,
         websiteRepositoryId: state.websiteRepositoryId ?? null,
-        sourceRepository: {
-            url: `https://github.com/${ORG}/alice-tools`,
-            owner: ORG,
-            repo: 'alice-tools',
-            type: 'data_repo',
-            importedAt: new Date('2026-12-01T00:00:00.000Z'),
-            relatedRepositories: {
-                data: { owner: ORG, repo: 'alice-tools' },
-                work: { owner: ORG, repo: 'alice-tools' },
-            },
-        },
+        sourceRepository: state.imported === false ? undefined : structuredClone(SOURCE),
         getRepoOwner(): string {
             return ORG;
         },
@@ -91,9 +100,12 @@ function repository(name: string, id?: string) {
 }
 
 function harness(options: {
-    created: Array<ReturnType<typeof repository> | null>;
+    created: Array<(ReturnType<typeof repository> & { empty?: boolean }) | null>;
     identity?: { id: string; fullName: string } | null;
     others?: string[];
+    /** The found repository's recent `package.json` commits; by default one of the template's. */
+    commits?: string[] | Error;
+    finishedRun?: boolean;
 }) {
     const queue = [...options.created];
     const gitFacade = {
@@ -113,6 +125,27 @@ function harness(options: {
         listBranches: jest
             .fn()
             .mockResolvedValue([{ name: 'main', commit: 'abc', isDefault: true }]),
+        getLatestCommit: jest.fn().mockResolvedValue({
+            sha: 'abc',
+            message: 'Add opening hours',
+            author: { name: 'Alice', email: 'alice@example.test' },
+            date: '2026-12-01T00:00:00Z',
+        }),
+        getRepositoryTree: jest.fn().mockResolvedValue({ entries: [], truncated: false }),
+        listFileCommits: jest.fn(async () => {
+            const commits = options.commits ?? [TEMPLATE_COMMIT];
+            if (commits instanceof Error) throw commits;
+            return commits.map((sha) => ({
+                sha,
+                message: 'Change dependencies',
+                author: { name: 'Alice', email: 'alice@example.test' },
+                date: '2026-12-01T00:00:00Z',
+            }));
+        }),
+        // The template knows its own commits only.
+        getCommitShaForRef: jest.fn(async (_owner: string, _repo: string, sha: string) =>
+            sha === TEMPLATE_COMMIT ? sha : null,
+        ),
     };
     const branchSync = {
         syncFromTemplate: jest.fn().mockResolvedValue({
@@ -131,6 +164,7 @@ function harness(options: {
         findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue(options.others ?? []),
         findById: jest.fn().mockResolvedValue(null),
         update: jest.fn().mockResolvedValue(null),
+        hasFinishedGeneration: jest.fn().mockResolvedValue(options.finishedRun ?? false),
     };
     const service = new WebsiteGeneratorService(
         gitFacade as unknown as GitFacadeService,
@@ -290,17 +324,164 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
         expect(works.update).not.toHaveBeenCalled();
     });
 
-    it('keeps the old behaviour for a Work from before the record when no other Work names the found repository', async () => {
+    it('reuses the website of a Work from before the record when it holds a commit of the template', async () => {
         const { service, gitFacade, works } = harness({
             created: [repository('tools-website')],
         });
 
         await service.initialize(managedWork(), user, WebsiteRepositoryCreationMethod.DUPLICATE);
 
+        expect(gitFacade.listFileCommits).toHaveBeenCalledWith(
+            ORG,
+            'tools-website',
+            'package.json',
+            expect.objectContaining({ workId: WORK_ID }),
+            10,
+        );
+        expect(gitFacade.getCommitShaForRef).toHaveBeenCalledWith(
+            'ever-works',
+            'directory-web-template',
+            TEMPLATE_COMMIT,
+            expect.anything(),
+        );
         expect(gitFacade.push).toHaveBeenCalledTimes(1);
         // Reused, but nothing recorded: the Work delete will keep it.
         expect(works.update).not.toHaveBeenCalled();
     });
+
+    it('reuses it for a Work from before the record whose earlier run finished, with no sign', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [repository('tools-website')],
+            commits: [OWN_COMMIT],
+            finishedRun: true,
+        });
+
+        await service.initialize(managedWork(), user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(works.hasFinishedGeneration).toHaveBeenCalledWith(WORK_ID);
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes an empty found repository', async () => {
+        const { service, gitFacade } = harness({
+            created: [{ ...repository('tools-website'), empty: true }],
+            commits: [OWN_COMMIT],
+        });
+
+        await service.initialize(
+            managedWork({ imported: false }),
+            user,
+            WebsiteRepositoryCreationMethod.DUPLICATE,
+        );
+
+        expect(gitFacade.listFileCommits).not.toHaveBeenCalled();
+        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes a found repository that holds only the README GitHub wrote when it made it', async () => {
+        const { service, gitFacade } = harness({
+            created: [repository('tools-website')],
+            commits: [OWN_COMMIT],
+        });
+        gitFacade.getLatestCommit.mockResolvedValue({
+            sha: 'abc',
+            message: 'Initial commit',
+            author: { name: 'Alice', email: 'alice@example.test' },
+            date: '2026-12-01T00:00:00Z',
+        });
+        gitFacade.getRepositoryTree.mockResolvedValue({
+            entries: [{ path: 'README.md', type: 'blob' }],
+            truncated: false,
+        });
+
+        await service.initialize(
+            managedWork({ imported: false }),
+            user,
+            WebsiteRepositoryCreationMethod.DUPLICATE,
+        );
+
+        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+    });
+
+    // Develop reused any found repository no other Work named, and force-pushed the template
+    // over somebody's own repository that only had the website's name.
+    it('gives an imported Work its own name instead of a repository that only shares the name', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [repository('tools-website'), repository('tools-website-0f1e2d3', '777')],
+            commits: [OWN_COMMIT],
+        });
+        const work = managedWork();
+
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(work.getWebsiteRepo()).toBe('tools-website-0f1e2d3');
+        expect(works.update).toHaveBeenCalledWith(
+            WORK_ID,
+            expect.objectContaining({ websiteRepositoryId: '777' }),
+        );
+        expect(gitFacade.replaceRemote).toHaveBeenCalledWith(
+            'github',
+            '/tmp/template',
+            'origin',
+            `https://github.com/${ORG}/tools-website-0f1e2d3.git`,
+        );
+        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+    });
+
+    it('refuses a repository that only shares the name for a Work made in the app, naming both ways out', async () => {
+        const { service, gitFacade, branchSync, works } = harness({
+            created: [repository('tools-website')],
+            commits: [OWN_COMMIT],
+        });
+
+        await expect(
+            service.initialize(
+                managedWork({ imported: false }),
+                user,
+                WebsiteRepositoryCreationMethod.DUPLICATE,
+            ),
+        ).rejects.toMatchObject({
+            response: {
+                code: 'website_repository_not_owned',
+                message: expect.stringContaining(
+                    `Website repository ${ORG}/tools-website already exists and holds nothing made for this Work`,
+                ),
+            },
+        });
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(gitFacade.replaceRemote).not.toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+        expect(branchSync.syncFromTemplate).not.toHaveBeenCalled();
+        expect(works.update).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['a rate limit', 429],
+        ['a server error', 500],
+        ['a refusal', 403],
+    ])(
+        'stops before anything is written when the check gets %s, and says it can be tried again',
+        async (_label, status) => {
+            const { service, gitFacade, works } = harness({
+                created: [repository('tools-website')],
+                commits: Object.assign(new Error('GitHub answered badly'), { status }),
+            });
+
+            await expect(
+                service.initialize(managedWork(), user, WebsiteRepositoryCreationMethod.DUPLICATE),
+            ).rejects.toMatchObject({
+                response: {
+                    code: 'website_repository_check_failed',
+                    message: `Whether website repository ${ORG}/tools-website belongs to this Work could not be checked (HTTP ${status}), so nothing was written to it. Run it again in a few minutes.`,
+                },
+            });
+            // Neither "missing" (a new repository) nor "free" (a push into it).
+            expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+            expect(gitFacade.push).not.toHaveBeenCalled();
+            expect(works.update).not.toHaveBeenCalled();
+        },
+    );
 
     it('a create that answers no repository decides nothing, records nothing and pushes nothing', async () => {
         const { service, gitFacade, works } = harness({ created: [null] });

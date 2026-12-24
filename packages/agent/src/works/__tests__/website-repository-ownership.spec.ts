@@ -5,7 +5,10 @@ import {
     hasWebsiteRepositoryReservation,
     recordedWebsiteRepositoryId,
     uniqueWebsiteRepositoryName,
+    websiteRepositoryCheckFailedError,
     websiteRepositoryNotOwnedError,
+    websiteRepositoryTakenError,
+    type ExistingWebsiteRepositoryReads,
     type WebsiteRepositoryOwner,
     type WebsiteRepositoryOwnershipReads,
 } from '../website-repository-ownership';
@@ -188,26 +191,57 @@ describe('decideWebsiteRepositoryDeletion', () => {
     });
 });
 
+/** The reads of a create that found the repository; by default it shows nothing of this Work. */
+function foundReads(
+    options: {
+        others?: readonly string[] | Error;
+        empty?: boolean | Error;
+        sign?: string | null | Error;
+        earlier?: string | null | Error;
+    } = {},
+): ExistingWebsiteRepositoryReads & {
+    otherWorksNaming: jest.Mock;
+    identity: jest.Mock;
+    isEmpty: jest.Mock;
+    templateSign: jest.Mock;
+    earlierWebsite: jest.Mock;
+} {
+    const answer = <T>(value: T | Error) =>
+        jest.fn(async () => {
+            if (value instanceof Error) throw value;
+            return value;
+        });
+    return {
+        ...reads({ others: options.others }),
+        isEmpty: answer(options.empty ?? false),
+        templateSign: answer(options.sign ?? null),
+        earlierWebsite: answer(options.earlier ?? null),
+    };
+}
+
+/** A Work from before the record: nothing recorded, the name derived from its slug. */
+const UNRECORDED = { websiteRepositoryFullName: null, websiteRepositoryId: null };
+
 describe('decideExistingWebsiteRepository (a create FOUND the repository)', () => {
     it('reuses it, proven, when GitHub answers the id this Work recorded', async () => {
-        await expect(decideExistingWebsiteRepository(work(), reads())).resolves.toEqual({
+        await expect(decideExistingWebsiteRepository(work(), foundReads())).resolves.toEqual({
             action: 'reuse',
             proven: true,
         });
     });
 
     it('refuses it when GitHub answers another id under the recorded name', async () => {
-        const decision = await decideExistingWebsiteRepository(
-            work(),
-            reads({ identity: { id: '222', fullName: `${ORG}/tools-website` } }),
-        );
+        const decision = await decideExistingWebsiteRepository(work(), {
+            ...foundReads(),
+            ...reads({ identity: { id: '222', fullName: `${ORG}/tools-website` } }),
+        });
 
         expect(decision).toMatchObject({ action: 'refuse' });
         expect((decision as { reason: string }).reason).toContain('id 222');
     });
 
     it('takes a unique name when the reserved name is already taken (never reuses it)', async () => {
-        const read = reads();
+        const read = foundReads();
 
         const decision = await decideExistingWebsiteRepository(
             work({ websiteRepositoryId: null }),
@@ -219,36 +253,138 @@ describe('decideExistingWebsiteRepository (a create FOUND the repository)', () =
     });
 
     it('refuses a repository another Work names when this Work has no record', async () => {
-        const decision = await decideExistingWebsiteRepository(
-            work({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
-            reads({ others: ['w-a', 'w-b'] }),
-        );
+        const read = foundReads({
+            others: ['w-a', 'w-b'],
+            sign: 'it holds commit 1a2b3c4 of the template ever-works/directory-web-template',
+        });
+
+        const decision = await decideExistingWebsiteRepository(work(UNRECORDED), read);
 
         expect(decision).toEqual({
             action: 'refuse',
             reason: 'it already exists and 2 other Work(s) name it',
         });
+        // Two Works never share one website repository, whatever it holds.
+        expect(read.templateSign).not.toHaveBeenCalled();
     });
 
-    it('reuses it unproven, as before, for a Work from before the record when no other Work names it', async () => {
-        const read = reads();
+    it('takes an empty repository: nobody has anything in it to lose', async () => {
+        const read = foundReads({ empty: true });
 
-        const decision = await decideExistingWebsiteRepository(
-            work({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
-            read,
-        );
+        const decision = await decideExistingWebsiteRepository(work(UNRECORDED), read);
 
         expect(decision).toMatchObject({ action: 'reuse', proven: false });
+        expect((decision as { note: string }).note).toContain('it holds no commit of anybody yet');
         expect(read.identity).not.toHaveBeenCalled();
     });
 
-    it('lets a failed read fail the create (nothing has been pushed yet)', async () => {
+    it('reuses it for a Work from before the record when it holds a commit of the template', async () => {
+        const sign = 'it holds commit 1a2b3c4 of the template ever-works/directory-web-template';
+
+        const decision = await decideExistingWebsiteRepository(
+            work(UNRECORDED),
+            foundReads({ sign }),
+        );
+
+        expect(decision).toMatchObject({ action: 'reuse', proven: false });
+        expect((decision as { note: string }).note).toContain(sign);
+    });
+
+    it('reuses it for a Work from before the record that already had a website, before asking GitHub', async () => {
+        const read = foundReads({ earlier: 'an earlier run of this Work finished' });
+
+        const decision = await decideExistingWebsiteRepository(work(UNRECORDED), read);
+
+        expect(decision).toMatchObject({ action: 'reuse', proven: false });
+        expect((decision as { note: string }).note).toContain(
+            'this Work already had it: an earlier run of this Work finished',
+        );
+        expect(read.isEmpty).not.toHaveBeenCalled();
+        expect(read.templateSign).not.toHaveBeenCalled();
+    });
+
+    it('does not take what the Work had before for a repository other than the one it recorded', async () => {
+        const read = foundReads({ earlier: 'an earlier run of this Work finished' });
+        const moved = work({
+            repo: 'tools-site',
+            websiteRepositoryFullName: `${ORG}/tools-website`,
+            websiteRepositoryId: '987654321',
+        });
+
+        const decision = await decideExistingWebsiteRepository(moved, read);
+
+        expect(decision).toEqual({ action: 'taken' });
+        expect(read.earlierWebsite).not.toHaveBeenCalled();
+    });
+
+    // Develop reused any found repository no other Work named, so a run wrote into somebody's
+    // own repository that only had the website's name.
+    it('never takes a repository that only shares the name for a Work made in the app', async () => {
         await expect(
-            decideExistingWebsiteRepository(
-                work({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
-                reads({ others: new Error('db down') }),
-            ),
-        ).rejects.toThrow('db down');
+            decideExistingWebsiteRepository(work(UNRECORDED), foundReads()),
+        ).resolves.toEqual({ action: 'taken' });
+    });
+
+    it('gives an imported Work its own name instead of a repository that only shares the name', async () => {
+        const imported = work({
+            ...UNRECORDED,
+            sourceRepository: { owner: 'mara', repo: 'bakeries' },
+        });
+
+        await expect(decideExistingWebsiteRepository(imported, foundReads())).resolves.toEqual({
+            action: 'rename',
+        });
+    });
+
+    it.each([
+        ['the other Works', { others: new Error('db down') }, 'db down'],
+        [
+            'the emptiness',
+            { empty: Object.assign(new Error('rate limited'), { status: 429 }) },
+            'rate limited',
+        ],
+        [
+            'the template signs',
+            { sign: Object.assign(new Error('bad gateway'), { status: 502 }) },
+            'bad gateway',
+        ],
+        ['the earlier website', { earlier: new Error('db down') }, 'db down'],
+    ])(
+        'lets a failed read of %s fail the create (nothing has been pushed yet)',
+        async (_label, options, message) => {
+            await expect(
+                decideExistingWebsiteRepository(work(UNRECORDED), foundReads(options)),
+            ).rejects.toThrow(message);
+        },
+    );
+});
+
+describe('the refusals a found repository answers', () => {
+    it('names the repository and both ways out when it only shares the name', () => {
+        const error = websiteRepositoryTakenError('mara/bakery-website');
+
+        expect(error).toBeInstanceOf(ConflictException);
+        expect(error.getResponse()).toEqual({
+            status: 'error',
+            code: 'website_repository_not_owned',
+            message:
+                'Website repository mara/bakery-website already exists and holds nothing made for this Work, so nothing was written to it. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.',
+        });
+    });
+
+    it('says a check without an answer can be tried again, with a code and never the error text', () => {
+        const failure = Object.assign(new Error('secret-bearing URL https://x:token@host'), {
+            status: 429,
+        });
+
+        const error = websiteRepositoryCheckFailedError('mara/bakery-website', failure);
+
+        expect(error.getStatus()).toBe(503);
+        const message = (error.getResponse() as { message: string }).message;
+        expect(message).toBe(
+            'Whether website repository mara/bakery-website belongs to this Work could not be checked (HTTP 429), so nothing was written to it. Run it again in a few minutes.',
+        );
+        expect(message).not.toContain('token');
     });
 });
 

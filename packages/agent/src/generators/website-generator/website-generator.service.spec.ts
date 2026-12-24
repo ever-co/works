@@ -56,15 +56,19 @@ describe('WebsiteGeneratorService', () => {
     const createGitFacadeMock = (): jest.Mocked<GitFacadeService> =>
         ({
             cloneOrPull: jest.fn().mockResolvedValue('/tmp/template'),
+            // A repository the create made (its id came back); what a create that finds one
+            // decides is in website-generator.ownership.spec.ts.
             createRepository: jest.fn().mockResolvedValue({
                 owner: 'acme',
                 name: 'test-work-web',
                 fullName: 'acme/test-work-web',
+                id: '101',
             } as any),
             createRepositoryFromTemplate: jest.fn().mockResolvedValue({
                 owner: 'acme',
                 name: 'test-work-web',
                 fullName: 'acme/test-work-web',
+                id: '101',
             } as any),
             getCloneUrl: jest.fn().mockReturnValue('https://github.com/acme/test-work-web.git'),
             getLocalDir: jest.fn().mockReturnValue('/tmp/test-work-web'),

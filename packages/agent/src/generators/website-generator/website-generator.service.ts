@@ -16,13 +16,14 @@ import { WebsiteTemplateResolverService } from './website-template-resolver.serv
 import { assertNotAppWorkTemplateTarget } from '../../works/repository-work-guard';
 import { SiteContentWebsiteRendererService } from '../site-content/site-content-website-renderer.service';
 import {
-    decideExistingWebsiteRepository,
     GITHUB_REPOSITORY_ID,
     uniqueWebsiteRepositoryName,
+    websiteRepositoryCheckFailedError,
     websiteRepositoryNotOwnedError,
+    websiteRepositoryTakenError,
     websiteRepositoryTarget,
 } from '../../works/website-repository-ownership';
-import { WebsiteRepositoryReads } from './website-repository-reads';
+import { WebsiteRepositoryReads, type TemplateCoordinates } from './website-repository-reads';
 
 type WebsiteGenerationOptions = {
     signal?: AbortSignal;
@@ -146,6 +147,7 @@ export class WebsiteGeneratorService {
                 const websiteRepository = await this.createOwnWebsiteRepository(
                     work,
                     workOwner.id,
+                    template,
                     (name) =>
                         this.gitFacade.createRepository(
                             {
@@ -211,6 +213,7 @@ export class WebsiteGeneratorService {
         const createdWebsiteRepository = await this.createOwnWebsiteRepository(
             work,
             workOwner.id,
+            template,
             (name) =>
                 this.gitFacade.createRepositoryFromTemplate(
                     template.owner,
@@ -252,14 +255,20 @@ export class WebsiteGeneratorService {
      *   - an answer WITH an id means this call made the repository: it is recorded on the Work
      *     (the only record the Work delete accepts);
      *   - an answer WITHOUT an id means it already existed: reused only when it is provably
-     *     this Work's, or — for a Work from before the record — when no other Work names it;
-     *   - a reserved name (managed storage) another repository already carries is never reused:
-     *     the website takes this Work's `-<shortId>` name instead, once, as a data repository
-     *     does on a name collision (`EverWorksGitProvider.createRepository`).
+     *     this Work's, when it is empty, or, for a Work from before the record, when no other
+     *     Work names it and it shows it is this Work's website;
+     *   - a reserved name (managed storage) another repository already carries, or an imported
+     *     Work's name taken by somebody's own repository, is never reused: the website takes
+     *     this Work's `-<shortId>` name instead, once, as a data repository does on a name
+     *     collision (`EverWorksGitProvider.createRepository`). A Work made in the app has no
+     *     other name to take and is refused;
+     *   - a check that gets no answer fails the run before anything is pushed: the repository
+     *     is then neither missing nor free.
      */
     private async createOwnWebsiteRepository(
         work: Work,
         workOwnerId: string,
+        template: TemplateCoordinates,
         create: (name: string) => Promise<GitRepository | null>,
     ): Promise<GitRepository | null> {
         const target = websiteRepositoryTarget(work);
@@ -273,10 +282,7 @@ export class WebsiteGeneratorService {
             return found;
         }
 
-        const decision = await decideExistingWebsiteRepository(
-            work,
-            this.repositoryReads.ownership(work, workOwnerId),
-        );
+        const decision = await this.repositoryReads.decide(work, workOwnerId, template, found);
         if (decision.action === 'reuse') {
             if (!decision.proven) {
                 this.logger.warn(
@@ -287,6 +293,9 @@ export class WebsiteGeneratorService {
         }
         if (decision.action === 'refuse') {
             throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
+        }
+        if (decision.action === 'taken') {
+            throw websiteRepositoryTakenError(target.fullName);
         }
 
         // `rename`: the reserved name is taken by a repository this Work did not make.
@@ -321,6 +330,11 @@ export class WebsiteGeneratorService {
         return repository
             ? assertCreatedRepositoryTarget(repository, owner, name, 'Website repository')
             : null;
+    }
+
+    /** Built on use: the Work store is optional in the constructor. */
+    private get repositoryReads(): WebsiteRepositoryReads {
+        return new WebsiteRepositoryReads(this.gitFacade, this.workRepository);
     }
 
     /**
@@ -371,10 +385,6 @@ export class WebsiteGeneratorService {
     }
 
     /** The reads the ownership decisions make, with the credential this Work's git calls use. */
-    /** Built on use: the Work store is optional in the constructor. */
-    private get repositoryReads(): WebsiteRepositoryReads {
-        return new WebsiteRepositoryReads(this.gitFacade, this.workRepository);
-    }
 
     async initialize(
         work: Work,
