@@ -232,7 +232,7 @@ function ScheduleForm({
     );
 }
 
-interface ScheduleForm {
+interface ScheduleValues {
     enable: boolean;
     cadence: WorkScheduleCadence;
     billingMode: WorkScheduleBillingMode;
@@ -266,11 +266,11 @@ function ScheduleFormContent({
     sessionBudget: number | null;
     showPipelineSelector: boolean;
     getCadenceLabel: (cadence: WorkScheduleCadence) => string;
-    initialForm: ScheduleForm & { maxFailureBeforePause: number };
+    initialForm: ScheduleValues & { maxFailureBeforePause: number };
     t: ReturnType<typeof useTranslations<'dashboard.workDetail.schedule.card'>>;
     router: ReturnType<typeof useRouter>;
 }) {
-    const [form, setForm] = useState<ScheduleForm>(initialForm);
+    const [form, setForm] = useState<ScheduleValues>(initialForm);
     const [dirty, setDirty] = useState(false);
     const numbersToSave = useNumbersToSave();
 
