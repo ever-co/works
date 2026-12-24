@@ -98,6 +98,32 @@ describe('BudgetsUsageClient', () => {
         expect(container.textContent).toContain('openai');
     });
 
+    it('keeps room for the spent amount, so the field of a plugin moves below it on a phone', () => {
+        const props = makeProps({
+            initialBudgets: [
+                {
+                    id: 'b1',
+                    workId: 'work-1',
+                    scope: 'plugin',
+                    pluginId: 'openai',
+                    monthlyCapCents: 5000,
+                    currency: 'usd',
+                    allowOverage: false,
+                },
+            ],
+        });
+        render(<BudgetsUsageClient {...(props as any)} />);
+
+        const spent = screen.getByText(/^rowSpend/).parentElement;
+        expect(spent).toHaveClass('flex-1', 'min-w-48');
+        expect(spent?.parentElement).toHaveClass('flex-wrap');
+
+        const save = screen.getByRole('button', { name: 'saveButton' });
+        const remove = screen.getByRole('button', { name: 'deleteAria' });
+        expect(remove.parentElement).toBe(save.parentElement);
+        expect(save.parentElement).not.toBe(spent?.parentElement);
+    });
+
     it('renders the spend-by-plugin breakdown table when perPlugin is non-empty', () => {
         const props = makeProps({
             initialSummary: {
