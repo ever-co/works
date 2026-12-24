@@ -23,6 +23,15 @@ export function isWorkDetailPath(pathname: string): boolean {
     return getWorkIdFromPath(pathname) !== null;
 }
 
+/** The part of a Work a page belongs to, such as `items` or `settings`: `null` on its first page. */
+export function getWorkPart(pathname: string): string | null {
+    if (!isWorkDetailPath(pathname)) {
+        return null;
+    }
+
+    return getPathSegments(pathname)[2] ?? null;
+}
+
 export function replaceWorkIdInPath(pathname: string, nextWorkId: string): string | null {
     const trimmedWorkId = nextWorkId.trim();
     if (!trimmedWorkId) {
