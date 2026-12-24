@@ -91,4 +91,25 @@ describe('WorkSwitcher: the current Work status in the header', () => {
         expect(trigger).not.toBeNull();
         expect(trigger).toContainElement(screen.getByText('Fehler'));
     });
+
+    it('leaves the name of the Work most of the room on a phone, and cuts it at its end', () => {
+        renderSwitcher(exampleWork());
+
+        const field = screen.getByRole('combobox');
+        expect(field).toHaveValue('Example tools');
+        expect(field).toHaveAttribute('dir', 'ltr');
+        expect(field).toHaveClass('truncate');
+        expect(field.parentElement).toHaveClass(
+            'gap-1.5',
+            'px-2',
+            '@md/main:gap-2',
+            '@md/main:px-3',
+        );
+    });
+
+    it('lays a Hebrew name out from the right', () => {
+        renderSwitcher({ ...exampleWork(), name: 'כלים לדוגמה' });
+
+        expect(screen.getByRole('combobox')).toHaveAttribute('dir', 'rtl');
+    });
 });
