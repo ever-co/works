@@ -38,6 +38,7 @@ const {
     syncUpstreamMock,
     retryUpstreamReadinessMock,
     syncDataMock,
+    deleteWorkMock,
 } = vi.hoisted(() => ({
     getAuthFromCookieMock: vi.fn(),
     checkGitProviderConnectionMock: vi.fn(),
@@ -50,6 +51,7 @@ const {
     syncUpstreamMock: vi.fn(),
     retryUpstreamReadinessMock: vi.fn(),
     syncDataMock: vi.fn(),
+    deleteWorkMock: vi.fn(),
 }));
 
 vi.mock('@/lib/auth', () => ({
@@ -74,6 +76,7 @@ vi.mock('@/lib/api', () => ({
         syncUpstream: syncUpstreamMock,
         retryUpstreamReadiness: retryUpstreamReadinessMock,
         syncData: syncDataMock,
+        delete: deleteWorkMock,
     },
     itemsGeneratorAPI: {
         generate: itemsGenerateMock,
@@ -94,6 +97,7 @@ vi.mock('@/lib/api/server-api', () => ({
 vi.mock('next-intl/server', () => ({
     getTranslations: async () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${JSON.stringify(values)}` : key,
+    getLocale: async () => 'en',
 }));
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
@@ -1239,5 +1243,41 @@ describe('syncWorkData — revalidates only a sync that changed something', () =
         await syncWorkData('work-1');
 
         expect(revalidatePath).not.toHaveBeenCalled();
+    });
+});
+
+describe('deleteWork — the repositories that stay on GitHub', () => {
+    const WORK_ID = '11111111-1111-4111-8111-111111111111';
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        getAuthFromCookieMock.mockResolvedValue({ id: 'user-1', username: 'qa-user' });
+    });
+
+    it('names each of them in one note', async () => {
+        deleteWorkMock.mockResolvedValue({
+            status: 'success',
+            kept_repositories: ['marie/recipes-data', 'marie/recipes'],
+        });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID, { delete_data_repository: true });
+
+        const names = '\u2066marie/recipes-data\u2069 and \u2066marie/recipes\u2069';
+        expect(result).toMatchObject({
+            success: true,
+            message: 'deleteSuccess',
+            keptRepositoriesNote: `deleteKeptRepositories:${JSON.stringify({ count: 2, names })}`,
+        });
+    });
+
+    it('adds no note when the API kept none, or does not say', async () => {
+        deleteWorkMock.mockResolvedValue({ status: 'success' });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID);
+
+        expect(result).toMatchObject({ success: true, message: 'deleteSuccess' });
+        expect(result.keptRepositoriesNote).toBeUndefined();
     });
 });

@@ -525,6 +525,8 @@ export interface DeleteWorkResponse {
     slug: string;
     message: string;
     deleted_repositories?: string[];
+    /** `owner/name` of each repository the person asked to delete that stays on GitHub. */
+    kept_repositories?: string[];
     /**
      * APW-01 T39 (FR-40a, ACC-NEG-07) — `true` when the App runtime took the removal
      * over: the Work stays (it reads **Deleting…**) until it reports back. Absent on

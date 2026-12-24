@@ -26,6 +26,9 @@ import { useWorkPermissions } from '../WorkDetailContext';
 import { TriangleAlertIcon } from 'lucide-react';
 import { getWorkCapabilities, isRepositoryWorkKind } from '@ever-works/contracts';
 
+/** A sentence about a repository that stays needs longer than the four seconds of a plain toast. */
+const KEPT_REPOSITORIES_TOAST_MS = 12_000;
+
 type GeneratedRepositoryRole = 'data' | 'work' | 'website';
 
 /** `owner/name` as the API resolves it: the recorded repository, else the name after the slug. */
@@ -76,7 +79,8 @@ function RepositoryBoxDescription({ text, fullName }: { text: string; fullName: 
  * Every other kind keeps the legacy three-checkbox dialog: the kind's provisioned
  * roles still decide which boxes exist (`WORK_KIND_CAPABILITIES`), and the legacy
  * `delete_website_repository` / `delete_markdown_repository` flags are still what
- * they always were for them. Each box names its repository.
+ * they always were for them. Each box names its repository, and the API deletes it
+ * only with the proof that this Work created it; the toast names the ones that stay.
  */
 export function DeleteComponent({ work }: { work: Work }) {
     const permissions = useWorkPermissions();
@@ -223,7 +227,15 @@ export function DeleteComponent({ work }: { work: Work }) {
             const result = await deleteWork(work.id, payload);
 
             if (result.success) {
-                toast.success(result.message || t('deleteSuccess'));
+                const message = result.message || t('deleteSuccess');
+                if (result.keptRepositoriesNote) {
+                    toast.success(message, {
+                        description: result.keptRepositoriesNote,
+                        duration: KEPT_REPOSITORIES_TOAST_MS,
+                    });
+                } else {
+                    toast.success(message);
+                }
                 router.push(ROUTES.DASHBOARD_WORKS);
             } else {
                 toast.error(result.error || t('deleteFailed'));

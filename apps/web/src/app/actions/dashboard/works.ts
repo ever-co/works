@@ -61,10 +61,11 @@ import {
     workRegeneratesReadmeOnSave,
 } from '@/lib/works/work-settings-update.shared';
 import { acceptanceCheckSchema } from '@/lib/works/acceptance-checks.shared';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { revalidatePath } from 'next/cache';
 import { ROUTES } from '@/lib/constants';
 import { redirect } from 'next/navigation';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { sanitizeName, sanitizeDescription, sanitizePrompt } from '@/lib/utils/sanitize';
 import { targetKeywordsFor } from '@/lib/works/target-keywords.shared';
 import {
@@ -1058,6 +1059,19 @@ export async function getAppDeletionPreview(workId: string): Promise<{
     }
 }
 
+/** One sentence about the repositories the person asked to delete that stay on GitHub. */
+async function describeKeptRepositories(fullNames: string[]): Promise<string | undefined> {
+    if (fullNames.length === 0) {
+        return undefined;
+    }
+
+    const t = await getTranslations('actions.works');
+    const locale = await getLocale();
+    const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+    const names = list.format(fullNames.map(isolateLeftToRight));
+    return t('deleteKeptRepositories', { count: fullNames.length, names });
+}
+
 export async function deleteWork(workId: string, options?: DeleteWorkDto) {
     // Security: verify authentication at the server-action boundary.
     const user = await getAuthFromCookie();
@@ -1095,6 +1109,7 @@ export async function deleteWork(workId: string, options?: DeleteWorkDto) {
             success: true,
             deleting,
             message: deleting ? t('deletePending') : t('deleteSuccess'),
+            keptRepositoriesNote: await describeKeptRepositories(result?.kept_repositories ?? []),
         };
     } catch (error) {
         console.error('Failed to delete Work:', error);

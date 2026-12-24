@@ -29,6 +29,7 @@ vi.mock('../WorkDetailContext', () => ({
     useWorkPermissions: () => ({ canDelete: true }),
 }));
 
+import { toast } from 'sonner';
 import { DeleteComponent } from './DeleteComponent';
 import { deleteWork, getAppDeleteTarget, getAppDeletionPreview } from '@/app/actions/dashboard';
 import type { AppDeletionPreviewResponse } from '@/lib/api/work';
@@ -179,6 +180,15 @@ describe('DeleteComponent — the name of each repository a box deletes', () => 
         },
     } as unknown as Work;
 
+    async function deleteRecipes(): Promise<void> {
+        render(<DeleteComponent work={RECIPES} />);
+        await openDeleteDialog();
+        fireEvent.click(screen.getByRole('checkbox', { name: /deleteDataRepository/ }));
+        confirmWorkName('Recipes');
+        fireEvent.click(screen.getByText('deleteConfirmButton'));
+        await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    }
+
     beforeEach(() => {
         vi.clearAllMocks();
     });
@@ -199,6 +209,31 @@ describe('DeleteComponent — the name of each repository a box deletes', () => 
         });
     });
 
+    it('says in the toast which repository stays on GitHub', async () => {
+        vi.mocked(deleteWork).mockResolvedValue({
+            success: true,
+            message: 'Work deleted',
+            keptRepositoriesNote: 'marie-kitchen/recipes-data stays on GitHub',
+        } as never);
+
+        await deleteRecipes();
+
+        expect(toast.success).toHaveBeenCalledWith(
+            'Work deleted',
+            expect.objectContaining({ description: 'marie-kitchen/recipes-data stays on GitHub' }),
+        );
+    });
+
+    it('keeps the plain toast when nothing stays', async () => {
+        vi.mocked(deleteWork).mockResolvedValue({
+            success: true,
+            message: 'Work deleted',
+        } as never);
+
+        await deleteRecipes();
+
+        expect(toast.success).toHaveBeenCalledWith('Work deleted');
+    });
 });
 
 /**
