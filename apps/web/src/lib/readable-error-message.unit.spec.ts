@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error';
 import { describe, expect, it } from 'vitest';
 import { hiddenServerError, hiddenServerRenderError } from './__tests__/hidden-server-error';
 import { isHiddenServerError, readableErrorMessage } from './readable-error-message';
@@ -34,6 +37,23 @@ describe('readableErrorMessage', () => {
         });
         expect(readableErrorMessage(notFound, FALLBACK)).toBe(FALLBACK);
         expect(readableErrorMessage(redirect, FALLBACK)).toBe(FALLBACK);
+    });
+
+    it("gives the page's text when the web server's answer can't be read", () => {
+        const text = 'An unexpected response was received from the server.';
+        const nextFile = createRequire(import.meta.url).resolve(
+            'next/dist/client/components/router-reducer/reducers/server-action-reducer',
+        );
+        expect(readFileSync(nextFile, 'utf8')).toContain(`'${text}'`);
+
+        expect(readableErrorMessage(new Error(text), FALLBACK)).toBe(FALLBACK);
+    });
+
+    it("gives the page's text when the page is older than the web server", () => {
+        const error = new UnrecognizedActionError(
+            'Server Action "4f1c" was not found on the server. \nRead more: https://nextjs.org/docs',
+        );
+        expect(readableErrorMessage(error, FALLBACK)).toBe(FALLBACK);
     });
 
     it("gives the page's text for React's text without a digest, or inside another text", () => {
