@@ -853,6 +853,65 @@ describe('WorkLifecycleService.deleteWork — the website repository goes only w
         expect(result.message).toContain('GitHub could not be asked about it (HTTP 502)');
     });
 
+    it('names the website it recorded under another account, which stays, next to the one it resolves to now', async () => {
+        const { service, mocks } = makeService({
+            ...directoryWork(),
+            // Recorded under Mara's own account; the Work resolves to the studio's now.
+            websiteRepositoryFullName: 'mara-lind/best-tools-website',
+            websiteRepositoryId: '4242',
+            getRepoOwner: () => 'mara-lind-studio',
+        });
+
+        const result = await service.deleteWork('w-dir', WEBSITE_ONLY, user);
+
+        expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
+        expect(result.status).toBe('success');
+        expect(result.deleted_repositories).toEqual([]);
+        expect(result.kept_repositories).toEqual([
+            { repository: 'mara-lind-studio/best-tools-website', reason: 'not_proven' },
+            { repository: 'mara-lind/best-tools-website', reason: 'recorded_under_another_name' },
+        ]);
+        expect(result.message).toContain(
+            'mara-lind/best-tools-website (kept: this Work recorded it as its website under another account or name than the one it uses now)',
+        );
+    });
+
+    it('says to ask support for a website it recorded under another name in the platform organization', async () => {
+        const { service, mocks } = makeService(
+            managedWork({
+                websiteRepositoryFullName: 'ever-works-cloud/tools-2025',
+                websiteRepositoryId: '4242',
+            }),
+        );
+
+        const result = await service.deleteWork('w-managed-site', WEBSITE_ONLY, user);
+
+        expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(result.kept_repositories).toEqual([
+            { repository: 'ever-works-cloud/tools-website', reason: 'platform_storage' },
+            { repository: 'ever-works-cloud/tools-2025', reason: 'platform_storage' },
+        ]);
+    });
+
+    it('names no recorded website when the caller keeps the website repository', async () => {
+        const { service } = makeService({
+            ...directoryWork(),
+            websiteRepositoryFullName: 'mara-lind/best-tools-website',
+            websiteRepositoryId: '4242',
+            getRepoOwner: () => 'mara-lind-studio',
+        });
+
+        const result = await service.deleteWork(
+            'w-dir',
+            { ...WEBSITE_ONLY, delete_website_repository: false },
+            user,
+        );
+
+        expect(result).not.toHaveProperty('kept_repositories');
+        expect(result.message).not.toContain('mara-lind/best-tools-website');
+    });
+
     it('asks nothing when the caller keeps the website repository anyway', async () => {
         const { service, mocks } = makeService(managedWork());
 

@@ -130,6 +130,7 @@ import {
 import {
     decideWebsiteRepositoryDeletion,
     hasWebsiteRepositoryReservation,
+    websiteRecordedUnderAnotherName,
     type WebsiteRepositoryDeletionDecision,
     type WebsiteRepositoryOwnershipReads,
 } from '@src/works/website-repository-ownership';
@@ -3181,6 +3182,11 @@ export class WorkLifecycleService {
                     keptRepositories.push(websiteRoleRemoval.kept);
                 }
             }
+            const recordedWebsite = this.keptRecordedWebsite(work, deleteWorkDto);
+            if (recordedWebsite) {
+                keptNotes.push(`${recordedWebsite.repository} (kept: ${RECORDED_WEBSITE_KEPT})`);
+                keptRepositories.push(recordedWebsite);
+            }
 
             // APW-01 T39 / FR-40a: the App runtime owns the removal from here. The
             // Work row stays (it reads **Deleting…**) and the local checkouts stay
@@ -3697,6 +3703,28 @@ export class WorkLifecycleService {
     }
 
     /**
+     * The website repository this Work recorded making under another account or name than the
+     * one it resolves to now, when the person asked for the website's delete. The delete
+     * removes only the repository the Work resolves to, so this one stays and the answer names
+     * it; in the platform's own organization as `platform_storage`, which only support clears.
+     */
+    private keptRecordedWebsite(work: Work, dto: DeleteWorkDto): KeptRepositoryDto | null {
+        if (isAppWorkKind(work.kind)) return null;
+        const hasWebsite = hasRepositoryRole(work, 'website');
+        const asked = this.websiteRoleRemoval(work, dto).remove;
+        if (!hasWebsite || !asked) return null;
+
+        const repository = websiteRecordedUnderAnotherName(work);
+        if (!repository) return null;
+        const [owner, repo] = repository.split('/');
+        const target = { owner, repo, fullName: repository };
+        if (isInOrganization(target, config.everWorks.git.getOrg())) {
+            return { repository, reason: 'platform_storage' };
+        }
+        return { repository, reason: 'recorded_under_another_name' };
+    }
+
+    /**
      * May the Work delete remove the `website` role's repository? {@link websiteRoleRemoval}
      * first (the caller's flag; an App Work's own rule), then — for every kind but `app` —
      * ownership: the website repository is named after the slug, a slug is unique per account
@@ -3858,6 +3886,9 @@ function withDeleteNotes(base: string, notes: string[]): string {
     }
     return `${base}. Kept: ${notes.join('; ')}.`;
 }
+
+const RECORDED_WEBSITE_KEPT =
+    'this Work recorded it as its website under another account or name than the one it uses now';
 
 /** Absent when every repository asked for was deleted, so that answer keeps its shape. */
 function keptRepositoriesField(

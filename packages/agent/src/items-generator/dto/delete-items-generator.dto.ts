@@ -69,9 +69,17 @@ export class DeleteWorkDto {
  *     where the caller cannot delete it;
  *   - `not_confirmed`: GitHub does not answer for it or did not delete it, so it may still be
  *     there.
+ *   - `recorded_under_another_name`: this Work recorded it as its website under another account
+ *     or name than the one it uses now, so the delete leaves it.
+ *
+ * A reader that does not know a reason still names the repository.
  */
 export type KeptRepositoryReason =
-    'not_proven' | 'used_by_another_work' | 'platform_storage' | 'not_confirmed';
+    | 'not_proven'
+    | 'used_by_another_work'
+    | 'platform_storage'
+    | 'not_confirmed'
+    | 'recorded_under_another_name';
 
 export interface KeptRepositoryDto {
     /** `owner/name`. */
