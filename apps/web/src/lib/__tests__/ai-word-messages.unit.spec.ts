@@ -12,6 +12,7 @@ const OTHER_WORDS: Record<string, RegExp> = {
     he: /בינה ה?מלאכותית/,
     hi: /एआई/,
     it: ENGLISH_ABBREVIATION,
+    pl: /przez SI(?!\w)|sztuczn\w+ inteligencj/,
     pt: ENGLISH_ABBREVIATION,
     ru: ENGLISH_ABBREVIATION,
     tr: /(?<![A-Za-z])(AI|YZ)(?![A-Za-z])|[Yy]apay [Zz]eka/,
