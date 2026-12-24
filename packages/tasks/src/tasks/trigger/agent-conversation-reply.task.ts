@@ -187,6 +187,7 @@ export const agentConversationReplyTask = task<
             const conversationContext = context.recent.map((message) => ({
                 author: `${message.authorType ?? 'user'}:${message.authorId ?? message.role}`,
                 body: message.content,
+                files: message.attachments ?? undefined,
                 createdAt:
                     typeof message.createdAt === 'string'
                         ? message.createdAt
@@ -212,6 +213,7 @@ export const agentConversationReplyTask = task<
                 kind: 'chat',
                 conversationMessageId: payload.triggeringMessageId,
                 immediateInput,
+                attachedFiles: context.triggering.attachments ?? undefined,
                 conversationContext,
                 scopeContext,
             });

@@ -23,7 +23,7 @@ The `@ever-works/agent` package is the core logic layer of the Ever Works platfo
 
 ## Module Structure
 
-The package is organized into 20 sub-module works, each published as a separate export path:
+The package is organized into 20 sub-module folders, each published as a separate export path:
 
 ```
 packages/agent/src/
@@ -234,7 +234,7 @@ cd packages/agent && pnpm test:watch
 cd packages/agent && pnpm test:cov
 ```
 
-Jest is configured with `moduleNameMapper` entries that resolve `@ever-works/plugin` and `@ever-works/contracts` to their source works, avoiding the need to build workspace dependencies before running tests.
+Jest is configured with `moduleNameMapper` entries that resolve `@ever-works/plugin` and `@ever-works/contracts` to their source folders, avoiding the need to build workspace dependencies before running tests.
 
 ## Usage Examples
 

@@ -8761,6 +8761,7 @@
                     "categoriesRequired": "Selecciona al menos una categoría",
                     "tags": "Etiquetas",
                     "tagPlaceholder": "Agrega una etiqueta y presiona Enter",
+                    "removeTag": "Quitar la etiqueta {tag}",
                     "slug": "Slug (Opcional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificador compatible con URL. Se generará automáticamente si se deja vacío",
@@ -8799,6 +8800,8 @@
                 },
                 "editDisplay": "Editar visualización",
                 "editDisplayDescription": "Alterna el estado destacado y establece el orden de visualización.",
+                "editTags": "Editar etiquetas",
+                "editTagsDescription": "Agrega o quita etiquetas. Un elemento también puede quedarse sin etiquetas.",
                 "editContent": "Editar contenido",
                 "editContentDescription": "Edita el cuerpo en formato Markdown para este elemento. Se escribe en '<slug>'.md en el repositorio de datos.",
                 "editContentSuccess": "Contenido del elemento actualizado.",
@@ -14004,6 +14007,7 @@
             "settingsSaved": "Configuración guardada correctamente",
             "noSettings": "Este complemento no tiene configuración personalizable",
             "couldNotLoad": "No se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
+            "notSavedCouldNotLoad": "No se guardó tu configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",
@@ -15816,7 +15820,8 @@
             "title": "Algo salió mal",
             "description": "Ocurrió un error inesperado. Por favor, intenta de nuevo o contacta con soporte si el problema persiste.",
             "errorId": "ID de error",
-            "tryAgain": "Intentar de nuevo"
+            "tryAgain": "Intentar de nuevo",
+            "tryingAgain": "Intentándolo de nuevo…"
         }
     },
     "metadata": {

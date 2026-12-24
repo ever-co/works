@@ -370,7 +370,7 @@ Measured with `bootstrap({ force: true })` over the real `packages/plugins` dire
 
 ### Discovery Paths
 
-The loader scans these works for plugin packages:
+The loader scans these folders for plugin packages:
 
 ```
 ./plugins
@@ -380,7 +380,7 @@ The loader scans these works for plugin packages:
 ../../packages/plugins
 ```
 
-Each subwork is checked for a `package.json` with an `everworks.plugin` manifest.
+Each subfolder is checked for a `package.json` with an `everworks.plugin` manifest.
 
 ### Dependency Resolution
 

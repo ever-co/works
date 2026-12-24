@@ -17,6 +17,7 @@ import {
 import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
+import { tagsAfterEdit } from './item-tags';
 
 const MAX_SLUG_VARIANTS = 100;
 
@@ -700,6 +701,7 @@ export class ItemSubmissionService {
             const itemUpdates: {
                 featured?: boolean;
                 order?: number;
+                tags?: ItemData['tags'];
                 source_url?: string;
                 health?: { status: 'unchecked' };
                 source_validation?: undefined;
@@ -712,6 +714,10 @@ export class ItemSubmissionService {
 
             if (updateItemDto.order !== undefined && updateItemDto.order !== null) {
                 itemUpdates.order = updateItemDto.order;
+            }
+
+            if (Array.isArray(updateItemDto.tags)) {
+                itemUpdates.tags = tagsAfterEdit(existingItem.tags, updateItemDto.tags);
             }
 
             if (updateItemDto.source_url !== undefined) {

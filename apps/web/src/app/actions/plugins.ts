@@ -18,12 +18,20 @@ import {
     type ComposioTrigger,
     type CreateComposioTriggerInput,
 } from '@/lib/api/plugins-capabilities/composio-triggers';
+import { ApiResponseError } from '@/lib/api/server-api';
 import { revalidatePath } from 'next/cache';
 
 export interface ActionResult<T = unknown> {
     success: boolean;
     data?: T;
     error?: string;
+    /** The reason the API named, for a text in the page language. */
+    code?: string;
+}
+
+function codeOf(error: unknown): string | undefined {
+    if (!(error instanceof ApiResponseError)) return undefined;
+    return error.code;
 }
 
 /**
@@ -89,6 +97,7 @@ export async function updatePluginSettings(
         return {
             success: false,
             error: error instanceof Error ? error.message : 'Failed to update plugin settings',
+            code: codeOf(error),
         };
     }
 }
@@ -157,6 +166,7 @@ export async function updateWorkPluginSettings(
         return {
             success: false,
             error: error instanceof Error ? error.message : 'Failed to update Work plugin settings',
+            code: codeOf(error),
         };
     }
 }

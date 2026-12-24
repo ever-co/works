@@ -66,7 +66,7 @@ turbo build --filter=@ever-works/agent
 turbo build --filter=@ever-works/plugin
 ```
 
-The `build` task in `turbo.json` declares `"dependsOn": ["^build"]`, which means Turborepo automatically builds dependencies before their consumers. Output works (`dist/`, `build/`, `.next/`) are cached.
+The `build` task in `turbo.json` declares `"dependsOn": ["^build"]`, which means Turborepo automatically builds dependencies before their consumers. Output folders (`dist/`, `build/`, `.next/`) are cached.
 
 ### Build Order
 
@@ -325,7 +325,7 @@ chore: bump turbo to 2.8.12
 
 ## Database Migrations
 
-When modifying TypeORM entities, generate and run migrations from the `apps/api/` work:
+When modifying TypeORM entities, generate and run migrations from the `apps/api/` folder:
 
 ```bash
 cd apps/api

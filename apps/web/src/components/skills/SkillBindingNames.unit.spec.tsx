@@ -94,6 +94,18 @@ describe('targets in the bindings of a Skill', () => {
         expect(loadOptions.mock.calls.map(([type]) => type).sort()).toEqual(['agent', 'work']);
     });
 
+    it('shows a name in the text font and only a short id in the code font', async () => {
+        loadOptions.mockImplementation(async (type: string) => OPTIONS[type] ?? []);
+
+        renderWith([
+            binding('b1', 'work', 'work-balcony-1'),
+            binding('b2', 'agent', 'agent-of-someone-else'),
+        ]);
+
+        expect(await screen.findByText('Balcony Gardens')).not.toHaveClass('font-mono');
+        expect(screen.getByText('agent-of…')).toHaveClass('font-mono');
+    });
+
     it('keeps the short ids when the lists cannot be read', async () => {
         loadOptions.mockRejectedValue(new Error('offline'));
 
