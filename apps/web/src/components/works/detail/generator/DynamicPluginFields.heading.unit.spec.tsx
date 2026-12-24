@@ -4,6 +4,7 @@ import type { FormFieldDefinition, FormFieldGroup } from '@/lib/api/types-only';
 import { DynamicPluginFields } from './DynamicPluginFields';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 
 const FIELDS: FormFieldDefinition[] = [
     { name: 'region', type: 'text', label: 'Region', group: 'open' },

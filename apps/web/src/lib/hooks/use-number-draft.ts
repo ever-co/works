@@ -2,6 +2,7 @@ import { useLocale } from 'next-intl';
 import {
     numberDraftText,
     readTypedNumber,
+    readWholeNumber,
     steppedNumber,
     withPossibleReading,
     type TypedNumber,
@@ -25,9 +26,11 @@ interface NumberDraftOptions {
     step?: number;
     /** A number outside `min` and `max` becomes the nearest one inside while it is typed. */
     staysInside?: boolean;
-    /** Which numbers the field can take. An unclear `1.234` with one possible reading is clear. */
+    /** The field takes no decimals. */
+    isWhole?: boolean;
+    /** Which numbers the field can take. `1.234` is the thousand where 1.234 is not one of them. */
     isPossible?: (value: number) => boolean;
-    onEdit?: (text: string) => void;
+    onEdit?: (text: string, typed: TypedNumber) => void;
 }
 
 const EVERY_NUMBER = () => true;
@@ -41,15 +44,20 @@ export function useNumberDraft({
     max = Infinity,
     step = 1,
     staysInside = false,
+    isWhole = false,
     isPossible = EVERY_NUMBER,
     onEdit,
 }: NumberDraftOptions = {}) {
     const locale = useLocale();
     const inputMode = min < 0 ? 'text' : 'decimal';
+    const read = (draft: string): TypedNumber => {
+        if (isWhole) return readWholeNumber(draft, locale, unit);
+        return withPossibleReading(readTypedNumber(draft, locale, unit), isPossible);
+    };
     const inside = (value: number) => Math.min(max, Math.max(min, value));
     return useTypedDraft<TypedNumber>(
         {
-            read: (draft) => withPossibleReading(readTypedNumber(draft, locale, unit), isPossible),
+            read,
             textOf: (value) => numberDraftText(value, locale),
             stepFrom: (typed, direction) => {
                 const next = steppedNumber(typed, SIGN_OF_A_STEP[direction] * step, min);

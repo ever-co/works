@@ -5,11 +5,11 @@ import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 
 import { PluginSettingsField } from './PluginSettingsField';
-import { UnreadableNumber } from './unreadable-number';
 
 const BUDGET = { type: 'number', title: 'Budget' };
 const SCALE = { type: 'number', title: 'Scale', default: 1, minimum: 0.5, maximum: 3 };
@@ -63,8 +63,6 @@ describe('PluginNumberField', () => {
         ['de', BUDGET, '250', 250],
         ['de', SCALE, '1,5', 1.5],
         ['de', TIMEOUT, '1.500', 1500],
-        ['de', RETRIES, '1.234', 1234],
-        ['en', RETRIES, '7', 7],
         ['de', TEMPERATURE, '0,7', 0.7],
         ['de', SIMILARITY, '0,125', 0.125],
         ['en', SIMILARITY, '0.125', 0.125],
@@ -78,6 +76,24 @@ describe('PluginNumberField', () => {
         await userEvent.tab();
 
         expect(field).toHaveDisplayValue(typed);
+        expect(onChange).toHaveBeenLastCalledWith(number);
+        expect(screen.queryByTestId('number-choice')).toBeNull();
+    });
+
+    it.each([
+        ['de', '1.000', 1000],
+        ['en', '1.000', 1000],
+        ['de', '1.234', 1234],
+        ['en', '1,234', 1234],
+        ['en', '7', 7],
+    ])('on a %s page shows the whole number that %s means', async (locale, typed, number) => {
+        const { onChange, field, type } = openField(locale, RETRIES);
+
+        await type(typed);
+        expect(onChange).toHaveBeenLastCalledWith(number);
+        await userEvent.tab();
+
+        expect(field).toHaveDisplayValue(String(number));
         expect(onChange).toHaveBeenLastCalledWith(number);
         expect(screen.queryByTestId('number-choice')).toBeNull();
     });
@@ -103,6 +119,16 @@ describe('PluginNumberField', () => {
         expect(onChange).toHaveBeenLastCalledWith(1234);
         expect(field).toHaveDisplayValue('1234');
         expect(screen.queryByTestId('number-choice')).toBeNull();
+    });
+
+    it('asks about 1.000 where only the 1 is inside the limits', async () => {
+        const { onChange, type } = openField('de', SCALE);
+
+        await type('1.000');
+        await userEvent.tab();
+
+        expect(onChange).toHaveBeenLastCalledWith(new UnreadableNumber('1.000'));
+        expect(screen.getByTestId('number-choice')).toBeInTheDocument();
     });
 
     it.each([
@@ -140,13 +166,16 @@ describe('PluginNumberField', () => {
         expect(openField('de', TIMEOUT, 30_000).field).toHaveDisplayValue('30000');
     });
 
-    it('hands over nothing for a default that is only looked at', async () => {
-        const { onChange, field } = openField('de', TOKENS);
+    it.each([
+        ['a number', TOKENS, '4096'],
+        ['a whole number', RETRIES, '3'],
+    ])('hands over nothing for %s that is only looked at', async (_, schema, shown) => {
+        const { onChange, field } = openField('de', schema);
 
         await userEvent.click(field);
         await userEvent.tab();
 
-        expect(field).toHaveDisplayValue('4096');
+        expect(field).toHaveDisplayValue(shown);
         expect(onChange).not.toHaveBeenCalled();
     });
 

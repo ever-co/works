@@ -6,7 +6,11 @@ import { describe, expect, it, vi } from 'vitest';
 import type { FormFieldDefinition } from '@/lib/api/types-only';
 import { DynamicPluginFields } from './DynamicPluginFields';
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({
+    useLocale: () => 'de',
+    useTranslations: () => (key: string) => key,
+}));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 
 /** Some plugins load large packages the first time. */
 const LOADING_TIME = 120_000;
