@@ -194,6 +194,8 @@ Once conflicts are resolved, the import creates/updates:
 3. **Repository data** — clones the data repo, writes items, categories, tags, collections, comparisons, site config, and markdown templates, then commits and pushes
 4. **User plugins** — upserts plugin configurations
 
+When you import into a new account, the data repository of a Work usually lives under your old Git login and cannot be found. When the clone answers that the repository does not exist, the import creates a private `<short name>-data` repository under the Git account you connected, the way a first generation does, and the Work moves to that account. It never writes into a repository of that name that already exists there, unless an earlier import of the same Work created it and stopped before the content arrived. Any other clone failure, such as no answer or a refused connection, creates nothing. When the content of a Work stays in the file, the result says so, with what to do next, and names every repository the import created.
+
 ### Agents, Skills and Tasks
 
 Importing an export, or pulling a GitHub Sync repository, also restores the Agents, Skills and Tasks it contains, after your Works:
@@ -228,7 +230,7 @@ POST /api/account/import/apply
 }
 ```
 
-**Response**: `ImportResult` with counts of created/updated/skipped works, imported plugins, imported and skipped Agents, Skills and Tasks, and any warnings or errors. The warnings and errors are in English in every language of the app.
+**Response**: `ImportResult` with counts of created/updated/skipped works, imported plugins, imported and skipped Agents, Skills and Tasks, the data repositories it created (`createdRepositories`), the Works whose content stayed in the file (`worksWithoutContent`), and any warnings or errors. The warnings and errors are in English in every language of the app.
 
 ## GitHub Sync
 
