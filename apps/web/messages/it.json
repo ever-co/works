@@ -13857,6 +13857,7 @@
             "cancel": "Annulla",
             "missingRequiredFields": "Campi obbligatori mancanti: {fields}",
             "invalidNumbers": "Inserisci un numero valido: {fields}",
+            "wholeNumbersNeeded": "Inserisci un numero intero: {fields}",
             "saveError": "Impossibile salvare le impostazioni. Riprova.",
             "enableFirstToSave": "Abilita prima questo plugin, poi salva le sue impostazioni.",
             "goToPluginSettings": "Vai alle impostazioni del plugin",

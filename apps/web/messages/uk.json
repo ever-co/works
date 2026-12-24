@@ -13857,6 +13857,7 @@
             "cancel": "Скасувати",
             "missingRequiredFields": "Відсутні обов'язкові поля: {fields}",
             "invalidNumbers": "Введіть коректне число: {fields}",
+            "wholeNumbersNeeded": "Введіть ціле число: {fields}",
             "saveError": "Не вдалося зберегти налаштування. Спробуйте ще раз.",
             "enableFirstToSave": "Спочатку увімкніть цей плагін, а потім збережіть його налаштування.",
             "goToPluginSettings": "Перейти до налаштувань плагіна",

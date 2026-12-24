@@ -13857,6 +13857,7 @@
             "cancel": "취소",
             "missingRequiredFields": "누락된 필수 필드: {fields}",
             "invalidNumbers": "올바른 숫자를 입력하세요: {fields}",
+            "wholeNumbersNeeded": "정수를 입력하세요: {fields}",
             "saveError": "설정 저장 실패. 다시 시도해 주세요.",
             "enableFirstToSave": "먼저 이 플러그인을 활성화한 후 설정을 저장하세요.",
             "goToPluginSettings": "플러그인 설정으로 이동",

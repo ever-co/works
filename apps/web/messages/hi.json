@@ -13857,6 +13857,7 @@
             "cancel": "रद्द करें",
             "missingRequiredFields": "अनुपस्थित आवश्यक फ़ील्ड्स: {fields}",
             "invalidNumbers": "मान्य संख्या दर्ज करें: {fields}",
+            "wholeNumbersNeeded": "पूर्ण संख्या दर्ज करें: {fields}",
             "saveError": "सेटिंग्स सहेजने में विफल। कृपया पुनः प्रयास करें।",
             "enableFirstToSave": "पहले इस प्लगइन को सक्षम करें, फिर इसकी सेटिंग्स सहेजें।",
             "goToPluginSettings": "प्लगइन सेटिंग्स पर जाएँ",

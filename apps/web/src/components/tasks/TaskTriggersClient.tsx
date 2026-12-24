@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
@@ -62,6 +63,7 @@ import type {
     UpdateInboundTriggerInput,
 } from '@/lib/api/inbound-triggers';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import {
     isValidTriggerReplayWindow,
     MAX_TRIGGER_REPLAY_WINDOW_SEC,
@@ -103,7 +105,7 @@ interface TriggerFormState {
     targetAgentId: string;
     autoStart: InboundTriggerAutoStart;
     showOnBoard: boolean;
-    replayWindowSec: number;
+    replayWindowSec: FieldNumber;
     /** Free-text variable editor: one `key` or `key*` (required) per line. */
     variables: string;
     enabled: boolean;
@@ -277,7 +279,8 @@ export function TaskTriggersClient({
         !isSubmitting;
 
     const handleSubmit = async () => {
-        if (!canSubmit) return;
+        const { replayWindowSec } = form;
+        if (!canSubmit || !isValidTriggerReplayWindow(replayWindowSec)) return;
         setIsSubmitting(true);
         if (editing) {
             const input: UpdateInboundTriggerInput = {
@@ -290,7 +293,7 @@ export function TaskTriggersClient({
                 agentPrompt: form.agentPrompt.trim() || null,
                 autoStart: form.autoStart,
                 showOnBoard: form.showOnBoard,
-                replayWindowSec: form.replayWindowSec,
+                replayWindowSec,
                 defaultVariables: parseVariables(form.variables),
             };
             const matcher = formToMatcher(form);
@@ -313,7 +316,7 @@ export function TaskTriggersClient({
             mode: form.mode,
             autoStart: form.autoStart,
             showOnBoard: form.showOnBoard,
-            replayWindowSec: form.replayWindowSec,
+            replayWindowSec,
         };
         const variables = parseVariables(form.variables);
         if (variables.length > 0) input.defaultVariables = variables;
@@ -920,17 +923,12 @@ export function TaskTriggersClient({
                                 <label className="mb-1 block text-sm font-medium text-text dark:text-text-dark">
                                     {t('form.replayWindow')}
                                 </label>
-                                <Input
-                                    type="number"
+                                <NumberInput
                                     min={MIN_TRIGGER_REPLAY_WINDOW_SEC}
                                     max={MAX_TRIGGER_REPLAY_WINDOW_SEC}
-                                    step={1}
-                                    value={String(form.replayWindowSec)}
-                                    onChange={(e) =>
-                                        patch({
-                                            replayWindowSec: Number(e.target.value) || 300,
-                                        })
-                                    }
+                                    isWhole
+                                    value={form.replayWindowSec}
+                                    onChange={(replayWindowSec) => patch({ replayWindowSec })}
                                     aria-invalid={replayWindowInvalid ? true : undefined}
                                     data-testid="task-trigger-form-replay-window"
                                 />

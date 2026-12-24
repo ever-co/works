@@ -13857,6 +13857,7 @@
             "cancel": "Annuleren",
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",
             "invalidNumbers": "Voer een geldig getal in: {fields}",
+            "wholeNumbersNeeded": "Voer een geheel getal in: {fields}",
             "saveError": "Kon instellingen niet opslaan. Probeer het opnieuw.",
             "enableFirstToSave": "Schakel deze plug-in eerst in, sla vervolgens de instellingen op.",
             "goToPluginSettings": "Ga naar plug-in-instellingen",

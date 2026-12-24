@@ -14097,6 +14097,7 @@
             "cancel": "Annuler",
             "missingRequiredFields": "Champs obligatoires manquants : {fields}",
             "invalidNumbers": "Saisissez un nombre valide : {fields}",
+            "wholeNumbersNeeded": "Saisissez un nombre entier : {fields}",
             "saveError": "Échec de l'enregistrement des paramètres. Veuillez réessayer.",
             "enableFirstToSave": "Activez d'abord ce plugin, puis enregistrez ses paramètres.",
             "goToPluginSettings": "Aller aux paramètres du plugin",

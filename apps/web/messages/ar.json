@@ -14097,6 +14097,7 @@
             "cancel": "إلغاء",
             "missingRequiredFields": "حقول مطلوبة مفقودة: {fields}",
             "invalidNumbers": "أدخل رقمًا صالحًا: {fields}",
+            "wholeNumbersNeeded": "أدخل عددًا صحيحًا: {fields}",
             "saveError": "فشل في حفظ الإعدادات. يرجى المحاولة مرة أخرى.",
             "enableFirstToSave": "فعّل هذه الإضافة أولاً، ثم احفظ إعداداتها.",
             "goToPluginSettings": "الذهاب إلى إعدادات الإضافة",

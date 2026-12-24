@@ -14097,6 +14097,7 @@
             "cancel": "Откажи",
             "missingRequiredFields": "Липсват задължителни полета: {fields}",
             "invalidNumbers": "Въведете валидно число: {fields}",
+            "wholeNumbersNeeded": "Въведете цяло число: {fields}",
             "saveError": "Грешка при запазване на настройките. Опитайте отново.",
             "enableFirstToSave": "Първо включете този плъгин, след това запазете неговите настройки.",
             "goToPluginSettings": "Отиди на настройки на плъгина",
