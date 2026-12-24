@@ -175,6 +175,17 @@ const NEW_DATA: Coordinates = { owner: NEW_LOGIN, repo: 'atlases-data' };
         expect(await exists(OLD_DATA)).toBe(false);
     });
 
+    it('creates the missing data repository under the login the file already names', async () => {
+        work.owner = NEW_LOGIN;
+
+        const result = await importContent();
+
+        expect(result.warnings).toEqual([]);
+        expect(result.createdRepositories).toEqual(['nadia/atlases-data']);
+        expect(readPushed(NEW_DATA, 'data/atlas/atlas.yml')).toContain('name: Atlas');
+        expect(readPushed(NEW_DATA, 'data/atlas/atlas.md')).toBe('# Atlas');
+    });
+
     it('leaves a repository of that name that already exists under the new login as it was', async () => {
         await remotes.create(NEW_DATA);
         const before = remotes.commitFiles(NEW_DATA, 'main', { 'README.md': 'Her own notes\n' });
