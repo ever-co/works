@@ -77,7 +77,7 @@ You need the **editor** role or higher on the Work — viewers see the list with
 3. Paste the **Source URL** and click **Retrieve**. The platform fetches the page and uses AI to fill in name, description, tags, categories, brand and images — the toast reads _"Item details retrieved successfully"_. Skip this step and type everything yourself if you prefer.
 4. Check **Name** and **Description**, and pick at least one **Category** (search the existing ones, or type a new name and click **Create**).
 5. Add **Tags** — type one and press Enter for each.
-6. Optionally set **Slug**, **Brand** and **Brand Logo URL**. An empty slug is generated from the name.
+6. Optionally set **Slug**, **Brand** and **Brand Logo URL**. An empty slug is generated from the name. If another item already has the slug, the new item gets a number at the end, for example `atlas-2`.
 7. Write the **Content (Markdown, optional)** body — see [the markdown editor](#the-markdown-body-editor) below.
 8. Add **Images** by URL, or click **Capture Screenshot** to grab one from the source URL (see [Screenshots](#screenshots)).
 9. Toggle **Featured Item** to pin it to the top of the list and of the generated site.
@@ -236,15 +236,15 @@ Two practical consequences: give a hand-written item a slug the generator is unl
 
 The [MCP server](./mcp-server.md) exposes the item routes as tools, so an agent or an MCP-capable editor can manage items directly:
 
-| Tool                   | Endpoint behind it                   | What it does                                                                   |
-| ---------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
-| `get_work_items`       | `GET /api/works/:id/items`           | Returns every item in the Work.                                                |
-| `submit_item`          | `POST /api/works/:id/submit-item`    | Adds one item, with the same payload as the Add Item form.                     |
-| `update_item`          | `POST /api/works/:id/update-item`    | Updates one item's `featured`, `order`, `source_url` or `markdown`.            |
-| `remove_item`          | `POST /api/works/:id/remove-item`    | Removes one item by `item_slug`, with an optional `reason`.                    |
-| `extract_item_details` | `POST /api/extract-item-details`     | The **Retrieve** button: AI-extracts item fields from a URL.                   |
-| `update_items`         | `POST /api/works/:id/update`         | Starts an **AI update run** over the Work's existing items — not a batch edit. |
-| `get_categories_tags`  | `GET /api/works/:id/categories-tags` | Reads the Work's taxonomy.                                                     |
+| Tool                   | Endpoint behind it                   | What it does                                                                                                                                                   |
+| ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_work_items`       | `GET /api/works/:id/items`           | Returns every item in the Work.                                                                                                                                |
+| `submit_item`          | `POST /api/works/:id/submit-item`    | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the whole item that has the slug, so send every field. |
+| `update_item`          | `POST /api/works/:id/update-item`    | Updates one item's `featured`, `order`, `source_url` or `markdown`.                                                                                            |
+| `remove_item`          | `POST /api/works/:id/remove-item`    | Removes one item by `item_slug`, with an optional `reason`.                                                                                                    |
+| `extract_item_details` | `POST /api/extract-item-details`     | The **Retrieve** button: AI-extracts item fields from a URL.                                                                                                   |
+| `update_items`         | `POST /api/works/:id/update`         | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                                                 |
+| `get_categories_tags`  | `GET /api/works/:id/categories-tags` | Reads the Work's taxonomy.                                                                                                                                     |
 
 Taxonomy writes and the import/export routes are not exposed as MCP tools — use the dashboard or the REST API for those.
 
