@@ -1506,7 +1506,7 @@
                 "created": "Misyon oluşturuldu",
                 "minLength": "Açıklama en az 10 karakter olmalıdır.",
                 "error": "Misyon oluşturulamadı. Lütfen tekrar deneyin.",
-                "chatUnavailable": "Ever SI şu anda kullanılamıyor — \"Elle oluştur\" seçeneğini kullanın."
+                "chatUnavailable": "Ever SI şu anda kullanılamıyor — \"Manuel oluştur\" seçeneğini kullanın."
             },
             "buildOnApp": {
                 "product": "Ürün",
@@ -7934,7 +7934,7 @@
                 },
                 "roleDescriptions": {
                     "owner": "Silme ve üye yönetimi dahil tam kontrol.",
-                    "manager": "Work'ü ve üyeleri düzenleyebilir, ancak silemez.",
+                    "manager": "Work'ü düzenleyebilir ve üyeleri yönetebilir, ancak Work'ü silemez.",
                     "editor": "Work içeriğini düzenleyebilir ve oluşturmaları çalıştırabilir.",
                     "viewer": "Work'ü görüntülemek için salt okunur erişim."
                 },
@@ -7954,7 +7954,7 @@
                         },
                         "link": {
                             "label": "Talep bağlantısı",
-                            "description": "Paylaşmak için tek kullanımlık bir bağlantı oluşturun. Alıcı bu bağlantıyı kullanarak katılabilir — veya sahip olma talebinde bulunabilir, eğer bir sahip-claim bağlantısı oluşturduysanız.",
+                            "description": "Paylaşmak için tek kullanımlık bir bağlantı oluşturun. Alıcı bu bağlantıyı kullanarak katılabilir veya bir sahiplik bağlantısı oluşturduysanız sahipliği devralabilir.",
                             "submit": "Bağlantı oluştur",
                             "createdTitle": "Davet oluşturuldu",
                             "createdDescription": "Tek kullanımlık bağlantı yalnızca bir kez gösterilir. Alıcıyla paylaşın.",
@@ -9867,7 +9867,7 @@
                         "title": "Etkin sürümdeki değişiklikler",
                         "summary": "{added} yeni · {changed} güncellenen · {retained} değişmeyen · {removed} kaldırılan",
                         "profile": "Model farklı bir profilde çalışacak.",
-                        "removeHint": "Daha önce onaylanmış ve işareti kaldırılmış her kayıt Work SI’dan kaldırılır. Dizin sayfası yayında kalır.",
+                        "removeHint": "Daha önce onaylanmış olup işaretlenmeden bırakılan her kayıt Work SI’dan kaldırılır. Dizin sayfası yayında kalır.",
                         "added": "Yeni",
                         "changed": "Güncellendi",
                         "retained": "Değişmedi",

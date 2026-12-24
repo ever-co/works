@@ -8191,7 +8191,7 @@
                     "modes": {
                         "direct": {
                             "label": "Direkte Einladung",
-                            "description": "Fügen Sie einen bestehenden Benutzer per E-Mail sofort als Mitglied hinzu. Sie erhalten sofort die zugewiesene Rolle."
+                            "description": "Fügen Sie einen bestehenden Benutzer per E-Mail sofort als Mitglied hinzu. Diese Person erhält sofort die zugewiesene Rolle."
                         },
                         "link": {
                             "label": "Einladungslink",
@@ -8229,7 +8229,7 @@
                 },
                 "confirmRemove": {
                     "title": "Mitglied entfernen",
-                    "description": "Sind Sie sicher, dass Sie {username} aus diesem Work entfernen möchten? Sie verlieren allen Zugriff.",
+                    "description": "Sind Sie sicher, dass Sie {username} aus diesem Work entfernen möchten? Diese Person verliert allen Zugriff.",
                     "confirm": "Entfernen",
                     "cancel": "Abbrechen"
                 },

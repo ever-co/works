@@ -7402,7 +7402,7 @@
                     "connect": "Połącz",
                     "connecting": "Łączenie…",
                     "connected": "Ta instalacja jest połączona z Ever Platform.",
-                    "whatIsSent": "Połączenie wysyła kod, nazwę i wersję produktu, sposób hostowania tej instalacji oraz publiczną połowę nowego klucza utworzonego dla połączenia. Nie jest wysyłana żadna nazwa, adres e-mail ani treść.",
+                    "whatIsSent": "Połączenie wysyła kod, nazwę i wersję produktu, sposób hostowania tej instalacji oraz publiczną połowę nowego klucza utworzonego dla połączenia. Nie są wysyłane żadne imiona i nazwiska, adresy e-mail ani treści.",
                     "disconnect": "Rozłącz",
                     "disconnectConfirm": "Rozłączenie kończy każdą integrację tutaj, usuwa zapisanego klienta logowania Ever ID i powiązania Twoich organizacji oraz odrzuca klucz połączenia. Możesz połączyć się ponownie z nowym kodem.",
                     "disconnectYes": "Rozłącz",

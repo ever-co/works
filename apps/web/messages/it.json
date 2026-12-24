@@ -8946,7 +8946,7 @@
                 "advancedConfigDescription": "Regola finemente i parametri e il comportamento della generazione",
                 "generationMethod": "Metodo di Generazione",
                 "methodCreateUpdate": "Crea o Aggiorna",
-                "methodRecreate": "Ricarica (Sostituisci Tutto)",
+                "methodRecreate": "Ricrea (Sostituisci Tutto)",
                 "updateWithPullRequest": "Aggiorna con Pull Request",
                 "updateWithPullRequestDescription": "Crea una pull request invece di commit diretti",
                 "enableBadgeEvaluation": "Abilita Valutazione Badge",
@@ -8968,9 +8968,9 @@
                 "contentFiltering": "Filtro Contenuti",
                 "contentFilteringDescription": "Abilita filtro qualità contenuti",
                 "recreateConfirmTitle": "Ricreare i dati del Work?",
-                "recreateConfirmDescription": "Ricaricare eliminerà gli elementi esistenti e li rigenererà da zero. Questa azione non può essere annullata.",
-                "confirmRecreate": "Sì, ricarica",
-                "recreateInlineTitle": "Ricaricare rimuoverà gli elementi esistenti",
+                "recreateConfirmDescription": "Ricreare eliminerà gli elementi esistenti e li rigenererà da zero. Questa azione non può essere annullata.",
+                "confirmRecreate": "Sì, ricrea",
+                "recreateInlineTitle": "Ricreare rimuoverà gli elementi esistenti",
                 "recreateInlineDescription": "Questa modalità elimina gli elementi correnti e li ricostruisce da zero. Procedi solo se vuoi sostituire tutto.",
                 "companyNameDescription": "Utilizzato per personalizzare il contenuto generato con la tua identità di brand.",
                 "companyWebsiteDescription": "L'AI analizzerà il tuo sito web per comprendere meglio il contesto del tuo brand.",
@@ -14011,7 +14011,7 @@
         },
         "templates": {
             "title": "Modelli",
-            "subtitle": "Sfoglia i modelli di Work predefiniti, gestisci il tuo catalogo personalizzato e scegli da quale modello partono i nuovi Works.",
+            "subtitle": "Sfoglia i modelli di Work integrati, gestisci il tuo catalogo personalizzato e scegli da quale modello partono i nuovi Works.",
             "kindSwitcher": {
                 "mission": "Modelli di missione",
                 "work": "Modelli di Work",
@@ -14024,12 +14024,12 @@
             },
             "hero": {
                 "eyebrow": "Catalogo modelli",
-                "catalogHint": "Qualsiasi modello in questo catalogo può diventare il tuo predefinito. Esegui il fork di un modello predefinito per trasformarlo nel tuo punto di partenza personale."
+                "catalogHint": "Qualsiasi modello in questo catalogo può diventare il tuo predefinito. Esegui il fork di un modello integrato per trasformarlo nel tuo punto di partenza personale."
             },
             "stats": {
                 "defaultLabel": "Predefinito attivo",
                 "defaultHint": "I nuovi Works partono da questo modello, a meno che tu non lo sovrascriva per un singolo Work.",
-                "builtInLabel": "Predefinito",
+                "builtInLabel": "Integrato",
                 "builtInHint": "Modelli Ever Works mantenuti.",
                 "customLabel": "Personalizzato",
                 "customHint": "Salvato dai tuoi repository GitHub o dai fork.",
@@ -14037,12 +14037,12 @@
             },
             "filters": {
                 "all": "Tutti",
-                "builtIn": "Predefinito",
+                "builtIn": "Integrato",
                 "custom": "Personalizzato",
                 "searchPlaceholder": "Cerca modelli, framework o repository..."
             },
             "card": {
-                "builtIn": "Predefinito",
+                "builtIn": "Integrato",
                 "custom": "Personalizzato",
                 "standard": "Standard",
                 "forked": "Forkato",
@@ -14221,7 +14221,7 @@
             },
             "syncDialog": {
                 "title": "Sincronizza con il modello di base",
-                "description": "Sincronizza questo modello personalizzato con il codice più recente del modello di base predefinito.",
+                "description": "Sincronizza questo modello personalizzato con il codice più recente del modello di base integrato.",
                 "templateLabel": "Modello personalizzato",
                 "cancel": "Annulla",
                 "submit": "Sincronizza e sostituisci",

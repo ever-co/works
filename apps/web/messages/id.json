@@ -8513,7 +8513,7 @@
                     "title": "Tambah Item Baru",
                     "sourceUrl": "URL Sumber",
                     "sourceUrlPlaceholder": "https://example.com/product",
-                    "sourceUrlHelp": "Klik 'Extract' untuk secara otomatis mengambil detail item dari URL",
+                    "sourceUrlHelp": "Klik 'Ekstrak' untuk secara otomatis mengambil detail item dari URL",
                     "extract": "Ekstrak",
                     "extractSuccess": "Detail item berhasil diekstrak",
                     "extractFailed": "Gagal mengekstrak detail item",

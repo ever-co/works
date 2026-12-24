@@ -8039,7 +8039,7 @@
                         "billing": "计费模式",
                         "billingHelp": "订阅解锁无限运行。按使用付费按执行计费。",
                         "cadence": "节奏",
-                        "cadenceHelp": "当前计划：{plan}",
+                        "cadenceHelp": "当前套餐：{plan}",
                         "cadenceOpen": "订阅禁用时，所有节奏均可用。",
                         "maxFailures": "故障限制",
                         "maxFailuresHelp": "发生此数量故障后自动暂停。",
@@ -8077,7 +8077,7 @@
                         "unmetered": "无限"
                     },
                     "usageRequired": "切换到按使用付费以使用此节奏。",
-                    "cadenceAllowed": "您的计划允许此节奏。",
+                    "cadenceAllowed": "您的套餐允许此节奏。",
                     "actions": {
                         "save": "保存更改",
                         "saving": "保存中...",
@@ -16357,7 +16357,7 @@
                     "user_already_a_member": "此人已是该组织的成员。",
                     "invalid_email": "这看起来不是有效的电子邮件地址。",
                     "organization_has_no_tenant": "此组织尚未完成设置，因此还不能接受成员。",
-                    "seat_limit_reached": "您套餐中的所有席位都已占用。请在账单中添加席位，或移除一名成员、归档一个代理以空出席位，然后重新发送邀请。",
+                    "seat_limit_reached": "您套餐中的所有席位都已占用。请在账单中添加席位，或移除一名成员、归档一个智能体以空出席位，然后重新发送邀请。",
                     "forbidden": "只有此组织的管理员可以邀请他人。请联系管理员发送邀请。",
                     "unknown": "无法发送邀请。请重试。",
                     "removeFailed": "无法移除该成员。请重试。",

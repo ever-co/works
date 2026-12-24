@@ -3019,7 +3019,7 @@
                 "fileCount": "{count, plural, one {# fichier} other {# fichiers}}",
                 "dropFiles": "Glissez-déposez un fichier ici ou",
                 "browse": "Parcourir",
-                "uploading": "Téléchargement en cours…",
+                "uploading": "Téléversement en cours…",
                 "detach": "Détacher",
                 "openFile": "Ouvrir {filename}",
                 "detachFile": "Détacher {filename}",

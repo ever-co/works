@@ -8037,7 +8037,7 @@
                         "automation": "Automação",
                         "automationHelp": "Pausar para interromper temporariamente execuções futuras.",
                         "billing": "Modo de cobrança",
-                        "billingHelp": "Assinaturas liberam execuções ilimitadas. Uso por execução cobra por execução.",
+                        "billingHelp": "Assinaturas liberam execuções ilimitadas. O pagamento conforme o uso é cobrado por execução.",
                         "cadence": "Ritmo",
                         "cadenceHelp": "Plano atual: {plan}",
                         "cadenceOpen": "Todos os ritmos estão disponíveis enquanto as assinaturas estão desativadas.",
@@ -8058,7 +8058,7 @@
                     },
                     "billing": {
                         "subscription": "Assinatura",
-                        "usage": "Uso por execução"
+                        "usage": "Pagamento conforme o uso"
                     },
                     "cadence": {
                         "hourly": "A cada hora",
@@ -8076,7 +8076,7 @@
                         "premium": "Unlimited",
                         "unmetered": "Sem limite"
                     },
-                    "usageRequired": "Mude para uso por execução para usar este ritmo.",
+                    "usageRequired": "Mude para o pagamento conforme o uso para usar este ritmo.",
                     "cadenceAllowed": "Ritmo permitido no seu plano.",
                     "actions": {
                         "save": "Salvar alterações",
@@ -8854,7 +8854,7 @@
                         "createOrUpdate": "Itens a criar ou atualizar: <value>{count}</value>",
                         "invalidRows": "Linhas inválidas a ignorar: <value>{count}</value>",
                         "duplicateRows": "Linhas duplicadas a ignorar: <value>{count}</value>",
-                        "commitNote": "Um único commit será adicionado ao repositório de dados. Se a aprovação automática estiver desativada, um Pull Request será aberto."
+                        "commitNote": "Um único commit será adicionado ao repositório de dados. Se a aprovação automática estiver desativada, um Pull Request será aberto em vez disso."
                     },
                     "results": {
                         "completed": "Importação concluída.",
