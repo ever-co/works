@@ -25,7 +25,7 @@ Assignment happens per Agent, on **Capabilities** (`/agents/:id/capabilities`) o
 
 | Field                         | What it does                                                                                        | Limits                                                             |
 | ----------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| **Name**                      | The label you pick it by. A URL slug is derived from it and must be unique across your Environments | 1–120 characters, at least one alphanumeric                        |
+| **Name**                      | The label you pick it by. A URL slug is derived from it and must be unique across your Environments | 1–120 characters, at least one letter or digit of any alphabet     |
 | **Description**               | Free text for whoever reads the list next                                                           | Up to 2,000 characters; clearing the field clears the stored value |
 | **Available in all projects** | Offer this Environment everywhere Agents are assigned Environments                                  | Defaults to on; the per-project narrowing surface is a follow-up   |
 | **Python packages (pip)**     | pip requirement specifiers installed before any work starts                                         | Up to 100 entries, 128 characters each, one per line               |
@@ -212,14 +212,14 @@ There is no "who uses this Environment?" list in the UI yet — the `409` messag
 
 ## Limits and validation, at a glance
 
-| Rule                        | Value                                                                     |
-| --------------------------- | ------------------------------------------------------------------------- |
-| Name                        | 1–120 characters; must contain at least one alphanumeric; unique per user |
-| Description                 | Up to 2,000 characters                                                    |
-| pip packages / npm packages | Up to 100 each; 128 characters per specifier                              |
-| Allowed hosts               | Up to 200; 253 characters each; one optional leading `*.` label           |
-| Networking mode             | `unrestricted` or `limited` — nothing else persists                       |
-| Write endpoints             | 30 requests per minute                                                    |
+| Rule                        | Value                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| Name                        | 1–120 characters; at least one letter or digit of any alphabet; unique per user |
+| Description                 | Up to 2,000 characters                                                          |
+| pip packages / npm packages | Up to 100 each; 128 characters per specifier                                    |
+| Allowed hosts               | Up to 200; 253 characters each; one optional leading `*.` label                 |
+| Networking mode             | `unrestricted` or `limited` — nothing else persists                             |
+| Write endpoints             | 30 requests per minute                                                          |
 
 ## Troubleshooting
 
