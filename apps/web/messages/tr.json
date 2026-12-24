@@ -318,6 +318,28 @@
         }
     },
     "onboarding": {
+        "setup": {
+            "captcha": {
+                "ask": "Lütfen insan olduğunuzu doğrulayın. Hemen ardından devam edeceğiz."
+            },
+            "guest": {
+                "starting": "Çalışma alanınız hazırlanıyor…",
+                "title": "Hadi başlayalım",
+                "retry": "Tekrar dene",
+                "signUp": "Kayıt ol",
+                "errors": {
+                    "throttled": "Bağlantınızdan çok fazla misafir oturumu başlatıldı. Lütfen daha sonra tekrar deneyin veya şimdi devam etmek için kayıt olun.",
+                    "captcha": "İnsan olduğunuzu doğrulayamadık. Lütfen tekrar deneyin veya devam etmek için kayıt olun.",
+                    "error": "Misafir oturumu başlatılamadı. Devam etmek için lütfen kayıt olun.",
+                    "unreachable": "Şu anda sunucumuza ulaşamıyoruz. Lütfen birazdan tekrar deneyin.",
+                    "blocked": "İnsanları botlardan ayıran kontrol yüklenemedi. Bir reklam engelleyici veya ağınız onu durduruyor olabilir. Bu sayfa için engelleyiciyi kapatıp tekrar deneyin veya kayıt olun.",
+                    "unsupported": "Bu tarayıcı, insanları botlardan ayıran kontrolü çalıştıramıyor. Tarayıcıyı güncelleyin, başka birini kullanın veya kayıt olun.",
+                    "cookies": "Bu site için çerezlere izin verin, sonra tekrar deneyin.",
+                    "session": "Misafir oturumunuz başladı ama tarayıcınız onu saklamadı. Bu site için çerezlere izin verin, sonra tekrar deneyin.",
+                    "throttledFor": "Bağlantınızdan çok fazla misafir oturumu başlatıldı. Lütfen {minutes, plural, one {# dakika} other {# dakika}} sonra tekrar deneyin veya şimdi devam etmek için kayıt olun."
+                }
+            }
+        },
         "label": "Başlarken",
         "title": "Ever Works'e Hoş Geldiniz",
         "subtitle": "İlk işinizi dakikalar içinde oluşturun ve yayınlayın.",

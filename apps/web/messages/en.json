@@ -410,6 +410,28 @@
         }
     },
     "onboarding": {
+        "setup": {
+            "captcha": {
+                "ask": "Please confirm that you are human. We continue as soon as you have."
+            },
+            "guest": {
+                "starting": "Setting up your workspace…",
+                "title": "Let’s get you started",
+                "retry": "Try again",
+                "signUp": "Sign up",
+                "errors": {
+                    "throttled": "Too many guest sessions were started from your connection. Please try again later, or sign up to continue now.",
+                    "captcha": "We could not confirm that you are human. Please try again, or sign up to continue.",
+                    "error": "Could not start a guest session. Please sign up to continue.",
+                    "unreachable": "We cannot reach our server right now. Please try again in a moment.",
+                    "blocked": "The check that tells people from bots could not load. An ad blocker or your network may be stopping it. Switch the blocker off for this page and try again, or sign up.",
+                    "unsupported": "This browser cannot run the check that tells people from bots. Update it, use another one, or sign up.",
+                    "cookies": "Allow cookies for this site, then try again.",
+                    "session": "Your guest session started, but your browser did not keep it. Allow cookies for this site, then try again.",
+                    "throttledFor": "Too many guest sessions were started from your connection. Please try again in {minutes, plural, one {# minute} other {# minutes}}, or sign up to continue now."
+                }
+            }
+        },
         "label": "Getting started",
         "title": "Welcome to Ever Works",
         "subtitle": "Build and publish your first Work in minutes.",

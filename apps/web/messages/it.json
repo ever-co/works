@@ -318,6 +318,28 @@
         }
     },
     "onboarding": {
+        "setup": {
+            "captcha": {
+                "ask": "Conferma di essere una persona. Proseguiamo appena lo hai fatto."
+            },
+            "guest": {
+                "starting": "Preparazione del tuo spazio di lavoro…",
+                "title": "Iniziamo",
+                "retry": "Riprova",
+                "signUp": "Iscriviti",
+                "errors": {
+                    "throttled": "Dalla tua connessione sono state avviate troppe sessioni ospite. Riprova più tardi, oppure iscriviti per continuare subito.",
+                    "captcha": "Non siamo riusciti a confermare che sei una persona. Riprova, oppure iscriviti per continuare.",
+                    "error": "Impossibile avviare una sessione ospite. Iscriviti per continuare.",
+                    "unreachable": "In questo momento non riusciamo a raggiungere il nostro server. Riprova tra un attimo.",
+                    "blocked": "Non è stato possibile caricare il controllo che distingue le persone dai bot. Forse lo ferma un ad blocker o la tua rete. Disattiva il blocco per questa pagina e riprova, oppure iscriviti.",
+                    "unsupported": "Questo browser non può eseguire il controllo che distingue le persone dai bot. Aggiornalo, usane un altro o iscriviti.",
+                    "cookies": "Consenti i cookie per questo sito e riprova.",
+                    "session": "La tua sessione ospite è stata avviata, ma il browser non l’ha conservata. Consenti i cookie per questo sito e riprova.",
+                    "throttledFor": "Dalla tua connessione sono state avviate troppe sessioni ospite. Riprova tra {minutes, plural, one {# minuto} other {# minuti}}, oppure iscriviti per continuare subito."
+                }
+            }
+        },
         "label": "Per iniziare",
         "title": "Benvenuti in Ever Works",
         "subtitle": "Crea e pubblica la tua prima lavori in pochi minuti.",
