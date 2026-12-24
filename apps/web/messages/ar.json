@@ -714,7 +714,11 @@
                 "noSeat": "لا توجد مقاعد كافية في خطتك",
                 "permissionDenied": "ليست لديك صلاحية إضافة الوكلاء",
                 "timedOut": "استغرق وقتًا أطول من اللازم: حاول مرة أخرى",
-                "unknown": "حدث خطأ ما من جانبنا"
+                "unknown": "حدث خطأ ما من جانبنا",
+                "filledInPersonal": "ينجزه بالفعل <agent>{name}</agent> في مساحة عملك الشخصية",
+                "filledInOrganization": "ينجزه بالفعل <agent>{name}</agent> في {organization}",
+                "filledInOtherOrganization": "ينجزه بالفعل {name} في مؤسسة أخرى",
+                "filledByArchivedAgent": "ينجزه بالفعل <agent>{name}</agent>، وهو مؤرشف"
             }
         },
         "introduction": {

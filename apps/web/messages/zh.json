@@ -714,7 +714,11 @@
                 "noSeat": "您的套餐席位不足",
                 "permissionDenied": "您没有添加智能体的权限",
                 "timedOut": "耗时过长，请重试",
-                "unknown": "我们这边出了问题"
+                "unknown": "我们这边出了问题",
+                "filledInPersonal": "已由你个人工作区中的<agent>{name}</agent>负责",
+                "filledInOrganization": "已由{organization}中的<agent>{name}</agent>负责",
+                "filledInOtherOrganization": "已由其他组织中的{name}负责",
+                "filledByArchivedAgent": "已由已归档的<agent>{name}</agent>负责"
             }
         },
         "introduction": {

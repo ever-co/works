@@ -714,7 +714,11 @@
                 "noSeat": "プランのシート数が足りません",
                 "permissionDenied": "エージェントを追加する権限がありません",
                 "timedOut": "時間がかかりすぎました。もう一度お試しください",
-                "unknown": "こちら側で問題が発生しました"
+                "unknown": "こちら側で問題が発生しました",
+                "filledInPersonal": "個人ワークスペースの<agent>{name}</agent>がすでに担当しています",
+                "filledInOrganization": "{organization}の<agent>{name}</agent>がすでに担当しています",
+                "filledInOtherOrganization": "別の組織の{name}がすでに担当しています",
+                "filledByArchivedAgent": "アーカイブ済みの<agent>{name}</agent>がすでに担当しています"
             }
         },
         "introduction": {

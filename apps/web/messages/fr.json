@@ -714,7 +714,11 @@
                 "noSeat": "Pas assez de sièges dans votre plan",
                 "permissionDenied": "Vous n'avez pas l'autorisation d'ajouter des agents",
                 "timedOut": "Délai dépassé. Réessayez",
-                "unknown": "Une erreur s'est produite de notre côté"
+                "unknown": "Une erreur s'est produite de notre côté",
+                "filledInPersonal": "Déjà assuré par <agent>{name}</agent> dans votre espace de travail personnel",
+                "filledInOrganization": "Déjà assuré par <agent>{name}</agent> dans {organization}",
+                "filledInOtherOrganization": "Déjà assuré par {name} dans une autre organisation",
+                "filledByArchivedAgent": "Déjà assuré par <agent>{name}</agent>, qui est archivé"
             }
         },
         "introduction": {

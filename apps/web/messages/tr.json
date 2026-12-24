@@ -714,7 +714,11 @@
                 "noSeat": "Planınızda yeterli koltuk yok",
                 "permissionDenied": "Ajan ekleme izniniz yok",
                 "timedOut": "Çok uzun sürdü, tekrar deneyin",
-                "unknown": "Bizim tarafımızda bir sorun oluştu"
+                "unknown": "Bizim tarafımızda bir sorun oluştu",
+                "filledInPersonal": "Bu işi kişisel çalışma alanınızdaki <agent>{name}</agent> zaten yapıyor",
+                "filledInOrganization": "Bu işi {organization} içindeki <agent>{name}</agent> zaten yapıyor",
+                "filledInOtherOrganization": "Bu işi başka bir kuruluştaki {name} zaten yapıyor",
+                "filledByArchivedAgent": "Bu işi arşivlenmiş <agent>{name}</agent> zaten yapıyor"
             }
         },
         "introduction": {

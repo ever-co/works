@@ -714,7 +714,11 @@
                 "noSeat": "Недостатньо місць у вашому плані",
                 "permissionDenied": "У вас немає дозволу додавати агентів",
                 "timedOut": "Надто довго: спробуйте ще раз",
-                "unknown": "Щось пішло не так на нашому боці"
+                "unknown": "Щось пішло не так на нашому боці",
+                "filledInPersonal": "Цим уже займається <agent>{name}</agent> у вашому особистому робочому просторі",
+                "filledInOrganization": "Цим уже займається <agent>{name}</agent> в організації {organization}",
+                "filledInOtherOrganization": "Цим уже займається {name} в іншій організації",
+                "filledByArchivedAgent": "Цим уже займається <agent>{name}</agent>, він в архіві"
             }
         },
         "introduction": {

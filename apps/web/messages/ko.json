@@ -714,7 +714,11 @@
                 "noSeat": "요금제의 좌석이 부족합니다",
                 "permissionDenied": "에이전트를 추가할 권한이 없습니다",
                 "timedOut": "시간이 너무 오래 걸렸습니다. 다시 시도하세요",
-                "unknown": "저희 쪽에서 문제가 발생했습니다"
+                "unknown": "저희 쪽에서 문제가 발생했습니다",
+                "filledInPersonal": "개인 워크스페이스의 <agent>{name}</agent>이(가) 이미 맡고 있습니다",
+                "filledInOrganization": "{organization}의 <agent>{name}</agent>이(가) 이미 맡고 있습니다",
+                "filledInOtherOrganization": "다른 조직의 {name}이(가) 이미 맡고 있습니다",
+                "filledByArchivedAgent": "보관된 <agent>{name}</agent>이(가) 이미 맡고 있습니다"
             }
         },
         "introduction": {

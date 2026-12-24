@@ -714,7 +714,11 @@
                 "noSeat": "Gói của bạn không đủ chỗ",
                 "permissionDenied": "Bạn không có quyền thêm Agent",
                 "timedOut": "Mất quá nhiều thời gian, hãy thử lại",
-                "unknown": "Đã xảy ra lỗi ở phía chúng tôi"
+                "unknown": "Đã xảy ra lỗi ở phía chúng tôi",
+                "filledInPersonal": "<agent>{name}</agent> trong không gian làm việc cá nhân của bạn đã đảm nhận việc này",
+                "filledInOrganization": "<agent>{name}</agent> trong {organization} đã đảm nhận việc này",
+                "filledInOtherOrganization": "{name} trong một tổ chức khác đã đảm nhận việc này",
+                "filledByArchivedAgent": "<agent>{name}</agent> đã đảm nhận việc này và đã được lưu trữ"
             }
         },
         "introduction": {

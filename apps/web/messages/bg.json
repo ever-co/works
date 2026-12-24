@@ -714,7 +714,11 @@
                 "noSeat": "Няма достатъчно места в плана ви",
                 "permissionDenied": "Нямате право да добавяте агенти",
                 "timedOut": "Отне твърде много време: опитайте отново",
-                "unknown": "Нещо се обърка при нас"
+                "unknown": "Нещо се обърка при нас",
+                "filledInPersonal": "Вече се изпълнява от <agent>{name}</agent> в личното ви работно пространство",
+                "filledInOrganization": "Вече се изпълнява от <agent>{name}</agent> в {organization}",
+                "filledInOtherOrganization": "Вече се изпълнява от {name} в друга организация",
+                "filledByArchivedAgent": "Вече се изпълнява от <agent>{name}</agent>, който е архивиран"
             }
         },
         "introduction": {

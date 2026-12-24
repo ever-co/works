@@ -714,7 +714,11 @@
                 "noSeat": "Niet genoeg plaatsen in je abonnement",
                 "permissionDenied": "Je hebt geen rechten om agenten toe te voegen",
                 "timedOut": "Duurde te lang. Probeer het opnieuw",
-                "unknown": "Er is bij ons iets misgegaan"
+                "unknown": "Er is bij ons iets misgegaan",
+                "filledInPersonal": "Wordt al gedaan door <agent>{name}</agent> in je persoonlijke werkruimte",
+                "filledInOrganization": "Wordt al gedaan door <agent>{name}</agent> in {organization}",
+                "filledInOtherOrganization": "Wordt al gedaan door {name} in een andere organisatie",
+                "filledByArchivedAgent": "Wordt al gedaan door <agent>{name}</agent>, die gearchiveerd is"
             }
         },
         "introduction": {

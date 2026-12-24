@@ -714,7 +714,11 @@
                 "noSeat": "Недостаточно мест в вашем тарифе",
                 "permissionDenied": "У вас нет прав на добавление агентов",
                 "timedOut": "Слишком долго: попробуйте ещё раз",
-                "unknown": "Что-то пошло не так на нашей стороне"
+                "unknown": "Что-то пошло не так на нашей стороне",
+                "filledInPersonal": "Этим уже занимается <agent>{name}</agent> в вашем личном рабочем пространстве",
+                "filledInOrganization": "Этим уже занимается <agent>{name}</agent> в организации {organization}",
+                "filledInOtherOrganization": "Этим уже занимается {name} в другой организации",
+                "filledByArchivedAgent": "Этим уже занимается <agent>{name}</agent>, он в архиве"
             }
         },
         "introduction": {

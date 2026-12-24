@@ -714,7 +714,11 @@
                 "noSeat": "Posti insufficienti nel tuo piano",
                 "permissionDenied": "Non hai l'autorizzazione ad aggiungere agenti",
                 "timedOut": "Ci è voluto troppo tempo. Riprova",
-                "unknown": "Qualcosa è andato storto da parte nostra"
+                "unknown": "Qualcosa è andato storto da parte nostra",
+                "filledInPersonal": "Già svolto da <agent>{name}</agent> nel tuo spazio di lavoro personale",
+                "filledInOrganization": "Già svolto da <agent>{name}</agent> in {organization}",
+                "filledInOtherOrganization": "Già svolto da {name} in un'altra organizzazione",
+                "filledByArchivedAgent": "Già svolto da <agent>{name}</agent>, che è archiviato"
             }
         },
         "introduction": {

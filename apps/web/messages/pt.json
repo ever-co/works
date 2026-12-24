@@ -714,7 +714,11 @@
                 "noSeat": "Não há assentos suficientes no seu plano",
                 "permissionDenied": "Você não tem permissão para adicionar agentes",
                 "timedOut": "Demorou demais: tente novamente",
-                "unknown": "Algo deu errado do nosso lado"
+                "unknown": "Algo deu errado do nosso lado",
+                "filledInPersonal": "Já é feito por <agent>{name}</agent> no seu espaço de trabalho pessoal",
+                "filledInOrganization": "Já é feito por <agent>{name}</agent> em {organization}",
+                "filledInOtherOrganization": "Já é feito por {name} em outra organização",
+                "filledByArchivedAgent": "Já é feito por <agent>{name}</agent>, que está arquivado"
             }
         },
         "introduction": {

@@ -714,7 +714,11 @@
                 "noSeat": "אין מספיק מושבים בתוכנית שלך",
                 "permissionDenied": "אין לך הרשאה להוסיף סוכנים",
                 "timedOut": "זה לקח יותר מדי זמן. נא לנסות שוב",
-                "unknown": "משהו השתבש אצלנו"
+                "unknown": "משהו השתבש אצלנו",
+                "filledInPersonal": "כבר מבוצע על ידי <agent>{name}</agent> בסביבת העבודה האישית שלך",
+                "filledInOrganization": "כבר מבוצע על ידי <agent>{name}</agent> ב-{organization}",
+                "filledInOtherOrganization": "כבר מבוצע על ידי {name} בארגון אחר",
+                "filledByArchivedAgent": "כבר מבוצע על ידי <agent>{name}</agent>, שנמצא בארכיון"
             }
         },
         "introduction": {

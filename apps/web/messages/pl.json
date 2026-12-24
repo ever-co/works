@@ -714,7 +714,11 @@
                 "noSeat": "Za mało miejsc w Twoim planie",
                 "permissionDenied": "Nie masz uprawnień do dodawania agentów",
                 "timedOut": "Trwało to zbyt długo: spróbuj ponownie",
-                "unknown": "Coś poszło nie tak po naszej stronie"
+                "unknown": "Coś poszło nie tak po naszej stronie",
+                "filledInPersonal": "Już zajmuje się tym <agent>{name}</agent> w Twojej osobistej przestrzeni roboczej",
+                "filledInOrganization": "Już zajmuje się tym <agent>{name}</agent> w organizacji {organization}",
+                "filledInOtherOrganization": "Już zajmuje się tym {name} w innej organizacji",
+                "filledByArchivedAgent": "Już zajmuje się tym <agent>{name}</agent>, który jest zarchiwizowany"
             }
         },
         "introduction": {

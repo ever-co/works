@@ -714,7 +714,11 @@
                 "noSeat": "आपके प्लान में पर्याप्त सीटें नहीं हैं",
                 "permissionDenied": "आपके पास एजेंट जोड़ने की अनुमति नहीं है",
                 "timedOut": "बहुत ज़्यादा समय लगा, पुनः प्रयास करें",
-                "unknown": "हमारी ओर से कुछ गड़बड़ हो गई"
+                "unknown": "हमारी ओर से कुछ गड़बड़ हो गई",
+                "filledInPersonal": "यह काम आपके व्यक्तिगत वर्कस्पेस में <agent>{name}</agent> पहले से कर रहा है",
+                "filledInOrganization": "यह काम {organization} में <agent>{name}</agent> पहले से कर रहा है",
+                "filledInOtherOrganization": "यह काम किसी दूसरे संगठन में {name} पहले से कर रहा है",
+                "filledByArchivedAgent": "यह काम <agent>{name}</agent> पहले से कर रहा है, जो आर्काइव किया गया है"
             }
         },
         "introduction": {

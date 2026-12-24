@@ -714,7 +714,11 @@
                 "noSeat": "Nicht genügend Plätze in Ihrem Plan",
                 "permissionDenied": "Sie sind nicht berechtigt, Agenten hinzuzufügen",
                 "timedOut": "Hat zu lange gedauert. Versuchen Sie es erneut",
-                "unknown": "Auf unserer Seite ist etwas schiefgelaufen"
+                "unknown": "Auf unserer Seite ist etwas schiefgelaufen",
+                "filledInPersonal": "Bereits übernommen von <agent>{name}</agent> in Ihrem persönlichen Arbeitsbereich",
+                "filledInOrganization": "Bereits übernommen von <agent>{name}</agent> in {organization}",
+                "filledInOtherOrganization": "Bereits übernommen von {name} in einer anderen Organisation",
+                "filledByArchivedAgent": "Bereits übernommen von <agent>{name}</agent> (archiviert)"
             }
         },
         "introduction": {

@@ -830,7 +830,11 @@
                 "noSeat": "Not enough seats on your plan",
                 "permissionDenied": "You don't have permission to add agents",
                 "timedOut": "Took too long — try again",
-                "unknown": "Something went wrong on our side"
+                "unknown": "Something went wrong on our side",
+                "filledInPersonal": "Already handled by <agent>{name}</agent> in your personal workspace",
+                "filledInOrganization": "Already handled by <agent>{name}</agent> in {organization}",
+                "filledInOtherOrganization": "Already handled by {name} in another organization",
+                "filledByArchivedAgent": "Already handled by <agent>{name}</agent>, which is archived"
             }
         },
         "introduction": {
