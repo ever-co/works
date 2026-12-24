@@ -24,6 +24,7 @@ import { AGENT_SCOPE_KEY } from './agent-card.shared';
 // Security: shared sanitizer used to strip control characters from
 // untrusted URL-derived input (mirrors use-start-from-prompt.tsx).
 import { sanitizeName } from '@/lib/utils/sanitize';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 type CreateAgentFn = (input: CreateAgentInput) => Promise<{ id: string }>;
 
@@ -298,7 +299,7 @@ export function NewAgentDialog({
                     }
                     router.push(ROUTES.DASHBOARD_AGENT(created.id));
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : tCreate('failed'));
+                    setError(readableErrorMessage(err, tCreate('failed')));
                 }
             })();
         });

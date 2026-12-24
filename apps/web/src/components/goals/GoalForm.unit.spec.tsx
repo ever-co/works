@@ -601,3 +601,54 @@ describe('GoalForm — the Goal’s Work (APW-08 T33)', () => {
         expect(buildCreateGoalPayload('delivery', base)).not.toHaveProperty('workId');
     });
 });
+
+describe('GoalForm — how often a Goal is checked', () => {
+    beforeEach(() => {
+        page.locale = 'de';
+        toastError.mockClear();
+        createGoalAction.mockReset();
+        createGoalAction.mockResolvedValue({ id: 'goal-1' });
+    });
+    afterEach(() => {
+        page.locale = 'en';
+    });
+
+    const frequency = () => screen.getByLabelText('fields.checkFrequency');
+
+    function openWithFrequency(value: string) {
+        render(<GoalForm />);
+        switchKind('delivery');
+        setField('fields.title', 'Ship feature X');
+        setField('fields.dodCriteria', 'Merged');
+        setField('fields.checkFrequency', value);
+    }
+
+    it.each([
+        ['1.440', 1440],
+        ['1440', 1440],
+        ['90', 90],
+        ['', 60],
+    ])('creates the Goal with "%s" as %s minutes', async (typed, minutes) => {
+        openWithFrequency(typed);
+        clickCreate();
+        await waitFor(() => expect(createGoalAction).toHaveBeenCalledTimes(1));
+        expect(createGoalAction.mock.calls[0][0]).toMatchObject({ checkFrequencyMinutes: minutes });
+    });
+
+    it('shows the shortest time instead of a shorter one before the Goal is created', () => {
+        openWithFrequency('5');
+        expect(frequency()).toHaveDisplayValue('5');
+        fireEvent.blur(frequency());
+        expect(frequency()).toHaveDisplayValue('15');
+        expect(createGoalAction).not.toHaveBeenCalled();
+    });
+
+    it('creates nothing for 1,5 and leaves it in the field', () => {
+        openWithFrequency('1,5');
+        fireEvent.blur(frequency());
+        clickCreate();
+        expect(createGoalAction).not.toHaveBeenCalled();
+        expect(frequency()).toHaveDisplayValue('1,5');
+        expect(toastError).toHaveBeenCalledWith(expect.stringContaining('wholeNumbersNeeded'));
+    });
+});

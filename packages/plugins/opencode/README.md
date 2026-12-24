@@ -37,7 +37,7 @@ Instead, it resolves the active Ever Works `ai-provider` for the current `{ user
 
 - Provider base URL and API key come from `execContext.aiFacade.getProviderConfig(...)`
 - Model selection comes from the AI provider routing config (`complexModel` first, then `defaultModel`)
-- OpenCode runs with a user-scoped, isolated config work rather than machine-global auth state
+- OpenCode runs with a user-scoped, isolated config folder rather than machine-global auth state
 - Web tools are explicitly enabled, including `websearch`
 
 ## Settings

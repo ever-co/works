@@ -8,7 +8,7 @@ export function buildPublicComparisonUrl(websiteUrl: string, comparisonSlug: str
     if (!websiteUrl.startsWith('https://') && !websiteUrl.startsWith('http://')) {
         return '#';
     }
-    return `${websiteUrl.replace(/\/+$/, '')}/comparisons/${comparisonSlug}`;
+    return `${websiteUrl.replace(/\/+$/, '')}/comparisons/${encodeURIComponent(comparisonSlug)}`;
 }
 
 /** Shows the day in UTC: a comparison file edited by hand can hold the day alone. */

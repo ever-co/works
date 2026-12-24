@@ -20,6 +20,7 @@ import { InheritedValueHint } from './InheritedValueHint';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { updateWorkPluginSettings } from '@/app/actions/plugins';
 import { RotateCcw, Save, Check } from 'lucide-react';
+import { PluginSaveError } from '@/lib/plugin-save-error';
 
 interface WorkPluginSettingsModalProps {
     open: boolean;
@@ -49,7 +50,7 @@ export function WorkPluginSettingsModal({
         }) => {
             const result = await updateWorkPluginSettings(workId, plugin.pluginId, data);
             if (!result.success) {
-                throw new Error(result.error);
+                throw new PluginSaveError(result);
             }
 
             const validation = (result.data as Record<string, unknown>)?.validation as

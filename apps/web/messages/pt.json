@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Banco de dados próprio",
-                        "description": "Use o seu próprio banco de dados: informe a string de conexão durante a configuração (usada para todos os seus Works; um banco de dados é criado para cada Work)."
+                        "description": "Use o seu próprio banco de dados. Você informa os dados de conexão na página de implantação de cada Work."
                     }
                 },
                 "deploy": {
@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Esta execução já terminou: inicie uma nova para continuar.",
                     "interrupt": "Interromper",
                     "cancel": "Cancelar",
+                    "controlFailed": "Não deu certo. Verifique se esta execução ainda está em andamento e tente novamente.",
                     "runBy": "Executada por {agent}",
                     "receiptHeading": "Recibo"
                 },
@@ -3200,7 +3201,7 @@
                 "none": "Sem verificações"
             },
             "decisionConflicts": {
-                "title": "Isto pode reabrir decisões já tomadas: {count}",
+                "title": "Isto pode reabrir {count, plural, one {# decisão já tomada} other {# decisões já tomadas}}",
                 "subtitle": "Sua organização já registrou uma decisão sobre este assunto.",
                 "overlap": "Termos em comum: {terms}",
                 "advisory": "É apenas um aviso, nada está bloqueado. Abra uma decisão para ler a justificativa ou substitua-a por uma nova se a posição mudou.",
@@ -4246,7 +4247,7 @@
                 "deleted": "Missão excluída",
                 "deleteError": "Não foi possível excluir",
                 "runNowError": "Não foi possível executar agora",
-                "cloned": "Clonada: {ideasCloned} ideia(s) transferida(s), {ideasSkipped} descartada(s) ignorada(s).",
+                "cloned": "Clonada: {ideasCloned, plural, one {# ideia transferida} other {# ideias transferidas}}, {ideasSkipped, plural, one {# descartada ignorada} other {# descartadas ignoradas}}.",
                 "cloneError": "Não foi possível clonar a Missão",
                 "runNow": {
                     "noop-placeholder": "Execução imediata na fila (espaço reservado)",
@@ -4541,8 +4542,8 @@
                     "deleting": "A eliminar…",
                     "error": "Não foi possível eliminar a Ideia",
                     "blocked": {
-                        "linked-works": "Não é possível eliminar: esta Ideia está ligada a {count} Work(s). Elimine-os ou desassocie-os primeiro.",
-                        "idea-agents": "Não é possível eliminar: {count} Agente(s) estão associados a esta Ideia. Elimine-os ou altere o âmbito.",
+                        "linked-works": "Não é possível eliminar: esta Ideia está ligada a {count, plural, one {# Work. Elimine-o ou desassocie-o primeiro.} other {# Works. Elimine-os ou desassocie-os primeiro.}}",
+                        "idea-agents": "Não é possível eliminar: {count, plural, one {# Agente está associado a esta Ideia. Elimine-o primeiro ou altere o seu âmbito.} other {# Agentes estão associados a esta Ideia. Elimine-os primeiro ou altere o seu âmbito.}}",
                         "build-in-flight": "Não é possível eliminar durante uma construção. Aguarde que termine.",
                         "unknown": "Não é possível eliminar esta Ideia neste momento."
                     },
@@ -5627,7 +5628,7 @@
                 "backToCategory": "Voltar para {category}",
                 "pipelineDefault": {
                     "title": "Pipeline Padrão",
-                    "description": "Escolha qual pipeline é usado por padrão ao gerar itens de trabalho.",
+                    "description": "Escolha qual pipeline é usado por padrão ao gerar itens.",
                     "autoLabel": "Automático",
                     "autoDescription": "Use o pipeline resolvido pelo sistema para cada Work",
                     "enforceLabel": "Forçar este padrão",
@@ -6179,6 +6180,10 @@
                     "noBillingAccount": "Ainda não há uma conta de cobrança para gerenciar.",
                     "methodGone": "Essa forma de pagamento não está mais disponível.",
                     "lastMethod": "Adicione outra forma de pagamento antes de remover a última em um plano pago."
+                },
+                "noAnswer": {
+                    "nothingChanged": "A cobrança não está acessível no momento. Nada foi alterado. Tente novamente em alguns minutos.",
+                    "mayHaveChanged": "A cobrança não respondeu a tempo. A alteração ainda pode ter sido feita, então verifique sua página de cobrança antes de tentar novamente."
                 }
             },
             "usage": {
@@ -6565,10 +6570,10 @@
                 "limits": {
                     "title": "Limites de recursos",
                     "hint": "O nó aplica o menor valor entre as próprias flags de inicialização (--concurrency, --max-cpu, --max-memory) e este teto, a partir do próximo heartbeat. Um teto só pode reduzir o que a máquina faz, e uma reinstalação nessa máquina não o desfaz. Deixe um campo vazio para não ter teto nele.",
-                    "enforcing": "Aplicando {jobs} job(s) por vez · CPU {cpu} · memória {memory}",
+                    "enforcing": "Aplicando {jobs, plural, one {# job} other {# jobs}} por vez · CPU {cpu} · memória {memory}",
                     "notReported": "Este nó não informou limites (um daemon mais antigo ou um que não foi iniciado com --work).",
                     "noCeilingValue": "sem teto",
-                    "ceilingSummary": "Teto da plataforma: {jobs} job(s) · CPU {cpu} · memória {memory}",
+                    "ceilingSummary": "Teto da plataforma: jobs {jobs} · CPU {cpu} · memória {memory}",
                     "noCeiling": "Sem teto da plataforma: o nó roda com os próprios limites.",
                     "fields": {
                         "maxConcurrentJobs": "Máx. de jobs simultâneos (1–16)",
@@ -6838,6 +6843,7 @@
                 "test": "Testar",
                 "testOk": "OK: {count} ferramentas ({tools})",
                 "testFailed": "O teste de conexão falhou.",
+                "addFailed": "Não foi possível adicionar a conexão. Verifique o endereço e os dados de acesso e tente novamente.",
                 "delete": "Excluir",
                 "form": {
                     "provider": "Tipo de conexão",
@@ -6932,7 +6938,7 @@
                 "imported": "Repositório importado",
                 "importError": "Falha ao importar o repositório",
                 "envFiles": {
-                    "masked": "{count} arquivo(s) env armazenado(s). O conteúdo fica oculto até que você o revele.",
+                    "masked": "{count, plural, one {# arquivo env armazenado} other {# arquivos env armazenados}}. O conteúdo fica oculto até que você o revele.",
                     "reveal": "Revelar",
                     "revealError": "Falha ao carregar os arquivos env",
                     "add": "Adicionar arquivo .env",
@@ -7874,7 +7880,7 @@
                 "overview": "Visão Geral",
                 "activity": "Atividade",
                 "items": "Itens",
-                "generator": "Executor",
+                "generator": "Worker",
                 "schedule": "Agendamento",
                 "history": "Histórico",
                 "comparisons": "Comparações",
@@ -8397,6 +8403,7 @@
                 "title": "Feed de atividade",
                 "subtitle": "Tudo o que está acontecendo neste Work",
                 "noActivity": "Nenhuma atividade ainda",
+                "loadFailed": "Não foi possível carregar a atividade. Tente novamente em instantes.",
                 "created": "Work Criado",
                 "workCreated": "Work criado com sucesso",
                 "justNow": "Agora mesmo",
@@ -8513,6 +8520,7 @@
                     "categoriesRequired": "Selecione pelo menos uma categoria",
                     "tags": "Etiquetas",
                     "tagPlaceholder": "Adicione uma tag e pressione Enter",
+                    "removeTag": "Remover etiqueta {tag}",
                     "slug": "Slug (Opcional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificador amigável para URL. Será gerado automaticamente se deixado vazio",
@@ -8551,6 +8559,8 @@
                 },
                 "editDisplay": "Editar exibição",
                 "editDisplayDescription": "Altere o status em destaque e defina a ordem de exibição.",
+                "editTags": "Editar etiquetas",
+                "editTagsDescription": "Adicione ou remova etiquetas. Um item também pode ficar sem etiquetas.",
                 "editContent": "Editar conteúdo",
                 "editContentDescription": "Edite o texto detalhado em markdown deste item. Ele é gravado em '<slug>'.md no repositório de dados.",
                 "editContentSuccess": "Conteúdo do item atualizado.",
@@ -9501,6 +9511,8 @@
                 "deleteDataRepositoryDescription": "Remover o repositório de dados JSON do GitHub",
                 "deleteMarkdownRepository": "Excluir repositório markdown",
                 "deleteMarkdownRepositoryDescription": "Remover o repositório markdown contendo o README",
+                "deleteDataAndMarkdownRepository": "Excluir repositório de dados e markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Remover do GitHub o repositório único que contém os dados JSON e o README",
                 "deleteWebsiteRepository": "Excluir repositório do Work",
                 "deleteWebsiteRepositoryDescription": "Remover o repositório do Work implantado",
                 "deleteAppWorkloadsNote": "O app é parado e removido de {target}. Os dados armazenados são mantidos, a menos que você escolha o contrário.",
@@ -10219,6 +10231,7 @@
                     "added": "Domínio adicionado. Configure o DNS para verificá-lo.",
                     "addedAndVerified": "Domínio adicionado e verificado!",
                     "addFailed": "Falha ao adicionar domínio",
+                    "invalidFormat": "Digite um domínio, por exemplo example.com.",
                     "removed": "Domínio removido",
                     "removeFailed": "Falha ao remover domínio",
                     "verified": "Domínio verificado com sucesso!",
@@ -10281,6 +10294,7 @@
                     "switchedToShared": "Alterado para o Ever Works DB. Implante novamente para aplicar ao site no ar.",
                     "saved": "DATABASE_URL salva. Implante novamente para aplicar ao site no ar.",
                     "saveFailed": "Não foi possível salvar as configurações do banco de dados",
+                    "invalidDatabaseUrl": "O endereço do banco de dados deve começar com postgres:// ou postgresql://.",
                     "testSucceeded": "Conexão bem-sucedida.",
                     "testFailed": "A conexão falhou.",
                     "sharedTitle": "Ever Works DB",
@@ -10618,7 +10632,7 @@
                             "tags": "Etiquetas",
                             "tagsPlaceholder": "Digite uma etiqueta e pressione Enter",
                             "description": "Descrição",
-                            "descriptionPlaceholder": "Breve resumo do(s) arquivo(s) que você está enviando",
+                            "descriptionPlaceholder": "Breve resumo dos arquivos que você está enviando",
                             "autoClassify": "Deixar o agente reclassificar após a extração",
                             "upload": "Enviar",
                             "cancel": "Cancelar"
@@ -12672,6 +12686,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Este provedor Git não está disponível. Ative o plugin dele em Configurações → Plugins e tente novamente."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} não conectado",
@@ -12691,7 +12708,7 @@
                 "connectError": "Falha ao conectar",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Seus repositórios são criados na organização gerenciada do Ever Works no GitHub: não é preciso conectar nada. Altere isso na introdução, na etapa de armazenamento."
+                    "description": "Seus repositórios são criados na organização gerenciada do Ever Works no GitHub: não é preciso conectar nada. Altere isso na introdução, na etapa “Seu armazenamento Git”."
                 }
             },
             "settings": {
@@ -13749,6 +13766,8 @@
             "settingsTitle": "Definições do Plugin",
             "settingsSaved": "Definições guardadas com sucesso",
             "noSettings": "Este plugin não tem definições configuráveis",
+            "couldNotLoad": "Não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
+            "notSavedCouldNotLoad": "As suas definições não foram guardadas, porque não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",
@@ -13844,6 +13863,7 @@
             "cancel": "Cancelar",
             "missingRequiredFields": "Campos obrigatórios em falta: {fields}",
             "invalidNumbers": "Digite um número válido: {fields}",
+            "wholeNumbersNeeded": "Digite um número inteiro: {fields}",
             "saveError": "Falha ao guardar as definições. Tente novamente.",
             "enableFirstToSave": "Ative primeiro este plugin, depois guarde as suas definições.",
             "goToPluginSettings": "Ir para as definições do plugin",
@@ -14788,7 +14808,7 @@
                 "copyCurl": "Copiar exemplo",
                 "curlHint": "O horário assinado pode diferir do horário atual em no máximo {window} segundos.",
                 "rotate": "Rotacionar segredo",
-                "rotateHint": "O segredo atual para de funcionar depois de um período de tolerância de 24 horas.",
+                "rotateHint": "Depois da rotação, o segredo antigo continua funcionando por 24 horas e depois para.",
                 "rotateConfirm": "Rotacionar o segredo de assinatura? O antigo continua funcionando por 24 horas e depois para.",
                 "secretWarning": "Copie o novo segredo agora: você não poderá vê-lo novamente.",
                 "recentFires": "Disparos recentes",
@@ -15801,7 +15821,8 @@
             "title": "Algo deu errado",
             "description": "Ocorreu um erro inesperado. Tente novamente ou contate o suporte se o problema persistir.",
             "errorId": "ID do Erro",
-            "tryAgain": "Tentar novamente"
+            "tryAgain": "Tentar novamente",
+            "tryingAgain": "Tentando novamente…"
         }
     },
     "metadata": {
@@ -15903,6 +15924,7 @@
             "deleteKeptRepositories": "{count, plural, one {Não podemos confirmar que {names} pertence apenas a este Work, então o repositório continua no GitHub, onde você mesmo pode excluí-lo.} other {Não podemos confirmar que {names} pertencem apenas a este Work, então os repositórios continuam no GitHub, onde você mesmo pode excluí-los.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {Mantivemos {names} porque outro Work usa o repositório.} other {Mantivemos {names} porque outro Work usa os repositórios.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {Não podemos confirmar que {names} pertence apenas a este Work, então o repositório continua na organização do Ever Works no GitHub. Entre em contato com o suporte para removê-lo.} other {Não podemos confirmar que {names} pertencem apenas a este Work, então os repositórios continuam na organização do Ever Works no GitHub. Entre em contato com o suporte para removê-los.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {Não foi possível confirmar que {names} foi excluído do GitHub, então o repositório ainda pode estar lá.} other {Não foi possível confirmar que {names} foram excluídos do GitHub, então os repositórios ainda podem estar lá.}}",
             "deleteFailed": "Falha ao excluir o Work",
             "fetchFailed": "Falha ao buscar Works",
             "organization": {
@@ -16328,6 +16350,7 @@
             "addNew": "Adicionar organização",
             "loading": "Carregando…",
             "switchFailed": "Não foi possível trocar de organização. Tente novamente.",
+            "createdNotOpened": "A organização foi criada, mas não foi possível abri-la. Feche esta janela e mude para ela.",
             "personal": "Pessoal",
             "switching": "Mudando para {name}…",
             "lostAccess": "Você não tem mais acesso a essa organização."
@@ -16374,7 +16397,8 @@
             "cancel": "Cancelar",
             "errors": {
                 "notAvailable": "Não é possível mover itens para esta organização. Seus itens existentes continuarão na sua conta pessoal.",
-                "generic": "Não foi possível mover seus itens existentes"
+                "generic": "Não foi possível mover seus itens existentes",
+                "notOpened": "A organização foi criada, mas não foi possível abri-la. Tente novamente."
             }
         },
         "registerCompany": {
@@ -19731,7 +19755,7 @@
                 "topModel": "modelo principal: {model}",
                 "tokensOnly": "só tokens",
                 "unknownModels": "não inclui {count} requisições em modelos desconhecidos ({models}): só tokens",
-                "excludedNodes": "Não exibidos: computadores que você não pode ver ({count})",
+                "excludedNodes": "{count, plural, one {Não exibido: # computador que você não pode ver} other {Não exibidos: # computadores que você não pode ver}}",
                 "otherHidden": "Não exibidas: sessões não iniciadas pelo Ever Works em computadores que não são seus",
                 "priceList": "Calculado com os preços de tabela dos modelos v{version}.",
                 "priceListMixed": "Calculado com os preços de tabela dos modelos {versions}; v{version} em vigor desde {since}.",

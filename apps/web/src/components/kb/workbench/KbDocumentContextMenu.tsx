@@ -525,6 +525,9 @@ export function KbDocumentContextMenu({
                     fullyLocked={fullyLocked}
                     error={error}
                     labels={{
+                        menu: tLibrary('moreActions', {
+                            title: document.title || document.path,
+                        }),
                         rename: tMenu('rename'),
                         duplicate: tMenu('duplicate'),
                         lock: tMenu('lock'),
@@ -629,6 +632,7 @@ interface ContextMenuPanelProps {
     fullyLocked: boolean;
     error: string | null;
     labels: {
+        menu: string;
         rename: string;
         duplicate: string;
         lock: string;
@@ -708,7 +712,7 @@ const ContextMenuPanel = function ContextMenuPanel({
             data-testid={`kb-workbench-context-menu-${document.id}`}
             role="menu"
             id={menuId}
-            aria-label={`KB document actions for ${document.path}`}
+            aria-label={labels.menu}
             style={{ top: position.y, left: position.x }}
             className={cn(
                 // Without a width of its own the menu is as narrow as the room beside the pointer.

@@ -17,6 +17,7 @@ import { unarchiveAgentAction } from '@/app/actions/agents';
 import { AgentCard } from './AgentCard';
 import { DeleteAgentDialog } from './DeleteAgentDialog';
 import type { Agent } from '@/lib/api/agents';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * `/agents/archived` — the archived Agents the catalog filters out
@@ -43,7 +44,7 @@ export function ArchivedAgentsList({ agents }: { agents: Agent[] }) {
             toast.success(t('unarchiveSuccess', { name: agent.name }));
             router.refresh();
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('unarchiveError'));
+            toast.error(readableErrorMessage(error, t('unarchiveError')));
         } finally {
             setRestoringIds((prev) => {
                 const next = new Set(prev);

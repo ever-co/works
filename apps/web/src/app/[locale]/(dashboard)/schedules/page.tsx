@@ -4,6 +4,7 @@ import {
     filtersFromSearchParams,
     scheduleFilterParams,
 } from '@/components/schedules/schedules-filters.shared';
+import { inCurrentWorkspace } from '@/lib/current-workspace';
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -41,5 +42,5 @@ export default async function SchedulesRedirect({
     for (const [key, value] of scheduleFilterParams(filters)) target.set(key, value);
 
     const locale = await getLocale();
-    redirect({ href: `/activity?${target.toString()}`, locale });
+    redirect({ href: await inCurrentWorkspace(`/activity?${target.toString()}`), locale });
 }

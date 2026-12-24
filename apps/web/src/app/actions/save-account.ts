@@ -8,7 +8,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { authAPI, type TermsAcceptanceClaim } from '@/lib/api';
 import type { ClaimAccountResponse } from '@/lib/api/auth';
 import { ApiResponseError } from '@/lib/api/server-api';
-import { getAuthFromCookie, setAuthCookies } from '@/lib/auth';
+import { getAuthFromCookie, setAuthCookies, type AuthUser } from '@/lib/auth';
 import type { OAuthProvider } from '@/lib/api/enums';
 import { setOAuthSaveAccountCookie, setOAuthStateCookie } from '@/lib/auth/cookies';
 import { isSaveAccountOAuthProvider } from '@/lib/anonymous/save-account-oauth';
@@ -231,10 +231,17 @@ export async function startSavingWithProvider(
     }
 
     // The account this save is for: the one signed in now.
-    // Any failure reads as "no session". That also swallows the demo-expiry redirect
-    // getAuthFromCookie() can throw (NEXT_REDIRECT): harmless here, since a demo sandbox never
-    // reaches this action (the page refuses it and the API blocks the route on a demo host).
-    const signedIn = await getAuthFromCookie().catch(() => null);
+    // A failure says nothing about the session, so the form keeps "try again". This also swallows
+    // the demo-expiry redirect getAuthFromCookie() can throw (NEXT_REDIRECT): harmless here, since
+    // a demo sandbox never reaches this action (the page refuses it and the API blocks the route
+    // on a demo host).
+    let signedIn: AuthUser | null;
+    try {
+        signedIn = await getAuthFromCookie();
+    } catch (error) {
+        console.error('Could not check whose anonymous account is saved', error);
+        return { success: false, error: tSave('providerFailed') };
+    }
     if (!signedIn?.id) {
         return { success: false, error: tSave('sessionEnded'), reason: 'session_ended' };
     }

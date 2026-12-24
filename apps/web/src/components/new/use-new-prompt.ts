@@ -13,6 +13,7 @@ import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
 import { attachUploadToMissionAction, createMissionAction } from '@/app/actions/dashboard/missions';
 import { canonicalRepositoryUrl } from '@/lib/work-kinds/repository-url';
 import { isHiddenWhenDisabled } from '@/lib/work-kinds/flag-gated-kinds';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import {
     CHIP_ICONS,
     CHIP_INTENT_LABEL,
@@ -159,14 +160,14 @@ export function useNewPrompt({
                     // carries the `uploadId` on each `upload` ref
                     // (Greptile P2 on PR #1044: avoids re-scanning the
                     // raw attachments with a divergent filter).
-                    const uploadIds = buildAttachmentRefs(attachments)
+                    const uploads = buildAttachmentRefs(attachments)
                         .filter((r) => r.kind === 'upload' && r.uploadId)
-                        .map((r) => r.uploadId!);
-                    if (uploadIds.length > 0) {
+                        .map((r) => ({ uploadId: r.uploadId!, filename: r.name }));
+                    if (uploads.length > 0) {
                         const failed: string[] = [];
-                        for (const uploadId of uploadIds) {
+                        for (const { uploadId, filename } of uploads) {
                             try {
-                                await attachUploadToMissionAction(mission.id, uploadId);
+                                await attachUploadToMissionAction(mission.id, uploadId, filename);
                             } catch {
                                 failed.push(uploadId);
                             }
@@ -184,7 +185,7 @@ export function useNewPrompt({
                     }
                     onMissionCreated?.(mission);
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : t('toasts.submitError'));
+                    toast.error(readableErrorMessage(err, t('toasts.submitError')));
                 }
                 return;
             }
