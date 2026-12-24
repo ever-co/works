@@ -169,6 +169,7 @@ export const itemsGeneratorAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
