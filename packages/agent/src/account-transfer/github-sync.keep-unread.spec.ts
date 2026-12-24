@@ -20,6 +20,7 @@ interface AccountState {
     skills?: ExportedSkill[];
     works?: ExportedWork[];
     failedReads?: FailedRead[];
+    emptyRepositories?: string[];
 }
 
 /**
@@ -63,13 +64,14 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
             updateError: jest.fn().mockResolvedValue(undefined),
         };
         const exportService = { exportAccountData: jest.fn() };
+        const importService = { previewImport: jest.fn().mockResolvedValue({ valid: true }) };
         const sync = new GitHubSyncService(
             gitFacade as never,
             {} as never,
             userRepository as never,
             syncConfigRepository as never,
             exportService as never,
-            {} as never,
+            importService as never,
         );
 
         /** Push the account as it is now, through an export that fails the reads given. */
@@ -79,6 +81,9 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
                     const unread = given ?? new ExportUnreadParts();
                     for (const failed of account.failedReads ?? []) {
                         unread.exportedWithout(failed.owner, failed.part, failed.place);
+                    }
+                    for (const workSlug of account.emptyRepositories ?? []) {
+                        unread.foundEmptyRepository(workSlug);
                     }
                     const payload: AccountExportPayload = {
                         version: 2,
@@ -103,7 +108,14 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
             return gitFacade.commit.mock.calls[0][2] as string;
         }
 
-        return { push };
+        /** Read the repository back the way a restore does, and give what it would import. */
+        async function pull(): Promise<AccountExportPayload> {
+            importService.previewImport.mockClear();
+            await sync.pullFromGitHub('user-1');
+            return importService.previewImport.mock.calls[0][1] as AccountExportPayload;
+        }
+
+        return { push, pull };
     }
 
     function readRepoFile(...parts: string[]): any {
@@ -277,5 +289,133 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
         await push({ tasks: [taskWithChat('Book the room', [])], failedReads: [chatNotRead] });
 
         expect(readRepoFile('tasks', 'T-5.json').chat).toEqual([]);
+    });
+
+    function gardenWork(content: Record<string, unknown>): ExportedWork {
+        return {
+            slug: 'garden-tools',
+            members: [],
+            customDomains: [],
+            workPlugins: [],
+            items: [],
+            categories: [],
+            tags: [],
+            collections: [],
+            comparisons: [],
+            ...content,
+        } as unknown as ExportedWork;
+    }
+
+    const shadeTag = { id: 'shade', name: 'Shade' };
+    const comparison = { slug: 'a-vs-b', title: 'A vs B', markdown: '# A vs B' };
+    const template = { header: '# Garden tools', footer: '' };
+    const schedule = { cadence: 'weekly', status: 'active' };
+    const fullGardenWork = gardenWork({
+        tags: [shadeTag],
+        comparisons: [comparison],
+        markdownTemplate: template,
+        schedule,
+    });
+
+    function workPartNotRead(part: string, field: string): FailedRead {
+        return {
+            owner: 'Work garden-tools',
+            part,
+            place: { section: 'works', slug: 'garden-tools', field } as UnreadPlace,
+        };
+    }
+
+    it('removes the file of a Work part the person emptied, so a restore does not bring it back', async () => {
+        const { push, pull } = makeSync();
+        await push({ works: [fullGardenWork] });
+
+        await push({ works: [gardenWork({})] });
+
+        expect(fs.readdirSync(path.join(repoDir, 'works', 'garden-tools')).sort()).toEqual([
+            'config.json',
+            'domains.json',
+            'members.json',
+            'plugins.json',
+        ]);
+        const restored = (await pull()).data.works[0];
+        expect(restored.tags).toEqual([]);
+        expect(restored.comparisons).toEqual([]);
+        expect(restored.markdownTemplate).toBeUndefined();
+        expect(restored.schedule).toBeUndefined();
+    });
+
+    it('keeps the file of a Work part the export could not read', async () => {
+        const { push, pull } = makeSync();
+        await push({ works: [fullGardenWork] });
+
+        await push({
+            works: [
+                gardenWork({ comparisons: [comparison], markdownTemplate: template, schedule }),
+            ],
+            failedReads: [workPartNotRead('its tags', 'tags')],
+        });
+
+        expect(readRepoFile('works', 'garden-tools', 'tags.json')).toEqual([shadeTag]);
+        expect((await pull()).data.works[0].tags).toEqual([shadeTag]);
+    });
+
+    it('keeps every content file of a Work whose repository could not be read', async () => {
+        const { push } = makeSync();
+        await push({ works: [fullGardenWork] });
+
+        await push({
+            works: [gardenWork({ schedule })],
+            failedReads: [workPartNotRead('its content', 'content')],
+        });
+
+        expect(readRepoFile('works', 'garden-tools', 'tags.json')).toEqual([shadeTag]);
+        expect(readRepoFile('works', 'garden-tools', 'comparisons.json')).toEqual([comparison]);
+        expect(readRepoFile('works', 'garden-tools', 'markdown-template.json')).toEqual(template);
+    });
+
+    const emptyRepositoryLine =
+        'Work garden-tools: its data repository holds no Work data now, the last copy was kept';
+
+    it('keeps the content of a Work whose data repository holds no Work data now, and says so', async () => {
+        const { push, pull } = makeSync();
+        await push({ works: [fullGardenWork] });
+
+        const message = await push({
+            works: [gardenWork({ schedule })],
+            emptyRepositories: ['garden-tools'],
+        });
+
+        expect(readRepoFile('works', 'garden-tools', 'tags.json')).toEqual([shadeTag]);
+        expect(readRepoFile('works', 'garden-tools', 'comparisons.json')).toEqual([comparison]);
+        expect(readRepoFile('works', 'garden-tools', 'markdown-template.json')).toEqual(template);
+        expect(message).toContain(`- ${emptyRepositoryLine}`);
+        expect(message).not.toContain('could not be read');
+        expect(readRepoFile('manifest.json').keptCopies).toEqual([emptyRepositoryLine]);
+        expect(readRepoFile('manifest.json').notRead).toBeUndefined();
+        expect((await pull()).data.works[0].tags).toEqual([shadeTag]);
+    });
+
+    it('names no Work whose data repository holds no Work data when no copy was kept', async () => {
+        const { push } = makeSync();
+
+        const message = await push({
+            works: [gardenWork({ schedule })],
+            emptyRepositories: ['garden-tools'],
+        });
+
+        expect(message).not.toContain(emptyRepositoryLine);
+        expect(readRepoFile('manifest.json').keptCopies).toBeUndefined();
+        expect(readRepoFile('works', 'garden-tools', 'schedule.json')).toEqual(schedule);
+    });
+
+    it('never removes a file another Work of the account with the same short name wrote', async () => {
+        const { push } = makeSync();
+        const clubWork = { ...gardenWork({}), owner: 'garden-club' } as ExportedWork;
+
+        await push({ works: [fullGardenWork, clubWork] });
+
+        expect(readRepoFile('works', 'garden-tools', 'tags.json')).toEqual([shadeTag]);
+        expect(readRepoFile('works', 'garden-tools', 'comparisons.json')).toEqual([comparison]);
+        expect(readRepoFile('works', 'garden-tools', 'schedule.json')).toEqual(schedule);
     });
 });

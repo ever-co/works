@@ -659,6 +659,7 @@
             "noRolesNotice": "Nous avons choisi un point de départ. Modifiez tout ce que vous voulez.",
             "readOnlyNotice": "Cette étape doit être effectuée par une personne autorisée à ajouter des agents.",
             "provisionFailed": "Impossible de lancer la configuration de vos agents. Réessayez.",
+            "alreadyRunning": "La configuration de vos agents est déjà en cours. Attendez environ une minute, puis rechargez la page.",
             "lanes": {
                 "coordination": "Coordination",
                 "research": "Recherche",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Configuration de vos agents…",
             "readyTitle": "Vos agents sont prêts",
+            "partialHeadline": "Certains de vos agents sont prêts",
             "progress": "{done} sur {total}",
             "hint": "Cela prend environ une minute. Vous pouvez continuer, nous terminerons en arrière-plan.",
             "meetThem": "Découvrir vos agents",
             "renamed": "Nommé {finalName} : vous aviez déjà un agent nommé {requestedName}",
             "partialTitle": "Agents configurés : {done} sur {total}",
-            "partialBody": "Agents supplémentaires que votre plan peut encore accueillir : {remaining}. Ceux que nous avons créés sont prêts à travailler.",
+            "partialBody": "{count, plural, one {# agent n'a pas été configuré.} other {# agents n'ont pas été configurés.}} Ceux que nous avons créés sont prêts à travailler.",
+            "seePlans": "Voir les forfaits",
+            "noSeatsPartialBody": "Votre plan n'a plus de sièges libres. Les agents que nous avons créés sont prêts à travailler. Si quelqu'un d'autre paie le plan, demandez-lui d'ajouter des sièges.",
+            "noSeatsTitle": "Votre plan n'a aucun siège libre",
+            "noSeatsBody": "Rien n'a été créé. Votre plan a besoin de plus de sièges. Si quelqu'un d'autre le paie, demandez-lui d'en ajouter.",
+            "backToTeam": "Retour à mon équipe",
             "finishNow": "Terminer la configuration",
             "failedTitle": "Impossible de configurer vos agents",
             "failedBody": "Rien n'a été créé, donc rien n'est à moitié fait. Réessayez, ou continuez et configurez-les plus tard depuis Agents.",
@@ -10661,6 +10668,7 @@
                     "label": "Visionneuse DOCX",
                     "loading": "Rendu du document Word…",
                     "renderFailed": "Impossible d'afficher l'aperçu de ce DOCX ({error}).",
+                    "renderFailedWithoutReason": "Impossible d'afficher l'aperçu de ce DOCX.",
                     "tooLargeTitle": "DOCX trop volumineux pour l'aperçu",
                     "tooLargeBody": "Ce fichier fait {size}, au-delà de la limite d'aperçu de {cap}. Cliquez pour le télécharger et l'ouvrir dans Word.",
                     "download": "Télécharger le DOCX"
@@ -10669,6 +10677,7 @@
                     "label": "Visionneuse de tableur",
                     "loading": "Rendu du tableur…",
                     "renderFailed": "Impossible d'afficher l'aperçu de ce XLSX ({error}).",
+                    "renderFailedWithoutReason": "Impossible d'afficher l'aperçu de ce XLSX.",
                     "tooLargeTitle": "Tableur trop volumineux pour l'aperçu",
                     "tooLargeBody": "Ce fichier fait {size}, au-delà de la limite d'aperçu de {cap}. Cliquez pour le télécharger et l'ouvrir dans Excel.",
                     "download": "Télécharger le XLSX",
@@ -10723,6 +10732,7 @@
                     "loading": "Chargement de la citation…",
                     "missing": "Citation « {raw} » introuvable dans cette base de connaissances.",
                     "error": "Impossible de résoudre la citation ({error}).",
+                    "errorWithoutReason": "Impossible de résoudre la citation.",
                     "open": "Ouvrir le document",
                     "citedLabel": "Cité :"
                 },
@@ -10982,8 +10992,11 @@
                         "placeholder": "Aucun commit pour ce document pour l'instant.",
                         "placeholderDescription": "Le traitement de réplication Git en arrière-plan remplira cette liste après la prochaine modification. Si cela persiste, le point de terminaison du backend est peut-être encore en cours de déploiement : suivi sous EW-732.",
                         "restore": "Restaurer",
+                        "restoreQuestion": "Remplacer le texte actuel par cette version ? Le texte qui ne figure pas encore dans cette liste sera perdu.",
                         "restored": "Restauré",
+                        "restoredNote": "Le document contient maintenant le texte de cette version.",
                         "failed": "Échec de la restauration",
+                        "loadFailed": "L'historique n'a pas pu être chargé. Fermez cette fenêtre et rouvrez-la pour réessayer.",
                         "close": "Fermer"
                     }
                 },

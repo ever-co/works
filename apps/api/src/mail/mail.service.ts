@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { config } from '../config/constants';
 import { MailerService } from './providers/mailer.service';
 import {
@@ -49,14 +50,6 @@ const BUDGET_HEADINGS: Record<BudgetThreshold, string> = {
 };
 /** The notification e-mail sets the event its reason names in bold, in every language. */
 const NOTIFICATION_TEXT: EmailTextOptions = { strong: ['eventTitle'] };
-
-/** The share of the cap spent, in percent: past the cap too, where the bar stays full. */
-function shareOfCap(spentCents: number, capCents: number): number {
-    if (capCents <= 0) {
-        return 0;
-    }
-    return Math.round((spentCents / capCents) * 100);
-}
 
 const BUDGET_SUBTITLES: Record<BudgetThreshold, string> = {
     '75': 'subtitleUsed',
@@ -577,7 +570,7 @@ export class MailService {
             }
 
             const locale = pickEmailLocale(context.locale);
-            const percent = shareOfCap(context.currentSpendCents, context.capCents);
+            const percent = shownShareOfCap(context.currentSpendCents, context.capCents);
             const isError = context.threshold === '100' || context.threshold === 'overage';
             const thresholdIcon = isError ? '⛔' : '⚠️';
             let guidance = 'guidance';

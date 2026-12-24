@@ -771,6 +771,7 @@
             "readOnlyNotice": "Someone with permission to add agents needs to do this.",
             "copyNote": "Copy note",
             "provisionFailed": "We couldn't start setting up your agents. Try again.",
+            "alreadyRunning": "Your agents are already being set up. Wait about a minute, then reload the page.",
             "lanes": {
                 "coordination": "Coordination",
                 "research": "Research",
@@ -793,13 +794,18 @@
         "provisioning": {
             "working": "Setting up your agents…",
             "readyTitle": "Your agents are ready",
+            "partialHeadline": "Some of your agents are ready",
             "progress": "{done} of {total}",
             "hint": "This takes about a minute. You can keep going — we'll finish in the background.",
             "continue": "Continue setup",
             "meetThem": "Meet your agents",
             "renamed": "Named {finalName} — you already had a {requestedName}",
             "partialTitle": "Set up {done} of {total} agents",
-            "partialBody": "Your plan has room for {remaining} more agents. The ones we made are ready to work.",
+            "partialBody": "{count, plural, one {# agent was not set up.} other {# agents were not set up.}} The ones we made are ready to work.",
+            "noSeatsPartialBody": "Your plan has no more free seats. The ones we made are ready to work. If someone else pays for the plan, ask them to add seats.",
+            "noSeatsTitle": "Your plan has no free seats",
+            "noSeatsBody": "Nothing was created. Your plan needs more seats. If someone else pays for it, ask them to add some.",
+            "backToTeam": "Back to my team",
             "seePlans": "See plans",
             "finishLater": "Finish this later",
             "finishNow": "Finish setting up",
@@ -950,7 +956,7 @@
                 },
                 "deploy": {
                     "ever-works": {
-                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active work} other {up to # active works}} per account).",
+                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active Work} other {up to # active Works}} per account).",
                         "planned": "Coming soon — managed deploys on the Ever Works tenant cluster."
                     },
                     "vercel": {
@@ -10990,6 +10996,7 @@
                     "label": "DOCX viewer",
                     "loading": "Rendering Word document…",
                     "renderFailed": "Could not render this DOCX inline ({error}).",
+                    "renderFailedWithoutReason": "Could not render this DOCX inline.",
                     "tooLargeTitle": "DOCX too large to preview inline",
                     "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
                     "download": "Download DOCX"
@@ -10998,6 +11005,7 @@
                     "label": "Spreadsheet viewer",
                     "loading": "Rendering spreadsheet…",
                     "renderFailed": "Could not render this XLSX inline ({error}).",
+                    "renderFailedWithoutReason": "Could not render this XLSX inline.",
                     "tooLargeTitle": "Spreadsheet too large to preview inline",
                     "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
                     "download": "Download XLSX",
@@ -11052,6 +11060,7 @@
                     "loading": "Loading citation…",
                     "missing": "Citation \"{raw}\" not found in this knowledge base.",
                     "error": "Failed to resolve citation ({error}).",
+                    "errorWithoutReason": "Failed to resolve citation.",
                     "open": "Open document",
                     "citedLabel": "Cited:"
                 },
@@ -11311,8 +11320,11 @@
                         "placeholder": "No commits yet for this document.",
                         "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
                         "restore": "Restore",
+                        "restoreQuestion": "Replace the current text with this version? Text that isn't in this list yet will be lost.",
                         "restored": "Restored",
+                        "restoredNote": "The document now has the text of this version.",
                         "failed": "Restore failed",
+                        "loadFailed": "The history couldn't be loaded. Close this window and open it again to retry.",
                         "close": "Close"
                     }
                 },

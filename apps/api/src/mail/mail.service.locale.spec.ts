@@ -372,6 +372,43 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(sent().context?.progressWidth).toBe('100%');
     });
 
+    // $99.60 of $100 rounded to "100% of this period's cap is now used" under "You are about to
+    // hit your budget cap".
+    it('never says the whole cap is used while the spending is still below it', async () => {
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Work',
+            capability: 'ai-provider',
+            threshold: '90',
+            currentSpendCents: 9960,
+            capCents: 10000,
+            currency: 'usd',
+            periodLabel: '2026',
+            settingsUrl: LINK,
+        });
+
+        expect(sent().context?.percentLabel).toBe('99%');
+        expect(sent().context?.thresholdSubtitle).toContain('99%');
+        expect(sent().context?.progressWidth).toBe('99%');
+    });
+
+    it('says 0% for a cap of 0, without dividing by it', async () => {
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Work',
+            capability: 'ai-provider',
+            threshold: '75',
+            currentSpendCents: 500,
+            capCents: 0,
+            currency: 'usd',
+            periodLabel: '2026',
+            settingsUrl: LINK,
+        });
+
+        expect(sent().context?.percentLabel).toBe('0%');
+        expect(sent().context?.progressWidth).toBe('0%');
+    });
+
     it('keeps the provider login whole in a right-to-left ownership offer', async () => {
         const work = {
             id: 'work-1',

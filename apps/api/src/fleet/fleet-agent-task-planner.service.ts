@@ -19,6 +19,7 @@ import {
     AgentRepository,
     AgentRunRepository,
     ownershipRelationScopeOf,
+    WorkKnowledgeUploadRepository,
     WorkRepository,
 } from '@ever-works/agent/database';
 import {
@@ -32,12 +33,15 @@ import {
 import { isApprovedDoDCriterion, resolveDoDCriteria } from '@ever-works/agent/goals';
 import { parseFleetAnswerMessage } from '@ever-works/agent/inbox';
 import { SkillsService } from '@ever-works/agent/skills';
+import { attachedFilesBlock } from '@ever-works/agent/utils';
 import { PluginSettingsService } from '@ever-works/agent/plugins';
 import {
     isAgentReviewRunScope,
+    readTaskInputFiles,
     resolveAcceptanceChecks,
     resolveChecksPolicy,
     resolveSetupSteps,
+    TaskAttachmentRepository,
     TaskRepository,
     TaskReviewRejectionService,
     TaskStatus,
@@ -616,6 +620,10 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
         @Optional()
         @Inject(FLEET_GITHUB_INSTALLATION_RESYNC)
         private readonly installationResync?: FleetGitHubInstallationResync,
+        // The files a person gave the Task, for its brief. Appended LAST + @Optional() per the
+        // positional-spec arity rule: absent, the brief names no files.
+        @Optional() private readonly taskAttachments?: TaskAttachmentRepository,
+        @Optional() private readonly workUploads?: WorkKnowledgeUploadRepository,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -1648,6 +1656,21 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
         }
     }
 
+    /** The files a person gave the Task, as a block for its brief. Never throws. */
+    private async describeInputFiles(task: Task): Promise<string | null> {
+        try {
+            const files = await readTaskInputFiles(task, {
+                attachments: this.taskAttachments,
+                uploads: this.workUploads,
+            });
+            return attachedFilesBlock(files, 'task');
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Task files skipped for task ${task.id}: ${reason}`);
+            return null;
+        }
+    }
+
     /**
      * Review feedback reaches the next run — the findings this planned run
      * must fix, claimed for it through the ONE reader both runtimes use
@@ -1929,12 +1952,14 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
             appInstructions: input.appBrief?.instructions ?? null,
             workInFlight: workInFlightSection,
             runContext: runContextSection,
+            inputFiles: await this.describeInputFiles(task),
             trail: trailSection,
         };
         const tailOf = (): string =>
             [
                 appRules,
                 composeTaskSection(userMessage, fenceNonce),
+                optional.inputFiles,
                 optional.runContext,
                 optional.workInFlight,
                 optional.trail,
@@ -1963,6 +1988,10 @@ export class FleetAgentTaskPlannerService implements FleetAgentTaskPlanner {
             {
                 key: 'runContext',
                 why: 'the RUN CONTEXT section was left out — the brief alone fills the job payload',
+            },
+            {
+                key: 'inputFiles',
+                why: "the list of the Task's files was left out — the brief alone fills the job payload",
             },
             {
                 key: 'trail',
