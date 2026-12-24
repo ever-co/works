@@ -65,6 +65,7 @@ export const KNOWN_COMPONENT_TEXTS: Readonly<Record<string, number>> = {
     'components/settings/RepositoriesSettings.tsx': 1,
     'components/settings/WebhooksSettings.tsx': 1,
     'components/settings/job-runtime-provider-icons.tsx': 4,
+    'components/settings/job-runtime-provider-labels.ts': 1,
     'components/settings/job-runtime-schemas.ts': 37,
     'components/skills/NewSkillDialog.tsx': 1,
     'components/tasks/AgentSelect.tsx': 1,
