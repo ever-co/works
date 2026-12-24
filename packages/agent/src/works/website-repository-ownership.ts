@@ -119,7 +119,14 @@ function recordedForTarget(work: WebsiteRepositoryOwner, target: WebsiteReposito
  * the Work resolves to now; `null` otherwise (never recorded, or recorded for another name).
  */
 export function recordedWebsiteRepositoryId(work: WebsiteRepositoryOwner): string | null {
-    const target = websiteRepositoryTarget(work);
+    return recordedIdFor(work, websiteRepositoryTarget(work));
+}
+
+/** GitHub's id this Work recorded when its record names `target`; `null` otherwise. */
+function recordedIdFor(
+    work: WebsiteRepositoryOwner,
+    target: WebsiteRepositoryTarget,
+): string | null {
     if (!recordedForTarget(work, target)) return null;
     const id = (work.websiteRepositoryId ?? '').trim();
     return GITHUB_REPOSITORY_ID.test(id) ? id : null;
