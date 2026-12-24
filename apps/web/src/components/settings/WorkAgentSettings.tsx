@@ -45,15 +45,26 @@ import {
     parseCadenceMinutes,
     parseCapCents,
 } from '@/components/work-agent';
+import { DecimalField } from '@/components/work-agent/decimal-field';
 import { MoneyField } from '@/components/work-agent/money-field';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { useMoneyDraft, type MoneyDraft } from '@/lib/hooks/use-money-draft';
+import { useNumberDraft } from '@/lib/hooks/use-number-draft';
 import { useOutsideValue } from '@/lib/hooks/use-outside-value';
 import { formatMoneyCents, WITHOUT_EMPTY_CENTS } from '@/lib/utils/money';
 import { shortMoneyText } from '@/lib/utils/typed-money';
 
 /** The three budgets go from $0 to $10,000 in steps of a dollar. */
 const BUDGET = { minCents: 0, maxCents: 1_000_000, stepCents: 100, textOf: shortMoneyText };
+
+const DEFAULT_BACKOFF_FACTOR = 2;
+const BACKOFF_FACTOR = {
+    min: 1,
+    max: 4,
+    step: 0.1,
+    staysInside: true,
+    isPossible: (value: number) => value >= 1 && value <= 4,
+};
 
 interface WorkAgentSettingsProps {
     preferences: WorkAgentPreferences;
@@ -110,9 +121,11 @@ export function WorkAgentSettings({
     // just mirror whatever the API returns).
     const [maxAutoRetries, setMaxAutoRetries] = useState<number>(preferences.maxAutoRetries);
     const [backoffSeconds, setBackoffSeconds] = useState<number>(preferences.backoffSeconds);
-    const [exponentialBackoffFactor, setExponentialBackoffFactor] = useState<number>(
-        preferences.exponentialBackoffFactor,
-    );
+    const backoffFactor = useNumberDraft({
+        ...BACKOFF_FACTOR,
+        initial: preferences.exponentialBackoffFactor,
+    });
+    useOutsideValue(preferences.exponentialBackoffFactor, backoffFactor.changeValue);
 
     const runBudget = useMoneyDraft(capInputToCents, {
         ...BUDGET,
@@ -157,7 +170,6 @@ export function WorkAgentSettings({
         setMissionCap(preferences.missionDefaultOutstandingCap ?? DEFAULT_MISSION_OUTSTANDING_CAP);
         setMaxAutoRetries(preferences.maxAutoRetries);
         setBackoffSeconds(preferences.backoffSeconds);
-        setExponentialBackoffFactor(preferences.exponentialBackoffFactor);
         setAccountCapEnabled(preferences.accountWideMonthlyCapCents !== null);
         setAccountAllowOverage(preferences.accountWideAllowOverage);
     }, [preferences]);
@@ -194,6 +206,15 @@ export function WorkAgentSettings({
             formatMoneyCents(cents, 'usd', locale, WITHOUT_EMPTY_CENTS),
         );
         askForNumber(field, min, max);
+        return null;
+    };
+
+    const typedBackoffFactor = (): number | null => {
+        const typed = backoffFactor.readDraft();
+        if (typed.kind === 'number') return typed.value;
+        if (typed.kind === 'unclear') return null;
+        const field = t('fields.exponentialBackoffFactor');
+        askForNumber(field, format.number(BACKOFF_FACTOR.min), format.number(BACKOFF_FACTOR.max));
         return null;
     };
 
@@ -307,6 +328,10 @@ export function WorkAgentSettings({
     };
 
     const saveAutoRetryPrefs = (resetToDefault: boolean) => {
+        let exponentialBackoffFactor: number | null = DEFAULT_BACKOFF_FACTOR;
+        if (!resetToDefault) exponentialBackoffFactor = typedBackoffFactor();
+        if (exponentialBackoffFactor === null) return;
+
         startSavingAutoRetry(async () => {
             try {
                 // Auto-retry fields are NOT NULL on the DB side, so
@@ -319,7 +344,7 @@ export function WorkAgentSettings({
                         ? {
                               maxAutoRetries: 2,
                               backoffSeconds: 60,
-                              exponentialBackoffFactor: 2,
+                              exponentialBackoffFactor,
                           }
                         : {
                               maxAutoRetries,
@@ -332,7 +357,7 @@ export function WorkAgentSettings({
                 if (resetToDefault) {
                     setMaxAutoRetries(saved.maxAutoRetries);
                     setBackoffSeconds(saved.backoffSeconds);
-                    setExponentialBackoffFactor(saved.exponentialBackoffFactor);
+                    backoffFactor.changeValue(saved.exponentialBackoffFactor);
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
@@ -613,13 +638,9 @@ export function WorkAgentSettings({
                             max={3600}
                             onChange={setBackoffSeconds}
                         />
-                        <NumberField
+                        <DecimalField
                             label={t('fields.exponentialBackoffFactor')}
-                            value={exponentialBackoffFactor}
-                            min={1}
-                            max={4}
-                            step={0.1}
-                            onChange={setExponentialBackoffFactor}
+                            draft={backoffFactor}
                         />
                     </div>
 

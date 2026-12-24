@@ -206,4 +206,43 @@ describe('WorkAgentSettings amounts', () => {
         rerender(page('de', { ...PREFERENCES, guardrails }));
         expect(field('maxBudgetPerRun')).toHaveDisplayValue('7,50');
     });
+
+    it.each([
+        ['de', '1,5', '1,5', 1.5],
+        ['de', '1.5', '1,5', 1.5],
+        ['en', '1,5', '1.5', 1.5],
+        ['en', '3.25', '3.25', 3.25],
+        ['de', '4', '4', 4],
+        ['de', '5', '4', 4],
+        ['de', '0', '1', 1],
+    ])(
+        'on a %s page takes the factor %s, shows %s and saves it',
+        async (locale, typed, shown, factor) => {
+            const { field, type, save } = openSettings(locale);
+
+            await type('exponentialBackoffFactor', typed);
+            expect(field('exponentialBackoffFactor')).toHaveDisplayValue(
+                typed.length > 1 ? typed : shown,
+            );
+            await save('exponentialBackoffFactor');
+
+            await waitFor(() => expect(savePreferences).toHaveBeenCalledTimes(1));
+            expect(savePreferences.mock.calls[0][0].exponentialBackoffFactor).toBe(factor);
+            expect(field('exponentialBackoffFactor')).toHaveDisplayValue(shown);
+        },
+    );
+
+    it('steps the factor by a tenth and asks for one when the field is empty', async () => {
+        const { field, type, save, texts } = openSettings('de');
+
+        await userEvent.type(field('exponentialBackoffFactor'), '{ArrowUp}');
+        expect(field('exponentialBackoffFactor')).toHaveDisplayValue('2,1');
+
+        await type('exponentialBackoffFactor', ' ');
+        await save('exponentialBackoffFactor');
+        expect(savePreferences).not.toHaveBeenCalled();
+        const label = texts.fields.exponentialBackoffFactor;
+        const message = `${label}: Geben Sie einen Wert von 1 bis 4 ein`;
+        expect(toastError).toHaveBeenCalledWith(message);
+    });
 });
