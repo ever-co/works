@@ -3200,7 +3200,7 @@
                 "none": "Không có kiểm tra"
             },
             "decisionConflicts": {
-                "title": "Điều này có thể mở lại {count} quyết định đã chốt",
+                "title": "Điều này có thể mở lại {count, plural, other {# quyết định đã chốt}}",
                 "subtitle": "Tổ chức của bạn đã ghi lại một quyết định về chủ đề này.",
                 "overlap": "Từ khóa chung: {terms}",
                 "advisory": "Chỉ mang tính tham khảo, không có gì bị chặn. Mở một quyết định để đọc lý do, hoặc thay thế nó nếu kết luận đã thay đổi.",
@@ -4246,7 +4246,7 @@
                 "deleted": "Đã xóa Sứ mệnh",
                 "deleteError": "Không thể xóa",
                 "runNowError": "Không thể chạy ngay",
-                "cloned": "Đã nhân bản: mang theo {ideasCloned} Ý tưởng, bỏ qua {ideasSkipped} Ý tưởng đã loại bỏ.",
+                "cloned": "Đã nhân bản: mang theo {ideasCloned, plural, other {# Ý tưởng}}, bỏ qua {ideasSkipped, plural, other {# Ý tưởng đã loại bỏ}}.",
                 "cloneError": "Không thể nhân bản Sứ mệnh",
                 "runNow": {
                     "noop-placeholder": "Đã xếp lệnh chạy ngay vào hàng đợi (phần giữ chỗ)",
@@ -4541,8 +4541,8 @@
                     "deleting": "Đang xóa…",
                     "error": "Không xóa được Ý tưởng",
                     "blocked": {
-                        "linked-works": "Không thể xóa: Ý tưởng này liên kết với {count} Work. Hãy xóa hoặc hủy liên kết trước.",
-                        "idea-agents": "Không thể xóa: {count} Agent đang gắn với Ý tưởng này. Hãy xóa hoặc đổi phạm vi trước.",
+                        "linked-works": "Không thể xóa: Ý tưởng này liên kết với {count, plural, other {# Work}}. Hãy xóa hoặc hủy liên kết trước.",
+                        "idea-agents": "Không thể xóa: {count, plural, other {# Agent}} đang gắn với Ý tưởng này. Hãy xóa hoặc đổi phạm vi trước.",
                         "build-in-flight": "Không thể xóa khi đang dựng. Hãy đợi hoàn tất.",
                         "unknown": "Hiện không thể xóa Ý tưởng này."
                     },
@@ -6565,7 +6565,7 @@
                 "limits": {
                     "title": "Giới hạn tài nguyên",
                     "hint": "Từ nhịp đập tiếp theo, node áp dụng giá trị thấp hơn giữa các cờ khởi động của chính nó (--concurrency, --max-cpu, --max-memory) và mức trần này. Mức trần chỉ có thể hạ thấp những gì máy làm, và cài đặt lại trên máy đó cũng không gỡ được. Để trống một trường nếu không muốn đặt mức trần cho trường đó.",
-                    "enforcing": "Đang áp dụng {jobs} tác vụ cùng lúc · CPU {cpu} · bộ nhớ {memory}",
+                    "enforcing": "Đang áp dụng {jobs, plural, other {# tác vụ}} cùng lúc · CPU {cpu} · bộ nhớ {memory}",
                     "notReported": "Node này chưa báo cáo giới hạn (daemon cũ, hoặc daemon không được khởi động với --work).",
                     "noCeilingValue": "không có mức trần",
                     "ceilingSummary": "Mức trần của nền tảng: {jobs} tác vụ · CPU {cpu} · bộ nhớ {memory}",
@@ -6932,7 +6932,7 @@
                 "imported": "Đã nhập kho lưu trữ",
                 "importError": "Không thể nhập kho lưu trữ",
                 "envFiles": {
-                    "masked": "Đã lưu {count} tệp env. Nội dung được ẩn cho đến khi bạn hiển thị.",
+                    "masked": "Đã lưu {count, plural, other {# tệp env}}. Nội dung được ẩn cho đến khi bạn hiển thị.",
                     "reveal": "Hiển thị",
                     "revealError": "Không thể tải tệp env",
                     "add": "Thêm tệp .env",
@@ -19731,7 +19731,7 @@
                 "topModel": "mô hình dùng nhiều nhất {model}",
                 "tokensOnly": "chỉ token",
                 "unknownModels": "không gồm {count} yêu cầu trên các mô hình không xác định ({models}): chỉ token",
-                "excludedNodes": "Không hiển thị: {count} máy tính bạn không được xem",
+                "excludedNodes": "Không hiển thị: {count, plural, other {# máy tính bạn không được xem}}",
                 "otherHidden": "Không hiển thị: các phiên không bắt đầu từ Ever Works trên những máy tính không thuộc sở hữu của bạn",
                 "priceList": "Tính theo giá niêm yết của mô hình v{version}.",
                 "priceListMixed": "Tính theo giá niêm yết của mô hình {versions}; v{version} có hiệu lực từ {since}.",

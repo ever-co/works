@@ -19731,7 +19731,7 @@
                 "topModel": "modelo principal: {model}",
                 "tokensOnly": "só tokens",
                 "unknownModels": "não inclui {count} requisições em modelos desconhecidos ({models}): só tokens",
-                "excludedNodes": "Não exibidos: computadores que você não pode ver ({count})",
+                "excludedNodes": "{count, plural, one {Não exibido: # computador que você não pode ver} other {Não exibidos: # computadores que você não pode ver}}",
                 "otherHidden": "Não exibidas: sessões não iniciadas pelo Ever Works em computadores que não são seus",
                 "priceList": "Calculado com os preços de tabela dos modelos v{version}.",
                 "priceListMixed": "Calculado com os preços de tabela dos modelos {versions}; v{version} em vigor desde {since}.",

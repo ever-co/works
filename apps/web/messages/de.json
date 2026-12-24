@@ -7173,7 +7173,7 @@
                 "imported": "Repository importiert",
                 "importError": "Repository konnte nicht importiert werden",
                 "envFiles": {
-                    "masked": "Gespeicherte Env-Dateien: {count}. Die Inhalte bleiben verborgen, bis Sie sie anzeigen.",
+                    "masked": "{count, plural, one {# Env-Datei} other {# Env-Dateien}} gespeichert. Die Inhalte bleiben verborgen, bis Sie sie anzeigen.",
                     "reveal": "Anzeigen",
                     "revealError": "Env-Dateien konnten nicht geladen werden",
                     "add": ".env-Datei hinzufügen",
@@ -19730,7 +19730,7 @@
                 "topModel": "Hauptmodell {model}",
                 "tokensOnly": "nur Tokens",
                 "unknownModels": "ohne {count} Anfragen an unbekannte Modelle ({models}): nur Tokens",
-                "excludedNodes": "Nicht angezeigte Computer, die Sie nicht sehen dürfen: {count}",
+                "excludedNodes": "Nicht angezeigt: {count, plural, one {# Computer, den Sie nicht sehen dürfen} other {# Computer, die Sie nicht sehen dürfen}}",
                 "otherHidden": "Nicht angezeigt: nicht aus Ever Works gestartete Sitzungen auf Computern, die Ihnen nicht gehören",
                 "priceList": "Berechnet zu den Modell-Listenpreisen v{version}.",
                 "priceListMixed": "Berechnet zu den Modell-Listenpreisen {versions}; v{version} gilt seit {since}.",

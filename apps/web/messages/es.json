@@ -19730,7 +19730,7 @@
                 "topModel": "modelo principal {model}",
                 "tokensOnly": "solo tokens",
                 "unknownModels": "sin contar {count} solicitudes a modelos desconocidos ({models}): solo tokens",
-                "excludedNodes": "Computadoras no mostradas que no puedes ver: {count}",
+                "excludedNodes": "{count, plural, one {No se muestra # computadora que no puedes ver} other {No se muestran # computadoras que no puedes ver}}",
                 "otherHidden": "No se muestran: sesiones no iniciadas desde Ever Works en computadoras que no son tuyas",
                 "priceList": "Calculado con los precios de lista de los modelos, v{version}.",
                 "priceListMixed": "Calculado con los precios de lista de los modelos, {versions}; v{version} vigente desde el {since}.",

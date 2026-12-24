@@ -3200,7 +3200,7 @@
                 "none": "Kontrol yok"
             },
             "decisionConflicts": {
-                "title": "Bu, kesinleşmiş {count} kararı yeniden açabilir",
+                "title": "Bu, kesinleşmiş {count, plural, one {# kararı} other {# kararı}} yeniden açabilir",
                 "subtitle": "Kuruluşunuz bu konuda daha önce bir karar kaydetmiş.",
                 "overlap": "Ortak terimler: {terms}",
                 "advisory": "Yalnızca bilgi amaçlıdır, hiçbir şey engellenmez. Gerekçesini okumak için bir kararı açın veya görüş değiştiyse yerine yeni bir karar koyun.",
@@ -4246,7 +4246,7 @@
                 "deleted": "Misyon silindi",
                 "deleteError": "Silinemedi",
                 "runNowError": "Şimdi çalıştırılamadı",
-                "cloned": "Klonlandı: {ideasCloned} Fikir aktarıldı, reddedilen {ideasSkipped} Fikir atlandı.",
+                "cloned": "Klonlandı: {ideasCloned, plural, one {# Fikir} other {# Fikir}} aktarıldı, reddedilen {ideasSkipped, plural, one {# Fikir} other {# Fikir}} atlandı.",
                 "cloneError": "Misyon klonlanamadı",
                 "runNow": {
                     "noop-placeholder": "Şimdi çalıştırma sıraya alındı (yer tutucu)",
@@ -4541,8 +4541,8 @@
                     "deleting": "Siliniyor…",
                     "error": "Fikir silinemedi",
                     "blocked": {
-                        "linked-works": "Silinemiyor: bu Fikir {count} Work ile bağlantılı. Önce onları silin veya bağlantıyı kaldırın.",
-                        "idea-agents": "Silinemiyor: {count} Ajan bu Fikre atanmış. Önce onları silin veya kapsamını değiştirin.",
+                        "linked-works": "Silinemiyor: bu Fikir {count, plural, one {# Work ile bağlantılı. Önce onu silin veya bağlantıyı kaldırın.} other {# Work ile bağlantılı. Önce onları silin veya bağlantıyı kaldırın.}}",
+                        "idea-agents": "Silinemiyor: {count, plural, one {# Ajan bu Fikre atanmış. Önce onu silin veya kapsamını değiştirin.} other {# Ajan bu Fikre atanmış. Önce onları silin veya kapsamlarını değiştirin.}}",
                         "build-in-flight": "Yapım sürerken silinemez. Bitmesini bekleyin.",
                         "unknown": "Bu Fikir şu anda silinemiyor."
                     },
@@ -6565,7 +6565,7 @@
                 "limits": {
                     "title": "Kaynak sınırları",
                     "hint": "Düğüm, bir sonraki kalp atışından itibaren kendi başlatma bayraklarından (--concurrency, --max-cpu, --max-memory) ve bu tavandan düşük olanı uygular. Tavan yalnızca makinenin yaptığını azaltabilir ve o makinede yeniden kurulum bunu geri alamaz. Tavan istemediğiniz alanı boş bırakın.",
-                    "enforcing": "Uygulanan: aynı anda {jobs} iş · CPU {cpu} · bellek {memory}",
+                    "enforcing": "Uygulanan: aynı anda {jobs, plural, one {# iş} other {# iş}} · CPU {cpu} · bellek {memory}",
                     "notReported": "Sınırlar bu düğüm tarafından bildirilmedi (eski bir arka plan hizmeti veya --work ile başlatılmamış).",
                     "noCeilingValue": "tavan yok",
                     "ceilingSummary": "Platform tavanı: {jobs} iş · CPU {cpu} · bellek {memory}",
@@ -6932,7 +6932,7 @@
                 "imported": "Depo içe aktarıldı",
                 "importError": "Depo içe aktarılamadı",
                 "envFiles": {
-                    "masked": "{count} env dosyası kayıtlı. İçerikler gösterilene kadar gizlidir.",
+                    "masked": "{count, plural, one {# env dosyası} other {# env dosyası}} kayıtlı. İçerikler gösterilene kadar gizlidir.",
                     "reveal": "Göster",
                     "revealError": "Env dosyaları yüklenemedi",
                     "add": ".env dosyası ekle",
@@ -19731,7 +19731,7 @@
                 "topModel": "ana model: {model}",
                 "tokensOnly": "yalnızca jeton",
                 "unknownModels": "bilinmeyen modellerdeki {count} istek hariç ({models}): yalnızca jeton",
-                "excludedNodes": "Gösterilmiyor: görme izniniz olmayan {count} bilgisayar",
+                "excludedNodes": "Gösterilmiyor: görme izniniz olmayan {count, plural, one {# bilgisayar} other {# bilgisayar}}",
                 "otherHidden": "Gösterilmiyor: size ait olmayan bilgisayarlarda Ever Works’ten başlatılmamış oturumlar",
                 "priceList": "Model liste fiyatlarıyla hesaplandı: v{version}.",
                 "priceListMixed": "Model liste fiyatlarıyla hesaplandı: {versions}; v{version} şu tarihten beri geçerli: {since}.",

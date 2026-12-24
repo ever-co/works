@@ -6932,7 +6932,7 @@
                 "imported": "Repository geïmporteerd",
                 "importError": "Kon repository niet importeren",
                 "envFiles": {
-                    "masked": "Opgeslagen env-bestanden: {count}. De inhoud blijft verborgen tot je die laat zien.",
+                    "masked": "{count, plural, one {# env-bestand} other {# env-bestanden}} opgeslagen. De inhoud blijft verborgen tot je die laat zien.",
                     "reveal": "Tonen",
                     "revealError": "Kon env-bestanden niet laden",
                     "add": ".env-bestand toevoegen",
@@ -19731,7 +19731,7 @@
                 "topModel": "belangrijkste model {model}",
                 "tokensOnly": "alleen tokens",
                 "unknownModels": "zonder {count} verzoeken aan onbekende modellen ({models}): alleen tokens",
-                "excludedNodes": "Niet getoonde computers die je niet mag zien: {count}",
+                "excludedNodes": "Niet getoond: {count, plural, one {# computer die je niet mag zien} other {# computers die je niet mag zien}}",
                 "otherHidden": "Niet getoond: sessies die niet vanuit Ever Works zijn gestart, op computers waarvan je geen eigenaar bent",
                 "priceList": "Berekend tegen de lijstprijzen van de modellen, v{version}.",
                 "priceListMixed": "Berekend tegen de lijstprijzen van de modellen, {versions}; v{version} geldt sinds {since}.",

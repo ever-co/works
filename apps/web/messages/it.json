@@ -4246,7 +4246,7 @@
                 "deleted": "Missione eliminata",
                 "deleteError": "Impossibile eliminare",
                 "runNowError": "Impossibile eseguire ora",
-                "cloned": "Clonata. Idee riportate: {ideasCloned}; scartate e saltate: {ideasSkipped}.",
+                "cloned": "Clonata: {ideasCloned, plural, one {# Idea riportata} other {# Idee riportate}}, {ideasSkipped, plural, one {# scartata e saltata} other {# scartate e saltate}}.",
                 "cloneError": "Impossibile clonare la Missione",
                 "runNow": {
                     "noop-placeholder": "Esecuzione immediata in coda (segnaposto)",
@@ -6565,7 +6565,7 @@
                 "limits": {
                     "title": "Limiti delle risorse",
                     "hint": "Dal suo prossimo heartbeat, il nodo applica il valore più basso tra i propri flag di avvio (--concurrency, --max-cpu, --max-memory) e questo tetto. Un tetto può solo ridurre ciò che fa la macchina, e una reinstallazione su quella macchina non può annullarlo. Lascia un campo vuoto per non impostare alcun tetto.",
-                    "enforcing": "Applica {jobs} job alla volta · CPU {cpu} · memoria {memory}",
+                    "enforcing": "Applica {jobs, plural, one {# job} other {# job}} alla volta · CPU {cpu} · memoria {memory}",
                     "notReported": "Limiti non segnalati da questo nodo (un daemon meno recente, o uno non avviato con --work).",
                     "noCeilingValue": "nessun tetto",
                     "ceilingSummary": "Tetto della piattaforma: {jobs} job · CPU {cpu} · memoria {memory}",
@@ -6932,7 +6932,7 @@
                 "imported": "Repository importato",
                 "importError": "Impossibile importare il repository",
                 "envFiles": {
-                    "masked": "File env salvati: {count}. I contenuti restano nascosti finché non li mostri.",
+                    "masked": "{count, plural, one {# file env salvato} other {# file env salvati}}. I contenuti restano nascosti finché non li mostri.",
                     "reveal": "Mostra",
                     "revealError": "Impossibile caricare i file env",
                     "add": "Aggiungi file .env",
@@ -19731,7 +19731,7 @@
                 "topModel": "modello principale {model}",
                 "tokensOnly": "solo token",
                 "unknownModels": "escluse {count} richieste a modelli sconosciuti ({models}): solo token",
-                "excludedNodes": "Computer non mostrati che non puoi vedere: {count}",
+                "excludedNodes": "{count, plural, one {Non mostrato: # computer che non puoi vedere} other {Non mostrati: # computer che non puoi vedere}}",
                 "otherHidden": "Non mostrate: sessioni non avviate da Ever Works su computer che non sono tuoi",
                 "priceList": "Calcolato ai prezzi di listino dei modelli, v{version}.",
                 "priceListMixed": "Calcolato ai prezzi di listino dei modelli, {versions}; v{version} in vigore dal {since}.",

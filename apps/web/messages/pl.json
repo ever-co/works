@@ -4246,7 +4246,7 @@
                 "deleted": "Misja usunięta",
                 "deleteError": "Nie udało się usunąć",
                 "runNowError": "Nie udało się uruchomić teraz",
-                "cloned": "Sklonowano: przeniesione pomysły: {ideasCloned}, pominięte odrzucone: {ideasSkipped}.",
+                "cloned": "Sklonowano: przeniesiono {ideasCloned, plural, one {# pomysł} few {# pomysły} many {# pomysłów} other {# pomysłu}}, pominięto {ideasSkipped, plural, one {# odrzucony} few {# odrzucone} many {# odrzuconych} other {# odrzuconego}}.",
                 "cloneError": "Nie udało się sklonować Misji",
                 "runNow": {
                     "noop-placeholder": "„Uruchom teraz” w kolejce (wersja tymczasowa)",
@@ -6565,7 +6565,7 @@
                 "limits": {
                     "title": "Limity zasobów",
                     "hint": "Od następnego pulsu węzeł stosuje niższą z wartości: własne flagi startowe (--concurrency, --max-cpu, --max-memory) albo ten pułap. Pułap może jedynie ograniczyć to, co robi maszyna, a ponowna instalacja na tej maszynie go nie cofnie. Zostaw pole puste, aby nie ustawiać dla niego pułapu.",
-                    "enforcing": "Obowiązuje: maks. zleceń naraz {jobs} · CPU {cpu} · pamięć {memory}",
+                    "enforcing": "Obowiązuje: maks. {jobs, plural, one {# zlecenie} few {# zlecenia} many {# zleceń} other {# zlecenia}} naraz · CPU {cpu} · pamięć {memory}",
                     "notReported": "Ten węzeł nie zgłasza limitów (starszy demon albo uruchomiony bez --work).",
                     "noCeilingValue": "bez pułapu",
                     "ceilingSummary": "Pułap platformy: zleceń {jobs} · CPU {cpu} · pamięć {memory}",
@@ -6932,7 +6932,7 @@
                 "imported": "Zaimportowano repozytorium",
                 "importError": "Nie udało się zaimportować repozytorium",
                 "envFiles": {
-                    "masked": "Zapisane pliki env: {count}. Zawartość pozostaje ukryta, dopóki jej nie odsłonisz.",
+                    "masked": "Zapisano {count, plural, one {# plik env} few {# pliki env} many {# plików env} other {# pliku env}}. Zawartość pozostaje ukryta, dopóki jej nie odsłonisz.",
                     "reveal": "Pokaż",
                     "revealError": "Nie udało się wczytać plików env",
                     "add": "Dodaj plik .env",
@@ -19731,7 +19731,7 @@
                 "topModel": "główny model: {model}",
                 "tokensOnly": "tylko tokeny",
                 "unknownModels": "bez żądań do nieznanych modeli: {count} ({models}), tylko tokeny",
-                "excludedNodes": "Nie pokazano komputerów, do których nie masz wglądu: {count}",
+                "excludedNodes": "Nie pokazano {count, plural, one {# komputera, do którego nie masz wglądu} few {# komputerów, do których nie masz wglądu} many {# komputerów, do których nie masz wglądu} other {# komputera, do którego nie masz wglądu}}",
                 "otherHidden": "Nie pokazano: sesje nieuruchomione z Ever Works na komputerach, które nie należą do Ciebie",
                 "priceList": "Wyceniono według cennika modeli v{version}.",
                 "priceListMixed": "Wyceniono według cennika modeli {versions}; v{version} obowiązuje od {since}.",

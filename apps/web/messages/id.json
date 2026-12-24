@@ -3200,7 +3200,7 @@
                 "none": "Tidak ada pemeriksaan"
             },
             "decisionConflicts": {
-                "title": "Ini dapat membuka kembali {count} keputusan yang sudah ditetapkan",
+                "title": "Ini dapat membuka kembali {count, plural, other {# keputusan yang sudah ditetapkan}}",
                 "subtitle": "Organisasi Anda sudah mencatat keputusan tentang hal ini.",
                 "overlap": "Istilah yang sama: {terms}",
                 "advisory": "Hanya sebagai informasi: tidak ada yang diblokir. Buka keputusan untuk membaca alasannya, atau ganti dengan keputusan baru jika pandangannya sudah berubah.",
@@ -4246,7 +4246,7 @@
                 "deleted": "Misi dihapus",
                 "deleteError": "Tidak dapat menghapus",
                 "runNowError": "Tidak dapat menjalankan sekarang",
-                "cloned": "Dikloning: {ideasCloned} Ide dibawa, {ideasSkipped} Ide yang ditolak dilewati.",
+                "cloned": "Dikloning: {ideasCloned, plural, other {# Ide dibawa}}, {ideasSkipped, plural, other {# Ide yang ditolak dilewati}}.",
                 "cloneError": "Tidak dapat mengkloning Misi",
                 "runNow": {
                     "noop-placeholder": "Jalankan sekarang dimasukkan ke antrean (placeholder)",
@@ -4541,8 +4541,8 @@
                     "deleting": "Menghapus…",
                     "error": "Gagal menghapus Ide",
                     "blocked": {
-                        "linked-works": "Tidak bisa dihapus: Ide ini terhubung ke {count} Work. Hapus atau putuskan tautannya dulu.",
-                        "idea-agents": "Tidak bisa dihapus: {count} Agen terikat pada Ide ini. Hapus atau ubah cakupannya dulu.",
+                        "linked-works": "Tidak bisa dihapus: Ide ini terhubung ke {count, plural, other {# Work}}. Hapus atau putuskan tautannya dulu.",
+                        "idea-agents": "Tidak bisa dihapus: {count, plural, other {# Agen terikat}} pada Ide ini. Hapus atau ubah cakupannya dulu.",
                         "build-in-flight": "Tidak bisa dihapus saat build berjalan. Tunggu hingga selesai.",
                         "unknown": "Ide ini tidak bisa dihapus sekarang."
                     },
@@ -6565,7 +6565,7 @@
                 "limits": {
                     "title": "Batas sumber daya",
                     "hint": "Node menerapkan nilai yang lebih rendah antara flag mulainya sendiri (--concurrency, --max-cpu, --max-memory) dan batas atas ini, mulai detak jantung berikutnya. Batas atas hanya dapat menurunkan apa yang dilakukan mesin, dan pemasangan ulang di mesin itu tidak dapat membatalkannya. Kosongkan kolom agar tidak ada batas atas untuknya.",
-                    "enforcing": "Menerapkan {jobs} job sekaligus · CPU {cpu} · memori {memory}",
+                    "enforcing": "Menerapkan {jobs, plural, other {# job}} sekaligus · CPU {cpu} · memori {memory}",
                     "notReported": "Batas tidak dilaporkan oleh node ini (daemon lama, atau tidak dijalankan dengan --work).",
                     "noCeilingValue": "tanpa batas atas",
                     "ceilingSummary": "Batas atas platform: {jobs} job · CPU {cpu} · memori {memory}",
@@ -6932,7 +6932,7 @@
                 "imported": "Repositori diimpor",
                 "importError": "Gagal mengimpor repositori",
                 "envFiles": {
-                    "masked": "{count} berkas env tersimpan. Isinya disembunyikan sampai ditampilkan.",
+                    "masked": "{count, plural, other {# berkas env tersimpan}}. Isinya disembunyikan sampai ditampilkan.",
                     "reveal": "Tampilkan",
                     "revealError": "Gagal memuat berkas env",
                     "add": "Tambah berkas .env",
@@ -19731,7 +19731,7 @@
                 "topModel": "model teratas {model}",
                 "tokensOnly": "hanya token",
                 "unknownModels": "tidak termasuk {count} permintaan pada model yang tidak diketahui ({models}): hanya token",
-                "excludedNodes": "Tidak ditampilkan: {count} komputer yang tidak boleh Anda lihat",
+                "excludedNodes": "Tidak ditampilkan: {count, plural, other {# komputer yang tidak boleh Anda lihat}}",
                 "otherHidden": "Tidak ditampilkan: sesi yang tidak dimulai dari Ever Works di komputer yang bukan milik Anda",
                 "priceList": "Dihitung dengan harga resmi model v{version}.",
                 "priceListMixed": "Dihitung dengan harga resmi model {versions}; v{version} berlaku sejak {since}.",

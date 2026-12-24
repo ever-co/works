@@ -19730,7 +19730,7 @@
                 "topModel": "modèle principal {model}",
                 "tokensOnly": "jetons uniquement",
                 "unknownModels": "hors {count} requêtes sur des modèles inconnus ({models}) : jetons uniquement",
-                "excludedNodes": "Ordinateurs non affichés, que vous n’êtes pas autorisé à voir : {count}",
+                "excludedNodes": "{count, plural, one {Non affiché : # ordinateur que vous n’êtes pas autorisé à voir} other {Non affichés : # ordinateurs que vous n’êtes pas autorisé à voir}}",
                 "otherHidden": "Non affichées : les sessions non démarrées depuis Ever Works sur des ordinateurs dont vous n’êtes pas propriétaire",
                 "priceList": "Calculé aux prix catalogue des modèles, v{version}.",
                 "priceListMixed": "Calculé aux prix catalogue des modèles, {versions} ; v{version} en vigueur depuis le {since}.",

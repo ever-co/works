@@ -3200,7 +3200,7 @@
                 "none": "无检查"
             },
             "decisionConflicts": {
-                "title": "这可能会让 {count} 项已确定的决策被重新讨论",
+                "title": "这可能会让 {count, plural, other {# 项已确定的决策}}被重新讨论",
                 "subtitle": "您的组织已就此主题记录过决策。",
                 "overlap": "共同术语：{terms}",
                 "advisory": "仅供参考，不会阻止任何操作。打开决策可查看理由；如果结论已改变，请用新决策替换它。",
@@ -4246,7 +4246,7 @@
                 "deleted": "使命已删除",
                 "deleteError": "无法删除",
                 "runNowError": "无法立即运行",
-                "cloned": "已复制：带入 {ideasCloned} 个想法，跳过 {ideasSkipped} 个已忽略的想法。",
+                "cloned": "已复制：带入 {ideasCloned, plural, other {# 个想法}}，跳过 {ideasSkipped, plural, other {# 个已忽略的想法}}。",
                 "cloneError": "无法复制使命",
                 "runNow": {
                     "noop-placeholder": "立即运行已加入队列（占位）",
@@ -4541,8 +4541,8 @@
                     "deleting": "正在删除…",
                     "error": "删除想法失败",
                     "blocked": {
-                        "linked-works": "无法删除：该想法关联了 {count} 个 Work。请先删除或取消关联。",
-                        "idea-agents": "无法删除：有 {count} 个智能体属于该想法。请先删除或更改其范围。",
+                        "linked-works": "无法删除：该想法关联了 {count, plural, other {# 个 Work}}。请先删除或取消关联。",
+                        "idea-agents": "无法删除：有 {count, plural, other {# 个智能体}}属于该想法。请先删除或更改其范围。",
                         "build-in-flight": "构建进行中无法删除，请等待完成。",
                         "unknown": "当前无法删除该想法。"
                     },
@@ -6565,7 +6565,7 @@
                 "limits": {
                     "title": "资源限制",
                     "hint": "从下一次心跳起，节点会在其自身启动参数（--concurrency、--max-cpu、--max-memory）与此上限之间取较低者执行。上限只能降低机器的处理量，在该机器上重新安装也无法撤销。字段留空表示不对该项设上限。",
-                    "enforcing": "当前执行：同时 {jobs} 个作业 · CPU {cpu} · 内存 {memory}",
+                    "enforcing": "当前执行：同时 {jobs, plural, other {# 个作业}} · CPU {cpu} · 内存 {memory}",
                     "notReported": "此节点未上报限制（旧版守护进程，或未使用 --work 启动）。",
                     "noCeilingValue": "无上限",
                     "ceilingSummary": "平台上限：{jobs} 个作业 · CPU {cpu} · 内存 {memory}",
@@ -6932,7 +6932,7 @@
                 "imported": "仓库已导入",
                 "importError": "导入仓库失败",
                 "envFiles": {
-                    "masked": "已存储 {count} 个 env 文件。内容在显示之前处于隐藏状态。",
+                    "masked": "已存储 {count, plural, other {# 个 env 文件}}。内容在显示之前处于隐藏状态。",
                     "reveal": "显示",
                     "revealError": "加载 env 文件失败",
                     "add": "添加 .env 文件",
@@ -19731,7 +19731,7 @@
                 "topModel": "使用最多的模型 {model}",
                 "tokensOnly": "仅 token",
                 "unknownModels": "不含未知模型（{models}）的 {count} 次请求：仅 token",
-                "excludedNodes": "未显示：您无权查看的 {count} 台计算机",
+                "excludedNodes": "未显示：您无权查看的 {count, plural, other {# 台计算机}}",
                 "otherHidden": "未显示：在不属于您的计算机上、并非从 Ever Works 启动的会话",
                 "priceList": "按模型标价 v{version} 计价。",
                 "priceListMixed": "按模型标价 {versions} 计价；v{version} 自 {since} 起生效。",
