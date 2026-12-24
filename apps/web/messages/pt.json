@@ -7847,7 +7847,7 @@
                 "overview": "Visão Geral",
                 "activity": "Atividade",
                 "items": "Itens",
-                "generator": "Executor",
+                "generator": "Worker",
                 "schedule": "Agendamento",
                 "history": "Histórico",
                 "comparisons": "Comparações",

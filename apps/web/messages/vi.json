@@ -7855,7 +7855,7 @@
                 "deploy": "Triển khai",
                 "members": "Thành viên",
                 "settings": "Cài đặt",
-                "kb": "Bộ nhớ",
+                "kb": "Memory",
                 "tooltips": {
                     "activity": "Bảng tin hoạt động",
                     "kb": "Cơ sở tri thức",

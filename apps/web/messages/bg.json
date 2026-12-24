@@ -8088,7 +8088,7 @@
                 "overview": "Преглед",
                 "activity": "Активност",
                 "items": "Елементи",
-                "generator": "Изпълнител",
+                "generator": "Worker",
                 "schedule": "График",
                 "history": "История",
                 "comparisons": "Сравнения",

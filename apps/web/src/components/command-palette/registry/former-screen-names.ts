@@ -13,7 +13,7 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
         works: ['Работи'],
         plugins: ['Добавки'],
         'settings.workAgent': ['Работен агент'],
-        'work.generator': ['Worker'],
+        'work.generator': ['Изпълнител'],
     },
     de: {
         works: ['Werke'],
@@ -48,34 +48,34 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
     },
     ja: {
         works: ['ワーク'],
-        'work.kb': ['Memory'],
+        'work.kb': ['メモリ'],
     },
     ko: {
         works: ['워크'],
         skills: ['기술'],
-        'work.kb': ['Memory'],
+        'work.kb': ['메모리'],
     },
     nl: {
         works: ['Werken'],
     },
     pl: {
         works: ['Prace'],
-        'work.generator': ['Worker'],
+        'work.generator': ['Wykonawca'],
     },
     pt: {
         works: ['Trabalhos'],
         plugins: ['Plug-ins'],
         'work.deploy': ['Implantar'],
-        'work.generator': ['Worker'],
+        'work.generator': ['Executor'],
     },
     ru: {
         works: ['Работы'],
-        'work.generator': ['Worker'],
+        'work.generator': ['Исполнитель'],
     },
     th: {
         works: ['งาน'],
         'work.deploy': ['เผยแพร่'],
-        'work.kb': ['Memory'],
+        'work.kb': ['หน่วยความจำ'],
         'work.plugins': ['ส่วนเสริม'],
     },
     tr: {
@@ -84,7 +84,7 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
     },
     uk: {
         works: ['Роботи'],
-        'work.generator': ['Worker'],
+        'work.generator': ['Виконавець'],
     },
     vi: {
         works: ['Công việc'],
@@ -92,13 +92,14 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
         skills: ['Skills'],
         tasks: ['Tasks'],
         'settings.agentPlugins': ['Plugin tác nhân'],
-        'work.kb': ['Memory'],
+        'work.kb': ['Bộ nhớ'],
         'work.tasks': ['Nhiệm vụ'],
     },
     zh: {
         works: ['作品'],
         agents: ['代理'],
         'settings.agentPlugins': ['代理插件'],
+        'work.kb': ['记忆'],
     },
 };
 

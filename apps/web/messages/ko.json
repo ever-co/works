@@ -7855,7 +7855,7 @@
                 "deploy": "배포",
                 "members": "멤버",
                 "settings": "설정",
-                "kb": "메모리",
+                "kb": "Memory",
                 "tooltips": {
                     "activity": "활동 피드",
                     "kb": "지식 베이스",
