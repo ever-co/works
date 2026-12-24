@@ -1153,10 +1153,14 @@
                 "signUp": "Đăng ký",
                 "errors": {
                     "attempted": "Chúng tôi không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục.",
-                    "throttled": "Quá nhiều lần thử. Vui lòng thử lại sau giây lát.",
-                    "captcha": "Chúng tôi không thể xác minh trình duyệt của bạn. Vui lòng đăng ký để tiếp tục.",
+                    "throttled": "Có quá nhiều phiên khách được bắt đầu từ kết nối của bạn. Vui lòng thử lại sau, hoặc đăng ký để tiếp tục ngay.",
+                    "captcha": "Chúng tôi không thể xác nhận bạn là con người. Vui lòng thử lại, hoặc đăng ký để tiếp tục.",
                     "error": "Không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục.",
-                    "unreachable": "Hiện chúng tôi không kết nối được với máy chủ của mình. Vui lòng thử lại sau giây lát."
+                    "unreachable": "Hiện chúng tôi không kết nối được với máy chủ của mình. Vui lòng thử lại sau giây lát.",
+                    "blocked": "Không tải được bước kiểm tra phân biệt người với bot. Có thể trình chặn quảng cáo hoặc mạng của bạn đang chặn. Hãy tắt trình chặn cho trang này rồi thử lại, hoặc đăng ký.",
+                    "unsupported": "Trình duyệt này không chạy được bước kiểm tra phân biệt người với bot. Hãy cập nhật, dùng trình duyệt khác hoặc đăng ký.",
+                    "session": "Phiên khách của bạn đã bắt đầu nhưng trình duyệt không lưu lại. Hãy cho phép cookie cho trang này rồi thử lại.",
+                    "throttledFor": "Có quá nhiều phiên khách được bắt đầu từ kết nối của bạn. Vui lòng thử lại sau {minutes, plural, other {# phút}}, hoặc đăng ký để tiếp tục ngay."
                 }
             }
         }

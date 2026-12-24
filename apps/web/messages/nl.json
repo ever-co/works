@@ -1153,10 +1153,14 @@
                 "signUp": "Registreren",
                 "errors": {
                     "attempted": "We konden geen gastsessie starten. Registreer je om verder te gaan.",
-                    "throttled": "Te veel pogingen. Probeer het zo meteen opnieuw.",
-                    "captcha": "We konden je browser niet verifiëren. Registreer je om verder te gaan.",
+                    "throttled": "Er zijn te veel gastsessies gestart vanaf je verbinding. Probeer het later opnieuw, of registreer je om nu verder te gaan.",
+                    "captcha": "We konden niet bevestigen dat je een mens bent. Probeer het opnieuw, of registreer je om verder te gaan.",
                     "error": "Er kon geen gastsessie worden gestart. Registreer je om verder te gaan.",
-                    "unreachable": "We kunnen onze server op dit moment niet bereiken. Probeer het zo meteen opnieuw."
+                    "unreachable": "We kunnen onze server op dit moment niet bereiken. Probeer het zo meteen opnieuw.",
+                    "blocked": "De controle die mensen van bots onderscheidt, kon niet worden geladen. Misschien houdt een adblocker of je netwerk die tegen. Zet de blocker uit voor deze pagina en probeer het opnieuw, of registreer je.",
+                    "unsupported": "Deze browser kan de controle die mensen van bots onderscheidt niet uitvoeren. Werk hem bij, gebruik een andere of registreer je.",
+                    "session": "Je gastsessie is gestart, maar je browser heeft die niet bewaard. Sta cookies toe voor deze site en probeer het opnieuw.",
+                    "throttledFor": "Er zijn te veel gastsessies gestart vanaf je verbinding. Probeer het over {minutes, plural, one {# minuut} other {# minuten}} opnieuw, of registreer je om nu verder te gaan."
                 }
             }
         }

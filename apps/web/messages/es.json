@@ -1153,10 +1153,14 @@
                 "signUp": "Regístrate",
                 "errors": {
                     "attempted": "No pudimos iniciar una sesión de invitado. Regístrate para continuar.",
-                    "throttled": "Demasiados intentos. Inténtalo de nuevo en breve.",
-                    "captcha": "No pudimos verificar tu navegador. Regístrate para continuar.",
+                    "throttled": "Se han iniciado demasiadas sesiones de invitado desde tu conexión. Inténtalo de nuevo más tarde o regístrate para continuar ahora.",
+                    "captcha": "No pudimos confirmar que eres una persona. Inténtalo de nuevo o regístrate para continuar.",
                     "error": "No se pudo iniciar una sesión de invitado. Regístrate para continuar.",
-                    "unreachable": "Ahora mismo no podemos conectar con nuestro servidor. Inténtalo de nuevo en un momento."
+                    "unreachable": "Ahora mismo no podemos conectar con nuestro servidor. Inténtalo de nuevo en un momento.",
+                    "blocked": "No se pudo cargar la comprobación que distingue a las personas de los bots. Puede que la detenga un bloqueador de anuncios o tu red. Desactiva el bloqueador en esta página e inténtalo de nuevo, o regístrate.",
+                    "unsupported": "Este navegador no puede ejecutar la comprobación que distingue a las personas de los bots. Actualízalo, usa otro o regístrate.",
+                    "session": "Tu sesión de invitado se inició, pero tu navegador no la conservó. Permite las cookies en este sitio e inténtalo de nuevo.",
+                    "throttledFor": "Se han iniciado demasiadas sesiones de invitado desde tu conexión. Inténtalo de nuevo en {minutes, plural, one {# minuto} other {# minutos}} o regístrate para continuar ahora."
                 }
             }
         }
