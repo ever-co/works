@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { getTranslations } from 'next-intl/server';
 import { getAuthFromCookie } from '@/lib/auth';
 import {
@@ -40,12 +39,8 @@ import {
     resolveBlueprintHandoff,
     workspaceOfBlueprintHandoff,
 } from '@/lib/works/blueprint-handoff.server';
-import {
-    BROWSER_WORKSPACE_SCOPE_HEADER,
-    buildWorkspaceHref,
-    parseWorkspaceSelector,
-    type WorkspaceScope,
-} from '@/lib/workspace-scope';
+import { currentWorkspace } from '@/lib/current-workspace';
+import { buildWorkspaceHref } from '@/lib/workspace-scope';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('metadata.pages');
@@ -72,15 +67,6 @@ interface NewWorkPageProps {
         /** Added by the OAuth callback when the sidebar's Connect sign-in sends the person back. */
         oauth_provider?: string | string[];
     }>;
-}
-
-/** The workspace the visitor is in, as the proxy read it from the address. */
-async function currentWorkspace(): Promise<WorkspaceScope> {
-    try {
-        return parseWorkspaceSelector((await headers()).get(BROWSER_WORKSPACE_SCOPE_HEADER));
-    } catch {
-        return { kind: 'personal' };
-    }
 }
 
 const KUBERNETES_DEPLOY_PROVIDER_ID = 'k8s';
