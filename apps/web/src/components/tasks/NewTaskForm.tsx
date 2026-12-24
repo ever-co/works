@@ -330,82 +330,76 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 setError(t('templateRequired'));
                 return;
             }
-            startTransition(() => {
-                void (async () => {
-                    try {
-                        const { parentTask } = await instantiateTaskTemplateAction(
-                            selectedTemplate.id,
-                            {
-                                title: title.trim(),
-                                description: description.trim() || null,
-                                workId: workChoice || null,
-                                missionId: scopeCount === 1 ? missionId : null,
-                                ideaId: scopeCount === 1 ? ideaId : null,
-                                branchName: branchName.trim() || null,
-                            },
-                        );
-                        router.push(ROUTES.DASHBOARD_TASK(parentTask.id));
-                    } catch (err) {
-                        setError(readableErrorMessage(err, t('createError')));
-                    }
-                })();
-            });
-            return;
-        }
-        startTransition(() => {
-            void (async () => {
+            startTransition(async () => {
                 try {
-                    // Each label within the API's 80 characters
-                    // (`@MaxLength(80, { each: true })`): a longer one failed
-                    // the whole create with a generic error.
-                    // The field says so when one is longer (`labelsTooLong`).
-                    const labels = labelsValue
-                        .split(',')
-                        .map((l) => l.trim().slice(0, MAX_LABEL_LENGTH).trim())
-                        .filter(Boolean);
-                    const planning = planningPayload(dueDate, startDate, estimate);
-                    if (planning.error) {
-                        setError(t(planning.error));
-                        return;
-                    }
-                    // Quality gates — only declared rows with a command
-                    // count; empty declaration = inherit Work defaults. Too
-                    // many checks or a too-long command: say which, instead
-                    // of the API's generic 400.
-                    const readChecks = readableChecks(checks);
-                    if (!readChecks) {
-                        setError(tNumbers('wholeNumbersNeeded', { fields: tChecks('timeout') }));
-                        return;
-                    }
-                    const checkRows = acceptanceChecksForSave(readChecks);
-                    const checksProblem = acceptanceChecksSaveProblem(checkRows);
-                    if (checksProblem) {
-                        setError(tChecks(checksProblem.reason, { ...checksProblem }));
-                        return;
-                    }
-                    const task = await createTask({
-                        title: title.trim(),
-                        description: description.trim() || null,
-                        priority,
-                        dueAt: planning.dueAt,
-                        startAt: planning.startAt,
-                        estimateMinutes: planning.estimateMinutes,
-                        labels: labels.length ? labels : undefined,
-                        workId: workChoice || null,
-                        missionId: scopeCount === 1 ? missionId : null,
-                        ideaId: scopeCount === 1 ? ideaId : null,
-                        extraRepos: extraRepos.length > 0 ? extraRepos : undefined,
-                        acceptanceChecks: checkRows.length > 0 ? checkRows : undefined,
-                        maxGateAttempts:
-                            maxGateAttempts === 'inherit'
-                                ? undefined
-                                : parseInt(maxGateAttempts, 10),
-                    });
-                    router.push(ROUTES.DASHBOARD_TASK(task.id));
+                    const { parentTask } = await instantiateTaskTemplateAction(
+                        selectedTemplate.id,
+                        {
+                            title: title.trim(),
+                            description: description.trim() || null,
+                            workId: workChoice || null,
+                            missionId: scopeCount === 1 ? missionId : null,
+                            ideaId: scopeCount === 1 ? ideaId : null,
+                            branchName: branchName.trim() || null,
+                        },
+                    );
+                    startTransition(() => router.push(ROUTES.DASHBOARD_TASK(parentTask.id)));
                 } catch (err) {
                     setError(readableErrorMessage(err, t('createError')));
                 }
-            })();
+            });
+            return;
+        }
+        startTransition(async () => {
+            try {
+                // Each label within the API's 80 characters
+                // (`@MaxLength(80, { each: true })`): a longer one failed
+                // the whole create with a generic error.
+                // The field says so when one is longer (`labelsTooLong`).
+                const labels = labelsValue
+                    .split(',')
+                    .map((l) => l.trim().slice(0, MAX_LABEL_LENGTH).trim())
+                    .filter(Boolean);
+                const planning = planningPayload(dueDate, startDate, estimate);
+                if (planning.error) {
+                    setError(t(planning.error));
+                    return;
+                }
+                // Quality gates — only declared rows with a command
+                // count; empty declaration = inherit Work defaults. Too
+                // many checks or a too-long command: say which, instead
+                // of the API's generic 400.
+                const readChecks = readableChecks(checks);
+                if (!readChecks) {
+                    setError(tNumbers('wholeNumbersNeeded', { fields: tChecks('timeout') }));
+                    return;
+                }
+                const checkRows = acceptanceChecksForSave(readChecks);
+                const checksProblem = acceptanceChecksSaveProblem(checkRows);
+                if (checksProblem) {
+                    setError(tChecks(checksProblem.reason, { ...checksProblem }));
+                    return;
+                }
+                const task = await createTask({
+                    title: title.trim(),
+                    description: description.trim() || null,
+                    priority,
+                    dueAt: planning.dueAt,
+                    startAt: planning.startAt,
+                    estimateMinutes: planning.estimateMinutes,
+                    labels: labels.length ? labels : undefined,
+                    workId: workChoice || null,
+                    missionId: scopeCount === 1 ? missionId : null,
+                    ideaId: scopeCount === 1 ? ideaId : null,
+                    extraRepos: extraRepos.length > 0 ? extraRepos : undefined,
+                    acceptanceChecks: checkRows.length > 0 ? checkRows : undefined,
+                    maxGateAttempts:
+                        maxGateAttempts === 'inherit' ? undefined : parseInt(maxGateAttempts, 10),
+                });
+                startTransition(() => router.push(ROUTES.DASHBOARD_TASK(task.id)));
+            } catch (err) {
+                setError(readableErrorMessage(err, t('createError')));
+            }
         });
     };
 

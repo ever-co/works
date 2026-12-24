@@ -197,3 +197,25 @@ describe('NewTaskForm: the planning fields', () => {
         expect(fields).toHaveClass('grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))]');
     });
 });
+
+describe('NewTaskForm: a double click', () => {
+    it('creates one Task, and the button is on again after a refusal', async () => {
+        let refuse = (_reason: Error) => {};
+        createTask.mockReturnValueOnce(
+            new Promise((_resolve, reject) => {
+                refuse = reject;
+            }),
+        );
+        createWithChecks([row(1)]);
+        const button = screen.getByRole('button', { name: 'create' });
+        await waitFor(() => expect(createTask).toHaveBeenCalledTimes(1));
+        expect(button).toBeDisabled();
+
+        fireEvent.click(button);
+        expect(createTask).toHaveBeenCalledTimes(1);
+
+        refuse(new Error('Task title is too long'));
+        expect(await screen.findByRole('alert')).toHaveTextContent('Task title is too long');
+        await waitFor(() => expect(button).toBeEnabled());
+    });
+});
