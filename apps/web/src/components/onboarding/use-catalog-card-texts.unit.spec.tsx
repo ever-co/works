@@ -22,7 +22,7 @@ function card(overrides: Partial<OnboardingCard<string>>): OnboardingCard<string
     return {
         choice: 'user-github',
         title: 'Your GitHub',
-        description: 'Push work repos to your own GitHub account or org.',
+        description: 'Push Work repos to your own GitHub account or org.',
         default: false,
         available: true,
         badges: [],
