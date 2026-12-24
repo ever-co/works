@@ -132,6 +132,20 @@ function recordedIdFor(
     return GITHUB_REPOSITORY_ID.test(id) ? id : null;
 }
 
+/**
+ * The website repository this Work recorded making under another account or name than the one
+ * it resolves to now: the Work delete leaves it and says so. `null` when the record names the
+ * repository the Work resolves to, or holds no GitHub id (a name reserved and never made).
+ */
+export function websiteRecordedUnderAnotherName(work: WebsiteRepositoryOwner): string | null {
+    const recorded = (work.websiteRepositoryFullName ?? '').trim();
+    const id = (work.websiteRepositoryId ?? '').trim();
+    const made = recorded !== '' && GITHUB_REPOSITORY_ID.test(id);
+    if (!made) return null;
+    if (recordedForTarget(work, websiteRepositoryTarget(work))) return null;
+    return recorded;
+}
+
 /** True when the Work reserved the name it resolves to now and has not created it yet. */
 export function hasWebsiteRepositoryReservation(work: WebsiteRepositoryOwner): boolean {
     return (

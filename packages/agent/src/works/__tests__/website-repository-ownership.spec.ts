@@ -6,6 +6,7 @@ import {
     hasWebsiteRepositoryReservation,
     recordedWebsiteRepositoryId,
     uniqueWebsiteRepositoryName,
+    websiteRecordedUnderAnotherName,
     websiteRepositoryNotOwnedError,
     type WebsiteRepositoryOwner,
     type WebsiteRepositoryOwnershipReads,
@@ -357,6 +358,34 @@ describe('record helpers', () => {
                 work({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
             ),
         ).toBe(false);
+    });
+
+    it('names the website recorded under another account or name than the Work resolves to', () => {
+        expect(websiteRecordedUnderAnotherName(work({ repo: 'tools-2025' }))).toBe(
+            `${ORG}/tools-website`,
+        );
+        expect(websiteRecordedUnderAnotherName(work({ getRepoOwner: () => 'mara-lind' }))).toBe(
+            `${ORG}/tools-website`,
+        );
+    });
+
+    it('names none for the website the Work resolves to, a reserved name or no record', () => {
+        expect(websiteRecordedUnderAnotherName(work())).toBeNull();
+        expect(
+            websiteRecordedUnderAnotherName(
+                work({ websiteRepositoryFullName: `${ORG}/TOOLS-website` }),
+            ),
+        ).toBeNull();
+        expect(
+            websiteRecordedUnderAnotherName(
+                work({ repo: 'tools-2025', websiteRepositoryId: null }),
+            ),
+        ).toBeNull();
+        expect(
+            websiteRecordedUnderAnotherName(
+                work({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
+            ),
+        ).toBeNull();
     });
 
     it('builds the unique name from the Work id, within GitHub’s 100 characters', () => {
