@@ -17,6 +17,8 @@ export interface AccountState {
     works?: ExportedWork[];
     failedReads?: FailedRead[];
     emptyRepositories?: string[];
+    /** The export throws, as when the list of Works cannot be read. */
+    exportFails?: boolean;
 }
 
 /**
@@ -62,6 +64,9 @@ export function makeFolderSync(repoDir: string) {
     async function push(account: AccountState): Promise<string> {
         exportService.exportAccountData.mockImplementationOnce(
             async (_userId: string, _options: unknown, given?: ExportUnreadParts) => {
+                if (account.exportFails) {
+                    throw new Error('the list of Works could not be read');
+                }
                 const unread = given ?? new ExportUnreadParts();
                 for (const failed of account.failedReads ?? []) {
                     unread.exportedWithout(failed.owner, failed.part, failed.place);

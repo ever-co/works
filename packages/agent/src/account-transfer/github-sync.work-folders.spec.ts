@@ -30,6 +30,163 @@ describe('GitHubSyncService, two Works with one short name', () => {
         return works.map((work) => work.owner).sort();
     }
 
+    function work(owner: string, content: Record<string, unknown> = {}): ExportedWork {
+        return {
+            slug: 'garden-tools',
+            name: `Garden tools of ${owner}`,
+            owner,
+            members: [],
+            customDomains: [],
+            workPlugins: [],
+            items: [],
+            categories: [],
+            tags: [],
+            collections: [],
+            comparisons: [],
+            ...content,
+        } as unknown as ExportedWork;
+    }
+
+    function readRepoFile(...parts: string[]): any {
+        return JSON.parse(fs.readFileSync(path.join(repoDir, ...parts), 'utf-8'));
+    }
+
+    function hasFolder(...parts: string[]): boolean {
+        return fs.existsSync(path.join(repoDir, ...parts));
+    }
+
+    const shadeTag = { id: 'shade', name: 'Shade' };
+    const comparison = { slug: 'a-vs-b', title: 'A vs B', markdown: '# A vs B' };
+    const personal = work('octocat', { tags: [shadeTag] });
+    const club = work('garden-club', { comparisons: [comparison] });
+
+    it('writes each Work into its own folder, and a restore brings back both', async () => {
+        const { push, pull } = makeFolderSync(repoDir);
+
+        await push({ works: [personal, club] });
+
+        expect(readRepoFile('works', 'garden-tools', 'config.json').owner).toBe('garden-club');
+        expect(readRepoFile('works-by-owner', 'octocat', 'garden-tools', 'tags.json')).toEqual([
+            shadeTag,
+        ]);
+        expect(hasFolder('works', 'garden-tools', 'tags.json')).toBe(false);
+        const { works } = (await pull()).data;
+        expect(restoredOwners(works)).toEqual(['garden-club', 'octocat']);
+        expect(works.find((restored) => restored.owner === 'octocat')?.tags).toEqual([shadeTag]);
+        expect(works.find((restored) => restored.owner === 'garden-club')?.comparisons).toEqual([
+            comparison,
+        ]);
+    });
+
+    it('keeps each Work in its folder whatever the order of the export', async () => {
+        const { push } = makeFolderSync(repoDir);
+        await push({ works: [personal, club] });
+
+        await push({ works: [club, personal] });
+
+        expect(readRepoFile('works', 'garden-tools', 'config.json').owner).toBe('garden-club');
+        expect(hasFolder('works-by-owner', 'octocat', 'garden-tools')).toBe(true);
+    });
+
+    it('leaves the folder of the name to the Work an earlier sync wrote there', async () => {
+        const { push } = makeFolderSync(repoDir);
+        await push({ works: [personal] });
+
+        await push({ works: [personal, club] });
+
+        expect(readRepoFile('works', 'garden-tools', 'config.json').owner).toBe('octocat');
+        expect(readRepoFile('works', 'garden-tools', 'tags.json')).toEqual([shadeTag]);
+        expect(
+            readRepoFile('works-by-owner', 'garden-club', 'garden-tools', 'comparisons.json'),
+        ).toEqual([comparison]);
+    });
+
+    it.each([
+        ['moves to another owner', { owner: 'allotments' }],
+        ['gets another short name', { slug: 'club-tools' }],
+    ])('leaves no folder behind when a Work %s', async (_change, change) => {
+        const { push, pull } = makeFolderSync(repoDir);
+        await push({ works: [personal] });
+        await push({ works: [personal, club] });
+
+        await push({ works: [personal, { ...club, ...change } as ExportedWork] });
+
+        expect(hasFolder('works-by-owner', 'garden-club')).toBe(false);
+        expect((await pull()).data.works).toHaveLength(2);
+    });
+
+    it('keeps the folder of a Work whose content could not be read', async () => {
+        const { push } = makeFolderSync(repoDir);
+        await push({ works: [personal] });
+        await push({ works: [personal, club] });
+
+        await push({
+            works: [personal, work('garden-club')],
+            failedReads: [
+                {
+                    owner: 'Work garden-tools',
+                    part: 'its content',
+                    place: { section: 'works', slug: 'garden-tools', field: 'content' },
+                },
+            ],
+        });
+
+        expect(
+            readRepoFile('works-by-owner', 'garden-club', 'garden-tools', 'comparisons.json'),
+        ).toEqual([comparison]);
+    });
+
+    it('keeps every folder when the export fails', async () => {
+        const { push, pull } = makeFolderSync(repoDir);
+        await push({ works: [personal] });
+        await push({ works: [personal, club] });
+
+        await expect(push({ exportFails: true })).rejects.toThrow();
+
+        expect(hasFolder('works-by-owner', 'garden-club', 'garden-tools', 'config.json')).toBe(
+            true,
+        );
+        expect((await pull()).data.works).toHaveLength(2);
+    });
+
+    it('keeps the folder a moved Work left while a part of the sync could not be read', async () => {
+        const { push } = makeFolderSync(repoDir);
+        await push({ works: [personal] });
+        await push({ works: [personal, club] });
+
+        await push({
+            works: [personal, { ...club, owner: 'allotments' } as ExportedWork],
+            failedReads: [
+                {
+                    owner: 'Task T-5',
+                    part: 'its chat messages',
+                    place: { section: 'tasks', slug: 'T-5', field: 'chat' },
+                },
+            ],
+        });
+
+        expect(hasFolder('works-by-owner', 'garden-club', 'garden-tools', 'config.json')).toBe(
+            true,
+        );
+    });
+
+    it('takes only its own files from a folder it leaves', async () => {
+        const { push, pull } = makeFolderSync(repoDir);
+        await push({ works: [personal] });
+        await push({ works: [personal, club] });
+        writeRepoFile('Seed order', 'works-by-owner', 'garden-club', 'garden-tools', 'notes.json');
+
+        await push({ works: [personal, { ...club, owner: 'allotments' } as ExportedWork] });
+
+        expect(readRepoFile('works-by-owner', 'garden-club', 'garden-tools', 'notes.json')).toBe(
+            'Seed order',
+        );
+        expect(hasFolder('works-by-owner', 'garden-club', 'garden-tools', 'config.json')).toBe(
+            false,
+        );
+        expect(restoredOwners((await pull()).data.works)).toEqual(['allotments', 'octocat']);
+    });
+
     it('restores the Work kept in the folder of its owner next to the one in works', async () => {
         writeRepoFile({ version: 2 }, 'manifest.json');
         writeRepoFile(

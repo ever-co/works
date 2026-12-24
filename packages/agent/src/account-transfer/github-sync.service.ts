@@ -9,6 +9,7 @@ import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { redactSecrets } from '../utils/secret-scan';
 import { ExportUnreadParts } from './export-unread-parts';
+import { OWNER_WORKS_FOLDER, syncWorkFolders } from './sync-work-folders';
 import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import type {
     SyncStatus,
@@ -36,12 +37,22 @@ const KEPT_PARTS_NOTE =
 
 const KEPT_COPIES_NOTE = 'Kept from an earlier sync:';
 
-/**
- * Where a Work whose short name another Work of the account also has gets its folder,
- * `works-by-owner/<owner>/<slug>/`: outside `works/`, so it never meets the folder of any
- * other short name, and an app that does not know it restores the rest as before.
- */
-const OWNER_WORKS_FOLDER = 'works-by-owner';
+/** The files the sync writes into the folder of a Work. */
+const WORK_FOLDER_FILES = [
+    'config.json',
+    'members.json',
+    'domains.json',
+    'plugins.json',
+    'prompts.json',
+    'schedule.json',
+    'site-config.json',
+    'markdown-template.json',
+    'items.json',
+    'categories.json',
+    'tags.json',
+    'collections.json',
+    'comparisons.json',
+];
 
 @Injectable()
 export class GitHubSyncService {
@@ -469,14 +480,20 @@ export class GitHubSyncService {
         // Write works
         const worksDir = path.join(dir, 'works');
         fs.mkdirSync(worksDir, { recursive: true });
-        const sharedSlugs = repeatedSlugs(payload.data.works);
         const keptCopies: string[] = [];
+        const folders = syncWorkFolders(payload.data.works, (slug) =>
+            this.earlierOwnerOf(worksDir, slug),
+        );
+        const ownerFolders = new Set<string>();
 
-        for (const work of payload.data.works) {
-            const dirPath = this.safeSlugDir(worksDir, work.slug);
+        for (const [index, work] of payload.data.works.entries()) {
+            const dirPath = this.workFolderPath(dir, folders[index]);
             if (!dirPath) {
                 this.logger.warn(`Skipping work with invalid slug: ${work.slug}`);
                 continue;
+            }
+            if (folders[index][0] === OWNER_WORKS_FOLDER) {
+                ownerFolders.add(dirPath);
             }
             fs.mkdirSync(dirPath, { recursive: true });
 
@@ -501,9 +518,6 @@ export class GitHubSyncService {
             this.writeJsonFile(path.join(dirPath, 'plugins.json'), workPlugins);
 
             const unreadParts = keptWorkParts(kept, work.slug);
-            // Two Works of the account with one short name write into one folder: an empty part
-            // of one never removes the file the other wrote.
-            const sharesFolder = sharedSlugs.has(work.slug);
             const hasEmptyRepository = emptyRepositories.includes(work.slug);
             let keptForEmptyRepository = false;
             const writePart = (
@@ -514,8 +528,7 @@ export class GitHubSyncService {
             ) => {
                 const isContentPart = part !== undefined;
                 const keepsForEmptyRepository = hasEmptyRepository && isContentPart;
-                const keepsEarlier =
-                    sharesFolder || keepsForEmptyRepository || isUnreadWorkPart(unreadParts, part);
+                const keepsEarlier = keepsForEmptyRepository || isUnreadWorkPart(unreadParts, part);
                 const keptEarlier = this.writeOrRemovePart(
                     path.join(dirPath, fileName),
                     content,
@@ -551,6 +564,10 @@ export class GitHubSyncService {
                     `Work ${work.slug}: its data repository holds no Work data now, the last copy was kept`,
                 );
             }
+        }
+        // A Work the export did not read may be missing from this push for that reason alone.
+        if (!payload.notRead) {
+            this.removeLeftOwnerFolders(dir, ownerFolders);
         }
         if (keptCopies.length > 0) {
             manifest.keptCopies = keptCopies;
@@ -758,14 +775,74 @@ export class GitHubSyncService {
         }
     }
 
-    /** The Works of `works-by-owner/<owner>/<slug>/`, none in a repository without it. */
+    /** The folder at `segments` from the repository root, or `null` when one is not safe. */
+    private workFolderPath(dir: string, segments: readonly string[]): string | null {
+        let folder: string | null = dir;
+        for (const segment of segments) {
+            folder = this.safeSlugDir(folder, segment);
+            if (!folder) {
+                return null;
+            }
+        }
+        return folder;
+    }
+
+    /** The owner an earlier sync wrote in `works/<slug>/config.json`; see `syncWorkFolders`. */
+    private earlierOwnerOf(worksDir: string, slug: string): string | null {
+        const folder = this.safeSlugDir(worksDir, slug);
+        if (!folder) {
+            return null;
+        }
+        const config = this.readEarlierCopy(path.join(folder, 'config.json'));
+        if (!isJsonObject(config)) {
+            return null;
+        }
+        if (typeof config.owner !== 'string') {
+            return '';
+        }
+        return config.owner;
+    }
+
+    /**
+     * Empties each Work folder under `works-by-owner/` this sync did not write, as the one a
+     * transfer or a new short name left, so a restore never brings that Work back twice. Only
+     * the files a sync writes go, each the way an emptied part goes; a folder goes once it
+     * holds nothing else.
+     */
+    private removeLeftOwnerFolders(dir: string, written: ReadonlySet<string>): void {
+        const ownersDir = path.join(dir, OWNER_WORKS_FOLDER);
+        for (const owner of realChildFolders(ownersDir)) {
+            const ownerDir = path.join(ownersDir, owner);
+            for (const slug of realChildFolders(ownerDir)) {
+                const workDir = path.join(ownerDir, slug);
+                if (written.has(workDir)) {
+                    continue;
+                }
+                for (const fileName of WORK_FOLDER_FILES) {
+                    this.removeEarlierCopy(path.join(workDir, fileName));
+                }
+                removeIfEmpty(workDir);
+            }
+            removeIfEmpty(ownerDir);
+        }
+        removeIfEmpty(ownersDir);
+    }
+
+    /**
+     * The Works of `works-by-owner/<owner>/<slug>/`, none in a repository without it. A folder
+     * without its `config.json`, as one a sync emptied around a file of someone else, holds no
+     * Work.
+     */
     private readOwnerWorkFolders(dir: string): ExportedWork[] {
         const ownersDir = path.join(dir, OWNER_WORKS_FOLDER);
         const works: ExportedWork[] = [];
         for (const owner of realChildFolders(ownersDir)) {
             const ownerDir = path.join(ownersDir, owner);
             for (const slug of realChildFolders(ownerDir)) {
-                works.push(this.readWorkFolder(path.join(ownerDir, slug), slug));
+                const workDir = path.join(ownerDir, slug);
+                if (isPlainFile(path.join(workDir, 'config.json'))) {
+                    works.push(this.readWorkFolder(workDir, slug));
+                }
             }
         }
         return works;
@@ -982,6 +1059,18 @@ function realChildFolders(parent: string): string[] {
         .sort();
 }
 
+/** Removes the folder `folderPath` when it is a real one that holds nothing. */
+function removeIfEmpty(folderPath: string): void {
+    try {
+        const isFolder = fs.lstatSync(folderPath).isDirectory();
+        if (isFolder && fs.readdirSync(folderPath).length === 0) {
+            fs.rmdirSync(folderPath);
+        }
+    } catch {
+        return;
+    }
+}
+
 /** A file itself is at `filePath`, not a link or a folder. */
 function isPlainFile(filePath: string): boolean {
     try {
@@ -1040,19 +1129,6 @@ function hasKeptForm(key: string, earlier: unknown): boolean {
         return typeof earlier === 'number';
     }
     return Array.isArray(earlier) && earlier.every(isJsonObject);
-}
-
-/** The short names more than one Work of the export carries. */
-function repeatedSlugs(works: readonly { slug: string }[]): Set<string> {
-    const seen = new Set<string>();
-    const repeated = new Set<string>();
-    for (const work of works) {
-        if (seen.has(work.slug)) {
-            repeated.add(work.slug);
-        }
-        seen.add(work.slug);
-    }
-    return repeated;
 }
 
 /** The content parts of the Work `workSlug` that the export could not read. */
