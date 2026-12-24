@@ -255,7 +255,7 @@ export class EventSourcePullService {
         const now = new Date().toISOString();
         const readJustNow = readSomething ? now : null;
         try {
-            const lastPull = await this.lastPullThatWorked(userId, pluginId);
+            const lastCompletePull = await this.lastCompletePull(userId, pluginId);
             await this.userPluginRepository!.changeMetadata(userId, pluginId, (metadata) => {
                 const before = readEventSourceFailure(metadata);
                 const failure: EventSourceFailure = {
@@ -263,7 +263,8 @@ export class EventSourcePullService {
                     count: (before?.count ?? 0) + 1,
                     firstFailedAt: before?.firstFailedAt ?? now,
                     lastFailedAt: now,
-                    lastReadAt: before?.lastReadAt ?? lastPull ?? readJustNow,
+                    lastReadAt: before?.lastReadAt ?? lastCompletePull ?? readJustNow,
+                    lastPartReadAt: readJustNow ?? before?.lastPartReadAt,
                 };
                 return { ...metadata, [EVENT_SOURCE_FAILURE_METADATA_KEY]: failure };
             });
@@ -275,7 +276,7 @@ export class EventSourcePullService {
     }
 
     /** The cursor row is only written after a pull that worked, so it tells when that was. */
-    private async lastPullThatWorked(userId: string, pluginId: string): Promise<string | null> {
+    private async lastCompletePull(userId: string, pluginId: string): Promise<string | null> {
         const row = await this.cursorRepository.findByUserAndPlugin(userId, pluginId);
         const lastRead = row?.sweepStartedAt ?? row?.watermark;
         return lastRead?.toISOString() ?? null;

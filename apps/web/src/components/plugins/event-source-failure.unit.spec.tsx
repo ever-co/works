@@ -135,6 +135,40 @@ describe('the label of an event source that cannot be read', () => {
     });
 });
 
+describe('an event source of which only a part can be read', () => {
+    const inPart = { count: 3, lastPartReadAt: REFUSED.lastFailedAt };
+
+    it.each([
+        ['on the card', PluginCard],
+        ['in Settings, Connectors', PluginSettingsInline],
+    ])('does not say that nothing is read %s', (_place, Place) => {
+        show(<Place plugin={connector(inPart)} />);
+
+        expect(screen.getByText(texts.eventSource.notReadingAll)).toBeVisible();
+        expect(screen.queryByText(texts.eventSource.notReading)).toBeNull();
+    });
+
+    it('says since when not all of it has been read', () => {
+        show(<PluginSettings plugin={connector(inPart)} />);
+
+        expect(screen.getByRole('status').textContent).toContain(
+            'Seit dem 17. Dez. 2026 wurden nicht alle Ereignisse von Tracker gelesen.',
+        );
+    });
+
+    it('names the day the last part was read once nothing is read any more', () => {
+        const failure = {
+            lastFailedAt: '2026-12-20T12:00:00.000Z',
+            lastPartReadAt: '2026-12-19T12:00:00.000Z',
+        };
+        show(<PluginSettings plugin={connector(failure)} />);
+
+        expect(screen.getByRole('status').textContent).toContain(
+            'Seit dem 19. Dez. 2026 wurden keine neuen Ereignisse von Tracker gelesen.',
+        );
+    });
+});
+
 it('has something to do for every reason an event source cannot be read', () => {
     const notices = EVENT_SOURCE_FAILURE_REASONS.map((reason) => {
         const { unmount } = show(<PluginSettings plugin={connector({ reason, count: 3 })} />);

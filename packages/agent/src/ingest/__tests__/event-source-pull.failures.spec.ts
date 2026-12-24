@@ -1,5 +1,9 @@
 import { Logger } from '@nestjs/common';
-import { eventSourceFailureNeedsAttention, readEventSourceFailure } from '@ever-works/contracts';
+import {
+    eventSourceFailureLeavesAPart,
+    eventSourceFailureNeedsAttention,
+    readEventSourceFailure,
+} from '@ever-works/contracts';
 import { EventSourceNotConfiguredError } from '@ever-works/plugin';
 import type { UserPluginEntity } from '../../plugins/entities/user-plugin.entity';
 import type { UserPluginRepository } from '../../plugins/repositories/user-plugin.repository';
@@ -164,6 +168,24 @@ describe('what stays of a failed pull', () => {
         await pullAt('2026-12-18T08:00:00.000Z');
 
         expect(failureOf()?.lastReadAt).toBe('2026-12-17T08:00:00.000Z');
+    });
+
+    it('keeps when a failed pull still read one of two channels, and when it last did', async () => {
+        await pullAt('2026-12-17T08:00:00.000Z');
+        const firstChannel = { events: [], nextCursor: 'channel-2' };
+        pullEvents.mockResolvedValueOnce(firstChannel).mockRejectedValueOnce(down);
+        await pullAt('2026-12-18T08:00:00.000Z');
+        const inPart = failureOf()!;
+        pullEvents.mockRejectedValueOnce(refused);
+
+        await pullAt('2026-12-19T08:00:00.000Z');
+
+        expect(eventSourceFailureLeavesAPart(inPart)).toBe(true);
+        expect(eventSourceFailureLeavesAPart(failureOf()!)).toBe(false);
+        expect(failureOf()).toMatchObject({
+            lastReadAt: '2026-12-17T08:00:00.000Z',
+            lastPartReadAt: '2026-12-18T08:00:00.000Z',
+        });
     });
 
     it('does not blame the key for a failure of our own', async () => {

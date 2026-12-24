@@ -13784,7 +13784,9 @@
             "notSavedCouldNotLoad": "Le impostazioni non sono state salvate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "eventSource": {
                 "notReading": "Lettura interrotta",
+                "notReadingAll": "Lettura incompleta",
                 "sinceDate": "Nessun nuovo evento letto da {name}. Ultima lettura riuscita: {date}.",
+                "notAllSince": "Non tutti gli eventi di {name} sono stati letti. Ultima lettura completa: {date}.",
                 "never": "Non è ancora stato letto alcun evento da {name}.",
                 "credentialRejected": "Il servizio ha rifiutato la chiave o il token. Inseriscine uno nuovo qui sotto e salva. Il prossimo tentativo avverrà tra pochi minuti.",
                 "permissionMissing": "La chiave funziona, ma non può leggere questi eventi. Assegnale l’autorizzazione mancante nel servizio oppure inserisci un’altra chiave qui sotto.",
