@@ -17,7 +17,7 @@ import type {
 	PluginSettings,
 	JsonSchema
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError } from '@ever-works/plugin';
+import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError, eventSourcePartStart } from '@ever-works/plugin';
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 
 /**
@@ -552,14 +552,22 @@ export class HubSpotConnectorPlugin implements IConnectorPlugin, IEventSourcePlu
 		const portalId = typeof input.settings?.portalId === 'string' ? input.settings.portalId : undefined;
 		const client = this.createClient(accessToken);
 
-		const page = await client.crm.objects.searchApi.doSearch(objectType, {
+		const start = eventSourcePartStart(input, objectType, { since, backfill });
+		const nextType = objectTypes[typeIndex + 1];
+		let advanced: HubSpotPullCursor | undefined;
+		if (nextType) {
+			// Advance to the next object type (page counter resets per phase).
+			advanced = { t: nextType, s: since, ...(backfill ? { f: 1 as const } : {}), b: 0 };
+		}
+
+		const search = client.crm.objects.searchApi.doSearch(objectType, {
 			filterGroups: [
 				{
 					filters: [
 						{
 							propertyName: meta.lastModifiedProperty,
 							operator: 'GTE',
-							value: String(Date.parse(since))
+							value: String(Date.parse(start.since))
 						}
 					]
 				}
@@ -574,22 +582,29 @@ export class HubSpotConnectorPlugin implements IConnectorPlugin, IEventSourcePlu
 			...(after ? { after } : {})
 		});
 
+		let page: Awaited<typeof search>;
+		try {
+			page = await search;
+		} catch (error) {
+			if (objectTypes.length === 1) throw error;
+			const failed: EventSourcePullResult = { events: [], failedParts: [{ part: objectType, start, error }] };
+			if (advanced) failed.nextCursor = JSON.stringify(advanced);
+			return failed;
+		}
+
 		const events: IngestedEventEnvelope[] = [];
 		for (const record of page.results ?? []) {
-			const envelope = this.normalizeRecord(record, objectType, since, portalId);
+			const envelope = this.normalizeRecord(record, objectType, start.since, portalId);
 			if (envelope) events.push(envelope);
 		}
 
 		const nextAfter = page.paging?.next?.after;
 		pagesUsed += 1;
-		const pageBudgetExhausted = backfill && pagesUsed >= HUBSPOT_BACKFILL_MAX_PAGES;
+		const pageBudgetExhausted = start.backfill && pagesUsed >= HUBSPOT_BACKFILL_MAX_PAGES;
 
-		let next: HubSpotPullCursor | undefined;
+		let next = advanced;
 		if (nextAfter && !pageBudgetExhausted) {
 			next = { t: objectType, n: nextAfter, s: since, ...(backfill ? { f: 1 as const } : {}), b: pagesUsed };
-		} else if (typeIndex + 1 < objectTypes.length) {
-			// Advance to the next object type (page counter resets per phase).
-			next = { t: objectTypes[typeIndex + 1], s: since, ...(backfill ? { f: 1 as const } : {}), b: 0 };
 		}
 
 		return next ? { events, nextCursor: JSON.stringify(next) } : { events };
