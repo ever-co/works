@@ -1,18 +1,6 @@
-import { BadRequestException, Logger } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
-import type { Repository } from 'typeorm';
+import { Logger } from '@nestjs/common';
 import type { JsonSchema } from '@ever-works/plugin';
-import { PluginOperationsService } from '../services/plugin-operations.service';
-import { PluginSettingsService } from '../services/plugin-settings.service';
-import { SettingsSchemaValidatorService } from '../services/settings-schema-validator.service';
-import type { PluginEntity } from '../entities/plugin.entity';
-import type { UserPluginEntity } from '../entities/user-plugin.entity';
-import type { WorkPluginEntity } from '../entities/work-plugin.entity';
-import type { PluginRepository } from '../repositories/plugin.repository';
-import type { UserPluginRepository } from '../repositories/user-plugin.repository';
-import type { WorkPluginRepository } from '../repositories/work-plugin.repository';
-import type { WorkOwnershipService } from '../../services/work-ownership.service';
-import { createRegistry, registerColdPlugin } from './cold-plugin.fixture';
+import { reasonsOf, servicesOnRows } from './plugin-rows.fixture';
 
 // Same isolation as plugin-operations.service.spec.ts: the facades barrel
 // pulls in the whole agent graph.
@@ -39,105 +27,15 @@ const SCHEMA = {
 /** Saved before the plugin got its limit of 2,000 tokens. */
 const STORED = { model: 'small', maxTokens: 5000 };
 
-interface Row {
-    settings: Record<string, unknown>;
-    secretSettings: Record<string, unknown>;
-    [column: string]: unknown;
-}
-
-function row(settings: Record<string, unknown>): Row {
-    return {
-        userId: 'user-1',
-        workId: 'work-1',
+/** An account and a Work that hold `STORED`. */
+function setUp({ user = STORED, work = null as Record<string, unknown> | null } = {}) {
+    return servicesOnRows({
         pluginId: PLUGIN_ID,
-        pluginEntityId: 'entity-1',
-        enabled: true,
-        settings,
-        secretSettings: {},
-        metadata: {},
-    };
-}
-
-/** One row that both services read and write, as in the database. */
-class Table {
-    constructor(public saved: Row | null) {}
-
-    readonly find = jest.fn(async () => []);
-    readonly findOne = jest.fn(async () => this.saved && { ...this.saved });
-    readonly create = jest.fn((created: Row) => created);
-    readonly save = jest.fn(async (changed: Row) => {
-        this.saved = changed;
-        return changed;
+        settingsSchema: SCHEMA,
+        user: { settings: user },
+        work: work && { settings: work },
+        installation: STORED,
     });
-
-    /** Keeps the two last arguments of `updateSettings`: the settings and the secrets. */
-    readonly updateSettings = jest.fn(async (...args: unknown[]) => {
-        const [settings, secretSettings] = args.slice(-2) as [Row['settings'], Row['settings']];
-        this.saved = { ...(this.saved as Row), settings, secretSettings };
-    });
-
-    /** Takes the changed columns as its last argument. */
-    readonly update = jest.fn(async (...args: unknown[]) => {
-        this.saved = { ...(this.saved as Row), ...(args.at(-1) as Partial<Row>) };
-    });
-}
-
-/** The two services over the real schema check, on an account and a Work that hold `STORED`. */
-function setUp({ user = STORED, work = null as Row['settings'] | null } = {}) {
-    const registry = createRegistry();
-    registerColdPlugin(registry, { id: PLUGIN_ID, settingsSchema: SCHEMA });
-    const users = new Table(row(user));
-    const works = new Table(work && row(work));
-    const entity = { id: 'entity-1', pluginId: PLUGIN_ID, settings: STORED, secretSettings: {} };
-    const plugins = {
-        findOne: jest.fn().mockResolvedValue(entity),
-        findByPluginId: jest.fn().mockResolvedValue(entity),
-        updateSettings: jest.fn(),
-    };
-    const validator = new SettingsSchemaValidatorService();
-    const settingsService = new PluginSettingsService(
-        registry,
-        plugins as unknown as PluginRepository,
-        {
-            findByUserAndPlugin: users.findOne,
-            updateSettings: users.updateSettings,
-        } as unknown as UserPluginRepository,
-        {
-            findByWorkAndPlugin: works.findOne,
-            updateSettings: works.updateSettings,
-            updateByWorkAndPlugin: works.update,
-        } as unknown as WorkPluginRepository,
-        new EventEmitter2(),
-        validator,
-    );
-    const service = new PluginOperationsService(
-        plugins as unknown as Repository<PluginEntity>,
-        users as unknown as Repository<UserPluginEntity>,
-        works as unknown as Repository<WorkPluginEntity>,
-        registry,
-        validator,
-        settingsService,
-        {} as never,
-        new EventEmitter2(),
-        undefined,
-        {
-            ensureCanEdit: jest.fn().mockResolvedValue(undefined),
-            ensureCanView: jest.fn().mockResolvedValue(undefined),
-        } as unknown as WorkOwnershipService,
-    );
-    return { service, settingsService, plugins, users, works };
-}
-
-/** The reasons of the `Invalid plugin settings` 400. */
-async function reasonsOf(save: Promise<unknown>): Promise<string> {
-    const refusal: unknown = await save.then(
-        () => null,
-        (caught: unknown) => caught,
-    );
-    expect(refusal).toBeInstanceOf(BadRequestException);
-    const body = (refusal as BadRequestException).getResponse();
-    expect(body).toMatchObject({ message: 'Invalid plugin settings' });
-    return (body as { errors: string[] }).errors.join(' ');
 }
 
 describe('a stored value outside the limits of its setting', () => {
@@ -269,6 +167,7 @@ describe('a stored value outside the limits of its setting', () => {
 
         it('is refused as a secret when it is stored as a setting, and stays stored', async () => {
             const { service, works } = setUp({ user: small, work: STORED });
+            const before = { ...works.saved };
 
             const save = service.updateWorkPluginSettings(
                 'work-1',
@@ -279,7 +178,7 @@ describe('a stored value outside the limits of its setting', () => {
             );
 
             expect(await reasonsOf(save)).toContain('maxTokens');
-            expect(works.saved).toEqual(row(STORED));
+            expect(works.saved).toEqual(before);
         });
 
         describe('when the plugin is enabled for it', () => {
