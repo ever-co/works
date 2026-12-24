@@ -97,6 +97,25 @@ describe('WorkCacheWarmupService', () => {
         expect(cacheManager.set).not.toHaveBeenCalled();
     });
 
+    it('keeps no answer that came from a repository it could not read', async () => {
+        workRepository.countForDetailCacheWarmup.mockResolvedValue(1);
+        workRepository.findForDetailCacheWarmup.mockResolvedValueOnce([
+            { id: 'w1', generateStatus: { status: 'COMPLETED' }, user: { id: 'u1' } },
+        ]);
+        workQueryService.workItems.mockResolvedValue({ items: [], unavailable: true });
+        workQueryService.workConfig.mockResolvedValue({ config: null, unavailable: true });
+        workQueryService.workCount.mockResolvedValue({ items: 3 });
+        workQueryService.workCategoriesTags.mockResolvedValue({ tags: [], unavailable: true });
+        taskLockService.runExclusive.mockImplementation(async (_k, w) => {
+            await w();
+        });
+
+        await service.warmWorkCaches();
+
+        const keptKeys = cacheManager.set.mock.calls.map(([key]) => key);
+        expect(keptKeys).toEqual([getWorkCountCacheKey('w1', 'u1'), 'work-cache-warmup-offset']);
+    });
+
     it('warms a single work and sets all four cache entries with WORK_CACHE_TTL_MS', async () => {
         workRepository.countForDetailCacheWarmup.mockResolvedValue(1);
         const work = {

@@ -702,7 +702,9 @@ export class WorkQueryService {
         }
 
         try {
-            const items = await this.dataGenerator.getItems(work, user);
+            const items = await this.dataGenerator.getItems(work, user, {
+                failWhenUnreadable: true,
+            });
             return {
                 status: 'success',
                 items,
@@ -719,6 +721,7 @@ export class WorkQueryService {
                 return {
                     status: 'success',
                     items: [],
+                    unavailable: true,
                 };
             }
 
@@ -756,6 +759,7 @@ export class WorkQueryService {
                 return {
                     status: 'success',
                     config: null,
+                    unavailable: true,
                 };
             }
 
@@ -961,6 +965,7 @@ export class WorkQueryService {
                     items: 0,
                     categories: 0,
                     tags: 0,
+                    unavailable: true,
                 };
             }
 
@@ -1006,6 +1011,7 @@ export class WorkQueryService {
                     categories: [],
                     tags: [],
                     collections: [],
+                    unavailable: true,
                 };
             }
 

@@ -29,12 +29,13 @@ jest.mock('../auth', () => ({
 }));
 
 import { WorksController } from './works.controller';
+import { WORK_CACHE_TTL_MS, getWorkFailedSaveCacheKey } from './work-cache.constants';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
 type Mock = jest.Mock;
 
 interface Stubs {
-    cacheManager: { wrap: Mock };
+    cacheManager: { wrap: Mock; get: Mock; set: Mock };
     cacheEntryRepository: { typeormAdapter: { deleteUnscopedEntriesLike: Mock } };
     workQueryService: Record<string, never>;
     workLifecycleService: Record<string, never>;
@@ -73,7 +74,7 @@ interface Stubs {
 
 function makeStubs(): Stubs {
     return {
-        cacheManager: { wrap: jest.fn() },
+        cacheManager: { wrap: jest.fn(), get: jest.fn(), set: jest.fn() },
         cacheEntryRepository: {
             typeormAdapter: { deleteUnscopedEntriesLike: jest.fn().mockResolvedValue(undefined) },
         },
@@ -208,7 +209,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(order).toEqual(['service', 'cache']);
         });
 
-        it('invalidates caches but does NOT log when createCategory rejects', async () => {
+        it('does NOT invalidate caches or log when createCategory rejects', async () => {
             s.workTaxonomyService.createCategory.mockRejectedValue(new Error('duplicate'));
 
             await expect(
@@ -216,7 +217,12 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             ).rejects.toThrow('duplicate');
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).toHaveBeenCalledWith('w-1');
+            ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -262,7 +268,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             );
         });
 
-        it('invalidates caches but does NOT log when updateCategory rejects', async () => {
+        it('does NOT invalidate caches or log when updateCategory rejects', async () => {
             s.workTaxonomyService.updateCategory.mockRejectedValue(new Error('not found'));
 
             await expect(controller.updateCategory(auth, 'w-1', 'c-1', {} as any)).rejects.toThrow(
@@ -270,7 +276,12 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).toHaveBeenCalledWith('w-1');
+            ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -302,13 +313,18 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(result).toEqual({ removed: true });
         });
 
-        it('invalidates caches but does NOT log when deleteCategory rejects', async () => {
+        it('does NOT invalidate caches or log when deleteCategory rejects', async () => {
             s.workTaxonomyService.deleteCategory.mockRejectedValue(new Error('in use'));
 
             await expect(controller.deleteCategory(auth, 'w-1', 'c-1')).rejects.toThrow('in use');
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).toHaveBeenCalledWith('w-1');
+            ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -338,7 +354,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(result).toEqual({ id: 't-1', name: 'open-source' });
         });
 
-        it('invalidates caches but does NOT log when createTag rejects', async () => {
+        it('does NOT invalidate caches or log when createTag rejects', async () => {
             s.workTaxonomyService.createTag.mockRejectedValue(new Error('duplicate'));
 
             await expect(controller.createTag(auth, 'w-1', { name: 'x' } as any)).rejects.toThrow(
@@ -346,7 +362,12 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).toHaveBeenCalledWith('w-1');
+            ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });
@@ -509,7 +530,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             expect(result).toEqual({ ok: true });
         });
 
-        it('invalidates caches but does NOT log when deleteCollection rejects', async () => {
+        it('does NOT invalidate caches or log when deleteCollection rejects', async () => {
             s.workTaxonomyService.deleteCollection.mockRejectedValue(new Error('referenced'));
 
             await expect(controller.deleteCollection(auth, 'w-1', 'col-1')).rejects.toThrow(
@@ -517,7 +538,12 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
-            ).toHaveBeenCalledWith('w-1');
+            ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
     });

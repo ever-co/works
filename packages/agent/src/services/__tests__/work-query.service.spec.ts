@@ -190,6 +190,42 @@ describe('WorkQueryService', () => {
         expect(dataGenerator.getItems).not.toHaveBeenCalled();
     });
 
+    describe('a repository that can not be read right now', () => {
+        const work = { id: 'w1', kind: 'directory', userId: user.id } as any;
+
+        beforeEach(() => {
+            ownershipService.ensureCanView = jest.fn().mockResolvedValue({ work });
+        });
+
+        it('says that the items could not be read instead of answering an empty list', async () => {
+            dataGenerator.getItems = jest.fn().mockRejectedValue(new Error('no network'));
+
+            await expect(service.workItems('w1', user)).rejects.toMatchObject({ status: 400 });
+            expect(dataGenerator.getItems).toHaveBeenCalledWith(work, user, {
+                failWhenUnreadable: true,
+            });
+        });
+
+        it('marks the empty answers it gives while the Git account is not connected', async () => {
+            const disconnected = new Error('Please reconnect your Git account to continue.');
+            dataGenerator.getItems = jest.fn().mockRejectedValue(disconnected);
+            dataGenerator.getConfig = jest.fn().mockRejectedValue(disconnected);
+            dataGenerator.count = jest.fn().mockRejectedValue(disconnected);
+            dataGenerator.getCategoriesTags = jest.fn().mockRejectedValue(disconnected);
+
+            const answers = await Promise.all([
+                service.workItems('w1', user),
+                service.workConfig('w1', user),
+                service.workCount('w1', user),
+                service.workCategoriesTags('w1', user),
+            ]);
+
+            for (const answer of answers) {
+                expect(answer).toMatchObject({ status: 'success', unavailable: true });
+            }
+        });
+    });
+
     describe('a Work with no repository (EW-P2-4 Project Work) — repo-backed reads answer empty, never clone', () => {
         const project = {
             id: 'w-proj',

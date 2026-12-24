@@ -90,6 +90,7 @@ import {
     getWorkCategoriesTagsCacheKey,
     getWorkConfigCacheKey,
     getWorkCountCacheKey,
+    getWorkFailedSaveCacheKey,
     getWorkItemsCacheKey,
     WORK_CACHE_TTL_MS,
 } from './work-cache.constants';
@@ -98,7 +99,7 @@ import type { AuthenticatedUser } from '../auth/types/auth.types';
 type Mock = jest.Mock;
 
 interface Stubs {
-    cacheManager: { wrap: Mock };
+    cacheManager: { wrap: Mock; get: Mock; set: Mock };
     cacheEntryRepository: { typeormAdapter: { deleteUnscopedEntriesLike: Mock } };
     workQueryService: {
         getWorks: Mock;
@@ -137,7 +138,7 @@ interface Stubs {
 
 function makeStubs(): Stubs {
     return {
-        cacheManager: { wrap: jest.fn() },
+        cacheManager: { wrap: jest.fn(), get: jest.fn(), set: jest.fn() },
         cacheEntryRepository: {
             typeormAdapter: { deleteUnscopedEntriesLike: jest.fn().mockResolvedValue(undefined) },
         },
@@ -934,9 +935,8 @@ describe('WorksController — core CRUD endpoints', () => {
             expect(result).toEqual({ ok: true });
         });
 
-        it('does not invalidate caches or log when updateWebsiteSettings refuses the person', async () => {
+        it('does not invalidate caches or log when updateWebsiteSettings rejects', async () => {
             s.workQueryService.updateWebsiteSettings.mockRejectedValue(new Error('forbidden'));
-            s.workOwnershipService.ensureCanEdit.mockRejectedValue(new Error('forbidden'));
 
             await expect(controller.updateWebsiteSettings(auth, 'w-1', {} as any)).rejects.toThrow(
                 'forbidden',
@@ -944,6 +944,11 @@ describe('WorksController — core CRUD endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFailedSaveCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
 

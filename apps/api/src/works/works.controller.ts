@@ -171,12 +171,12 @@ import { ActivityLogService, workDeletedActivity } from '@ever-works/agent/activ
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
 import type { User } from '@ever-works/agent/entities';
 import {
-    WORK_CACHE_TTL_MS,
     getWorkCategoriesTagsCacheKey,
     getWorkConfigCacheKey,
     getWorkCountCacheKey,
     getWorkItemsCacheKey,
 } from './work-cache.constants';
+import { markFailedSave, readWorkThroughCache } from './work-read-cache';
 
 /**
  * Body shape for `POST /api/works/:id/import-items` (Phase 3 execute).
@@ -305,8 +305,8 @@ export class WorksController {
     }
 
     /**
-     * Runs a save and clears the cached reads of the Work, also when the save fails: the data
-     * repository can hold the change by then, while a later step was refused.
+     * Runs a save. Afterwards the cached reads of the Work are cleared, or read again when the save
+     * failed: the data repository can hold the change by then, while a later step was refused.
      */
     private async saveAndInvalidate<T>(
         workId: string,
@@ -317,7 +317,7 @@ export class WorksController {
         try {
             result = await save();
         } catch (error) {
-            await this.invalidateAfterFailedSave(workId, userId);
+            await this.readAgainAfterFailedSave(workId, userId);
             throw error;
         }
         await this.invalidateWorkCaches(workId);
@@ -325,16 +325,30 @@ export class WorksController {
     }
 
     /**
-     * The save may have failed before it checked who asks, and the clearing takes any part of a key.
-     * So only a Work this person can edit is cleared. The caller hears about the failed save only.
+     * The save may have failed before it checked who asks, so only a Work this person can edit is
+     * read again. The caller hears about the failed save only.
      */
-    private async invalidateAfterFailedSave(workId: string, userId: string): Promise<void> {
+    private async readAgainAfterFailedSave(workId: string, userId: string): Promise<void> {
         try {
             await this.workOwnershipService.ensureCanEdit(workId, userId);
-            await this.invalidateWorkCaches(workId);
+            await markFailedSave(this.cacheManager, workId);
         } catch (error) {
             this.logger.debug(`Cached reads of a Work kept after a failed save: ${error}`);
         }
+    }
+
+    private async readWork<T extends object>(
+        workId: string,
+        userId: string,
+        cacheKey: string,
+        read: (user: User) => Promise<T>,
+    ): Promise<T> {
+        return readWorkThroughCache<T>(this.cacheManager, {
+            workId,
+            cacheKey,
+            read: async () => read(await this.authService.getUser(userId)),
+            ensureCanView: () => this.workOwnershipService.ensureCanView(workId, userId),
+        });
     }
 
     @Get('works')
@@ -985,13 +999,8 @@ export class WorksController {
     async getWorkItems(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkItemsCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workItems(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workItems(id, user),
         );
     }
 
@@ -1292,13 +1301,8 @@ export class WorksController {
     async getWorkConfig(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkConfigCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workConfig(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workConfig(id, user),
         );
     }
 
@@ -1338,13 +1342,8 @@ export class WorksController {
     async getWorkStatus(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkCountCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workCount(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workCount(id, user),
         );
     }
 
@@ -1359,13 +1358,8 @@ export class WorksController {
     async getWorkCategoriesTags(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const cacheKey = getWorkCategoriesTagsCacheKey(id, auth.userId);
 
-        return this.cacheManager.wrap(
-            cacheKey,
-            async () => {
-                const user = await this.authService.getUser(auth.userId);
-                return this.workQueryService.workCategoriesTags(id, user);
-            },
-            WORK_CACHE_TTL_MS,
+        return this.readWork(id, auth.userId, cacheKey, (user) =>
+            this.workQueryService.workCategoriesTags(id, user),
         );
     }
 

@@ -1067,10 +1067,13 @@ export class DataGeneratorService {
 
     /**
      * Get existing items from the repository
+     *
+     * A repository that can't be read answers an empty list, unless
+     * `failWhenUnreadable` is set: then this throws.
      */
 
-    async getItems(work: Work, user: User) {
-        return (await this.getExistingData(work, user)).existingItems;
+    async getItems(work: Work, user: User, options: { failWhenUnreadable?: boolean } = {}) {
+        return (await this.getExistingData(work, user, options)).existingItems;
     }
 
     async getCategoriesTags(work: Work, user: User) {
@@ -1730,11 +1733,14 @@ export class DataGeneratorService {
      * A data repository that does not exist yet is not a failure: it is the
      * first generation of a new Work, whose repositories are created later in
      * the same run, so the answer is "no existing data".
+     *
+     * `failWhenUnreadable` throws as well, without the runtime check, so a page
+     * can tell an empty repository from one that can't be read right now.
      */
     private async getExistingData(
         work: Work,
         user: User,
-        options: { requireRuntimeCompatibility?: boolean } = {},
+        options: { requireRuntimeCompatibility?: boolean; failWhenUnreadable?: boolean } = {},
     ) {
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
@@ -1820,7 +1826,7 @@ export class DataGeneratorService {
                 hasSiteContent,
             };
         } catch (error) {
-            if (options.requireRuntimeCompatibility) {
+            if (options.requireRuntimeCompatibility || options.failWhenUnreadable) {
                 throw error;
             }
             return {
