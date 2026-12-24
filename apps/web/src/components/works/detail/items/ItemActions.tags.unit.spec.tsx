@@ -144,7 +144,12 @@ describe('the tags of an item that is there already', () => {
         fireEvent.click(dialog.getByRole('switch'));
         save(dialog);
 
-        expect(await sentTags()).toEqual(['travel']);
+        await waitFor(() => expect(mocks.updateItem).toHaveBeenCalledTimes(1));
+        expect(mocks.updateItem).toHaveBeenCalledWith('work-1', {
+            item_slug: 'atlas',
+            tags: ['travel'],
+            create_pull_request: true,
+        });
         await waitFor(() => expect(mocks.success).toHaveBeenCalled());
         expect(onUpdate).not.toHaveBeenCalled();
     });
