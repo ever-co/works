@@ -4,6 +4,7 @@ import {
 	EVENT_SOURCE_FAILURE_METADATA_KEY,
 	EVENT_SOURCE_FAILURE_REASONS,
 	EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY,
+	eventSourceFailureLeavesAPart,
 	eventSourceFailureNeedsAttention,
 	eventSourceUnreadPartNeedsAttention,
 	readEventSourceFailure,
@@ -42,6 +43,16 @@ describe('readEventSourceFailure', () => {
 
 	it('takes a reason it does not know as "failed"', () => {
 		expect(readEventSourceFailure(metadataWith({ ...failure, reason: 'new_reason' }))?.reason).toBe('failed');
+	});
+
+	it('knows whether the last failed pull still read a part of the source', () => {
+		const inPart = readEventSourceFailure(metadataWith({ ...failure, lastPartReadAt: failure.lastFailedAt }));
+		const earlier = readEventSourceFailure(metadataWith({ ...failure, lastPartReadAt: failure.firstFailedAt }));
+		const never = readEventSourceFailure(metadataWith(failure));
+
+		expect(eventSourceFailureLeavesAPart(inPart!)).toBe(true);
+		expect(eventSourceFailureLeavesAPart(earlier!)).toBe(false);
+		expect(eventSourceFailureLeavesAPart(never!)).toBe(false);
 	});
 
 	it('answers null as the last read of a source that never worked', () => {

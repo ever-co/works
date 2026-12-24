@@ -13784,7 +13784,9 @@
             "notSavedCouldNotLoad": "As suas definições não foram guardadas, porque não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
             "eventSource": {
                 "notReading": "Não lê eventos",
+                "notReadingAll": "Não lê todos os eventos",
                 "sinceDate": "Nenhum evento novo de {name} foi lido desde {date}.",
+                "notAllSince": "Nem todos os eventos de {name} foram lidos desde {date}.",
                 "never": "Nenhum evento de {name} foi lido ainda.",
                 "credentialRejected": "O serviço recusou a chave ou o token. Insira um novo abaixo e salve. A próxima tentativa acontece em alguns minutos.",
                 "permissionMissing": "A chave funciona, mas não pode ler estes eventos. Conceda a ela a permissão que falta no serviço ou insira outra chave abaixo.",

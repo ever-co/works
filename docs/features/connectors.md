@@ -143,7 +143,7 @@ Reading events back is `GET /api/ingest/events`, filterable by `workId` and `sou
 
 ### When a source cannot be read
 
-Mara's Pipedrive token was revoked on 17 December. In **Settings → Connectors** and on the connector's own page, a notice above the form says since when no new events have been read and what to do: _"No new events have been read from Pipedrive since Dec 17, 2026. The service refused the key or token. Enter a new one below and save."_ The label **Not reading events** stands beside **Enabled** and on the connector's card in **Plugins**.
+Mara's Pipedrive token was revoked on 17 December. In **Settings → Connectors** and on the connector's own page, a notice above the form says since when no new events have been read and what to do: _"No new events have been read from Pipedrive since Dec 17, 2026. The service refused the key or token. Enter a new one below and save."_ The label **Not reading events** stands beside **Enabled** and on the connector's card in **Plugins**. When a part of the source is still read, for example one of two Slack channels, the notice says _"Not all events from Slack have been read since Dec 17, 2026."_ and the label **Not reading all events**.
 
 | Reason                       | Shown               | What to do                                                                 |
 | ---------------------------- | ------------------- | -------------------------------------------------------------------------- |
@@ -153,7 +153,7 @@ Mara's Pipedrive token was revoked on 17 December. In **Settings → Connectors*
 | The service can't be reached | After three tries   | Usually nothing. If it lasts, check the settings.                          |
 | Anything else                | After three tries   | Check the settings and save them, then tell whoever runs the installation. |
 
-The tries follow the pull, so three of them take about fifteen minutes. The first pull that works takes the notice and the label away. A connector is never switched off because it fails, and what the service answered word for word is only in the server log. Every person sees this for their own connectors only.
+The tries follow the pull, so three of them usually take about fifteen minutes. The first pull that works takes the notice and the label away. A connector is never switched off because it fails, and what the service answered word for word is only in the server log. Every person sees this for their own connectors only.
 
 ### Install bindings
 

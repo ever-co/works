@@ -13784,7 +13784,9 @@
             "notSavedCouldNotLoad": "이 서버에서 이 플러그인을 불러오지 못해 설정이 저장되지 않았습니다. 이 설치의 운영자에게 알려 주세요.",
             "eventSource": {
                 "notReading": "이벤트를 읽지 못함",
+                "notReadingAll": "일부 이벤트를 읽지 못함",
                 "sinceDate": "{date} 이후로 {name}에서 새 이벤트를 읽지 못했습니다.",
+                "notAllSince": "{date} 이후로 {name}의 일부 이벤트를 읽지 못했습니다.",
                 "never": "아직 {name}에서 이벤트를 읽지 못했습니다.",
                 "credentialRejected": "서비스가 키 또는 토큰을 거부했습니다. 아래에 새 값을 입력하고 저장하세요. 몇 분 안에 다시 시도합니다.",
                 "permissionMissing": "키는 유효하지만 이 이벤트를 읽을 권한이 없습니다. 서비스에서 부족한 권한을 부여하거나 아래에 다른 키를 입력하세요.",
