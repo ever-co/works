@@ -3231,7 +3231,7 @@
                 "none": "Keine Prüfungen"
             },
             "decisionConflicts": {
-                "title": "Das könnte bereits getroffene Entscheidungen neu aufrollen: {count}",
+                "title": "Das könnte {count, plural, one {# bereits getroffene Entscheidung} other {# bereits getroffene Entscheidungen}} neu aufrollen",
                 "subtitle": "Ihre Organisation hat zu diesem Thema bereits eine Entscheidung festgehalten.",
                 "overlap": "Gemeinsame Begriffe: {terms}",
                 "advisory": "Nur ein Hinweis: Nichts ist blockiert. Öffnen Sie eine Entscheidung, um die Begründung zu lesen, oder ersetzen Sie sie, wenn inzwischen anders entschieden wurde.",
@@ -4277,7 +4277,7 @@
                 "deleted": "Mission gelöscht",
                 "deleteError": "Mission konnte nicht gelöscht werden",
                 "runNowError": "Mission konnte nicht sofort ausgeführt werden",
-                "cloned": "Geklont: {ideasCloned} Idee(n) übernommen, {ideasSkipped} verworfene übersprungen.",
+                "cloned": "Geklont: {ideasCloned, plural, one {# Idee} other {# Ideen}} übernommen, {ideasSkipped, plural, one {# verworfene Idee} other {# verworfene Ideen}} übersprungen.",
                 "cloneError": "Mission konnte nicht geklont werden",
                 "runNow": {
                     "noop-placeholder": "Sofortausführung in der Warteschlange (Platzhalter)",
@@ -4572,8 +4572,8 @@
                     "deleting": "Wird gelöscht…",
                     "error": "Idee konnte nicht gelöscht werden",
                     "blocked": {
-                        "linked-works": "Löschen nicht möglich: Diese Idee ist mit {count} Work(s) verknüpft. Zuerst löschen oder trennen.",
-                        "idea-agents": "Löschen nicht möglich: {count} Agent(en) sind dieser Idee zugeordnet. Zuerst löschen oder umhängen.",
+                        "linked-works": "Löschen nicht möglich: Diese Idee ist mit {count, plural, one {# Work verknüpft. Löschen oder trennen Sie es zuerst.} other {# Works verknüpft. Löschen oder trennen Sie sie zuerst.}}",
+                        "idea-agents": "Löschen nicht möglich: {count, plural, one {# Agent ist dieser Idee zugeordnet. Löschen Sie ihn zuerst oder ordnen Sie ihn neu zu.} other {# Agenten sind dieser Idee zugeordnet. Löschen Sie sie zuerst oder ordnen Sie sie neu zu.}}",
                         "build-in-flight": "Löschen während eines laufenden Builds nicht möglich. Bitte warten.",
                         "unknown": "Diese Idee kann derzeit nicht gelöscht werden."
                     },
@@ -6806,10 +6806,10 @@
                 "limits": {
                     "title": "Ressourcenlimits",
                     "hint": "Der Node wendet ab seinem nächsten Heartbeat den niedrigeren Wert aus seinen eigenen Startflags (--concurrency, --max-cpu, --max-memory) und dieser Obergrenze an. Eine Obergrenze kann nur senken, was das Gerät tut, und eine Neuinstallation auf diesem Gerät kann sie nicht aufheben. Lassen Sie ein Feld leer, wenn es dafür keine Obergrenze geben soll.",
-                    "enforcing": "Erzwingt {jobs} Job(s) gleichzeitig · CPU {cpu} · Arbeitsspeicher {memory}",
+                    "enforcing": "Aktive Limits: {jobs, plural, one {# Job} other {# Jobs}} gleichzeitig · CPU {cpu} · Arbeitsspeicher {memory}",
                     "notReported": "Limits von diesem Node nicht gemeldet (ein älterer Daemon oder einer, der nicht mit --work gestartet wurde).",
                     "noCeilingValue": "keine Obergrenze",
-                    "ceilingSummary": "Plattform-Obergrenze: {jobs} Job(s) · CPU {cpu} · Arbeitsspeicher {memory}",
+                    "ceilingSummary": "Plattform-Obergrenze: Jobs {jobs} · CPU {cpu} · Arbeitsspeicher {memory}",
                     "noCeiling": "Keine Plattform-Obergrenze: Der Node läuft mit seinen eigenen Limits.",
                     "fields": {
                         "maxConcurrentJobs": "Max. Jobs gleichzeitig (1–16)",
@@ -10859,7 +10859,7 @@
                             "tags": "Tags",
                             "tagsPlaceholder": "Tag eingeben und Enter drücken",
                             "description": "Beschreibung",
-                            "descriptionPlaceholder": "Kurze Zusammenfassung der hochgeladenen Datei(en)",
+                            "descriptionPlaceholder": "Kurze Zusammenfassung der hochgeladenen Dateien",
                             "autoClassify": "Agent nach der Extraktion neu klassifizieren lassen",
                             "upload": "Hochladen",
                             "cancel": "Abbrechen"

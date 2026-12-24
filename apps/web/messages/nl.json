@@ -3200,7 +3200,7 @@
                 "none": "Geen controles"
             },
             "decisionConflicts": {
-                "title": "Dit kan eerder genomen beslissingen weer openen: {count}",
+                "title": "Dit kan {count, plural, one {# eerder genomen beslissing} other {# eerder genomen beslissingen}} weer openen",
                 "subtitle": "Je organisatie heeft over dit onderwerp al een beslissing vastgelegd.",
                 "overlap": "Gemeenschappelijke termen: {terms}",
                 "advisory": "Alleen ter informatie: er is niets geblokkeerd. Open een beslissing om de onderbouwing te lezen, of vervang die als het besluit is veranderd.",
@@ -4246,7 +4246,7 @@
                 "deleted": "Missie verwijderd",
                 "deleteError": "Kan niet verwijderen",
                 "runNowError": "Kan nu niet uitvoeren",
-                "cloned": "Gekloond: {ideasCloned} idee(ën) overgenomen, {ideasSkipped} afgewezen overgeslagen.",
+                "cloned": "Gekloond: {ideasCloned, plural, one {# idee} other {# ideeën}} overgenomen, {ideasSkipped, plural, one {# afgewezen idee} other {# afgewezen ideeën}} overgeslagen.",
                 "cloneError": "Kan Missie niet klonen",
                 "runNow": {
                     "noop-placeholder": "‘Nu uitvoeren’ in de wachtrij gezet (voorlopig)",
@@ -4541,8 +4541,8 @@
                     "deleting": "Verwijderen…",
                     "error": "Idee kon niet worden verwijderd",
                     "blocked": {
-                        "linked-works": "Verwijderen niet mogelijk: dit Idee is gekoppeld aan {count} Work(s). Verwijder of ontkoppel ze eerst.",
-                        "idea-agents": "Verwijderen niet mogelijk: {count} Agent(s) horen bij dit Idee. Verwijder ze of wijzig hun scope.",
+                        "linked-works": "Verwijderen niet mogelijk: dit Idee is gekoppeld aan {count, plural, one {# Work. Verwijder of ontkoppel het eerst.} other {# Works. Verwijder of ontkoppel ze eerst.}}",
+                        "idea-agents": "Verwijderen niet mogelijk: {count, plural, one {# Agent hoort bij dit Idee. Verwijder die eerst of wijzig de scope.} other {# Agents horen bij dit Idee. Verwijder ze eerst of wijzig hun scope.}}",
                         "build-in-flight": "Verwijderen kan niet tijdens een build. Wacht tot die klaar is.",
                         "unknown": "Dit Idee kan nu niet worden verwijderd."
                     },
@@ -6565,10 +6565,10 @@
                 "limits": {
                     "title": "Resourcelimieten",
                     "hint": "De node hanteert de laagste waarde van zijn eigen startvlaggen (--concurrency, --max-cpu, --max-memory) en dit plafond, vanaf zijn volgende hartslag. Een plafond kan alleen verlagen wat de machine doet, en een herinstallatie op die machine kan het niet ongedaan maken. Laat een veld leeg voor geen plafond daarop.",
-                    "enforcing": "Afgedwongen: {jobs} job(s) tegelijk · CPU {cpu} · geheugen {memory}",
+                    "enforcing": "Afgedwongen: {jobs, plural, one {# job} other {# jobs}} tegelijk · CPU {cpu} · geheugen {memory}",
                     "notReported": "Deze node meldt geen limieten (een oudere daemon, of een die niet met --work is gestart).",
                     "noCeilingValue": "geen plafond",
-                    "ceilingSummary": "Plafond van het platform: {jobs} job(s) · CPU {cpu} · geheugen {memory}",
+                    "ceilingSummary": "Plafond van het platform: jobs {jobs} · CPU {cpu} · geheugen {memory}",
                     "noCeiling": "Geen plafond van het platform: de node draait op zijn eigen limieten.",
                     "fields": {
                         "maxConcurrentJobs": "Max. jobs tegelijk (1–16)",

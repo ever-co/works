@@ -3200,7 +3200,7 @@
                 "none": "Nessun controllo"
             },
             "decisionConflicts": {
-                "title": "Questo può riaprire decisioni già prese: {count}",
+                "title": "Questo può riaprire {count, plural, one {# decisione già presa} other {# decisioni già prese}}",
                 "subtitle": "La tua organizzazione ha già registrato una decisione su questo argomento.",
                 "overlap": "Termini in comune: {terms}",
                 "advisory": "Solo a titolo informativo: nulla è bloccato. Apri una decisione per leggerne le motivazioni, oppure sostituiscila se la scelta è cambiata.",
@@ -4541,8 +4541,8 @@
                     "deleting": "Eliminazione…",
                     "error": "Impossibile eliminare l'Idea",
                     "blocked": {
-                        "linked-works": "Impossibile eliminare: questa Idea è collegata a {count} Work. Eliminali o scollegali prima.",
-                        "idea-agents": "Impossibile eliminare: {count} Agente/i sono associati a questa Idea. Eliminali o cambia ambito.",
+                        "linked-works": "Impossibile eliminare: questa Idea è collegata a {count, plural, one {# Work. Eliminalo o scollegalo prima.} other {# Works. Eliminali o scollegali prima.}}",
+                        "idea-agents": "Impossibile eliminare: {count, plural, one {# Agente è associato a questa Idea. Eliminalo prima o cambiane l’ambito.} other {# Agenti sono associati a questa Idea. Eliminali prima o cambiane l’ambito.}}",
                         "build-in-flight": "Impossibile eliminare durante una build. Attendi il completamento.",
                         "unknown": "Impossibile eliminare questa Idea al momento."
                     },

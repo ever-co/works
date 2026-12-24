@@ -3200,7 +3200,7 @@
                 "none": "Sem verificações"
             },
             "decisionConflicts": {
-                "title": "Isto pode reabrir decisões já tomadas: {count}",
+                "title": "Isto pode reabrir {count, plural, one {# decisão já tomada} other {# decisões já tomadas}}",
                 "subtitle": "Sua organização já registrou uma decisão sobre este assunto.",
                 "overlap": "Termos em comum: {terms}",
                 "advisory": "É apenas um aviso, nada está bloqueado. Abra uma decisão para ler a justificativa ou substitua-a por uma nova se a posição mudou.",
@@ -4246,7 +4246,7 @@
                 "deleted": "Missão excluída",
                 "deleteError": "Não foi possível excluir",
                 "runNowError": "Não foi possível executar agora",
-                "cloned": "Clonada: {ideasCloned} ideia(s) transferida(s), {ideasSkipped} descartada(s) ignorada(s).",
+                "cloned": "Clonada: {ideasCloned, plural, one {# ideia transferida} other {# ideias transferidas}}, {ideasSkipped, plural, one {# descartada ignorada} other {# descartadas ignoradas}}.",
                 "cloneError": "Não foi possível clonar a Missão",
                 "runNow": {
                     "noop-placeholder": "Execução imediata na fila (espaço reservado)",
@@ -4541,8 +4541,8 @@
                     "deleting": "A eliminar…",
                     "error": "Não foi possível eliminar a Ideia",
                     "blocked": {
-                        "linked-works": "Não é possível eliminar: esta Ideia está ligada a {count} Work(s). Elimine-os ou desassocie-os primeiro.",
-                        "idea-agents": "Não é possível eliminar: {count} Agente(s) estão associados a esta Ideia. Elimine-os ou altere o âmbito.",
+                        "linked-works": "Não é possível eliminar: esta Ideia está ligada a {count, plural, one {# Work. Elimine-o ou desassocie-o primeiro.} other {# Works. Elimine-os ou desassocie-os primeiro.}}",
+                        "idea-agents": "Não é possível eliminar: {count, plural, one {# Agente está associado a esta Ideia. Elimine-o primeiro ou altere o seu âmbito.} other {# Agentes estão associados a esta Ideia. Elimine-os primeiro ou altere o seu âmbito.}}",
                         "build-in-flight": "Não é possível eliminar durante uma construção. Aguarde que termine.",
                         "unknown": "Não é possível eliminar esta Ideia neste momento."
                     },
@@ -6565,10 +6565,10 @@
                 "limits": {
                     "title": "Limites de recursos",
                     "hint": "O nó aplica o menor valor entre as próprias flags de inicialização (--concurrency, --max-cpu, --max-memory) e este teto, a partir do próximo heartbeat. Um teto só pode reduzir o que a máquina faz, e uma reinstalação nessa máquina não o desfaz. Deixe um campo vazio para não ter teto nele.",
-                    "enforcing": "Aplicando {jobs} job(s) por vez · CPU {cpu} · memória {memory}",
+                    "enforcing": "Aplicando {jobs, plural, one {# job} other {# jobs}} por vez · CPU {cpu} · memória {memory}",
                     "notReported": "Este nó não informou limites (um daemon mais antigo ou um que não foi iniciado com --work).",
                     "noCeilingValue": "sem teto",
-                    "ceilingSummary": "Teto da plataforma: {jobs} job(s) · CPU {cpu} · memória {memory}",
+                    "ceilingSummary": "Teto da plataforma: jobs {jobs} · CPU {cpu} · memória {memory}",
                     "noCeiling": "Sem teto da plataforma: o nó roda com os próprios limites.",
                     "fields": {
                         "maxConcurrentJobs": "Máx. de jobs simultâneos (1–16)",
@@ -6932,7 +6932,7 @@
                 "imported": "Repositório importado",
                 "importError": "Falha ao importar o repositório",
                 "envFiles": {
-                    "masked": "{count} arquivo(s) env armazenado(s). O conteúdo fica oculto até que você o revele.",
+                    "masked": "{count, plural, one {# arquivo env armazenado} other {# arquivos env armazenados}}. O conteúdo fica oculto até que você o revele.",
                     "reveal": "Revelar",
                     "revealError": "Falha ao carregar os arquivos env",
                     "add": "Adicionar arquivo .env",
@@ -10618,7 +10618,7 @@
                             "tags": "Etiquetas",
                             "tagsPlaceholder": "Digite uma etiqueta e pressione Enter",
                             "description": "Descrição",
-                            "descriptionPlaceholder": "Breve resumo do(s) arquivo(s) que você está enviando",
+                            "descriptionPlaceholder": "Breve resumo dos arquivos que você está enviando",
                             "autoClassify": "Deixar o agente reclassificar após a extração",
                             "upload": "Enviar",
                             "cancel": "Cancelar"

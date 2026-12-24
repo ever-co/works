@@ -3231,7 +3231,7 @@
                 "none": "Sin comprobaciones"
             },
             "decisionConflicts": {
-                "title": "Esto puede reabrir decisiones ya tomadas: {count}",
+                "title": "Esto puede reabrir {count, plural, one {# decisión ya tomada} other {# decisiones ya tomadas}}",
                 "subtitle": "Tu organización ya registró una decisión sobre este tema.",
                 "overlap": "Términos en común: {terms}",
                 "advisory": "Solo es un aviso: no hay nada bloqueado. Abre una decisión para leer sus motivos, o reemplázala si el criterio ha cambiado.",
@@ -4277,7 +4277,7 @@
                 "deleted": "Misión eliminada",
                 "deleteError": "No se pudo eliminar",
                 "runNowError": "No se pudo ejecutar ahora",
-                "cloned": "Clonada: {ideasCloned} idea(s) trasladada(s), {ideasSkipped} descartada(s) omitida(s).",
+                "cloned": "Clonada: {ideasCloned, plural, one {# idea trasladada} other {# ideas trasladadas}}, {ideasSkipped, plural, one {# descartada omitida} other {# descartadas omitidas}}.",
                 "cloneError": "No se pudo clonar la Misión",
                 "runNow": {
                     "noop-placeholder": "Ejecución inmediata en cola (marcador de posición)",
@@ -4572,8 +4572,8 @@
                     "deleting": "Eliminando…",
                     "error": "No se pudo eliminar la Idea",
                     "blocked": {
-                        "linked-works": "No se puede eliminar: esta Idea está vinculada a {count} Work(s). Elimínalos o desvincúlalos primero.",
-                        "idea-agents": "No se puede eliminar: {count} Agente(s) están asignados a esta Idea. Elimínalos o cambia su alcance.",
+                        "linked-works": "No se puede eliminar: esta Idea está vinculada a {count, plural, one {# Work. Elimínalo o desvincúlalo primero.} other {# Works. Elimínalos o desvincúlalos primero.}}",
+                        "idea-agents": "No se puede eliminar: {count, plural, one {# Agente está asignado a esta Idea. Elimínalo primero o cambia su alcance.} other {# Agentes están asignados a esta Idea. Elimínalos primero o cambia su alcance.}}",
                         "build-in-flight": "No se puede eliminar mientras se construye. Espera a que termine.",
                         "unknown": "No se puede eliminar esta Idea ahora mismo."
                     },
@@ -6806,10 +6806,10 @@
                 "limits": {
                     "title": "Límites de recursos",
                     "hint": "A partir de su siguiente latido, el nodo aplica el menor valor entre sus propias opciones de inicio (--concurrency, --max-cpu, --max-memory) y este tope. Un tope solo puede reducir lo que hace la máquina, y una reinstalación en esa máquina no puede deshacerlo. Deja un campo vacío para no ponerle tope.",
-                    "enforcing": "Aplicando {jobs} job(s) a la vez · CPU {cpu} · memoria {memory}",
+                    "enforcing": "Aplicando {jobs, plural, one {# job} other {# jobs}} a la vez · CPU {cpu} · memoria {memory}",
                     "notReported": "Este nodo no informa sus límites (un daemon antiguo, o uno no iniciado con --work).",
                     "noCeilingValue": "sin tope",
-                    "ceilingSummary": "Tope de la plataforma: {jobs} job(s) · CPU {cpu} · memoria {memory}",
+                    "ceilingSummary": "Tope de la plataforma: jobs {jobs} · CPU {cpu} · memoria {memory}",
                     "noCeiling": "Sin tope de la plataforma: el nodo funciona con sus propios límites.",
                     "fields": {
                         "maxConcurrentJobs": "Máx. de jobs a la vez (1–16)",
@@ -7173,7 +7173,7 @@
                 "imported": "Repositorio importado",
                 "importError": "Error al importar el repositorio",
                 "envFiles": {
-                    "masked": "{count} archivo(s) env guardado(s). El contenido permanece oculto hasta que lo muestres.",
+                    "masked": "{count, plural, one {# archivo env guardado} other {# archivos env guardados}}. El contenido permanece oculto hasta que lo muestres.",
                     "reveal": "Mostrar",
                     "revealError": "Error al cargar los archivos env",
                     "add": "Añadir archivo .env",
@@ -7802,9 +7802,9 @@
             "activeWebsites": "Sitios web activos",
             "monthSpend": "Gasto del mes",
             "agents": "Agentes",
-            "agentsActive": "{count} activos",
+            "agentsActive": "{count, plural, one {# activo} other {# activos}}",
             "tasksInFlight": "Tareas en progreso",
-            "tasksBlocked": "{count} bloqueados",
+            "tasksBlocked": "{count, plural, one {# bloqueada} other {# bloqueadas}}",
             "tasksNoBlockers": "sin bloqueadores",
             "fromLastMonth": "del último mes",
             "teams": "Equipos"

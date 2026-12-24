@@ -10618,7 +10618,7 @@
                             "tags": "Thẻ",
                             "tagsPlaceholder": "Nhập thẻ rồi nhấn Enter",
                             "description": "Mô tả",
-                            "descriptionPlaceholder": "Tóm tắt ngắn về (các) tệp bạn đang tải lên",
+                            "descriptionPlaceholder": "Tóm tắt ngắn về các tệp bạn đang tải lên",
                             "autoClassify": "Để Agent phân loại lại sau khi trích xuất",
                             "upload": "Tải lên",
                             "cancel": "Hủy"

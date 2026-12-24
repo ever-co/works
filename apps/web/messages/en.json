@@ -3446,7 +3446,7 @@
                 "none": "No checks"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
+                "title": "This may re-open {count, plural, one {# settled decision} other {# settled decisions}}",
                 "subtitle": "Your organization already recorded a call on this subject.",
                 "overlap": "Shared terms: {terms}",
                 "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
@@ -4492,7 +4492,7 @@
                 "deleted": "Mission deleted",
                 "deleteError": "Couldn't delete",
                 "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
+                "cloned": "Cloned: {ideasCloned, plural, one {# Idea} other {# Ideas}} carried over, {ideasSkipped, plural, one {# dismissed Idea} other {# dismissed Ideas}} skipped.",
                 "cloneError": "Couldn't clone Mission",
                 "runNow": {
                     "noop-placeholder": "Run-now queued (placeholder)",
@@ -4787,8 +4787,8 @@
                     "deleting": "Deleting…",
                     "error": "Failed to delete Idea",
                     "blocked": {
-                        "linked-works": "Can't delete: this Idea is linked to {count} Work(s). Delete or unlink them first.",
-                        "idea-agents": "Can't delete: {count} Agent(s) are scoped to this Idea. Delete or re-scope them first.",
+                        "linked-works": "Can't delete: this Idea is linked to {count, plural, one {# Work. Delete or unlink it first.} other {# Works. Delete or unlink them first.}}",
+                        "idea-agents": "Can't delete: {count, plural, one {# Agent is scoped to this Idea. Delete or re-scope it first.} other {# Agents are scoped to this Idea. Delete or re-scope them first.}}",
                         "build-in-flight": "Can't delete while a build is running. Wait for it to finish.",
                         "unknown": "Can't delete this Idea right now."
                     },
@@ -6859,10 +6859,10 @@
                 "limits": {
                     "title": "Resource limits",
                     "hint": "The node enforces the lower of its own start flags (--concurrency, --max-cpu, --max-memory) and this ceiling, from its next heartbeat. A ceiling can only lower what the machine does, and a reinstall on that machine cannot undo it. Leave a field empty for no ceiling on it.",
-                    "enforcing": "Enforcing {jobs} job(s) at once · CPU {cpu} · memory {memory}",
+                    "enforcing": "Enforcing {jobs, plural, one {# job} other {# jobs}} at once · CPU {cpu} · memory {memory}",
                     "notReported": "Limits not reported by this node (an older daemon, or one not started with --work).",
                     "noCeilingValue": "no ceiling",
-                    "ceilingSummary": "Platform ceiling: {jobs} job(s) · CPU {cpu} · memory {memory}",
+                    "ceilingSummary": "Platform ceiling: jobs {jobs} · CPU {cpu} · memory {memory}",
                     "noCeiling": "No platform ceiling — the node runs on its own limits.",
                     "fields": {
                         "maxConcurrentJobs": "Max jobs at once (1–16)",
@@ -7504,7 +7504,7 @@
                 "imported": "Repository imported",
                 "importError": "Failed to import repository",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
+                    "masked": "{count, plural, one {# env file} other {# env files}} stored. Contents are hidden until revealed.",
                     "reveal": "Reveal",
                     "revealError": "Failed to load env files",
                     "add": "Add .env file",
@@ -11188,7 +11188,7 @@
                             "tags": "Tags",
                             "tagsPlaceholder": "Type a tag and press Enter",
                             "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
+                            "descriptionPlaceholder": "Short summary of the files you are uploading",
                             "autoClassify": "Let the agent reclassify after extraction",
                             "upload": "Upload",
                             "cancel": "Cancel"
@@ -19972,7 +19972,7 @@
                 "topModel": "top model {model}",
                 "tokensOnly": "tokens only",
                 "unknownModels": "excludes {count} requests on unknown models ({models}) — tokens only",
-                "excludedNodes": "Not shown: {count} computer(s) you may not see",
+                "excludedNodes": "Not shown: {count, plural, one {# computer} other {# computers}} you may not see",
                 "otherHidden": "Not shown: sessions not started from Ever Works on computers you do not own",
                 "priceList": "Priced at model list prices v{version}.",
                 "priceListMixed": "Priced at model list prices {versions}; v{version} in effect since {since}.",

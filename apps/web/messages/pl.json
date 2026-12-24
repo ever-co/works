@@ -3200,7 +3200,7 @@
                 "none": "Brak kontroli"
             },
             "decisionConflicts": {
-                "title": "To może ponownie otworzyć podjęte już decyzje: {count}",
+                "title": "To może ponownie otworzyć {count, plural, one {# podjętą już decyzję} few {# podjęte już decyzje} many {# podjętych już decyzji} other {# podjętej już decyzji}}",
                 "subtitle": "Twoja organizacja zapisała już decyzję w tej sprawie.",
                 "overlap": "Wspólne pojęcia: {terms}",
                 "advisory": "To tylko informacja, nic nie jest zablokowane. Otwórz decyzję, aby przeczytać uzasadnienie, albo zastąp ją nową, jeśli stanowisko się zmieniło.",
@@ -4541,8 +4541,8 @@
                     "deleting": "Usuwanie…",
                     "error": "Nie udało się usunąć Pomysłu",
                     "blocked": {
-                        "linked-works": "Nie można usunąć: ten Pomysł jest powiązany z {count} Work(s). Najpierw usuń lub odłącz je.",
-                        "idea-agents": "Nie można usunąć: {count} Agent(ów) jest przypisanych do tego Pomysłu. Usuń ich lub zmień zakres.",
+                        "linked-works": "Nie można usunąć: ten Pomysł jest powiązany z {count, plural, one {# Work. Najpierw go usuń lub odłącz.} few {# Works. Najpierw je usuń lub odłącz.} many {# Works. Najpierw je usuń lub odłącz.} other {# Works. Najpierw je usuń lub odłącz.}}",
+                        "idea-agents": "Nie można usunąć: {count, plural, one {# Agent jest przypisany do tego Pomysłu. Najpierw go usuń lub zmień jego zakres.} few {# Agentów jest przypisanych do tego Pomysłu. Najpierw ich usuń lub zmień ich zakres.} many {# Agentów jest przypisanych do tego Pomysłu. Najpierw ich usuń lub zmień ich zakres.} other {# Agenta jest przypisane do tego Pomysłu. Najpierw ich usuń lub zmień ich zakres.}}",
                         "build-in-flight": "Nie można usunąć podczas budowy. Poczekaj na jej zakończenie.",
                         "unknown": "Nie można teraz usunąć tego Pomysłu."
                     },
