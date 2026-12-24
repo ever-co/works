@@ -327,10 +327,14 @@ export const missionsAPI = {
         });
     },
 
-    async addAttachment(id: string, uploadId: string): Promise<MissionAttachmentRow> {
+    async addAttachment(
+        id: string,
+        uploadId: string,
+        filename?: string,
+    ): Promise<MissionAttachmentRow> {
         return serverMutation<MissionAttachmentRow>({
             endpoint: `/me/missions/${id}/attachments`,
-            data: { uploadId },
+            data: { uploadId, filename },
             method: 'POST',
             wrapInData: false,
         });
@@ -471,6 +475,7 @@ export interface MissionAttachmentRow {
     readonly id: string;
     readonly missionId: string;
     readonly uploadId: string;
+    readonly filename?: string | null;
     readonly createdAt: string;
 }
 
