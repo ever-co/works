@@ -140,6 +140,7 @@ describe('An item article across an account import and the next export, in a rea
         const data = await DataRepository.create(dir);
         await data.ensureWorksExist();
         const { markdown: _article, ...withoutArticle } = atlas(ARTICLE);
+        await data.createItemDir(withoutArticle as never);
         await data.writeItem(withoutArticle as never);
         await data.writeItemMarkdown(withoutArticle as never, ARTICLE);
 
@@ -151,6 +152,7 @@ describe('An item article across an account import and the next export, in a rea
     it('keeps the article an item holds in its yml', async () => {
         const data = await DataRepository.create(dir);
         await data.ensureWorksExist();
+        await data.createItemDir(atlas() as never);
         await data.writeItem(atlas('# From the yml') as never);
         await data.writeItemMarkdown(atlas() as never, '# From the file');
 
