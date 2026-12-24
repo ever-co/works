@@ -325,7 +325,7 @@ describe('KbClassifyModal', () => {
                 'tagsFetchFailed',
             );
         });
-        expect(screen.getByTestId('kb-classify-modal').textContent).not.toContain('HTTP');
+        expect(screen.getByText('dashboard.workDetail.kb.classify.tagsFetchFailed')).toBeTruthy();
         // Still allows confirm so a transient tags failure doesn't
         // block the upload entirely.
         expect(screen.getByTestId('kb-classify-confirm')).toBeTruthy();
