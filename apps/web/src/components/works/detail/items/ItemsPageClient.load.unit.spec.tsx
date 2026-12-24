@@ -81,6 +81,21 @@ describe('ItemsPageClient: a list that could not be read', () => {
         expect(await screen.findByText('no items yet')).toBeInTheDocument();
     });
 
+    it.each(['generating', 'error'])(
+        'keeps the empty tabs of a new Work whose first generation is "%s"',
+        async (status) => {
+            detail.work = { id: 'w-1', generateStatus: { status } };
+            loadItemsForList.mockResolvedValue({ ...loaded, items: [] });
+            render(<ItemsPageClient workId="w-1" />);
+            await screen.findByText('no items yet');
+
+            fireEvent.click(screen.getByRole('button', { name: 'tabs.categories' }));
+
+            expect(screen.getByText('category list')).toBeInTheDocument();
+            expect(screen.queryByText('listLoadFailed')).toBeNull();
+        },
+    );
+
     it('shows the message for every Work when the request itself fails', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => {});
         detail.work = { id: 'w-1' };
