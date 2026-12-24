@@ -24,6 +24,11 @@ const UKRAINIAN_PROJECT_TEXTS = [
     'dashboard.settings.jobRuntime.trigger.fields.secretKeyLabel',
 ];
 
+const BILLING_PAGE_TEXTS = [
+    'dashboard.settings.billing.refusals.paidPlan',
+    'dashboard.settings.billing.refusals.noBillingAccount',
+];
+
 /**
  * A text that names something the app shows elsewhere (a page of the menu, a section, a field, a
  * filter) uses the word shown there, so people recognise what it points to.
@@ -65,6 +70,11 @@ const SHARED_WORDS: readonly SharedWord[] = [
         words: { de: 'Agenten', nl: 'agenten' },
     },
     { key: 'dashboard.workDetail.settings.appSpec.sections.agents', words: { de: 'Agenten' } },
+    // The page these reasons appear on is called Billing.
+    ...BILLING_PAGE_TEXTS.map((key) => ({
+        key,
+        words: { pt: 'cobrança', tr: 'faturalama', zh: '账单' },
+    })),
     // The Ideas filter calls the state Pending.
     {
         key: 'dashboard.missionDetail.clone.description',
