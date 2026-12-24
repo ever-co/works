@@ -2,6 +2,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import type { Logger } from '@nestjs/common';
+import { NoGitCredentialsError } from '../facades/git.facade';
 import { AccountImportService } from './account-import.service';
 import type { ExportedWork, ImportResult } from './types';
 
@@ -143,6 +144,27 @@ describe("AccountImportService, a moved Work's data repository", () => {
         expect(gitFacade.createRepository).not.toHaveBeenCalled();
         expect(result.warnings).toEqual([
             `Repo data for work "atlases" could not be imported: ${error.message}`,
+        ]);
+        expect(result.worksWithoutContent).toEqual(['atlases']);
+    });
+
+    it.each([
+        ['the clone', 'cloneOrPull'],
+        ['the creation', 'createRepository'],
+    ])('says to connect a Git account when %s finds none', async (_case, call) => {
+        gitFacade[call]
+            .mockReset()
+            .mockRejectedValue(new NoGitCredentialsError('github', 'user-2'));
+        if (call === 'createRepository') {
+            gitFacade.cloneOrPull.mockReset().mockRejectedValue(NOT_FOUND);
+        }
+
+        const result = await importContent();
+
+        expect(gitFacade.push).not.toHaveBeenCalled();
+        expect(result.worksWithoutContent).toEqual(['atlases']);
+        expect(result.warnings).toEqual([
+            'The content of work "atlases" is in your file but not in a repository yet: no Git account is connected. Connect one in Settings > Git Providers, then import the file again.',
         ]);
     });
 

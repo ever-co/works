@@ -14,7 +14,7 @@ import { UserRepository } from '../database/repositories/user.repository';
 import { WorkAdvancedPromptsRepository } from '../database/repositories/work-advanced-prompts.repository';
 import { WorkScheduleRepository } from '../database/repositories/work-schedule.repository';
 import type { GitRepository } from '@ever-works/plugin';
-import { GitFacadeService } from '../facades/git.facade';
+import { GitFacadeService, NoGitCredentialsError } from '../facades/git.facade';
 import {
     assertCreatedRepositoryTarget,
     isRepositoryNotFoundError,
@@ -89,6 +89,8 @@ const EVER_WORKS_GIT_STORAGE = 'ever-works-git';
 
 /** The Git connection settings, as the person finds them in the app. */
 const GIT_PROVIDERS_SETTINGS = 'Settings > Git Providers';
+
+const CONNECT_GIT_PROVIDER = `no Git account is connected. Connect one in ${GIT_PROVIDERS_SETTINGS}, then import the file again.`;
 
 /**
  * Import-specific kind normalization. `normalizeCreateWorkKind` maps
@@ -1362,6 +1364,10 @@ export class AccountImportService {
         try {
             return await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
         } catch (error) {
+            if (error instanceof NoGitCredentialsError) {
+                leaveContentOut(result, work.slug || dir.slug, CONNECT_GIT_PROVIDER);
+                return null;
+            }
             const isAbsent = await this.isAbsentDataRepository(
                 error,
                 work,
@@ -1432,6 +1438,10 @@ export class AccountImportService {
                 gitOptions,
             );
         } catch (error) {
+            if (error instanceof NoGitCredentialsError) {
+                leaveContentOut(result, slug, CONNECT_GIT_PROVIDER);
+                return null;
+            }
             leaveContentOut(
                 result,
                 slug,
@@ -1608,6 +1618,7 @@ export class AccountImportService {
             result.warnings.push(
                 `Repo data for work "${dir.slug}" could not be imported: ${error instanceof Error ? error.message : String(error)}`,
             );
+            (result.worksWithoutContent ??= []).push(dir.slug);
         }
     }
 }
