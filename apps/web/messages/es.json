@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Tu propia base de datos",
-                        "description": "Usa tu propia base de datos: introduce la cadena de conexión durante la configuración (sirve para todos tus Works, y se crea una base de datos para cada Work)."
+                        "description": "Usa tu propia base de datos. Introduces los datos de conexión en la página «Despliegue» de cada Work."
                     }
                 },
                 "deploy": {
@@ -3231,7 +3231,7 @@
                 "none": "Sin comprobaciones"
             },
             "decisionConflicts": {
-                "title": "Esto puede reabrir decisiones ya tomadas: {count}",
+                "title": "Esto puede reabrir {count, plural, one {# decisión ya tomada} other {# decisiones ya tomadas}}",
                 "subtitle": "Tu organización ya registró una decisión sobre este tema.",
                 "overlap": "Términos en común: {terms}",
                 "advisory": "Solo es un aviso: no hay nada bloqueado. Abre una decisión para leer sus motivos, o reemplázala si el criterio ha cambiado.",
@@ -4277,7 +4277,7 @@
                 "deleted": "Misión eliminada",
                 "deleteError": "No se pudo eliminar",
                 "runNowError": "No se pudo ejecutar ahora",
-                "cloned": "Clonada: {ideasCloned} idea(s) trasladada(s), {ideasSkipped} descartada(s) omitida(s).",
+                "cloned": "Clonada: {ideasCloned, plural, one {# idea trasladada} other {# ideas trasladadas}}, {ideasSkipped, plural, one {# descartada omitida} other {# descartadas omitidas}}.",
                 "cloneError": "No se pudo clonar la Misión",
                 "runNow": {
                     "noop-placeholder": "Ejecución inmediata en cola (marcador de posición)",
@@ -4572,8 +4572,8 @@
                     "deleting": "Eliminando…",
                     "error": "No se pudo eliminar la Idea",
                     "blocked": {
-                        "linked-works": "No se puede eliminar: esta Idea está vinculada a {count} Work(s). Elimínalos o desvincúlalos primero.",
-                        "idea-agents": "No se puede eliminar: {count} Agente(s) están asignados a esta Idea. Elimínalos o cambia su alcance.",
+                        "linked-works": "No se puede eliminar: esta Idea está vinculada a {count, plural, one {# Work. Elimínalo o desvincúlalo primero.} other {# Works. Elimínalos o desvincúlalos primero.}}",
+                        "idea-agents": "No se puede eliminar: {count, plural, one {# Agente está asignado a esta Idea. Elimínalo primero o cambia su alcance.} other {# Agentes están asignados a esta Idea. Elimínalos primero o cambia su alcance.}}",
                         "build-in-flight": "No se puede eliminar mientras se construye. Espera a que termine.",
                         "unknown": "No se puede eliminar esta Idea ahora mismo."
                     },
@@ -5868,7 +5868,7 @@
                 "backToCategory": "Volver a {category}",
                 "pipelineDefault": {
                     "title": "Pipeline predeterminado",
-                    "description": "Elige qué pipeline se usa por defecto al generar elementos de trabajo.",
+                    "description": "Elige qué pipeline se usa por defecto al generar elementos.",
                     "autoLabel": "Automático",
                     "autoDescription": "Usar el pipeline resuelto por el sistema para cada Work",
                     "enforceLabel": "Forzar este predeterminado",
@@ -6420,6 +6420,10 @@
                     "noBillingAccount": "Todavía no hay ninguna cuenta de facturación que gestionar.",
                     "methodGone": "Ese método de pago ya no está disponible.",
                     "lastMethod": "Añade otro método de pago antes de quitar el último en un plan de pago."
+                },
+                "noAnswer": {
+                    "nothingChanged": "La facturación no está disponible en este momento. No se ha cambiado nada. Inténtalo de nuevo en unos minutos.",
+                    "mayHaveChanged": "La facturación no respondió a tiempo. Es posible que el cambio se haya realizado de todos modos, así que revisa tu página de facturación antes de intentarlo de nuevo."
                 }
             },
             "usage": {
@@ -6806,10 +6810,10 @@
                 "limits": {
                     "title": "Límites de recursos",
                     "hint": "A partir de su siguiente latido, el nodo aplica el menor valor entre sus propias opciones de inicio (--concurrency, --max-cpu, --max-memory) y este tope. Un tope solo puede reducir lo que hace la máquina, y una reinstalación en esa máquina no puede deshacerlo. Deja un campo vacío para no ponerle tope.",
-                    "enforcing": "Aplicando {jobs} job(s) a la vez · CPU {cpu} · memoria {memory}",
+                    "enforcing": "Aplicando {jobs, plural, one {# job} other {# jobs}} a la vez · CPU {cpu} · memoria {memory}",
                     "notReported": "Este nodo no informa sus límites (un daemon antiguo, o uno no iniciado con --work).",
                     "noCeilingValue": "sin tope",
-                    "ceilingSummary": "Tope de la plataforma: {jobs} job(s) · CPU {cpu} · memoria {memory}",
+                    "ceilingSummary": "Tope de la plataforma: jobs {jobs} · CPU {cpu} · memoria {memory}",
                     "noCeiling": "Sin tope de la plataforma: el nodo funciona con sus propios límites.",
                     "fields": {
                         "maxConcurrentJobs": "Máx. de jobs a la vez (1–16)",
@@ -7173,7 +7177,7 @@
                 "imported": "Repositorio importado",
                 "importError": "Error al importar el repositorio",
                 "envFiles": {
-                    "masked": "{count} archivo(s) env guardado(s). El contenido permanece oculto hasta que lo muestres.",
+                    "masked": "{count, plural, one {# archivo env guardado} other {# archivos env guardados}}. El contenido permanece oculto hasta que lo muestres.",
                     "reveal": "Mostrar",
                     "revealError": "Error al cargar los archivos env",
                     "add": "Añadir archivo .env",
@@ -7802,9 +7806,9 @@
             "activeWebsites": "Sitios web activos",
             "monthSpend": "Gasto del mes",
             "agents": "Agentes",
-            "agentsActive": "{count} activos",
+            "agentsActive": "{count, plural, one {# activo} other {# activos}}",
             "tasksInFlight": "Tareas en progreso",
-            "tasksBlocked": "{count} bloqueados",
+            "tasksBlocked": "{count, plural, one {# bloqueada} other {# bloqueadas}}",
             "tasksNoBlockers": "sin bloqueadores",
             "fromLastMonth": "del último mes",
             "teams": "Equipos"
@@ -8638,6 +8642,7 @@
                 "title": "Feed de actividad",
                 "subtitle": "Todo lo que está pasando en este Work",
                 "noActivity": "Aún no hay actividad",
+                "loadFailed": "No se pudo cargar la actividad. Inténtalo de nuevo en un momento.",
                 "created": "Work creado",
                 "workCreated": "El Work se creó exitosamente",
                 "justNow": "Ahora mismo",
@@ -9742,6 +9747,8 @@
                 "deleteDataRepositoryDescription": "Eliminar el repositorio de datos JSON de GitHub",
                 "deleteMarkdownRepository": "Eliminar repositorio de markdown",
                 "deleteMarkdownRepositoryDescription": "Eliminar el repositorio de markdown que contiene el README",
+                "deleteDataAndMarkdownRepository": "Eliminar repositorio de datos y markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Eliminar de GitHub el repositorio único que contiene los datos JSON y el README",
                 "deleteWebsiteRepository": "Eliminar repositorio del Work",
                 "deleteWebsiteRepositoryDescription": "Eliminar el repositorio del Work desplegado",
                 "deleteAppWorkloadsNote": "La app se detiene y se elimina de {target}. Los datos almacenados se conservan, salvo que elijas lo contrario.",
@@ -10460,6 +10467,7 @@
                     "added": "Dominio añadido. Configura DNS para verificarlo.",
                     "addedAndVerified": "¡Dominio añadido y verificado!",
                     "addFailed": "Error al añadir dominio",
+                    "invalidFormat": "Introduce un dominio como example.com.",
                     "removed": "Dominio eliminado",
                     "removeFailed": "Error al eliminar dominio",
                     "verified": "¡Dominio verificado exitosamente!",
@@ -10522,6 +10530,7 @@
                     "switchedToShared": "Se ha cambiado a Ever Works DB. Vuelve a desplegar para aplicarlo al sitio en vivo.",
                     "saved": "DATABASE_URL guardada. Vuelve a desplegar para aplicarla al sitio en vivo.",
                     "saveFailed": "No se pudo guardar la configuración de la base de datos",
+                    "invalidDatabaseUrl": "La dirección de la base de datos debe empezar por postgres:// o postgresql://.",
                     "testSucceeded": "Conexión correcta.",
                     "testFailed": "La conexión falló.",
                     "sharedTitle": "Ever Works DB",
@@ -12912,6 +12921,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Este proveedor de Git no está disponible. Activa su complemento en Configuración → Complementos e inténtalo de nuevo."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} no conectado",
@@ -12931,7 +12943,7 @@
                 "connectError": "Error al conectar",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Tus repositorios se crean en la organización de GitHub gestionada por Ever Works: no tienes que conectar nada. Puedes cambiarlo en la configuración inicial, en Almacenamiento."
+                    "description": "Tus repositorios se crean en la organización de GitHub gestionada por Ever Works: no tienes que conectar nada. Puedes cambiarlo en la configuración inicial, en «Tu almacenamiento Git»."
                 }
             },
             "settings": {
@@ -14086,6 +14098,7 @@
             "cancel": "Cancelar",
             "missingRequiredFields": "Faltan campos obligatorios: {fields}",
             "invalidNumbers": "Introduce un número válido: {fields}",
+            "wholeNumbersNeeded": "Introduce un número entero: {fields}",
             "saveError": "Error al guardar la configuración. Inténtalo de nuevo.",
             "enableFirstToSave": "Habilita primero este complemento, luego guarda su configuración.",
             "goToPluginSettings": "Ir a la configuración del complemento",
@@ -14820,7 +14833,7 @@
                 "copyCurl": "Copiar ejemplo",
                 "curlHint": "La marca de tiempo firmada no puede diferir más de {window} segundos de la hora actual.",
                 "rotate": "Rotar secreto",
-                "rotateHint": "El secreto actual deja de funcionar tras un período de gracia de 24 horas.",
+                "rotateHint": "Tras la rotación, el secreto anterior sigue funcionando durante 24 horas y luego deja de hacerlo.",
                 "rotateConfirm": "¿Rotar el secreto de firma? El anterior seguirá funcionando durante 24 horas y luego dejará de hacerlo.",
                 "secretWarning": "Copia el nuevo secreto ahora: no podrás verlo de nuevo.",
                 "recentFires": "Activaciones recientes",
@@ -15904,6 +15917,7 @@
             "deleteKeptRepositories": "{count, plural, one {No podemos confirmar que {names} pertenezca solo a este Work, así que el repositorio sigue en GitHub, donde puedes eliminarlo tú.} other {No podemos confirmar que {names} pertenezcan solo a este Work, así que los repositorios siguen en GitHub, donde puedes eliminarlos tú.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {Hemos conservado {names} porque otro Work usa el repositorio.} other {Hemos conservado {names} porque otro Work usa los repositorios.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {No podemos confirmar que {names} pertenezca solo a este Work, así que el repositorio sigue en la organización de GitHub de Ever Works. Contacta con soporte para que lo eliminen.} other {No podemos confirmar que {names} pertenezcan solo a este Work, así que los repositorios siguen en la organización de GitHub de Ever Works. Contacta con soporte para que los eliminen.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {No hemos podido confirmar que {names} se haya eliminado de GitHub, así que el repositorio puede seguir ahí.} other {No hemos podido confirmar que {names} se hayan eliminado de GitHub, así que los repositorios pueden seguir ahí.}}",
             "deleteFailed": "Fallo al eliminar el Work",
             "fetchFailed": "Fallo al obtener Works",
             "organization": {
@@ -19732,7 +19746,7 @@
                 "topModel": "modelo principal {model}",
                 "tokensOnly": "solo tokens",
                 "unknownModels": "sin contar {count} solicitudes a modelos desconocidos ({models}): solo tokens",
-                "excludedNodes": "Computadoras no mostradas que no puedes ver: {count}",
+                "excludedNodes": "{count, plural, one {No se muestra # computadora que no puedes ver} other {No se muestran # computadoras que no puedes ver}}",
                 "otherHidden": "No se muestran: sesiones no iniciadas desde Ever Works en computadoras que no son tuyas",
                 "priceList": "Calculado con los precios de lista de los modelos, v{version}.",
                 "priceListMixed": "Calculado con los precios de lista de los modelos, {versions}; v{version} vigente desde el {since}.",

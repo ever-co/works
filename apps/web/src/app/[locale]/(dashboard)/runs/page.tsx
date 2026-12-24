@@ -1,5 +1,6 @@
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
+import { inCurrentWorkspace } from '@/lib/current-workspace';
 import { ACTIVITY_VIEW_PARAM } from '../activity/activity-views';
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -33,5 +34,5 @@ export default async function RunsRedirect({
         if (value) target.set(name, value);
     }
     const locale = await getLocale();
-    redirect({ href: `/activity?${target.toString()}`, locale });
+    redirect({ href: await inCurrentWorkspace(`/activity?${target.toString()}`), locale });
 }

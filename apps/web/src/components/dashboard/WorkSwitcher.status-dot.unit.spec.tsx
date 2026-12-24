@@ -110,8 +110,8 @@ describe('WorkSwitcher: the current Work status in the header', () => {
         expect(field.parentElement).toHaveClass(
             'gap-1.5',
             'px-2',
-            '@md/main:gap-2',
-            '@md/main:px-3',
+            '@lg/main:gap-2',
+            '@lg/main:px-3',
         );
     });
 

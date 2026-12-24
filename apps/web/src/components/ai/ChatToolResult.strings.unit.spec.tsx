@@ -217,7 +217,7 @@ describe('ChatToolResult result cards', () => {
             output: { totalWorks: 2, totalItems: 40, activeWebsites: 1 },
         });
         expect(screen.getByText('Works')).toBeInTheDocument();
-        expect(screen.getByText('Elemente')).toBeInTheDocument();
+        expect(screen.getByText('Einträge')).toBeInTheDocument();
     });
 
     it('says in German that connecting the git provider failed', async () => {

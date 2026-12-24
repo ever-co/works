@@ -133,14 +133,15 @@ async function clearAuthCookieOnUnauthorized(
 
 // Node.js fetch throws TypeError('fetch failed') for network-level failures
 // (ECONNREFUSED, ENOTFOUND, ETIMEDOUT, etc.). These are distinct from HTTP
-// error responses that arrive as ApiResponseError. When the API is unreachable
-// we treat the session as unauthenticated rather than crashing the render.
+// error responses that arrive as ApiResponseError. The session may still be good
+// then, so a person never counts as signed out because the API is unreachable.
 function isNetworkError(error: unknown): boolean {
     const original = error instanceof NoAnswerError ? error.cause : error;
     return original instanceof TypeError && original.message === 'fetch failed';
 }
 
-const getAuthFromCookieImpl = async (redirectOnDemoExpiry: boolean): Promise<AuthUser | null> => {
+const getAuthFromCookieImpl = async (isSignInPage: boolean): Promise<AuthUser | null> => {
+    const redirectOnDemoExpiry = !isSignInPage;
     const auth = await getAuthFromRequest();
     if (!auth.isAuthenticated || auth.isExpired) {
         return null;
@@ -169,10 +170,8 @@ const getAuthFromCookieImpl = async (redirectOnDemoExpiry: boolean): Promise<Aut
         return normalizeProfileUser(await authAPI.getProfile());
     } catch (error) {
         if (await clearAuthCookieOnUnauthorized(error, redirectOnDemoExpiry)) return null;
-        if (isNetworkError(error)) {
-            console.warn(
-                'API unreachable during auth validation (opaque token); treating session as unauthenticated.',
-            );
+        if (isSignInPage && isNetworkError(error)) {
+            console.warn('API unreachable during auth validation; showing the sign-in page.');
             return null;
         }
         throw error;
@@ -189,22 +188,23 @@ const getAuthFromAPIImpl = async (): Promise<AuthUser | null> => {
         return normalizeProfileUser(await authAPI.getFreshProfile());
     } catch (error) {
         if (await clearAuthCookieOnUnauthorized(error)) return null;
-        if (isNetworkError(error)) {
+        if (auth.user && isNetworkError(error)) {
             console.warn('API unreachable; keeping session from JWT cookie data.');
-            return auth.user ? normalizeJwtUser(auth.user) : null;
+            return normalizeJwtUser(auth.user);
         }
         throw error;
     }
 };
 
-export const getAuthFromCookie = cache(() => getAuthFromCookieImpl(true));
+export const getAuthFromCookie = cache(() => getAuthFromCookieImpl(false));
 
 /**
  * {@link getAuthFromCookie} for the sign-in page: identical, except a rejected
- * session never redirects to `/login?demo=expired` (it is already there). The
- * demo-expiry route handler checks with it too, on its way there.
+ * session never redirects to `/login?demo=expired` (it is already there), and the
+ * form is shown when the API does not answer. The demo-expiry route handler checks
+ * with it too, on its way there.
  */
-export const getAuthFromCookieOnSignIn = cache(() => getAuthFromCookieImpl(false));
+export const getAuthFromCookieOnSignIn = cache(() => getAuthFromCookieImpl(true));
 
 export const getAuthFromAPI = cache(getAuthFromAPIImpl);
 

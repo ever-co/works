@@ -10,6 +10,7 @@ import { revalidatePath } from 'next/cache';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 
 interface ActionResult {
     status: 'success' | 'error';
@@ -28,6 +29,7 @@ export async function inviteMember(
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.members');
     try {
         const result = await membersAPI.invite(workId, { email, role });
 
@@ -36,11 +38,11 @@ export async function inviteMember(
             return { status: 'success', member: result.member };
         }
 
-        return { status: 'error', message: 'Failed to invite member' };
+        return { status: 'error', message: t('invite.errors.failed') };
     } catch (error: any) {
         return {
             status: 'error',
-            message: error?.message || 'Failed to invite member',
+            message: error?.message || t('invite.errors.failed'),
         };
     }
 }
@@ -56,6 +58,7 @@ export async function updateMemberRole(
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.members');
     try {
         const result = await membersAPI.updateRole(workId, memberId, { role });
 
@@ -64,11 +67,11 @@ export async function updateMemberRole(
             return { status: 'success', member: result.member };
         }
 
-        return { status: 'error', message: 'Failed to update member role' };
+        return { status: 'error', message: t('errors.updateFailed') };
     } catch (error: any) {
         return {
             status: 'error',
-            message: error?.message || 'Failed to update member role',
+            message: error?.message || t('errors.updateFailed'),
         };
     }
 }
@@ -80,6 +83,7 @@ export async function removeMember(workId: string, memberId: string): Promise<Ac
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.members');
     try {
         const result = await membersAPI.remove(workId, memberId);
 
@@ -88,11 +92,11 @@ export async function removeMember(workId: string, memberId: string): Promise<Ac
             return { status: 'success' };
         }
 
-        return { status: 'error', message: 'Failed to remove member' };
+        return { status: 'error', message: t('errors.removeFailed') };
     } catch (error: any) {
         return {
             status: 'error',
-            message: error?.message || 'Failed to remove member',
+            message: error?.message || t('errors.removeFailed'),
         };
     }
 }

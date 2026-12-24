@@ -11,11 +11,13 @@ import {
     toApiScopeHeader,
 } from '../workspace-scope';
 import type { ActiveScopeResponse } from '@ever-works/contracts/api';
+import { gitProviderErrorKey } from './git-provider-error';
+import { isRequestLimit } from './request-limit';
 import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
 import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
-import { failureWithoutReason, type FailureWithoutReason } from './answer-without-reason';
+import { failureTextKey, failureWithoutReason } from './answer-without-reason';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
 
 export class ApiResponseError extends Error {
@@ -101,7 +103,8 @@ export async function getFrontendUrl(): Promise<string> {
 }
 
 interface ServerFetchOptions extends RequestInit {
-    rawResponse?: boolean;
+    /** `true` hands over every answer as it came; `'when-ok'` throws for a failed one, like a plain read. */
+    rawResponse?: boolean | 'when-ok';
     /** Public server routes outside the workspace proxy may opt into personal scope only. */
     publicRouteScope?: 'personal';
     /**
@@ -137,15 +140,6 @@ async function withNoAnswerText(
     const t = await getTranslations('api.errors');
     if (changesNothing) return new NoAnswerError(t('noAnswer'), error);
     return new NoAnswerError(t('noAnswerToChange'), error);
-}
-
-/**
- * The text for a failure without a reason. A change may have been made although the server failed,
- * so its text asks to look first.
- */
-function textKeyOf(failure: FailureWithoutReason, changesNothing: boolean) {
-    if (changesNothing) return failure;
-    return `${failure}ToChange` as const;
 }
 
 /**
@@ -213,7 +207,9 @@ async function callApi<T>(
     const response = await doFetch(token);
 
     // Return raw response for streaming
-    if (rawResponse) {
+    const isRawFailureWanted = rawResponse === true;
+    const isAnswerWanted = response.ok || isRawFailureWanted;
+    if (rawResponse && isAnswerWanted) {
         return response as T;
     }
 
@@ -282,6 +278,16 @@ async function callApi<T>(
             errorMessage = (await getTranslations('anonymousAccount.required'))(accountKey);
         }
 
+        const gitProviderKey = gitProviderErrorKey(errorDetails?.error);
+        if (gitProviderKey) {
+            errorMessage = (await getTranslations('dashboard.gitProvider'))(gitProviderKey);
+        }
+
+        if (isRequestLimit(response.status, errorMessage)) {
+            const tErrors = await getTranslations('anonymousAccount.save.errors');
+            errorMessage = tErrors('tooManyAttempts');
+        }
+
         // Handle authentication errors
         if (response.status === 401) {
             throw new ApiResponseError(
@@ -325,7 +331,7 @@ async function callApi<T>(
         if (!errorDetails) console.error('API Error:', apiError);
 
         throw new ApiResponseError(
-            t(textKeyOf(failure, changesNothing)),
+            t(failureTextKey(failure, changesNothing)),
             response.status,
             errorCode,
             errorDetails,

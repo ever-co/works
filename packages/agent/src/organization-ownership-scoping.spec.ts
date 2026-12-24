@@ -402,7 +402,7 @@ describe('Organization ownership scoping', () => {
             // user_uploads.sha256 is stored lowercase; persisting the raw
             // uppercase input would create an edge the upload join (and the
             // duplicate-recovery re-read) could never resolve again.
-            expect(attachments.add).toHaveBeenCalledWith(ownedMission.id, uploadSha);
+            expect(attachments.add).toHaveBeenCalledWith(ownedMission.id, uploadSha, null);
         });
 
         it('keeps legacy personal Agent attachment metadata and URL readable', async () => {

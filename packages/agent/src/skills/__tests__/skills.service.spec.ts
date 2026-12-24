@@ -206,6 +206,16 @@ describe('SkillsService', () => {
             );
             expect(svc.accountSlugOf({ title: 'Release Notes' })).toBe('release-notes');
         });
+
+        it('gives two titles in another alphabet two slugs', () => {
+            const first = svc.accountSlugOf({ title: 'Новые заметки' });
+            const second = svc.accountSlugOf({ title: 'Старые заметки' });
+
+            expect(first).toMatch(/^skill-[0-9a-f]{10}$/);
+            expect(second).toMatch(/^skill-[0-9a-f]{10}$/);
+            expect(first).not.toBe(second);
+            expect(svc.accountSlugOf({ title: 'メモ' })).toMatch(/^skill-[0-9a-f]{10}$/);
+        });
     });
 
     describe('update', () => {
