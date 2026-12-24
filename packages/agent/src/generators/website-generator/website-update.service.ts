@@ -14,6 +14,13 @@ import {
     assertRepositoryRole,
 } from '../../works/repository-work-guard';
 import { SiteContentWebsiteRendererService } from '../site-content/site-content-website-renderer.service';
+import { WorkRepository } from '../../database/repositories/work.repository';
+import {
+    websiteRepositoryNotOwnedError,
+    websiteRepositoryTakenError,
+    websiteRepositoryTarget,
+} from '../../works/website-repository-ownership';
+import { WebsiteRepositoryReads, type TemplateCoordinates } from './website-repository-reads';
 
 type TemplateRef = { owner: string; repo: string };
 
@@ -50,6 +57,10 @@ export class WebsiteUpdateService {
         // Kind-aware generation: see WebsiteGeneratorService. @Optional() and
         // appended last so existing positional constructions keep working.
         @Optional() private readonly siteContentRenderer?: SiteContentWebsiteRendererService,
+        // The update writes only to the Work's own website repository, as the website create
+        // decides it. @Optional() and appended last for the same positional constructions;
+        // unbound, the update writes to the repository it finds, as before.
+        @Optional() private readonly workRepository?: WorkRepository,
     ) {}
 
     private async ensureTemplateDefaultBranch(work: Work, userId: string): Promise<void> {
@@ -129,6 +140,7 @@ export class WebsiteUpdateService {
                 `Website repository '${websiteOwner}/${websiteRepo}' does not exist`,
             );
         }
+        await this.assertOwnWebsiteRepository(work, workOwner.id, template);
 
         // Get the latest commit SHA from the template branch
         const latestCommit = await this.gitFacade.getLatestCommit(
@@ -194,6 +206,31 @@ export class WebsiteUpdateService {
             ...updateResult,
             branchSync: branchSync || undefined,
         };
+    }
+
+    /**
+     * Refuse, before anything is written, a website repository that is not this Work's: the
+     * same rule as the website create (`decideExistingWebsiteRepository`), with no other name
+     * to take, since an update replaces the repository the Work names.
+     */
+    private async assertOwnWebsiteRepository(
+        work: Work,
+        workOwnerId: string,
+        template: TemplateCoordinates,
+    ): Promise<void> {
+        if (!this.workRepository) {
+            return;
+        }
+        const reads = new WebsiteRepositoryReads(this.gitFacade, this.workRepository);
+        const decision = await reads.decide(work, workOwnerId, template, null);
+        if (decision.action === 'reuse') {
+            return;
+        }
+        const target = websiteRepositoryTarget(work);
+        if (decision.action === 'refuse') {
+            throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
+        }
+        throw websiteRepositoryTakenError(target.fullName);
     }
 
     /** Sync all branches from template to work's website repo */

@@ -21,6 +21,7 @@ const previousMinimalRepo = process.env.WEBSITE_TEMPLATE_MINIMAL_REPO;
 process.env.WEBSITE_TEMPLATE_MINIMAL_REPO = 'directory-web-minimal-template';
 
 import { NotFoundException } from '@nestjs/common';
+import { websiteRepositoryTakenError } from '@src/works/website-repository-ownership';
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
 import { WorkLifecycleService } from '../work-lifecycle.service';
 import { GenerateStatusType } from '@src/entities/types';
@@ -1087,6 +1088,24 @@ describe('WorkLifecycleService', () => {
             expect(work.websiteTemplateId).toBe('classic');
             expect(work.websiteTemplateLastCommit).toBe('abc123');
             expect(work.websiteTemplateLastError).toBe('old error');
+        });
+
+        it("keeps the old template when the update refuses a repository that is not the Work's", async () => {
+            const work = switchingWork();
+            ownershipService.ensureCanEdit.mockResolvedValue({ work });
+            websiteRepositoryState.isInitialized.mockResolvedValue(true);
+            websiteUpdateService.updateRepository.mockRejectedValueOnce(
+                websiteRepositoryTakenError('ever-works/test-work-website'),
+            );
+
+            await expect(
+                service.switchWebsiteTemplate(work.id, 'minimal', user),
+            ).rejects.toMatchObject({ response: { code: 'website_repository_not_owned' } });
+
+            expect(gitFacade.repositoryExists).not.toHaveBeenCalled();
+            expect(websiteGenerator.initialize).not.toHaveBeenCalled();
+            expect(workRepository.update).not.toHaveBeenCalled();
+            expect(work.websiteTemplateId).toBe('classic');
         });
 
         it('still re-creates the website when the provider cannot say whether it exists', async () => {
