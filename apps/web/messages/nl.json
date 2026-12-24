@@ -17415,7 +17415,7 @@
                         "repositoryCacheCorrupt": "de repositorycache van de computer is beschadigd of vergrendeld",
                         "permissionDenied": "de computer weigerde te schrijven in de werkmap"
                     },
-                    "agentNotReady": "Kan geen agents uitvoeren: {causes}",
+                    "agentNotReady": "Kan geen agenten uitvoeren: {causes}",
                     "agentCauses": {
                         "notInstalled": "{count, plural, one {{names} is niet geïnstalleerd} other {{names} zijn niet geïnstalleerd}}",
                         "sessionExpired": "{count, plural, one {{names} is afgemeld (sessie verlopen)} other {{names} zijn afgemeld (sessie verlopen)}}",

@@ -6162,7 +6162,7 @@
                     "licenceBody": "您的 {name} 商业许可证已关联此笔付款记录。它适用于您自行运行的部署，您在此托管服务上的套餐和积分不受影响。"
                 },
                 "refusals": {
-                    "paidPlan": "付费套餐通过结算开通，无法自行分配。",
+                    "paidPlan": "付费套餐通过账单页面开通，无法自行分配。",
                     "changesOff": "此安装不支持更改套餐。",
                     "planNotFound": "未找到该套餐。",
                     "cardPaymentsOff": "此安装尚未启用银行卡支付。",
@@ -6176,7 +6176,7 @@
                     "seatsNotSold": "此套餐不提供额外席位。",
                     "nothingToCancel": "没有可取消的有效订阅。",
                     "alreadyEnded": "此订阅已结束。",
-                    "noBillingAccount": "目前还没有可管理的结算账户。",
+                    "noBillingAccount": "目前还没有可管理的账单账户。",
                     "methodGone": "该支付方式已不可用。",
                     "lastMethod": "对于付费套餐，请先添加其他支付方式，再移除最后一个。"
                 }

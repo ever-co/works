@@ -6162,7 +6162,7 @@
                     "licenceBody": "{name} ticari lisansınız bu ödemeyle kaydedildi. Lisans, kendi çalıştırdığınız dağıtım için geçerlidir; bu barındırılan hizmetteki planınız ve kredileriniz değişmedi."
                 },
                 "refusals": {
-                    "paidPlan": "Ücretli planlar faturalandırma üzerinden etkinleştirilir, bunları kendinize atayamazsınız.",
+                    "paidPlan": "Ücretli planlar faturalama üzerinden etkinleştirilir, bunları kendinize atayamazsınız.",
                     "changesOff": "Bu kurulumda plan değişikliği yapılamaz.",
                     "planNotFound": "Plan bulunamadı.",
                     "cardPaymentsOff": "Bu kurulumda kartla ödeme henüz etkin değil.",
@@ -6176,7 +6176,7 @@
                     "seatsNotSold": "Bu planda ek koltuk satılmaz.",
                     "nothingToCancel": "İptal edilecek etkin bir abonelik yok.",
                     "alreadyEnded": "Bu abonelik zaten sona erdi.",
-                    "noBillingAccount": "Henüz yönetilecek bir fatura hesabı yok.",
+                    "noBillingAccount": "Henüz yönetilecek bir faturalama hesabı yok.",
                     "methodGone": "Bu ödeme yöntemi artık kullanılamıyor.",
                     "lastMethod": "Ücretli bir planda son ödeme yöntemini kaldırmadan önce başka bir yöntem ekleyin."
                 }

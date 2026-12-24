@@ -3091,8 +3091,8 @@
             },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
-                "promoteToRecurring": "Zu wiederkehrenden Aufgabe heraufstufen",
-                "demote": "Einmalig herabstufen",
+                "promoteToRecurring": "In eine wiederkehrende Aufgabe umwandeln",
+                "demote": "In eine einmalige Aufgabe umwandeln",
                 "daily": "Täglich",
                 "weekly": "Wöchentlich",
                 "monthly": "Monatlich",
@@ -3117,7 +3117,7 @@
                 "rulePreview": "Regelvorschau",
                 "ruleInvalid": "ungültig",
                 "cancel": "Abbrechen",
-                "inactiveHint": "Diese Aufgabe wiederholt sich nicht. Stufen Sie sie zu einer wiederkehrenden Vorlage hoch, um nach Zeitplan neue Instanzen zu erzeugen.",
+                "inactiveHint": "Diese Aufgabe wiederholt sich nicht. Wandeln Sie sie in eine wiederkehrende Aufgabe um, damit nach Zeitplan neue Instanzen entstehen.",
                 "rule": "Regel",
                 "nextAt": "Nächste am",
                 "ends": "Endet",
@@ -9462,7 +9462,7 @@
                         "domains": "Domains",
                         "smoke": "Smoke-Tests",
                         "checks": "Checks",
-                        "agents": "Agents",
+                        "agents": "Agenten",
                         "upstream": "Upstream"
                     },
                     "issues": {
@@ -17414,7 +17414,7 @@
                         "repositoryCacheCorrupt": "Der Repository-Cache des Computers ist beschädigt oder gesperrt",
                         "permissionDenied": "Der Computer hat das Schreiben in den Arbeitsordner verweigert"
                     },
-                    "agentNotReady": "Kann keine Agents ausführen: {causes}",
+                    "agentNotReady": "Kann keine Agenten ausführen: {causes}",
                     "agentCauses": {
                         "notInstalled": "{count, plural, one {{names} ist nicht installiert} other {{names} sind nicht installiert}}",
                         "sessionExpired": "{count, plural, one {{names} ist abgemeldet (Sitzung abgelaufen)} other {{names} sind abgemeldet (Sitzung abgelaufen)}}",
