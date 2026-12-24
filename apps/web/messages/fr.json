@@ -10653,7 +10653,7 @@
                     "descriptionLabel": "Description (facultatif)",
                     "tagsLabel": "Étiquettes",
                     "tagsPlaceholder": "Tapez pour rechercher ou ajouter une étiquette, Entrée pour valider",
-                    "tagsFetchFailed": "Impossible de charger les étiquettes existantes ({error}). Vous pouvez quand même saisir de nouvelles étiquettes.",
+                    "tagsFetchFailed": "Impossible de charger les étiquettes existantes. Vous pouvez quand même saisir de nouvelles étiquettes.",
                     "titleLabel": "Titre",
                     "removeTag": "Retirer l'étiquette {tag}",
                     "cancel": "Annuler",

@@ -27,8 +27,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/plugins/form/GithubRepoWidgets.tsx': 1,
     'components/settings/notifications/NotificationMatrix.tsx': 1,
     'components/skills/SkillDetailClient.tsx': 5,
-    'components/works/detail/kb/KbAddDocModal.tsx': 1,
-    'components/works/detail/kb/KbClassifyModal.tsx': 1,
     'components/works/detail/settings/actions.ts': 1,
 };
 

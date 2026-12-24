@@ -10653,7 +10653,7 @@
                     "descriptionLabel": "الوصف (اختياري)",
                     "tagsLabel": "الوسوم",
                     "tagsPlaceholder": "اكتب للبحث أو لإضافة وسم، Enter للتأكيد",
-                    "tagsFetchFailed": "تعذّر تحميل الوسوم الحالية ({error}). لا يزال بإمكانك كتابة وسوم جديدة.",
+                    "tagsFetchFailed": "تعذّر تحميل الوسوم الحالية. لا يزال بإمكانك كتابة وسوم جديدة.",
                     "titleLabel": "العنوان",
                     "removeTag": "إزالة الوسم {tag}",
                     "cancel": "إلغاء",

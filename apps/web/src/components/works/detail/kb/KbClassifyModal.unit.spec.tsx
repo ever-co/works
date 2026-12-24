@@ -4,8 +4,11 @@ import type { ReactNode } from 'react';
 import type { KbTagDto } from '@ever-works/contracts';
 
 vi.mock('next-intl', () => ({
-    useTranslations: (namespace?: string) => (key: string) =>
-        namespace ? `${namespace}.${key}` : key,
+    useTranslations: (namespace?: string) => (key: string, values?: Record<string, unknown>) => {
+        const name = namespace ? `${namespace}.${key}` : key;
+        if (!values) return name;
+        return `${name} ${Object.values(values).join(' ')}`;
+    },
 }));
 
 vi.mock('@/components/ui/button', () => ({
@@ -318,13 +321,11 @@ describe('KbClassifyModal', () => {
 
         await waitFor(() => expect(fetchMock).toHaveBeenCalled());
         await waitFor(() => {
-            // The error string is interpolated into the i18n key
-            // (`tagsFetchFailed` placeholder); the mock returns the key
-            // verbatim — confirming the banner rendered is enough.
             expect(screen.getByTestId('kb-classify-modal').textContent).toContain(
                 'tagsFetchFailed',
             );
         });
+        expect(screen.getByTestId('kb-classify-modal').textContent).not.toContain('HTTP');
         // Still allows confirm so a transient tags failure doesn't
         // block the upload entirely.
         expect(screen.getByTestId('kb-classify-confirm')).toBeTruthy();

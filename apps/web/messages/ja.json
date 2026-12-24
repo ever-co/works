@@ -10412,7 +10412,7 @@
                     "descriptionLabel": "説明 (任意)",
                     "tagsLabel": "タグ",
                     "tagsPlaceholder": "入力して検索または追加、Enter で確定",
-                    "tagsFetchFailed": "既存のタグを読み込めませんでした ({error})。新しいタグは引き続き入力できます。",
+                    "tagsFetchFailed": "既存のタグを読み込めませんでした。新しいタグは引き続き入力できます。",
                     "titleLabel": "タイトル",
                     "removeTag": "タグ {tag} を削除",
                     "cancel": "キャンセル",

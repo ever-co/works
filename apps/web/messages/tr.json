@@ -10412,7 +10412,7 @@
                     "descriptionLabel": "Açıklama (isteğe bağlı)",
                     "tagsLabel": "Etiketler",
                     "tagsPlaceholder": "Aramak veya etiket eklemek için yazın, onaylamak için Enter",
-                    "tagsFetchFailed": "Mevcut etiketler yüklenemedi ({error}). Yine de yeni etiketler yazabilirsiniz.",
+                    "tagsFetchFailed": "Mevcut etiketler yüklenemedi. Yine de yeni etiketler yazabilirsiniz.",
                     "titleLabel": "Başlık",
                     "removeTag": "{tag} etiketini kaldır",
                     "cancel": "İptal",

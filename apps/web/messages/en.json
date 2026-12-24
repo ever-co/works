@@ -10981,7 +10981,7 @@
                     "descriptionLabel": "Description (optional)",
                     "tagsLabel": "Tags",
                     "tagsPlaceholder": "Type to search or add a tag, Enter to confirm",
-                    "tagsFetchFailed": "Could not load existing tags ({error}). You can still type new tags.",
+                    "tagsFetchFailed": "Could not load existing tags. You can still type new tags.",
                     "titleLabel": "Title",
                     "removeTag": "Remove tag {tag}",
                     "cancel": "Cancel",

@@ -10412,7 +10412,7 @@
                     "descriptionLabel": "Opis (opcjonalnie)",
                     "tagsLabel": "Tagi",
                     "tagsPlaceholder": "Wpisz, aby wyszukać lub dodać tag, Enter potwierdza",
-                    "tagsFetchFailed": "Nie udało się wczytać istniejących tagów ({error}). Nadal możesz wpisywać nowe tagi.",
+                    "tagsFetchFailed": "Nie udało się wczytać istniejących tagów. Nadal możesz wpisywać nowe tagi.",
                     "titleLabel": "Tytuł",
                     "removeTag": "Usuń tag {tag}",
                     "cancel": "Anuluj",
