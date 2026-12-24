@@ -49,7 +49,7 @@ export interface ComposioSdkLike {
         link(
             userId: string,
             authConfigId: string,
-            options?: { callbackUrl?: string },
+            options?: { callbackUrl?: string; allowMultiple?: boolean },
         ): Promise<{
             id?: string;
             connectionRequest?: { redirectUrl?: string };
@@ -270,11 +270,16 @@ export class ComposioService {
         // (undefined) so Composio falls back to its configured default rather
         // than redirecting the victim's browser to an attacker origin.
         const safeCallbackUrl = this.validateCallbackUrl(body.callbackUrl);
+        const linkOptions: { callbackUrl?: string; allowMultiple?: boolean } = {};
+        if (safeCallbackUrl) {
+            linkOptions.callbackUrl = safeCallbackUrl;
+        }
+        if (body.allowMultiple === true) {
+            linkOptions.allowMultiple = true;
+        }
         const sdk = await this.getSdk(userId);
         try {
-            const result = await sdk.connectedAccounts.link(userId, body.authConfigId, {
-                ...(safeCallbackUrl ? { callbackUrl: safeCallbackUrl } : {}),
-            });
+            const result = await sdk.connectedAccounts.link(userId, body.authConfigId, linkOptions);
             const redirectUrl = result.connectionRequest?.redirectUrl ?? result.redirectUrl;
             if (!redirectUrl) {
                 throw new Error('Composio did not return a redirect URL for the new connection.');

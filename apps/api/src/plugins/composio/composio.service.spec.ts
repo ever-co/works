@@ -296,6 +296,45 @@ describe('ComposioService', () => {
             });
         });
 
+        it('lets a reconnect add a connection next to the ACTIVE one', async () => {
+            const sdk = buildSdkStub();
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
+                id: 'ca_second',
+                redirectUrl: 'https://composio.example/link/lt_2',
+            });
+            injectSdk(service, sdk);
+
+            const result = await service.initiateConnection('user-1', {
+                toolkitSlug: 'GITHUB',
+                authConfigId: 'ac_xyz',
+                allowMultiple: true,
+            });
+
+            expect(result).toEqual({
+                redirectUrl: 'https://composio.example/link/lt_2',
+                connectedAccountId: 'ca_second',
+            });
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {
+                allowMultiple: true,
+            });
+        });
+
+        it("keeps Composio's guard against a second ACTIVE connection unless the caller reconnects", async () => {
+            const sdk = buildSdkStub();
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
+                redirectUrl: 'https://composio.example/link/lt_3',
+            });
+            injectSdk(service, sdk);
+
+            await service.initiateConnection('user-1', {
+                toolkitSlug: 'GITHUB',
+                authConfigId: 'ac_xyz',
+                allowMultiple: false,
+            });
+
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {});
+        });
+
         it('translates 5xx errors into BadGatewayException', async () => {
             const sdk = buildSdkStub();
             (sdk.connectedAccounts.link as jest.Mock).mockRejectedValue(
