@@ -2,7 +2,6 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
-import type { SubmitItemDto } from '@/lib/api/types-only';
 import type { ItemFormData } from './AddItemForm';
 
 const mocks = vi.hoisted(() => ({ addItem: vi.fn(), toastError: vi.fn(), toastSuccess: vi.fn() }));
@@ -89,7 +88,7 @@ describe('AddItemModal', () => {
         expect(mocks.addItem).not.toHaveBeenCalled();
     });
 
-    async function itemSentFor(name: string): Promise<SubmitItemDto> {
+    async function slugSentFor(name: string): Promise<string> {
         mocks.addItem.mockResolvedValue({ status: 'success' });
         renderModal('de');
         fireEvent.click(screen.getByRole('button', { name: 'fill text fields' }));
@@ -99,20 +98,8 @@ describe('AddItemModal', () => {
         await waitFor(() => expect(mocks.addItem).toHaveBeenCalled());
         const [, item] = mocks.addItem.mock.calls.at(-1) ?? [];
         cleanup();
-        return item;
-    }
-
-    async function slugSentFor(name: string): Promise<string | undefined> {
-        const item = await itemSentFor(name);
         return item.slug;
     }
-
-    it('leaves out tags and the mark nobody set, so an item that is there keeps them', async () => {
-        const item = await itemSentFor('Example tool');
-
-        expect(item.tags).toBeUndefined();
-        expect(item.featured).toBeUndefined();
-    });
 
     it('makes the slug from the name', async () => {
         expect(await slugSentFor('Example tool, part 2')).toBe('example-tool-part-2');

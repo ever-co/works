@@ -70,9 +70,8 @@ export const AddItemModal = memo(function AddItemModal({
                         source_url: formData.source_url,
                         category: formData.categories[0] ?? '',
                         categories: formData.categories,
-                        // Left out, an item that is there already keeps its own
-                        tags: formData.tags.length > 0 ? formData.tags : undefined,
-                        featured: formData.featured || undefined,
+                        tags: formData.tags,
+                        featured: formData.featured,
                         // If user wants to create PR, disable pay_and_publish_now to avoid auto-merge
                         pay_and_publish_now: updateWithPR ? false : formData.pay_and_publish_now,
                         slug: formData.slug || slugFromName(formData.name, 'item'),
