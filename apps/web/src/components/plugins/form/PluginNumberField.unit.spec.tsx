@@ -185,6 +185,13 @@ describe('PluginNumberField', () => {
         expect(screen.getByRole('textbox')).toHaveDisplayValue('12,5');
     });
 
+    // The step buttons stand on the left there, and the field itself reads from left to right.
+    it('keeps the number clear of the step buttons on a page read from right to left', () => {
+        const { field } = openField('ar', BUDGET, 250);
+
+        expect(field).toHaveClass('rtl:pr-4', 'rtl:pl-8', 'rtl:text-right');
+    });
+
     it('steps by one between the limits of the plugin', async () => {
         const { onChange, field } = openField('de', SCALE);
 
