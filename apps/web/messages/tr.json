@@ -5831,7 +5831,7 @@
                     "title": "API Anahtarını İptal Et",
                     "description": "\"{name}\" API anahtarını iptal etmek istediğinizden emin misiniz? Bu işlem geri alınamaz ve bu anahtarı kullanan tüm entegrasyonlar duracaktır.",
                     "cancel": "İptal",
-                    "confirm": "İptal Et"
+                    "confirm": "Anahtarı İptal Et"
                 },
                 "messages": {
                     "nameRequired": "Lütfen API anahtarı için bir ad girin",
@@ -5908,7 +5908,7 @@
                         "title": "Entegrasyon anahtarını iptal et",
                         "description": "\"{name}\" iptal edilsin mi? Onu kullanan tüm sistemlerin bağlantısı hemen kesilir. Bu işlem geri alınamaz.",
                         "cancel": "İptal",
-                        "confirm": "İptal et",
+                        "confirm": "Anahtarı iptal et",
                         "confirmFor": "{name} anahtarını iptal et"
                     },
                     "messages": {
