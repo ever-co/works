@@ -1,12 +1,13 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Injectable, Logger, Optional } from '@nestjs/common';
-import { GitFacadeService } from '../facades/git.facade';
+import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository, IDataConfig } from '../generators/data-generator/data-repository';
 import { slugifyOrHash, slugifyText, trimEdgeChars } from '../utils/text.utils';
 import { ScreenshotFacadeService } from '../facades/screenshot.facade';
 import type { ItemData, MutableItemData } from '@ever-works/contracts';
+import type { GitCommitter } from '@ever-works/plugin';
 import {
     SubmitItemDto,
     SubmitItemResponseDto,
@@ -19,6 +20,20 @@ import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
 
 const MAX_SLUG_VARIANTS = 100;
+
+/** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
+type ItemPublication = {
+    provider: string;
+    dir: string;
+    data: DataRepository;
+    item: MutableItemData;
+    replaceExisting: boolean;
+    committer: GitCommitter;
+    gitOptions: GitFacadeOptions;
+};
+
+/** The item as written, under the slug it got. */
+type WrittenItem = { item: MutableItemData; replaced: boolean };
 
 /** An address without the differences that never lead to another page. */
 function comparableUrl(value: string | undefined): string {
@@ -122,6 +137,40 @@ export class ItemSubmissionService {
             candidate = `${slug}-${variant}`;
         }
         throw new Error(`Too many items share the slug "${slug}"`);
+    }
+
+    /** Write the item to its own slug, with its markdown, then commit and push it. */
+    private async commitAndPushItem(publication: ItemPublication): Promise<WrittenItem> {
+        const written = await this.writeItemFiles(publication);
+        await this.gitFacade.add(publication.provider, publication.dir, '.');
+        await this.gitFacade.commit(
+            publication.provider,
+            publication.dir,
+            `Add ${written.item.name}`,
+            publication.committer,
+        );
+        await this.gitFacade.push({ dir: publication.dir }, publication.gitOptions);
+        return written;
+    }
+
+    private async writeItemFiles(publication: ItemPublication): Promise<WrittenItem> {
+        const { data } = publication;
+        const item = { ...publication.item };
+        const { slug, replaced } = await this.writeToOwnSlug(
+            data,
+            item,
+            publication.replaceExisting,
+        );
+        item.slug = slug;
+
+        await data.createItemDir(item);
+        await data.writeItem(item);
+
+        const markdown =
+            item.markdown ||
+            `# ${item.name}\n\n${item.description}\n\n[${item.source_url}](${item.source_url})`;
+        await data.writeItemMarkdown(item, markdown);
+        return { item, replaced };
     }
 
     /**
@@ -283,43 +332,19 @@ export class ItemSubmissionService {
 
             // TODO: Badge processing and markdown generation should use pipeline step executors
             // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
-            const itemWithMarkdown = { ...itemData };
-
-            const { slug: itemSlug, replaced } = await this.writeToOwnSlug(
-                data,
-                itemWithMarkdown,
-                submitItemDto.replace_existing === true,
-            );
-            itemWithMarkdown.slug = itemSlug;
-
-            // Create item work and write files
-            await data.createItemDir(itemWithMarkdown);
-            await data.writeItem(itemWithMarkdown);
-
-            // Write item markdown
-            const markdown =
-                itemWithMarkdown.markdown ||
-                `# ${itemWithMarkdown.name}\n\n${itemWithMarkdown.description}\n\n[${itemWithMarkdown.source_url}](${itemWithMarkdown.source_url})`;
-            await data.writeItemMarkdown(itemWithMarkdown, markdown);
-
-            // Commit changes
-            await this.gitFacade.add(provider, dest, '.');
-            await this.gitFacade.commit(
+            const { item: itemWithMarkdown, replaced } = await this.commitAndPushItem({
                 provider,
-                dest,
-                `Add ${itemWithMarkdown.name}`,
-                work.resolveCommitter(user),
-            );
-
-            // Push changes
-            await this.gitFacade.push(
-                { dir: dest },
-                {
+                dir: dest,
+                data,
+                item: itemData,
+                replaceExisting: submitItemDto.replace_existing === true,
+                committer: work.resolveCommitter(user),
+                gitOptions: {
                     userId: workOwner.id,
                     providerId: work.gitProvider,
                     workId: work.id,
                 },
-            );
+            });
 
             // If direct commit, return success without PR
             if (!shouldCreatePR) {
