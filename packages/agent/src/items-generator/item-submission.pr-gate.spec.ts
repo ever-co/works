@@ -65,6 +65,7 @@ function makeDataRepo(overrides: Record<string, jest.Mock> = {}) {
     return {
         getConfig: jest.fn().mockResolvedValue({ autoapproval: false }),
         createItemDir: jest.fn().mockResolvedValue(undefined),
+        writeNewItem: jest.fn().mockResolvedValue(true),
         writeItem: jest.fn().mockResolvedValue(undefined),
         writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
         itemExists: jest.fn().mockResolvedValue(true),

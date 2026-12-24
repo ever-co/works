@@ -3054,6 +3054,8 @@
                 "extraRepos": "附加仓库",
                 "extraReposUpdateError": "更新附加仓库失败",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "已删除的账户",
+                "deletedAgentAuthor": "已删除的智能体",
                 "postFailed": "无法发送消息，请重试。"
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "智能体",
                 "skill": "技能",
                 "task": "任务"
-            }
+            },
+            "notAvailable": "目前还不能从此模板开始。"
         },
         "catalogPage": {
             "title": "您可以做什么",
@@ -6157,6 +6160,25 @@
                     "confirmed": "付款已确认，谢谢。",
                     "settling": "已收到付款，正在处理中，此页面稍后会更新。",
                     "licenceBody": "您的 {name} 商业许可证已关联此笔付款记录。它适用于您自行运行的部署，您在此托管服务上的套餐和积分不受影响。"
+                },
+                "refusals": {
+                    "paidPlan": "付费套餐通过结算开通，无法自行分配。",
+                    "changesOff": "此安装不支持更改套餐。",
+                    "planNotFound": "未找到该套餐。",
+                    "cardPaymentsOff": "此安装尚未启用银行卡支付。",
+                    "packGone": "该积分包已不再提供。",
+                    "planNotForSale": "该套餐无法购买。",
+                    "rechargeNeedsCard": "请先添加支付方式，再启用自动充值。",
+                    "rechargeInvalid": "这些自动充值设置无效。",
+                    "paygNeedsCard": "请先添加支付方式，再启用按量付费。",
+                    "capOutOfRange": "该月度上限超出允许范围。",
+                    "seatsInUse": "该席位数少于您当前使用的数量。",
+                    "seatsNotSold": "此套餐不提供额外席位。",
+                    "nothingToCancel": "没有可取消的有效订阅。",
+                    "alreadyEnded": "此订阅已结束。",
+                    "noBillingAccount": "目前还没有可管理的结算账户。",
+                    "methodGone": "该支付方式已不可用。",
+                    "lastMethod": "对于付费套餐，请先添加其他支付方式，再移除最后一个。"
                 }
             },
             "usage": {
@@ -8228,7 +8250,8 @@
                     "article": "文章",
                     "extendedAnalysis": "扩展分析",
                     "sources": "来源"
-                }
+                },
+                "notAWebAddress": "这不是网址，因此无法打开。"
             },
             "history": {
                 "title": "生成历史",
@@ -11940,7 +11963,8 @@
                 "ideaCreated": "想法已添加",
                 "submitError": "无法创建。请重试。",
                 "agentDraft": "正在打开智能体设置，完成后即可创建。",
-                "taskDraft": "正在打开任务设置，完成后即可创建。"
+                "taskDraft": "正在打开任务设置，完成后即可创建。",
+                "attachmentsNotLinked": "{count, plural, other {有 # 个附件无法关联到使命。它们仍保存在您的上传文件中。}}"
             },
             "cards": {
                 "ai": {
@@ -13935,6 +13959,13 @@
                     "lastFired": "上次触发：{date}",
                     "delete": "删除触发器 {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works 客户共享集群",
+                "internal": "Ever Works 内部集群（仅限管理员）",
+                "internalHint": "网站仓库必须位于 GitHub 上的 ever-works 组织中。",
+                "own": "自定义：粘贴您自己的 kubeconfig",
+                "ownHint": "请在下方粘贴您自己的 kubeconfig。"
             }
         },
         "templates": {
@@ -15821,6 +15852,8 @@
             "forbidden": "禁止：您没有权限执行此操作。",
             "serverError": "服务器错误：{message}",
             "unexpected": "发生了意外的服务器错误。",
+            "noAnswer": "服务器没有响应。请稍后重试。",
+            "noAnswerToChange": "服务器没有响应。请先确认更改是否已生效，然后再重试。",
             "apiError": "API 错误：{status} {statusText}",
             "loginFailed": "登录失败",
             "registerFailed": "注册失败",

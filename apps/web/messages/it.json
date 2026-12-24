@@ -3054,6 +3054,8 @@
                 "extraRepos": "Anche in",
                 "extraReposUpdateError": "Impossibile aggiornare i repository aggiuntivi",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Account eliminato",
+                "deletedAgentAuthor": "Agente eliminato",
                 "postFailed": "Impossibile inviare il messaggio. Riprova."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agente",
                 "skill": "Competenza",
                 "task": "Task"
-            }
+            },
+            "notAvailable": "Non puoi ancora iniziare da questo modello."
         },
         "catalogPage": {
             "title": "Cosa puoi fare",
@@ -6157,6 +6160,25 @@
                     "confirmed": "Pagamento confermato. Grazie.",
                     "settling": "Pagamento ricevuto. È ancora in fase di elaborazione; questa pagina lo mostrerà a breve.",
                     "licenceBody": "La tua licenza commerciale {name} è registrata su questo pagamento. Si applica all’installazione che gestisci tu; il tuo piano e i tuoi crediti su questo servizio in hosting restano invariati."
+                },
+                "refusals": {
+                    "paidPlan": "I piani a pagamento si attivano tramite la fatturazione e non puoi assegnarteli autonomamente.",
+                    "changesOff": "Il cambio di piano non è disponibile su questa installazione.",
+                    "planNotFound": "Piano non trovato.",
+                    "cardPaymentsOff": "I pagamenti con carta non sono ancora attivi su questa installazione.",
+                    "packGone": "Quel pacchetto di crediti non è più disponibile.",
+                    "planNotForSale": "Quel piano non è disponibile per l'acquisto.",
+                    "rechargeNeedsCard": "Aggiungi un metodo di pagamento prima di attivare la ricarica automatica.",
+                    "rechargeInvalid": "Queste impostazioni della ricarica automatica non sono valide.",
+                    "paygNeedsCard": "Aggiungi un metodo di pagamento prima di attivare il pagamento a consumo.",
+                    "capOutOfRange": "Quel limite mensile non rientra nell'intervallo consentito.",
+                    "seatsInUse": "Sono meno posti di quelli che usi già.",
+                    "seatsNotSold": "Questo piano non offre posti aggiuntivi.",
+                    "nothingToCancel": "Non c'è alcun abbonamento attivo da annullare.",
+                    "alreadyEnded": "Questo abbonamento è già terminato.",
+                    "noBillingAccount": "Non c'è ancora un account di fatturazione da gestire.",
+                    "methodGone": "Quel metodo di pagamento non è più disponibile.",
+                    "lastMethod": "Aggiungi un altro metodo di pagamento prima di rimuovere l'ultimo in un piano a pagamento."
                 }
             },
             "usage": {
@@ -8228,7 +8250,8 @@
                     "article": "Articolo",
                     "extendedAnalysis": "Analisi estesa",
                     "sources": "Fonti"
-                }
+                },
+                "notAWebAddress": "Non è un indirizzo web, quindi non si apre."
             },
             "history": {
                 "title": "Cronologia generazioni",
@@ -11940,7 +11963,8 @@
                 "ideaCreated": "Idea aggiunta",
                 "submitError": "La creazione non è riuscita. Riprova.",
                 "agentDraft": "Apertura della configurazione dell’agente: completala per crearlo.",
-                "taskDraft": "Apertura della configurazione del Task: completala per crearlo."
+                "taskDraft": "Apertura della configurazione del Task: completala per crearlo.",
+                "attachmentsNotLinked": "{count, plural, one {Non è stato possibile collegare # allegato alla missione. È ancora salvato tra i tuoi caricamenti.} many {Non è stato possibile collegare # di allegati alla missione. Sono ancora salvati tra i tuoi caricamenti.} other {Non è stato possibile collegare # allegati alla missione. Sono ancora salvati tra i tuoi caricamenti.}}"
             },
             "cards": {
                 "ai": {
@@ -13935,6 +13959,13 @@
                     "lastFired": "ultima attivazione: {date}",
                     "delete": "Elimina il trigger {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cluster condiviso di Ever Works per i clienti",
+                "internal": "Cluster interno di Ever Works (solo amministratori)",
+                "internalHint": "Il repository del sito web deve trovarsi nell'organizzazione ever-works su GitHub.",
+                "own": "Personale: incolla il tuo kubeconfig",
+                "ownHint": "Incolla qui sotto il tuo kubeconfig."
             }
         },
         "templates": {
@@ -15821,6 +15852,8 @@
             "forbidden": "Proibito: Non hai il permesso di eseguire questa azione.",
             "serverError": "Errore server: {message}",
             "unexpected": "Si è verificato un errore server imprevisto.",
+            "noAnswer": "Il server non ha risposto. Riprova tra un momento.",
+            "noAnswerToChange": "Il server non ha risposto. Controlla se la tua modifica c'è prima di riprovare.",
             "apiError": "Errore API: {status} {statusText}",
             "loginFailed": "Accesso fallito",
             "registerFailed": "Registrazione fallita",

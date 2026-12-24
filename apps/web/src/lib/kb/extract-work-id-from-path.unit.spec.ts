@@ -34,6 +34,13 @@ describe('extractWorkIdFromPath (row 35e)', () => {
         expect(extractWorkIdFromPath('/works/work-abc/kb/brand/voice')).toBe('work-abc');
     });
 
+    it('extracts the Work id inside an Organization', () => {
+        expect(extractWorkIdFromPath('/org/balcony-club/works/work-abc')).toBe('work-abc');
+        expect(extractWorkIdFromPath('/org/balcony-club/works/work-abc/kb/brand')).toBe('work-abc');
+        expect(extractWorkIdFromPath('/org/balcony-club/works')).toBeNull();
+        expect(extractWorkIdFromPath('/org/balcony-club/tasks')).toBeNull();
+    });
+
     it('still accepts the legacy locale-prefixed shape /<locale>/works/:id/...', () => {
         // Older bookmarks redirect via the proxy, but render-time
         // `usePathname()` may still see the legacy shape for a tick.

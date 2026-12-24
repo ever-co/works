@@ -3054,6 +3054,8 @@
                 "extraRepos": "追加のリポジトリ",
                 "extraReposUpdateError": "追加のリポジトリを更新できませんでした",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "削除されたアカウント",
+                "deletedAgentAuthor": "削除されたエージェント",
                 "postFailed": "メッセージを送信できませんでした。もう一度お試しください。"
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "エージェント",
                 "skill": "スキル",
                 "task": "タスク"
-            }
+            },
+            "notAvailable": "このテンプレートからはまだ開始できません。"
         },
         "catalogPage": {
             "title": "できること",
@@ -6157,6 +6160,25 @@
                     "confirmed": "お支払いが確認されました。ありがとうございます。",
                     "settling": "お支払いを受け付けました。現在処理中のため、まもなくこのページに反映されます。",
                     "licenceBody": "{name} 商用ライセンスは、このお支払いに紐づけて記録されました。ご自身で運用するデプロイに適用され、このホスト型サービスのプランとクレジットは変わりません。"
+                },
+                "refusals": {
+                    "paidPlan": "有料プランは請求手続きで有効になり、ご自身で割り当てることはできません。",
+                    "changesOff": "この環境ではプランを変更できません。",
+                    "planNotFound": "プランが見つかりません。",
+                    "cardPaymentsOff": "この環境ではカード決済がまだ有効になっていません。",
+                    "packGone": "そのクレジットパックは現在ご利用いただけません。",
+                    "planNotForSale": "そのプランは購入できません。",
+                    "rechargeNeedsCard": "自動チャージを有効にする前に、支払い方法を追加してください。",
+                    "rechargeInvalid": "その自動チャージの設定は無効です。",
+                    "paygNeedsCard": "従量課金を有効にする前に、支払い方法を追加してください。",
+                    "capOutOfRange": "その月額上限は許可された範囲外です。",
+                    "seatsInUse": "すでに使用中のシート数を下回っています。",
+                    "seatsNotSold": "このプランでは追加シートを購入できません。",
+                    "nothingToCancel": "キャンセルできる有効なサブスクリプションがありません。",
+                    "alreadyEnded": "このサブスクリプションはすでに終了しています。",
+                    "noBillingAccount": "管理できる請求アカウントがまだありません。",
+                    "methodGone": "その支払い方法は利用できなくなりました。",
+                    "lastMethod": "有料プランでは、最後の支払い方法を削除する前に別の方法を追加してください。"
                 }
             },
             "usage": {
@@ -8228,7 +8250,8 @@
                     "article": "記事",
                     "extendedAnalysis": "拡張分析",
                     "sources": "ソース"
-                }
+                },
+                "notAWebAddress": "ウェブアドレスではないため、開きません。"
             },
             "history": {
                 "title": "生成履歴",
@@ -11940,7 +11963,8 @@
                 "ideaCreated": "アイデアを追加しました",
                 "submitError": "作成できませんでした。もう一度お試しください。",
                 "agentDraft": "エージェントの設定を開いています。完了すると作成されます。",
-                "taskDraft": "タスクの設定を開いています。完了すると作成されます。"
+                "taskDraft": "タスクの設定を開いています。完了すると作成されます。",
+                "attachmentsNotLinked": "{count, plural, other {# 件の添付ファイルをミッションにリンクできませんでした。ファイルはアップロードに保存されています。}}"
             },
             "cards": {
                 "ai": {
@@ -13935,6 +13959,13 @@
                     "lastFired": "最終実行: {date}",
                     "delete": "トリガー {name} を削除"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works の顧客向け共有クラスター",
+                "internal": "Ever Works の内部クラスター（管理者のみ）",
+                "internalHint": "ウェブサイトのリポジトリは GitHub の ever-works 組織に置く必要があります。",
+                "own": "カスタム: ご自身の kubeconfig を貼り付け",
+                "ownHint": "ご自身の kubeconfig を下に貼り付けてください。"
             }
         },
         "templates": {
@@ -15821,6 +15852,8 @@
             "forbidden": "禁止: この操作を実行する権限がありません。",
             "serverError": "サーバーエラー: {message}",
             "unexpected": "予期しないサーバーエラーが発生しました。",
+            "noAnswer": "サーバーから応答がありませんでした。しばらくしてからもう一度お試しください。",
+            "noAnswerToChange": "サーバーから応答がありませんでした。もう一度お試しになる前に、変更が反映されているかご確認ください。",
             "apiError": "APIエラー: {status} {statusText}",
             "loginFailed": "ログインに失敗しました",
             "registerFailed": "登録に失敗しました",

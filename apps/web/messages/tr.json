@@ -3054,6 +3054,8 @@
                 "extraRepos": "Ayrıca şurada",
                 "extraReposUpdateError": "Ek depolar güncellenemedi",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Silinmiş hesap",
+                "deletedAgentAuthor": "Silinmiş ajan",
                 "postFailed": "Mesaj gönderilemedi. Tekrar deneyin."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Ajan",
                 "skill": "Yetenek",
                 "task": "Görev"
-            }
+            },
+            "notAvailable": "Bu şablonla henüz başlayamazsınız."
         },
         "catalogPage": {
             "title": "Neler yapabilirsiniz",
@@ -6157,6 +6160,25 @@
                     "confirmed": "Ödeme onaylandı, teşekkürler.",
                     "settling": "Ödeme alındı. İşlem hâlâ tamamlanıyor; bu sayfa kısa süre içinde bunu yansıtacak.",
                     "licenceBody": "{name} ticari lisansınız bu ödemeyle kaydedildi. Lisans, kendi çalıştırdığınız dağıtım için geçerlidir; bu barındırılan hizmetteki planınız ve kredileriniz değişmedi."
+                },
+                "refusals": {
+                    "paidPlan": "Ücretli planlar faturalandırma üzerinden etkinleştirilir, bunları kendinize atayamazsınız.",
+                    "changesOff": "Bu kurulumda plan değişikliği yapılamaz.",
+                    "planNotFound": "Plan bulunamadı.",
+                    "cardPaymentsOff": "Bu kurulumda kartla ödeme henüz etkin değil.",
+                    "packGone": "Bu kredi paketi artık sunulmuyor.",
+                    "planNotForSale": "Bu plan satın alınamaz.",
+                    "rechargeNeedsCard": "Otomatik yüklemeyi etkinleştirmeden önce bir ödeme yöntemi ekleyin.",
+                    "rechargeInvalid": "Bu otomatik yükleme ayarları geçerli değil.",
+                    "paygNeedsCard": "Kullandıkça öde seçeneğini etkinleştirmeden önce bir ödeme yöntemi ekleyin.",
+                    "capOutOfRange": "Bu aylık üst sınır izin verilen aralığın dışında.",
+                    "seatsInUse": "Bu sayı, kullanmakta olduğunuz koltuklardan az.",
+                    "seatsNotSold": "Bu planda ek koltuk satılmaz.",
+                    "nothingToCancel": "İptal edilecek etkin bir abonelik yok.",
+                    "alreadyEnded": "Bu abonelik zaten sona erdi.",
+                    "noBillingAccount": "Henüz yönetilecek bir fatura hesabı yok.",
+                    "methodGone": "Bu ödeme yöntemi artık kullanılamıyor.",
+                    "lastMethod": "Ücretli bir planda son ödeme yöntemini kaldırmadan önce başka bir yöntem ekleyin."
                 }
             },
             "usage": {
@@ -8228,7 +8250,8 @@
                     "article": "Makale",
                     "extendedAnalysis": "Genişletilmiş Analiz",
                     "sources": "Kaynaklar"
-                }
+                },
+                "notAWebAddress": "Bu bir web adresi değil, bu yüzden açılmaz."
             },
             "history": {
                 "title": "Oluşturma Geçmişi",
@@ -11940,7 +11963,8 @@
                 "ideaCreated": "Fikir eklendi",
                 "submitError": "Oluşturulamadı. Lütfen yeniden deneyin.",
                 "agentDraft": "Ajan kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
-                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın."
+                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
+                "attachmentsNotLinked": "{count, plural, one {# ek Misyona bağlanamadı. Yüklemelerinizde kayıtlı kalır.} other {# ek Misyona bağlanamadı. Yüklemelerinizde kayıtlı kalırlar.}}"
             },
             "cards": {
                 "ai": {
@@ -13935,6 +13959,13 @@
                     "lastFired": "son tetiklenme: {date}",
                     "delete": "{name} tetikleyicisini sil"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works'ün paylaşılan müşteri kümesi",
+                "internal": "Ever Works'ün iç kümesi (yalnızca yöneticiler)",
+                "internalHint": "Web sitesinin deposu, GitHub'daki ever-works organizasyonunda olmalıdır.",
+                "own": "Özel: kendi kubeconfig dosyanızı yapıştırın",
+                "ownHint": "Kendi kubeconfig dosyanızı aşağıya yapıştırın."
             }
         },
         "templates": {
@@ -15821,6 +15852,8 @@
             "forbidden": "Yasak: Bu eylemi gerçekleştirmek için izniniz yok.",
             "serverError": "Sunucu hatası: {message}",
             "unexpected": "Beklenmeyen sunucu hatası oluştu.",
+            "noAnswer": "Sunucu yanıt vermedi. Biraz sonra tekrar deneyin.",
+            "noAnswerToChange": "Sunucu yanıt vermedi. Tekrar denemeden önce değişikliğinizin kaydedilip kaydedilmediğini kontrol edin.",
             "apiError": "API Hatası: {status} {statusText}",
             "loginFailed": "Oturum açma başarısız",
             "registerFailed": "Kayıt başarısız",

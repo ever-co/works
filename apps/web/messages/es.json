@@ -3085,6 +3085,8 @@
                 "extraRepos": "También en",
                 "extraReposUpdateError": "No se pudieron actualizar los repositorios adicionales",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Cuenta eliminada",
+                "deletedAgentAuthor": "Agente eliminado",
                 "postFailed": "No se pudo enviar el mensaje. Inténtalo de nuevo."
             },
             "recurring": {
@@ -3923,7 +3925,8 @@
                 "agent": "Agente",
                 "skill": "Habilidad",
                 "task": "Tarea"
-            }
+            },
+            "notAvailable": "Todavía no puedes empezar desde esta plantilla."
         },
         "catalogPage": {
             "title": "Qué puedes hacer",
@@ -6398,6 +6401,25 @@
                     "confirmed": "Pago confirmado. Gracias.",
                     "settling": "Pago recibido. Aún se está procesando; esta página lo reflejará en breve.",
                     "licenceBody": "Tu licencia comercial {name} quedó registrada con este pago. Se aplica a la instalación que gestionas tú; tu plan y tus créditos en este servicio alojado no cambian."
+                },
+                "refusals": {
+                    "paidPlan": "Los planes de pago se activan mediante la facturación y no puedes asignártelos.",
+                    "changesOff": "Los cambios de plan no están disponibles en esta instalación.",
+                    "planNotFound": "No se encontró el plan.",
+                    "cardPaymentsOff": "Los pagos con tarjeta aún no están habilitados en esta instalación.",
+                    "packGone": "Ese paquete de créditos ya no está disponible.",
+                    "planNotForSale": "Ese plan no está disponible para la compra.",
+                    "rechargeNeedsCard": "Añade un método de pago antes de activar la recarga automática.",
+                    "rechargeInvalid": "Esa configuración de recarga automática no es válida.",
+                    "paygNeedsCard": "Añade un método de pago antes de activar el pago por uso.",
+                    "capOutOfRange": "Ese límite mensual está fuera del rango permitido.",
+                    "seatsInUse": "Son menos asientos de los que ya usas.",
+                    "seatsNotSold": "Este plan no ofrece asientos adicionales.",
+                    "nothingToCancel": "No hay ninguna suscripción activa que cancelar.",
+                    "alreadyEnded": "Esta suscripción ya ha finalizado.",
+                    "noBillingAccount": "Todavía no hay ninguna cuenta de facturación que gestionar.",
+                    "methodGone": "Ese método de pago ya no está disponible.",
+                    "lastMethod": "Añade otro método de pago antes de quitar el último en un plan de pago."
                 }
             },
             "usage": {
@@ -8469,7 +8491,8 @@
                     "article": "Artículo",
                     "extendedAnalysis": "Análisis extendido",
                     "sources": "Fuentes"
-                }
+                },
+                "notAWebAddress": "No es una dirección web, por eso no se abre."
             },
             "history": {
                 "title": "Historial de generación",
@@ -12181,7 +12204,8 @@
                 "ideaCreated": "Idea añadida",
                 "agentDraft": "Abriendo la configuración del Agente — termina para crear.",
                 "taskDraft": "Abriendo la configuración de la Tarea — termina para crear.",
-                "submitError": "No se pudo crear. Inténtalo de nuevo."
+                "submitError": "No se pudo crear. Inténtalo de nuevo.",
+                "attachmentsNotLinked": "{count, plural, one {No se pudo vincular # archivo adjunto a la misión. Sigue guardado en tus archivos subidos.} many {No se pudieron vincular # de archivos adjuntos a la misión. Siguen guardados en tus archivos subidos.} other {No se pudieron vincular # archivos adjuntos a la misión. Siguen guardados en tus archivos subidos.}}"
             },
             "cards": {
                 "ai": {
@@ -14175,6 +14199,13 @@
                     "lastFired": "último disparo: {date}",
                     "delete": "Eliminar el disparador {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Clúster compartido de Ever Works para clientes",
+                "internal": "Clúster interno de Ever Works (solo administradores)",
+                "internalHint": "El repositorio del sitio web debe estar en la organización ever-works de GitHub.",
+                "own": "Propio: pega tu kubeconfig",
+                "ownHint": "Pega tu kubeconfig a continuación."
             }
         },
         "templates": {
@@ -15820,6 +15851,8 @@
             "forbidden": "Prohibido: No tienes permiso para realizar esta acción.",
             "serverError": "Error del servidor: {message}",
             "unexpected": "Ocurrió un error inesperado del servidor.",
+            "noAnswer": "El servidor no respondió. Inténtalo de nuevo en un momento.",
+            "noAnswerToChange": "El servidor no respondió. Comprueba si tu cambio está ahí antes de intentarlo de nuevo.",
             "apiError": "Error de API: {status} {statusText}",
             "loginFailed": "Fallo al iniciar sesión",
             "registerFailed": "Fallo al registrarse",

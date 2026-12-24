@@ -8,6 +8,7 @@ import type { AuthUser, JwtPayload } from './middleware';
 import { removeAuthAccessCookies } from './cookies';
 import { rememberEverIdSignOut } from './ever-id-signed-out';
 import { getDemoConfig } from '../feature-flags/demo';
+import { NoAnswerError } from '../no-answer-error';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '../constants';
 
@@ -135,7 +136,8 @@ async function clearAuthCookieOnUnauthorized(
 // error responses that arrive as ApiResponseError. When the API is unreachable
 // we treat the session as unauthenticated rather than crashing the render.
 function isNetworkError(error: unknown): boolean {
-    return error instanceof TypeError && error.message === 'fetch failed';
+    const original = error instanceof NoAnswerError ? error.cause : error;
+    return original instanceof TypeError && original.message === 'fetch failed';
 }
 
 const getAuthFromCookieImpl = async (redirectOnDemoExpiry: boolean): Promise<AuthUser | null> => {

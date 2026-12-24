@@ -3085,6 +3085,8 @@
                 "extraRepos": "Auch in",
                 "extraReposUpdateError": "Die zusätzlichen Repositorys konnten nicht aktualisiert werden",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Gelöschtes Konto",
+                "deletedAgentAuthor": "Gelöschter Agent",
                 "postFailed": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
             },
             "recurring": {
@@ -3923,7 +3925,8 @@
                 "agent": "Agent",
                 "skill": "Fähigkeit",
                 "task": "Aufgabe"
-            }
+            },
+            "notAvailable": "Mit dieser Vorlage können Sie noch nicht beginnen."
         },
         "catalogPage": {
             "title": "Was Sie tun können",
@@ -6398,6 +6401,25 @@
                     "confirmed": "Zahlung bestätigt. Vielen Dank.",
                     "settling": "Zahlung eingegangen. Sie wird noch verbucht; diese Seite zeigt sie in Kürze an.",
                     "licenceBody": "Ihre kommerzielle Lizenz {name} ist mit dieser Zahlung erfasst. Sie gilt für die Installation, die Sie selbst betreiben. Ihr Plan und Ihre Credits in diesem gehosteten Dienst bleiben unverändert."
+                },
+                "refusals": {
+                    "paidPlan": "Kostenpflichtige Pläne werden über die Abrechnung aktiviert und können nicht selbst zugewiesen werden.",
+                    "changesOff": "Planwechsel sind auf dieser Installation nicht verfügbar.",
+                    "planNotFound": "Plan nicht gefunden.",
+                    "cardPaymentsOff": "Kartenzahlungen sind auf dieser Installation noch nicht aktiviert.",
+                    "packGone": "Dieses Guthabenpaket ist nicht mehr verfügbar.",
+                    "planNotForSale": "Dieser Plan kann nicht gekauft werden.",
+                    "rechargeNeedsCard": "Fügen Sie eine Zahlungsmethode hinzu, bevor Sie die automatische Aufladung aktivieren.",
+                    "rechargeInvalid": "Diese Einstellungen für die automatische Aufladung sind ungültig.",
+                    "paygNeedsCard": "Fügen Sie eine Zahlungsmethode hinzu, bevor Sie die nutzungsabhängige Abrechnung aktivieren.",
+                    "capOutOfRange": "Diese monatliche Obergrenze liegt außerhalb des zulässigen Bereichs.",
+                    "seatsInUse": "Das sind weniger Plätze, als Sie bereits nutzen.",
+                    "seatsNotSold": "Dieser Plan bietet keine zusätzlichen Plätze an.",
+                    "nothingToCancel": "Es gibt kein aktives Abonnement, das gekündigt werden kann.",
+                    "alreadyEnded": "Dieses Abonnement ist bereits beendet.",
+                    "noBillingAccount": "Es gibt noch kein Abrechnungskonto, das Sie verwalten können.",
+                    "methodGone": "Diese Zahlungsmethode ist nicht mehr verfügbar.",
+                    "lastMethod": "Fügen Sie eine andere Zahlungsmethode hinzu, bevor Sie bei einem kostenpflichtigen Plan die letzte entfernen."
                 }
             },
             "usage": {
@@ -8469,7 +8491,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Erweiterte Analyse",
                     "sources": "Quellen"
-                }
+                },
+                "notAWebAddress": "Das ist keine Webadresse, deshalb lässt sie sich nicht öffnen."
             },
             "history": {
                 "title": "Generierungsverlauf",
@@ -12181,7 +12204,8 @@
                 "ideaCreated": "Idee hinzugefügt",
                 "agentDraft": "Agenteneinstellung wird geöffnet — zum Erstellen fertigstellen.",
                 "taskDraft": "Aufgabeneinstellung wird geöffnet — zum Erstellen fertigstellen.",
-                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut."
+                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut.",
+                "attachmentsNotLinked": "{count, plural, one {# Anhang konnte nicht mit der Mission verknüpft werden. Er bleibt in Ihren Uploads gespeichert.} other {# Anhänge konnten nicht mit der Mission verknüpft werden. Sie bleiben in Ihren Uploads gespeichert.}}"
             },
             "cards": {
                 "ai": {
@@ -14175,6 +14199,13 @@
                     "lastFired": "zuletzt ausgelöst: {date}",
                     "delete": "Auslöser {name} löschen"
                 }
+            },
+            "clusterSource": {
+                "shared": "Gemeinsamer Kunden-Cluster von Ever Works",
+                "internal": "Interner Cluster von Ever Works (nur für Admins)",
+                "internalHint": "Das Repository der Website muss in der GitHub-Organisation ever-works liegen.",
+                "own": "Eigener Cluster: eigene kubeconfig einfügen",
+                "ownHint": "Fügen Sie unten Ihre eigene kubeconfig ein."
             }
         },
         "templates": {
@@ -15820,6 +15851,8 @@
             "forbidden": "Verboten: Sie haben keine Berechtigung für diese Aktion.",
             "serverError": "Serverfehler: {message}",
             "unexpected": "Unerwarteter Serverfehler aufgetreten.",
+            "noAnswer": "Der Server hat nicht geantwortet. Versuchen Sie es gleich noch einmal.",
+            "noAnswerToChange": "Der Server hat nicht geantwortet. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
             "apiError": "API-Fehler: {status} {statusText}",
             "loginFailed": "Anmeldung fehlgeschlagen",
             "registerFailed": "Registrierung fehlgeschlagen",
