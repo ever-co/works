@@ -64,14 +64,20 @@ export class SessionNeedsYouProducer implements NeedsALookProducer, OnModuleInit
             if (!node) continue;
             try {
                 const attention = row.attention ? parseFleetSessionAttention(row.attention) : null;
-                let who = PROVIDER_NAMES[row.provider] ?? 'A session';
+                let provider: string | undefined = PROVIDER_NAMES[row.provider];
+                let who = provider ?? 'A session';
+                let agent: string | undefined;
                 if (row.kind === 'agent' && row.agentId && this.agents) {
                     let name = agentNames.get(row.agentId);
                     if (name === undefined) {
                         name = (await this.agents.findById(row.agentId))?.name ?? '';
                         agentNames.set(row.agentId, name);
                     }
-                    if (name) who = `${name} (Agent)`;
+                    if (name) {
+                        who = `${name} (Agent)`;
+                        agent = name;
+                        provider = undefined;
+                    }
                 }
                 const ownerView = node.viewerRole === undefined || node.viewerRole === 'owner';
                 const prompt = ownerView && attention?.prompt ? ` · "${attention.prompt}"` : '';
@@ -82,6 +88,15 @@ export class SessionNeedsYouProducer implements NeedsALookProducer, OnModuleInit
                     kind: 'session-needs-you',
                     title: `${who} waiting for you on ${node.name}${prompt}`,
                     detail: row.title,
+                    message: {
+                        code: 'session-waiting',
+                        facts: {
+                            name: node.name,
+                            agent,
+                            provider,
+                            prompt: ownerView ? attention?.prompt : undefined,
+                        },
+                    },
                     action: {
                         label: 'Answer',
                         route: `/fleet/sessions/${encodeURIComponent(row.id)}`,
@@ -119,6 +134,10 @@ export class SessionNeedsYouProducer implements NeedsALookProducer, OnModuleInit
                 kind: 'session-unconfirmed',
                 title: `${node.name} restarted — ${entry.count} ${entry.count === 1 ? 'session' : 'sessions'} ended without a result`,
                 detail: 'Their last screens are kept on the computer’s Sessions tab.',
+                message: {
+                    code: 'sessions-ended',
+                    facts: { name: node.name, count: entry.count },
+                },
                 action: {
                     label: 'Open',
                     route: `/fleet/computers/${encodeURIComponent(nodeId)}?tab=sessions`,

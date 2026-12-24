@@ -2190,7 +2190,7 @@
                 "capHint": "Uruchomienia rozpoczęte po tym, jak wydatki tego agenta osiągną limit, są zatrzymywane do początku następnego okresu.",
                 "saveCap": "Zapisz limit",
                 "removeCap": "Usuń limit",
-                "capInvalid": "Wpisz kwotę 0 lub większą, na przykład 50.00.",
+                "capInvalid": "Wpisz kwotę 0 lub większą, na przykład 50,00.",
                 "capSaved": "Limit wydatków zapisany",
                 "capRemoved": "Limit wydatków usunięty",
                 "capSaveFailed": "Nie udało się zapisać limitu wydatków. Spróbuj ponownie.",
@@ -3053,7 +3053,8 @@
                 "openAgent": "Otwórz tego Agenta",
                 "extraRepos": "Także w",
                 "extraReposUpdateError": "Nie udało się zaktualizować dodatkowych repozytoriów",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
             },
             "recurring": {
                 "section": "Cykliczne harmonogramy",
@@ -5495,7 +5496,8 @@
                     "tasks": "Zadania",
                     "taskChat": "Wątki czatu zadań",
                     "taskChatNote": "Wątki czatu mogą znacznie zwiększyć rozmiar. Włączaj je tylko wtedy, gdy ich potrzebujesz.",
-                    "knowledgeBaseNote": "Dokumenty z bazy wiedzy nie są częścią eksportu."
+                    "knowledgeBaseNote": "Dokumenty z bazy wiedzy nie są częścią eksportu.",
+                    "knowledgeBaseSyncNote": "Dokumenty z bazy wiedzy nie są częścią synchronizacji."
                 },
                 "exportButton": "Eksportuj dane",
                 "exporting": "Eksportowanie...",
@@ -5520,6 +5522,8 @@
                     "agents": "Agenci",
                     "skills": "Umiejętności",
                     "tasks": "Zadania",
+                    "willBeSkipped": "Do pominięcia: {count}",
+                    "skippedReason": "Pomijamy Agenta lub Umiejętność, gdy Twoje konto używa już tej krótkiej nazwy. Pomijamy też Umiejętność, która należała tylko do części konta, na przykład do jednego Work.",
                     "version": "Wersja formatu",
                     "missingPlugins": "Te wtyczki nie są zainstalowane i zostaną pominięte",
                     "conflicts": "Konflikty identyfikatorów",
@@ -5535,6 +5539,7 @@
                     "importSuccess": "Dane zaimportowane pomyślnie",
                     "importFailed": "Import zakończony z błędami",
                     "importError": "Nie udało się zaimportować danych",
+                    "applyUnanswered": "Serwer nie odpowiedział. Import może nadal trwać: sprawdź swoje Works i zadania, zanim ponownie zaimportujesz ten plik.",
                     "cancel": "Anuluj",
                     "done": "Gotowe",
                     "validationErrors": "Błędy walidacji",
@@ -7651,7 +7656,16 @@
                 "warningsTitle": "Zakończono z ostrzeżeniami",
                 "viewDetails": "Wyświetl szczegóły generowania",
                 "syncErrorLabel": "Błąd synchronizacji",
-                "syncErrorTitle": "Synchronizacja konfiguracji nie powiodła się"
+                "syncErrorTitle": "Synchronizacja konfiguracji nie powiodła się",
+                "actions": {
+                    "configureAi": "Skonfiguruj dostawcę AI",
+                    "connectGithub": "Połącz GitHub",
+                    "updateGit": "Zmień ustawienia Git",
+                    "viewBudgets": "Zobacz zużycie i budżety",
+                    "openPlugins": "Przejdź do wtyczek"
+                },
+                "copy": "Skopiuj błąd",
+                "copied": "Skopiowano!"
             }
         },
         "workList": {
@@ -8805,6 +8819,14 @@
                         "rowErrors": "Błędy w wierszach",
                         "rowError": "<strong>Wiersz {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Eksport",
+                    "exporting": "Eksportowanie…",
+                    "downloadingCsv": "Pobieranie CSV…",
+                    "downloadingExcel": "Pobieranie pliku Excel…",
+                    "failed": "Eksport nie powiódł się",
+                    "failedWith": "Eksport nie powiódł się: {reason}"
                 }
             },
             "generator": {
@@ -9340,7 +9362,7 @@
                         "removeButton": "Usuń",
                         "rowSpend": "Wydano {spent} z {cap} ({percent}%)",
                         "overageSuffix": " · przekroczenie dozwolone",
-                        "errorPositive": "Wpisz dodatnią wartość limitu (np. 50.00).",
+                        "errorPositive": "Wpisz dodatnią wartość limitu (np. 50,00).",
                         "createSuccess": "Utworzono budżet globalny",
                         "createError": "Nie udało się utworzyć budżetu globalnego",
                         "updateSuccess": "Zaktualizowano budżet globalny",
@@ -10007,7 +10029,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Wczytywanie statusu wdrożenia...",
-                    "openWebsite": "Otwórz stronę"
+                    "openWebsite": "Otwórz stronę",
+                    "states": {
+                        "initializing": {
+                            "title": "Przygotowywanie wdrożenia",
+                            "message": "Trwa przygotowywanie środowiska wdrożenia."
+                        },
+                        "queued": {
+                            "title": "W kolejce",
+                            "message": "Oczekiwanie na rozpoczęcie przepływu pracy wdrożenia."
+                        },
+                        "building": {
+                            "title": "Budowanie",
+                            "message": "Trwa budowanie obrazu kontenera i wysyłanie go do rejestru."
+                        },
+                        "ready": {
+                            "title": "Wdrożono pomyślnie",
+                            "message": "Twoja strona jest już dostępna."
+                        },
+                        "error": {
+                            "title": "Wdrożenie nie powiodło się",
+                            "message": "Przepływ pracy wdrożenia zakończył się błędem. Szczegóły znajdziesz w logach GitHub Actions w repozytorium strony."
+                        },
+                        "canceled": {
+                            "title": "Wdrożenie anulowane",
+                            "message": "Wdrożenie zostało anulowane."
+                        },
+                        "timeout": {
+                            "title": "Przekroczono czas wdrożenia",
+                            "message": "Wdrożenie trwało zbyt długo. Klaster może nadal wprowadzać zmiany."
+                        },
+                        "unknown": {
+                            "title": "Nieznany status",
+                            "message": "Brak ostatnich wdrożeń."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Brak dostawcy wdrożenia",
@@ -10623,7 +10679,9 @@
                         "deleteConfirmInstruction": "Wpisz „{name}”, aby potwierdzić. Tego nie można cofnąć.",
                         "deleteConfirmInput": "Nazwa dokumentu",
                         "deleteCancel": "Anuluj",
-                        "deleteConfirm": "Usuń"
+                        "deleteConfirm": "Usuń",
+                        "duplicateFailed": "Nie udało się zduplikować dokumentu. Spróbuj ponownie.",
+                        "copyFailed": "Nie udało się skopiować do schowka"
                     },
                     "search": {
                         "placeholder": "Szukaj dokumentów w bazie wiedzy…",
@@ -12307,7 +12365,8 @@
                     "showingOrgRepos": "Pokazuję repozytoria dla {org}",
                     "errors": {
                         "fetchFailed": "Nie udało się załadować repozytoriów"
-                    }
+                    },
+                    "noDescription": "Brak opisu"
                 },
                 "chooseMode": {
                     "title": "Wybierz metodę importu",
@@ -15931,7 +15990,12 @@
             "increment": "Zwiększ",
             "decrement": "Zmniejsz",
             "yes": "Tak",
-            "no": "Nie"
+            "no": "Nie",
+            "listLoadFailed": "Nie udało się wczytać tej listy. Spróbuj ponownie.",
+            "noMatches": "Brak wyników dla „{query}”",
+            "nothingToChoose": "Brak opcji do wyboru",
+            "customValue": "Wpisz własną wartość…",
+            "setValue": "Ustaw"
         },
         "theme": {
             "toggle": "Przełącz motyw",
@@ -16057,7 +16121,8 @@
                 "reading": "Odczytywanie pliku…",
                 "truncated": "Pokazano pierwsze {size} tego pliku.",
                 "unreadable": "Nie udało się odczytać tego pliku."
-            }
+            },
+            "dropHint": "Upuść pliki lub folder, aby je załączyć"
         },
         "uploadErrors": {
             "aborted": "Przesyłanie przerwane",
@@ -16584,6 +16649,7 @@
             "organizationHint": "Wszyscy w organizacji.",
             "saving": "Zapisywanie…",
             "error": "Nie udało się zmienić widoczności.",
+            "loading": "Wczytywanie widoczności…",
             "loadError": "Nie udało się wczytać widoczności."
         },
         "teams": {

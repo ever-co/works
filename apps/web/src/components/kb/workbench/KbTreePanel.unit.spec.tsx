@@ -79,6 +79,15 @@ describe('workbench KbTreePanel', () => {
         vi.restoreAllMocks();
     });
 
+    it('says that the list could not be loaded, never the status number', async () => {
+        (globalThis as { fetch: typeof fetch }).fetch = vi.fn(
+            async () => new Response('{}', { status: 503 }),
+        ) as unknown as typeof fetch;
+        render(<KbTreePanel workId="work-1" />);
+        const error = await screen.findByTestId('kb-workbench-tree-error');
+        expect(error.textContent).toBe('listLoadFailed');
+    });
+
     it('sends the Type and Source chips as `classes` / `sources`, the keys the API takes', async () => {
         // `?class=a&class=b` and any `?source=` are refused with 400 by
         // `KbDocumentQueryDto`; the repeatable facets are `classes` / `sources`.

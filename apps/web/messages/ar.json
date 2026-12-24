@@ -3084,7 +3084,8 @@
                 "openAgent": "فتح هذا الوكيل",
                 "extraRepos": "أيضًا في",
                 "extraReposUpdateError": "فشل تحديث المستودعات الإضافية",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "تعذّر إرسال الرسالة. حاول مرة أخرى."
             },
             "recurring": {
                 "section": "جدول متكرر",
@@ -5587,7 +5588,7 @@
                 "placementDescription": "مكان الوصول إلى تطبيقات Ever الأخرى. يُطبَّق على هذا المتصفح فقط.",
                 "placementSidebar": "الشريط الجانبي",
                 "placementHeader": "الشريط العلوي",
-                "placementRail": "الشريط الأيسر",
+                "placementRail": "الشريط الأيمن",
                 "placementSaveFailed": "لم يحفظ هذا المتصفح الاختيار. حاول مرة أخرى."
             },
             "githubApp": {
@@ -5736,7 +5737,8 @@
                     "tasks": "المهام",
                     "taskChat": "سلاسل محادثات المهام",
                     "taskChatNote": "قد تجعل سلاسل المحادثة الحجم أكبر بكثير. فعّلها فقط عندما تحتاج إليها.",
-                    "knowledgeBaseNote": "مستندات قاعدة المعرفة ليست جزءًا من التصدير."
+                    "knowledgeBaseNote": "مستندات قاعدة المعرفة ليست جزءًا من التصدير.",
+                    "knowledgeBaseSyncNote": "مستندات قاعدة المعرفة ليست جزءًا من المزامنة."
                 },
                 "exportButton": "تصدير البيانات",
                 "exporting": "جاري التصدير...",
@@ -5761,6 +5763,8 @@
                     "agents": "الوكلاء",
                     "skills": "المهارات",
                     "tasks": "المهام",
+                    "willBeSkipped": "سيتم تجاهل {count}",
+                    "skippedReason": "يُتجاهل الوكيل أو المهارة عندما يستخدم حسابك اسمه المختصر بالفعل. وتُتجاهل أيضًا المهارة التي كانت تخص جزءًا من الحساب فقط، مثل Work واحد.",
                     "version": "إصدار الصيغة",
                     "missingPlugins": "هذه الإضافات غير مثبتة وسيتم تجاهلها",
                     "conflicts": "تعارضات Slug",
@@ -5776,6 +5780,7 @@
                     "importSuccess": "تم استيراد البيانات بنجاح",
                     "importFailed": "اكتمل الاستيراد مع أخطاء",
                     "importError": "فشل في استيراد البيانات",
+                    "applyUnanswered": "لم يصل أي رد من الخادم. قد يكون الاستيراد لا يزال جاريًا: يرجى التحقق من Works والمهام قبل استيراد هذا الملف مرة أخرى.",
                     "cancel": "إلغاء",
                     "done": "تم",
                     "validationErrors": "أخطاء التحقق",
@@ -7892,7 +7897,16 @@
                 "warningsTitle": "اكتمل مع تحذيرات",
                 "viewDetails": "عرض تفاصيل الإنشاء",
                 "syncErrorLabel": "خطأ في المزامنة",
-                "syncErrorTitle": "فشل مزامنة الإعدادات"
+                "syncErrorTitle": "فشل مزامنة الإعدادات",
+                "actions": {
+                    "configureAi": "إعداد مزوّد الذكاء الاصطناعي",
+                    "connectGithub": "ربط GitHub",
+                    "updateGit": "تحديث إعدادات Git",
+                    "viewBudgets": "عرض الاستخدام والميزانيات",
+                    "openPlugins": "الانتقال إلى الإضافات"
+                },
+                "copy": "نسخ الخطأ",
+                "copied": "تم النسخ!"
             }
         },
         "workList": {
@@ -9046,6 +9060,14 @@
                         "rowErrors": "الأخطاء حسب الصف",
                         "rowError": "<strong>الصف {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "تصدير",
+                    "exporting": "جارٍ التصدير…",
+                    "downloadingCsv": "جارٍ تنزيل CSV…",
+                    "downloadingExcel": "جارٍ تنزيل Excel…",
+                    "failed": "فشل التصدير",
+                    "failedWith": "فشل التصدير: {reason}"
                 }
             },
             "generator": {
@@ -10248,7 +10270,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "تحميل حالة النشر...",
-                    "openWebsite": "فتح الموقع"
+                    "openWebsite": "فتح الموقع",
+                    "states": {
+                        "initializing": {
+                            "title": "جارٍ تجهيز النشر",
+                            "message": "جارٍ إعداد بيئة النشر."
+                        },
+                        "queued": {
+                            "title": "في قائمة الانتظار",
+                            "message": "في انتظار أن يبدأ سير عمل النشر."
+                        },
+                        "building": {
+                            "title": "جارٍ البناء",
+                            "message": "جارٍ بناء صورة الحاوية ورفعها إلى السجل."
+                        },
+                        "ready": {
+                            "title": "تم النشر بنجاح",
+                            "message": "موقعك متاح الآن."
+                        },
+                        "error": {
+                            "title": "فشل النشر",
+                            "message": "انتهى سير عمل النشر بخطأ. راجع سجلات GitHub Actions في مستودع الموقع لمعرفة التفاصيل."
+                        },
+                        "canceled": {
+                            "title": "أُلغي النشر",
+                            "message": "تم إلغاء النشر."
+                        },
+                        "timeout": {
+                            "title": "انتهت مهلة النشر",
+                            "message": "استغرق النشر وقتًا أطول من اللازم. قد لا يزال التحديث جاريًا على المجموعة."
+                        },
+                        "unknown": {
+                            "title": "الحالة غير معروفة",
+                            "message": "لا يوجد نشاط نشر حديث بعد."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "لا يوجد مزود نشر",
@@ -10864,7 +10920,9 @@
                         "deleteConfirmInstruction": "اكتب \"{name}\" للتأكيد. لا يمكن التراجع عن ذلك.",
                         "deleteConfirmInput": "اسم المستند",
                         "deleteCancel": "إلغاء",
-                        "deleteConfirm": "حذف"
+                        "deleteConfirm": "حذف",
+                        "duplicateFailed": "تعذّر تكرار المستند. حاول مرة أخرى.",
+                        "copyFailed": "تعذّر النسخ إلى الحافظة"
                     },
                     "search": {
                         "placeholder": "البحث في مستندات قاعدة المعرفة…",
@@ -12579,7 +12637,8 @@
                     "showingOrgRepos": "عرض مستودعات {org}",
                     "errors": {
                         "fetchFailed": "فشل في تحميل المستودعات"
-                    }
+                    },
+                    "noDescription": "لا يوجد وصف"
                 },
                 "chooseMode": {
                     "title": "اختيار طريقة الاستيراد",
@@ -15930,7 +15989,12 @@
             "increment": "زيادة",
             "decrement": "نقصان",
             "yes": "نعم",
-            "no": "لا"
+            "no": "لا",
+            "listLoadFailed": "تعذّر تحميل هذه القائمة. حاول مرة أخرى.",
+            "noMatches": "لا توجد نتائج مطابقة لـ «{query}»",
+            "nothingToChoose": "لا توجد خيارات متاحة",
+            "customValue": "أدخل قيمة مخصصة…",
+            "setValue": "تعيين"
         },
         "theme": {
             "toggle": "تبديل الثيم",
@@ -16056,7 +16120,8 @@
                 "reading": "جارٍ قراءة الملف…",
                 "truncated": "يُعرض أول {size} من هذا الملف.",
                 "unreadable": "تعذّرت قراءة هذا الملف."
-            }
+            },
+            "dropHint": "أفلت الملفات أو مجلدًا لإرفاقها"
         },
         "uploadErrors": {
             "aborted": "أُلغي الرفع",
@@ -16583,6 +16648,7 @@
             "organizationHint": "لكل من في المؤسسة.",
             "saving": "جارٍ الحفظ…",
             "error": "تعذّر تغيير الرؤية.",
+            "loading": "جارٍ تحميل الرؤية…",
             "loadError": "تعذّر تحميل الرؤية."
         },
         "teams": {

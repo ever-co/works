@@ -175,7 +175,7 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
                             variant={viewMode === 'grid' ? 'primary' : 'ghost'}
                             size="sm"
                             onClick={() => setViewMode('grid')}
-                            className="rounded-r-none"
+                            className="rounded-e-none"
                         >
                             <GridIcon className="w-3 h-3" />
                         </Button>
@@ -183,7 +183,7 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
                             variant={viewMode === 'list' ? 'primary' : 'ghost'}
                             size="sm"
                             onClick={() => setViewMode('list')}
-                            className="rounded-l-none"
+                            className="rounded-s-none"
                         >
                             <ListIcon className="w-4 h-4" />
                         </Button>
@@ -293,7 +293,7 @@ function VirtualizedItemsList({
                         key={virtualRow.key}
                         data-index={virtualRow.index}
                         className={cn(
-                            'absolute top-0 left-0 w-full',
+                            'absolute top-0 start-0 w-full',
                             viewMode === 'grid'
                                 ? 'grid @sm/main:grid-cols-2 @3xl/main:grid-cols-3 gap-4'
                                 : '',

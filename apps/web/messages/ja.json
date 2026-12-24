@@ -3053,7 +3053,8 @@
                 "openAgent": "このエージェントを開く",
                 "extraRepos": "追加のリポジトリ",
                 "extraReposUpdateError": "追加のリポジトリを更新できませんでした",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "メッセージを送信できませんでした。もう一度お試しください。"
             },
             "recurring": {
                 "section": "定期的なスケジュール",
@@ -5495,7 +5496,8 @@
                     "tasks": "タスク",
                     "taskChat": "タスクのチャットスレッド",
                     "taskChatNote": "チャットスレッドを含めるとサイズが大きく増えることがあります。必要なときだけオンにしてください。",
-                    "knowledgeBaseNote": "ナレッジベースのドキュメントはエクスポートに含まれません。"
+                    "knowledgeBaseNote": "ナレッジベースのドキュメントはエクスポートに含まれません。",
+                    "knowledgeBaseSyncNote": "ナレッジベースのドキュメントは同期に含まれません。"
                 },
                 "exportButton": "データをエクスポート",
                 "exporting": "エクスポート中...",
@@ -5520,6 +5522,8 @@
                     "agents": "エージェント",
                     "skills": "スキル",
                     "tasks": "タスク",
+                    "willBeSkipped": "{count} 件はスキップされます",
+                    "skippedReason": "アカウントですでに使われている短い名前のエージェントやスキルはスキップされます。アカウントの一部（たとえば 1 つの Work）だけに属していたスキルもスキップされます。",
                     "version": "フォーマット バージョン",
                     "missingPlugins": "これらのプラグインはインストールされておらず、スキップされます",
                     "conflicts": "スラグ競合",
@@ -5535,6 +5539,7 @@
                     "importSuccess": "データが正常にインポートされました",
                     "importFailed": "エラーでインポートが完了しました",
                     "importError": "データのインポートに失敗しました",
+                    "applyUnanswered": "サーバーから応答がありませんでした。インポートはまだ実行中の可能性があります。このファイルをもう一度インポートする前に、Works とタスクを確認してください。",
                     "cancel": "キャンセル",
                     "done": "完了",
                     "validationErrors": "検証エラー",
@@ -7651,7 +7656,16 @@
                 "warningsTitle": "警告付きで完了",
                 "viewDetails": "生成の詳細を表示",
                 "syncErrorLabel": "同期エラー",
-                "syncErrorTitle": "設定の同期に失敗しました"
+                "syncErrorTitle": "設定の同期に失敗しました",
+                "actions": {
+                    "configureAi": "AI プロバイダーを設定",
+                    "connectGithub": "GitHub を接続",
+                    "updateGit": "Git の設定を変更",
+                    "viewBudgets": "使用量と予算を表示",
+                    "openPlugins": "プラグインへ移動"
+                },
+                "copy": "エラーをコピー",
+                "copied": "コピーしました！"
             }
         },
         "workList": {
@@ -8805,6 +8819,14 @@
                         "rowErrors": "行ごとのエラー",
                         "rowError": "<strong>{row} 行目:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "エクスポート",
+                    "exporting": "エクスポート中…",
+                    "downloadingCsv": "CSV をダウンロード中…",
+                    "downloadingExcel": "Excel をダウンロード中…",
+                    "failed": "エクスポートに失敗しました",
+                    "failedWith": "エクスポートに失敗しました: {reason}"
                 }
             },
             "generator": {
@@ -10007,7 +10029,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "デプロイの状態を読み込み中...",
-                    "openWebsite": "ウェブサイトを開く"
+                    "openWebsite": "ウェブサイトを開く",
+                    "states": {
+                        "initializing": {
+                            "title": "デプロイを準備中",
+                            "message": "デプロイ環境を準備しています。"
+                        },
+                        "queued": {
+                            "title": "待機中",
+                            "message": "デプロイのワークフローが開始されるのを待っています。"
+                        },
+                        "building": {
+                            "title": "ビルド中",
+                            "message": "コンテナイメージをビルドし、レジストリに送信しています。"
+                        },
+                        "ready": {
+                            "title": "デプロイが完了しました",
+                            "message": "ウェブサイトが公開されました。"
+                        },
+                        "error": {
+                            "title": "デプロイに失敗しました",
+                            "message": "デプロイのワークフローがエラーで終了しました。詳しくは、ウェブサイトのリポジトリにある GitHub Actions のログをご確認ください。"
+                        },
+                        "canceled": {
+                            "title": "デプロイはキャンセルされました",
+                            "message": "デプロイはキャンセルされました。"
+                        },
+                        "timeout": {
+                            "title": "デプロイがタイムアウトしました",
+                            "message": "デプロイに時間がかかりすぎました。クラスターではまだ反映中の可能性があります。"
+                        },
+                        "unknown": {
+                            "title": "状態不明",
+                            "message": "最近のデプロイはまだありません。"
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "デプロイプロバイダーがありません",
@@ -10623,7 +10679,9 @@
                         "deleteConfirmInstruction": "確認のため「{name}」と入力してください。この操作は元に戻せません。",
                         "deleteConfirmInput": "ドキュメント名",
                         "deleteCancel": "キャンセル",
-                        "deleteConfirm": "削除"
+                        "deleteConfirm": "削除",
+                        "duplicateFailed": "ドキュメントを複製できませんでした。もう一度お試しください。",
+                        "copyFailed": "クリップボードにコピーできませんでした"
                     },
                     "search": {
                         "placeholder": "ナレッジベースのドキュメントを検索…",
@@ -12307,7 +12365,8 @@
                     "showingOrgRepos": "{org} のリポジトリを表示中",
                     "errors": {
                         "fetchFailed": "リポジトリの読み込みに失敗しました"
-                    }
+                    },
+                    "noDescription": "説明なし"
                 },
                 "chooseMode": {
                     "title": "インポート方法を選択",
@@ -15931,7 +15990,12 @@
             "increment": "増やす",
             "decrement": "減らす",
             "yes": "はい",
-            "no": "いいえ"
+            "no": "いいえ",
+            "listLoadFailed": "この一覧を読み込めませんでした。もう一度お試しください。",
+            "noMatches": "「{query}」に一致するものがありません",
+            "nothingToChoose": "選択できる項目がありません",
+            "customValue": "カスタム値を入力…",
+            "setValue": "設定"
         },
         "theme": {
             "toggle": "テーマの切り替え",
@@ -16057,7 +16121,8 @@
                 "reading": "ファイルを読み込み中…",
                 "truncated": "このファイルの最初の {size} を表示しています。",
                 "unreadable": "このファイルを読み込めませんでした。"
-            }
+            },
+            "dropHint": "ファイルまたはフォルダーをドロップして添付"
         },
         "uploadErrors": {
             "aborted": "アップロードを中止しました",
@@ -16584,6 +16649,7 @@
             "organizationHint": "組織の全員が閲覧できます。",
             "saving": "保存中…",
             "error": "公開範囲を変更できませんでした。",
+            "loading": "公開範囲を読み込み中…",
             "loadError": "公開範囲を読み込めませんでした。"
         },
         "teams": {

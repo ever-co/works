@@ -3343,7 +3343,9 @@ export class TasksService {
             'estimateMinutes',
         ];
         for (const k of keys) {
-            if (before[k] !== after[k]) out[k as string] = { before: before[k], after: after[k] };
+            if (!sameFieldValue(before[k], after[k])) {
+                out[k as string] = { before: before[k], after: after[k] };
+            }
         }
         // EW-P2-3 — dates compare by instant, not by object identity.
         for (const k of ['dueAt', 'startAt'] as const) {
@@ -3436,6 +3438,17 @@ export class TasksService {
  * when there is one — so a graph without domain events calls each repository
  * method with exactly the arguments it always did.
  */
+/** The labels are read back as a new list, so a list compares by its items. */
+function sameFieldValue(before: unknown, after: unknown): boolean {
+    if (!Array.isArray(before) || !Array.isArray(after)) {
+        return before === after;
+    }
+    if (before.length !== after.length) {
+        return false;
+    }
+    return before.every((item, index) => item === after[index]);
+}
+
 function managerArg(manager?: EntityManager): [] | [EntityManager] {
     return manager ? [manager] : [];
 }

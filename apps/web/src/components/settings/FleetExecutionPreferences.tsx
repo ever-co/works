@@ -163,7 +163,7 @@ export function FleetExecutionPreferences({
                                 <code className="font-mono truncate max-w-[16rem]">
                                     {entry.scopeId}
                                 </code>
-                                <span className="ml-auto">
+                                <span className="ms-auto">
                                     {t(`modes.${entry.mode}.label` as never)}
                                 </span>
                                 <Button

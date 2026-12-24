@@ -235,7 +235,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="flex items-center gap-1 shrink-0 ml-2">
+                                        <div className="flex items-center gap-1 shrink-0 ms-2">
                                             {!domain.verified &&
                                                 !isVercelAutoAssigned(domain.name) && (
                                                     <>

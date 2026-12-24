@@ -226,7 +226,7 @@ export function ConnectedIdentitiesCard({
                 </h3>
             </div>
 
-            <div className="space-y-4 pl-7">
+            <div className="space-y-4 ps-7">
                 <p className="text-sm text-text-muted dark:text-text-muted-dark">{t('subtitle')}</p>
 
                 {items.length === 0 ? (

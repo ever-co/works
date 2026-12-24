@@ -3053,7 +3053,8 @@
                 "openAgent": "打开此智能体",
                 "extraRepos": "附加仓库",
                 "extraReposUpdateError": "更新附加仓库失败",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "无法发送消息，请重试。"
             },
             "recurring": {
                 "section": "重复计划",
@@ -5495,7 +5496,8 @@
                     "tasks": "任务",
                     "taskChat": "任务聊天记录",
                     "taskChatNote": "聊天记录可能会让体积大幅增加。仅在需要时开启。",
-                    "knowledgeBaseNote": "知识库文档不包含在导出内容中。"
+                    "knowledgeBaseNote": "知识库文档不包含在导出内容中。",
+                    "knowledgeBaseSyncNote": "知识库文档不包含在同步内容中。"
                 },
                 "exportButton": "导出数据",
                 "exporting": "正在导出...",
@@ -5520,6 +5522,8 @@
                     "agents": "智能体",
                     "skills": "技能",
                     "tasks": "任务",
+                    "willBeSkipped": "将跳过 {count} 个",
+                    "skippedReason": "如果您的帐户已在使用某个智能体或技能的简称，它将被跳过。只属于帐户某一部分（例如某个 Work）的技能也会被跳过。",
                     "version": "格式版本",
                     "missingPlugins": "这些插件未安装，将被跳过",
                     "conflicts": "Slug 冲突",
@@ -5535,6 +5539,7 @@
                     "importSuccess": "数据导入成功",
                     "importFailed": "导入完成但有错误",
                     "importError": "导入数据失败",
+                    "applyUnanswered": "服务器没有返回响应。导入可能仍在进行：再次导入此文件之前，请先检查你的 Works 和任务。",
                     "cancel": "取消",
                     "done": "完成",
                     "validationErrors": "验证错误",
@@ -7651,7 +7656,16 @@
                 "warningsTitle": "已完成，但有警告",
                 "viewDetails": "查看生成详情",
                 "syncErrorLabel": "同步错误",
-                "syncErrorTitle": "配置同步失败"
+                "syncErrorTitle": "配置同步失败",
+                "actions": {
+                    "configureAi": "配置 AI 提供商",
+                    "connectGithub": "连接 GitHub",
+                    "updateGit": "更改 Git 设置",
+                    "viewBudgets": "查看用量和预算",
+                    "openPlugins": "前往插件"
+                },
+                "copy": "复制错误",
+                "copied": "已复制！"
             }
         },
         "workList": {
@@ -8805,6 +8819,14 @@
                         "rowErrors": "各行错误",
                         "rowError": "<strong>第 {row} 行：</strong>{message}"
                     }
+                },
+                "export": {
+                    "label": "导出",
+                    "exporting": "正在导出…",
+                    "downloadingCsv": "正在下载 CSV…",
+                    "downloadingExcel": "正在下载 Excel…",
+                    "failed": "导出失败",
+                    "failedWith": "导出失败：{reason}"
                 }
             },
             "generator": {
@@ -10007,7 +10029,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "正在加载部署状态...",
-                    "openWebsite": "打开网站"
+                    "openWebsite": "打开网站",
+                    "states": {
+                        "initializing": {
+                            "title": "正在准备部署",
+                            "message": "正在设置部署环境。"
+                        },
+                        "queued": {
+                            "title": "排队中",
+                            "message": "正在等待部署工作流启动。"
+                        },
+                        "building": {
+                            "title": "正在构建",
+                            "message": "正在构建容器镜像并推送到镜像仓库。"
+                        },
+                        "ready": {
+                            "title": "部署成功",
+                            "message": "您的网站已上线。"
+                        },
+                        "error": {
+                            "title": "部署失败",
+                            "message": "部署工作流以错误结束。请在网站仓库的 GitHub Actions 日志中查看详情。"
+                        },
+                        "canceled": {
+                            "title": "部署已取消",
+                            "message": "部署已取消。"
+                        },
+                        "timeout": {
+                            "title": "部署超时",
+                            "message": "部署耗时过长。集群可能仍在更新。"
+                        },
+                        "unknown": {
+                            "title": "状态未知",
+                            "message": "近期还没有部署。"
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "无部署提供商",
@@ -10623,7 +10679,9 @@
                         "deleteConfirmInstruction": "输入“{name}”以确认。此操作无法撤销。",
                         "deleteConfirmInput": "文档名称",
                         "deleteCancel": "取消",
-                        "deleteConfirm": "删除"
+                        "deleteConfirm": "删除",
+                        "duplicateFailed": "无法创建文档副本，请重试。",
+                        "copyFailed": "无法复制到剪贴板"
                     },
                     "search": {
                         "placeholder": "搜索知识库文档…",
@@ -12307,7 +12365,8 @@
                     "showingOrgRepos": "显示 {org} 的仓库",
                     "errors": {
                         "fetchFailed": "加载仓库失败"
-                    }
+                    },
+                    "noDescription": "无描述"
                 },
                 "chooseMode": {
                     "title": "选择导入方法",
@@ -15931,7 +15990,12 @@
             "increment": "增加",
             "decrement": "减少",
             "yes": "是",
-            "no": "否"
+            "no": "否",
+            "listLoadFailed": "无法加载此列表，请重试。",
+            "noMatches": "没有与“{query}”匹配的项",
+            "nothingToChoose": "没有可选项",
+            "customValue": "输入自定义值…",
+            "setValue": "设置"
         },
         "theme": {
             "toggle": "切换主题",
@@ -16057,7 +16121,8 @@
                 "reading": "正在读取文件…",
                 "truncated": "仅显示此文件的前 {size}。",
                 "unreadable": "无法读取此文件。"
-            }
+            },
+            "dropHint": "将文件或文件夹拖放到此处以添加附件"
         },
         "uploadErrors": {
             "aborted": "上传已中止",
@@ -16584,6 +16649,7 @@
             "organizationHint": "组织中的所有人可见。",
             "saving": "保存中…",
             "error": "无法更改可见范围。",
+            "loading": "正在加载可见范围…",
             "loadError": "无法加载可见范围。"
         },
         "teams": {

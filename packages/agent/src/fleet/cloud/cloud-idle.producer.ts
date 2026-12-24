@@ -64,6 +64,15 @@ export function cloudIdleItems(
                 kind: 'cloud-idle',
                 title: `Unclaimed machine at ${cloud.providerName} — tagged ever-works`,
                 detail: `${node.name} carries this Ever Works' tags, but no computer here created it${billing}. Destroy it to stop the bill, or check it at ${cloud.providerName}.`,
+                message: {
+                    code: 'machine-unclaimed',
+                    facts: {
+                        name: node.name,
+                        provider: cloud.providerName,
+                        hourlyCents: cloud.hourlyRateCents > 0 ? cloud.hourlyRateCents : undefined,
+                        currency: cloud.currency,
+                    },
+                },
                 action: { label: 'Destroy…', route: `${route}&cloud=destroy` },
                 since: cloud.unclaimedAt,
             });
@@ -77,6 +86,10 @@ export function cloudIdleItems(
                 kind: 'cloud-idle',
                 title: `${node.name} is gone at ${cloud.providerName}`,
                 detail: 'It no longer bills. Remove it from the Fleet when you are done with its history.',
+                message: {
+                    code: 'machine-gone',
+                    facts: { name: node.name, provider: cloud.providerName },
+                },
                 action: { label: 'Remove…', route },
                 since: cloud.goneAt ?? cloud.powerStateAt,
             });
@@ -92,6 +105,12 @@ export function cloudIdleItems(
                 detail:
                     cloud.error ??
                     `${cloud.providerName} refused the create. Nothing bills; remove it and try again.`,
+                message: cloud.error
+                    ? { code: 'machine-failed', facts: { name: node.name } }
+                    : {
+                          code: 'machine-refused',
+                          facts: { name: node.name, provider: cloud.providerName },
+                      },
                 action: { label: 'Open', route },
                 since: cloud.phaseAt,
             });
@@ -114,6 +133,17 @@ export function cloudIdleItems(
                 detail: cloud.billsWhileOff
                     ? `${cloud.providerName} bills this size while it is off (${rate}/h). Destroy it to stop the bill, or power it on when you need it.`
                     : 'Power it on when you need it again.',
+                message: {
+                    code: 'machine-powered-off',
+                    facts: {
+                        name: node.name,
+                        provider: cloud.providerName,
+                        hours,
+                        billsWhileOff: cloud.billsWhileOff,
+                        hourlyCents: cloud.hourlyRateCents,
+                        currency: cloud.currency,
+                    },
+                },
                 action: { label: 'Power on…', route: `${route}&cloud=power-on` },
                 since: cloud.poweredOffByPolicyAt,
             });
@@ -123,14 +153,13 @@ export function cloudIdleItems(
             const hours =
                 fleetCloudIdleHours(cloud.idleSince, nowMs) ?? cloud.idlePolicy.afterHours;
             const sinceMs = Date.parse(cloud.idleSince);
-            const whileIdle = Number.isFinite(sinceMs)
-                ? formatFleetCloudMoney(
-                      (Math.max(0, nowMs - sinceMs) / 3_600_000) * cloud.cost.hourlyCents,
-                      {
-                          currency: cloud.currency,
-                      },
-                  )
-                : null;
+            const idleCents = Number.isFinite(sinceMs)
+                ? (Math.max(0, nowMs - sinceMs) / 3_600_000) * cloud.cost.hourlyCents
+                : undefined;
+            const whileIdle =
+                idleCents === undefined
+                    ? null
+                    : formatFleetCloudMoney(idleCents, { currency: cloud.currency });
             items.push({
                 id: `cloud-idle:${node.id}:idle:${cloud.idleSince}`,
                 nodeId: node.id,
@@ -140,6 +169,16 @@ export function cloudIdleItems(
                     ? `${node.name} has been idle for ${hours} h · ${whileIdle} while idle`
                     : `${node.name} has been idle for ${hours} h`,
                 detail: `No session working, no job running and the CPU under 5 % since then; it bills ${rate}/h. Power it off, or keep it running from its page.`,
+                message: {
+                    code: 'machine-idle',
+                    facts: {
+                        name: node.name,
+                        hours,
+                        idleCents,
+                        hourlyCents: cloud.hourlyRateCents,
+                        currency: cloud.currency,
+                    },
+                },
                 action: { label: 'Power off…', route: `${route}&cloud=power-off` },
                 since: cloud.idleSince,
             });
@@ -159,6 +198,16 @@ export function cloudIdleItems(
                 kind: 'cloud-idle',
                 title: `${node.name} never came online and is billing ${rate}`,
                 detail: `Created ${minutes} min ago at ${cloud.providerName}. Destroy it to stop the bill, then create it again.`,
+                message: {
+                    code: 'machine-not-enrolled',
+                    facts: {
+                        name: node.name,
+                        minutes,
+                        provider: cloud.providerName,
+                        hourlyCents: cloud.hourlyRateCents,
+                        currency: cloud.currency,
+                    },
+                },
                 action: { label: 'Destroy…', route: `${route}&cloud=destroy` },
                 since: new Date(created).toISOString(),
             });
