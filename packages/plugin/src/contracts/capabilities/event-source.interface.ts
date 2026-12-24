@@ -27,6 +27,27 @@ import type { PluginSettings } from '../../settings/settings.types.js';
  * connector with no history to offer simply omits the method and keeps
  * loading exactly as before.
  */
+/** Where the read of one part of a source starts. */
+export interface EventSourcePartStart {
+	/** ISO 8601. */
+	since: string;
+	/** Whether this is the first read of the days a person asked for, which is bounded in pages. */
+	backfill: boolean;
+}
+
+/** A part of a source (an object type, a calendar, a database) that an earlier pull could not read. */
+export interface EventSourceMissedPart {
+	/** Its name for the person, as it stands in the settings of the source. */
+	part: string;
+	start: EventSourcePartStart;
+}
+
+/** A part of a source that this pull could not read. */
+export interface EventSourceFailedPart extends EventSourceMissedPart {
+	/** What the client of the service threw. */
+	error: unknown;
+}
+
 export interface EventSourcePullInput {
 	/** ISO 8601 watermark — return events that occurred at/after this. */
 	since: string;
@@ -37,6 +58,11 @@ export interface EventSourcePullInput {
 	cursor?: string;
 	/** Resolved plugin settings (4-level hierarchy, resolved upstream). */
 	settings?: PluginSettings;
+	/**
+	 * Parts an earlier pull could not read. Each one is still to be read from its own start, see
+	 * {@link eventSourcePartStart}.
+	 */
+	missedParts?: EventSourceMissedPart[];
 }
 
 export interface EventSourcePullResult {
@@ -44,6 +70,12 @@ export interface EventSourcePullResult {
 	events: IngestedEventEnvelope[];
 	/** Present when more events remain — pass back on the next pull. */
 	nextCursor?: string;
+	/**
+	 * Parts this pull could not read. The source goes on with the part after them at `nextCursor`,
+	 * and the caller hands them back as `missedParts` until they can be read. A source whose only
+	 * part fails throws instead.
+	 */
+	failedParts?: EventSourceFailedPart[];
 }
 
 /**
@@ -106,6 +138,16 @@ export interface EventSourceBackfillInput {
 export interface EventSourceBackfillResult extends EventSourcePullResult {
 	/** True when the requested window is fully drained. */
 	complete?: boolean;
+}
+
+/** Where to read `part` from: its own start when an earlier pull missed it, else that of the sweep. */
+export function eventSourcePartStart(
+	input: EventSourcePullInput,
+	part: string,
+	sweep: EventSourcePartStart
+): EventSourcePartStart {
+	const missed = input.missedParts?.find((entry) => entry.part === part);
+	return missed?.start ?? sweep;
 }
 
 /**
