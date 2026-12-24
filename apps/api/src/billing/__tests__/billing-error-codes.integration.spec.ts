@@ -212,9 +212,21 @@ describe('the reason code of a refused billing request', () => {
         expect(answer.status).toBe(404);
         expect(answer.body).toEqual({
             statusCode: 404,
-            message: NOT_FOUND_THERE.message,
+            message:
+                'The card provider did not accept this request. Try again later, or contact support.',
             code: 'billing_provider_refused',
         });
+    });
+
+    it('passes on what the provider wrote for the person who pays', async () => {
+        const message = 'Your card has expired.';
+        const cardError = { type: 'StripeCardError', statusCode: 402 };
+        client = failingClient(Object.assign(new Error(message), cardError));
+
+        const answer = await cancel();
+
+        expect(answer.status).toBe(402);
+        expect(answer.body).toEqual({ statusCode: 402, message, code: 'billing_provider_refused' });
     });
 
     it('leaves an error of our own without a code', async () => {
