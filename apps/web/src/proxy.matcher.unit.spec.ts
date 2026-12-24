@@ -64,6 +64,7 @@ describe('the addresses that reach the proxy', () => {
         ['/works/1/kb/brand/x.md.z.md', true],
         ['/works/1/kb/brand/voice.MD', false],
         ['/notes.md.png', false],
+        ['/api/files/v2.1.md', false],
         ['/logo-light.png', false],
     ])('%s is a page for both rules of the proxy: %s', async (path, isPage) => {
         expect(await reachesProxy(path)).toBe(isPage);
