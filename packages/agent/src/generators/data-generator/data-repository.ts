@@ -1023,6 +1023,11 @@ export class DataRepository {
         return this.confineSlugPath(this.comparisonsDir, slug);
     }
 
+    /** The folder of the comparison `slug`, from the root of the repository, as git names its paths. */
+    getComparisonFolder(slug: string): string {
+        return this.asGitPath(this.getComparisonPath(slug));
+    }
+
     /**
      * `<comparisons>/<slug>/<slug><suffix>` for the read sinks, whose slug is a
      * `GET …/comparisons/:slug` path parameter. The slug is confined by

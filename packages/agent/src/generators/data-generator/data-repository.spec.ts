@@ -424,6 +424,17 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    it('names the folder of a comparison from the root of the repository, as git does', async () => {
+        const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+
+        const repository = await DataRepository.create(repoDir);
+
+        expect(repository.getComparisonFolder('atlas--globe')).toBe('comparisons/atlas--globe');
+        expect(() => repository.getComparisonFolder('../outside')).toThrow();
+
+        await fs.rm(repoDir, { recursive: true, force: true });
+    });
+
     it('names the files of the lists and of the README template, as git does', async () => {
         const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
         await fs.mkdir(path.join(repoDir, 'tags'), { recursive: true });
