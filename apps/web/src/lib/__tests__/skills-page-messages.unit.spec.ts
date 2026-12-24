@@ -20,7 +20,7 @@ describeAreaStrings({
         'detail.idea': ['es', 'it'],
         'detail.files.kind.script': ['es', 'fr', 'it', 'nl', 'pt'],
         'shelf.sortName': ['de'],
-        'shelf.tagsLabel': ['de', 'nl'],
+        'shelf.tagsLabel': ['de', 'nl', 'pt'],
         'readiness.kindTool': ['de', 'nl'],
         'readiness.columnName': ['de'],
         'readiness.columnStatus': ['de', 'id', 'nl'],

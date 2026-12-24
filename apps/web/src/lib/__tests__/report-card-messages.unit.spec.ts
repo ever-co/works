@@ -14,7 +14,7 @@ describeAreaStrings({
         'what.notifications': ['fr'],
         'what.conversations': ['fr'],
         'what.items': ['nl'],
-        'labels.tags': ['de', 'nl'],
+        'labels.tags': ['de', 'nl', 'pt'],
         'labels.items': ['nl'],
         'values.info': ['de', 'fr', 'id', 'nl'],
         'values.false': ['es', 'it'],
