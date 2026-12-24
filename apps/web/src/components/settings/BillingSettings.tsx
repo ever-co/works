@@ -322,10 +322,8 @@ export function BillingSettings({
     const [licenceConfirmCode, setLicenceConfirmCode] = useState<string | null>(null);
 
     const [autoRechargeOn, setAutoRechargeOn] = useState(overview?.autoRecharge.enabled ?? false);
-    const [autoRechargeThreshold, setAutoRechargeThreshold] = useState(
-        overview?.autoRecharge.thresholdCredits != null
-            ? String(overview.autoRecharge.thresholdCredits)
-            : '',
+    const [autoRechargeThreshold, setAutoRechargeThreshold] = useState<FieldNumber>(
+        overview?.autoRecharge.thresholdCredits ?? null,
     );
     const [autoRechargePackId, setAutoRechargePackId] = useState(
         overview?.autoRecharge.packId ?? packs[0]?.id ?? '',
@@ -577,15 +575,20 @@ export function BillingSettings({
     };
 
     const handleSaveAutoRecharge = useCallback(async () => {
+        const numbers = numbersToSave({
+            threshold: {
+                label: t('autoRecharge.thresholdPlaceholder'),
+                value: autoRechargeThreshold,
+                isNeeded: autoRechargeOn,
+                isHidden: !autoRechargeOn,
+            },
+        });
+        if (numbers === null) return;
         setAutoRechargeSaving(true);
         try {
-            const threshold = Number(autoRechargeThreshold);
             const result = await updateAutoRechargeAction({
                 enabled: autoRechargeOn,
-                thresholdCredits:
-                    Number.isFinite(threshold) && threshold >= 0
-                        ? Math.round(threshold)
-                        : undefined,
+                thresholdCredits: numbers.threshold ?? undefined,
                 packId: autoRechargePackId || undefined,
             });
             if (result.success) {
@@ -596,7 +599,7 @@ export function BillingSettings({
         } finally {
             setAutoRechargeSaving(false);
         }
-    }, [autoRechargeOn, autoRechargeThreshold, autoRechargePackId, t]);
+    }, [autoRechargeOn, autoRechargeThreshold, autoRechargePackId, numbersToSave, t]);
 
     // ── Ledger paging + kind filter (client refetch via web proxy) ──
     const [ledger, setLedger] = useState<CreditsLedgerPage | null>(initialLedger);
@@ -1268,17 +1271,19 @@ export function BillingSettings({
                                 {t('autoRecharge.description')}
                             </label>
                             <div className="flex flex-wrap items-center gap-2">
-                                <input
-                                    type="number"
-                                    min="0"
-                                    inputMode="numeric"
-                                    placeholder={t('autoRecharge.thresholdPlaceholder')}
-                                    value={autoRechargeThreshold}
-                                    disabled={!autoRechargeOn}
-                                    data-testid="billing-auto-recharge-threshold"
-                                    onChange={(e) => setAutoRechargeThreshold(e.target.value)}
-                                    className="w-32 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark disabled:opacity-50"
-                                />
+                                <div className="w-32">
+                                    <NumberInput
+                                        value={autoRechargeThreshold}
+                                        onChange={setAutoRechargeThreshold}
+                                        min={0}
+                                        isWhole
+                                        staysInside
+                                        placeholder={t('autoRecharge.thresholdPlaceholder')}
+                                        disabled={!autoRechargeOn}
+                                        data-testid="billing-auto-recharge-threshold"
+                                        className={cn(FIELD_STYLE, 'disabled:opacity-50')}
+                                    />
+                                </div>
                                 <Select
                                     value={autoRechargePackId}
                                     onValueChange={(value: string) => setAutoRechargePackId(value)}

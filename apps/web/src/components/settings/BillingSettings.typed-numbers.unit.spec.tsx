@@ -119,6 +119,14 @@ const FIELDS = [
         refused: [...NO_WHOLE_NUMBER, ''],
     },
     {
+        name: 'the auto-recharge threshold',
+        input: 'billing-auto-recharge-threshold',
+        save: 'billing-auto-recharge-save',
+        action: actions.updateAutoRechargeAction,
+        sent: (number: number) => [{ enabled: true, thresholdCredits: number, packId: 'small' }],
+        refused: [...NO_WHOLE_NUMBER, ''],
+    },
+    {
         name: 'the seats of a new plan',
         input: 'billing-plan-seats-input-pro',
         save: 'billing-plan-upgrade-pro',
@@ -170,5 +178,23 @@ describe('an empty field for the seats of a new plan', () => {
         await waitFor(() =>
             expect(actions.startPlanCheckoutAction).toHaveBeenCalledWith('pro', {}),
         );
+    });
+});
+
+describe('a field that is switched off', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        for (const answer of Object.values(actions)) {
+            answer.mockResolvedValue({ success: false, error: 'demo' });
+        }
+    });
+
+    it('does not keep the auto-recharge from being turned off', async () => {
+        renderPage();
+        type('billing-auto-recharge-threshold', '1,5');
+        press('billing-auto-recharge-toggle');
+        press('billing-auto-recharge-save');
+        await waitFor(() => expect(actions.updateAutoRechargeAction).toHaveBeenCalled());
+        expect(actions.updateAutoRechargeAction.mock.calls[0][0].enabled).toBe(false);
     });
 });
