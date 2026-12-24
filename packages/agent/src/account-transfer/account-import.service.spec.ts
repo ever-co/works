@@ -994,6 +994,100 @@ describe('AccountImportService', () => {
             expect(result.worksCreated).toBe(1);
         });
 
+        it('leaves out a new Work whose slug cannot name a repository and imports the rest', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({ id: 'w-new', slug: 'recipes' });
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([
+                    makeWork({ slug: '../garden-notes', name: 'Garden Notes' }),
+                    makeWork({ slug: 'recipes', name: 'Recipes' }),
+                ]),
+                [],
+            );
+
+            expect(mocks.workRepository.create).toHaveBeenCalledTimes(1);
+            expect(mocks.workRepository.create.mock.calls[0][0].slug).toBe('recipes');
+            expect(result.worksCreated).toBe(1);
+            expect(result.worksSkipped).toBe(1);
+            expect(result.warnings).toContain(
+                'The Work "Garden Notes" was not imported: its slug "../garden-notes" can\'t name its ' +
+                    'repositories. Change the slug in the file to letters, digits, dots, hyphens or ' +
+                    'underscores, then import the file again.',
+            );
+        });
+
+        it.each(['', 'garden notes', 'garden/notes', '.', '..'])(
+            'creates no Work for the slug %p',
+            async (slug) => {
+                const { service, mocks } = makeService();
+                mocks.userRepository.findById.mockResolvedValue({
+                    id: 'user-1',
+                    username: 'octocat',
+                });
+                mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+
+                const result = await service.applyImport(
+                    'user-1',
+                    makePayload([makeWork({ slug, name: 'Garden Notes' })]),
+                    [],
+                );
+
+                expect(mocks.workRepository.create).not.toHaveBeenCalled();
+                expect(result.worksSkipped).toBe(1);
+                expect(result.warnings.join(' ')).toContain('"Garden Notes" was not imported');
+            },
+        );
+
+        it('still creates Works whose slug has capitals, dots or underscores', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({ id: 'w-new', slug: 'any' });
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([
+                    makeWork({ slug: 'Recipes' }),
+                    makeWork({ slug: 'socket.io' }),
+                    makeWork({ slug: 'awesome_python' }),
+                ]),
+                [],
+            );
+
+            const createdSlugs = mocks.workRepository.create.mock.calls.map(([data]) => data.slug);
+            expect(createdSlugs).toEqual(['Recipes', 'socket.io', 'awesome_python']);
+            expect(result.worksCreated).toBe(3);
+            expect(result.worksSkipped).toBe(0);
+        });
+
+        it('still overwrites an existing Work whose slug has a space', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            const existing = {
+                id: 'w-existing',
+                slug: 'garden notes',
+                getRepoOwner: () => 'octocat',
+            };
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(existing);
+
+            const result = await service.applyImport(
+                'user-1',
+                makePayload([makeWork({ slug: 'garden notes', name: 'Garden Notes' })]),
+                [{ slug: 'garden notes', strategy: 'overwrite' }],
+            );
+
+            expect(mocks.workRepository.update).toHaveBeenCalledWith(
+                'w-existing',
+                expect.objectContaining({ name: 'Garden Notes' }),
+            );
+            expect(result.worksUpdated).toBe(1);
+            expect(result.warnings.join(' ')).not.toContain('was not imported');
+        });
+
         it('round-trips kind and an explicit providerRepositoryEnabled:false on create', async () => {
             const { service, mocks } = makeService();
             mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
