@@ -1,7 +1,8 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { formatMoney } from '@/lib/utils/money';
 
 export type ResolvedProvider = {
     category: string;
@@ -10,7 +11,14 @@ export type ResolvedProvider = {
     source: 'override' | 'default';
 };
 
-export function ActiveProvidersBar({ providers }: { providers: ResolvedProvider[] }) {
+export function ActiveProvidersBar({
+    providers,
+    sessionBudget,
+}: {
+    providers: ResolvedProvider[];
+    sessionBudget: number | null;
+}) {
+    const locale = useLocale();
     const t = useTranslations('dashboard.workDetail.schedule.card');
 
     return (
@@ -34,6 +42,13 @@ export function ActiveProvidersBar({ providers }: { providers: ResolvedProvider[
                     </span>
                 ))}
             </div>
+            {sessionBudget !== null && (
+                <p className="mt-2 text-xs text-text dark:text-text-dark">
+                    {t('providers.sessionBudget', {
+                        amount: formatMoney(sessionBudget, 'USD', locale),
+                    })}
+                </p>
+            )}
         </div>
     );
 }

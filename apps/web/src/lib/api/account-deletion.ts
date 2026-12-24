@@ -38,6 +38,7 @@ export const accountDeletionAPI = {
             body: JSON.stringify({ email, callbackUrl }),
             headers: await clientIpHeaders(),
             publicRouteScope: 'personal',
+            changesNothing: true,
         });
     },
 
@@ -48,6 +49,7 @@ export const accountDeletionAPI = {
             body: JSON.stringify({ token }),
             headers: await clientIpHeaders(),
             publicRouteScope: 'personal',
+            changesNothing: true,
         });
     },
 

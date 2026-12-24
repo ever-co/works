@@ -10,6 +10,7 @@ import {
 } from './data-repository';
 import type { IDataConfig, PRUpdate } from './data-repository';
 import { slugifyText } from '../../utils/text.utils';
+import { recordCreatedContentRepository } from '../../works/content-repository-ownership';
 import { mergeDirectoryChat } from '../../services/directory-chat';
 import type {
     DirectoryChatConfig,
@@ -46,6 +47,7 @@ import type {
     PipelineProgress,
     ReferenceEntry,
     FacadeOptions,
+    GitRepository,
 } from '@ever-works/plugin';
 import { CategoryIconService } from '../../services/category-icon';
 import { mergeReferences } from '@ever-works/plugin';
@@ -472,6 +474,7 @@ export class DataGeneratorService {
         );
 
         this.logger.log(`Successfully created repository: ${createdRepository.fullName}`);
+        await this.recordDataRepository(work, createdRepository);
         throwIfCancelled();
 
         // Cloning repository
@@ -1017,6 +1020,17 @@ export class DataGeneratorService {
             updated: true,
             message: 'README template updated successfully.',
         };
+    }
+
+    /** The record the Work delete needs, when this create call made the repository. */
+    private async recordDataRepository(work: Work, repository: GitRepository): Promise<void> {
+        await recordCreatedContentRepository({
+            work,
+            role: 'data',
+            repository,
+            store: (record) => this.workOperations.updateWork(work.id, record),
+            warn: (message) => this.logger.warn(message),
+        });
     }
 
     /**
@@ -2213,6 +2227,7 @@ export class DataGeneratorService {
                 repoName,
                 'Data repository',
             );
+            await this.recordDataRepository(work, createdRepository);
 
             // Clone the repository
             const dest = await cloneFreshRepository(

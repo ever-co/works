@@ -74,6 +74,45 @@ describe('ConversationAttachmentResolver', () => {
         ]);
     });
 
+    it('names a file as it was sent, also when the same content came earlier under another name', async () => {
+        const message = {
+            authorType: 'user',
+            authorId: 'u1',
+            attachments: [
+                { uploadId: PDF, filename: 'offer for Anna.pdf' },
+                { uploadId: PNG, filename: '  ' },
+                { uploadId: GONE, filename: 'gone.pdf' },
+            ],
+        };
+
+        const [described] = await resolver.describe([message], SCOPE);
+
+        expect(described.attachments.map(({ filename }) => filename)).toEqual([
+            'offer for Anna.pdf',
+            'hero.png',
+            // Not readable here any more, so its name is not shown either.
+            null,
+        ]);
+        expect(described.attachments[0]).toMatchObject({ url: `/api/uploads/u1/${PDF}.pdf` });
+    });
+
+    it.each([undefined, null, ''])(
+        'shows the name of the upload when a message has %p',
+        async (filename) => {
+            const message = {
+                authorType: 'user',
+                authorId: 'u1',
+                attachments: [{ uploadId: PNG, filename }],
+            };
+
+            const [described] = await resolver.describe([message], SCOPE);
+
+            expect(described.attachments).toEqual([
+                expect.objectContaining({ uploadId: PNG, filename: 'hero.png' }),
+            ]);
+        },
+    );
+
     it('looks uploads up once per author, and leaves other messages untouched', async () => {
         const plain = { id: 'm0', authorType: 'user', authorId: 'u1', attachments: null };
         const agent = {
