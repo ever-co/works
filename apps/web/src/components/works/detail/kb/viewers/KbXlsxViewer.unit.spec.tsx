@@ -2,16 +2,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
-vi.mock('next-intl', () => ({
-    useLocale: () => 'en',
-    useTranslations: () => (key: string, args?: Record<string, string | number>) => {
+// One translator for every render, like the real one: the preview reads the file again when it changes.
+vi.mock('next-intl', () => {
+    const translate = (key: string, args?: Record<string, string | number>) => {
         if (!args) return key;
         const interpolated = Object.entries(args)
             .map(([k, v]) => `${k}=${v}`)
             .join(' ');
         return `${key} ${interpolated}`;
-    },
-}));
+    };
+    return { useLocale: () => 'en', useTranslations: () => translate };
+});
 
 vi.mock('@/components/ui/button', () => ({
     Button: ({
