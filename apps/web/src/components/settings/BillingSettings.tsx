@@ -198,13 +198,13 @@ function PlanCheckoutSeats({
 }: {
     plan: SubscriptionPlanListItem;
     cycle: PlanBillingCycle;
-    value: string;
-    onChange: (value: string) => void;
+    value: FieldNumber;
+    onChange: (value: FieldNumber) => void;
 }) {
     const t = useTranslations('dashboard.settings.billing');
     const locale = useLocale();
     const included = plan.seatsIncluded ?? 0;
-    const wanted = value === '' ? included : Number(value);
+    const wanted = typeof value === 'number' ? value : included;
     const extra = planExtraSeats(plan, wanted);
     const period =
         planCheckoutInterval(plan, cycle) === 'annual' ? t('plans.perYear') : t('plans.perMonth');
@@ -213,17 +213,17 @@ function PlanCheckoutSeats({
         <div className="space-y-1" data-testid={`billing-plan-checkout-seats-${plan.code}`}>
             <label className="flex items-center justify-between gap-2 text-xs text-text-muted dark:text-text-muted-dark">
                 {t('plans.checkoutSeats.label')}
-                <input
-                    type="number"
-                    min={included}
-                    step="1"
-                    inputMode="numeric"
-                    placeholder={String(included)}
-                    value={value}
-                    data-testid={`billing-plan-seats-input-${plan.code}`}
-                    onChange={(e) => onChange(e.target.value)}
-                    className="w-20 rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1 text-end text-xs text-text dark:text-text-dark"
-                />
+                <div className="w-24 shrink-0">
+                    <NumberInput
+                        value={value}
+                        onChange={onChange}
+                        min={included}
+                        isWhole
+                        placeholder={included.toLocaleString(locale)}
+                        data-testid={`billing-plan-seats-input-${plan.code}`}
+                        className={cn(FIELD_STYLE, 'px-2 py-1 pe-8 rtl:pr-2 text-end')}
+                    />
+                </div>
             </label>
             {extra > 0 ? (
                 <p
@@ -316,7 +316,7 @@ export function BillingSettings({
     // Billing cycle + Members count for a NEW subscription (Gauzy Ever Works #126). The cycle
     // toggle only renders when at least one paid plan sells a yearly price.
     const [billingCycle, setBillingCycle] = useState<PlanBillingCycle>('monthly');
-    const [checkoutSeats, setCheckoutSeats] = useState<Record<string, string>>({});
+    const [checkoutSeats, setCheckoutSeats] = useState<Record<string, FieldNumber>>({});
     const anyPlanSellsAnnual = plans.some((plan) => planSellsAnnual(plan));
     const [licencePendingCode, setLicencePendingCode] = useState<string | null>(null);
     const [licenceConfirmCode, setLicenceConfirmCode] = useState<string | null>(null);
@@ -513,18 +513,26 @@ export function BillingSettings({
             toast.info(t('plans.upgradeHint'));
             return;
         }
+        const numbers = numbersToSave({
+            seats: {
+                label: t('plans.checkoutSeats.label'),
+                value: checkoutSeats[plan.code] ?? null,
+                isHidden: !planSellsExtraSeats(plan),
+            },
+        });
+        if (numbers === null) return;
         setUpgradingPlanCode(plan.code);
         try {
             // Only hints cross the wire — the server prices the plan code. `interval` is sent only
             // for annual, so a monthly checkout keeps the original one-field body; `seats` (the
             // TOTAL wanted, allowance included) only when it actually buys extra Members.
             const interval = planCheckoutInterval(plan, billingCycle);
-            const wantedSeats = Number(checkoutSeats[plan.code]);
+            const wantedSeats = numbers.seats ?? 0;
             const buysExtraSeats =
                 planSellsExtraSeats(plan) && planExtraSeats(plan, wantedSeats) > 0;
             const result = await startPlanCheckoutAction(plan.code, {
                 ...(interval === 'annual' ? { interval } : {}),
-                ...(buysExtraSeats ? { seats: Math.floor(wantedSeats) } : {}),
+                ...(buysExtraSeats ? { seats: wantedSeats } : {}),
             });
             if (result.success && result.url) {
                 window.location.assign(result.url);
@@ -964,7 +972,7 @@ export function BillingSettings({
                                     <PlanCheckoutSeats
                                         plan={plan}
                                         cycle={billingCycle}
-                                        value={checkoutSeats[plan.code] ?? ''}
+                                        value={checkoutSeats[plan.code] ?? null}
                                         onChange={(value) =>
                                             setCheckoutSeats((prev) => ({
                                                 ...prev,
