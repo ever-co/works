@@ -23,6 +23,13 @@ describe('tagsAfterEdit', () => {
         ]);
     });
 
+    it('gives every tag an id when only some of them have one', () => {
+        expect(tagsAfterEdit(['Travel', EUROPE], ['Travel', 'Europe'])).toEqual([
+            { id: 'travel', name: 'Travel' },
+            EUROPE,
+        ]);
+    });
+
     it('copes with an item that has no tags yet', () => {
         expect(tagsAfterEdit(undefined, ['Maps'])).toEqual(['Maps']);
     });
