@@ -13990,6 +13990,7 @@
             "settingsSaved": "Einstellungen erfolgreich gespeichert",
             "noSettings": "Dieses Plugin hat keine konfigurierbaren Einstellungen",
             "couldNotLoad": "Dieses Plugin konnte auf diesem Server nicht geladen werden. Bitte informieren Sie den Betreiber dieser Installation.",
+            "notSavedCouldNotLoad": "Ihre Einstellungen wurden nicht gespeichert, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
             "builtIn": "Eingebaut",
             "system": "System",
             "docs": "Dokumentation",
