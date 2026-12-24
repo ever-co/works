@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 import {
     invitationsAPI,
     type CreateInvitationDto,
@@ -71,9 +72,10 @@ export async function revokeInvitation(
     } catch (err) {
         // Security: log full error server-side only; return generic message to avoid info-leak
         console.error('[invitations] revokeInvitation error:', err);
+        const t = await getTranslations('organizations.settings.members.errors');
         return {
             ok: false,
-            error: 'Failed to revoke invitation. Please try again.',
+            error: t('revokeFailed'),
         };
     }
 }
