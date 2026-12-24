@@ -13763,6 +13763,7 @@
             "settingsSaved": "Impostazioni salvate con successo",
             "noSettings": "Questo plugin non ha impostazioni configurabili",
             "couldNotLoad": "Impossibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
+            "notSavedCouldNotLoad": "Le impostazioni non sono state salvate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "builtIn": "Integrato",
             "system": "Sistema",
             "docs": "Documenti",

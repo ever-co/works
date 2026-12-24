@@ -16,6 +16,7 @@ import { PluginSettingsFormFields } from '@/components/plugins/PluginSettingsFor
 import { Button } from '@/components/ui/button';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { ROUTES } from '@/lib/constants';
+import { PluginSaveError } from '@/lib/plugin-save-error';
 
 interface OnboardingPluginStepProps {
     plugin: UserPlugin;
@@ -78,7 +79,7 @@ function FieldBasedPluginStep({
         }) => {
             const result = await updatePluginSettings(plugin.pluginId, data);
             if (!result.success) {
-                throw new Error(result.error);
+                throw new PluginSaveError(result);
             }
             const validation = (result.data as Record<string, unknown>)?.validation as
                 { success: boolean; message: string } | null | undefined;

@@ -13763,6 +13763,7 @@
             "settingsSaved": "设置保存成功",
             "noSettings": "此插件没有可配置的设置",
             "couldNotLoad": "无法在此服务器上加载此插件。请告知此安装的运维人员。",
+            "notSavedCouldNotLoad": "由于无法在此服务器上加载此插件，您的设置未保存。请告知此安装的运维人员。",
             "builtIn": "内置",
             "system": "系统",
             "docs": "文档",

@@ -14003,6 +14003,7 @@
             "settingsSaved": "Configuración guardada correctamente",
             "noSettings": "Este complemento no tiene configuración personalizable",
             "couldNotLoad": "No se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
+            "notSavedCouldNotLoad": "No se guardó tu configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",
