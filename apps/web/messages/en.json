@@ -771,6 +771,7 @@
             "readOnlyNotice": "Someone with permission to add agents needs to do this.",
             "copyNote": "Copy note",
             "provisionFailed": "We couldn't start setting up your agents. Try again.",
+            "alreadyRunning": "Your agents are already being set up. Wait about a minute, then reload the page.",
             "lanes": {
                 "coordination": "Coordination",
                 "research": "Research",
@@ -793,13 +794,18 @@
         "provisioning": {
             "working": "Setting up your agents…",
             "readyTitle": "Your agents are ready",
+            "partialHeadline": "Some of your agents are ready",
             "progress": "{done} of {total}",
             "hint": "This takes about a minute. You can keep going — we'll finish in the background.",
             "continue": "Continue setup",
             "meetThem": "Meet your agents",
             "renamed": "Named {finalName} — you already had a {requestedName}",
             "partialTitle": "Set up {done} of {total} agents",
-            "partialBody": "Your plan has room for {remaining} more agents. The ones we made are ready to work.",
+            "partialBody": "{count, plural, one {# agent was not set up.} other {# agents were not set up.}} The ones we made are ready to work.",
+            "noSeatsPartialBody": "Your plan has no more free seats. The ones we made are ready to work. If someone else pays for the plan, ask them to add seats.",
+            "noSeatsTitle": "Your plan has no free seats",
+            "noSeatsBody": "Nothing was created. Your plan needs more seats. If someone else pays for it, ask them to add some.",
+            "backToTeam": "Back to my team",
             "seePlans": "See plans",
             "finishLater": "Finish this later",
             "finishNow": "Finish setting up",
@@ -950,7 +956,7 @@
                 },
                 "deploy": {
                     "ever-works": {
-                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active work} other {up to # active works}} per account).",
+                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active Work} other {up to # active Works}} per account).",
                         "planned": "Coming soon — managed deploys on the Ever Works tenant cluster."
                     },
                     "vercel": {
@@ -2568,6 +2574,7 @@
                     "steerNewRun": "This run already finished — start a new run to continue.",
                     "interrupt": "Interrupt",
                     "cancel": "Cancel",
+                    "controlFailed": "That didn't work. Check whether this run is still going, then try again.",
                     "runBy": "Run by {agent}",
                     "receiptHeading": "Receipt"
                 },
@@ -2745,7 +2752,8 @@
                     "saved": "Init script saved",
                     "bytes": "{used} / {max} KB",
                     "tooLong": "Init script exceeds 16 KB."
-                }
+                },
+                "savedNotShown": "The change is saved, but the list couldn't be loaded. Reload the page to see it."
             },
             "messageAgent": "Message {agent}",
             "subTabsLabel": "Agents sections",
@@ -7414,6 +7422,7 @@
                 "test": "Test",
                 "testOk": "OK — {count} tools ({tools})",
                 "testFailed": "Connection test failed.",
+                "addFailed": "The connection couldn't be added. Check the address and the access details, then try again.",
                 "delete": "Delete",
                 "form": {
                     "provider": "Connection type",
@@ -9016,6 +9025,7 @@
                     "categoriesRequired": "Select at least one category",
                     "tags": "Tags",
                     "tagPlaceholder": "Add a tag and press Enter",
+                    "removeTag": "Remove tag {tag}",
                     "slug": "Slug (Optional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL-friendly identifier. Will be auto-generated if left empty",
@@ -9054,6 +9064,8 @@
                 },
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",
+                "editTags": "Edit tags",
+                "editTagsDescription": "Add tags or take them away. An item can also have no tags.",
                 "editContent": "Edit content",
                 "editContentDescription": "Edit the long-form markdown body for this item. Written to '<slug>'.md in the data repository.",
                 "editContentSuccess": "Item content updated.",
@@ -10985,6 +10997,7 @@
                     "label": "DOCX viewer",
                     "loading": "Rendering Word document…",
                     "renderFailed": "Could not render this DOCX inline ({error}).",
+                    "renderFailedWithoutReason": "Could not render this DOCX inline.",
                     "tooLargeTitle": "DOCX too large to preview inline",
                     "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
                     "download": "Download DOCX"
@@ -10993,6 +11006,7 @@
                     "label": "Spreadsheet viewer",
                     "loading": "Rendering spreadsheet…",
                     "renderFailed": "Could not render this XLSX inline ({error}).",
+                    "renderFailedWithoutReason": "Could not render this XLSX inline.",
                     "tooLargeTitle": "Spreadsheet too large to preview inline",
                     "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
                     "download": "Download XLSX",
@@ -11047,6 +11061,7 @@
                     "loading": "Loading citation…",
                     "missing": "Citation \"{raw}\" not found in this knowledge base.",
                     "error": "Failed to resolve citation ({error}).",
+                    "errorWithoutReason": "Failed to resolve citation.",
                     "open": "Open document",
                     "citedLabel": "Cited:"
                 },
@@ -11306,8 +11321,11 @@
                         "placeholder": "No commits yet for this document.",
                         "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
                         "restore": "Restore",
+                        "restoreQuestion": "Replace the current text with this version? Text that isn't in this list yet will be lost.",
                         "restored": "Restored",
+                        "restoredNote": "The document now has the text of this version.",
                         "failed": "Restore failed",
+                        "loadFailed": "The history couldn't be loaded. Close this window and open it again to retry.",
                         "close": "Close"
                     }
                 },
@@ -14536,6 +14554,7 @@
             "settingsSaved": "Settings saved successfully",
             "noSettings": "This plugin has no configurable settings",
             "couldNotLoad": "This plugin could not be loaded on this server. Tell the person who runs this installation.",
+            "notSavedCouldNotLoad": "Your settings were not saved, because this plugin could not be loaded on this server. Tell the person who runs this installation.",
             "builtIn": "Built-in",
             "system": "System",
             "docs": "Docs",
@@ -15061,6 +15080,8 @@
             "resetToDefaults": "Reset to Defaults",
             "resetConfirm": "This will clear all Work-specific overrides. Settings will fall back to your user-level values.",
             "resetSuccess": "Settings reset to defaults",
+            "resetError": "Could not reset the settings. Please try again.",
+            "resetCouldNotLoad": "The settings were not reset, because this plugin could not be loaded on this server. Tell the person who runs this installation.",
             "cancel": "Cancel",
             "clickToConfigure": "Click to configure",
             "changeModels": "Change",
@@ -15808,7 +15829,8 @@
             "submit": "Add to allowlist",
             "required": "Package name and version range are required.",
             "empty": "No allowlist entries yet. Add a package above.",
-            "confirmRemove": "Remove \"{name}\" from the allowlist?"
+            "confirmRemove": "Remove \"{name}\" from the allowlist?",
+            "changeFailed": "The allowlist couldn't be changed. Please try again."
         }
     },
     "anonymousAccount": {
@@ -15991,7 +16013,8 @@
             "title": "Something went wrong",
             "description": "An unexpected error occurred. Please try again or contact support if the problem persists.",
             "errorId": "Error ID",
-            "tryAgain": "Try again"
+            "tryAgain": "Try again",
+            "tryingAgain": "Trying again…"
         }
     },
     "metadata": {
@@ -16521,6 +16544,7 @@
             "addNew": "Add organization",
             "loading": "Loading…",
             "switchFailed": "Couldn't switch organization. Try again.",
+            "createdNotOpened": "The organization was created, but it couldn't be opened. Close this window, then switch to it.",
             "personal": "Personal",
             "switching": "Switching to {name}…",
             "lostAccess": "You no longer have access to that organization."
@@ -16567,7 +16591,8 @@
             "cancel": "Cancel",
             "errors": {
                 "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "generic": "Failed to move your existing items",
+                "notOpened": "The organization was created, but it couldn't be opened. Try again."
             }
         },
         "registerCompany": {

@@ -25,6 +25,9 @@ import {
     AGENT_DOMAIN_TOOL_SOURCES,
     AGENT_MCP_TOOL_SOURCE,
     SKILL_FILE_CONTENT_READER,
+    KB_DOCUMENT_READER,
+    RUN_TASK_READER,
+    WORK_ACTIVITY_READER,
     ROSTER_SKILL_BINDER,
     RUN_KILL_SWITCH,
     AgentEscalationService,
@@ -185,7 +188,11 @@ import {
     ToolGrantService,
 } from '@ever-works/agent/policy';
 import { SAFETY_GATE, SafetyGateService, SafetyModule } from '@ever-works/agent/safety';
-import { WorkOwnershipService } from '@ever-works/agent/services';
+import {
+    KnowledgeBaseModule,
+    KnowledgeBaseService,
+    WorkOwnershipService,
+} from '@ever-works/agent/services';
 import {
     FacadesModule,
     SearchFacadeService,
@@ -242,6 +249,7 @@ import { AuthModule } from '../auth/auth.module';
 // this module is @Global(), so the agent-side AgentToolService's
 // @Optional() @Inject(SKILL_FILE_CONTENT_READER) resolves in production.
 import { SkillsModule as ApiSkillsModule } from '../skills/skills.module';
+import { WorkActivityReaderService } from './work-activity-reader.service';
 // AW-20 P1 — backs the ROSTER_SKILL_BINDER binding below so a provisioned
 // roster agent arrives with its lane's suggested Skills already attached.
 import { RosterSkillBinderAdapter } from './roster-skill-binder.adapter';
@@ -497,6 +505,9 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
         // imports nothing api-side beyond UploadsModule/AuthModule, so
         // no cycle is introduced.
         ApiSkillsModule,
+        // Supplies KnowledgeBaseService for the KB_DOCUMENT_READER binding
+        // below. It imports nothing of the Agents, so no cycle is introduced.
+        KnowledgeBaseModule,
         // Named Conversations — supplies ConversationMessageService for the
         // AGENT_RUN_CONVERSATION_REPLY_POSTER binding below.
         ConversationsModule,
@@ -2797,6 +2808,12 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
         // AgentToolService (@Optional() @Inject(SKILL_FILE_CONTENT_READER)).
         // Unbound, `getSkillFile` would list files but refuse every read.
         { provide: SKILL_FILE_CONTENT_READER, useExisting: SkillFileContentReaderService },
+        // `getKbDocument` reads through the service of the Knowledge base page,
+        // which checks on every call that the person may view the Work.
+        { provide: KB_DOCUMENT_READER, useExisting: KnowledgeBaseService },
+        { provide: RUN_TASK_READER, useExisting: TaskRepository },
+        WorkActivityReaderService,
+        { provide: WORK_ACTIVITY_READER, useExisting: WorkActivityReaderService },
         // AW-20 P1 — the seam roster provisioning attaches Skills through.
         // `@Optional()` at the consumer, so WITHOUT this binding a roster
         // is still provisioned and wired, just without its suggested
@@ -2807,6 +2824,9 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
     ],
     exports: [
         SKILL_FILE_CONTENT_READER,
+        KB_DOCUMENT_READER,
+        RUN_TASK_READER,
+        WORK_ACTIVITY_READER,
         ROSTER_SKILL_BINDER,
         AGENT_HEARTBEAT_TRIGGER,
         // Goals autonomy layer — GoalOrchestratorService cancels the Goal's

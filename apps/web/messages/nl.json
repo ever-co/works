@@ -659,6 +659,7 @@
             "noRolesNotice": "We hebben een startpunt gekozen. Pas aan wat je wilt.",
             "readOnlyNotice": "Dit moet worden gedaan door iemand die agenten mag toevoegen.",
             "provisionFailed": "We konden niet beginnen met het instellen van je agenten. Probeer het opnieuw.",
+            "alreadyRunning": "Je agenten worden al ingesteld. Wacht ongeveer een minuut en laad de pagina daarna opnieuw.",
             "lanes": {
                 "coordination": "Coördinatie",
                 "research": "Onderzoek",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Je agenten worden ingesteld…",
             "readyTitle": "Je agenten zijn klaar",
+            "partialHeadline": "Een deel van je agenten is klaar",
             "progress": "{done} van {total}",
             "hint": "Dit duurt ongeveer een minuut. Je kunt gewoon doorgaan, wij ronden het op de achtergrond af.",
             "meetThem": "Maak kennis met je agenten",
             "renamed": "Heet {finalName}: je had al een agent met de naam {requestedName}",
             "partialTitle": "{done} van de {total} agenten ingesteld",
-            "partialBody": "Aantal extra agenten waarvoor je abonnement nog ruimte heeft: {remaining}. De agenten die we hebben gemaakt, kunnen aan de slag.",
+            "partialBody": "{count, plural, one {# agent is niet ingesteld.} other {# agenten zijn niet ingesteld.}} De agenten die we hebben gemaakt, kunnen aan de slag.",
+            "seePlans": "Abonnementen bekijken",
+            "noSeatsPartialBody": "Je abonnement heeft geen vrije plaatsen meer. De agenten die we hebben gemaakt, zijn klaar om te werken. Betaalt iemand anders voor het abonnement? Vraag die persoon dan om plaatsen toe te voegen.",
+            "noSeatsTitle": "Je abonnement heeft geen vrije plaatsen",
+            "noSeatsBody": "Er is niets aangemaakt. Je abonnement heeft meer plaatsen nodig. Betaalt iemand anders ervoor? Vraag die persoon dan om plaatsen toe te voegen.",
+            "backToTeam": "Terug naar mijn team",
             "finishNow": "Instellen afronden",
             "failedTitle": "We konden je agenten niet instellen",
             "failedBody": "Er is niets aangemaakt, dus er is ook niets half af. Probeer het opnieuw, of ga verder en stel ze later in via Agenten.",
@@ -2318,6 +2325,7 @@
                     "steerNewRun": "Deze run is al afgelopen: start een nieuwe run om door te gaan.",
                     "interrupt": "Onderbreken",
                     "cancel": "Annuleren",
+                    "controlFailed": "Dat is niet gelukt. Controleer of deze run nog loopt en probeer het opnieuw.",
                     "runBy": "Uitgevoerd door {agent}",
                     "receiptHeading": "Bon"
                 },
@@ -2495,7 +2503,8 @@
                     "saved": "Toegangsniveau voor {provider} opgeslagen",
                     "appliesNext": "Wijzigingen gelden vanaf de volgende toolaanroep van deze agent. Er wordt niets opnieuw gestart.",
                     "blockedByExistingRule": "Geblokkeerd door een bestaande regel: {rules}. Toegangsniveaus verwijderen nooit een regel die voor deze agent is toegevoegd. Schakel de tool weer in om dit niveau te gebruiken."
-                }
+                },
+                "savedNotShown": "De wijziging is opgeslagen, maar de lijst kon niet worden geladen. Laad de pagina opnieuw om de wijziging te zien."
             },
             "messageAgent": "{agent} een bericht sturen",
             "subTabsLabel": "Onderdelen van Agenten",
@@ -6842,6 +6851,7 @@
                 "test": "Testen",
                 "testOk": "Gelukt: {count} tools ({tools})",
                 "testFailed": "Verbindingstest mislukt.",
+                "addFailed": "De verbinding kon niet worden toegevoegd. Controleer het adres en de toegangsgegevens en probeer het opnieuw.",
                 "delete": "Verwijderen",
                 "form": {
                     "provider": "Type verbinding",
@@ -8518,6 +8528,7 @@
                     "categoriesRequired": "Selecteer minstens één categorie",
                     "tags": "Tags",
                     "tagPlaceholder": "Voeg een tag toe en druk op Enter",
+                    "removeTag": "Tag {tag} verwijderen",
                     "slug": "Slug (optioneel)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL-vriendelijke identificatie. Wordt automatisch gegenereerd als je het leeg laat",
@@ -8556,6 +8567,8 @@
                 },
                 "editDisplay": "Weergave bewerken",
                 "editDisplayDescription": "Schakel uitgelichte status in/uit en stel weergavevolgorde in.",
+                "editTags": "Tags bewerken",
+                "editTagsDescription": "Voeg tags toe of verwijder ze. Een item kan ook zonder tags blijven.",
                 "editContent": "Inhoud bewerken",
                 "editContentDescription": "Bewerk de uitgebreide Markdown-tekst van dit item. Wordt geschreven naar '<slug>'.md in de data-repository.",
                 "editContentSuccess": "Inhoud van het item bijgewerkt.",
@@ -10415,6 +10428,7 @@
                     "label": "DOCX-viewer",
                     "loading": "Word-document weergeven…",
                     "renderFailed": "Deze DOCX kon niet op de pagina worden weergegeven ({error}).",
+                    "renderFailedWithoutReason": "Deze DOCX kon niet op de pagina worden weergegeven.",
                     "tooLargeTitle": "DOCX te groot voor een voorbeeld op de pagina",
                     "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Word te openen.",
                     "download": "DOCX downloaden"
@@ -10423,6 +10437,7 @@
                     "label": "Spreadsheetviewer",
                     "loading": "Spreadsheet weergeven…",
                     "renderFailed": "Deze XLSX kon niet op de pagina worden weergegeven ({error}).",
+                    "renderFailedWithoutReason": "Deze XLSX kon niet op de pagina worden weergegeven.",
                     "tooLargeTitle": "Spreadsheet te groot voor een voorbeeld op de pagina",
                     "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Excel te openen.",
                     "download": "XLSX downloaden",
@@ -10477,6 +10492,7 @@
                     "loading": "Bronverwijzing laden…",
                     "missing": "Bronverwijzing \"{raw}\" niet gevonden in deze kennisbank.",
                     "error": "Bronverwijzing kon niet worden opgezocht ({error}).",
+                    "errorWithoutReason": "Bronverwijzing kon niet worden opgezocht.",
                     "open": "Document openen",
                     "citedLabel": "Geciteerd:"
                 },
@@ -10736,8 +10752,11 @@
                         "placeholder": "Nog geen commits voor dit document.",
                         "placeholderDescription": "Het achtergrondproces dat naar Git spiegelt, vult deze lijst na de volgende bewerking. Blijft dit zo, dan wordt het backend-endpoint mogelijk nog uitgerold: volg de voortgang in EW-732.",
                         "restore": "Herstellen",
+                        "restoreQuestion": "De huidige tekst vervangen door deze versie? Tekst die nog niet in deze lijst staat, gaat verloren.",
                         "restored": "Hersteld",
+                        "restoredNote": "Het document bevat nu de tekst van deze versie.",
                         "failed": "Herstellen mislukt",
+                        "loadFailed": "De geschiedenis kon niet worden geladen. Sluit dit venster en open het opnieuw om het nog eens te proberen.",
                         "close": "Sluiten"
                     }
                 },
@@ -13762,6 +13781,7 @@
             "settingsSaved": "Instellingen succesvol opgeslagen",
             "noSettings": "Deze plug-in heeft geen configureerbare instellingen",
             "couldNotLoad": "Deze plug-in kon op deze server niet worden geladen. Meld het aan de operator van deze installatie.",
+            "notSavedCouldNotLoad": "Je instellingen zijn niet opgeslagen, omdat deze plug-in op deze server niet kon worden geladen. Meld het aan de operator van deze installatie.",
             "builtIn": "Ingebouwd",
             "system": "Systeem",
             "docs": "Documentatie",
@@ -14287,6 +14307,8 @@
             "resetToDefaults": "Herstellen naar standaardwaarden",
             "resetConfirm": "Dit wist alle Work-specifieke overschrijvingen. Instellingen vallen terug op je gebruikersniveauwaarden.",
             "resetSuccess": "Instellingen hersteld naar standaardwaarden",
+            "resetError": "Kon de instellingen niet herstellen. Probeer het opnieuw.",
+            "resetCouldNotLoad": "De instellingen zijn niet hersteld, omdat deze plug-in op deze server niet kon worden geladen. Meld het aan de operator van deze installatie.",
             "cancel": "Annuleren",
             "clickToConfigure": "Klik om te configureren",
             "changeModels": "Wijzigen",
@@ -15759,7 +15781,8 @@
             "submit": "Aan de lijst toevoegen",
             "required": "Pakketnaam en versiebereik zijn verplicht.",
             "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
-            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?"
+            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?",
+            "changeFailed": "De lijst met toegestane plug-ins kon niet worden gewijzigd. Probeer het opnieuw."
         }
     },
     "layout": {
@@ -15815,7 +15838,8 @@
             "title": "Er is iets misgegaan",
             "description": "Er is een onverwachte fout opgetreden. Probeer het opnieuw of neem contact op met de ondersteuning als het probleem aanhoudt.",
             "errorId": "Fout-ID",
-            "tryAgain": "Probeer opnieuw"
+            "tryAgain": "Probeer opnieuw",
+            "tryingAgain": "Nieuwe poging…"
         }
     },
     "metadata": {
@@ -16343,6 +16367,7 @@
             "addNew": "Organisatie toevoegen",
             "loading": "Laden…",
             "switchFailed": "Kon niet van organisatie wisselen. Probeer het opnieuw.",
+            "createdNotOpened": "De organisatie is gemaakt, maar kon niet worden geopend. Sluit dit venster en wissel daarna naar de nieuwe organisatie.",
             "personal": "Persoonlijk",
             "switching": "Wisselen naar {name}…",
             "lostAccess": "Je hebt geen toegang meer tot die organisatie."
@@ -16389,7 +16414,8 @@
             "cancel": "Annuleren",
             "errors": {
                 "notAvailable": "Verplaatsen is niet beschikbaar voor deze organisatie. Je bestaande items blijven in je persoonlijke account.",
-                "generic": "Je bestaande items konden niet worden verplaatst"
+                "generic": "Je bestaande items konden niet worden verplaatst",
+                "notOpened": "De organisatie is gemaakt, maar kon niet worden geopend. Probeer het opnieuw."
             }
         },
         "registerCompany": {

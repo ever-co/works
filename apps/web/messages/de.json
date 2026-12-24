@@ -659,6 +659,7 @@
             "noRolesNotice": "Wir haben einen Ausgangspunkt gewählt. Ändern Sie alles, was Sie möchten.",
             "readOnlyNotice": "Das muss jemand mit der Berechtigung zum Hinzufügen von Agenten erledigen.",
             "provisionFailed": "Die Einrichtung Ihrer Agenten konnte nicht gestartet werden. Versuchen Sie es erneut.",
+            "alreadyRunning": "Ihre Agenten werden bereits eingerichtet. Warten Sie etwa eine Minute und laden Sie die Seite dann neu.",
             "lanes": {
                 "coordination": "Koordination",
                 "research": "Recherche",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Ihre Agenten werden eingerichtet…",
             "readyTitle": "Ihre Agenten sind bereit",
+            "partialHeadline": "Einige Ihrer Agenten sind bereit",
             "progress": "{done} von {total}",
             "hint": "Das dauert etwa eine Minute. Sie können weitermachen, wir schließen die Einrichtung im Hintergrund ab.",
             "meetThem": "Ihre Agenten kennenlernen",
             "renamed": "Heißt {finalName}: Sie hatten bereits einen Agenten namens {requestedName}",
             "partialTitle": "{done} von {total} Agenten eingerichtet",
-            "partialBody": "Weitere Agenten, für die in Ihrem Plan noch Platz ist: {remaining}. Die bereits erstellten sind einsatzbereit.",
+            "partialBody": "{count, plural, one {# Agent wurde nicht eingerichtet.} other {# Agenten wurden nicht eingerichtet.}} Die bereits erstellten sind einsatzbereit.",
+            "seePlans": "Pläne ansehen",
+            "noSeatsPartialBody": "Ihr Plan hat keine freien Plätze mehr. Die bereits erstellten Agenten sind einsatzbereit. Wenn jemand anderes den Plan bezahlt, bitten Sie diese Person, Plätze hinzuzufügen.",
+            "noSeatsTitle": "Ihr Plan hat keine freien Plätze",
+            "noSeatsBody": "Es wurde nichts erstellt. Ihr Plan braucht mehr Plätze. Wenn jemand anderes ihn bezahlt, bitten Sie diese Person, Plätze hinzuzufügen.",
+            "backToTeam": "Zurück zu meinem Team",
             "finishNow": "Einrichtung abschließen",
             "failedTitle": "Ihre Agenten konnten nicht eingerichtet werden",
             "failedBody": "Es wurde nichts erstellt, also ist auch nichts halb fertig. Versuchen Sie es erneut oder machen Sie weiter und richten Sie die Agenten später unter Agenten ein.",
@@ -2349,6 +2356,7 @@
                     "steerNewRun": "Diese Ausführung ist bereits beendet: Starten Sie eine neue, um fortzufahren.",
                     "interrupt": "Unterbrechen",
                     "cancel": "Abbrechen",
+                    "controlFailed": "Das hat nicht geklappt. Prüfen Sie, ob diese Ausführung noch läuft, und versuchen Sie es erneut.",
                     "runBy": "Ausgeführt von {agent}",
                     "receiptHeading": "Beleg"
                 },
@@ -2526,7 +2534,8 @@
                     "saved": "Zugriffsstufe für {provider} gespeichert",
                     "appliesNext": "Änderungen gelten ab dem nächsten Werkzeugaufruf dieses Agenten. Nichts wird neu gestartet.",
                     "blockedByExistingRule": "Durch eine bestehende Regel blockiert: {rules}. Zugriffsstufen entfernen nie eine Regel, die für diesen Agenten hinzugefügt wurde. Schalten Sie das Werkzeug wieder ein, um diese Stufe zu nutzen."
-                }
+                },
+                "savedNotShown": "Die Änderung ist gespeichert, aber die Liste konnte nicht geladen werden. Laden Sie die Seite neu, um sie zu sehen."
             },
             "messageAgent": "Nachricht an {agent} senden",
             "subTabsLabel": "Bereiche der Agenten-Seite",
@@ -7083,6 +7092,7 @@
                 "test": "Testen",
                 "testOk": "OK: {count} Tools ({tools})",
                 "testFailed": "Verbindungstest fehlgeschlagen.",
+                "addFailed": "Die Verbindung konnte nicht hinzugefügt werden. Prüfen Sie die Adresse und die Zugangsdaten und versuchen Sie es erneut.",
                 "delete": "Löschen",
                 "form": {
                     "provider": "Verbindungstyp",
@@ -8759,6 +8769,7 @@
                     "categoriesRequired": "Mindestens eine Kategorie auswählen",
                     "tags": "Tags",
                     "tagPlaceholder": "Tag hinzufügen und Enter drücken",
+                    "removeTag": "Tag {tag} entfernen",
                     "slug": "Slug (Optional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL-freundlicher Bezeichner. Wird automatisch generiert, wenn leer gelassen",
@@ -8797,6 +8808,8 @@
                 },
                 "editDisplay": "Anzeige bearbeiten",
                 "editDisplayDescription": "Empfohlener Status umschalten und Anzeigereihenfolge festlegen.",
+                "editTags": "Tags bearbeiten",
+                "editTagsDescription": "Fügen Sie Tags hinzu oder entfernen Sie sie. Ein Eintrag kann auch ohne Tags bleiben.",
                 "editContent": "Inhalt bearbeiten",
                 "editContentDescription": "Bearbeiten Sie den ausführlichen Markdown-Hauptinhalt für diesen Eintrag. Wird in '<slug>'.md im Daten-Repository geschrieben.",
                 "editContentSuccess": "Inhalt des Eintrags aktualisiert.",
@@ -10656,6 +10669,7 @@
                     "label": "DOCX-Anzeige",
                     "loading": "Word-Dokument wird gerendert…",
                     "renderFailed": "Diese DOCX-Datei konnte nicht in der Vorschau dargestellt werden ({error}).",
+                    "renderFailedWithoutReason": "Diese DOCX-Datei konnte nicht in der Vorschau dargestellt werden.",
                     "tooLargeTitle": "DOCX zu groß für die Vorschau",
                     "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und in Word zu öffnen.",
                     "download": "DOCX herunterladen"
@@ -10664,6 +10678,7 @@
                     "label": "Tabellenanzeige",
                     "loading": "Tabelle wird gerendert…",
                     "renderFailed": "Diese XLSX-Datei konnte nicht in der Vorschau dargestellt werden ({error}).",
+                    "renderFailedWithoutReason": "Diese XLSX-Datei konnte nicht in der Vorschau dargestellt werden.",
                     "tooLargeTitle": "Tabelle zu groß für die Vorschau",
                     "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und in Excel zu öffnen.",
                     "download": "XLSX herunterladen",
@@ -10718,6 +10733,7 @@
                     "loading": "Quellenverweis wird geladen…",
                     "missing": "Quellenverweis „{raw}“ wurde in dieser Wissensdatenbank nicht gefunden.",
                     "error": "Quellenverweis konnte nicht aufgelöst werden ({error}).",
+                    "errorWithoutReason": "Quellenverweis konnte nicht aufgelöst werden.",
                     "open": "Dokument öffnen",
                     "citedLabel": "Zitiert:"
                 },
@@ -10977,8 +10993,11 @@
                         "placeholder": "Noch keine Commits für dieses Dokument.",
                         "placeholderDescription": "Der Hintergrundjob für die Git-Spiegelung füllt diese Liste nach der nächsten Änderung. Bleibt sie leer, wird der Backend-Endpunkt möglicherweise noch ausgerollt: Die Nachverfolgung läuft unter EW-732.",
                         "restore": "Wiederherstellen",
+                        "restoreQuestion": "Den aktuellen Text durch diese Version ersetzen? Text, der noch nicht in dieser Liste steht, geht verloren.",
                         "restored": "Wiederhergestellt",
+                        "restoredNote": "Das Dokument enthält jetzt den Text dieser Version.",
                         "failed": "Wiederherstellung fehlgeschlagen",
+                        "loadFailed": "Der Verlauf konnte nicht geladen werden. Schließen Sie dieses Fenster und öffnen Sie es erneut, um es noch einmal zu versuchen.",
                         "close": "Schließen"
                     }
                 },
@@ -14002,6 +14021,7 @@
             "settingsSaved": "Einstellungen erfolgreich gespeichert",
             "noSettings": "Dieses Plugin hat keine konfigurierbaren Einstellungen",
             "couldNotLoad": "Dieses Plugin konnte auf diesem Server nicht geladen werden. Bitte informieren Sie den Betreiber dieser Installation.",
+            "notSavedCouldNotLoad": "Ihre Einstellungen wurden nicht gespeichert, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
             "builtIn": "Eingebaut",
             "system": "System",
             "docs": "Dokumentation",
@@ -14527,6 +14547,8 @@
             "resetToDefaults": "Auf Standard zurücksetzen",
             "resetConfirm": "Dies löscht alle Work-spezifischen Überschreibungen. Einstellungen fallen auf Ihre Benutzerebene-Werte zurück.",
             "resetSuccess": "Einstellungen auf Standard zurückgesetzt",
+            "resetError": "Die Einstellungen konnten nicht zurückgesetzt werden. Bitte versuchen Sie es erneut.",
+            "resetCouldNotLoad": "Die Einstellungen wurden nicht zurückgesetzt, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
             "cancel": "Abbrechen",
             "clickToConfigure": "Zum Konfigurieren klicken",
             "changeModels": "Ändern",
@@ -15758,7 +15780,8 @@
             "submit": "Zur Zulassungsliste hinzufügen",
             "required": "Paketname und Versionsbereich sind erforderlich.",
             "empty": "Die Zulassungsliste ist noch leer. Fügen Sie oben ein Paket hinzu.",
-            "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?"
+            "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?",
+            "changeFailed": "Die Zulassungsliste konnte nicht geändert werden. Bitte versuchen Sie es erneut."
         }
     },
     "layout": {
@@ -15814,7 +15837,8 @@
             "title": "Etwas ist schiefgelaufen",
             "description": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie den Support, wenn das Problem besteht.",
             "errorId": "Fehler-ID",
-            "tryAgain": "Erneut versuchen"
+            "tryAgain": "Erneut versuchen",
+            "tryingAgain": "Neuer Versuch…"
         }
     },
     "metadata": {
@@ -16342,6 +16366,7 @@
             "addNew": "Organisation hinzufügen",
             "loading": "Wird geladen…",
             "switchFailed": "Die Organisation konnte nicht gewechselt werden. Versuchen Sie es erneut.",
+            "createdNotOpened": "Die Organisation wurde erstellt, konnte aber nicht geöffnet werden. Schließen Sie dieses Fenster und wechseln Sie zu ihr.",
             "personal": "Persönlich",
             "switching": "Wechsel zu {name}…",
             "lostAccess": "Sie haben keinen Zugriff mehr auf diese Organisation."
@@ -16388,7 +16413,8 @@
             "cancel": "Abbrechen",
             "errors": {
                 "notAvailable": "Das Verschieben ist für diese Organisation nicht verfügbar. Ihre vorhandenen Elemente bleiben in Ihrem persönlichen Konto.",
-                "generic": "Ihre vorhandenen Elemente konnten nicht verschoben werden"
+                "generic": "Ihre vorhandenen Elemente konnten nicht verschoben werden",
+                "notOpened": "Die Organisation wurde erstellt, konnte aber nicht geöffnet werden. Versuchen Sie es erneut."
             }
         },
         "registerCompany": {

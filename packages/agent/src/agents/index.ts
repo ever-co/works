@@ -100,6 +100,9 @@ export * from './agent-notify-channel-facade';
 export * from './agent-plugin-tools-facade';
 export * from './agent-tools-skill';
 export * from './agent-tools-skill-file';
+export * from './agent-tools-kb-document';
+export * from './run-task-works';
+export * from './agent-tools-activity';
 export * from './agent-tool.service';
 // Capabilities tab — the static tool catalog, derived from the same
 // assembly `resolveAllowedTools` runs (never hand-maintained).

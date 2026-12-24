@@ -659,6 +659,7 @@
             "noRolesNotice": "시작할 구성을 저희가 골라 두었습니다. 원하는 대로 바꾸세요.",
             "readOnlyNotice": "에이전트 추가 권한이 있는 사람이 해야 하는 작업입니다.",
             "provisionFailed": "에이전트 설정을 시작하지 못했습니다. 다시 시도하세요.",
+            "alreadyRunning": "에이전트를 이미 설정하고 있습니다. 1분 정도 기다린 후 페이지를 새로고침하세요.",
             "lanes": {
                 "coordination": "조율",
                 "research": "리서치",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "에이전트를 설정하는 중…",
             "readyTitle": "에이전트가 준비되었습니다",
+            "partialHeadline": "일부 에이전트가 준비되었습니다",
             "progress": "{total}개 중 {done}개",
             "hint": "1분 정도 걸립니다. 계속 진행하셔도 됩니다. 나머지는 백그라운드에서 마무리합니다.",
             "meetThem": "에이전트 만나 보기",
             "renamed": "{finalName}(으)로 이름을 지정했습니다. {requestedName}은(는) 이미 있습니다",
             "partialTitle": "에이전트 {total}개 중 {done}개를 설정했습니다",
-            "partialBody": "현재 요금제로 에이전트를 {remaining}개 더 추가할 수 있습니다. 만들어진 에이전트는 바로 일할 준비가 되어 있습니다.",
+            "partialBody": "{count, plural, other {에이전트 #개를 설정하지 못했습니다.}} 만들어진 에이전트는 바로 일할 준비가 되어 있습니다.",
+            "seePlans": "요금제 보기",
+            "noSeatsPartialBody": "요금제에 남은 좌석이 없습니다. 만들어진 에이전트는 바로 일할 준비가 되어 있습니다. 요금제 비용을 다른 사람이 내고 있다면 그 사람에게 좌석 추가를 요청하세요.",
+            "noSeatsTitle": "요금제에 남은 좌석이 없습니다",
+            "noSeatsBody": "아무것도 생성되지 않았습니다. 요금제에 좌석이 더 필요합니다. 요금제 비용을 다른 사람이 내고 있다면 그 사람에게 좌석 추가를 요청하세요.",
+            "backToTeam": "내 팀으로 돌아가기",
             "finishNow": "설정 완료하기",
             "failedTitle": "에이전트를 설정하지 못했습니다",
             "failedBody": "아무것도 생성되지 않았으므로 만들다 만 것도 없습니다. 다시 시도하거나, 계속 진행하고 나중에 에이전트 메뉴에서 설정하세요.",
@@ -2318,6 +2325,7 @@
                     "steerNewRun": "이 실행은 이미 끝났습니다. 계속하려면 새 실행을 시작하세요.",
                     "interrupt": "중단",
                     "cancel": "취소",
+                    "controlFailed": "처리하지 못했습니다. 이 실행이 아직 진행 중인지 확인한 다음 다시 시도하세요.",
                     "runBy": "실행한 에이전트: {agent}",
                     "receiptHeading": "영수증"
                 },
@@ -2495,7 +2503,8 @@
                     "saved": "{provider} 액세스 수준이 저장되었습니다",
                     "appliesNext": "변경 사항은 이 에이전트의 다음 도구 호출부터 적용됩니다. 다시 시작되는 것은 없습니다.",
                     "blockedByExistingRule": "기존 규칙에 의해 차단됨: {rules}. 액세스 수준은 이 에이전트에 추가된 규칙을 제거하지 않습니다. 이 수준을 사용하려면 도구를 다시 켜세요."
-                }
+                },
+                "savedNotShown": "변경 사항은 저장되었지만 목록을 불러오지 못했습니다. 페이지를 새로고침하여 확인하세요."
             },
             "messageAgent": "{agent}에게 메시지 보내기",
             "subTabsLabel": "에이전트 섹션",
@@ -6842,6 +6851,7 @@
                 "test": "테스트",
                 "testOk": "OK: 도구 {count}개({tools})",
                 "testFailed": "연결 테스트에 실패했습니다.",
+                "addFailed": "연결을 추가하지 못했습니다. 주소와 접근 정보를 확인한 다음 다시 시도하세요.",
                 "delete": "삭제",
                 "form": {
                     "provider": "연결 유형",
@@ -8518,6 +8528,7 @@
                     "categoriesRequired": "최소 하나의 카테고리를 선택하세요",
                     "tags": "태그",
                     "tagPlaceholder": "태그 추가 후 Enter 키 누르기",
+                    "removeTag": "{tag} 태그 제거",
                     "slug": "슬러그 (선택)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL 친화적 식별자. 비워두면 자동 생성됩니다",
@@ -8556,6 +8567,8 @@
                 },
                 "editDisplay": "표시 편집",
                 "editDisplayDescription": "추천 상태를 토글하고 표시 순서를 설정하세요.",
+                "editTags": "태그 편집",
+                "editTagsDescription": "태그를 추가하거나 제거하세요. 태그가 없는 항목으로 둘 수도 있습니다.",
                 "editContent": "콘텐츠 편집",
                 "editContentDescription": "이 항목의 긴 본문을 Markdown으로 편집합니다. 데이터 리포지토리의 '<slug>'.md에 기록됩니다.",
                 "editContentSuccess": "항목 콘텐츠가 업데이트되었습니다.",
@@ -10415,6 +10428,7 @@
                     "label": "DOCX 뷰어",
                     "loading": "Word 문서 렌더링 중…",
                     "renderFailed": "이 DOCX를 인라인으로 렌더링할 수 없습니다({error}).",
+                    "renderFailedWithoutReason": "이 DOCX를 인라인으로 렌더링할 수 없습니다.",
                     "tooLargeTitle": "DOCX가 너무 커서 인라인으로 미리 볼 수 없습니다",
                     "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 Word에서 여세요.",
                     "download": "DOCX 다운로드"
@@ -10423,6 +10437,7 @@
                     "label": "스프레드시트 뷰어",
                     "loading": "스프레드시트 렌더링 중…",
                     "renderFailed": "이 XLSX를 인라인으로 렌더링할 수 없습니다({error}).",
+                    "renderFailedWithoutReason": "이 XLSX를 인라인으로 렌더링할 수 없습니다.",
                     "tooLargeTitle": "스프레드시트가 너무 커서 인라인으로 미리 볼 수 없습니다",
                     "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 Excel에서 여세요.",
                     "download": "XLSX 다운로드",
@@ -10477,6 +10492,7 @@
                     "loading": "인용 불러오는 중…",
                     "missing": "이 지식 베이스에서 인용 \"{raw}\"을(를) 찾을 수 없습니다.",
                     "error": "인용을 확인하지 못했습니다({error}).",
+                    "errorWithoutReason": "인용을 확인하지 못했습니다.",
                     "open": "문서 열기",
                     "citedLabel": "인용:"
                 },
@@ -10736,8 +10752,11 @@
                         "placeholder": "이 문서에 대한 커밋이 아직 없습니다.",
                         "placeholderDescription": "다음 편집이 반영되면 Git 미러 백그라운드 작업이 이 목록을 채웁니다. 이 상태가 계속되면 백엔드 엔드포인트가 아직 배포 중일 수 있습니다. 후속 조치는 EW-732에서 확인하세요.",
                         "restore": "복원",
+                        "restoreQuestion": "현재 텍스트를 이 버전으로 바꿀까요? 아직 이 목록에 없는 텍스트는 사라집니다.",
                         "restored": "복원됨",
+                        "restoredNote": "이제 문서에 이 버전의 텍스트가 들어 있습니다.",
                         "failed": "복원 실패",
+                        "loadFailed": "기록을 불러오지 못했습니다. 이 창을 닫았다가 다시 열어 재시도하세요.",
                         "close": "닫기"
                     }
                 },
@@ -13762,6 +13781,7 @@
             "settingsSaved": "설정이 성공적으로 저장되었습니다",
             "noSettings": "이 플러그인은 구성할 수 있는 설정이 없습니다",
             "couldNotLoad": "이 서버에서 이 플러그인을 불러오지 못했습니다. 이 설치의 운영자에게 알려 주세요.",
+            "notSavedCouldNotLoad": "이 서버에서 이 플러그인을 불러오지 못해 설정이 저장되지 않았습니다. 이 설치의 운영자에게 알려 주세요.",
             "builtIn": "내장",
             "system": "시스템",
             "docs": "문서",
@@ -14287,6 +14307,8 @@
             "resetToDefaults": "기본값으로 재설정",
             "resetConfirm": "이 작업은 모든 Work별 재정의를 지웁니다. 설정은 사용자 수준 값으로 되돌아갑니다.",
             "resetSuccess": "설정이 기본값으로 재설정되었습니다",
+            "resetError": "설정을 재설정하지 못했습니다. 다시 시도해 주세요.",
+            "resetCouldNotLoad": "이 서버에서 이 플러그인을 불러오지 못해 설정이 재설정되지 않았습니다. 이 설치의 운영자에게 알려 주세요.",
             "cancel": "취소",
             "clickToConfigure": "구성 클릭",
             "changeModels": "변경",
@@ -15759,7 +15781,8 @@
             "submit": "허용 목록에 추가",
             "required": "패키지 이름과 버전 범위는 필수입니다.",
             "empty": "허용 목록이 아직 비어 있습니다. 위에서 패키지를 추가하세요.",
-            "confirmRemove": "허용 목록에서 \"{name}\"을(를) 제거할까요?"
+            "confirmRemove": "허용 목록에서 \"{name}\"을(를) 제거할까요?",
+            "changeFailed": "허용 목록을 변경하지 못했습니다. 다시 시도하세요."
         }
     },
     "layout": {
@@ -15815,7 +15838,8 @@
             "title": "오류가 발생했습니다",
             "description": "예상치 못한 오류가 발생했습니다. 다시 시도하거나 문제가 지속되면 지원팀에 문의하세요.",
             "errorId": "오류 ID",
-            "tryAgain": "다시 시도"
+            "tryAgain": "다시 시도",
+            "tryingAgain": "다시 시도하는 중…"
         }
     },
     "metadata": {
@@ -16343,6 +16367,7 @@
             "addNew": "조직 추가",
             "loading": "불러오는 중…",
             "switchFailed": "조직을 전환할 수 없습니다. 다시 시도하세요.",
+            "createdNotOpened": "조직은 만들었지만 열지 못했습니다. 이 창을 닫은 다음 새 조직으로 전환하세요.",
             "personal": "개인",
             "switching": "{name}(으)로 전환하는 중…",
             "lostAccess": "더 이상 해당 조직에 액세스할 수 없습니다."
@@ -16389,7 +16414,8 @@
             "cancel": "취소",
             "errors": {
                 "notAvailable": "이 조직에서는 이동을 사용할 수 없습니다. 기존 항목은 개인 계정에 그대로 남습니다.",
-                "generic": "기존 항목을 이동하지 못했습니다"
+                "generic": "기존 항목을 이동하지 못했습니다",
+                "notOpened": "조직은 만들었지만 열지 못했습니다. 다시 시도하세요."
             }
         },
         "registerCompany": {

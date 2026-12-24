@@ -659,6 +659,7 @@
             "noRolesNotice": "Abbiamo scelto un punto di partenza. Cambia tutto ciò che vuoi.",
             "readOnlyNotice": "Deve occuparsene qualcuno con l'autorizzazione ad aggiungere agenti.",
             "provisionFailed": "Non siamo riusciti ad avviare la configurazione dei tuoi agenti. Riprova.",
+            "alreadyRunning": "La configurazione dei tuoi agenti è già in corso. Attendi circa un minuto, poi ricarica la pagina.",
             "lanes": {
                 "coordination": "Coordinamento",
                 "research": "Ricerca",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Configurazione dei tuoi agenti…",
             "readyTitle": "I tuoi agenti sono pronti",
+            "partialHeadline": "Alcuni dei tuoi agenti sono pronti",
             "progress": "{done} di {total}",
             "hint": "Ci vuole circa un minuto. Puoi continuare, completeremo tutto in background.",
             "meetThem": "Conosci i tuoi agenti",
             "renamed": "Si chiama {finalName}: avevi già un agente di nome {requestedName}",
             "partialTitle": "Agenti configurati: {done} su {total}",
-            "partialBody": "Altri agenti per cui il tuo piano ha ancora posto: {remaining}. Quelli che abbiamo creato sono pronti a lavorare.",
+            "partialBody": "{count, plural, one {# agente non è stato configurato.} other {# agenti non sono stati configurati.}} Quelli che abbiamo creato sono pronti a lavorare.",
+            "seePlans": "Vedi i piani",
+            "noSeatsPartialBody": "Il tuo piano non ha più posti liberi. Gli agenti che abbiamo creato sono pronti a lavorare. Se è un'altra persona a pagare il piano, chiedile di aggiungere posti.",
+            "noSeatsTitle": "Il tuo piano non ha posti liberi",
+            "noSeatsBody": "Non è stato creato nulla. Il tuo piano ha bisogno di più posti. Se è un'altra persona a pagarlo, chiedile di aggiungere posti.",
+            "backToTeam": "Torna al mio team",
             "finishNow": "Completa la configurazione",
             "failedTitle": "Non siamo riusciti a configurare i tuoi agenti",
             "failedBody": "Non è stato creato nulla, quindi non c'è niente a metà. Riprova, oppure continua e configurali in seguito da Agenti.",
@@ -2318,6 +2325,7 @@
                     "steerNewRun": "Questa esecuzione è già terminata: avviane una nuova per continuare.",
                     "interrupt": "Interrompi",
                     "cancel": "Annulla",
+                    "controlFailed": "Operazione non riuscita. Verifica se questa esecuzione è ancora in corso, poi riprova.",
                     "runBy": "Eseguita da {agent}",
                     "receiptHeading": "Ricevuta"
                 },
@@ -2495,7 +2503,8 @@
                     "saved": "Livello di accesso per {provider} salvato",
                     "appliesNext": "Le modifiche si applicano alla prossima chiamata a strumento di questo agente. Non viene riavviato nulla.",
                     "blockedByExistingRule": "Bloccato da una regola esistente: {rules}. I livelli di accesso non rimuovono mai una regola aggiunta a questo agente. Riattiva lo strumento per usare questo livello."
-                }
+                },
+                "savedNotShown": "La modifica è salvata, ma non è stato possibile caricare l'elenco. Ricarica la pagina per vederla."
             },
             "messageAgent": "Scrivi a {agent}",
             "subTabsLabel": "Sezioni di Agenti",
@@ -6842,6 +6851,7 @@
                 "test": "Prova",
                 "testOk": "OK: {count} strumenti ({tools})",
                 "testFailed": "Test di connessione non riuscito.",
+                "addFailed": "Impossibile aggiungere la connessione. Controlla l'indirizzo e i dati di accesso, poi riprova.",
                 "delete": "Elimina",
                 "form": {
                     "provider": "Tipo di connessione",
@@ -8518,6 +8528,7 @@
                     "categoriesRequired": "Seleziona almeno una categoria",
                     "tags": "Tag",
                     "tagPlaceholder": "Aggiungi un tag e premi Invio",
+                    "removeTag": "Rimuovi il tag {tag}",
                     "slug": "Slug (Opzionale)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificatore ottimizzato per URL. Verrà generato automaticamente se lasciato vuoto",
@@ -8556,6 +8567,8 @@
                 },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",
+                "editTags": "Modifica tag",
+                "editTagsDescription": "Aggiungi o rimuovi tag. Un elemento può anche restare senza tag.",
                 "editContent": "Modifica contenuto",
                 "editContentDescription": "Modifica il testo Markdown esteso di questo elemento. Viene scritto in '<slug>'.md nel repository dati.",
                 "editContentSuccess": "Contenuto dell'elemento aggiornato.",
@@ -10415,6 +10428,7 @@
                     "label": "Visualizzatore DOCX",
                     "loading": "Rendering del documento Word…",
                     "renderFailed": "Impossibile mostrare l'anteprima di questo DOCX ({error}).",
+                    "renderFailedWithoutReason": "Impossibile mostrare l'anteprima di questo DOCX.",
                     "tooLargeTitle": "DOCX troppo grande per l'anteprima",
                     "tooLargeBody": "Questo file pesa {size}, oltre il limite di anteprima di {cap}. Fai clic per scaricarlo e aprirlo in Word.",
                     "download": "Scarica DOCX"
@@ -10423,6 +10437,7 @@
                     "label": "Visualizzatore di fogli di calcolo",
                     "loading": "Rendering del foglio di calcolo…",
                     "renderFailed": "Impossibile mostrare l'anteprima di questo XLSX ({error}).",
+                    "renderFailedWithoutReason": "Impossibile mostrare l'anteprima di questo XLSX.",
                     "tooLargeTitle": "Foglio di calcolo troppo grande per l'anteprima",
                     "tooLargeBody": "Questo file pesa {size}, oltre il limite di anteprima di {cap}. Fai clic per scaricarlo e aprirlo in Excel.",
                     "download": "Scarica XLSX",
@@ -10477,6 +10492,7 @@
                     "loading": "Caricamento della citazione…",
                     "missing": "Citazione «{raw}» non trovata in questa base di conoscenza.",
                     "error": "Impossibile risolvere la citazione ({error}).",
+                    "errorWithoutReason": "Impossibile risolvere la citazione.",
                     "open": "Apri documento",
                     "citedLabel": "Citato:"
                 },
@@ -10736,8 +10752,11 @@
                         "placeholder": "Ancora nessun commit per questo documento.",
                         "placeholderDescription": "Il processo in background di replica su Git popolerà questo elenco dopo la prossima modifica. Se il problema persiste, l'endpoint del backend potrebbe essere ancora in fase di rilascio: il seguito è tracciato in EW-732.",
                         "restore": "Ripristina",
+                        "restoreQuestion": "Sostituire il testo attuale con questa versione? Il testo che non è ancora in questo elenco andrà perso.",
                         "restored": "Ripristinato",
+                        "restoredNote": "Il documento contiene ora il testo di questa versione.",
                         "failed": "Ripristino non riuscito",
+                        "loadFailed": "Impossibile caricare la cronologia. Chiudi questa finestra e riaprila per riprovare.",
                         "close": "Chiudi"
                     }
                 },
@@ -13762,6 +13781,7 @@
             "settingsSaved": "Impostazioni salvate con successo",
             "noSettings": "Questo plugin non ha impostazioni configurabili",
             "couldNotLoad": "Impossibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
+            "notSavedCouldNotLoad": "Le impostazioni non sono state salvate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "builtIn": "Integrato",
             "system": "Sistema",
             "docs": "Documenti",
@@ -14287,6 +14307,8 @@
             "resetToDefaults": "Reimposta sui valori predefiniti",
             "resetConfirm": "Questo cancellerà tutte le sovrascritture specifiche del Work. Le impostazioni torneranno ai valori a livello utente.",
             "resetSuccess": "Impostazioni reimpostate sui valori predefiniti",
+            "resetError": "Impossibile reimpostare le impostazioni. Riprova.",
+            "resetCouldNotLoad": "Le impostazioni non sono state reimpostate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "cancel": "Annulla",
             "clickToConfigure": "Clicca per configurare",
             "changeModels": "Cambia",
@@ -15759,7 +15781,8 @@
             "submit": "Aggiungi all'elenco",
             "required": "Il nome del pacchetto e l'intervallo di versioni sono obbligatori.",
             "empty": "L'elenco è ancora vuoto. Aggiungi un pacchetto qui sopra.",
-            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?"
+            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?",
+            "changeFailed": "Impossibile modificare l'elenco dei plugin consentiti. Riprova."
         }
     },
     "layout": {
@@ -15815,7 +15838,8 @@
             "title": "Qualcosa è andato storto",
             "description": "Si è verificato un errore imprevisto. Riprova o contatta l'assistenza se il problema persiste.",
             "errorId": "ID errore",
-            "tryAgain": "Riprova"
+            "tryAgain": "Riprova",
+            "tryingAgain": "Nuovo tentativo…"
         }
     },
     "metadata": {
@@ -16343,6 +16367,7 @@
             "addNew": "Aggiungi organizzazione",
             "loading": "Caricamento…",
             "switchFailed": "Impossibile cambiare organizzazione. Riprova.",
+            "createdNotOpened": "L'organizzazione è stata creata, ma non è stato possibile aprirla. Chiudi questa finestra, poi passa alla nuova organizzazione.",
             "personal": "Personale",
             "switching": "Passaggio a {name}…",
             "lostAccess": "Non hai più accesso a quella organizzazione."
@@ -16389,7 +16414,8 @@
             "cancel": "Annulla",
             "errors": {
                 "notAvailable": "Lo spostamento non è disponibile per questa organizzazione. I tuoi elementi esistenti resteranno nel tuo account personale.",
-                "generic": "Spostamento dei tuoi elementi esistenti non riuscito"
+                "generic": "Spostamento dei tuoi elementi esistenti non riuscito",
+                "notOpened": "L'organizzazione è stata creata, ma non è stato possibile aprirla. Riprova."
             }
         },
         "registerCompany": {

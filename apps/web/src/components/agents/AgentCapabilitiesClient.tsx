@@ -28,6 +28,7 @@ import { ROUTES } from '@/lib/constants';
 import type { Agent } from '@/lib/api/agents';
 import type { AgentMcpServerState } from '@/lib/api/mcp-connections';
 import type { AgentRepoDto } from '@/lib/api/repo-connections';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { listAgentSkillsAction, updateAgentAction } from '@/app/actions/agents';
 import {
     clearAgentMcpBindingAction,
@@ -178,6 +179,7 @@ export function AgentCapabilitiesClient({
     const t = useTranslations('dashboard.agentsPage.capabilities');
     const tPermissions = useTranslations('dashboard.agentsPage.permissions');
     const tSkills = useTranslations('dashboard.agentsPage.skillBindings');
+    const tSettings = useTranslations('dashboard.agentsPage.settings.toast');
     const locale = useLocale();
     const oneDecimal = new Intl.NumberFormat(locale, {
         minimumFractionDigits: 1,
@@ -242,7 +244,7 @@ export function AgentCapabilitiesClient({
                     setCaps(await setAgentToolGrantAction(agent.id, grant));
                     refreshAccessLevels();
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyTool(null);
                 }
@@ -260,7 +262,7 @@ export function AgentCapabilitiesClient({
                     setCaps(await resetAgentToolGrantAction(agent.id, row.id));
                     refreshAccessLevels();
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyTool(null);
                 }
@@ -293,6 +295,15 @@ export function AgentCapabilitiesClient({
         return [...installable, ...fromCatalog];
     }, [agentBindings, installedSkills, catalogSkills, t]);
 
+    /** Reads a list again after a saved change: when that fails, the change itself did not. */
+    const readAgain = async (read: () => Promise<void>) => {
+        try {
+            await read();
+        } catch {
+            toast.error(t('savedNotShown'));
+        }
+    };
+
     const refreshSkills = async () => {
         const next = await listAgentSkillsAction(agent.id);
         setBoundSkills(next.data);
@@ -310,10 +321,10 @@ export function AgentCapabilitiesClient({
                     } else if (value.startsWith('skill:')) {
                         await bindSkillToAgentAction(agent.id, value.slice('skill:'.length));
                     }
-                    await refreshSkills();
+                    await readAgain(refreshSkills);
                     setSkillPick('');
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusySkill(null);
                 }
@@ -328,9 +339,9 @@ export function AgentCapabilitiesClient({
             void (async () => {
                 try {
                     await unbindSkillFromAgentAction(agent.id, bindingId);
-                    await refreshSkills();
+                    await readAgain(refreshSkills);
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusySkill(null);
                 }
@@ -342,6 +353,11 @@ export function AgentCapabilitiesClient({
 
     const [mcpRows, setMcpRows] = useState(initialMcpServers);
     const [busyMcp, setBusyMcp] = useState<string | null>(null);
+
+    const refreshMcp = async () => {
+        const next = await listAgentMcpServersAction(agent.id);
+        setMcpRows(next.data);
+    };
 
     /**
      * Every MCP mutation re-reads the list instead of patching the row
@@ -357,10 +373,9 @@ export function AgentCapabilitiesClient({
             void (async () => {
                 try {
                     await fn();
-                    const next = await listAgentMcpServersAction(agent.id);
-                    setMcpRows(next.data);
+                    await readAgain(refreshMcp);
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyMcp(null);
                 }
@@ -425,7 +440,7 @@ export function AgentCapabilitiesClient({
                     toast.success(t('environment.saved'));
                 } catch (err) {
                     setEnvironmentId(previous);
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setSavingEnvironment(false);
                 }

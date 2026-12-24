@@ -28,7 +28,7 @@ Imports from a structured Ever Works data repository that already contains items
 **Flow:**
 
 1. Clone the source repository via `GitFacadeService.cloneOrPull()`.
-2. Create a `DataRepository` instance from the cloned work.
+2. Create a `DataRepository` instance from the cloned folder.
 3. Read items, categories, tags, and config from the repository.
 4. Validate that items exist (return error if zero items found).
 5. Initialize the target work with `DataGeneratorService.initializeWithImportedData()`.
@@ -41,7 +41,7 @@ Imports from a structured Ever Works data repository that already contains items
 .works/works.yml          # Work configuration
 categories.yml      # Category definitions
 data/
-  item-slug-1/      # One work per item
+  item-slug-1/      # One folder per item
     item.yml         # Item metadata
     README.md        # Item description
   item-slug-2/
@@ -122,9 +122,9 @@ Supports multiple Git providers:
 
 ### Repository Type Detection
 
-Analyzes the root work contents to classify repositories:
+Analyzes the contents of the root folder to classify repositories:
 
-1. **Data repo**: Has `.works/works.yml` + `data/` work.
+1. **Data repo**: Has `.works/works.yml` + `data/` folder.
 2. **Awesome README**: Has `README.md` that passes the "awesome list" heuristic (section headers + multiple categorized links).
 3. **Unknown**: Neither pattern matches.
 

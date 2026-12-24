@@ -134,13 +134,15 @@ describe('getAuthFromCookie while the API is down', () => {
             },
         );
 
-        it('still shows the sign-in page', async () => {
+        it.each([
+            ['there is no connection', lostConnection()],
+            ['the connection breaks in the middle of an answer', new TypeError('terminated')],
+            ['a time limit ends the request', new DOMException('too slow', 'TimeoutError')],
+        ])('still shows the sign-in page when %s', async (_case, cause) => {
             const { getAuthFromCookieOnSignIn } = await importAuthModule();
             const { NoAnswerError } = await import('../no-answer-error');
             getAuthFromRequestMock.mockResolvedValue(opaqueSession);
-            getProfileMock.mockRejectedValue(
-                new NoAnswerError('Brak odpowiedzi', lostConnection()),
-            );
+            getProfileMock.mockRejectedValue(new NoAnswerError('Brak odpowiedzi', cause));
 
             await expect(getAuthFromCookieOnSignIn()).resolves.toBeNull();
             expect(removeAuthAccessCookiesMock).not.toHaveBeenCalled();

@@ -136,7 +136,7 @@ const result = await submissionService.removeItem(work, user, {
 2. Verify the item exists via `data.itemExists()`.
 3. Read item details for the response.
 4. Create a branch (if PR requested) or switch to main.
-5. Remove the item work via `data.removeItem()`.
+5. Remove the item folder via `data.removeItem()`.
 6. Commit with an optional reason in the message.
 7. Push and optionally create a PR.
 
@@ -153,7 +153,7 @@ const result = await submissionService.updateItem(work, user, {
 });
 ```
 
-Supports updating `featured` status and `order` position. Uses the same branch/PR strategy as other operations.
+Supports updating `featured` status, `order` position and `tags`: the list that is sent replaces the tags of the item, and an empty list removes them all. Uses the same branch/PR strategy as other operations.
 
 ## DTOs
 
