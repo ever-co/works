@@ -2837,7 +2837,12 @@ export class WorkLifecycleService {
             let repositoryRecreated = false;
 
             try {
-                await this.websiteUpdateService.updateRepository(work, user);
+                await this.websiteUpdateService.updateRepository(work, user, {
+                    switchedFrom: {
+                        fromTemplateId: currentEffectiveTemplateId,
+                        lastCommit: previousTemplateLastCommit,
+                    },
+                });
             } catch (error) {
                 let repositoryMissing = false;
                 let checkError: unknown = null;

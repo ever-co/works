@@ -17,6 +17,15 @@ export type TemplateCoordinates = { readonly owner: string; readonly repo: strin
 
 type ProviderOptions = { userId: string; providerId: string; workId: string };
 
+/**
+ * What a template switch knows of the website before it: the template it was set up from (null
+ * when that template can no longer be read) and the template commit last applied to it.
+ */
+export interface PreviousWebsiteTemplate {
+    readonly template: TemplateCoordinates | null;
+    readonly lastCommit: string | null;
+}
+
 /** The message and files of the commit GitHub writes when it creates a repository with a README. */
 const GITHUB_FIRST_COMMIT_MESSAGE = 'Initial commit';
 const GITHUB_FIRST_COMMIT_FILES: ReadonlySet<string> = new Set([
@@ -80,8 +89,9 @@ export class WebsiteRepositoryReads {
         workOwnerId: string,
         template: TemplateCoordinates,
         found: GitRepository | null,
+        previous?: PreviousWebsiteTemplate,
     ): Promise<ExistingWebsiteRepositoryDecision> {
-        const reads = this.existing(work, workOwnerId, template, found);
+        const reads = this.existing(work, workOwnerId, template, found, previous);
         try {
             return await decideExistingWebsiteRepository(work, reads);
         } catch (error) {
@@ -95,7 +105,12 @@ export class WebsiteRepositoryReads {
         workOwnerId: string,
         template: TemplateCoordinates,
         found: GitRepository | null,
+        previous?: PreviousWebsiteTemplate,
     ): ExistingWebsiteRepositoryReads {
+        const templates = [template];
+        if (previous?.template) {
+            templates.push(previous.template);
+        }
         const providerOptions: ProviderOptions = {
             userId: workOwnerId,
             providerId: work.gitProvider,
@@ -111,8 +126,8 @@ export class WebsiteRepositoryReads {
                 owner.toLowerCase() === config.everWorks.git.getOrg().toLowerCase(),
             isEmpty: (owner, repo) => this.isEmptyRepository(owner, repo, found, providerOptions),
             templateSign: (owner, repo) =>
-                this.templateSignOf(owner, repo, template, providerOptions),
-            earlierWebsite: () => this.earlierWebsiteOf(work),
+                this.templateSignOf(owner, repo, templates, providerOptions),
+            earlierWebsite: () => this.earlierWebsiteOf(work, previous),
         };
     }
 
@@ -154,11 +169,11 @@ export class WebsiteRepositoryReads {
         );
     }
 
-    /** The first sign of the template in the website's recent `package.json` commits, in words. */
+    /** The first sign of one of the templates in the website's recent `package.json` commits, in words. */
     private async templateSignOf(
         owner: string,
         repo: string,
-        template: TemplateCoordinates,
+        templates: readonly TemplateCoordinates[],
         providerOptions: ProviderOptions,
     ): Promise<string | null> {
         const commits = await this.gitFacade.listFileCommits(
@@ -172,25 +187,44 @@ export class WebsiteRepositoryReads {
             if (commit.message.startsWith(TEMPLATE_UPDATE_COMMIT_PREFIX)) {
                 return `it holds a template update commit (${commit.sha.slice(0, 7)})`;
             }
-            const known = await this.gitFacade.getCommitShaForRef(
-                template.owner,
-                template.repo,
-                commit.sha,
-                providerOptions,
-            );
-            if (known) {
+            const template = await this.templateKnowing(commit.sha, templates, providerOptions);
+            if (template) {
                 return `it holds commit ${commit.sha.slice(0, 7)} of the template ${template.owner}/${template.repo}`;
             }
         }
         return null;
     }
 
+    /** The first of the templates whose history holds the commit `sha`; null when none does. */
+    private async templateKnowing(
+        sha: string,
+        templates: readonly TemplateCoordinates[],
+        providerOptions: ProviderOptions,
+    ): Promise<TemplateCoordinates | null> {
+        for (const template of templates) {
+            const known = await this.gitFacade.getCommitShaForRef(
+                template.owner,
+                template.repo,
+                sha,
+                providerOptions,
+            );
+            if (known) {
+                return template;
+            }
+        }
+        return null;
+    }
+
     /** What this Work's own record says about a website it already had, in words. */
-    private async earlierWebsiteOf(work: Work): Promise<string | null> {
+    private async earlierWebsiteOf(
+        work: Work,
+        previous?: PreviousWebsiteTemplate,
+    ): Promise<string | null> {
         if (work.deployProjectId || work.deploymentState) {
             return 'it was deployed';
         }
-        if (work.websiteTemplateLastCommit) {
+        const appliedUpdate = work.websiteTemplateLastCommit || previous?.lastCommit;
+        if (appliedUpdate) {
             return 'a template update was applied to it';
         }
         if (!this.workRepository) {

@@ -14,6 +14,8 @@ const ORG = 'mara-lind';
 const WORK_ID = '7b1c2d3e-0000-4000-8000-000000000001';
 const TEMPLATE_COMMIT = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
 const OWN_COMMIT = 'f0e1d2c3b4a5968778695a4b3c2d1e0f12345678';
+/** A commit of the template the website had before a switch. */
+const PREVIOUS_TEMPLATE_COMMIT = '9a8b7c6d5e4f30211203f4e5d6c7b8a912345678';
 
 const template: WebsiteTemplateConfig = {
     id: 'classic',
@@ -49,16 +51,30 @@ function harness(setup: Setup = {}) {
             }
             return setup.commits ?? [{ sha: OWN_COMMIT, message: 'Add my notes' }];
         }),
-        getCommitShaForRef: jest.fn(async (_owner: string, _repo: string, ref: string) =>
-            ref === TEMPLATE_COMMIT ? TEMPLATE_COMMIT : null,
-        ),
+        // Each template knows its own commits only.
+        getCommitShaForRef: jest.fn(async (_owner: string, repo: string, ref: string) => {
+            const ofTemplate = repo === template.repo && ref === TEMPLATE_COMMIT;
+            const ofPrevious = repo === 'blog-template' && ref === PREVIOUS_TEMPLATE_COMMIT;
+            if (ofTemplate || ofPrevious) {
+                return ref;
+            }
+            return null;
+        }),
         cloneOrPull: jest.fn().mockRejectedValue(new Error('clone reached')),
         removeLocalDir: jest.fn().mockResolvedValue(undefined),
         push: jest.fn(),
         updateRepository: jest.fn(),
     };
     const branchSyncService = { syncFromTemplate: jest.fn() };
-    const resolver = { resolveForWork: jest.fn().mockResolvedValue(template) };
+    const resolver = {
+        resolveForWork: jest.fn().mockResolvedValue(template),
+        resolve: jest.fn(async (id: string) => {
+            if (id !== 'blog') {
+                throw new Error(`Website template "${id}" is unavailable or inactive.`);
+            }
+            return { ...template, id: 'blog', repo: 'blog-template' };
+        }),
+    };
     const works = {
         findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue(setup.otherWorks ?? []),
         findOtherWebsiteWorks: jest.fn().mockResolvedValue(
@@ -203,5 +219,55 @@ describe("WebsiteUpdateService.updateRepository, the Work's own website reposito
             response: { code: 'website_repository_not_owned' },
         });
         expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+    });
+
+    describe('a template switch', () => {
+        const switchedFrom = (fromTemplateId: string, lastCommit: string | null = null) => ({
+            switchedFrom: { fromTemplateId, lastCommit },
+        });
+
+        // The switch sets the new template first, so only its signs were looked for: a website
+        // from before the record, made from the template it leaves, was refused.
+        it('goes on for a website holding a commit of the template it leaves', async () => {
+            const { service, gitFacade, work } = harness({
+                commits: [{ sha: PREVIOUS_TEMPLATE_COMMIT, message: 'Initial template' }],
+            });
+
+            await expect(
+                service.updateRepository(work as any, user, switchedFrom('blog')),
+            ).rejects.toThrow('All update methods failed');
+            expect(gitFacade.cloneOrPull).toHaveBeenCalled();
+        });
+
+        it('goes on for a website a template update was applied to before the switch', async () => {
+            const { service, gitFacade, work } = harness();
+
+            await expect(
+                service.updateRepository(work as any, user, switchedFrom('blog', TEMPLATE_COMMIT)),
+            ).rejects.toThrow('All update methods failed');
+            expect(gitFacade.cloneOrPull).toHaveBeenCalled();
+        });
+
+        it('looks only for the new template when the one it leaves can no longer be read', async () => {
+            const { service, gitFacade, work } = harness({
+                commits: [{ sha: PREVIOUS_TEMPLATE_COMMIT, message: 'Initial template' }],
+            });
+
+            await expect(
+                service.updateRepository(work as any, user, switchedFrom('retired-template')),
+            ).rejects.toMatchObject({ response: { code: 'website_repository_not_owned' } });
+            expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+        });
+
+        it('does not take a commit of another template without a switch', async () => {
+            const { service, gitFacade, work } = harness({
+                commits: [{ sha: PREVIOUS_TEMPLATE_COMMIT, message: 'Initial template' }],
+            });
+
+            await expect(service.updateRepository(work as any, user)).rejects.toMatchObject({
+                response: { code: 'website_repository_not_owned' },
+            });
+            expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+        });
     });
 });

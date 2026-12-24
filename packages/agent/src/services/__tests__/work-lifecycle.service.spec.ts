@@ -994,7 +994,9 @@ describe('WorkLifecycleService', () => {
                 websiteTemplateLastCheckedAt: null,
             }),
         );
-        expect(websiteUpdateService.updateRepository).toHaveBeenCalledWith(work, user);
+        expect(websiteUpdateService.updateRepository).toHaveBeenCalledWith(work, user, {
+            switchedFrom: { fromTemplateId: 'classic', lastCommit: 'abc123' },
+        });
         expect(websiteGenerator.removeRepository).not.toHaveBeenCalled();
         expect(websiteGenerator.initialize).not.toHaveBeenCalled();
         expect(result.repositoryRecreated).toBe(false);
@@ -1034,7 +1036,9 @@ describe('WorkLifecycleService', () => {
 
         const result = await service.switchWebsiteTemplate(work.id, 'minimal', user);
 
-        expect(websiteUpdateService.updateRepository).toHaveBeenCalledWith(work, user);
+        expect(websiteUpdateService.updateRepository).toHaveBeenCalledWith(work, user, {
+            switchedFrom: { fromTemplateId: 'classic', lastCommit: 'abc123' },
+        });
         expect(websiteGenerator.initialize).toHaveBeenCalledWith(
             work,
             user,

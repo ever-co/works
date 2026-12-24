@@ -22,7 +22,17 @@ import {
     websiteRepositoryTakenError,
     websiteRepositoryTarget,
 } from '../../works/website-repository-ownership';
-import { WebsiteRepositoryReads, type TemplateCoordinates } from './website-repository-reads';
+import {
+    WebsiteRepositoryReads,
+    type PreviousWebsiteTemplate,
+    type TemplateCoordinates,
+} from './website-repository-reads';
+
+/** A template switch: the template the website had until now and the commit last applied from it. */
+export interface WebsiteTemplateSwitch {
+    readonly fromTemplateId: string | null;
+    readonly lastCommit: string | null;
+}
 
 type TemplateRef = { owner: string; repo: string };
 
@@ -107,7 +117,7 @@ export class WebsiteUpdateService {
     async updateRepository(
         work: Work,
         user: User,
-        options?: { branch?: string },
+        options?: { branch?: string; switchedFrom?: WebsiteTemplateSwitch },
     ): Promise<{
         method: string;
         message: string;
@@ -142,7 +152,7 @@ export class WebsiteUpdateService {
                 `Website repository '${websiteOwner}/${websiteRepo}' does not exist`,
             );
         }
-        await this.assertOwnWebsiteRepository(work, workOwner.id, template);
+        await this.assertOwnWebsiteRepository(work, workOwner.id, template, options?.switchedFrom);
 
         // Get the latest commit SHA from the template branch
         const latestCommit = await this.gitFacade.getLatestCommit(
@@ -219,12 +229,14 @@ export class WebsiteUpdateService {
         work: Work,
         workOwnerId: string,
         template: TemplateCoordinates,
+        switchedFrom?: WebsiteTemplateSwitch,
     ): Promise<void> {
         if (!this.workRepository) {
             return;
         }
+        const previous = await this.previousTemplateOf(switchedFrom);
         const reads = new WebsiteRepositoryReads(this.gitFacade, this.workRepository);
-        const decision = await reads.decide(work, workOwnerId, template, null);
+        const decision = await reads.decide(work, workOwnerId, template, null, previous);
         if (decision.action === 'reuse') {
             return;
         }
@@ -236,6 +248,30 @@ export class WebsiteUpdateService {
             throw websiteRepositorySharedError(target.fullName);
         }
         throw websiteRepositoryTakenError(target.fullName);
+    }
+
+    /** What the website had before a template switch, for the ownership check; none without a switch. */
+    private async previousTemplateOf(
+        switchedFrom?: WebsiteTemplateSwitch,
+    ): Promise<PreviousWebsiteTemplate | undefined> {
+        if (!switchedFrom) {
+            return undefined;
+        }
+        const template = await this.readableTemplate(switchedFrom.fromTemplateId);
+        return { template, lastCommit: switchedFrom.lastCommit };
+    }
+
+    /** The coordinates of a template, or null when it can no longer be read (retired or removed). */
+    private async readableTemplate(templateId: string | null): Promise<TemplateCoordinates | null> {
+        try {
+            const config = await this.websiteTemplateResolver.resolve(templateId);
+            return { owner: config.owner, repo: config.repo };
+        } catch {
+            this.logger.warn(
+                `Previous website template ${templateId} could not be read: only the new template's signs are looked for`,
+            );
+            return null;
+        }
     }
 
     /** Sync all branches from template to work's website repo */
