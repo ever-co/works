@@ -2,9 +2,12 @@ import {
     ExecutionContext,
     HttpException,
     Injectable,
+    Logger,
     ServiceUnavailableException,
 } from '@nestjs/common';
 import { CONFIGURED_THROTTLE } from './throttler.config';
+import { NamedThrottleException, THROTTLE_REFUSAL } from './throttle-refusal';
+import { addressPrefix } from './trust-proxy';
 import {
     ThrottlerGuard,
     type ThrottlerLimitDetail,
@@ -34,6 +37,8 @@ type ThrottledRequest = Record<string, unknown> & {
 
 @Injectable()
 export class UserAwareThrottlerGuard extends ThrottlerGuard {
+    private readonly refusals = new Logger(UserAwareThrottlerGuard.name);
+
     /**
      * Test/CI escape hatch for the AUTH endpoints only. The e2e suite drives
      * every spec from a single CI IP and must register / log in / mint many
@@ -173,6 +178,23 @@ export class UserAwareThrottlerGuard extends ThrottlerGuard {
                 },
             );
         }
+        const code = this.reflector.getAllAndOverride<string>(THROTTLE_REFUSAL, [
+            context.getHandler(),
+            context.getClass(),
+        ]);
+        if (code) {
+            const message = await this.getErrorMessage(context, throttlerLimitDetail);
+            const refusal = new NamedThrottleException(
+                code,
+                throttlerLimitDetail.timeToBlockExpire,
+                message,
+            );
+            this.setResponseHeader(res, 'Retry-After', refusal.retryAfterSeconds);
+            this.refusals.warn(
+                `request refused: code=${code} route=${context.getHandler().name} wait=${refusal.retryAfterSeconds}s from=${describeTracker(throttlerLimitDetail.tracker)}`,
+            );
+            throw refusal;
+        }
         return super.throwThrottlingException(context, throttlerLimitDetail);
     }
 
@@ -215,6 +237,11 @@ function integrationKeyId(req: ThrottledRequest | undefined): string | null {
     if (req?.user?.authMethod !== 'integration') return null;
     const keyId = req.user.integration?.keyId;
     return typeof keyId === 'string' && keyId.length > 0 ? keyId : null;
+}
+
+/** Who was counted, for the log: a user id as it is, an address only as its network. */
+function describeTracker(tracker: string): string {
+    return tracker.startsWith('ip:') ? `ip:${addressPrefix(tracker.slice(3))}` : tracker;
 }
 
 function firstString(...values: unknown[]): string | null {

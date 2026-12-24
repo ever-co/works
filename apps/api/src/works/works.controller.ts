@@ -164,6 +164,7 @@ function isQuickCreateRetryTarget(status: string | null | undefined): boolean {
 // EW-P2-4 — validates the works-list `kind` filter.
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
 import { trustedClientIp } from '../config/trust-proxy';
+import { ThrottleRefusal } from '../config/throttle-refusal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { GenerateWorkDetailDto } from './dto/generate-detail.dto';
 import { MarketplaceInstallClaimService } from './marketplace-install-claim.service';
@@ -504,6 +505,7 @@ export class WorksController {
 
     @Post('works/quick-create')
     @HttpCode(HttpStatus.ACCEPTED)
+    @ThrottleRefusal('too_many_requests')
     // EW-617 G4: one-call combined create-Work + start-generation for the
     // wizard's "Generate now" button. Throttled because each call kicks off
     // an AI pipeline + repo provisioning — same per-IP envelope as the
@@ -521,6 +523,11 @@ export class WorksController {
             'Invalid input data, or a refused captcha with `code` as on `POST /api/auth/anonymous`',
     })
     @ApiResponse({ status: 409, description: 'Slug already taken' })
+    @ApiResponse({
+        status: 429,
+        description:
+            'Too many requests: `code` is `too_many_requests`, `retryAfterSeconds` (and the `Retry-After` header) says how long to wait',
+    })
     async quickCreateWork(
         @CurrentUser() auth: AuthenticatedUser,
         @Body() dto: QuickCreateWorkDto,
