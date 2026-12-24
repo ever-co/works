@@ -10993,7 +10993,7 @@
                         "placeholder": "Aún no hay commits para este documento.",
                         "placeholderDescription": "El proceso en segundo plano de réplica en Git completará esta lista tras la próxima edición. Si esto persiste, puede que el endpoint del backend aún se esté desplegando: el seguimiento está en EW-732.",
                         "restore": "Restaurar",
-                        "restoreQuestion": "¿Reemplazar el texto actual por esta versión? El texto que aún no esté en esta lista se perderá.",
+                        "restoreQuestion": "¿Reemplazar el texto actual por esta versión?",
                         "restored": "Restaurado",
                         "restoredNote": "El documento tiene ahora el texto de esta versión.",
                         "failed": "Error al restaurar",

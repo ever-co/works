@@ -10752,7 +10752,7 @@
                         "placeholder": "此文档还没有提交。",
                         "placeholderDescription": "下一次编辑生效后，Git 镜像后台任务会填充此列表。如果一直如此，可能是后端接口仍在发布中，后续进展请关注 EW-732。",
                         "restore": "恢复",
-                        "restoreQuestion": "要用此版本替换当前文本吗？尚未出现在此列表中的文本将会丢失。",
+                        "restoreQuestion": "要用此版本替换当前文本吗？",
                         "restored": "已恢复",
                         "restoredNote": "文档现在是此版本的文本。",
                         "failed": "恢复失败",
