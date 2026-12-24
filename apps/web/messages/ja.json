@@ -15819,6 +15819,7 @@
             "serverError": "サーバーエラー: {message}",
             "unexpected": "予期しないサーバーエラーが発生しました。",
             "noAnswer": "サーバーから応答がありませんでした。しばらくしてからもう一度お試しください。",
+            "noAnswerToChange": "サーバーから応答がありませんでした。もう一度お試しになる前に、変更が反映されているかご確認ください。",
             "apiError": "APIエラー: {status} {statusText}",
             "loginFailed": "ログインに失敗しました",
             "registerFailed": "登録に失敗しました",

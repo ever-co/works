@@ -15819,6 +15819,7 @@
             "serverError": "Błąd serwera: {message}",
             "unexpected": "Wystąpił nieoczekiwany błąd serwera.",
             "noAnswer": "Serwer nie odpowiedział. Spróbuj ponownie za chwilę.",
+            "noAnswerToChange": "Serwer nie odpowiedział. Sprawdź, czy Twoja zmiana została zapisana, zanim spróbujesz ponownie.",
             "apiError": "Błąd API: {status} {statusText}",
             "loginFailed": "Nie udało się zalogować",
             "registerFailed": "Nie udało się zarejestrować",

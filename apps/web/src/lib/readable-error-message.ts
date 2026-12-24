@@ -1,3 +1,5 @@
+import { isLostConnection } from './no-answer-error';
+
 /**
  * React's own texts for an error thrown in a server action, as a production build hands it to the
  * page: the browser gets the minified one, a server render the full one. Neither says anything
@@ -20,25 +22,6 @@ function isNextSignal(error: Error): boolean {
 
 function isReactHiddenErrorText(message: string): boolean {
     return REACT_HIDDEN_ERROR_TEXTS.some((text) => message.includes(text));
-}
-
-/**
- * What `fetch` says when the connection is lost: Node before an answer comes and in the middle of
- * one, then the browser engines. The text is English in every language. Some browsers add the
- * host at the end.
- */
-const LOST_CONNECTION_TEXTS = [
-    'fetch failed',
-    'terminated',
-    'Failed to fetch',
-    'Load failed',
-    'NetworkError when attempting to fetch resource',
-] as const;
-
-/** True when a request got no answer at all, so there is no message of the server to show. */
-function isLostConnection(error: Error): boolean {
-    if (error.name !== 'TypeError') return false;
-    return LOST_CONNECTION_TEXTS.some((text) => error.message.startsWith(text));
 }
 
 /**

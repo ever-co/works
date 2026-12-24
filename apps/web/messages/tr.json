@@ -15819,6 +15819,7 @@
             "serverError": "Sunucu hatası: {message}",
             "unexpected": "Beklenmeyen sunucu hatası oluştu.",
             "noAnswer": "Sunucu yanıt vermedi. Biraz sonra tekrar deneyin.",
+            "noAnswerToChange": "Sunucu yanıt vermedi. Tekrar denemeden önce değişikliğinizin kaydedilip kaydedilmediğini kontrol edin.",
             "apiError": "API Hatası: {status} {statusText}",
             "loginFailed": "Oturum açma başarısız",
             "registerFailed": "Kayıt başarısız",

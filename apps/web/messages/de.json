@@ -15818,6 +15818,7 @@
             "serverError": "Serverfehler: {message}",
             "unexpected": "Unerwarteter Serverfehler aufgetreten.",
             "noAnswer": "Der Server hat nicht geantwortet. Versuchen Sie es gleich noch einmal.",
+            "noAnswerToChange": "Der Server hat nicht geantwortet. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
             "apiError": "API-Fehler: {status} {statusText}",
             "loginFailed": "Anmeldung fehlgeschlagen",
             "registerFailed": "Registrierung fehlgeschlagen",
