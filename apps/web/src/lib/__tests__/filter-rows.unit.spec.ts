@@ -29,12 +29,13 @@ describe('the filters of a list on a narrow page', () => {
         expect(label).toContain('@lg/main:min-w-32');
     });
 
-    it.each([TASKS, MISSIONS])('have fields as high as the selects beside them in %s', (file) => {
-        const fields = read(file).match(/className="w-full rounded-lg[^"]* text-xs [^"]*"/g) ?? [];
+    it.each([TASKS, IDEAS, MISSIONS, MEETINGS])('have controls of one height in %s', (file) => {
+        const source = read(file);
+        const start = source.indexOf('@lg/main:flex-row');
+        const row = source.slice(start, source.indexOf('</form>', start));
 
-        expect(fields.length).toBeGreaterThan(0);
-        for (const field of fields) {
-            expect(field).toMatch(/ h-8 /);
-        }
+        // The selects (`xs`) and the buttons (`sm`) are h-8; a higher field lifts its label.
+        expect(row).toContain('size="sm"');
+        expect(row).not.toMatch(/[" ]h-(9|1\d)[" ]/);
     });
 });
