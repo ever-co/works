@@ -13,8 +13,8 @@ const COLUMN = 'mergedBranchPendingSince';
  * Additive and idempotent (guarded); `down` drops the column. A plain ALTER on every database, as
  * in `AddTaskBranchCleanupCheckedAt`.
  */
-export class AddTaskMergedBranchPendingSince1798560000000 implements MigrationInterface {
-    name = 'AddTaskMergedBranchPendingSince1798560000000';
+export class AddTaskMergedBranchPendingSince1798580000000 implements MigrationInterface {
+    name = 'AddTaskMergedBranchPendingSince1798580000000';
 
     public async up(queryRunner: QueryRunner): Promise<void> {
         const table = await queryRunner.getTable(TABLE);
