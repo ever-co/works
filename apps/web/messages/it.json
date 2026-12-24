@@ -2076,7 +2076,9 @@
                 "templateStepTitle": "Parti da un modello (facoltativo)",
                 "startFromScratch": "Parti da zero",
                 "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Spazio di lavoro.",
-                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare."
+                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare.",
+                "freeSeats": "{count, plural, one {# posto libero} other {# posti liberi}} nel tuo piano. Questo Agente ne occuperà uno.",
+                "noFreeSeats": "Tutti i posti del tuo piano sono occupati. Aggiungi posti in <billing>Fatturazione</billing>, oppure liberane uno rimuovendo un membro o archiviando un Agente. Se è un'altra persona a pagare il piano, chiedile di aggiungere posti."
             },
             "settings": {
                 "identity": {

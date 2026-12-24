@@ -2076,7 +2076,9 @@
                 "templateStepTitle": "템플릿으로 시작하기 (선택 사항)",
                 "startFromScratch": "처음부터 시작하기",
                 "pickParentHint": "계속하려면 위에서 {scope} 항목을 선택하거나 워크스페이스 범위를 선택하세요.",
-                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 워크스페이스 범위를 선택하세요."
+                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 워크스페이스 범위를 선택하세요.",
+                "freeSeats": "요금제에 남은 좌석이 {count, plural, other {#개}} 있습니다. 이 에이전트가 1개를 사용합니다.",
+                "noFreeSeats": "요금제의 모든 좌석이 사용 중입니다. <billing>결제</billing>에서 좌석을 추가하거나, 멤버를 제거하거나 에이전트를 보관해 좌석을 비우세요. 요금제 비용을 다른 사람이 내고 있다면 그 사람에게 좌석 추가를 요청하세요."
             },
             "settings": {
                 "identity": {

@@ -2076,7 +2076,9 @@
                 "templateStepTitle": "从模板开始（可选）",
                 "startFromScratch": "从头开始",
                 "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“工作区”范围。",
-                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“工作区”范围。"
+                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“工作区”范围。",
+                "freeSeats": "您的套餐还有 {count, plural, other {#}} 个空闲席位。此智能体将占用一个席位。",
+                "noFreeSeats": "您套餐中的所有席位都已占用。请在<billing>账单</billing>中添加席位，或移除一名成员、归档一个智能体以空出席位。如果套餐由其他人付费，请让对方添加席位。"
             },
             "settings": {
                 "identity": {

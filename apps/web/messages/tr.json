@@ -2076,7 +2076,9 @@
                 "templateStepTitle": "Bir şablonla başla (isteğe bağlı)",
                 "startFromScratch": "Sıfırdan başla",
                 "pickParentHint": "Devam etmek için yukarıdan şunu seçin: {scope}. Ya da “Çalışma alanı” kapsamını seçin.",
-                "nextDisabledReason": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri ya da “Çalışma alanı” kapsamını seçin."
+                "nextDisabledReason": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri ya da “Çalışma alanı” kapsamını seçin.",
+                "freeSeats": "Planınızda {count, plural, one {# boş koltuk} other {# boş koltuk}} var. Bu Ajan bir koltuk kullanacak.",
+                "noFreeSeats": "Planınızdaki tüm koltuklar kullanımda. <billing>Faturalama</billing> bölümünden koltuk ekleyin ya da bir üyeyi kaldırarak veya bir Ajanı arşivleyerek bir koltuk boşaltın. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin."
             },
             "settings": {
                 "identity": {

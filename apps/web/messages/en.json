@@ -2358,7 +2358,9 @@
                 "teamLabel": "Team",
                 "teamNone": "No team",
                 "reportsToLabel": "Reports to",
-                "reportsToNone": "No manager"
+                "reportsToNone": "No manager",
+                "freeSeats": "{count, plural, one {# free seat} other {# free seats}} on your plan. This Agent will take one.",
+                "noFreeSeats": "Every seat on your plan is in use. Add seats in <billing>Billing</billing>, or free one by removing a member or archiving an Agent. If someone else pays for the plan, ask them to add some."
             },
             "orDivider": "Or",
             "createManually": "Create Agent Manually",

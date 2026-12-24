@@ -2076,7 +2076,9 @@
                 "templateStepTitle": "Bắt đầu từ mẫu (tùy chọn)",
                 "startFromScratch": "Bắt đầu từ đầu",
                 "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi “Không gian làm việc”.",
-                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi “Không gian làm việc” để tiếp tục."
+                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi “Không gian làm việc” để tiếp tục.",
+                "freeSeats": "{count, plural, other {# chỗ trống}} trong gói của bạn. Agent này sẽ dùng một chỗ.",
+                "noFreeSeats": "Tất cả chỗ trong gói của bạn đều đang được dùng. Thêm chỗ trong <billing>Thanh toán</billing>, hoặc giải phóng một chỗ bằng cách xóa một thành viên hay lưu trữ một Agent. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ."
             },
             "settings": {
                 "identity": {

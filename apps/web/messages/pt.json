@@ -2076,7 +2076,9 @@
                 "templateStepTitle": "Comece com um modelo (opcional)",
                 "startFromScratch": "Começar do zero",
                 "pickParentHint": "Para continuar, escolha acima um objeto do tipo {scope} ou o escopo “Espaço de trabalho”.",
-                "nextDisabledReason": "Para continuar, escolha a missão, o Work ou a ideia do agente, ou o escopo “Espaço de trabalho”."
+                "nextDisabledReason": "Para continuar, escolha a missão, o Work ou a ideia do agente, ou o escopo “Espaço de trabalho”.",
+                "freeSeats": "{count, plural, one {# assento livre} other {# assentos livres}} no seu plano. Este Agente ocupará um.",
+                "noFreeSeats": "Todos os assentos do seu plano estão em uso. Adicione assentos em <billing>Cobrança</billing> ou libere um removendo um membro ou arquivando um Agente. Se outra pessoa paga pelo plano, peça a ela para adicionar assentos."
             },
             "settings": {
                 "identity": {

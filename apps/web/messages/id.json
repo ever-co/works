@@ -2076,7 +2076,9 @@
                 "templateStepTitle": "Mulai dari template (opsional)",
                 "startFromScratch": "Mulai dari nol",
                 "pickParentHint": "Untuk melanjutkan, pilih di atas: {scope}. Atau pilih cakupan “Ruang kerja”.",
-                "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”."
+                "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”.",
+                "freeSeats": "{count, plural, other {# kursi kosong}} di paket Anda. Agen ini akan memakai satu.",
+                "noFreeSeats": "Semua kursi di paket Anda sedang dipakai. Tambahkan kursi di <billing>Penagihan</billing>, atau kosongkan satu dengan mengeluarkan anggota atau mengarsipkan Agen. Jika orang lain yang membayar paket ini, minta mereka menambahkan kursi."
             },
             "settings": {
                 "identity": {
