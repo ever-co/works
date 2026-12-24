@@ -6,6 +6,7 @@ import {
     Not,
     Brackets,
     Raw,
+    LessThan,
     LessThanOrEqual,
     In,
     Like,
@@ -17,10 +18,16 @@ import { Work } from '../../entities/work.entity';
 import { Mission } from '../../entities/mission.entity';
 import { User } from '../../entities/user.entity';
 import { WorkProposal } from '../../entities/work-proposal.entity';
+import { WorkGenerationHistory } from '../../entities/work-generation-history.entity';
+import { GenerateStatusType } from '../../entities/types';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { config } from '../../config';
 import { redactGenerationText } from '../../utils/error-text-redaction';
 import { hasRepositoryRole } from '../../works/repository-work-guard';
+import {
+    GITHUB_REPOSITORY_ID,
+    type OtherWebsiteWork,
+} from '../../works/website-repository-ownership';
 
 /**
  * Cross-database case-insensitive LIKE using LOWER() function.
@@ -689,6 +696,24 @@ export class WorkRepository {
     }
 
     /**
+     * Whether a generation run of this Work ever finished well, as its history records it; with
+     * `startedBefore`, only a run that started before that moment counts. The website create
+     * reads it for a Work from before the website record: such a Work had a website, so a
+     * repository it finds under that name is not taken for somebody else's.
+     */
+    async hasFinishedGeneration(workId: string, startedBefore?: Date): Promise<boolean> {
+        const where: FindOptionsWhere<WorkGenerationHistory> = {
+            workId,
+            status: GenerateStatusType.GENERATED,
+        };
+        if (startedBefore) {
+            where.createdAt = LessThan(startedBefore);
+        }
+        const finished = await this.repository.manager.count(WorkGenerationHistory, { where });
+        return finished > 0;
+    }
+
+    /**
      * Website repository ownership — the ids of every OTHER Work whose repositories include
      * `<owner>/<repo>`, whatever its kind or account, case-insensitively.
      *
@@ -717,16 +742,66 @@ export class WorkRepository {
         const targetOwner = owner.toLowerCase();
         const targetRepo = repo.toLowerCase();
 
-        const candidates = await this.repository
+        const candidates = await this.otherWorksThatMayName(targetOwner, targetRepo, excludeWorkId);
+
+        return candidates
+            .filter((work) => workNamesRepository(work, targetOwner, targetRepo))
+            .map((work) => work.id);
+    }
+
+    /**
+     * The OTHER Works whose WEBSITE `<owner>/<repo>` is, whatever their account,
+     * case-insensitively: the website repository they recorded making, their recorded website
+     * role, or the name their website role resolves to. A Work that only reads the repository as
+     * its source, or keeps it as its data or code repository, is not one of them. Each comes with
+     * its account and the GitHub id it recorded for that name, if any. `[]` for a blank
+     * `owner` / `repo`.
+     */
+    async findOtherWebsiteWorks(
+        owner: string,
+        repo: string,
+        excludeWorkId: string,
+    ): Promise<OtherWebsiteWork[]> {
+        if (!owner || !repo) {
+            return [];
+        }
+        const targetOwner = owner.toLowerCase();
+        const targetRepo = repo.toLowerCase();
+
+        const candidates = await this.otherWorksThatMayName(targetOwner, targetRepo, excludeWorkId);
+
+        return candidates
+            .filter((work) => workHasWebsite(work, targetOwner, targetRepo))
+            .map((work) => ({
+                id: work.id,
+                userId: work.userId,
+                recordedId: recordedWebsiteIdFor(work, targetOwner, targetRepo),
+            }));
+    }
+
+    /**
+     * The OTHER Works that may name `<owner>/<repo>` (both lower-cased): SQL narrows on the owner
+     * column, the account username for a Work with no owner, the recorded website full name, or
+     * the repository name appearing in the `simple-json` source record. Over-matches; the caller
+     * resolves each candidate's repositories in memory.
+     */
+    private otherWorksThatMayName(
+        targetOwner: string,
+        targetRepo: string,
+        excludeWorkId: string,
+    ): Promise<Work[]> {
+        return this.repository
             .createQueryBuilder('work')
             .leftJoin('work.user', 'user')
             .select([
                 'work.id',
+                'work.userId',
                 'work.slug',
                 'work.kind',
                 'work.owner',
                 'work.sourceRepository',
                 'work.websiteRepositoryFullName',
+                'work.websiteRepositoryId',
                 'user.id',
                 'user.username',
             ])
@@ -747,10 +822,6 @@ export class WorkRepository {
                 }),
             )
             .getMany();
-
-        return candidates
-            .filter((work) => workNamesRepository(work, targetOwner, targetRepo))
-            .map((work) => work.id);
     }
 
     /**
@@ -1844,10 +1915,7 @@ function applyWorkOrganizationPin(
  */
 function workNamesRepository(work: Work, owner: string, repo: string): boolean {
     const names = (candidateOwner: unknown, candidateRepo: unknown): boolean =>
-        typeof candidateOwner === 'string' &&
-        typeof candidateRepo === 'string' &&
-        candidateOwner.toLowerCase() === owner &&
-        candidateRepo.toLowerCase() === repo;
+        isRepository(candidateOwner, candidateRepo, owner, repo);
 
     const source = work.sourceRepository;
     if (source && names(source.owner, source.repo)) return true;
@@ -1875,4 +1943,59 @@ function workNamesRepository(work: Work, owner: string, repo: string): boolean {
         return true;
     }
     return hasRepositoryRole(work, 'work') && names(work.getRepoOwner('work'), work.getMainRepo());
+}
+
+/**
+ * Whether `<owner>/<repo>` (both already lower-cased) is `work`'s website: the repository it
+ * recorded making, its recorded website role, or the name its website role resolves to.
+ */
+function workHasWebsite(work: Work, owner: string, repo: string): boolean {
+    if (recordsWebsite(work, owner, repo)) {
+        return true;
+    }
+    const website = work.sourceRepository?.relatedRepositories?.website;
+    if (isRepository(website?.owner, website?.repo, owner, repo)) {
+        return true;
+    }
+    if (!hasRepositoryRole(work, 'website')) {
+        return false;
+    }
+    return isRepository(work.getRepoOwner('website'), work.getWebsiteRepo(), owner, repo);
+}
+
+/** Whether `work` recorded making `<owner>/<repo>` (both already lower-cased) as its website. */
+function recordsWebsite(work: Work, owner: string, repo: string): boolean {
+    const recorded = (work.websiteRepositoryFullName ?? '').trim();
+    const slash = recorded.lastIndexOf('/');
+    if (slash <= 0) {
+        return false;
+    }
+    return isRepository(recorded.slice(0, slash), recorded.slice(slash + 1), owner, repo);
+}
+
+/** The GitHub id `work` recorded when it made `<owner>/<repo>` as its website; null when none. */
+function recordedWebsiteIdFor(work: Work, owner: string, repo: string): string | null {
+    if (!recordsWebsite(work, owner, repo)) {
+        return null;
+    }
+    const id = (work.websiteRepositoryId ?? '').trim();
+    if (!GITHUB_REPOSITORY_ID.test(id)) {
+        return null;
+    }
+    return id;
+}
+
+/** Whether `candidateOwner/candidateRepo` is `<owner>/<repo>` (both already lower-cased). */
+function isRepository(
+    candidateOwner: unknown,
+    candidateRepo: unknown,
+    owner: string,
+    repo: string,
+): boolean {
+    return (
+        typeof candidateOwner === 'string' &&
+        typeof candidateRepo === 'string' &&
+        candidateOwner.toLowerCase() === owner &&
+        candidateRepo.toLowerCase() === repo
+    );
 }

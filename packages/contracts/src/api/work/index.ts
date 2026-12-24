@@ -1,6 +1,8 @@
 // Work enums
 export { WorkScheduleCadence, WorkScheduleStatus, WorkScheduleBillingMode } from './schedule.enum.js';
 export { GenerateStatusType } from './generate-status.enum.js';
+export { WEBSITE_REPOSITORY_REFUSAL_CODES, isWebsiteRepositoryRefusalCode } from './website-repository-refusal.js';
+export type { WebsiteRepositoryRefusalCode } from './website-repository-refusal.js';
 
 // Work DTOs
 export type { WorkScheduleAllowedCadence, WorkScheduleDto, UpdateWorkSchedulePayload } from './work-schedule.dto.js';

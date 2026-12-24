@@ -21,6 +21,7 @@ const previousMinimalRepo = process.env.WEBSITE_TEMPLATE_MINIMAL_REPO;
 process.env.WEBSITE_TEMPLATE_MINIMAL_REPO = 'directory-web-minimal-template';
 
 import { NotFoundException } from '@nestjs/common';
+import { websiteRepositoryTakenError } from '@src/works/website-repository-ownership';
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
 import { WorkLifecycleService } from '../work-lifecycle.service';
 import { GenerateStatusType } from '@src/entities/types';
@@ -993,7 +994,9 @@ describe('WorkLifecycleService', () => {
                 websiteTemplateLastCheckedAt: null,
             }),
         );
-        expect(websiteUpdateService.updateRepository).toHaveBeenCalledWith(work, user);
+        expect(websiteUpdateService.updateRepository).toHaveBeenCalledWith(work, user, {
+            switchedFrom: { fromTemplateId: 'classic', lastCommit: 'abc123' },
+        });
         expect(websiteGenerator.removeRepository).not.toHaveBeenCalled();
         expect(websiteGenerator.initialize).not.toHaveBeenCalled();
         expect(result.repositoryRecreated).toBe(false);
@@ -1033,7 +1036,9 @@ describe('WorkLifecycleService', () => {
 
         const result = await service.switchWebsiteTemplate(work.id, 'minimal', user);
 
-        expect(websiteUpdateService.updateRepository).toHaveBeenCalledWith(work, user);
+        expect(websiteUpdateService.updateRepository).toHaveBeenCalledWith(work, user, {
+            switchedFrom: { fromTemplateId: 'classic', lastCommit: 'abc123' },
+        });
         expect(websiteGenerator.initialize).toHaveBeenCalledWith(
             work,
             user,
@@ -1089,21 +1094,50 @@ describe('WorkLifecycleService', () => {
             expect(work.websiteTemplateLastError).toBe('old error');
         });
 
-        it('still re-creates the website when the provider cannot say whether it exists', async () => {
+        it("keeps the old template when the update refuses a repository that is not the Work's", async () => {
+            const work = switchingWork();
+            ownershipService.ensureCanEdit.mockResolvedValue({ work });
+            websiteRepositoryState.isInitialized.mockResolvedValue(true);
+            websiteUpdateService.updateRepository.mockRejectedValueOnce(
+                websiteRepositoryTakenError('ever-works/test-work-website'),
+            );
+
+            await expect(
+                service.switchWebsiteTemplate(work.id, 'minimal', user),
+            ).rejects.toMatchObject({ response: { code: 'website_repository_taken' } });
+
+            expect(gitFacade.repositoryExists).not.toHaveBeenCalled();
+            expect(websiteGenerator.initialize).not.toHaveBeenCalled();
+            expect(workRepository.update).not.toHaveBeenCalled();
+            expect(work.websiteTemplateId).toBe('classic');
+        });
+
+        // Develop took "no answer" for "missing" and set the website up again; a setup that then
+        // finds the website leaves it, and the switch still answered "recreated".
+        it('stops the switch when the provider cannot say whether the website exists', async () => {
             const work = switchingWork();
             ownershipService.ensureCanEdit.mockResolvedValue({ work });
             websiteRepositoryState.isInitialized.mockResolvedValue(true);
             websiteUpdateService.updateRepository.mockRejectedValueOnce(templateBranchGone());
-            gitFacade.repositoryExists.mockRejectedValue(new Error('provider unavailable'));
-
-            const result = await service.switchWebsiteTemplate(work.id, 'minimal', user);
-
-            expect(websiteGenerator.initialize).toHaveBeenCalledWith(
-                work,
-                user,
-                'create-using-template',
+            gitFacade.repositoryExists.mockRejectedValue(
+                Object.assign(new Error('provider unavailable'), { status: 503 }),
             );
-            expect(result.switchMode).toBe('repository_recreated');
+
+            await expect(
+                service.switchWebsiteTemplate(work.id, 'minimal', user),
+            ).rejects.toMatchObject({
+                response: {
+                    code: 'website_repository_check_failed',
+                    repository: 'ever-works/test-work-website',
+                    message:
+                        'Whether website repository ever-works/test-work-website still exists could not be checked (HTTP 503), so the template was not switched. Try it again in a few minutes.',
+                },
+            });
+
+            expect(websiteGenerator.initialize).not.toHaveBeenCalled();
+            expect(workRepository.update).not.toHaveBeenCalled();
+            expect(work.websiteTemplateId).toBe('classic');
+            expect(work.websiteTemplateLastCommit).toBe('abc123');
         });
     });
 

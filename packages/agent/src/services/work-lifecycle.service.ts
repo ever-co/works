@@ -129,7 +129,9 @@ import {
 } from '@src/works/content-repository-ownership';
 import {
     decideWebsiteRepositoryDeletion,
+    failureCode,
     hasWebsiteRepositoryReservation,
+    websiteRepositoryRefusal,
     type WebsiteRepositoryDeletionDecision,
     type WebsiteRepositoryOwnershipReads,
 } from '@src/works/website-repository-ownership';
@@ -624,21 +626,29 @@ export class WorkLifecycleService {
      * A failed template update reads as a missing website repository only when the provider
      * agrees: a template branch or file that is gone fails with the same "404" or "not found"
      * text while the Work's own website is still there. When the provider cannot answer, the
-     * error alone decides, as before.
+     * website is neither missing nor there, and the switch stops (a 503 the person can retry).
      */
     private async isWebsiteRepositoryMissing(work: Work, error: unknown): Promise<boolean> {
         if (!this.isMissingWebsiteRepositoryError(error)) {
             return false;
         }
+        const owner = work.getRepoOwner('website');
+        const repo = work.getWebsiteRepo();
         try {
-            const exists = await this.gitFacade.repositoryExists(
-                work.getRepoOwner('website'),
-                work.getWebsiteRepo(),
-                { userId: work.userId, providerId: work.gitProvider, workId: work.id },
-            );
+            const exists = await this.gitFacade.repositoryExists(owner, repo, {
+                userId: work.userId,
+                providerId: work.gitProvider,
+                workId: work.id,
+            });
             return !exists;
-        } catch {
-            return true;
+        } catch (checkError) {
+            throw new ServiceUnavailableException(
+                websiteRepositoryRefusal(
+                    'website_repository_check_failed',
+                    `${owner}/${repo}`,
+                    `Whether website repository ${owner}/${repo} still exists could not be checked (${failureCode(checkError)}), so the template was not switched. Try it again in a few minutes.`,
+                ),
+            );
         }
     }
 
@@ -2831,16 +2841,27 @@ export class WorkLifecycleService {
             let repositoryRecreated = false;
 
             try {
-                await this.websiteUpdateService.updateRepository(work, user);
+                await this.websiteUpdateService.updateRepository(work, user, {
+                    switchedFrom: {
+                        fromTemplateId: currentEffectiveTemplateId,
+                        lastCommit: previousTemplateLastCommit,
+                    },
+                });
             } catch (error) {
-                const repositoryMissing = await this.isWebsiteRepositoryMissing(work, error);
-                if (!repositoryMissing) {
+                let repositoryMissing = false;
+                let checkError: unknown = null;
+                try {
+                    repositoryMissing = await this.isWebsiteRepositoryMissing(work, error);
+                } catch (unanswered) {
+                    checkError = unanswered;
+                }
+                if (checkError || !repositoryMissing) {
                     work.websiteTemplateId = previousTemplateId;
                     work.websiteTemplateLastCommit = previousTemplateLastCommit;
                     work.websiteTemplateLastError = previousTemplateLastError;
                     work.websiteTemplateLastUpdatedAt = previousTemplateLastUpdatedAt;
                     work.websiteTemplateLastCheckedAt = previousTemplateLastCheckedAt;
-                    throw error;
+                    throw checkError ?? error;
                 }
 
                 this.logger.warn(
