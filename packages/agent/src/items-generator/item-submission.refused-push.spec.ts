@@ -35,6 +35,21 @@ const ATLAS: OtherItem = { name: 'Atlas', slug: 'atlas', source_url: 'https://ex
 const GLOBE: OtherItem = { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' };
 const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.com/map' };
 
+type GitStepHooks = {
+    beforeCommit?: () => Promise<void>;
+    afterReset?: () => void;
+    beforePush?: () => Promise<void>;
+};
+
+/** A promise the test opens by hand. */
+function gate() {
+    let open: () => void = () => undefined;
+    const passed = new Promise<void>((resolve) => {
+        open = resolve;
+    });
+    return { open: () => open(), passed };
+}
+
 (hasGit ? describe : describe.skip)(
     'ItemSubmissionService, a push refused because somebody pushed first',
     () => {
@@ -53,6 +68,8 @@ const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.
         let remotes: BareRemotes;
         let somebodyElse: GitOperations;
         let service: ItemSubmissionService;
+        /** The git layer of the API process: every service made here shares its folders. */
+        let ops: GitOperations;
         /** What somebody else pushes right before each of the next pushes of the submission. */
         let pushedFirst: OtherItem[];
 
@@ -76,7 +93,50 @@ const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.
             await somebodyElse.push({ dir, token: 'token' });
         }
 
-        function submit(name: string, sourceUrl: string) {
+        /** A submission service of the API process, with `hooks` run around its git steps. */
+        function makeService(hooks: GitStepHooks = {}): ItemSubmissionService {
+            const facade = new GitFacadeService(
+                {} as never,
+                {} as never,
+                {} as never,
+                {} as never,
+                {} as never,
+            );
+            const push = facade.push.bind(facade);
+            const commit = facade.commit.bind(facade);
+            const resetBranchTo = facade.resetBranchTo.bind(facade);
+            Object.assign(facade, {
+                resolvePluginAndToken: async () => ({ plugin: ops, token: 'token' }),
+                getPlugin: async () => ops,
+                push: async (...args: Parameters<GitFacadeService['push']>) => {
+                    await hooks.beforePush?.();
+                    const other = pushedFirst.shift();
+                    if (other) {
+                        await pushElsewhere(other);
+                    }
+                    return push(...args);
+                },
+                commit: async (...args: Parameters<GitFacadeService['commit']>) => {
+                    await hooks.beforeCommit?.();
+                    return commit(...args);
+                },
+                resetBranchTo: async (...args: Parameters<GitFacadeService['resetBranchTo']>) => {
+                    await resetBranchTo(...args);
+                    hooks.afterReset?.();
+                },
+            });
+
+            const made = new ItemSubmissionService(facade, {
+                isAvailable: () => false,
+                capture: jest.fn(),
+            } as never);
+            jest.spyOn((made as any).logger, 'error').mockImplementation(() => undefined);
+            jest.spyOn((made as any).logger, 'warn').mockImplementation(() => undefined);
+            jest.spyOn((made as any).logger, 'log').mockImplementation(() => undefined);
+            return made;
+        }
+
+        function submit(name: string, sourceUrl: string, by = service) {
             const item = {
                 name,
                 description: `About ${name}`,
@@ -84,7 +144,7 @@ const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.
                 category: 'notes',
                 pay_and_publish_now: true,
             };
-            return service.submitItem(work as never, { id: 'user-1' } as never, item as never);
+            return by.submitItem(work as never, { id: 'user-1' } as never, item as never);
         }
 
         function remove(slug: string) {
@@ -132,36 +192,9 @@ const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.
                     (owner, repo) => `${baseUrl}/${owner}/${repo}.git`,
                     { baseDir: path.join(root, name) },
                 );
-            const ops = makeOps('api');
+            ops = makeOps('api');
             somebodyElse = makeOps('somebody-else');
-
-            const facade = new GitFacadeService(
-                {} as never,
-                {} as never,
-                {} as never,
-                {} as never,
-                {} as never,
-            );
-            const push = facade.push.bind(facade);
-            Object.assign(facade, {
-                resolvePluginAndToken: async () => ({ plugin: ops, token: 'token' }),
-                getPlugin: async () => ops,
-                push: async (...args: Parameters<GitFacadeService['push']>) => {
-                    const other = pushedFirst.shift();
-                    if (other) {
-                        await pushElsewhere(other);
-                    }
-                    return push(...args);
-                },
-            });
-
-            service = new ItemSubmissionService(facade, {
-                isAvailable: () => false,
-                capture: jest.fn(),
-            } as never);
-            jest.spyOn((service as any).logger, 'error').mockImplementation(() => undefined);
-            jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
-            jest.spyOn((service as any).logger, 'log').mockImplementation(() => undefined);
+            service = makeService();
         });
 
         afterEach(async () => {
@@ -241,6 +274,33 @@ const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.
             expect(result.status).toBe('success');
             expect(publishedItem('atlas')).toContain('featured: true');
             expect(publishedItem('atlas')).toContain('Maps of every coast');
+        });
+
+        it('keeps an item another submission of the Work is writing while a push is taken back', async () => {
+            const compassAdded = gate();
+            const atlasTookBack = gate();
+            const atlasDone = gate();
+            const compassService = makeService({
+                beforeCommit: async () => {
+                    compassAdded.open();
+                    await atlasTookBack.passed;
+                },
+                beforePush: () => atlasDone.passed,
+            });
+            const atlasService = makeService({ afterReset: () => atlasTookBack.open() });
+
+            const compass = submit('Compass', 'https://example.com/compass', compassService);
+            await compassAdded.passed;
+            pushedFirst = [
+                { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' },
+            ];
+            const atlas = await submit('Atlas', 'https://example.com/atlas', atlasService);
+            atlasTookBack.open();
+            atlasDone.open();
+
+            expect((await compass).status).toBe('success');
+            expect(atlas.status).toBe('success');
+            expect(publishedSlugs()).toEqual(['atlas', 'compass', 'globe']);
         });
     },
 );

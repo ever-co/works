@@ -23,6 +23,7 @@ import {
     commitAndPushChange,
     commitAndPushOnce,
 } from '../utils/git-push.utils';
+import { withOwnCheckouts } from '../utils/own-checkout.utils';
 
 const MAX_SLUG_VARIANTS = 100;
 
@@ -242,242 +243,20 @@ export class ItemSubmissionService {
             const repo = work.getDataRepo();
             const owner = work.getRepoOwner();
 
-            // Clone or pull the data repository
-            const dest = await this.gitFacade.cloneOrPull(
-                {
-                    owner,
-                    repo,
-                    committer,
-                },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            );
-
-            const data = await DataRepository.create(dest);
-
-            // Get config to check autoapproval settings
-            const config: IDataConfig | null = await data.getConfig().catch((error) => {
-                this.logger.warn('Failed to get config, using defaults', error);
-                return null;
-            });
-
-            // Determine if we should create a PR or commit directly to main
-            // If create_pull_request is explicitly true, always create PR (no auto-merge)
-            // If create_pull_request is false/undefined and (pay_and_publish_now OR autoapproval), commit directly
-            const forceCreatePR = submitItemDto.create_pull_request === true;
-            const shouldDirectCommit =
-                !forceCreatePR &&
-                (submitItemDto.pay_and_publish_now || (config && config.autoapproval === true));
-            const shouldCreatePR = forceCreatePR || !shouldDirectCommit;
-
-            this.logger.log(
-                `Item submission mode: ${shouldDirectCommit ? 'direct commit to main' : 'create PR'}${forceCreatePR ? ' (forced by user)' : ''}`,
-            );
-
-            // Get main branch
-            const provider = work.gitProvider;
-            const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
-
-            let branchName: string | null = null;
-            if (shouldCreatePR) {
-                // Create new branch for the item submission
-                branchName = await this.gitFacade.switchBranch(
-                    provider,
-                    dest,
-                    `item-${slugifyText(submitItemDto.name)}-${Date.now()}`,
-                    true,
-                );
-                this.logger.log(`Created and switched to new branch: ${branchName}`);
-            } else {
-                // Switch to main branch for direct commit
-                if (defaultBranch) {
-                    await this.gitFacade
-                        .switchBranch(provider, dest, defaultBranch)
-                        .catch((err) => {
-                            this.logger.error('Failed to switch to main branch', err);
-                            throw new Error('Failed to switch to main branch for direct commit');
-                        });
-                }
-                this.logger.log(`Switched to main branch: ${defaultBranch}`);
-            }
-
-            // Prepare item data
-            // Handle both category (string) and categories (array) for backward compatibility
-            const category =
-                submitItemDto.categories && submitItemDto.categories.length > 0
-                    ? submitItemDto.categories
-                    : submitItemDto.category;
-
-            const itemData: MutableItemData = {
-                name: submitItemDto.name,
-                description: submitItemDto.description,
-                source_url: submitItemDto.source_url,
-                category,
-                tags: submitItemDto.tags || [],
-                featured: submitItemDto.featured || false,
-                order: submitItemDto.order,
-                slug: submitItemDto.slug,
-                brand: submitItemDto.brand,
-                brand_logo_url: submitItemDto.brand_logo_url || null,
-                images: submitItemDto.images || [],
-                markdown: submitItemDto.markdown,
-            };
-
-            // Capture screenshot if source URL provided and no images yet. Platform demo mode
-            // (R41): screenshots are off on a demo whatever provider is installed, so the
-            // submission goes on exactly as with no provider. With DEMO unset this is inert.
-            if (
-                submitItemDto.source_url &&
-                !appConfig.demo.isEnabled() &&
-                this.screenshotFacade.isAvailable()
-            ) {
-                try {
-                    const result = await this.screenshotFacade.capture(
-                        {
-                            url: submitItemDto.source_url,
-                            blockAds: true,
-                            blockCookieBanners: true,
-                            cache: true,
-                        },
-                        {
-                            userId: workOwner.id,
-                            workId: work.id,
-                        },
-                    );
-
-                    if (result.success && result.cacheUrl) {
-                        if (!itemData.images.includes(result.cacheUrl)) {
-                            itemData.images = [result.cacheUrl, ...itemData.images];
-                            this.logger.debug(
-                                `Captured screenshot for item: ${submitItemDto.name}`,
-                            );
-                        }
-                    }
-                } catch (error) {
-                    this.logger.warn(
-                        `Failed to capture screenshot for ${submitItemDto.name}: ${error instanceof Error ? error.message : 'Unknown'}`,
-                    );
-                }
-            }
-
-            // TODO: Badge processing and markdown generation should use pipeline step executors
-            // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
-            const publication: ItemPublication = {
-                provider,
-                dir: dest,
-                data,
-                item: itemData,
-                replaceExisting: submitItemDto.replace_existing === true,
-                committer: work.resolveCommitter(user),
-                gitOptions: {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            };
-            const change = this.itemChange(publication);
-            let written: WrittenItem;
-            if (shouldCreatePR) {
-                written = await commitAndPushOnce(this.gitFacade, change);
-            } else {
-                written = await commitAndPushChange(this.gitFacade, change);
-            }
-            const { item: itemWithMarkdown, replaced } = written;
-
-            // If direct commit, return success without PR
-            if (!shouldCreatePR) {
-                this.logger.log(
-                    `Item "${itemWithMarkdown.name}" committed directly to main branch`,
-                );
-                return {
-                    status: 'success',
-                    slug: work.slug,
-                    item_name: itemWithMarkdown.name,
-                    item_slug: itemWithMarkdown.slug,
-                    replaced,
-                    message: `Item "${itemWithMarkdown.name}" has been successfully added and published (committed directly to ${defaultBranch}).`,
-                    direct_commit: true,
-                    item: itemWithMarkdown,
-                };
-            }
-
-            // Create PR
-            const prTitle = `Add ${itemWithMarkdown.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
-
-            // Build badge information for PR body
-            let badgeInfo = '';
-            if (itemWithMarkdown.badges && Object.keys(itemWithMarkdown.badges).length > 0) {
-                badgeInfo = '\n**Badges:**\n';
-                if (itemWithMarkdown.badges.security) {
-                    badgeInfo += `- Security: ${itemWithMarkdown.badges.security.value} ${itemWithMarkdown.badges.security.details ? `(${itemWithMarkdown.badges.security.details})` : ''}\n`;
-                }
-                if (itemWithMarkdown.badges.license) {
-                    badgeInfo += `- License: ${itemWithMarkdown.badges.license.value} ${itemWithMarkdown.badges.license.details ? `(${itemWithMarkdown.badges.license.details})` : ''}\n`;
-                }
-                if (itemWithMarkdown.badges.quality) {
-                    badgeInfo += `- Quality: ${itemWithMarkdown.badges.quality.value} ${itemWithMarkdown.badges.quality.details ? `(${itemWithMarkdown.badges.quality.details})` : ''}\n`;
-                }
-            }
-
-            const prBody =
-                `Add new item: ${itemWithMarkdown.name}\n\n` +
-                `**Description:** ${itemWithMarkdown.description}\n` +
-                `**Source URL:** ${itemWithMarkdown.source_url}\n` +
-                `**Category:** ${itemWithMarkdown.category}\n` +
-                (itemWithMarkdown.brand ? `**Brand:** ${itemWithMarkdown.brand}\n` : '') +
-                (itemWithMarkdown.brand_logo_url
-                    ? `**Brand Logo:** ${itemWithMarkdown.brand_logo_url}\n`
-                    : '') +
-                `**Tags:** ${Array.isArray(itemWithMarkdown.tags) ? itemWithMarkdown.tags.join(', ') : ''}${badgeInfo}\n\n` +
-                `Generated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
-
-            const gateFailure = await this.withheldByGate(work, dest, branchName);
-            if (gateFailure) {
-                return {
-                    status: 'error',
-                    slug: work.slug,
-                    item_name: itemWithMarkdown.name,
-                    item_slug: itemWithMarkdown.slug,
-                    message: gateFailure,
-                };
-            }
-
-            const pr = await this.gitFacade.createPullRequest(
-                {
-                    owner,
-                    repo,
-                    head: branchName!,
-                    base: defaultBranch!,
-                    title: prTitle,
-                    body: prBody,
-                },
+            // A copy of the data repository for this submission alone: a refused commit is taken
+            // back with a forced checkout, which in a copy shared by the Work's submissions would
+            // also remove what another submission has written and not committed yet.
+            return await withOwnCheckouts(
+                this.gitFacade,
+                `work:${work.id}:item-submission`,
+                [{ owner, repo, committer }],
                 {
                     userId: workOwner.id,
                     providerId: work.gitProvider,
                     workId: work.id,
                 },
+                ([dest]) => this.submitInCheckout(work, user, submitItemDto, dest),
             );
-
-            this.logger.log(`PR #${pr.number} created for item "${itemWithMarkdown.name}"`);
-
-            return {
-                status: 'success',
-                slug: work.slug,
-                item_name: itemWithMarkdown.name,
-                item_slug: itemWithMarkdown.slug,
-                replaced,
-                message: `Item "${itemWithMarkdown.name}" has been submitted for review. PR #${pr.number} created.`,
-                pr_number: pr.number,
-                pr_url: pr.url,
-                pr_title: prTitle,
-                pr_body: prBody,
-                pr_branch_name: branchName!,
-                auto_merged: false,
-                item: itemWithMarkdown, // Return the created item for client-side list update
-            };
         } catch (error) {
             this.logger.error('Failed to submit item', error);
             return {
@@ -487,6 +266,235 @@ export class ItemSubmissionService {
                 message: error instanceof Error ? error.message : 'An unexpected error occurred',
             };
         }
+    }
+
+    /** Submit the item from `dest`, a checkout of the Work's data repository. */
+    private async submitInCheckout(
+        work: Work,
+        user: User,
+        submitItemDto: SubmitItemDto,
+        dest: string,
+    ): Promise<SubmitItemResponseDto> {
+        const workOwner = work.user as User;
+        const repo = work.getDataRepo();
+        const owner = work.getRepoOwner();
+
+        const data = await DataRepository.create(dest);
+
+        // Get config to check autoapproval settings
+        const config: IDataConfig | null = await data.getConfig().catch((error) => {
+            this.logger.warn('Failed to get config, using defaults', error);
+            return null;
+        });
+
+        // Determine if we should create a PR or commit directly to main
+        // If create_pull_request is explicitly true, always create PR (no auto-merge)
+        // If create_pull_request is false/undefined and (pay_and_publish_now OR autoapproval), commit directly
+        const forceCreatePR = submitItemDto.create_pull_request === true;
+        const shouldDirectCommit =
+            !forceCreatePR &&
+            (submitItemDto.pay_and_publish_now || (config && config.autoapproval === true));
+        const shouldCreatePR = forceCreatePR || !shouldDirectCommit;
+
+        this.logger.log(
+            `Item submission mode: ${shouldDirectCommit ? 'direct commit to main' : 'create PR'}${forceCreatePR ? ' (forced by user)' : ''}`,
+        );
+
+        // Get main branch
+        const provider = work.gitProvider;
+        const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
+
+        let branchName: string | null = null;
+        if (shouldCreatePR) {
+            // Create new branch for the item submission
+            branchName = await this.gitFacade.switchBranch(
+                provider,
+                dest,
+                `item-${slugifyText(submitItemDto.name)}-${Date.now()}`,
+                true,
+            );
+            this.logger.log(`Created and switched to new branch: ${branchName}`);
+        } else {
+            // Switch to main branch for direct commit
+            if (defaultBranch) {
+                await this.gitFacade.switchBranch(provider, dest, defaultBranch).catch((err) => {
+                    this.logger.error('Failed to switch to main branch', err);
+                    throw new Error('Failed to switch to main branch for direct commit');
+                });
+            }
+            this.logger.log(`Switched to main branch: ${defaultBranch}`);
+        }
+
+        // Prepare item data
+        // Handle both category (string) and categories (array) for backward compatibility
+        const category =
+            submitItemDto.categories && submitItemDto.categories.length > 0
+                ? submitItemDto.categories
+                : submitItemDto.category;
+
+        const itemData: MutableItemData = {
+            name: submitItemDto.name,
+            description: submitItemDto.description,
+            source_url: submitItemDto.source_url,
+            category,
+            tags: submitItemDto.tags || [],
+            featured: submitItemDto.featured || false,
+            order: submitItemDto.order,
+            slug: submitItemDto.slug,
+            brand: submitItemDto.brand,
+            brand_logo_url: submitItemDto.brand_logo_url || null,
+            images: submitItemDto.images || [],
+            markdown: submitItemDto.markdown,
+        };
+
+        // Capture screenshot if source URL provided and no images yet. Platform demo mode
+        // (R41): screenshots are off on a demo whatever provider is installed, so the
+        // submission goes on exactly as with no provider. With DEMO unset this is inert.
+        if (
+            submitItemDto.source_url &&
+            !appConfig.demo.isEnabled() &&
+            this.screenshotFacade.isAvailable()
+        ) {
+            try {
+                const result = await this.screenshotFacade.capture(
+                    {
+                        url: submitItemDto.source_url,
+                        blockAds: true,
+                        blockCookieBanners: true,
+                        cache: true,
+                    },
+                    {
+                        userId: workOwner.id,
+                        workId: work.id,
+                    },
+                );
+
+                if (result.success && result.cacheUrl) {
+                    if (!itemData.images.includes(result.cacheUrl)) {
+                        itemData.images = [result.cacheUrl, ...itemData.images];
+                        this.logger.debug(`Captured screenshot for item: ${submitItemDto.name}`);
+                    }
+                }
+            } catch (error) {
+                this.logger.warn(
+                    `Failed to capture screenshot for ${submitItemDto.name}: ${error instanceof Error ? error.message : 'Unknown'}`,
+                );
+            }
+        }
+
+        // TODO: Badge processing and markdown generation should use pipeline step executors
+        // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
+        const publication: ItemPublication = {
+            provider,
+            dir: dest,
+            data,
+            item: itemData,
+            replaceExisting: submitItemDto.replace_existing === true,
+            committer: work.resolveCommitter(user),
+            gitOptions: {
+                userId: workOwner.id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            },
+        };
+        const change = this.itemChange(publication);
+        let written: WrittenItem;
+        if (shouldCreatePR) {
+            written = await commitAndPushOnce(this.gitFacade, change);
+        } else {
+            written = await commitAndPushChange(this.gitFacade, change);
+        }
+        const { item: itemWithMarkdown, replaced } = written;
+
+        // If direct commit, return success without PR
+        if (!shouldCreatePR) {
+            this.logger.log(`Item "${itemWithMarkdown.name}" committed directly to main branch`);
+            return {
+                status: 'success',
+                slug: work.slug,
+                item_name: itemWithMarkdown.name,
+                item_slug: itemWithMarkdown.slug,
+                replaced,
+                message: `Item "${itemWithMarkdown.name}" has been successfully added and published (committed directly to ${defaultBranch}).`,
+                direct_commit: true,
+                item: itemWithMarkdown,
+            };
+        }
+
+        // Create PR
+        const prTitle = `Add ${itemWithMarkdown.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
+
+        // Build badge information for PR body
+        let badgeInfo = '';
+        if (itemWithMarkdown.badges && Object.keys(itemWithMarkdown.badges).length > 0) {
+            badgeInfo = '\n**Badges:**\n';
+            if (itemWithMarkdown.badges.security) {
+                badgeInfo += `- Security: ${itemWithMarkdown.badges.security.value} ${itemWithMarkdown.badges.security.details ? `(${itemWithMarkdown.badges.security.details})` : ''}\n`;
+            }
+            if (itemWithMarkdown.badges.license) {
+                badgeInfo += `- License: ${itemWithMarkdown.badges.license.value} ${itemWithMarkdown.badges.license.details ? `(${itemWithMarkdown.badges.license.details})` : ''}\n`;
+            }
+            if (itemWithMarkdown.badges.quality) {
+                badgeInfo += `- Quality: ${itemWithMarkdown.badges.quality.value} ${itemWithMarkdown.badges.quality.details ? `(${itemWithMarkdown.badges.quality.details})` : ''}\n`;
+            }
+        }
+
+        const prBody =
+            `Add new item: ${itemWithMarkdown.name}\n\n` +
+            `**Description:** ${itemWithMarkdown.description}\n` +
+            `**Source URL:** ${itemWithMarkdown.source_url}\n` +
+            `**Category:** ${itemWithMarkdown.category}\n` +
+            (itemWithMarkdown.brand ? `**Brand:** ${itemWithMarkdown.brand}\n` : '') +
+            (itemWithMarkdown.brand_logo_url
+                ? `**Brand Logo:** ${itemWithMarkdown.brand_logo_url}\n`
+                : '') +
+            `**Tags:** ${Array.isArray(itemWithMarkdown.tags) ? itemWithMarkdown.tags.join(', ') : ''}${badgeInfo}\n\n` +
+            `Generated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
+
+        const gateFailure = await this.withheldByGate(work, dest, branchName);
+        if (gateFailure) {
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: itemWithMarkdown.name,
+                item_slug: itemWithMarkdown.slug,
+                message: gateFailure,
+            };
+        }
+
+        const pr = await this.gitFacade.createPullRequest(
+            {
+                owner,
+                repo,
+                head: branchName!,
+                base: defaultBranch!,
+                title: prTitle,
+                body: prBody,
+            },
+            {
+                userId: workOwner.id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            },
+        );
+
+        this.logger.log(`PR #${pr.number} created for item "${itemWithMarkdown.name}"`);
+
+        return {
+            status: 'success',
+            slug: work.slug,
+            item_name: itemWithMarkdown.name,
+            item_slug: itemWithMarkdown.slug,
+            replaced,
+            message: `Item "${itemWithMarkdown.name}" has been submitted for review. PR #${pr.number} created.`,
+            pr_number: pr.number,
+            pr_url: pr.url,
+            pr_title: prTitle,
+            pr_body: prBody,
+            pr_branch_name: branchName!,
+            auto_merged: false,
+            item: itemWithMarkdown, // Return the created item for client-side list update
+        };
     }
 
     async removeItem(
