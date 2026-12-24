@@ -1,6 +1,7 @@
 import { ConflictException } from '@nestjs/common';
 import {
     decideExistingWebsiteRepository,
+    decideForwardedWebsiteName,
     decideWebsiteRepositoryDeletion,
     hasWebsiteRepositoryReservation,
     recordedWebsiteRepositoryId,
@@ -249,6 +250,82 @@ describe('decideExistingWebsiteRepository (a create FOUND the repository)', () =
                 reads({ others: new Error('db down') }),
             ),
         ).rejects.toThrow('db down');
+    });
+});
+
+describe('decideForwardedWebsiteName (GitHub answers the name under another one)', () => {
+    const TARGET = { owner: ORG, repo: 'tools-website', fullName: `${ORG}/tools-website` };
+    const MOVED = `${ORG}/tools-old`;
+
+    it('follows the website this Work recorded to the name the person gave it', async () => {
+        const decision = await decideForwardedWebsiteName(
+            work(),
+            TARGET,
+            MOVED,
+            reads({ identity: { id: '987654321', fullName: MOVED } }),
+        );
+
+        expect(decision).toEqual({ action: 'follow', id: '987654321' });
+    });
+
+    it('frees the name when the repository it leads to is not the recorded one', async () => {
+        const decision = await decideForwardedWebsiteName(
+            work(),
+            TARGET,
+            MOVED,
+            reads({ identity: { id: '555', fullName: MOVED } }),
+        );
+
+        expect(decision).toEqual({ action: 'create' });
+    });
+
+    it('refuses for a Work with no record, which says nothing about that repository', async () => {
+        const identity = reads();
+        const decision = await decideForwardedWebsiteName(
+            work({ websiteRepositoryId: null }),
+            TARGET,
+            MOVED,
+            identity,
+        );
+
+        expect(decision).toEqual({
+            action: 'refuse',
+            reason: `GitHub leads that name on to ${MOVED}, which was renamed or moved, and this Work has no record of creating it`,
+        });
+        expect(identity.identity).not.toHaveBeenCalled();
+    });
+
+    it('refuses for a record of another name: the unique name a Work did not record', async () => {
+        const decision = await decideForwardedWebsiteName(
+            work(),
+            { owner: ORG, repo: 'tools-website-0f1e2d3', fullName: `${ORG}/tools-website-0f1e2d3` },
+            MOVED,
+            reads(),
+        );
+
+        expect(decision).toMatchObject({ action: 'refuse' });
+    });
+
+    it('refuses when GitHub does not say which repository the name leads to', async () => {
+        const decision = await decideForwardedWebsiteName(
+            work(),
+            TARGET,
+            MOVED,
+            reads({ identity: null }),
+        );
+
+        expect(decision).toEqual({
+            action: 'refuse',
+            reason: `GitHub leads that name on to ${MOVED} and does not say which repository that is`,
+        });
+    });
+
+    it('fails loudly when GitHub cannot be asked', async () => {
+        const failure = Object.assign(new Error('rate limited'), { status: 403 });
+
+        await expect(
+            decideForwardedWebsiteName(work(), TARGET, MOVED, reads({ identity: failure })),
+        ).rejects.toBe(failure);
     });
 });
 
