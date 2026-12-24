@@ -78,6 +78,22 @@ describe('NumberInput, when the person leaves the field', () => {
         expect(screen.getByLabelText('Minutes')).toHaveDisplayValue('1440');
     });
 
+    it('does not touch the text while Enter accepts the characters of a keyboard', () => {
+        render(
+            <NextIntlClientProvider locale="ja" messages={localeMessages('ja')} timeZone="UTC">
+                <Field staysInside />
+            </NextIntlClientProvider>,
+        );
+        const field = screen.getByLabelText('Minutes');
+        fireEvent.change(field, { target: { value: '５０' } });
+
+        fireEvent.keyDown(field, { key: 'Enter', isComposing: true });
+        expect(field).toHaveDisplayValue('５０');
+
+        fireEvent.keyDown(field, { key: 'Enter' });
+        expect(field).toHaveDisplayValue('50');
+    });
+
     it('leaves a number outside the limits where the page does not ask for the nearest one', () => {
         expect(typeAndLeave('de', '5')).toHaveDisplayValue('5');
         expect(screen.getByRole('status')).toHaveTextContent('5');

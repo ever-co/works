@@ -40,7 +40,8 @@ export function NumberInput({
 
     const takeKey = (event: KeyboardEvent<HTMLInputElement>) => {
         draft.field.onKeyDown(event);
-        if (event.key === 'Enter') draft.leave();
+        const isChoosingCharacters = event.nativeEvent.isComposing;
+        if (event.key === 'Enter' && !isChoosingCharacters) draft.leave();
     };
 
     return (
