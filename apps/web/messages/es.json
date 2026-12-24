@@ -10979,6 +10979,7 @@
                         "restore": "Restaurar",
                         "restored": "Restaurado",
                         "failed": "Error al restaurar",
+                        "loadFailed": "No se pudo cargar el historial. Cierra esta ventana y vuelve a abrirla para intentarlo de nuevo.",
                         "close": "Cerrar"
                     }
                 },

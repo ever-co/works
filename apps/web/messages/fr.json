@@ -10979,6 +10979,7 @@
                         "restore": "Restaurer",
                         "restored": "Restauré",
                         "failed": "Échec de la restauration",
+                        "loadFailed": "L'historique n'a pas pu être chargé. Fermez cette fenêtre et rouvrez-la pour réessayer.",
                         "close": "Fermer"
                     }
                 },

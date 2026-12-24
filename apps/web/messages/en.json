@@ -11308,6 +11308,7 @@
                         "restore": "Restore",
                         "restored": "Restored",
                         "failed": "Restore failed",
+                        "loadFailed": "The history couldn't be loaded. Close this window and open it again to retry.",
                         "close": "Close"
                     }
                 },

@@ -10979,6 +10979,7 @@
                         "restore": "Wiederherstellen",
                         "restored": "Wiederhergestellt",
                         "failed": "Wiederherstellung fehlgeschlagen",
+                        "loadFailed": "Der Verlauf konnte nicht geladen werden. Schließen Sie dieses Fenster und öffnen Sie es erneut, um es noch einmal zu versuchen.",
                         "close": "Schließen"
                     }
                 },

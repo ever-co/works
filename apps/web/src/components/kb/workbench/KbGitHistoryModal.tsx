@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
+import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { History, RotateCcw, X } from 'lucide-react';
 import type { KbDocumentCommitDto, KbDocumentDto } from '@ever-works/contracts';
 
@@ -44,6 +45,7 @@ export function KbGitHistoryModal({
     backendAvailable = true,
 }: KbGitHistoryModalProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.history');
+    const failedAnswerText = useFailedAnswerText();
 
     const [commits, setCommits] = useState<KbDocumentCommitDto[]>([]);
     const [loading, setLoading] = useState(false);
@@ -55,6 +57,7 @@ export function KbGitHistoryModal({
     useEffect(() => {
         if (!open || !backendAvailable) return;
         let cancelled = false;
+        const loadFailure = { fallback: t('loadFailed'), changesNothing: true };
         setLoading(true);
         setError(null);
         setRowErrors({});
@@ -67,16 +70,19 @@ export function KbGitHistoryModal({
             { cache: 'no-store' },
         )
             .then(async (res) => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return (await res.json()) as HistoryResponse;
-            })
-            .then((data) => {
+                if (!res.ok) {
+                    const body: unknown = await res.json().catch(() => null);
+                    if (cancelled) return;
+                    setError(failedAnswerText({ status: res.status, body }, loadFailure));
+                    return;
+                }
+                const data = (await res.json()) as HistoryResponse;
                 if (cancelled) return;
                 setCommits(data.items ?? []);
             })
             .catch((err: unknown) => {
                 if (cancelled) return;
-                setError(err instanceof Error ? err.message : t('failed'));
+                setError(failedAnswerText(answerOfThrownError(err), loadFailure));
             })
             .finally(() => {
                 if (cancelled) return;
@@ -85,10 +91,14 @@ export function KbGitHistoryModal({
         return () => {
             cancelled = true;
         };
-    }, [open, backendAvailable, workId, document.id, limit, t]);
+    }, [open, backendAvailable, workId, document.id, limit, t, failedAnswerText]);
 
     const onRestore = useCallback(
         async (sha: string) => {
+            const restoreFailure = { fallback: t('failed') };
+            const showRowError = (text: string) => {
+                setRowErrors((prev) => ({ ...prev, [sha]: text }));
+            };
             setRestoring(sha);
             setRowErrors((prev) => {
                 const next = { ...prev };
@@ -107,18 +117,19 @@ export function KbGitHistoryModal({
                         body: JSON.stringify({ commitSha: sha }),
                     },
                 );
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                if (!res.ok) {
+                    const body: unknown = await res.json().catch(() => null);
+                    showRowError(failedAnswerText({ status: res.status, body }, restoreFailure));
+                    return;
+                }
                 setRestoredSha(sha);
             } catch (err) {
-                setRowErrors((prev) => ({
-                    ...prev,
-                    [sha]: err instanceof Error ? err.message : t('failed'),
-                }));
+                showRowError(failedAnswerText(answerOfThrownError(err), restoreFailure));
             } finally {
                 setRestoring(null);
             }
         },
-        [workId, document.id, t],
+        [workId, document.id, t, failedAnswerText],
     );
 
     return (
@@ -155,7 +166,6 @@ export function KbGitHistoryModal({
                             labels={{
                                 restore: t('restore'),
                                 restored: t('restored'),
-                                failed: t('failed'),
                                 empty: t('placeholder'),
                             }}
                         />
@@ -182,7 +192,6 @@ interface HistoryBodyProps {
     labels: {
         restore: string;
         restored: string;
-        failed: string;
         empty: string;
     };
 }
@@ -221,7 +230,7 @@ function HistoryBody({
                 role="alert"
                 className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-800 dark:text-red-300"
             >
-                {labels.failed}: {error}
+                {error}
             </div>
         );
     }

@@ -10738,6 +10738,7 @@
                         "restore": "Geri yükle",
                         "restored": "Geri yüklendi",
                         "failed": "Geri yükleme başarısız",
+                        "loadFailed": "Geçmiş yüklenemedi. Yeniden denemek için bu pencereyi kapatıp tekrar açın.",
                         "close": "Kapat"
                     }
                 },

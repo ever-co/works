@@ -10738,6 +10738,7 @@
                         "restore": "Khôi phục",
                         "restored": "Đã khôi phục",
                         "failed": "Khôi phục thất bại",
+                        "loadFailed": "Không thể tải lịch sử. Hãy đóng cửa sổ này rồi mở lại để thử lại.",
                         "close": "Đóng"
                     }
                 },

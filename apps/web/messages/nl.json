@@ -10738,6 +10738,7 @@
                         "restore": "Herstellen",
                         "restored": "Hersteld",
                         "failed": "Herstellen mislukt",
+                        "loadFailed": "De geschiedenis kon niet worden geladen. Sluit dit venster en open het opnieuw om het nog eens te proberen.",
                         "close": "Sluiten"
                     }
                 },

@@ -10738,6 +10738,7 @@
                         "restore": "Pulihkan",
                         "restored": "Dipulihkan",
                         "failed": "Gagal memulihkan",
+                        "loadFailed": "Riwayat tidak dapat dimuat. Tutup jendela ini lalu buka kembali untuk mencoba lagi.",
                         "close": "Tutup"
                     }
                 },

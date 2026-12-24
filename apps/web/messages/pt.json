@@ -10738,6 +10738,7 @@
                         "restore": "Restaurar",
                         "restored": "Restaurado",
                         "failed": "Falha ao restaurar",
+                        "loadFailed": "Não foi possível carregar o histórico. Feche esta janela e abra-a novamente para tentar de novo.",
                         "close": "Fechar"
                     }
                 },

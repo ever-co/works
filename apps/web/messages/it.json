@@ -10738,6 +10738,7 @@
                         "restore": "Ripristina",
                         "restored": "Ripristinato",
                         "failed": "Ripristino non riuscito",
+                        "loadFailed": "Impossibile caricare la cronologia. Chiudi questa finestra e riaprila per riprovare.",
                         "close": "Chiudi"
                     }
                 },
