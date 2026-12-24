@@ -3115,7 +3115,7 @@
                 "rulePreview": "Regelvorschau",
                 "ruleInvalid": "ungültig",
                 "cancel": "Abbrechen",
-                "inactiveHint": "Diese Aufgabe wiederholt sich nicht. Stufen Sie sie zu einer wiederkehrenden Vorlage hoch, um nach Zeitplan neue Instanzen zu erzeugen.",
+                "inactiveHint": "Diese Aufgabe wiederholt sich nicht. Wandeln Sie sie in eine wiederkehrende Aufgabe um, damit nach Zeitplan neue Instanzen entstehen.",
                 "rule": "Regel",
                 "nextAt": "Nächste am",
                 "ends": "Endet",
