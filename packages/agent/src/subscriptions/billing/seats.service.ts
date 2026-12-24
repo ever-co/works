@@ -24,7 +24,7 @@ export class SeatLimitExceededError extends Error {
     ) {
         super(
             `Seat limit reached: ${used} of ${allowance} seats in use. ` +
-                'Add seats in Billing, or archive an agent / remove a member.',
+                'Get more seats in Billing, or archive an agent / remove a member.',
         );
         this.name = 'SeatLimitExceededError';
     }

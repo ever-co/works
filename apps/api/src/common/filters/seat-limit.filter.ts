@@ -83,7 +83,7 @@ export class SeatLimitExceptionFilter implements ExceptionFilter {
                 // Counts, never the owner id — see the docblock.
                 message:
                     `Seat limit reached (${exception.used} of ${exception.allowance} in use). ` +
-                    'Add seats in /settings/billing, or archive an agent or remove a member.',
+                    'Get more seats in /settings/billing, or archive an agent or remove a member.',
                 used: exception.used,
                 allowance: exception.allowance,
                 timestamp: new Date().toISOString(),
