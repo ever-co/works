@@ -35,6 +35,7 @@ import type { WorkRepository, WorkGenerationHistoryRepository } from '@ever-work
 describe('WorkCleanupService', () => {
     let workRepository: {
         getUnfinishedGenerations: jest.Mock;
+        getLostGenerationStarts: jest.Mock;
         recordGenerationFinishTime: jest.Mock;
         updateGenerateStatus: jest.Mock;
         findById: jest.Mock;
@@ -56,6 +57,7 @@ describe('WorkCleanupService', () => {
     beforeEach(() => {
         workRepository = {
             getUnfinishedGenerations: jest.fn().mockResolvedValue([]),
+            getLostGenerationStarts: jest.fn().mockResolvedValue([]),
             recordGenerationFinishTime: jest.fn().mockResolvedValue(undefined),
             updateGenerateStatus: jest.fn().mockResolvedValue(undefined),
             findById: jest.fn().mockResolvedValue(null),
@@ -144,6 +146,26 @@ describe('WorkCleanupService', () => {
         });
         await service.handleStalledGenerations();
         expect(logSpy).not.toHaveBeenCalled();
+    });
+
+    it('ends a start whose server stopped, once even when it is stalled as well', async () => {
+        const lostStart = {
+            id: 'w-start',
+            generateStatus: { status: GenerateStatusType.GENERATING, preparing: true },
+        };
+        workRepository.getUnfinishedGenerations.mockResolvedValue([lostStart]);
+        workRepository.getLostGenerationStarts.mockResolvedValue([lostStart]);
+        taskLockService.runExclusive.mockImplementation(async (_k, w) => {
+            await w();
+        });
+
+        await service.handleStalledGenerations();
+
+        expect(workRepository.recordGenerationFinishTime).toHaveBeenCalledTimes(1);
+        expect(workRepository.updateGenerateStatus).toHaveBeenCalledWith('w-start', {
+            status: GenerateStatusType.ERROR,
+            error: 'Generation stalled',
+        });
     });
 
     it('marks GENERATING stalled works as ERROR, finishes them, refetches, and emits event', async () => {

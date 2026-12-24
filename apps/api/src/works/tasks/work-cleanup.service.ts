@@ -32,8 +32,11 @@ export class WorkCleanupService {
                         Date.now() - config.work.staleTimeoutHours() * 3_600_000,
                     );
 
-                    const stalledWorks =
+                    const stalledRuns =
                         await this.repository.getUnfinishedGenerations(staleThreshold);
+                    const lostStarts = await this.repository.getLostGenerationStarts();
+                    const byId = new Map([...stalledRuns, ...lostStarts].map((w) => [w.id, w]));
+                    const stalledWorks = [...byId.values()];
 
                     if (stalledWorks.length > 0) {
                         this.logger.log(`Found ${stalledWorks.length} stalled generation(s)`);
