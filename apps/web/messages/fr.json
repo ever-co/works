@@ -1155,7 +1155,8 @@
                     "attempted": "Nous n’avons pas pu démarrer une session d’invité. Veuillez vous inscrire pour continuer.",
                     "throttled": "Trop de tentatives. Veuillez réessayer dans quelques instants.",
                     "captcha": "Nous n’avons pas pu vérifier votre navigateur. Veuillez vous inscrire pour continuer.",
-                    "error": "Impossible de démarrer une session d’invité. Veuillez vous inscrire pour continuer."
+                    "error": "Impossible de démarrer une session d’invité. Veuillez vous inscrire pour continuer.",
+                    "unreachable": "Nous n’arrivons pas à joindre notre serveur pour le moment. Veuillez réessayer dans un instant."
                 }
             }
         }

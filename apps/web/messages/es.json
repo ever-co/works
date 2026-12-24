@@ -1155,7 +1155,8 @@
                     "attempted": "No pudimos iniciar una sesión de invitado. Regístrate para continuar.",
                     "throttled": "Demasiados intentos. Inténtalo de nuevo en breve.",
                     "captcha": "No pudimos verificar tu navegador. Regístrate para continuar.",
-                    "error": "No se pudo iniciar una sesión de invitado. Regístrate para continuar."
+                    "error": "No se pudo iniciar una sesión de invitado. Regístrate para continuar.",
+                    "unreachable": "Ahora mismo no podemos conectar con nuestro servidor. Inténtalo de nuevo en un momento."
                 }
             }
         }

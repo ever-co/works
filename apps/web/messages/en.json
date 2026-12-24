@@ -1163,7 +1163,8 @@
                     "attempted": "We couldn’t start a guest session. Please sign up to continue.",
                     "throttled": "Too many attempts — please try again shortly.",
                     "captcha": "We couldn’t verify your browser. Please sign up to continue.",
-                    "error": "Could not start a guest session. Please sign up to continue."
+                    "error": "Could not start a guest session. Please sign up to continue.",
+                    "unreachable": "We cannot reach our server right now. Please try again in a moment."
                 }
             }
         }

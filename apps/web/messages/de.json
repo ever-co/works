@@ -1155,7 +1155,8 @@
                     "attempted": "Wir konnten keine Gastsitzung starten. Bitte registrieren Sie sich, um fortzufahren.",
                     "throttled": "Zu viele Versuche. Bitte versuchen Sie es in Kürze erneut.",
                     "captcha": "Wir konnten Ihren Browser nicht überprüfen. Bitte registrieren Sie sich, um fortzufahren.",
-                    "error": "Es konnte keine Gastsitzung gestartet werden. Bitte registrieren Sie sich, um fortzufahren."
+                    "error": "Es konnte keine Gastsitzung gestartet werden. Bitte registrieren Sie sich, um fortzufahren.",
+                    "unreachable": "Wir erreichen unseren Server gerade nicht. Bitte versuchen Sie es gleich noch einmal."
                 }
             }
         }

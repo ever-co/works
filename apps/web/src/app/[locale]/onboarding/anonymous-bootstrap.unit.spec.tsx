@@ -37,7 +37,7 @@ it('stays on the page with a way on when the server cannot be reached', async ()
 
     renderInEnglish(<AnonymousOnboardingBootstrap />);
 
-    expect(await screen.findByText(texts('errors.error'))).toBeInTheDocument();
+    expect(await screen.findByText(texts('errors.unreachable'))).toBeInTheDocument();
     expect(screen.getByRole('button', { name: texts('retry') })).toBeInTheDocument();
 });
 

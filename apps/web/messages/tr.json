@@ -1155,7 +1155,8 @@
                     "attempted": "Misafir oturumu başlatamadık. Devam etmek için lütfen kayıt olun.",
                     "throttled": "Çok fazla deneme yapıldı. Lütfen kısa süre sonra tekrar deneyin.",
                     "captcha": "Tarayıcınızı doğrulayamadık. Devam etmek için lütfen kayıt olun.",
-                    "error": "Misafir oturumu başlatılamadı. Devam etmek için lütfen kayıt olun."
+                    "error": "Misafir oturumu başlatılamadı. Devam etmek için lütfen kayıt olun.",
+                    "unreachable": "Şu anda sunucumuza ulaşamıyoruz. Lütfen birazdan tekrar deneyin."
                 }
             }
         }

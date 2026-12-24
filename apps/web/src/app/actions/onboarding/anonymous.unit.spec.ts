@@ -1,0 +1,63 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const mocks = vi.hoisted(() => ({
+    createAnonymous: vi.fn(),
+    setAuthAccessCookie: vi.fn(),
+}));
+
+vi.mock('server-only', () => ({}));
+vi.mock('@/lib/api', () => ({ authAPI: { createAnonymous: mocks.createAnonymous } }));
+vi.mock('@/lib/auth/cookies', () => ({ setAuthAccessCookie: mocks.setAuthAccessCookie }));
+vi.mock('@/lib/api/server-api', () => ({
+    ApiResponseError: class ApiResponseError extends Error {
+        constructor(
+            message: string,
+            public readonly statusCode: number,
+            public readonly code?: string,
+            public readonly details?: Record<string, unknown>,
+        ) {
+            super(message);
+        }
+    },
+}));
+
+import { ApiResponseError } from '@/lib/api/server-api';
+import { NoAnswerError } from '@/lib/no-answer-error';
+import { startAnonymousOnboarding } from './anonymous';
+
+beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.createAnonymous.mockResolvedValue({ access_token: 'guest-token', user: { id: 'g-1' } });
+});
+
+it('stores the session of the new guest', async () => {
+    await expect(startAnonymousOnboarding({ captchaToken: 'token' })).resolves.toEqual({
+        success: true,
+        userId: 'g-1',
+    });
+    expect(mocks.setAuthAccessCookie).toHaveBeenCalledWith('guest-token');
+});
+
+it('leaves out a correlation id the API would refuse the whole start for', async () => {
+    await startAnonymousOnboarding({ correlationId: 'not-a-uuid' });
+
+    expect(mocks.createAnonymous).toHaveBeenCalledWith({
+        captchaToken: undefined,
+        correlationId: undefined,
+    });
+});
+
+describe('a start that fails', () => {
+    it.each([
+        { answer: new ApiResponseError('limit', 429), reason: 'throttled' },
+        { answer: new ApiResponseError('captcha', 400), reason: 'captcha' },
+        { answer: new ApiResponseError('gateway', 502), reason: 'unreachable' },
+        { answer: new NoAnswerError('no answer', new TypeError('x')), reason: 'unreachable' },
+        { answer: new ApiResponseError('fault', 500), reason: 'error' },
+    ])('says $reason', async ({ answer, reason }) => {
+        mocks.createAnonymous.mockRejectedValue(answer);
+
+        await expect(startAnonymousOnboarding({})).resolves.toEqual({ success: false, reason });
+        expect(mocks.setAuthAccessCookie).not.toHaveBeenCalled();
+    });
+});

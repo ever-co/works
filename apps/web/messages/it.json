@@ -1155,7 +1155,8 @@
                     "attempted": "Non siamo riusciti ad avviare una sessione ospite. Iscriviti per continuare.",
                     "throttled": "Troppi tentativi. Riprova tra poco.",
                     "captcha": "Non siamo riusciti a verificare il tuo browser. Iscriviti per continuare.",
-                    "error": "Impossibile avviare una sessione ospite. Iscriviti per continuare."
+                    "error": "Impossibile avviare una sessione ospite. Iscriviti per continuare.",
+                    "unreachable": "In questo momento non riusciamo a raggiungere il nostro server. Riprova tra un attimo."
                 }
             }
         }

@@ -3,6 +3,7 @@
 import { authAPI } from '@/lib/api';
 import { setAuthAccessCookie } from '@/lib/auth/cookies';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { NoAnswerError } from '@/lib/no-answer-error';
 
 // The API's CreateAnonymousDto.correlationId is @IsUUID('4'); with
 // forbidNonWhitelisted a non-UUID value 400s the whole mint. Only forward valid.
@@ -12,8 +13,16 @@ const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
 // this result shape stays module-private (the client consumes it structurally).
 interface StartAnonymousResult {
     success: boolean;
-    reason?: 'throttled' | 'captcha' | 'error';
+    reason?: 'throttled' | 'captcha' | 'unreachable' | 'error';
     userId?: string;
+}
+
+/** The gateway in front of the API answers these while the API itself is away. */
+const AWAY_STATUSES = [502, 503, 504];
+
+function isServerAway(error: unknown): boolean {
+    if (error instanceof ApiResponseError) return AWAY_STATUSES.includes(error.statusCode);
+    return error instanceof NoAnswerError;
 }
 
 export async function startAnonymousOnboarding(input: {
@@ -49,7 +58,7 @@ export async function startAnonymousOnboarding(input: {
         }
         return {
             success: false,
-            reason: 'error',
+            reason: isServerAway(error) ? 'unreachable' : 'error',
         };
     }
 }

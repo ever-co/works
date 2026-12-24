@@ -1155,7 +1155,8 @@
                     "attempted": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować.",
                     "throttled": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
                     "captcha": "Nie udało się zweryfikować Twojej przeglądarki. Zarejestruj się, aby kontynuować.",
-                    "error": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować."
+                    "error": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować.",
+                    "unreachable": "Nie możemy teraz połączyć się z naszym serwerem. Spróbuj ponownie za chwilę."
                 }
             }
         }

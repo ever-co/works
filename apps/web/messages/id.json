@@ -1155,7 +1155,8 @@
                     "attempted": "Kami tidak dapat memulai sesi tamu. Harap daftar untuk melanjutkan.",
                     "throttled": "Terlalu banyak percobaan. Harap coba lagi sebentar lagi.",
                     "captcha": "Kami tidak dapat memverifikasi browser Anda. Harap daftar untuk melanjutkan.",
-                    "error": "Sesi tamu tidak dapat dimulai. Harap daftar untuk melanjutkan."
+                    "error": "Sesi tamu tidak dapat dimulai. Harap daftar untuk melanjutkan.",
+                    "unreachable": "Kami tidak dapat menghubungi server kami saat ini. Harap coba lagi sebentar lagi."
                 }
             }
         }

@@ -17,7 +17,7 @@ import {
 type Phase = 'starting' | 'error';
 
 /** Why there is no guest session; a key of `onboarding.setup.guest.errors`. */
-type GuestError = 'attempted' | 'throttled' | 'captcha' | 'error';
+type GuestError = 'attempted' | 'throttled' | 'captcha' | 'unreachable' | 'error';
 
 function readHashParam(hash: string, key: string): string | null {
     if (!hash) return null;
@@ -35,7 +35,7 @@ async function askForGuestSession(
     try {
         return await startAnonymousOnboarding(input);
     } catch {
-        return { success: false, reason: 'error' };
+        return { success: false, reason: 'unreachable' };
     }
 }
 

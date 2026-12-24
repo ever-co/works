@@ -1155,7 +1155,8 @@
                     "attempted": "Chúng tôi không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục.",
                     "throttled": "Quá nhiều lần thử. Vui lòng thử lại sau giây lát.",
                     "captcha": "Chúng tôi không thể xác minh trình duyệt của bạn. Vui lòng đăng ký để tiếp tục.",
-                    "error": "Không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục."
+                    "error": "Không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục.",
+                    "unreachable": "Hiện chúng tôi không kết nối được với máy chủ của mình. Vui lòng thử lại sau giây lát."
                 }
             }
         }

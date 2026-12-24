@@ -1155,7 +1155,8 @@
                     "attempted": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar.",
                     "throttled": "Muitas tentativas. Tente novamente em breve.",
                     "captcha": "Não foi possível verificar seu navegador. Cadastre-se para continuar.",
-                    "error": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar."
+                    "error": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar.",
+                    "unreachable": "Não conseguimos acessar nosso servidor agora. Tente novamente em instantes."
                 }
             }
         }

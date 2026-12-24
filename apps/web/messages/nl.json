@@ -1155,7 +1155,8 @@
                     "attempted": "We konden geen gastsessie starten. Registreer je om verder te gaan.",
                     "throttled": "Te veel pogingen. Probeer het zo meteen opnieuw.",
                     "captcha": "We konden je browser niet verifiëren. Registreer je om verder te gaan.",
-                    "error": "Er kon geen gastsessie worden gestart. Registreer je om verder te gaan."
+                    "error": "Er kon geen gastsessie worden gestart. Registreer je om verder te gaan.",
+                    "unreachable": "We kunnen onze server op dit moment niet bereiken. Probeer het zo meteen opnieuw."
                 }
             }
         }
