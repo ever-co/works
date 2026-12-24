@@ -24,6 +24,11 @@ function shownNumber(value: unknown, fallback: unknown): number | null {
     return number;
 }
 
+function unreadableText(value: unknown): string | undefined {
+    if (value instanceof UnreadableNumber) return value.text;
+    return undefined;
+}
+
 /**
  * A number setting of a plugin. It hands over `null` for an empty field and an
  * `UnreadableNumber` for a text that is not one number.
@@ -49,6 +54,7 @@ export function PluginNumberField({ schema, value, required, onChange }: PluginN
 
     const draft = useNumberDraft({
         initial: shownNumber(value, schema.default),
+        initialText: unreadableText(value),
         min,
         max,
         isPossible,
@@ -58,9 +64,11 @@ export function PluginNumberField({ schema, value, required, onChange }: PluginN
             onChange(setting);
         },
     });
-    const handOver = useOutsideValue(value, (next) =>
-        draft.changeValue(shownNumber(next, schema.default)),
-    );
+    const handOver = useOutsideValue(value, (next) => {
+        const text = unreadableText(next);
+        if (text === undefined) draft.changeValue(shownNumber(next, schema.default));
+        else draft.changeDraft(text);
+    });
 
     let placeholder: string | undefined;
     if (schema.default !== undefined) placeholder = numberText(Number(schema.default), locale);
@@ -74,6 +82,7 @@ export function PluginNumberField({ schema, value, required, onChange }: PluginN
                 required={required}
                 variant="form"
                 placeholder={placeholder}
+                className="rtl:pr-4 rtl:pl-8 rtl:text-right"
             />
             <NumberChoice choices={draft.choices} disabled={false} onChoose={draft.choose} />
         </div>

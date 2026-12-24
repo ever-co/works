@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -164,6 +164,32 @@ describe('PluginNumberField', () => {
         await type('12,5');
         expect(handedOver()).toEqual(new UnreadableNumber('12,5'));
         expect(field).toHaveDisplayValue('12,5');
+    });
+
+    it('shows an unfinished number again when the field comes back', async () => {
+        const { field } = openField('de', BUDGET, new UnreadableNumber('1.234'));
+        expect(field).toHaveDisplayValue('1.234');
+
+        await userEvent.click(field);
+        await userEvent.tab();
+
+        expect(screen.getByTestId('number-choice')).toBeInTheDocument();
+    });
+
+    it('moves an unfinished number along when the entry above it is removed', () => {
+        const list = { type: 'array', items: RETRIES };
+        const { store } = openField('de', list, [5]);
+
+        act(() => store([new UnreadableNumber('12,5')]));
+
+        expect(screen.getByRole('textbox')).toHaveDisplayValue('12,5');
+    });
+
+    // The step buttons stand on the left there, and the field itself reads from left to right.
+    it('keeps the number clear of the step buttons on a page read from right to left', () => {
+        const { field } = openField('ar', BUDGET, 250);
+
+        expect(field).toHaveClass('rtl:pr-4', 'rtl:pl-8', 'rtl:text-right');
     });
 
     it('steps by one between the limits of the plugin', async () => {
