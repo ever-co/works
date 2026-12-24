@@ -711,5 +711,59 @@ function delay(ms: number): Promise<void> {
             expect(publishedSlugs()).toEqual(['atlas', 'compass', 'globe']);
             expect(publishedItem('atlas')).toContain('featured: true');
         });
+
+        /** The files the last commit on the repository's `main` changed. */
+        function lastCommitFiles(): string[] {
+            return runGit(
+                ['show', '--name-only', '--format=', 'refs/heads/main'],
+                remotes.dir(DATA),
+            )
+                .split('\n')
+                .sort();
+        }
+
+        /** A generation's files, one of them in a folder whose name starts like Compass's. */
+        const UNFINISHED_GENERATION = {
+            'categories.yml': '- id: notes\n  name: Notes\n',
+            'data/compass-2/compass-2.yml':
+                'name: Compass 2\nsource_url: https://example.com/compass-2\n',
+            'data/dune/dune.yml': 'name: Dune\nsource_url: https://example.com/dune\n',
+        };
+        const UNFINISHED_STATUS = [
+            '?? categories.yml',
+            '?? data/compass-2/compass-2.yml',
+            '?? data/dune/dune.yml',
+        ].join('\n');
+
+        it('commits the removal of the item folder only, leaving what another writer has not committed', async () => {
+            await submit('Compass', 'https://example.com/compass');
+            await writeInSharedCopy(UNFINISHED_GENERATION);
+
+            const result = await remove('compass');
+
+            expect(result.status).toBe('success');
+            expect(lastCommitFiles()).toEqual([
+                'data/compass/compass.md',
+                'data/compass/compass.yml',
+            ]);
+            expect(publishedSlugs()).toEqual([]);
+            expect(runGit(['status', '--porcelain', '--untracked-files=all'], sharedCopy())).toBe(
+                UNFINISHED_STATUS,
+            );
+        });
+
+        it('commits the edit of the item folder only, leaving what another writer has not committed', async () => {
+            await submit('Compass', 'https://example.com/compass');
+            await writeInSharedCopy(UNFINISHED_GENERATION);
+
+            const result = await feature('compass');
+
+            expect(result.status).toBe('success');
+            expect(lastCommitFiles()).toEqual(['data/compass/compass.yml']);
+            expect(publishedItem('compass')).toContain('featured: true');
+            expect(runGit(['status', '--porcelain', '--untracked-files=all'], sharedCopy())).toBe(
+                UNFINISHED_STATUS,
+            );
+        });
     },
 );

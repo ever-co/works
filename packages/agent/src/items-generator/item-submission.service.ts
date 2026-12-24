@@ -798,7 +798,7 @@ export class ItemSubmissionService {
                 if (!removed) {
                     throw new ItemNotInCheckoutError();
                 }
-                await this.gitFacade.addAll(provider, dest);
+                await this.gitFacade.addAll(provider, dest, { paths: touched });
             },
             commitMessage: () => commitMessage,
         };
@@ -1009,7 +1009,7 @@ export class ItemSubmissionService {
                     await data.writeItemMarkdown(written, updateItemDto.markdown!);
                 }
 
-                await this.gitFacade.addAll(provider, dest);
+                await this.gitFacade.addAll(provider, dest, { paths: touched });
                 return {
                     item: written,
                     sourceUrlChanged: change.sourceUrlChanged,

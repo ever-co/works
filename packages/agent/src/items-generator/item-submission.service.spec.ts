@@ -1888,7 +1888,7 @@ describe('ItemSubmissionService', () => {
             expect(body).not.toContain('**Reason:**');
         });
 
-        it('uses addAll (NOT add) for staging changes', async () => {
+        it('uses addAll (NOT add) for staging the item folder', async () => {
             const dataRepo = makeDataRepoMock({
                 itemExists: jest.fn().mockResolvedValue(true),
                 getItem: jest.fn().mockResolvedValue({
@@ -1907,7 +1907,9 @@ describe('ItemSubmissionService', () => {
                 { item_slug: 'tool-a' } as any,
             );
 
-            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data');
+            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+                paths: ['data/tool-a'],
+            });
             expect(gitFacade.add).not.toHaveBeenCalled();
         });
 
@@ -2622,7 +2624,7 @@ describe('ItemSubmissionService', () => {
             expect(result.message).toContain('metadata updated');
         });
 
-        it('uses addAll for staging changes', async () => {
+        it('uses addAll for staging the item folder', async () => {
             const dataRepo = makeDataRepoMock({
                 getItem: jest.fn().mockResolvedValue({
                     name: 'Tool A',
@@ -2643,7 +2645,9 @@ describe('ItemSubmissionService', () => {
                 { item_slug: 'tool-a', featured: true } as any,
             );
 
-            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data');
+            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+                paths: ['data/tool-a'],
+            });
             expect(gitFacade.add).not.toHaveBeenCalled();
         });
 
