@@ -175,6 +175,22 @@ describe('POST /api/auth/anonymous over HTTP', () => {
         expect(countedAddresses).toHaveLength(5);
     });
 
+    it('counts one IPv6 line as one visitor, whatever address it takes next', async () => {
+        for (let index = 0; index < 5; index++) {
+            await start(index % 2, `2001:db8:7:1::${index + 1}`).expect(201);
+        }
+
+        await start(0, '2001:db8:7:1:a:b:c:d').expect(429);
+        await start(0, '2001:db8:7:2::1').expect(201);
+    });
+
+    it('counts an IPv4 visitor once, also when the address is written as IPv6', async () => {
+        for (let index = 0; index < 5; index++) await start(index % 2, '198.51.100.7').expect(201);
+
+        await start(0, '::ffff:198.51.100.7').expect(429);
+        await start(0, '::ffff:198.51.100.8').expect(201);
+    });
+
     it("takes the operator's numbers", async () => {
         process.env.ANONYMOUS_STARTS_PER_HOUR = '2';
         process.env.ANONYMOUS_START_TRIES_PER_HOUR = '3';

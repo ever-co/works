@@ -1,3 +1,5 @@
+import { isIP } from 'node:net';
+
 /**
  * EW-719: resolve how many reverse-proxy hops Express should trust when
  * deriving the client IP from `X-Forwarded-For`.
@@ -73,6 +75,40 @@ export function addressPrefix(ip: string | null): string | null {
     const hextets = ip.split(':');
     if (hextets.length >= 3) return `${hextets[0]}:${hextets[1]}:${hextets[2]}::/48`;
     return null;
+}
+
+const IPV6_GROUPS = 8;
+const IPV6_NETWORK_GROUPS = 4;
+
+/** The eight groups of an IPv6 address, without leading zeros, in lower case. */
+function ipv6Groups(address: string): string[] {
+    // `URL` writes every spelling of one address the same way, and a dotted end as two groups.
+    const plain = new URL(`http://[${address}]`).hostname.slice(1, -1);
+    const [before, after] = plain.split('::');
+    const head = before ? before.split(':') : [];
+    const tail = after ? after.split(':') : [];
+    const missing = IPV6_GROUPS - head.length - tail.length;
+    return [...head, ...Array<string>(missing).fill('0'), ...tail];
+}
+
+/** The IPv4 address inside `::ffff:0:0/96`, or `null` when the groups hold none. */
+function mappedIPv4(groups: string[]): string | null {
+    const isMapped = groups.slice(0, 5).every((group) => group === '0') && groups[5] === 'ffff';
+    if (!isMapped) return null;
+    const [high, low] = groups.slice(6).map((group) => Number.parseInt(group, 16));
+    return [high >> 8, high & 255, low >> 8, low & 255].join('.');
+}
+
+/**
+ * The address as a limit per visitor counts it: an IPv4 address as it is, also when it is written
+ * as IPv6, and an IPv6 address as its /64. One IPv6 line has a whole /64 to itself and changes the
+ * rest of its address on its own. Text that is no address stays as it is.
+ */
+export function visitorNetwork(address: string): string {
+    const plain = address.trim().replace(/%.*$/, '');
+    if (isIP(plain) !== 6) return plain;
+    const groups = ipv6Groups(plain);
+    return mappedIPv4(groups) ?? `${groups.slice(0, IPV6_NETWORK_GROUPS).join(':')}::/64`;
 }
 
 /**
