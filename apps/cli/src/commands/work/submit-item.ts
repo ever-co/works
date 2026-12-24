@@ -9,7 +9,11 @@ import { handleCliError } from '../../utils/error';
 
 export const submitItemCommand = new Command('submit-item')
     .description('Submit an item to a work')
-    .action(async () => {
+    .option(
+        '--replace-existing',
+        'write over the item that already has this slug, instead of adding a second one',
+    )
+    .action(async (options: { replaceExisting?: boolean }) => {
         try {
             console.log(chalk.cyan.bold('\nSubmit Item to Work\n'));
 
@@ -164,6 +168,7 @@ export const submitItemCommand = new Command('submit-item')
                     images: parseCommaSeparated(answers.images),
                     featured: answers.featured || false,
                     pay_and_publish_now: true,
+                    replace_existing: options.replaceExisting,
                 };
 
                 const response = await apiService.submitItem(work.id, submitDto);
