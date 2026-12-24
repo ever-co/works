@@ -16,7 +16,7 @@ vi.mock('next-intl', async (importOriginal) => {
     };
 });
 
-import { useFailedAnswerText } from './use-failed-answer-text';
+import { answerOfThrownError, useFailedAnswerText } from './use-failed-answer-text';
 
 const FALLBACK = 'Nie udało się przesłać pliku';
 const FAILED = rawText('pl', 'api.errors.serverFailed');
@@ -69,6 +69,21 @@ describe('useFailedAnswerText', () => {
         expect(textFor(status, { message })).toBe(message);
     });
 
+    it('says in the page language that too many requests came', () => {
+        const limit = 'ThrottlerException: Too Many Requests';
+        const tooMany = rawText('pl', 'anonymousAccount.save.errors.tooManyAttempts');
+        expect(textFor(429, { message: limit })).toBe(tooMany);
+    });
+
+    it('keeps the reason of a route with a limit of its own', () => {
+        const reason = 'You can start 3 runs an hour';
+        expect(textFor(429, { message: reason })).toBe(reason);
+    });
+
+    it.each([null, {}, { message: '' }])("uses the page's own text for a limit with %j", (body) => {
+        expect(textFor(429, body)).toBe(FALLBACK);
+    });
+
     it('shows every reason of an answer with several', () => {
         expect(textFor(400, { message: ['kind is unknown', 'file is empty'] })).toBe(
             'kind is unknown, file is empty',
@@ -81,5 +96,25 @@ describe('useFailedAnswerText', () => {
         ['an empty message', { message: '' }],
     ])("shows the page's own text for a refusal with %s", (_case, body) => {
         expect(textFor(413, body)).toBe(FALLBACK);
+    });
+});
+
+describe('answerOfThrownError', () => {
+    function textForThrown(error: unknown): string {
+        const { status, body } = answerOfThrownError(error);
+        return textFor(status, body);
+    }
+
+    it('takes a lost connection and a passed time limit as no answer', () => {
+        expect(textForThrown(new TypeError('Failed to fetch'))).toBe(LOOK_FIRST);
+        expect(textForThrown(new DOMException('signal timed out', 'TimeoutError'))).toBe(
+            LOOK_FIRST,
+        );
+    });
+
+    it('takes a success that could not be read as a failure of the server', () => {
+        expect(textForThrown(new SyntaxError('Unexpected end of JSON input'))).toBe(
+            FAILED_LOOK_FIRST,
+        );
     });
 });

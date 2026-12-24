@@ -11,6 +11,7 @@ import type { Mission, MissionOutputMode } from '@/lib/api/missions';
 import { updateMissionAction } from '@/app/actions/dashboard/missions';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { MissionIsolationOffWork } from './mission-task-output-works';
 
 const sectionCard =
@@ -106,7 +107,7 @@ export function MissionOutputCard({
                 setWarnedAgentMerge(warnings.includes('repoWorkAllowsAgentMerge'));
                 toast.success(t('saved'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('saveError'));
+                toast.error(readableErrorMessage(err, t('saveError')));
             }
         });
     };

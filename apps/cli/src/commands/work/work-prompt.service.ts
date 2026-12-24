@@ -53,10 +53,10 @@ export class WorkPromptService extends BaseWorkPromptService {
             // Use the base class implementation with the fetched works
             return super.promptWorkSelection(works);
         } catch (error) {
-            console.error(chalk.red('Error fetching works:'), error.message);
+            console.error(chalk.red('Error fetching Works:'), error.message);
 
             // Fallback to manual slug entry
-            console.log(chalk.yellow('\n⚠ Could not fetch works from API.'));
+            console.log(chalk.yellow('\n⚠ Could not fetch Works from API.'));
 
             return { work: null, cancelled: true };
         }

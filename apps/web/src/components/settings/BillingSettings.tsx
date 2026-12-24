@@ -20,9 +20,12 @@ import {
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import {
     cancelSubscriptionAction,
     changePlanAction,
@@ -110,6 +113,12 @@ const LEDGER_PAGE_SIZE = 10;
 /** The API's seat cap (`SetSeatsDto`, `@Max(10_000)` in apps/api/src/billing/dto/seats.dto.ts). */
 const MAX_SEATS = 10_000;
 
+/** The API's limit (`UpdateAutoRechargeDto`, `@Max(1_000_000)` in apps/api/src/billing/dto/billing.dto.ts). */
+const MAX_AUTO_RECHARGE_THRESHOLD = 1_000_000;
+
+const FIELD_STYLE =
+    'rounded-md border-border dark:border-border-dark bg-transparent dark:bg-transparent px-3 py-1.5 pe-8 rtl:pr-3 text-xs';
+
 const KIND_TONE_CLASSES: Record<ReturnType<typeof ledgerKindTone>, string> = {
     positive:
         'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20',
@@ -192,13 +201,13 @@ function PlanCheckoutSeats({
 }: {
     plan: SubscriptionPlanListItem;
     cycle: PlanBillingCycle;
-    value: string;
-    onChange: (value: string) => void;
+    value: FieldNumber;
+    onChange: (value: FieldNumber) => void;
 }) {
     const t = useTranslations('dashboard.settings.billing');
     const locale = useLocale();
     const included = plan.seatsIncluded ?? 0;
-    const wanted = value === '' ? included : Number(value);
+    const wanted = typeof value === 'number' ? value : included;
     const extra = planExtraSeats(plan, wanted);
     const period =
         planCheckoutInterval(plan, cycle) === 'annual' ? t('plans.perYear') : t('plans.perMonth');
@@ -207,17 +216,17 @@ function PlanCheckoutSeats({
         <div className="space-y-1" data-testid={`billing-plan-checkout-seats-${plan.code}`}>
             <label className="flex items-center justify-between gap-2 text-xs text-text-muted dark:text-text-muted-dark">
                 {t('plans.checkoutSeats.label')}
-                <input
-                    type="number"
-                    min={included}
-                    step="1"
-                    inputMode="numeric"
-                    placeholder={String(included)}
-                    value={value}
-                    data-testid={`billing-plan-seats-input-${plan.code}`}
-                    onChange={(e) => onChange(e.target.value)}
-                    className="w-20 rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1 text-end text-xs text-text dark:text-text-dark"
-                />
+                <div className="w-24 shrink-0">
+                    <NumberInput
+                        value={value}
+                        onChange={onChange}
+                        min={included}
+                        isWhole
+                        placeholder={included.toLocaleString(locale)}
+                        data-testid={`billing-plan-seats-input-${plan.code}`}
+                        className={cn(FIELD_STYLE, 'px-2 py-1 pe-8 rtl:pr-2 text-end')}
+                    />
+                </div>
             </label>
             {extra > 0 ? (
                 <p
@@ -265,6 +274,7 @@ export function BillingSettings({
     const dateTimeText = useDateTimeText();
     const locale = useLocale();
     const countText = useCallback((count: number) => count.toLocaleString(locale), [locale]);
+    const numbersToSave = useNumbersToSave();
     const [isPending, startTransition] = useTransition();
 
     const subscriptionsEnabled = initialPlans?.enabled ?? initialPlan?.enabled ?? false;
@@ -309,16 +319,14 @@ export function BillingSettings({
     // Billing cycle + Members count for a NEW subscription (Gauzy Ever Works #126). The cycle
     // toggle only renders when at least one paid plan sells a yearly price.
     const [billingCycle, setBillingCycle] = useState<PlanBillingCycle>('monthly');
-    const [checkoutSeats, setCheckoutSeats] = useState<Record<string, string>>({});
+    const [checkoutSeats, setCheckoutSeats] = useState<Record<string, FieldNumber>>({});
     const anyPlanSellsAnnual = plans.some((plan) => planSellsAnnual(plan));
     const [licencePendingCode, setLicencePendingCode] = useState<string | null>(null);
     const [licenceConfirmCode, setLicenceConfirmCode] = useState<string | null>(null);
 
     const [autoRechargeOn, setAutoRechargeOn] = useState(overview?.autoRecharge.enabled ?? false);
-    const [autoRechargeThreshold, setAutoRechargeThreshold] = useState(
-        overview?.autoRecharge.thresholdCredits != null
-            ? String(overview.autoRecharge.thresholdCredits)
-            : '',
+    const [autoRechargeThreshold, setAutoRechargeThreshold] = useState<FieldNumber>(
+        overview?.autoRecharge.thresholdCredits ?? null,
     );
     const [autoRechargePackId, setAutoRechargePackId] = useState(
         overview?.autoRecharge.packId ?? packs[0]?.id ?? '',
@@ -332,15 +340,10 @@ export function BillingSettings({
     const paygUiEnabled = canConfigurePayg(overview, paymentsEnabled);
     const [payg, setPayg] = useState<PaygState | null>(overview?.payg ?? null);
     const [paygOn, setPaygOn] = useState(overview?.payg?.enabled ?? false);
-    const [paygCap, setPaygCap] = useState(
-        overview?.payg ? String(overview.payg.monthlyCapCredits) : '',
-    );
+    const [paygCap, setPaygCap] = useState<FieldNumber>(overview?.payg?.monthlyCapCredits ?? null);
     const [paygSaving, setPaygSaving] = useState(false);
-    const paygCapNumber = Number(paygCap);
-    const paygCapEstimateCents =
-        payg && Number.isFinite(paygCapNumber) && paygCapNumber > 0
-            ? estimatePaygCents(paygCapNumber, payg.tiers)
-            : null;
+    const hasPaygCap = typeof paygCap === 'number' && paygCap > 0;
+    const paygCapEstimateCents = payg && hasPaygCap ? estimatePaygCents(paygCap, payg.tiers) : null;
     const periodDateText = (value: string | null | undefined): string | null => {
         if (!value) return null;
         return dateTimeText(value, SHORT_DATE);
@@ -348,22 +351,24 @@ export function BillingSettings({
     const paygPeriodEndLabel = periodDateText(payg?.periodEnd);
 
     const handleSavePayg = useCallback(async () => {
+        const numbers = numbersToSave({
+            cap: { label: t('payg.capLabel'), value: paygCap, isNeeded: paygOn, isHidden: !paygOn },
+        });
+        if (numbers === null) return;
         setPaygSaving(true);
         try {
-            const cap = Number(paygCap);
             const result = await updatePaygAction(
                 paygOn
                     ? {
                           enabled: true,
-                          monthlyCapCredits:
-                              Number.isFinite(cap) && cap > 0 ? Math.round(cap) : undefined,
+                          monthlyCapCredits: numbers.cap ?? undefined,
                       }
                     : { enabled: false },
             );
             if (result.success && result.payg) {
                 setPayg(result.payg);
                 setPaygOn(result.payg.enabled);
-                setPaygCap(String(result.payg.monthlyCapCredits));
+                setPaygCap(result.payg.monthlyCapCredits);
                 toast.success(t('payg.saved'));
             } else {
                 toast.error(result.error ?? t('payg.saveError'));
@@ -371,33 +376,31 @@ export function BillingSettings({
         } finally {
             setPaygSaving(false);
         }
-    }, [paygCap, paygOn, t]);
+    }, [paygCap, paygOn, numbersToSave, t]);
 
     // ── Seats (billing spec §3.6) — employees OR agents ───────────────
     const [seats, setSeats] = useState<SeatsState | null>(initialSeats);
-    const [seatsInput, setSeatsInput] = useState(
-        initialSeats?.allowance != null ? String(initialSeats.allowance) : '',
-    );
+    const [seatsInput, setSeatsInput] = useState<FieldNumber>(initialSeats?.allowance ?? null);
     const [seatsSaving, setSeatsSaving] = useState(false);
     const seatsManageable = canManageSeats(seats, paymentsEnabled);
 
     const handleSaveSeats = useCallback(async () => {
-        const wanted = Number(seatsInput);
-        if (!Number.isFinite(wanted) || wanted < 0) {
-            return;
-        }
-        // The input's `max` only bounds its spinner (it is in no form), so a
-        // typed 15000 reached the API, whose `@Max` answered a generic 400.
-        if (Math.round(wanted) > MAX_SEATS) {
+        const numbers = numbersToSave({
+            seats: { label: t('seats.totalLabel'), value: seatsInput, isNeeded: true },
+        });
+        if (numbers === null) return;
+        // The field's `max` only bounds its arrows, so a typed 15000 reached the API, whose `@Max`
+        // answered a generic 400.
+        if (numbers.seats > MAX_SEATS) {
             toast.error(t('seats.tooMany', { max: countText(MAX_SEATS) }));
             return;
         }
         setSeatsSaving(true);
         try {
-            const result = await updateSeatsAction(Math.round(wanted));
+            const result = await updateSeatsAction(numbers.seats);
             if (result.success && result.seats) {
                 setSeats(result.seats);
-                setSeatsInput(result.seats.allowance != null ? String(result.seats.allowance) : '');
+                setSeatsInput(result.seats.allowance);
                 toast.success(t('seats.saved'));
             } else {
                 toast.error(result.error ?? t('seats.saveError'));
@@ -405,7 +408,7 @@ export function BillingSettings({
         } finally {
             setSeatsSaving(false);
         }
-    }, [seatsInput, countText, t]);
+    }, [seatsInput, numbersToSave, countText, t]);
 
     const invoices = initialInvoices?.invoices ?? [];
     const paymentMethodLabel = formatPaymentMethod(overview?.paymentMethod ?? null);
@@ -508,18 +511,26 @@ export function BillingSettings({
             toast.info(t('plans.upgradeHint'));
             return;
         }
+        const numbers = numbersToSave({
+            seats: {
+                label: t('plans.checkoutSeats.label'),
+                value: checkoutSeats[plan.code] ?? null,
+                isHidden: !planSellsExtraSeats(plan),
+            },
+        });
+        if (numbers === null) return;
         setUpgradingPlanCode(plan.code);
         try {
             // Only hints cross the wire — the server prices the plan code. `interval` is sent only
             // for annual, so a monthly checkout keeps the original one-field body; `seats` (the
             // TOTAL wanted, allowance included) only when it actually buys extra Members.
             const interval = planCheckoutInterval(plan, billingCycle);
-            const wantedSeats = Number(checkoutSeats[plan.code]);
+            const wantedSeats = numbers.seats ?? 0;
             const buysExtraSeats =
                 planSellsExtraSeats(plan) && planExtraSeats(plan, wantedSeats) > 0;
             const result = await startPlanCheckoutAction(plan.code, {
                 ...(interval === 'annual' ? { interval } : {}),
-                ...(buysExtraSeats ? { seats: Math.floor(wantedSeats) } : {}),
+                ...(buysExtraSeats ? { seats: wantedSeats } : {}),
             });
             if (result.success && result.url) {
                 window.location.assign(result.url);
@@ -564,15 +575,20 @@ export function BillingSettings({
     };
 
     const handleSaveAutoRecharge = useCallback(async () => {
+        const numbers = numbersToSave({
+            threshold: {
+                label: t('autoRecharge.thresholdPlaceholder'),
+                value: autoRechargeThreshold,
+                isNeeded: autoRechargeOn,
+                isHidden: !autoRechargeOn,
+            },
+        });
+        if (numbers === null) return;
         setAutoRechargeSaving(true);
         try {
-            const threshold = Number(autoRechargeThreshold);
             const result = await updateAutoRechargeAction({
                 enabled: autoRechargeOn,
-                thresholdCredits:
-                    Number.isFinite(threshold) && threshold >= 0
-                        ? Math.round(threshold)
-                        : undefined,
+                thresholdCredits: numbers.threshold ?? undefined,
                 packId: autoRechargePackId || undefined,
             });
             if (result.success) {
@@ -583,7 +599,7 @@ export function BillingSettings({
         } finally {
             setAutoRechargeSaving(false);
         }
-    }, [autoRechargeOn, autoRechargeThreshold, autoRechargePackId, t]);
+    }, [autoRechargeOn, autoRechargeThreshold, autoRechargePackId, numbersToSave, t]);
 
     // ── Ledger paging + kind filter (client refetch via web proxy) ──
     const [ledger, setLedger] = useState<CreditsLedgerPage | null>(initialLedger);
@@ -959,7 +975,7 @@ export function BillingSettings({
                                     <PlanCheckoutSeats
                                         plan={plan}
                                         cycle={billingCycle}
-                                        value={checkoutSeats[plan.code] ?? ''}
+                                        value={checkoutSeats[plan.code] ?? null}
                                         onChange={(value) =>
                                             setCheckoutSeats((prev) => ({
                                                 ...prev,
@@ -1255,17 +1271,26 @@ export function BillingSettings({
                                 {t('autoRecharge.description')}
                             </label>
                             <div className="flex flex-wrap items-center gap-2">
-                                <input
-                                    type="number"
-                                    min="0"
-                                    inputMode="numeric"
-                                    placeholder={t('autoRecharge.thresholdPlaceholder')}
-                                    value={autoRechargeThreshold}
-                                    disabled={!autoRechargeOn}
-                                    data-testid="billing-auto-recharge-threshold"
-                                    onChange={(e) => setAutoRechargeThreshold(e.target.value)}
-                                    className="w-32 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark disabled:opacity-50"
-                                />
+                                <div className="w-48">
+                                    <NumberInput
+                                        value={autoRechargeThreshold}
+                                        onChange={setAutoRechargeThreshold}
+                                        min={0}
+                                        max={MAX_AUTO_RECHARGE_THRESHOLD}
+                                        isWhole
+                                        staysInside
+                                        placeholder={t('autoRecharge.thresholdPlaceholder')}
+                                        disabled={!autoRechargeOn}
+                                        data-testid="billing-auto-recharge-threshold"
+                                        className={cn(FIELD_STYLE, 'disabled:opacity-50')}
+                                    />
+                                </div>
+                                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                    {t('payg.capRange', {
+                                        min: countText(0),
+                                        max: countText(MAX_AUTO_RECHARGE_THRESHOLD),
+                                    })}
+                                </p>
                                 <Select
                                     value={autoRechargePackId}
                                     onValueChange={(value: string) => setAutoRechargePackId(value)}
@@ -1337,17 +1362,17 @@ export function BillingSettings({
                             <div className="flex flex-wrap items-end gap-3">
                                 <label className="flex flex-col gap-1 text-xs text-text-muted dark:text-text-muted-dark">
                                     {t('seats.totalLabel')}
-                                    <input
-                                        type="number"
-                                        min={seats.used}
-                                        max={MAX_SEATS}
-                                        step="1"
-                                        inputMode="numeric"
-                                        value={seatsInput}
-                                        data-testid="billing-seats-input"
-                                        onChange={(e) => setSeatsInput(e.target.value)}
-                                        className="w-28 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark"
-                                    />
+                                    <div className="w-28">
+                                        <NumberInput
+                                            value={seatsInput}
+                                            onChange={setSeatsInput}
+                                            min={seats.used}
+                                            max={MAX_SEATS}
+                                            isWhole
+                                            data-testid="billing-seats-input"
+                                            className={FIELD_STYLE}
+                                        />
+                                    </div>
                                 </label>
                                 {seats.seatPriceCents ? (
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
@@ -1450,18 +1475,19 @@ export function BillingSettings({
                         <div className="flex flex-wrap items-end gap-3">
                             <label className="flex flex-col gap-1 text-xs text-text-muted dark:text-text-muted-dark">
                                 {t('payg.capLabel')}
-                                <input
-                                    type="number"
-                                    min={payg.minMonthlyCapCredits}
-                                    max={payg.maxMonthlyCapCredits}
-                                    step="100"
-                                    inputMode="numeric"
-                                    value={paygCap}
-                                    disabled={!paygOn}
-                                    data-testid="billing-payg-cap"
-                                    onChange={(e) => setPaygCap(e.target.value)}
-                                    className="w-40 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark disabled:opacity-50"
-                                />
+                                <div className="w-40">
+                                    <NumberInput
+                                        value={paygCap}
+                                        onChange={setPaygCap}
+                                        min={payg.minMonthlyCapCredits}
+                                        max={payg.maxMonthlyCapCredits}
+                                        step={100}
+                                        isWhole
+                                        disabled={!paygOn}
+                                        data-testid="billing-payg-cap"
+                                        className={cn(FIELD_STYLE, 'disabled:opacity-50')}
+                                    />
+                                </div>
                             </label>
                             {paygCapEstimateCents !== null ? (
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark">

@@ -96,11 +96,21 @@ function describeAttachment(
     ref: ConversationAttachmentRef,
     upload: UserUpload | undefined,
 ): ConversationAttachmentView {
-    if (!upload) return { uploadId: ref.uploadId, filename: null, mimeType: null, url: null };
+    if (!upload) {
+        return {
+            uploadId: ref.uploadId,
+            filename: null,
+            mimeType: null,
+            sizeBytes: null,
+            url: null,
+        };
+    }
     return {
         uploadId: ref.uploadId,
         filename: attachmentName(ref.filename, upload.originalFilename),
         mimeType: upload.mimeType ?? null,
+        // PostgreSQL answers a `bigint` as text.
+        sizeBytes: upload.fileSize == null ? null : Number(upload.fileSize),
         url: uploadServeUrl(author, upload),
     };
 }

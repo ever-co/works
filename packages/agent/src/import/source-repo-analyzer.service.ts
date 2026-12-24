@@ -191,7 +191,7 @@ export class SourceRepoAnalyzerService {
 
             const isPublic = !repoInfo.isPrivate;
 
-            // Get root work contents
+            // Get root folder contents
             let contents: RepoContent[] | null;
             try {
                 contents = await this.gitFacade.getWorkContents(owner, repo, '', {
@@ -402,7 +402,7 @@ export class SourceRepoAnalyzerService {
                 );
 
                 if (readmeContent && this.isAwesomeListReadme(readmeContent)) {
-                    // Check if this is a multi-file structure (links to subworks)
+                    // Check if this is a multi-file structure (links to subfolders)
                     const workLinks = (
                         readmeContent.match(/\[.+?\]\(\.\/[a-zA-Z0-9-_]+\/?/gm) || []
                     ).length;

@@ -28,6 +28,7 @@ import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
+import { findFreeSlug } from '../utils/free-slug';
 import { hasLetterOrDigit, slugifyOrHash, slugifyText } from '../utils/text.utils';
 import { normalizeInvocationSlug } from './skill-invocation';
 import { AgentRepository } from '../database/repositories/agent.repository';
@@ -91,13 +92,16 @@ export interface CreateBindingInput {
 
 const MAX_BODY_BYTES = 64 * 1024;
 
+/** What the slug starts with when the title has no Latin letter or digit. */
+const SKILL_SLUG_PREFIX = 'skill';
+
 /** The slug a new Skill takes: the one it asks for, else the one its title gives. */
 function skillSlugOf(input: { slug?: string; title: string }): string {
     if (input.slug !== undefined && input.slug !== null) {
         return input.slug;
     }
     if (hasLetterOrDigit(input.title)) {
-        return slugifyOrHash(input.title, 'skill');
+        return slugifyOrHash(input.title, SKILL_SLUG_PREFIX);
     }
     return slugifyText(input.title);
 }
@@ -174,12 +178,40 @@ export class SkillsService {
         userId: string,
         input: { slug?: string; title: string },
     ): Promise<boolean> {
-        const slug = skillSlugOf(input);
-        if (!slug) {
+        const wantedSlug = skillSlugOf(input);
+        if (!wantedSlug) {
             return false;
         }
-        const conflict = await this.skills.findByOwnerSlug('tenant', userId, slug);
-        return conflict !== null;
+        const slug = await this.findFreeSlugFor(input, wantedSlug, 'tenant', userId);
+        return slug === null;
+    }
+
+    /** The slug the Skill can take there, or `null` when it is taken. One that was asked for stays. */
+    private async findFreeSlugFor(
+        input: { slug?: string; title: string },
+        slug: string,
+        ownerType: SkillOwnerType,
+        ownerId: string,
+    ): Promise<string | null> {
+        const findHolder = async (candidate: string) => {
+            const holder = await this.skills.findByOwnerSlug(ownerType, ownerId, candidate);
+            return holder && { id: holder.id, name: holder.title };
+        };
+        const isAskedFor = input.slug !== undefined && input.slug !== null;
+        if (isAskedFor) {
+            const holder = await findHolder(slug);
+            return holder ? null : slug;
+        }
+        return findFreeSlug({
+            name: input.title,
+            slug,
+            prefix: SKILL_SLUG_PREFIX,
+            findEntries: async () => {
+                const skills = await this.skills.findTitlesOfOwner(ownerType, ownerId);
+                return skills.map(({ id, title }) => ({ id, name: title }));
+            },
+            findHolder,
+        });
     }
 
     /** The slug a Skill created on the account from this input takes. */
@@ -188,8 +220,8 @@ export class SkillsService {
     }
 
     async create(userId: string, input: CreateSkillInput): Promise<Skill> {
-        const slug = skillSlugOf(input);
-        if (!slug) {
+        const wantedSlug = skillSlugOf(input);
+        if (!wantedSlug) {
             throw new BadRequestException(
                 'Skill title must contain at least one alphanumeric character.',
             );
@@ -197,10 +229,10 @@ export class SkillsService {
         assertBody(input.instructionsMd, 'instructionsMd');
         await this.assertOwnedScope(userId, input.ownerType, input.ownerId);
 
-        const conflict = await this.skills.findByOwnerSlug(input.ownerType, input.ownerId, slug);
-        if (conflict) {
+        const slug = await this.findFreeSlugFor(input, wantedSlug, input.ownerType, input.ownerId);
+        if (slug === null) {
             throw new ConflictException(
-                `A Skill with slug "${slug}" already exists at ${input.ownerType}:${input.ownerId}.`,
+                `A Skill with slug "${wantedSlug}" already exists at ${input.ownerType}:${input.ownerId}.`,
             );
         }
 

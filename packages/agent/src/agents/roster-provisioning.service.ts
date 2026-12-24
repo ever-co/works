@@ -7,11 +7,14 @@ import type {
     RosterProvisionRecord,
     RosterProvisionState,
 } from '@ever-works/contracts/api';
-import { AgentStatus } from '../entities/agent.entity';
+import { AgentStatus, type Agent } from '../entities/agent.entity';
 import type { OwnershipScope } from '../database/ownership-scope';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentCollaboratorRepository } from '../database/repositories/agent-collaborator.repository';
-import { OnboardingChecklistRepository } from '../database/repositories/onboarding-checklist.repository';
+import {
+    OnboardingChecklistRepository,
+    type StoredProvisioning,
+} from '../database/repositories/onboarding-checklist.repository';
 import { AgentsService } from './agents.service';
 import { AgentTemplatesService } from './agent-templates.service';
 import { getAgentTemplate } from './agent-templates';
@@ -51,6 +54,37 @@ export const ROSTER_PROVISION_LIMITS = Object.freeze({
     /** Highest numeric suffix tried when a name is taken (2 … 9). */
     maxNameSuffix: 9,
 });
+
+/** Tries of one progress write that another delivery of the same job keeps beating. */
+const PROGRESS_WRITE_ATTEMPTS = 3;
+
+/** Provisioning states that mean "a run is going right now". */
+export const ROSTER_IN_FLIGHT_STATES: ReadonlySet<RosterProvisionState> =
+    new Set<RosterProvisionState>(['queued', 'creating', 'binding']);
+
+/**
+ * How long a run that never wrote its end keeps the button busy.
+ *
+ * A worker stops starting lanes at `runBudgetMs`, gives up each attempt
+ * after `attemptTimeoutMs`, and its job runtime ends the task at 180 s
+ * (`roster-provision.task.ts`). So no run still working is older than
+ * that, and the record's `startedAt` is enough: the press's time while the
+ * job waits, the worker's own once it runs. It does not need to move with
+ * progress. Ten minutes past the budget, the worker died or the job was
+ * lost, and a new press may start a run. A late job of the old run then
+ * finds the new run's record and ends.
+ */
+export const ROSTER_RUN_STALE_AFTER_MS = ROSTER_PROVISION_LIMITS.runBudgetMs + 10 * 60_000;
+
+/** True while a stored run keeps the button busy: in flight, and not past the stale limit. */
+export function isRosterRunGoing(record: RosterProvisionRecord, now: Date): boolean {
+    const inFlight = ROSTER_IN_FLIGHT_STATES.has(record.state);
+    if (!inFlight) return false;
+    const startedAt = Date.parse(record.startedAt);
+    if (Number.isNaN(startedAt)) return true;
+    const age = now.getTime() - startedAt;
+    return age < ROSTER_RUN_STALE_AFTER_MS;
+}
 
 /**
  * AW-20 P1 — provision a roster: a coordinator plus lane-owning
@@ -143,7 +177,8 @@ export class RosterProvisioningService {
         }
 
         let record = this.buildRecord(input, 'creating', startedAt, lanes, null);
-        await this.persist(input, record);
+        const recordOfAnotherRun = await this.takeOverRun(input, record);
+        if (recordOfAnotherRun) return recordOfAnotherRun;
 
         // Which lanes does this user already hold? Asked once, before any
         // write: this is what makes a second run fill gaps rather than
@@ -188,7 +223,8 @@ export class RosterProvisioningService {
             if (held0) {
                 lanes[index] = { ...lane, outcome: 'reused', agentId: held0.id };
                 record = this.buildRecord(input, 'creating', startedAt, lanes, null);
-                await this.persist(input, record);
+                const endedReused = await this.writeProgress(input, record);
+                if (endedReused) return this.endOvertaken(input, scope, lanes, specs, endedReused);
                 continue;
             }
 
@@ -196,16 +232,21 @@ export class RosterProvisioningService {
             lanes[index] = outcome;
             if (outcome.outcome === 'skippedNoSeat') seatsExhausted = true;
             record = this.buildRecord(input, 'creating', startedAt, lanes, null);
-            await this.persist(input, record);
+            const endedCreating = await this.writeProgress(input, record);
+            if (endedCreating) return this.endOvertaken(input, scope, lanes, specs, endedCreating);
         }
 
         record = this.buildRecord(input, 'binding', startedAt, lanes, null);
-        await this.persist(input, record);
+        const endedBeforeBinding = await this.writeProgress(input, record);
+        if (endedBeforeBinding) {
+            return this.endOvertaken(input, scope, lanes, specs, endedBeforeBinding);
+        }
         await this.bind(input, scope, lanes, specs);
 
         const finishedAt = new Date();
         record = this.buildRecord(input, terminalState(lanes), startedAt, lanes, finishedAt);
-        await this.persist(input, record);
+        const endedElsewhere = await this.writeProgress(input, record);
+        if (endedElsewhere) return endedElsewhere;
         return record;
     }
 
@@ -221,6 +262,7 @@ export class RosterProvisioningService {
         deadline: number,
     ): Promise<RosterLaneResult> {
         let lastReason: LaneFailureReason = 'unknown';
+        let earlierAttemptTimedOut = false;
 
         for (let attempt = 1; attempt <= ROSTER_PROVISION_LIMITS.attemptsPerLane; attempt += 1) {
             if (Date.now() >= deadline) {
@@ -230,12 +272,7 @@ export class RosterProvisioningService {
                 const created = await this.withTimeout(
                     this.createWithFreeName(input, scope, lane.requestedName, spec),
                 );
-                return {
-                    ...lane,
-                    outcome: 'created',
-                    agentId: created.id,
-                    finalName: created.name === lane.requestedName ? null : created.name,
-                };
+                return createdLane(lane, created);
             } catch (error) {
                 if (isSeatLimitError(error)) {
                     // The plan is out of seats. This lane and every lane
@@ -246,6 +283,17 @@ export class RosterProvisioningService {
                 if (error instanceof NameUnavailableError) {
                     return { ...lane, outcome: 'failed', failureReason: 'nameUnavailable' };
                 }
+                if (error instanceof LaneFilledError) {
+                    // An attempt given up after its time can still go
+                    // through: its Agent then holds the lane, as a draft
+                    // in this workspace. It is this run's own, so it gets
+                    // its skills and starts like any created Agent.
+                    const madeBySlowAttempt =
+                        earlierAttemptTimedOut && isDraftInWorkspace(error.holder, scope);
+                    if (madeBySlowAttempt) return createdLane(lane, error.holder);
+                    return filledLane(lane, scope, error.holder);
+                }
+                if (error instanceof AttemptTimeoutError) earlierAttemptTimedOut = true;
                 lastReason = error instanceof AttemptTimeoutError ? 'timedOut' : 'unknown';
                 this.logger.warn(
                     `Roster lane "${lane.laneKey}" attempt ${attempt} failed: ${describe(error)}`,
@@ -283,14 +331,17 @@ export class RosterProvisioningService {
                 );
                 return { id: created.id, name: created.name };
             } catch (error) {
-                if (error instanceof ConflictException) continue;
-                // The partial unique index on (userId, lane) rejecting the
-                // insert means somebody filled this lane between our read
-                // and our write. That is "already filled", not a failure —
-                // rethrow as a conflict so the caller reuses rather than
-                // retries into the same wall.
-                if (isLaneTakenError(error)) throw new ConflictException('Lane already filled.');
-                throw error;
+                const refused = error instanceof ConflictException || isLaneTakenError(error);
+                if (!refused) throw error;
+                // `uq_agents_user_lane` gives a person one Agent per lane in
+                // all their workspaces, archived ones included, and the
+                // create reports its refusal as a taken name. Another name
+                // is worth trying only while nothing holds the lane.
+                const holder = await this.agentRepository.findLaneHolder(
+                    input.userId,
+                    spec.laneKey,
+                );
+                if (holder) throw new LaneFilledError(holder);
             }
         }
         throw new NameUnavailableError(requestedName);
@@ -310,13 +361,14 @@ export class RosterProvisioningService {
         scope: OwnershipScope,
         lanes: RosterLaneResult[],
         specs: Map<string, RosterLaneSpec>,
+        bindable: (lane: RosterLaneResult) => boolean = isMadeOrFound,
     ): Promise<void> {
         const coordinatorLane = lanes.find((lane) => specs.get(lane.laneKey)?.isCoordinator);
         const coordinatorId = coordinatorLane?.agentId ?? null;
 
         for (let index = 0; index < lanes.length; index += 1) {
             const lane = lanes[index];
-            if (lane.outcome !== 'created' && lane.outcome !== 'reused') continue;
+            if (!bindable(lane)) continue;
             if (!lane.agentId) continue;
             const spec = specs.get(lane.laneKey);
             if (!spec) continue;
@@ -357,6 +409,24 @@ export class RosterProvisioningService {
                 );
             }
         }
+    }
+
+    /**
+     * End a delivery that another one overtook: a second delivery of the same
+     * job that finished first, or a newer run the person started. Their record
+     * stays as it is. The Agents this delivery created still get their skills
+     * and start, because the other delivery sees them as reused and leaves
+     * them alone (FR-24).
+     */
+    private async endOvertaken(
+        input: RosterProvisionInput,
+        scope: OwnershipScope,
+        lanes: RosterLaneResult[],
+        specs: Map<string, RosterLaneSpec>,
+        ended: RosterProvisionRecord,
+    ): Promise<RosterProvisionRecord> {
+        await this.bind(input, scope, lanes, specs, isMadeByThisRun);
+        return ended;
     }
 
     /** Attach the template's suggested skills; a failure is a warning (FR-23). */
@@ -401,6 +471,96 @@ export class RosterProvisioningService {
             finishedAt: finishedAt ? finishedAt.toISOString() : null,
             lanes: lanes.map((lane) => ({ ...lane })),
         };
+    }
+
+    /**
+     * Make the stored record this job's, unless the run is no longer its own.
+     *
+     * A runtime can hand a job over late: after the person started a newer
+     * run, or a second time after this run already finished. Such a job must
+     * neither overwrite that record nor bind a roster again, so it ends here
+     * and returns the record it found. The takeover is a compare-and-set on
+     * the stored text, the same guard as the press, so a press and a late
+     * job that meet still leave one run.
+     *
+     * Returns null when this job goes on. When the record cannot be read the
+     * job goes on as it always did: a lane already held is reused, so the
+     * roster is still not doubled.
+     */
+    private async takeOverRun(
+        input: RosterProvisionInput,
+        first: RosterProvisionRecord,
+    ): Promise<RosterProvisionRecord | null> {
+        const stored = await this.readStoredRun(input);
+        if (!stored || !this.checklists) {
+            await this.persist(input, first);
+            return null;
+        }
+        const current = stored.record;
+        const ownRunStillGoing = isOwnRunStillGoing(current, input.runId);
+        if (current && !ownRunStillGoing) return current;
+        let taken: boolean;
+        try {
+            taken = await this.checklists.startProvisioningIfUnchanged(stored, first);
+        } catch (error) {
+            this.logger.warn(`Could not take over the stored run: ${describe(error)}`);
+            await this.persist(input, first);
+            return null;
+        }
+        if (taken) return null;
+        const replaced = await this.readStoredRun(input);
+        return replaced?.record ?? current ?? first;
+    }
+
+    /**
+     * Write progress while the record still belongs to this run: it names
+     * this run and the run has not ended.
+     *
+     * A runtime that retries a call which outlived its wait hands the same
+     * job over a second time while the first delivery is still working, and
+     * both write the same run. Whichever ends first keeps its record; the
+     * other stops at its next write and returns that record, so a finished
+     * run is never written over, and neither is a newer run the person
+     * started meanwhile. The write is a compare-and-set on the text just
+     * read, retried when the other delivery wrote in between.
+     *
+     * Returns the record that ends this job, or null when it goes on. When
+     * the record cannot be read the write is the plain one it always was.
+     */
+    private async writeProgress(
+        input: RosterProvisionInput,
+        record: RosterProvisionRecord,
+    ): Promise<RosterProvisionRecord | null> {
+        for (let attempt = 0; attempt < PROGRESS_WRITE_ATTEMPTS; attempt += 1) {
+            const stored = await this.readStoredRun(input);
+            if (!stored || !this.checklists) {
+                await this.persist(input, record);
+                return null;
+            }
+            const current = stored.record;
+            const ownRunStillGoing = isOwnRunStillGoing(current, input.runId);
+            if (current && !ownRunStillGoing) return current;
+            try {
+                const written = await this.checklists.startProvisioningIfUnchanged(stored, record);
+                if (written) return null;
+            } catch (error) {
+                this.logger.warn(`Could not persist provisioning progress: ${describe(error)}`);
+                return null;
+            }
+        }
+        // The record kept changing under this write. The next one carries the
+        // same lanes, as after any lost progress write.
+        return null;
+    }
+
+    private async readStoredRun(input: RosterProvisionInput): Promise<StoredProvisioning | null> {
+        if (!this.checklists) return null;
+        try {
+            return await this.checklists.findStoredProvisioning(input.userId, input.organizationId);
+        } catch (error) {
+            this.logger.warn(`Could not read the stored run: ${describe(error)}`);
+            return null;
+        }
     }
 
     /**
@@ -472,6 +632,14 @@ class NameUnavailableError extends Error {
     }
 }
 
+/** Another Agent of the person holds the lane. */
+class LaneFilledError extends Error {
+    constructor(readonly holder: Agent) {
+        super(`Agent ${holder.id} already fills the "${holder.lane}" lane.`);
+        this.name = 'RosterLaneFilledError';
+    }
+}
+
 /** One create attempt ran past its ceiling. */
 class AttemptTimeoutError extends Error {
     constructor() {
@@ -506,10 +674,74 @@ function isSeatLimitError(error: unknown): boolean {
     return error instanceof Error && error.name === 'SeatLimitExceededError';
 }
 
+function createdLane(
+    lane: RosterLaneResult,
+    created: { id: string; name: string },
+): RosterLaneResult {
+    return {
+        ...lane,
+        outcome: 'created',
+        agentId: created.id,
+        finalName: created.name === lane.requestedName ? null : created.name,
+    };
+}
+
+function isMadeByThisRun(lane: RosterLaneResult): boolean {
+    return lane.outcome === 'created';
+}
+
+function isMadeOrFound(lane: RosterLaneResult): boolean {
+    const found = lane.outcome === 'reused';
+    return found || isMadeByThisRun(lane);
+}
+
+function isInWorkspace(holder: Agent, scope: OwnershipScope): boolean {
+    const holderOrganizationId = holder.organizationId ?? null;
+    return holderOrganizationId === (scope.organizationId ?? null);
+}
+
+function isDraftInWorkspace(holder: Agent, scope: OwnershipScope): boolean {
+    const isDraft = holder.status === AgentStatus.DRAFT;
+    return isDraft && isInWorkspace(holder, scope);
+}
+
+/**
+ * The lane an Agent of the person already fills. Working in this workspace,
+ * it is this lane's Agent: a run beside this one made it after the read of
+ * held lanes. Archived or in another workspace, the person cannot see it
+ * from here, so the lane names it.
+ */
+function filledLane(
+    lane: RosterLaneResult,
+    scope: OwnershipScope,
+    holder: Agent,
+): RosterLaneResult {
+    const isArchived = holder.status === AgentStatus.ARCHIVED;
+    if (isInWorkspace(holder, scope) && !isArchived) {
+        return { ...lane, outcome: 'reused', agentId: holder.id };
+    }
+    const filledBy = {
+        agentId: holder.id,
+        name: holder.name,
+        organizationId: holder.organizationId ?? null,
+    };
+    if (isArchived) {
+        return { ...lane, outcome: 'failed', failureReason: 'filledByArchivedAgent', filledBy };
+    }
+    return { ...lane, outcome: 'failed', failureReason: 'filledInOtherWorkspace', filledBy };
+}
+
 /** The partial unique index on `(userId, lane)` rejected the insert. */
 function isLaneTakenError(error: unknown): boolean {
     const message = error instanceof Error ? error.message : String(error);
     return message.includes('uq_agents_user_lane');
+}
+
+/** True when the stored record names this job's run and that run has not ended. */
+function isOwnRunStillGoing(current: RosterProvisionRecord | null, runId: string): boolean {
+    if (!current) return false;
+    const namesThisRun = current.runId === runId;
+    return namesThisRun && ROSTER_IN_FLIGHT_STATES.has(current.state);
 }
 
 function describe(error: unknown): string {

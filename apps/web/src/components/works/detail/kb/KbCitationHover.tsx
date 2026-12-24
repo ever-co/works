@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import type { KbDocumentBodyDto, KbDocumentClass } from '@ever-works/contracts';
 
 /**
@@ -35,7 +37,7 @@ import type { KbDocumentBodyDto, KbDocumentClass } from '@ever-works/contracts';
  *
  * Snippet length is capped at 240 chars + ellipsis so the popover
  * stays small. The full body lives one click away via the
- * `kb-citation-popover-link` to `/works/:id/kb/:cls/:slug`.
+ * `kb-citation-popover-link` to `/works/:id/kb/` and the path of the document.
  */
 
 /** Maximum snippet chars in the popover before truncating with `…`. */
@@ -135,7 +137,7 @@ export function KbCitationHover({
                 if ((error as Error).name === 'AbortError') return;
                 setState({
                     status: 'error',
-                    error: error instanceof Error ? error.message : 'fetch-failed',
+                    error: readableErrorMessage(error, ''),
                 });
                 // Allow a retry on the next hover so a transient blip
                 // doesn't permanently mark this citation un-resolvable.
@@ -201,8 +203,11 @@ export function KbCitationHover({
 
     const resolvedDoc = state.status === 'resolved' ? state.document : null;
     const docHref = resolvedDoc
-        ? `${routePrefix}/${encodeURIComponent(workId)}/kb/${encodeURIComponent(cls)}/${encodeURIComponent(slug)}`
+        ? `${routePrefix}/${encodeURIComponent(workId)}/kb/${encodeAddressPath(resolvedDoc.path)}`
         : null;
+
+    let errorText = t('errorWithoutReason');
+    if (state.status === 'error' && state.error) errorText = t('error', { error: state.error });
 
     return (
         <span
@@ -250,9 +255,7 @@ export function KbCitationHover({
                         </div>
                     )}
                     {state.status === 'error' && (
-                        <div data-testid="kb-citation-popover-error">
-                            {t('error', { error: state.error })}
-                        </div>
+                        <div data-testid="kb-citation-popover-error">{errorText}</div>
                     )}
                     {state.status === 'resolved' && resolvedDoc && (
                         <>

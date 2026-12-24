@@ -129,6 +129,14 @@ describe('PipedriveConnectorPlugin', () => {
 			expect(res.valid).toBe(false);
 			expect(res.message).toMatch(/invalid api token/);
 		});
+
+		it('surfaces the reason when the SDK rejects with the answer body itself', async () => {
+			// What the installed SDK's error interceptor rejects with for a 401.
+			getCurrentUserMock.mockRejectedValueOnce({ success: false, error: 'unauthorized access', errorCode: 401 });
+			const res = await plugin.verifyConnection({ apiToken: 'pd-x' }, {});
+			expect(res.valid).toBe(false);
+			expect(res.message).toBe('Pipedrive getCurrentUser failed: unauthorized access');
+		});
 	});
 
 	describe('send', () => {
@@ -247,6 +255,15 @@ describe('PipedriveConnectorPlugin', () => {
 				name: 'EventSourceNotConfiguredError'
 			});
 			expect(getRecentsMock).not.toHaveBeenCalled();
+		});
+
+		it('says why Pipedrive refused the pull, in an Error', async () => {
+			getRecentsMock.mockRejectedValueOnce({ success: false, error: 'unauthorized access', errorCode: 401 });
+
+			const pulling = plugin.pullEvents({ since: new Date(0).toISOString(), settings: SETTINGS });
+
+			await expect(pulling).rejects.toBeInstanceOf(Error);
+			await expect(pulling).rejects.toThrow('Pipedrive getRecents failed: unauthorized access');
 		});
 
 		it('first pull with backfill off uses a now-anchored window (no history)', async () => {

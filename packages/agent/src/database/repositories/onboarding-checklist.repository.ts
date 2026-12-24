@@ -15,6 +15,20 @@ export interface OnboardingChecklistPatch {
     readonly evaluatedAt?: Date | null;
 }
 
+/** A run record as stored, read for a compare-and-set on that same text. */
+export interface StoredProvisioning {
+    readonly checklistId: string;
+    /** The column's text exactly as read, or null when no run was ever recorded. */
+    readonly storedText: string | null;
+    readonly record: RosterProvisionRecord | null;
+}
+
+/** Same reading as TypeORM's `simple-json` hydration, for text read raw. */
+function parseStoredRecord(storedText: string | null): RosterProvisionRecord | null {
+    if (storedText === null) return null;
+    return JSON.parse(storedText) as RosterProvisionRecord;
+}
+
 /**
  * AW-20 — persistence for `onboarding_checklists`.
  *
@@ -97,39 +111,59 @@ export class OnboardingChecklistRepository {
     }
 
     /**
-     * Start a provisioning run, but only if the caller's view of the row
-     * is still current.
+     * The run record as the database holds it: its stored text, for a claim
+     * to compare against, and the value parsed from that same text, for the
+     * caller to decide on. Null when the person has no row in this scope.
+     */
+    async findStoredProvisioning(
+        userId: string,
+        organizationId: string | null,
+    ): Promise<StoredProvisioning | null> {
+        const raw = await this.repository
+            .createQueryBuilder('checklist')
+            .select('checklist.id', 'id')
+            .addSelect('checklist.provisioning', 'provisioning')
+            .where('checklist.userId = :userId', { userId })
+            .andWhere('checklist.scopeKey = :scopeKey', { scopeKey: organizationId ?? 'personal' })
+            .getRawOne<{ id: string; provisioning: string | null }>();
+        if (!raw) return null;
+        const storedText = raw.provisioning ?? null;
+        return { checklistId: raw.id, storedText, record: parseStoredRecord(storedText) };
+    }
+
+    /**
+     * Write `next` as the run record, but only while the column still holds
+     * the text `stored` was read with.
      *
      * This is the whole of the "at most one run in flight per person and
      * scope" guarantee (FR-16). Two tabs pressing **Create my agents**
-     * within a second of each other both read the same row; each passes
-     * the `updatedAt` it saw, and the UPDATE's WHERE clause lets exactly
-     * one of them land. The loser gets `false` and is told a run is
-     * already going, instead of both tabs queueing a run and racing to
-     * create the same four agents.
+     * within a second of each other both read the same record; the UPDATE
+     * is a single statement whose WHERE clause holds for exactly one of
+     * them. The loser gets `false` and is told a run is already going,
+     * instead of both tabs queueing a run and racing to create the same
+     * four agents.
      *
-     * Optimistic concurrency on `updatedAt` rather than a comparison of
-     * the stored JSON: `provisioning` is a `simple-json` (text) column, so
-     * matching on its contents would mean string-matching serialized JSON
-     * in SQL — fragile on one dialect and wrong on the other.
+     * The guard is the stored text itself, compared as it was read, never
+     * re-serialized from the parsed value. A guard on `updatedAt` never
+     * matched on Postgres: it keeps microseconds and the app reads
+     * milliseconds. A row lock would not help on SQLite, whose one shared
+     * connection interleaves two requests' transactions.
      */
     async startProvisioningIfUnchanged(
-        userId: string,
-        organizationId: string | null,
-        seenUpdatedAt: Date,
+        stored: StoredProvisioning,
         next: RosterProvisionRecord,
     ): Promise<boolean> {
-        const row = await this.find(userId, organizationId);
-        if (!row) return false;
-
-        const result = await this.repository
+        const update = this.repository
             .createQueryBuilder()
             .update(OnboardingChecklist)
             .set({ provisioning: next })
-            .where('id = :id', { id: row.id })
-            .andWhere('updatedAt = :seenUpdatedAt', { seenUpdatedAt })
-            .execute();
-
+            .where('id = :id', { id: stored.checklistId });
+        if (stored.storedText === null) {
+            update.andWhere('provisioning IS NULL');
+        } else {
+            update.andWhere('provisioning = :storedText', { storedText: stored.storedText });
+        }
+        const result = await update.execute();
         return (result.affected ?? 0) > 0;
     }
 

@@ -9,7 +9,7 @@ sidebar_position: 25
 
 ## Overview
 
-The Items module in `@ever-works/agent` handles individual item lifecycle within a work -- submission, removal, metadata updates, and content enrichment. Items are the fundamental content units of a work, stored as structured data in per-item works within the Git-backed data repository.
+The Items module in `@ever-works/agent` handles individual item lifecycle within a work -- submission, removal, metadata updates, and content enrichment. Items are the fundamental content units of a work, stored as structured data in per-item folders within the Git-backed data repository.
 
 The module supports two workflow modes for item modifications: direct-commit (changes are pushed to the main branch immediately) and PR-based (changes are submitted as pull requests for review). The PR-based workflow integrates with the community PR processing system for external contributions.
 
@@ -40,7 +40,7 @@ The core service for item-level operations that manages Git repository interacti
 Adds a new item to the work:
 
 1. Clones or pulls the data repository locally
-2. Creates the item work structure (`data/<item-slug>/`)
+2. Creates the item folder structure (`data/<item-slug>/`)
 3. Writes `data.json` (structured metadata) and `content.md` (markdown description)
 4. If a `source_url` is provided, attempts to auto-capture a screenshot via the screenshot facade
 5. Commits the changes with a descriptive message
@@ -51,8 +51,8 @@ Adds a new item to the work:
 Removes an item from the work:
 
 1. Clones or pulls the data repository
-2. Verifies the item work exists
-3. Removes the entire item work
+2. Verifies the item folder exists
+3. Removes the entire item folder
 4. Commits and pushes (direct or PR-based)
 
 **`updateItem(work, user, itemSlug, metadata, options)`**
@@ -77,12 +77,12 @@ The mode is determined by the `autoapproval` option and the user's role in the w
 
 Low-level file operations for item data:
 
-- `getItems()` -- scan all item works under `data/` and parse their `data.json` files
+- `getItems()` -- scan all item folders under `data/` and parse their `data.json` files
 - `getItem(slug)` -- read a single item's data
-- `createItemDir(itemData)` -- create the `data/<slug>/` work
+- `createItemDir(itemData)` -- create the `data/<slug>/` folder
 - `writeItem(itemData)` -- write `data.json` with structured fields
 - `writeItemMarkdown(itemData, markdown)` -- write `content.md`
-- `removeItemDir(slug)` -- delete an item work
+- `removeItemDir(slug)` -- delete an item folder
 
 ### Item Data Structure
 
@@ -191,7 +191,7 @@ PR-based submission is controlled by:
 
 ### Item Slug Generation
 
-If no `slug` is provided, it is auto-generated from the item name using `slugifyOrHash()`: a name without a Latin letter or digit, such as `メモ`, becomes `item-<hash>`. Slugs are unique within a work. When another item already has the slug, the new item gets the next free one (`atlas-2`, `atlas-3`) and the existing item stays as it is. The same name from the same `source_url` is the same item and is written to its own place again; without a `source_url`, all of the content has to be the same. To change the name or the `source_url` of an item, send the complete item with its `slug` and `replace_existing: true`, because fields that are left out are removed; the answer says in `replaced` whether an item was written over.
+If no `slug` is provided, it is auto-generated from the item name using `slugifyOrHash()`: a name without a Latin letter or digit, such as `メモ`, becomes `item-<hash>`. Slugs are unique within a work. When another item already has the slug, the new item gets the next free one (`atlas-2`, `atlas-3`) and the existing item stays as it is. The same name from the same `source_url` is the same item and is written to its own place again; without a `source_url`, all of the content has to be the same. To change the name or the `source_url` of an item, send it again with its `slug` and `replace_existing: true`. What is left out (tags, brand, images, order, the featured mark, the article) stays as it is, and so do the fields a submission cannot carry; an empty list removes the tags or the images. The answer says in `replaced` whether an item was written over.
 
 ## Dependencies
 

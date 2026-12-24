@@ -25,6 +25,7 @@ import {
     updateWorkAgentPreferencesAction,
 } from '@/app/actions/settings/work-agent';
 import type {
+    UpdateWorkAgentPreferencesInput,
     WorkBuildRequest,
     WorkAgentPreferences,
     WorkAgentRun,
@@ -51,10 +52,14 @@ import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote'
 import { useEditedPreferences } from '@/lib/hooks/use-edited-preferences';
 import { useMoneyDraft, type MoneyDraft } from '@/lib/hooks/use-money-draft';
 import { useNumberDraft } from '@/lib/hooks/use-number-draft';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import { useOutsideValue } from '@/lib/hooks/use-outside-value';
 import { useStoredState } from '@/lib/hooks/use-stored-state';
 import { formatMoneyCents, WITHOUT_EMPTY_CENTS } from '@/lib/utils/money';
+import { refreshWhenServerAnswers } from '@/lib/utils/refresh-when-server-answers';
 import { shortMoneyText } from '@/lib/utils/typed-money';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** The three budgets go from $0 to $10,000 in steps of a dollar. */
 const BUDGET = { minCents: 0, maxCents: 1_000_000, stepCents: 100, textOf: shortMoneyText };
@@ -105,30 +110,42 @@ export function WorkAgentSettings({
     const [instruction, setInstruction] = useState('');
     const [dryRun, setDryRun] = useStoredState(preferences.guardrails.dryRunByDefault);
 
+    const numbersToSave = useNumbersToSave();
+    const [maxWorksPerRun, setMaxWorksPerRun] = useStoredState<FieldNumber>(
+        preferences.guardrails.maxWorksPerRun,
+    );
+    const [maxItemsPerWork, setMaxItemsPerWork] = useStoredState<FieldNumber>(
+        preferences.guardrails.maxItemsPerWork,
+    );
+
     // Phase 4 PR L — local edit state for the four promoted constants.
     // `null` on the API field means "use platform default" — the UI
     // shows the platform default value in the input but tracks whether
     // the user has explicitly overridden it. On save, the override
     // value is sent; if the user wants to clear back to default they
     // hit "Use default" which sends null.
-    const [cadenceMinutes, setCadenceMinutes] = useStoredState<number>(
+    const [cadenceMinutes, setCadenceMinutes] = useStoredState<FieldNumber>(
         parseCadenceMinutes(preferences.autoGenerateCadence) ?? DEFAULT_CADENCE_MINUTES,
     );
-    const [batchSize, setBatchSize] = useStoredState<number>(
+    const [batchSize, setBatchSize] = useStoredState<FieldNumber>(
         preferences.autoGenerateBatchSize ?? DEFAULT_BATCH_SIZE,
     );
-    const [autoBuildThrottle, setAutoBuildThrottle] = useStoredState<number>(
+    const [autoBuildThrottle, setAutoBuildThrottle] = useStoredState<FieldNumber>(
         preferences.autoBuildThrottlePerDay ?? DEFAULT_AUTOBUILD_THROTTLE,
     );
-    const [missionCap, setMissionCap] = useStoredState<number>(
+    const [missionCap, setMissionCap] = useStoredState<FieldNumber>(
         preferences.missionDefaultOutstandingCap ?? DEFAULT_MISSION_OUTSTANDING_CAP,
     );
 
     // Phase 4 PR EE — auto-retry policy (NOT NULL on the DB side per
     // PR 0.5 — these have hardcoded defaults in the entity, so we
     // just mirror whatever the API returns).
-    const [maxAutoRetries, setMaxAutoRetries] = useStoredState(preferences.maxAutoRetries);
-    const [backoffSeconds, setBackoffSeconds] = useStoredState(preferences.backoffSeconds);
+    const [maxAutoRetries, setMaxAutoRetries] = useStoredState<FieldNumber>(
+        preferences.maxAutoRetries,
+    );
+    const [backoffSeconds, setBackoffSeconds] = useStoredState<FieldNumber>(
+        preferences.backoffSeconds,
+    );
     const backoffFactor = useNumberDraft({
         ...BACKOFF_FACTOR,
         initial: preferences.exponentialBackoffFactor,
@@ -169,7 +186,11 @@ export function WorkAgentSettings({
 
     useEffect(() => {
         const intervalMs = activeRun ? 5_000 : 15_000;
-        const interval = window.setInterval(() => router.refresh(), intervalMs);
+        const refresh = () => router.refresh();
+        const interval = window.setInterval(
+            () => void refreshWhenServerAnswers(refresh),
+            intervalMs,
+        );
         return () => window.clearInterval(interval);
     }, [activeRun, router]);
 
@@ -198,6 +219,19 @@ export function WorkAgentSettings({
     };
 
     const savePreferences = () => {
+        const limits = numbersToSave({
+            maxWorksPerRun: {
+                label: t('fields.maxWorksPerRun'),
+                value: maxWorksPerRun,
+                isNeeded: true,
+            },
+            maxItemsPerWork: {
+                label: t('fields.maxItemsPerWork'),
+                value: maxItemsPerWork,
+                isNeeded: true,
+            },
+        });
+        if (!limits) return;
         const maxBudgetCentsPerRun = centsOf(runBudget, t('fields.maxBudgetPerRun'));
         if (maxBudgetCentsPerRun === null) return;
         const requireApprovalAboveBudgetCents = centsOf(
@@ -213,15 +247,18 @@ export function WorkAgentSettings({
                     autoApproveLowImpact: localPreferences.autoApproveLowImpact,
                     dailySuggestionsEnabled: localPreferences.dailySuggestionsEnabled,
                     ...localPreferences.guardrails,
+                    ...limits,
                     maxBudgetCentsPerRun,
                     requireApprovalAboveBudgetCents,
                 });
                 setStoredPreferences(saved);
+                setMaxWorksPerRun(saved.guardrails.maxWorksPerRun);
+                setMaxItemsPerWork(saved.guardrails.maxItemsPerWork);
                 forgetChanges();
                 router.refresh();
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -238,7 +275,7 @@ export function WorkAgentSettings({
                 router.refresh();
                 toast.success(t('toasts.goalQueued'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.goalError'));
+                toast.error(readableErrorMessage(error, t('toasts.goalError')));
             }
         });
     };
@@ -249,17 +286,37 @@ export function WorkAgentSettings({
     // form. The save sends a tiny PATCH (just the two fields the
     // section owns) — the server PUT endpoint treats unmentioned
     // fields as "leave alone" per PR D's nullable3rd semantics.
+    const typedAutoGeneratePrefs = (): UpdateWorkAgentPreferencesInput | null => {
+        const typed = numbersToSave({
+            cadence: {
+                label: t('fields.autoGenerateCadenceMinutes'),
+                value: cadenceMinutes,
+                isNeeded: true,
+            },
+            batchSize: {
+                label: t('fields.autoGenerateBatchSize'),
+                value: batchSize,
+                isNeeded: true,
+            },
+        });
+        if (!typed) return null;
+        return {
+            autoGenerateCadence: formatCadenceMinutes(typed.cadence),
+            autoGenerateBatchSize: typed.batchSize,
+        };
+    };
+
     const saveAutoGeneratePrefs = (resetToDefault: boolean) => {
+        let changes: UpdateWorkAgentPreferencesInput | null = {
+            autoGenerateCadence: null,
+            autoGenerateBatchSize: null,
+        };
+        if (!resetToDefault) changes = typedAutoGeneratePrefs();
+        if (!changes) return;
+
         startSavingAutoGen(async () => {
             try {
-                const saved = await updateWorkAgentPreferencesAction(
-                    resetToDefault
-                        ? { autoGenerateCadence: null, autoGenerateBatchSize: null }
-                        : {
-                              autoGenerateCadence: formatCadenceMinutes(cadenceMinutes),
-                              autoGenerateBatchSize: batchSize,
-                          },
-                );
+                const saved = await updateWorkAgentPreferencesAction(changes);
                 setStoredPreferences(saved);
                 router.refresh();
                 // After reset, refresh the displayed values to the new
@@ -272,25 +329,36 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
 
+    const typedAutoBuildPrefs = (): UpdateWorkAgentPreferencesInput | null =>
+        numbersToSave({
+            autoBuildThrottlePerDay: {
+                label: t('fields.autoBuildThrottlePerDay'),
+                value: autoBuildThrottle,
+                isNeeded: true,
+            },
+            missionDefaultOutstandingCap: {
+                label: t('fields.missionDefaultOutstandingCap'),
+                value: missionCap,
+                isNeeded: true,
+            },
+        });
+
     const saveAutoBuildPrefs = (resetToDefault: boolean) => {
+        let changes: UpdateWorkAgentPreferencesInput | null = {
+            autoBuildThrottlePerDay: null,
+            missionDefaultOutstandingCap: null,
+        };
+        if (!resetToDefault) changes = typedAutoBuildPrefs();
+        if (!changes) return;
+
         startSavingAutoBuild(async () => {
             try {
-                const saved = await updateWorkAgentPreferencesAction(
-                    resetToDefault
-                        ? {
-                              autoBuildThrottlePerDay: null,
-                              missionDefaultOutstandingCap: null,
-                          }
-                        : {
-                              autoBuildThrottlePerDay: autoBuildThrottle,
-                              missionDefaultOutstandingCap: missionCap,
-                          },
-                );
+                const saved = await updateWorkAgentPreferencesAction(changes);
                 setStoredPreferences(saved);
                 router.refresh();
                 if (resetToDefault) {
@@ -303,36 +371,47 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
 
+    const typedAutoRetryPrefs = (): UpdateWorkAgentPreferencesInput | null => {
+        const typed = numbersToSave({
+            maxAutoRetries: {
+                label: t('fields.maxAutoRetries'),
+                value: maxAutoRetries,
+                isNeeded: true,
+            },
+            backoffSeconds: {
+                label: t('fields.backoffSeconds'),
+                value: backoffSeconds,
+                isNeeded: true,
+            },
+        });
+        if (!typed) return null;
+        const exponentialBackoffFactor = typedBackoffFactor();
+        if (exponentialBackoffFactor === null) return null;
+        return { ...typed, exponentialBackoffFactor };
+    };
+
     const saveAutoRetryPrefs = (resetToDefault: boolean) => {
-        let exponentialBackoffFactor: number | null = DEFAULT_BACKOFF_FACTOR;
-        if (!resetToDefault) exponentialBackoffFactor = typedBackoffFactor();
-        if (exponentialBackoffFactor === null) return;
+        // Auto-retry fields are NOT NULL on the DB side, so
+        // "Use default" can't send literal null. Instead it
+        // snaps each value back to the entity default (PR 0.5
+        // seeds: maxAutoRetries=2, backoffSeconds=60,
+        // exponentialBackoffFactor=2.0) and sends those.
+        let changes: UpdateWorkAgentPreferencesInput | null = {
+            maxAutoRetries: 2,
+            backoffSeconds: 60,
+            exponentialBackoffFactor: DEFAULT_BACKOFF_FACTOR,
+        };
+        if (!resetToDefault) changes = typedAutoRetryPrefs();
+        if (!changes) return;
 
         startSavingAutoRetry(async () => {
             try {
-                // Auto-retry fields are NOT NULL on the DB side, so
-                // "Use default" can't send literal null. Instead it
-                // snaps each value back to the entity default (PR 0.5
-                // seeds: maxAutoRetries=2, backoffSeconds=60,
-                // exponentialBackoffFactor=2.0) and sends those.
-                const saved = await updateWorkAgentPreferencesAction(
-                    resetToDefault
-                        ? {
-                              maxAutoRetries: 2,
-                              backoffSeconds: 60,
-                              exponentialBackoffFactor,
-                          }
-                        : {
-                              maxAutoRetries,
-                              backoffSeconds,
-                              exponentialBackoffFactor,
-                          },
-                );
+                const saved = await updateWorkAgentPreferencesAction(changes);
                 setStoredPreferences(saved);
                 router.refresh();
                 if (resetToDefault) {
@@ -342,7 +421,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -390,7 +469,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -402,7 +481,7 @@ export function WorkAgentSettings({
                 router.refresh();
                 toast.success(t('toasts.goalCanceled'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.cancelError'));
+                toast.error(readableErrorMessage(error, t('toasts.cancelError')));
             }
         });
     };
@@ -457,17 +536,17 @@ export function WorkAgentSettings({
                     <div className="ps-11 grid gap-3 @3xl/main:grid-cols-2">
                         <NumberField
                             label={t('fields.maxWorksPerRun')}
-                            value={localPreferences.guardrails.maxWorksPerRun}
+                            value={maxWorksPerRun}
                             min={1}
                             max={25}
-                            onChange={(value) => updateGuardrail('maxWorksPerRun', value)}
+                            onChange={setMaxWorksPerRun}
                         />
                         <NumberField
                             label={t('fields.maxItemsPerWork')}
-                            value={localPreferences.guardrails.maxItemsPerWork}
+                            value={maxItemsPerWork}
                             min={1}
                             max={500}
-                            onChange={(value) => updateGuardrail('maxItemsPerWork', value)}
+                            onChange={setMaxItemsPerWork}
                         />
                         <MoneyField label={t('fields.maxBudgetPerRun')} draft={runBudget} />
                         <MoneyField label={t('fields.approvalThreshold')} draft={approvalBudget} />

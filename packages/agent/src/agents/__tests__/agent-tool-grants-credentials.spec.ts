@@ -98,6 +98,13 @@ function makeSvc(over: { toolGrants?: any; credentials?: any; sources?: any } = 
         over.sources as AgentDomainToolSources | undefined,
         over.toolGrants,
         over.credentials,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        { listWorkActivity: async () => [] },
     );
 }
 

@@ -15,6 +15,7 @@ import {
     validateRequiredSettings,
     sanitizeSettingsForSave,
 } from '@ever-works/plugin/api';
+import { isPluginLoadFailure } from '@/lib/plugin-save-error';
 import { holdsUnreadableNumber } from '@/lib/utils/unreadable-number';
 import { choiceLabel } from '@/components/plugins/form/utils';
 
@@ -36,6 +37,10 @@ interface UsePluginSettingsOptions {
     /** Identifies validation context: 'user' scope requires all required fields,
      *  'work' scope allows inheritance from fallbackSettings */
     scope: 'user' | 'work';
+}
+
+function joinMessages(errors: readonly { message: string }[]): string {
+    return errors.map((error) => error.message).join('. ');
 }
 
 /** Stable empty object to avoid re-renders when initialSettings is undefined */
@@ -154,12 +159,11 @@ export function usePluginSettings({
         setSaveMessage(null);
     }, []);
 
-    const validateConstraints = useCallback((): string[] => {
+    const validateConstraints = useCallback(() => {
         const allValues = { ...settings, ...secretSettings };
-        const errors = validateSettingsConstraints(allValues, visibleProperties, {
+        return validateSettingsConstraints(allValues, visibleProperties, {
             nameChoice: choiceLabel,
         });
-        return errors.map((e) => e.message);
     }, [settings, secretSettings, visibleProperties]);
 
     /** The fields that hold a number nobody can read yet, such as an unanswered `1.234`. */
@@ -184,8 +188,10 @@ export function usePluginSettings({
         }
 
         const constraintErrors = validateConstraints();
-        if (constraintErrors.length > 0) {
-            setValidationError(constraintErrors.join('. '));
+        // The API keeps a stored value that the schema refuses by now, so only a changed one stops the save.
+        const changedErrors = constraintErrors.filter((e) => modifiedFields.has(e.field));
+        if (changedErrors.length > 0) {
+            setValidationError(joinMessages(changedErrors));
             return;
         }
 
@@ -274,7 +280,13 @@ export function usePluginSettings({
             // Security: log full error server-side only; never expose raw exception messages
             // (which may contain internal hostnames, DB URLs, stack traces) to the client.
             console.error('Failed to save settings:', error);
-            setValidationError(t('saveError'));
+            if (isPluginLoadFailure(error)) {
+                setValidationError(t('notSavedCouldNotLoad'));
+                return;
+            }
+            // Some plugins check their stored values too, so an unchanged one can be the reason.
+            const storedErrors = joinMessages(constraintErrors);
+            setValidationError(`${t('saveError')} ${storedErrors}`.trim());
         } finally {
             setIsSaving(false);
         }

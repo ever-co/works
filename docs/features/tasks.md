@@ -425,6 +425,8 @@ No form on the Task detail page changes a Task's title, its priority or its labe
 
 Attachments require a Work: the upload control is disabled on a Task that is not filed under one, and the API refuses the attach.
 
+An Agent that works on the Task is told the name, type and size of each file attached as input, not its content. When it needs what is inside, paste that part into the description or the chat. Files marked as a result are not listed.
+
 ## Scheduling a Task: Run once, Scheduled, Recurring
 
 The **Schedule** panel in the Task detail right rail is a single control with three mutually exclusive modes:

@@ -3,6 +3,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { MoreThan, Repository } from 'typeorm';
 import { CacheEntry } from '../entities/cache.entity';
+import { TASK_LOCK_KEY_PREFIX } from './lock-keys';
 
 interface RunExclusiveOptions {
     ttlMs?: number;
@@ -123,7 +124,7 @@ export class DistributedTaskLockService {
     }
 
     private buildKey(key: string): string {
-        return `task-lock:${key}`;
+        return `${TASK_LOCK_KEY_PREFIX}${key}`;
     }
 
     private async tryAcquire(

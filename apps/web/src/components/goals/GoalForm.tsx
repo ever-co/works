@@ -27,6 +27,7 @@ import {
     type GoalKind,
     type GoalWindow,
 } from '@/lib/api/goals.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { WorkSelect } from '@/components/tasks/WorkSelect';
 import { createGoalAction } from './actions';
 import { buildCreateGoalPayload, validateGoalFormFields } from './goal-form-payload';
@@ -208,7 +209,7 @@ export function GoalForm() {
                 toast.success(t('created'));
                 router.push(`/goals/${goal.id}`);
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('errors.createFailed'));
+                toast.error(readableErrorMessage(err, t('errors.createFailed')));
             }
         });
     };

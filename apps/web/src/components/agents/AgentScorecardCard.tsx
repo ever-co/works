@@ -11,6 +11,7 @@ import type { Agent, AgentScorecardMetric, AgentScorecardPeriod } from '@/lib/ap
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { numberText } from '@/lib/utils/typed-number';
 import { UnreadableNumber } from '@/lib/utils/unreadable-number';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { ScorecardNumberField } from './ScorecardNumberField';
 
 /**
@@ -203,7 +204,7 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
             toast.success(t('saved'));
             router.refresh();
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('errors.saveFailed'));
+            toast.error(readableErrorMessage(error, t('errors.saveFailed')));
         } finally {
             setIsSubmitting(false);
         }

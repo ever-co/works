@@ -1,6 +1,8 @@
 /**
  * Shared utilities for the agent package.
  */
+export * from './free-slug';
+export * from './same-name';
 export * from './text.utils';
 export * from './metrics.util';
 export * from './error.util';
@@ -26,6 +28,7 @@ export { withoutNulCharacters } from './sanitize.util';
 // and the canonical chat-template marker pattern. Prefer these over a new
 // local neutralizer.
 export * from './untrusted-content';
+export * from './attached-files';
 // The ONE check that refuses a custom domain under the platform's own root
 // domains (`config.everWorks.platformRootDomains()` supplies the roots).
 export * from './platform-host';

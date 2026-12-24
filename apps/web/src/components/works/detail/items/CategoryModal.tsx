@@ -1,17 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { Category } from '@/lib/api/types-only';
+import { Category, TaxonomyEntryInput } from '@/lib/api/types-only';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { cn } from '@/lib/utils/cn';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 interface CategoryModalProps {
     isOpen: boolean;
     onClose: () => void;
-    onSave: (data: Partial<Category>) => Promise<boolean>;
+    onSave: (data: TaxonomyEntryInput<Category>) => Promise<boolean>;
     category: Category | null;
     existingNames: string[];
 }
@@ -43,10 +46,11 @@ function CategoryModalContent({
     existingNames,
 }: Omit<CategoryModalProps, 'isOpen'>) {
     const t = useTranslations('dashboard.workDetail.items.taxonomy.categories.modal');
+    const tNumbers = useTranslations('dashboard.plugins');
     const [name, setName] = useState(() => category?.name ?? '');
     const [description, setDescription] = useState(() => category?.description ?? '');
     const [iconUrl, setIconUrl] = useState(() => category?.icon_url ?? '');
-    const [priority, setPriority] = useState(() => category?.priority?.toString() ?? '');
+    const [priority, setPriority] = useState<FieldNumber>(() => category?.priority ?? null);
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -70,18 +74,25 @@ function CategoryModalContent({
             setError(nameError);
             return;
         }
+        if (priority instanceof UnreadableNumber) {
+            setError(tNumbers('wholeNumbersNeeded', { fields: t('priority') }));
+            return;
+        }
 
         setIsSaving(true);
         setError(null);
 
-        const data: Partial<Category> = {
+        // Null removes a stored priority. A new entry leaves the field out: an older API stores the null.
+        const emptied = isEditing ? null : undefined;
+
+        const data: TaxonomyEntryInput<Category> = {
             name: name.trim(),
             // Editing: an emptied field goes out as '' so the API clears it — it
             // keeps any field the request leaves out, so `undefined` made the
             // modal report success while the old value came back on reload.
             description: description.trim() || (isEditing ? '' : undefined),
             icon_url: iconUrl.trim() || (isEditing ? '' : undefined),
-            priority: priority ? parseInt(priority, 10) : undefined,
+            priority: priority ?? emptied,
         };
 
         const success = await onSave(data);
@@ -192,14 +203,15 @@ function CategoryModalContent({
                         >
                             {t('priority')}
                         </label>
-                        <Input
+                        <NumberInput
                             id="category-priority"
-                            type="number"
                             value={priority}
-                            onChange={(e) => setPriority(e.target.value)}
+                            onChange={setPriority}
                             placeholder={t('priorityPlaceholder')}
                             variant="form"
                             min={0}
+                            isWhole
+                            staysInside
                         />
                         <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark">
                             {t('priorityHelp')}

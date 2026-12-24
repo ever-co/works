@@ -21,6 +21,25 @@ All endpoints require [authentication](./authentication.md).
 | `PUT`  | `/api/works/:id`        | Update a work                                   |
 | `POST` | `/api/works/:id/delete` | Delete a work, and its repositories on request  |
 
+### Repository Names
+
+`GET /api/works` and `GET /api/works/:id` answer `repositoryNames`, the full names of the repositories a work resolves to:
+
+```json
+{
+	"owner": "acme",
+	"repositoryNames": {
+		"data": "acme/recipes",
+		"markdown": "marie/recipes",
+		"website": "marie/recipes-website"
+	}
+}
+```
+
+- `POST /api/works/:id/delete` goes by these names. When `data` and `markdown` are the same name, one repository holds both.
+- A name is `null` when the kind of the work has no such repository. A name does not say that the repository exists.
+- `owner` is the account of the data repository only. In the example the data was imported from another account, so the other two names cannot be made from it.
+
 ## Work Data
 
 | Method | Endpoint                          | Description                        |
@@ -74,12 +93,12 @@ curl -X POST http://localhost:3100/api/works/:id/generate \
 | ------ | ------------------------------------ | --------------------------------------------------------------------- |
 | `POST` | `/api/works/:id/submit-item`         | Add a new item to the work, or write over one with `replace_existing` |
 | `POST` | `/api/works/:id/remove-item`         | Remove an item                                                        |
-| `POST` | `/api/works/:id/update-item`         | Update item metadata                                                  |
+| `POST` | `/api/works/:id/update-item`         | Update item metadata, tags included                                   |
 | `POST` | `/api/extract-item-details`          | Extract item details from a URL                                       |
 | `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk                                 |
 | `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items                                       |
 
-A new item never replaces another one. When its slug is taken it gets the next free one, for example `atlas-2`, and the answer carries it in `item_slug`. The same name with the same `source_url` is the same item and is written again. `update-item` changes `featured`, `order`, `source_url` and `markdown`; for the other fields, send the item to `submit-item` again, with its `slug` and `replace_existing: true` when its name or `source_url` changes too. The whole item is written then, so read it with `GET /api/works/:id/items` first and send all of its fields: every field you leave out (tags, brand, images, the article) is lost. The answer says in `replaced` whether an item was written over.
+A new item never replaces another one. When its slug is taken it gets the next free one, for example `atlas-2`, and the answer carries it in `item_slug`. The same name with the same `source_url` is the same item and is written again. `update-item` changes `featured`, `order`, `tags` (the whole list, an empty one removes them all), `source_url` and `markdown`; for the other fields, send the item to `submit-item` again, with its `slug` and `replace_existing: true` when its name or `source_url` changes too. What you leave out (tags, brand, images, order, featured, the article) stays as it is, and so do the fields the route does not take: the collection, price, relations, badges and any key of your template. An empty list (`tags: []`) removes the tags or the images, and `null` removes the value of any field you can leave out. An article that is removed becomes the short text a new item gets, and when a screenshot provider is on, a new picture is taken for an item without images. The answer says in `replaced` whether an item was written over.
 
 ### Fill Item Relations
 

@@ -319,7 +319,11 @@ export class WorksController {
         description:
             'Only Works of this kind (exact persisted kind, e.g. `project`). An unknown kind answers 400.',
     })
-    @ApiResponse({ status: 200, description: 'List of works' })
+    @ApiResponse({
+        status: 200,
+        description:
+            'List of works, each with the full names of its repositories (`repositoryNames`)',
+    })
     async getWorks(
         @CurrentUser() auth: AuthenticatedUser,
         @Query('limit') limit?: string,
@@ -752,7 +756,10 @@ export class WorksController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({ summary: 'Get work', description: 'Get a specific work by ID' })
     @ApiParam({ name: 'id', description: 'Work ID' })
-    @ApiResponse({ status: 200, description: 'Work details' })
+    @ApiResponse({
+        status: 200,
+        description: 'Work details, with the full names of its repositories (`repositoryNames`)',
+    })
     @ApiResponse({ status: 404, description: 'Work not found' })
     async getWork(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const user = await this.authService.getUser(auth.userId);
@@ -1662,7 +1669,7 @@ export class WorksController {
     @ApiOperation({
         summary: 'Submit item',
         description:
-            'Add a single item to a work. A new item never replaces another one: when its slug is taken it gets the next free one, for example `atlas-2`. The same name with the same `source_url` is the same item and is written again. To change the name or the `source_url` of an item, read it first and send all of its fields with its `slug` and `replace_existing: true`: every field you leave out (tags, brand, images, the article) is lost.',
+            'Add a single item to a work. A new item never replaces another one: when its slug is taken it gets the next free one, for example `atlas-2`. The same name with the same `source_url` is the same item and is written again. To change the name or the `source_url` of an item, send it again with its `slug` and `replace_existing: true`. What you leave out (tags, brand, images, order, featured, the article) stays as it is, and so do the fields this route does not take, such as the price or the collection. An empty list (`tags: []`) removes the tags or the images, and `null` removes the value of a field you can leave out.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item submitted successfully' })
@@ -1717,7 +1724,7 @@ export class WorksController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
         summary: 'Update item',
-        description: 'Update item metadata (featured status, display order)',
+        description: 'Update item metadata (featured status, display order, tags)',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item updated successfully' })
@@ -1742,6 +1749,7 @@ export class WorksController {
                     itemSlug: updateItemDto.item_slug,
                     featured: updateItemDto.featured,
                     order: updateItemDto.order,
+                    tags: updateItemDto.tags,
                 },
             })
             .catch(() => {});

@@ -179,6 +179,27 @@ export class AgentRepository {
     }
 
     /**
+     * The names in the place `findByUserIdAndSlug` looks in, for the same check: whether a name is
+     * there already. They must not be shown to anybody.
+     */
+    async findNamesInScope(
+        userId: string,
+        scope: AgentScope,
+        opts: { missionId?: string | null; ideaId?: string | null; workId?: string | null } = {},
+    ): Promise<Array<Pick<Agent, 'id' | 'name'>>> {
+        return this.repository.find({
+            select: { id: true, name: true },
+            where: {
+                userId,
+                scope,
+                missionId: opts.missionId ?? IsNull(),
+                ideaId: opts.ideaId ?? IsNull(),
+                workId: opts.workId ?? IsNull(),
+            },
+        });
+    }
+
+    /**
      * AW-20 — the Agents of this user that already hold a lane.
      *
      * Roster provisioning asks this before it creates anything: a lane
@@ -205,6 +226,17 @@ export class AgentRepository {
             })),
             order: { createdAt: 'ASC' },
         });
+    }
+
+    /**
+     * AW-20 — the person's Agent on `lane`, in any of their workspaces,
+     * archived or not. `uq_agents_user_lane` lets a person hold one such
+     * row, and while it exists no other Agent of theirs can take the lane.
+     * Roster provisioning asks this when that index refuses a lane, to name
+     * the Agent that holds it.
+     */
+    async findLaneHolder(userId: string, lane: string): Promise<Agent | null> {
+        return this.repository.findOne({ where: { userId, lane } });
     }
 
     async findByUserIdScoped(

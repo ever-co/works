@@ -659,6 +659,7 @@
             "noRolesNotice": "Kami telah memilih titik awal. Ubah apa pun sesuka Anda.",
             "readOnlyNotice": "Ini harus dilakukan oleh seseorang yang memiliki izin menambahkan agen.",
             "provisionFailed": "Kami tidak dapat mulai menyiapkan agen Anda. Coba lagi.",
+            "alreadyRunning": "Agen Anda sudah sedang disiapkan. Tunggu sekitar satu menit, lalu muat ulang halaman.",
             "lanes": {
                 "coordination": "Koordinasi",
                 "research": "Riset",
@@ -681,12 +682,20 @@
         "provisioning": {
             "working": "Menyiapkan agen Anda…",
             "readyTitle": "Agen Anda sudah siap",
+            "partialHeadline": "Sebagian agen Anda sudah siap",
             "progress": "{done} dari {total}",
             "hint": "Ini memakan waktu sekitar satu menit. Anda bisa melanjutkan, kami akan menyelesaikannya di latar belakang.",
             "meetThem": "Kenali agen Anda",
             "renamed": "Diberi nama {finalName}: Anda sudah punya {requestedName}",
             "partialTitle": "{done} dari {total} agen telah disiapkan",
-            "partialBody": "Paket Anda masih punya tempat untuk {remaining} agen lagi. Agen yang sudah kami buat siap bekerja.",
+            "partialBody": "{count, plural, other {# agen tidak berhasil disiapkan.}} Agen yang sudah kami buat siap bekerja.",
+            "seePlans": "Lihat paket",
+            "noSeatsPartialBody": "Paket Anda tidak punya kursi kosong lagi. Agen yang sudah kami buat siap bekerja. Jika orang lain yang membayar paket ini, minta mereka menambahkan kursi.",
+            "noSeatsTitle": "Paket Anda tidak punya kursi kosong",
+            "noSeatsBody": "Tidak ada yang dibuat. Paket Anda memerlukan lebih banyak kursi. Jika orang lain yang membayarnya, minta mereka menambahkan kursi.",
+            "heldElsewhereTitle": "Semua peran ini sudah terisi",
+            "heldElsewhereBody": "Tidak ada agen yang dibuat. Setiap baris di atas menyebutkan agen yang sudah mengerjakannya.",
+            "backToTeam": "Kembali ke tim saya",
             "finishNow": "Selesaikan penyiapan",
             "failedTitle": "Kami tidak dapat menyiapkan agen Anda",
             "failedBody": "Tidak ada yang dibuat, jadi tidak ada yang setengah jadi. Coba lagi, atau lanjutkan dan siapkan nanti dari halaman Agen.",
@@ -707,7 +716,11 @@
                 "noSeat": "Kursi di paket Anda tidak cukup",
                 "permissionDenied": "Anda tidak memiliki izin untuk menambahkan agen",
                 "timedOut": "Terlalu lama, coba lagi",
-                "unknown": "Terjadi masalah di pihak kami"
+                "unknown": "Terjadi masalah di pihak kami",
+                "filledInPersonal": "Sudah dikerjakan oleh <agent>{name}</agent> di ruang kerja pribadi Anda",
+                "filledInOrganization": "Sudah dikerjakan oleh <agent>{name}</agent> di {organization}",
+                "filledInOtherOrganization": "Sudah dikerjakan oleh {name} di organisasi lain",
+                "filledByArchivedAgent": "Sudah dikerjakan oleh <agent>{name}</agent>, yang diarsipkan"
             }
         },
         "introduction": {
@@ -2318,6 +2331,7 @@
                     "steerNewRun": "Eksekusi ini sudah selesai. Mulai eksekusi baru untuk melanjutkan.",
                     "interrupt": "Interupsi",
                     "cancel": "Batalkan",
+                    "controlFailed": "Itu tidak berhasil. Periksa apakah eksekusi ini masih berjalan, lalu coba lagi.",
                     "runBy": "Dijalankan oleh {agent}",
                     "receiptHeading": "Tanda terima"
                 },
@@ -2495,7 +2509,8 @@
                     "saved": "Tingkat akses untuk {provider} disimpan",
                     "appliesNext": "Perubahan berlaku pada panggilan alat berikutnya oleh agen ini. Tidak ada yang dimulai ulang.",
                     "blockedByExistingRule": "Diblokir oleh aturan yang sudah ada: {rules}. Tingkat akses tidak pernah menghapus aturan yang ditambahkan pada agen ini. Hidupkan kembali alat tersebut untuk memakai tingkat ini."
-                }
+                },
+                "savedNotShown": "Perubahan sudah disimpan, tetapi daftar tidak dapat dimuat. Muat ulang halaman untuk melihatnya."
             },
             "messageAgent": "Kirim pesan ke {agent}",
             "subTabsLabel": "Bagian Agen",
@@ -6842,6 +6857,7 @@
                 "test": "Uji",
                 "testOk": "Berhasil: {count} alat ({tools})",
                 "testFailed": "Uji koneksi gagal.",
+                "addFailed": "Koneksi tidak dapat ditambahkan. Periksa alamat dan detail aksesnya, lalu coba lagi.",
                 "delete": "Hapus",
                 "form": {
                     "provider": "Jenis koneksi",
@@ -8518,6 +8534,7 @@
                     "categoriesRequired": "Pilih setidaknya satu kategori",
                     "tags": "Tag",
                     "tagPlaceholder": "Tambah tag dan tekan Enter",
+                    "removeTag": "Hapus tag {tag}",
                     "slug": "Slug (Opsional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Pengidentifikasi ramah URL. Akan dihasilkan otomatis jika dibiarkan kosong",
@@ -8556,6 +8573,8 @@
                 },
                 "editDisplay": "Edit Tampilan",
                 "editDisplayDescription": "Toggle status unggulan dan atur urutan tampilan.",
+                "editTags": "Edit tag",
+                "editTagsDescription": "Tambahkan atau hapus tag. Item juga boleh tidak memiliki tag.",
                 "editContent": "Edit konten",
                 "editContentDescription": "Edit isi Markdown panjang untuk item ini. Ditulis ke '<slug>'.md di repositori data.",
                 "editContentSuccess": "Konten item diperbarui.",
@@ -10415,6 +10434,7 @@
                     "label": "Penampil DOCX",
                     "loading": "Merender dokumen Word…",
                     "renderFailed": "Tidak dapat merender DOCX ini secara langsung ({error}).",
+                    "renderFailedWithoutReason": "Tidak dapat merender DOCX ini secara langsung.",
                     "tooLargeTitle": "DOCX terlalu besar untuk dipratinjau langsung",
                     "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Word.",
                     "download": "Unduh DOCX"
@@ -10423,6 +10443,7 @@
                     "label": "Penampil spreadsheet",
                     "loading": "Merender spreadsheet…",
                     "renderFailed": "Tidak dapat merender XLSX ini secara langsung ({error}).",
+                    "renderFailedWithoutReason": "Tidak dapat merender XLSX ini secara langsung.",
                     "tooLargeTitle": "Spreadsheet terlalu besar untuk dipratinjau langsung",
                     "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Excel.",
                     "download": "Unduh XLSX",
@@ -10477,6 +10498,7 @@
                     "loading": "Memuat kutipan…",
                     "missing": "Kutipan \"{raw}\" tidak ditemukan di basis pengetahuan ini.",
                     "error": "Gagal menemukan sumber kutipan ({error}).",
+                    "errorWithoutReason": "Gagal menemukan sumber kutipan.",
                     "open": "Buka dokumen",
                     "citedLabel": "Dikutip:"
                 },
@@ -10736,8 +10758,11 @@
                         "placeholder": "Belum ada commit untuk dokumen ini.",
                         "placeholderDescription": "Tugas latar belakang pencerminan Git akan mengisi daftar ini setelah edit berikutnya masuk. Jika ini terus terjadi, endpoint backend mungkin masih diluncurkan: pantau tindak lanjutnya di EW-732.",
                         "restore": "Pulihkan",
+                        "restoreQuestion": "Ganti teks saat ini dengan versi ini? Teks yang belum ada di daftar ini akan hilang.",
                         "restored": "Dipulihkan",
+                        "restoredNote": "Dokumen kini berisi teks dari versi ini.",
                         "failed": "Gagal memulihkan",
+                        "loadFailed": "Riwayat tidak dapat dimuat. Tutup jendela ini lalu buka kembali untuk mencoba lagi.",
                         "close": "Tutup"
                     }
                 },
@@ -13762,6 +13787,7 @@
             "settingsSaved": "Pengaturan disimpan dengan sukses",
             "noSettings": "Plugin ini tidak memiliki pengaturan yang dapat dikonfigurasi",
             "couldNotLoad": "Plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
+            "notSavedCouldNotLoad": "Pengaturan Anda tidak disimpan karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "builtIn": "Bawaan",
             "system": "Sistem",
             "docs": "Dokumen",
@@ -14287,6 +14313,8 @@
             "resetToDefaults": "Atur ulang ke Default",
             "resetConfirm": "Ini akan menghapus semua timpaan khusus Work. Pengaturan akan kembali ke nilai tingkat pengguna Anda.",
             "resetSuccess": "Pengaturan diatur ulang ke default",
+            "resetError": "Pengaturan tidak dapat diatur ulang. Silakan coba lagi.",
+            "resetCouldNotLoad": "Pengaturan tidak diatur ulang karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "cancel": "Batal",
             "clickToConfigure": "Klik untuk mengonfigurasi",
             "changeModels": "Ubah",
@@ -15759,7 +15787,8 @@
             "submit": "Tambahkan ke daftar",
             "required": "Nama paket dan rentang versi wajib diisi.",
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
-            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?"
+            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?",
+            "changeFailed": "Daftar plugin yang diizinkan tidak dapat diubah. Silakan coba lagi."
         }
     },
     "layout": {
@@ -15815,7 +15844,8 @@
             "title": "Terjadi kesalahan",
             "description": "Terjadi kesalahan tak terduga. Silakan coba lagi atau hubungi dukungan jika masalah berlanjut.",
             "errorId": "ID Kesalahan",
-            "tryAgain": "Coba lagi"
+            "tryAgain": "Coba lagi",
+            "tryingAgain": "Mencoba lagi…"
         }
     },
     "metadata": {
@@ -16343,6 +16373,7 @@
             "addNew": "Tambah organisasi",
             "loading": "Memuat…",
             "switchFailed": "Tidak dapat beralih organisasi. Coba lagi.",
+            "createdNotOpened": "Organisasi sudah dibuat, tetapi tidak dapat dibuka. Tutup jendela ini, lalu beralih ke organisasi tersebut.",
             "personal": "Pribadi",
             "switching": "Beralih ke {name}…",
             "lostAccess": "Anda tidak lagi memiliki akses ke organisasi tersebut."
@@ -16389,7 +16420,8 @@
             "cancel": "Batal",
             "errors": {
                 "notAvailable": "Pemindahan tidak tersedia untuk Organisasi ini. Item Anda yang sudah ada akan tetap di akun pribadi Anda.",
-                "generic": "Gagal memindahkan item Anda yang sudah ada"
+                "generic": "Gagal memindahkan item Anda yang sudah ada",
+                "notOpened": "Organisasi sudah dibuat, tetapi tidak dapat dibuka. Coba lagi."
             }
         },
         "registerCompany": {
