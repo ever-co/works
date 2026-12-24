@@ -42,6 +42,7 @@ jest.mock('@ever-works/agent/agents', () => ({
     // Skill files (#2080) — the uploads-spine content-reader seam.
     SKILL_FILE_CONTENT_READER: 'SKILL_FILE_CONTENT_READER',
     KB_DOCUMENT_READER: 'KB_DOCUMENT_READER',
+    RUN_TASK_READER: 'RUN_TASK_READER',
     // Panic controls (EW-778) — the global stop flag seam.
     RUN_KILL_SWITCH: 'RUN_KILL_SWITCH',
 }));
@@ -509,6 +510,14 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
             useExisting: KnowledgeBaseService,
         });
         expect(meta('exports')).toContain('KB_DOCUMENT_READER');
+    });
+
+    it('binds + exports RUN_TASK_READER, without which a Task run reads no documents', () => {
+        expect(meta('providers')).toContainEqual({
+            provide: 'RUN_TASK_READER',
+            useExisting: TaskRepository,
+        });
+        expect(meta('exports')).toContain('RUN_TASK_READER');
     });
 
     /**

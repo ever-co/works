@@ -26,6 +26,7 @@ import {
     AGENT_MCP_TOOL_SOURCE,
     SKILL_FILE_CONTENT_READER,
     KB_DOCUMENT_READER,
+    RUN_TASK_READER,
     ROSTER_SKILL_BINDER,
     RUN_KILL_SWITCH,
     AgentEscalationService,
@@ -2808,6 +2809,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
         // `getKbDocument` reads through the service of the Knowledge base page,
         // which checks on every call that the person may view the Work.
         { provide: KB_DOCUMENT_READER, useExisting: KnowledgeBaseService },
+        { provide: RUN_TASK_READER, useExisting: TaskRepository },
         // AW-20 P1 — the seam roster provisioning attaches Skills through.
         // `@Optional()` at the consumer, so WITHOUT this binding a roster
         // is still provisioned and wired, just without its suggested
@@ -2819,6 +2821,7 @@ function normalizeRepoPath(tool: string, raw: unknown): string {
     exports: [
         SKILL_FILE_CONTENT_READER,
         KB_DOCUMENT_READER,
+        RUN_TASK_READER,
         ROSTER_SKILL_BINDER,
         AGENT_HEARTBEAT_TRIGGER,
         // Goals autonomy layer — GoalOrchestratorService cancels the Goal's
