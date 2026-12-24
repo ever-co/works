@@ -1,5 +1,11 @@
+import { isDeepStrictEqual } from 'node:util';
 import { Injectable, Logger, Optional } from '@nestjs/common';
-import type { IEventSourcePlugin, IPlugin } from '@ever-works/plugin';
+import type {
+    EventSourcePullInput,
+    EventSourcePullResult,
+    IEventSourcePlugin,
+    IPlugin,
+} from '@ever-works/plugin';
 import { PLUGIN_CAPABILITIES, supportsEventSourceBackfill } from '@ever-works/plugin';
 import { PluginRegistryService } from '../plugins/services/plugin-registry.service';
 import { PluginSettingsService } from '../plugins/services/plugin-settings.service';
@@ -85,19 +91,32 @@ const NEW_PAGES_FOR_MS = 60_000;
 /**
  * How long a source may take in all. Most clients wait for ever when a service takes the call and
  * never answers. It is longer than the time for new pages, because one page can stand for a hundred
- * requests, and a page that is cut off is read again from its start.
+ * requests.
  */
 const SOURCE_TIME_LIMIT_MS = 120_000;
 
-/** Stops waiting for an answer, not the work behind it: what comes later is ignored. */
+/** How long a later pull still takes the answer of an earlier one instead of asking again. */
+const LATE_ANSWER_COUNTS_FOR_MS = 600_000;
+
+/** A page that was asked for, with an answer that is not read yet. */
+interface OpenCall {
+    input: EventSourcePullInput;
+    askedAt: Date;
+    answer: Promise<EventSourcePullResult>;
+}
+
+class SourceTimeLimitError extends Error {
+    constructor() {
+        super(`Took longer than ${SOURCE_TIME_LIMIT_MS / 1000} seconds`);
+        this.name = 'TimeoutError';
+    }
+}
+
+/** Stops waiting for an answer, not the work behind it. */
 function withinTimeLimit<T>(answer: Promise<T>, waitForMs: number): Promise<T> {
     let timer: NodeJS.Timeout;
     const limit = new Promise<never>((_resolve, reject) => {
-        timer = setTimeout(() => {
-            const error = new Error(`Took longer than ${SOURCE_TIME_LIMIT_MS / 1000} seconds`);
-            error.name = 'TimeoutError';
-            reject(error);
-        }, waitForMs);
+        timer = setTimeout(() => reject(new SourceTimeLimitError()), waitForMs);
     });
     return Promise.race([answer, limit]).finally(() => clearTimeout(timer));
 }
@@ -145,6 +164,9 @@ function withinTimeLimit<T>(answer: Promise<T>, waitForMs: number): Promise<T> {
 export class EventSourcePullService {
     private readonly logger = new Logger(EventSourcePullService.name);
 
+    /** By plugin and person. Only this process knows them: after a restart a page is asked for again. */
+    private readonly openCalls = new Map<string, OpenCall>();
+
     constructor(
         private readonly eventIngestService: EventIngestService,
         private readonly cursorRepository: IngestCursorRepository,
@@ -155,6 +177,7 @@ export class EventSourcePullService {
 
     /** Pull every enabled event-source plugin for every opted-in user. */
     async pullSources(pageBudget = EVENT_SOURCE_PULL_PAGE_BUDGET): Promise<PullSourcesResult> {
+        this.forgetOldCalls();
         const result: PullSourcesResult = {
             sources: 0,
             pulled: 0,
@@ -228,6 +251,31 @@ export class EventSourcePullService {
         return result;
     }
 
+    private forgetOldCalls(): void {
+        const oldest = Date.now() - LATE_ANSWER_COUNTS_FOR_MS;
+        for (const [source, call] of this.openCalls) {
+            if (call.askedAt.getTime() <= oldest) this.openCalls.delete(source);
+        }
+    }
+
+    /**
+     * Asks for a page, or takes over the call of an earlier pull that asked for the same page and was
+     * not waited for. A page that needs longer than the time limit gets through that way, and a
+     * service that hangs is not asked again and again.
+     */
+    private callFor(
+        source: string,
+        plugin: IEventSourcePlugin,
+        input: EventSourcePullInput,
+    ): OpenCall {
+        const open = this.openCalls.get(source);
+        if (open && isDeepStrictEqual(open.input, input)) return open;
+
+        const call = { input, askedAt: new Date(), answer: plugin.pullEvents(input) };
+        this.openCalls.set(source, call);
+        return call;
+    }
+
     private async pullForUser(
         candidate: RegistryEntryForUse,
         pluginId: string,
@@ -253,18 +301,28 @@ export class EventSourcePullService {
         const since = row?.watermark ? row.watermark.toISOString() : EPOCH_ISO;
         let cursor = row?.cursor ?? undefined;
         // Resuming an in-flight sweep keeps its original start; a fresh
-        // sweep starts now — the watermark advances to this on completion.
-        const sweepStartedAt = cursor && row?.sweepStartedAt ? row.sweepStartedAt : new Date();
+        // sweep starts when its first page is asked for — the watermark
+        // advances to this on completion.
+        let sweepStartedAt = cursor ? row?.sweepStartedAt : null;
 
+        const source = `${pluginId}/${userId}`;
         const startedAt = Date.now();
         for (let page = 0; page < pageBudget; page += 1) {
-            const answer = plugin.pullEvents({
-                since,
-                ...(cursor ? { cursor } : {}),
-                settings,
-            });
+            const input = { since, ...(cursor ? { cursor } : {}), settings };
+            const call = this.callFor(source, plugin, input);
             const timeLeft = startedAt + SOURCE_TIME_LIMIT_MS - Date.now();
-            const pull = await withinTimeLimit(answer, timeLeft);
+            let pull: EventSourcePullResult;
+            try {
+                pull = await withinTimeLimit(call.answer, timeLeft);
+            } catch (error) {
+                const isTooLate = error instanceof SourceTimeLimitError;
+                if (!isTooLate) this.openCalls.delete(source);
+                // The pages before this one are read: the next tick goes on from here.
+                if (isTooLate && page > 0) break;
+                throw error;
+            }
+            this.openCalls.delete(source);
+            sweepStartedAt ??= call.askedAt;
             result.pages += 1;
 
             if (pull.events.length > 0) {

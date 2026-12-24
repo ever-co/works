@@ -23,6 +23,7 @@ describe('how long one event source keeps the others waiting', () => {
     let cursors: Map<string, SaveIngestCursorData>;
     let taken: string[];
     let warn: jest.SpyInstance;
+    let channel: string;
     let service: EventSourcePullService;
 
     beforeEach(() => {
@@ -31,6 +32,7 @@ describe('how long one event source keeps the others waiting', () => {
         pullOf = {};
         cursors = new Map();
         taken = [];
+        channel = 'garden';
 
         const pullEvents: Pull = (input) => pullOf[String(input.settings!.token)](input);
         const ingest = async (userId: string, events: IngestedEventEnvelope[]) => {
@@ -50,6 +52,7 @@ describe('how long one event source keeps the others waiting', () => {
             {
                 getSettings: async (_pluginId: string, { userId }: { userId: string }) => ({
                     token: userId,
+                    channel,
                 }),
             } as unknown as PluginSettingsService,
             {
@@ -77,15 +80,88 @@ describe('how long one event source keeps the others waiting', () => {
         expect(warn).toHaveBeenCalledWith(expect.stringContaining('Took longer than 120 seconds'));
     });
 
-    it('takes no answer that comes after the limit', async () => {
-        pullOf.mara = () => after(3 * MINUTE, { events: [event('late')] });
+    it('gets a page through that needs longer than the limit, and asks for it only once', async () => {
+        const mara = jest.fn(() => after(130 * SECOND, { events: [event('late')] }));
+        pullOf.mara = mara;
+        pullOf.tom = async () => ({ events: [] });
+        const askedAt = new Date();
+
+        const first = service.pullSources();
+        await jest.advanceTimersByTimeAsync(5 * MINUTE);
+        await expect(first).resolves.toMatchObject({ errors: 1 });
+        const takenByTheFirst = [...taken];
+        await service.pullSources();
+
+        expect(takenByTheFirst).toEqual([]);
+        expect(taken).toEqual(['mara: late']);
+        expect(mara).toHaveBeenCalledTimes(1);
+        // What happened after the page was asked for is not in it: the next sweep has to read it.
+        expect(cursors.get('mara')).toMatchObject({ cursor: null, watermark: askedAt });
+    });
+
+    it('asks again after ten minutes without an answer', async () => {
+        const mara = jest.fn(() => new Promise<never>(() => {}));
+        pullOf.mara = mara;
         pullOf.tom = async () => ({ events: [] });
 
-        const pull = service.pullSources();
-        await jest.advanceTimersByTimeAsync(5 * MINUTE);
-        await pull;
+        for (let tick = 0; tick < 3; tick += 1) {
+            const pull = service.pullSources();
+            await jest.advanceTimersByTimeAsync(5 * MINUTE);
+            await pull;
+        }
 
-        expect(taken).toEqual([]);
+        expect(mara).toHaveBeenCalledTimes(2);
+    });
+
+    it('asks again at once when the person changed the settings', async () => {
+        const mara = jest.fn(() => new Promise<never>(() => {}));
+        pullOf.mara = mara;
+        pullOf.tom = async () => ({ events: [] });
+        const first = service.pullSources();
+        await jest.advanceTimersByTimeAsync(5 * MINUTE);
+        await first;
+        channel = 'another one';
+
+        const second = service.pullSources();
+        await jest.advanceTimersByTimeAsync(5 * MINUTE);
+        await second;
+
+        expect(mara).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps the pages it read when a later one is cut off', async () => {
+        const seconds = [50, 75, 10];
+        const asked: number[] = [];
+        pullOf.mara = ({ cursor }) => {
+            const page = Number(cursor ?? 0);
+            asked.push(page);
+            const isLast = page === seconds.length - 1;
+            const nextCursor = isLast ? undefined : `${page + 1}`;
+            return after(seconds[page] * SECOND, { events: [event(`${page}`)], nextCursor });
+        };
+        pullOf.tom = async () => ({ events: [] });
+
+        const first = service.pullSources();
+        await jest.advanceTimersByTimeAsync(5 * MINUTE);
+        await expect(first).resolves.toMatchObject({ pulled: 2, errors: 0 });
+        const second = service.pullSources();
+        await jest.advanceTimersByTimeAsync(5 * MINUTE);
+        await second;
+
+        expect(asked).toEqual([0, 1, 2]);
+        expect(taken).toEqual(['mara: 0', 'mara: 1', 'mara: 2']);
+        expect(cursors.get('mara')!.cursor).toBeNull();
+    });
+
+    it('asks for the first page again after a refusal in the middle', async () => {
+        pullOf.mara = async ({ cursor }) => {
+            if (cursor) throw new Error('not in this channel');
+            return { events: [event('first channel')], nextCursor: 'second channel' };
+        };
+        pullOf.tom = async () => ({ events: [] });
+
+        await service.pullSources();
+
         expect(cursors.has('mara')).toBe(false);
     });
 
