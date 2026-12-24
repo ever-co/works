@@ -72,6 +72,17 @@ import { materializePlugin, materializeUsablePlugin } from './plugin-operation.u
 import { WorkOwnershipService } from '../../services/work-ownership.service';
 import { assertK8sIngressHostAllowed } from './k8s-ingress-host.rule';
 
+type Settings = Record<string, unknown>;
+
+/** The settings a Work goes on taking from the account: all but the ones it is given itself. */
+function inheritedSettings(
+    accountSettings: Settings | null | undefined,
+    ...given: (Settings | undefined)[]
+): Settings {
+    const isGiven = (key: string) => given.some((settings) => (settings?.[key] ?? null) !== null);
+    return pickBy(accountSettings, (_value, key) => !isGiven(key));
+}
+
 @Injectable()
 export class PluginOperationsService {
     private readonly logger = new Logger(PluginOperationsService.name);
@@ -1239,6 +1250,11 @@ export class PluginOperationsService {
 
         this.validateUserLevelRequiredFields(userPlugin, registered.plugin.settingsSchema);
 
+        // Check if work already has this plugin configured
+        let workPlugin = await this.workPluginRepository.findOne({
+            where: { workId, pluginId },
+        });
+
         // Validate settings against schema if provided, using merged (user + new) settings
         if (options?.settings) {
             const allSettings = {
@@ -1246,13 +1262,10 @@ export class PluginOperationsService {
                 ...(userPlugin?.secretSettings || {}),
                 ...options.settings,
             };
-            await this.validateSettingsOrThrow(
-                allSettings,
-                schema,
-                'work',
-                registered.plugin,
-                userPlugin?.settings,
-            );
+            await this.validateSettingsOrThrow(allSettings, schema, 'work', registered.plugin, {
+                ...workPlugin?.settings,
+                ...inheritedSettings(userPlugin?.settings, options.settings),
+            });
         }
 
         // Get the plugin entity
@@ -1262,11 +1275,6 @@ export class PluginOperationsService {
         if (!pluginEntity) {
             throw new NotFoundException(`Plugin entity "${pluginId}" not found`);
         }
-
-        // Check if work already has this plugin configured
-        let workPlugin = await this.workPluginRepository.findOne({
-            where: { workId, pluginId },
-        });
 
         // Security: a NEW k8s `ingressHost` under a platform root is refused before anything is
         // written (coded 400); a value equal to the stored Work value, or to the inherited user
@@ -1473,7 +1481,10 @@ export class PluginOperationsService {
                 schema,
                 'work',
                 registered.plugin,
-                { ...userPlugin?.settings, ...keptSettings },
+                {
+                    ...inheritedSettings(userPlugin?.settings, settings, secretSettings),
+                    ...keptSettings,
+                },
             );
         }
 

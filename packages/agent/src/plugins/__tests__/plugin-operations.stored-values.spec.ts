@@ -245,13 +245,64 @@ describe('a stored value outside the limits of its setting', () => {
             expect(works.saved?.settings).toEqual(small);
         });
 
-        it('stays when the plugin is enabled for the Work', async () => {
-            const { service } = setUp();
-            const enable = (settings: Record<string, unknown>) =>
-                service.enablePluginForWork('work-1', PLUGIN_ID, 'user-1', { settings });
+        it.each([
+            ['a setting', { maxTokens: 5000 }, undefined],
+            ['a secret', undefined, { maxTokens: 5000 }],
+        ])(
+            'is refused as the first value of the Work, sent as %s',
+            async (_case, settings, secrets) => {
+                const { service, works } = setUp({ work: {} });
 
-            await expect(enable({ model: 'large' })).resolves.toBeDefined();
-            expect(await reasonsOf(enable({ maxTokens: 4000 }))).toContain('maxTokens');
+                const save = service.updateWorkPluginSettings(
+                    'work-1',
+                    PLUGIN_ID,
+                    'user-1',
+                    settings,
+                    secrets,
+                );
+
+                expect(await reasonsOf(save)).toContain('maxTokens');
+                expect(works.saved?.settings).toEqual({});
+                expect(works.saved?.secretSettings).toEqual({});
+            },
+        );
+
+        describe('when the plugin is enabled for it', () => {
+            const enable = (
+                { service }: ReturnType<typeof setUp>,
+                settings: Record<string, unknown>,
+            ) => service.enablePluginForWork('work-1', PLUGIN_ID, 'user-1', { settings });
+
+            it.each([
+                ['has none itself', null],
+                ['has another one itself', small],
+            ])('stays in the account while the Work %s', async (_case, work) => {
+                const services = setUp({ work });
+
+                await enable(services, { model: 'large' });
+
+                expect(services.works.saved?.settings).toEqual({ ...work, model: 'large' });
+                expect(services.users.saved?.settings).toEqual(STORED);
+            });
+
+            it('stays when the Work sends its own one back', async () => {
+                const services = setUp({ user: small, work: STORED });
+
+                await enable(services, { ...STORED, model: 'large' });
+
+                expect(services.works.saved?.settings).toEqual({ model: 'large', maxTokens: 5000 });
+            });
+
+            it.each([
+                ['another one', 4000, small],
+                ['the one of the account', 5000, small],
+                ['the one of the account, for a Work without one', 5000, null],
+            ])('is refused as a new value: %s', async (_case, maxTokens, work) => {
+                const services = setUp({ work });
+
+                expect(await reasonsOf(enable(services, { maxTokens }))).toContain('maxTokens');
+                expect(services.works.saved?.settings).toEqual(work ?? undefined);
+            });
         });
     });
 
