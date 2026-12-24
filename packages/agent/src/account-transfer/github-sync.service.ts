@@ -36,6 +36,13 @@ const KEPT_PARTS_NOTE =
 
 const KEPT_COPIES_NOTE = 'Kept from an earlier sync:';
 
+/**
+ * Where a Work whose short name another Work of the account also has gets its folder,
+ * `works-by-owner/<owner>/<slug>/`: outside `works/`, so it never meets the folder of any
+ * other short name, and an app that does not know it restores the rest as before.
+ */
+const OWNER_WORKS_FOLDER = 'works-by-owner';
+
 @Injectable()
 export class GitHubSyncService {
     private readonly logger = new Logger(GitHubSyncService.name);
@@ -751,6 +758,19 @@ export class GitHubSyncService {
         }
     }
 
+    /** The Works of `works-by-owner/<owner>/<slug>/`, none in a repository without it. */
+    private readOwnerWorkFolders(dir: string): ExportedWork[] {
+        const ownersDir = path.join(dir, OWNER_WORKS_FOLDER);
+        const works: ExportedWork[] = [];
+        for (const owner of realChildFolders(ownersDir)) {
+            const ownerDir = path.join(ownersDir, owner);
+            for (const slug of realChildFolders(ownerDir)) {
+                works.push(this.readWorkFolder(path.join(ownerDir, slug), slug));
+            }
+        }
+        return works;
+    }
+
     /** The Work a synced folder holds; `slug` is the folder's name. */
     private readWorkFolder(dirPath: string, slug: string): ExportedWork {
         const config = this.readJsonFile(path.join(dirPath, 'config.json')) || {};
@@ -814,6 +834,7 @@ export class GitHubSyncService {
                     works.push(this.readWorkFolder(path.join(worksDir, safeName), slug));
                 }
             }
+            works.push(...this.readOwnerWorkFolders(dir));
 
             // Phase 19.5 — Agents/Skills/Tasks v2 tail. Read whichever
             // subdirs are present; missing subdir => empty array (which
@@ -938,6 +959,27 @@ function syncCommitMessage(
         message.push('', KEPT_COPIES_NOTE, ...keptCopies.map((line) => `- ${line}`));
     }
     return message.join('\n');
+}
+
+/**
+ * The folders right inside `parent` whose names are safe, never a link; none when `parent` is
+ * missing or is not a folder itself.
+ */
+function realChildFolders(parent: string): string[] {
+    let entries: fs.Dirent[];
+    try {
+        if (!fs.lstatSync(parent).isDirectory()) {
+            return [];
+        }
+        entries = fs.readdirSync(parent, { withFileTypes: true });
+    } catch {
+        return [];
+    }
+    return entries
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name)
+        .filter((name) => SAFE_SLUG_PATTERN.test(name))
+        .sort();
 }
 
 /** A file itself is at `filePath`, not a link or a folder. */
