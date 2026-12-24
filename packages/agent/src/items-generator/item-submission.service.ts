@@ -149,6 +149,20 @@ function isSameItem(existing: ItemData, sent: ItemData): boolean {
     return isDeepStrictEqual(contentOf(existing), contentOf(sent));
 }
 
+/**
+ * Whether the item goes straight to the default branch rather than as a pull request.
+ * If create_pull_request is explicitly true, always create PR (no auto-merge)
+ * If create_pull_request is false/undefined and (pay_and_publish_now OR autoapproval), commit directly
+ */
+function publishesDirectly(submitItemDto: SubmitItemDto, config: IDataConfig | null): boolean {
+    const forceCreatePR = submitItemDto.create_pull_request === true;
+    if (forceCreatePR) {
+        return false;
+    }
+    const autoApproved = config?.autoapproval === true;
+    return Boolean(submitItemDto.pay_and_publish_now) || autoApproved;
+}
+
 @Injectable()
 export class ItemSubmissionService {
     private readonly logger = new Logger(ItemSubmissionService.name);
@@ -325,8 +339,35 @@ export class ItemSubmissionService {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
         try {
-            return await this.inOwnDataCheckout(work, user, (dest) =>
-                this.submitInCheckout(work, user, submitItemDto, dest),
+            // Use work owner's credentials (they set up the repos)
+            // but use current user as committer for attribution
+            const workOwner = work.user as User;
+            const committer = work.resolveCommitter(user);
+
+            const repo = work.getDataRepo();
+            const owner = work.getRepoOwner();
+
+            const gitOptions = {
+                userId: workOwner.id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            };
+
+            // Clone or pull the data repository
+            const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+            const config = await this.readDataConfig(dest);
+
+            // A pull request is made from the shared copy, as before: the README step that follows
+            // switches that copy to the item's branch.
+            if (!publishesDirectly(submitItemDto, config)) {
+                return await this.submitInCheckout(work, user, submitItemDto, dest, config);
+            }
+
+            // An item published straight away is written in a copy of its own: a refused push is
+            // taken back with a forced checkout, which in the shared copy would also remove what
+            // another submission has written and not committed yet.
+            return await this.inOwnDataCheckout(work, user, (own) =>
+                this.submitInCheckout(work, user, submitItemDto, own, config),
             );
         } catch (error) {
             this.logger.error('Failed to submit item', error);
@@ -339,12 +380,24 @@ export class ItemSubmissionService {
         }
     }
 
-    /** Submit the item from `dest`, a checkout of the Work's data repository. */
+    /** The settings of the data repository checked out in `dest`, or none when they cannot be read. */
+    private async readDataConfig(dest: string): Promise<IDataConfig | null> {
+        const data = await DataRepository.create(dest);
+
+        // Get config to check autoapproval settings
+        return data.getConfig().catch((error) => {
+            this.logger.warn('Failed to get config, using defaults', error);
+            return null;
+        });
+    }
+
+    /** Submit the item from `dest`, a checkout of the Work's data repository with settings `config`. */
     private async submitInCheckout(
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
         dest: string,
+        config: IDataConfig | null,
     ): Promise<SubmitItemResponseDto> {
         const workOwner = work.user as User;
         const repo = work.getDataRepo();
@@ -352,20 +405,9 @@ export class ItemSubmissionService {
 
         const data = await DataRepository.create(dest);
 
-        // Get config to check autoapproval settings
-        const config: IDataConfig | null = await data.getConfig().catch((error) => {
-            this.logger.warn('Failed to get config, using defaults', error);
-            return null;
-        });
-
-        // Determine if we should create a PR or commit directly to main
-        // If create_pull_request is explicitly true, always create PR (no auto-merge)
-        // If create_pull_request is false/undefined and (pay_and_publish_now OR autoapproval), commit directly
         const forceCreatePR = submitItemDto.create_pull_request === true;
-        const shouldDirectCommit =
-            !forceCreatePR &&
-            (submitItemDto.pay_and_publish_now || (config && config.autoapproval === true));
-        const shouldCreatePR = forceCreatePR || !shouldDirectCommit;
+        const shouldDirectCommit = publishesDirectly(submitItemDto, config);
+        const shouldCreatePR = !shouldDirectCommit;
 
         this.logger.log(
             `Item submission mode: ${shouldDirectCommit ? 'direct commit to main' : 'create PR'}${forceCreatePR ? ' (forced by user)' : ''}`,

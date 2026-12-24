@@ -5,7 +5,7 @@ import { getErrorMessage } from './error.util';
 
 const logger = new Logger('GitPush');
 
-/** Pushes of one change in all, when the one before was refused because somebody pushed after the pull. */
+/** Pushes of one change in all, when the one before was refused in a way a pull may mend. */
 const PUSH_ATTEMPTS = 2;
 
 /** Was this push refused because the remote has commits the checkout does not (somebody pushed first)? */
@@ -16,6 +16,20 @@ export function isNonFastForwardPushError(error: unknown): boolean {
         message.includes('non-fast-forward') ||
         message.includes('fetch first')
     );
+}
+
+/**
+ * Can one more push after a pull get through this refusal? It can when somebody pushed first, and
+ * when the server did not update the branch because it moved while the push was on its way ("One
+ * or more branches were not updated: refs/heads/main: incorrect old value provided"). A refusal a
+ * pull cannot mend, such as a protected branch, is refused the same way once more.
+ */
+export function canPushAgainAfterPull(error: unknown): boolean {
+    if (isNonFastForwardPushError(error)) {
+        return true;
+    }
+    const message = error instanceof Error ? error.message : String(error);
+    return message.includes('One or more branches were not updated');
 }
 
 type PublishingFacade = Pick<
@@ -39,10 +53,11 @@ export type CheckoutChange<T> = {
 };
 
 /**
- * Commit a change and push it. A push refused because somebody pushed after the pull gets their
- * commits pulled in, and the change is written again on top of them and pushed once more. A commit
- * whose push fails for good is taken back: the next push from this checkout would otherwise publish
- * a change the person was told had failed, together with somebody else's.
+ * Commit a change and push it. A push refused because somebody pushed after the pull, or because
+ * the branch moved while the push was on its way, gets their commits pulled in, and the change is
+ * written again on top of them and pushed once more. A commit whose push fails for good is taken
+ * back: the next push from this checkout would otherwise publish a change the person was told had
+ * failed, together with somebody else's.
  */
 export async function commitAndPushChange<T>(
     gitFacade: PublishingFacade,
@@ -54,7 +69,7 @@ export async function commitAndPushChange<T>(
             return await commitAndPushOnce(gitFacade, change);
         } catch (error) {
             await takeBackCommit(gitFacade, change, anchor);
-            const canTryAgain = attempt < PUSH_ATTEMPTS && isNonFastForwardPushError(error);
+            const canTryAgain = attempt < PUSH_ATTEMPTS && canPushAgainAfterPull(error);
             if (!canTryAgain) {
                 throw error;
             }
