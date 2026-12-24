@@ -50,6 +50,11 @@ export interface TaskBranchSweepSummary {
  */
 export const TASK_BRANCH_SWEEP_CALL_MS = 25_000;
 
+export const TASK_BRANCH_SWEEP_LOCK_KEY = 'task-branches:sweep';
+export const TASK_BRANCH_SWEEP_LOCK_TTL_MS = 90_000;
+/** Only a provider that hangs reaches this. The lock then lapses and a later night takes over. */
+export const TASK_BRANCH_SWEEP_LOCK_MAX_LIFETIME_MS = 5 * 60 * 1000;
+
 /** Throws when the provider does not answer: the caller keeps the branch then. */
 export async function readTaskBranchCleanupState(
     git: TaskBranchCleanupGit,

@@ -64,12 +64,16 @@ import { resolveTaskIsolation, protectedTaskBranchReason, taskBranchName } from 
 import {
     readTaskBranchCleanupState,
     TASK_BRANCH_SWEEP_CALL_MS,
+    TASK_BRANCH_SWEEP_LOCK_KEY,
+    TASK_BRANCH_SWEEP_LOCK_MAX_LIFETIME_MS,
+    TASK_BRANCH_SWEEP_LOCK_TTL_MS,
     type TaskBranchCleanupState,
     type TaskBranchCleanupTarget,
     type TaskBranchSweepOptions,
     type TaskBranchSweepSummary,
 } from './task-branch-cleanup';
 import { prReadRateLimitedUntil } from './task-pr-read-retry';
+import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import {
     mapAttachmentEdgesToRepos,
     resolveAttachedReposForAgent,
@@ -284,6 +288,9 @@ export class TaskWorkspaceService {
         @Optional()
         @Inject(TASK_LIFECYCLE_POSTER)
         private readonly lifecycle?: TaskLifecyclePoster,
+        // Keeps a second nightly branch clean-up from running beside the first.
+        // Appended LAST + @Optional() (positional-spec arity rule).
+        @Optional() private readonly sweepLock?: DistributedTaskLockService,
     ) {}
 
     /**
@@ -3207,8 +3214,21 @@ export class TaskWorkspaceService {
      * The worker then calls again with the same `startedAt`.
      */
     async sweepStaleBranches(opts: TaskBranchSweepOptions): Promise<TaskBranchSweepSummary> {
-        const { staleDays, limit } = opts;
         const startedAt = opts.startedAt ?? new Date().toISOString();
+        const sweep = () => this.sweepBranchesOnce({ ...opts, startedAt });
+        if (!this.sweepLock) return sweep();
+        const { result } = await this.sweepLock.runExclusive(TASK_BRANCH_SWEEP_LOCK_KEY, sweep, {
+            ttlMs: TASK_BRANCH_SWEEP_LOCK_TTL_MS,
+            maxLifetimeMs: TASK_BRANCH_SWEEP_LOCK_MAX_LIFETIME_MS,
+            onLocked: () => this.logger.log('branch GC is already running, leaving it to that run'),
+        });
+        return result ?? { cleaned: 0, looked: 0, startedAt, isFinished: true };
+    }
+
+    private async sweepBranchesOnce(
+        opts: TaskBranchSweepOptions & { startedAt: string },
+    ): Promise<TaskBranchSweepSummary> {
+        const { staleDays, startedAt, limit } = opts;
         const endsAt = Date.now() + TASK_BRANCH_SWEEP_CALL_MS;
         const candidates = await this.tasks.findBranchCleanupCandidates(staleDays, {
             startedAt: new Date(startedAt),

@@ -3,15 +3,17 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DataSource, type Repository } from 'typeorm';
+import { DistributedTaskLockService } from '../../cache/distributed-task-lock.service';
 import { ENTITIES } from '../../database/_entities-inventory';
 import { TaskRepository } from '../../database/repositories/task.repository';
+import { CacheEntry } from '../../entities/cache.entity';
 import {
     Task,
     TaskPriority,
     TaskStatus,
     type TaskLinkedPullRequest,
 } from '../../entities/task.entity';
-import type { TaskBranchSweepOptions } from '../task-branch-cleanup';
+import { TASK_BRANCH_SWEEP_LOCK_KEY, type TaskBranchSweepOptions } from '../task-branch-cleanup';
 import { TaskWorkspaceService } from '../task-workspace.service';
 
 /**
@@ -173,6 +175,7 @@ class Provider {
     let provider: Provider;
     let primary: RemoteRepository;
     let taskBranchCleanup: 'on-merge' | 'manual';
+    let sweepLock: DistributedTaskLockService;
 
     beforeAll(async () => {
         dataSource = new DataSource({
@@ -185,6 +188,7 @@ class Provider {
         await dataSource.query('PRAGMA foreign_keys = OFF');
         taskRows = dataSource.getRepository(Task);
         tasks = new TaskRepository(taskRows);
+        sweepLock = new DistributedTaskLockService(dataSource.getRepository(CacheEntry));
     });
 
     afterAll(async () => {
@@ -224,6 +228,7 @@ class Provider {
             undefined,
             provider.facade as unknown as ServiceArgs[4],
         ];
+        args[14] = sweepLock;
         const startedAt = new Date(Date.now() + nightsLater * DAY).toISOString();
         return new TaskWorkspaceService(...args).sweepStaleBranches({
             staleDays: STALE_DAYS,
@@ -454,6 +459,18 @@ class Provider {
             await expect(sweepCall(1)).resolves.toMatchObject({ cleaned: 3, looked: 3 });
         });
 
+        it('is left to the run that is already at it', async () => {
+            keepBranch();
+            await saveTasks(1);
+
+            const { result } = await sweepLock.runExclusive(TASK_BRANCH_SWEEP_LOCK_KEY, () =>
+                sweepCall(),
+            );
+
+            expect(result).toMatchObject({ looked: 0, isFinished: true });
+            expect(provider.calls).toBe(0);
+            await expect(sweepCall()).resolves.toMatchObject({ looked: 1 });
+        });
     });
 
     it('never touches the branches of a Work that deletes them by hand', async () => {
