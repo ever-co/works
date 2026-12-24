@@ -16011,6 +16011,8 @@
             "unexpected": "Unexpected server error occurred.",
             "noAnswer": "The server did not answer. Try again in a moment.",
             "noAnswerToChange": "The server did not answer. Check whether your change is there before you try again.",
+            "serverFailed": "Something went wrong on the server. Try again in a moment.",
+            "serverFailedToChange": "Something went wrong on the server. Check whether your change is there before you try again.",
             "apiError": "API Error: {status} {statusText}",
             "loginFailed": "Login failed",
             "registerFailed": "Failed to register",

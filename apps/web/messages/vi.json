@@ -15833,6 +15833,8 @@
             "unexpected": "Đã xảy ra lỗi máy chủ không mong muốn.",
             "noAnswer": "Máy chủ không phản hồi. Hãy thử lại sau giây lát.",
             "noAnswerToChange": "Máy chủ không phản hồi. Hãy kiểm tra xem thay đổi của bạn đã được lưu chưa trước khi thử lại.",
+            "serverFailed": "Đã xảy ra lỗi trên máy chủ. Hãy thử lại sau giây lát.",
+            "serverFailedToChange": "Đã xảy ra lỗi trên máy chủ. Hãy kiểm tra xem thay đổi của bạn đã được lưu chưa trước khi thử lại.",
             "apiError": "Lỗi API: {status} {statusText}",
             "loginFailed": "Đăng nhập thất bại",
             "registerFailed": "Đăng ký thất bại",
