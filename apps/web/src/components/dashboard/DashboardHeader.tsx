@@ -74,6 +74,7 @@ export function DashboardHeader({
                 'border-b',
                 'bg-white dark:bg-surface-dark',
                 'border-border dark:border-border-dark',
+                onboardingBadge && 'relative pb-10 @min-[40rem]/main:pb-0',
             )}
         >
             <div className="px-4 @sm/main:px-6 @3xl/main:px-8">
@@ -99,8 +100,12 @@ export function DashboardHeader({
 
                         <WorkSwitcher />
 
+                        {/* A narrow page has no room beside the buttons, so it gets a line below them. */}
                         {onboardingBadge && (
-                            <div className="flex max-w-[170px] items-center overflow-hidden rounded-full border border-border bg-surface-secondary/70 text-xs text-text-secondary shadow-sm dark:border-border-dark dark:bg-surface-secondary-dark/60 dark:text-text-secondary-dark sm:max-w-none">
+                            <div
+                                data-testid="header-onboarding-badge"
+                                className="absolute bottom-2 start-4 flex max-w-[calc(100%-2rem)] items-center overflow-hidden rounded-full border border-border bg-surface-secondary/70 text-xs text-text-secondary shadow-sm @sm/main:start-6 @min-[40rem]/main:static @min-[40rem]/main:max-w-none dark:border-border-dark dark:bg-surface-secondary-dark/60 dark:text-text-secondary-dark"
+                            >
                                 <button
                                     type="button"
                                     onClick={onboardingBadge.onOpen}
