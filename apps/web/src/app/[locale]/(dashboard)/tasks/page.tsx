@@ -231,7 +231,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
             <Suspense fallback={null}>
                 <RecordViewTabs />
             </Suspense>
-            <form className="mb-4 flex flex-col gap-2 @lg/main:flex-row @lg/main:items-end">
+            <form className="mb-4 flex flex-col gap-2 @lg/main:flex-row @lg/main:flex-wrap @lg/main:items-end">
                 {/* Applying a filter keeps the view the user is looking at. */}
                 <input type="hidden" name="view" value={view} />
                 {tab !== 'mine' && <input type="hidden" name={RECORD_TAB_PARAM} value={tab} />}
@@ -239,7 +239,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
                 {doneParam !== undefined && (
                     <input type="hidden" name="done" value={String(doneParam)} />
                 )}
-                <label className="flex-1 min-w-0">
+                <label className="min-w-0 flex-1 @lg/main:min-w-32">
                     <span className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {t('list.filter.search')}
                     </span>

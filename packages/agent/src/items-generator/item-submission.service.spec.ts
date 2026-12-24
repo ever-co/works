@@ -69,6 +69,7 @@ function makeGitFacade(overrides: Record<string, jest.Mock> = {}) {
         resolveRef: jest.fn().mockResolvedValue('sha-0'),
         getCurrentBranch: jest.fn().mockResolvedValue('main'),
         resetBranchTo: jest.fn().mockResolvedValue(undefined),
+        removeLocalDir: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
             number: 7,
             url: 'https://github.com/acme/best-tools-data/pull/7',
@@ -155,6 +156,7 @@ describe('ItemSubmissionService', () => {
                     owner: 'acme',
                     repo: 'best-tools-data',
                     committer: { name: 'Octocat', email: 'octo@example.com' },
+                    checkoutKey: expect.stringMatching(/^work:work-1:item-submission:/),
                 },
                 {
                     userId: 'owner-1',
@@ -343,6 +345,80 @@ describe('ItemSubmissionService', () => {
                 expect(gitFacade.push).toHaveBeenCalledTimes(1);
                 expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
                 expect(result.status).toBe('error');
+            });
+        });
+
+        describe('in a copy of the data repository of its own', () => {
+            const PUBLISHED_NOW = {
+                name: 'Tool A',
+                description: 'desc',
+                source_url: 'https://example.com',
+                category: 'AI',
+                pay_and_publish_now: true,
+            };
+
+            it('clones a copy for each submission and removes it afterwards', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const { service, gitFacade } = makeService();
+
+                await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+                await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                const keys = gitFacade.cloneOrPull.mock.calls.map(([clone]) => clone.checkoutKey);
+                expect(new Set(keys).size).toBe(2);
+                expect(gitFacade.removeLocalDir).toHaveBeenCalledWith(
+                    'github',
+                    'acme',
+                    'best-tools-data',
+                    keys[0],
+                );
+                expect(gitFacade.removeLocalDir).toHaveBeenCalledWith(
+                    'github',
+                    'acme',
+                    'best-tools-data',
+                    keys[1],
+                );
+            });
+
+            it('removes its copy when the push fails too', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(new Error('HTTP Error: 403 Forbidden')),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(result.status).toBe('error');
+                expect(gitFacade.removeLocalDir).toHaveBeenCalledTimes(1);
+            });
+
+            it('opens the pull request from its own copy too', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const { service, gitFacade } = makeService();
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { ...PUBLISHED_NOW, pay_and_publish_now: false } as any,
+                );
+
+                const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+                expect(clone.checkoutKey).toMatch(/^work:work-1:item-submission:/);
+                expect(result.pr_number).toBe(7);
+                expect(gitFacade.removeLocalDir).toHaveBeenCalledTimes(1);
             });
         });
 

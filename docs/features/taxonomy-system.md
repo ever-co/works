@@ -73,7 +73,7 @@ Requires editor access.
 #### Update Category
 
 ```typescript
-async updateCategory(workId: string, categoryId: string, dto: UpdateCategoryDto, userId: string)
+async updateCategory(workId: string, categoryId: string, dto: UpdateCategoryDto, userId: string, currentName?: string)
 ```
 
 Updates name, description, icon URL, inline SVG icon, or priority. Validates uniqueness if the name is being changed. Requires editor access.
@@ -81,7 +81,7 @@ Updates name, description, icon URL, inline SVG icon, or priority. Validates uni
 #### Delete Category
 
 ```typescript
-async deleteCategory(workId: string, categoryId: string, userId: string)
+async deleteCategory(workId: string, categoryId: string, userId: string, currentName?: string)
 ```
 
 Removes the category from the list. Note: items referencing this category are not automatically reassigned. Requires editor access.
@@ -118,13 +118,13 @@ Validates name uniqueness (case-insensitive) and auto-generates the slug ID.
 #### Update Tag
 
 ```typescript
-async updateTag(workId: string, tagId: string, dto: UpdateTagDto, userId: string)
+async updateTag(workId: string, tagId: string, dto: UpdateTagDto, userId: string, currentName?: string)
 ```
 
 #### Delete Tag
 
 ```typescript
-async deleteTag(workId: string, tagId: string, userId: string)
+async deleteTag(workId: string, tagId: string, userId: string, currentName?: string)
 ```
 
 ## Collections
@@ -151,8 +151,8 @@ Collections follow the same CRUD pattern as categories:
 ```typescript
 async getCollections(workId: string, userId: string): Promise<Collection[]>
 async createCollection(workId: string, dto: CreateCollectionDto, userId: string)
-async updateCollection(workId: string, collectionId: string, dto: UpdateCollectionDto, userId: string)
-async deleteCollection(workId: string, collectionId: string, userId: string)
+async updateCollection(workId: string, collectionId: string, dto: UpdateCollectionDto, userId: string, currentName?: string)
+async deleteCollection(workId: string, collectionId: string, userId: string, currentName?: string)
 ```
 
 All operations include duplicate name validation and auto-generated slug IDs.
@@ -215,6 +215,8 @@ const newCategory: Category = {
 ```
 
 This ensures IDs are URL-friendly and consistent with item references.
+
+A name without Latin letters leaves little or nothing of an ID: "メモ" gets `""` and "Новые заметки" gets `-`, so several entries can share one. Updating or deleting such an entry takes its current name as `currentName` as well. When the ID alone could mean several entries, the call is refused with a `ConflictException` and nothing changes.
 
 ## Access Control
 

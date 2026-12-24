@@ -33,6 +33,7 @@ describe('ItemSubmissionService, in a real repository', () => {
         push: async () => undefined,
         resolveRef: (_provider: string, repoDir: string, ref: string) =>
             git.resolveRef({ fs, dir: repoDir, ref }).catch(() => null),
+        removeLocalDir: async () => undefined,
     };
 
     beforeEach(async () => {

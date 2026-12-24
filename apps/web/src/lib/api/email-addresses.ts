@@ -146,6 +146,7 @@ export const emailAddressesAPI = {
             endpoint: `/email/addresses/${id}/verify`,
             data: {},
             wrapInData: false,
+            changesNothing: true,
         });
         return data;
     },

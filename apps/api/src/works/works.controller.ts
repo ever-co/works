@@ -237,6 +237,14 @@ type DownloadResponse = {
     send(body: string | Buffer): void;
 };
 
+/** On the routes that change or delete a category, tag or collection by its id. */
+const CURRENT_NAME_QUERY = {
+    name: 'currentName',
+    required: false,
+    description:
+        'The name it has now. Needed when several share the id, which happens to names without Latin letters. Use `-` in the path for an empty id.',
+};
+
 /**
  * Kinds whose website is generated from a website template (a data repository
  * plus a website repository): the kinds the Create-Work template picker
@@ -2312,17 +2320,20 @@ export class WorksController {
 
     @Put('works/:id/categories/:categoryId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async updateCategory(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('categoryId') categoryId: string,
         @Body() dto: UpdateCategoryDto,
+        @Query('currentName') currentName?: string,
     ) {
         const result = await this.workTaxonomyService.updateCategory(
             id,
             categoryId,
             dto,
             auth.userId,
+            currentName,
         );
         await this.invalidateWorkCaches(id);
 
@@ -2343,12 +2354,19 @@ export class WorksController {
 
     @Delete('works/:id/categories/:categoryId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async deleteCategory(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('categoryId') categoryId: string,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.deleteCategory(id, categoryId, auth.userId);
+        const result = await this.workTaxonomyService.deleteCategory(
+            id,
+            categoryId,
+            auth.userId,
+            currentName,
+        );
         await this.invalidateWorkCaches(id);
 
         this.activityLogService
@@ -2393,13 +2411,21 @@ export class WorksController {
 
     @Put('works/:id/tags/:tagId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async updateTag(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('tagId') tagId: string,
         @Body() dto: UpdateTagDto,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.updateTag(id, tagId, dto, auth.userId);
+        const result = await this.workTaxonomyService.updateTag(
+            id,
+            tagId,
+            dto,
+            auth.userId,
+            currentName,
+        );
         await this.invalidateWorkCaches(id);
 
         this.activityLogService
@@ -2419,12 +2445,19 @@ export class WorksController {
 
     @Delete('works/:id/tags/:tagId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async deleteTag(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('tagId') tagId: string,
+        @Query('currentName') currentName?: string,
     ) {
-        const result = await this.workTaxonomyService.deleteTag(id, tagId, auth.userId);
+        const result = await this.workTaxonomyService.deleteTag(
+            id,
+            tagId,
+            auth.userId,
+            currentName,
+        );
         await this.invalidateWorkCaches(id);
 
         this.activityLogService
@@ -2468,17 +2501,20 @@ export class WorksController {
 
     @Put('works/:id/collections/:collectionId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async updateCollection(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('collectionId') collectionId: string,
         @Body() dto: UpdateCollectionDto,
+        @Query('currentName') currentName?: string,
     ) {
         const result = await this.workTaxonomyService.updateCollection(
             id,
             collectionId,
             dto,
             auth.userId,
+            currentName,
         );
         await this.invalidateWorkCaches(id);
 
@@ -2499,15 +2535,18 @@ export class WorksController {
 
     @Delete('works/:id/collections/:collectionId')
     @HttpCode(HttpStatus.OK)
+    @ApiQuery(CURRENT_NAME_QUERY)
     async deleteCollection(
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id') id: string,
         @Param('collectionId') collectionId: string,
+        @Query('currentName') currentName?: string,
     ) {
         const result = await this.workTaxonomyService.deleteCollection(
             id,
             collectionId,
             auth.userId,
+            currentName,
         );
         await this.invalidateWorkCaches(id);
 

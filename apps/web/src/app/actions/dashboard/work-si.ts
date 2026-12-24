@@ -130,6 +130,7 @@ export async function askWorkConsultation(
         method: 'POST',
         wrapInData: false,
         data: { target, releaseId, question },
+        changesNothing: true,
     });
 }
 
