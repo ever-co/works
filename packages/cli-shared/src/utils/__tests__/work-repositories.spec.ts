@@ -99,7 +99,8 @@ describe('describeKeptRepositories', () => {
 		['not_proven', 'stays on GitHub'],
 		['used_by_another_work', 'another Work uses it'],
 		['platform_storage', 'contact support'],
-		['not_confirmed', 'may still be there']
+		['not_confirmed', 'may still be there'],
+		['recorded_under_another_name', 'under another account or name']
 	])('says why for %s', (reason, words) => {
 		const [line] = describeKeptRepositories([{ repository: 'anna/ai-tools', reason }]);
 		expect(line).toMatch(/^anna\/ai-tools: /);

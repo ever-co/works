@@ -33,7 +33,9 @@ const KEPT_REASONS: Record<string, string> = {
 	used_by_another_work: 'another Work uses it',
 	platform_storage:
 		"we can't confirm that it belongs to this Work alone, so it stays in the Ever Works GitHub organization; contact support to have it removed",
-	not_confirmed: "we couldn't confirm that it was deleted from GitHub, so it may still be there"
+	not_confirmed: "we couldn't confirm that it was deleted from GitHub, so it may still be there",
+	recorded_under_another_name:
+		'this Work recorded it as its website under another account or name than the one it uses now; you can delete it on GitHub yourself'
 };
 
 /**
