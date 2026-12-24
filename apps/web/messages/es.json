@@ -5779,6 +5779,8 @@
                     "strategyRename": "Importar con nuevo slug",
                     "secretsIncluded": "Esta exportación incluye configuraciones secretas que se importarán.",
                     "maskedSecretsWarning": "Este archivo contiene valores secretos enmascarados (MASKED:***). Por favor, abre el archivo JSON y reemplaza todos los valores enmascarados con tus claves API y credenciales reales antes de importar. Los valores enmascarados se omitirán durante la importación.",
+                    "repositoriesWillBeCreated": "Se {count, plural, one {creará # repositorio privado} other {crearán # repositorios privados}} en la cuenta de Git {account}.",
+                    "contentWaitsForGitAccount": "No hay ninguna cuenta de Git conectada, así que el contenido de {count, plural, one {# Work} other {# Works}} quedará fuera. Conecta una en Configuración > Proveedores de Git antes de aplicar la importación.",
                     "applyImport": "Aplicar importación",
                     "applying": "Importando...",
                     "importSuccess": "Datos importados correctamente",

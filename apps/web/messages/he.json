@@ -5779,6 +5779,8 @@
                     "strategyRename": "ייבא עם slug חדש",
                     "secretsIncluded": "ייצוא זה כולל הגדרות סודיות שייובאו.",
                     "maskedSecretsWarning": "קובץ זה מכיל ערכים סודיים מוסתרים (MASKED:***). אנא פתח את קובץ ה-JSON והחלף את כל הערכים המוסתרים במפתחות API ואישורים אמיתיים שלך לפני ייבוא. ערכים מוסתרים יודלגו במהלך ייבוא.",
+                    "repositoriesWillBeCreated": "מאגרים פרטיים שייווצרו בחשבון Git ‏{account}: {count}",
+                    "contentWaitsForGitAccount": "אין חשבון Git מחובר, ולכן התוכן של חלק מה-Works לא ייובא ({count}). חברו חשבון בהגדרות > ספקי Git לפני החלת הייבוא.",
                     "applyImport": "החל ייבוא",
                     "applying": "מייבא...",
                     "importSuccess": "נתונים יובאו בהצלחה",

@@ -5538,6 +5538,8 @@
                     "strategyRename": "Nhập với slug mới",
                     "secretsIncluded": "Xuất này bao gồm cài đặt bí mật sẽ được nhập.",
                     "maskedSecretsWarning": "Tệp này chứa giá trị bí mật bị che (MASKED:***). Vui lòng mở tệp JSON và thay thế tất cả giá trị bị che bằng khóa API và thông tin xác thực thực của bạn trước khi nhập. Giá trị bị che sẽ bị bỏ qua trong quá trình nhập.",
+                    "repositoriesWillBeCreated": "{count} kho lưu trữ riêng tư sẽ được tạo trong tài khoản Git {account}.",
+                    "contentWaitsForGitAccount": "Chưa kết nối tài khoản Git nào, vì vậy nội dung của {count} Works sẽ không được nhập. Hãy kết nối một tài khoản trong Cài đặt > Nhà cung cấp Git trước khi áp dụng nhập.",
                     "applyImport": "Áp dụng nhập",
                     "applying": "Đang nhập...",
                     "importSuccess": "Nhập dữ liệu thành công",

@@ -5538,6 +5538,8 @@
                     "strategyRename": "Impor dengan slug baru",
                     "secretsIncluded": "Ekspor ini menyertakan pengaturan rahasia yang akan diimpor.",
                     "maskedSecretsWarning": "File ini berisi nilai rahasia tersembunyi (MASKED:***). Buka file JSON dan ganti semua nilai tersembunyi dengan kunci API dan kredensial asli Anda sebelum mengimpor. Nilai tersembunyi akan dilewati saat impor.",
+                    "repositoriesWillBeCreated": "{count} repositori privat akan dibuat di akun Git {account}.",
+                    "contentWaitsForGitAccount": "Tidak ada akun Git yang terhubung, jadi konten {count} Works tidak akan diimpor. Hubungkan satu akun di Pengaturan > Penyedia Git sebelum menerapkan impor.",
                     "applyImport": "Terapkan Impor",
                     "applying": "Mengimpor...",
                     "importSuccess": "Data berhasil diimpor",

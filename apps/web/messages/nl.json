@@ -5538,6 +5538,8 @@
                     "strategyRename": "Importeren met nieuwe slug",
                     "secretsIncluded": "Deze export bevat geheime instellingen die zullen worden geïmporteerd.",
                     "maskedSecretsWarning": "Dit bestand bevat gemaskeerde geheime waarden (MASKED:***). Open het JSON-bestand en vervang alle gemaskeerde waarden door je echte API-sleutels en credentials voordat je importeert. Gemaskeerde waarden worden overgeslagen tijdens import.",
+                    "repositoriesWillBeCreated": "{count, plural, one {Er wordt # privérepository} other {Er worden # privérepository's}} aangemaakt in het Git-account {account}.",
+                    "contentWaitsForGitAccount": "Er is geen Git-account gekoppeld, dus de inhoud van {count, plural, one {# Work blijft} other {# Works blijft}} buiten de import. Koppel er een in Instellingen > Git-providers voordat je de import toepast.",
                     "applyImport": "Import toepassen",
                     "applying": "Bezig met importeren...",
                     "importSuccess": "Gegevens succesvol geïmporteerd",
