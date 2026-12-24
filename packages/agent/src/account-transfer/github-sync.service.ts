@@ -1,13 +1,18 @@
 import { BadRequestException, ConflictException, Injectable, Logger } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
-import { GitFacadeService } from '../facades/git.facade';
+import {
+    GitFacadeService,
+    type FacadeCloneOptions,
+    type GitFacadeOptions,
+} from '../facades/git.facade';
 import { AuthAccountRepository } from '../database/repositories/auth-account.repository';
 import { UserRepository } from '../database/repositories/user.repository';
 import { UserSyncConfigRepository } from './repositories/user-sync-config.repository';
 import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { redactSecrets } from '../utils/secret-scan';
+import { getErrorMessage } from '../utils/error.util';
 import { ExportUnreadParts } from './export-unread-parts';
 import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import type {
@@ -22,6 +27,9 @@ import type {
 
 const SYNC_REPO_NAME = 'ever-works-config';
 const PROVIDER_ID = 'github';
+
+/** Where the backup repository lives, as the sync configuration records it. */
+type BackupCoordinates = { repoOwner: string; repoName: string };
 
 // Security (path-traversal hardening): slugs are used verbatim as directory
 // names under the cloned sync repo. `path.basename` alone is platform-dependent
@@ -213,10 +221,7 @@ export class GitHubSyncService {
                 user && user.email ? { name: user.username, email: user.email } : undefined;
 
             // Clone or pull the repo
-            const dir = await this.gitFacade.cloneOrPull(
-                { owner: config.repoOwner, repo: config.repoName, committer },
-                gitOptions,
-            );
+            const dir = await this.openBackupCheckout(config, committer, gitOptions);
 
             // Write structured files
             const keptCopies = this.writeExportFiles(
@@ -266,10 +271,7 @@ export class GitHubSyncService {
             const committer =
                 user && user.email ? { name: user.username, email: user.email } : undefined;
 
-            const dir = await this.gitFacade.cloneOrPull(
-                { owner: config.repoOwner, repo: config.repoName, committer },
-                gitOptions,
-            );
+            const dir = await this.openBackupCheckout(config, committer, gitOptions);
 
             const payload = this.readExportFiles(dir);
             if (!payload) {
@@ -315,10 +317,7 @@ export class GitHubSyncService {
             const committer =
                 user && user.email ? { name: user.username, email: user.email } : undefined;
 
-            const dir = await this.gitFacade.cloneOrPull(
-                { owner: config.repoOwner, repo: config.repoName, committer },
-                gitOptions,
-            );
+            const dir = await this.openBackupCheckout(config, committer, gitOptions);
 
             const payload = this.readExportFiles(dir);
             if (!payload) {
@@ -351,6 +350,49 @@ export class GitHubSyncService {
 
     async removeSyncConfig(userId: string): Promise<void> {
         await this.syncConfigRepository.delete(userId);
+    }
+
+    /**
+     * The backup repository's checkout. A repository without a commit yet gets its first one on
+     * the branch the host names as its default; a repository with commits keeps its own branch,
+     * which is that default too.
+     */
+    private async openBackupCheckout(
+        config: BackupCoordinates,
+        committer: FacadeCloneOptions['committer'],
+        gitOptions: GitFacadeOptions,
+    ): Promise<string> {
+        const branch = await this.backupBranch(config, gitOptions);
+        return this.gitFacade.cloneOrPull(
+            { owner: config.repoOwner, repo: config.repoName, committer, branch },
+            gitOptions,
+        );
+    }
+
+    /**
+     * The default branch the host names for the backup repository. Without one the clone does
+     * what it did before: it takes the repository's own branch, or `main` for one without a commit.
+     */
+    private async backupBranch(
+        config: BackupCoordinates,
+        gitOptions: GitFacadeOptions,
+    ): Promise<string | undefined> {
+        try {
+            const repository = await this.gitFacade.getRepository(
+                config.repoOwner,
+                config.repoName,
+                gitOptions,
+            );
+            if (!repository?.defaultBranch) {
+                return undefined;
+            }
+            return repository.defaultBranch;
+        } catch (error) {
+            this.logger.warn(
+                `Could not read the default branch of ${config.repoOwner}/${config.repoName}: ${getErrorMessage(error)}`,
+            );
+            return undefined;
+        }
     }
 
     /**

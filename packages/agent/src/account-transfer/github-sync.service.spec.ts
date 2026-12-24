@@ -719,6 +719,64 @@ describe('GitHubSyncService', () => {
         });
     });
 
+    describe('the branch of the backup repository', () => {
+        const gitOptions = { providerId: 'github', userId: 'user-1' };
+
+        function configured() {
+            const made = makeService();
+            made.mocks.syncConfigRepository.findByUser.mockResolvedValue({
+                repoOwner: 'me',
+                repoName: 'cfg',
+                includeSecrets: false,
+            });
+            made.mocks.exportService.exportAccountData.mockResolvedValue(makePayload());
+            made.mocks.userRepository.findById.mockResolvedValue({
+                username: 'octo',
+                email: 'o@e.com',
+            });
+            return made;
+        }
+
+        it('clones for push, pull and apply on the branch the host names as its default', async () => {
+            const { service, mocks } = configured();
+            mocks.gitFacade.getRepository.mockResolvedValue({
+                defaultBranch: 'trunk',
+                isPrivate: true,
+            });
+
+            await service.pushToGitHub('user-1');
+            await service.pullFromGitHub('user-1');
+            await service.applyPull('user-1', []);
+
+            const branches = mocks.gitFacade.cloneOrPull.mock.calls.map(
+                ([options]: [{ branch?: string }]) => options.branch,
+            );
+            expect(branches).toEqual(['trunk', 'trunk', 'trunk']);
+            expect(mocks.gitFacade.getRepository).toHaveBeenCalledWith('me', 'cfg', gitOptions);
+        });
+
+        it('clones as before when the host cannot tell the branch', async () => {
+            const { service, mocks } = configured();
+            mocks.gitFacade.getRepository.mockRejectedValue(
+                new Error('HTTP Error: 502 Bad Gateway'),
+            );
+            mocks.gitFacade.getStatus.mockResolvedValue([{ path: 'manifest.json' }]);
+
+            await service.pushToGitHub('user-1');
+
+            expect(mocks.gitFacade.cloneOrPull).toHaveBeenCalledWith(
+                {
+                    owner: 'me',
+                    repo: 'cfg',
+                    committer: { name: 'octo', email: 'o@e.com' },
+                    branch: undefined,
+                },
+                gitOptions,
+            );
+            expect(mocks.gitFacade.push).toHaveBeenCalled();
+        });
+    });
+
     describe('removeSyncConfig', () => {
         it('delegates to syncConfigRepository.delete(userId)', async () => {
             const { service, mocks } = makeService();
