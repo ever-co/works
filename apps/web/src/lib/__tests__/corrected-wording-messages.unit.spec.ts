@@ -29,7 +29,22 @@ describe('the note on managed Git storage', () => {
 
 describe('the choice of your own database', () => {
     /** The other languages put the name of the page in the case their sentence asks for. */
-    const NAME_UNCHANGED = ['de', 'en', 'es', 'fr', 'he', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'th', 'vi', 'zh'];
+    const NAME_UNCHANGED = [
+        'de',
+        'en',
+        'es',
+        'fr',
+        'he',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'th',
+        'vi',
+        'zh',
+    ];
 
     it.each(NAME_UNCHANGED)('sends to the Deploy page by its name in %s', (locale) => {
         const page = lowerCase(locale, 'dashboard.workDetail.tabs.deploy');
@@ -95,12 +110,25 @@ describe('a text that once translated the word Work', () => {
         ).not.toContain(work);
     });
 
-    it.each(['ar', 'bg', 'de', 'fr', 'he', 'id', 'ja', 'ko', 'pl', 'ru', 'th', 'tr', 'uk', 'vi', 'zh'])(
-        'names the Work a temporary account would lose in %s',
-        (locale) => {
-            expect(rawText(locale, 'anonymousAccount.reminder.description')).toContain('Work');
-        },
-    );
+    it.each([
+        'ar',
+        'bg',
+        'de',
+        'fr',
+        'he',
+        'id',
+        'ja',
+        'ko',
+        'pl',
+        'ru',
+        'th',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+    ])('names the Work a temporary account would lose in %s', (locale) => {
+        expect(rawText(locale, 'anonymousAccount.reminder.description')).toContain('Work');
+    });
 });
 
 describe('one thing', () => {
@@ -145,5 +173,28 @@ describe('one thing', () => {
 
     it('is a pull request from the community in Thai settings as in the Thai history', () => {
         expect(placesOf('th', /Community PR/, ['dashboard.workDetail.'])).toEqual([]);
+    });
+});
+
+describe('a text that was misspelt or unfinished', () => {
+    it.each([
+        ['de', 'dashboard.plugins.settingsField.clusterIngressClassEmpty', /^Kein Ingress/],
+        ['fr', 'dashboard.skillsPage.shelf.sortAttention', /votre intervention$/],
+        ['en', 'common.footer.copyright', /<\/link> by \{owner\}\. All rights reserved\.$/],
+        ['en', 'dashboard.missionDetail.spend.empty', /once budgets are set up\.$/],
+        ['en', 'dashboard.taskTriggers.form.matcherHint', /^Source and Kind allow/],
+        ['en', 'onboarding.profileStep.title', /\?$/],
+        ['en', 'onboarding.setup.steps.profile', /\?$/],
+        ['en', 'onboarding.setup.cards.storage.ever-works-git.description', /your Work repos/],
+        ['en', 'onboarding.setup.cards.storage.ever-works-git.planned', /your Work repos/],
+        ['en', 'onboarding.setup.cards.storage.user-github.description', /^Push Work repos/],
+    ])('reads right in %s at %s', (locale, key, wording) => {
+        expect(rawText(locale, key)).toMatch(wording);
+    });
+
+    it('calls the content extractor in Hebrew what the generator form calls it', () => {
+        expect(
+            rawText('he', 'dashboard.workDetail.schedule.page.providerCategories.contentExtractor'),
+        ).toBe(rawText('he', 'dashboard.workDetail.generator.contentExtractorProvider'));
     });
 });

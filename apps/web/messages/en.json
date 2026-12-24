@@ -477,7 +477,7 @@
             "skipHint": "You can connect these anytime from Settings → Plugins."
         },
         "profileStep": {
-            "title": "What do you do",
+            "title": "What do you do?",
             "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
             "rolesLabel": "Your roles",
             "teamSizeLabel": "Team size",
@@ -863,7 +863,7 @@
                 "deploy-choice": "Your deployment",
                 "deploy-config": "Configure deployment",
                 "desktop-choice": "Where it runs",
-                "profile": "What do you do",
+                "profile": "What do you do?",
                 "roster": "Your agents",
                 "communication": "Communication",
                 "plugins-catalog": "Plugins & Integrations",
@@ -922,12 +922,12 @@
                 },
                 "storage": {
                     "ever-works-git": {
-                        "description": "Push your work repos to a managed Ever Works GitHub org.",
-                        "planned": "Coming soon — a managed Ever Works GitHub org for your work repos."
+                        "description": "Push your Work repos to a managed Ever Works GitHub org.",
+                        "planned": "Coming soon — a managed Ever Works GitHub org for your Work repos."
                     },
                     "user-github": {
                         "title": "Your GitHub",
-                        "description": "Push work repos to your own GitHub account or org."
+                        "description": "Push Work repos to your own GitHub account or org."
                     },
                     "user-gitlab": {
                         "title": "Your GitLab",
@@ -1253,7 +1253,7 @@
                 "matcherSourcePlaceholder": "Source, e.g. slack-connector or github*",
                 "matcherKindPlaceholder": "Kind, e.g. github.push or github.*",
                 "matcherWorkIdPlaceholder": "Work ID (optional, exact match)",
-                "matcherHint": "source and kind allow a trailing * wildcard; all filled fields must match.",
+                "matcherHint": "Source and Kind allow a trailing * wildcard; all filled fields must match.",
                 "taskTitle": "Task title template",
                 "taskTitlePlaceholder": "Trigger: '{name}'",
                 "templateHint": "Placeholders: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
@@ -4453,7 +4453,7 @@
                 "empty": "Activity timeline will appear here once Mission ticks start running."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Spend chart will appear here once budgets are set up."
             },
             "clone": {
                 "title": "Clone this Mission",
@@ -16232,7 +16232,7 @@
             "web": "Web",
             "api": "API",
             "about": "About",
-            "copyright": "© {year}-Present, <link>{company}</link> By {owner} All rights reserved.",
+            "copyright": "© {year}-present, <link>{company}</link> by {owner}. All rights reserved.",
             "visit": "Visit {company} website"
         },
         "markdown": {
