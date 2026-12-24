@@ -10,6 +10,7 @@ import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import { Save, Check, AlertCircle, Server } from 'lucide-react';
 import { updatePluginSettings } from '@/app/actions/plugins';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
+import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { PluginSettingsField } from '@/components/plugins/form/PluginSettingsField';
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
@@ -316,6 +317,10 @@ export function PluginSettingsInline({
                                 </span>
                             )}
                         </div>
+                    </div>
+                ) : plugin.state === 'error' ? (
+                    <div className="py-4 text-center">
+                        <PluginLoadFailure />
                     </div>
                 ) : !hasOAuth && !hasDeviceAuth ? (
                     <div className="py-4 text-center">

@@ -41,6 +41,20 @@ const PLUGIN = {
 const WIZARD = localeMessages('de').onboarding.plugins.wizard;
 
 describe('OnboardingPluginStep', () => {
+    it('says that a plugin could not be loaded', () => {
+        const failed = { ...PLUGIN, state: 'error', settingsSchema: {} } as unknown as UserPlugin;
+
+        render(
+            <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+                <OnboardingPluginStep plugin={failed} />
+            </NextIntlClientProvider>,
+        );
+
+        const texts = localeMessages('de');
+        expect(screen.getByText(texts.dashboard.plugins.couldNotLoad)).toBeTruthy();
+        expect(screen.queryByText(texts.onboarding.pluginStep.noSettings)).toBeNull();
+    });
+
     it('still shows an unreadable number after another step', async () => {
         render(
             <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
