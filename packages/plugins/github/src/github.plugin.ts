@@ -776,6 +776,16 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.gitOps!.resetBranchTo(dir, branch, sha, paths);
 	}
 
+	async hasCommit(dir: string, oid: string): Promise<boolean> {
+		this.ensureGitOps();
+		return this.gitOps!.hasCommit(dir, oid);
+	}
+
+	async findMergeBase(dir: string, oids: readonly [string, string]): Promise<string | null> {
+		this.ensureGitOps();
+		return this.gitOps!.findMergeBase(dir, oids);
+	}
+
 	getLocalDir(owner: string, repo: string, checkoutKey?: string): string {
 		this.ensureGitOps();
 		return this.gitOps!.getLocalDir(owner, repo, checkoutKey);
