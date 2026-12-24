@@ -1,6 +1,4 @@
 import { Inject, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { LessThan, Repository } from 'typeorm';
 import { z } from 'zod';
 import { AiFacadeService } from '../facades/ai.facade';
 import { SearchFacadeService } from '../facades/search.facade';
@@ -13,13 +11,11 @@ import { assertNotAppWork } from '../works/app-work-guard';
 import { WorkGenerationHistoryRepository } from '../database/repositories/work-generation-history.repository';
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { WorkOwnershipService } from '../services/work-ownership.service';
-import { CacheEntry } from '../entities/cache.entity';
 import type { Work } from '../entities/work.entity';
 import type { ComparisonData } from '@ever-works/contracts';
 import type { FacadeOptions } from '@ever-works/plugin';
 import { DataRepository, type IDataConfig } from '../generators/data-generator/data-repository';
-import { CACHE_MANAGER, type Cache } from '../cache';
-import { COMPARISON_LOCK_KEY_PREFIX } from '../cache/lock-keys';
+import { CACHE_MANAGER, DistributedTaskLockService, type Cache } from '../cache';
 import { WorkScheduleCadence, GenerateStatusType } from '../entities/types';
 import {
     DEFAULT_COMPARISON_SETTINGS,
@@ -76,7 +72,6 @@ const ALREADY_RUNNING_RESULT: Readonly<ComparisonResult> = {
 @Injectable()
 export class ComparisonGenerationService {
     private readonly logger = new Logger(ComparisonGenerationService.name);
-    private readonly activeGenerationLocks = new Set<string>();
 
     constructor(
         private readonly aiFacade: AiFacadeService,
@@ -88,21 +83,16 @@ export class ComparisonGenerationService {
         private readonly generationHistoryRepository: WorkGenerationHistoryRepository,
         private readonly workPluginRepository: WorkPluginRepository,
         private readonly workOwnershipService: WorkOwnershipService,
+        private readonly taskLockService: DistributedTaskLockService,
         @Optional() @Inject(CACHE_MANAGER) private readonly cacheManager?: Cache,
-        @Optional()
-        @InjectRepository(CacheEntry)
-        private readonly cacheEntryRepository?: Repository<CacheEntry>,
     ) {}
 
     private static readonly PROGRESS_CACHE_TTL = 120_000; // 2 minutes
-    private static readonly GENERATION_LOCK_TTL = 2 * 60 * 60 * 1000; // 2 hours
+    private static readonly GENERATION_LOCK_TTL = 5 * 60 * 1000; // 5 minutes, renewed
+    private static readonly GENERATION_MAX_LIFETIME = 2 * 60 * 60 * 1000; // 2 hours
 
     private progressCacheKey(workId: string): string {
         return `comparison-progress-${workId}`;
-    }
-
-    private generationLockKey(workId: string): string {
-        return `${COMPARISON_LOCK_KEY_PREFIX}${workId}`;
     }
 
     private async setProgress(
@@ -262,60 +252,26 @@ export class ComparisonGenerationService {
         return this.calculateNextComparisonRun(cadence, lastGeneratedDate) <= new Date();
     }
 
-    private async tryAcquireGenerationLock(workId: string): Promise<string | null> {
-        if (this.activeGenerationLocks.has(workId)) {
-            return null;
+    /**
+     * Runs `generate` unless a comparison of the same Work is being written already. The lock is
+     * renewed while it runs, so a long comparison keeps it and a crash frees the Work soon after.
+     */
+    private async runExclusive(
+        workId: string,
+        generate: () => Promise<ComparisonResult>,
+    ): Promise<ComparisonResult> {
+        const { acquired, result } = await this.taskLockService.runExclusive(
+            `comparison-generation:${workId}`,
+            generate,
+            {
+                ttlMs: ComparisonGenerationService.GENERATION_LOCK_TTL,
+                maxLifetimeMs: ComparisonGenerationService.GENERATION_MAX_LIFETIME,
+            },
+        );
+        if (!acquired || !result) {
+            return { ...ALREADY_RUNNING_RESULT };
         }
-
-        const lockToken = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-
-        if (this.cacheEntryRepository) {
-            const lockKey = this.generationLockKey(workId);
-            const now = Date.now();
-
-            await this.cacheEntryRepository.delete({
-                key: lockKey,
-                expiresAt: LessThan(now),
-            });
-
-            try {
-                await this.cacheEntryRepository.insert({
-                    key: lockKey,
-                    value: lockToken,
-                    expiresAt: now + ComparisonGenerationService.GENERATION_LOCK_TTL,
-                });
-            } catch (error) {
-                const existingLock = await this.cacheEntryRepository.findOne({
-                    where: { key: lockKey },
-                    select: ['key'],
-                });
-
-                if (existingLock) {
-                    return null;
-                }
-
-                throw error;
-            }
-        }
-
-        this.activeGenerationLocks.add(workId);
-        return lockToken;
-    }
-
-    private async releaseGenerationLock(workId: string, lockToken: string | null): Promise<void> {
-        this.activeGenerationLocks.delete(workId);
-
-        if (!lockToken || !this.cacheEntryRepository) {
-            return;
-        }
-
-        await this.cacheEntryRepository
-            .createQueryBuilder()
-            .delete()
-            .from(CacheEntry)
-            .where('key = :key', { key: this.generationLockKey(workId) })
-            .andWhere('value = :value', { value: lockToken })
-            .execute();
+        return result;
     }
 
     private getWorkGitOptions(work: Work): GitFacadeOptions {
@@ -418,13 +374,8 @@ export class ComparisonGenerationService {
         assertNotRepositoryWork(work, 'comparison generation');
         // APW-01 T10 (lane aw-safety).
         assertNotAppWork(work, 'comparison generation');
-        const lockToken = await this.tryAcquireGenerationLock(workId);
 
-        if (!lockToken) {
-            return { ...ALREADY_RUNNING_RESULT };
-        }
-
-        try {
+        return this.runExclusive(workId, async () => {
             const gitOptions = this.getWorkGitOptions(work);
 
             const dest = await this.gitFacade.cloneOrPull(
@@ -477,9 +428,7 @@ export class ComparisonGenerationService {
                 comparisonState,
                 gitOptions,
             );
-        } finally {
-            await this.releaseGenerationLock(workId, lockToken);
-        }
+        });
     }
 
     /**
@@ -537,13 +486,8 @@ export class ComparisonGenerationService {
         assertNotRepositoryWork(work, 'comparison generation');
         // APW-01 T10 (lane aw-safety).
         assertNotAppWork(work, 'comparison generation');
-        const lockToken = await this.tryAcquireGenerationLock(workId);
 
-        if (!lockToken) {
-            return { ...ALREADY_RUNNING_RESULT };
-        }
-
-        try {
+        return this.runExclusive(workId, async () => {
             const gitOptions = this.getWorkGitOptions(work);
 
             const dest = await this.gitFacade.cloneOrPull(
@@ -587,9 +531,7 @@ export class ComparisonGenerationService {
                 comparisonState,
                 gitOptions,
             );
-        } finally {
-            await this.releaseGenerationLock(workId, lockToken);
-        }
+        });
     }
 
     /**

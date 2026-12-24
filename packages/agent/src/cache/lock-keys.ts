@@ -3,6 +3,5 @@
  * A lock belongs to whoever runs, so clearing cached reads must never remove one.
  */
 export const TASK_LOCK_KEY_PREFIX = 'task-lock:';
-export const COMPARISON_LOCK_KEY_PREFIX = 'comparison-generation-lock:';
 
-export const LOCK_KEY_PREFIXES = [TASK_LOCK_KEY_PREFIX, COMPARISON_LOCK_KEY_PREFIX];
+export const LOCK_KEY_PREFIXES = [TASK_LOCK_KEY_PREFIX];
