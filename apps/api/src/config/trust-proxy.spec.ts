@@ -1,4 +1,9 @@
-import { DEFAULT_TRUST_PROXY_HOPS, resolveTrustProxyHops, trustedClientIp } from './trust-proxy';
+import {
+    DEFAULT_TRUST_PROXY_HOPS,
+    resolveTrustProxyHops,
+    trustedClientIp,
+    visitorNetwork,
+} from './trust-proxy';
 
 describe('resolveTrustProxyHops', () => {
     it('documents the default as a single nginx → pod hop', () => {
@@ -97,5 +102,32 @@ describe('trustedClientIp', () => {
 
         expect(trustedClientIp(forged)).toBeNull();
         expect(trustedClientIp({})).toBeNull();
+    });
+});
+
+describe('visitorNetwork', () => {
+    it.each([
+        ['198.51.100.7', '198.51.100.7'],
+        ['::ffff:198.51.100.7', '198.51.100.7'],
+        ['::FFFF:c633:6407', '198.51.100.7'],
+        ['0:0:0:0:0:ffff:c633:6407', '198.51.100.7'],
+    ])('counts IPv4 %s as %s', (address, network) => {
+        expect(visitorNetwork(address)).toBe(network);
+    });
+
+    it.each([
+        ['2001:db8:7:1::1', '2001:db8:7:1::/64'],
+        ['2001:0DB8:0007:0001:a:b:c:d', '2001:db8:7:1::/64'],
+        ['2001:db8::1', '2001:db8:0:0::/64'],
+        ['2001:db8:0:0:1::', '2001:db8:0:0::/64'],
+        ['fe80::1%eth0', 'fe80:0:0:0::/64'],
+        ['::1', '0:0:0:0::/64'],
+        ['::', '0:0:0:0::/64'],
+    ])('counts IPv6 %s by its /64 %s', (address, network) => {
+        expect(visitorNetwork(address)).toBe(network);
+    });
+
+    it('keeps text that is no address, so it still counts for itself', () => {
+        expect(visitorNetwork('unix:/tmp/socket')).toBe('unix:/tmp/socket');
     });
 });
