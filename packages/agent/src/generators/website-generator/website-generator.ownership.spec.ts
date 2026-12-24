@@ -739,7 +739,12 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
 
         await expect(
             service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
-        ).rejects.toBeInstanceOf(ConflictException);
+        ).rejects.toMatchObject({
+            response: expect.objectContaining({
+                code: 'website_repository_check_failed',
+                message: expect.stringContaining('(no answer from GitHub)'),
+            }),
+        });
         expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
         expect(works.update).not.toHaveBeenCalled();
         expect(gitFacade.push).not.toHaveBeenCalled();

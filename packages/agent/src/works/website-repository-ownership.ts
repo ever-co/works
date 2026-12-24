@@ -329,14 +329,15 @@ export async function decideExistingWebsiteRepository(
         // The id alone: a website the person renamed on GitHub is still the one this Work
         // created, and GitHub sends a write to the old name on to it. The delete wants the name too.
         const identity = await reads.identity(target.owner, target.repo);
-        if (identity && identity.id === recordedId) {
+        if (!identity) {
+            throw noAnswerFromGitHub();
+        }
+        if (identity.id === recordedId) {
             return { action: 'reuse', proven: true };
         }
         return {
             action: 'refuse',
-            reason: identity
-                ? `GitHub answers ${identity.fullName} (id ${identity.id}) for it, not the repository this Work created (id ${recordedId})`
-                : 'GitHub does not answer the repository this Work created',
+            reason: `GitHub answers ${identity.fullName} (id ${identity.id}) for it, not the repository this Work created (id ${recordedId})`,
         };
     }
 
@@ -482,10 +483,7 @@ export async function decideForwardedWebsiteName(
     }
     const identity = await reads.identity(target.owner, target.repo);
     if (!identity) {
-        return {
-            action: 'refuse',
-            reason: `GitHub leads that name on to ${answered} and does not say which repository that is`,
-        };
+        throw noAnswerFromGitHub();
     }
     if (identity.id === recordedId) {
         return { action: 'follow', id: recordedId };
@@ -618,6 +616,16 @@ function sameIdentity(
         identity.id === recordedId &&
         identity.fullName.toLowerCase() === target.fullName.toLowerCase()
     );
+}
+
+/**
+ * GitHub answered a name with a repository, then said nothing about it: not a refusal of this
+ * Work, a check without an answer (`website_repository_check_failed`).
+ */
+function noAnswerFromGitHub(): Error {
+    return Object.assign(new Error('GitHub did not say which repository the name is'), {
+        code: 'no answer from GitHub',
+    });
 }
 
 /** A short code for a failure, never its message (which may carry a URL or a token hint). */

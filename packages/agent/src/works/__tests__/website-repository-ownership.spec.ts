@@ -241,6 +241,12 @@ describe('decideExistingWebsiteRepository (a create FOUND the repository)', () =
         });
     });
 
+    it('fails as a check without an answer when GitHub answers nothing for the recorded website it found', async () => {
+        await expect(
+            decideExistingWebsiteRepository(work(), foundReads({ identity: null })),
+        ).rejects.toMatchObject({ code: 'no answer from GitHub' });
+    });
+
     it('reuses the website the person renamed on GitHub: the recorded id still answers', async () => {
         const decision = await decideExistingWebsiteRepository(work(), {
             ...foundReads(),
@@ -608,18 +614,10 @@ describe('decideForwardedWebsiteName (GitHub answers the name under another one)
         expect(read.earlierWebsite).not.toHaveBeenCalled();
     });
 
-    it('refuses when GitHub does not say which repository the name leads to', async () => {
-        const decision = await decideForwardedWebsiteName(
-            work(),
-            TARGET,
-            MOVED,
-            foundReads({ identity: null }),
-        );
-
-        expect(decision).toEqual({
-            action: 'refuse',
-            reason: `GitHub leads that name on to ${MOVED} and does not say which repository that is`,
-        });
+    it('fails as a check without an answer when GitHub does not say which repository the name leads to', async () => {
+        await expect(
+            decideForwardedWebsiteName(work(), TARGET, MOVED, foundReads({ identity: null })),
+        ).rejects.toMatchObject({ code: 'no answer from GitHub' });
     });
 
     it('fails loudly when GitHub cannot be asked', async () => {
