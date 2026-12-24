@@ -129,6 +129,7 @@ export function AllowlistManager({ initial }: Props) {
                         <input
                             value={packageName}
                             onChange={(e) => setPackageName(e.target.value)}
+                            dir="ltr"
                             placeholder="@some-vendor/cool-plugin"
                             className="mt-1 w-full rounded border border-gray-300 px-2 py-1 dark:border-gray-600 dark:bg-gray-800"
                         />
@@ -138,6 +139,7 @@ export function AllowlistManager({ initial }: Props) {
                         <input
                             value={versionRange}
                             onChange={(e) => setVersionRange(e.target.value)}
+                            dir="ltr"
                             placeholder="^2.0.0"
                             className="mt-1 w-full rounded border border-gray-300 px-2 py-1 dark:border-gray-600 dark:bg-gray-800"
                         />
@@ -194,8 +196,12 @@ export function AllowlistManager({ initial }: Props) {
                     ) : (
                         entries.map((row) => (
                             <tr key={row.id}>
-                                <td className="py-2 font-mono text-xs">{row.packageName}</td>
-                                <td className="py-2 font-mono text-xs">{row.versionRange}</td>
+                                <td className="py-2 font-mono text-xs">
+                                    <bdi dir="ltr">{row.packageName}</bdi>
+                                </td>
+                                <td className="py-2 font-mono text-xs">
+                                    <bdi dir="ltr">{row.versionRange}</bdi>
+                                </td>
                                 <td className="py-2">{row.source}</td>
                                 <td className="py-2">
                                     <button
