@@ -195,7 +195,7 @@ The CLI is spawned as a child process with:
 - `--max-turns` flag for conversation limit
 - `--max-budget-usd` flag for cost control
 - `--model` flag for model override
-- Working work set to the workspace
+- Working folder set to the workspace
 - stdout/stderr captured with `MAX_BUFFER_SIZE` limit
 - Graceful shutdown with `KILL_TIMEOUT_MS` timeout
 

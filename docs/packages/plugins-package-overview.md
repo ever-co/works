@@ -23,7 +23,7 @@ The `packages/plugins/` folder contains all first-party plugin implementations f
 
 ## Module Structure
 
-Each plugin follows a consistent work layout:
+Each plugin follows a consistent folder layout:
 
 ```
 packages/plugins/<plugin-name>/

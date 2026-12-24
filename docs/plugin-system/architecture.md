@@ -370,7 +370,7 @@ Measured with `bootstrap({ force: true })` over the real `packages/plugins` dire
 
 ### Discovery Paths
 
-The loader scans these works for plugin packages:
+The loader scans these folders for plugin packages:
 
 ```
 ./plugins

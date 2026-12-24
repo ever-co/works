@@ -131,7 +131,7 @@ z.object({
 
 ### Data Repository Updates
 
-Extracted items are written to the data repository using slugified names as work paths. Each item gets:
+Extracted items are written to the data repository using slugified names as folder paths. Each item gets:
 
 - A JSON data file with structured metadata
 - A markdown file with formatted content

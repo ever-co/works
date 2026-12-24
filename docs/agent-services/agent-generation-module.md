@@ -67,7 +67,7 @@ Each generation run creates a `WorkGenerationHistory` record with timestamps, st
 
 The lower-level orchestration service that manages pipeline execution for data generation:
 
-- **`initialize(work, user)`** -- set up a new data repository with config and work structure.
+- **`initialize(work, user)`** -- set up a new data repository with config and folder structure.
 - **`initializeWithImportedData(work, user, importData)`** -- initialize from imported data (used by the import system).
 - **`generate(work, user, options)`** -- run the generation pipeline, writing results to the data repository.
 - **`saveCategories(...)` / `saveTags(...)` / `saveCollections(...)`** -- persist taxonomy data to the data repository.

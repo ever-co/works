@@ -102,7 +102,7 @@ The analyzer classifies repositories by examining their contents:
 
 **Multi-file awesome list detection:**
 
-The analyzer also detects "multi-file" awesome lists where categories are split into subfolders, each with their own README. These are identified by 3+ work links in the main README.
+The analyzer also detects "multi-file" awesome lists where categories are split into subfolders, each with their own README. These are identified by 3+ folder links in the main README.
 
 #### `AwesomeReadmeParserService`
 

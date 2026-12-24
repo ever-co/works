@@ -231,7 +231,7 @@ An Awesome README is detected by heuristics — it must be a `README.md` file th
 - **Section headers** — H1, H2, or H3 markdown headers that organize content.
 - **Categorized links** — At least 5 list-style links (`- [Name](url) - Description`) across sections.
 
-Alternatively, a **multi-file awesome list** is detected when the README contains 3 or more links to internal works (`[Category](./subfolder/)`).
+Alternatively, a **multi-file awesome list** is detected when the README contains 3 or more links to internal folders (`[Category](./subfolder/)`).
 
 The detection algorithm ignores meta sections like "Contributing", "License", "Table of Contents", and "Authors" when counting category headers.
 
