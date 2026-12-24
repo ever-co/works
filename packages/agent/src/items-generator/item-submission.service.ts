@@ -18,15 +18,15 @@ import {
 import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
-import { canPushAgainAfterPull } from '../utils/git-push.utils';
+import {
+    type CheckoutChange,
+    commitAndPushChange,
+    commitAndPushOnce,
+} from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
-import { getErrorMessage } from '../utils/error.util';
 import { tagsAfterEdit } from './item-tags';
 
 const MAX_SLUG_VARIANTS = 100;
-
-/** Pushes of a new item in all, when the one before was refused because somebody pushed after the pull. */
-const PUSH_ATTEMPTS = 2;
 
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
@@ -66,26 +66,89 @@ function settingsFileWriterOf(settings: DataSettings): SettingsFileWriter {
 /** The item as written, under the slug it got. */
 type WrittenItem = { item: MutableItemData; replaced: boolean };
 
-/**
- * Where one try to publish an item left the checkout: the commit it started from, the branch it
- * committed on, the files and folders it wrote, from the root of the repository, and the commit
- * once it was made.
- */
-type ItemCommit = {
-    anchor: string | null;
-    branch: string | null;
-    touched: string[];
-    sha: string | null;
-    written: WrittenItem | null;
+/** The item was no longer in the checkout when it was to be removed or changed. */
+class ItemNotInCheckoutError extends Error {}
+
+/** The fields an update of an item writes, and what kind of change they make. */
+type ItemUpdate = {
+    updates: {
+        featured?: boolean;
+        order?: number;
+        tags?: ItemData['tags'];
+        source_url?: string;
+        health?: { status: 'unchecked' };
+        source_validation?: undefined;
+        markdown?: string;
+    };
+    sourceUrlChanged: boolean;
+    markdownChanged: boolean;
 };
 
-/**
- * Where the commit of a try whose push failed stands once it is taken back: `taken back` when the
- * checkout is where the try started; `built on` when somebody committed on top of it in the copy, a
- * reader's pull included, so it can only go out with their commit; `gone` when the copy no longer
- * holds it; `left` when that could not be told or the checkout could not be set back.
- */
-type CommitStanding = 'taken back' | 'built on' | 'gone' | 'left';
+/** What updating `existingItem` with `updateItemDto` changes in it. */
+function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): ItemUpdate {
+    const sourceUrlChanged =
+        updateItemDto.source_url !== undefined &&
+        updateItemDto.source_url !== existingItem.source_url;
+
+    // Use `typeof === 'string'` (not `!== undefined`) so a client
+    // sending `"markdown": null` does NOT slip into the write branch
+    // — `class-validator`'s `@IsOptional()` short-circuits on null,
+    // so the DTO accepts it, but `fs.writeFile(path, null)` would
+    // throw downstream. Codex P1 on PR #786.
+    const markdownChanged =
+        typeof updateItemDto.markdown === 'string' &&
+        updateItemDto.markdown !== existingItem.markdown;
+
+    const itemUpdates: ItemUpdate['updates'] = {};
+
+    if (updateItemDto.featured !== undefined) {
+        itemUpdates.featured = updateItemDto.featured;
+    }
+
+    if (updateItemDto.order !== undefined && updateItemDto.order !== null) {
+        itemUpdates.order = updateItemDto.order;
+    }
+
+    if (Array.isArray(updateItemDto.tags)) {
+        itemUpdates.tags = tagsAfterEdit(existingItem.tags, updateItemDto.tags);
+    }
+
+    if (updateItemDto.source_url !== undefined) {
+        itemUpdates.source_url = updateItemDto.source_url;
+    }
+
+    if (sourceUrlChanged) {
+        itemUpdates.health = { status: 'unchecked' };
+        itemUpdates.source_validation = undefined;
+    }
+
+    if (markdownChanged) {
+        itemUpdates.markdown = updateItemDto.markdown;
+    }
+
+    return { updates: itemUpdates, sourceUrlChanged, markdownChanged };
+}
+
+/** An item as an update wrote it, and what kind of change the update made. */
+type UpdatedItem = { item: ItemData } & Omit<ItemUpdate, 'updates'>;
+
+function updateCommitMessage(
+    name: string,
+    markdownChanged: boolean,
+    sourceUrlChanged: boolean,
+): string {
+    if (markdownChanged) {
+        return `Update ${name} content`;
+    }
+    if (sourceUrlChanged) {
+        return `Update ${name} source`;
+    }
+    return `Update ${name} metadata`;
+}
+
+function itemCommitMessage(written: WrittenItem): string {
+    return `Add ${written.item.name}`;
+}
 
 /** An address without the differences that never lead to another page. */
 function comparableUrl(value: string | undefined): string {
@@ -206,191 +269,37 @@ export class ItemSubmissionService {
     }
 
     /**
-     * Commit the item on the default branch and push it. A push refused because somebody pushed
-     * after the pull, or because the branch moved while the push was on its way, gets their commits
-     * pulled in and is tried once more, with the slug chosen again, so an item that took the same
-     * slug meanwhile keeps it. A commit whose push fails for good is taken back: the next push from
-     * this checkout would otherwise publish an item the person was told had failed. A commit that
-     * somebody built on in the copy cannot be taken back without theirs: it is pushed once more as it
-     * is, after a pull.
+     * The new item as a change of the checkout. Each try writes it to its own slug again, so after
+     * a refused push an item that took the same slug meanwhile keeps it.
      */
-    private async publishOnDefaultBranch(publication: ItemPublication): Promise<WrittenItem> {
-        for (let attempt = 1; ; attempt += 1) {
-            const anchor = await this.gitFacade.resolveRef(
-                publication.provider,
-                publication.dir,
-                'HEAD',
-            );
-            const branch = await this.gitFacade.getCurrentBranch(
-                publication.provider,
-                publication.dir,
-            );
-            const made: ItemCommit = { anchor, branch, touched: [], sha: null, written: null };
-            try {
-                return await this.commitAndPushItem(publication, made);
-            } catch (error) {
-                const standing = await this.takeBackCommit(publication, made);
-                const hasAttemptLeft = attempt < PUSH_ATTEMPTS;
-                const isMendedByPull = canPushAgainAfterPull(error);
-                const mayTryAgain = hasAttemptLeft && isMendedByPull;
-                const isLeft = standing === 'left';
-                if (!mayTryAgain || isLeft) {
-                    throw error;
-                }
-                const isBuiltOn = standing === 'built on';
-                if (isBuiltOn && made.written) {
-                    return await this.pushAgainUnderTheirs(publication, made.written);
-                }
-                await this.bringInOtherPushes(publication, made.anchor);
-            }
-        }
+    private itemChange(publication: ItemPublication): CheckoutChange<WrittenItem> {
+        return {
+            provider: publication.provider,
+            owner: publication.owner,
+            repo: publication.repo,
+            dir: publication.dir,
+            committer: publication.committer,
+            gitOptions: publication.gitOptions,
+            writeAndStage: (touched) => this.writeAndStageItem(publication, touched),
+            commitMessage: itemCommitMessage,
+            onNewCheckout: async (dir) => {
+                publication.dir = dir;
+                publication.data = await DataRepository.create(dir);
+            },
+        };
     }
 
     /**
-     * Put the checkout back where `made` started, what the try wrote only: whatever another caller of
-     * the shared copy has changed or staged meanwhile stays as it is. Nothing is touched when the
-     * branch is no longer where the item left it, because somebody committed after it: setting it
-     * back would drop their commit.
+     * Write the item and stage only what the call wrote, the item's folder and the default settings
+     * of a repository without them: what another writer of the shared copy has not committed yet
+     * stays out of the item's commit.
      */
-    private async takeBackCommit(
+    private async writeAndStageItem(
         publication: ItemPublication,
-        made: ItemCommit,
-    ): Promise<CommitStanding> {
-        try {
-            if (made.anchor === null) {
-                // A repository without a commit has nothing to go back to: its copy goes, and the
-                // next use clones it again.
-                await this.gitFacade.removeLocalDir(
-                    publication.provider,
-                    publication.owner,
-                    publication.repo,
-                );
-                return 'taken back';
-            }
-            const head = await this.gitFacade.resolveRef(
-                publication.provider,
-                publication.dir,
-                'HEAD',
-            );
-            const branch = await this.gitFacade.getCurrentBranch(
-                publication.provider,
-                publication.dir,
-            );
-            const isOnTheItemsBranch = branch !== null && branch === made.branch;
-            if (!isOnTheItemsBranch) {
-                this.leaveCommit(publication, 'its copy is on another branch now');
-                return 'left';
-            }
-            const itemsHead = made.sha ?? made.anchor;
-            const headIsTheItems = head === itemsHead;
-            if (!headIsTheItems) {
-                return await this.standingUnderAnotherHead(publication, made.sha, head);
-            }
-            const hasWritten = made.touched.length > 0;
-            if (hasWritten) {
-                await this.gitFacade.resetBranchTo(
-                    publication.provider,
-                    publication.dir,
-                    branch,
-                    made.anchor,
-                    made.touched,
-                );
-            }
-            return 'taken back';
-        } catch (error) {
-            this.logger.warn(
-                `Could not take back the unpublished commit in ${publication.dir}: ${getErrorMessage(error)}`,
-            );
-            return 'left';
-        }
-    }
-
-    /** Where the commit `sha` of a try stands when the copy's HEAD is another commit, `head`. */
-    private async standingUnderAnotherHead(
-        publication: ItemPublication,
-        sha: string | null,
-        head: string | null,
-    ): Promise<CommitStanding> {
-        if (sha === null || head === null) {
-            this.leaveCommit(publication, 'somebody committed after it');
-            return 'left';
-        }
-        const isInHistory = await this.gitFacade.isInHistoryOf(
-            publication.provider,
-            publication.dir,
-            sha,
-            head,
-        );
-        if (isInHistory === true) {
-            return 'built on';
-        }
-        if (isInHistory === false) {
-            return 'gone';
-        }
-        this.leaveCommit(publication, 'somebody committed after it');
-        return 'left';
-    }
-
-    private leaveCommit(publication: ItemPublication, reason: string): void {
-        this.logger.warn(`Left the unpublished commit of ${publication.dir} as it is: ${reason}.`);
-    }
-
-    /**
-     * Push once more a commit somebody built on in the copy, together with theirs, after pulling in
-     * what was pushed meanwhile. The item is not written again: it is in the copy's history already.
-     */
-    private async pushAgainUnderTheirs(
-        publication: ItemPublication,
-        written: WrittenItem,
+        touched: string[],
     ): Promise<WrittenItem> {
-        await this.gitFacade.pull(publication.dir, publication.committer, publication.gitOptions);
-        await this.gitFacade.push({ dir: publication.dir }, publication.gitOptions);
-        return written;
-    }
-
-    /** Bring in what was pushed after the checkout's pull, into a checkout taken back to `anchor`. */
-    private async bringInOtherPushes(
-        publication: ItemPublication,
-        anchor: string | null,
-    ): Promise<void> {
-        if (anchor !== null) {
-            await this.gitFacade.pull(
-                publication.dir,
-                publication.committer,
-                publication.gitOptions,
-            );
-            return;
-        }
-        publication.dir = await this.gitFacade.cloneOrPull(
-            { owner: publication.owner, repo: publication.repo, committer: publication.committer },
-            publication.gitOptions,
-        );
-        publication.data = await DataRepository.create(publication.dir);
-    }
-
-    /**
-     * Write the item to its own slug, with its markdown, then commit and push it. Only what the call
-     * wrote is staged, the item's folder and the default settings of a repository without them:
-     * what another writer of the shared copy has not committed yet stays out of the item's commit.
-     */
-    private async commitAndPushItem(
-        publication: ItemPublication,
-        made?: ItemCommit,
-    ): Promise<WrittenItem> {
-        const touched = made?.touched ?? [];
         const written = await this.writeItemFiles(publication, touched);
         await this.gitFacade.add(publication.provider, publication.dir, touched);
-        const sha = await this.gitFacade.commit(
-            publication.provider,
-            publication.dir,
-            `Add ${written.item.name}`,
-            publication.committer,
-        );
-        if (made) {
-            made.sha = sha;
-            made.written = written;
-        }
-        await this.gitFacade.push({ dir: publication.dir }, publication.gitOptions);
         return written;
     }
 
@@ -447,6 +356,31 @@ export class ItemSubmissionService {
     }
 
     /**
+     * Where the Work's data repository is cloned from: the work owner's credentials, since they set
+     * up the repositories, and the current user as committer, for attribution.
+     */
+    private dataCloneOf(work: Work, user: User) {
+        const workOwner = work.user as User;
+        const clone = {
+            owner: work.getRepoOwner(),
+            repo: work.getDataRepo(),
+            committer: work.resolveCommitter(user),
+        };
+        const gitOptions = {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
+        return { clone, gitOptions };
+    }
+
+    /** The copy of the Work's data repository that its submissions share, pulled. */
+    private pullSharedDataCheckout(work: Work, user: User): Promise<string> {
+        const { clone, gitOptions } = this.dataCloneOf(work, user);
+        return this.gitFacade.cloneOrPull(clone, gitOptions);
+    }
+
+    /**
      * Submit a single item to a work's data repo.
      *
      * Credential / attribution split: the **work owner's** git
@@ -500,22 +434,7 @@ export class ItemSubmissionService {
         submitItemDto: SubmitItemDto,
         itemData: MutableItemData,
     ): Promise<SubmitItemResponseDto> {
-        // Use work owner's credentials (they set up the repos)
-        // but use current user as committer for attribution
-        const workOwner = work.user as User;
-        const committer = work.resolveCommitter(user);
-
-        const repo = work.getDataRepo();
-        const owner = work.getRepoOwner();
-
-        const gitOptions = {
-            userId: workOwner.id,
-            providerId: work.gitProvider,
-            workId: work.id,
-        };
-
-        // Clone or pull the data repository
-        const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+        const dest = await this.pullSharedDataCheckout(work, user);
         const settings = await this.readDataConfig(dest);
         return this.submitInCheckout(work, user, submitItemDto, itemData, dest, settings);
     }
@@ -598,11 +517,12 @@ export class ItemSubmissionService {
                 workId: work.id,
             },
         };
+        const change = this.itemChange(publication);
         let written: WrittenItem;
         if (shouldCreatePR) {
-            written = await this.commitAndPushItem(publication);
+            written = await commitAndPushOnce(this.gitFacade, change);
         } else {
-            written = await this.publishOnDefaultBranch(publication);
+            written = await commitAndPushChange(this.gitFacade, change);
         }
         const { item: itemWithMarkdown, replaced } = written;
 
@@ -791,162 +711,8 @@ export class ItemSubmissionService {
         this.logger.debug(`Removing item for work: ${work.slug}, item slug: ${itemSlug}`);
 
         try {
-            // Use work owner's credentials (they set up the repos)
-            // but use current user as committer for attribution
-            const workOwner = work.user as User;
-            const committer = work.resolveCommitter(user);
-
-            const repo = work.getDataRepo();
-            const owner = work.getRepoOwner();
-
-            // Clone or pull the data repository
-            const dest = await this.gitFacade.cloneOrPull(
-                {
-                    owner,
-                    repo,
-                    committer,
-                },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            );
-
-            const data = await DataRepository.create(dest);
-
-            // Check if item exists
-            const itemExists = await data.itemExists(itemSlug);
-            if (!itemExists) {
-                return {
-                    status: 'error',
-                    slug: work.slug,
-                    item_name: 'Unknown',
-                    item_slug: itemSlug,
-                    message: `Item with slug '${itemSlug}' not found`,
-                };
-            }
-
-            // Get item details before removal for response
-            const itemData = await data.getItem(itemSlug);
-
-            if (!itemData) {
-                return {
-                    status: 'error',
-                    slug: work.slug,
-                    item_name: 'Unknown',
-                    item_slug: itemSlug,
-                    message: `Failed to retrieve item details for '${itemSlug}'`,
-                };
-            }
-
-            const shouldCreatePR = removeItemDto.create_pull_request === true;
-            const provider = work.gitProvider;
-            const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
-
-            let branchName: string | null = null;
-            if (shouldCreatePR) {
-                branchName = await this.gitFacade.switchBranch(
-                    provider,
-                    dest,
-                    `remove-${itemSlug}-${Date.now()}`,
-                    true,
-                );
-                this.logger.log(`Created and switched to new branch: ${branchName}`);
-            } else if (defaultBranch) {
-                await this.gitFacade.switchBranch(provider, dest, defaultBranch).catch((err) => {
-                    this.logger.error('Failed to switch to main branch', err);
-                    return null;
-                });
-            }
-
-            // Remove the item
-            const removed = await data.removeItem(itemSlug);
-            if (!removed) {
-                return {
-                    status: 'error',
-                    slug: work.slug,
-                    item_name: itemData.name,
-                    item_slug: itemSlug,
-                    message: `Failed to remove item '${itemSlug}'`,
-                };
-            }
-
-            // Commit changes
-            await this.gitFacade.addAll(provider, dest);
-            const commitMessage = removeItemDto.reason
-                ? `Remove ${itemData.name} - ${removeItemDto.reason}`
-                : `Remove ${itemData.name}`;
-            await this.gitFacade.commit(provider, dest, commitMessage, work.resolveCommitter(user));
-
-            // Push changes
-            await this.gitFacade.push(
-                { dir: dest },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            );
-
-            if (shouldCreatePR && branchName && defaultBranch) {
-                const prTitle = `Remove ${itemData.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
-                const prBody =
-                    `Remove item: ${itemData.name}\n\n` +
-                    `**Item Slug:** ${itemSlug}\n` +
-                    `**Source URL:** ${itemData.source_url}\n` +
-                    `**Category:** ${itemData.category}\n` +
-                    (removeItemDto.reason ? `**Reason:** ${removeItemDto.reason}\n` : '') +
-                    `\nGenerated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
-
-                const gateFailure = await this.withheldByGate(work, dest, branchName);
-                if (gateFailure) {
-                    return {
-                        status: 'error',
-                        slug: work.slug,
-                        item_name: itemData.name,
-                        item_slug: itemSlug,
-                        message: gateFailure,
-                    };
-                }
-
-                const pr = await this.gitFacade.createPullRequest(
-                    {
-                        owner,
-                        repo,
-                        head: branchName,
-                        base: defaultBranch,
-                        title: prTitle,
-                        body: prBody,
-                    },
-                    {
-                        userId: workOwner.id,
-                        providerId: work.gitProvider,
-                        workId: work.id,
-                    },
-                );
-
-                return {
-                    status: 'success',
-                    slug: work.slug,
-                    item_name: itemData.name,
-                    item_slug: itemSlug,
-                    message: `Item "${itemData.name}" removal has been submitted for review. PR #${pr.number} created.`,
-                    pr_number: pr.number,
-                    pr_url: pr.url,
-                    pr_branch_name: branchName,
-                    pr_title: prTitle,
-                    pr_body: prBody,
-                };
-            }
-
-            return {
-                status: 'success',
-                slug: work.slug,
-                item_name: itemData.name,
-                item_slug: itemSlug,
-                message: `Item "${itemData.name}" removed successfully.`,
-            };
+            const dest = await this.pullSharedDataCheckout(work, user);
+            return await this.removeInCheckout(work, user, removeItemDto, itemSlug, dest);
         } catch (error) {
             this.logger.error('Failed to remove item', error);
             return {
@@ -957,6 +723,169 @@ export class ItemSubmissionService {
                 message: error instanceof Error ? error.message : 'An unexpected error occurred',
             };
         }
+    }
+
+    /** Remove the item from `dest`, a checkout of the Work's data repository. */
+    private async removeInCheckout(
+        work: Work,
+        user: User,
+        removeItemDto: RemoveItemDto,
+        itemSlug: string,
+        dest: string,
+    ): Promise<RemoveItemResponseDto> {
+        const workOwner = work.user as User;
+        const repo = work.getDataRepo();
+        const owner = work.getRepoOwner();
+
+        const data = await DataRepository.create(dest);
+
+        // Check if item exists
+        const itemExists = await data.itemExists(itemSlug);
+        if (!itemExists) {
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: 'Unknown',
+                item_slug: itemSlug,
+                message: `Item with slug '${itemSlug}' not found`,
+            };
+        }
+
+        // Get item details before removal for response
+        const itemData = await data.getItem(itemSlug);
+
+        if (!itemData) {
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: 'Unknown',
+                item_slug: itemSlug,
+                message: `Failed to retrieve item details for '${itemSlug}'`,
+            };
+        }
+
+        const shouldCreatePR = removeItemDto.create_pull_request === true;
+        const provider = work.gitProvider;
+        const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
+
+        let branchName: string | null = null;
+        if (shouldCreatePR) {
+            branchName = await this.gitFacade.switchBranch(
+                provider,
+                dest,
+                `remove-${itemSlug}-${Date.now()}`,
+                true,
+            );
+            this.logger.log(`Created and switched to new branch: ${branchName}`);
+        } else if (defaultBranch) {
+            await this.gitFacade.switchBranch(provider, dest, defaultBranch).catch((err) => {
+                this.logger.error('Failed to switch to main branch', err);
+                return null;
+            });
+        }
+
+        const commitMessage = removeItemDto.reason
+            ? `Remove ${itemData.name} - ${removeItemDto.reason}`
+            : `Remove ${itemData.name}`;
+        const removal: CheckoutChange<void> = {
+            provider,
+            owner,
+            repo,
+            dir: dest,
+            committer: work.resolveCommitter(user),
+            gitOptions: {
+                userId: workOwner.id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            },
+            writeAndStage: async (touched) => {
+                touched.push(data.getItemFolder(itemSlug));
+                const removed = await data.removeItem(itemSlug);
+                if (!removed) {
+                    throw new ItemNotInCheckoutError();
+                }
+                await this.gitFacade.addAll(provider, dest, { paths: touched });
+            },
+            commitMessage: () => commitMessage,
+        };
+
+        try {
+            if (shouldCreatePR) {
+                await commitAndPushOnce(this.gitFacade, removal);
+            } else {
+                await commitAndPushChange(this.gitFacade, removal);
+            }
+        } catch (error) {
+            if (!(error instanceof ItemNotInCheckoutError)) {
+                throw error;
+            }
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: itemData.name,
+                item_slug: itemSlug,
+                message: `Failed to remove item '${itemSlug}'`,
+            };
+        }
+
+        if (shouldCreatePR && branchName && defaultBranch) {
+            const prTitle = `Remove ${itemData.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
+            const prBody =
+                `Remove item: ${itemData.name}\n\n` +
+                `**Item Slug:** ${itemSlug}\n` +
+                `**Source URL:** ${itemData.source_url}\n` +
+                `**Category:** ${itemData.category}\n` +
+                (removeItemDto.reason ? `**Reason:** ${removeItemDto.reason}\n` : '') +
+                `\nGenerated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
+
+            const gateFailure = await this.withheldByGate(work, dest, branchName);
+            if (gateFailure) {
+                return {
+                    status: 'error',
+                    slug: work.slug,
+                    item_name: itemData.name,
+                    item_slug: itemSlug,
+                    message: gateFailure,
+                };
+            }
+
+            const pr = await this.gitFacade.createPullRequest(
+                {
+                    owner,
+                    repo,
+                    head: branchName,
+                    base: defaultBranch,
+                    title: prTitle,
+                    body: prBody,
+                },
+                {
+                    userId: workOwner.id,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                },
+            );
+
+            return {
+                status: 'success',
+                slug: work.slug,
+                item_name: itemData.name,
+                item_slug: itemSlug,
+                message: `Item "${itemData.name}" removal has been submitted for review. PR #${pr.number} created.`,
+                pr_number: pr.number,
+                pr_url: pr.url,
+                pr_branch_name: branchName,
+                pr_title: prTitle,
+                pr_body: prBody,
+            };
+        }
+
+        return {
+            status: 'success',
+            slug: work.slug,
+            item_name: itemData.name,
+            item_slug: itemSlug,
+            message: `Item "${itemData.name}" removed successfully.`,
+        };
     }
 
     async updateItem(
@@ -990,222 +919,8 @@ export class ItemSubmissionService {
         this.logger.debug(`Updating item metadata for work: ${work.slug}, item slug: ${itemSlug}`);
 
         try {
-            // Use work owner's credentials (they set up the repos)
-            // but use current user as committer for attribution
-            const workOwner = work.user as User;
-            const committer = work.resolveCommitter(user);
-
-            const repo = work.getDataRepo();
-            const owner = work.getRepoOwner();
-
-            const dest = await this.gitFacade.cloneOrPull(
-                {
-                    owner,
-                    repo,
-                    committer,
-                },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            );
-
-            const data = await DataRepository.create(dest);
-
-            const existingItem = await data.getItem(itemSlug).catch(() => null);
-            if (!existingItem) {
-                return {
-                    status: 'error',
-                    slug: work.slug,
-                    item_name: 'Unknown',
-                    item_slug: itemSlug,
-                    message: `Item with slug '${itemSlug}' not found`,
-                };
-            }
-
-            const provider = work.gitProvider;
-            const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
-            const shouldCreatePR = updateItemDto.create_pull_request === true;
-
-            let branchName: string | null = null;
-            if (shouldCreatePR) {
-                branchName = await this.gitFacade.switchBranch(
-                    provider,
-                    dest,
-                    `update-${itemSlug}-${Date.now()}`,
-                    true,
-                );
-                this.logger.log(`Created and switched to new branch: ${branchName}`);
-            } else if (defaultBranch) {
-                await this.gitFacade.switchBranch(provider, dest, defaultBranch).catch((err) => {
-                    this.logger.error('Failed to switch to main branch', err);
-                    return null;
-                });
-            }
-
-            const sourceUrlChanged =
-                updateItemDto.source_url !== undefined &&
-                updateItemDto.source_url !== existingItem.source_url;
-
-            // Use `typeof === 'string'` (not `!== undefined`) so a client
-            // sending `"markdown": null` does NOT slip into the write branch
-            // — `class-validator`'s `@IsOptional()` short-circuits on null,
-            // so the DTO accepts it, but `fs.writeFile(path, null)` would
-            // throw downstream. Codex P1 on PR #786.
-            const markdownChanged =
-                typeof updateItemDto.markdown === 'string' &&
-                updateItemDto.markdown !== existingItem.markdown;
-
-            const itemUpdates: {
-                featured?: boolean;
-                order?: number;
-                tags?: ItemData['tags'];
-                source_url?: string;
-                health?: { status: 'unchecked' };
-                source_validation?: undefined;
-                markdown?: string;
-            } = {};
-
-            if (updateItemDto.featured !== undefined) {
-                itemUpdates.featured = updateItemDto.featured;
-            }
-
-            if (updateItemDto.order !== undefined && updateItemDto.order !== null) {
-                itemUpdates.order = updateItemDto.order;
-            }
-
-            if (Array.isArray(updateItemDto.tags)) {
-                itemUpdates.tags = tagsAfterEdit(existingItem.tags, updateItemDto.tags);
-            }
-
-            if (updateItemDto.source_url !== undefined) {
-                itemUpdates.source_url = updateItemDto.source_url;
-            }
-
-            if (sourceUrlChanged) {
-                itemUpdates.health = { status: 'unchecked' };
-                itemUpdates.source_validation = undefined;
-            }
-
-            if (markdownChanged) {
-                itemUpdates.markdown = updateItemDto.markdown;
-            }
-
-            const updatedItem = await data.updateItemMetadata(itemSlug, itemUpdates);
-
-            if (!updatedItem) {
-                return {
-                    status: 'error',
-                    slug: work.slug,
-                    item_name: 'Unknown',
-                    item_slug: itemSlug,
-                    message: `Failed to update item '${itemSlug}'`,
-                };
-            }
-
-            // The site renders from `data/<slug>/<slug>.md` (the YAML `markdown`
-            // field is only a fallback). Keep both channels in sync when the
-            // body changes so the next site generation picks up the edit.
-            if (markdownChanged) {
-                // `markdownChanged` is a `typeof === 'string'` check, so the
-                // non-null assertion is provably safe here (null is excluded).
-                await data.writeItemMarkdown(updatedItem, updateItemDto.markdown!);
-            }
-
-            await this.gitFacade.addAll(provider, dest);
-            const commitMessage = markdownChanged
-                ? `Update ${updatedItem.name} content`
-                : sourceUrlChanged
-                  ? `Update ${updatedItem.name} source`
-                  : `Update ${updatedItem.name} metadata`;
-            await this.gitFacade.commit(provider, dest, commitMessage, work.resolveCommitter(user));
-            await this.gitFacade.push(
-                { dir: dest },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            );
-
-            if (shouldCreatePR && branchName && defaultBranch) {
-                const prKind = markdownChanged
-                    ? 'Update content for'
-                    : sourceUrlChanged
-                      ? 'Update source for'
-                      : 'Update';
-                const prTitle = `${prKind} ${updatedItem.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
-                const prBodyKind = markdownChanged
-                    ? 'Update item content'
-                    : sourceUrlChanged
-                      ? 'Update item source'
-                      : 'Update item metadata';
-                const prBody =
-                    `${prBodyKind}: ${updatedItem.name}\n\n` +
-                    `**Item Slug:** ${itemSlug}\n` +
-                    `**Featured:** ${String(!!updatedItem.featured)}\n` +
-                    `**Order:** ${updatedItem.order ?? 'n/a'}\n` +
-                    `**Source URL:** ${updatedItem.source_url}\n` +
-                    (markdownChanged ? `**Content:** Updated (see diff)\n` : '') +
-                    `\nGenerated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
-
-                const gateFailure = await this.withheldByGate(work, dest, branchName);
-                if (gateFailure) {
-                    return {
-                        status: 'error',
-                        slug: work.slug,
-                        item_name: updatedItem.name,
-                        item_slug: itemSlug,
-                        message: gateFailure,
-                    };
-                }
-
-                const pr = await this.gitFacade.createPullRequest(
-                    {
-                        owner,
-                        repo,
-                        head: branchName,
-                        base: defaultBranch,
-                        title: prTitle,
-                        body: prBody,
-                    },
-                    {
-                        userId: workOwner.id,
-                        providerId: work.gitProvider,
-                        workId: work.id,
-                    },
-                );
-
-                return {
-                    status: 'success',
-                    slug: work.slug,
-                    item_name: updatedItem.name,
-                    item_slug: itemSlug,
-                    message: markdownChanged
-                        ? `Item "${updatedItem.name}" content update submitted. PR #${pr.number} created.`
-                        : sourceUrlChanged
-                          ? `Item "${updatedItem.name}" source update submitted. PR #${pr.number} created.`
-                          : `Item "${updatedItem.name}" metadata update submitted. PR #${pr.number} created.`,
-                    pr_number: pr.number,
-                    pr_url: pr.url,
-                    pr_branch_name: branchName,
-                    pr_title: prTitle,
-                    pr_body: prBody,
-                };
-            }
-
-            return {
-                status: 'success',
-                slug: work.slug,
-                item_name: updatedItem.name,
-                item_slug: itemSlug,
-                message: markdownChanged
-                    ? `Item "${updatedItem.name}" content updated.`
-                    : sourceUrlChanged
-                      ? `Item "${updatedItem.name}" source updated.`
-                      : `Item "${updatedItem.name}" metadata updated.`,
-            };
+            const dest = await this.pullSharedDataCheckout(work, user);
+            return await this.updateInCheckout(work, user, updateItemDto, itemSlug, dest);
         } catch (error) {
             this.logger.error('Failed to update item metadata', error);
             return {
@@ -1216,5 +931,204 @@ export class ItemSubmissionService {
                 message: error instanceof Error ? error.message : 'An unexpected error occurred',
             };
         }
+    }
+
+    /** Update the item in `dest`, a checkout of the Work's data repository. */
+    private async updateInCheckout(
+        work: Work,
+        user: User,
+        updateItemDto: UpdateItemDto,
+        itemSlug: string,
+        dest: string,
+    ): Promise<SubmitItemResponseDto> {
+        const workOwner = work.user as User;
+        const committer = work.resolveCommitter(user);
+        const repo = work.getDataRepo();
+        const owner = work.getRepoOwner();
+
+        const data = await DataRepository.create(dest);
+
+        const existingItem = await data.getItem(itemSlug).catch(() => null);
+        if (!existingItem) {
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: 'Unknown',
+                item_slug: itemSlug,
+                message: `Item with slug '${itemSlug}' not found`,
+            };
+        }
+
+        const provider = work.gitProvider;
+        const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
+        const shouldCreatePR = updateItemDto.create_pull_request === true;
+
+        let branchName: string | null = null;
+        if (shouldCreatePR) {
+            branchName = await this.gitFacade.switchBranch(
+                provider,
+                dest,
+                `update-${itemSlug}-${Date.now()}`,
+                true,
+            );
+            this.logger.log(`Created and switched to new branch: ${branchName}`);
+        } else if (defaultBranch) {
+            await this.gitFacade.switchBranch(provider, dest, defaultBranch).catch((err) => {
+                this.logger.error('Failed to switch to main branch', err);
+                return null;
+            });
+        }
+
+        // Each try works the update out against the item as the checkout holds it, so after a
+        // refused push the result is the same as if this request had come after the change pushed
+        // meanwhile: what that change set stays, and the source is checked again only when this
+        // update gives it another address.
+        const update: CheckoutChange<UpdatedItem> = {
+            provider,
+            owner,
+            repo,
+            dir: dest,
+            committer,
+            gitOptions: {
+                userId: workOwner.id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            },
+            writeAndStage: async (touched) => {
+                touched.push(data.getItemFolder(itemSlug));
+                const current = await data.getItem(itemSlug).catch(() => null);
+                if (!current) {
+                    throw new ItemNotInCheckoutError();
+                }
+                const change = itemUpdateFor(current, updateItemDto);
+                const written = await data.updateItemMetadata(itemSlug, change.updates);
+                if (!written) {
+                    throw new ItemNotInCheckoutError();
+                }
+
+                // The site renders from `data/<slug>/<slug>.md` (the YAML `markdown`
+                // field is only a fallback). Keep both channels in sync when the
+                // body changes so the next site generation picks up the edit.
+                if (change.markdownChanged) {
+                    // `markdownChanged` is a `typeof === 'string'` check, so the
+                    // non-null assertion is provably safe here (null is excluded).
+                    await data.writeItemMarkdown(written, updateItemDto.markdown!);
+                }
+
+                await this.gitFacade.addAll(provider, dest, { paths: touched });
+                return {
+                    item: written,
+                    sourceUrlChanged: change.sourceUrlChanged,
+                    markdownChanged: change.markdownChanged,
+                };
+            },
+            commitMessage: (updated) =>
+                updateCommitMessage(
+                    updated.item.name,
+                    updated.markdownChanged,
+                    updated.sourceUrlChanged,
+                ),
+        };
+
+        let updated: UpdatedItem;
+        try {
+            if (shouldCreatePR) {
+                updated = await commitAndPushOnce(this.gitFacade, update);
+            } else {
+                updated = await commitAndPushChange(this.gitFacade, update);
+            }
+        } catch (error) {
+            if (!(error instanceof ItemNotInCheckoutError)) {
+                throw error;
+            }
+            return {
+                status: 'error',
+                slug: work.slug,
+                item_name: 'Unknown',
+                item_slug: itemSlug,
+                message: `Failed to update item '${itemSlug}'`,
+            };
+        }
+        const updatedItem = updated.item;
+        const sourceUrlChanged = updated.sourceUrlChanged;
+        const markdownChanged = updated.markdownChanged;
+
+        if (shouldCreatePR && branchName && defaultBranch) {
+            const prKind = markdownChanged
+                ? 'Update content for'
+                : sourceUrlChanged
+                  ? 'Update source for'
+                  : 'Update';
+            const prTitle = `${prKind} ${updatedItem.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
+            const prBodyKind = markdownChanged
+                ? 'Update item content'
+                : sourceUrlChanged
+                  ? 'Update item source'
+                  : 'Update item metadata';
+            const prBody =
+                `${prBodyKind}: ${updatedItem.name}\n\n` +
+                `**Item Slug:** ${itemSlug}\n` +
+                `**Featured:** ${String(!!updatedItem.featured)}\n` +
+                `**Order:** ${updatedItem.order ?? 'n/a'}\n` +
+                `**Source URL:** ${updatedItem.source_url}\n` +
+                (markdownChanged ? `**Content:** Updated (see diff)\n` : '') +
+                `\nGenerated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
+
+            const gateFailure = await this.withheldByGate(work, dest, branchName);
+            if (gateFailure) {
+                return {
+                    status: 'error',
+                    slug: work.slug,
+                    item_name: updatedItem.name,
+                    item_slug: itemSlug,
+                    message: gateFailure,
+                };
+            }
+
+            const pr = await this.gitFacade.createPullRequest(
+                {
+                    owner,
+                    repo,
+                    head: branchName,
+                    base: defaultBranch,
+                    title: prTitle,
+                    body: prBody,
+                },
+                {
+                    userId: workOwner.id,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                },
+            );
+
+            return {
+                status: 'success',
+                slug: work.slug,
+                item_name: updatedItem.name,
+                item_slug: itemSlug,
+                message: markdownChanged
+                    ? `Item "${updatedItem.name}" content update submitted. PR #${pr.number} created.`
+                    : sourceUrlChanged
+                      ? `Item "${updatedItem.name}" source update submitted. PR #${pr.number} created.`
+                      : `Item "${updatedItem.name}" metadata update submitted. PR #${pr.number} created.`,
+                pr_number: pr.number,
+                pr_url: pr.url,
+                pr_branch_name: branchName,
+                pr_title: prTitle,
+                pr_body: prBody,
+            };
+        }
+
+        return {
+            status: 'success',
+            slug: work.slug,
+            item_name: updatedItem.name,
+            item_slug: itemSlug,
+            message: markdownChanged
+                ? `Item "${updatedItem.name}" content updated.`
+                : sourceUrlChanged
+                  ? `Item "${updatedItem.name}" source updated.`
+                  : `Item "${updatedItem.name}" metadata updated.`,
+        };
     }
 }
