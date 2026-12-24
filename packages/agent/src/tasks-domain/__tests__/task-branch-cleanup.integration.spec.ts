@@ -13,6 +13,7 @@ import {
     TaskStatus,
     type TaskLinkedPullRequest,
 } from '../../entities/task.entity';
+import type { GitFacadeUserAuth } from '../../facades/git.facade';
 import { TASK_BRANCH_SWEEP_LOCK_KEY, type TaskBranchSweepOptions } from '../task-branch-cleanup';
 import { TaskWorkspaceService } from '../task-workspace.service';
 
@@ -26,6 +27,7 @@ import { TaskWorkspaceService } from '../task-workspace.service';
 const hasGit = spawnSync('git', ['--version']).status === 0;
 
 const OWNER = '11111111-1111-4111-8111-111111111111';
+const OTHER_OWNER = '22222222-2222-4222-8222-222222222222';
 const WORK = '33333333-3333-4333-8333-333333333333';
 const STALE_DAYS = 14;
 const DAY = 24 * 60 * 60 * 1000;
@@ -124,8 +126,10 @@ interface PullRequest {
 class Provider {
     readonly repositories = new Map<string, RemoteRepository>();
     readonly pullRequests = new Map<string, PullRequest>();
-    /** Set to make every call fail, as an outage or a rate limit does. */
+    /** Set to make every call fail, as an outage does. */
     outage: Error | null = null;
+    /** Whose account has reached the request limit. */
+    readonly limitedUsers = new Set<string>();
     /** Set to make the provider refuse a delete. */
     deleteRefusal: Error | null = null;
     /** The connection cannot see any repository: GitHub answers "not found" to everything. */
@@ -135,31 +139,60 @@ class Provider {
     elapsedMs = 0;
     calls = 0;
 
-    private repository(owner: string, repo: string): RemoteRepository | null {
+    private repository(
+        owner: string,
+        repo: string,
+        options: GitFacadeUserAuth,
+    ): RemoteRepository | null {
         this.calls += 1;
         this.elapsedMs += this.msPerCall;
         if (this.outage) throw this.outage;
+        if (this.limitedUsers.has(options.userId)) this.answerAtLimit(options);
         if (this.blind) return null;
         return this.repositories.get(`${owner}/${repo}`) ?? null;
     }
 
+    /** As GitHub's client does: it tells only a caller that asked for it, and lets others wait. */
+    private answerAtLimit({ failFast }: GitFacadeUserAuth): never {
+        if (!failFast) throw new Error('the client would wait for an hour here');
+        throw Object.assign(new Error('API rate limit exceeded'), {
+            status: 403,
+            response: { headers: { 'x-ratelimit-remaining': '0' } },
+        });
+    }
+
     readonly facade = {
-        getRepository: async (owner: string, repo: string) =>
-            this.repository(owner, repo) ? { defaultBranch: 'main' } : null,
-        getCommitShaForRef: async (owner: string, repo: string, ref: string) =>
-            this.repository(owner, repo)?.head(`refs/${ref}`) ?? null,
+        getRepository: async (owner: string, repo: string, options: GitFacadeUserAuth) =>
+            this.repository(owner, repo, options) ? { defaultBranch: 'main' } : null,
+        getCommitShaForRef: async (
+            owner: string,
+            repo: string,
+            ref: string,
+            options: GitFacadeUserAuth,
+        ) => this.repository(owner, repo, options)?.head(`refs/${ref}`) ?? null,
         isAncestorCommit: async (
             owner: string,
             repo: string,
             ancestorSha: string,
             descendantSha: string,
-        ) => this.repository(owner, repo)?.contains(ancestorSha, descendantSha) ?? null,
-        getPullRequest: async (owner: string, repo: string, prNumber: number) =>
-            this.repository(owner, repo)
+            options: GitFacadeUserAuth,
+        ) => this.repository(owner, repo, options)?.contains(ancestorSha, descendantSha) ?? null,
+        getPullRequest: async (
+            owner: string,
+            repo: string,
+            prNumber: number,
+            options: GitFacadeUserAuth,
+        ) =>
+            this.repository(owner, repo, options)
                 ? (this.pullRequests.get(`${owner}/${repo}#${prNumber}`) ?? null)
                 : null,
-        deleteBranch: async (owner: string, repo: string, branch: string) => {
-            const repository = this.repository(owner, repo);
+        deleteBranch: async (
+            owner: string,
+            repo: string,
+            branch: string,
+            options: GitFacadeUserAuth,
+        ) => {
+            const repository = this.repository(owner, repo, options);
             if (!repository) throw new Error('Not Found');
             if (this.deleteRefusal) throw this.deleteRefusal;
             repository.deleteBranch(branch);
@@ -369,7 +402,7 @@ class Provider {
     describe('when the provider does not help', () => {
         it('keeps the branch through an outage and cleans it up the next night', async () => {
             const task = await saveTask();
-            provider.outage = new Error('API rate limit exceeded');
+            provider.outage = new Error('Bad gateway');
 
             await expect(sweep()).resolves.toEqual({ cleaned: 0 });
             expect((await readTask(task)).branchState).toBe('pushed');
@@ -448,15 +481,42 @@ class Provider {
             await expect(sweepCall(1)).resolves.toMatchObject({ looked: 1 });
         });
 
-        it('stops at once when the provider limits requests, and goes on the next night', async () => {
+        it('asks nothing more for an account at its request limit, and goes on the next night', async () => {
             await saveTasks(3);
-            provider.outage = Object.assign(new Error('API rate limit exceeded'), { status: 429 });
+            provider.limitedUsers.add(OWNER);
 
-            await expect(sweepCall()).resolves.toMatchObject({ looked: 1, isFinished: true });
+            const { startedAt, ...first } = await sweepCall();
+            expect(first).toEqual({ cleaned: 0, looked: 1, isFinished: false });
+            await expect(sweepCall(0, { startedAt })).resolves.toMatchObject({
+                looked: 0,
+                isFinished: true,
+            });
             expect(provider.calls).toBe(1);
 
-            provider.outage = null;
+            provider.limitedUsers.clear();
             await expect(sweepCall(1)).resolves.toMatchObject({ cleaned: 3, looked: 3 });
+        });
+
+        it('cleans up for the other accounts when one is at its request limit', async () => {
+            await saveTasks(3);
+            const branchRef = 'task/t-9-add-filters';
+            primary.branchFromMain(branchRef);
+            const other = await saveTask({ slug: 'T-9', userId: OTHER_OWNER, branchRef });
+            await tasks.recordBranchCleanupCheck(other.id, {
+                branchCleanupCheckedAt: new Date(Date.now() - DAY),
+                branchCleanupFailedAt: new Date(Date.now() - DAY),
+            });
+            provider.limitedUsers.add(OWNER);
+
+            const first = await sweepCall(0, { limit: 3 });
+            expect(first).toMatchObject({ cleaned: 0, looked: 1, isFinished: false });
+            const { startedAt } = first;
+            const second = await sweepCall(0, { limit: 2, startedAt });
+            expect(second).toMatchObject({ cleaned: 1, looked: 1, isFinished: true });
+
+            expect(primary.has(branchRef)).toBe(false);
+            expect(primary.has(BRANCH)).toBe(true);
+            expect((await readTask(other)).branchState).toBe('cleaned');
         });
 
         it('is left to the run that is already at it', async () => {
