@@ -15,6 +15,7 @@ import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
 import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
+import { failureWithoutReason, type FailureWithoutReason } from './answer-without-reason';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
 
 export class ApiResponseError extends Error {
@@ -23,8 +24,9 @@ export class ApiResponseError extends Error {
         public readonly statusCode: number,
         public readonly code?: string,
         public readonly details?: Record<string, unknown>,
+        options?: ErrorOptions,
     ) {
-        super(message);
+        super(message, options);
         this.name = 'ApiResponseError';
     }
 }
@@ -137,6 +139,15 @@ async function withNoAnswerText(
 }
 
 /**
+ * The text for a failure without a reason. A change may have been made although the server failed,
+ * so its text asks to look first.
+ */
+function textKeyOf(failure: FailureWithoutReason, changesNothing: boolean) {
+    if (changesNothing) return failure;
+    return `${failure}ToChange` as const;
+}
+
+/**
  * Calls the API for the person of this request.
  *
  * @throws ApiResponseError when the API refuses, NoAnswerError when it does not answer.
@@ -145,18 +156,20 @@ export async function serverFetch<T>(
     endpoint: string,
     { changesNothing, ...options }: ServerFetchOptions = {},
 ): Promise<T> {
+    const method = (options.method ?? 'GET').toUpperCase();
+    const isReading = READING_METHODS.includes(method);
+    const leavesAllAsItIs = isReading || changesNothing === true;
     try {
-        return await callApi<T>(endpoint, options);
+        return await callApi<T>(endpoint, options, leavesAllAsItIs);
     } catch (error) {
-        const method = (options.method ?? 'GET').toUpperCase();
-        const isReading = READING_METHODS.includes(method);
-        throw await withNoAnswerText(error, method, isReading || changesNothing === true);
+        throw await withNoAnswerText(error, method, leavesAllAsItIs);
     }
 }
 
 async function callApi<T>(
     endpoint: string,
     options: Omit<ServerFetchOptions, 'changesNothing'>,
+    changesNothing: boolean,
 ): Promise<T> {
     const requestHeaders = await headers();
     const {
@@ -293,11 +306,29 @@ async function callApi<T>(
             statusText: response.statusText,
         });
 
-        throw new ApiResponseError(
+        const apiError = new ApiResponseError(
             errorMessage || apiErro,
             response.status,
             errorCode,
             errorDetails,
+        );
+        const failure = failureWithoutReason({
+            status: response.status,
+            statusText: response.statusText,
+            message: errorMessage,
+            code: errorCode,
+        });
+        if (!failure) throw apiError;
+
+        // An answer that could be read is in the log already.
+        if (!errorDetails) console.error('API Error:', apiError);
+
+        throw new ApiResponseError(
+            t(textKeyOf(failure, changesNothing)),
+            response.status,
+            errorCode,
+            errorDetails,
+            { cause: apiError },
         );
     }
 

@@ -15853,6 +15853,8 @@
             "unexpected": "Une erreur serveur inattendue s'est produite.",
             "noAnswer": "Le serveur n'a pas répondu. Réessayez dans un instant.",
             "noAnswerToChange": "Le serveur n'a pas répondu. Vérifiez si votre modification est là avant de réessayer.",
+            "serverFailed": "Quelque chose s'est mal passé sur le serveur. Réessayez dans un instant.",
+            "serverFailedToChange": "Quelque chose s'est mal passé sur le serveur. Vérifiez si votre modification est là avant de réessayer.",
             "apiError": "Erreur API : {status} {statusText}",
             "loginFailed": "Échec de la connexion",
             "registerFailed": "Échec de l'inscription",

@@ -15854,6 +15854,8 @@
             "unexpected": "Onverwachte serverfout opgetreden.",
             "noAnswer": "De server reageerde niet. Probeer het over een ogenblik opnieuw.",
             "noAnswerToChange": "De server reageerde niet. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
+            "serverFailed": "Er is iets misgegaan op de server. Probeer het over een ogenblik opnieuw.",
+            "serverFailedToChange": "Er is iets misgegaan op de server. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
             "apiError": "API-fout: {status} {statusText}",
             "loginFailed": "Inloggen mislukt",
             "registerFailed": "Registreren mislukt",
