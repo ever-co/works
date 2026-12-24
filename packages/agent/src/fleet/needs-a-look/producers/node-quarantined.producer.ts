@@ -39,6 +39,14 @@ export function nodeQuarantinedItems(
                 ? `${node.name} stopped itself: ${reason}`
                 : `${node.name} stopped itself`,
             detail: `On ${node.name}, after checking that no earlier job is still running there, run: ${FLEET_NODE_CLEAR_QUARANTINE_COMMAND}`,
+            message: {
+                code: 'quarantined',
+                facts: {
+                    name: node.name,
+                    reason: state.params.reason,
+                    command: FLEET_NODE_CLEAR_QUARANTINE_COMMAND,
+                },
+            },
             action: { label: 'Show command', route: computerRoute(node.id) },
             since: firstInstant(context.now, node.workerStateChangedAt, node.lastHeartbeatAt),
         });

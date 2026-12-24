@@ -234,7 +234,7 @@ export function FolderPickerDialog({
                                         style={
                                             option.kind === 'folder'
                                                 ? {
-                                                      paddingLeft: `${0.5 + (option.depth - 1) * 1}rem`,
+                                                      paddingInlineStart: `${0.5 + (option.depth - 1) * 1}rem`,
                                                   }
                                                 : undefined
                                         }

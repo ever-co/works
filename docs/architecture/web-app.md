@@ -95,17 +95,22 @@ The work layout loads the work entity and provides it to all child pages via `Wo
 
 ## Middleware
 
-The `proxy.ts` file exports the Next.js middleware function, handling three concerns in sequence:
+The `proxy.ts` file exports the Next.js middleware function. A page request goes through these steps:
 
-1. **Internationalization** -- `next-intl/middleware` rewrites URLs to include the locale prefix and sets locale cookies.
-2. **Public route check** -- routes in `PUBLIC_ROUTES` (auth pages, static pages) bypass authentication.
-3. **Authentication gate** -- reads the encrypted auth cookie via `getAuthFromCookie()`. Unauthenticated requests are redirected to `/login`.
+1. **Old addresses** -- a `/<locale>/...` link from before is redirected to the address without the locale.
+2. **Workspace** -- the address decides the workspace. An `/org/<slug>` prefix is taken off for the internal route match only.
+3. **Internationalization** -- `next-intl/middleware` picks the locale from the `NEXT_LOCALE` cookie or the browser's language and rewrites the request internally. The address in the browser carries no locale.
+4. **Public route check** -- routes in `PUBLIC_ROUTES` (auth pages, static pages) bypass authentication.
+5. **Authentication gate** -- reads the encrypted auth cookie via `getAuthFromRequest()`. Unauthenticated requests are redirected to `/login`.
+6. **Last workspace** -- a signed-in visit to `/` or `/dashboard` from outside the app opens the workspace the person last picked.
 
-The middleware matcher ensures only page routes are processed:
+Every response also gets the security headers. [Middleware and Proxy](../web-dashboard/overview.md#middleware-and-proxy) says more about the single steps.
+
+The matcher leaves out API routes, Next.js internals and static files. An address ending in `.md` is a Knowledge Base document, so it is a page and goes through:
 
 ```typescript
 export const config = {
-	matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)'
+	matcher: '/((?!api|trpc|_next|_vercel|.*\\.(?!md$)[^/]*$).*)'
 };
 ```
 

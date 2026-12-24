@@ -5,7 +5,7 @@ import type {
     ImportPreview,
     ImportResult,
 } from '@/lib/api/account-transfer.types';
-import type { AccountImportAnswer } from './account-import.shared';
+import { isGatewayStatus, type AccountImportAnswer } from './account-import.shared';
 
 /**
  * Browser side of the import: POST to the route handlers (not server actions,
@@ -23,14 +23,19 @@ async function post<T>(step: 'preview' | 'apply', body: unknown): Promise<Accoun
         });
         const json = (await res.json().catch(() => null)) as AccountImportAnswer<T> | null;
         if (json && typeof json === 'object' && 'success' in json) return json;
-        return { success: false, data: null, error: `HTTP ${res.status}` };
+        return withoutAnswer(`HTTP ${res.status}`, isGatewayStatus(res.status));
     } catch (error) {
-        return {
-            success: false,
-            data: null,
-            error: error instanceof Error ? error.message : 'Network error',
-        };
+        const message = error instanceof Error ? error.message : 'Network error';
+        return withoutAnswer(message, true);
     }
+}
+
+/** A failure that is not an answer of the import, marked `unanswered` when no answer came back. */
+function withoutAnswer<T>(error: string, unanswered: boolean): AccountImportAnswer<T> {
+    if (unanswered) {
+        return { success: false, data: null, error, unanswered: true };
+    }
+    return { success: false, data: null, error };
 }
 
 export function previewAccountImport(payload: AccountExportPayload) {

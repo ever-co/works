@@ -213,4 +213,46 @@ describe('account import route handlers (large exports, not a server action)', (
             error: 'Slug conflict check failed',
         });
     });
+
+    it('says no answer came back when the apply call gets none, so the import may still run', async () => {
+        const apply = () =>
+            handleAccountImport(post({ payload: exportOf(), resolutions: [] }), 'apply');
+        const unanswered = {
+            success: false,
+            data: null,
+            error: 'No answer from the API',
+            unanswered: true,
+        };
+
+        applyImport.mockRejectedValue(new TypeError('fetch failed'));
+        expect(await (await apply()).json()).toEqual(unanswered);
+
+        applyImport.mockRejectedValue(
+            Object.assign(new Error('<html>Gateway Timeout</html>'), { statusCode: 504 }),
+        );
+        expect(await (await apply()).json()).toEqual(unanswered);
+    });
+
+    it("keeps the API's own failure answers, and a preview without an answer, as before", async () => {
+        applyImport.mockRejectedValue(
+            Object.assign(new Error('Import failed'), { statusCode: 500 }),
+        );
+        const applied = await handleAccountImport(
+            post({ payload: exportOf(), resolutions: [] }),
+            'apply',
+        );
+        expect(await applied.json()).toEqual({
+            success: false,
+            data: null,
+            error: 'Import failed',
+        });
+
+        previewImport.mockRejectedValue(new TypeError('fetch failed'));
+        const previewed = await handleAccountImport(post({ payload: exportOf() }), 'preview');
+        expect(await previewed.json()).toEqual({
+            success: false,
+            data: null,
+            error: 'fetch failed',
+        });
+    });
 });

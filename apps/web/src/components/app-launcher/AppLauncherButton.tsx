@@ -726,7 +726,7 @@ export function AppLauncherButton({
                     data-testid="app-launcher-empty-action-error"
                     className={cn(
                         'absolute top-full z-50 mt-1 w-max max-w-64 rounded-md border border-border bg-surface px-2 py-1 text-xs text-text-secondary shadow-sm dark:border-border-dark dark:bg-surface-dark dark:text-text-secondary-dark',
-                        variant === 'header' ? 'right-0' : 'left-0',
+                        variant === 'header' ? 'end-0' : 'start-0',
                     )}
                 >
                     {t('emptyActionFailed')}

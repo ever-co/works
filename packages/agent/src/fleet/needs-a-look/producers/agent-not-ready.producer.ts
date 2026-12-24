@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import {
     FLEET_LOCAL_AI_COMPLETIONS_CAPABILITY,
+    type AgentNotReadyNext,
     type FleetAgentReadinessEntry,
     type FleetNodeView,
     type NeedsALookItem,
@@ -25,60 +26,83 @@ function clause(names: readonly string[], singular: string, plural: string): str
     return `${joinNames(names)} ${names.length > 1 ? plural : singular}`;
 }
 
+type AgentProblem =
+    | 'notInstalled'
+    | 'sessionExpired'
+    | 'signedOut'
+    | 'accessDenied'
+    | 'limitReached'
+    | 'tooOld'
+    | 'unsupported';
+
+type AgentNamesByProblem = Partial<Record<AgentProblem, string[]>>;
+
 /**
- * The sentence for the per-agent rows. The wording comes from the row's
- * `status` and `reasonCode` (closed sets), never from the row's `reason`, the
+ * The names of the Agent CLIs under what keeps each from running. Decided by the
+ * row's `status` and `reasonCode` (closed sets), never by the row's `reason`, the
  * account label or anything else the node sent, so no line of CLI output and
  * no account email can reach the feed.
  */
-function agentNotReadyTitle(nodeName: string, agents: readonly FleetAgentReadinessEntry[]): string {
-    const notInstalled: string[] = [];
-    const expired: string[] = [];
-    const signedOut: string[] = [];
-    const denied: string[] = [];
-    const limited: string[] = [];
-    const tooOld: string[] = [];
-    const unsupported: string[] = [];
+function agentNamesByProblem(agents: readonly FleetAgentReadinessEntry[]): AgentNamesByProblem {
+    const names: AgentNamesByProblem = {};
     for (const agent of agents) {
-        const name = cliDisplayName(agent.provider);
-        switch (agent.status) {
-            case 'not_installed':
-                notInstalled.push(name);
-                break;
-            case 'not_signed_in':
-                (agent.reasonCode === 'session_expired' ? expired : signedOut).push(name);
-                break;
-            case 'access_denied':
-                denied.push(name);
-                break;
-            case 'limit_reached':
-                limited.push(name);
-                break;
-            case 'unsupported':
-                (agent.reasonCode === 'cli_too_old' ? tooOld : unsupported).push(name);
-                break;
-            default:
-                break;
-        }
+        const problem = agentProblem(agent);
+        if (!problem) continue;
+        const known = names[problem] ?? [];
+        names[problem] = [...known, cliDisplayName(agent.provider)];
     }
+    return names;
+}
+
+function agentProblem(agent: FleetAgentReadinessEntry): AgentProblem | null {
+    switch (agent.status) {
+        case 'not_installed':
+            return 'notInstalled';
+        case 'not_signed_in':
+            return agent.reasonCode === 'session_expired' ? 'sessionExpired' : 'signedOut';
+        case 'access_denied':
+            return 'accessDenied';
+        case 'limit_reached':
+            return 'limitReached';
+        case 'unsupported':
+            return agent.reasonCode === 'cli_too_old' ? 'tooOld' : 'unsupported';
+        default:
+            return null;
+    }
+}
+
+function agentNotReadyTitle(nodeName: string, names: AgentNamesByProblem): string {
+    const {
+        notInstalled = [],
+        sessionExpired = [],
+        signedOut = [],
+        accessDenied = [],
+        limitReached = [],
+        tooOld = [],
+        unsupported = [],
+    } = names;
     const clauses: string[] = [];
     if (notInstalled.length) {
         clauses.push(clause(notInstalled, 'is not installed', 'are not installed'));
     }
-    if (expired.length) {
+    if (sessionExpired.length) {
         clauses.push(
-            clause(expired, 'is signed out (session expired)', 'are signed out (session expired)'),
+            clause(
+                sessionExpired,
+                'is signed out (session expired)',
+                'are signed out (session expired)',
+            ),
         );
     }
     if (signedOut.length) clauses.push(clause(signedOut, 'is signed out', 'are signed out'));
-    if (denied.length) {
+    if (accessDenied.length) {
         clauses.push(
-            clause(denied, 'has no access (access denied)', 'have no access (access denied)'),
+            clause(accessDenied, 'has no access (access denied)', 'have no access (access denied)'),
         );
     }
-    if (limited.length) {
+    if (limitReached.length) {
         clauses.push(
-            clause(limited, 'has reached its usage limit', 'have reached their usage limit'),
+            clause(limitReached, 'has reached its usage limit', 'have reached their usage limit'),
         );
     }
     if (tooOld.length) {
@@ -107,18 +131,25 @@ function isUsageLimit(agent: FleetAgentReadinessEntry): boolean {
     return agent.status === 'limit_reached' && agent.reasonCode === 'usage_limit';
 }
 
-/** What to do, by the causes found. One fixed sentence each; never the node's own text. */
-function agentNotReadyDetail(agents: readonly FleetAgentReadinessEntry[]): string {
+function agentNotReadyNext(agents: readonly FleetAgentReadinessEntry[]): AgentNotReadyNext {
     if (agents.every((agent) => agent.status === 'not_installed' || isUndrivable(agent))) {
-        return 'Install an Agent CLI on this computer; until then it takes no Agent tasks.';
+        return 'install';
     }
     if (
         agents.some((agent) => agent.status === 'not_signed_in' || agent.status === 'access_denied')
     ) {
-        return 'Sign an Agent CLI in again, or install one, on this computer; until then it takes no Agent tasks.';
+        return 'sign-in';
     }
-    return 'Open this computer to see what each Agent CLI needs; until then it takes no Agent tasks.';
+    return 'open';
 }
+
+/** What to do, by the causes found. One fixed sentence each; never the node's own text. */
+const NEXT_SENTENCES: Readonly<Record<AgentNotReadyNext, string>> = {
+    install: 'Install an Agent CLI on this computer; until then it takes no Agent tasks.',
+    'sign-in':
+        'Sign an Agent CLI in again, or install one, on this computer; until then it takes no Agent tasks.',
+    open: 'Open this computer to see what each Agent CLI needs; until then it takes no Agent tasks.',
+};
 
 /**
  * `agent-not-ready` — one `warn` item for an online computer whose own Agent
@@ -179,13 +210,17 @@ export function agentNotReadyItems(
             .map((agent) => agent.lastFailureAt)
             .filter((at): at is string => typeof at === 'string' && Number.isFinite(Date.parse(at)))
             .sort((a, b) => Date.parse(a) - Date.parse(b));
+        const name = node.name || node.id;
+        const names = agentNamesByProblem(unready);
+        const next = agentNotReadyNext(unready);
         items.push({
             id: `agent-not-ready:${node.id}`,
             nodeId: node.id,
             severity: 'warn',
             kind: 'agent-not-ready',
-            title: agentNotReadyTitle(node.name || node.id, unready),
-            detail: agentNotReadyDetail(unready),
+            title: agentNotReadyTitle(name, names),
+            detail: NEXT_SENTENCES[next],
+            message: { code: 'agent-not-ready', facts: { name, next, ...names } },
             action: { label: 'Open', route: computerRoute(node.id) },
             since: firstInstant(context.now, proven[0], node.createdAt, readiness.at),
         });

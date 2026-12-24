@@ -2068,8 +2068,8 @@
                 "noIdeas": "Bạn chưa có ý tưởng nào. Hãy thêm một ý tưởng để giới hạn phạm vi Agent tại đây.",
                 "templateStepTitle": "Bắt đầu từ mẫu (tùy chọn)",
                 "startFromScratch": "Bắt đầu từ đầu",
-                "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi toàn bộ tenant.",
-                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi toàn bộ tenant để tiếp tục."
+                "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi “Không gian làm việc”.",
+                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi “Không gian làm việc” để tiếp tục."
             },
             "settings": {
                 "identity": {
@@ -2190,7 +2190,7 @@
                 "capHint": "Các lần chạy bắt đầu sau khi chi tiêu của Agent này đạt hạn mức sẽ bị dừng cho đến khi kỳ tiếp theo bắt đầu.",
                 "saveCap": "Lưu hạn mức",
                 "removeCap": "Xóa hạn mức",
-                "capInvalid": "Nhập số tiền từ 0 trở lên, ví dụ 50.00.",
+                "capInvalid": "Nhập số tiền từ 0 trở lên, ví dụ 50,00.",
                 "capSaved": "Đã lưu hạn mức chi tiêu",
                 "capRemoved": "Đã xóa hạn mức chi tiêu",
                 "capSaveFailed": "Không thể lưu hạn mức chi tiêu. Hãy thử lại.",
@@ -3053,7 +3053,8 @@
                 "openAgent": "Mở Agent này",
                 "extraRepos": "Kho lưu trữ bổ sung",
                 "extraReposUpdateError": "Không thể cập nhật các kho lưu trữ bổ sung",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Không thể gửi tin nhắn, hãy thử lại."
             },
             "recurring": {
                 "section": "Lên lịch định kỳ",
@@ -5495,7 +5496,8 @@
                     "tasks": "Task",
                     "taskChat": "Chuỗi trò chuyện của Task",
                     "taskChatNote": "Chuỗi trò chuyện có thể làm dung lượng tăng lên nhiều. Chỉ bật khi bạn thật sự cần.",
-                    "knowledgeBaseNote": "Tài liệu trong Cơ sở tri thức không có trong bản xuất."
+                    "knowledgeBaseNote": "Tài liệu trong Cơ sở tri thức không có trong bản xuất.",
+                    "knowledgeBaseSyncNote": "Tài liệu trong Cơ sở tri thức không có trong bản đồng bộ."
                 },
                 "exportButton": "Xuất dữ liệu",
                 "exporting": "Đang xuất...",
@@ -5520,6 +5522,8 @@
                     "agents": "Agent",
                     "skills": "Skill",
                     "tasks": "Task",
+                    "willBeSkipped": "{count} sẽ bị bỏ qua",
+                    "skippedReason": "Agent hoặc Skill sẽ bị bỏ qua khi tài khoản của bạn đã dùng tên ngắn của nó. Skill chỉ thuộc về một phần của tài khoản, chẳng hạn một Work, cũng bị bỏ qua.",
                     "version": "Phiên bản định dạng",
                     "missingPlugins": "Các plugin này chưa được cài đặt và sẽ bị bỏ qua",
                     "conflicts": "Xung đột Slug",
@@ -5535,6 +5539,7 @@
                     "importSuccess": "Nhập dữ liệu thành công",
                     "importFailed": "Nhập hoàn tất với lỗi",
                     "importError": "Không thể nhập dữ liệu",
+                    "applyUnanswered": "Máy chủ không phản hồi. Quá trình nhập có thể vẫn đang chạy: hãy kiểm tra Works và Task của bạn trước khi nhập lại tệp này.",
                     "cancel": "Hủy",
                     "done": "Xong",
                     "validationErrors": "Lỗi xác thực",
@@ -7651,7 +7656,16 @@
                 "warningsTitle": "Hoàn thành với cảnh báo",
                 "viewDetails": "Xem chi tiết tạo",
                 "syncErrorLabel": "Lỗi đồng bộ hóa",
-                "syncErrorTitle": "Đồng bộ hóa cấu hình thất bại"
+                "syncErrorTitle": "Đồng bộ hóa cấu hình thất bại",
+                "actions": {
+                    "configureAi": "Cấu hình nhà cung cấp AI",
+                    "connectGithub": "Kết nối GitHub",
+                    "updateGit": "Đổi cài đặt Git",
+                    "viewBudgets": "Xem mức sử dụng và ngân sách",
+                    "openPlugins": "Đến trang plugin"
+                },
+                "copy": "Sao chép lỗi",
+                "copied": "Đã sao chép!"
             }
         },
         "workList": {
@@ -8805,6 +8819,14 @@
                         "rowErrors": "Lỗi theo từng hàng",
                         "rowError": "<strong>Hàng {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Xuất",
+                    "exporting": "Đang xuất…",
+                    "downloadingCsv": "Đang tải CSV…",
+                    "downloadingExcel": "Đang tải Excel…",
+                    "failed": "Xuất thất bại",
+                    "failedWith": "Xuất thất bại: {reason}"
                 }
             },
             "generator": {
@@ -9340,7 +9362,7 @@
                         "removeButton": "Xóa",
                         "rowSpend": "Đã chi {spent} trên {cap} ({percent}%)",
                         "overageSuffix": " · cho phép vượt hạn mức",
-                        "errorPositive": "Nhập giá trị hạn mức lớn hơn 0 (vd. 50.00).",
+                        "errorPositive": "Nhập giá trị hạn mức lớn hơn 0 (vd. 50,00).",
                         "createSuccess": "Đã tạo ngân sách chung",
                         "createError": "Không thể tạo ngân sách chung",
                         "updateSuccess": "Đã cập nhật ngân sách chung",
@@ -10007,7 +10029,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Đang tải trạng thái triển khai...",
-                    "openWebsite": "Mở trang web"
+                    "openWebsite": "Mở trang web",
+                    "states": {
+                        "initializing": {
+                            "title": "Đang chuẩn bị triển khai",
+                            "message": "Đang thiết lập môi trường triển khai."
+                        },
+                        "queued": {
+                            "title": "Đang chờ",
+                            "message": "Đang chờ quy trình triển khai bắt đầu."
+                        },
+                        "building": {
+                            "title": "Đang xây dựng",
+                            "message": "Đang tạo image container và đẩy lên registry."
+                        },
+                        "ready": {
+                            "title": "Triển khai thành công",
+                            "message": "Trang web của bạn đã hoạt động."
+                        },
+                        "error": {
+                            "title": "Triển khai thất bại",
+                            "message": "Quy trình triển khai kết thúc với một lỗi. Xem chi tiết trong nhật ký GitHub Actions ở kho lưu trữ của trang web."
+                        },
+                        "canceled": {
+                            "title": "Đã hủy triển khai",
+                            "message": "Việc triển khai đã bị hủy."
+                        },
+                        "timeout": {
+                            "title": "Triển khai quá thời gian",
+                            "message": "Việc triển khai mất quá nhiều thời gian. Cụm có thể vẫn đang cập nhật."
+                        },
+                        "unknown": {
+                            "title": "Không rõ trạng thái",
+                            "message": "Chưa có lần triển khai nào gần đây."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Không có Nhà cung cấp Triển khai",
@@ -10623,7 +10679,9 @@
                         "deleteConfirmInstruction": "Nhập \"{name}\" để xác nhận. Không thể hoàn tác.",
                         "deleteConfirmInput": "Tên tài liệu",
                         "deleteCancel": "Hủy",
-                        "deleteConfirm": "Xóa"
+                        "deleteConfirm": "Xóa",
+                        "duplicateFailed": "Không thể nhân bản tài liệu, hãy thử lại.",
+                        "copyFailed": "Không thể sao chép vào bảng nhớ tạm"
                     },
                     "search": {
                         "placeholder": "Tìm tài liệu trong Cơ sở tri thức…",
@@ -12307,7 +12365,8 @@
                     "showingOrgRepos": "Hiển thị kho cho {org}",
                     "errors": {
                         "fetchFailed": "Tải kho thất bại"
-                    }
+                    },
+                    "noDescription": "Không có mô tả"
                 },
                 "chooseMode": {
                     "title": "Chọn Phương Thức Nhập",
@@ -15932,7 +15991,12 @@
             "increment": "Tăng",
             "decrement": "Giảm",
             "yes": "Có",
-            "no": "Không"
+            "no": "Không",
+            "listLoadFailed": "Không thể tải danh sách này, hãy thử lại.",
+            "noMatches": "Không có kết quả nào cho “{query}”",
+            "nothingToChoose": "Không có gì để chọn",
+            "customValue": "Nhập giá trị tùy chỉnh…",
+            "setValue": "Đặt"
         },
         "theme": {
             "toggle": "Chuyển đổi chủ đề",
@@ -16058,7 +16122,8 @@
                 "reading": "Đang đọc tệp…",
                 "truncated": "Đang hiển thị {size} đầu tiên của tệp này.",
                 "unreadable": "Không thể đọc tệp này."
-            }
+            },
+            "dropHint": "Thả tệp hoặc thư mục vào đây để đính kèm"
         },
         "uploadErrors": {
             "aborted": "Đã hủy tải lên",
@@ -16585,6 +16650,7 @@
             "organizationHint": "Mọi người trong tổ chức.",
             "saving": "Đang lưu…",
             "error": "Không thể thay đổi phạm vi hiển thị.",
+            "loading": "Đang tải phạm vi hiển thị…",
             "loadError": "Không thể tải phạm vi hiển thị."
         },
         "teams": {
@@ -17279,6 +17345,88 @@
                     "powerOff": "Tắt nguồn…",
                     "destroy": "Xóa vĩnh viễn…",
                     "remove": "Gỡ…"
+                },
+                "messages": {
+                    "diskFull": "Ổ đĩa đã đầy {percent} · còn trống {free}",
+                    "diskFullStops": "Ổ đĩa đã đầy {percent} · còn trống {free}, node dừng khi còn {floor}",
+                    "diskLeft": "Ổ đĩa còn trống {free}",
+                    "diskLeftStops": "Ổ đĩa còn trống {free}, node dừng khi còn {floor}",
+                    "diskCriticalNext": "Dưới mức tối thiểu, node từ chối công việc mới. Hãy giải phóng dung lượng trên ổ chứa không gian làm việc.",
+                    "diskLowNext": "Ổ chứa không gian làm việc còn trống chưa đến một phần mười.",
+                    "quarantinedNext": "Trên {name}, sau khi kiểm tra rằng không còn tác vụ cũ nào đang chạy ở đó, hãy chạy: {command}",
+                    "upgradeRequired": "Đang dùng ever-works-node {version}; bản triển khai này cần {minVersion} trở lên. Máy không nhận việc cho đến khi được cập nhật.",
+                    "upgradeRequiredUnknown": "Đang dùng ever-works-node cũ hơn mức bản triển khai này cần. Máy không nhận việc cho đến khi được cập nhật.",
+                    "upgradeNext": "Trên {name}, hãy chạy {command}, sau đó khởi động lại dịch vụ node.",
+                    "healthOnly": "Chỉ báo cáo tình trạng. Hãy khởi động với {flags} để máy làm được nhiều hơn.",
+                    "healthOnlyNext": "Ví dụ, trên {name} hãy chạy: {command}",
+                    "helperChanged": "Trình trợ giúp màn hình đã thay đổi kể từ khi được phê duyệt",
+                    "helperChangedNext": "Không có gì khởi động cho đến khi trình này được phê duyệt lại. Trên {name}, hãy chạy: {command}",
+                    "helperReducedTrust": "Trình trợ giúp màn hình chạy với độ tin cậy giảm",
+                    "helperReducedTrustNext": "Trình này được chấp nhận theo mã băm, không phải theo chữ ký.",
+                    "runsFailed": "{count, plural, =1 {Lượt chạy gần nhất của tác nhân đã thất bại} other {# lượt chạy gần nhất của tác nhân đã thất bại}}",
+                    "runsFailedAtLeast": "{count, plural, =1 {Ít nhất lượt chạy gần nhất của tác nhân đã thất bại} other {Ít nhất # lượt chạy gần nhất của tác nhân đã thất bại}}",
+                    "runsFailedNext": "Máy tính không thể hoàn thành lượt gần nhất. Thông báo nằm trong lịch sử tác vụ của máy.",
+                    "runsFailedCause": "Lượt gần nhất không thể bắt đầu: {cause}. Thông báo đầy đủ nằm trong lịch sử tác vụ của máy tính.",
+                    "runCauses": {
+                        "diskFull": "ổ đĩa của máy tính đã đầy",
+                        "network": "mạng bị lỗi khi tải kho mã nguồn",
+                        "authRefused": "kho mã nguồn từ chối thông tin xác thực",
+                        "refNotFound": "nhánh hoặc tham chiếu cần tải không tồn tại",
+                        "timeout": "tải kho mã nguồn mất quá nhiều thời gian",
+                        "repositoryCacheCorrupt": "bộ nhớ đệm kho mã nguồn của máy tính bị hỏng hoặc bị khóa",
+                        "permissionDenied": "máy tính không cho phép ghi vào thư mục làm việc"
+                    },
+                    "agentNotReady": "Không thể chạy tác nhân: {causes}",
+                    "agentCauses": {
+                        "notInstalled": "{count, plural, other {{names} chưa được cài đặt}}",
+                        "sessionExpired": "{count, plural, other {{names} đã đăng xuất (phiên hết hạn)}}",
+                        "signedOut": "{count, plural, other {{names} đã đăng xuất}}",
+                        "accessDenied": "{count, plural, other {{names} không có quyền truy cập (bị từ chối)}}",
+                        "limitReached": "{count, plural, other {{names} đã đạt giới hạn sử dụng}}",
+                        "tooOld": "{count, plural, other {{names} quá cũ so với node này}}",
+                        "unsupported": "{count, plural, other {{names} không được phiên bản node này hỗ trợ}}",
+                        "none": "chưa có CLI Agent nào được cài đặt",
+                        "together": "{first}; {next}"
+                    },
+                    "agentNext": {
+                        "install": "Hãy cài đặt một CLI Agent trên máy tính này; cho đến lúc đó máy không nhận nhiệm vụ của tác nhân.",
+                        "signIn": "Hãy đăng nhập lại vào một CLI Agent trên máy tính này, hoặc cài đặt một CLI; cho đến lúc đó máy không nhận nhiệm vụ của tác nhân.",
+                        "open": "Hãy mở máy tính này để xem mỗi CLI Agent cần gì; cho đến lúc đó máy không nhận nhiệm vụ của tác nhân."
+                    },
+                    "waitingAgent": "Tác nhân {agent} đang chờ bạn",
+                    "waitingProvider": "{provider} đang chờ bạn",
+                    "waitingSession": "Một phiên đang chờ bạn",
+                    "waitingAsks": "{waiting} · “{prompt}”",
+                    "sessionsEnded": "{count, plural, other {Đã khởi động lại, # phiên kết thúc mà không có kết quả}}",
+                    "sessionsEndedNext": "Màn hình cuối cùng của các phiên này được giữ trong tab “{tab}” của máy tính.",
+                    "scheduleMissed": "Lịch chạy “{schedule}” đã không chạy: máy tính ngủ quá thời gian ân hạn",
+                    "scheduleMissedUnnamed": "Một lịch chạy đã không chạy: máy tính ngủ quá thời gian ân hạn",
+                    "scheduleFailed": "{count, plural, =1 {Lịch chạy “{schedule}” đã thất bại # lần} other {Lịch chạy “{schedule}” đã thất bại # lần liên tiếp}}",
+                    "scheduleFailedUnnamed": "{count, plural, =1 {Một lịch chạy đã thất bại # lần} other {Một lịch chạy đã thất bại # lần liên tiếp}}",
+                    "schedulePausedNext": "{count, plural, =1 {Đã tạm dừng sau # lần thất bại. Hãy khắc phục rồi tiếp tục lịch này.} other {Đã tạm dừng sau # lần thất bại liên tiếp. Hãy khắc phục rồi tiếp tục lịch này.}}",
+                    "scheduleAsleepNext": "Hãy cài đặt node dưới dạng dịch vụ để lịch vẫn chạy khi gập máy.",
+                    "schedulePausesNext": "{count, plural, =1 {Lịch này tự tạm dừng sau # lần thất bại.} other {Lịch này tự tạm dừng sau # lần thất bại liên tiếp.}}",
+                    "machineUnclaimed": "Máy chưa có ai nhận tại {provider}, có thẻ ever-works",
+                    "machineUnclaimedNext": "Máy này mang thẻ của Ever Works này, nhưng không máy tính nào ở đây đã tạo ra nó. Hãy xóa vĩnh viễn máy này, hoặc kiểm tra tại {provider}.",
+                    "machineUnclaimedBills": "Máy này mang thẻ của Ever Works này, nhưng không máy tính nào ở đây đã tạo ra nó, và tốn khoảng {rate}/giờ. Hãy xóa vĩnh viễn máy này để ngừng bị tính phí, hoặc kiểm tra tại {provider}.",
+                    "machineGone": "Không còn tồn tại tại {provider}",
+                    "machineGoneNext": "Máy không còn bị tính phí. Hãy gỡ khỏi Fleet khi bạn không cần lịch sử của máy nữa.",
+                    "machineNotCreated": "Không thể tạo",
+                    "machineRefusedNext": "{provider} đã từ chối tạo máy. Không bị tính phí; hãy gỡ máy và thử lại.",
+                    "machinePoweredOff": "Đã tắt nguồn sau {duration} nhàn rỗi",
+                    "machinePoweredOffBills": "Đã tắt nguồn sau {duration} nhàn rỗi, nhưng vẫn bị tính phí",
+                    "machinePoweredOffNext": "Hãy bật nguồn khi bạn cần lại.",
+                    "machinePoweredOffBillsNext": "{provider} vẫn tính phí cỡ máy này khi tắt nguồn ({rate}/giờ). Hãy xóa vĩnh viễn máy này để ngừng bị tính phí, hoặc bật nguồn khi bạn cần.",
+                    "machineIdle": "Nhàn rỗi {duration}",
+                    "machineIdleCost": "Nhàn rỗi {duration} · {cost} trong lúc đó",
+                    "machineIdleNext": "Từ đó đến nay không có phiên nào làm việc, không có tác vụ nào chạy và CPU dưới {percent}; máy tốn {rate}/giờ. Hãy tắt nguồn, hoặc để máy tiếp tục chạy từ trang của máy.",
+                    "machineNotEnrolled": "Chưa bao giờ trực tuyến và đang tốn {rate}/giờ",
+                    "machineNotEnrolledNext": "Được tạo {duration} trước tại {provider}. Hãy xóa vĩnh viễn máy này để ngừng bị tính phí, sau đó tạo lại.",
+                    "jobWithoutRunner": "{repository}: không có runner nào nhận được “{job}”",
+                    "jobWithoutRunnerRun": "{repository}, lượt chạy quy trình {run}: không có runner nào nhận được “{job}”",
+                    "jobNotTaken": "chưa có runner nào nhận",
+                    "runnerStopped": "Runner {runner} đã dừng",
+                    "runnerStoppedNext": "Runner của {target} đã ngoại tuyến {duration}"
                 }
             },
             "computers": {

@@ -2,16 +2,36 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { AgentExportService } from '../agents/agent-export.service';
 import { SkillsService } from '../skills/skills.service';
 import { SkillFilesService } from '../skills/skill-files.service';
-import { TasksService } from '../tasks-domain/tasks.service';
+import {
+    TasksService,
+    type CreateTaskInput,
+    type CreateTaskOptions,
+} from '../tasks-domain/tasks.service';
 import { UserUploadRepository } from '../database/repositories/user-upload.repository';
 import { RepoConnectionRepository } from '../database/repositories/repo-connection.repository';
+import { TaskRepository } from '../database/repositories/task.repository';
+import { TaskChatMessageRepository } from '../database/repositories/task-side.repositories';
 import type { TaskAcceptanceCheck, TaskExtraRepo } from '@ever-works/contracts';
 import {
     type AccountExportV2Tail,
     type AgentsSkillsTasksImportOptions,
     type ExportedSkillFile,
+    type ExportedTask,
 } from './agents-skills-tasks-types';
-import { taskLossLines, type ImportedTask } from './imported-task-losses';
+import {
+    NOTHING_RESTORED,
+    taskLossLines,
+    type ImportedTask,
+    type RestoredParts,
+} from './imported-task-losses';
+import {
+    inOldNumberOrder,
+    restoredChatRows,
+    restoredFinishTime,
+    restoredStatus,
+} from './restored-task';
+import { ImportedChatWriter } from './imported-chat-writer';
+import type { TaskStatus } from '../entities/task.entity';
 
 /** Per-Task isolation override values (drop-if-unrecognized on import). */
 const TASK_ISOLATION_MODES: readonly string[] = ['on', 'off'];
@@ -145,6 +165,67 @@ export interface AgentsSkillsTasksImportSummary {
  * can't be resolved to a local entity and reports them as
  * warnings — staying inside the v1 ADR scope.
  */
+/** A Task this import created, with what its later steps need. */
+interface CreatedTask {
+    imported: ImportedTask;
+    restored: RestoredParts;
+    id: string;
+    /** Its finish time, when it kept a done or cancelled status. */
+    finishedAt: Date | undefined;
+    /** A step after its create wrote to it, so its last change moved. */
+    changedAfterCreate: boolean;
+}
+
+/** The new id of a Task's parent, when the parent came in with the same import. */
+function importedParentId(
+    task: ExportedTask,
+    idsByOldSlug: Map<string, string>,
+): string | undefined {
+    const parentSlug = task.parentTaskSlug;
+    if (typeof parentSlug !== 'string') {
+        return undefined;
+    }
+    if (parentSlug === task.slug) {
+        return undefined;
+    }
+    return idsByOldSlug.get(parentSlug);
+}
+
+/** Remembers the new id of an imported Agent under its id in the account it came from. */
+function rememberImportedAgent(
+    agentIdsBySource: Map<string, string>,
+    envelope: { meta?: { sourceAgentId?: unknown } },
+    imported: { created?: { id?: unknown } } | undefined,
+): void {
+    const sourceId = envelope.meta?.sourceAgentId;
+    const newId = imported?.created?.id;
+    if (typeof sourceId !== 'string' || typeof newId !== 'string') {
+        return;
+    }
+    agentIdsBySource.set(sourceId, newId);
+}
+
+/** The new ids of a Task's Agent assignees that came in with the same file, each once. */
+function importedAgentAssignees(
+    task: ExportedTask,
+    agentIdsBySource: Map<string, string>,
+): string[] {
+    if (!Array.isArray(task.assignees)) {
+        return [];
+    }
+    const agentIds = new Set<string>();
+    for (const assignee of task.assignees) {
+        if (assignee?.type !== 'agent') {
+            continue;
+        }
+        const agentId = agentIdsBySource.get(assignee.identifier);
+        if (agentId) {
+            agentIds.add(agentId);
+        }
+    }
+    return [...agentIds];
+}
+
 @Injectable()
 export class AgentsSkillsTasksImportService {
     private readonly logger = new Logger(AgentsSkillsTasksImportService.name);
@@ -170,6 +251,13 @@ export class AgentsSkillsTasksImportService {
         // calls keep working; unbound → extraRepos import as absent, which
         // is exactly what happened before this field round-tripped at all.
         @Optional() private readonly repoConnections?: RepoConnectionRepository,
+        // Restoring a finished Task: its finish time is written with it. Trailing +
+        // @Optional() like the two above; unbound → every Task starts in the backlog, as
+        // it did before.
+        @Optional() private readonly taskRows?: TaskRepository,
+        // Restoring a Task's chat, written straight to its table so that no mention, reply or
+        // notification follows. Unbound → the chat stays out and is listed, as before.
+        @Optional() private readonly taskChatMessages?: TaskChatMessageRepository,
     ) {}
 
     async importTail(
@@ -183,6 +271,9 @@ export class AgentsSkillsTasksImportService {
             tasks: { imported: 0, skipped: 0, errors: [] },
         };
 
+        // The Agents this file brought, by their id in the account they came from, so its
+        // Tasks can be assigned to them again.
+        const agentIdsBySource = new Map<string, string>();
         if (options.importAgents && tail.agents?.length) {
             for (const envelope of tail.agents) {
                 try {
@@ -190,6 +281,7 @@ export class AgentsSkillsTasksImportService {
                         onConflict: options.onConflictAgent ?? 'rename',
                     });
                     summary.agents.imported += 1;
+                    rememberImportedAgent(agentIdsBySource, envelope, imported);
                     // A part the Agent import left out is listed the way a Skill's
                     // unrestored invocation slug is: the Agent itself counts as imported.
                     for (const warning of imported.warnings) {
@@ -270,58 +362,237 @@ export class AgentsSkillsTasksImportService {
         }
 
         if (options.importTasks && tail.tasks?.length) {
-            // v1: ignore scope cross-refs; ignore parent-task pointers
-            // (resolved post-import once the rest of the payload exists).
-            // The importer creates each Task at tenant scope (no
-            // missionId/ideaId/workId).
-            const importedTasks: ImportedTask[] = [];
-            for (const task of tail.tasks) {
-                try {
-                    // User-authored Task settings round-trip with the same
-                    // posture as every other imported field: `null` means
-                    // "inherit" and is preserved, arrays only apply when
-                    // they really are arrays, and unrecognized enum / out
-                    // of range values are DROPPED (never defaulted, never
-                    // clamped) so a hand-edited payload cannot reset an
-                    // isolation or gate setting into something plausible.
-                    const isolationMode = normalizeImportedIsolationMode(task.isolationMode);
-                    const acceptanceChecks = normalizeImportedAcceptanceChecks(
-                        task.acceptanceChecks,
-                    );
-                    const maxGateAttempts = normalizeImportedMaxGateAttempts(task.maxGateAttempts);
-                    const extraRepos = await resolveImportedExtraRepos(
-                        task.extraRepos,
-                        userId,
-                        this.repoConnections,
-                    );
-                    const created = await this.tasksService.create(userId, {
-                        title: task.title,
-                        description: task.description ?? null,
-                        priority: task.priority as any,
-                        labels: task.labels ?? null,
-                        missionId: null,
-                        ideaId: null,
-                        workId: null,
-                        parentTaskId: null,
-                        createdByType: 'user',
-                        createdById: userId,
-                        requireAllApprovers: task.requireAllApprovers,
-                        ...(isolationMode !== undefined ? { isolationMode } : {}),
-                        ...(acceptanceChecks !== undefined ? { acceptanceChecks } : {}),
-                        ...(maxGateAttempts !== undefined ? { maxGateAttempts } : {}),
-                        ...(extraRepos !== undefined ? { extraRepos } : {}),
-                    });
-                    summary.tasks.imported += 1;
-                    importedTasks.push({ task, importedSlug: created?.slug });
-                } catch (err) {
-                    const msg = err instanceof Error ? err.message : String(err);
-                    summary.tasks.errors.push(`${task.slug}: ${msg}`);
-                }
-            }
-            summary.tasks.leftBehind = taskLossLines(importedTasks);
+            await this.importTasks(userId, tail.tasks, summary, agentIdsBySource);
         }
 
         return summary;
+    }
+
+    private async importTasks(
+        userId: string,
+        tasks: ExportedTask[],
+        summary: AgentsSkillsTasksImportSummary,
+        agentIdsBySource: Map<string, string>,
+    ): Promise<void> {
+        // v1: ignore scope cross-refs. The importer creates each Task at
+        // tenant scope (no missionId/ideaId/workId); parent-task pointers
+        // are resolved once every Task of the file exists (linkParents).
+        const createdTasks: CreatedTask[] = [];
+        const now = new Date();
+        const chat = this.chatWriter();
+        for (const task of inOldNumberOrder(tasks)) {
+            try {
+                // User-authored Task settings round-trip with the same
+                // posture as every other imported field: `null` means
+                // "inherit" and is preserved, arrays only apply when
+                // they really are arrays, and unrecognized enum / out
+                // of range values are DROPPED (never defaulted, never
+                // clamped) so a hand-edited payload cannot reset an
+                // isolation or gate setting into something plausible.
+                const isolationMode = normalizeImportedIsolationMode(task.isolationMode);
+                const acceptanceChecks = normalizeImportedAcceptanceChecks(task.acceptanceChecks);
+                const maxGateAttempts = normalizeImportedMaxGateAttempts(task.maxGateAttempts);
+                const extraRepos = await resolveImportedExtraRepos(
+                    task.extraRepos,
+                    userId,
+                    this.repoConnections,
+                );
+                const keptStatus = this.keptStatus(task);
+                const finishedAt = restoredFinishTime(keptStatus, task.completedAt, now);
+                const input: CreateTaskInput = {
+                    title: task.title,
+                    description: task.description ?? null,
+                    priority: task.priority as any,
+                    labels: task.labels ?? null,
+                    missionId: null,
+                    ideaId: null,
+                    workId: null,
+                    parentTaskId: null,
+                    createdByType: 'user',
+                    createdById: userId,
+                    requireAllApprovers: task.requireAllApprovers,
+                    ...(isolationMode !== undefined ? { isolationMode } : {}),
+                    ...(acceptanceChecks !== undefined ? { acceptanceChecks } : {}),
+                    ...(maxGateAttempts !== undefined ? { maxGateAttempts } : {}),
+                    ...(extraRepos !== undefined ? { extraRepos } : {}),
+                };
+                if (keptStatus) {
+                    input.status = keptStatus;
+                }
+                const created = await this.createTask(
+                    userId,
+                    input,
+                    this.finishTimeOptions(finishedAt),
+                );
+                summary.tasks.imported += 1;
+                const chatRows = restoredChatRows(created.id, userId, task.chat, now);
+                await chat?.add(created.id, chatRows);
+                const restored: RestoredParts = {
+                    ...NOTHING_RESTORED,
+                    status: keptStatus !== undefined,
+                    extraRepos: extraRepos?.length ?? 0,
+                };
+                createdTasks.push({
+                    imported: { task, importedSlug: created?.slug, restored },
+                    restored,
+                    id: created.id,
+                    finishedAt,
+                    changedAfterCreate: false,
+                });
+            } catch (err) {
+                const msg = err instanceof Error ? err.message : String(err);
+                summary.tasks.errors.push(`${task.slug}: ${msg}`);
+            }
+        }
+        await this.finishChat(chat, createdTasks);
+        await this.linkParents(userId, createdTasks);
+        await this.assignImportedAgents(userId, createdTasks, agentIdsBySource);
+        await this.keepFinishTimes(createdTasks);
+        summary.tasks.leftBehind = taskLossLines(createdTasks.map((created) => created.imported));
+    }
+
+    /**
+     * Puts each imported Task under its parent again when the parent came in with it. It runs
+     * once every Task exists, so the order of the file does not matter. A link that fails, a
+     * loop for example, leaves the Task where it is and listed.
+     */
+    private async linkParents(userId: string, createdTasks: CreatedTask[]): Promise<void> {
+        const idsByOldSlug = new Map<string, string>();
+        for (const created of createdTasks) {
+            idsByOldSlug.set(created.imported.task.slug, created.id);
+        }
+        for (const created of createdTasks) {
+            const parentTaskId = importedParentId(created.imported.task, idsByOldSlug);
+            if (!parentTaskId) {
+                continue;
+            }
+            created.changedAfterCreate = true;
+            try {
+                await this.tasksService.update(userId, created.id, { parentTaskId });
+                created.restored.parent = true;
+            } catch (err) {
+                const msg = err instanceof Error ? err.message : String(err);
+                this.logger.warn(
+                    `Imported Task ${created.id} was not put under its parent: ${msg}`,
+                );
+            }
+        }
+    }
+
+    /**
+     * Assigns each imported Task to the Agents it had that came in with the same file,
+     * through the usual assignment, which notifies no one for an Agent and starts no run: a
+     * Task in the backlog or finished is not picked up. A person assignee stays listed.
+     */
+    private async assignImportedAgents(
+        userId: string,
+        createdTasks: CreatedTask[],
+        agentIdsBySource: Map<string, string>,
+    ): Promise<void> {
+        if (agentIdsBySource.size === 0) {
+            return;
+        }
+        for (const created of createdTasks) {
+            for (const agentId of importedAgentAssignees(created.imported.task, agentIdsBySource)) {
+                created.changedAfterCreate = true;
+                try {
+                    await this.tasksService.addAssignee(userId, created.id, 'agent', agentId);
+                    created.restored.assignees += 1;
+                } catch (err) {
+                    const msg = err instanceof Error ? err.message : String(err);
+                    this.logger.warn(
+                        `Imported Task ${created.id} was not assigned to ${agentId}: ${msg}`,
+                    );
+                }
+            }
+        }
+    }
+
+    /**
+     * Writes a finished Task's finish time again as its last change when a step after its
+     * create wrote to it, so it still reads as unchanged since it was finished.
+     */
+    private async keepFinishTimes(createdTasks: CreatedTask[]): Promise<void> {
+        const taskRows = this.taskRows;
+        if (!taskRows) {
+            return;
+        }
+        for (const created of createdTasks) {
+            if (!created.finishedAt || !created.changedAfterCreate) {
+                continue;
+            }
+            try {
+                await taskRows.restoreFinishTime(created.id, created.finishedAt);
+            } catch (err) {
+                const msg = err instanceof Error ? err.message : String(err);
+                this.logger.warn(`Imported Task ${created.id} kept a later last change: ${msg}`);
+            }
+        }
+    }
+
+    /** The writer of the imported Tasks' chat, when this runtime can write chat messages. */
+    private chatWriter(): ImportedChatWriter | undefined {
+        if (!this.taskChatMessages) {
+            return undefined;
+        }
+        return new ImportedChatWriter(this.taskChatMessages);
+    }
+
+    /**
+     * Writes the rest of the chat and counts, for each Task, the messages it got back. A
+     * message that cannot be written keeps its Task and is listed as left behind.
+     */
+    private async finishChat(
+        chat: ImportedChatWriter | undefined,
+        createdTasks: CreatedTask[],
+    ): Promise<void> {
+        if (!chat) {
+            return;
+        }
+        await chat.flush();
+        for (const created of createdTasks) {
+            created.restored.chatMessages = chat.writtenFor(created.id);
+        }
+        const { count, reason } = chat.notWritten;
+        if (count > 0) {
+            this.logger.warn(
+                `${count} chat message(s) of imported Tasks were not written: ${reason}`,
+            );
+        }
+    }
+
+    /** A done or cancelled status the Task keeps, when its finish time can be written too. */
+    private keptStatus(task: ExportedTask): TaskStatus | undefined {
+        if (!this.taskRows) {
+            return undefined;
+        }
+        return restoredStatus(task.status);
+    }
+
+    /**
+     * Writes a finished Task's finish time, also as its last change, in the transaction that
+     * creates it, so its first event carries it.
+     */
+    private finishTimeOptions(finishedAt: Date | undefined): CreateTaskOptions | undefined {
+        const taskRows = this.taskRows;
+        if (!finishedAt || !taskRows) {
+            return undefined;
+        }
+        return {
+            withinCreate: (row, manager) => taskRows.restoreFinishTime(row.id, finishedAt, manager),
+        };
+    }
+
+    /** Creates the Task as before, with the finish-time step only when one is written. */
+    private createTask(
+        userId: string,
+        input: CreateTaskInput,
+        options: CreateTaskOptions | undefined,
+    ) {
+        if (!options) {
+            return this.tasksService.create(userId, input);
+        }
+        return this.tasksService.create(userId, input, undefined, options);
     }
 
     /**

@@ -509,7 +509,7 @@ export function ComparisonsPageClient({
                                 total: generateAllProgress.total,
                             })}
                             {generateAllProgress.errors > 0 && (
-                                <span className="text-danger ml-2">
+                                <span className="text-danger ms-2">
                                     ({t('progress.error', { count: generateAllProgress.errors })})
                                 </span>
                             )}
@@ -781,7 +781,7 @@ export function ComparisonsPageClient({
                             variant={viewMode === 'list' ? 'primary' : 'ghost'}
                             size="sm"
                             onClick={() => setViewMode('list')}
-                            className="rounded-r-none"
+                            className="rounded-e-none"
                         >
                             <List className="w-4 h-4" />
                         </Button>
@@ -789,7 +789,7 @@ export function ComparisonsPageClient({
                             variant={viewMode === 'grid' ? 'primary' : 'ghost'}
                             size="sm"
                             onClick={() => setViewMode('grid')}
-                            className="rounded-l-none"
+                            className="rounded-s-none"
                         >
                             <Grid className="w-4 h-4" />
                         </Button>
@@ -852,7 +852,7 @@ export function ComparisonsPageClient({
                                         >
                                             {comparison.title}
                                         </h3>
-                                        <div className="relative z-10 ml-2 flex shrink-0 items-center gap-1">
+                                        <div className="relative z-10 ms-2 flex shrink-0 items-center gap-1">
                                             {websiteUrl && (
                                                 <Button
                                                     variant="ghost"

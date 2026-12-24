@@ -148,7 +148,7 @@ export function KbMemoryHealthPanel({
                 </p>
                 <span
                     data-testid="kb-memory-health-window"
-                    className="ml-auto text-[11px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark/60"
+                    className="ms-auto text-[11px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark/60"
                 >
                     {t('window', { days: health.windowDays })}
                 </span>
@@ -234,7 +234,7 @@ export function KbMemoryHealthPanel({
                                     <span dir="auto" className="truncate">
                                         {topic.query}
                                     </span>
-                                    <span className="ml-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
+                                    <span className="ms-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
                                         {t('gaps.occurrences', { count: topic.occurrences })}
                                     </span>
                                 </li>
@@ -264,7 +264,7 @@ export function KbMemoryHealthPanel({
                                     <span dir="auto" className="truncate">
                                         {doc.title}
                                     </span>
-                                    <span className="ml-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
+                                    <span className="ms-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
                                         {t('uncited.retrievals', { count: doc.retrievals })}
                                     </span>
                                 </li>

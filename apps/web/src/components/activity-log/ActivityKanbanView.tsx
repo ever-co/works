@@ -176,7 +176,7 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
             {/* Footer */}
             <div className="flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
                 <ActivityStatusBadge status={entry.status} />
-                <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ml-2">
+                <span className="text-[10px] text-text-muted dark:text-text-muted-dark shrink-0 ms-2">
                     <ShowDateTime value={entry.createdAt} customFormatter={formatDate} />
                 </span>
             </div>

@@ -105,7 +105,7 @@ export function EverGauzyIntegrationCard({
                 <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                     {t('howTitle')}
                 </h3>
-                <ol className="list-decimal pl-5 space-y-1 text-sm text-text dark:text-text-dark">
+                <ol className="list-decimal ps-5 space-y-1 text-sm text-text dark:text-text-dark">
                     <li>{t('steps.one')}</li>
                     <li>{t('steps.two')}</li>
                     <li>{t('steps.three')}</li>

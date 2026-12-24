@@ -13,6 +13,8 @@
  * list it already holds.
  */
 
+import { normalizeNeedsALookMessage, type NeedsALookMessage } from './fleet-needs-a-look-message.types.js';
+
 /** Every kind a producer may raise (CONTRACTS §4.6). A closed set: a new kind is a contract change. */
 export const NEEDS_A_LOOK_KINDS = [
 	'disk-low',
@@ -69,6 +71,8 @@ export interface NeedsALookItem {
 	title: string;
 	/** One more sentence: the number, the reset time, what happens next. */
 	detail: string;
+	/** The same problem as a code with its facts, for a client that writes the sentence itself. */
+	message?: NeedsALookMessage;
 	action?: NeedsALookAction;
 	/** ISO-8601 instant the problem started (or was first seen). */
 	since: string;
@@ -158,6 +162,8 @@ export function normalizeNeedsALookItem(value: unknown): NeedsALookItem | null {
 		detail: clip(raw.detail, NEEDS_A_LOOK_MAX_DETAIL_LENGTH) ?? '',
 		since
 	};
+	const message = normalizeNeedsALookMessage(raw.message);
+	if (message) item.message = message;
 	const action = raw.action as Record<string, unknown> | undefined;
 	if (action && typeof action === 'object') {
 		const label = clip(action.label, NEEDS_A_LOOK_MAX_LABEL_LENGTH);
