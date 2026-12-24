@@ -6234,7 +6234,7 @@
                 },
                 "cluster": {
                     "title": "I tuoi nodi del cluster",
-                    "description": "Inventario live e in sola lettura dei nodi dei cluster che hai configurato tu nelle impostazioni dell’installazione. I cluster condivisi gestiti dalla piattaforma non vengono mai elencati qui.",
+                    "description": "Inventario live e in sola lettura dei nodi dei cluster che hai configurato tu nelle impostazioni di distribuzione. I cluster condivisi gestiti dalla piattaforma non vengono mai elencati qui.",
                     "empty": "Nessun cluster configurato da te è collegato, oppure al momento non è stato possibile leggerne i nodi.",
                     "roles": "Ruoli"
                 },
