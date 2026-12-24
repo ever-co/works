@@ -8,6 +8,7 @@ import { UserSyncConfigRepository } from './repositories/user-sync-config.reposi
 import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { redactSecrets } from '../utils/secret-scan';
+import { hasUnsentCommit } from '../utils/git-push.utils';
 import { ExportUnreadParts } from './export-unread-parts';
 import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import type {
@@ -229,17 +230,22 @@ export class GitHubSyncService {
             // Stage, commit, push
             await this.gitFacade.addAll(PROVIDER_ID, dir);
             const status = await this.gitFacade.getStatus(PROVIDER_ID, dir);
-            if (status.length === 0) {
-                this.logger.log('No changes to push');
-                return;
+            if (status.length > 0) {
+                await this.gitFacade.commit(
+                    PROVIDER_ID,
+                    dir,
+                    syncCommitMessage(payload.notRead, keptCopies),
+                    committer,
+                );
+            } else {
+                // A push that failed left its commit here: the files match it, and it still has
+                // to reach the repository.
+                const hasUnsent = await hasUnsentCommit(this.gitFacade, PROVIDER_ID, dir);
+                if (!hasUnsent) {
+                    this.logger.log('No changes to push');
+                    return;
+                }
             }
-
-            await this.gitFacade.commit(
-                PROVIDER_ID,
-                dir,
-                syncCommitMessage(payload.notRead, keptCopies),
-                committer,
-            );
             await this.gitFacade.push({ dir }, gitOptions);
 
             await this.syncConfigRepository.updateLastPush(userId);

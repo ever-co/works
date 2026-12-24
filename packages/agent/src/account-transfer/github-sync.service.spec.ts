@@ -64,6 +64,9 @@ describe('GitHubSyncService', () => {
             getStatus: jest.fn().mockResolvedValue([]),
             commit: jest.fn().mockResolvedValue(undefined),
             push: jest.fn().mockResolvedValue(undefined),
+            // The checkout holds no commit its remote lacks unless a case says otherwise.
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+            resolveRef: jest.fn().mockResolvedValue('tip-of-main'),
         };
         const authAccountRepository = {
             findProviderAccount: jest.fn(),
@@ -484,6 +487,35 @@ describe('GitHubSyncService', () => {
             expect(mocks.gitFacade.commit).not.toHaveBeenCalled();
             expect(mocks.gitFacade.push).not.toHaveBeenCalled();
             expect(mocks.syncConfigRepository.updateLastPush).not.toHaveBeenCalled();
+        });
+
+        it('pushes the commit an earlier push left unsent', async () => {
+            const { service, mocks } = makeService();
+            mocks.syncConfigRepository.findByUser.mockResolvedValue({
+                repoOwner: 'me',
+                repoName: 'cfg',
+                includeSecrets: false,
+            });
+            mocks.exportService.exportAccountData.mockResolvedValue(makePayload());
+            mocks.userRepository.findById.mockResolvedValue({ username: 'octo', email: 'o@e.com' });
+            mocks.gitFacade.getStatus.mockResolvedValue([]);
+            mocks.gitFacade.resolveRef.mockImplementation(
+                async (_provider: string, _dir: string, ref: string) => {
+                    if (ref === 'refs/heads/main') {
+                        return 'sha-of-the-earlier-push';
+                    }
+                    return 'sha-on-the-server';
+                },
+            );
+
+            await service.pushToGitHub('user-1');
+
+            expect(mocks.gitFacade.commit).not.toHaveBeenCalled();
+            expect(mocks.gitFacade.push).toHaveBeenCalledWith(
+                { dir: '/tmp/clone' },
+                { providerId: 'github', userId: 'user-1' },
+            );
+            expect(mocks.syncConfigRepository.updateLastPush).toHaveBeenCalledWith('user-1');
         });
 
         it('commits + pushes + updates lastPushAt when status non-empty', async () => {
