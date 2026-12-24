@@ -68,7 +68,7 @@ const enLeaves = PATHS.flatMap((path) => leaves(en, path));
 describe('Missions quick-add and composer upload strings', () => {
     it('covers every path in en.json', () => {
         expect(localeNames()).toHaveLength(21);
-        expect(enLeaves).toHaveLength(146);
+        expect(enLeaves).toHaveLength(147);
     });
 
     it.each(localeNames())('is complete, valid and translated in %s', (locale) => {

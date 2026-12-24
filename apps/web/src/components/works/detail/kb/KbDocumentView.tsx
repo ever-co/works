@@ -126,7 +126,7 @@ export async function KbDocumentView({
                             disabled
                             data-testid="kb-inherited-override-cta"
                             className={cn(
-                                'ml-auto rounded-md px-3 py-1 text-xs font-medium',
+                                'ms-auto rounded-md px-3 py-1 text-xs font-medium',
                                 'bg-amber-500/20 dark:bg-amber-400/20',
                                 'text-amber-900 dark:text-amber-100',
                                 'cursor-not-allowed opacity-60',
@@ -181,7 +181,7 @@ export async function KbDocumentView({
                             🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                         </span>
                     ) : null}
-                    <span className="ml-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                    <span className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
                         {doc.path}
                     </span>
                 </div>

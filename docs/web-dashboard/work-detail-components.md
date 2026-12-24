@@ -132,7 +132,7 @@ This component consumes `useWorkDetail()` and renders the work's header section 
     - Slug displayed as a code-formatted span.
     - Owner name (for organization works).
     - Git provider link (opens the repository in a new tab) with the provider icon.
-    - Creation date formatted with `toLocaleDateString`.
+    - Creation date in the page language (`useDateTimeText` with `SHORT_DATE`).
 
 3. **Action buttons:** `WorkPauseControl` (editors and above), the `WorkAgentsDropdown`, and an icon link to the website (if deployed) opening in a new tab.
 

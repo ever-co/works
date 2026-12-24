@@ -266,9 +266,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                         },
                     );
                     if (!res.ok) {
-                        const body = await res
-                            .json()
-                            .catch(() => ({ error: 'Failed to create Organization' }));
+                        const body = await res.json().catch(() => ({}));
                         // Security: cap displayed server message length to avoid leaking
                         // verbose internal error details (stack traces, DB constraint names).
                         // Fall back to the generic i18n string for unexpected errors.
@@ -405,7 +403,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                                         {t('templates.label')}
                                     </div>
                                     <div
-                                        className="grid max-h-56 grid-cols-1 gap-2 overflow-y-auto pr-1"
+                                        className="grid max-h-56 grid-cols-1 gap-2 overflow-y-auto pe-1"
                                         data-testid="org-template-list"
                                     >
                                         <TemplateCard

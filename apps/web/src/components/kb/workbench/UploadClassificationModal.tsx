@@ -58,6 +58,7 @@ export function UploadClassificationModal({
 }: UploadClassificationModalProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.upload');
     const tClass = useTranslations('dashboard.workDetail.kb.classes');
+    const tClassify = useTranslations('dashboard.workDetail.kb.classify');
     const locale = useLocale();
 
     const [targetClass, setTargetClass] = useState<KbDocumentClass>(defaultClass);
@@ -135,7 +136,7 @@ export function UploadClassificationModal({
                                 <span className="text-text-muted dark:text-text-muted-dark/70">
                                     {file.type || 'application/octet-stream'}
                                 </span>
-                                <span className="ml-auto text-text-muted dark:text-text-muted-dark/70">
+                                <span className="ms-auto text-text-muted dark:text-text-muted-dark/70">
                                     {formatBytes(file.size, locale)}
                                 </span>
                             </li>
@@ -196,7 +197,7 @@ export function UploadClassificationModal({
                                     <button
                                         type="button"
                                         onClick={() => removeTag(tag)}
-                                        aria-label={`remove ${tag}`}
+                                        aria-label={tClassify('removeTag', { tag })}
                                         data-testid={`kb-workbench-upload-modal-tag-remove-${tag}`}
                                         className="rounded-full text-text-muted hover:text-text dark:hover:text-text-dark"
                                     >

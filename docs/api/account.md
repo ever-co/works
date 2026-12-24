@@ -58,7 +58,11 @@ default `false`) add the account's agents, skills and tasks to the payload,
 the 1,000 most recently changed of each; `includeTaskChat=true` adds the
 newest 500 chat messages of each task when `includeTasks=true`. A task with
 more messages carries `chatMessagesLeftOut`, the number of older ones that
-are not in the payload.
+are not in the payload. A message carries `authorName` when the app shows a
+name beside it: a person's display name, else their username, or an agent's
+name, never an e-mail address. When a part could not be read, the payload's
+`notRead` names it in one line, as in `Task T-5: exported without its chat
+messages, which could not be read`; it is absent when every read worked.
 
 When `includeSecrets=false` (default), `secretSettings` is left out of every
 plugin record. When `includeSecrets=true`, every value in `secretSettings`
@@ -172,7 +176,7 @@ are imported normally.
 	"warnings": [
 		"Plugin \"serpapi\" is not installed on this instance, skipping",
 		"Skill release-notes: not imported, it belonged to an Agent and only account Skills are imported",
-		"Task T-12: imported as T-40 without its status \"done\", its 2 assignees and its Work"
+		"Task T-12: imported as T-40 without its 2 assignees and its Work"
 	]
 }
 ```

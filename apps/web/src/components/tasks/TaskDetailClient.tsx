@@ -33,6 +33,8 @@ import {
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskChatMessageText } from './TaskChatMessageText';
+import type { TaskChatAuthorWords } from './task-chat-author';
+import { TaskChatAuthorName } from './TaskChatAuthorName';
 import { TaskPlanningSection } from './TaskPlanningSection';
 import { TaskSubtasksSection } from './TaskSubtasksSection';
 import { TaskActivitySection } from './TaskActivitySection';
@@ -192,6 +194,11 @@ export function TaskDetailClient({
     initialRuns?: AgentRunSession[];
 }) {
     const t = useTranslations('dashboard.tasksPage.detail');
+    const authorWords: TaskChatAuthorWords = {
+        system: t('systemAuthor'),
+        deletedPerson: t('deletedPersonAuthor'),
+        deletedAgent: t('deletedAgentAuthor'),
+    };
     const tRefusal = useTranslations('dashboard.tasksPage.refusal');
     const dateTimeText = useDateTimeText();
     const tTasks = useTranslations('dashboard.tasksPage');
@@ -251,7 +258,7 @@ export function TaskDetailClient({
                     setMessages((prev) => [...prev, message]);
                     setDraft('');
                 } catch (err) {
-                    setPostError(readableErrorMessage(err, 'Failed to post'));
+                    setPostError(readableErrorMessage(err, t('postFailed')));
                 }
             })();
         });
@@ -259,18 +266,19 @@ export function TaskDetailClient({
 
     const handleTransition = (to: TaskStatus) => {
         if (to === currentStatus) return;
+        const transitionFailed = tTasks('board.transitionFailed');
         setTransitionError(null);
         startTransition(() => {
             void (async () => {
                 try {
                     const result = await transitionTaskBoardAction(task.id, to);
                     if (!result.ok) {
-                        setTransitionError(taskRefusalText(result, tRefusal, 'Transition failed'));
+                        setTransitionError(taskRefusalText(result, tRefusal, transitionFailed));
                         return;
                     }
                     setCurrentStatus(result.task.status);
                 } catch (err) {
-                    setTransitionError(readableErrorMessage(err, 'Transition failed'));
+                    setTransitionError(readableErrorMessage(err, transitionFailed));
                 }
             })();
         });
@@ -657,14 +665,10 @@ export function TaskDetailClient({
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <div className="flex items-center justify-between gap-2 text-[11px] text-text-muted">
-                                                <span className="font-mono">
-                                                    {m.authorType === 'integration' &&
-                                                    m.externalAuthor?.name
-                                                        ? m.externalAuthor.name
-                                                        : m.authorType === 'system' || !m.authorId
-                                                          ? t('systemAuthor')
-                                                          : `${m.authorId.slice(0, 8)}…`}
-                                                </span>
+                                                <TaskChatAuthorName
+                                                    message={m}
+                                                    words={authorWords}
+                                                />
                                                 <span>
                                                     {dateTimeText(m.createdAt)}
                                                     {m.editedAt && ` · ${t('edited')}`}

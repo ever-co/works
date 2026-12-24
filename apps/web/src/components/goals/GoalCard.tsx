@@ -41,7 +41,7 @@ export function GoalCard({ goal }: { goal: Goal }) {
                 'no-underline',
             )}
         >
-            <div className="flex items-start gap-3 mb-3 pr-6 min-w-0">
+            <div className="flex items-start gap-3 mb-3 pe-6 min-w-0">
                 <div className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-info/10 border border-info/20">
                     <Gauge strokeWidth={1.4} className="w-4 h-4 text-info" />
                 </div>

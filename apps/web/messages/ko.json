@@ -2068,8 +2068,8 @@
                 "noIdeas": "아직 아이디어가 없습니다. 아이디어를 추가하면 여기에서 에이전트의 범위로 지정할 수 있습니다.",
                 "templateStepTitle": "템플릿으로 시작하기 (선택 사항)",
                 "startFromScratch": "처음부터 시작하기",
-                "pickParentHint": "계속하려면 위에서 {scope} 항목을 선택하거나 테넌트 범위를 선택하세요.",
-                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 테넌트 범위를 선택하세요."
+                "pickParentHint": "계속하려면 위에서 {scope} 항목을 선택하거나 워크스페이스 범위를 선택하세요.",
+                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 워크스페이스 범위를 선택하세요."
             },
             "settings": {
                 "identity": {
@@ -3053,7 +3053,10 @@
                 "openAgent": "이 에이전트 열기",
                 "extraRepos": "추가 저장소",
                 "extraReposUpdateError": "추가 저장소를 업데이트하지 못했습니다",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "삭제된 계정",
+                "deletedAgentAuthor": "삭제된 에이전트",
+                "postFailed": "메시지를 보내지 못했습니다. 다시 시도하세요."
             },
             "recurring": {
                 "section": "반복 일정",
@@ -3891,7 +3894,8 @@
                 "agent": "에이전트",
                 "skill": "스킬",
                 "task": "작업"
-            }
+            },
+            "notAvailable": "아직 이 템플릿으로 시작할 수 없습니다."
         },
         "catalogPage": {
             "title": "할 수 있는 일",
@@ -5465,7 +5469,8 @@
                     "goalQueued": "Work 에이전트 계획이 준비되었습니다",
                     "goalError": "빌드 요청을 대기열에 추가하지 못했습니다",
                     "goalCanceled": "Work 에이전트 빌드 요청이 취소되었습니다",
-                    "cancelError": "빌드 요청을 취소하지 못했습니다"
+                    "cancelError": "빌드 요청을 취소하지 못했습니다",
+                    "numberNeeded": "{field}: {min}에서 {max} 사이의 값을 입력하세요"
                 },
                 "statuses": {
                     "pending": "대기 중",
@@ -5495,7 +5500,8 @@
                     "tasks": "작업",
                     "taskChat": "작업 채팅 스레드",
                     "taskChatNote": "채팅 스레드를 포함하면 크기가 크게 늘어날 수 있습니다. 필요할 때만 켜세요.",
-                    "knowledgeBaseNote": "지식 베이스 문서는 내보내기에 포함되지 않습니다."
+                    "knowledgeBaseNote": "지식 베이스 문서는 내보내기에 포함되지 않습니다.",
+                    "knowledgeBaseSyncNote": "지식 베이스 문서는 동기화에 포함되지 않습니다."
                 },
                 "exportButton": "데이터 내보내기",
                 "exporting": "내보내는 중...",
@@ -5520,6 +5526,8 @@
                     "agents": "에이전트",
                     "skills": "스킬",
                     "tasks": "작업",
+                    "willBeSkipped": "{count}개는 건너뜁니다",
+                    "skippedReason": "계정에서 이미 쓰고 있는 짧은 이름의 에이전트나 기술은 건너뜁니다. 계정의 일부(예: Work 하나)에만 속했던 기술도 건너뜁니다.",
                     "version": "포맷 버전",
                     "missingPlugins": "설치되지 않은 플러그인은 건너뜁니다",
                     "conflicts": "슬러그 충돌",
@@ -5535,6 +5543,7 @@
                     "importSuccess": "데이터가 성공적으로 가져와졌습니다",
                     "importFailed": "오류로 가져오기가 완료되었습니다",
                     "importError": "데이터 가져오기에 실패했습니다",
+                    "applyUnanswered": "서버에서 응답이 없습니다. 가져오기가 아직 진행 중일 수 있습니다. 이 파일을 다시 가져오기 전에 Works와 작업을 확인하세요.",
                     "cancel": "취소",
                     "done": "완료",
                     "validationErrors": "유효성 검사 오류",
@@ -6151,6 +6160,25 @@
                     "confirmed": "결제가 확인되었습니다. 감사합니다.",
                     "settling": "결제가 접수되었습니다. 아직 처리 중이며, 곧 이 페이지에 반영됩니다.",
                     "licenceBody": "{name} 상용 라이선스가 이 결제에 기록되었습니다. 직접 운영하는 배포에 적용되며, 이 호스팅 서비스의 플랜과 크레딧은 변경되지 않습니다."
+                },
+                "refusals": {
+                    "paidPlan": "유료 플랜은 결제를 통해 활성화되며 직접 지정할 수 없습니다.",
+                    "changesOff": "이 설치 환경에서는 플랜을 변경할 수 없습니다.",
+                    "planNotFound": "플랜을 찾을 수 없습니다.",
+                    "cardPaymentsOff": "이 설치 환경에서는 아직 카드 결제를 사용할 수 없습니다.",
+                    "packGone": "해당 크레딧 팩은 더 이상 제공되지 않습니다.",
+                    "planNotForSale": "해당 플랜은 구매할 수 없습니다.",
+                    "rechargeNeedsCard": "자동 충전을 켜기 전에 결제 수단을 추가하세요.",
+                    "rechargeInvalid": "해당 자동 충전 설정이 올바르지 않습니다.",
+                    "paygNeedsCard": "종량제를 켜기 전에 결제 수단을 추가하세요.",
+                    "capOutOfRange": "해당 월 한도가 허용 범위를 벗어났습니다.",
+                    "seatsInUse": "이미 사용 중인 좌석보다 적은 수입니다.",
+                    "seatsNotSold": "이 플랜에서는 추가 좌석을 구매할 수 없습니다.",
+                    "nothingToCancel": "취소할 활성 구독이 없습니다.",
+                    "alreadyEnded": "이 구독은 이미 종료되었습니다.",
+                    "noBillingAccount": "아직 관리할 결제 계정이 없습니다.",
+                    "methodGone": "해당 결제 수단은 더 이상 사용할 수 없습니다.",
+                    "lastMethod": "유료 플랜에서 마지막 결제 수단을 제거하기 전에 다른 결제 수단을 추가하세요."
                 }
             },
             "usage": {
@@ -7651,7 +7679,16 @@
                 "warningsTitle": "경고와 함께 완료",
                 "viewDetails": "생성 세부 정보 보기",
                 "syncErrorLabel": "동기화 오류",
-                "syncErrorTitle": "구성 동기화 실패"
+                "syncErrorTitle": "구성 동기화 실패",
+                "actions": {
+                    "configureAi": "AI 제공자 설정",
+                    "connectGithub": "GitHub 연결",
+                    "updateGit": "Git 설정 변경",
+                    "viewBudgets": "사용량 및 예산 보기",
+                    "openPlugins": "플러그인으로 이동"
+                },
+                "copy": "오류 복사",
+                "copied": "복사됨!"
             }
         },
         "workList": {
@@ -8213,7 +8250,8 @@
                     "article": "기사",
                     "extendedAnalysis": "확장 분석",
                     "sources": "출처"
-                }
+                },
+                "notAWebAddress": "웹 주소가 아니어서 열리지 않습니다."
             },
             "history": {
                 "title": "생성 기록",
@@ -8805,6 +8843,14 @@
                         "rowErrors": "행별 오류",
                         "rowError": "<strong>{row}행:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "내보내기",
+                    "exporting": "내보내는 중…",
+                    "downloadingCsv": "CSV 다운로드 중…",
+                    "downloadingExcel": "Excel 다운로드 중…",
+                    "failed": "내보내기 실패",
+                    "failedWith": "내보내기 실패: {reason}"
                 }
             },
             "generator": {
@@ -10007,7 +10053,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "배포 상태를 불러오는 중...",
-                    "openWebsite": "웹사이트 열기"
+                    "openWebsite": "웹사이트 열기",
+                    "states": {
+                        "initializing": {
+                            "title": "배포 준비 중",
+                            "message": "배포 환경을 준비하고 있습니다."
+                        },
+                        "queued": {
+                            "title": "대기 중",
+                            "message": "배포 워크플로가 시작되기를 기다리고 있습니다."
+                        },
+                        "building": {
+                            "title": "빌드 중",
+                            "message": "컨테이너 이미지를 빌드하고 레지스트리에 푸시하고 있습니다."
+                        },
+                        "ready": {
+                            "title": "배포 완료",
+                            "message": "웹사이트가 공개되었습니다."
+                        },
+                        "error": {
+                            "title": "배포 실패",
+                            "message": "배포 워크플로가 오류와 함께 종료되었습니다. 자세한 내용은 웹사이트 저장소의 GitHub Actions 로그를 확인하세요."
+                        },
+                        "canceled": {
+                            "title": "배포 취소됨",
+                            "message": "배포가 취소되었습니다."
+                        },
+                        "timeout": {
+                            "title": "배포 시간 초과",
+                            "message": "배포가 너무 오래 걸렸습니다. 클러스터에서 아직 반영 중일 수 있습니다."
+                        },
+                        "unknown": {
+                            "title": "알 수 없는 상태",
+                            "message": "아직 최근 배포가 없습니다."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "배포 제공자 없음",
@@ -10623,7 +10703,9 @@
                         "deleteConfirmInstruction": "확인하려면 \"{name}\"을(를) 입력하세요. 되돌릴 수 없습니다.",
                         "deleteConfirmInput": "문서 이름",
                         "deleteCancel": "취소",
-                        "deleteConfirm": "삭제"
+                        "deleteConfirm": "삭제",
+                        "duplicateFailed": "문서를 복제하지 못했습니다. 다시 시도하세요.",
+                        "copyFailed": "클립보드에 복사할 수 없습니다"
                     },
                     "search": {
                         "placeholder": "지식 베이스 문서 검색…",
@@ -11881,7 +11963,8 @@
                 "ideaCreated": "아이디어를 추가했습니다",
                 "submitError": "만들 수 없습니다. 다시 시도해 주세요.",
                 "agentDraft": "에이전트 설정을 엽니다. 설정을 마치면 생성됩니다.",
-                "taskDraft": "작업 설정을 엽니다. 설정을 마치면 생성됩니다."
+                "taskDraft": "작업 설정을 엽니다. 설정을 마치면 생성됩니다.",
+                "attachmentsNotLinked": "{count, plural, other {첨부 파일 #개를 미션에 연결하지 못했습니다. 파일은 업로드에 그대로 저장되어 있습니다.}}"
             },
             "cards": {
                 "ai": {
@@ -12307,7 +12390,8 @@
                     "showingOrgRepos": "{org}의 저장소 표시 중",
                     "errors": {
                         "fetchFailed": "저장소 로드 실패"
-                    }
+                    },
+                    "noDescription": "설명 없음"
                 },
                 "chooseMode": {
                     "title": "가져오기 방법 선택",
@@ -12409,6 +12493,7 @@
                 "objectiveLabel": "목적",
                 "objectivePlaceholder": "플랫폼 엔지니어링 팀과 유망한 데모 25건 예약하기",
                 "targetLabel": "목푯값(선택 사항)",
+                "targetInvalid": "1 이상의 정수를 입력하거나 비워 두세요.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "데모",
                 "channelsLabel": "채널(선택 사항)",
@@ -13757,6 +13842,7 @@
             "confirmDisable": "비활성화 확인",
             "cancel": "취소",
             "missingRequiredFields": "누락된 필수 필드: {fields}",
+            "invalidNumbers": "올바른 숫자를 입력하세요: {fields}",
             "saveError": "설정 저장 실패. 다시 시도해 주세요.",
             "enableFirstToSave": "먼저 이 플러그인을 활성화한 후 설정을 저장하세요.",
             "goToPluginSettings": "플러그인 설정으로 이동",
@@ -13873,6 +13959,13 @@
                     "lastFired": "마지막 실행: {date}",
                     "delete": "트리거 {name} 삭제"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works 고객용 공유 클러스터",
+                "internal": "Ever Works 내부 클러스터(관리자 전용)",
+                "internalHint": "웹사이트 저장소는 GitHub의 ever-works 조직에 있어야 합니다.",
+                "own": "사용자 지정: 내 kubeconfig 붙여넣기",
+                "ownHint": "아래에 내 kubeconfig를 붙여넣으세요."
             }
         },
         "templates": {
@@ -15759,6 +15852,8 @@
             "forbidden": "허용되지 않음: 이 작업을 수행할 권한이 없습니다.",
             "serverError": "서버 오류: {message}",
             "unexpected": "예상치 못한 서버 오류가 발생했습니다.",
+            "noAnswer": "서버가 응답하지 않았습니다. 잠시 후 다시 시도하세요.",
+            "noAnswerToChange": "서버가 응답하지 않았습니다. 다시 시도하기 전에 변경 사항이 반영되었는지 확인하세요.",
             "apiError": "API 오류: {status} {statusText}",
             "loginFailed": "로그인 실패",
             "registerFailed": "등록 실패",
@@ -15931,7 +16026,13 @@
             "increment": "증가",
             "decrement": "감소",
             "yes": "예",
-            "no": "아니오"
+            "no": "아니오",
+            "listLoadFailed": "이 목록을 불러오지 못했습니다. 다시 시도하세요.",
+            "noMatches": "“{query}”에 대한 일치 항목이 없습니다",
+            "nothingToChoose": "선택할 항목이 없습니다",
+            "customValue": "사용자 지정 값 입력…",
+            "setValue": "설정",
+            "whichNumber": "어느 숫자를 말씀하시나요?"
         },
         "theme": {
             "toggle": "테마 토글",
@@ -16057,7 +16158,8 @@
                 "reading": "파일 읽는 중…",
                 "truncated": "이 파일의 처음 {size}만 표시합니다.",
                 "unreadable": "이 파일을 읽을 수 없습니다."
-            }
+            },
+            "dropHint": "첨부할 파일이나 폴더를 여기에 놓으세요"
         },
         "uploadErrors": {
             "aborted": "업로드가 중단되었습니다",
@@ -16584,6 +16686,7 @@
             "organizationHint": "조직의 모든 사람이 볼 수 있습니다.",
             "saving": "저장 중…",
             "error": "공개 범위를 변경하지 못했습니다.",
+            "loading": "공개 범위를 불러오는 중…",
             "loadError": "공개 범위를 불러오지 못했습니다."
         },
         "teams": {
@@ -17278,6 +17381,88 @@
                     "powerOff": "전원 끄기…",
                     "destroy": "폐기…",
                     "remove": "제거…"
+                },
+                "messages": {
+                    "diskFull": "디스크 {percent} 사용 중 · {free} 남음",
+                    "diskFullStops": "디스크 {percent} 사용 중 · {free} 남음, {floor}에서 노드가 멈춤",
+                    "diskLeft": "디스크에 {free} 남음",
+                    "diskLeftStops": "디스크에 {free} 남음, {floor}에서 노드가 멈춤",
+                    "diskCriticalNext": "최소 여유 공간보다 적으면 노드가 새 작업을 거부합니다. 워크스페이스가 있는 볼륨의 공간을 확보하세요.",
+                    "diskLowNext": "워크스페이스가 있는 볼륨의 여유 공간이 10분의 1도 되지 않습니다.",
+                    "quarantinedNext": "{name}에서 이전 작업이 아직 실행 중이지 않은지 확인한 다음 실행하세요: {command}",
+                    "upgradeRequired": "ever-works-node {version}을(를) 사용 중입니다. 이 배포에는 {minVersion} 이상이 필요합니다. 업데이트할 때까지 작업을 받지 않습니다.",
+                    "upgradeRequiredUnknown": "이 배포에 필요한 것보다 오래된 ever-works-node를 사용 중입니다. 업데이트할 때까지 작업을 받지 않습니다.",
+                    "upgradeNext": "{name}에서 {command}을(를) 실행한 다음 노드 서비스를 재시작하세요.",
+                    "healthOnly": "상태만 보고합니다. 더 많은 일을 하게 하려면 {flags} 옵션으로 시작하세요.",
+                    "healthOnlyNext": "예를 들어 {name}에서 실행하세요: {command}",
+                    "helperChanged": "승인된 이후 화면 도우미가 변경되었습니다",
+                    "helperChangedNext": "다시 승인될 때까지 아무것도 시작되지 않습니다. {name}에서 실행하세요: {command}",
+                    "helperReducedTrust": "화면 도우미가 낮은 신뢰 수준으로 실행 중입니다",
+                    "helperReducedTrustNext": "서명이 아니라 해시로 허용되었습니다.",
+                    "runsFailed": "{count, plural, =1 {에이전트의 마지막 실행이 실패했습니다} other {에이전트의 최근 실행 #회가 실패했습니다}}",
+                    "runsFailedAtLeast": "{count, plural, =1 {적어도 에이전트의 마지막 실행이 실패했습니다} other {에이전트의 최근 실행이 #회 이상 실패했습니다}}",
+                    "runsFailedNext": "컴퓨터가 마지막 실행을 완료하지 못했습니다. 메시지는 작업 기록에 있습니다.",
+                    "runsFailedCause": "마지막 실행을 시작하지 못했습니다: {cause}. 전체 메시지는 컴퓨터의 작업 기록에 있습니다.",
+                    "runCauses": {
+                        "diskFull": "컴퓨터의 디스크가 가득 참",
+                        "network": "저장소를 가져오는 동안 네트워크 연결이 끊어짐",
+                        "authRefused": "저장소가 자격 증명을 거부함",
+                        "refNotFound": "가져올 브랜치 또는 참조가 없음",
+                        "timeout": "저장소를 가져오는 데 시간이 너무 오래 걸림",
+                        "repositoryCacheCorrupt": "컴퓨터의 저장소 캐시가 손상되었거나 잠겨 있음",
+                        "permissionDenied": "컴퓨터가 작업 폴더에 쓰기를 거부함"
+                    },
+                    "agentNotReady": "에이전트를 실행할 수 없음: {causes}",
+                    "agentCauses": {
+                        "notInstalled": "{count, plural, other {{names} 설치되지 않음}}",
+                        "sessionExpired": "{count, plural, other {{names} 로그아웃됨(세션 만료)}}",
+                        "signedOut": "{count, plural, other {{names} 로그아웃됨}}",
+                        "accessDenied": "{count, plural, other {{names} 액세스 권한 없음(액세스 거부됨)}}",
+                        "limitReached": "{count, plural, other {{names} 사용 한도 도달}}",
+                        "tooOld": "{count, plural, other {{names} 버전이 이 노드에서 사용하기에 너무 오래됨}}",
+                        "unsupported": "{count, plural, other {이 노드 버전은 {names} 지원 안 함}}",
+                        "none": "설치된 에이전트 CLI가 없음",
+                        "together": "{first}; {next}"
+                    },
+                    "agentNext": {
+                        "install": "이 컴퓨터에 에이전트 CLI를 설치하세요. 그때까지 에이전트 작업을 받지 않습니다.",
+                        "signIn": "이 컴퓨터에서 에이전트 CLI에 다시 로그인하거나 새로 설치하세요. 그때까지 에이전트 작업을 받지 않습니다.",
+                        "open": "이 컴퓨터를 열어 각 에이전트 CLI에 무엇이 필요한지 확인하세요. 그때까지 에이전트 작업을 받지 않습니다."
+                    },
+                    "waitingAgent": "에이전트 {agent}이(가) 기다리고 있습니다",
+                    "waitingProvider": "{provider}이(가) 기다리고 있습니다",
+                    "waitingSession": "세션이 기다리고 있습니다",
+                    "waitingAsks": "{waiting} · “{prompt}”",
+                    "sessionsEnded": "{count, plural, other {재시작됨, 세션 #개가 결과 없이 종료됨}}",
+                    "sessionsEndedNext": "마지막 화면은 컴퓨터의 “{tab}” 탭에 보관됩니다.",
+                    "scheduleMissed": "일정 “{schedule}”이(가) 실행되지 않았습니다. 유예 기간이 지나도록 컴퓨터가 절전 모드였습니다",
+                    "scheduleMissedUnnamed": "일정이 실행되지 않았습니다. 유예 기간이 지나도록 컴퓨터가 절전 모드였습니다",
+                    "scheduleFailed": "{count, plural, =1 {일정 “{schedule}”이(가) #회 실패했습니다} other {일정 “{schedule}”이(가) #회 연속 실패했습니다}}",
+                    "scheduleFailedUnnamed": "{count, plural, =1 {일정이 #회 실패했습니다} other {일정이 #회 연속 실패했습니다}}",
+                    "schedulePausedNext": "{count, plural, =1 {#회 실패 후 일시 중지되었습니다. 원인을 해결한 다음 다시 시작하세요.} other {#회 연속 실패 후 일시 중지되었습니다. 원인을 해결한 다음 다시 시작하세요.}}",
+                    "scheduleAsleepNext": "노트북을 닫아도 일정이 실행되도록 노드를 서비스로 설치하세요.",
+                    "schedulePausesNext": "{count, plural, =1 {#회 실패하면 자동으로 일시 중지됩니다.} other {#회 연속 실패하면 자동으로 일시 중지됩니다.}}",
+                    "machineUnclaimed": "{provider}에 있는 소유자 미확인 머신(ever-works 태그)",
+                    "machineUnclaimedNext": "이 Ever Works의 태그가 붙어 있지만, 여기에는 이 머신을 만든 컴퓨터가 없습니다. 폐기하거나 {provider}에서 확인하세요.",
+                    "machineUnclaimedBills": "이 Ever Works의 태그가 붙어 있지만, 여기에는 이 머신을 만든 컴퓨터가 없으며 약 {rate}/시간의 요금이 청구됩니다. 요금 청구를 멈추려면 폐기하거나 {provider}에서 확인하세요.",
+                    "machineGone": "{provider}에 더 이상 없습니다",
+                    "machineGoneNext": "더 이상 요금이 청구되지 않습니다. 기록이 필요 없어지면 Fleet에서 제거하세요.",
+                    "machineNotCreated": "만들지 못했습니다",
+                    "machineRefusedNext": "{provider}에서 생성을 거부했습니다. 요금은 청구되지 않습니다. 제거한 다음 다시 시도하세요.",
+                    "machinePoweredOff": "{duration} 동안 유휴 상태여서 전원이 꺼졌습니다",
+                    "machinePoweredOffBills": "{duration} 동안 유휴 상태여서 전원이 꺼졌지만 요금은 계속 청구됩니다",
+                    "machinePoweredOffNext": "다시 필요하면 전원을 켜세요.",
+                    "machinePoweredOffBillsNext": "{provider}은(는) 전원이 꺼져 있어도 이 크기의 요금을 청구합니다({rate}/시간). 요금 청구를 멈추려면 폐기하거나, 필요할 때 전원을 켜세요.",
+                    "machineIdle": "유휴 {duration}",
+                    "machineIdleCost": "유휴 {duration} · 그동안 {cost}",
+                    "machineIdleNext": "그 이후로 작업 중인 세션이나 실행 중인 작업이 없고 CPU가 {percent} 미만입니다. {rate}/시간의 요금이 청구됩니다. 전원을 끄거나, 컴퓨터 페이지에서 계속 실행하도록 하세요.",
+                    "machineNotEnrolled": "한 번도 온라인이 되지 않았고 {rate}/시간의 요금이 청구됩니다",
+                    "machineNotEnrolledNext": "{duration} 전에 {provider}에서 만들어졌습니다. 요금 청구를 멈추려면 폐기한 다음 다시 만드세요.",
+                    "jobWithoutRunner": "{repository}: “{job}” 작업을 맡을 수 있는 러너가 없습니다",
+                    "jobWithoutRunnerRun": "{repository}, 워크플로 실행 {run}: “{job}” 작업을 맡을 수 있는 러너가 없습니다",
+                    "jobNotTaken": "맡은 러너가 없음",
+                    "runnerStopped": "러너 {runner}이(가) 멈췄습니다",
+                    "runnerStoppedNext": "{target}의 러너가 {duration} 동안 오프라인입니다"
                 }
             },
             "computers": {

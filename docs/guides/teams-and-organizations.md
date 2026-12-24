@@ -69,12 +69,12 @@ Picking an Organization in the switcher saves it on your account (`POST /api/use
 3. Type the person's **Email address**.
 4. Click **Send invitation**.
 
-| Who the address belongs to                            | What happens                                                                                                                   |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| A stranger, or someone with an account elsewhere      | An email carries a single-use link; the row appears under **Pending invitations**                                              |
-| Someone already in this workspace, not on this roster | Added straight away, with no email, when their email address is verified; otherwise they get the emailed link like anyone else |
-| Someone already on this roster                        | Refused — "That person is already a member of this organization."                                                              |
-| An address that already has a pending invitation      | Refused — revoke the pending one before sending a new one                                                                      |
+| Who the address belongs to                             | What happens                                                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| A stranger, or someone with an account elsewhere       | An email carries a single-use link; the row appears under **Pending invitations**                                              |
+| Someone already in this workspace, not on this roster  | Added straight away, with no email, when their email address is verified; otherwise they get the emailed link like anyone else |
+| Someone already on this roster, or the workspace owner | Refused — "That person is already a member of this organization."                                                              |
+| An address that already has a pending invitation       | Refused — revoke the pending one before sending a new one                                                                      |
 
 The invited person lands on the public page `/org-invite/<token>`, which names the Organization, masks the invited address and prints the expiry. To accept they sign in or register **with the invited address** — the token is bound to it, so possession of the link alone is deliberately not enough. Invitations expire after 7 days by default and are throttled to 10 per minute per caller.
 

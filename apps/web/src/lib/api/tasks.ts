@@ -953,6 +953,13 @@ export interface TaskChatMessage {
     authorId: string | null;
     /** EW-P1-2 — display attribution for an `'integration'` author. */
     externalAuthor?: { name: string; avatarUrl?: string | null; source: string } | null;
+    /**
+     * The name the app shows for a person or an Agent author: a person's display name, else
+     * their username, never an e-mail address. Absent when there is none to show.
+     */
+    authorName?: string;
+    /** The author is a person or an Agent the account no longer has. */
+    authorDeleted?: true;
     /** For a keyed post, the pre-rendered English — shown when the key cannot be rendered. */
     body: string;
     /**

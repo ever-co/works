@@ -32,7 +32,11 @@ import {
     persistActiveOrganization,
 } from '@/lib/workspace-navigation';
 import { showWorkspaceSwitch, showWorkspaceSwitchFailed } from '@/lib/workspace-switch-notice';
-import { parseWorkspacePath, serializeWorkspaceScope } from '@/lib/workspace-scope';
+import {
+    parseWorkspacePath,
+    serializeWorkspaceScope,
+    withoutWorkspacePrefix,
+} from '@/lib/workspace-scope';
 import { useCommandPalette } from './CommandPaletteProvider';
 import { useAppLauncher } from '@/components/app-launcher/AppLauncherProvider';
 import { PaletteFooter, type PaletteBanner } from './PaletteFooter';
@@ -86,14 +90,6 @@ export interface CommandPaletteProps {
     onChatOpenChange?: (open: boolean) => void;
     /** EW-617: a temporary (anonymous) account; "Sign out" asks to save it first. */
     temporaryAccount?: boolean;
-}
-
-const ORGANIZATION_PREFIX = /^\/org\/[^/]+(\/.*)?$/;
-
-/** The app path without the `/org/<slug>` workspace prefix. */
-export function withoutWorkspacePrefix(pathname: string): string {
-    const match = ORGANIZATION_PREFIX.exec(pathname);
-    return match ? (match[1] ?? '/') : pathname;
 }
 
 function workspaceKey(pathname: string): string {
@@ -530,7 +526,7 @@ export function CommandPalette({
                                 <span
                                     data-testid="command-palette-filter-chip"
                                     data-filter={filter}
-                                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/10 py-0.5 pl-2 pr-1 text-xs font-medium text-primary"
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/10 py-0.5 ps-2 pe-1 text-xs font-medium text-primary"
                                 >
                                     {filterLabel(t, filter)}
                                     <button

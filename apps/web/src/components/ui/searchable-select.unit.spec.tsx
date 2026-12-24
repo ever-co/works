@@ -1,5 +1,8 @@
+import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { SearchableSelect, type SearchableSelectOption } from './searchable-select';
 
 const OPTIONS: SearchableSelectOption[] = [
@@ -8,18 +11,30 @@ const OPTIONS: SearchableSelectOption[] = [
     { value: 'openrouter', label: 'OpenRouter', description: 'openrouter' },
 ];
 
-function setup(props: Partial<React.ComponentProps<typeof SearchableSelect>> = {}) {
+/** The picker inside the texts of a language, English unless another one is named. */
+function withTexts(children: ReactNode, locale = 'en') {
+    return (
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
+            {children}
+        </NextIntlClientProvider>
+    );
+}
+
+function setup(props: Partial<React.ComponentProps<typeof SearchableSelect>> = {}, locale = 'en') {
     const onChange = vi.fn();
     render(
-        <SearchableSelect
-            label="AI provider"
-            value=""
-            onChange={onChange}
-            options={OPTIONS}
-            placeholder="Account default"
-            testId="picker"
-            {...props}
-        />,
+        withTexts(
+            <SearchableSelect
+                label="AI provider"
+                value=""
+                onChange={onChange}
+                options={OPTIONS}
+                placeholder="Account default"
+                testId="picker"
+                {...props}
+            />,
+            locale,
+        ),
     );
     return { onChange };
 }
@@ -127,5 +142,29 @@ describe('SearchableSelect', () => {
         expect(trigger).toBeDisabled();
         fireEvent.click(trigger);
         expect(screen.queryByTestId('picker-panel')).not.toBeInTheDocument();
+    });
+
+    it('says in German that nothing matches the search', () => {
+        const manyOptions = Array.from({ length: 7 }, (_, index) => ({
+            value: `model-${index}`,
+            label: `Model ${index}`,
+        }));
+        setup({ options: manyOptions }, 'de');
+        fireEvent.click(screen.getByTestId('picker-trigger'));
+        fireEvent.change(screen.getByRole('textbox'), { target: { value: 'zzz' } });
+        expect(screen.getByText('Keine Treffer für „zzz“')).toBeInTheDocument();
+    });
+
+    it('says in German that there is nothing to choose from', () => {
+        setup({ options: [] }, 'de');
+        fireEvent.click(screen.getByTestId('picker-trigger'));
+        expect(screen.getByText('Nichts zur Auswahl vorhanden')).toBeInTheDocument();
+    });
+
+    it('offers an own value in German when the page gives no text for it', () => {
+        setup({ allowCustom: true }, 'de');
+        fireEvent.click(screen.getByTestId('picker-trigger'));
+        fireEvent.click(screen.getByRole('button', { name: 'Eigenen Wert eingeben…' }));
+        expect(screen.getByRole('button', { name: 'Übernehmen' })).toBeInTheDocument();
     });
 });
