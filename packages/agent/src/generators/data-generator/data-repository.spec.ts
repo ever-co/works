@@ -308,6 +308,18 @@ describe('DataRepository', () => {
             },
         );
 
+        it('reads the default lines of an item whose name changed only its capitals without an article', async () => {
+            await writeItemFiles(
+                'name: ATLAS\ndescription: Every country\n',
+                '# Atlas\n\nEvery country\n\n[https://atlas.example.com](https://atlas.example.com)',
+            );
+
+            const repository = await DataRepository.create(repoDir);
+            const item = await repository.getItem('atlas');
+
+            expect(item?.markdown).toBeUndefined();
+        });
+
         it('reads an item whose name is a number next to its default lines', async () => {
             await writeItemFiles('name: 1984\ndescription: A novel\n', '# 1984\n\nA novel\n\n[]()');
 

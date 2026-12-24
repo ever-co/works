@@ -79,7 +79,8 @@ function isOneLinkLine(block: string): boolean {
  * and its link, which may be empty. Those lines are no one's text, and the file can be older
  * than the item, so the form decides, not today's link: between the heading and the link
  * stands one paragraph, or more only when they are the item's own description, as the
- * writers put it in.
+ * writers put it in. The heading may differ from today's name in its capitals, as after an
+ * import that only changed those.
  */
 function isDefaultItemArticle(
     article: string,
@@ -89,8 +90,11 @@ function isDefaultItemArticle(
     if (!blocks) {
         return false;
     }
-    const heading = blocks.heading.trim();
-    if (heading !== String(item.name ?? '').trim()) {
+    const heading = blocks.heading.trim().toLowerCase();
+    const name = String(item.name ?? '')
+        .trim()
+        .toLowerCase();
+    if (heading !== name) {
         return false;
     }
     const middle = blocks.middle.trim();
