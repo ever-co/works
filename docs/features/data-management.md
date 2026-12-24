@@ -194,7 +194,11 @@ Once conflicts are resolved, the import creates/updates:
 3. **Repository data** — clones the data repo, writes items, categories, tags, collections, comparisons, site config, and markdown templates, then commits and pushes
 4. **User plugins** — upserts plugin configurations
 
-When you import into a new account, the data repository of a Work usually lives under your old Git login and cannot be found. When the clone answers that the repository does not exist, the import creates a private `<short name>-data` repository under the Git account you connected, the way a first generation does, and the Work moves to that account. It never writes into a repository of that name that already exists there, unless an earlier import of the same Work created it and stopped before the content arrived. Any other clone failure, such as no answer or a refused connection, creates nothing. When the content of a Work stays in the file, the result says so, with what to do next, and names every repository the import created.
+When you import into a new account, the data repository of a Work usually lives under your old Git login and cannot be found. When the clone answers that the repository does not exist, the import creates a private `<short name>-data` repository under the Git account you connected, the way a first generation does, and the Work moves to that account. It does so only for a Work the import makes, or for one an earlier import made whose content never arrived: a Work you already use keeps its owner and its repository, even when the connected login cannot see that repository. It never writes into a repository of that name that already exists there, and creates none for a Work whose short name another of your Works has. Any other clone failure, such as no answer or a refused connection, creates nothing. When the content of a Work stays in the file, the result says so, with what to do next, and names every repository the import created.
+
+A Work remembers the Git login an import made it from, which no API answer and no export shows. So importing the same file again, after a Git account was connected for example, updates the Work the first import moved instead of making a second one. When more than one of your Works came from the same entry of the file, "Overwrite" changes none of them and the warning names them.
+
+Before you press **Apply Import**, the summary says how many private repositories the import will create and under which Git account, for the answers chosen for the short names you already use, and how many Works keep their content out because no Git account is connected. It asks the Git account the same question the import asks, so the number changes only when a repository is created or removed in between. When that question cannot be answered, the summary still opens and leaves that Work out of the number.
 
 ### Agents, Skills and Tasks
 
@@ -218,6 +222,8 @@ POST /api/account/import/apply
 ```
 
 **Preview body**: The full JSON export payload.
+
+**Preview response**: `ImportPreview` with the counts and the short names in use (`conflicts`), and, only when there are some, the data repositories applying the file will create (`repositoriesToCreate`, each with the answer to a short name in use that creates it) and the Works whose content stays out until a Git account is connected (`worksWithoutGitAccount`).
 
 **Apply body**:
 
