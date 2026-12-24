@@ -49,6 +49,7 @@ const WORDS: ReadonlyArray<readonly [EventSourceFailureReason, ReadonlySet<strin
         'permission_missing',
         new Set([
             'missing_scope',
+            'not_in_channel',
             'no_permission',
             'access_denied',
             'restricted_resource',

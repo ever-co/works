@@ -37,6 +37,7 @@ describe('eventSourceFailureReason', () => {
 
     it.each([
         ['a 403', errorWith({ status: 403 })],
+        ['a Slack channel without the bot', errorWith({ data: { error: 'not_in_channel' } })],
         ['a missing scope of Slack', errorWith({ data: { error: 'missing_scope' } })],
         ['a missing scope of Zoom', errorWith({}, '[400/4711]: "Does not contain scopes."')],
         ['a page Notion does not share', errorWith({ code: 'restricted_resource', status: 403 })],
