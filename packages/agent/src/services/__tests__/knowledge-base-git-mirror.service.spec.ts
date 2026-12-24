@@ -10,6 +10,7 @@ import {
 } from '@nestjs/common';
 import { KnowledgeBaseGitMirrorService } from '../knowledge-base-git-mirror.service';
 import { WorkKnowledgeDocument } from '../../entities/work-knowledge-document.entity';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 import {
     KbDecisionStatus,
     KbDocumentClass,
@@ -848,6 +849,38 @@ describe('KnowledgeBaseGitMirrorService', () => {
                 await expect(restore()).rejects.toBeInstanceOf(ServiceUnavailableException);
 
                 expect(restoredTexts()).toEqual([]);
+            });
+
+            it('waits until an item change is done with the shared copy of the repository', async () => {
+                const git = gitHolds('# Brand voice\n');
+                const copy = { branch: 'main' };
+                gitFacade.cloneOrPull.mockImplementation(async () => {
+                    copy.branch = 'main';
+                    return tempDir;
+                });
+                gitFacade.push.mockImplementation(async () => {
+                    git.newest = CURRENT_TEXT;
+                });
+                let finishItem = () => {};
+                const itemIsWritten = new Promise<void>((resolve) => {
+                    finishItem = resolve;
+                });
+                const branchOfItem = inTurnOnSharedCheckout(
+                    dataCheckoutOf(buildWork()),
+                    async () => {
+                        copy.branch = 'add-new-cafe';
+                        await itemIsWritten;
+                        return copy.branch;
+                    },
+                );
+
+                const restored = restore();
+                await new Promise((resolve) => setTimeout(resolve, 50));
+                finishItem();
+
+                expect(await branchOfItem).toBe('add-new-cafe');
+                expect((await restored).restored).toBe(true);
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
             });
 
             it('may have been copied by the regular run in the meantime', async () => {

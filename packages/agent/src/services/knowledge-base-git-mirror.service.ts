@@ -17,6 +17,7 @@ import { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entit
 import { Work } from '../entities/work.entity';
 import { isAppWork } from '../works/app-work-guard';
 import { User } from '../entities/user.entity';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { retiredPathsOf } from './kb-document-move';
 import {
     KbDecisionState,
@@ -702,6 +703,10 @@ export class KnowledgeBaseGitMirrorService {
      * Wrap a callback that needs the local clone + the resolved Work +
      * committer. Centralizes credential lookup and dir resolution so the
      * public methods read top-to-bottom.
+     *
+     * The clone is one folder for the whole process, and `cloneOrPull` puts it
+     * on the main branch. So the callback takes its turn with the item changes
+     * and the README step, which may be on a branch of their own there.
      */
     private async runInRepo(
         workId: string,
@@ -725,20 +730,22 @@ export class KnowledgeBaseGitMirrorService {
 
         const committer = work.resolveCommitter(workOwner);
 
-        const dir = await this.gitFacade.cloneOrPull(
-            {
-                owner: work.getRepoOwner('data'),
-                repo: work.getDataRepo(),
-                committer,
-            },
-            {
-                providerId: work.gitProvider,
-                userId: workOwner.id,
-                workId: work.id,
-            },
-        );
+        await inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const dir = await this.gitFacade.cloneOrPull(
+                {
+                    owner: work.getRepoOwner('data'),
+                    repo: work.getDataRepo(),
+                    committer,
+                },
+                {
+                    providerId: work.gitProvider,
+                    userId: workOwner.id,
+                    workId: work.id,
+                },
+            );
 
-        await callback({ dir, work, committer });
+            await callback({ dir, work, committer });
+        });
     }
 
     /**
