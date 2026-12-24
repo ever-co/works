@@ -1093,32 +1093,8 @@ export class DataGeneratorService {
      * Save categories to the data repository and push changes
      */
     async saveCategories(work: Work, user: User, categories: Category[]) {
-        const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
-        const repo = work.getDataRepo();
-
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: work.getRepoOwner(), repo, committer },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
-
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-        await data.writeCategories(categories);
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(work.gitProvider, data.dir, 'update categories', committer);
-        await this.gitFacade.push(
-            { dir: dest },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
+        await this.commitDataChange(work, user, 'update categories', (data) =>
+            data.writeCategories(categories),
         );
     }
 
@@ -1126,39 +1102,25 @@ export class DataGeneratorService {
      * Save tags to the data repository and push changes
      */
     async saveTags(work: Work, user: User, tags: Tag[]) {
-        const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
-        const repo = work.getDataRepo();
-
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: work.getRepoOwner(), repo, committer },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
-
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-        await data.writeTags(tags);
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(work.gitProvider, data.dir, 'update tags', committer);
-        await this.gitFacade.push(
-            { dir: dest },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+        await this.commitDataChange(work, user, 'update tags', (data) => data.writeTags(tags));
     }
 
     /**
      * Save collections to the data repository and push changes
      */
     async saveCollections(work: Work, user: User, collections: Collection[]) {
+        await this.commitDataChange(work, user, 'update collections', (data) =>
+            data.writeCollections(collections),
+        );
+    }
+
+    /** Write a change into the Work's data repository, then commit and push it. */
+    private async commitDataChange<T>(
+        work: Work,
+        user: User,
+        message: string,
+        write: (data: DataRepository) => Promise<T>,
+    ): Promise<T> {
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
         const repo = work.getDataRepo();
@@ -1174,10 +1136,10 @@ export class DataGeneratorService {
 
         const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
 
-        await data.writeCollections(collections);
+        const written = await write(data);
 
         await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(work.gitProvider, data.dir, 'update collections', committer);
+        await this.gitFacade.commit(work.gitProvider, data.dir, message, committer);
         await this.gitFacade.push(
             { dir: dest },
             {
@@ -1186,6 +1148,7 @@ export class DataGeneratorService {
                 workId: work.id,
             },
         );
+        return written;
     }
 
     async count(work: Work, user: User) {
