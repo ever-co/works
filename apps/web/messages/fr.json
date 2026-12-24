@@ -5672,7 +5672,7 @@
                     "missionDefaultOutstandingCap": "Plafond par défaut d’Idées en attente par Mission (-1 = illimité)",
                     "maxAutoRetries": "Nombre max. de nouvelles tentatives (0–5)",
                     "backoffSeconds": "Délai d’attente initial (secondes, 10–3600)",
-                    "exponentialBackoffFactor": "Facteur du délai d’attente (1.0–4.0)",
+                    "exponentialBackoffFactor": "Facteur du délai d’attente (1,0–4,0)",
                     "accountWideCapEnabled": "Définir un plafond mensuel",
                     "accountWideMonthlyCap": "Plafond de dépenses mensuel (USD)",
                     "accountWideAllowOverage": "Autoriser le dépassement du plafond (avec avertissement)"
@@ -6683,7 +6683,7 @@
                     "todaySpend": "Dépenses du jour ({day} UTC)",
                     "trippedOn": "Dernier déclenchement",
                     "inputLabel": "Plafond quotidien pour toute la Fleet (USD)",
-                    "inputPlaceholder": "ex. 25.00, laisser vide pour aucun plafond",
+                    "inputPlaceholder": "ex. 25,00, laisser vide pour aucun plafond",
                     "hint": "Centimes entiers, {max} par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
                     "save": "Enregistrer",
                     "clear": "Effacer",
