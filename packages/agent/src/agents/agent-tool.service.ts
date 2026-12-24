@@ -21,6 +21,11 @@ import {
     SKILL_FILE_CONTENT_READER,
     type SkillFileContentReader,
 } from './agent-tools-skill-file';
+import {
+    createGetKbDocumentTool,
+    KB_DOCUMENT_READER,
+    type KbDocumentReader,
+} from './agent-tools-kb-document';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import {
     AGENT_GIT_FACADE,
@@ -226,7 +231,7 @@ export interface AgentToolDescriptor<TArgs = unknown, TResult = unknown> {
  *   - createSubAgent        (Phase 16.8 — sub-Agents always in DRAFT,
  *                            permissions all false)
  *   - getActivity           (Phase 16.9 — placeholder hook)
- *   - getKbDocument         (Phase 16.9 — placeholder hook)
+ *   - getKbDocument         (documents of the Agent's own Work)
  *
  * createTask / commentOnTask / transitionTask / commitToRepo /
  * openPullRequest + the plugin pass-throughs (searchWeb /
@@ -323,6 +328,10 @@ export class AgentToolService {
         @Optional()
         @Inject(SKILL_FILE_CONTENT_READER)
         private readonly skillFileReader?: SkillFileContentReader,
+        // Bound API-side. Unbound: getKbDocument says that nothing was read.
+        @Optional()
+        @Inject(KB_DOCUMENT_READER)
+        private readonly kbDocumentReader?: KbDocumentReader,
     ) {}
 
     /**
@@ -373,6 +382,13 @@ export class AgentToolService {
              * fetch, MCP, sub-agent or App Works mutation tool reaches the run.
              */
             appWorkTask?: boolean;
+            /** Set by `resolveGrantedTools`, which applies the App Work policy itself. */
+            appWorkRun?: boolean;
+            /**
+             * The Works of the run's Task and of the Tasks above it, `null` for a Task without
+             * a Work. Missing with a `taskId`: they could not be read.
+             */
+            taskWorkIds?: Array<string | null>;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -513,11 +529,18 @@ export class AgentToolService {
             tools.push(this.buildNotifyChannelTool(agent));
         }
 
-        // getActivity + getKbDocument — placeholders that document the
-        // surface; real implementations land alongside the activity
-        // log + KB document read surfaces wiring into this package.
+        // getActivity — a placeholder that documents the surface; the real
+        // implementation lands alongside the activity log read surface.
         tools.push(this.buildGetActivityTool(agent));
-        tools.push(this.buildGetKbDocumentTool(agent));
+        tools.push(
+            createGetKbDocumentTool(this.kbDocumentReader, {
+                workId: agent.workId,
+                userId: agent.userId,
+                taskId: runContext.taskId,
+                taskWorkIds: runContext.taskWorkIds,
+                isAppWorkRun: runContext.appWorkTask === true || runContext.appWorkRun === true,
+            }) as AgentToolDescriptor,
+        );
 
         // Domain chat tools — the per-entity surfaces the program's DoD
         // requires every new entity to ship with. Appended LAST so the
@@ -1091,6 +1114,8 @@ export class AgentToolService {
             ownerChatTurn?: boolean;
             /** See {@link resolveAllowedTools}. */
             appWorkTask?: boolean;
+            /** See {@link resolveAllowedTools}. */
+            taskWorkIds?: Array<string | null>;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -1108,7 +1133,11 @@ export class AgentToolService {
         // APW-08 T47 — resolved WITHOUT the policy first, so the withheld names can be
         // reported, then split here by the same function `resolveAllowedTools` applies.
         const appWorkTask = runContext.appWorkTask === true;
-        let tools = this.resolveAllowedTools(agent, { ...runContext, appWorkTask: false });
+        let tools = this.resolveAllowedTools(agent, {
+            ...runContext,
+            appWorkTask: false,
+            appWorkRun: appWorkTask,
+        });
         let appWorkPolicy:
             { denied: AppWorkTaskToolDenial[]; counts: AppWorkTaskToolPolicyCounts } | undefined;
         if (appWorkTask) {
@@ -2387,36 +2416,6 @@ export class AgentToolService {
                 // package can call without a circular import.
                 void agent;
                 return { entries: [] };
-            },
-        };
-    }
-
-    private buildGetKbDocumentTool(
-        agent: Agent,
-    ): AgentToolDescriptor<{ slug: string }, { slug: string; body: string }> {
-        return {
-            name: 'getKbDocument',
-            description:
-                'Fetch the full body of a KB document by slug from a Mission/Work/Idea you have access to. Errors when the slug is not reachable from this Agent.',
-            parameters: {
-                type: 'object',
-                properties: {
-                    slug: {
-                        type: 'string',
-                        description: 'KB document slug (lowercase-with-hyphens).',
-                    },
-                },
-                required: ['slug'],
-            },
-            invoke: async (args) => {
-                void agent;
-                if (!args?.slug) return { error: 'slug is required' };
-                // Phase 16 v1 — placeholder. Wires once KB read surface
-                // is reachable from this package (mirror approach for the
-                // scope filter is the same as getActivity).
-                return {
-                    error: `getKbDocument: not yet available in v1 — slug ${args.slug} unreachable.`,
-                };
             },
         };
     }

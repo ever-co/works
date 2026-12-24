@@ -295,6 +295,7 @@ export class PluginSettingsService {
                 'global',
                 options,
                 validationSettings,
+                entity?.settings,
             );
 
         if (entity) {
@@ -528,7 +529,7 @@ export class PluginSettingsService {
         scope: SettingScope,
         options?: { secretKeys?: string[] },
         settingsForValidation: Record<string, unknown> = settings,
-        /** The settings already saved at this scope: an unchanged k8s `ingressHost` is not new. */
+        /** The settings already saved at this scope: a value that comes back unchanged is not new. */
         storedSettings?: Record<string, unknown>,
     ): Promise<{
         regularSettings: Record<string, unknown>;
@@ -590,7 +591,7 @@ export class PluginSettingsService {
                 filteredValidationSettings,
                 schema,
                 scope as ValidatorSettingsScope,
-                { honorRuntimeFallbacks: true },
+                { honorRuntimeFallbacks: true, storedSettings },
             );
             if (!schemaValidation.valid) {
                 throw new Error(`Invalid settings: ${schemaValidation.errors.join(', ')}`);

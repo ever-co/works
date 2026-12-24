@@ -568,7 +568,7 @@ export class NetlifyPlugin implements IPlugin, IDeploymentPlugin {
 		// - projectName: the site/project name
 		// - sourceDir: path to the built site files
 		// - buildCommand: optional build command
-		// - outputDir: build output work
+		// - outputDir: build output folder
 		// - env: environment variables for the build
 		// - domain: custom domain
 		// - options: provider-specific options
@@ -754,7 +754,7 @@ The `IDeploymentPlugin` interface uses well-defined types for its operations:
 ```typescript
 interface DeploymentConfig {
 	readonly projectName: string; // Site/project name
-	readonly sourceDir: string; // Work containing built files
+	readonly sourceDir: string; // Folder containing built files
 	readonly buildCommand?: string; // e.g., "npm run build"
 	readonly outputDir?: string; // e.g., "dist" or ".next"
 	readonly env?: Record<string, string>;

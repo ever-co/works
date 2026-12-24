@@ -2349,6 +2349,7 @@
                     "steerNewRun": "Cette exécution est déjà terminée : lancez-en une nouvelle pour continuer.",
                     "interrupt": "Interrompre",
                     "cancel": "Annuler",
+                    "controlFailed": "L'action n'a pas abouti. Vérifiez si cette exécution est toujours en cours, puis réessayez.",
                     "runBy": "Exécutée par {agent}",
                     "receiptHeading": "Reçu"
                 },
@@ -7083,6 +7084,7 @@
                 "test": "Tester",
                 "testOk": "OK : {count} outils ({tools})",
                 "testFailed": "Échec du test de connexion.",
+                "addFailed": "La connexion n'a pas pu être ajoutée. Vérifiez l'adresse et les identifiants d'accès, puis réessayez.",
                 "delete": "Supprimer",
                 "form": {
                     "provider": "Type de connexion",
@@ -8759,6 +8761,7 @@
                     "categoriesRequired": "Sélectionnez au moins une catégorie",
                     "tags": "Étiquettes",
                     "tagPlaceholder": "Ajouter une étiquette et appuyer sur Entrée",
+                    "removeTag": "Retirer l’étiquette {tag}",
                     "slug": "Identifiant URL (facultatif)",
                     "slugPlaceholder": "identifiant-personnalise",
                     "slugHelp": "Identifiant convivial pour les URL. Sera généré automatiquement s’il est laissé vide",
@@ -8797,6 +8800,8 @@
                 },
                 "editDisplay": "Modifier l’affichage",
                 "editDisplayDescription": "Basculer le statut mis en avant et définir l’ordre d’affichage.",
+                "editTags": "Modifier les étiquettes",
+                "editTagsDescription": "Ajoutez ou retirez des étiquettes. Un élément peut aussi rester sans étiquette.",
                 "editContent": "Modifier le contenu",
                 "editContentDescription": "Modifier le corps Markdown long pour cet élément. Écrit dans '<slug>'.md dans le dépôt de données.",
                 "editContentSuccess": "Contenu de l'élément mis à jour.",
@@ -15817,7 +15822,8 @@
             "title": "Quelque chose s'est mal passé",
             "description": "Une erreur inattendue s'est produite. Veuillez réessayer ou contacter le support si le problème persiste.",
             "errorId": "ID d'erreur",
-            "tryAgain": "Réessayer"
+            "tryAgain": "Réessayer",
+            "tryingAgain": "Nouvelle tentative…"
         }
     },
     "metadata": {
@@ -16345,6 +16351,7 @@
             "addNew": "Ajouter une organisation",
             "loading": "Chargement…",
             "switchFailed": "Impossible de changer d'organisation. Réessayez.",
+            "createdNotOpened": "L'organisation a été créée, mais n'a pas pu être ouverte. Fermez cette fenêtre, puis passez à la nouvelle organisation.",
             "personal": "Personnel",
             "switching": "Passage à {name}…",
             "lostAccess": "Vous n'avez plus accès à cette organisation."
@@ -16391,7 +16398,8 @@
             "cancel": "Annuler",
             "errors": {
                 "notAvailable": "Le déplacement n'est pas disponible pour cette organisation. Vos éléments existants resteront dans votre compte personnel.",
-                "generic": "Échec du déplacement de vos éléments existants"
+                "generic": "Échec du déplacement de vos éléments existants",
+                "notOpened": "L'organisation a été créée, mais n'a pas pu être ouverte. Réessayez."
             }
         },
         "registerCompany": {

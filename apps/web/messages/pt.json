@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Esta execução já terminou: inicie uma nova para continuar.",
                     "interrupt": "Interromper",
                     "cancel": "Cancelar",
+                    "controlFailed": "Não deu certo. Verifique se esta execução ainda está em andamento e tente novamente.",
                     "runBy": "Executada por {agent}",
                     "receiptHeading": "Recibo"
                 },
@@ -6842,6 +6843,7 @@
                 "test": "Testar",
                 "testOk": "OK: {count} ferramentas ({tools})",
                 "testFailed": "O teste de conexão falhou.",
+                "addFailed": "Não foi possível adicionar a conexão. Verifique o endereço e os dados de acesso e tente novamente.",
                 "delete": "Excluir",
                 "form": {
                     "provider": "Tipo de conexão",
@@ -8518,6 +8520,7 @@
                     "categoriesRequired": "Selecione pelo menos uma categoria",
                     "tags": "Etiquetas",
                     "tagPlaceholder": "Adicione uma tag e pressione Enter",
+                    "removeTag": "Remover etiqueta {tag}",
                     "slug": "Slug (Opcional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificador amigável para URL. Será gerado automaticamente se deixado vazio",
@@ -8556,6 +8559,8 @@
                 },
                 "editDisplay": "Editar exibição",
                 "editDisplayDescription": "Altere o status em destaque e defina a ordem de exibição.",
+                "editTags": "Editar etiquetas",
+                "editTagsDescription": "Adicione ou remova etiquetas. Um item também pode ficar sem etiquetas.",
                 "editContent": "Editar conteúdo",
                 "editContentDescription": "Edite o texto detalhado em markdown deste item. Ele é gravado em '<slug>'.md no repositório de dados.",
                 "editContentSuccess": "Conteúdo do item atualizado.",
@@ -15818,7 +15823,8 @@
             "title": "Algo deu errado",
             "description": "Ocorreu um erro inesperado. Tente novamente ou contate o suporte se o problema persistir.",
             "errorId": "ID do Erro",
-            "tryAgain": "Tentar novamente"
+            "tryAgain": "Tentar novamente",
+            "tryingAgain": "Tentando novamente…"
         }
     },
     "metadata": {
@@ -16346,6 +16352,7 @@
             "addNew": "Adicionar organização",
             "loading": "Carregando…",
             "switchFailed": "Não foi possível trocar de organização. Tente novamente.",
+            "createdNotOpened": "A organização foi criada, mas não foi possível abri-la. Feche esta janela e mude para ela.",
             "personal": "Pessoal",
             "switching": "Mudando para {name}…",
             "lostAccess": "Você não tem mais acesso a essa organização."
@@ -16392,7 +16399,8 @@
             "cancel": "Cancelar",
             "errors": {
                 "notAvailable": "Não é possível mover itens para esta organização. Seus itens existentes continuarão na sua conta pessoal.",
-                "generic": "Não foi possível mover seus itens existentes"
+                "generic": "Não foi possível mover seus itens existentes",
+                "notOpened": "A organização foi criada, mas não foi possível abri-la. Tente novamente."
             }
         },
         "registerCompany": {

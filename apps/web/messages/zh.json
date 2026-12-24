@@ -2318,6 +2318,7 @@
                     "steerNewRun": "此次运行已结束。请开始新的运行以继续。",
                     "interrupt": "中断",
                     "cancel": "取消",
+                    "controlFailed": "操作未成功。请检查此次运行是否仍在进行，然后重试。",
                     "runBy": "由 {agent} 运行",
                     "receiptHeading": "运行明细"
                 },
@@ -6842,6 +6843,7 @@
                 "test": "测试",
                 "testOk": "OK：{count} 个工具（{tools}）",
                 "testFailed": "连接测试失败。",
+                "addFailed": "无法添加连接。请检查地址和访问信息，然后重试。",
                 "delete": "删除",
                 "form": {
                     "provider": "连接类型",
@@ -8518,6 +8520,7 @@
                     "categoriesRequired": "至少选择一个类别",
                     "tags": "标签",
                     "tagPlaceholder": "添加标签并按 Enter",
+                    "removeTag": "移除标签 {tag}",
                     "slug": "Slug（可选）",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL 友好的标识符。如果留空将自动生成",
@@ -8556,6 +8559,8 @@
                 },
                 "editDisplay": "编辑显示",
                 "editDisplayDescription": "切换精选状态并设置显示顺序。",
+                "editTags": "编辑标签",
+                "editTagsDescription": "添加或移除标签。项目也可以没有标签。",
                 "editContent": "编辑内容",
                 "editContentDescription": "编辑此项目的长篇 Markdown 正文。内容会写入数据仓库中的 '<slug>'.md。",
                 "editContentSuccess": "项目内容已更新。",
@@ -15818,7 +15823,8 @@
             "title": "出了点问题",
             "description": "发生了意外错误。如果问题持续存在，请重试或联系支持。",
             "errorId": "错误 ID",
-            "tryAgain": "重试"
+            "tryAgain": "重试",
+            "tryingAgain": "正在重试…"
         }
     },
     "metadata": {
@@ -16346,6 +16352,7 @@
             "addNew": "添加组织",
             "loading": "加载中…",
             "switchFailed": "无法切换组织。请重试。",
+            "createdNotOpened": "组织已创建，但无法打开。请关闭此窗口，然后切换到新组织。",
             "personal": "个人",
             "switching": "正在切换到 {name}…",
             "lostAccess": "你已无法访问该组织。"
@@ -16392,7 +16399,8 @@
             "cancel": "取消",
             "errors": {
                 "notAvailable": "此组织无法使用移动功能，您现有的项目将保留在个人账户中。",
-                "generic": "无法移动您现有的项目"
+                "generic": "无法移动您现有的项目",
+                "notOpened": "组织已创建，但无法打开。请重试。"
             }
         },
         "registerCompany": {

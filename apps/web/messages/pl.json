@@ -2318,6 +2318,7 @@
                     "steerNewRun": "To uruchomienie już się zakończyło: rozpocznij nowe, aby kontynuować.",
                     "interrupt": "Przerwij",
                     "cancel": "Anuluj",
+                    "controlFailed": "To się nie udało. Sprawdź, czy to uruchomienie nadal trwa, i spróbuj ponownie.",
                     "runBy": "Uruchomienie agenta {agent}",
                     "receiptHeading": "Potwierdzenie"
                 },
@@ -6842,6 +6843,7 @@
                 "test": "Testuj",
                 "testOk": "OK, liczba narzędzi: {count} ({tools})",
                 "testFailed": "Test połączenia nie powiódł się.",
+                "addFailed": "Nie udało się dodać połączenia. Sprawdź adres i dane dostępu, a potem spróbuj ponownie.",
                 "delete": "Usuń",
                 "form": {
                     "provider": "Typ połączenia",
@@ -8518,6 +8520,7 @@
                     "categoriesRequired": "Wybierz co najmniej jedną kategorię",
                     "tags": "Tagi",
                     "tagPlaceholder": "Dodaj tag i naciśnij Enter",
+                    "removeTag": "Usuń tag {tag}",
                     "slug": "Slug (opcjonalnie)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Przyjazny dla URL identyfikator. Zostanie automatycznie wygenerowany, jeśli pozostawisz puste",
@@ -8556,6 +8559,8 @@
                 },
                 "editDisplay": "Edytuj wyświetlanie",
                 "editDisplayDescription": "Przełącz status polecanego i ustaw kolejność wyświetlania.",
+                "editTags": "Edytuj tagi",
+                "editTagsDescription": "Dodaj lub usuń tagi. Element może też pozostać bez tagów.",
                 "editContent": "Edytuj treść",
                 "editContentDescription": "Edytuj szczegółową treść markdown tego elementu. Jest zapisywana w pliku '<slug>'.md w repozytorium danych.",
                 "editContentSuccess": "Zaktualizowano treść elementu.",
@@ -15818,7 +15823,8 @@
             "title": "Coś poszło nie tak",
             "description": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie lub skontaktuj się z pomocą, jeśli problem będzie się powtarzał.",
             "errorId": "ID błędu",
-            "tryAgain": "Spróbuj ponownie"
+            "tryAgain": "Spróbuj ponownie",
+            "tryingAgain": "Próbujemy ponownie…"
         }
     },
     "metadata": {
@@ -16346,6 +16352,7 @@
             "addNew": "Dodaj organizację",
             "loading": "Wczytywanie…",
             "switchFailed": "Nie udało się przełączyć organizacji. Spróbuj ponownie.",
+            "createdNotOpened": "Organizacja została utworzona, ale nie udało się jej otworzyć. Zamknij to okno, a potem przełącz się na nią.",
             "personal": "Osobiste",
             "switching": "Przełączanie na {name}…",
             "lostAccess": "Nie masz już dostępu do tej organizacji."
@@ -16392,7 +16399,8 @@
             "cancel": "Anuluj",
             "errors": {
                 "notAvailable": "Przeniesienie nie jest dostępne dla tej organizacji. Istniejące elementy pozostaną na Twoim koncie osobistym.",
-                "generic": "Nie udało się przenieść istniejących elementów"
+                "generic": "Nie udało się przenieść istniejących elementów",
+                "notOpened": "Organizacja została utworzona, ale nie udało się jej otworzyć. Spróbuj ponownie."
             }
         },
         "registerCompany": {

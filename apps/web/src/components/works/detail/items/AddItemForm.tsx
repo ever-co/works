@@ -22,6 +22,7 @@ import { CategoriesField } from './CategoriesField';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
 import { MarkdownBodyField } from './MarkdownBodyField';
+import { TagsField, withTag } from './TagsField';
 import { WorkSiDraft } from './WorkSiDraft';
 
 export interface ItemFormData {
@@ -149,11 +150,9 @@ export const AddItemForm = memo(function AddItemForm({
     };
 
     const handleAddTag = () => {
-        if (tagInput.trim() && !formData.tags.includes(tagInput.trim())) {
-            setFormData({
-                ...formData,
-                tags: [...formData.tags, tagInput.trim()],
-            });
+        const tags = withTag(formData.tags, tagInput);
+        if (tags !== formData.tags) {
+            setFormData({ ...formData, tags });
             setTagInput('');
         }
     };
@@ -439,80 +438,6 @@ export const AddItemForm = memo(function AddItemForm({
                 isSubmitting={isCapturingScreenshot}
             />
         </>
-    );
-});
-
-interface TagsFieldProps {
-    tags: string[];
-    tagInput: string;
-    setTagInput: (value: string) => void;
-    onAddTag: () => void;
-    onRemoveTag: (tag: string) => void;
-    isPending: boolean;
-}
-
-const TagsField = memo(function TagsField({
-    tags,
-    tagInput,
-    setTagInput,
-    onAddTag,
-    onRemoveTag,
-    isPending,
-}: TagsFieldProps) {
-    const t = useTranslations('dashboard.workDetail.items.addModal');
-
-    return (
-        <div className="space-y-2">
-            <label className="text-sm font-medium text-text dark:text-text-dark">{t('tags')}</label>
-            <div className="flex gap-2">
-                <Input
-                    type="text"
-                    value={tagInput}
-                    onChange={(e) => setTagInput(e.target.value)}
-                    onKeyDown={(e: KeyboardEvent) => {
-                        if (e.key === 'Enter') {
-                            e.preventDefault();
-                            onAddTag();
-                        }
-                    }}
-                    placeholder={t('tagPlaceholder')}
-                    variant="form"
-                    className="flex-1"
-                    disabled={isPending}
-                />
-                <Button
-                    type="button"
-                    variant="secondary"
-                    onClick={onAddTag}
-                    disabled={isPending || !tagInput.trim()}
-                >
-                    <Plus className="w-4 h-4" />
-                </Button>
-            </div>
-            {tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 mt-2">
-                    {tags.map((tag) => (
-                        <span
-                            key={tag}
-                            className={cn(
-                                'inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs',
-                                'bg-primary/10 dark:bg-primary-dark/10',
-                                'text-primary dark:text-primary-dark',
-                            )}
-                        >
-                            {tag}
-                            <button
-                                type="button"
-                                onClick={() => onRemoveTag(tag)}
-                                className="hover:opacity-70"
-                            >
-                                <X className="w-3 h-3" />
-                            </button>
-                        </span>
-                    ))}
-                </div>
-            )}
-        </div>
     );
 });
 

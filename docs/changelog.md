@@ -60,7 +60,7 @@ pnpm typeorm migration:generate -d typeorm.config.ts
 pnpm typeorm migration:run -d typeorm.config.ts
 ```
 
-Migrations are stored in the `apps/api/src/migrations/` work and are tracked in version control. Each migration has a timestamp-based name and includes both `up` and `down` methods for forward and rollback operations.
+Migrations are stored in the `apps/api/src/migrations/` folder and are tracked in version control. Each migration has a timestamp-based name and includes both `up` and `down` methods for forward and rollback operations.
 
 ## Template Versioning
 
@@ -81,7 +81,7 @@ pnpm db:migrate
 pnpm db:studio
 ```
 
-Migration files are stored in the `lib/db/migrations/` work. Each migration is a SQL file generated from changes to the Drizzle schema definitions in `lib/db/schema/`.
+Migration files are stored in the `lib/db/migrations/` folder. Each migration is a SQL file generated from changes to the Drizzle schema definitions in `lib/db/schema/`.
 
 ### Migration-Based Upgrades
 

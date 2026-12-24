@@ -191,6 +191,7 @@ describe('SubscriptionsModule + barrel re-exports', () => {
                     'BILLING_PROVIDER_ERROR_CODES',
                     'BillingProviderNotConfiguredError',
                     'billingProviderFailureOf',
+                    'payerTextOf',
                     'ManualBillingProvider',
                     // The money path (billing PRD B5)
                     'CREDIT_PACKS',

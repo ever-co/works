@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Questa esecuzione è già terminata: avviane una nuova per continuare.",
                     "interrupt": "Interrompi",
                     "cancel": "Annulla",
+                    "controlFailed": "Operazione non riuscita. Verifica se questa esecuzione è ancora in corso, poi riprova.",
                     "runBy": "Eseguita da {agent}",
                     "receiptHeading": "Ricevuta"
                 },
@@ -6842,6 +6843,7 @@
                 "test": "Prova",
                 "testOk": "OK: {count} strumenti ({tools})",
                 "testFailed": "Test di connessione non riuscito.",
+                "addFailed": "Impossibile aggiungere la connessione. Controlla l'indirizzo e i dati di accesso, poi riprova.",
                 "delete": "Elimina",
                 "form": {
                     "provider": "Tipo di connessione",
@@ -8518,6 +8520,7 @@
                     "categoriesRequired": "Seleziona almeno una categoria",
                     "tags": "Tag",
                     "tagPlaceholder": "Aggiungi un tag e premi Invio",
+                    "removeTag": "Rimuovi il tag {tag}",
                     "slug": "Slug (Opzionale)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificatore ottimizzato per URL. Verrà generato automaticamente se lasciato vuoto",
@@ -8556,6 +8559,8 @@
                 },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",
+                "editTags": "Modifica tag",
+                "editTagsDescription": "Aggiungi o rimuovi tag. Un elemento può anche restare senza tag.",
                 "editContent": "Modifica contenuto",
                 "editContentDescription": "Modifica il testo Markdown esteso di questo elemento. Viene scritto in '<slug>'.md nel repository dati.",
                 "editContentSuccess": "Contenuto dell'elemento aggiornato.",
@@ -15818,7 +15823,8 @@
             "title": "Qualcosa è andato storto",
             "description": "Si è verificato un errore imprevisto. Riprova o contatta l'assistenza se il problema persiste.",
             "errorId": "ID errore",
-            "tryAgain": "Riprova"
+            "tryAgain": "Riprova",
+            "tryingAgain": "Nuovo tentativo…"
         }
     },
     "metadata": {
@@ -16346,6 +16352,7 @@
             "addNew": "Aggiungi organizzazione",
             "loading": "Caricamento…",
             "switchFailed": "Impossibile cambiare organizzazione. Riprova.",
+            "createdNotOpened": "L'organizzazione è stata creata, ma non è stato possibile aprirla. Chiudi questa finestra, poi passa alla nuova organizzazione.",
             "personal": "Personale",
             "switching": "Passaggio a {name}…",
             "lostAccess": "Non hai più accesso a quella organizzazione."
@@ -16392,7 +16399,8 @@
             "cancel": "Annulla",
             "errors": {
                 "notAvailable": "Lo spostamento non è disponibile per questa organizzazione. I tuoi elementi esistenti resteranno nel tuo account personale.",
-                "generic": "Spostamento dei tuoi elementi esistenti non riuscito"
+                "generic": "Spostamento dei tuoi elementi esistenti non riuscito",
+                "notOpened": "L'organizzazione è stata creata, ma non è stato possibile aprirla. Riprova."
             }
         },
         "registerCompany": {
