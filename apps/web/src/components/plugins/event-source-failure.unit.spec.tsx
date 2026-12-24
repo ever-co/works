@@ -7,7 +7,7 @@ import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { localeMessages, localeNames, readLocaleBundle } from '@/lib/__tests__/locale-messages';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { UserPlugin } from '@/lib/api/plugins';
 
 vi.mock('@/i18n/navigation', () => ({
@@ -135,32 +135,13 @@ describe('the label of an event source that cannot be read', () => {
     });
 });
 
-describe('the texts of an event source that cannot be read', () => {
-    const own = (locale: string) =>
-        (readLocaleBundle(locale) as unknown as ReturnType<typeof localeMessages>).dashboard.plugins
-            .eventSource;
-    const english = own('en');
-
-    it('has something to do for every reason', () => {
-        const reasons = EVENT_SOURCE_FAILURE_REASONS.map((reason) => {
-            const { unmount } = show(<PluginSettings plugin={connector({ reason, count: 3 })} />);
-            const text = screen.getByRole('status').textContent;
-            unmount();
-            return text;
-        });
-
-        expect(new Set(reasons).size).toBe(EVENT_SOURCE_FAILURE_REASONS.length);
+it('has something to do for every reason an event source cannot be read', () => {
+    const notices = EVENT_SOURCE_FAILURE_REASONS.map((reason) => {
+        const { unmount } = show(<PluginSettings plugin={connector({ reason, count: 3 })} />);
+        const text = screen.getByRole('status').textContent;
+        unmount();
+        return text;
     });
 
-    it.each(localeNames().filter((locale) => locale !== 'en'))('are translated in %s', (locale) => {
-        const translated = own(locale);
-
-        expect(Object.keys(translated)).toEqual(Object.keys(english));
-        for (const [key, text] of Object.entries(translated)) {
-            expect(text).not.toBe(english[key as keyof typeof english]);
-        }
-        expect(translated.sinceDate).toContain('{date}');
-        expect(translated.sinceDate).toContain('{name}');
-        expect(translated.never).toContain('{name}');
-    });
+    expect(new Set(notices).size).toBe(EVENT_SOURCE_FAILURE_REASONS.length);
 });
