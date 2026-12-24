@@ -12,6 +12,8 @@ interface NumberValueOptions {
     fallback?: unknown;
     min?: number;
     max?: number;
+    /** What one step of the arrows adds. */
+    step?: number;
     /** The field takes no decimals. */
     isWhole?: boolean;
     /** When the person leaves the field, a number outside the limits becomes the nearest one inside. */
@@ -44,6 +46,7 @@ export function useNumberValue({
     fallback,
     min = -Infinity,
     max = Infinity,
+    step,
     isWhole = false,
     staysInside = false,
     onChange,
@@ -53,6 +56,7 @@ export function useNumberValue({
         initialText: unreadableText(value),
         min,
         max,
+        step,
         isWhole,
         isPossible: (number) => number >= min && number <= max,
         onEdit: (text, typed) => {
