@@ -8249,6 +8249,7 @@
                     "selectTwo": "Seleziona due elementi da confrontare",
                     "cannotCompareSelf": "Impossibile confrontare un elemento con se stesso",
                     "noRemaining": "Nessuna coppia rimanente da generare",
+                    "alreadyRunning": "Per questo Work è già in corso un confronto. Riprova tra qualche minuto.",
                     "consecutiveErrors": "Fermato dopo 3 errori consecutivi",
                     "deleted": "Confronto eliminato",
                     "scheduleOn": "Confronti pianificati attivati",

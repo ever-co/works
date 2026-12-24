@@ -8249,6 +8249,7 @@
                     "selectTwo": "比較する2つのアイテムを選択してください",
                     "cannotCompareSelf": "アイテムを自身と比較できません",
                     "noRemaining": "生成する残りのペアがありません",
+                    "alreadyRunning": "この Work ではすでに比較を実行中です。数分後にもう一度お試しください。",
                     "consecutiveErrors": "3回の連続エラー後に停止",
                     "deleted": "比較が削除されました",
                     "scheduleOn": "スケジュール比較をオンにしました",
