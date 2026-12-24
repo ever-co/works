@@ -1442,6 +1442,34 @@ describe('MarkdownGeneratorService', () => {
         });
     });
 
+    describe('the local folder when the data is in another account', () => {
+        const accounts: Record<string, string> = { data: 'acme', work: 'marie' };
+        const importedWork = () =>
+            createWork({
+                getRepoOwner: jest.fn((role = 'data') => accounts[role]),
+                getMainRepo: jest.fn().mockReturnValue('recipes'),
+                getDataRepo: jest.fn().mockReturnValue('recipes'),
+            });
+
+        it('removes the one of the README after its repository was deleted', async () => {
+            const gitFacade = createGitFacadeMock();
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+            await service.removeRepository(importedWork(), createUser());
+
+            expect(gitFacade.getLocalDir.mock.calls).toEqual([['github', 'marie', 'recipes']]);
+        });
+
+        it('removes the one of the README when the Work goes and the repository stays', async () => {
+            const gitFacade = createGitFacadeMock();
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+            await service.cleanup(importedWork());
+
+            expect(gitFacade.getLocalDir.mock.calls).toEqual([['github', 'marie', 'recipes']]);
+        });
+    });
+
     describe('private — generateReadme + sortCategoriesByPriority', () => {
         const callPrivate = (
             service: MarkdownGeneratorService,

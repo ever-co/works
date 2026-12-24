@@ -883,13 +883,13 @@ export class MarkdownGeneratorService {
                 workId: work.id,
             });
 
-            const dataDir = await this.gitFacade.getLocalDir(
+            const mainDir = await this.gitFacade.getLocalDir(
                 work.gitProvider,
-                work.getRepoOwner(),
-                work.getMainRepo(),
+                mainRepoOwner,
+                mainRepo,
             );
 
-            new MarkdownRepository(dataDir).cleanup();
+            new MarkdownRepository(mainDir).cleanup();
 
             this.logger.log(
                 `Successfully deleted markdown repository: ${mainRepoOwner}/${mainRepo}`,
@@ -904,13 +904,13 @@ export class MarkdownGeneratorService {
     }
 
     async cleanup(work: Work) {
-        const dataDir = await this.gitFacade.getLocalDir(
+        const mainDir = await this.gitFacade.getLocalDir(
             work.gitProvider,
-            work.getRepoOwner(),
+            work.getRepoOwner('work'),
             work.getMainRepo(),
         );
 
-        return new MarkdownRepository(dataDir).cleanup();
+        return new MarkdownRepository(mainDir).cleanup();
     }
 
     /**
