@@ -7882,7 +7882,7 @@
                 "deploy": "デプロイ",
                 "members": "メンバー",
                 "settings": "設定",
-                "kb": "メモリ",
+                "kb": "Memory",
                 "tooltips": {
                     "activity": "アクティビティフィード",
                     "kb": "ナレッジベース",

@@ -7882,7 +7882,7 @@
                 "deploy": "배포",
                 "members": "멤버",
                 "settings": "설정",
-                "kb": "메모리",
+                "kb": "Memory",
                 "tooltips": {
                     "activity": "활동 피드",
                     "kb": "지식 베이스",
@@ -15826,7 +15826,7 @@
             "settings": "설정",
             "deploy": "배포",
             "members": "멤버",
-            "history": "역사",
+            "history": "기록",
             "comparisons": "비교",
             "plugins": "플러그인",
             "templates": "템플릿",

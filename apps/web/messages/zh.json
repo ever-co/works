@@ -7882,7 +7882,7 @@
                 "deploy": "部署",
                 "members": "成员",
                 "settings": "设置",
-                "kb": "记忆",
+                "kb": "Memory",
                 "tooltips": {
                     "activity": "活动动态",
                     "kb": "知识库",
