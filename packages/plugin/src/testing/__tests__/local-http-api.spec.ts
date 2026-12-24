@@ -144,19 +144,34 @@ describe('refuseOutsideHosts', () => {
 		}
 	});
 
-	it('takes the proxy variables out of the environment until it is restored', () => {
-		const before = process.env.HTTPS_PROXY;
-		process.env.HTTPS_PROXY = 'http://proxy.example.invalid:3128';
+	it('takes every proxy variable out of the environment until it is restored', () => {
+		const names = [
+			'HTTP_PROXY',
+			'HTTPS_PROXY',
+			'ALL_PROXY',
+			'NO_PROXY',
+			'http_proxy',
+			'https_proxy',
+			'all_proxy',
+			'no_proxy'
+		];
+		const proxy = 'http://proxy.example.invalid:3128';
+		const before = names.map((name) => [name, process.env[name]] as const);
+		for (const name of names) {
+			process.env[name] = proxy;
+		}
 		try {
 			const guard = refuseOutsideHosts();
-			expect(process.env.HTTPS_PROXY).toBeUndefined();
+			expect(names.filter((name) => process.env[name] !== undefined)).toEqual([]);
 			guard.restore();
-			expect(process.env.HTTPS_PROXY).toBe('http://proxy.example.invalid:3128');
+			expect(names.filter((name) => process.env[name] !== proxy)).toEqual([]);
 		} finally {
-			if (before === undefined) {
-				delete process.env.HTTPS_PROXY;
-			} else {
-				process.env.HTTPS_PROXY = before;
+			for (const [name, value] of before) {
+				if (value === undefined) {
+					delete process.env[name];
+				} else {
+					process.env[name] = value;
+				}
 			}
 		}
 	});
