@@ -10659,7 +10659,7 @@
                     "descriptionLabel": "Beschreibung (optional)",
                     "tagsLabel": "Tags",
                     "tagsPlaceholder": "Tippen, um ein Tag zu suchen oder hinzuzufügen, Enter zum Bestätigen",
-                    "tagsFetchFailed": "Vorhandene Tags konnten nicht geladen werden ({error}). Sie können trotzdem neue Tags eingeben.",
+                    "tagsFetchFailed": "Vorhandene Tags konnten nicht geladen werden. Sie können trotzdem neue Tags eingeben.",
                     "titleLabel": "Titel",
                     "removeTag": "Tag {tag} entfernen",
                     "cancel": "Abbrechen",
@@ -10720,7 +10720,7 @@
                     "hint": "Geben Sie mindestens {min} Zeichen ein, um zu suchen.",
                     "loading": "Wird gesucht…",
                     "empty": "Keine Dokumente entsprechen „{query}“.",
-                    "error": "Suche fehlgeschlagen ({error})."
+                    "error": "Suche fehlgeschlagen."
                 },
                 "wikilink": {
                     "hint": "Tippen, um ein Dokument der Wissensdatenbank zu suchen…",

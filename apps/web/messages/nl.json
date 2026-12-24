@@ -10418,7 +10418,7 @@
                     "descriptionLabel": "Beschrijving (optioneel)",
                     "tagsLabel": "Tags",
                     "tagsPlaceholder": "Typ om een tag te zoeken of toe te voegen, Enter om te bevestigen",
-                    "tagsFetchFailed": "Bestaande tags konden niet worden geladen ({error}). Je kunt nog steeds nieuwe tags typen.",
+                    "tagsFetchFailed": "Bestaande tags konden niet worden geladen. Je kunt nog steeds nieuwe tags typen.",
                     "titleLabel": "Titel",
                     "removeTag": "Tag {tag} verwijderen",
                     "cancel": "Annuleren",
@@ -10479,7 +10479,7 @@
                     "hint": "Typ minstens {min} tekens om te zoeken.",
                     "loading": "Zoeken…",
                     "empty": "Geen documenten gevonden voor \"{query}\".",
-                    "error": "Zoeken mislukt ({error})."
+                    "error": "Zoeken mislukt."
                 },
                 "wikilink": {
                     "hint": "Typ om een kennisbankdocument te zoeken…",

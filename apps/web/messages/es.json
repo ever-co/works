@@ -10659,7 +10659,7 @@
                     "descriptionLabel": "Descripción (opcional)",
                     "tagsLabel": "Etiquetas",
                     "tagsPlaceholder": "Escribe para buscar o añadir una etiqueta, Enter para confirmar",
-                    "tagsFetchFailed": "No se pudieron cargar las etiquetas existentes ({error}). Aún puedes escribir etiquetas nuevas.",
+                    "tagsFetchFailed": "No se pudieron cargar las etiquetas existentes. Aún puedes escribir etiquetas nuevas.",
                     "titleLabel": "Título",
                     "removeTag": "Quitar la etiqueta {tag}",
                     "cancel": "Cancelar",
@@ -10720,7 +10720,7 @@
                     "hint": "Escribe al menos {min} caracteres para buscar.",
                     "loading": "Buscando…",
                     "empty": "Ningún documento coincide con «{query}».",
-                    "error": "La búsqueda falló ({error})."
+                    "error": "La búsqueda falló."
                 },
                 "wikilink": {
                     "hint": "Escribe para buscar un documento de la base de conocimiento…",

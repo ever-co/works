@@ -10418,7 +10418,7 @@
                     "descriptionLabel": "Mô tả (tùy chọn)",
                     "tagsLabel": "Thẻ",
                     "tagsPlaceholder": "Nhập để tìm hoặc thêm thẻ, Enter để xác nhận",
-                    "tagsFetchFailed": "Không thể tải các thẻ hiện có ({error}). Bạn vẫn có thể nhập thẻ mới.",
+                    "tagsFetchFailed": "Không thể tải các thẻ hiện có. Bạn vẫn có thể nhập thẻ mới.",
                     "titleLabel": "Tiêu đề",
                     "removeTag": "Xóa thẻ {tag}",
                     "cancel": "Hủy",
@@ -10479,7 +10479,7 @@
                     "hint": "Nhập ít nhất {min} ký tự để tìm kiếm.",
                     "loading": "Đang tìm kiếm…",
                     "empty": "Không có tài liệu nào khớp với \"{query}\".",
-                    "error": "Tìm kiếm thất bại ({error})."
+                    "error": "Tìm kiếm thất bại."
                 },
                 "wikilink": {
                     "hint": "Nhập để tìm tài liệu trong cơ sở tri thức…",

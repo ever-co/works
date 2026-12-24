@@ -10418,7 +10418,7 @@
                     "descriptionLabel": "Descrição (opcional)",
                     "tagsLabel": "Etiquetas",
                     "tagsPlaceholder": "Digite para pesquisar ou adicionar uma etiqueta, Enter para confirmar",
-                    "tagsFetchFailed": "Não foi possível carregar as etiquetas existentes ({error}). Você ainda pode digitar novas etiquetas.",
+                    "tagsFetchFailed": "Não foi possível carregar as etiquetas existentes. Você ainda pode digitar novas etiquetas.",
                     "titleLabel": "Título",
                     "removeTag": "Remover etiqueta {tag}",
                     "cancel": "Cancelar",
@@ -10479,7 +10479,7 @@
                     "hint": "Digite pelo menos {min} caracteres para pesquisar.",
                     "loading": "Pesquisando…",
                     "empty": "Nenhum documento corresponde a \"{query}\".",
-                    "error": "Falha na pesquisa ({error})."
+                    "error": "Falha na pesquisa."
                 },
                 "wikilink": {
                     "hint": "Digite para pesquisar um documento da base de conhecimento…",

@@ -10659,7 +10659,7 @@
                     "descriptionLabel": "Description (facultatif)",
                     "tagsLabel": "Étiquettes",
                     "tagsPlaceholder": "Tapez pour rechercher ou ajouter une étiquette, Entrée pour valider",
-                    "tagsFetchFailed": "Impossible de charger les étiquettes existantes ({error}). Vous pouvez quand même saisir de nouvelles étiquettes.",
+                    "tagsFetchFailed": "Impossible de charger les étiquettes existantes. Vous pouvez quand même saisir de nouvelles étiquettes.",
                     "titleLabel": "Titre",
                     "removeTag": "Retirer l'étiquette {tag}",
                     "cancel": "Annuler",
@@ -10720,7 +10720,7 @@
                     "hint": "Saisissez au moins {min} caractères pour lancer la recherche.",
                     "loading": "Recherche…",
                     "empty": "Aucun document ne correspond à « {query} ».",
-                    "error": "La recherche a échoué ({error})."
+                    "error": "La recherche a échoué."
                 },
                 "wikilink": {
                     "hint": "Tapez pour rechercher un document de la base de connaissances…",

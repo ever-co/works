@@ -10418,7 +10418,7 @@
                     "descriptionLabel": "Deskripsi (opsional)",
                     "tagsLabel": "Tag",
                     "tagsPlaceholder": "Ketik untuk mencari atau menambah tag, Enter untuk konfirmasi",
-                    "tagsFetchFailed": "Tidak dapat memuat tag yang ada ({error}). Anda tetap dapat mengetik tag baru.",
+                    "tagsFetchFailed": "Tidak dapat memuat tag yang ada. Anda tetap dapat mengetik tag baru.",
                     "titleLabel": "Judul",
                     "removeTag": "Hapus tag {tag}",
                     "cancel": "Batal",
@@ -10479,7 +10479,7 @@
                     "hint": "Ketik minimal {min} karakter untuk mencari.",
                     "loading": "Mencari…",
                     "empty": "Tidak ada dokumen yang cocok dengan \"{query}\".",
-                    "error": "Pencarian gagal ({error})."
+                    "error": "Pencarian gagal."
                 },
                 "wikilink": {
                     "hint": "Ketik untuk mencari dokumen Basis Pengetahuan…",

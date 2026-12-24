@@ -85,7 +85,7 @@ export function KbAddDocModal({
     const [tags, setTags] = useState<string[]>([]);
     const [tagInput, setTagInput] = useState('');
     const [allTags, setAllTags] = useState<KbTagDto[]>(initialTags ?? []);
-    const [tagsError, setTagsError] = useState<string | null>(null);
+    const [tagsFailed, setTagsFailed] = useState(false);
     const dialogRef = useRef<HTMLDivElement | null>(null);
 
     // Fetch existing Work tags for autocomplete (same endpoint
@@ -104,9 +104,9 @@ export function KbAddDocModal({
                 if (cancelled) return;
                 setAllTags(rows);
             })
-            .catch((err: unknown) => {
+            .catch(() => {
                 if (cancelled) return;
-                setTagsError(err instanceof Error ? err.message : 'tags fetch failed');
+                setTagsFailed(true);
             });
         return () => {
             cancelled = true;
@@ -342,9 +342,9 @@ export function KbAddDocModal({
                                 ))}
                             </ul>
                         ) : null}
-                        {tagsError ? (
+                        {tagsFailed ? (
                             <p className="text-xs text-amber-700 dark:text-amber-300">
-                                {tClassify('tagsFetchFailed', { error: tagsError })}
+                                {tClassify('tagsFetchFailed')}
                             </p>
                         ) : null}
                     </div>

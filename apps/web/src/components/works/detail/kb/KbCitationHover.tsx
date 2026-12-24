@@ -124,7 +124,7 @@ export function KbCitationHover({
                     { signal: controller.signal, cache: 'no-store' },
                 );
                 if (!response.ok) {
-                    setState({ status: 'error', error: `HTTP ${response.status}` });
+                    setState({ status: 'error', error: '' });
                     return;
                 }
                 const json = (await response.json()) as CitationResolveResponse;
