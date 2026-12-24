@@ -173,7 +173,7 @@ The PR metadata (number, URL, branch) is stored in the work entity for tracking.
 The service provides lifecycle management methods:
 
 - `removeItemDetail(work, user, slug)` -- Removes a single item's detail file.
-- `removeRepository(work, user)` -- Deletes the entire markdown repository from the Git provider.
+- `removeRepository(work, user)` -- Deletes the entire markdown repository from the Git provider. Deleting a Work calls it only when the Work [recorded creating that repository](../agent-services/work-lifecycle.md#which-repositories-are-deleted).
 - `cleanup(work)` -- Removes local cloned files.
 
 ## Module Dependencies
