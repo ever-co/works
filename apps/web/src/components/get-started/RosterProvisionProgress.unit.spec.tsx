@@ -182,6 +182,69 @@ describe('RosterProvisionProgress', () => {
         expect(screen.queryByTestId('roster-provision-open-intro')).toBeNull();
     });
 
+    it('says the plan has no more free seats when a partial run ran out of them', () => {
+        render(
+            <RosterProvisionProgress
+                runId="run-1"
+                initialState={state('partial', [
+                    lane('coordination', 'created'),
+                    lane('content', 'skippedNoSeat'),
+                ])}
+            />,
+        );
+
+        const partial = screen.getByTestId('roster-provision-partial');
+        expect(partial).toHaveTextContent('onboarding.provisioning.noSeatsPartialBody');
+        expect(partial).not.toHaveTextContent('onboarding.provisioning.partialBody');
+        expect(screen.getByTestId('roster-provision-see-plans')).toHaveAttribute(
+            'href',
+            '/settings/billing',
+        );
+        expect(partial).toHaveTextContent('onboarding.provisioning.finishNow');
+    });
+
+    it('keeps the partial text and no plans link when the run stopped short for another reason', () => {
+        render(
+            <RosterProvisionProgress
+                runId="run-1"
+                initialState={state('partial', [
+                    lane('coordination', 'created'),
+                    lane('content', 'failed', { failureReason: 'unknown' }),
+                ])}
+            />,
+        );
+
+        expect(screen.getByTestId('roster-provision-partial')).toHaveTextContent(
+            'onboarding.provisioning.partialBody',
+        );
+        expect(screen.queryByTestId('roster-provision-see-plans')).toBeNull();
+    });
+
+    it('with no seat free, offers the plans and the way back instead of a retry', () => {
+        const onRetry = vi.fn();
+        render(
+            <RosterProvisionProgress
+                runId="run-1"
+                onRetry={onRetry}
+                initialState={state('failed', [
+                    lane('coordination', 'skippedNoSeat', { failureReason: 'noSeat' }),
+                    lane('content', 'skippedNoSeat', { failureReason: 'noSeat' }),
+                ])}
+            />,
+        );
+
+        const failed = screen.getByTestId('roster-provision-failed');
+        expect(failed).toHaveTextContent('onboarding.provisioning.noSeatsTitle');
+        expect(failed).toHaveTextContent('onboarding.provisioning.noSeatsBody');
+        expect(failed).not.toHaveTextContent('onboarding.provisioning.retry');
+        expect(screen.getByTestId('roster-provision-see-plans')).toHaveAttribute(
+            'href',
+            '/settings/billing',
+        );
+        screen.getByRole('button', { name: 'onboarding.provisioning.backToTeam' }).click();
+        expect(onRetry).toHaveBeenCalledTimes(1);
+    });
+
     it('polls while a run is in flight and stops the moment it reaches a terminal state', async () => {
         getRosterState
             .mockResolvedValueOnce({

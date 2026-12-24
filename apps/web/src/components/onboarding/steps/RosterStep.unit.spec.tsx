@@ -34,8 +34,13 @@ vi.mock('@/app/actions/onboarding/roster', () => ({
 // The progress panel polls and owns a dialog; the step under test only
 // has to hand over to it. Its own behaviour has its own spec.
 vi.mock('@/components/get-started/RosterProvisionProgress', () => ({
-    RosterProvisionProgress: ({ runId }: { runId: string }) => (
-        <div data-testid="stub-progress">progress:{runId}</div>
+    RosterProvisionProgress: ({ runId, onRetry }: { runId: string; onRetry?: () => void }) => (
+        <div data-testid="stub-progress">
+            progress:{runId}
+            <button type="button" data-testid="stub-progress-back" onClick={() => onRetry?.()}>
+                back
+            </button>
+        </div>
     ),
 }));
 
@@ -187,6 +192,36 @@ describe('RosterStep', () => {
                 { laneKey: 'research', name: 'Research' },
             ],
         });
+        expect(await screen.findByTestId('stub-progress')).toHaveTextContent('progress:run-1');
+    });
+
+    it('goes back to the form from a run that found no seat, and a new press starts', async () => {
+        const user = userEvent.setup();
+        getRosterBlueprints.mockResolvedValue({ success: true, data: blueprints() });
+        getRosterState.mockResolvedValue({
+            success: true,
+            data: {
+                state: 'failed',
+                provisioning: {
+                    runId: 'run-old',
+                    blueprintSlug: 'general',
+                    state: 'failed',
+                    startedAt: new Date().toISOString(),
+                    finishedAt: new Date().toISOString(),
+                    lanes: [],
+                },
+                acknowledgedAt: null,
+                agents: [],
+                canCreateAgents: true,
+            },
+        });
+        render(<RosterStep />);
+        expect(await screen.findByTestId('stub-progress')).toHaveTextContent('progress:run-old');
+
+        await user.click(screen.getByTestId('stub-progress-back'));
+        await user.click(await screen.findByTestId('onboarding-roster-submit'));
+
+        expect(provisionRoster).toHaveBeenCalledTimes(1);
         expect(await screen.findByTestId('stub-progress')).toHaveTextContent('progress:run-1');
     });
 
