@@ -9,6 +9,10 @@ jest.mock('../generators/data-generator/data-repository', () => {
 
 import { CommunityPrProcessorService } from './community-pr-processor.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
+
+const { DataRepository: RealDataRepository } = jest.requireActual<
+    typeof import('../generators/data-generator/data-repository')
+>('../generators/data-generator/data-repository');
 import { GenerateStatusType } from '../entities/types';
 import { WorkHistoryActivityType } from '@ever-works/contracts/api';
 import type { CommunityPrState } from '../entities/types';
@@ -87,6 +91,7 @@ function makeDataRepoMock() {
         createItemDir: jest.fn().mockResolvedValue(undefined),
         writeItem: jest.fn().mockResolvedValue(undefined),
         writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
+        writeItemWithArticle: jest.fn(RealDataRepository.prototype.writeItemWithArticle),
     };
 }
 
@@ -1875,6 +1880,9 @@ describe('CommunityPrProcessorService', () => {
             expect(markdown).toContain('# Tool');
             expect(markdown).toContain('A useful tool.');
             expect(markdown).toContain('[https://tool.example](https://tool.example)');
+            // Both files of the item hold the same text.
+            const [written] = (dataRepo.writeItem as jest.Mock).mock.calls[0];
+            expect(written.markdown).toBe(markdown);
         });
     });
 

@@ -660,7 +660,6 @@ export class CommunityPrProcessorService {
             };
 
             await data.createItemDir(itemData);
-            await data.writeItem(itemData);
 
             // Security (Markdown XSS defense-in-depth): `item.name` and
             // `item.description` are AI-extracted from attacker-controlled
@@ -673,7 +672,7 @@ export class CommunityPrProcessorService {
             // authoritative fix is a sanitizing renderer (rehype-sanitize)
             // in the web app — see the deferred finding.
             const markdown = `# ${defuseDangerousUriSchemes(item.name)}\n\n${defuseDangerousUriSchemes(item.description)}\n\n[${item.source_url}](${item.source_url})`;
-            await data.writeItemMarkdown(itemData, markdown);
+            await data.writeItemWithArticle(itemData, markdown);
 
             addedEntries.push({
                 entityType: 'item',
