@@ -2346,7 +2346,7 @@ describe('WorkGenerationService', () => {
                 status: 'pending',
                 slug: 'best-tools',
                 parameters: dto,
-                message: "Processing request for 'X'. Check logs or data work for updates.",
+                message: "Processing request for 'X'. Check logs or the data repository for updates.",
                 historyId: 'h-1',
             });
         });

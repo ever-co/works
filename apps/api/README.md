@@ -254,7 +254,7 @@ POST /api/works/{id}/update
     "status": "pending",
     "slug": "awesome-time-tracking",
     "parameters": {...},
-    "message": "Processing update for 'Awesome Time Tracking'. Check logs or data folder for updates."
+    "message": "Processing update for 'Awesome Time Tracking'. Check logs or the data repository for updates."
 }
 ```
 
