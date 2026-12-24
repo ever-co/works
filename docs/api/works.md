@@ -125,6 +125,8 @@ The domain type affects image routing and badge generation strategies.
 | `PUT`    | `/api/works/:id/collections/:collectionId` | Update a collection |
 | `DELETE` | `/api/works/:id/collections/:collectionId` | Delete a collection |
 
+Names without Latin letters can share one id: "メモ" has the id `""` and "Новые заметки" and "Старые заметки" both have `-`. The `PUT` and `DELETE` routes take the optional query `currentName` for that, the name the entry has now, for example `DELETE /api/works/:id/categories/-?currentName=メモ`. Use `-` in the path for an empty id. Without `currentName` an id that several entries with different names share answers `409`, and nothing is changed.
+
 :::note
 The `GET /api/works/:id/categories-tags` endpoint (listed under [Work Data](#work-data)) returns categories, tags, and collections in a single response. See the [Collections feature doc](/features/collections) for full CRUD examples.
 :::
