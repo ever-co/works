@@ -7,6 +7,7 @@ import { Work } from '../../entities/work.entity';
 import { User } from '../../entities/user.entity';
 import * as fs from 'node:fs/promises';
 import { WebsiteTemplateResolverService } from './website-template-resolver.service';
+import { templateCheckoutHasFiles } from './template-checkout.utils';
 
 export interface BranchSyncResult {
     branch: string;
@@ -424,6 +425,16 @@ export class BranchSyncService {
                 },
                 { userId, providerId, workId },
             );
+
+            // A template branch whose last commit removed every file clones to
+            // an empty checkout, and the force push below would empty the
+            // website's branch: its `main` too, for a Work on the beta branch.
+            const hasFiles = await templateCheckoutHasFiles(tempDir);
+            if (!hasFiles) {
+                const message = `The branch '${branchName}' of the template ${template.owner}/${template.repo} has no files, so it was not copied to the branch '${targetBranch}' of the website.`;
+                this.logger.warn(message);
+                return { branch: branchName, status: 'error', message };
+            }
 
             // Rename branch if needed
             if (targetBranch !== branchName) {

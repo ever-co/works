@@ -2,10 +2,14 @@ import { BranchSyncService } from './branch-sync.service';
 import type { WebsiteTemplateConfig } from './config/website-template.config';
 
 jest.mock('node:fs/promises', () => ({
+    readdir: jest.fn(),
     rm: jest.fn().mockResolvedValue(undefined),
 }));
 
-const fsMock = jest.requireMock('node:fs/promises') as { rm: jest.Mock };
+const fsMock = jest.requireMock('node:fs/promises') as { readdir: jest.Mock; rm: jest.Mock };
+
+/** What a clone of a template branch that has files holds. */
+const TEMPLATE_CHECKOUT = [{ name: '.git' }, { name: 'package.json' }];
 
 /** Sha every template branch reports, and a target branch once pushed, in the default stub. */
 const IN_SYNC_SHA = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
@@ -58,6 +62,8 @@ describe('BranchSyncService', () => {
         jest.useFakeTimers();
         fsMock.rm.mockClear();
         fsMock.rm.mockResolvedValue(undefined);
+        fsMock.readdir.mockReset();
+        fsMock.readdir.mockResolvedValue(TEMPLATE_CHECKOUT);
 
         gitFacade = {
             cloneBranch: jest.fn(),
@@ -260,6 +266,32 @@ describe('BranchSyncService', () => {
                 status: 'error',
                 message: 'replace failed',
             });
+            expect(fsMock.rm).toHaveBeenCalledWith('/tmp/d', { recursive: true, force: true });
+        });
+
+        it('pushes nothing when the template branch has no files', async () => {
+            gitFacade.cloneBranch.mockResolvedValue('/tmp/d');
+            fsMock.readdir.mockResolvedValue([{ name: '.git' }]);
+
+            const result = await service.syncBranch({
+                branchName: 'stage',
+                targetBranch: 'main',
+                targetOwner: 'o',
+                targetRepo: 'r',
+                template: baseTemplate,
+                userId: 'u',
+                committer: { name: 'n', email: 'e' },
+            });
+
+            expect(result).toEqual({
+                branch: 'stage',
+                status: 'error',
+                message:
+                    "The branch 'stage' of the template ever-works/directory-web-template has no files, so it was not copied to the branch 'main' of the website.",
+            });
+            expect(fsMock.readdir).toHaveBeenCalledWith('/tmp/d', { withFileTypes: true });
+            expect(gitFacade.renameBranch).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
             expect(fsMock.rm).toHaveBeenCalledWith('/tmp/d', { recursive: true, force: true });
         });
 
