@@ -368,4 +368,15 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
         expect(readRepoFile('works', 'garden-tools', 'comparisons.json')).toEqual([comparison]);
         expect(readRepoFile('works', 'garden-tools', 'markdown-template.json')).toEqual(template);
     });
+
+    it('never removes a file another Work of the account with the same short name wrote', async () => {
+        const { push } = makeSync();
+        const clubWork = { ...gardenWork({}), owner: 'garden-club' } as ExportedWork;
+
+        await push({ works: [fullGardenWork, clubWork] });
+
+        expect(readRepoFile('works', 'garden-tools', 'tags.json')).toEqual([shadeTag]);
+        expect(readRepoFile('works', 'garden-tools', 'comparisons.json')).toEqual([comparison]);
+        expect(readRepoFile('works', 'garden-tools', 'schedule.json')).toEqual(schedule);
+    });
 });

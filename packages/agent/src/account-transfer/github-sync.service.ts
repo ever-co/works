@@ -452,6 +452,7 @@ export class GitHubSyncService {
         // Write works
         const worksDir = path.join(dir, 'works');
         fs.mkdirSync(worksDir, { recursive: true });
+        const sharedSlugs = repeatedSlugs(payload.data.works);
 
         for (const work of payload.data.works) {
             const dirPath = this.safeSlugDir(worksDir, work.slug);
@@ -482,14 +483,22 @@ export class GitHubSyncService {
             this.writeJsonFile(path.join(dirPath, 'plugins.json'), workPlugins);
 
             const unreadParts = keptWorkParts(kept, work.slug);
+            // Two Works of the account with one short name write into one folder: an empty part
+            // of one never removes the file the other wrote.
+            const sharesFolder = sharedSlugs.has(work.slug);
             const writePart = (
                 fileName: string,
                 content: unknown,
                 hasContent: boolean,
                 part?: WorkContentPart,
             ) => {
-                const notRead = isUnreadWorkPart(unreadParts, part);
-                this.writeOrRemovePart(path.join(dirPath, fileName), content, hasContent, notRead);
+                const keepsEarlier = sharesFolder || isUnreadWorkPart(unreadParts, part);
+                this.writeOrRemovePart(
+                    path.join(dirPath, fileName),
+                    content,
+                    hasContent,
+                    keepsEarlier,
+                );
             };
             writePart('prompts.json', advancedPrompts, hasEntries(advancedPrompts));
             writePart('schedule.json', schedule, Boolean(schedule));
@@ -663,20 +672,20 @@ export class GitHubSyncService {
      * A part with content is written. A part the export read and found empty loses its file,
      * so the repository looks like that of a Work that never had it and a restore brings
      * nothing back: every reader of this layout reads a missing file as an empty part, while
-     * an empty object in `schedule.json` would restore a schedule. A part the export could
-     * not read keeps the file an earlier sync wrote.
+     * an empty object in `schedule.json` would restore a schedule. With `keepsEarlier`, for a
+     * part the export could not read, the file an earlier sync wrote stays.
      */
     private writeOrRemovePart(
         filePath: string,
         content: unknown,
         hasContent: boolean,
-        notRead: boolean,
+        keepsEarlier: boolean,
     ): void {
         if (hasContent) {
             this.writeJsonFile(filePath, content);
             return;
         }
-        if (notRead) {
+        if (keepsEarlier) {
             return;
         }
         this.removeEarlierCopy(filePath);
@@ -947,6 +956,19 @@ function hasKeptForm(key: string, earlier: unknown): boolean {
         return typeof earlier === 'number';
     }
     return Array.isArray(earlier) && earlier.every(isJsonObject);
+}
+
+/** The short names more than one Work of the export carries. */
+function repeatedSlugs(works: readonly { slug: string }[]): Set<string> {
+    const seen = new Set<string>();
+    const repeated = new Set<string>();
+    for (const work of works) {
+        if (seen.has(work.slug)) {
+            repeated.add(work.slug);
+        }
+        seen.add(work.slug);
+    }
+    return repeated;
 }
 
 /** The content parts of the Work `workSlug` that the export could not read. */
