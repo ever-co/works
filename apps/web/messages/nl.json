@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "Er is nog geen factureringsaccount om te beheren.",
                     "methodGone": "Die betaalmethode is niet meer beschikbaar.",
                     "lastMethod": "Voeg een andere betaalmethode toe voordat je de laatste verwijdert bij een betaald abonnement."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Facturering is op dit moment niet bereikbaar. Er is niets gewijzigd. Probeer het over een paar minuten opnieuw.",
+                    "mayHaveChanged": "Facturering reageerde niet op tijd. De wijziging kan toch zijn doorgevoerd, dus controleer je factureringspagina voordat je het opnieuw probeert."
                 }
             },
             "usage": {

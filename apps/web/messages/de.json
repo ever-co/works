@@ -6420,6 +6420,10 @@
                     "noBillingAccount": "Es gibt noch kein Abrechnungskonto, das Sie verwalten können.",
                     "methodGone": "Diese Zahlungsmethode ist nicht mehr verfügbar.",
                     "lastMethod": "Fügen Sie eine andere Zahlungsmethode hinzu, bevor Sie bei einem kostenpflichtigen Plan die letzte entfernen."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Die Abrechnung ist gerade nicht erreichbar. Es wurde nichts geändert. Versuchen Sie es in ein paar Minuten noch einmal.",
+                    "mayHaveChanged": "Die Abrechnung hat nicht rechtzeitig geantwortet. Die Änderung kann trotzdem übernommen worden sein. Prüfen Sie daher Ihre Abrechnungsseite, bevor Sie es noch einmal versuchen."
                 }
             },
             "usage": {

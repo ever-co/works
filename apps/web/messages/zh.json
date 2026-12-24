@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "目前还没有可管理的账单账户。",
                     "methodGone": "该支付方式已不可用。",
                     "lastMethod": "对于付费套餐，请先添加其他支付方式，再移除最后一个。"
+                },
+                "noAnswer": {
+                    "nothingChanged": "账单服务目前无法访问。未做任何更改。请几分钟后重试。",
+                    "mayHaveChanged": "账单服务未及时响应。更改可能已经生效，因此请先查看您的账单页面，然后再重试。"
                 }
             },
             "usage": {

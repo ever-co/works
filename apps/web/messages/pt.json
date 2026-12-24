@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "Ainda não há uma conta de cobrança para gerenciar.",
                     "methodGone": "Essa forma de pagamento não está mais disponível.",
                     "lastMethod": "Adicione outra forma de pagamento antes de remover a última em um plano pago."
+                },
+                "noAnswer": {
+                    "nothingChanged": "A cobrança não está acessível no momento. Nada foi alterado. Tente novamente em alguns minutos.",
+                    "mayHaveChanged": "A cobrança não respondeu a tempo. A alteração ainda pode ter sido feita, então verifique sua página de cobrança antes de tentar novamente."
                 }
             },
             "usage": {

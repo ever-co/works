@@ -6420,6 +6420,10 @@
                     "noBillingAccount": "Il n'y a pas encore de compte de facturation à gérer.",
                     "methodGone": "Ce moyen de paiement n'est plus disponible.",
                     "lastMethod": "Ajoutez un autre moyen de paiement avant de retirer le dernier d'un forfait payant."
+                },
+                "noAnswer": {
+                    "nothingChanged": "La facturation n'est pas joignable pour le moment. Rien n'a été modifié. Réessayez dans quelques minutes.",
+                    "mayHaveChanged": "La facturation n'a pas répondu à temps. La modification a peut-être quand même été prise en compte. Consultez donc votre page de facturation avant de réessayer."
                 }
             },
             "usage": {
