@@ -22,6 +22,11 @@ describe('SendConversationMessageDto attachments', () => {
         expect(errorsFor({ uploadId: UPLOAD_ID })).toHaveLength(0);
     });
 
+    it('takes an empty name, which the message list replaces with the name of the upload', () => {
+        expect(errorsFor({ uploadId: UPLOAD_ID, filename: null })).toHaveLength(0);
+        expect(errorsFor({ uploadId: UPLOAD_ID, filename: '' })).toHaveLength(0);
+    });
+
     it('takes the name the file was sent under', () => {
         expect(errorsFor({ uploadId: UPLOAD_ID, filename: 'план сада.png' })).toHaveLength(0);
     });
