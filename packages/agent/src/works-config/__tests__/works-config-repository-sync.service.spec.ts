@@ -45,6 +45,8 @@ describe('WorksConfigRepositorySyncService', () => {
             commit: jest.fn().mockResolvedValue('commit-sha'),
             pull: jest.fn().mockResolvedValue(undefined),
             push: jest.fn().mockResolvedValue(undefined),
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+            resolveRef: jest.fn().mockResolvedValue('tip-of-main'),
         };
         const projection = {
             buildWriteRequest: jest.fn().mockResolvedValue({
@@ -68,6 +70,69 @@ describe('WorksConfigRepositorySyncService', () => {
             writer,
             eventEmitter,
         };
+    };
+
+    /**
+     * The data repository and the sync's checkout of it, as lists of commits. The checkout stays
+     * from one sync to the next, as the shared checkout does. Each push first lands the next
+     * commit of `landingBeforePush` on the remote, as somebody else's push would.
+     */
+    const fakeDataRepository = (
+        gitFacade: ReturnType<typeof createService>['gitFacade'],
+        landingBeforePush: string[] = [],
+    ) => {
+        const remote = ['generation'];
+        let local: string[] = [];
+        let fetched: string[] = [];
+        let isCloned = false;
+        const pullRemote = async () => {
+            const missing = remote.filter((commit) => !local.includes(commit));
+            local.push(...missing);
+            fetched = [...remote];
+        };
+        gitFacade.cloneOrPull.mockImplementation(async () => {
+            if (isCloned) {
+                await pullRemote();
+                return '/tmp/data-repo';
+            }
+            isCloned = true;
+            local = [...remote];
+            fetched = [...remote];
+            return '/tmp/data-repo';
+        });
+        gitFacade.getStatus.mockImplementation(async () => {
+            const isWritten = local.includes('works.yml');
+            if (isWritten) {
+                return [];
+            }
+            return [{ path: '.works/works.yml', status: 'modified' }];
+        });
+        gitFacade.commit.mockImplementation(async () => {
+            local.push('works.yml');
+            return 'commit-sha';
+        });
+        gitFacade.pull.mockImplementation(pullRemote);
+        gitFacade.resolveRef.mockImplementation(
+            async (_providerId: string, _dir: string, ref: string) => {
+                if (ref === 'refs/heads/main') {
+                    return local.join(' ');
+                }
+                return fetched.join(' ');
+            },
+        );
+        gitFacade.push.mockImplementation(async ({ force }: { force?: boolean }) => {
+            const landing = landingBeforePush.shift();
+            if (landing) {
+                remote.push(landing);
+            }
+            const isFastForward = remote.every((commit) => local.includes(commit));
+            if (!isFastForward && !force) {
+                throw new Error(NOT_A_FAST_FORWARD);
+            }
+            remote.splice(0, remote.length, ...local);
+            fetched = [...remote];
+        });
+        return remote;
     };
 
     it('writes projected .works/works.yml and skips commit when the repo is unchanged', async () => {
@@ -158,35 +223,9 @@ describe('WorksConfigRepositorySyncService', () => {
     });
 
     it('keeps a commit somebody pushed between the pull and the push', async () => {
-        const { service, gitFacade } = createService([
-            { path: '.works/works.yml', status: 'modified' },
-        ]);
-        const remote = ['generation'];
-        let local: string[] = [];
-        gitFacade.cloneOrPull.mockImplementation(async () => {
-            local = [...remote];
-            return '/tmp/data-repo';
-        });
-        gitFacade.commit.mockImplementation(async () => {
-            local.push('works.yml');
-            return 'commit-sha';
-        });
-        const pullRemote = async () => {
-            const missing = remote.filter((commit) => !local.includes(commit));
-            local.push(...missing);
-        };
-        gitFacade.pull.mockImplementation(pullRemote).mockImplementationOnce(async () => {
-            await pullRemote();
-            // Marie saves an item right after this sync pulled.
-            remote.push('item-edit');
-        });
-        gitFacade.push.mockImplementation(async ({ force }: { force?: boolean }) => {
-            const isFastForward = remote.every((commit) => local.includes(commit));
-            if (!isFastForward && !force) {
-                throw new Error(NOT_A_FAST_FORWARD);
-            }
-            remote.splice(0, remote.length, ...local);
-        });
+        const { service, gitFacade } = createService();
+        // Marie saves an item right after this sync pulled.
+        const remote = fakeDataRepository(gitFacade, ['item-edit']);
 
         await service.syncWork({
             workId: 'dir-1',
@@ -217,6 +256,20 @@ describe('WorksConfigRepositorySyncService', () => {
             WorksConfigSyncFailedEvent.EVENT_NAME,
             expect.objectContaining({ errorMessage: NOT_A_FAST_FORWARD }),
         );
+    });
+
+    it('sends the commit of a refused sync with the next sync', async () => {
+        const { service, gitFacade, eventEmitter } = createService();
+        const remote = fakeDataRepository(gitFacade, ['edit-1', 'edit-2', 'edit-3']);
+        const sync = () =>
+            service.syncWork({ workId: 'dir-1', userId: 'user-1', reason: 'provider_changed' });
+
+        await sync();
+        expect(remote).not.toContain('works.yml');
+        await sync();
+
+        expect(remote).toEqual(['generation', 'works.yml', 'edit-1', 'edit-2', 'edit-3']);
+        expect(eventEmitter.emit).toHaveBeenCalledTimes(1);
     });
 
     it('skips the sync without a failure event while the data repo does not exist yet', async () => {

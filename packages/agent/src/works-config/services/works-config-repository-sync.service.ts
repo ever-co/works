@@ -104,18 +104,24 @@ export class WorksConfigRepositorySyncService {
             });
 
             const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepository.dir);
-            if (changes.length === 0) {
-                this.logger.debug(`.works/works.yml already up to date for ${owner}/${repo}`);
-                return;
+            if (changes.length > 0) {
+                await this.gitFacade.addAll(work.gitProvider, dataRepository.dir);
+                await this.gitFacade.commit(
+                    work.gitProvider,
+                    dataRepository.dir,
+                    `sync .works/works.yml after ${options.reason}`,
+                    committer,
+                );
+            } else {
+                const hasUnsentCommit = await this.hasUnsentCommit(
+                    work.gitProvider,
+                    dataRepository.dir,
+                );
+                if (!hasUnsentCommit) {
+                    this.logger.debug(`.works/works.yml already up to date for ${owner}/${repo}`);
+                    return;
+                }
             }
-
-            await this.gitFacade.addAll(work.gitProvider, dataRepository.dir);
-            await this.gitFacade.commit(
-                work.gitProvider,
-                dataRepository.dir,
-                `sync .works/works.yml after ${options.reason}`,
-                committer,
-            );
             await this.gitFacade.pull(dest, committer, {
                 userId: options.userId,
                 providerId: work.gitProvider,
@@ -143,6 +149,26 @@ export class WorksConfigRepositorySyncService {
                 ),
             );
         }
+    }
+
+    /**
+     * Whether the checkout's branch holds a commit its remote does not. A sync whose push was
+     * refused leaves its commit in the checkout, so the next sync finds the file already written
+     * and must still send that commit.
+     */
+    private async hasUnsentCommit(providerId: string, dir: string): Promise<boolean> {
+        const branch = await this.gitFacade.getCurrentBranch(providerId, dir);
+        if (!branch) {
+            return false;
+        }
+        const local = await this.gitFacade.resolveRef(providerId, dir, `refs/heads/${branch}`);
+        const remote = await this.gitFacade.resolveRef(
+            providerId,
+            dir,
+            `refs/remotes/origin/${branch}`,
+        );
+        const hasLocalCommit = local !== null;
+        return hasLocalCommit && local !== remote;
     }
 
     /**
