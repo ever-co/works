@@ -2245,7 +2245,7 @@
                 "capHint": "Läufe, die starten, nachdem die Ausgaben dieses Agenten das Limit erreicht haben, werden bis zum Beginn des nächsten Zeitraums gestoppt.",
                 "saveCap": "Limit speichern",
                 "removeCap": "Limit entfernen",
-                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
+                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50,00.",
                 "capSaved": "Ausgabenlimit gespeichert",
                 "capRemoved": "Ausgabenlimit entfernt",
                 "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuchen Sie es erneut.",
