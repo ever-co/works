@@ -49,6 +49,7 @@ import {
 // mutation/read endpoints — UI gating alone is not a security boundary.
 // Mirrors work-proposals.ts / work-schedule.ts.
 import { getAuthFromCookie } from '@/lib/auth';
+import { signedOutMessage } from '@/lib/auth/signed-out-message';
 import { checkGitProviderConnection } from './oauth';
 import {
     EVER_WORKS_GIT_STORAGE,
@@ -1784,9 +1785,10 @@ export async function updateProviderRepositorySettings(
         };
     } catch (error) {
         console.error('Failed to update provider repository settings:', error);
+        const t = await getTranslations('dashboard.workDetail.settings');
         return {
             success: false,
-            error: 'Failed to update settings',
+            error: t('providerRepoUpdateFailed'),
         };
     }
 }
@@ -2490,7 +2492,7 @@ export async function updateWorkDefaultAgent(workId: string, defaultAgentId: str
 export async function pauseWorkAction(workId: string, reason?: string) {
     const user = await getAuthFromCookie();
     if (!user) {
-        return { success: false as const, error: 'Not signed in' };
+        return { success: false as const, error: await signedOutMessage() };
     }
     try {
         const result = await workAPI.pause(workId, reason);
@@ -2511,7 +2513,7 @@ export async function pauseWorkAction(workId: string, reason?: string) {
 export async function resumeWorkAction(workId: string) {
     const user = await getAuthFromCookie();
     if (!user) {
-        return { success: false as const, error: 'Not signed in' };
+        return { success: false as const, error: await signedOutMessage() };
     }
     try {
         const result = await workAPI.resume(workId);
