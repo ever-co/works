@@ -260,6 +260,7 @@ export class EventSourcePullService {
                     firstFailedAt: before?.firstFailedAt ?? now,
                     lastFailedAt: now,
                     lastReadAt: lastCompletePull ?? before?.lastReadAt ?? readJustNow,
+                    lastPartReadAt: readJustNow ?? before?.lastPartReadAt,
                 };
                 return { ...metadata, [EVENT_SOURCE_FAILURE_METADATA_KEY]: failure };
             });

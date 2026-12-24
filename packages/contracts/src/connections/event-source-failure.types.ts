@@ -29,6 +29,8 @@ export interface EventSourceFailure {
 	lastFailedAt: string;
 	/** ISO 8601 of the last pull that worked, `null` when none ever did. */
 	lastReadAt: string | null;
+	/** ISO 8601 of the last failed pull that still read a part of the source, for example one of two channels. */
+	lastPartReadAt?: string;
 }
 
 /** The key under which `user_plugins.metadata` holds an {@link EventSourceFailure}. */
@@ -49,7 +51,10 @@ export function readEventSourceFailure(
 	const stored = metadata?.[EVENT_SOURCE_FAILURE_METADATA_KEY];
 	if (!stored || typeof stored !== 'object') return null;
 
-	const { reason, count, firstFailedAt, lastFailedAt, lastReadAt } = stored as Record<string, unknown>;
+	const { reason, count, firstFailedAt, lastFailedAt, lastReadAt, lastPartReadAt } = stored as Record<
+		string,
+		unknown
+	>;
 	if (typeof count !== 'number' || !Number.isInteger(count) || count < 1) return null;
 	if (!isDate(firstFailedAt) || !isDate(lastFailedAt)) return null;
 
@@ -58,8 +63,14 @@ export function readEventSourceFailure(
 		count,
 		firstFailedAt,
 		lastFailedAt,
-		lastReadAt: isDate(lastReadAt) ? lastReadAt : null
+		lastReadAt: isDate(lastReadAt) ? lastReadAt : null,
+		lastPartReadAt: isDate(lastPartReadAt) ? lastPartReadAt : undefined
 	};
+}
+
+/** Whether a part of the source is still read although the pulls fail. */
+export function eventSourceFailureLeavesAPart(failure: EventSourceFailure): boolean {
+	return failure.lastPartReadAt === failure.lastFailedAt;
 }
 
 /**
