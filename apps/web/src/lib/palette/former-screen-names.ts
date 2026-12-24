@@ -37,7 +37,9 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
         'settings.workAgent': ['סוכן עבודה'],
     },
     hi: {
-        works: ['कार्य'],
+        works: ['कार्यज़'],
+        tasks: ['कार्य'],
+        'work.tasks': ['कार्य'],
         'work.deploy': ['तैनाती'],
     },
     id: {
