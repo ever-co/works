@@ -2496,7 +2496,8 @@
                     "saved": "{provider} için erişim düzeyi kaydedildi",
                     "appliesNext": "Değişiklikler bu ajanın bir sonraki araç çağrısında geçerli olur. Hiçbir şey yeniden başlatılmaz.",
                     "blockedByExistingRule": "Mevcut bir kural tarafından engellendi: {rules}. Erişim düzeyleri bu ajana eklenmiş bir kuralı asla kaldırmaz. Bu düzeyi kullanmak için aracı yeniden açın."
-                }
+                },
+                "savedNotShown": "Değişiklik kaydedildi, ancak liste yüklenemedi. Görmek için sayfayı yeniden yükleyin."
             },
             "messageAgent": "Mesaj gönder: {agent}",
             "subTabsLabel": "Ajan bölümleri",

@@ -2496,7 +2496,8 @@
                     "saved": "Livello di accesso per {provider} salvato",
                     "appliesNext": "Le modifiche si applicano alla prossima chiamata a strumento di questo agente. Non viene riavviato nulla.",
                     "blockedByExistingRule": "Bloccato da una regola esistente: {rules}. I livelli di accesso non rimuovono mai una regola aggiunta a questo agente. Riattiva lo strumento per usare questo livello."
-                }
+                },
+                "savedNotShown": "La modifica è salvata, ma non è stato possibile caricare l'elenco. Ricarica la pagina per vederla."
             },
             "messageAgent": "Scrivi a {agent}",
             "subTabsLabel": "Sezioni di Agenti",

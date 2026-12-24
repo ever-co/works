@@ -2527,7 +2527,8 @@
                     "saved": "Zugriffsstufe für {provider} gespeichert",
                     "appliesNext": "Änderungen gelten ab dem nächsten Werkzeugaufruf dieses Agenten. Nichts wird neu gestartet.",
                     "blockedByExistingRule": "Durch eine bestehende Regel blockiert: {rules}. Zugriffsstufen entfernen nie eine Regel, die für diesen Agenten hinzugefügt wurde. Schalten Sie das Werkzeug wieder ein, um diese Stufe zu nutzen."
-                }
+                },
+                "savedNotShown": "Die Änderung ist gespeichert, aber die Liste konnte nicht geladen werden. Laden Sie die Seite neu, um sie zu sehen."
             },
             "messageAgent": "Nachricht an {agent} senden",
             "subTabsLabel": "Bereiche der Agenten-Seite",

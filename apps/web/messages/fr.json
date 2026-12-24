@@ -2527,7 +2527,8 @@
                     "saved": "Niveau d'accès pour {provider} enregistré",
                     "appliesNext": "Les modifications s'appliquent au prochain appel d'outil de cet agent. Rien n'est redémarré.",
                     "blockedByExistingRule": "Bloqué par une règle existante : {rules}. Les niveaux d'accès ne suppriment jamais une règle ajoutée à cet agent. Réactivez l'outil pour utiliser ce niveau."
-                }
+                },
+                "savedNotShown": "La modification est enregistrée, mais la liste n'a pas pu être chargée. Rechargez la page pour la voir."
             },
             "messageAgent": "Écrire à {agent}",
             "subTabsLabel": "Sections de la page Agents",

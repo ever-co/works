@@ -2496,7 +2496,8 @@
                     "saved": "Tingkat akses untuk {provider} disimpan",
                     "appliesNext": "Perubahan berlaku pada panggilan alat berikutnya oleh agen ini. Tidak ada yang dimulai ulang.",
                     "blockedByExistingRule": "Diblokir oleh aturan yang sudah ada: {rules}. Tingkat akses tidak pernah menghapus aturan yang ditambahkan pada agen ini. Hidupkan kembali alat tersebut untuk memakai tingkat ini."
-                }
+                },
+                "savedNotShown": "Perubahan sudah disimpan, tetapi daftar tidak dapat dimuat. Muat ulang halaman untuk melihatnya."
             },
             "messageAgent": "Kirim pesan ke {agent}",
             "subTabsLabel": "Bagian Agen",

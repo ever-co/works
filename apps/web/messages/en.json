@@ -2746,7 +2746,8 @@
                     "saved": "Init script saved",
                     "bytes": "{used} / {max} KB",
                     "tooLong": "Init script exceeds 16 KB."
-                }
+                },
+                "savedNotShown": "The change is saved, but the list couldn't be loaded. Reload the page to see it."
             },
             "messageAgent": "Message {agent}",
             "subTabsLabel": "Agents sections",
