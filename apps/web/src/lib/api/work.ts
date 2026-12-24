@@ -1,6 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import { serverFetch, serverMutation, ApiResponseError } from './server-api';
+import { encodeAddressPart } from '../utils/address-part';
 import { taxonomyEntryPath } from '../works/taxonomy-entry.shared';
 import {
     GenerateStatusType,
@@ -1402,7 +1403,7 @@ export const workAPI = {
             comparison: ComparisonData;
             markdown?: string;
             extendedAnalysisMarkdown?: string;
-        }>(`/works/${id}/comparisons/${slug}`);
+        }>(`/works/${id}/comparisons/${encodeAddressPart(slug)}`);
     },
 
     getRemainingComparisonCount: async (id: string) => {
@@ -1439,7 +1440,7 @@ export const workAPI = {
 
     deleteComparison: async (id: string, slug: string) => {
         return serverMutation<ComparisonResult>({
-            endpoint: `/works/${id}/comparisons/${slug}`,
+            endpoint: `/works/${id}/comparisons/${encodeAddressPart(slug)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,
