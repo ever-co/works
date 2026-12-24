@@ -15829,7 +15829,8 @@
             "submit": "Add to allowlist",
             "required": "Package name and version range are required.",
             "empty": "No allowlist entries yet. Add a package above.",
-            "confirmRemove": "Remove \"{name}\" from the allowlist?"
+            "confirmRemove": "Remove \"{name}\" from the allowlist?",
+            "changeFailed": "The allowlist couldn't be changed. Please try again."
         }
     },
     "anonymousAccount": {

@@ -15781,7 +15781,8 @@
             "submit": "Dodaj do listy",
             "required": "Nazwa pakietu i zakres wersji są wymagane.",
             "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
-            "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?"
+            "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?",
+            "changeFailed": "Nie udało się zmienić listy dozwolonych wtyczek. Spróbuj ponownie."
         }
     },
     "layout": {

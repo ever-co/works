@@ -15781,7 +15781,8 @@
             "submit": "Aan de lijst toevoegen",
             "required": "Pakketnaam en versiebereik zijn verplicht.",
             "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
-            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?"
+            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?",
+            "changeFailed": "De lijst met toegestane plug-ins kon niet worden gewijzigd. Probeer het opnieuw."
         }
     },
     "layout": {

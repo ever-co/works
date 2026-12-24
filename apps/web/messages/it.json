@@ -15781,7 +15781,8 @@
             "submit": "Aggiungi all'elenco",
             "required": "Il nome del pacchetto e l'intervallo di versioni sono obbligatori.",
             "empty": "L'elenco è ancora vuoto. Aggiungi un pacchetto qui sopra.",
-            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?"
+            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?",
+            "changeFailed": "Impossibile modificare l'elenco dei plugin consentiti. Riprova."
         }
     },
     "layout": {
