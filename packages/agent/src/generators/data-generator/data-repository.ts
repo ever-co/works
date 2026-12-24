@@ -542,12 +542,26 @@ export class DataRepository {
 
     /** The folder of the item `slug`, from the root of the repository, as git names its paths. */
     getItemFolder(slug: string): string {
-        return path.relative(this.dir, this.getItemPath(slug)).split(path.sep).join('/');
+        return this.asGitPath(this.getItemPath(slug));
     }
 
     /** The settings file, from the root of the repository, as git names its paths. */
     getConfigFile(): string {
-        return path.relative(this.dir, this.configPath).split(path.sep).join('/');
+        return this.asGitPath(this.configPath);
+    }
+
+    /** The file of the categories, tags or collections, as git names its paths. */
+    getListFile(list: 'categories' | 'tags' | 'collections'): string {
+        const files = {
+            categories: this.categoriesPath,
+            tags: this.tagsPath,
+            collections: this.collectionsPath,
+        };
+        return this.asGitPath(files[list]);
+    }
+
+    private asGitPath(target: string): string {
+        return path.relative(this.dir, target).split(path.sep).join('/');
     }
 
     /** Whether {@link getConfig} wrote the default settings, the repository having none. */

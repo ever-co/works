@@ -424,6 +424,19 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    it('names the file of a list where the repository keeps it, as git does', async () => {
+        const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        await fs.mkdir(path.join(repoDir, 'tags'), { recursive: true });
+
+        const repository = await DataRepository.create(repoDir);
+
+        expect(repository.getListFile('categories')).toBe('categories.yml');
+        expect(repository.getListFile('tags')).toBe('tags/tags.yml');
+        expect(repository.getListFile('collections')).toBe('collections.yml');
+
+        await fs.rm(repoDir, { recursive: true, force: true });
+    });
+
     it('tells when reading the settings wrote the default ones, and names their file', async () => {
         const bare = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
         const settled = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));

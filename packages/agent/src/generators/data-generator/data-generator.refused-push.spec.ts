@@ -1,0 +1,119 @@
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import { Logger } from '@nestjs/common';
+import * as yaml from 'yaml';
+import { DataGeneratorService } from './data-generator.service';
+
+/** The push refusal of isomorphic-git when somebody pushed after the pull. */
+const REFUSED =
+    'Push rejected because it was not a simple fast-forward. Use "force: true" to override.';
+
+const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
+
+type ListWriter = 'saveCategories' | 'saveTags' | 'saveCollections';
+
+const WRITERS: Array<{ writer: ListWriter; file: string }> = [
+    { writer: 'saveCategories', file: 'categories.yml' },
+    { writer: 'saveTags', file: 'tags.yml' },
+    { writer: 'saveCollections', file: 'collections.yml' },
+];
+
+describe('DataGeneratorService, a list save whose push is refused', () => {
+    const work = {
+        id: 'work-1',
+        slug: 'field-notes',
+        name: 'Field Notes',
+        kind: 'directory',
+        user: { id: 'owner-1' },
+        gitProvider: 'github',
+        getDataRepo: () => 'field-notes-data',
+        getRepoOwner: () => 'acme',
+        resolveCommitter: () => AUTHOR,
+    };
+    const user = { id: 'user-1' };
+
+    let dir: string;
+
+    /** A git facade whose HEAD moves with the commits, the take backs and the pulls. */
+    function makeGitFacade(overrides: Record<string, jest.Mock> = {}) {
+        let head = 'sha-0';
+        return {
+            cloneOrPull: jest.fn().mockResolvedValue(dir),
+            addAll: jest.fn().mockResolvedValue(undefined),
+            commit: jest.fn(async () => {
+                head = 'sha-new';
+                return head;
+            }),
+            push: jest.fn().mockResolvedValue(undefined),
+            pull: jest.fn(async () => {
+                head = 'sha-pulled';
+            }),
+            resolveRef: jest.fn(async () => head),
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+            resetBranchTo: jest.fn(
+                async (_provider: string, _dir: string, _branch: string, sha: string) => {
+                    head = sha;
+                },
+            ),
+            isInHistoryOf: jest.fn().mockResolvedValue(null),
+            ...overrides,
+        };
+    }
+
+    function makeService(gitFacade: ReturnType<typeof makeGitFacade>) {
+        return new DataGeneratorService(
+            gitFacade as never,
+            {} as never,
+            {} as never,
+            {} as never,
+            {} as never,
+        );
+    }
+
+    function readList(file: string): unknown {
+        return yaml.parse(fs.readFileSync(path.join(dir, file), 'utf-8'));
+    }
+
+    beforeEach(async () => {
+        dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'ew-data-refused-push-'));
+        jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+    });
+
+    afterEach(async () => {
+        jest.restoreAllMocks();
+        await fs.promises.rm(dir, { recursive: true, force: true });
+    });
+
+    it.each(WRITERS)('$writer pulls and pushes once more', async ({ writer, file }) => {
+        const gitFacade = makeGitFacade({
+            push: jest.fn().mockRejectedValueOnce(new Error(REFUSED)).mockResolvedValue(undefined),
+        });
+        const list = [{ id: 'maps', name: 'Maps' }];
+
+        await makeService(gitFacade)[writer](work as never, user as never, list as never);
+
+        expect(gitFacade.resetBranchTo).toHaveBeenCalledWith('github', dir, 'main', 'sha-0', [
+            file,
+        ]);
+        expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+        expect(gitFacade.push).toHaveBeenCalledTimes(2);
+        expect(readList(file)).toEqual(list);
+    });
+
+    it.each(WRITERS)(
+        '$writer takes the commit back without trying again when the push fails for another reason',
+        async ({ writer }) => {
+            const gitFacade = makeGitFacade({
+                push: jest.fn().mockRejectedValue(new Error('HTTP Error: 403 Forbidden')),
+            });
+
+            await expect(
+                makeService(gitFacade)[writer](work as never, user as never, [] as never),
+            ).rejects.toThrow('403');
+
+            expect(gitFacade.resetBranchTo).toHaveBeenCalledTimes(1);
+            expect(gitFacade.pull).not.toHaveBeenCalled();
+        },
+    );
+});

@@ -58,6 +58,7 @@ import { WorksConfigWriterService } from '@src/works-config/services/works-confi
 import { worksConfigSpecSource } from '@src/works-config/works-config-spec';
 import type { ResolvedWorksConfig } from '@src/works-config/services/works-config.service';
 import { redactSecrets } from '../../utils/secret-scan';
+import { commitAndPushChange } from '../../utils/git-push.utils';
 import { PullRequestGateService } from '../../policy/pull-request-gate.service';
 import { SiteContentGeneratorService } from '../site-content/site-content-generator.service';
 import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/generation-profile';
@@ -1093,62 +1094,74 @@ export class DataGeneratorService {
      * Save categories to the data repository and push changes
      */
     async saveCategories(work: Work, user: User, categories: Category[]) {
-        await this.commitDataChange(work, user, 'update categories', (data) =>
-            data.writeCategories(categories),
-        );
+        await this.commitDataChange(work, user, 'update categories', (data, touched) => {
+            touched.push(data.getListFile('categories'));
+            return data.writeCategories(categories);
+        });
     }
 
     /**
      * Save tags to the data repository and push changes
      */
     async saveTags(work: Work, user: User, tags: Tag[]) {
-        await this.commitDataChange(work, user, 'update tags', (data) => data.writeTags(tags));
+        await this.commitDataChange(work, user, 'update tags', (data, touched) => {
+            touched.push(data.getListFile('tags'));
+            return data.writeTags(tags);
+        });
     }
 
     /**
      * Save collections to the data repository and push changes
      */
     async saveCollections(work: Work, user: User, collections: Collection[]) {
-        await this.commitDataChange(work, user, 'update collections', (data) =>
-            data.writeCollections(collections),
-        );
+        await this.commitDataChange(work, user, 'update collections', (data, touched) => {
+            touched.push(data.getListFile('collections'));
+            return data.writeCollections(collections);
+        });
     }
 
-    /** Write a change into the Work's data repository, then commit and push it. */
+    /**
+     * Write a change into the Work's data repository, then commit and push it. A push refused
+     * because somebody pushed after the pull is tried once more on top of their commits: `write`
+     * runs again on a repository read anew, since this one keeps what it read the first time.
+     * `write` puts each file it writes in `touched` before writing it: a refused commit is taken
+     * back for those only.
+     */
     private async commitDataChange<T>(
         work: Work,
         user: User,
         message: string,
-        write: (data: DataRepository) => Promise<T>,
+        write: (data: DataRepository, touched: string[]) => Promise<T>,
     ): Promise<T> {
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
         const repo = work.getDataRepo();
+        const gitOptions = {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
 
         const dest = await this.gitFacade.cloneOrPull(
             { owner: work.getRepoOwner(), repo, committer },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
+            gitOptions,
         );
 
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-        const written = await write(data);
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(work.gitProvider, data.dir, message, committer);
-        await this.gitFacade.push(
-            { dir: dest },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
+        return commitAndPushChange(this.gitFacade, {
+            provider: work.gitProvider,
+            owner: work.getRepoOwner(),
+            repo,
+            dir: dest,
+            committer,
+            gitOptions,
+            writeAndStage: async (touched) => {
+                const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
+                const written = await write(data, touched);
+                await this.gitFacade.addAll(work.gitProvider, data.dir);
+                return written;
             },
-        );
-        return written;
+            commitMessage: () => message,
+        });
     }
 
     async count(work: Work, user: User) {
