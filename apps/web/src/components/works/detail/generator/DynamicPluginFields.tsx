@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import type { FormFieldDefinition, FormFieldGroup } from '@/lib/api/types-only';
 import { useState, useCallback, useMemo } from 'react';
+import { isFieldShown } from './field-conditions';
 import { numberStep } from './number-step';
 
 interface DynamicPluginFieldsProps {
@@ -56,62 +57,9 @@ export function DynamicPluginFields({
         [values, onChange],
     );
 
-    const evaluateCondition = useCallback(
-        (condition: { field: string; operator: string; value: unknown }): boolean => {
-            const currentValue = values[condition.field];
-            switch (condition.operator) {
-                case 'eq':
-                    return currentValue === condition.value;
-                case 'neq':
-                case 'ne':
-                    return currentValue !== condition.value;
-                case 'gt':
-                    return (
-                        typeof currentValue === 'number' &&
-                        currentValue > (condition.value as number)
-                    );
-                case 'gte':
-                    return (
-                        typeof currentValue === 'number' &&
-                        currentValue >= (condition.value as number)
-                    );
-                case 'lt':
-                    return (
-                        typeof currentValue === 'number' &&
-                        currentValue < (condition.value as number)
-                    );
-                case 'lte':
-                    return (
-                        typeof currentValue === 'number' &&
-                        currentValue <= (condition.value as number)
-                    );
-                case 'contains':
-                    return String(currentValue).includes(String(condition.value));
-                case 'not_contains':
-                    return !String(currentValue).includes(String(condition.value));
-                case 'in':
-                    return Array.isArray(condition.value) && condition.value.includes(currentValue);
-                default:
-                    return true;
-            }
-        },
-        [values],
-    );
-
-    const shouldShowField = useCallback(
-        (field: FormFieldDefinition): boolean => {
-            if (!field.showIf) return true;
-
-            // Handle both single condition and array of conditions (all must be true)
-            const conditions = Array.isArray(field.showIf) ? field.showIf : [field.showIf];
-            return conditions.every(evaluateCondition);
-        },
-        [evaluateCondition],
-    );
-
     const renderField = useCallback(
         (field: FormFieldDefinition) => {
-            if (!shouldShowField(field)) return null;
+            if (!isFieldShown(field, values)) return null;
 
             const value = values[field.name] ?? field.defaultValue;
 
@@ -270,7 +218,7 @@ export function DynamicPluginFields({
                     return null;
             }
         },
-        [values, handleFieldChange, shouldShowField, t],
+        [values, handleFieldChange, t],
     );
 
     // If no groups defined, render all fields in order
