@@ -36,21 +36,44 @@ type ItemPublication = {
     data: DataRepository;
     item: MutableItemData;
     replaceExisting: boolean;
+    /**
+     * Who writes the default settings file of a repository without one, so that it goes out with
+     * the item as when the whole checkout was staged.
+     */
+    settingsFile: SettingsFileWriter;
     committer: GitCommitter;
     gitOptions: GitFacadeOptions;
 };
+
+/** The settings of a data repository, and whether reading them wrote the default settings file. */
+type DataSettings = { config: IDataConfig | null; writesFile: boolean };
+
+/**
+ * Who writes the default settings file into the item's commit: nobody, when the repository has
+ * settings; the reading of the settings, for the first try; the item itself on a later try, and
+ * only when the file is missing then, since a take back or a pull removed it.
+ */
+type SettingsFileWriter = 'nobody' | 'reading' | 'item when missing';
+
+function settingsFileWriterOf(settings: DataSettings): SettingsFileWriter {
+    if (settings.writesFile) {
+        return 'reading';
+    }
+    return 'nobody';
+}
 
 /** The item as written, under the slug it got. */
 type WrittenItem = { item: MutableItemData; replaced: boolean };
 
 /**
  * Where one try to publish an item left the checkout: the commit it started from, the branch it
- * committed on, the folder of the item once its slug was chosen and the commit once it was made.
+ * committed on, the files and folders it wrote, from the root of the repository, and the commit
+ * once it was made.
  */
 type ItemCommit = {
     anchor: string | null;
     branch: string | null;
-    folder: string | null;
+    touched: string[];
     sha: string | null;
 };
 
@@ -190,7 +213,7 @@ export class ItemSubmissionService {
                 publication.provider,
                 publication.dir,
             );
-            const made: ItemCommit = { anchor, branch, folder: null, sha: null };
+            const made: ItemCommit = { anchor, branch, touched: [], sha: null };
             try {
                 return await this.commitAndPushItem(publication, made);
             } catch (error) {
@@ -242,13 +265,14 @@ export class ItemSubmissionService {
                 );
                 return false;
             }
-            if (made.folder !== null) {
+            const hasWritten = made.touched.length > 0;
+            if (hasWritten) {
                 await this.gitFacade.resetBranchTo(
                     publication.provider,
                     publication.dir,
                     branch,
                     made.anchor,
-                    [made.folder],
+                    made.touched,
                 );
             }
             return true;
@@ -280,13 +304,18 @@ export class ItemSubmissionService {
         publication.data = await DataRepository.create(publication.dir);
     }
 
-    /** Write the item to its own slug, with its markdown, then commit and push it. */
+    /**
+     * Write the item to its own slug, with its markdown, then commit and push it. Only what the call
+     * wrote is staged, the item's folder and the default settings of a repository without them:
+     * what another writer of the shared copy has not committed yet stays out of the item's commit.
+     */
     private async commitAndPushItem(
         publication: ItemPublication,
         made?: ItemCommit,
     ): Promise<WrittenItem> {
-        const written = await this.writeItemFiles(publication, made);
-        await this.gitFacade.add(publication.provider, publication.dir, '.');
+        const touched = made?.touched ?? [];
+        const written = await this.writeItemFiles(publication, touched);
+        await this.gitFacade.add(publication.provider, publication.dir, touched);
         const sha = await this.gitFacade.commit(
             publication.provider,
             publication.dir,
@@ -300,11 +329,13 @@ export class ItemSubmissionService {
         return written;
     }
 
+    /** Write the item's files, each file or folder put in `touched` before it is written. */
     private async writeItemFiles(
         publication: ItemPublication,
-        made?: ItemCommit,
+        touched: string[],
     ): Promise<WrittenItem> {
         const { data } = publication;
+        await this.writeSettingsFile(publication, touched);
         const item = { ...publication.item };
         const { slug, replaced } = await this.writeToOwnSlug(
             data,
@@ -312,9 +343,7 @@ export class ItemSubmissionService {
             publication.replaceExisting,
         );
         item.slug = slug;
-        if (made) {
-            made.folder = data.getItemFolder(slug);
-        }
+        touched.push(data.getItemFolder(slug));
 
         await data.createItemDir(item);
         await data.writeItem(item);
@@ -324,6 +353,32 @@ export class ItemSubmissionService {
             `# ${item.name}\n\n${item.description}\n\n[${item.source_url}](${item.source_url})`;
         await data.writeItemMarkdown(item, markdown);
         return { item, replaced };
+    }
+
+    /**
+     * Put the default settings file in `touched` when this try is the one that wrote it. A settings
+     * file found on a later try was written by somebody else: it is neither staged nor taken back.
+     */
+    private async writeSettingsFile(
+        publication: ItemPublication,
+        touched: string[],
+    ): Promise<void> {
+        const { data } = publication;
+        if (publication.settingsFile === 'reading') {
+            publication.settingsFile = 'item when missing';
+            touched.push(data.getConfigFile());
+            return;
+        }
+        const mayWriteIt = publication.settingsFile === 'item when missing';
+        if (!mayWriteIt) {
+            return;
+        }
+        const isThere = await data.hasConfigFile();
+        if (isThere) {
+            return;
+        }
+        touched.push(data.getConfigFile());
+        await data.ensureDefaultConfig();
     }
 
     /**
@@ -396,29 +451,30 @@ export class ItemSubmissionService {
 
         // Clone or pull the data repository
         const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
-        const config = await this.readDataConfig(dest);
-        return this.submitInCheckout(work, user, submitItemDto, itemData, dest, config);
+        const settings = await this.readDataConfig(dest);
+        return this.submitInCheckout(work, user, submitItemDto, itemData, dest, settings);
     }
 
-    /** The settings of the data repository checked out in `dest`, or none when they cannot be read. */
-    private async readDataConfig(dest: string): Promise<IDataConfig | null> {
+    /** The settings of the data repository checked out in `dest`, none when they cannot be read. */
+    private async readDataConfig(dest: string): Promise<DataSettings> {
         const data = await DataRepository.create(dest);
 
         // Get config to check autoapproval settings
-        return data.getConfig().catch((error) => {
+        const config = await data.getConfig().catch((error) => {
             this.logger.warn('Failed to get config, using defaults', error);
             return null;
         });
+        return { config, writesFile: data.wroteDefaultConfig === true };
     }
 
-    /** Submit the item from `dest`, a checkout of the Work's data repository with settings `config`. */
+    /** Submit the item from `dest`, a checkout of the Work's data repository with `settings`. */
     private async submitInCheckout(
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
         itemData: MutableItemData,
         dest: string,
-        config: IDataConfig | null,
+        settings: DataSettings,
     ): Promise<SubmitItemResponseDto> {
         const workOwner = work.user as User;
         const repo = work.getDataRepo();
@@ -427,7 +483,7 @@ export class ItemSubmissionService {
         const data = await DataRepository.create(dest);
 
         const forceCreatePR = submitItemDto.create_pull_request === true;
-        const shouldDirectCommit = publishesDirectly(submitItemDto, config);
+        const shouldDirectCommit = publishesDirectly(submitItemDto, settings.config);
         const shouldCreatePR = !shouldDirectCommit;
 
         this.logger.log(
@@ -469,6 +525,7 @@ export class ItemSubmissionService {
             data,
             item: itemData,
             replaceExisting: submitItemDto.replace_existing === true,
+            settingsFile: settingsFileWriterOf(settings),
             committer: work.resolveCommitter(user),
             gitOptions: {
                 userId: workOwner.id,

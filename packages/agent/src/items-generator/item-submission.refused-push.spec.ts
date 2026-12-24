@@ -382,6 +382,90 @@ function delay(ms: number): Promise<void> {
             );
         });
 
+        it('commits the item folder only, leaving what another writer of the copy has not committed', async () => {
+            await submit('Compass', 'https://example.com/compass');
+            const generation = {
+                'categories.yml': '- id: notes\n  name: Notes\n',
+                'data/dune/dune.yml': 'name: Dune\nsource_url: https://example.com/dune\n',
+            };
+            await writeInSharedCopy(generation);
+
+            const result = await submit('Atlas', 'https://example.com/atlas');
+
+            const committed = runGit(
+                ['show', '--name-only', '--format=', 'refs/heads/main'],
+                remotes.dir(DATA),
+            );
+            expect(result.status).toBe('success');
+            expect(committed.split('\n').sort()).toEqual([
+                'data/atlas/atlas.md',
+                'data/atlas/atlas.yml',
+            ]);
+            expect(runGit(['status', '--porcelain', '--untracked-files=all'], sharedCopy())).toBe(
+                ['?? categories.yml', '?? data/dune/dune.yml'].join('\n'),
+            );
+        });
+
+        it('publishes the default settings the first item of a repository without them wrote', async () => {
+            const result = await submit('Compass', 'https://example.com/compass');
+
+            const committed = runGit(
+                ['show', '--name-only', '--format=', 'refs/heads/main'],
+                remotes.dir(DATA),
+            );
+            expect(result.status).toBe('success');
+            expect(committed.split('\n').sort()).toEqual([
+                '.works/works.yml',
+                'data/compass/compass.md',
+                'data/compass/compass.yml',
+            ]);
+            expect(runGit(['status', '--porcelain', '--untracked-files=all'], sharedCopy())).toBe(
+                '',
+            );
+        });
+
+        it('writes the default settings again when a refused first item is written again', async () => {
+            pushedFirst = [
+                { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' },
+            ];
+
+            const result = await submit('Compass', 'https://example.com/compass');
+
+            const files = runGit(['ls-tree', '-r', '--name-only', 'main'], remotes.dir(DATA));
+            expect(result.status).toBe('success');
+            expect(files.split('\n')).toContain('.works/works.yml');
+            expect(runGit(['status', '--porcelain', '--untracked-files=all'], sharedCopy())).toBe(
+                '',
+            );
+        });
+
+        it('leaves the settings a generation wrote between two refused tries where they are', async () => {
+            pushedFirst = [
+                { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' },
+                { name: 'Map', slug: 'map', source_url: 'https://example.com/map' },
+            ];
+            const generationSettings = 'site:\n  name: Field notes of the generation\n';
+            const settingsFile = () => path.join(sharedCopy(), '.works', 'works.yml');
+            let isWritten = false;
+            const service = makeService({
+                afterReset: () => {
+                    if (isWritten) {
+                        return;
+                    }
+                    isWritten = true;
+                    fs.mkdirSync(path.dirname(settingsFile()), { recursive: true });
+                    fs.writeFileSync(settingsFile(), generationSettings, 'utf-8');
+                },
+            });
+
+            const result = await submit('Compass', 'https://example.com/compass', service);
+
+            expect(result.status).toBe('error');
+            await expect(fs.promises.readFile(settingsFile(), 'utf-8')).resolves.toBe(
+                generationSettings,
+            );
+        });
+
         it('takes nothing back when another writer committed in the copy while the push was on its way', async () => {
             let generationCommit: string | null = null;
             const service = makeService({

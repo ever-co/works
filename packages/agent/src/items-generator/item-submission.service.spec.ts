@@ -299,6 +299,68 @@ describe('ItemSubmissionService', () => {
                 expect(result.direct_commit).toBe(true);
             });
 
+            /** A data repository whose settings reading wrote the default file, which `isThere` tells. */
+            function dataRepoWritingSettings(isThere: boolean) {
+                return Object.assign(makeDataRepoMock(), {
+                    wroteDefaultConfig: true,
+                    getConfigFile: jest.fn(() => '.works/works.yml'),
+                    hasConfigFile: jest.fn().mockResolvedValue(isThere),
+                    ensureDefaultConfig: jest.fn().mockResolvedValue({ autoapproval: true }),
+                });
+            }
+
+            it('writes the default settings again on the second try when the take back removed them', async () => {
+                const dataRepo = dataRepoWritingSettings(false);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(result.status).toBe('success');
+                expect(dataRepo.ensureDefaultConfig).toHaveBeenCalledTimes(1);
+                expect(gitFacade.add).toHaveBeenLastCalledWith('github', '/tmp/work-1/data', [
+                    '.works/works.yml',
+                    'data/tool-a',
+                ]);
+            });
+
+            it('leaves settings somebody else wrote before the second try out of the item', async () => {
+                const dataRepo = dataRepoWritingSettings(true);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(jest.fn().mockRejectedValue(refused())),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(result.status).toBe('error');
+                expect(dataRepo.ensureDefaultConfig).not.toHaveBeenCalled();
+                expect(gitFacade.add).toHaveBeenLastCalledWith('github', '/tmp/work-1/data', [
+                    'data/tool-a',
+                ]);
+                expect(gitFacade.resetBranchTo).toHaveBeenLastCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-pulled',
+                    ['data/tool-a'],
+                );
+            });
+
             it('leaves no commit behind when the second push is refused too', async () => {
                 dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
                 const gitFacade = makeGitFacade(
@@ -984,6 +1046,33 @@ describe('ItemSubmissionService', () => {
             expect(dataRepo.getConfig).toHaveBeenCalled();
         });
 
+        it('stages the default settings written for a repository without them along with the item', async () => {
+            const dataRepo = Object.assign(makeDataRepoMock(), {
+                wroteDefaultConfig: true,
+                getConfigFile: jest.fn(() => '.works/works.yml'),
+                ensureDefaultConfig: jest.fn().mockResolvedValue({ autoapproval: false }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            await service.submitItem(
+                makeWork() as any,
+                makeUser() as any,
+                {
+                    name: 'Tool A',
+                    description: 'desc',
+                    source_url: 'https://example.com',
+                    category: 'AI',
+                } as any,
+            );
+
+            expect(dataRepo.ensureDefaultConfig).not.toHaveBeenCalled();
+            expect(gitFacade.add).toHaveBeenCalledWith('github', '/tmp/work-1/data', [
+                '.works/works.yml',
+                'data/tool-a',
+            ]);
+        });
+
         it('commits with `Add <name>` message and pushes with workOwner identity (PR path)', async () => {
             const dataRepo = makeDataRepoMock();
             dataRepoCreateMock.mockResolvedValue(dataRepo);
@@ -1001,7 +1090,9 @@ describe('ItemSubmissionService', () => {
                 } as any,
             );
 
-            expect(gitFacade.add).toHaveBeenCalledWith('github', '/tmp/work-1/data', '.');
+            expect(gitFacade.add).toHaveBeenCalledWith('github', '/tmp/work-1/data', [
+                'data/tool-a',
+            ]);
             expect(gitFacade.commit).toHaveBeenCalledWith(
                 'github',
                 '/tmp/work-1/data',
