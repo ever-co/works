@@ -8033,7 +8033,8 @@
                         "notConfigured": "chưa cấu hình"
                     },
                     "providers": {
-                        "title": "Nhà cung cấp đang hoạt động cho lần chạy tiếp theo"
+                        "title": "Nhà cung cấp đang hoạt động cho lần chạy tiếp theo",
+                        "sessionBudget": "Ngân sách mỗi phiên: {amount}"
                     },
                     "billing": {
                         "subscription": "Đăng ký",

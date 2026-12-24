@@ -8033,7 +8033,8 @@
                         "notConfigured": "não configurado"
                     },
                     "providers": {
-                        "title": "Provedores ativos para próxima execução"
+                        "title": "Provedores ativos para próxima execução",
+                        "sessionBudget": "Orçamento por sessão: {amount}"
                     },
                     "billing": {
                         "subscription": "Assinatura",

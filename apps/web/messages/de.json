@@ -8274,7 +8274,8 @@
                         "notConfigured": "nicht konfiguriert"
                     },
                     "providers": {
-                        "title": "Aktive Anbieter für nächsten Lauf"
+                        "title": "Aktive Anbieter für nächsten Lauf",
+                        "sessionBudget": "Budget pro Sitzung: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonnement",

@@ -8033,7 +8033,8 @@
                         "notConfigured": "yapılandırılmadı"
                     },
                     "providers": {
-                        "title": "Sonraki çalıştırma için aktif sağlayıcılar"
+                        "title": "Sonraki çalıştırma için aktif sağlayıcılar",
+                        "sessionBudget": "Oturum başına bütçe: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonelik",

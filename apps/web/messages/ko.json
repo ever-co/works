@@ -8033,7 +8033,8 @@
                         "notConfigured": "설정되지 않음"
                     },
                     "providers": {
-                        "title": "다음 실행을 위한 활성 제공자"
+                        "title": "다음 실행을 위한 활성 제공자",
+                        "sessionBudget": "세션당 예산: {amount}"
                     },
                     "billing": {
                         "subscription": "구독",

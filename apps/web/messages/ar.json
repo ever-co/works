@@ -8274,7 +8274,8 @@
                         "notConfigured": "غير مُهيأ"
                     },
                     "providers": {
-                        "title": "المزودون النشطون للتشغيل التالي"
+                        "title": "المزودون النشطون للتشغيل التالي",
+                        "sessionBudget": "الميزانية لكل جلسة: {amount}"
                     },
                     "billing": {
                         "subscription": "اشتراك",

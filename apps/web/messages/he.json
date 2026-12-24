@@ -8274,7 +8274,8 @@
                         "notConfigured": "לא מוגדר"
                     },
                     "providers": {
-                        "title": "ספקים פעילים להרצה הבאה"
+                        "title": "ספקים פעילים להרצה הבאה",
+                        "sessionBudget": "תקציב לכל הפעלה: {amount}"
                     },
                     "billing": {
                         "subscription": "מנוי",

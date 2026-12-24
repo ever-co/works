@@ -8033,7 +8033,8 @@
                         "notConfigured": "niet geconfigureerd"
                     },
                     "providers": {
-                        "title": "Actieve providers voor volgende uitvoering"
+                        "title": "Actieve providers voor volgende uitvoering",
+                        "sessionBudget": "Budget per sessie: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonnement",

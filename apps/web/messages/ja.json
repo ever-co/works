@@ -8033,7 +8033,8 @@
                         "notConfigured": "未設定"
                     },
                     "providers": {
-                        "title": "次回実行のアクティブプロバイダー"
+                        "title": "次回実行のアクティブプロバイダー",
+                        "sessionBudget": "セッションあたりの予算: {amount}"
                     },
                     "billing": {
                         "subscription": "サブスクリプション",
