@@ -697,8 +697,8 @@ describe('AgentsService', () => {
                 expect.objectContaining({ agentId: 'a1', uploadId: canonicalSha256 }),
             ]);
             expect(first).toBe(duplicate);
-            expect(agentAttachments.add).toHaveBeenNthCalledWith(1, 'a1', canonicalSha256);
-            expect(agentAttachments.add).toHaveBeenNthCalledWith(2, 'a1', canonicalSha256);
+            expect(agentAttachments.add).toHaveBeenNthCalledWith(1, 'a1', canonicalSha256, null);
+            expect(agentAttachments.add).toHaveBeenNthCalledWith(2, 'a1', canonicalSha256, null);
             expect(agentAttachments.findByAgentId).toHaveBeenCalledWith('a1');
             expect(uploadsRepo.findOne).toHaveBeenCalledTimes(2);
             for (const [options] of uploadsRepo.findOne.mock.calls) {
