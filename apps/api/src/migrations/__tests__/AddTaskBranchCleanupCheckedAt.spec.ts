@@ -1,9 +1,9 @@
 import { DataSource } from 'typeorm';
-import { AddTaskBranchCleanupCheckedAt1798540000000 } from '../1798540000000-AddTaskBranchCleanupCheckedAt';
+import { AddTaskBranchCleanupCheckedAt1798550000000 } from '../1798550000000-AddTaskBranchCleanupCheckedAt';
 
-describe('AddTaskBranchCleanupCheckedAt1798540000000', () => {
+describe('AddTaskBranchCleanupCheckedAt1798550000000', () => {
     let dataSource: DataSource;
-    const migration = new AddTaskBranchCleanupCheckedAt1798540000000();
+    const migration = new AddTaskBranchCleanupCheckedAt1798550000000();
     const up = () => migration.up(dataSource.createQueryRunner());
     const down = () => migration.down(dataSource.createQueryRunner());
     const rows = () => dataSource.query(`SELECT * FROM "tasks" ORDER BY "id"`);

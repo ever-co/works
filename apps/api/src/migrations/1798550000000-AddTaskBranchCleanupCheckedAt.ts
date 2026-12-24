@@ -16,8 +16,8 @@ const COLUMN = 'branchCleanupCheckedAt';
  * in `AddUserLocale`: `addColumn` rebuilds the whole table on SQLite, which can delete every row
  * that points at a Task.
  */
-export class AddTaskBranchCleanupCheckedAt1798540000000 implements MigrationInterface {
-    name = 'AddTaskBranchCleanupCheckedAt1798540000000';
+export class AddTaskBranchCleanupCheckedAt1798550000000 implements MigrationInterface {
+    name = 'AddTaskBranchCleanupCheckedAt1798550000000';
 
     public async up(queryRunner: QueryRunner): Promise<void> {
         const table = await queryRunner.getTable(TABLE);
