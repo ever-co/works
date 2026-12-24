@@ -4,6 +4,7 @@ import { DataSource } from 'typeorm';
 import type { RosterProvisionRecord } from '@ever-works/contracts/api';
 import { agentTestDatabaseEngines } from '../../database/__tests__/agent-database-engines.test-helpers';
 import { OnboardingChecklistRepository } from '../../database/repositories/onboarding-checklist.repository';
+import { type Agent, AgentStatus } from '../../entities/agent.entity';
 import { OnboardingChecklist } from '../../entities/onboarding-checklist.entity';
 import {
     RosterProvisioningService,
@@ -31,6 +32,11 @@ function gate() {
         await opened;
     };
     return { open: () => open(), reached, pass };
+}
+
+/** The person's Agent on a lane, as the repository returns it. */
+function agentOnLane(id: string, lane: string, status: AgentStatus): Agent {
+    return { id, name: id, lane, status, organizationId: null } as Agent;
 }
 
 describe.each(agentTestDatabaseEngines())(
@@ -62,7 +68,10 @@ describe.each(agentTestDatabaseEngines())(
                 ),
             };
             const agents = { update: jest.fn(async () => ({})), resume: jest.fn(async () => ({})) };
-            const agentRepository = { findByUserAndLanes: jest.fn(async () => []) };
+            const agentRepository = {
+                findByUserAndLanes: jest.fn(async (): Promise<Agent[]> => []),
+                findLaneHolder: jest.fn(async (): Promise<Agent | null> => null),
+            };
             const collaborators = { upsert: jest.fn(async () => ({})) };
             const service = new TestableService(
                 templates as never,
@@ -71,7 +80,7 @@ describe.each(agentTestDatabaseEngines())(
                 collaborators as never,
                 checklists,
             );
-            return { service, templates, collaborators };
+            return { service, templates, agents, agentRepository, collaborators };
         }
 
         function queued(): RosterProvisionRecord {
@@ -182,6 +191,9 @@ describe.each(agentTestDatabaseEngines())(
                 await secondGate.pass();
                 throw new ConflictException('An Agent named "Ada" already exists in this scope.');
             });
+            second.agentRepository.findLaneHolder.mockResolvedValue(
+                agentOnLane('agent-first', 'coordination', AgentStatus.ACTIVE),
+            );
 
             const firstJob = first.service.execute(jobOf(userId, run));
             await firstGate.reached;
@@ -194,6 +206,11 @@ describe.each(agentTestDatabaseEngines())(
 
             expect(finished.state).toBe('ready');
             expect(secondResult).toEqual(finished);
+            expect(second.agentRepository.findLaneHolder).toHaveBeenCalledWith(
+                userId,
+                'coordination',
+            );
+            expect(second.agents.resume).not.toHaveBeenCalled();
             expect(second.collaborators.upsert).not.toHaveBeenCalled();
             const row = await checklists.find(userId, null);
             expect(row?.provisioning).toEqual(finished);
