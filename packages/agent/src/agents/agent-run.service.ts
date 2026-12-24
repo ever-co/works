@@ -52,6 +52,7 @@ import { TOOL_GRANT_ENFORCER, type ToolGrantEnforcer } from '../policy/tool-gran
 import { filterSkillsByToolGrants } from '../policy/skill-activation';
 import { withRunSuppression } from '../skills/skill-readiness.ladder';
 import { fitSkillsToTokenBudget } from '../skills/skill-budget';
+import type { AttachedFile } from '../utils/attached-files';
 import { isGenerationCancelledError } from '../utils/generation-cancellation.utils';
 import { redactSecrets } from '../utils/secret-scan';
 // FL-19 P2 — a held fleet act files a Decision. A LEAF module (contracts only), so the
@@ -112,8 +113,15 @@ export interface AgentRunContext {
     kind: AgentRunKind;
     /** Task body / chat message body / null (heartbeat). */
     immediateInput?: string | null;
+    /** The files sent with `immediateInput`. The Agent is told about them, not given them. */
+    attachedFiles?: readonly AttachedFile[];
     /** Conversation context for task / chat runs. */
-    conversationContext?: Array<{ author: string; body: string; createdAt?: string }>;
+    conversationContext?: Array<{
+        author: string;
+        body: string;
+        createdAt?: string;
+        files?: readonly AttachedFile[];
+    }>;
     /** Optional scope description override. */
     scopeContext?: string | null;
     /** Caller-supplied schema name for the OUTPUT CONTRACT segment. */
@@ -523,6 +531,7 @@ export class AgentRunService {
             kind: context.kind,
             observeOnly,
             immediateInput: context.immediateInput ?? undefined,
+            attachedFiles: context.attachedFiles,
             conversationContext: context.conversationContext,
             skills: skillsForPrompt,
             scopeContext: context.scopeContext ?? null,
