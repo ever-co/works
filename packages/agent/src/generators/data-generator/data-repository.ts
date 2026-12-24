@@ -38,6 +38,24 @@ function hasArticle(text: string | undefined): text is string {
     return text.trim().length > 0;
 }
 
+/** A heading, one paragraph and one link, and nothing else. */
+const DEFAULT_ARTICLE_FORM = /^# ([^\n]*)\n\n((?:(?!\n\n)[\s\S])*)\n\n\[[^\n]*\]\([^\n]*\)$/;
+
+/**
+ * Whether `article` holds only the lines the generator, a submission and a community item
+ * write for an item without an article of its own: a heading with its name, its description
+ * and its link. Those lines are no one's text, and the file can be older than the item, so
+ * the form decides, not today's description or link.
+ */
+function isDefaultItemArticle(article: string, itemName: string | undefined): boolean {
+    const form = DEFAULT_ARTICLE_FORM.exec(article.trim());
+    if (!form) {
+        return false;
+    }
+    const heading = form[1].trim();
+    return heading === (itemName ?? '').trim();
+}
+
 /**
  * The real, link-free form of `target`: the real path of its deepest existing
  * ancestor with the not-yet-existing tail appended. Answers `null` when a
@@ -670,7 +688,8 @@ export class DataRepository {
 
     /**
      * An item with its article. An item whose yml holds no article, as an account import wrote
-     * it before, gets the text of its `<slug>.md`; an article in the yml stays as it is.
+     * it before, gets the text of its `<slug>.md`, unless that file holds only the default lines
+     * of an item without an article; an article in the yml stays as it is.
      */
     async getItem(slug: string): Promise<ItemData | null> {
         const item = await this.readItemFile(slug);
@@ -682,6 +701,9 @@ export class DataRepository {
         }
         const article = await this.readArticleFile(slug);
         if (!article) {
+            return item;
+        }
+        if (isDefaultItemArticle(article, item.name)) {
             return item;
         }
         return { ...item, markdown: article };

@@ -249,6 +249,44 @@ describe('DataRepository', () => {
             });
         });
 
+        it.each([
+            [
+                'the generator',
+                '[https://atlas.example.com/maps\\[1\\]](https://atlas.example.com/maps[1])',
+            ],
+            [
+                'a submission or a community item',
+                '[https://atlas.example.com](https://atlas.example.com)',
+            ],
+        ])(
+            'reads an item whose article file holds only the default lines of %s without an article',
+            async (_writer, link) => {
+                await writeItemFiles(
+                    'name: Atlas\ndescription: Every country, now with rivers\n',
+                    `# Atlas\n\nEvery country\n\n${link}`,
+                );
+
+                const repository = await DataRepository.create(repoDir);
+                const item = await repository.getItem('atlas');
+
+                expect(item).toEqual({
+                    name: 'Atlas',
+                    slug: 'atlas',
+                    description: 'Every country, now with rivers',
+                });
+            },
+        );
+
+        it('still reads a real article an earlier import left in the article file', async () => {
+            const article =
+                '# Atlas\n\nEvery country.\n\n## Rivers\n\nThe long ones.\n\n[Maps](https://atlas.example.com)';
+            await writeItemFiles('name: Atlas\n', article);
+
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.getItem('atlas')).resolves.toMatchObject({ markdown: article });
+        });
+
         it('reads an item without an article file as before', async () => {
             await writeItemFiles('name: Atlas\n');
 
