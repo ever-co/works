@@ -6842,6 +6842,7 @@
                 "test": "Prova",
                 "testOk": "OK: {count} strumenti ({tools})",
                 "testFailed": "Test di connessione non riuscito.",
+                "addFailed": "Impossibile aggiungere la connessione. Controlla l'indirizzo e i dati di accesso, poi riprova.",
                 "delete": "Elimina",
                 "form": {
                     "provider": "Tipo di connessione",

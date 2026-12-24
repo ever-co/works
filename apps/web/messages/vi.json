@@ -6842,6 +6842,7 @@
                 "test": "Kiểm tra",
                 "testOk": "OK: {count} công cụ ({tools})",
                 "testFailed": "Kiểm tra kết nối thất bại.",
+                "addFailed": "Không thể thêm kết nối. Hãy kiểm tra địa chỉ và thông tin truy cập rồi thử lại.",
                 "delete": "Xóa",
                 "form": {
                     "provider": "Loại kết nối",

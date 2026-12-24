@@ -7083,6 +7083,7 @@
                 "test": "Probar",
                 "testOk": "OK: {count} herramientas ({tools})",
                 "testFailed": "La prueba de conexión falló.",
+                "addFailed": "No se pudo añadir la conexión. Comprueba la dirección y los datos de acceso y vuelve a intentarlo.",
                 "delete": "Eliminar",
                 "form": {
                     "provider": "Tipo de conexión",

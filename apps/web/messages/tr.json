@@ -6842,6 +6842,7 @@
                 "test": "Test et",
                 "testOk": "Tamam: {count} araç ({tools})",
                 "testFailed": "Bağlantı testi başarısız oldu.",
+                "addFailed": "Bağlantı eklenemedi. Adresi ve erişim bilgilerini kontrol edip yeniden deneyin.",
                 "delete": "Sil",
                 "form": {
                     "provider": "Bağlantı türü",

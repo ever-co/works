@@ -7414,6 +7414,7 @@
                 "test": "Test",
                 "testOk": "OK — {count} tools ({tools})",
                 "testFailed": "Connection test failed.",
+                "addFailed": "The connection couldn't be added. Check the address and the access details, then try again.",
                 "delete": "Delete",
                 "form": {
                     "provider": "Connection type",

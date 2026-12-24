@@ -6842,6 +6842,7 @@
                 "test": "Uji",
                 "testOk": "Berhasil: {count} alat ({tools})",
                 "testFailed": "Uji koneksi gagal.",
+                "addFailed": "Koneksi tidak dapat ditambahkan. Periksa alamat dan detail aksesnya, lalu coba lagi.",
                 "delete": "Hapus",
                 "form": {
                     "provider": "Jenis koneksi",

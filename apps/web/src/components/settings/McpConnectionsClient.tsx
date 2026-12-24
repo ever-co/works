@@ -16,6 +16,7 @@ import {
     updateMcpConnectionAction,
 } from '@/app/actions/mcp-connections';
 import type { McpConnection, McpManualTransport } from '@/lib/api/mcp-connections';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
@@ -118,7 +119,7 @@ export function McpConnectionsClient({ initial }: Props) {
                 clearForm();
                 await refresh();
             } catch (err) {
-                setFormError(err instanceof Error ? err.message : String(err));
+                setFormError(readableErrorMessage(err, t('addFailed')));
             }
         });
     };
