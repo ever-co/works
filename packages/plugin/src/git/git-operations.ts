@@ -423,13 +423,31 @@ export class GitOperations implements IGitOperations {
 	 * A checkout that holds a ref under `refs/remotes/origin/` did see commits of the repository, by a clone or
 	 * a push. If the repository is empty now, it was deleted and made again under the same name, and the pull
 	 * keeps failing so that `cloneOrPull` drops the old checkout instead of pushing its files into the new one.
+	 *
+	 * A folder without a HEAD is no checkout at all: a clone that failed, of a repository read before it
+	 * existed, leaves its folder behind. The pull keeps failing there too, so that it is cloned again: kept, no
+	 * commit could ever be made in it.
 	 */
 	private async hadNothingToPull(dir: string, url: string, auth: GitAuth): Promise<boolean> {
+		if (!(await this.hasHead(dir))) {
+			return false;
+		}
 		const seenRemoteRefs = await git.listRefs({ fs, dir, filepath: 'refs/remotes/origin' });
 		if (seenRemoteRefs.length > 0) {
 			return false;
 		}
 		return this.remoteHasNoRefs(url, auth);
+	}
+
+	/** Whether the checkout in `dir` has a HEAD, one that names a branch without a commit yet included. */
+	private async hasHead(dir: string): Promise<boolean> {
+		try {
+			// Depth 2 stops at the branch HEAD names instead of following it to a commit.
+			await git.resolveRef({ fs, dir, ref: 'HEAD', depth: 2 });
+			return true;
+		} catch {
+			return false;
+		}
 	}
 
 	/**
