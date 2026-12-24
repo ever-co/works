@@ -5679,10 +5679,10 @@
                     "sendFailed": "Gagal mengirim email verifikasi. Coba lagi."
                 },
                 "committer": {
-                    "title": "Kommitter Git",
+                    "title": "Committer Git",
                     "description": "Timpa nama dan email yang digunakan dalam commit git. Kosongkan untuk menggunakan nama akun ({defaultName}) dan email ({defaultEmail}) Anda.",
-                    "nameLabel": "Nama Kommitter",
-                    "emailLabel": "Email Kommitter"
+                    "nameLabel": "Nama Committer",
+                    "emailLabel": "Email Committer"
                 },
                 "timeZone": {
                     "title": "Zona waktu",
@@ -5872,9 +5872,9 @@
                         "done": "Selesai"
                     },
                     "rotate": {
-                        "action": "Putar",
-                        "actionFor": "Putar {name}",
-                        "title": "Putar kunci integrasi",
+                        "action": "Rotasi",
+                        "actionFor": "Rotasi {name}",
+                        "title": "Rotasi kunci integrasi",
                         "description": "Rahasia baru menggantikan rahasia saat ini untuk \"{name}\". Rahasia saat ini tetap berfungsi selama masa tenggang, sehingga Anda dapat memperbarui sistem lain tanpa waktu henti.",
                         "graceLabel": "Masa tenggang",
                         "grace": {
@@ -5884,7 +5884,7 @@
                             "72": "3 hari",
                             "168": "7 hari"
                         },
-                        "confirm": "Putar",
+                        "confirm": "Rotasi",
                         "cancel": "Batal",
                         "rotated": "Rahasia baru dibuat",
                         "warning": "Salin rahasia baru sekarang. Anda tidak akan bisa melihatnya lagi."
@@ -5902,8 +5902,8 @@
                         "scopesRequired": "Pilih setidaknya satu cakupan",
                         "createSuccess": "Kunci integrasi dibuat",
                         "createError": "Gagal membuat kunci integrasi",
-                        "rotateSuccess": "Kunci diputar",
-                        "rotateError": "Gagal memutar kunci",
+                        "rotateSuccess": "Kunci dirotasi",
+                        "rotateError": "Gagal merotasi kunci",
                         "revokeSuccess": "Kunci integrasi dicabut",
                         "revokeError": "Gagal mencabut kunci integrasi",
                         "copyError": "Gagal menyalin ke clipboard"
@@ -6696,7 +6696,7 @@
                 },
                 "actions": {
                     "save": "Simpan",
-                    "rotate": "Putar kredensial",
+                    "rotate": "Rotasi kredensial",
                     "forceInvalidate": "Paksa invalidasi",
                     "revert": "Kembali ke Warisi"
                 },
@@ -6715,8 +6715,8 @@
                 "messages": {
                     "saveSuccess": "Konfigurasi runtime job disimpan",
                     "saveError": "Gagal menyimpan konfigurasi runtime job",
-                    "rotateSuccess": "Kredensial diputar (sekarang v{version})",
-                    "rotateError": "Gagal memutar kredensial",
+                    "rotateSuccess": "Kredensial dirotasi (sekarang v{version})",
+                    "rotateError": "Gagal merotasi kredensial",
                     "invalidateSuccess": "Kredensial diinvalidasi (sekarang v{version})",
                     "invalidateError": "Gagal memaksa invalidasi kredensial",
                     "revertSuccess": "Dikembalikan ke Warisi",
@@ -7466,7 +7466,7 @@
                 "intro": "Callback HTTPS bertanda tangan. Webhook peristiwa domain (v2) membawa amplop peristiwa dan ditandatangani dengan header X-Ever-Works-Signature (t=…,v1=…).",
                 "newWebhook": "Webhook baru",
                 "secretTitle": "Rahasia penandatanganan: hanya ditampilkan sekali",
-                "secretHint": "Simpan sekarang; rahasia ini tidak dapat dibaca lagi. Putar rahasia untuk mendapatkan yang baru.",
+                "secretHint": "Simpan sekarang; rahasia ini tidak dapat dibaca lagi. Rotasi rahasia untuk mendapatkan yang baru.",
                 "copy": "Salin",
                 "done": "Selesai",
                 "loadFailed": "Tidak dapat memuat webhook Anda. Muat ulang halaman untuk mencoba lagi.",
@@ -7488,7 +7488,7 @@
                 "pause": "Jeda",
                 "resume": "Lanjutkan",
                 "test": "Uji",
-                "rotate": "Putar rahasia",
+                "rotate": "Rotasi rahasia",
                 "deliveries": "Pengiriman",
                 "hideDeliveries": "Sembunyikan pengiriman",
                 "delete": "Hapus",
@@ -7499,8 +7499,8 @@
                 "testFailedOutcome": "Gagal: {outcome}",
                 "httpStatus": "(HTTP {status})",
                 "testFailed": "Uji gagal",
-                "rotatedV2": "Rahasia diputar; rahasia sebelumnya tetap menandatangani selama masa tenggang rotasi",
-                "rotated": "Rahasia diputar",
+                "rotatedV2": "Rahasia dirotasi; rahasia sebelumnya tetap menandatangani selama masa tenggang rotasi",
+                "rotated": "Rahasia dirotasi",
                 "rotateFailed": "Rotasi gagal",
                 "deleteFailed": "Penghapusan gagal",
                 "deliveriesLoadFailed": "Gagal memuat pengiriman",
@@ -7530,7 +7530,7 @@
                 "creating": "Membuat…",
                 "create": "Buat",
                 "cancel": "Batal",
-                "confirmRotate": "Putar rahasia penandatanganan untuk {url}?",
+                "confirmRotate": "Rotasi rahasia penandatanganan untuk {url}?",
                 "confirmRotateV1": "Ini langganan v1: rahasia sebelumnya langsung berhenti berfungsi, jadi segera perbarui penerima.",
                 "confirmDelete": "Hapus webhook ke {url}? Tindakan ini tidak dapat dibatalkan.",
                 "confirmIntegrationOwned": "Sebuah integrasi (seperti Ever Gauzy) membuat langganan ini: integrasi tersebut akan berhenti menerima peristiwa ini.",
@@ -8440,7 +8440,7 @@
                         "not_provisioned": "Sebarkan ulang situs direktori dengan endpoint umpan aktivitas terbaru.",
                         "disabled": "Aktifkan sinkronisasi aktivitas di Pengaturan untuk mengumpulkan peristiwa situs web.",
                         "timeout": "Coba segarkan lagi, atau periksa situs yang disebarkan jika ini terus terjadi.",
-                        "unauthorized": "Putar rahasia sinkronisasi aktivitas, lalu sebarkan ulang situs direktori.",
+                        "unauthorized": "Rotasi rahasia sinkronisasi aktivitas, lalu sebarkan ulang situs direktori.",
                         "upstream_5xx": "Periksa log situs yang disebarkan dan coba lagi setelah situs pulih.",
                         "network": "Periksa URL situs yang disebarkan dan keterjangkauan jaringannya.",
                         "parse_error": "Sebarkan ulang situs direktori agar mengembalikan data aktivitas yang diharapkan."
@@ -9737,7 +9737,7 @@
                 },
                 "committer": {
                     "title": "Committer Git",
-                    "description": "Timpa nama dan email kommitter untuk commit git di Work ini. Biarkan kosong untuk menggunakan pengaturan level pengguna atau default akun.",
+                    "description": "Timpa nama dan email committer untuk commit git di Work ini. Biarkan kosong untuk menggunakan pengaturan level pengguna atau default akun.",
                     "nameLabel": "Nama Committer",
                     "emailLabel": "Email Committer",
                     "save": "Simpan Committer",
@@ -9766,13 +9766,13 @@
                     "modeUpdated": "Beralih ke mode {mode}",
                     "modeUpdateFailed": "Gagal memperbarui mode sinkronisasi",
                     "rotate": {
-                        "label": "Putar rahasia sinkronisasi",
+                        "label": "Rotasi rahasia sinkronisasi",
                         "description": "Membuat rahasia HMAC baru. Situs yang disebarkan baru memakai nilai baru setelah penyebaran berikutnya, jadi perlu disebarkan ulang.",
-                        "action": "Putar rahasia"
+                        "action": "Rotasi rahasia"
                     },
-                    "rotateConfirm": "Putar rahasia sinkronisasi Umpan Aktivitas? Situs yang disebarkan akan gagal sampai Anda memicu penyebaran ulang.",
-                    "rotateSuccess": "Rahasia diputar. Sebarkan ulang direktori ini agar nilai baru berlaku.",
-                    "rotateFailed": "Gagal memutar rahasia sinkronisasi",
+                    "rotateConfirm": "Rotasi rahasia sinkronisasi Umpan Aktivitas? Situs yang disebarkan akan gagal sampai Anda memicu penyebaran ulang.",
+                    "rotateSuccess": "Rahasia dirotasi. Sebarkan ulang direktori ini agar nilai baru berlaku.",
+                    "rotateFailed": "Gagal merotasi rahasia sinkronisasi",
                     "status": {
                         "lastSuccess": "Penarikan terakhir yang berhasil: {time}",
                         "lastError": "Kesalahan terakhir: {error}"
@@ -14628,7 +14628,7 @@
             "actions": {
                 "pause": "Jeda",
                 "resume": "Lanjutkan",
-                "rotate": "Putar rahasia",
+                "rotate": "Rotasi rahasia",
                 "delete": "Hapus",
                 "cancel": "Batal",
                 "create": "Buat"
@@ -14645,8 +14645,8 @@
             "toast": {
                 "created": "Pemicu dibuat",
                 "createFailed": "Tidak dapat membuat pemicu",
-                "rotated": "Rahasia diputar",
-                "rotateFailed": "Tidak dapat memutar rahasia",
+                "rotated": "Rahasia dirotasi",
+                "rotateFailed": "Tidak dapat merotasi rahasia",
                 "toggleFailed": "Tidak dapat memperbarui pemicu",
                 "deleted": "Pemicu dihapus",
                 "deleteFailed": "Tidak dapat menghapus pemicu",
@@ -14739,7 +14739,7 @@
                 "menu": "Tindakan pemicu",
                 "testFire": "Picu untuk uji coba",
                 "edit": "Ubah",
-                "rotate": "Putar rahasia",
+                "rotate": "Rotasi rahasia",
                 "delete": "Hapus",
                 "cancel": "Batal",
                 "create": "Buat",
@@ -14763,8 +14763,8 @@
                 "toggleFailed": "Tidak dapat memperbarui pemicu",
                 "deleted": "Pemicu dihapus",
                 "deleteFailed": "Tidak dapat menghapus pemicu",
-                "rotated": "Rahasia diputar",
-                "rotateFailed": "Tidak dapat memutar rahasia",
+                "rotated": "Rahasia dirotasi",
+                "rotateFailed": "Tidak dapat merotasi rahasia",
                 "testFired": "Tugas uji coba dibuat: {title}",
                 "testFireFailed": "Uji coba pemicu tidak dapat dilakukan",
                 "fired": "Pemicu berhasil dipicu: {title}",
@@ -14787,9 +14787,9 @@
                 "curlTitle": "Contoh curl bertanda tangan",
                 "copyCurl": "Salin contoh",
                 "curlHint": "Selisih antara stempel waktu bertanda tangan dan waktu saat ini maksimal {window} detik.",
-                "rotate": "Putar rahasia",
+                "rotate": "Rotasi rahasia",
                 "rotateHint": "Setelah dirotasi, rahasia yang lama tetap berfungsi selama 24 jam, lalu berhenti.",
-                "rotateConfirm": "Putar rahasia penandatanganan? Rahasia yang lama tetap berfungsi selama 24 jam, lalu berhenti.",
+                "rotateConfirm": "Rotasi rahasia penandatanganan? Rahasia yang lama tetap berfungsi selama 24 jam, lalu berhenti.",
                 "secretWarning": "Salin rahasia baru sekarang, Anda tidak akan bisa melihatnya lagi.",
                 "recentFires": "Pemicuan terakhir",
                 "noFires": "Pemicu ini belum pernah dipicu.",

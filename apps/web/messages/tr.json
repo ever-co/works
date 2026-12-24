@@ -5679,10 +5679,10 @@
                     "sendFailed": "Doğrulama e-postası gönderilemedi. Lütfen tekrar deneyin."
                 },
                 "committer": {
-                    "title": "Git İşleyen",
+                    "title": "Git Commit Yapan Kişi",
                     "description": "Git commit'lerinde kullanılan adı ve e-postayı geçersiz kılın. Hesap adınızı ({defaultName}) ve e-postanızı ({defaultEmail}) kullanmak için boş bırakın.",
-                    "nameLabel": "İşleyen Adı",
-                    "emailLabel": "İşleyen E-postası"
+                    "nameLabel": "Commit Yapanın Adı",
+                    "emailLabel": "Commit Yapanın E-postası"
                 },
                 "timeZone": {
                     "title": "Saat dilimi",
@@ -9736,13 +9736,13 @@
                     }
                 },
                 "committer": {
-                    "title": "Git Committer",
+                    "title": "Git Commit Yapan Kişi",
                     "description": "Bu Work'teki git commit'leri için commit yapan adı ve e-postasını geçersiz kılın. Kullanıcı düzeyindeki ayarlarınızı veya hesap varsayılanlarınızı kullanmak için boş bırakın.",
-                    "nameLabel": "Commit Yapan Adı",
-                    "emailLabel": "Commit Yapan E-posta",
-                    "save": "Committer'ı Kaydet",
-                    "saved": "Committer ayarları kaydedildi",
-                    "saveFailed": "Committer ayarları kaydedilemedi"
+                    "nameLabel": "Commit Yapanın Adı",
+                    "emailLabel": "Commit Yapanın E-postası",
+                    "save": "Commit Yapanı Kaydet",
+                    "saved": "Commit yapan ayarları kaydedildi",
+                    "saveFailed": "Commit yapan ayarları kaydedilemedi"
                 },
                 "activitySync": {
                     "title": "Etkinlik Akışı senkronizasyonu",

@@ -8127,8 +8127,8 @@
                 "tooltips": {
                     "activity": "موجز النشاط",
                     "kb": "قاعدة المعرفة",
-                    "generator": "توليد الـWork مرة واحدة أو وفق جدول",
-                    "deploy": "نشر الـWork",
+                    "generator": "توليد الـ Work مرة واحدة أو وفق جدول",
+                    "deploy": "نشر الـ Work",
                     "tasks": "مهام هذا الـ Work",
                     "pullRequests": "طلبات السحب المفتوحة في مستودعات هذا الـ Work، مع مراجعة الوكيل",
                     "builds": "صور حاويات مبنية من مستودعك"
@@ -8350,7 +8350,7 @@
                 "notStarted": {
                     "title": "لم يبدأ التوليد",
                     "description": "ابدأ في توليد العناصر للـ Work الخاص بك لملئه بالمحتوى.",
-                    "action": "بدء الـWork"
+                    "action": "بدء الـ Work"
                 },
                 "generating": {
                     "title": "التوليد قيد التقدم",
@@ -8372,12 +8372,12 @@
                     "title": "فشل التوليد",
                     "description": "حدث خطأ أثناء التوليد.",
                     "withWarnings": "فشل التوليد مع أخطاء:",
-                    "retry": "إعادة محاولة الـWork"
+                    "retry": "إعادة محاولة الـ Work"
                 },
                 "cancelled": {
                     "title": "تم إلغاء التوليد",
                     "description": "تم إيقاف التوليد السابق قبل الاكتمال.",
-                    "restart": "إعادة تشغيل الـWork"
+                    "restart": "إعادة تشغيل الـ Work"
                 }
             },
             "stats": {
@@ -8617,7 +8617,7 @@
             },
             "config": {
                 "title": "تفاصيل التهيئة",
-                "initialPrompt": "موجه الـWorker الأولي",
+                "initialPrompt": "موجه الـ Worker الأولي",
                 "companyDetails": "معلومات الشركة",
                 "companyName": "اسم الشركة",
                 "companyWebsite": "الموقع الإلكتروني",
@@ -9116,7 +9116,7 @@
                 "failedToLoadFormSchema": "فشل في تحميل تكوين النموذج",
                 "selectOption": "اختر خيارًا",
                 "workName": "اسم الـ Work",
-                "generationPrompt": "موجه الـWorker",
+                "generationPrompt": "موجه الـ Worker",
                 "modelOverride": "تجاوز نموذج الذكاء الاصطناعي",
                 "modelOverridePlaceholder": "مثل openai/gpt-6.1-sol أو openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "اختياري. يستخدم النموذج المستورد أو السابق افتراضيًا إلا إذا قمت بتجاوزه هنا.",
@@ -9128,7 +9128,7 @@
                 "promptHelperText": "كن محددًا بشأن نوع المحتوى الذي تريد توليده",
                 "repositoryDescription": "وصف المستودع",
                 "repositoryPlaceholder": "وصف موجز للمستودع (اختياري)",
-                "startGeneration": "بدء الـWork",
+                "startGeneration": "بدء الـ Work",
                 "regenerateItems": "إعادة توليد العناصر",
                 "updateItems": "تشغيل التوليد",
                 "recreateWork": "إعادة إنشاء الـ Work",
@@ -10770,7 +10770,7 @@
                     "docTooltip": "حذف المستند",
                     "classTooltip": "حذف جميع المستندات في {class}",
                     "docConfirmTitle": "هل تريد حذف المستند؟",
-                    "docConfirmBody": "سيُحذف {title} نهائيًا من هذا الـWork. لا يمكن التراجع.",
+                    "docConfirmBody": "سيُحذف {title} نهائيًا من هذا الـ Work. لا يمكن التراجع.",
                     "classConfirmTitle": "حذف جميع المستندات الـ{count} في {class}؟",
                     "classConfirmBody": "سيُحذف جميع المستندات في هذه الفئة نهائيًا. لا يمكن التراجع.",
                     "confirm": "حذف",

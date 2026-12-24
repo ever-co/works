@@ -5681,8 +5681,8 @@
                 "committer": {
                     "title": "ผู้ Commit ของ Git",
                     "description": "แทนที่ชื่อและอีเมลที่ใช้ในการ commit ของ git ปล่อยว่างเพื่อใช้ชื่อบัญชี ({defaultName}) และอีเมล ({defaultEmail}) ของคุณ",
-                    "nameLabel": "ชื่อ Committer",
-                    "emailLabel": "อีเมล Committer"
+                    "nameLabel": "ชื่อผู้ Commit",
+                    "emailLabel": "อีเมลผู้ Commit"
                 },
                 "timeZone": {
                     "title": "เขตเวลา",
@@ -9623,15 +9623,15 @@
                         }
                     }
                 },
-                "communityPrProcessing": "Community PR",
-                "communityPrEnableLabel": "เปิดใช้งาน Community PR",
+                "communityPrProcessing": "PR จากชุมชน",
+                "communityPrEnableLabel": "เปิดใช้งาน PR จากชุมชน",
                 "communityPrEnableDescription": "ประมวลผล pull request ที่ส่งโดยชุมชนโดยอัตโนมัติ",
                 "communityPrAutoCloseLabel": "ปิด PR อัตโนมัติหลังประมวลผล",
                 "communityPrAutoCloseDescription": "ปิด pull request ของชุมชนโดยอัตโนมัติหลังจากประมวลผลแล้ว",
-                "communityPrEnabled": "เปิดใช้งานการประมวลผล Community PR",
-                "communityPrDisabled": "ปิดการประมวลผล Community PR",
-                "communityPrSettingsUpdated": "อัปเดตการตั้งค่า Community PR เรียบร้อยแล้ว",
-                "communityPrUpdateFailed": "ไม่สามารถอัปเดตการตั้งค่า Community PR ได้",
+                "communityPrEnabled": "เปิดใช้งานการประมวลผล PR จากชุมชน",
+                "communityPrDisabled": "ปิดการประมวลผล PR จากชุมชน",
+                "communityPrSettingsUpdated": "อัปเดตการตั้งค่า PR จากชุมชนเรียบร้อยแล้ว",
+                "communityPrUpdateFailed": "ไม่สามารถอัปเดตการตั้งค่า PR จากชุมชนได้",
                 "websiteConfig": {
                     "title": "การตั้งค่าเว็บไซต์",
                     "subtitle": "ปรับแต่งลักษณะและพฤติกรรมของเว็บไซต์ Work ของคุณ",
@@ -9740,9 +9740,9 @@
                     "description": "แทนที่ชื่อและอีเมลของผู้ commit สำหรับ git commits ใน Work นี้ เว้นว่างไว้เพื่อใช้การตั้งค่าของผู้ใช้หรือค่าเริ่มต้นของบัญชี",
                     "nameLabel": "ชื่อผู้ Commit",
                     "emailLabel": "อีเมลผู้ Commit",
-                    "save": "บันทึก Committer",
-                    "saved": "บันทึกการตั้งค่า Committer เรียบร้อยแล้ว",
-                    "saveFailed": "ไม่สามารถบันทึกการตั้งค่า Committer ได้"
+                    "save": "บันทึกผู้ Commit",
+                    "saved": "บันทึกการตั้งค่าผู้ Commit เรียบร้อยแล้ว",
+                    "saveFailed": "ไม่สามารถบันทึกการตั้งค่าผู้ Commit ได้"
                 },
                 "activitySync": {
                     "title": "การซิงค์ฟีดกิจกรรม",

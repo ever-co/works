@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { localeNames, rawText } from './locale-messages';
+import { localeNames, rawText, readLocaleBundle } from './locale-messages';
+import { sentences } from './moving-signs';
 
 /** Texts that named a page, a step or a thing by another word than the page itself does. */
+
+/** The places in `groups` where the `locale` text matches `word`. */
+function placesOf(locale: string, word: RegExp, groups: readonly string[]): string[] {
+    return sentences(readLocaleBundle(locale))
+        .filter(({ key, text }) => {
+            return groups.some((group) => key.startsWith(group)) && word.test(text);
+        })
+        .map(({ key }) => key);
+}
 
 function lowerCase(locale: string, key: string): string {
     return rawText(locale, key).toLocaleLowerCase(locale);
@@ -91,4 +101,49 @@ describe('a text that once translated the word Work', () => {
             expect(rawText(locale, 'anonymousAccount.reminder.description')).toContain('Work');
         },
     );
+});
+
+describe('one thing', () => {
+    it('is a टास्क on the Hindi Tasks board and in its refusals', () => {
+        const groups = ['dashboard.tasksPage.board.', 'dashboard.tasksPage.refusal.'];
+
+        expect(placesOf('hi', /कार्य/, groups)).toEqual([]);
+    });
+
+    it('is rotated in Indonesian, and only a recording is played', () => {
+        const rotated = sentences(readLocaleBundle('en'))
+            .filter(({ text }) => /rotat/i.test(text))
+            .map(({ key }) => key);
+
+        expect(placesOf('id', /putar|memutar/i, rotated)).toEqual([]);
+    });
+
+    it('stands apart from the Arabic article when its name is English', () => {
+        const groups = ['tabs', 'statusCard', 'config', 'generator', 'kb'];
+
+        expect(
+            placesOf(
+                'ar',
+                /الـ(?=[A-Za-z])/,
+                groups.map((group) => `dashboard.workDetail.${group}.`),
+            ),
+        ).toEqual([]);
+    });
+
+    it.each([
+        ['id', /kommitter/i],
+        ['th', /Committer/],
+        ['tr', /Committer|İşleyen/],
+    ])('has one name for the author of a commit in %s', (locale, otherName) => {
+        const groups = [
+            'dashboard.settings.profile.committer.',
+            'dashboard.workDetail.settings.committer.',
+        ];
+
+        expect(placesOf(locale, otherName, groups)).toEqual([]);
+    });
+
+    it('is a pull request from the community in Thai settings as in the Thai history', () => {
+        expect(placesOf('th', /Community PR/, ['dashboard.workDetail.'])).toEqual([]);
+    });
 });
