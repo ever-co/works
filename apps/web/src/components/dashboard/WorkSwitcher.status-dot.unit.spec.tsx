@@ -1,4 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Work } from '@/lib/api/work';
@@ -90,5 +91,36 @@ describe('WorkSwitcher: the current Work status in the header', () => {
         const trigger = dot.closest('[aria-haspopup]');
         expect(trigger).not.toBeNull();
         expect(trigger).toContainElement(screen.getByText('Fehler'));
+    });
+
+    it('leaves the name of the Work most of the room on a phone, and cuts it at its end', () => {
+        renderSwitcher(exampleWork());
+
+        const field = screen.getByRole('combobox');
+        expect(field).toHaveValue('Example tools');
+        expect(field).toHaveAttribute('dir', 'ltr');
+        expect(field).toHaveClass('truncate');
+        expect(field.parentElement).toHaveClass(
+            'gap-1.5',
+            'px-2',
+            '@md/main:gap-2',
+            '@md/main:px-3',
+        );
+    });
+
+    it('lays a Hebrew name out from the right', () => {
+        renderSwitcher({ ...exampleWork(), name: 'כלים לדוגמה' });
+
+        expect(screen.getByRole('combobox')).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('opens a list wide enough for the names, wider than the switcher on a phone', async () => {
+        renderSwitcher(exampleWork());
+
+        await userEvent.click(screen.getByRole('button'));
+
+        const list = await screen.findByRole('listbox');
+        expect(list).toHaveClass('w-full', 'min-w-[min(18rem,calc(100vw-5rem))]');
+        expect(await within(list).findByText('Example tools')).toBeInTheDocument();
     });
 });
