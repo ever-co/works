@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Bot, CheckCircle2, Circle, ShieldCheck, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -8,8 +8,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import type { Task, TaskStatus, TaskSubtaskRow, TaskSubtasksMeta } from '@/lib/api/tasks';
-import type { AgentPickerOption } from '@/lib/api/agents.shared';
-import { listAgentOptionsAction } from '@/app/actions/agents';
+import { useAgentNames } from '@/lib/hooks/use-agent-names';
 import { createTaskAction } from '@/app/actions/tasks';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
@@ -52,31 +51,11 @@ export function TaskSubtasksSection({
     const [title, setTitle] = useState('');
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
-    const [agents, setAgents] = useState<AgentPickerOption[]>([]);
 
     // Resolve agent chips to names. Only fetched when at least one row
     // actually carries an agent — an all-human checklist stays free.
     const hasAgentChips = initial.some((row) => row.agentAssigneeIds.length > 0);
-    useEffect(() => {
-        if (!hasAgentChips) return;
-        let cancelled = false;
-        void (async () => {
-            try {
-                const options = await listAgentOptionsAction();
-                if (!cancelled) setAgents(options);
-            } catch {
-                // Best-effort: without names the chip falls back to the id.
-            }
-        })();
-        return () => {
-            cancelled = true;
-        };
-    }, [hasAgentChips]);
-
-    const agentNameById = useMemo(
-        () => new Map(agents.map((agent) => [agent.id, agent.name])),
-        [agents],
-    );
+    const agentNameById = useAgentNames(hasAgentChips);
 
     const handleAdd = (e: React.FormEvent) => {
         e.preventDefault();

@@ -244,7 +244,7 @@ export function LibraryFolderRail({
                     ) : null}
                 </div>
                 {open && node.children.length > 0 ? (
-                    <ul className="ml-3 border-l border-card-border pl-1 dark:border-white/9">
+                    <ul className="ms-3 border-s border-card-border ps-1 dark:border-white/9">
                         {node.children.map(renderFolder)}
                     </ul>
                 ) : null}

@@ -99,12 +99,12 @@ An Organization's roster lives in the **Members** block of **Settings → Organi
 
 What happens next depends on who that address belongs to:
 
-| Situation                                                | Result                                                                                                                         |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| A stranger, or someone with an account elsewhere         | An email goes out carrying a single-use link. The row appears under **Pending invitations**.                                   |
-| Someone already in this workspace but not on this roster | They are added straight away, with no email — the UI says _"… already had an account here, so they were added straight away."_ |
-| Someone already on this roster                           | Refused: **"That person is already a member of this organization."**                                                           |
-| An address that already has a pending invitation         | Refused: **"That address already has a pending invitation. Revoke it first to send a new one."**                               |
+| Situation                                                | Result                                                                                                                                                                                                                |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A stranger, or someone with an account elsewhere         | An email goes out carrying a single-use link. The row appears under **Pending invitations**.                                                                                                                          |
+| Someone already in this workspace but not on this roster | With a verified email address they are added straight away, with no email, and the UI says _"… already had an account here, so they were added straight away."_ Otherwise they get the emailed link like anyone else. |
+| Someone already on this roster, or the workspace owner   | Refused: **"That person is already a member of this organization."**                                                                                                                                                  |
+| An address that already has a pending invitation         | Refused: **"That address already has a pending invitation. Revoke it first to send a new one."**                                                                                                                      |
 
 Invitations are throttled to **10 per minute** per caller, because each one sends mail to an arbitrary address.
 

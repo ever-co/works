@@ -339,6 +339,13 @@ export interface ImportPreview {
     agentCount?: number;
     skillCount?: number;
     taskCount?: number;
+    /**
+     * How many of those Agents and Skills applying the file will skip, as its result counts them:
+     * one whose slug the account already uses, or a Skill that did not belong to the account.
+     * Present only when the file carries some and this server could count them.
+     */
+    agentsSkipped?: number;
+    skillsSkipped?: number;
 }
 
 export interface ConflictResolution {

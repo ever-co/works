@@ -617,7 +617,7 @@ function LogRow({
               : 'text-text dark:text-text-dark';
     return (
         <div
-            className={`absolute left-0 right-0 flex gap-3 px-3 whitespace-pre ${tone} ${
+            className={`absolute start-0 end-0 flex gap-3 px-3 whitespace-pre ${tone} ${
                 highlight ? 'bg-warning/15 ring-1 ring-warning/40' : ''
             }`}
             style={{ top, height: ROW_HEIGHT, lineHeight: `${ROW_HEIGHT}px` }}

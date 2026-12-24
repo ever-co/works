@@ -751,6 +751,11 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.gitOps!.getMainBranch(dir);
 	}
 
+	async resolveRef(dir: string, ref: string): Promise<string | null> {
+		this.ensureGitOps();
+		return this.gitOps!.resolveRef(dir, ref);
+	}
+
 	async switchBranch(dir: string, branch: string, create?: boolean): Promise<string> {
 		this.ensureGitOps();
 		return this.gitOps!.switchBranch(dir, branch, create);

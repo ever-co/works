@@ -7,6 +7,7 @@ import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { compactCount } from '@/lib/utils/number-text';
 import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { useAgentNames } from '@/lib/hooks/use-agent-names';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import {
@@ -79,7 +80,15 @@ export function latestRunId(runs: readonly AgentRunSession[] | null | undefined)
     return latest?.id ?? null;
 }
 
-function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) {
+function RunRow({
+    run,
+    isLatest,
+    agentName,
+}: {
+    run: AgentRunSession;
+    isLatest: boolean;
+    agentName: string | undefined;
+}) {
     // Slice AU (review): the parked chip reuses the run controls' own strings.
     const t = useTranslations('dashboard.tasksPage.detail.runControls');
     const tHistory = useTranslations('dashboard.tasksPage.runHistory');
@@ -132,7 +141,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                     href={ROUTES.DASHBOARD_AGENT(run.agentId)}
                     className="text-[11px] font-mono text-text-muted hover:text-primary truncate"
                 >
-                    {run.agentId.slice(0, 8)}
+                    {agentName ?? `${run.agentId.slice(0, 8)}…`}
                 </Link>
                 <span className="text-[10px] text-text-muted">{dateTimeText(started)}</span>
                 {duration && <span className="text-[10px] text-text-muted">{duration}</span>}
@@ -214,6 +223,7 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
     const visible = runs?.slice(start, start + RUNS_PER_PAGE) ?? [];
     const tabbed = total > RUNS_PER_PAGE;
     const latestId = latestRunId(runs);
+    const agentNames = useAgentNames(total > 0);
 
     if (total === 0) return null;
 
@@ -255,7 +265,12 @@ export function TaskRunsHistory({ runs }: { runs: AgentRunSession[] }) {
                 className="flex flex-col"
             >
                 {visible.map((run) => (
-                    <RunRow key={run.id} run={run} isLatest={run.id === latestId} />
+                    <RunRow
+                        key={run.id}
+                        run={run}
+                        isLatest={run.id === latestId}
+                        agentName={agentNames.get(run.agentId)}
+                    />
                 ))}
             </ul>
 

@@ -22,23 +22,52 @@ interface WorkStatsProps {
     comparisonsCount: number;
 }
 
+const NUMBER_SIZE = 'text-xl sm:text-2xl';
+
+/**
+ * A status is a word, and a tile can be as narrow as 170px. A word that is too long for its tile gets
+ * smaller, so that the German "Abgebrochen" stays in one piece. A bold letter is about 0.64em wide,
+ * and the padding and borders beside the text take 42px.
+ */
+const LONG_STATUS_SIZE =
+    '[--largest-size:1.25rem] text-[length:clamp(1rem,calc((100cqi-42px)/(var(--letters)*0.64)),var(--largest-size))] leading-[calc(4/3)]';
+const STATUS_SIZE = `${LONG_STATUS_SIZE} sm:[--largest-size:1.5rem]`;
+
+/** Marks above or below a letter take no room of their own. */
+function countLettersOfLongestWord(text: string): number {
+    const words = text.replace(/\p{M}/gu, '').split(/\s+/);
+    return Math.max(...words.map((word) => word.length));
+}
+
 interface StatCardProps {
     title: string;
     value: string | number;
     icon: React.ReactNode;
     iconColor: string;
     className?: string;
+    valueSize?: string;
+    valueStyle?: React.CSSProperties;
     /** Stable id for e2e selectors; also keys the React list. */
     metricId?: WorkMetricId;
     /** Shown under the value when the metric could not be resolved. */
     hint?: string;
 }
 
-function StatCard({ title, value, icon, iconColor, className, metricId, hint }: StatCardProps) {
+function StatCard({
+    title,
+    value,
+    icon,
+    iconColor,
+    className,
+    valueSize = NUMBER_SIZE,
+    valueStyle,
+    metricId,
+    hint,
+}: StatCardProps) {
     return (
         <div
             className={cn(
-                'rounded-lg p-1',
+                '@container rounded-lg p-1',
                 'bg-card/10 dark:bg-card-primary-dark/30',
                 'border border-card-border dark:border-border-secondary-dark',
                 'w-full',
@@ -60,9 +89,11 @@ function StatCard({ title, value, icon, iconColor, className, metricId, hint }: 
                 </p>
                 <p
                     className={cn(
-                        'text-xl sm:text-2xl font-bold text-text dark:text-text-dark mt-2 break-words whitespace-normal',
+                        'font-bold text-text dark:text-text-dark mt-2 break-words hyphens-auto whitespace-normal',
+                        valueSize,
                         className,
                     )}
+                    style={valueStyle}
                     data-testid={metricId ? `work-stat-value-${metricId}` : undefined}
                 >
                     {value}
@@ -89,13 +120,15 @@ function getGenerationStatusStat(
     const hasWarnings = !!work.generateStatus?.warnings?.length;
     const config = getGenerationStatusConfig(work.generateStatus?.status, { hasWarnings });
     const Icon = config.icon;
+    const label = tStatus(config.labelKey);
 
     return {
         title: t('generationStatus'),
-        value: tStatus(config.labelKey),
+        value: label,
         icon: <Icon className={cn('w-3 h-3 sm:w-4 sm:h-4', config.animate && 'animate-spin')} />,
         iconColor: config.stat.iconColor,
-        className: config.labelKey === 'generatedWithWarnings' ? 'sm:text-xl' : undefined,
+        valueSize: config.labelKey === 'generatedWithWarnings' ? LONG_STATUS_SIZE : STATUS_SIZE,
+        valueStyle: { '--letters': countLettersOfLongestWord(label) } as React.CSSProperties,
     };
 }
 
@@ -154,7 +187,8 @@ export function WorkStats({
                             value={generationStat.value}
                             icon={generationStat.icon}
                             iconColor={generationStat.iconColor}
-                            className={generationStat.className}
+                            valueSize={generationStat.valueSize}
+                            valueStyle={generationStat.valueStyle}
                         />
                     );
                 }
