@@ -21,6 +21,7 @@ import {
     isRepositoryNotFoundError,
 } from '../utils/git-repository.utils';
 import { cloneFreshRepository } from '../utils/fresh-repository-clone.utils';
+import { hasUnsentCommit } from '../utils/git-push.utils';
 import { recordCreatedContentRepository } from '../works/content-repository-ownership';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { UserPluginEntity } from '../plugins/entities/user-plugin.entity';
@@ -1894,7 +1895,8 @@ export class AccountImportService {
             // Stage, commit, push
             await this.gitFacade.addAll(dir.gitProvider, dest);
             const status = await this.gitFacade.getStatus(dir.gitProvider, dest);
-            if (status.length > 0) {
+            let mustPush = status.length > 0;
+            if (mustPush) {
                 const parts: string[] = [];
                 if (hasItems) parts.push(`${dir.items!.length} items`);
                 if (hasComparisons) parts.push(`${dir.comparisons!.length} comparisons`);
@@ -1907,6 +1909,12 @@ export class AccountImportService {
                     `import: restore ${parts.join(', ')} from account export`,
                     committer,
                 );
+            } else {
+                // An earlier import whose push failed left its commit here: the files match it,
+                // and it still has to reach the repository.
+                mustPush = await hasUnsentCommit(this.gitFacade, dir.gitProvider, dest);
+            }
+            if (mustPush) {
                 await this.gitFacade.push(
                     { dir: dest },
                     { userId: user.id || work.userId, providerId: dir.gitProvider },

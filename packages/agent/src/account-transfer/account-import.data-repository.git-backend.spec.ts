@@ -200,4 +200,40 @@ const NEW_DATA: Coordinates = { owner: NEW_LOGIN, repo: 'atlases-data' };
         expect(readPushed(NEW_DATA, 'README.md')).toBe('Atlases data');
         expect(workRepository.update).not.toHaveBeenCalled();
     });
+
+    /** The next push from the import fails once, as a dropped connection makes it. */
+    function failNextPush(): void {
+        jest.spyOn(GitFacadeService.prototype, 'push').mockRejectedValueOnce(
+            new Error('HTTP Error: 502 Bad Gateway'),
+        );
+    }
+
+    it('pushes on the next import the content whose push failed into the repository it created', async () => {
+        failNextPush();
+        const failed = await importContent();
+        expect(failed.worksWithoutContent).toEqual(['atlases']);
+
+        const result = await importContent();
+
+        expect(result.warnings).toEqual([]);
+        expect(result.worksWithoutContent).toBeUndefined();
+        expect(readPushed(NEW_DATA, 'data/atlas/atlas.yml')).toContain('name: Atlas');
+        expect(readPushed(NEW_DATA, 'data/atlas/atlas.md')).toBe('# Atlas');
+    });
+
+    it('pushes on the next import the content whose push failed into the repository the Work has', async () => {
+        work.owner = NEW_LOGIN;
+        await remotes.create(NEW_DATA);
+        remotes.commitFiles(NEW_DATA, 'main', { 'README.md': 'Atlases data\n' });
+        failNextPush();
+        const failed = await importContent();
+        expect(failed.worksWithoutContent).toEqual(['atlases']);
+
+        const result = await importContent();
+
+        expect(result.warnings).toEqual([]);
+        expect(result.worksWithoutContent).toBeUndefined();
+        expect(readPushed(NEW_DATA, 'data/atlas/atlas.yml')).toContain('name: Atlas');
+        expect(readPushed(NEW_DATA, 'README.md')).toBe('Atlases data');
+    });
 });
