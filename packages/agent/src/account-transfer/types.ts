@@ -377,6 +377,16 @@ export interface ImportResult {
     skillsSkipped?: number;
     tasksImported?: number;
     tasksSkipped?: number;
+    /**
+     * The data repositories this import created as `owner/name`, for Works whose repository did
+     * not exist in the connected Git account. Absent when it created none.
+     */
+    createdRepositories?: string[];
+    /**
+     * The slugs of the Works whose repository content (items, comparisons, settings, template)
+     * did not arrive; `warnings` says why and what to do. Absent when every Work's content did.
+     */
+    worksWithoutContent?: string[];
     errors: string[];
     warnings: string[];
 }
