@@ -8089,11 +8089,11 @@
                 "activity": "النشاط",
                 "items": "العناصر",
                 "generator": "Worker",
-                "schedule": "جدولة",
-                "history": "سجل",
-                "comparisons": "مقارنات",
-                "plugins": "إضافات",
-                "deploy": "نشر",
+                "schedule": "الجدولة",
+                "history": "السجل",
+                "comparisons": "المقارنات",
+                "plugins": "الإضافات",
+                "deploy": "النشر",
                 "members": "الأعضاء",
                 "settings": "الإعدادات",
                 "kb": "Memory",
@@ -9734,7 +9734,7 @@
                 "deleteAppPreviewUnavailable": "تعذّر التحقق الآن مما يعمل حاليًا. إذا تعذّر بدء إزالة التطبيق، فلن يُحذف أي شيء. وإذا بدأت الإزالة لكنها فشلت، فسيُحذف الـ Work رغم ذلك وقد يستمر التطبيق في العمل.",
                 "deleteAppPreviewNothingDeployed": "لم يُنشر أي شيء، لذا لا يوجد ما يُزال من أي مجموعة.",
                 "deleteAppPreviewDeleting": "هناك عملية حذف جارية بالفعل. يؤدي الحذف مرة أخرى إلى إعادة التحقق منها.",
-                "deleteAppPreviewDeployInProgress": "توجد عملية نشر جارية. ألغِها من تبويب «نشر» أو انتظر حتى تنتهي قبل الحذف.",
+                "deleteAppPreviewDeployInProgress": "توجد عملية نشر جارية. ألغِها من تبويب «النشر» أو انتظر حتى تنتهي قبل الحذف.",
                 "deleteAppPreviewRemoves": "يُزال من {target}",
                 "deleteAppPreviewKeeps": "يبقى ما لم تحذف البيانات المخزّنة أيضًا",
                 "deleteAppPreviewDestroysWithData": "يُحذف أيضًا مع بياناته",
@@ -12806,7 +12806,7 @@
                     },
                     "your-cluster": {
                         "title": "مجموعتك (cluster)",
-                        "description": "شغّله على مجموعة Kubernetes الخاصة بك. ستضيف الاتصال في علامة تبويب «نشر»."
+                        "description": "شغّله على مجموعة Kubernetes الخاصة بك. ستضيف الاتصال في علامة تبويب «النشر»."
                     },
                     "ever-works-apps": {
                         "title": "Ever Works Apps",
@@ -15784,7 +15784,7 @@
             "settings": "الإعدادات",
             "deploy": "النشر",
             "members": "الأعضاء",
-            "history": "التاريخ",
+            "history": "السجل",
             "comparisons": "المقارنات",
             "plugins": "الإضافات",
             "templates": "القوالب",
