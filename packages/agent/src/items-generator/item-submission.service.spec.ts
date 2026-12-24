@@ -56,6 +56,13 @@ function makeUser(overrides: Partial<UserLike> = {}): UserLike {
     };
 }
 
+/** The push refusal of isomorphic-git when somebody pushed after the pull. */
+function refusedPush() {
+    return new Error(
+        'Push rejected because it was not a simple fast-forward. Use "force: true" to override.',
+    );
+}
+
 function makeGitFacade(overrides: Record<string, jest.Mock> = {}) {
     return {
         cloneOrPull: jest.fn().mockResolvedValue('/tmp/work-1/data'),
@@ -1259,6 +1266,108 @@ describe('ItemSubmissionService', () => {
             expect(result.status).toBe('success');
             expect(result.pr_number).toBeUndefined();
             expect(result.message).toContain('removed successfully');
+        });
+
+        describe('when the push to main is refused', () => {
+            const removableItem = () =>
+                makeDataRepoMock({
+                    itemExists: jest.fn().mockResolvedValue(true),
+                    getItem: jest.fn().mockResolvedValue({
+                        name: 'Tool A',
+                        source_url: 'https://example.com',
+                        category: 'AI',
+                    }),
+                    removeItem: jest.fn().mockResolvedValue(true),
+                });
+
+            it('takes the commit back, pulls, removes the item again and pushes once more', async () => {
+                const dataRepo = removableItem();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest
+                        .fn()
+                        .mockRejectedValueOnce(refusedPush())
+                        .mockResolvedValue(undefined),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.removeItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a' } as any,
+                );
+
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-0',
+                );
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(dataRepo.removeItem).toHaveBeenCalledTimes(2);
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('success');
+            });
+
+            it('leaves no commit behind when the second push is refused too', async () => {
+                dataRepoCreateMock.mockResolvedValue(removableItem());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(refusedPush()),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.removeItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a' } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('error');
+            });
+
+            it('answers that the item could not be removed when it was gone after the pull', async () => {
+                const dataRepo = removableItem();
+                dataRepo.removeItem.mockResolvedValueOnce(true).mockResolvedValue(false);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest
+                        .fn()
+                        .mockRejectedValueOnce(refusedPush())
+                        .mockResolvedValue(undefined),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.removeItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a' } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('error');
+                expect(result.item_name).toBe('Tool A');
+                expect(result.message).toContain("Failed to remove item 'tool-a'");
+            });
+
+            it('keeps the pull request mode as it was', async () => {
+                dataRepoCreateMock.mockResolvedValue(removableItem());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(refusedPush()),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.removeItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', create_pull_request: true } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(result.status).toBe('error');
+            });
         });
 
         it('creates a PR when create_pull_request is true, with `remove-<slug>-<ts>` branch', async () => {

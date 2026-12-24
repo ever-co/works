@@ -40,6 +40,9 @@ type ItemPublication = {
 /** The item as written, under the slug it got. */
 type WrittenItem = { item: MutableItemData; replaced: boolean };
 
+/** The item was no longer in the checkout when it was to be removed or changed. */
+class ItemNotInCheckoutError extends Error {}
+
 function itemCommitMessage(written: WrittenItem): string {
     return `Add ${written.item.name}`;
 }
@@ -560,9 +563,38 @@ export class ItemSubmissionService {
                 });
             }
 
-            // Remove the item
-            const removed = await data.removeItem(itemSlug);
-            if (!removed) {
+            const commitMessage = removeItemDto.reason
+                ? `Remove ${itemData.name} - ${removeItemDto.reason}`
+                : `Remove ${itemData.name}`;
+            const removal: CheckoutChange<void> = {
+                provider,
+                dir: dest,
+                committer: work.resolveCommitter(user),
+                gitOptions: {
+                    userId: workOwner.id,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                },
+                writeAndStage: async () => {
+                    const removed = await data.removeItem(itemSlug);
+                    if (!removed) {
+                        throw new ItemNotInCheckoutError();
+                    }
+                    await this.gitFacade.addAll(provider, dest);
+                },
+                commitMessage: () => commitMessage,
+            };
+
+            try {
+                if (shouldCreatePR) {
+                    await commitAndPushOnce(this.gitFacade, removal);
+                } else {
+                    await commitAndPushChange(this.gitFacade, removal);
+                }
+            } catch (error) {
+                if (!(error instanceof ItemNotInCheckoutError)) {
+                    throw error;
+                }
                 return {
                     status: 'error',
                     slug: work.slug,
@@ -571,23 +603,6 @@ export class ItemSubmissionService {
                     message: `Failed to remove item '${itemSlug}'`,
                 };
             }
-
-            // Commit changes
-            await this.gitFacade.addAll(provider, dest);
-            const commitMessage = removeItemDto.reason
-                ? `Remove ${itemData.name} - ${removeItemDto.reason}`
-                : `Remove ${itemData.name}`;
-            await this.gitFacade.commit(provider, dest, commitMessage, work.resolveCommitter(user));
-
-            // Push changes
-            await this.gitFacade.push(
-                { dir: dest },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            );
 
             if (shouldCreatePR && branchName && defaultBranch) {
                 const prTitle = `Remove ${itemData.name} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;

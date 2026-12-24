@@ -31,6 +31,10 @@ const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
 
 type OtherItem = { name: string; slug: string; source_url: string };
 
+const ATLAS: OtherItem = { name: 'Atlas', slug: 'atlas', source_url: 'https://example.com/atlas' };
+const GLOBE: OtherItem = { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' };
+const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.com/map' };
+
 (hasGit ? describe : describe.skip)(
     'ItemSubmissionService, a push refused because somebody pushed first',
     () => {
@@ -81,6 +85,14 @@ type OtherItem = { name: string; slug: string; source_url: string };
                 pay_and_publish_now: true,
             };
             return service.submitItem(work as never, { id: 'user-1' } as never, item as never);
+        }
+
+        function remove(slug: string) {
+            return service.removeItem(
+                work as never,
+                { id: 'user-1' } as never,
+                { item_slug: slug } as never,
+            );
         }
 
         /** The slugs of the items on the repository's `main`. */
@@ -182,6 +194,29 @@ type OtherItem = { name: string; slug: string; source_url: string };
             expect(refused.status).toBe('error');
             expect(next.status).toBe('success');
             expect(publishedSlugs()).toEqual(['compass', 'globe', 'map']);
+        });
+
+        it('removes an item on top of the one pushed meanwhile', async () => {
+            await pushElsewhere(ATLAS);
+            pushedFirst = [GLOBE];
+
+            const result = await remove('atlas');
+
+            expect(result.status).toBe('success');
+            expect(publishedSlugs()).toEqual(['globe']);
+        });
+
+        it('does not remove an item later with the next one when its removal was refused', async () => {
+            await pushElsewhere(ATLAS);
+            pushedFirst = [GLOBE, MAP];
+
+            const refused = await remove('atlas');
+            pushedFirst = [];
+            const next = await submit('Compass', 'https://example.com/compass');
+
+            expect(refused.status).toBe('error');
+            expect(next.status).toBe('success');
+            expect(publishedSlugs()).toEqual(['atlas', 'compass', 'globe', 'map']);
         });
     },
 );
