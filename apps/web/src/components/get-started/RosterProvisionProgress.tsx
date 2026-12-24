@@ -24,6 +24,12 @@ export interface RosterProvisionProgressProps {
     readonly initialState?: RosterStateResponse;
     readonly onRetry?: () => void;
     readonly onFinished?: () => void;
+    /**
+     * Fires when a link takes the person to another page. The setup wizard is
+     * a dialog over the dashboard and stays open while the page behind it
+     * changes, so it closes itself here.
+     */
+    readonly onLeave?: () => void;
 }
 
 /**
@@ -47,6 +53,7 @@ export function RosterProvisionProgress({
     initialState,
     onRetry,
     onFinished,
+    onLeave,
 }: RosterProvisionProgressProps) {
     const t = useTranslations('onboarding.provisioning');
     const [state, setState] = useState<RosterStateResponse | null>(initialState ?? null);
@@ -216,7 +223,7 @@ export function RosterProvisionProgress({
                         {partialBody()}
                     </p>
                     <div className="flex gap-2">
-                        {outOfSeats && <SeePlansLink label={t('seePlans')} />}
+                        {outOfSeats && <SeePlansLink label={t('seePlans')} onLeave={onLeave} />}
                         <Button size="sm" variant="secondary" onClick={() => onRetry?.()}>
                             {t('finishNow')}
                         </Button>
@@ -235,7 +242,7 @@ export function RosterProvisionProgress({
                                 {t('noSeatsBody')}
                             </p>
                             <div className="flex gap-2">
-                                <SeePlansLink label={t('seePlans')} />
+                                <SeePlansLink label={t('seePlans')} onLeave={onLeave} />
                                 <Button size="sm" variant="secondary" onClick={() => onRetry?.()}>
                                     {t('backToTeam')}
                                 </Button>
@@ -286,10 +293,20 @@ function ranOutOfSeats(lanes: readonly RosterLaneResult[]): boolean {
 }
 
 /** The way to the plans, where seats are added. */
-function SeePlansLink({ label }: { readonly label: string }) {
+function SeePlansLink({
+    label,
+    onLeave,
+}: {
+    readonly label: string;
+    readonly onLeave?: () => void;
+}) {
     return (
         <Button size="sm" asChild>
-            <Link href={ROUTES.DASHBOARD_SETTINGS_BILLING} data-testid="roster-provision-see-plans">
+            <Link
+                href={ROUTES.DASHBOARD_SETTINGS_BILLING}
+                onClick={onLeave}
+                data-testid="roster-provision-see-plans"
+            >
                 {label}
             </Link>
         </Button>

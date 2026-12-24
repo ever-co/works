@@ -34,11 +34,22 @@ vi.mock('@/app/actions/onboarding/roster', () => ({
 // The progress panel polls and owns a dialog; the step under test only
 // has to hand over to it. Its own behaviour has its own spec.
 vi.mock('@/components/get-started/RosterProvisionProgress', () => ({
-    RosterProvisionProgress: ({ runId, onRetry }: { runId: string; onRetry?: () => void }) => (
+    RosterProvisionProgress: ({
+        runId,
+        onRetry,
+        onLeave,
+    }: {
+        runId: string;
+        onRetry?: () => void;
+        onLeave?: () => void;
+    }) => (
         <div data-testid="stub-progress">
             progress:{runId}
             <button type="button" data-testid="stub-progress-back" onClick={() => onRetry?.()}>
                 back
+            </button>
+            <button type="button" data-testid="stub-progress-leave" onClick={() => onLeave?.()}>
+                leave
             </button>
         </div>
     ),
@@ -223,6 +234,34 @@ describe('RosterStep', () => {
 
         expect(provisionRoster).toHaveBeenCalledTimes(1);
         expect(await screen.findByTestId('stub-progress')).toHaveTextContent('progress:run-1');
+    });
+
+    it("hands the panel its host's way to close when the panel sends the person elsewhere", async () => {
+        const user = userEvent.setup();
+        const onLeave = vi.fn();
+        getRosterBlueprints.mockResolvedValue({ success: true, data: blueprints() });
+        getRosterState.mockResolvedValue({
+            success: true,
+            data: {
+                state: 'failed',
+                provisioning: {
+                    runId: 'run-old',
+                    blueprintSlug: 'general',
+                    state: 'failed',
+                    startedAt: new Date().toISOString(),
+                    finishedAt: new Date().toISOString(),
+                    lanes: [],
+                },
+                acknowledgedAt: null,
+                agents: [],
+                canCreateAgents: true,
+            },
+        });
+        render(<RosterStep onLeave={onLeave} />);
+
+        await user.click(await screen.findByTestId('stub-progress-leave'));
+
+        expect(onLeave).toHaveBeenCalledTimes(1);
     });
 
     it('keeps the user on the step and surfaces the reason when provisioning is refused', async () => {

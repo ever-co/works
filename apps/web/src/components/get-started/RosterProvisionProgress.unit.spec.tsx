@@ -245,6 +245,23 @@ describe('RosterProvisionProgress', () => {
         expect(onRetry).toHaveBeenCalledTimes(1);
     });
 
+    it('lets its host close when "See plans" takes the person to the billing page', () => {
+        const onLeave = vi.fn();
+        render(
+            <RosterProvisionProgress
+                runId="run-1"
+                onLeave={onLeave}
+                initialState={state('failed', [
+                    lane('coordination', 'skippedNoSeat', { failureReason: 'noSeat' }),
+                ])}
+            />,
+        );
+
+        screen.getByTestId('roster-provision-see-plans').click();
+
+        expect(onLeave).toHaveBeenCalledTimes(1);
+    });
+
     it('polls while a run is in flight and stops the moment it reaches a terminal state', async () => {
         getRosterState
             .mockResolvedValueOnce({
