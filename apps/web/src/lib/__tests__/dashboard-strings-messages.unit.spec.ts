@@ -67,8 +67,7 @@ const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
         'zh',
     ],
     'notifications-v2.emails.wizard.later': ['nl'],
-    'dashboard.settings.data.sections.agents': ['fr', 'vi'],
-    'dashboard.settings.data.sections.tasks': ['vi'],
+    'dashboard.settings.data.sections.agents': ['fr'],
 };
 
 const SAMPLE_VALUES = {
