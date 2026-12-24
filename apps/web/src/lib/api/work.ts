@@ -929,6 +929,7 @@ export const workAPI = {
             data: body,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -995,6 +996,7 @@ export const workAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -1189,6 +1191,7 @@ export const workAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -1198,6 +1201,7 @@ export const workAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
