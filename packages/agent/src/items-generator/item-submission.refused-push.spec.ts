@@ -29,7 +29,13 @@ jest.setTimeout(120_000);
 const DATA = { owner: 'acme', repo: 'field-notes-data' };
 const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
 
-type OtherItem = { name: string; slug: string; source_url: string; description?: string };
+type OtherItem = {
+    name: string;
+    slug: string;
+    source_url: string;
+    description?: string;
+    order?: number;
+};
 
 const ATLAS: OtherItem = { name: 'Atlas', slug: 'atlas', source_url: 'https://example.com/atlas' };
 const GLOBE: OtherItem = { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' };
@@ -123,6 +129,9 @@ function delay(ms: number): Promise<void> {
                 slug: other.slug,
                 images: [],
             };
+            if (other.order !== undefined) {
+                item.order = other.order;
+            }
             await data.createItemDir(item);
             await data.writeItem(item);
             await somebodyElse.add(dir, '.');
@@ -375,6 +384,21 @@ function delay(ms: number): Promise<void> {
             expect(result.status).toBe('success');
             expect(publishedItem('atlas')).toContain('featured: true');
             expect(publishedItem('atlas')).toContain('Maps of every coast');
+        });
+
+        it('edits the tags of an item on top of the order a teammate gave it meanwhile', async () => {
+            await pushElsewhere(ATLAS);
+            pushedFirst = [{ ...ATLAS, order: 7 }];
+
+            const result = await service.updateItem(
+                work as never,
+                { id: 'user-1' } as never,
+                { item_slug: 'atlas', tags: ['Maps', 'Travel'] } as never,
+            );
+
+            expect(result.status).toBe('success');
+            expect(publishedItem('atlas')).toContain('order: 7');
+            expect(publishedItem('atlas')).toMatch(/tags:\s+- Maps\s+- Travel/);
         });
 
         it('keeps an item another submission of the Work is writing while a push is taken back', async () => {
