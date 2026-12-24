@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import type { SubmitItemDto } from '@/lib/api/types-only';
 import type { ItemFormData } from './AddItemForm';
 
 const mocks = vi.hoisted(() => ({ addItem: vi.fn(), toastError: vi.fn(), toastSuccess: vi.fn() }));
@@ -38,6 +39,12 @@ vi.mock('./AddItemForm', () => ({
                 onClick={() => setFormData({ ...formData, categories: ['tools'] })}
             >
                 pick a category
+            </button>
+            <button
+                type="button"
+                onClick={() => setFormData({ ...formData, tags: ['maps'], featured: true })}
+            >
+                add a tag and the mark
             </button>
             <input
                 aria-label="name"
@@ -88,18 +95,40 @@ describe('AddItemModal', () => {
         expect(mocks.addItem).not.toHaveBeenCalled();
     });
 
-    async function slugSentFor(name: string): Promise<string> {
+    async function itemSentFor(name: string, extraClick?: string): Promise<SubmitItemDto> {
         mocks.addItem.mockResolvedValue({ status: 'success' });
         renderModal('de');
         fireEvent.click(screen.getByRole('button', { name: 'fill text fields' }));
         fireEvent.click(screen.getByRole('button', { name: 'pick a category' }));
         fireEvent.change(screen.getByLabelText('name'), { target: { value: name } });
+        if (extraClick) {
+            fireEvent.click(screen.getByRole('button', { name: extraClick }));
+        }
         submit('de');
         await waitFor(() => expect(mocks.addItem).toHaveBeenCalled());
         const [, item] = mocks.addItem.mock.calls.at(-1) ?? [];
         cleanup();
+        return item;
+    }
+
+    async function slugSentFor(name: string): Promise<string | undefined> {
+        const item = await itemSentFor(name);
         return item.slug;
     }
+
+    it('leaves out tags and the mark nobody set, so an item that is there keeps them', async () => {
+        const item = await itemSentFor('Example tool');
+
+        expect(item.tags).toBeUndefined();
+        expect(item.featured).toBeUndefined();
+    });
+
+    it('sends the tags and the mark that somebody set', async () => {
+        const item = await itemSentFor('Example tool', 'add a tag and the mark');
+
+        expect(item.tags).toEqual(['maps']);
+        expect(item.featured).toBe(true);
+    });
 
     it('makes the slug from the name', async () => {
         expect(await slugSentFor('Example tool, part 2')).toBe('example-tool-part-2');
