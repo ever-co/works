@@ -7,6 +7,7 @@ import {
     describeKeptRepositories,
     holdsDataAndMarkdown,
     repositoriesNotChosen,
+    repositoryWords,
     workRepositoryNames,
 } from '@ever-works/cli-shared';
 import { requireAuth } from '../auth';
@@ -64,9 +65,10 @@ export const deleteCommand = new Command('delete').description('Delete a Work').
 
         // Collect deletion options
         const repositoryNames = workRepositoryNames(work);
+        const areNamesCertain = Boolean(work.repositoryNames);
         const isOneRepository = holdsDataAndMarkdown(repositoryNames);
         const deleteOptions = await inquirer.prompt([
-            ...deleteRepositoryQuestions(repositoryNames, false),
+            ...deleteRepositoryQuestions(repositoryNames, false, areNamesCertain),
             {
                 type: 'confirm',
                 name: 'force_delete',
@@ -83,24 +85,32 @@ export const deleteCommand = new Command('delete').description('Delete a Work').
         // Double confirmation
         console.log('');
         console.log(chalk.gray('Work to delete:'), chalk.white(work.slug));
-        let dataLabel = 'Delete data repository:';
+        let dataLabel = `Delete ${repositoryWords('data', repositoryNames.data, areNamesCertain)}:`;
         if (isOneRepository) {
             dataLabel = `Delete ${repositoryNames.data} (data and markdown):`;
         }
-        console.log(
-            chalk.gray(dataLabel),
-            chalk.white(deleteOptions.delete_data_repository ? 'Yes' : 'No'),
-        );
-        if (!isOneRepository) {
+        if (repositoryNames.data) {
             console.log(
-                chalk.gray('Delete markdown repository:'),
+                chalk.gray(dataLabel),
+                chalk.white(deleteOptions.delete_data_repository ? 'Yes' : 'No'),
+            );
+        }
+        if (repositoryNames.markdown && !isOneRepository) {
+            console.log(
+                chalk.gray(
+                    `Delete ${repositoryWords('markdown', repositoryNames.markdown, areNamesCertain)}:`,
+                ),
                 chalk.white(deleteOptions.delete_markdown_repository ? 'Yes' : 'No'),
             );
         }
-        console.log(
-            chalk.gray('Delete website repository:'),
-            chalk.white(deleteOptions.delete_website_repository ? 'Yes' : 'No'),
-        );
+        if (repositoryNames.website) {
+            console.log(
+                chalk.gray(
+                    `Delete ${repositoryWords('website', repositoryNames.website, areNamesCertain)}:`,
+                ),
+                chalk.white(deleteOptions.delete_website_repository ? 'Yes' : 'No'),
+            );
+        }
         console.log(
             chalk.gray('Force delete:'),
             chalk.white(deleteOptions.force_delete ? 'Yes' : 'No'),
@@ -144,9 +154,9 @@ export const deleteCommand = new Command('delete').description('Delete a Work').
             const deleteDto = {
                 reason: deleteOptions.reason || undefined,
                 force_delete: deleteOptions.force_delete,
-                delete_data_repository: deleteOptions.delete_data_repository,
+                delete_data_repository: deleteOptions.delete_data_repository ?? false,
                 delete_markdown_repository: deleteOptions.delete_markdown_repository ?? false,
-                delete_website_repository: deleteOptions.delete_website_repository,
+                delete_website_repository: deleteOptions.delete_website_repository ?? false,
             };
 
             const response = await apiService.deleteWork(work.id, deleteDto);

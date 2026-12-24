@@ -203,7 +203,7 @@ Syncs content from the data repository to the website repository. This prepares 
 
 1. Authenticate and select Work.
 2. Check edit permissions.
-3. Display the target repository (`{owner}/{slug}-website`).
+3. Display the target repository: the full name of the website repository. Its account can be another one than the account of the data repository.
 4. Confirm the operation (`Proceed with website update?`, default Yes).
 5. Call `apiService.updateWebsite(workId)`.
 6. Show the status, the API message, the repository when the API returns one, and next steps.
@@ -283,7 +283,7 @@ The `executeDeploy()` function handles the full deployment lifecycle:
 
 1. **Lookup existing deployment**: checks whether the Work already has a deployment and prints `Existing deployment: <url>`. A failed lookup is ignored.
 2. **Team selection**: if the deployment account has teams, prompts `Select the team to deploy to:`.
-3. **Confirmation**: shows the source repository (`{owner}/{slug}-website`) and asks `Proceed with deployment?`, default Yes.
+3. **Confirmation**: shows the source repository (the full name of the website repository) and asks `Proceed with deployment?`, default Yes.
 4. **Deploy**: calls `apiService.deployWebsite(workId, { teamScope })`. When the API answers with `status: "error"`, the CLI prints its message (with a hint when the message mentions a token) and stops. Otherwise it prints `Deployment request accepted!` with the deployment ID, repository and team.
 5. **Poll for status**: reads the Work (`GET /api/works/:id`) every 5 seconds.
 

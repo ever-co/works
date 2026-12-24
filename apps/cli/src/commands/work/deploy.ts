@@ -2,6 +2,7 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import inquirer from 'inquirer';
+import { workRepositoryNames } from '@ever-works/cli-shared';
 import { requireAuth } from '../auth';
 import {
     getApiService,
@@ -114,7 +115,7 @@ export const deployCommand = new Command('deploy')
                     const patchResult = await apiService.patchWork(work.id, {
                         deployProvider: selectedProvider,
                     });
-                    work = patchResult.work;
+                    work = withAnsweredNames(patchResult.work, work);
                     patchSpinner.succeed(
                         `Deploy provider set to ${chalk.white(getProviderName(selectedProvider, deployProviders))}`,
                     );
@@ -190,7 +191,7 @@ export const deployCommand = new Command('deploy')
                             const patchResult = await apiService.patchWork(work.id, {
                                 deployProvider: selectedProvider,
                             });
-                            work = patchResult.work;
+                            work = withAnsweredNames(patchResult.work, work);
                             patchSpinner.succeed(
                                 `Deploy provider set to ${chalk.white(getProviderName(selectedProvider, deployProviders))}`,
                             );
@@ -244,6 +245,11 @@ export const deployCommand = new Command('deploy')
             process.exit(1);
         }
     });
+
+/** The answer to a change of a Work carries no repository names. */
+function withAnsweredNames(changed: Work, before: Work): Work {
+    return { ...changed, repositoryNames: before.repositoryNames };
+}
 
 /**
  * Executes the deployment flow (State D):
@@ -310,8 +316,10 @@ async function executeDeploy(
     console.log(chalk.gray('  • Trigger the deployment workflow'));
     console.log(chalk.gray('  • Deploy the website'));
 
-    const websiteRepo = `${work.slug}-website`;
-    console.log(chalk.gray('\nSource repository:'), chalk.white(`${work.owner}/${websiteRepo}`));
+    const { website } = workRepositoryNames(work);
+    if (website) {
+        console.log(chalk.gray('\nSource repository:'), chalk.white(website));
+    }
 
     const confirmed = await inquirer.prompt([
         {
