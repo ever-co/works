@@ -361,6 +361,7 @@ describe.each(agentTestDatabaseEngines())(
         describe('a due schedule', () => {
             /** The dispatcher loads only these columns of the work. */
             const dueWork = { id: PLANTS, name: 'Plants', slug: 'plants', userId: NADIA };
+            const upstream = { type: 'data_repo', url: 'https://github.com/example/plants' };
             const runDue = (work: object) =>
                 server().runScheduledUpdate({
                     id: 'schedule-1',
@@ -368,7 +369,10 @@ describe.each(agentTestDatabaseEngines())(
                     user: nadia,
                     work,
                 } as unknown as WorkSchedule);
-            const DUE = [['an update', dueWork, () => dispatch]] as const;
+            const DUE = [
+                ['an update', dueWork, () => dispatch],
+                ['a sync', { ...dueWork, sourceRepository: upstream }, () => syncWork],
+            ] as const;
 
             it.each(DUE)('skips %s while a generation runs', async (_, work, run) => {
                 await generate();

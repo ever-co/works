@@ -1189,24 +1189,35 @@ Only include image URLs that are absolute URLs (starting with http).`;
      * Run a scheduled sync for a work that has a source repository.
      * This pulls updates from the original source (e.g., awesome-list or data repo).
      */
-    private async runScheduledSync(work: Work, user: User, schedule: WorkSchedule): Promise<void> {
-        // Create history record for Sync
-        const history = await this.generationHistoryRepository.createEntry({
-            workId: work.id,
-            userId: user.id,
-            generationMethod: null,
-            parameters: {
-                type: 'sync',
-                sourceUrl: work.sourceRepository!.url,
-            },
-            status: GenerateStatusType.GENERATING,
-            startedAt: new Date(),
-            triggeredBy: 'schedule',
-            scheduleId: schedule.id,
-        });
+    private async runScheduledSync(
+        work: Work,
+        user: User,
+        schedule: WorkSchedule,
+    ): Promise<ItemsGeneratorResponseDto | void> {
+        // The work of a due schedule carries only a few columns, not the state of its last run.
+        const current = (await this.workRepository.findById(work.id)) ?? work;
+        const startedAt = await this.claimStart(current);
+        if (!startedAt) {
+            return this.skipScheduledRun(work, schedule.id);
+        }
 
-        // Update work status
-        await this.workRepository.recordGenerationStartTime(work.id, new Date());
+        // Create history record for Sync
+        const history = await this.prepareStart(current, startedAt, () =>
+            this.generationHistoryRepository.createEntry({
+                workId: work.id,
+                userId: user.id,
+                generationMethod: null,
+                parameters: {
+                    type: 'sync',
+                    sourceUrl: work.sourceRepository!.url,
+                },
+                status: GenerateStatusType.GENERATING,
+                startedAt,
+                triggeredBy: 'schedule',
+                scheduleId: schedule.id,
+            }),
+        );
+
         await this.workRepository.updateGenerateStatus(work.id, {
             status: GenerateStatusType.GENERATING,
             step: 'syncing',
