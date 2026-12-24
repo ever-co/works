@@ -69,6 +69,7 @@ function makeGitFacade(overrides: Record<string, jest.Mock> = {}) {
         resolveRef: jest.fn().mockResolvedValue('sha-0'),
         getCurrentBranch: jest.fn().mockResolvedValue('main'),
         resetBranchTo: jest.fn().mockResolvedValue(undefined),
+        isInHistoryOf: jest.fn().mockResolvedValue(null),
         removeLocalDir: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
             number: 7,
@@ -509,7 +510,7 @@ describe('ItemSubmissionService', () => {
                 expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(2);
             });
 
-            it('leaves a commit made after the item where it is when the push is refused', async () => {
+            it('leaves a commit made after the item where it is when it cannot tell what it holds', async () => {
                 dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
                 const gitFacade = makeGitFacade({
                     push: jest.fn().mockRejectedValue(refused()),
@@ -530,6 +531,85 @@ describe('ItemSubmissionService', () => {
                 expect(gitFacade.pull).not.toHaveBeenCalled();
                 expect(gitFacade.push).toHaveBeenCalledTimes(1);
                 expect(result.status).toBe('error');
+            });
+
+            it('pushes the item again, as it is, when somebody committed on top of it in the copy', async () => {
+                const dataRepo = makeDataRepoMock();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-of-a-generation'),
+                    isInHistoryOf: jest.fn().mockResolvedValue(true),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.isInHistoryOf).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'sha-1',
+                    'sha-of-a-generation',
+                );
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(dataRepo.writeItem).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('success');
+            });
+
+            it('gives the error when a commit somebody built on is refused once more', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(refused()),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-of-a-generation'),
+                    isInHistoryOf: jest.fn().mockResolvedValue(true),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('error');
+            });
+
+            it('writes the item again when the copy no longer holds its refused commit', async () => {
+                const dataRepo = makeDataRepoMock();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-of-a-new-clone'),
+                    isInHistoryOf: jest.fn().mockResolvedValue(false),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(dataRepo.writeItem).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('success');
             });
 
             it('clones a repository without a commit again when the first push to it is refused', async () => {

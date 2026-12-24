@@ -75,7 +75,16 @@ type ItemCommit = {
     branch: string | null;
     touched: string[];
     sha: string | null;
+    written: WrittenItem | null;
 };
+
+/**
+ * Where the commit of a try whose push failed stands once it is taken back: `taken back` when the
+ * checkout is where the try started; `built on` when somebody committed on top of it in the copy, a
+ * reader's pull included, so it can only go out with their commit; `gone` when the copy no longer
+ * holds it; `left` when that could not be told or the checkout could not be set back.
+ */
+type CommitStanding = 'taken back' | 'built on' | 'gone' | 'left';
 
 /** An address without the differences that never lead to another page. */
 function comparableUrl(value: string | undefined): string {
@@ -200,7 +209,9 @@ export class ItemSubmissionService {
      * after the pull, or because the branch moved while the push was on its way, gets their commits
      * pulled in and is tried once more, with the slug chosen again, so an item that took the same
      * slug meanwhile keeps it. A commit whose push fails for good is taken back: the next push from
-     * this checkout would otherwise publish an item the person was told had failed.
+     * this checkout would otherwise publish an item the person was told had failed. A commit that
+     * somebody built on in the copy cannot be taken back without theirs: it is pushed once more as it
+     * is, after a pull.
      */
     private async publishOnDefaultBranch(publication: ItemPublication): Promise<WrittenItem> {
         for (let attempt = 1; ; attempt += 1) {
@@ -213,16 +224,21 @@ export class ItemSubmissionService {
                 publication.provider,
                 publication.dir,
             );
-            const made: ItemCommit = { anchor, branch, touched: [], sha: null };
+            const made: ItemCommit = { anchor, branch, touched: [], sha: null, written: null };
             try {
                 return await this.commitAndPushItem(publication, made);
             } catch (error) {
-                const isBack = await this.takeBackCommit(publication, made);
+                const standing = await this.takeBackCommit(publication, made);
                 const hasAttemptLeft = attempt < PUSH_ATTEMPTS;
                 const isMendedByPull = canPushAgainAfterPull(error);
-                const canTryAgain = isBack && hasAttemptLeft && isMendedByPull;
-                if (!canTryAgain) {
+                const mayTryAgain = hasAttemptLeft && isMendedByPull;
+                const isLeft = standing === 'left';
+                if (!mayTryAgain || isLeft) {
                     throw error;
+                }
+                const isBuiltOn = standing === 'built on';
+                if (isBuiltOn && made.written) {
+                    return await this.pushAgainUnderTheirs(publication, made.written);
                 }
                 await this.bringInOtherPushes(publication, made.anchor);
             }
@@ -230,12 +246,15 @@ export class ItemSubmissionService {
     }
 
     /**
-     * Put the checkout back where `made` started, the item's folder only: whatever another caller of
+     * Put the checkout back where `made` started, what the try wrote only: whatever another caller of
      * the shared copy has changed or staged meanwhile stays as it is. Nothing is touched when the
      * branch is no longer where the item left it, because somebody committed after it: setting it
-     * back would drop their commit. Answers whether the checkout is back where it was.
+     * back would drop their commit.
      */
-    private async takeBackCommit(publication: ItemPublication, made: ItemCommit): Promise<boolean> {
+    private async takeBackCommit(
+        publication: ItemPublication,
+        made: ItemCommit,
+    ): Promise<CommitStanding> {
         try {
             if (made.anchor === null) {
                 // A repository without a commit has nothing to go back to: its copy goes, and the
@@ -245,7 +264,7 @@ export class ItemSubmissionService {
                     publication.owner,
                     publication.repo,
                 );
-                return true;
+                return 'taken back';
             }
             const head = await this.gitFacade.resolveRef(
                 publication.provider,
@@ -256,14 +275,15 @@ export class ItemSubmissionService {
                 publication.provider,
                 publication.dir,
             );
+            const isOnTheItemsBranch = branch !== null && branch === made.branch;
+            if (!isOnTheItemsBranch) {
+                this.leaveCommit(publication, 'its copy is on another branch now');
+                return 'left';
+            }
             const itemsHead = made.sha ?? made.anchor;
             const headIsTheItems = head === itemsHead;
-            const isOnTheItemsBranch = branch !== null && branch === made.branch;
-            if (!headIsTheItems || !isOnTheItemsBranch) {
-                this.logger.warn(
-                    `Left the unpublished commit of ${publication.dir} as it is: somebody committed after it.`,
-                );
-                return false;
+            if (!headIsTheItems) {
+                return await this.standingUnderAnotherHead(publication, made.sha, head);
             }
             const hasWritten = made.touched.length > 0;
             if (hasWritten) {
@@ -275,13 +295,56 @@ export class ItemSubmissionService {
                     made.touched,
                 );
             }
-            return true;
+            return 'taken back';
         } catch (error) {
             this.logger.warn(
                 `Could not take back the unpublished commit in ${publication.dir}: ${getErrorMessage(error)}`,
             );
-            return false;
+            return 'left';
         }
+    }
+
+    /** Where the commit `sha` of a try stands when the copy's HEAD is another commit, `head`. */
+    private async standingUnderAnotherHead(
+        publication: ItemPublication,
+        sha: string | null,
+        head: string | null,
+    ): Promise<CommitStanding> {
+        if (sha === null || head === null) {
+            this.leaveCommit(publication, 'somebody committed after it');
+            return 'left';
+        }
+        const isInHistory = await this.gitFacade.isInHistoryOf(
+            publication.provider,
+            publication.dir,
+            sha,
+            head,
+        );
+        if (isInHistory === true) {
+            return 'built on';
+        }
+        if (isInHistory === false) {
+            return 'gone';
+        }
+        this.leaveCommit(publication, 'somebody committed after it');
+        return 'left';
+    }
+
+    private leaveCommit(publication: ItemPublication, reason: string): void {
+        this.logger.warn(`Left the unpublished commit of ${publication.dir} as it is: ${reason}.`);
+    }
+
+    /**
+     * Push once more a commit somebody built on in the copy, together with theirs, after pulling in
+     * what was pushed meanwhile. The item is not written again: it is in the copy's history already.
+     */
+    private async pushAgainUnderTheirs(
+        publication: ItemPublication,
+        written: WrittenItem,
+    ): Promise<WrittenItem> {
+        await this.gitFacade.pull(publication.dir, publication.committer, publication.gitOptions);
+        await this.gitFacade.push({ dir: publication.dir }, publication.gitOptions);
+        return written;
     }
 
     /** Bring in what was pushed after the checkout's pull, into a checkout taken back to `anchor`. */
@@ -324,6 +387,7 @@ export class ItemSubmissionService {
         );
         if (made) {
             made.sha = sha;
+            made.written = written;
         }
         await this.gitFacade.push({ dir: publication.dir }, publication.gitOptions);
         return written;

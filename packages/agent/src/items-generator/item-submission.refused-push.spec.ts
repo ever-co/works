@@ -35,6 +35,7 @@ type GitStepHooks = {
     beforeCommit?: () => Promise<void>;
     afterReset?: () => void;
     beforePush?: () => Promise<void>;
+    afterRefusal?: () => Promise<void>;
 };
 
 /**
@@ -146,7 +147,12 @@ function delay(ms: number): Promise<void> {
                     if (other) {
                         await pushElsewhere(other);
                     }
-                    return push(...args);
+                    try {
+                        return await push(...args);
+                    } catch (error) {
+                        await hooks.afterRefusal?.();
+                        throw error;
+                    }
                 },
                 commit: async (...args: Parameters<GitFacadeService['commit']>) => {
                     await hooks.beforeCommit?.();
@@ -466,11 +472,18 @@ function delay(ms: number): Promise<void> {
             );
         });
 
-        it('takes nothing back when another writer committed in the copy while the push was on its way', async () => {
+        it('pushes the item again with the commit another writer made on top of it in the copy', async () => {
             let generationCommit: string | null = null;
             const service = makeService({
                 beforePush: async () => {
-                    await writeInSharedCopy({ 'data/dune/dune.yml': 'name: Dune\n' });
+                    const hasCommitted = generationCommit !== null;
+                    if (hasCommitted) {
+                        return;
+                    }
+                    await writeInSharedCopy({
+                        'data/dune/dune.yml':
+                            'name: Dune\nsource_url: https://example.com/dune\ncategory: notes\n',
+                    });
                     await ops.add(sharedCopy(), 'data/dune');
                     generationCommit = await ops.commit(sharedCopy(), 'Add Dune', AUTHOR);
                 },
@@ -481,10 +494,36 @@ function delay(ms: number): Promise<void> {
 
             const result = await submit('Atlas', 'https://example.com/atlas', service);
 
-            expect(result.status).toBe('error');
+            expect(result.status).toBe('success');
             expect(generationCommit).not.toBeNull();
-            expect(runGit(['rev-parse', 'HEAD'], sharedCopy())).toBe(generationCommit);
-            expect(fs.existsSync(path.join(sharedCopy(), 'data/dune/dune.yml'))).toBe(true);
+            expect(publishedSlugs()).toEqual(['atlas', 'dune', 'globe']);
+            expect(runGit(['rev-list', '--count', '--merges', 'main'], remotes.dir(DATA))).toBe(
+                '1',
+            );
+        });
+
+        it('pushes the item again when a reader pulled what was pushed meanwhile on top of it', async () => {
+            let hasPulled = false;
+            const service = makeService({
+                afterRefusal: async () => {
+                    if (hasPulled) {
+                        return;
+                    }
+                    hasPulled = true;
+                    await ops.pull(sharedCopy(), 'token', AUTHOR);
+                },
+            });
+            pushedFirst = [
+                { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' },
+            ];
+
+            const result = await submit('Atlas', 'https://example.com/atlas', service);
+
+            expect(result.status).toBe('success');
+            expect(publishedSlugs()).toEqual(['atlas', 'globe']);
+            expect(runGit(['rev-list', '--count', '--merges', 'main'], remotes.dir(DATA))).toBe(
+                '1',
+            );
         });
 
         it('pushes along a commit a stopped process left in the copy before its push', async () => {
