@@ -167,6 +167,55 @@ describe('GoogleWorkspaceConnectorPlugin', () => {
 			expect(listDriveFilesMock).not.toHaveBeenCalled();
 		});
 
+		it('goes on with the calendars when Drive cannot be read, and says so', async () => {
+			const refused = Object.assign(new Error('no'), { status: 403 });
+			listDriveFilesMock.mockRejectedValueOnce(refused);
+			const res = await plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings: SETTINGS });
+			const start = { since: '2026-07-20T00:00:00.000Z', backfill: false };
+			expect(JSON.parse(res.nextCursor as string)).toMatchObject({ p: 'calendar', i: 0 });
+			expect(res.failedParts).toEqual([{ part: 'Google Drive', start, error: refused }]);
+		});
+
+		it('names the calendar that cannot be read, also when it is the last one', async () => {
+			listCalendarEventsMock.mockRejectedValueOnce(new Error('no'));
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: JSON.stringify({ p: 'calendar', i: 1, s: '2026-07-20T00:00:00.000Z' }),
+				settings: { ...CALENDAR_ONLY, calendarIds: 'primary, team@example.com' }
+			});
+			expect(res.nextCursor).toBeUndefined();
+			expect(res.failedParts?.map(({ part }) => part)).toEqual(['Google Calendar (team@example.com)']);
+		});
+
+		it('reads a calendar it missed from where it stopped, and the others from the watermark', async () => {
+			listCalendarEventsMock.mockResolvedValue({ items: [] });
+			const missedStart = { since: '2026-07-01T00:00:00.000Z', backfill: false };
+			const input = {
+				since: '2026-07-20T00:00:00.000Z',
+				settings: { ...CALENDAR_ONLY, calendarIds: 'primary, team@example.com' },
+				missedParts: [{ part: 'Google Calendar (team@example.com)', start: missedStart }]
+			};
+			const first = await plugin.pullEvents(input);
+			await plugin.pullEvents({ ...input, cursor: first.nextCursor });
+			const askedSince = listCalendarEventsMock.mock.calls.map(([query]) => query.updatedMin);
+			expect(askedSince).toEqual(['2026-07-20T00:00:00.000Z', '2026-07-01T00:00:00.000Z']);
+		});
+
+		it.each([
+			['Drive', DRIVE_ONLY, listDriveFilesMock],
+			['calendar', CALENDAR_ONLY, listCalendarEventsMock]
+		])('fails the pull when the only %s cannot be read', async (_name, settings, list) => {
+			list.mockRejectedValueOnce(new Error('no'));
+			await expect(plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings })).rejects.toThrow('no');
+		});
+
+		it('fails a backfill that cannot read a part of what was asked for', async () => {
+			listDriveFilesMock.mockRejectedValueOnce(new Error('no'));
+			await expect(plugin.backfill({ since: '2026-07-20T00:00:00.000Z', settings: SETTINGS })).rejects.toThrow(
+				'no'
+			);
+		});
+
 		it('first pull with backfill off uses a now-anchored window (no history)', async () => {
 			vi.useFakeTimers();
 			vi.setSystemTime(new Date('2026-07-25T12:00:00.000Z'));
