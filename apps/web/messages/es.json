@@ -14058,6 +14058,7 @@
             "confirmDisable": "Confirmar deshabilitación",
             "cancel": "Cancelar",
             "missingRequiredFields": "Faltan campos obligatorios: {fields}",
+            "invalidNumbers": "Introduce un número válido: {fields}",
             "saveError": "Error al guardar la configuración. Inténtalo de nuevo.",
             "enableFirstToSave": "Habilita primero este complemento, luego guarda su configuración.",
             "goToPluginSettings": "Ir a la configuración del complemento",

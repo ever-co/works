@@ -15,6 +15,7 @@ import { PluginSettingsArrayField } from './PluginSettingsArrayField';
 import { GithubPackagesOAuthButton } from './GithubPackagesOAuthButton';
 import { GithubOwnerWidget, GithubRepoWidget } from './GithubRepoWidgets';
 import { K8sClusterSourceSelect } from './K8sClusterSourceSelect';
+import { PluginNumberField } from './PluginNumberField';
 import { isType, getPrimaryType, choiceLabel } from './utils';
 
 interface PluginSettingsFieldProps {
@@ -240,35 +241,13 @@ export function PluginSettingsField({
             );
         }
 
-        // Number/Integer input — use shared Input component
         if (isType(schema.type, 'number') || isType(schema.type, 'integer')) {
             return (
-                <Input
-                    type="number"
-                    step={isType(schema.type, 'integer') ? '1' : 'any'}
-                    value={
-                        value === null
-                            ? ''
-                            : value !== undefined
-                              ? String(Number(value))
-                              : schema.default !== undefined
-                                ? String(Number(schema.default))
-                                : ''
-                    }
-                    onChange={(e) =>
-                        onChange(
-                            e.currentTarget.value === ''
-                                ? null
-                                : isType(schema.type, 'integer')
-                                  ? parseInt(e.currentTarget.value, 10)
-                                  : parseFloat(e.currentTarget.value),
-                        )
-                    }
-                    min={schema.minimum?.toString()}
-                    max={schema.maximum?.toString()}
+                <PluginNumberField
+                    schema={schema}
+                    value={value}
                     required={required}
-                    variant="form"
-                    placeholder={schema.default !== undefined ? String(schema.default) : undefined}
+                    onChange={onChange}
                 />
             );
         }

@@ -13818,6 +13818,7 @@
             "confirmDisable": "Konfirmasi Nonaktifkan",
             "cancel": "Batal",
             "missingRequiredFields": "Field yang diperlukan hilang: {fields}",
+            "invalidNumbers": "Masukkan angka yang valid: {fields}",
             "saveError": "Gagal menyimpan pengaturan. Silakan coba lagi.",
             "enableFirstToSave": "Aktifkan plugin ini terlebih dahulu, lalu simpan pengaturannya.",
             "goToPluginSettings": "Pergi ke pengaturan plugin",

@@ -13818,6 +13818,7 @@
             "confirmDisable": "Devre Dışı Bırakmayı Onayla",
             "cancel": "İptal",
             "missingRequiredFields": "Eksik zorunlu alanlar: {fields}",
+            "invalidNumbers": "Geçerli bir sayı girin: {fields}",
             "saveError": "Ayarlar kaydedilemedi. Lütfen tekrar deneyin.",
             "enableFirstToSave": "Önce bu eklentiyi etkinleştirin, ardından ayarlarını kaydedin.",
             "goToPluginSettings": "Eklenti ayarlarına git",
