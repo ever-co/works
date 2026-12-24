@@ -11,6 +11,7 @@ import type { WebsiteTemplateResolverService } from './website-template-resolver
 import type { WorkRepository } from '../../database/repositories/work.repository';
 import type { Work } from '../../entities/work.entity';
 import type { User } from '../../entities/user.entity';
+import { uniqueWebsiteRepositoryName } from '../../works/website-repository-ownership';
 
 /**
  * Website repository ownership at creation. The provider's create hands back an EXISTING
@@ -36,6 +37,7 @@ const TEMPLATE = {
 };
 
 interface WorkState {
+    organization?: boolean;
     websiteRepositoryFullName?: string | null;
     websiteRepositoryId?: string | null;
 }
@@ -46,7 +48,7 @@ function managedWork(state: WorkState = {}): Work {
         name: 'Tools',
         slug: 'tools',
         gitProvider: 'github',
-        organization: true,
+        organization: state.organization ?? true,
         user: { id: 'user-1' },
         websiteRepositoryFullName: state.websiteRepositoryFullName ?? null,
         websiteRepositoryId: state.websiteRepositoryId ?? null,
@@ -62,7 +64,10 @@ function managedWork(state: WorkState = {}): Work {
             },
         },
         getRepoOwner(): string {
-            return ORG;
+            return (
+                (this as { sourceRepository?: Work['sourceRepository'] }).sourceRepository
+                    ?.relatedRepositories?.website?.owner ?? ORG
+            );
         },
         getWebsiteRepo(): string {
             return (
@@ -101,6 +106,12 @@ function harness(options: {
         createRepository: jest.fn(async () => queue.shift()),
         createRepositoryFromTemplate: jest.fn(async () => queue.shift()),
         getRepositoryIdentity: jest.fn().mockResolvedValue(options.identity ?? null),
+        // Answers where GitHub's id read says the name leads.
+        getRepository: jest.fn(async (owner: string, name: string) => {
+            const at = options.identity?.fullName ?? `${owner}/${name}`;
+            const [atOwner, atName] = at.split('/');
+            return { ...repository(atName), owner: atOwner, fullName: at };
+        }),
         getCloneUrl: jest.fn(
             (_provider: string, owner: string, name: string) =>
                 `https://github.com/${owner}/${name}.git`,
@@ -351,7 +362,7 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
         WebsiteRepositoryCreationMethod.DUPLICATE,
         WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE,
     ])(
-        'follows the website this Work recorded to its new name, records it and makes no second repository (%s)',
+        'follows the website this Work recorded to its new name, records it and creates nothing (%s)',
         async (method) => {
             const { service, gitFacade, branchSync, works } = harness({
                 created: [forwarded('tools-old')],
@@ -372,7 +383,7 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
             const creates =
                 gitFacade.createRepository.mock.calls.length +
                 gitFacade.createRepositoryFromTemplate.mock.calls.length;
-            expect(creates).toBe(1);
+            expect(creates).toBe(0);
             expect(gitFacade.push).not.toHaveBeenCalled();
             expect(branchSync.syncFromTemplate).not.toHaveBeenCalled();
         },
@@ -390,7 +401,7 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
 
         expect(works.update).not.toHaveBeenCalled();
         expect(work.websiteRepositoryFullName).toBe(`${ORG}/tools-website`);
-        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(gitFacade.createRepository).not.toHaveBeenCalled();
         expect(gitFacade.push).not.toHaveBeenCalled();
     });
 
@@ -421,7 +432,7 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
         },
     );
 
-    it('uses the new website once GitHub answers the name itself again, and makes nothing more', async () => {
+    it('uses the new website once GitHub answers the name itself again, and creates nothing', async () => {
         const { service, gitFacade, works } = harness({
             created: [repository('tools-website')],
             identity: { id: '777', fullName: `${ORG}/tools-website` },
@@ -433,7 +444,7 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
 
         await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
 
-        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(gitFacade.createRepository).not.toHaveBeenCalled();
         expect(works.update).not.toHaveBeenCalled();
         expect(gitFacade.push).not.toHaveBeenCalled();
     });
@@ -503,5 +514,235 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
         expect(gitFacade.createRepository).toHaveBeenCalledTimes(2);
         expect(works.update).not.toHaveBeenCalled();
         expect(gitFacade.push).not.toHaveBeenCalled();
+    });
+});
+
+/**
+ * A small GitHub for runs in a row: repositories by full name with their ids, the old names it
+ * forwards (a forwarding ends once a repository holds the old name), and a create that reads
+ * the name first and answers what is there without an id, as the plugin does.
+ */
+function smallGitHub(start: {
+    repositories: Record<string, string>;
+    forwards?: Record<string, string>;
+}) {
+    const ids = new Map(Object.entries(start.repositories));
+    const forwards = new Map(Object.entries(start.forwards ?? {}));
+    let nextId = 777;
+
+    function resolve(fullName: string): string | null {
+        if (ids.has(fullName)) {
+            return fullName;
+        }
+        const to = forwards.get(fullName);
+        if (to && ids.has(to)) {
+            return to;
+        }
+        return null;
+    }
+
+    function answerAt(fullName: string, requested: string) {
+        const [owner, name] = fullName.split('/');
+        const moved = fullName !== requested;
+        return {
+            ...repository(name),
+            owner,
+            fullName,
+            url: `https://github.com/${fullName}`,
+            cloneUrl: `https://github.com/${fullName}.git`,
+            ...(moved ? { movedFrom: requested } : {}),
+        };
+    }
+
+    function create(owner: string, name: string, overForwardedName: boolean) {
+        const requested = `${owner}/${name}`;
+        const at = resolve(requested);
+        const forwardedOnly = at !== null && at !== requested;
+        const makes = at === null || (forwardedOnly && overForwardedName);
+        if (!makes) {
+            return answerAt(at as string, requested);
+        }
+        const id = String(nextId);
+        nextId += 1;
+        ids.set(requested, id);
+        forwards.delete(requested);
+        return { ...answerAt(requested, requested), id };
+    }
+
+    return {
+        ids,
+        forwards,
+        wire(gitFacade: ReturnType<typeof harness>['gitFacade']) {
+            (gitFacade.getRepositoryIdentity as jest.Mock).mockImplementation(
+                async (owner: string, repo: string) => {
+                    const at = resolve(`${owner}/${repo}`);
+                    if (!at) {
+                        return null;
+                    }
+                    return { id: ids.get(at) as string, fullName: at };
+                },
+            );
+            (gitFacade.getRepository as jest.Mock).mockImplementation(
+                async (owner: string, name: string) => {
+                    const at = resolve(`${owner}/${name}`);
+                    if (!at) {
+                        return null;
+                    }
+                    return answerAt(at, `${owner}/${name}`);
+                },
+            );
+            const createAs = (options: {
+                name: string;
+                organization?: string;
+                createOverForwardedName?: boolean;
+            }) =>
+                create(
+                    options.organization ?? ORG,
+                    options.name,
+                    options.createOverForwardedName === true,
+                );
+            (gitFacade.createRepository as jest.Mock).mockImplementation(async (options) =>
+                createAs(options),
+            );
+            (gitFacade.createRepositoryFromTemplate as jest.Mock).mockImplementation(
+                async (_owner: string, _repo: string, options) => createAs(options),
+            );
+        },
+    };
+}
+
+// Each case runs the website step three times on the same Work: the first run decides, and the
+// second and third must find the same website again, make nothing more and write no new record.
+describe('WebsiteGeneratorService — three runs after a website repository was renamed, moved or deleted', () => {
+    const FALLBACK = uniqueWebsiteRepositoryName('tools-website', WORK_ID);
+
+    const cases = [
+        {
+            name: 'the recorded website, renamed in the same account',
+            organization: true,
+            record: { fullName: `${ORG}/tools-website`, id: '555' },
+            github: {
+                repositories: { [`${ORG}/tools-old`]: '555' },
+                forwards: { [`${ORG}/tools-website`]: `${ORG}/tools-old` },
+            },
+            website: { fullName: `${ORG}/tools-old`, id: '555' },
+            made: 0,
+        },
+        {
+            name: 'the recorded website, moved to another account under a new name',
+            organization: false,
+            record: { fullName: `${ORG}/tools-website`, id: '555' },
+            github: {
+                repositories: { 'mara-team/site': '555' },
+                forwards: { [`${ORG}/tools-website`]: 'mara-team/site' },
+            },
+            website: { fullName: 'mara-team/site', id: '555' },
+            made: 0,
+        },
+        {
+            name: 'the recorded website, in a personal account that was renamed',
+            organization: false,
+            record: { fullName: `${ORG}/tools-website`, id: '555' },
+            github: {
+                repositories: { 'mara-lind-2/tools-website': '555' },
+                forwards: { [`${ORG}/tools-website`]: 'mara-lind-2/tools-website' },
+            },
+            website: { fullName: 'mara-lind-2/tools-website', id: '555' },
+            made: 0,
+        },
+        {
+            name: 'another repository renamed out of the way of the recorded name',
+            organization: true,
+            record: { fullName: `${ORG}/tools-website`, id: '555' },
+            github: {
+                repositories: { [`${ORG}/marie-own-site`]: '999' },
+                forwards: { [`${ORG}/tools-website`]: `${ORG}/marie-own-site` },
+            },
+            website: { fullName: `${ORG}/tools-website`, id: '777' },
+            made: 1,
+        },
+        {
+            name: 'the recorded website, deleted',
+            organization: true,
+            record: { fullName: `${ORG}/tools-website`, id: '555' },
+            github: { repositories: {} },
+            website: { fullName: `${ORG}/tools-website`, id: '777' },
+            made: 1,
+        },
+        {
+            name: 'a reserved name that only leads on to a renamed repository (a first run)',
+            organization: true,
+            record: { fullName: `${ORG}/tools-website`, id: null },
+            github: {
+                repositories: { [`${ORG}/marie-own-site`]: '999' },
+                forwards: { [`${ORG}/tools-website`]: `${ORG}/marie-own-site` },
+            },
+            website: { fullName: `${ORG}/${FALLBACK}`, id: '777' },
+            made: 1,
+        },
+    ];
+
+    it.each(
+        cases.flatMap((entry) => [
+            [entry.name, WebsiteRepositoryCreationMethod.DUPLICATE, entry] as const,
+            [entry.name, WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE, entry] as const,
+        ]),
+    )('%s (%s)', async (_name, method, entry) => {
+        const { service, gitFacade } = harness({ created: [] });
+        const github = smallGitHub(entry.github);
+        github.wire(gitFacade);
+        const work = managedWork({
+            organization: entry.organization,
+            websiteRepositoryFullName: entry.record.fullName,
+            websiteRepositoryId: entry.record.id,
+        });
+        const before = new Map(github.ids);
+
+        for (let run = 1; run <= 3; run += 1) {
+            await service.initialize(work, user, method);
+
+            expect({
+                run,
+                fullName: work.websiteRepositoryFullName,
+                id: work.websiteRepositoryId,
+            }).toEqual({
+                run,
+                ...entry.website,
+            });
+            expect({ run, made: github.ids.size - before.size }).toEqual({ run, made: entry.made });
+        }
+        for (const [fullName, id] of before) {
+            expect(github.ids.get(fullName)).toBe(id);
+        }
+    });
+
+    it('leaves the reserved name leading where it led', async () => {
+        const { service, gitFacade } = harness({ created: [] });
+        const github = smallGitHub(cases[5].github);
+        github.wire(gitFacade);
+        const work = managedWork({ websiteRepositoryFullName: `${ORG}/tools-website` });
+
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(github.forwards.get(`${ORG}/tools-website`)).toBe(`${ORG}/marie-own-site`);
+        expect(work.getWebsiteRepo()).toBe(FALLBACK);
+    });
+
+    it('stops on every run for a Work with no record of its name, and makes nothing', async () => {
+        const { service, gitFacade } = harness({ created: [] });
+        const github = smallGitHub(cases[5].github);
+        github.wire(gitFacade);
+        const work = managedWork();
+        Object.assign(work, { sourceRepository: null });
+
+        for (let run = 1; run <= 3; run += 1) {
+            await expect(
+                service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
+            ).rejects.toMatchObject({
+                response: expect.objectContaining({ code: 'website_repository_not_owned' }),
+            });
+        }
+        expect(github.ids.size).toBe(1);
+        expect(work.websiteRepositoryId).toBeNull();
     });
 });

@@ -24,10 +24,12 @@ import {
     decideExistingWebsiteRepository,
     decideForwardedWebsiteName,
     GITHUB_REPOSITORY_ID,
+    recordedWebsiteRepositoryId,
     uniqueWebsiteRepositoryName,
     websiteRepositoryNotOwnedError,
     websiteRepositoryTarget,
     type WebsiteRepositoryOwnershipReads,
+    type WebsiteRepositoryTarget,
 } from '../../works/website-repository-ownership';
 
 type WebsiteGenerationOptions = {
@@ -379,6 +381,8 @@ export class WebsiteGeneratorService {
      * org: the provider's create hands back an existing repository of the same name, and the
      * template is then force-pushed over it. So:
      *
+     *   - a website this Work recorded is read by its GitHub id first, wherever it lives now
+     *     (`readRecordedWebsite`), and only otherwise created;
      *   - an answer WITH an id means this call made the repository: it is recorded on the Work
      *     (the only record the Work delete accepts);
      *   - an answer WITHOUT an id means it already existed: reused only when it is provably
@@ -393,6 +397,10 @@ export class WebsiteGeneratorService {
         create: WebsiteCreate,
     ): Promise<OwnWebsiteRepository | null> {
         const target = websiteRepositoryTarget(work);
+        const recorded = await this.readRecordedWebsite(work, workOwnerId, target);
+        if (recorded) {
+            return { repository: recorded, created: false };
+        }
         const answer = await this.createAndCheckTarget(
             work,
             workOwnerId,
@@ -515,6 +523,48 @@ export class WebsiteGeneratorService {
             );
         }
         return checkedAnswer(made, owner, name);
+    }
+
+    /**
+     * The website this Work recorded for the name it resolves to, read by its GitHub id before
+     * any create: a create asks under the Work's own account or organization, where a website
+     * moved to another account (renamed in the move, or with its account renamed) no longer is.
+     * Found under another name, it is followed there. `null` without a record, or when GitHub
+     * answers another repository or none: the create decides then.
+     */
+    private async readRecordedWebsite(
+        work: Work,
+        workOwnerId: string,
+        target: WebsiteRepositoryTarget,
+    ): Promise<GitRepository | null> {
+        const recordedId = recordedWebsiteRepositoryId(work);
+        if (!recordedId) {
+            return null;
+        }
+        const identity = await this.ownershipReads(work, workOwnerId).identity(
+            target.owner,
+            target.repo,
+        );
+        if (!identity) {
+            return null;
+        }
+        if (identity.id !== recordedId) {
+            return null;
+        }
+        // Read through the same name and credential as the id, so it answers the same repository.
+        const repository = await this.gitFacade.getRepository(target.owner, target.repo, {
+            userId: workOwnerId,
+            providerId: work.gitProvider,
+            workId: work.id,
+        });
+        if (!repository) {
+            return null;
+        }
+        const moved = identity.fullName.toLowerCase() !== target.fullName.toLowerCase();
+        if (moved) {
+            await this.followRenamedWebsite(work, repository, recordedId);
+        }
+        return repository;
     }
 
     /**
