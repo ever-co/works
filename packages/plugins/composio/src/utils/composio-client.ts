@@ -37,7 +37,8 @@ interface ExecuteToolOptions {
  */
 export interface ComposioSdkLike {
 	toolkits: {
-		get(query?: { limit?: number }): Promise<{ items: ComposioToolkitEntry[] }>;
+		/** Since `@composio/core` 0.33 the list resolves to the toolkits themselves, not `{ items }`. */
+		get(query?: { limit?: number }): Promise<ComposioToolkitEntry[]>;
 	};
 	connectedAccounts: {
 		list(query?: {
@@ -137,7 +138,7 @@ export class ComposioClient {
 	async listToolkits(limit = 50): Promise<ComposioToolkitEntry[]> {
 		try {
 			const response = await this.sdk.toolkits.get({ limit: Math.max(1, Math.min(limit, 200)) });
-			return response.items ?? [];
+			return Array.isArray(response) ? response : [];
 		} catch (error) {
 			throw this.wrapError(error, 'list toolkits');
 		}

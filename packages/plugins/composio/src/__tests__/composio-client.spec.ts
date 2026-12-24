@@ -70,9 +70,7 @@ describe('ComposioClient (SDK-backed)', () => {
 	describe('listToolkits', () => {
 		it('calls sdk.toolkits.get with the requested limit', async () => {
 			const sdk = buildSdkStub();
-			vi.mocked(sdk.toolkits.get).mockResolvedValue({
-				items: [{ slug: 'GMAIL', name: 'Gmail' }]
-			});
+			vi.mocked(sdk.toolkits.get).mockResolvedValue([{ slug: 'GMAIL', name: 'Gmail' }]);
 
 			const result = await createClient(sdk).listToolkits(50);
 
@@ -82,7 +80,7 @@ describe('ComposioClient (SDK-backed)', () => {
 
 		it('clamps the limit into [1, 200]', async () => {
 			const sdk = buildSdkStub();
-			vi.mocked(sdk.toolkits.get).mockResolvedValue({ items: [] });
+			vi.mocked(sdk.toolkits.get).mockResolvedValue([]);
 			const client = createClient(sdk);
 
 			await client.listToolkits(99999);
@@ -92,9 +90,9 @@ describe('ComposioClient (SDK-backed)', () => {
 			expect(sdk.toolkits.get).toHaveBeenLastCalledWith({ limit: 1 });
 		});
 
-		it('returns [] when the SDK response has no items', async () => {
+		it('returns [] when the SDK lists no toolkits', async () => {
 			const sdk = buildSdkStub();
-			vi.mocked(sdk.toolkits.get).mockResolvedValue({ items: [] });
+			vi.mocked(sdk.toolkits.get).mockResolvedValue([]);
 
 			expect(await createClient(sdk).listToolkits()).toEqual([]);
 		});
