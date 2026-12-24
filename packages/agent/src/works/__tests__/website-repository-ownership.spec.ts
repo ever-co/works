@@ -292,7 +292,7 @@ describe('decideForwardedWebsiteName (GitHub answers the name under another one)
         expect(identity.identity).not.toHaveBeenCalled();
     });
 
-    it('refuses for a Work with no record at all, which says nothing about that repository', async () => {
+    it('refuses for a Work with no record at all, and says how to get its own website back', async () => {
         const identity = reads();
         const decision = await decideForwardedWebsiteName(
             work({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
@@ -303,7 +303,7 @@ describe('decideForwardedWebsiteName (GitHub answers the name under another one)
 
         expect(decision).toEqual({
             action: 'refuse',
-            reason: `GitHub leads that name on to ${MOVED}, which was renamed or moved, and this Work has no record of creating it`,
+            reason: `GitHub leads that name on to ${MOVED}, which was renamed or moved, and this Work has no record of creating it. If that is this Work's website, rename it back to tools-website, then run this Work again`,
         });
         expect(identity.identity).not.toHaveBeenCalled();
     });

@@ -477,7 +477,7 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
             response: expect.objectContaining({
                 code: 'website_repository_not_owned',
                 message: expect.stringContaining(
-                    `GitHub leads that name on to ${ORG}/marie-own-site, which was renamed or moved`,
+                    `GitHub leads that name on to ${ORG}/marie-own-site, which was renamed or moved, and this Work has no record of creating it. If that is this Work's website, rename it back to tools-website, then run this Work again`,
                 ),
             }),
         });

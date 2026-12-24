@@ -314,7 +314,7 @@ export async function decideForwardedWebsiteName(
     if (!recordedId) {
         return {
             action: 'refuse',
-            reason: `GitHub leads that name on to ${answered}, which was renamed or moved, and this Work has no record of creating it`,
+            reason: `GitHub leads that name on to ${answered}, which was renamed or moved, and this Work has no record of creating it. If that is this Work's website, rename it back to ${target.repo}, then run this Work again`,
         };
     }
     const identity = await reads.identity(target.owner, target.repo);
