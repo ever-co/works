@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
@@ -217,6 +218,7 @@ function HistoryBody({
     onRestore,
     labels,
 }: HistoryBodyProps) {
+    const dateTimeText = useDateTimeText();
     const [asking, setAsking] = useState<string | null>(null);
 
     if (loading) {
@@ -288,7 +290,7 @@ function HistoryBody({
                                     {commit.message}
                                 </span>
                                 <span className="text-[11px] text-text-muted">
-                                    {commit.authorName} · {commit.authoredAt} ·{' '}
+                                    {commit.authorName} · {dateTimeText(commit.authoredAt)} ·{' '}
                                     <code className="font-mono">{commit.sha.slice(0, 7)}</code>
                                 </span>
                             </div>

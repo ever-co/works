@@ -95,6 +95,13 @@ describe('KbGitHistoryModal: restoring a version', () => {
         ).not.toBeInTheDocument();
         expect(refresh).not.toHaveBeenCalled();
     });
+
+    it('shows the date of a version in the language of the page', async () => {
+        await askToRestore();
+        const row = screen.getByTestId('kb-workbench-history-modal-row');
+        expect(row).toHaveTextContent(/0?1\.12\.2026/);
+        expect(row).not.toHaveTextContent(COMMIT.authoredAt);
+    });
 });
 
 describe('KbGitHistoryModal: a request that failed', () => {
