@@ -5627,7 +5627,7 @@
                 "backToCategory": "返回 {category}",
                 "pipelineDefault": {
                     "title": "默认管道",
-                    "description": "选择生成作品项目时默认使用的管道。",
+                    "description": "选择生成项目时默认使用的管道。",
                     "autoLabel": "自动",
                     "autoDescription": "为每个 Work 使用系统解析的管道",
                     "enforceLabel": "强制使用此默认值",
@@ -20203,7 +20203,7 @@
         "reminder": {
             "ready": "您的 Work 已就绪",
             "kept": "此 Work 位于临时账户中",
-            "description": "保存您的账户即可保留此作品。临时账户会在几天后删除。",
+            "description": "保存您的账户即可保留此 Work。临时账户会在几天后删除。",
             "action": "保存我的账户"
         },
         "login": {

@@ -5627,7 +5627,7 @@
                 "backToCategory": "Quay lại {category}",
                 "pipelineDefault": {
                     "title": "Pipeline mặc định",
-                    "description": "Chọn pipeline nào được sử dụng mặc định khi tạo mục công việc.",
+                    "description": "Chọn pipeline nào được sử dụng mặc định khi tạo mục.",
                     "autoLabel": "Tự động",
                     "autoDescription": "Sử dụng pipeline do hệ thống xác định cho mỗi Work",
                     "enforceLabel": "Áp dụng mặc định này",
@@ -20203,7 +20203,7 @@
         "reminder": {
             "ready": "Work của bạn đã sẵn sàng",
             "kept": "Work này nằm trong một tài khoản tạm thời",
-            "description": "Hãy lưu tài khoản để giữ lại công việc này. Tài khoản tạm thời sẽ bị xóa sau vài ngày.",
+            "description": "Hãy lưu tài khoản để giữ lại Work này. Tài khoản tạm thời sẽ bị xóa sau vài ngày.",
             "action": "Lưu tài khoản của tôi"
         },
         "login": {

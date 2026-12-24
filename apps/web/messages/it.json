@@ -5627,7 +5627,7 @@
                 "backToCategory": "Torna a {category}",
                 "pipelineDefault": {
                     "title": "Pipeline predefinita",
-                    "description": "Scegli quale pipeline usare di default durante la generazione degli elementi del lavoro.",
+                    "description": "Scegli quale pipeline usare di default durante la generazione degli elementi.",
                     "autoLabel": "Auto",
                     "autoDescription": "Usa la pipeline risolta dal sistema per ogni Work",
                     "enforceLabel": "Impone questa predefinita",

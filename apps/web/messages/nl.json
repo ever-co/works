@@ -5627,7 +5627,7 @@
                 "backToCategory": "Terug naar {category}",
                 "pipelineDefault": {
                     "title": "Standaardpipeline",
-                    "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van werk-items.",
+                    "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van items.",
                     "autoLabel": "Automatisch",
                     "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elk Work",
                     "enforceLabel": "Deze standaard afdwingen",

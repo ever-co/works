@@ -5627,7 +5627,7 @@
                 "backToCategory": "{category} 'e Geri",
                 "pipelineDefault": {
                     "title": "Varsayılan İş Akışı",
-                    "description": "İş öğeleri oluşturulurken varsayılan olarak kullanılan iş akışını seçin.",
+                    "description": "Öğeler oluşturulurken varsayılan olarak kullanılan iş akışını seçin.",
                     "autoLabel": "Otomatik",
                     "autoDescription": "Her Work için sistem tarafından çözümlenen iş akışını kullan",
                     "enforceLabel": "Bu varsayılanı zorunlu kıl",
@@ -20203,7 +20203,7 @@
         "reminder": {
             "ready": "Work'ünüz hazır",
             "kept": "Bu Work geçici bir hesapta",
-            "description": "Bu işi korumak için hesabınızı kaydedin. Geçici hesaplar birkaç gün sonra silinir.",
+            "description": "Bu Work'ü korumak için hesabınızı kaydedin. Geçici hesaplar birkaç gün sonra silinir.",
             "action": "Hesabımı kaydet"
         },
         "login": {

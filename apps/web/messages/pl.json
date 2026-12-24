@@ -5627,7 +5627,7 @@
                 "backToCategory": "Powrót do {category}",
                 "pipelineDefault": {
                     "title": "Domyślny potok",
-                    "description": "Wybierz domyślny potok używany podczas generowania elementów pracy.",
+                    "description": "Wybierz domyślny potok używany podczas generowania elementów.",
                     "autoLabel": "Automatycznie",
                     "autoDescription": "Użyj potoku rozwiązywanego przez system dla każdego Work",
                     "enforceLabel": "Wymuś ten domyślny",
@@ -20203,7 +20203,7 @@
         "reminder": {
             "ready": "Twój Work jest gotowy",
             "kept": "Ten Work jest na koncie tymczasowym",
-            "description": "Zapisz swoje konto, aby ją zachować. Konta tymczasowe są usuwane po kilku dniach.",
+            "description": "Zapisz swoje konto, aby zachować ten Work. Konta tymczasowe są usuwane po kilku dniach.",
             "action": "Zapisz moje konto"
         },
         "login": {

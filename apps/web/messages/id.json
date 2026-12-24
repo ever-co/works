@@ -5627,7 +5627,7 @@
                 "backToCategory": "Kembali ke {category}",
                 "pipelineDefault": {
                     "title": "Pipeline Default",
-                    "description": "Pilih pipeline mana yang digunakan secara default saat menghasilkan item karya.",
+                    "description": "Pilih pipeline mana yang digunakan secara default saat menghasilkan item.",
                     "autoLabel": "Otomatis",
                     "autoDescription": "Gunakan pipeline yang diselesaikan sistem untuk setiap Work",
                     "enforceLabel": "Terapkan default ini",
@@ -20203,7 +20203,7 @@
         "reminder": {
             "ready": "Work Anda sudah siap",
             "kept": "Work ini ada di akun sementara",
-            "description": "Simpan akun Anda agar karya ini tidak hilang. Akun sementara dihapus setelah beberapa hari.",
+            "description": "Simpan akun Anda agar Work ini tidak hilang. Akun sementara dihapus setelah beberapa hari.",
             "action": "Simpan akun saya"
         },
         "login": {

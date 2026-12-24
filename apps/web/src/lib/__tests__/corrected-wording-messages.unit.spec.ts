@@ -57,3 +57,38 @@ describe('the hint beside the button that rotates a trigger secret', () => {
         expect(lowerCase(locale, 'dashboard.taskTriggers.detail.rotateHint')).toContain(old);
     });
 });
+
+describe('a text that once translated the word Work', () => {
+    it.each([
+        ['ar', 'العمل'],
+        ['bg', 'работа'],
+        ['de', 'Werk'],
+        ['es', 'trabajo'],
+        ['fr', 'travail'],
+        ['he', 'עבודה'],
+        ['hi', 'कार्य'],
+        ['id', 'karya'],
+        ['it', 'lavoro'],
+        ['ja', 'ワーク'],
+        ['ko', '워크'],
+        ['nl', 'werk'],
+        ['pl', 'pracy'],
+        ['pt', 'trabalho'],
+        ['ru', 'работы'],
+        ['tr', 'İş öğeleri'],
+        ['uk', 'роботи'],
+        ['vi', 'công việc'],
+        ['zh', '作品'],
+    ])('speaks of items alone where %s chooses the pipeline', (locale, work) => {
+        expect(
+            rawText(locale, 'dashboard.settings.plugins.pipelineDefault.description'),
+        ).not.toContain(work);
+    });
+
+    it.each(['ar', 'bg', 'de', 'fr', 'he', 'id', 'ja', 'ko', 'pl', 'ru', 'th', 'tr', 'uk', 'vi', 'zh'])(
+        'names the Work a temporary account would lose in %s',
+        (locale) => {
+            expect(rawText(locale, 'anonymousAccount.reminder.description')).toContain('Work');
+        },
+    );
+});

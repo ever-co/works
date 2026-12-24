@@ -5868,7 +5868,7 @@
                 "backToCategory": "Retour à {category}",
                 "pipelineDefault": {
                     "title": "Pipeline par défaut",
-                    "description": "Choisissez quel pipeline est utilisé par défaut lors de la génération des éléments de travail.",
+                    "description": "Choisissez quel pipeline est utilisé par défaut lors de la génération des éléments.",
                     "autoLabel": "Auto",
                     "autoDescription": "Utiliser le pipeline résolu par le système pour chaque Work",
                     "enforceLabel": "Imposer cette valeur par défaut",
@@ -20202,7 +20202,7 @@
         "reminder": {
             "ready": "Votre Work est prêt",
             "kept": "Ce Work se trouve sur un compte temporaire",
-            "description": "Enregistrez votre compte pour conserver ce travail. Les comptes temporaires sont supprimés au bout de quelques jours.",
+            "description": "Enregistrez votre compte pour conserver ce Work. Les comptes temporaires sont supprimés au bout de quelques jours.",
             "action": "Enregistrer mon compte"
         },
         "login": {

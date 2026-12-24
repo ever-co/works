@@ -5868,7 +5868,7 @@
                 "backToCategory": "Zurück zu {category}",
                 "pipelineDefault": {
                     "title": "Standard-Pipeline",
-                    "description": "Wählen Sie, welche Pipeline standardmäßig beim Generieren von Werkeinträgen verwendet wird.",
+                    "description": "Wählen Sie, welche Pipeline standardmäßig beim Generieren von Einträgen verwendet wird.",
                     "autoLabel": "Auto",
                     "autoDescription": "Systemaufgelöste Pipeline für jedes Work verwenden",
                     "enforceLabel": "Diesen Standard durchsetzen",
@@ -20202,7 +20202,7 @@
         "reminder": {
             "ready": "Ihr Work ist fertig",
             "kept": "Dieses Work liegt in einem temporären Konto",
-            "description": "Speichern Sie Ihr Konto, um das Werk zu behalten. Temporäre Konten werden nach einigen Tagen gelöscht.",
+            "description": "Speichern Sie Ihr Konto, um Ihr Work zu behalten. Temporäre Konten werden nach einigen Tagen gelöscht.",
             "action": "Mein Konto speichern"
         },
         "login": {

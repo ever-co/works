@@ -5627,7 +5627,7 @@
                 "backToCategory": "{category} に戻る",
                 "pipelineDefault": {
                     "title": "デフォルト パイプライン",
-                    "description": "ワーク項目生成時にデフォルトで使用するパイプラインを選択します。",
+                    "description": "アイテムの生成時にデフォルトで使用するパイプラインを選択します。",
                     "autoLabel": "自動",
                     "autoDescription": "各 Work にシステム解決のパイプラインを使用",
                     "enforceLabel": "このデフォルトを強制",
@@ -20203,7 +20203,7 @@
         "reminder": {
             "ready": "Work の準備ができました",
             "kept": "この Work は一時アカウントにあります",
-            "description": "ワークを残すにはアカウントを保存してください。一時アカウントは数日後に削除されます。",
+            "description": "この Work を残すにはアカウントを保存してください。一時アカウントは数日後に削除されます。",
             "action": "アカウントを保存"
         },
         "login": {

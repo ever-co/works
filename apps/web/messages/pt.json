@@ -5627,7 +5627,7 @@
                 "backToCategory": "Voltar para {category}",
                 "pipelineDefault": {
                     "title": "Pipeline Padrão",
-                    "description": "Escolha qual pipeline é usado por padrão ao gerar itens de trabalho.",
+                    "description": "Escolha qual pipeline é usado por padrão ao gerar itens.",
                     "autoLabel": "Automático",
                     "autoDescription": "Use o pipeline resolvido pelo sistema para cada Work",
                     "enforceLabel": "Forçar este padrão",
