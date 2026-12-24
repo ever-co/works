@@ -45,6 +45,14 @@ describe('useFailedAnswerText', () => {
         },
     );
 
+    it.each([
+        ['no readable body', null],
+        ['no message', { error: 'Upload failed' }],
+    ])('says that the server failed after a 500 with %s', (_case, body) => {
+        expect(textFor(500, body)).toBe(FAILED_LOOK_FIRST);
+        expect(textFor(500, body, true)).toBe(FAILED);
+    });
+
     it('says after a lost connection that no answer came', () => {
         expect(textFor(0, undefined)).toBe(LOOK_FIRST);
     });

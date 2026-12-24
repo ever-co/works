@@ -33,6 +33,10 @@ function failureOf(status: number, message: string | null): FailureWithoutReason
     const isUnreadableSuccess = status >= 200 && status < 300;
     if (isUnreadableSuccess) return 'serverFailed';
 
+    // The web app's own route answers this way when it does not reach the API.
+    const isFailureWithoutText = status === 500 && message === null;
+    if (isFailureWithoutText) return 'serverFailed';
+
     return failureWithoutReason({ status, statusText: '', message, code: undefined });
 }
 
