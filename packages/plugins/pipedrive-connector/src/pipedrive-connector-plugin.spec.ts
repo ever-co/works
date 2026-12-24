@@ -421,6 +421,66 @@ describe('PipedriveConnectorPlugin', () => {
 			expect(getRecentsMock.mock.calls[0][0].start).toBeUndefined();
 		});
 
+		it('goes on with the next type when one cannot be read, and says which one', async () => {
+			const refused = Object.assign(new Error('no'), { code: 403 });
+			getRecentsMock.mockRejectedValueOnce(refused);
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: JSON.stringify({ t: 'persons', s: '2026-07-20T00:00:00.000Z' }),
+				settings: SETTINGS
+			});
+			expect(res.events).toEqual([]);
+			expect(JSON.parse(res.nextCursor as string)).toEqual({
+				t: 'organizations',
+				s: '2026-07-20T00:00:00.000Z',
+				b: 0
+			});
+			expect(res.failedParts).toEqual([
+				{
+					part: 'persons',
+					start: { since: '2026-07-20T00:00:00.000Z', backfill: false },
+					error: refused
+				}
+			]);
+		});
+
+		it('reads a type it missed from where it stopped, and the others from the watermark', async () => {
+			getRecentsMock.mockResolvedValue({ data: [] });
+			const missedParts = [{ part: 'persons', start: { since: '2026-07-01T00:00:00.000Z', backfill: false } }];
+			const input = { since: '2026-07-20T00:00:00.000Z', settings: SETTINGS, missedParts };
+			const first = await plugin.pullEvents(input);
+			await plugin.pullEvents({ ...input, cursor: first.nextCursor });
+			expect(getRecentsMock.mock.calls.map(([request]) => request.since_timestamp)).toEqual([
+				'2026-07-20 00:00:00',
+				'2026-07-01 00:00:00'
+			]);
+		});
+
+		it('keeps the page budget for a type whose first days were missed', async () => {
+			getRecentsMock.mockResolvedValueOnce({
+				data: [],
+				additional_data: { pagination: { more_items_in_collection: true, next_start: 900 } }
+			});
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: JSON.stringify({
+					t: 'persons',
+					n: 850,
+					s: '2026-07-20T00:00:00.000Z',
+					b: PIPEDRIVE_BACKFILL_MAX_PAGES - 1
+				}),
+				settings: SETTINGS,
+				missedParts: [{ part: 'persons', start: { since: '2026-05-01T00:00:00.000Z', backfill: true } }]
+			});
+			expect(JSON.parse(res.nextCursor as string).t).toBe('organizations');
+		});
+
+		it('fails the pull when the only type cannot be read', async () => {
+			getRecentsMock.mockRejectedValueOnce(new Error('no'));
+			const settings = { ...SETTINGS, entityTypes: 'deals' };
+			await expect(plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings })).rejects.toThrow('no');
+		});
+
 		it('treats a malformed cursor as a fresh sweep instead of crashing', async () => {
 			getRecentsMock.mockResolvedValueOnce(emptyPage());
 			const res = await plugin.pullEvents({
