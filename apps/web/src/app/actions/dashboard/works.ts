@@ -1067,6 +1067,16 @@ const KEPT_REPOSITORIES_SENTENCES = [
     { reason: 'not_confirmed', key: 'deleteKeptRepositoriesUnconfirmed' },
 ] as const;
 
+const KNOWN_KEPT_REASONS = new Set<string>(KEPT_REPOSITORIES_SENTENCES.map(({ reason }) => reason));
+
+/** A reason this page has no sentence for, from a newer API, reads with the general one. */
+function keptSentenceReason(reason: string): string {
+    if (KNOWN_KEPT_REASONS.has(reason)) {
+        return reason;
+    }
+    return 'not_proven';
+}
+
 /** One sentence for each reason a repository the person asked to delete is still there. */
 async function describeKeptRepositories(kept: KeptRepository[]): Promise<string | undefined> {
     if (kept.length === 0) {
@@ -1078,7 +1088,7 @@ async function describeKeptRepositories(kept: KeptRepository[]): Promise<string 
     const list = new Intl.ListFormat(locale, { type: 'conjunction' });
     const sentences: string[] = [];
     for (const { reason, key } of KEPT_REPOSITORIES_SENTENCES) {
-        const matching = kept.filter((entry) => entry.reason === reason);
+        const matching = kept.filter((entry) => keptSentenceReason(entry.reason) === reason);
         if (matching.length === 0) {
             continue;
         }

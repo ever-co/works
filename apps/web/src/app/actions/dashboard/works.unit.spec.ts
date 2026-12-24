@@ -1296,6 +1296,24 @@ describe('deleteWork — the repositories that stay on GitHub', () => {
         );
     });
 
+    it('names a repository whose reason it does not know with the general sentence', async () => {
+        deleteWorkMock.mockResolvedValue({
+            status: 'success',
+            kept_repositories: [
+                { repository: 'marie/recipes-data', reason: 'not_proven' },
+                { repository: 'marie/recipes-2025', reason: 'moved' },
+            ],
+        });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID, { delete_data_repository: true });
+
+        const names = '\u2066marie/recipes-data\u2069 and \u2066marie/recipes-2025\u2069';
+        expect(result.keptRepositoriesNote).toBe(
+            `deleteKeptRepositories:${JSON.stringify({ count: 2, names })}`,
+        );
+    });
+
     it('says that a repository may still be there when its delete is not confirmed', async () => {
         deleteWorkMock.mockResolvedValue({
             status: 'success',
