@@ -37,3 +37,12 @@ export function failureWithoutReason(answer: FailedAnswer): FailureWithoutReason
     if (isGatewayWithoutReason(answer)) return 'noAnswer';
     return null;
 }
+
+/**
+ * The text of `api.errors` for a failure without a reason. A change may have been made although
+ * the server failed, so its text asks to look first.
+ */
+export function failureTextKey(failure: FailureWithoutReason, changesNothing: boolean) {
+    if (changesNothing) return failure;
+    return `${failure}ToChange` as const;
+}
