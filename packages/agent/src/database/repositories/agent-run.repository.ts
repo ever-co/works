@@ -572,11 +572,15 @@ export class AgentRunRepository {
      * same user-visible bug as an orphaned queued run, reached by a different
      * route.
      *
-     * `COALESCE(startedAt, createdAt)` covers both statuses in one predicate:
-     * `startedAt` is NULL while queued, and {@link markStarted} is provably the
+     * One predicate covers both statuses: `startedAt`, or `createdAt` while it
+     * is NULL. It is NULL while queued, and {@link markStarted} is provably the
      * only writer of `status='running'` and sets both in one atomic UPDATE, so
-     * `running` implies `startedAt IS NOT NULL` with no torn window. The
-     * COALESCE is also defence against a future second writer.
+     * `running` implies `startedAt IS NOT NULL` with no torn window. Asking for
+     * the NULL and not for the status is also defence against a future second
+     * writer.
+     *
+     * The two times have their own limits, because the server writes `startedAt`
+     * and the database writes `createdAt` (see `database-clock.ts`).
      *
      * Bounded by `limit` on purpose — see {@link markStuckFailed}.
      *
@@ -605,6 +609,7 @@ export class AgentRunRepository {
             | 'queuedReason'
         >[]
     > {
+        const offset = await databaseClockOffsetMs(this.repository.manager);
         const query = this.repository
             .createQueryBuilder('run')
             .select([
@@ -639,14 +644,18 @@ export class AgentRunRepository {
                 { exemptQueuedReasons: [...exemptQueuedReasons] },
             );
         }
-        return addInsertionOrderTieBreak(
+        const rows = await addInsertionOrderTieBreak(
             query
-                .andWhere('COALESCE(run.startedAt, run.createdAt) <= :cutoff', { cutoff })
+                .andWhere(
+                    '(run.startedAt <= :cutoff OR (run.startedAt IS NULL AND run.createdAt <= :queuedCutoff))',
+                    { cutoff, queuedCutoff: shifted(cutoff, offset) },
+                )
                 .orderBy('COALESCE(run.startedAt, run.createdAt)', 'ASC'),
             'ASC',
         )
             .limit(limit)
             .getMany();
+        return inServerTime(rows, offset);
     }
 
     /**

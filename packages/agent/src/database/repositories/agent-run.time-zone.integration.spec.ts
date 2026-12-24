@@ -37,7 +37,11 @@ describe('AgentRunRepository when server and database are in different time zone
 
     const ago = (ms: number) => new Date(Date.now() - ms);
 
-    async function queuedRun(waitedMs: number, offset: number): Promise<string> {
+    async function queuedRun(
+        waitedMs: number,
+        offset: number,
+        started: Partial<AgentRun> = {},
+    ): Promise<string> {
         jest.mocked(databaseClockOffsetMs).mockResolvedValue(offset);
         const repository = dataSource.getRepository(AgentRun);
         const run = await repository.save(
@@ -47,6 +51,7 @@ describe('AgentRunRepository when server and database are in different time zone
                 triggerKind: 'task',
                 status: 'queued',
                 createdAt: ago(waitedMs - offset),
+                ...started,
             }),
         );
         return run.id;
@@ -71,6 +76,42 @@ describe('AgentRunRepository when server and database are in different time zone
                     (Date.now() - found[0].createdAt.getTime()) / MINUTE,
                 );
                 expect(waitedMinutes).toBe(120);
+            },
+        );
+    });
+
+    describe('findStuckNonTerminal, with a limit of six hours', () => {
+        const found = async () =>
+            (await runs.findStuckNonTerminal(ago(6 * HOUR), 10)).map((run) => run.id);
+
+        it.each(SERVERS)(
+            'keeps a new run in the queue on a server in $place',
+            async ({ offset }) => {
+                await queuedRun(MINUTE, offset);
+
+                await expect(found()).resolves.toEqual([]);
+            },
+        );
+
+        it.each(SERVERS)(
+            'finds a run queued for eight hours on a server in $place',
+            async ({ offset }) => {
+                const id = await queuedRun(8 * HOUR, offset);
+
+                await expect(found()).resolves.toEqual([id]);
+            },
+        );
+
+        it.each(SERVERS)(
+            'goes by the start of a running run on a server in $place',
+            async ({ offset }) => {
+                await queuedRun(9 * HOUR, offset, { status: 'running', startedAt: ago(HOUR) });
+                const stuck = await queuedRun(9 * HOUR, offset, {
+                    status: 'running',
+                    startedAt: ago(8 * HOUR),
+                });
+
+                await expect(found()).resolves.toEqual([stuck]);
             },
         );
     });

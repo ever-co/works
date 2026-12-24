@@ -281,11 +281,12 @@ describe('AgentRunRepository — terminal transitions', () => {
                 String(sql).includes('status IN'),
             );
             expect(whereCall?.[1]?.statuses).toEqual(['queued', 'running']);
-            // COALESCE, because startedAt is NULL while queued — one predicate
-            // must cover both statuses or the queued half is never swept.
-            expect(
-                queryBuilder.andWhere.mock.calls.some(([sql]) => String(sql).includes('COALESCE')),
-            ).toBe(true);
+            // startedAt is NULL while queued — one predicate must cover both
+            // statuses or the queued half is never swept.
+            expect(queryBuilder.andWhere).toHaveBeenCalledWith(
+                '(run.startedAt <= :cutoff OR (run.startedAt IS NULL AND run.createdAt <= :queuedCutoff))',
+                { cutoff, queuedCutoff: cutoff },
+            );
             expect(queryBuilder.limit).toHaveBeenCalledWith(200);
         });
 
