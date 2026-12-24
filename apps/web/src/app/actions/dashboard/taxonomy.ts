@@ -1,6 +1,6 @@
 'use server';
 
-import { workAPI, Category, Tag, Collection } from '@/lib/api';
+import { workAPI, Category, Tag, Collection, TaxonomyEntryInput } from '@/lib/api';
 import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -9,7 +9,7 @@ import { getTranslations } from 'next-intl/server';
 
 // Category CRUD operations
 
-export async function createCategory(workId: string, data: Partial<Category>) {
+export async function createCategory(workId: string, data: TaxonomyEntryInput<Category>) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
@@ -44,7 +44,7 @@ export async function createCategory(workId: string, data: Partial<Category>) {
 export async function updateCategory(
     workId: string,
     categoryId: string,
-    data: Partial<Category>,
+    data: TaxonomyEntryInput<Category>,
     currentName?: string,
 ) {
     const user = await getAuthFromCookie();
@@ -213,7 +213,7 @@ export async function deleteTag(workId: string, tagId: string, currentName?: str
 
 // Collection CRUD operations
 
-export async function createCollection(workId: string, data: Partial<Collection>) {
+export async function createCollection(workId: string, data: TaxonomyEntryInput<Collection>) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
@@ -248,7 +248,7 @@ export async function createCollection(workId: string, data: Partial<Collection>
 export async function updateCollection(
     workId: string,
     collectionId: string,
-    data: Partial<Collection>,
+    data: TaxonomyEntryInput<Collection>,
     currentName?: string,
 ) {
     const user = await getAuthFromCookie();

@@ -24,6 +24,23 @@ export function readLocaleBundle(locale: string): AbstractIntlMessages {
     return readJson(locale) as AbstractIntlMessages;
 }
 
+type Tree = { [key: string]: string | Tree };
+
+function textsUnder(node: Tree, prefix: string): [path: string, text: string][] {
+    return Object.entries(node).flatMap(([key, value]) => {
+        const path = `${prefix}${key}`;
+        if (typeof value === 'string') {
+            return [[path, value] as [string, string]];
+        }
+        return textsUnder(value, `${path}.`);
+    });
+}
+
+/** Every text a locale has of its own, with its path from the root of the bundle. */
+export function textsOf(locale: string): [path: string, text: string][] {
+    return textsUnder(readLocaleBundle(locale) as Tree, '');
+}
+
 /**
  * The text at `key`, from the root of the bundle, as a page in `locale` reads it before any value
  * is filled in.
