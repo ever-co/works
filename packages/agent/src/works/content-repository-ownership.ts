@@ -2,8 +2,10 @@ import type { GitRepository } from '@ever-works/plugin';
 import type { SourceRepository, Work } from '../entities/work.entity';
 import {
     GITHUB_REPOSITORY_ID,
+    decideOwnRepositoryDeletion,
     decideRecordedRepositoryDeletion,
     failureCode,
+    type OwnRepositoryProof,
     type WebsiteRepositoryDeletionDecision,
     type WebsiteRepositoryOwnershipReads,
     type WebsiteRepositoryTarget,
@@ -24,7 +26,8 @@ import {
  *   - `works.dataRepositoryId` / `works.mainRepositoryId`, with the full name it was made under,
  *     written by the generators when their create call made the repository;
  *   - on Ever Works Git storage `sourceRepository.repositoryId`: the platform makes ONE
- *     repository for both roles there and never adopts an existing one.
+ *     repository for both roles there and never adopts an existing one. A Work from before that
+ *     id was stored goes by the name recorded then, in the platform's own organization only.
  *
  * A Work from before the two columns, on any other storage, has no record: its repositories are
  * never deleted with it.
@@ -128,21 +131,37 @@ export async function recordCreatedContentRepository(input: {
     }
 }
 
-/** Never throws: a read that fails keeps the repository. */
+/**
+ * `platformOrg` is the organization the platform creates its repositories in
+ * (`config.everWorks.git.getOrg()`). Never throws: a read that fails keeps the repository.
+ */
 export async function decideContentRepositoryDeletion(
     work: ContentRepositoryOwner,
     role: ContentRepositoryRole,
     reads: WebsiteRepositoryOwnershipReads,
+    platformOrg: string,
 ): Promise<WebsiteRepositoryDeletionDecision> {
     const target = contentRepositoryTarget(work, role);
     const recordedId = recordedContentRepositoryId(work, role);
     if (recordedId) {
         return decideRecordedRepositoryDeletion(target, recordedId, reads);
     }
+    if (isPlatformRepositoryWithoutId(work, target, platformOrg)) {
+        const proof: OwnRepositoryProof = {
+            isOwn: (identity) => sameFullName(identity.fullName, target.fullName),
+            expected: 'the repository the platform created for this Work',
+        };
+        return decideOwnRepositoryDeletion(target, proof, reads);
+    }
+
+    let whoCanDelete = 'you can delete it on GitHub yourself';
+    if (isInOrganization(target, platformOrg)) {
+        whoCanDelete = 'support can remove it';
+    }
     return {
         remove: false,
         target,
-        reason: 'nothing records that this Work created it, you can delete it on GitHub yourself',
+        reason: `nothing records that this Work created it, ${whoCanDelete}`,
         unanswered: await answersNothing(target, reads),
     };
 }
@@ -164,6 +183,22 @@ async function answersNothing(
 export function isInOrganization(target: WebsiteRepositoryTarget, organization: string): boolean {
     const name = organization.trim().toLowerCase();
     return name !== '' && target.owner.toLowerCase() === name;
+}
+
+/**
+ * The repository the platform made for this Work before it stored the id. An id that is there
+ * but no longer fits is not this case: it says the repository is another one.
+ */
+function isPlatformRepositoryWithoutId(
+    work: ContentRepositoryOwner,
+    target: WebsiteRepositoryTarget,
+    platformOrg: string,
+): boolean {
+    const source = work.sourceRepository;
+    if (!source || work.storageProvider !== EVER_WORKS_GIT_STORAGE) return false;
+    const hasId = (source.repositoryId ?? '').trim() !== '';
+    const isRecorded = sameFullName(`${source.owner}/${source.repo}`, target.fullName);
+    return !hasId && isRecorded && isInOrganization(target, platformOrg);
 }
 
 function sameFullName(recorded: string | null | undefined, fullName: string): boolean {

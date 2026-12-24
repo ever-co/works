@@ -80,6 +80,13 @@ export interface WebsiteRepositoryDeletionDecision {
     readonly usedByAnotherWork?: boolean;
 }
 
+/** What GitHub must answer for a name before the Work delete may remove that repository. */
+export interface OwnRepositoryProof {
+    isOwn(identity: GitRepositoryIdentity): boolean;
+    /** The repository meant, for the reason when GitHub answers another one. */
+    readonly expected: string;
+}
+
 export type ExistingWebsiteRepositoryDecision =
     /**
      * `proven`: this Work created it (recorded id, and GitHub answers it). Not proven: a Work from
@@ -160,17 +167,31 @@ export async function decideRecordedRepositoryDeletion(
     recordedId: string | null,
     reads: WebsiteRepositoryOwnershipReads,
 ): Promise<WebsiteRepositoryDeletionDecision> {
+    if (!recordedId) {
+        return {
+            remove: false,
+            target,
+            reason: 'this Work has no record of creating it (no GitHub id was recorded for that name), so it may be another Work’s',
+        };
+    }
+    const proof: OwnRepositoryProof = {
+        isOwn: (identity) => sameIdentity(identity, recordedId, target),
+        expected: `the repository this Work created (id ${recordedId})`,
+    };
+    return decideOwnRepositoryDeletion(target, proof, reads);
+}
+
+/** `remove: true` only when no other Work names `target` and GitHub answers what `proof` wants. */
+export async function decideOwnRepositoryDeletion(
+    target: WebsiteRepositoryTarget,
+    proof: OwnRepositoryProof,
+    reads: WebsiteRepositoryOwnershipReads,
+): Promise<WebsiteRepositoryDeletionDecision> {
     const keep = (reason: string): WebsiteRepositoryDeletionDecision => ({
         remove: false,
         target,
         reason,
     });
-
-    if (!recordedId) {
-        return keep(
-            'this Work has no record of creating it (no GitHub id was recorded for that name), so it may be another Work’s',
-        );
-    }
 
     let others: readonly string[];
     try {
@@ -194,9 +215,9 @@ export async function decideRecordedRepositoryDeletion(
             unanswered: true,
         };
     }
-    if (!sameIdentity(identity, recordedId, target)) {
+    if (!proof.isOwn(identity)) {
         return keep(
-            `GitHub answers ${identity.fullName} (id ${identity.id}) for it, not the repository this Work created (id ${recordedId}): renamed, transferred or replaced`,
+            `GitHub answers ${identity.fullName} (id ${identity.id}) for it, not ${proof.expected}: renamed, transferred or replaced`,
         );
     }
     return { remove: true, target };

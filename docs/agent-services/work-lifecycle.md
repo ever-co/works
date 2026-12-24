@@ -154,7 +154,17 @@ Repositories are found by name (`<slug>-data`, `<slug>`, `<slug>-website`, or th
 - No other Work uses that repository.
 - GitHub still answers that name with the recorded id.
 
-Otherwise the repository stays on GitHub, its name is in `kept_repositories` and in `message`, and the Work itself is still deleted. That is also the case for Works that generated their repositories before the record existed. The person can delete such a repository on GitHub.
+Otherwise the repository stays on GitHub, it is listed in `kept_repositories` and in `message`, and the Work itself is still deleted. That is also the case for Works that generated their repositories before the record existed.
+
+Ever Works Git storage has one exception. Only the platform can delete a repository there, and Works from before December 2026 have the name of their repository but not GitHub's id. For such a Work the repository is still deleted when it is the one recorded for the Work, it lives in the organization configured with `EVER_WORKS_CUSTOMERS_GITHUB_ORG`, and no other Work of any account names it as its data, main or website repository. An id that is recorded and does not match always keeps the repository.
+
+Each entry of `kept_repositories` has the `repository` (`owner/name`) and a `reason`:
+
+| Reason                 | Meaning                                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| `not_proven`           | Nothing proves that this Work created it. The person can delete it on GitHub.                   |
+| `used_by_another_work` | Another Work uses it.                                                                           |
+| `platform_storage`     | Not proven either, and it is in the platform's own organization, so only support can remove it. |
 
 Repository deletion errors for individual repositories are caught and logged but do not prevent the overall deletion from proceeding. Only `HttpException` errors are re-thrown.
 

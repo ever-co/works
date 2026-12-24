@@ -459,6 +459,188 @@ describe('WorkLifecycleService.deleteWork — the data and main repositories go 
 });
 
 /**
+ * Works on Ever Works Git storage from before the platform stored the id of the repository it
+ * made. Nobody but the platform can delete there, so the delete goes on for the repository
+ * recorded for the Work, in the configured organization, that no other Work names.
+ */
+describe('WorkLifecycleService.deleteWork — an older Work on Ever Works Git storage, without an id', () => {
+    const PLATFORM_ORG = 'bakery-cloud';
+    const REPOSITORY = { owner: PLATFORM_ORG, repo: 'marie-recipes' };
+    const FULL_NAME = 'bakery-cloud/marie-recipes';
+    const BOTH: DeleteWorkDto = {
+        delete_data_repository: true,
+        delete_markdown_repository: true,
+        delete_website_repository: false,
+    };
+    const configuredOrg = process.env.EVER_WORKS_CUSTOMERS_GITHUB_ORG;
+
+    beforeEach(() => {
+        process.env.EVER_WORKS_CUSTOMERS_GITHUB_ORG = 'Bakery-Cloud';
+    });
+
+    afterEach(() => {
+        if (configuredOrg === undefined) {
+            delete process.env.EVER_WORKS_CUSTOMERS_GITHUB_ORG;
+        } else {
+            process.env.EVER_WORKS_CUSTOMERS_GITHUB_ORG = configuredOrg;
+        }
+    });
+
+    function olderWork(
+        source: Record<string, unknown> = {},
+        repository = REPOSITORY,
+    ): Record<string, unknown> {
+        return {
+            ...directoryWork(),
+            slug: 'recipes',
+            owner: repository.owner,
+            storageProvider: 'ever-works-git',
+            dataRepositoryFullName: null,
+            dataRepositoryId: null,
+            mainRepositoryFullName: null,
+            mainRepositoryId: null,
+            websiteRepositoryFullName: null,
+            websiteRepositoryId: null,
+            sourceRepository: {
+                type: 'data_repo',
+                ...repository,
+                relatedRepositories: { data: repository, work: repository },
+                ...source,
+            },
+            getRepoOwner: () => repository.owner,
+            getDataRepo: () => repository.repo,
+            getMainRepo: () => repository.repo,
+            getWebsiteRepo: () => 'recipes-website',
+        };
+    }
+
+    function expectNothingRemoved(mocks: Mocks): void {
+        expect(mocks.dataGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.markdownGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
+    }
+
+    it('deletes the repository the platform made for it, once', async () => {
+        const { service, mocks } = makeService(olderWork());
+
+        const result = await service.deleteWork('w-dir', BOTH, user);
+
+        expect(mocks.workRepository.findOtherWorksResolvingToRepository).toHaveBeenCalledWith(
+            PLATFORM_ORG,
+            'marie-recipes',
+            'w-dir',
+        );
+        expect(mocks.dataGenerator.removeRepository).toHaveBeenCalledTimes(1);
+        expect(mocks.markdownGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(result.deleted_repositories).toEqual([FULL_NAME]);
+        expect(result).not.toHaveProperty('kept_repositories');
+    });
+
+    it('deletes it for "Delete markdown repository" alone, as before', async () => {
+        const { service, mocks } = makeService(olderWork());
+
+        const result = await service.deleteWork(
+            'w-dir',
+            { ...BOTH, delete_data_repository: false },
+            user,
+        );
+
+        expect(mocks.markdownGenerator.removeRepository).toHaveBeenCalledTimes(1);
+        expect(result.deleted_repositories).toEqual([FULL_NAME]);
+    });
+
+    it('keeps it once it lives under another owner, who can delete it on GitHub', async () => {
+        const claimed = { owner: 'marie', repo: 'marie-recipes' };
+        const { service, mocks } = makeService(olderWork({}, claimed));
+
+        const result = await service.deleteWork('w-dir', BOTH, user);
+
+        expectNothingRemoved(mocks);
+        expect(result.kept_repositories).toEqual([
+            { repository: 'marie/marie-recipes', reason: 'not_proven' },
+        ]);
+    });
+
+    it('keeps it when another Work names it', async () => {
+        const { service, mocks } = makeService(olderWork());
+        mocks.workRepository.findOtherWorksResolvingToRepository.mockResolvedValue(['w-ines']);
+
+        const result = await service.deleteWork('w-dir', BOTH, user);
+
+        expectNothingRemoved(mocks);
+        expect(result.kept_repositories).toEqual([
+            { repository: FULL_NAME, reason: 'used_by_another_work' },
+        ]);
+    });
+
+    it('keeps it when the other Works cannot be listed', async () => {
+        const { service, mocks } = makeService(olderWork());
+        mocks.workRepository.findOtherWorksResolvingToRepository.mockRejectedValue(
+            new Error('database is gone'),
+        );
+
+        const result = await service.deleteWork('w-dir', BOTH, user);
+
+        expectNothingRemoved(mocks);
+        expect(result.kept_repositories).toEqual([
+            { repository: FULL_NAME, reason: 'platform_storage' },
+        ]);
+    });
+
+    it.each(['9999', 'R_kg'])('keeps it when the recorded id %s does not fit', async (id) => {
+        const { service, mocks } = makeService(olderWork({ repositoryId: id }));
+
+        const result = await service.deleteWork('w-dir', BOTH, user);
+
+        expectNothingRemoved(mocks);
+        expect(result.kept_repositories).toEqual([
+            { repository: FULL_NAME, reason: 'platform_storage' },
+        ]);
+    });
+
+    it('keeps it when GitHub answers another repository for the name', async () => {
+        const { service, mocks } = makeService(olderWork());
+        mocks.gitFacade.getRepositoryIdentity.mockResolvedValue({
+            id: '4242',
+            fullName: 'ines/recipes',
+        });
+
+        const result = await service.deleteWork('w-dir', BOTH, user);
+
+        expectNothingRemoved(mocks);
+        expect(result.message).toContain('GitHub answers ines/recipes (id 4242)');
+    });
+
+    it('keeps a name derived from the slug, which another account can share', async () => {
+        const { service, mocks } = makeService({
+            ...olderWork({ relatedRepositories: { work: REPOSITORY } }),
+            getDataRepo: () => 'recipes-data',
+        });
+
+        const result = await service.deleteWork(
+            'w-dir',
+            { ...BOTH, delete_markdown_repository: false },
+            user,
+        );
+
+        expectNothingRemoved(mocks);
+        expect(result.kept_repositories).toEqual([
+            { repository: 'bakery-cloud/recipes-data', reason: 'platform_storage' },
+        ]);
+        expect(result.message).toContain('support can remove it');
+    });
+
+    it('goes by the configured organization, not by a fixed name', async () => {
+        process.env.EVER_WORKS_CUSTOMERS_GITHUB_ORG = 'another-cloud';
+        const { service, mocks } = makeService(olderWork());
+
+        await service.deleteWork('w-dir', BOTH, user);
+
+        expectNothingRemoved(mocks);
+    });
+});
+
+/**
  * Website repository ownership. A website repository is named after the slug, a slug is
  * unique per account only, and managed storage keeps every account's repositories — of every
  * environment — in one org, worked with the platform's token: two Works with the same slug

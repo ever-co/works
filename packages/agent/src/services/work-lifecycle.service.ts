@@ -3736,6 +3736,7 @@ export class WorkLifecycleService {
             work,
             role,
             this.repositoryOwnershipReads(work),
+            config.everWorks.git.getOrg(),
         );
         if (!decision.remove) {
             this.logQuietly(() =>
