@@ -585,6 +585,7 @@ export const fleetAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

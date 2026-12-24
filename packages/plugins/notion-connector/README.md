@@ -25,6 +25,10 @@ Capabilities: `connector`, `connector-notion`, `event-source`.
   long as the sweep reads at least one configured database. Edits made in a
   database that was left out are not read later, once the window has moved on:
   share every configured database with the integration before adding it.
+  The same holds when a database stops being shared in the middle of a long
+  sweep, even the only configured one: the pages read before that are kept,
+  the pull ends without an error, and the rest of that window is not read
+  later. Share it again, then run a backfill over that window.
   When none of the configured databases can be read, the pull fails and the
   same window is read again on the next pull, so nothing is lost while the
   databases are not shared yet. Any other failure (a refused token, a rate

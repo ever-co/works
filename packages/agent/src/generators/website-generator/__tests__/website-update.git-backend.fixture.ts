@@ -39,6 +39,21 @@ export class BareRemotes {
         runGit(['config', 'http.receivepack', 'true'], this.dir(repository));
     }
 
+    async exists(repository: Coordinates): Promise<boolean> {
+        return fs
+            .stat(this.dir(repository))
+            .then(() => true)
+            .catch(() => false);
+    }
+
+    deleteBranch(repository: Coordinates, branch: string): void {
+        runGit(['update-ref', '-d', `refs/heads/${branch}`], this.dir(repository));
+    }
+
+    defaultBranch(repository: Coordinates): string {
+        return runGit(['symbolic-ref', '--short', 'HEAD'], this.dir(repository));
+    }
+
     /** The branch a clone without a branch checks out, as a provider's default branch. */
     setDefaultBranch(repository: Coordinates, branch: string): void {
         runGit(['symbolic-ref', 'HEAD', `refs/heads/${branch}`], this.dir(repository));

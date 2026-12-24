@@ -55,7 +55,7 @@ Creates a new category. Requires editor access. Enforces unique names (case-inse
 
 **Returns:** `Promise<{ status: string; category: Category }>`
 
-#### `updateCategory(workId, categoryId, dto, userId)`
+#### `updateCategory(workId, categoryId, dto, userId, currentName?)`
 
 Updates an existing category by ID. Requires editor access.
 
@@ -66,7 +66,7 @@ Updates an existing category by ID. Requires editor access.
 
 **Returns:** `Promise<{ status: string; category: Category }>`
 
-#### `deleteCategory(workId, categoryId, userId)`
+#### `deleteCategory(workId, categoryId, userId, currentName?)`
 
 Removes a category by ID. Requires editor access.
 
@@ -95,6 +95,8 @@ Same CRUD pattern as categories. Collections support `name`, `description`, `ico
 ### ID Generation
 
 All taxonomy entities use slugified names as their IDs via `slugifyText(name)`. This ensures IDs are URL-friendly and match item references (items reference categories/tags by slugified ID).
+
+Names without Latin letters can share an ID (`""` or `-`). `update…` and `delete…` take the current name as the optional last argument `currentName` to find the right entry; `findTaxonomyEntry()` in `taxonomy-entry.ts` holds the rule. An ID that only one entry has needs no name.
 
 ### Duplicate Detection
 
@@ -139,6 +141,7 @@ This service does not directly emit events. Changes to taxonomy are persisted th
 | Duplicate name on create          | `BadRequestException`                        | 400         |
 | Duplicate name on update          | `BadRequestException`                        | 400         |
 | Entity not found on update/delete | `NotFoundException`                          | 404         |
+| Several entries share the ID      | `ConflictException`                          | 409         |
 | Insufficient permissions          | `ForbiddenException` (via ownership service) | 403         |
 
 ## Usage Examples
