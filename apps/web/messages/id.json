@@ -3053,7 +3053,8 @@
                 "openAgent": "Buka Agen ini",
                 "extraRepos": "Juga di",
                 "extraReposUpdateError": "Gagal memperbarui repositori tambahan",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Pesan tidak dapat dikirim. Coba lagi."
             },
             "recurring": {
                 "section": "Jadwal berulang",
@@ -7651,7 +7652,16 @@
                 "warningsTitle": "Selesai dengan Peringatan",
                 "viewDetails": "Lihat detail pembuatan",
                 "syncErrorLabel": "Kesalahan sinkronisasi",
-                "syncErrorTitle": "Sinkronisasi Konfigurasi Gagal"
+                "syncErrorTitle": "Sinkronisasi Konfigurasi Gagal",
+                "actions": {
+                    "configureAi": "Konfigurasikan penyedia AI",
+                    "connectGithub": "Hubungkan GitHub",
+                    "updateGit": "Ubah pengaturan Git",
+                    "viewBudgets": "Lihat penggunaan dan anggaran",
+                    "openPlugins": "Buka plugin"
+                },
+                "copy": "Salin kesalahan",
+                "copied": "Disalin!"
             }
         },
         "workList": {
@@ -8805,6 +8815,14 @@
                         "rowErrors": "Kesalahan per baris",
                         "rowError": "<strong>Baris {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Ekspor",
+                    "exporting": "Mengekspor…",
+                    "downloadingCsv": "Mengunduh CSV…",
+                    "downloadingExcel": "Mengunduh Excel…",
+                    "failed": "Ekspor gagal",
+                    "failedWith": "Ekspor gagal: {reason}"
                 }
             },
             "generator": {
@@ -10006,8 +10024,42 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Memuat status penyebaran...",
-                    "openWebsite": "Buka situs web"
+                    "loadingStatus": "Memuat status penerapan...",
+                    "openWebsite": "Buka situs web",
+                    "states": {
+                        "initializing": {
+                            "title": "Menyiapkan penerapan",
+                            "message": "Menyiapkan lingkungan penerapan."
+                        },
+                        "queued": {
+                            "title": "Dalam antrean",
+                            "message": "Menunggu alur kerja penerapan dimulai."
+                        },
+                        "building": {
+                            "title": "Sedang dibangun",
+                            "message": "Membangun image kontainer dan mengunggahnya ke registry."
+                        },
+                        "ready": {
+                            "title": "Berhasil diterapkan",
+                            "message": "Situs web Anda sudah aktif."
+                        },
+                        "error": {
+                            "title": "Penerapan gagal",
+                            "message": "Alur kerja penerapan berakhir dengan kesalahan. Lihat log GitHub Actions di repositori situs web untuk detailnya."
+                        },
+                        "canceled": {
+                            "title": "Penerapan dibatalkan",
+                            "message": "Penerapan dibatalkan."
+                        },
+                        "timeout": {
+                            "title": "Waktu penerapan habis",
+                            "message": "Penerapan memakan waktu terlalu lama. Klaster mungkin masih memprosesnya."
+                        },
+                        "unknown": {
+                            "title": "Status tidak diketahui",
+                            "message": "Belum ada penerapan terbaru."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Tidak Ada Penyedia Penyebaran",
@@ -10623,7 +10675,9 @@
                         "deleteConfirmInstruction": "Ketik \"{name}\" untuk mengonfirmasi. Tindakan ini tidak dapat dibatalkan.",
                         "deleteConfirmInput": "Nama dokumen",
                         "deleteCancel": "Batal",
-                        "deleteConfirm": "Hapus"
+                        "deleteConfirm": "Hapus",
+                        "duplicateFailed": "Tidak dapat menduplikat dokumen. Coba lagi.",
+                        "copyFailed": "Tidak dapat menyalin ke papan klip"
                     },
                     "search": {
                         "placeholder": "Cari dokumen Basis Pengetahuan…",
@@ -12307,7 +12361,8 @@
                     "showingOrgRepos": "Menampilkan repositori untuk {org}",
                     "errors": {
                         "fetchFailed": "Gagal memuat repositori"
-                    }
+                    },
+                    "noDescription": "Tidak ada deskripsi"
                 },
                 "chooseMode": {
                     "title": "Pilih Metode Impor",
@@ -13592,7 +13647,7 @@
                     "registered": "Terdaftar",
                     "missing_requirements": "Persyaratan belum terpenuhi",
                     "system": "Sistem",
-                    "no_template": "Tanpa templat",
+                    "no_template": "Tanpa template",
                     "unknown": "Tidak diketahui"
                 },
                 "domainTypes": {
@@ -15931,7 +15986,12 @@
             "increment": "Tambah",
             "decrement": "Kurang",
             "yes": "Ya",
-            "no": "Tidak"
+            "no": "Tidak",
+            "listLoadFailed": "Daftar ini tidak dapat dimuat. Coba lagi.",
+            "noMatches": "Tidak ada yang cocok dengan “{query}”",
+            "nothingToChoose": "Tidak ada pilihan",
+            "customValue": "Masukkan nilai khusus…",
+            "setValue": "Terapkan"
         },
         "theme": {
             "toggle": "Ubah tema",
@@ -16057,7 +16117,8 @@
                 "reading": "Membaca berkas…",
                 "truncated": "Menampilkan {size} pertama dari berkas ini.",
                 "unreadable": "Berkas ini tidak dapat dibaca."
-            }
+            },
+            "dropHint": "Lepaskan file atau folder untuk melampirkannya"
         },
         "uploadErrors": {
             "aborted": "Unggahan dibatalkan",

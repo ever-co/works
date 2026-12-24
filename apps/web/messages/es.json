@@ -3084,7 +3084,8 @@
                 "openAgent": "Abrir este Agente",
                 "extraRepos": "También en",
                 "extraReposUpdateError": "No se pudieron actualizar los repositorios adicionales",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "No se pudo enviar el mensaje. Inténtalo de nuevo."
             },
             "recurring": {
                 "section": "Programación recurrente",
@@ -7892,7 +7893,16 @@
                 "warningsTitle": "Completado con advertencias",
                 "viewDetails": "Ver detalles de generación",
                 "syncErrorLabel": "Error de sincronización",
-                "syncErrorTitle": "Error de sincronización de configuración"
+                "syncErrorTitle": "Error de sincronización de configuración",
+                "actions": {
+                    "configureAi": "Configurar el proveedor de IA",
+                    "connectGithub": "Conectar GitHub",
+                    "updateGit": "Cambiar los ajustes de Git",
+                    "viewBudgets": "Ver el uso y los presupuestos",
+                    "openPlugins": "Ir a los complementos"
+                },
+                "copy": "Copiar el error",
+                "copied": "¡Copiado!"
             }
         },
         "workList": {
@@ -9046,6 +9056,14 @@
                         "rowErrors": "Errores por fila",
                         "rowError": "<strong>Fila {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exportar",
+                    "exporting": "Exportando…",
+                    "downloadingCsv": "Descargando CSV…",
+                    "downloadingExcel": "Descargando Excel…",
+                    "failed": "La exportación falló",
+                    "failedWith": "La exportación falló: {reason}"
                 }
             },
             "generator": {
@@ -10247,8 +10265,42 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Cargando estado de implementación...",
-                    "openWebsite": "Abrir sitio web"
+                    "loadingStatus": "Cargando el estado del despliegue...",
+                    "openWebsite": "Abrir sitio web",
+                    "states": {
+                        "initializing": {
+                            "title": "Preparando el despliegue",
+                            "message": "Preparando el entorno de despliegue."
+                        },
+                        "queued": {
+                            "title": "En cola",
+                            "message": "Esperando a que empiece el flujo de trabajo de despliegue."
+                        },
+                        "building": {
+                            "title": "Compilando",
+                            "message": "Compilando la imagen del contenedor y subiéndola al registro."
+                        },
+                        "ready": {
+                            "title": "Desplegado correctamente",
+                            "message": "Tu sitio web ya está en línea."
+                        },
+                        "error": {
+                            "title": "El despliegue falló",
+                            "message": "El flujo de trabajo de despliegue terminó con un error. Consulta los detalles en los registros de GitHub Actions del repositorio del sitio web."
+                        },
+                        "canceled": {
+                            "title": "Despliegue cancelado",
+                            "message": "El despliegue se canceló."
+                        },
+                        "timeout": {
+                            "title": "El despliegue superó el tiempo límite",
+                            "message": "El despliegue tardó demasiado en terminar. Es posible que el clúster siga aplicando los cambios."
+                        },
+                        "unknown": {
+                            "title": "Estado desconocido",
+                            "message": "Todavía no hay despliegues recientes."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Sin Proveedor de Despliegue",
@@ -10864,7 +10916,9 @@
                         "deleteConfirmInstruction": "Escribe «{name}» para confirmar. Esta acción no se puede deshacer.",
                         "deleteConfirmInput": "Nombre del documento",
                         "deleteCancel": "Cancelar",
-                        "deleteConfirm": "Eliminar"
+                        "deleteConfirm": "Eliminar",
+                        "duplicateFailed": "No se pudo duplicar el documento. Inténtalo de nuevo.",
+                        "copyFailed": "No se pudo copiar al portapapeles"
                     },
                     "search": {
                         "placeholder": "Buscar documentos de la base de conocimiento…",
@@ -12579,7 +12633,8 @@
                     "showingOrgRepos": "Mostrando repositorios para {org}",
                     "errors": {
                         "fetchFailed": "Error al cargar repositorios"
-                    }
+                    },
+                    "noDescription": "Sin descripción"
                 },
                 "chooseMode": {
                     "title": "Elegir Método de Importación",
@@ -15930,7 +15985,12 @@
             "increment": "Incrementar",
             "decrement": "Decrementar",
             "yes": "Sí",
-            "no": "No"
+            "no": "No",
+            "listLoadFailed": "No se pudo cargar esta lista. Inténtalo de nuevo.",
+            "noMatches": "No hay resultados para «{query}»",
+            "nothingToChoose": "No hay nada que elegir",
+            "customValue": "Introduce un valor personalizado…",
+            "setValue": "Aplicar"
         },
         "theme": {
             "toggle": "Cambiar tema",
@@ -16056,7 +16116,8 @@
                 "reading": "Leyendo archivo…",
                 "truncated": "Se muestran los primeros {size} de este archivo.",
                 "unreadable": "No se pudo leer este archivo."
-            }
+            },
+            "dropHint": "Suelta archivos o una carpeta para adjuntarlos"
         },
         "uploadErrors": {
             "aborted": "Subida cancelada",

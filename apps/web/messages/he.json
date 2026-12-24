@@ -3084,7 +3084,8 @@
                 "openAgent": "פתח את הסוכן הזה",
                 "extraRepos": "גם במאגרים",
                 "extraReposUpdateError": "עדכון המאגרים הנוספים נכשל",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "לא ניתן לשלוח את ההודעה. נסה שוב."
             },
             "recurring": {
                 "section": "תדירות חוזרת",
@@ -7892,7 +7893,16 @@
                 "warningsTitle": "הושלם עם אזהרות",
                 "viewDetails": "הצג פרטי יצירה",
                 "syncErrorLabel": "שגיאת סנכרון",
-                "syncErrorTitle": "סנכרון התצורה נכשל"
+                "syncErrorTitle": "סנכרון התצורה נכשל",
+                "actions": {
+                    "configureAi": "הגדרת ספק AI",
+                    "connectGithub": "חבר GitHub",
+                    "updateGit": "עדכון הגדרות Git",
+                    "viewBudgets": "הצגת שימוש ותקציבים",
+                    "openPlugins": "מעבר לתוספים"
+                },
+                "copy": "העתקת השגיאה",
+                "copied": "הועתק!"
             }
         },
         "workList": {
@@ -9046,6 +9056,14 @@
                         "rowErrors": "שגיאות לפי שורה",
                         "rowError": "<strong>שורה {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "ייצוא",
+                    "exporting": "מייצא…",
+                    "downloadingCsv": "מוריד CSV…",
+                    "downloadingExcel": "מוריד Excel…",
+                    "failed": "הייצוא נכשל",
+                    "failedWith": "הייצוא נכשל: {reason}"
                 }
             },
             "generator": {
@@ -10247,8 +10265,42 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "טוען מצב הפעלה...",
-                    "openWebsite": "פתח אתר"
+                    "loadingStatus": "טוען את מצב הפריסה...",
+                    "openWebsite": "פתח אתר",
+                    "states": {
+                        "initializing": {
+                            "title": "מכין את הפריסה",
+                            "message": "סביבת הפריסה בהקמה."
+                        },
+                        "queued": {
+                            "title": "בתור",
+                            "message": "ממתין לתחילת תהליך העבודה של הפריסה."
+                        },
+                        "building": {
+                            "title": "בבנייה",
+                            "message": "תמונת הקונטיינר נבנית ומועלית למאגר התמונות."
+                        },
+                        "ready": {
+                            "title": "נפרס בהצלחה",
+                            "message": "האתר שלך באוויר."
+                        },
+                        "error": {
+                            "title": "הפריסה נכשלה",
+                            "message": "תהליך העבודה של הפריסה הסתיים בשגיאה. אפשר לראות את הפרטים ביומני GitHub Actions במאגר של האתר."
+                        },
+                        "canceled": {
+                            "title": "הפריסה בוטלה",
+                            "message": "הפריסה בוטלה."
+                        },
+                        "timeout": {
+                            "title": "תם הזמן שהוקצב לפריסה",
+                            "message": "הפריסה נמשכה זמן רב מדי. ייתכן שהאשכול עדיין מעדכן את הגרסה."
+                        },
+                        "unknown": {
+                            "title": "סטטוס לא ידוע",
+                            "message": "עדיין אין פריסות אחרונות."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "אין ספק פריסה",
@@ -10864,7 +10916,9 @@
                         "deleteConfirmInstruction": "הקלד \"{name}\" כדי לאשר. אי אפשר לבטל את הפעולה.",
                         "deleteConfirmInput": "שם המסמך",
                         "deleteCancel": "ביטול",
-                        "deleteConfirm": "מחק"
+                        "deleteConfirm": "מחק",
+                        "duplicateFailed": "לא ניתן לשכפל את המסמך. נסה שוב.",
+                        "copyFailed": "לא ניתן להעתיק ללוח"
                     },
                     "search": {
                         "placeholder": "חיפוש במסמכי מאגר הידע…",
@@ -12579,7 +12633,8 @@
                     "showingOrgRepos": "מציג מאגרים עבור {org}",
                     "errors": {
                         "fetchFailed": "נכשל בטעינת מאגרים"
-                    }
+                    },
+                    "noDescription": "אין תיאור"
                 },
                 "chooseMode": {
                     "title": "בחר שיטת ייבוא",
@@ -15930,7 +15985,12 @@
             "increment": "הגבר",
             "decrement": "הקטן",
             "yes": "כן",
-            "no": "לא"
+            "no": "לא",
+            "listLoadFailed": "לא ניתן היה לטעון את הרשימה. נסה שוב.",
+            "noMatches": "אין התאמות עבור „{query}”",
+            "nothingToChoose": "אין אפשרויות לבחירה",
+            "customValue": "הזן ערך מותאם אישית…",
+            "setValue": "החל"
         },
         "theme": {
             "toggle": "החלף נושא",
@@ -16056,7 +16116,8 @@
                 "reading": "קורא את הקובץ…",
                 "truncated": "מוצגים {size} הראשונים של הקובץ.",
                 "unreadable": "לא ניתן לקרוא את הקובץ."
-            }
+            },
+            "dropHint": "שחרר קבצים או תיקייה כדי לצרף אותם"
         },
         "uploadErrors": {
             "aborted": "ההעלאה בוטלה",
