@@ -18,6 +18,7 @@ import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
 import { failureWithoutReason, type FailureWithoutReason } from './answer-without-reason';
 import { gitProviderErrorKey } from './git-provider-error';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
+import { isRequestLimit } from './request-limit';
 
 export class ApiResponseError extends Error {
     constructor(
@@ -286,6 +287,11 @@ async function callApi<T>(
         const gitProviderKey = gitProviderErrorKey(errorDetails?.error);
         if (gitProviderKey) {
             errorMessage = (await getTranslations('dashboard.gitProvider'))(gitProviderKey);
+        }
+
+        if (isRequestLimit(response.status, errorMessage)) {
+            const tErrors = await getTranslations('anonymousAccount.save.errors');
+            errorMessage = tErrors('tooManyAttempts');
         }
 
         // Handle authentication errors
