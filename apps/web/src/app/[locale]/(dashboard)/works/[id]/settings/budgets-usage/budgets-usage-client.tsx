@@ -537,7 +537,7 @@ function PluginBudgetRow({
 
     return (
         <li className="py-3 flex flex-wrap items-center gap-3">
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-48">
                 <p dir="auto" className="text-sm text-text dark:text-text-dark truncate">
                     {budget.pluginId}
                 </p>
@@ -567,23 +567,25 @@ function PluginBudgetRow({
                 {tPlugin('allowOverageLabel')}
             </label>
 
-            <button
-                type="button"
-                onClick={handleSave}
-                disabled={disabled}
-                className="rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
-            >
-                {tPlugin('saveButton')}
-            </button>
-            <button
-                type="button"
-                onClick={() => onDelete(budget.id)}
-                disabled={disabled}
-                className="rounded-md border border-red-500/40 text-red-500 px-2 py-1.5 hover:bg-red-500/10 disabled:opacity-60"
-                aria-label={tPlugin('deleteAria')}
-            >
-                <Trash2 className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-3">
+                <button
+                    type="button"
+                    onClick={handleSave}
+                    disabled={disabled}
+                    className="rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
+                >
+                    {tPlugin('saveButton')}
+                </button>
+                <button
+                    type="button"
+                    onClick={() => onDelete(budget.id)}
+                    disabled={disabled}
+                    className="rounded-md border border-red-500/40 text-red-500 px-2 py-1.5 hover:bg-red-500/10 disabled:opacity-60"
+                    aria-label={tPlugin('deleteAria')}
+                >
+                    <Trash2 className="w-4 h-4" />
+                </button>
+            </div>
 
             <div className="basis-full empty:hidden">
                 <AmountChoice

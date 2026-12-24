@@ -25,6 +25,8 @@ export interface SubmitItemDto {
 	pay_and_publish_now?: boolean;
 	/** URL-friendly slug */
 	slug?: string;
+	/** Write over the item that already has this slug. Off by default: the new item gets the next free slug. */
+	replace_existing?: boolean;
 	/** Brand name */
 	brand?: string;
 	/** Brand logo URL */

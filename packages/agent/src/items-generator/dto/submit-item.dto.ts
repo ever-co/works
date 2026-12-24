@@ -117,6 +117,15 @@ export class SubmitItemDto implements ISubmitItemDto {
     @IsString()
     slug?: string;
 
+    @ApiPropertyOptional({
+        description:
+            'Set to true to change an item that exists: the item with this slug (or with the slug made from the name) is written over. The whole item is written, so read it first and send all of its fields: every field you leave out (tags, brand, images, the article) is lost. Without it, a new item never replaces another one and gets the next free slug, for example `atlas-2`.',
+        default: false,
+    })
+    @IsOptional()
+    @IsBoolean()
+    replace_existing?: boolean;
+
     @ApiPropertyOptional({ description: 'Brand name associated with the item', maxLength: 200 })
     @IsOptional()
     @IsString()

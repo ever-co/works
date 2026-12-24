@@ -3054,6 +3054,8 @@
                 "extraRepos": "追加のリポジトリ",
                 "extraReposUpdateError": "追加のリポジトリを更新できませんでした",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "削除されたアカウント",
+                "deletedAgentAuthor": "削除されたエージェント",
                 "postFailed": "メッセージを送信できませんでした。もう一度お試しください。"
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "エージェント",
                 "skill": "スキル",
                 "task": "タスク"
-            }
+            },
+            "notAvailable": "このテンプレートからはまだ開始できません。"
         },
         "catalogPage": {
             "title": "できること",
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Work エージェントの計画を作成しました",
                     "goalError": "ビルドリクエストをキューに追加できませんでした",
                     "goalCanceled": "Work エージェントのビルドリクエストをキャンセルしました",
-                    "cancelError": "ビルドリクエストをキャンセルできませんでした"
+                    "cancelError": "ビルドリクエストをキャンセルできませんでした",
+                    "numberNeeded": "{field}: {min} から {max} までの値を入力してください"
                 },
                 "statuses": {
                     "pending": "保留中",
@@ -6156,6 +6160,25 @@
                     "confirmed": "お支払いが確認されました。ありがとうございます。",
                     "settling": "お支払いを受け付けました。現在処理中のため、まもなくこのページに反映されます。",
                     "licenceBody": "{name} 商用ライセンスは、このお支払いに紐づけて記録されました。ご自身で運用するデプロイに適用され、このホスト型サービスのプランとクレジットは変わりません。"
+                },
+                "refusals": {
+                    "paidPlan": "有料プランは請求手続きで有効になり、ご自身で割り当てることはできません。",
+                    "changesOff": "この環境ではプランを変更できません。",
+                    "planNotFound": "プランが見つかりません。",
+                    "cardPaymentsOff": "この環境ではカード決済がまだ有効になっていません。",
+                    "packGone": "そのクレジットパックは現在ご利用いただけません。",
+                    "planNotForSale": "そのプランは購入できません。",
+                    "rechargeNeedsCard": "自動チャージを有効にする前に、支払い方法を追加してください。",
+                    "rechargeInvalid": "その自動チャージの設定は無効です。",
+                    "paygNeedsCard": "従量課金を有効にする前に、支払い方法を追加してください。",
+                    "capOutOfRange": "その月額上限は許可された範囲外です。",
+                    "seatsInUse": "すでに使用中のシート数を下回っています。",
+                    "seatsNotSold": "このプランでは追加シートを購入できません。",
+                    "nothingToCancel": "キャンセルできる有効なサブスクリプションがありません。",
+                    "alreadyEnded": "このサブスクリプションはすでに終了しています。",
+                    "noBillingAccount": "管理できる請求アカウントがまだありません。",
+                    "methodGone": "その支払い方法は利用できなくなりました。",
+                    "lastMethod": "有料プランでは、最後の支払い方法を削除する前に別の方法を追加してください。"
                 }
             },
             "usage": {
@@ -8227,7 +8250,8 @@
                     "article": "記事",
                     "extendedAnalysis": "拡張分析",
                     "sources": "ソース"
-                }
+                },
+                "notAWebAddress": "ウェブアドレスではないため、開きません。"
             },
             "history": {
                 "title": "生成履歴",
@@ -11939,7 +11963,8 @@
                 "ideaCreated": "アイデアを追加しました",
                 "submitError": "作成できませんでした。もう一度お試しください。",
                 "agentDraft": "エージェントの設定を開いています。完了すると作成されます。",
-                "taskDraft": "タスクの設定を開いています。完了すると作成されます。"
+                "taskDraft": "タスクの設定を開いています。完了すると作成されます。",
+                "attachmentsNotLinked": "{count, plural, other {# 件の添付ファイルをミッションにリンクできませんでした。ファイルはアップロードに保存されています。}}"
             },
             "cards": {
                 "ai": {
@@ -12468,6 +12493,7 @@
                 "objectiveLabel": "目的",
                 "objectivePlaceholder": "プラットフォームエンジニアリングチームとの有望なデモを 25 件予約する",
                 "targetLabel": "目標値 (任意)",
+                "targetInvalid": "1 以上の整数を入力するか、空欄のままにしてください。",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "デモ",
                 "channelsLabel": "チャネル (任意)",
@@ -13816,6 +13842,7 @@
             "confirmDisable": "無効化の確認",
             "cancel": "キャンセル",
             "missingRequiredFields": "必須フィールドが不足しています: {fields}",
+            "invalidNumbers": "有効な数値を入力してください: {fields}",
             "saveError": "設定の保存に失敗しました。もう一度お試しください。",
             "enableFirstToSave": "まずこのプラグインを有効にしてから設定を保存してください。",
             "goToPluginSettings": "プラグイン設定に移動",
@@ -13932,6 +13959,13 @@
                     "lastFired": "最終実行: {date}",
                     "delete": "トリガー {name} を削除"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works の顧客向け共有クラスター",
+                "internal": "Ever Works の内部クラスター（管理者のみ）",
+                "internalHint": "ウェブサイトのリポジトリは GitHub の ever-works 組織に置く必要があります。",
+                "own": "カスタム: ご自身の kubeconfig を貼り付け",
+                "ownHint": "ご自身の kubeconfig を下に貼り付けてください。"
             }
         },
         "templates": {
@@ -15997,7 +16031,8 @@
             "noMatches": "「{query}」に一致するものがありません",
             "nothingToChoose": "選択できる項目がありません",
             "customValue": "カスタム値を入力…",
-            "setValue": "設定"
+            "setValue": "設定",
+            "whichNumber": "どちらの数値ですか？"
         },
         "theme": {
             "toggle": "テーマの切り替え",

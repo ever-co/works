@@ -3054,6 +3054,8 @@
                 "extraRepos": "추가 저장소",
                 "extraReposUpdateError": "추가 저장소를 업데이트하지 못했습니다",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "삭제된 계정",
+                "deletedAgentAuthor": "삭제된 에이전트",
                 "postFailed": "메시지를 보내지 못했습니다. 다시 시도하세요."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "에이전트",
                 "skill": "스킬",
                 "task": "작업"
-            }
+            },
+            "notAvailable": "아직 이 템플릿으로 시작할 수 없습니다."
         },
         "catalogPage": {
             "title": "할 수 있는 일",
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Work 에이전트 계획이 준비되었습니다",
                     "goalError": "빌드 요청을 대기열에 추가하지 못했습니다",
                     "goalCanceled": "Work 에이전트 빌드 요청이 취소되었습니다",
-                    "cancelError": "빌드 요청을 취소하지 못했습니다"
+                    "cancelError": "빌드 요청을 취소하지 못했습니다",
+                    "numberNeeded": "{field}: {min}에서 {max} 사이의 값을 입력하세요"
                 },
                 "statuses": {
                     "pending": "대기 중",
@@ -6156,6 +6160,25 @@
                     "confirmed": "결제가 확인되었습니다. 감사합니다.",
                     "settling": "결제가 접수되었습니다. 아직 처리 중이며, 곧 이 페이지에 반영됩니다.",
                     "licenceBody": "{name} 상용 라이선스가 이 결제에 기록되었습니다. 직접 운영하는 배포에 적용되며, 이 호스팅 서비스의 플랜과 크레딧은 변경되지 않습니다."
+                },
+                "refusals": {
+                    "paidPlan": "유료 플랜은 결제를 통해 활성화되며 직접 지정할 수 없습니다.",
+                    "changesOff": "이 설치 환경에서는 플랜을 변경할 수 없습니다.",
+                    "planNotFound": "플랜을 찾을 수 없습니다.",
+                    "cardPaymentsOff": "이 설치 환경에서는 아직 카드 결제를 사용할 수 없습니다.",
+                    "packGone": "해당 크레딧 팩은 더 이상 제공되지 않습니다.",
+                    "planNotForSale": "해당 플랜은 구매할 수 없습니다.",
+                    "rechargeNeedsCard": "자동 충전을 켜기 전에 결제 수단을 추가하세요.",
+                    "rechargeInvalid": "해당 자동 충전 설정이 올바르지 않습니다.",
+                    "paygNeedsCard": "종량제를 켜기 전에 결제 수단을 추가하세요.",
+                    "capOutOfRange": "해당 월 한도가 허용 범위를 벗어났습니다.",
+                    "seatsInUse": "이미 사용 중인 좌석보다 적은 수입니다.",
+                    "seatsNotSold": "이 플랜에서는 추가 좌석을 구매할 수 없습니다.",
+                    "nothingToCancel": "취소할 활성 구독이 없습니다.",
+                    "alreadyEnded": "이 구독은 이미 종료되었습니다.",
+                    "noBillingAccount": "아직 관리할 결제 계정이 없습니다.",
+                    "methodGone": "해당 결제 수단은 더 이상 사용할 수 없습니다.",
+                    "lastMethod": "유료 플랜에서 마지막 결제 수단을 제거하기 전에 다른 결제 수단을 추가하세요."
                 }
             },
             "usage": {
@@ -8227,7 +8250,8 @@
                     "article": "기사",
                     "extendedAnalysis": "확장 분석",
                     "sources": "출처"
-                }
+                },
+                "notAWebAddress": "웹 주소가 아니어서 열리지 않습니다."
             },
             "history": {
                 "title": "생성 기록",
@@ -11939,7 +11963,8 @@
                 "ideaCreated": "아이디어를 추가했습니다",
                 "submitError": "만들 수 없습니다. 다시 시도해 주세요.",
                 "agentDraft": "에이전트 설정을 엽니다. 설정을 마치면 생성됩니다.",
-                "taskDraft": "작업 설정을 엽니다. 설정을 마치면 생성됩니다."
+                "taskDraft": "작업 설정을 엽니다. 설정을 마치면 생성됩니다.",
+                "attachmentsNotLinked": "{count, plural, other {첨부 파일 #개를 미션에 연결하지 못했습니다. 파일은 업로드에 그대로 저장되어 있습니다.}}"
             },
             "cards": {
                 "ai": {
@@ -12468,6 +12493,7 @@
                 "objectiveLabel": "목적",
                 "objectivePlaceholder": "플랫폼 엔지니어링 팀과 유망한 데모 25건 예약하기",
                 "targetLabel": "목푯값(선택 사항)",
+                "targetInvalid": "1 이상의 정수를 입력하거나 비워 두세요.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "데모",
                 "channelsLabel": "채널(선택 사항)",
@@ -13816,6 +13842,7 @@
             "confirmDisable": "비활성화 확인",
             "cancel": "취소",
             "missingRequiredFields": "누락된 필수 필드: {fields}",
+            "invalidNumbers": "올바른 숫자를 입력하세요: {fields}",
             "saveError": "설정 저장 실패. 다시 시도해 주세요.",
             "enableFirstToSave": "먼저 이 플러그인을 활성화한 후 설정을 저장하세요.",
             "goToPluginSettings": "플러그인 설정으로 이동",
@@ -13932,6 +13959,13 @@
                     "lastFired": "마지막 실행: {date}",
                     "delete": "트리거 {name} 삭제"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works 고객용 공유 클러스터",
+                "internal": "Ever Works 내부 클러스터(관리자 전용)",
+                "internalHint": "웹사이트 저장소는 GitHub의 ever-works 조직에 있어야 합니다.",
+                "own": "사용자 지정: 내 kubeconfig 붙여넣기",
+                "ownHint": "아래에 내 kubeconfig를 붙여넣으세요."
             }
         },
         "templates": {
@@ -15997,7 +16031,8 @@
             "noMatches": "“{query}”에 대한 일치 항목이 없습니다",
             "nothingToChoose": "선택할 항목이 없습니다",
             "customValue": "사용자 지정 값 입력…",
-            "setValue": "설정"
+            "setValue": "설정",
+            "whichNumber": "어느 숫자를 말씀하시나요?"
         },
         "theme": {
             "toggle": "테마 토글",

@@ -199,6 +199,15 @@ describe('SkillsService', () => {
         });
     });
 
+    describe('accountSlugOf', () => {
+        it('gives the slug asked for, else the one the title gives', () => {
+            expect(svc.accountSlugOf({ slug: 'harbor-notes', title: 'Anything' })).toBe(
+                'harbor-notes',
+            );
+            expect(svc.accountSlugOf({ title: 'Release Notes' })).toBe('release-notes');
+        });
+    });
+
     describe('update', () => {
         it('404s for cross-user', async () => {
             skills.findByIdAndUser.mockResolvedValueOnce(null);

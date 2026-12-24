@@ -395,17 +395,33 @@ export class AgentExportService {
      * counts these. An envelope the import refuses is not counted: it ends as an error instead.
      */
     async isImportSlugTaken(userId: string, envelope: AgentExportEnvelope): Promise<boolean> {
-        try {
-            this.assertValidEnvelope(envelope);
-        } catch {
+        const slug = this.accountImportSlugOf(envelope);
+        if (slug === null) {
             return false;
         }
         const conflict = await this.agents.findByUserIdAndSlug(
             userId,
             envelope.identity.scope,
-            importSlugOf(envelope),
+            slug,
         );
         return conflict !== null;
+    }
+
+    /**
+     * The slug an account import gives the envelope, or null when that import refuses it before
+     * it looks the slug up: an envelope that is not valid, or one that belonged to a Mission, an
+     * Idea or a Work, which an account import does not place.
+     */
+    accountImportSlugOf(envelope: AgentExportEnvelope): string | null {
+        try {
+            this.assertValidEnvelope(envelope);
+        } catch {
+            return null;
+        }
+        if (envelope.identity.scope !== AgentScope.TENANT) {
+            return null;
+        }
+        return importSlugOf(envelope);
     }
 
     async importOne(
