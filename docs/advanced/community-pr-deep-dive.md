@@ -37,7 +37,7 @@ The scheduler (via Trigger.dev or BullMQ) periodically calls `processAllWorks()`
 
 For each work, the service:
 
-1. Resolves the account and the name of the main repository (the one with the README). The data repository can be in another account.
+1. Resolves the account and the name of the main repository (the one with the README). The data repository can be in another account. Then the run goes on only with write access to the main repository: an import can reuse somebody else's README.
 2. Lists open PRs via `gitFacade.listPullRequests()` (up to 100 per batch).
 3. Filters out already-processed PRs using `state.processedPrNumbers` (a Set for O(1) lookups).
 

@@ -17,6 +17,7 @@ import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-work
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
 import { assertNotRepositoryWork, isRepositoryWork } from '../works/repository-work-guard';
 import { assertNotAppWork, isAppWork } from '../works/app-work-guard';
+import { recordedContentRepositoryId } from '../works/content-repository-ownership';
 
 const MAX_PROCESSED_PR_NUMBERS = 500;
 const MAX_CHANGE_CONTEXT_LENGTH = 50_000;
@@ -311,11 +312,42 @@ export class CommunityPrProcessorService {
         mainRepoOwner: string,
         dataRepoOwner: string,
     ): CommunityPrState {
-        const isSameAccount = mainRepoOwner.toLowerCase() === dataRepoOwner.toLowerCase();
-        if (state.repository || isSameAccount) {
+        if (state.repository || this.isSameAccount(mainRepoOwner, dataRepoOwner)) {
             return state;
         }
         return { ...state, processedPrNumbers: [], processedPrs: [] };
+    }
+
+    private isSameAccount(firstOwner: string, secondOwner: string): boolean {
+        return firstOwner.toLowerCase() === secondOwner.toLowerCase();
+    }
+
+    /**
+     * An import can take over somebody else's repository as the README of a Work, and GitHub lets
+     * anybody comment on a public one. So a README in another account than the data is answered
+     * only with write access to it.
+     *
+     * GitHub answers an App token "no" for every right, even the one to read. The README then
+     * counts as the Work's own when a create call of this Work made it.
+     */
+    private async mayAnswerPullRequests(
+        work: Work,
+        mainRepoOwner: string,
+        mainRepo: string,
+        gitOptions: GitFacadeOptions,
+    ): Promise<boolean> {
+        const repository = await this.gitFacade.getRepository(mainRepoOwner, mainRepo, gitOptions);
+        if (!repository) {
+            return false;
+        }
+        if (repository.permissions?.push) {
+            return true;
+        }
+        const areRightsReported = repository.permissions?.pull === true;
+        if (areRightsReported) {
+            return false;
+        }
+        return recordedContentRepositoryId(work, 'work') !== null;
     }
 
     async processAllWorks(
@@ -378,11 +410,27 @@ export class CommunityPrProcessorService {
             async () => {
                 const mainRepoOwner = work.getRepoOwner('work');
                 const mainRepo = work.getMainRepo();
+                const dataRepoOwner = work.getRepoOwner('data');
                 const gitOptions: GitFacadeOptions = {
                     userId: work.userId,
                     providerId: work.gitProvider,
                     workId: work.id,
                 };
+
+                if (!this.isSameAccount(mainRepoOwner, dataRepoOwner)) {
+                    const mayAnswer = await this.mayAnswerPullRequests(
+                        work,
+                        mainRepoOwner,
+                        mainRepo,
+                        gitOptions,
+                    );
+                    if (!mayAnswer) {
+                        this.logger.log(
+                            `Skipping community PR processing for work ${work.id}: no write access to ${mainRepoOwner}/${mainRepo}`,
+                        );
+                        return 0;
+                    }
+                }
 
                 const openPRs = await this.gitFacade.listPullRequests(
                     mainRepoOwner,
@@ -403,7 +451,7 @@ export class CommunityPrProcessorService {
                 const currentState = this.withoutForeignPullRequests(
                     storedState,
                     mainRepoOwner,
-                    work.getRepoOwner('data'),
+                    dataRepoOwner,
                 );
 
                 const shouldAutoClose =
