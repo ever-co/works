@@ -147,16 +147,16 @@ function gate() {
             return by.submitItem(work as never, { id: 'user-1' } as never, item as never);
         }
 
-        function remove(slug: string) {
-            return service.removeItem(
+        function remove(slug: string, by = service) {
+            return by.removeItem(
                 work as never,
                 { id: 'user-1' } as never,
                 { item_slug: slug } as never,
             );
         }
 
-        function feature(slug: string) {
-            return service.updateItem(
+        function feature(slug: string, by = service) {
+            return by.updateItem(
                 work as never,
                 { id: 'user-1' } as never,
                 { item_slug: slug, featured: true } as never,
@@ -301,6 +301,58 @@ function gate() {
             expect((await compass).status).toBe('success');
             expect(atlas.status).toBe('success');
             expect(publishedSlugs()).toEqual(['atlas', 'compass', 'globe']);
+        });
+
+        /**
+         * Holds Compass's submission between its add and its commit until `change` has taken back
+         * its refused push, and Compass's push until `change` is done.
+         */
+        async function submitCompassWhile(change: (by: ItemSubmissionService) => Promise<unknown>) {
+            const compassAdded = gate();
+            const tookBack = gate();
+            const changed = gate();
+            const compassService = makeService({
+                beforeCommit: async () => {
+                    compassAdded.open();
+                    await tookBack.passed;
+                },
+                beforePush: () => changed.passed,
+            });
+            const changeService = makeService({ afterReset: () => tookBack.open() });
+
+            const compass = submit('Compass', 'https://example.com/compass', compassService);
+            await compassAdded.passed;
+            const result = await change(changeService);
+            tookBack.open();
+            changed.open();
+            return { compass: await compass, result };
+        }
+
+        it('keeps an item another submission is writing while a refused removal is taken back', async () => {
+            await pushElsewhere(ATLAS);
+
+            const { compass, result } = await submitCompassWhile((by) => {
+                pushedFirst = [GLOBE];
+                return remove('atlas', by);
+            });
+
+            expect(compass.status).toBe('success');
+            expect((result as { status: string }).status).toBe('success');
+            expect(publishedSlugs()).toEqual(['compass', 'globe']);
+        });
+
+        it('keeps an item another submission is writing while a refused update is taken back', async () => {
+            await pushElsewhere(ATLAS);
+
+            const { compass, result } = await submitCompassWhile((by) => {
+                pushedFirst = [GLOBE];
+                return feature('atlas', by);
+            });
+
+            expect(compass.status).toBe('success');
+            expect((result as { status: string }).status).toBe('success');
+            expect(publishedSlugs()).toEqual(['atlas', 'compass', 'globe']);
+            expect(publishedItem('atlas')).toContain('featured: true');
         });
     },
 );

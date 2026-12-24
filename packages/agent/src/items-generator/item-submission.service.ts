@@ -529,29 +529,9 @@ export class ItemSubmissionService {
         this.logger.debug(`Removing item for work: ${work.slug}, item slug: ${itemSlug}`);
 
         try {
-            // Use work owner's credentials (they set up the repos)
-            // but use current user as committer for attribution
-            const workOwner = work.user as User;
-            const committer = work.resolveCommitter(user);
-
-            const repo = work.getDataRepo();
-            const owner = work.getRepoOwner();
-
-            // Clone or pull the data repository
-            const dest = await this.gitFacade.cloneOrPull(
-                {
-                    owner,
-                    repo,
-                    committer,
-                },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
+            return await this.inOwnDataCheckout(work, user, (dest) =>
+                this.removeInCheckout(work, user, removeItemDto, itemSlug, dest),
             );
-
-            return await this.removeInCheckout(work, user, removeItemDto, itemSlug, dest);
         } catch (error) {
             this.logger.error('Failed to remove item', error);
             return {
@@ -744,28 +724,9 @@ export class ItemSubmissionService {
         this.logger.debug(`Updating item metadata for work: ${work.slug}, item slug: ${itemSlug}`);
 
         try {
-            // Use work owner's credentials (they set up the repos)
-            // but use current user as committer for attribution
-            const workOwner = work.user as User;
-            const committer = work.resolveCommitter(user);
-
-            const repo = work.getDataRepo();
-            const owner = work.getRepoOwner();
-
-            const dest = await this.gitFacade.cloneOrPull(
-                {
-                    owner,
-                    repo,
-                    committer,
-                },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
+            return await this.inOwnDataCheckout(work, user, (dest) =>
+                this.updateInCheckout(work, user, updateItemDto, itemSlug, dest),
             );
-
-            return await this.updateInCheckout(work, user, updateItemDto, itemSlug, dest);
         } catch (error) {
             this.logger.error('Failed to update item metadata', error);
             return {

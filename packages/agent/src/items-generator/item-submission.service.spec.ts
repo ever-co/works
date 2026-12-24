@@ -1271,6 +1271,30 @@ describe('ItemSubmissionService', () => {
             expect(result.item_slug).toBe('missing');
         });
 
+        it('removes the item in a copy of the data repository of its own', async () => {
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue({ name: 'Tool A', slug: 'tool-a' }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            const result = await service.removeItem(
+                makeWork() as any,
+                makeUser() as any,
+                { item_slug: 'tool-a' } as any,
+            );
+
+            const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+            expect(result.status).toBe('success');
+            expect(clone.checkoutKey).toMatch(/^work:work-1:item-submission:/);
+            expect(gitFacade.removeLocalDir).toHaveBeenCalledWith(
+                'github',
+                'acme',
+                'best-tools-data',
+                clone.checkoutKey,
+            );
+        });
+
         it('returns error envelope when getItem returns null even after itemExists==true', async () => {
             const dataRepo = makeDataRepoMock({
                 itemExists: jest.fn().mockResolvedValue(true),
@@ -1664,6 +1688,32 @@ describe('ItemSubmissionService', () => {
 
             expect(result.status).toBe('error');
             expect(result.message).toContain("'missing' not found");
+        });
+
+        it('updates the item in a copy of the data repository of its own', async () => {
+            const item = { name: 'Tool A', slug: 'tool-a', source_url: 'https://example.com' };
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue(item),
+                updateItemMetadata: jest.fn().mockResolvedValue({ ...item, featured: true }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            const result = await service.updateItem(
+                makeWork() as any,
+                makeUser() as any,
+                { item_slug: 'tool-a', featured: true } as any,
+            );
+
+            const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+            expect(result.status).toBe('success');
+            expect(clone.checkoutKey).toMatch(/^work:work-1:item-submission:/);
+            expect(gitFacade.removeLocalDir).toHaveBeenCalledWith(
+                'github',
+                'acme',
+                'best-tools-data',
+                clone.checkoutKey,
+            );
         });
 
         it('returns error envelope when getItem rejects (caught → null)', async () => {
