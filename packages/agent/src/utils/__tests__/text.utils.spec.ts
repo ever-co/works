@@ -1,4 +1,6 @@
 import {
+    hasLetterOrDigit,
+    losesLettersInSlug,
     slugifyOrHash,
     slugifyText,
     stripHtmlTags,
@@ -81,6 +83,26 @@ describe('slugifyOrHash', () => {
     it('gives the same text the same slug, and another text another one', () => {
         expect(slugifyOrHash('メモ', 'item')).toBe(slugifyOrHash(' メモ ', 'item'));
         expect(slugifyOrHash('メモ', 'item')).not.toBe(slugifyOrHash('地図', 'item'));
+    });
+});
+
+describe('hasLetterOrDigit', () => {
+    it.each(['a', '7', 'メモ', 'مساعد', '™', '²'])('finds one in "%s"', (text) => {
+        expect(hasLetterOrDigit(text)).toBe(true);
+    });
+
+    it.each(['', '---', '…', '☕'])('finds none in "%s"', (text) => {
+        expect(hasLetterOrDigit(text)).toBe(false);
+    });
+});
+
+describe('losesLettersInSlug', () => {
+    it.each(['Отчёт 2026', '新しい AI', 'メモ', 'مساعد ٣'])('sees that "%s" does', (text) => {
+        expect(losesLettersInSlug(text)).toBe(true);
+    });
+
+    it.each(['Café 2', 'C++', 'Reviewer!', 'Atlas™', '☕ Coffee'])('leaves out "%s"', (text) => {
+        expect(losesLettersInSlug(text)).toBe(false);
     });
 });
 

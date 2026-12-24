@@ -18,6 +18,7 @@ import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnecti
 import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
+import { PluginSaveError } from '@/lib/plugin-save-error';
 
 // Security: `plugin.uiHints.setupLink.url` originates from an untrusted
 // plugin manifest and is typed as a plain string with no protocol
@@ -80,7 +81,7 @@ export function PluginSettingsInline({
         }) => {
             const result = await updatePluginSettings(plugin.pluginId, data);
             if (!result.success) {
-                throw new Error(result.error);
+                throw new PluginSaveError(result);
             }
 
             const validation = (result.data as Record<string, unknown>)?.validation as

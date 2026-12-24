@@ -139,6 +139,31 @@ describe('repoLink — never link a repository that was not provisioned', () => 
         );
     });
 
+    it('links the README under the account of the Work when the data was imported from another one', () => {
+        const work = managedWork({
+            slug: 'recipes',
+            owner: 'acme',
+            sourceRepository: {
+                url: 'https://github.com/acme/recipes',
+                owner: 'acme',
+                repo: 'recipes',
+                type: 'data_repo',
+                relatedRepositories: { data: { owner: 'acme', repo: 'recipes' } },
+            },
+            repositoryNames: {
+                data: 'acme/recipes',
+                markdown: 'marie/recipes',
+                website: 'marie/recipes-website',
+            },
+        } as Partial<Work>);
+
+        const links = repoLink(work, connection);
+
+        expect(links?.main).toBe('https://github.com/marie/recipes');
+        expect(links?.dataRepo).toBe('https://github.com/acme/recipes');
+        expect(links?.websiteRepo).toBeUndefined();
+    });
+
     it('encodes a path-traversal attempt in the slug exactly once', () => {
         // The original encoded `work.slug`, then encoded `"${encSlug}-data"`
         // again — double-escaping any slug that needed encoding at all.

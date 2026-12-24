@@ -185,7 +185,7 @@ export async function collectItemsFromWorkspace(workspacePath: string, logger?: 
 	try {
 		entries = await readdir(workspacePath);
 	} catch {
-		logger?.warn('Could not read workspace work');
+		logger?.warn('Could not read workspace folder');
 		return [];
 	}
 

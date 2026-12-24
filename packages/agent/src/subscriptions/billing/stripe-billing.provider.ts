@@ -1737,6 +1737,17 @@ function isStripeResourceMissing(error: unknown): boolean {
 }
 
 /**
+ * Only the text of a card error is written for the person who pays. Null for every other error. The
+ * client puts the id of the request in front of `message`, so the text comes from the raw answer.
+ */
+export function payerTextOf(error: unknown): string | null {
+    if (!(error instanceof Error)) return null;
+    const { type, raw } = error as Error & { type?: unknown; raw?: { message?: string } };
+    if (type !== 'StripeCardError') return null;
+    return raw?.message || null;
+}
+
+/**
  * Null when the error does not come from the provider's API. A lost connection carries no status,
  * and a fault on the provider's side (5xx) says nothing about the change either.
  */

@@ -3,6 +3,7 @@ import type { Agent } from '../entities/agent.entity';
 // Dependency-free helper (skills subpath): renders the one-line
 // `files: name (kind, size); …` manifest for a skill's companion files.
 import { renderSkillFileManifestLine } from '../skills/skill-invocation';
+import { attachedFileLines, attachedFilesBlock, type AttachedFile } from '../utils/attached-files';
 import { defuseFenceLookalikes, fenceUntrustedContent } from '../utils/untrusted-content';
 
 /**
@@ -111,8 +112,15 @@ export interface AssembleInput {
     kind: AgentRunKind;
     /** Filled when kind = task or chat. The Task body / new chat message. */
     immediateInput?: string;
+    /** The files sent with `immediateInput`. The Agent is told about them, not given them. */
+    attachedFiles?: readonly AttachedFile[];
     /** Conversation context for task / chat runs. Newest last. */
-    conversationContext?: Array<{ author: string; body: string; createdAt?: string }>;
+    conversationContext?: Array<{
+        author: string;
+        body: string;
+        createdAt?: string;
+        files?: readonly AttachedFile[];
+    }>;
     /** Resolved active skills (Phase 9 will source this from SkillBindingRepository.resolveActive). */
     skills?: Array<{
         slug: string;
@@ -406,6 +414,8 @@ export class PromptAssemblerService {
                             : input.immediateInput,
                     );
                 }
+                const files = attachedFilesBlock(input.attachedFiles);
+                if (files) parts.push(files);
                 const ctx = input.conversationContext ?? [];
                 if (ctx.length > 0) {
                     // Security (prompt-injection hardening): turns can come
@@ -425,6 +435,7 @@ export class PromptAssemblerService {
                         parts.push(
                             `<message index="${i}" author="${author}" at="${createdAt}">`,
                             body,
+                            ...turnFileLines(m.files),
                             '</message>',
                         );
                     });
@@ -436,6 +447,13 @@ export class PromptAssemblerService {
 }
 
 // ── Helpers ────────────────────────────────────────────────────────
+
+/** The files of an earlier message, for the end of its `<message>` block. */
+function turnFileLines(files: readonly AttachedFile[] | undefined): string[] {
+    const lines = attachedFileLines(files).map(neutralizeTurnField);
+    if (lines.length === 0) return [];
+    return ['Files sent with this message (names only, not their content):', ...lines];
+}
 
 /**
  * Phase-7 v1 token estimator — char-count / 4. Good enough for budget
