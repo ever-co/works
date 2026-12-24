@@ -70,6 +70,20 @@ function isSameItem(existing: ItemData, sent: ItemData): boolean {
     return isDeepStrictEqual(contentOf(existing), contentOf(sent));
 }
 
+/**
+ * Whether the item goes straight to the default branch rather than as a pull request.
+ * If create_pull_request is explicitly true, always create PR (no auto-merge)
+ * If create_pull_request is false/undefined and (pay_and_publish_now OR autoapproval), commit directly
+ */
+function publishesDirectly(submitItemDto: SubmitItemDto, config: IDataConfig | null): boolean {
+    const forceCreatePR = submitItemDto.create_pull_request === true;
+    if (forceCreatePR) {
+        return false;
+    }
+    const autoApproved = config?.autoapproval === true;
+    return Boolean(submitItemDto.pay_and_publish_now) || autoApproved;
+}
+
 @Injectable()
 export class ItemSubmissionService {
     private readonly logger = new Logger(ItemSubmissionService.name);
@@ -299,6 +313,17 @@ export class ItemSubmissionService {
         }
     }
 
+    /** The settings of the data repository checked out in `dest`, or none when they cannot be read. */
+    private async readDataConfig(dest: string): Promise<IDataConfig | null> {
+        const data = await DataRepository.create(dest);
+
+        // Get config to check autoapproval settings
+        return data.getConfig().catch((error) => {
+            this.logger.warn('Failed to get config, using defaults', error);
+            return null;
+        });
+    }
+
     /** Submit the item from `dest`, a checkout of the Work's data repository. */
     private async submitInCheckout(
         work: Work,
@@ -311,21 +336,11 @@ export class ItemSubmissionService {
         const owner = work.getRepoOwner();
 
         const data = await DataRepository.create(dest);
+        const config = await this.readDataConfig(dest);
 
-        // Get config to check autoapproval settings
-        const config: IDataConfig | null = await data.getConfig().catch((error) => {
-            this.logger.warn('Failed to get config, using defaults', error);
-            return null;
-        });
-
-        // Determine if we should create a PR or commit directly to main
-        // If create_pull_request is explicitly true, always create PR (no auto-merge)
-        // If create_pull_request is false/undefined and (pay_and_publish_now OR autoapproval), commit directly
         const forceCreatePR = submitItemDto.create_pull_request === true;
-        const shouldDirectCommit =
-            !forceCreatePR &&
-            (submitItemDto.pay_and_publish_now || (config && config.autoapproval === true));
-        const shouldCreatePR = forceCreatePR || !shouldDirectCommit;
+        const shouldDirectCommit = publishesDirectly(submitItemDto, config);
+        const shouldCreatePR = !shouldDirectCommit;
 
         this.logger.log(
             `Item submission mode: ${shouldDirectCommit ? 'direct commit to main' : 'create PR'}${forceCreatePR ? ' (forced by user)' : ''}`,
