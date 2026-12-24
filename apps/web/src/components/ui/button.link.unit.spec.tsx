@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
@@ -36,6 +37,33 @@ describe('a Button with a link inside', () => {
 
         fireEvent.click(link);
         expect(onFollow).toHaveBeenCalledTimes(1);
+    });
+
+    it('is one stop of the Tab key, and Enter follows it', async () => {
+        render(<Button asChild>{plansLink()}</Button>);
+
+        await userEvent.tab();
+        expect(document.activeElement).toBe(screen.getByRole('link', { name: 'See plans' }));
+        await userEvent.keyboard('{Enter}');
+        expect(onFollow).toHaveBeenCalledTimes(1);
+
+        await userEvent.tab();
+        expect(document.activeElement).toBe(document.body);
+    });
+
+    it('is passed over by the Tab key while disabled, and Enter does not follow it', async () => {
+        render(
+            <Button asChild disabled>
+                {plansLink()}
+            </Button>,
+        );
+
+        await userEvent.tab();
+        expect(document.activeElement).toBe(document.body);
+
+        screen.getByRole('link', { name: 'See plans' }).focus();
+        await userEvent.keyboard('{Enter}');
+        expect(onFollow).not.toHaveBeenCalled();
     });
 
     it.each([{ disabled: true }, { loading: true }])('cannot be followed with %o', (state) => {
