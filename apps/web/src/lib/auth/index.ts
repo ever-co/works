@@ -134,7 +134,8 @@ async function clearAuthCookieOnUnauthorized(
 // (ECONNREFUSED, ENOTFOUND, ETIMEDOUT, etc.). These are distinct from HTTP
 // error responses that arrive as ApiResponseError. When the API is unreachable
 // we treat the session as unauthenticated rather than crashing the render.
-function isNetworkError(error: unknown): boolean {
+/** Whether a call got no answer at all, as opposed to a refusal. */
+export function isNetworkError(error: unknown): boolean {
     return error instanceof TypeError && error.message === 'fetch failed';
 }
 
