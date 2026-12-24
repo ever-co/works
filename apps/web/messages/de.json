@@ -7084,6 +7084,7 @@
                 "test": "Testen",
                 "testOk": "OK: {count} Tools ({tools})",
                 "testFailed": "Verbindungstest fehlgeschlagen.",
+                "addFailed": "Die Verbindung konnte nicht hinzugefügt werden. Prüfen Sie die Adresse und die Zugangsdaten und versuchen Sie es erneut.",
                 "delete": "Löschen",
                 "form": {
                     "provider": "Verbindungstyp",
