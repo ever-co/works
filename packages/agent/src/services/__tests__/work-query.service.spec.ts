@@ -812,6 +812,21 @@ describe('WorkQueryService', () => {
             expect(listed.owner).toBe('acme');
         });
 
+        it('looks for the website repository in the account it is in', async () => {
+            const asked: string[] = [];
+            websiteRepositoryState.isInitialized.mockImplementation(async (work: Work) => {
+                asked.push(`${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`);
+                return true;
+            });
+
+            const { detail } = await readBoth(() =>
+                buildWork({ data: { owner: 'acme', repo: 'recipes' } }),
+            );
+
+            expect(asked).toEqual(['marie/recipes-website']);
+            expect(detail.websiteRepositoryInitialized).toBe(true);
+        });
+
         it('names every repository after the slug when none is recorded', async () => {
             const { detail, listed } = await readBoth(() => buildWork(null));
 

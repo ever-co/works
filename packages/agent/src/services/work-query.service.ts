@@ -123,7 +123,7 @@ export type WorkWithRole = Omit<Work, WorkMethods> & {
     repositoryNames: WorkRepositoryNames;
 } & WorkStatusProjectionDto;
 
-/** Read it before `owner` is replaced for the answer: the names are made from the stored one. */
+/** Made before `owner` is replaced for the answer: the names go by the stored one. */
 function repositoryNamesOf(work: Work): WorkRepositoryNames {
     const nameOf = (role: RepositoryRole, target: WebsiteRepositoryTarget): string | null => {
         if (!hasRepositoryRole(work, role)) return null;
@@ -325,11 +325,11 @@ export class WorkQueryService {
             const work = accessResult.work;
             await this.claimTransfers?.followCompletedTransfers(work);
             const repositoryNames = repositoryNamesOf(work);
-            work.owner = work.getRepoOwner();
             const websiteRepositoryInitialized = await this.websiteRepositoryState.isInitialized(
                 work,
                 user,
             );
+            work.owner = work.getRepoOwner();
             const latestDeployment = await this.workDeploymentRepository.findLatest(
                 work.id,
                 DeploymentEnvironment.PRODUCTION,
