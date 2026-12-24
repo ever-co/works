@@ -122,12 +122,29 @@ describe('InstallRunnersDialog', () => {
         const count = await screen.findByTestId('fleet-runners-install-count');
         expect(screen.getByText('up to 2')).toBeInTheDocument();
         fireEvent.change(count, { target: { value: '9' } });
-        expect(count).toHaveValue(2);
+        expect(count).toHaveDisplayValue('2');
         expect(screen.getByTestId('fleet-runners-install-name-0')).toHaveValue('build-01-1');
         expect(screen.getByTestId('fleet-runners-install-name-1')).toHaveValue('build-01-2');
         expect(screen.getByTestId('fleet-runners-install-submit')).toHaveTextContent(
             'Install 2 runners',
         );
+    });
+
+    it.each(['1,5', ''])('installs nothing while the count is "%s"', async (typed) => {
+        options.mockResolvedValue({ ok: true, data: opts() });
+        open();
+        const count = await screen.findByTestId('fleet-runners-install-count');
+        const submit = screen.getByTestId('fleet-runners-install-submit');
+        await waitFor(() => expect(submit).toBeEnabled());
+        fireEvent.change(count, { target: { value: typed } });
+
+        expect(count).toHaveDisplayValue(typed);
+        expect(submit).toBeDisabled();
+        expect(screen.getByRole('alert')).toHaveTextContent('Enter a whole number');
+
+        fireEvent.change(count, { target: { value: '2' } });
+        expect(submit).toBeEnabled();
+        expect(screen.queryByRole('alert')).toBeNull();
     });
 
     it('offers Service only (never the container mode in P1), and only the Windows service on Windows', async () => {

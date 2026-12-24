@@ -659,6 +659,7 @@
             "noRolesNotice": "我们为您选了一个起点，您可以随意更改。",
             "readOnlyNotice": "此操作需要由有权添加智能体的人来完成。",
             "provisionFailed": "无法开始设置您的智能体。请重试。",
+            "alreadyRunning": "您的智能体已在设置中。请等待约一分钟，然后刷新页面。",
             "lanes": {
                 "coordination": "协调",
                 "research": "研究",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "正在设置您的智能体…",
             "readyTitle": "您的智能体已准备就绪",
+            "partialHeadline": "部分智能体已准备就绪",
             "progress": "{done} / {total}",
             "hint": "大约需要一分钟。您可以继续操作，我们会在后台完成设置。",
             "meetThem": "认识您的智能体",
             "renamed": "已命名为 {finalName}，因为您已有 {requestedName}",
             "partialTitle": "已设置 {done} 个智能体，共 {total} 个",
-            "partialBody": "您的套餐还可容纳 {remaining} 个智能体。已创建的智能体可以开始工作了。",
+            "partialBody": "{count, plural, other {有 # 个智能体未能设置。}}已创建的智能体可以开始工作了。",
+            "seePlans": "查看套餐",
+            "noSeatsPartialBody": "您的套餐已没有空余席位。已创建的智能体可以开始工作了。如果套餐由其他人付费，请让对方添加席位。",
+            "noSeatsTitle": "您的套餐没有空余席位",
+            "noSeatsBody": "没有创建任何内容。您的套餐需要更多席位。如果套餐由其他人付费，请让对方添加席位。",
+            "backToTeam": "返回我的团队",
             "finishNow": "完成设置",
             "failedTitle": "无法设置您的智能体",
             "failedBody": "没有创建任何内容，因此也没有留下半成品。请重试，或者先继续，稍后在“智能体”中设置。",
@@ -2496,7 +2503,8 @@
                     "saved": "{provider} 的访问级别已保存",
                     "appliesNext": "更改将在此智能体下次调用工具时生效，不会重启任何内容。",
                     "blockedByExistingRule": "被现有规则阻止：{rules}。访问级别绝不会移除在此智能体上添加的规则。要使用此级别，请重新开启该工具。"
-                }
+                },
+                "savedNotShown": "更改已保存，但无法加载列表。请刷新页面查看。"
             },
             "messageAgent": "给 {agent} 发消息",
             "subTabsLabel": "智能体分区",
@@ -10420,6 +10428,7 @@
                     "label": "DOCX 查看器",
                     "loading": "正在渲染 Word 文档…",
                     "renderFailed": "无法内嵌渲染此 DOCX（{error}）。",
+                    "renderFailedWithoutReason": "无法内嵌渲染此 DOCX。",
                     "tooLargeTitle": "DOCX 过大，无法内嵌预览",
                     "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Word 中打开。",
                     "download": "下载 DOCX"
@@ -10428,6 +10437,7 @@
                     "label": "电子表格查看器",
                     "loading": "正在渲染电子表格…",
                     "renderFailed": "无法内嵌渲染此 XLSX（{error}）。",
+                    "renderFailedWithoutReason": "无法内嵌渲染此 XLSX。",
                     "tooLargeTitle": "电子表格过大，无法内嵌预览",
                     "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Excel 中打开。",
                     "download": "下载 XLSX",
@@ -10482,6 +10492,7 @@
                     "loading": "正在加载引用…",
                     "missing": "在此知识库中找不到引用“{raw}”。",
                     "error": "无法解析引用（{error}）。",
+                    "errorWithoutReason": "无法解析引用。",
                     "open": "打开文档",
                     "citedLabel": "引用："
                 },
@@ -10741,8 +10752,11 @@
                         "placeholder": "此文档还没有提交。",
                         "placeholderDescription": "下一次编辑生效后，Git 镜像后台任务会填充此列表。如果一直如此，可能是后端接口仍在发布中，后续进展请关注 EW-732。",
                         "restore": "恢复",
+                        "restoreQuestion": "要用此版本替换当前文本吗？尚未出现在此列表中的文本将会丢失。",
                         "restored": "已恢复",
+                        "restoredNote": "文档现在是此版本的文本。",
                         "failed": "恢复失败",
+                        "loadFailed": "无法加载历史记录。请关闭此窗口并重新打开以重试。",
                         "close": "关闭"
                     }
                 },
@@ -14293,6 +14307,8 @@
             "resetToDefaults": "重置为默认值",
             "resetConfirm": "这将清除所有 Work 特定覆盖。设置将回退到用户级值。",
             "resetSuccess": "设置已重置为默认值",
+            "resetError": "无法重置设置。请重试。",
+            "resetCouldNotLoad": "由于无法在此服务器上加载此插件，设置未重置。请告知此安装的运维人员。",
             "cancel": "取消",
             "clickToConfigure": "点击配置",
             "changeModels": "更改",
@@ -15765,7 +15781,8 @@
             "submit": "添加到允许列表",
             "required": "软件包名称和版本范围为必填项。",
             "empty": "允许列表目前为空。请在上方添加软件包。",
-            "confirmRemove": "要从允许列表中移除“{name}”吗？"
+            "confirmRemove": "要从允许列表中移除“{name}”吗？",
+            "changeFailed": "无法更改允许列表。请重试。"
         }
     },
     "layout": {

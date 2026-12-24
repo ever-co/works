@@ -165,6 +165,7 @@ export class ActivityLogRepository {
          * previously multiplied the row budget.
          */
         actionType?: ActivityActionType | ActivityActionType[];
+        dateFrom?: Date;
         dateTo?: Date;
         limit?: number;
         offset?: number;
@@ -187,6 +188,9 @@ export class ActivityLogRepository {
                     actionType: options.actionType,
                 });
             }
+        }
+        if (options.dateFrom) {
+            qb.andWhere('activity.createdAt >= :dateFrom', { dateFrom: options.dateFrom });
         }
         if (options.dateTo) {
             qb.andWhere('activity.createdAt <= :dateTo', { dateTo: options.dateTo });

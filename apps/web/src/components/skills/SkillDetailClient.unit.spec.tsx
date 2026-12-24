@@ -60,3 +60,15 @@ it.each([
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toBe(text);
 });
+
+it('draws the icon of the chosen type inside the "Bind to" field', () => {
+    const { container } = render(<SkillDetailClient skill={SKILL} initialBindings={[]} />);
+    const field = container.querySelector('#skill-binding-target-type') as HTMLElement;
+    expect(field.querySelector('.lucide-building-2')).not.toBeNull();
+
+    fireEvent.click(field);
+    fireEvent.click(screen.getByRole('option', { name: 'agent' }));
+
+    expect(field.querySelector('.lucide-bot')).not.toBeNull();
+    expect(field.querySelector('.lucide-building-2')).toBeNull();
+});

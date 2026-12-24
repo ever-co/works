@@ -25,7 +25,7 @@ import {
 
 @SubCommand({
     name: 'generate',
-    description: 'Generate data and create a repository for a work',
+    description: 'Generate data and create a repository for a Work',
 })
 export class GenerateSubCommand extends CommandRunner {
     constructor(
@@ -68,7 +68,7 @@ export class GenerateSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -151,7 +151,7 @@ export class GenerateSubCommand extends CommandRunner {
                     console.log(
                         chalk.gray('  • Use ') +
                             chalk.cyan('work list') +
-                            chalk.gray(' to see your works'),
+                            chalk.gray(' to see your Works'),
                     );
                 }
             } catch (error) {
@@ -159,7 +159,7 @@ export class GenerateSubCommand extends CommandRunner {
                 throw error;
             }
         } catch (error) {
-            handleCliError(error, 'Failed to generate work content');
+            handleCliError(error, 'Failed to generate Work content');
             process.exit(1);
         }
     }
@@ -222,7 +222,7 @@ export class GenerateSubCommand extends CommandRunner {
                     setTimeout(checkStatus, POLL_INTERVAL);
                 }
             } catch (error) {
-                spinner.fail('Failed to fetch work status');
+                spinner.fail('Failed to fetch Work status');
                 console.error(chalk.red('Error details:'), error);
                 spinner.stop();
             }

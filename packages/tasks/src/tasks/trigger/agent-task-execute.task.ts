@@ -25,7 +25,7 @@ import {
     type LoopAttemptSample,
 } from '@ever-works/agent/agents';
 import { config } from '@ever-works/agent/config';
-import { neutralizeUntrustedLine } from '@ever-works/agent/utils';
+import { attachedFilesBlock, neutralizeUntrustedLine } from '@ever-works/agent/utils';
 import {
     isAgentReviewRunScope,
     resolveAcceptanceChecks,
@@ -637,6 +637,17 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                       labels: taskRow.labels,
                   })
                 : `Task ${payload.taskId}`;
+            // Best-effort: a Task whose files can't be read runs with its brief alone.
+            let inputFilesBlock: string | null = null;
+            if (!reviewRun) {
+                try {
+                    const files = await tasks.describeInputFiles(payload.userId, payload.taskId);
+                    inputFilesBlock = attachedFilesBlock(files, 'task');
+                } catch (error) {
+                    const reason = error instanceof Error ? error.message : String(error);
+                    triggerLogger.warn(`Task files skipped for run ${claimedRunId}: ${reason}`);
+                }
+            }
             // Review feedback reaches the next run — the findings reviewers
             // recorded since the Task's last finished run, CLAIMED for this
             // run over the RPC proxy (the same reader the fleet planner uses):
@@ -684,7 +695,9 @@ export const agentTaskExecuteTask = task<'agent-task-execute', AgentTaskExecuteP
                       'You were dispatched as a CODE REVIEWER for this Task, not as its implementer. Do not change anything.',
                       'Your review assignment — the pull request diff and the CI verdict — follows as the next message. Record your verdict with the one tool this run has.',
                   ].join('\n')
-                : [taskBrief, reviewFeedbackBlock, preCheckBlock].filter(Boolean).join('\n\n');
+                : [taskBrief, inputFilesBlock, reviewFeedbackBlock, preCheckBlock]
+                      .filter(Boolean)
+                      .join('\n\n');
 
             const scopeContext = taskRow
                 ? `Task scope: mission=${taskRow.missionId ?? 'none'}, idea=${taskRow.ideaId ?? 'none'}, work=${taskRow.workId ?? 'none'}`
