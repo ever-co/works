@@ -899,7 +899,7 @@
                         "description": "使用您自己的 API 密钥，通过 OpenRouter 调用 AI。"
                     },
                     "claude-code": {
-                        "description": "通过 Claude Code CLI 使用 Anthropic Claude。OAuth Token 会使用您的 Pro/Max 订阅，不按 token 另外收费。"
+                        "description": "通过 Claude Code CLI 使用 Anthropic Claude。OAuth 令牌会使用您的 Pro/Max 订阅，不按令牌另外收费。"
                     },
                     "codex": {
                         "description": "通过设备认证登录，使用 OpenAI Codex CLI。"
@@ -6963,7 +6963,7 @@
                 "loadError": "部分费用数据无法加载。请刷新页面重试。",
                 "loading": "加载中…",
                 "empty": "此时段内没有支出。",
-                "cacheHitNote": "未显示缓存命中率：计量流程尚未记录缓存读取 token。",
+                "cacheHitNote": "未显示缓存命中率：计量流程尚未记录缓存读取令牌。",
                 "window": {
                     "label": "报告时段",
                     "days": "{days} 天"
@@ -10514,7 +10514,7 @@
                     "emptyTags": "无标签",
                     "emptyDescription": "无描述",
                     "wordCount": "{count, plural, other {# 个词}}",
-                    "tokenCount": "{count, plural, other {# 个 token}}",
+                    "tokenCount": "{count, plural, other {# 个令牌}}",
                     "sources": {
                         "user": "用户",
                         "agent": "智能体",
@@ -17139,7 +17139,7 @@
                 "title": "迄今的操作",
                 "costUnknown": "费用未知",
                 "sessionTotalOnly": "仅会话总计",
-                "cost": "约 {tokens} token · {cost}",
+                "cost": "约 {tokens} 个令牌 · {cost}",
                 "notDelivered": "未送达",
                 "pending": "正在发送…",
                 "resend": "重新发送",
@@ -17299,8 +17299,8 @@
                 "containerNoDocker": "需要在 {name} 上安装 Docker",
                 "sharedFolders": "共享文件夹（链接，而非复制）",
                 "sharedFoldersNote": "来源工作副本中被 git 忽略的文件夹（例如 node_modules）会链接到新工作树中。",
-                "cost": "占用 {name} 上的磁盘空间。不消耗 token 或积分。",
-                "costWithSize": "占用 {name} 上的磁盘空间（约 {size}）。不消耗 token 或积分。",
+                "cost": "占用 {name} 上的磁盘空间。不消耗令牌或积分。",
+                "costWithSize": "占用 {name} 上的磁盘空间（约 {size}）。不消耗令牌或积分。",
                 "cancel": "取消",
                 "create": "创建",
                 "creating": "正在创建…",
@@ -17373,7 +17373,7 @@
             },
             "usage": {
                 "title": "用量将随 {epic} 推出。",
-                "body": "您的计算机的消耗（按会话和按计算机统计的 token 与费用）将显示在这里。Fleet 中心本身不消耗 token 或积分。",
+                "body": "您的计算机的消耗（按会话和按计算机统计的令牌与费用）将显示在这里。Fleet 中心本身不消耗令牌或积分。",
                 "switchedOff": "此部署已关闭用量。"
             },
             "session": {
@@ -17498,7 +17498,7 @@
             "computers": {
                 "heading": "计算机",
                 "count": "{total, plural, other {# 台计算机}} · {online} 台在线",
-                "spendsNothing": "不消耗 token 或积分",
+                "spendsNothing": "不消耗令牌或积分",
                 "checked": "检查于 {time}",
                 "lastSeen": "最后在线 {time}",
                 "neverChecked": "从未签到",
@@ -17992,7 +17992,7 @@
                 "unsupportedKind": "此类节点暂不支持计划。",
                 "emptyTitle": "{computer} 上没有任何计划",
                 "emptyExample": "例如：每个工作日 02:00 运行测试，或每 30 分钟拉取一次所有工作副本。",
-                "noCredits": "命令计划在您的计算机上运行，不消耗模型 token，也不消耗积分。"
+                "noCredits": "命令计划在您的计算机上运行，不消耗模型令牌，也不消耗积分。"
             },
             "glyphs": {
                 "active": "活跃",
@@ -18077,7 +18077,7 @@
                 "next": "下次：",
                 "twoZones": "{computer}（您的时间 {viewer}）",
                 "runsAs": "以机器所有者身份在其登录 Shell 中运行。无法输入。",
-                "noCredits": "不消耗模型 token，也不消耗积分。",
+                "noCredits": "不消耗模型令牌，也不消耗积分。",
                 "sandbox": "这些是真实的机器，不是沙盒。",
                 "cancel": "取消",
                 "create": "创建",
@@ -18144,7 +18144,7 @@
         "commands": {
             "title": "运行命令",
             "sandbox": "这些是真实的机器，不是沙盒。命令会以您的身份在您的登录 Shell 中运行。",
-            "costNote": "运行命令不消耗模型 token，也不消耗积分。",
+            "costNote": "运行命令不消耗模型令牌，也不消耗积分。",
             "stop": "停止",
             "composer": {
                 "label": "命令",
@@ -18323,7 +18323,7 @@
                 "submit": "启动会话",
                 "starting": "正在启动…",
                 "cancel": "取消",
-                "costOwner": "此会话使用您在 {node} 上自己的 {provider} 登录。Ever Works 不会为此收取 token 费用。",
+                "costOwner": "此会话使用您在 {node} 上自己的 {provider} 登录。Ever Works 不会为此收取令牌费用。",
                 "costShell": "{node} 上的 Shell，使用您自己的登录。不收取任何费用。",
                 "costAgent": "{agent} 在 {node} 上隔离运行，使用自己的配置，绝不使用您的配置。本次运行及其费用会显示在“活动 → 运行”中。",
                 "noConsent": "要使用所有者会话，{node} 需要 --manage。",
@@ -18486,7 +18486,7 @@
                 "fromScreen": "根据屏幕内容",
                 "shell": "Shell：无智能体状态",
                 "notifyReplaced": "您自己的 Codex notify 命令不会在此会话中运行",
-                "noTokens": "获取状态不消耗模型 token"
+                "noTokens": "获取状态不消耗模型令牌"
             },
             "hookHealth": {
                 "badToken": "{node} 上有程序正在使用无效令牌向钩子端点发送请求（最近一分钟 {count} 次）",
@@ -19722,20 +19722,20 @@
             "payerNote": "标价：使用按量付费密钥时的费用。实际由机器自身的登录账户支付，Ever Works 未收取任何费用。",
             "chip": {
                 "cost": "{cost} · 标价",
-                "tokensOnly": "仅 token · {tokens}",
-                "tokensOnlyModel": "仅 token · {model} · {tokens}"
+                "tokensOnly": "仅令牌 · {tokens}",
+                "tokensOnlyModel": "仅令牌 · {model} · {tokens}"
             },
             "receipt": {
                 "line": "{computer} 上的模型工作 · 按标价 {cost}（v{version}）· 输入 {in} · 输出 {out} · 缓存 {cache}",
-                "lineTokensOnly": "{computer} 上的模型工作 · 仅 token · 输入 {in} · 输出 {out} · 缓存 {cache}",
-                "unknownModels": "不在价目表中（仅 token，无金额）：{models}"
+                "lineTokensOnly": "{computer} 上的模型工作 · 仅令牌 · 输入 {in} · 输出 {out} · 缓存 {cache}",
+                "unknownModels": "不在价目表中（仅令牌，无金额）：{models}"
             },
             "overview": {
                 "title": "用量",
                 "loading": "正在加载用量…",
                 "line": "7 天用量 · {cost} · 扫描已开启 · 上次扫描 {age} 前",
                 "lineNoScan": "7 天用量 · {cost} · 扫描已开启 · 尚未扫描",
-                "tokensOnly": "仅 token",
+                "tokensOnly": "仅令牌",
                 "offline": "离线",
                 "catchingUp": "正在补扫 · 已扫描 {pct}%",
                 "open": "打开用量",
@@ -19751,10 +19751,10 @@
                     "d30": "30 天",
                     "d90": "90 天"
                 },
-                "totals": "按标价 {cost} · {tokens} 个 token · {requests} 次请求",
+                "totals": "按标价 {cost} · {tokens} 个令牌 · {requests} 次请求",
                 "topModel": "使用最多的模型 {model}",
-                "tokensOnly": "仅 token",
-                "unknownModels": "不含未知模型（{models}）的 {count} 次请求：仅 token",
+                "tokensOnly": "仅令牌",
+                "unknownModels": "不含未知模型（{models}）的 {count} 次请求：仅令牌",
                 "excludedNodes": "未显示：您无权查看的 {count, plural, other {# 台计算机}}",
                 "otherHidden": "未显示：在不属于您的计算机上、并非从 Ever Works 启动的会话",
                 "priceList": "按模型标价 v{version} 计价。",
@@ -19794,7 +19794,7 @@
             "agent": {
                 "title": "按计算机统计的 Fleet 工作：过去 30 天，按标价",
                 "row": "{cost} · {requests} 次请求",
-                "tokensOnly": "仅 token",
+                "tokensOnly": "仅令牌",
                 "none": "过去 30 天内没有统计到此智能体的 Fleet 工作。",
                 "error": "无法加载 Fleet 用量：{hint}"
             },
@@ -19815,7 +19815,7 @@
                 "out": "输出",
                 "cacheRead": "缓存读取",
                 "cacheWrite": "缓存写入",
-                "perMillion": "每百万 token 的美元价格，按各提供商公布的按量付费费率计算。"
+                "perMillion": "每百万令牌的美元价格，按各提供商公布的按量付费费率计算。"
             }
         },
         "runners": {
