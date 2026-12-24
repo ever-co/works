@@ -576,6 +576,12 @@ export class AccountExportService {
             );
 
             const data = await DataRepository.create(dest);
+            if (await data.holdsNothing()) {
+                if (hasRepositoryRole(dir, 'data')) {
+                    unread.foundEmptyRepository(dir.slug);
+                }
+                return empty;
+            }
             const owner = `Work ${dir.slug}`;
             const readPart = <T>(
                 reading: Promise<T>,
@@ -630,6 +636,11 @@ export class AccountExportService {
                     { section: 'comparisons', workSlug: dir.slug, slug: comp.slug },
                 );
                 exportedComparisons.push({ ...comp, markdown: md } as ExportedComparison);
+            }
+            if (await data.holdsNothing()) {
+                throw new Error(
+                    `the checkout of ${repoOwner}/${dataRepo} was removed while it was read`,
+                );
             }
 
             return {

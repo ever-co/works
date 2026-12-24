@@ -41,6 +41,7 @@ describe('AccountExportWorkContentSource over a real backup ref', () => {
 
     function makeData(overrides: Record<string, jest.Mock> = {}) {
         return {
+            holdsNothing: jest.fn().mockResolvedValue(false),
             getItems: jest.fn().mockResolvedValue([{ slug: 'an-item', name: 'An item' }]),
             getCategories: jest.fn().mockResolvedValue([{ slug: 'a-category' }]),
             getTags: jest.fn().mockResolvedValue([{ slug: 'a-tag' }]),

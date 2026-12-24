@@ -73,6 +73,7 @@ function harness(options: { works: number; itemsPerWork: number; tail?: boolean 
             getComparisons: jest.fn().mockResolvedValue([]),
             readMarkdownTemplate: jest.fn().mockResolvedValue(null),
             getComparisonMarkdown: jest.fn().mockResolvedValue(undefined),
+            holdsNothing: jest.fn().mockResolvedValue(false),
         };
     });
 
