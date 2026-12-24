@@ -43,6 +43,23 @@ describe('readableErrorMessage', () => {
         expect(readableErrorMessage(wrapped, FALLBACK)).toBe(FALLBACK);
     });
 
+    it.each([
+        ['Node', 'fetch failed'],
+        ['Chrome', 'Failed to fetch'],
+        ['Chrome with the host', 'Failed to fetch (app.example.com)'],
+        ['Safari', 'Load failed'],
+        ['Firefox', 'NetworkError when attempting to fetch resource.'],
+    ])("gives the page's text when the connection is lost: %s", (_engine, message) => {
+        expect(readableErrorMessage(new TypeError(message), FALLBACK)).toBe(FALLBACK);
+    });
+
+    it('keeps a message of the API that only begins like a lost connection', () => {
+        const error = new Error('Failed to fetch the repository: access denied');
+        expect(readableErrorMessage(error, FALLBACK)).toBe(
+            'Failed to fetch the repository: access denied',
+        );
+    });
+
     it("gives the page's text for an empty message", () => {
         expect(readableErrorMessage(new Error(''), FALLBACK)).toBe(FALLBACK);
         expect(readableErrorMessage(new Error('   '), FALLBACK)).toBe(FALLBACK);
