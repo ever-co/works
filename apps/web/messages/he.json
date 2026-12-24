@@ -14090,6 +14090,7 @@
             "cancel": "ביטול",
             "missingRequiredFields": "שדות נדרשים חסרים: {fields}",
             "invalidNumbers": "הזן מספר תקין: {fields}",
+            "wholeNumbersNeeded": "הזן מספר שלם: {fields}",
             "saveError": "נכשל בשמירת ההגדרות. נסה שוב.",
             "enableFirstToSave": "הפעל תחילה את התוסף, ואז שמור את הגדרותיו.",
             "goToPluginSettings": "עבור להגדרות התוסף",

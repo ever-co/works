@@ -120,7 +120,7 @@ describe('MissionOutputCard (APW-08 T36)', () => {
         });
         fireEvent.click(screen.getByTestId('mission-output-save'));
         expect(updateMissionAction).not.toHaveBeenCalled();
-        expect(toastError).toHaveBeenCalledWith('invalidNumbers');
+        expect(toastError).toHaveBeenCalledWith('wholeNumbersNeeded');
 
         fireEvent.click(screen.getByTestId('mission-output-ideas'));
         fireEvent.click(screen.getByTestId('mission-output-save'));

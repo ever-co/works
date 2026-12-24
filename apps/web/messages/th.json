@@ -13850,6 +13850,7 @@
             "cancel": "ยกเลิก",
             "missingRequiredFields": "ขาดฟิลด์ที่จำเป็น: {fields}",
             "invalidNumbers": "ป้อนตัวเลขที่ถูกต้อง: {fields}",
+            "wholeNumbersNeeded": "ป้อนจำนวนเต็ม: {fields}",
             "saveError": "ไม่สามารถบันทึกการตั้งค่าได้ กรุณาลองใหม่อีกครั้ง",
             "enableFirstToSave": "เปิดใช้งานปลั๊กอินนี้ก่อน แล้วบันทึกการตั้งค่า",
             "goToPluginSettings": "ไปที่การตั้งค่าปลั๊กอิน",

@@ -13850,6 +13850,7 @@
             "cancel": "Cancelar",
             "missingRequiredFields": "Campos obrigatórios em falta: {fields}",
             "invalidNumbers": "Digite um número válido: {fields}",
+            "wholeNumbersNeeded": "Digite um número inteiro: {fields}",
             "saveError": "Falha ao guardar as definições. Tente novamente.",
             "enableFirstToSave": "Ative primeiro este plugin, depois guarde as suas definições.",
             "goToPluginSettings": "Ir para as definições do plugin",

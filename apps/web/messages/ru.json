@@ -13850,6 +13850,7 @@
             "cancel": "Отмена",
             "missingRequiredFields": "Отсутствуют обязательные поля: {fields}",
             "invalidNumbers": "Введите корректное число: {fields}",
+            "wholeNumbersNeeded": "Введите целое число: {fields}",
             "saveError": "Не удалось сохранить настройки. Попробуйте еще раз.",
             "enableFirstToSave": "Сначала включите этот плагин, затем сохраните его настройки.",
             "goToPluginSettings": "Перейти к настройкам плагина",

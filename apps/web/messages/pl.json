@@ -13850,6 +13850,7 @@
             "cancel": "Anuluj",
             "missingRequiredFields": "Brakujące wymagane pola: {fields}",
             "invalidNumbers": "Wpisz prawidłową liczbę: {fields}",
+            "wholeNumbersNeeded": "Wpisz liczbę całkowitą: {fields}",
             "saveError": "Nie udało się zapisać ustawień. Spróbuj ponownie.",
             "enableFirstToSave": "Najpierw włącz tę wtyczkę, a następnie zapisz jej ustawienia.",
             "goToPluginSettings": "Przejdź do ustawień wtyczki",
