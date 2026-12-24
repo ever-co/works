@@ -139,7 +139,7 @@ Update the website repository for a work without running a full generation (`POS
 
 Delete a work (`POST /api/works/:id/delete`). Only the work owner can delete it; any other role prints `Only the work owner can delete a work.`
 
-The command asks whether to delete the data, markdown and website repositories (each default No), whether to force the delete, and for an optional reason. It then shows a summary, asks you to type the work's slug, and asks `Are you absolutely sure you want to delete this work?` (default No).
+The command asks whether to delete the data, markdown and website repositories (each default No, each with its full name when the API answers it), whether to force the delete, and for an optional reason. It then shows a summary, asks you to type the work's slug, and asks `Are you absolutely sure you want to delete this work?` (default No).
 
 When the data and the README are in one repository, as on Ever Works Git storage, the command asks about it once and names it. "No" keeps it.
 

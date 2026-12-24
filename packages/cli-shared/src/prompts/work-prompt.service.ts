@@ -84,6 +84,8 @@ export interface Work {
 	sourceRepository?: {
 		relatedRepositories?: Partial<Record<'data' | 'work' | 'website', { owner?: string; repo?: string }>> | null;
 	} | null;
+	/** `owner/name` of each repository, `null` for one its kind does not have. Absent from an older API. */
+	repositoryNames?: { data: string | null; markdown: string | null; website: string | null };
 }
 
 export interface GitProviderChoice {

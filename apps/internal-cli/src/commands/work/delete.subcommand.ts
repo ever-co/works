@@ -199,9 +199,9 @@ export class DeleteSubCommand extends CommandRunner {
         ]);
 
         return {
-            delete_data_repository: answers.delete_data_repository,
+            delete_data_repository: answers.delete_data_repository ?? false,
             delete_markdown_repository: answers.delete_markdown_repository ?? false,
-            delete_website_repository: answers.delete_website_repository,
+            delete_website_repository: answers.delete_website_repository ?? false,
             reason: answers.reason.trim() || undefined,
         };
     }
