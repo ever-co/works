@@ -135,6 +135,19 @@ describe('CaptchaVerifierService (EW-617 G7)', () => {
         expect(result.errorCodes).toEqual(['invalid-input-response']);
     });
 
+    it('names a failing provider (5xx without codes) as the reason of the refusal', async () => {
+        process.env.CAPTCHA_PROVIDER = 'turnstile';
+        process.env.CAPTCHA_SECRET = 'sec';
+        const { svc } = buildSvc(
+            jest.fn(async () => new Response('<html>bad gateway</html>', { status: 502 })) as any,
+        );
+
+        const result = await svc.verify({ token: 'tok-1' });
+
+        expect(result.success).toBe(false);
+        expect(result.errorCodes).toEqual(['internal-error']);
+    });
+
     it('falls open (success=true skipped) when the verifier throws — provider outage', async () => {
         process.env.CAPTCHA_PROVIDER = 'turnstile';
         process.env.CAPTCHA_SECRET = 'sec';

@@ -30,6 +30,11 @@ import { AnonymousAuthService } from '../services/anonymous-auth.service';
 import { ClaimAccountService } from '../services/claim-account.service';
 import { SavedAccountSessionService } from '../services/saved-account-session.service';
 import { CaptchaVerifierService } from '../services/captcha-verifier.service';
+import {
+    captchaRefusal,
+    captchaRefusalCode,
+    describeCaptchaRefusal,
+} from '../services/captcha-refusal';
 import { ZeroFrictionFunnelService } from '@ever-works/agent/services';
 import { ZERO_FRICTION_FUNNEL_EVENTS } from '@ever-works/contracts/telemetry';
 import { RegisterDto, LoginDto, UpdatePasswordDto, ClaimAccountDto } from '../dto/auth.dto';
@@ -249,7 +254,11 @@ export class AuthController {
             'Mints a temporary User row + session token. The row + its Works are wiped automatically after ANONYMOUS_USER_TTL_DAYS (default 3) days unless the user calls POST /api/auth/claim first.',
     })
     @ApiResponse({ status: 201, description: 'Anonymous session issued' })
-    @ApiResponse({ status: 400, description: 'Captcha verification failed' })
+    @ApiResponse({
+        status: 400,
+        description:
+            'Captcha verification failed. `code` says why: `captcha_missing`, `captcha_expired` (used or too old, a new token helps), `captcha_refused`, `captcha_unavailable` (the provider failed) or `captcha_not_configured` (this server is not set up for it).',
+    })
     @ApiResponse({ status: 429, description: 'Rate limit exceeded for this IP' })
     async anonymous(@Request() req, @Body() body?: CreateAnonymousDto) {
         const ipAddress = trustedClientIp(req);
@@ -265,7 +274,11 @@ export class AuthController {
         // unset in production, fail-closed rather than silently allowing
         // unauthenticated row-creation traffic.
         if (this.captchaVerifier.isRequired() && !this.captchaVerifier.isEnabled()) {
-            throw new BadRequestException(
+            this.logger.error(
+                `guest start refused: ${describeCaptchaRefusal('captcha_not_configured')}`,
+            );
+            throw captchaRefusal(
+                'captcha_not_configured',
                 'anonymous flow disabled: captcha is required in production but CAPTCHA_PROVIDER is not configured',
             );
         }
@@ -275,7 +288,11 @@ export class AuthController {
                 remoteIp: ipAddress,
             });
             if (!result.success) {
-                throw new BadRequestException('captcha verification failed');
+                const code = captchaRefusalCode(result.errorCodes);
+                this.logger.warn(
+                    `guest start refused: ${describeCaptchaRefusal(code, result)} from=${this.truncateIp(ipAddress)}`,
+                );
+                throw captchaRefusal(code);
             }
         }
 
