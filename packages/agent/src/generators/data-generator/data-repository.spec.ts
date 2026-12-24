@@ -255,6 +255,18 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    it('names the folder of an item from the root of the repository, as git does', async () => {
+        const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        await fs.mkdir(path.join(repoDir, 'data'), { recursive: true });
+
+        const repository = await DataRepository.create(repoDir);
+
+        expect(repository.getItemFolder('atlas')).toBe('data/atlas');
+        expect(() => repository.getItemFolder('../outside')).toThrow();
+
+        await fs.rm(repoDir, { recursive: true, force: true });
+    });
+
     it('treats missing categories.yml and tags.yml as empty taxonomy lists', async () => {
         const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
         await fs.mkdir(path.join(repoDir, 'data'), { recursive: true });

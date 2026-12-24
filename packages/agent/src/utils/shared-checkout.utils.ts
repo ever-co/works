@@ -5,6 +5,22 @@ const logger = new Logger('SharedCheckout');
 /** The copy of a repository that every caller in the process shares: one folder, no checkout key. */
 export type SharedCheckout = { providerId: string; owner: string; repo: string };
 
+/** What names the copy of a Work's data repository. */
+export type DataRepositoryOfWork = {
+    gitProvider: string;
+    getRepoOwner(): string;
+    getDataRepo(): string;
+};
+
+/** The copy of the Work's data repository that its item calls and its README step share. */
+export function dataCheckoutOf(work: DataRepositoryOfWork): SharedCheckout {
+    return {
+        providerId: work.gitProvider,
+        owner: work.getRepoOwner(),
+        repo: work.getDataRepo(),
+    };
+}
+
 /**
  * How long a task holds the copy before the next one starts without it. A git call gives up after
  * five minutes without data (`GIT_HTTP_TIMEOUT_MS` of the git plugin), and a change makes a pull

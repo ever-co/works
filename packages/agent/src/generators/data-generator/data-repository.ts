@@ -465,6 +465,11 @@ export class DataRepository {
         return this.confineSlugPath(this.dataDir, slug);
     }
 
+    /** The folder of the item `slug`, from the root of the repository, as git names its paths. */
+    getItemFolder(slug: string): string {
+        return path.relative(this.dir, this.getItemPath(slug)).split(path.sep).join('/');
+    }
+
     async cleanup() {
         await fs.rm(this.dir, { recursive: true, force: true });
     }

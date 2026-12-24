@@ -76,6 +76,10 @@ function gate() {
     return { open: () => open(), passed };
 }
 
+function delay(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 (hasGit ? describe : describe.skip)(
     'ItemSubmissionService, a push refused because somebody pushed first',
     () => {
@@ -175,9 +179,31 @@ function gate() {
             return by.submitItem(work as never, { id: 'user-1' } as never, item as never);
         }
 
-        /** The slugs of the items on the repository's `main`. */
-        function publishedSlugs(): string[] {
-            return runGit(['ls-tree', '-r', '--name-only', 'main'], remotes.dir(DATA))
+        /** The copy of the data repository that the API process's calls share. */
+        function sharedCopy(): string {
+            return ops.getLocalDir(DATA.owner, DATA.repo);
+        }
+
+        /** Write `files` into the shared copy, as another writer of the process does. */
+        async function writeInSharedCopy(files: Record<string, string>): Promise<void> {
+            for (const [file, content] of Object.entries(files)) {
+                const target = path.join(sharedCopy(), file);
+                await fs.promises.mkdir(path.dirname(target), { recursive: true });
+                await fs.promises.writeFile(target, content, 'utf-8');
+            }
+        }
+
+        /** The files under `folder`, none when it is missing. */
+        function filesUnder(folder: string): string[] {
+            if (!fs.existsSync(folder)) {
+                return [];
+            }
+            return fs.readdirSync(folder, { recursive: true }).map(String);
+        }
+
+        /** The slugs of the items on the repository's `branch`. */
+        function publishedSlugs(branch = 'main'): string[] {
+            return runGit(['ls-tree', '-r', '--name-only', branch], remotes.dir(DATA))
                 .split('\n')
                 .filter((file) => /^data\/.+\.yml$/.test(file))
                 .map((file) => path.basename(file, '.yml'))
@@ -279,30 +305,136 @@ function gate() {
         });
 
         it('keeps an item another submission of the Work is writing while a push is taken back', async () => {
+            const steps: string[] = [];
             const compassAdded = gate();
             const atlasTookBack = gate();
-            const atlasDone = gate();
+            let globeSent = false;
             const compassService = makeService({
                 beforeCommit: async () => {
                     compassAdded.open();
-                    await atlasTookBack.passed;
+                    // Atlas waits for its turn now, so its take back never comes before this commit.
+                    await Promise.race([atlasTookBack.passed, delay(2_000)]);
+                    steps.push('Compass committed');
                 },
-                beforePush: () => atlasDone.passed,
             });
-            const atlasService = makeService({ afterReset: () => atlasTookBack.open() });
+            const atlasService = makeService({
+                beforePush: async () => {
+                    if (!globeSent) {
+                        globeSent = true;
+                        pushedFirst.push({
+                            name: 'Globe',
+                            slug: 'globe',
+                            source_url: 'https://example.com/globe',
+                        });
+                    }
+                },
+                afterReset: () => {
+                    steps.push('Atlas taken back');
+                    atlasTookBack.open();
+                },
+            });
 
             const compass = submit('Compass', 'https://example.com/compass', compassService);
             await compassAdded.passed;
+            const atlas = submit('Atlas', 'https://example.com/atlas', atlasService);
+
+            expect((await compass).status).toBe('success');
+            expect((await atlas).status).toBe('success');
+            expect(steps).toEqual(['Compass committed', 'Atlas taken back']);
+            expect(publishedSlugs()).toEqual(['atlas', 'compass', 'globe']);
+        });
+
+        it('leaves what another writer of the copy has not committed yet when a push is taken back', async () => {
+            const categories = '- id: notes\n  name: Notes\n';
+            const otherDir = await somebodyElse.cloneOrPull({ ...DATA, token: 'token' });
+            await fs.promises.writeFile(path.join(otherDir, 'categories.yml'), categories, 'utf-8');
+            await somebodyElse.add(otherDir, 'categories.yml');
+            await somebodyElse.commit(otherDir, 'Add the categories', AUTHOR);
+            await somebodyElse.push({ dir: otherDir, token: 'token' });
+
+            const generation = {
+                'categories.yml': `${categories}- id: maps\n  name: Maps\n`,
+                'data/dune/dune.yml': 'name: Dune\nsource_url: https://example.com/dune\n',
+            };
+            const service = makeService({
+                beforeCommit: async () => {
+                    await writeInSharedCopy(generation);
+                    await ops.add(sharedCopy(), 'data/dune');
+                },
+                beforePush: async () => {
+                    throw new Error('HTTP Error: 403 Forbidden');
+                },
+            });
+
+            const result = await submit('Atlas', 'https://example.com/atlas', service);
+
+            expect(result.status).toBe('error');
+            // isomorphic-git's checkout leaves the emptied folder; the data repository skips it.
+            expect(filesUnder(path.join(sharedCopy(), 'data', 'atlas'))).toEqual([]);
+            await expect(
+                fs.promises.readFile(path.join(sharedCopy(), 'categories.yml'), 'utf-8'),
+            ).resolves.toBe(generation['categories.yml']);
+            await expect(
+                fs.promises.readFile(path.join(sharedCopy(), 'data/dune/dune.yml'), 'utf-8'),
+            ).resolves.toBe(generation['data/dune/dune.yml']);
+            expect(runGit(['status', '--porcelain', 'data/dune'], sharedCopy())).toBe(
+                'A  data/dune/dune.yml',
+            );
+        });
+
+        it('takes nothing back when another writer committed in the copy while the push was on its way', async () => {
+            let generationCommit: string | null = null;
+            const service = makeService({
+                beforePush: async () => {
+                    await writeInSharedCopy({ 'data/dune/dune.yml': 'name: Dune\n' });
+                    await ops.add(sharedCopy(), 'data/dune');
+                    generationCommit = await ops.commit(sharedCopy(), 'Add Dune', AUTHOR);
+                },
+            });
             pushedFirst = [
                 { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' },
             ];
-            const atlas = await submit('Atlas', 'https://example.com/atlas', atlasService);
-            atlasTookBack.open();
-            atlasDone.open();
 
-            expect((await compass).status).toBe('success');
-            expect(atlas.status).toBe('success');
-            expect(publishedSlugs()).toEqual(['atlas', 'compass', 'globe']);
+            const result = await submit('Atlas', 'https://example.com/atlas', service);
+
+            expect(result.status).toBe('error');
+            expect(generationCommit).not.toBeNull();
+            expect(runGit(['rev-parse', 'HEAD'], sharedCopy())).toBe(generationCommit);
+            expect(fs.existsSync(path.join(sharedCopy(), 'data/dune/dune.yml'))).toBe(true);
+        });
+
+        it('pushes along a commit a stopped process left in the copy before its push', async () => {
+            await submit('Compass', 'https://example.com/compass');
+            await writeInSharedCopy({
+                'data/dune/dune.yml':
+                    'name: Dune\nsource_url: https://example.com/dune\ncategory: notes\n',
+            });
+            await ops.add(sharedCopy(), 'data/dune');
+            await ops.commit(sharedCopy(), 'Add Dune', AUTHOR);
+
+            const result = await submit('Atlas', 'https://example.com/atlas');
+
+            expect(result.status).toBe('success');
+            expect(publishedSlugs()).toEqual(['atlas', 'compass', 'dune']);
+        });
+
+        it('publishes the first item of an empty repository after a refused push, and nothing later', async () => {
+            runGit(['update-ref', '-d', 'refs/heads/main'], remotes.dir(DATA));
+            pushedFirst = [
+                { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' },
+                { name: 'Map', slug: 'map', source_url: 'https://example.com/map' },
+            ];
+
+            const refused = await submit('Atlas', 'https://example.com/atlas');
+            pushedFirst = [];
+            const next = await submit('Compass', 'https://example.com/compass');
+
+            // A clone of a repository without a commit is on master whatever was asked, so the
+            // items may land on more than one branch here: none of them may hold Atlas.
+            const published = remotes.branches(DATA).flatMap((branch) => publishedSlugs(branch));
+            expect(refused.status).toBe('error');
+            expect(next.status).toBe('success');
+            expect(published.sort()).toEqual(['compass', 'globe', 'map']);
         });
     },
 );

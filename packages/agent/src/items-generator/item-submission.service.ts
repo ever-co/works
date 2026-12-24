@@ -19,7 +19,7 @@ import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
 import { canPushAgainAfterPull } from '../utils/git-push.utils';
-import { withOwnCheckouts } from '../utils/own-checkout.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { getErrorMessage } from '../utils/error.util';
 
 const MAX_SLUG_VARIANTS = 100;
@@ -30,6 +30,8 @@ const PUSH_ATTEMPTS = 2;
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
     provider: string;
+    owner: string;
+    repo: string;
     dir: string;
     data: DataRepository;
     item: MutableItemData;
@@ -40,6 +42,17 @@ type ItemPublication = {
 
 /** The item as written, under the slug it got. */
 type WrittenItem = { item: MutableItemData; replaced: boolean };
+
+/**
+ * Where one try to publish an item left the checkout: the commit it started from, the branch it
+ * committed on, the folder of the item once its slug was chosen and the commit once it was made.
+ */
+type ItemCommit = {
+    anchor: string | null;
+    branch: string | null;
+    folder: string | null;
+    sha: string | null;
+};
 
 /** An address without the differences that never lead to another page. */
 function comparableUrl(value: string | undefined): string {
@@ -173,66 +186,124 @@ export class ItemSubmissionService {
                 publication.dir,
                 'HEAD',
             );
-            try {
-                return await this.commitAndPushItem(publication);
-            } catch (error) {
-                await this.takeBackCommit(publication, anchor);
-                const canTryAgain = attempt < PUSH_ATTEMPTS && canPushAgainAfterPull(error);
-                if (!canTryAgain) {
-                    throw error;
-                }
-                await this.gitFacade.pull(
-                    publication.dir,
-                    publication.committer,
-                    publication.gitOptions,
-                );
-            }
-        }
-    }
-
-    /** Point the checkout's branch back at `anchor`, the commit it was on before the item was written. */
-    private async takeBackCommit(
-        publication: ItemPublication,
-        anchor: string | null,
-    ): Promise<void> {
-        if (anchor === null) {
-            return;
-        }
-        try {
             const branch = await this.gitFacade.getCurrentBranch(
                 publication.provider,
                 publication.dir,
             );
-            if (branch) {
+            const made: ItemCommit = { anchor, branch, folder: null, sha: null };
+            try {
+                return await this.commitAndPushItem(publication, made);
+            } catch (error) {
+                const isBack = await this.takeBackCommit(publication, made);
+                const hasAttemptLeft = attempt < PUSH_ATTEMPTS;
+                const isMendedByPull = canPushAgainAfterPull(error);
+                const canTryAgain = isBack && hasAttemptLeft && isMendedByPull;
+                if (!canTryAgain) {
+                    throw error;
+                }
+                await this.bringInOtherPushes(publication, made.anchor);
+            }
+        }
+    }
+
+    /**
+     * Put the checkout back where `made` started, the item's folder only: whatever another caller of
+     * the shared copy has changed or staged meanwhile stays as it is. Nothing is touched when the
+     * branch is no longer where the item left it, because somebody committed after it: setting it
+     * back would drop their commit. Answers whether the checkout is back where it was.
+     */
+    private async takeBackCommit(publication: ItemPublication, made: ItemCommit): Promise<boolean> {
+        try {
+            if (made.anchor === null) {
+                // A repository without a commit has nothing to go back to: its copy goes, and the
+                // next use clones it again.
+                await this.gitFacade.removeLocalDir(
+                    publication.provider,
+                    publication.owner,
+                    publication.repo,
+                );
+                return true;
+            }
+            const head = await this.gitFacade.resolveRef(
+                publication.provider,
+                publication.dir,
+                'HEAD',
+            );
+            const branch = await this.gitFacade.getCurrentBranch(
+                publication.provider,
+                publication.dir,
+            );
+            const itemsHead = made.sha ?? made.anchor;
+            const headIsTheItems = head === itemsHead;
+            const isOnTheItemsBranch = branch !== null && branch === made.branch;
+            if (!headIsTheItems || !isOnTheItemsBranch) {
+                this.logger.warn(
+                    `Left the unpublished commit of ${publication.dir} as it is: somebody committed after it.`,
+                );
+                return false;
+            }
+            if (made.folder !== null) {
                 await this.gitFacade.resetBranchTo(
                     publication.provider,
                     publication.dir,
                     branch,
-                    anchor,
+                    made.anchor,
+                    [made.folder],
                 );
             }
+            return true;
         } catch (error) {
             this.logger.warn(
                 `Could not take back the unpublished commit in ${publication.dir}: ${getErrorMessage(error)}`,
             );
+            return false;
         }
     }
 
+    /** Bring in what was pushed after the checkout's pull, into a checkout taken back to `anchor`. */
+    private async bringInOtherPushes(
+        publication: ItemPublication,
+        anchor: string | null,
+    ): Promise<void> {
+        if (anchor !== null) {
+            await this.gitFacade.pull(
+                publication.dir,
+                publication.committer,
+                publication.gitOptions,
+            );
+            return;
+        }
+        publication.dir = await this.gitFacade.cloneOrPull(
+            { owner: publication.owner, repo: publication.repo, committer: publication.committer },
+            publication.gitOptions,
+        );
+        publication.data = await DataRepository.create(publication.dir);
+    }
+
     /** Write the item to its own slug, with its markdown, then commit and push it. */
-    private async commitAndPushItem(publication: ItemPublication): Promise<WrittenItem> {
-        const written = await this.writeItemFiles(publication);
+    private async commitAndPushItem(
+        publication: ItemPublication,
+        made?: ItemCommit,
+    ): Promise<WrittenItem> {
+        const written = await this.writeItemFiles(publication, made);
         await this.gitFacade.add(publication.provider, publication.dir, '.');
-        await this.gitFacade.commit(
+        const sha = await this.gitFacade.commit(
             publication.provider,
             publication.dir,
             `Add ${written.item.name}`,
             publication.committer,
         );
+        if (made) {
+            made.sha = sha;
+        }
         await this.gitFacade.push({ dir: publication.dir }, publication.gitOptions);
         return written;
     }
 
-    private async writeItemFiles(publication: ItemPublication): Promise<WrittenItem> {
+    private async writeItemFiles(
+        publication: ItemPublication,
+        made?: ItemCommit,
+    ): Promise<WrittenItem> {
         const { data } = publication;
         const item = { ...publication.item };
         const { slug, replaced } = await this.writeToOwnSlug(
@@ -241,6 +312,9 @@ export class ItemSubmissionService {
             publication.replaceExisting,
         );
         item.slug = slug;
+        if (made) {
+            made.folder = data.getItemFolder(slug);
+        }
 
         await data.createItemDir(item);
         await data.writeItem(item);
@@ -280,48 +354,9 @@ export class ItemSubmissionService {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
         try {
-            // Use work owner's credentials (they set up the repos)
-            // but use current user as committer for attribution
-            const workOwner = work.user as User;
-            const committer = work.resolveCommitter(user);
-
-            const repo = work.getDataRepo();
-            const owner = work.getRepoOwner();
-
-            const gitOptions = {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            };
-
             const itemData = await this.prepareItem(work, submitItemDto);
-
-            // Clone or pull the data repository
-            const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
-            const config = await this.readDataConfig(dest);
-
-            // A pull request is made from the shared copy, as before: the README step that follows
-            // switches that copy to the item's branch.
-            if (!publishesDirectly(submitItemDto, config)) {
-                return await this.submitInCheckout(
-                    work,
-                    user,
-                    submitItemDto,
-                    itemData,
-                    dest,
-                    config,
-                );
-            }
-
-            // An item published straight away is written in a copy of its own: a refused push is
-            // taken back with a forced checkout, which in the shared copy would also remove what
-            // another submission has written and not committed yet.
-            return await withOwnCheckouts(
-                this.gitFacade,
-                `work:${work.id}:item-submission`,
-                [{ owner, repo, committer }],
-                gitOptions,
-                ([own]) => this.submitInCheckout(work, user, submitItemDto, itemData, own, config),
+            return await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+                this.submitInSharedCheckout(work, user, submitItemDto, itemData),
             );
         } catch (error) {
             this.logger.error('Failed to submit item', error);
@@ -332,6 +367,37 @@ export class ItemSubmissionService {
                 message: error instanceof Error ? error.message : 'An unexpected error occurred',
             };
         }
+    }
+
+    /**
+     * Submit the item from the copy of the Work's data repository that its item calls share, as a
+     * pull request or straight away. The caller holds that copy's turn: no other item call of the
+     * Work writes in it meanwhile, and nobody switches it to another branch.
+     */
+    private async submitInSharedCheckout(
+        work: Work,
+        user: User,
+        submitItemDto: SubmitItemDto,
+        itemData: MutableItemData,
+    ): Promise<SubmitItemResponseDto> {
+        // Use work owner's credentials (they set up the repos)
+        // but use current user as committer for attribution
+        const workOwner = work.user as User;
+        const committer = work.resolveCommitter(user);
+
+        const repo = work.getDataRepo();
+        const owner = work.getRepoOwner();
+
+        const gitOptions = {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
+
+        // Clone or pull the data repository
+        const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+        const config = await this.readDataConfig(dest);
+        return this.submitInCheckout(work, user, submitItemDto, itemData, dest, config);
     }
 
     /** The settings of the data repository checked out in `dest`, or none when they cannot be read. */
@@ -397,6 +463,8 @@ export class ItemSubmissionService {
         // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
         const publication: ItemPublication = {
             provider,
+            owner,
+            repo,
             dir: dest,
             data,
             item: itemData,
@@ -572,6 +640,17 @@ export class ItemSubmissionService {
     }
 
     async removeItem(
+        work: Work,
+        user: User,
+        removeItemDto: RemoveItemDto,
+    ): Promise<RemoveItemResponseDto> {
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.removeInSharedCheckout(work, user, removeItemDto),
+        );
+    }
+
+    /** Remove the item in the shared copy of the Work's data repository, whose turn the caller holds. */
+    private async removeInSharedCheckout(
         work: Work,
         user: User,
         removeItemDto: RemoveItemDto,
@@ -759,6 +838,17 @@ export class ItemSubmissionService {
     }
 
     async updateItem(
+        work: Work,
+        user: User,
+        updateItemDto: UpdateItemDto,
+    ): Promise<SubmitItemResponseDto> {
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.updateInSharedCheckout(work, user, updateItemDto),
+        );
+    }
+
+    /** Update the item in the shared copy of the Work's data repository, whose turn the caller holds. */
+    private async updateInSharedCheckout(
         work: Work,
         user: User,
         updateItemDto: UpdateItemDto,
