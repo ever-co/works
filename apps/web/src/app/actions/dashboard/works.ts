@@ -1065,6 +1065,7 @@ const KEPT_REPOSITORIES_SENTENCES = [
     { reason: 'used_by_another_work', key: 'deleteKeptRepositoriesUsed' },
     { reason: 'platform_storage', key: 'deleteKeptRepositoriesSupport' },
     { reason: 'not_confirmed', key: 'deleteKeptRepositoriesUnconfirmed' },
+    { reason: 'recorded_under_another_name', key: 'deleteKeptRepositoriesRecorded' },
 ] as const;
 
 const KNOWN_KEPT_REASONS = new Set<string>(KEPT_REPOSITORIES_SENTENCES.map(({ reason }) => reason));

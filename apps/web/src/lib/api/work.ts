@@ -527,7 +527,11 @@ export interface WorkStatsResponse {
 
 /** Why a repository the person asked to delete is, or may be, still there. */
 export type KeptRepositoryReason =
-    'not_proven' | 'used_by_another_work' | 'platform_storage' | 'not_confirmed';
+    | 'not_proven'
+    | 'used_by_another_work'
+    | 'platform_storage'
+    | 'not_confirmed'
+    | 'recorded_under_another_name';
 
 export interface KeptRepository {
     /** `owner/name`. */

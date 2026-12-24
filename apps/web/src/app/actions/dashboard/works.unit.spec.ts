@@ -1296,6 +1296,28 @@ describe('deleteWork — the repositories that stay on GitHub', () => {
         );
     });
 
+    it('says which website stays because the Work recorded it under another name', async () => {
+        deleteWorkMock.mockResolvedValue({
+            status: 'success',
+            kept_repositories: [
+                { repository: 'mara-studio/tools-website', reason: 'not_proven' },
+                { repository: 'mara-lind/tools-website', reason: 'recorded_under_another_name' },
+            ],
+        });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID, { delete_website_repository: true });
+
+        const general = { count: 1, names: '\u2066mara-studio/tools-website\u2069' };
+        const recorded = { count: 1, names: '\u2066mara-lind/tools-website\u2069' };
+        expect(result.keptRepositoriesNote).toBe(
+            [
+                `deleteKeptRepositories:${JSON.stringify(general)}`,
+                `deleteKeptRepositoriesRecorded:${JSON.stringify(recorded)}`,
+            ].join(' '),
+        );
+    });
+
     it('names a repository whose reason it does not know with the general sentence', async () => {
         deleteWorkMock.mockResolvedValue({
             status: 'success',
