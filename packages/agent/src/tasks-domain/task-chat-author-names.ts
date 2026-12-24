@@ -29,8 +29,10 @@ export function personDisplayName(
     return undefined;
 }
 
-/** Where the names of chat authors are read from. */
-/** Each reader answers `null` for an author the account does not have, `undefined` when it cannot tell. */
+/**
+ * Where the names of chat authors are read from. Each reader answers `null` for an author the
+ * account does not have, `undefined` when it cannot tell.
+ */
 export interface ChatAuthorNameSources {
     findUser(
         id: string,
@@ -67,11 +69,6 @@ export function chatAuthorNamesFrom(
     });
 }
 
-/**
- * The names of chat authors, each read once: a person's display name or username, never an
- * e-mail address, and an Agent's name. A line of the app, an integration, a deleted account
- * or a failed read has none.
- */
 /** What the account says about one author: the name to show, or that it no longer has them. */
 interface AuthorReading {
     name?: string;
@@ -95,6 +92,11 @@ function agentName(agent: Pick<Agent, 'name'>): string | undefined {
     return name;
 }
 
+/**
+ * The names of chat authors, each read once: a person's display name or username, never an
+ * e-mail address, and an Agent's name. A line of the app, an integration, a deleted account
+ * or a failed read has none.
+ */
 export class ChatAuthorNames {
     private readonly readings = new Map<string, Promise<AuthorReading>>();
 
