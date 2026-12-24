@@ -36,7 +36,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/agents/SessionDetailClient.tsx': 3,
     'components/common/PromptComposer.tsx': 1,
     'components/common/RecordEditDialog.tsx': 2,
-    'components/fleet/computer/tabs/OverviewTab.tsx': 1,
     'components/goals/GoalDetailClient.tsx': 6,
     'components/goals/GoalDodPanel.tsx': 2,
     'components/goals/GoalForm.tsx': 1,

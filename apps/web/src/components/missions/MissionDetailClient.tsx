@@ -734,7 +734,9 @@ export function MissionDetailClient({
                     {/* ── Attachments ──────────────────────────────────── */}
                     <EntityAttachmentsSection
                         initial={attachments}
-                        onAttach={(uploadId) => attachUploadToMissionAction(mission.id, uploadId)}
+                        onAttach={(uploadId, filename) =>
+                            attachUploadToMissionAction(mission.id, uploadId, filename)
+                        }
                         onDetach={(attachmentId) =>
                             detachMissionAttachmentAction(mission.id, attachmentId)
                         }

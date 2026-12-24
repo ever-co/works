@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Eigen database",
-                        "description": "Gebruik je eigen database: vul tijdens de installatie de verbindingsreeks in (die geldt voor al je Works, en voor elk Work wordt een database aangemaakt)."
+                        "description": "Gebruik je eigen database. De verbindingsgegevens vul je bij elk Work in op de pagina “Deployen”."
                     }
                 },
                 "deploy": {
@@ -3200,7 +3200,7 @@
                 "none": "Geen controles"
             },
             "decisionConflicts": {
-                "title": "Dit kan eerder genomen beslissingen weer openen: {count}",
+                "title": "Dit kan {count, plural, one {# eerder genomen beslissing} other {# eerder genomen beslissingen}} weer openen",
                 "subtitle": "Je organisatie heeft over dit onderwerp al een beslissing vastgelegd.",
                 "overlap": "Gemeenschappelijke termen: {terms}",
                 "advisory": "Alleen ter informatie: er is niets geblokkeerd. Open een beslissing om de onderbouwing te lezen, of vervang die als het besluit is veranderd.",
@@ -4246,7 +4246,7 @@
                 "deleted": "Missie verwijderd",
                 "deleteError": "Kan niet verwijderen",
                 "runNowError": "Kan nu niet uitvoeren",
-                "cloned": "Gekloond: {ideasCloned} idee(ën) overgenomen, {ideasSkipped} afgewezen overgeslagen.",
+                "cloned": "Gekloond: {ideasCloned, plural, one {# idee} other {# ideeën}} overgenomen, {ideasSkipped, plural, one {# afgewezen idee} other {# afgewezen ideeën}} overgeslagen.",
                 "cloneError": "Kan Missie niet klonen",
                 "runNow": {
                     "noop-placeholder": "‘Nu uitvoeren’ in de wachtrij gezet (voorlopig)",
@@ -4541,8 +4541,8 @@
                     "deleting": "Verwijderen…",
                     "error": "Idee kon niet worden verwijderd",
                     "blocked": {
-                        "linked-works": "Verwijderen niet mogelijk: dit Idee is gekoppeld aan {count} Work(s). Verwijder of ontkoppel ze eerst.",
-                        "idea-agents": "Verwijderen niet mogelijk: {count} Agent(s) horen bij dit Idee. Verwijder ze of wijzig hun scope.",
+                        "linked-works": "Verwijderen niet mogelijk: dit Idee is gekoppeld aan {count, plural, one {# Work. Verwijder of ontkoppel het eerst.} other {# Works. Verwijder of ontkoppel ze eerst.}}",
+                        "idea-agents": "Verwijderen niet mogelijk: {count, plural, one {# Agent hoort bij dit Idee. Verwijder die eerst of wijzig de scope.} other {# Agents horen bij dit Idee. Verwijder ze eerst of wijzig hun scope.}}",
                         "build-in-flight": "Verwijderen kan niet tijdens een build. Wacht tot die klaar is.",
                         "unknown": "Dit Idee kan nu niet worden verwijderd."
                     },
@@ -5627,7 +5627,7 @@
                 "backToCategory": "Terug naar {category}",
                 "pipelineDefault": {
                     "title": "Standaardpipeline",
-                    "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van werk-items.",
+                    "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van items.",
                     "autoLabel": "Automatisch",
                     "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elk Work",
                     "enforceLabel": "Deze standaard afdwingen",
@@ -6569,10 +6569,10 @@
                 "limits": {
                     "title": "Resourcelimieten",
                     "hint": "De node hanteert de laagste waarde van zijn eigen startvlaggen (--concurrency, --max-cpu, --max-memory) en dit plafond, vanaf zijn volgende hartslag. Een plafond kan alleen verlagen wat de machine doet, en een herinstallatie op die machine kan het niet ongedaan maken. Laat een veld leeg voor geen plafond daarop.",
-                    "enforcing": "Afgedwongen: {jobs} job(s) tegelijk · CPU {cpu} · geheugen {memory}",
+                    "enforcing": "Afgedwongen: {jobs, plural, one {# job} other {# jobs}} tegelijk · CPU {cpu} · geheugen {memory}",
                     "notReported": "Deze node meldt geen limieten (een oudere daemon, of een die niet met --work is gestart).",
                     "noCeilingValue": "geen plafond",
-                    "ceilingSummary": "Plafond van het platform: {jobs} job(s) · CPU {cpu} · geheugen {memory}",
+                    "ceilingSummary": "Plafond van het platform: jobs {jobs} · CPU {cpu} · geheugen {memory}",
                     "noCeiling": "Geen plafond van het platform: de node draait op zijn eigen limieten.",
                     "fields": {
                         "maxConcurrentJobs": "Max. jobs tegelijk (1–16)",
@@ -6936,7 +6936,7 @@
                 "imported": "Repository geïmporteerd",
                 "importError": "Kon repository niet importeren",
                 "envFiles": {
-                    "masked": "Opgeslagen env-bestanden: {count}. De inhoud blijft verborgen tot je die laat zien.",
+                    "masked": "{count, plural, one {# env-bestand} other {# env-bestanden}} opgeslagen. De inhoud blijft verborgen tot je die laat zien.",
                     "reveal": "Tonen",
                     "revealError": "Kon env-bestanden niet laden",
                     "add": ".env-bestand toevoegen",
@@ -8401,6 +8401,7 @@
                 "title": "Activiteitenfeed",
                 "subtitle": "Alles wat er gebeurt in dit Work",
                 "noActivity": "Nog geen activiteit",
+                "loadFailed": "De activiteit kon niet worden geladen. Probeer het zo meteen opnieuw.",
                 "created": "Work aangemaakt",
                 "workCreated": "Work is succesvol aangemaakt",
                 "justNow": "Zojuist",
@@ -10225,6 +10226,7 @@
                     "added": "Domein toegevoegd. Configureer DNS om het te verifiëren.",
                     "addedAndVerified": "Domein toegevoegd en geverifieerd!",
                     "addFailed": "Domein toevoegen mislukt",
+                    "invalidFormat": "Voer een domein in, bijvoorbeeld example.com.",
                     "removed": "Domein verwijderd",
                     "removeFailed": "Domein verwijderen mislukt",
                     "verified": "Domein succesvol geverifieerd!",
@@ -10287,6 +10289,7 @@
                     "switchedToShared": "Overgeschakeld naar Ever Works DB. Deploy opnieuw om het op de live site toe te passen.",
                     "saved": "DATABASE_URL opgeslagen. Deploy opnieuw om het op de live site toe te passen.",
                     "saveFailed": "De database-instellingen konden niet worden opgeslagen",
+                    "invalidDatabaseUrl": "Het adres van de database moet beginnen met postgres:// of postgresql://.",
                     "testSucceeded": "Verbinding gelukt.",
                     "testFailed": "Verbinding mislukt.",
                     "sharedTitle": "Ever Works DB",
@@ -12678,6 +12681,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Deze Git-provider is niet beschikbaar. Zet de plug-in ervan aan via Instellingen → Plug-ins en probeer het opnieuw."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} niet verbonden",
@@ -12697,7 +12703,7 @@
                 "connectError": "Verbinding mislukt",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Je repository’s worden aangemaakt in de GitHub-organisatie die Ever Works beheert. Je hoeft niets te koppelen. Je kunt dit wijzigen in de onboarding onder Opslag."
+                    "description": "Je repository’s worden aangemaakt in de GitHub-organisatie die Ever Works beheert. Je hoeft niets te koppelen. Je kunt dit wijzigen in de onboarding onder “Je Git-opslag”."
                 }
             },
             "settings": {
@@ -14796,7 +14802,7 @@
                 "copyCurl": "Voorbeeld kopiëren",
                 "curlHint": "De ondertekende tijdstempel mag maximaal {window} seconden afwijken van de huidige tijd.",
                 "rotate": "Geheim roteren",
-                "rotateHint": "Het huidige geheim werkt na een overgangsperiode van 24 uur niet meer.",
+                "rotateHint": "Na het roteren blijft het oude geheim nog 24 uur werken en daarna niet meer.",
                 "rotateConfirm": "Het ondertekeningsgeheim roteren? Het oude blijft nog 24 uur werken en daarna niet meer.",
                 "secretWarning": "Kopieer het nieuwe geheim nu: je kunt het later niet meer zien.",
                 "recentFires": "Recente activeringen",
@@ -19740,7 +19746,7 @@
                 "topModel": "belangrijkste model {model}",
                 "tokensOnly": "alleen tokens",
                 "unknownModels": "zonder {count} verzoeken aan onbekende modellen ({models}): alleen tokens",
-                "excludedNodes": "Niet getoonde computers die je niet mag zien: {count}",
+                "excludedNodes": "Niet getoond: {count, plural, one {# computer die je niet mag zien} other {# computers die je niet mag zien}}",
                 "otherHidden": "Niet getoond: sessies die niet vanuit Ever Works zijn gestart, op computers waarvan je geen eigenaar bent",
                 "priceList": "Berekend tegen de lijstprijzen van de modellen, v{version}.",
                 "priceListMixed": "Berekend tegen de lijstprijzen van de modellen, {versions}; v{version} geldt sinds {since}.",

@@ -120,6 +120,43 @@ function normalize(value: unknown): unknown {
     return out;
 }
 
+/**
+ * How many bytes of JSONL lines travel to the compressor together.
+ *
+ * The compressor works on another thread, so every chunk handed to it waits
+ * for two thread switches. One chunk per row made a file of 5,000 rows
+ * take over half a minute on a busy machine, nearly all of it waiting.
+ */
+const JSONL_BLOCK_BYTES = 64 * 1024;
+
+/**
+ * Join lines into blocks of at most {@link JSONL_BLOCK_BYTES}. A line is never
+ * split, and one that is larger than a block passes on its own, so what waits
+ * here never grows with the number of rows.
+ */
+async function* inBlocks(lines: AsyncIterable<Buffer>): AsyncGenerator<Buffer> {
+    let waiting: Buffer[] = [];
+    let waitingBytes = 0;
+
+    for await (const line of lines) {
+        if (waitingBytes > 0 && waitingBytes + line.length > JSONL_BLOCK_BYTES) {
+            yield Buffer.concat(waiting, waitingBytes);
+            waiting = [];
+            waitingBytes = 0;
+        }
+        if (line.length >= JSONL_BLOCK_BYTES) {
+            yield line;
+            continue;
+        }
+        waiting.push(line);
+        waitingBytes += line.length;
+    }
+
+    if (waitingBytes > 0) {
+        yield Buffer.concat(waiting, waitingBytes);
+    }
+}
+
 /** The checksum file every archive ends with, in `sha256sum` format. */
 export const BACKUP_CHECKSUMS_ENTRY = 'checksums.txt';
 
@@ -228,7 +265,7 @@ export class BackupArchiveWriter {
     /**
      * One newline-delimited JSON file. Each row becomes one LF-terminated
      * line with its keys in a stable order; rows are consumed lazily, so a
-     * collector paging a million rows costs one page of memory.
+     * collector paging a million rows costs one page and one block of memory.
      */
     addJsonlEntry(
         name: string,
@@ -240,24 +277,23 @@ export class BackupArchiveWriter {
             let bytes = 0;
             let failure: unknown;
 
-            const source = Readable.from(
-                (async function* serialise() {
-                    try {
-                        for await (const row of rows) {
-                            const line = `${stableStringify(row)}\n`;
-                            const chunk = Buffer.from(line, 'utf8');
-                            hash.update(chunk);
-                            records += 1;
-                            bytes += chunk.length;
-                            yield chunk;
-                        }
-                    } catch (error) {
-                        // End the entry cleanly and report out of band, so
-                        // one domain's failure costs only that domain.
-                        failure = error;
+            const lines = (async function* serialise() {
+                try {
+                    for await (const row of rows) {
+                        const line = `${stableStringify(row)}\n`;
+                        const chunk = Buffer.from(line, 'utf8');
+                        hash.update(chunk);
+                        records += 1;
+                        bytes += chunk.length;
+                        yield chunk;
                     }
-                })(),
-            );
+                } catch (error) {
+                    // End the entry cleanly and report out of band, so
+                    // one domain's failure costs only that domain.
+                    failure = error;
+                }
+            })();
+            const source = Readable.from(inBlocks(lines));
 
             await this.appendAndDrain(source, name);
             return {

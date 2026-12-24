@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "カスタム DB",
-                        "description": "ご自身のデータベースを使います。接続文字列はセットアップ中に入力します（すべての Work で使用され、Work ごとにデータベースが作成されます）。"
+                        "description": "ご自身のデータベースを使います。接続情報は、各 Work の「デプロイ」ページで入力します。"
                     }
                 },
                 "deploy": {
@@ -3200,7 +3200,7 @@
                 "none": "チェックなし"
             },
             "decisionConflicts": {
-                "title": "決着済みの判断 {count} 件を再び議論することになる可能性があります",
+                "title": "決着済みの判断 {count, plural, other {# 件}}を再び議論することになる可能性があります",
                 "subtitle": "この件については、組織の判断がすでに記録されています。",
                 "overlap": "共通する用語: {terms}",
                 "advisory": "これは参考情報であり、何もブロックされません。判断を開いて理由を確認するか、方針が変わった場合は新しい判断に置き換えてください。",
@@ -4246,7 +4246,7 @@
                 "deleted": "ミッションを削除しました",
                 "deleteError": "削除できませんでした",
                 "runNowError": "今すぐ実行できませんでした",
-                "cloned": "複製しました: アイデア {ideasCloned} 件を引き継ぎ、却下済みの {ideasSkipped} 件をスキップしました。",
+                "cloned": "複製しました: アイデア {ideasCloned, plural, other {# 件}}を引き継ぎ、却下済みの {ideasSkipped, plural, other {# 件}}をスキップしました。",
                 "cloneError": "ミッションを複製できませんでした",
                 "runNow": {
                     "noop-placeholder": "今すぐ実行をキューに追加しました（プレースホルダー）",
@@ -4541,8 +4541,8 @@
                     "deleting": "削除中…",
                     "error": "アイデアを削除できませんでした",
                     "blocked": {
-                        "linked-works": "削除できません: このアイデアは {count} 件の Work にリンクしています。先に削除またはリンク解除してください。",
-                        "idea-agents": "削除できません: {count} 件のエージェントがこのアイデアに紐づいています。先に削除またはスコープを変更してください。",
+                        "linked-works": "削除できません: このアイデアは {count, plural, other {# 件}}の Work にリンクしています。先に削除またはリンク解除してください。",
+                        "idea-agents": "削除できません: {count, plural, other {# 件}}のエージェントがこのアイデアに紐づいています。先に削除またはスコープを変更してください。",
                         "build-in-flight": "ビルド実行中は削除できません。完了までお待ちください。",
                         "unknown": "現在このアイデアは削除できません。"
                     },
@@ -5627,7 +5627,7 @@
                 "backToCategory": "{category} に戻る",
                 "pipelineDefault": {
                     "title": "デフォルト パイプライン",
-                    "description": "ワーク項目生成時にデフォルトで使用するパイプラインを選択します。",
+                    "description": "アイテムの生成時にデフォルトで使用するパイプラインを選択します。",
                     "autoLabel": "自動",
                     "autoDescription": "各 Work にシステム解決のパイプラインを使用",
                     "enforceLabel": "このデフォルトを強制",
@@ -6569,7 +6569,7 @@
                 "limits": {
                     "title": "リソース制限",
                     "hint": "ノードは次のハートビートから、自身の起動フラグ（--concurrency、--max-cpu、--max-memory）とこの上限のうち低い方を適用します。上限はマシンの処理量を下げることしかできず、そのマシンで再インストールしても解除されません。上限を設けない項目は空欄のままにしてください。",
-                    "enforcing": "適用中: 同時ジョブ {jobs} 件 · CPU {cpu} · メモリ {memory}",
+                    "enforcing": "適用中: 同時ジョブ {jobs, plural, other {# 件}} · CPU {cpu} · メモリ {memory}",
                     "notReported": "このノードは制限を報告していません（古いデーモン、または --work なしで起動されたデーモン）。",
                     "noCeilingValue": "上限なし",
                     "ceilingSummary": "プラットフォームの上限: ジョブ {jobs} 件 · CPU {cpu} · メモリ {memory}",
@@ -6936,7 +6936,7 @@
                 "imported": "リポジトリをインポートしました",
                 "importError": "リポジトリをインポートできませんでした",
                 "envFiles": {
-                    "masked": "{count} 件の env ファイルが保存されています。表示するまで内容は非表示です。",
+                    "masked": "{count, plural, other {# 件}}の env ファイルが保存されています。表示するまで内容は非表示です。",
                     "reveal": "表示",
                     "revealError": "env ファイルを読み込めませんでした",
                     "add": ".env ファイルを追加",
@@ -8401,6 +8401,7 @@
                 "title": "アクティビティフィード",
                 "subtitle": "この Work で起きていることのすべて",
                 "noActivity": "まだアクティビティなし",
+                "loadFailed": "アクティビティを読み込めませんでした。少し待ってからもう一度お試しください。",
                 "created": "Work 作成",
                 "workCreated": "Work が正常に作成されました",
                 "justNow": "たった今",
@@ -10225,6 +10226,7 @@
                     "added": "ドメインが追加されました。DNSを設定して検証してください。",
                     "addedAndVerified": "ドメインが追加され、検証されました！",
                     "addFailed": "ドメインの追加に失敗しました",
+                    "invalidFormat": "example.com のようなドメインを入力してください。",
                     "removed": "ドメインが削除されました",
                     "removeFailed": "ドメインの削除に失敗しました",
                     "verified": "ドメインが正常に検証されました！",
@@ -10287,6 +10289,7 @@
                     "switchedToShared": "Ever Works DB に切り替えました。公開中のサイトに適用するには再デプロイしてください。",
                     "saved": "DATABASE_URL を保存しました。公開中のサイトに適用するには再デプロイしてください。",
                     "saveFailed": "データベース設定を保存できませんでした",
+                    "invalidDatabaseUrl": "データベースのアドレスは postgres:// または postgresql:// で始まる必要があります。",
                     "testSucceeded": "接続に成功しました。",
                     "testFailed": "接続に失敗しました。",
                     "sharedTitle": "Ever Works DB",
@@ -12678,6 +12681,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "この Git プロバイダーは利用できません。設定 → プラグイン でプラグインを有効にしてから、もう一度お試しください。"
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} が接続されていません",
@@ -12697,7 +12703,7 @@
                 "connectError": "接続に失敗しました",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "リポジトリは Ever Works が管理する GitHub 組織に作成されるため、接続は不要です。変更するには、オンボーディングの「ストレージ」を開いてください。"
+                    "description": "リポジトリは Ever Works が管理する GitHub 組織に作成されるため、接続は不要です。変更するには、オンボーディングの「Git ストレージ」を開いてください。"
                 }
             },
             "settings": {
@@ -14796,7 +14802,7 @@
                 "copyCurl": "例をコピー",
                 "curlHint": "署名付きタイムスタンプは {window} 秒以内のものである必要があります。",
                 "rotate": "シークレットを再生成",
-                "rotateHint": "現在のシークレットは、24 時間の猶予期間が過ぎると使用できなくなります。",
+                "rotateHint": "再生成後も、古いシークレットは 24 時間引き続き使用できますが、その後は使用できなくなります。",
                 "rotateConfirm": "署名シークレットを再生成しますか？ 古いシークレットは 24 時間引き続き使用できますが、その後は使用できなくなります。",
                 "secretWarning": "今すぐ新しいシークレットをコピーしてください。再表示はできません。",
                 "recentFires": "最近の発火",
@@ -19740,7 +19746,7 @@
                 "topModel": "最多使用モデル {model}",
                 "tokensOnly": "トークンのみ",
                 "unknownModels": "不明なモデル（{models}）の {count} リクエストを除く: トークンのみ",
-                "excludedNodes": "非表示: 閲覧権限のないコンピューター {count} 台",
+                "excludedNodes": "非表示: 閲覧権限のないコンピューター {count, plural, other {# 台}}",
                 "otherHidden": "非表示: 所有していないコンピューター上の、Ever Works 以外で開始されたセッション",
                 "priceList": "モデルの定価 v{version} で計算しています。",
                 "priceListMixed": "モデルの定価 {versions} で計算しています。v{version} は {since} から適用されています。",
@@ -20212,7 +20218,7 @@
         "reminder": {
             "ready": "Work の準備ができました",
             "kept": "この Work は一時アカウントにあります",
-            "description": "ワークを残すにはアカウントを保存してください。一時アカウントは数日後に削除されます。",
+            "description": "この Work を残すにはアカウントを保存してください。一時アカウントは数日後に削除されます。",
             "action": "アカウントを保存"
         },
         "login": {

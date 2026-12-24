@@ -20,7 +20,29 @@ function german(path: string): string | Tree | undefined {
     return node;
 }
 
+/** Here "item" is not an entry of a Work: files, things to move, a parent, a card of the catalog. */
+const OTHER_ITEMS =
+    /^(fleet|organizations\.upgrade|dashboard\.skillsPage\.newPage|dashboard\.templates\.card)\./;
+
+function textsOf(node: Tree, prefix = ''): [path: string, text: string][] {
+    return Object.entries(node).flatMap(([key, value]) => {
+        const path = `${prefix}${key}`;
+        if (typeof value === 'string') {
+            return [[path, value] as [string, string]];
+        }
+        return textsOf(value, `${path}.`);
+    });
+}
+
 describe('German wording', () => {
+    it('calls an item of a Work "Eintrag" everywhere', () => {
+        const otherWords = textsOf(readLocaleBundle('de') as Tree)
+            .filter(([path]) => !OTHER_ITEMS.test(path))
+            .filter(([, text]) => /\bElement|Werkeintr|Artikeldaten/.test(text));
+
+        expect(otherWords).toEqual([]);
+    });
+
     it('names the build in the footer version line with the noun German pages use for a build', () => {
         const buildNoun = german('dashboard.workDetail.appDeploy.history.build');
 

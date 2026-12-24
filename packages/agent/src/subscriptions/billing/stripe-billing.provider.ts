@@ -16,6 +16,7 @@ import {
     type BillingInvoiceSnapshot,
     type BillingPortalRequest,
     type BillingPortalSession,
+    type BillingProviderFailure,
     type BillingSubscriptionSnapshot,
     type BillingWebhookEvent,
     type BillingWebhookEventKind,
@@ -511,10 +512,16 @@ export class StripeBillingProvider extends BillingProvider {
      * changes, the sync script moves the lookup_key onto a NEW price
      * (`transfer_lookup_key`), so a long-lived process could hold a stale id — which is exactly the
      * behaviour we want for in-flight checkouts, and is corrected on the next deploy.
+     *
+     * A lookup that failed answers `null` too. `failures` collects the error, for a caller without
+     * an inline price that has to say why it stops.
      */
     private readonly priceIdByLookupKey = new Map<string, string | null>();
 
-    private async resolvePriceId(lookupKey: string | null | undefined): Promise<string | null> {
+    private async resolvePriceId(
+        lookupKey: string | null | undefined,
+        failures: unknown[] = [],
+    ): Promise<string | null> {
         if (!nonEmpty(lookupKey)) return null;
         const key = lookupKey as string;
 
@@ -527,6 +534,7 @@ export class StripeBillingProvider extends BillingProvider {
             const found = await stripe.prices.list({ lookup_keys: [key], active: true, limit: 1 });
             resolved = found.data[0]?.id ?? null;
         } catch (error) {
+            failures.push(error);
             // A lookup failure must not take a purchase down — fall back to the inline price.
             this.logger.warn(
                 `Could not resolve Stripe price for lookup_key "${key}"; falling back to an inline price`,
@@ -652,7 +660,10 @@ export class StripeBillingProvider extends BillingProvider {
                     BILLING_PROVIDER_ERROR_CODES.CHECKOUT_SESSION_NOT_FOUND,
                 );
             }
-            throw new BillingProviderError('Checkout session could not be read');
+            throw new BillingProviderError(
+                'Checkout session could not be read',
+                billingProviderFailureOf(error) ?? undefined,
+            );
         }
 
         const meta = session.metadata ?? {};
@@ -999,12 +1010,13 @@ export class StripeBillingProvider extends BillingProvider {
         request: MeteredSubscriptionRequest,
     ): Promise<BillingSubscriptionSnapshot> {
         const stripe = this.requireClient();
-        const priceId = await this.resolvePriceId(request.lookupKey);
+        const failures: unknown[] = [];
+        const priceId = await this.resolvePriceId(request.lookupKey, failures);
         if (!priceId) {
             throw new BillingProviderError(
                 `Pay-as-you-go price "${request.lookupKey}" is not available in this Stripe account. ` +
                     'Run scripts/stripe-sync-catalog.mjs to publish the catalog (meter + metered price).',
-                'payg-price-missing',
+                billingProviderFailureOf(failures[0]) ?? 'payg-price-missing',
             );
         }
         const subscription = await stripe.subscriptions.create(
@@ -1100,12 +1112,13 @@ export class StripeBillingProvider extends BillingProvider {
             );
         }
         const seatLookupKey = request.seatLookupKeys[interval];
-        const seatPriceId = await this.resolvePriceId(seatLookupKey);
+        const failures: unknown[] = [];
+        const seatPriceId = await this.resolvePriceId(seatLookupKey, failures);
         if (!seatPriceId) {
             throw new BillingProviderError(
                 `Seat price "${seatLookupKey}" is not available in this Stripe account. ` +
                     'Run scripts/stripe-sync-catalog.mjs to publish the catalog.',
-                'seat-price-missing',
+                billingProviderFailureOf(failures[0]) ?? 'seat-price-missing',
             );
         }
         await stripe.subscriptionItems.create({
@@ -1662,10 +1675,13 @@ export class StripeBillingProvider extends BillingProvider {
         let method: Stripe.PaymentMethod;
         try {
             method = await stripe.paymentMethods.retrieve(paymentMethodRef);
-        } catch {
-            // Unknown reference — never echo the provider message, it can
-            // quote the requested id back into our logs/response.
-            return null;
+        } catch (error) {
+            // Never echo the provider message, it can quote the requested id
+            // back into our logs/response.
+            const failure = billingProviderFailureOf(error);
+            const isUnknownReference = !failure || isStripeResourceMissing(error);
+            if (isUnknownReference) return null;
+            throw new BillingProviderError('Payment method not found', failure);
         }
         if (asId(method.customer) !== customerId) {
             return null;
@@ -1718,6 +1734,20 @@ function isStripeResourceMissing(error: unknown): boolean {
         candidate.statusCode === 404 ||
         candidate.raw?.statusCode === 404
     );
+}
+
+/**
+ * Null when the error does not come from the provider's API. A lost connection carries no status,
+ * and a fault on the provider's side (5xx) says nothing about the change either.
+ */
+export function billingProviderFailureOf(error: unknown): BillingProviderFailure | null {
+    if (!error || typeof error !== 'object') return null;
+    const { type, statusCode } = error as { type?: unknown; statusCode?: unknown };
+    const isProviderError = typeof type === 'string' && type.startsWith('Stripe');
+    if (!isProviderError) return null;
+    const isRefusal = typeof statusCode === 'number' && statusCode < 500;
+    if (isRefusal) return BILLING_PROVIDER_ERROR_CODES.REFUSED;
+    return BILLING_PROVIDER_ERROR_CODES.NO_ANSWER;
 }
 
 /** The two fields we log from a Stripe error. Never the error object: it can echo request params. */

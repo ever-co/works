@@ -1361,7 +1361,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
             },
         ],
         body: true,
-        bodyHint: 'uploadId (required, string)',
+        bodyHint: 'uploadId (required, string), filename (string)',
     },
     {
         toolName: 'remove_agent_attachment',
@@ -1690,7 +1690,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
             },
         ],
         body: true,
-        bodyHint: 'uploadId (required)',
+        bodyHint: 'uploadId (required), filename (string)',
     },
     {
         toolName: 'remove_mission_attachment',
@@ -1796,7 +1796,7 @@ export const WAVE2_OPERATIONS: OperationSpec[] = [
             },
         ],
         body: true,
-        bodyHint: 'uploadId (required)',
+        bodyHint: 'uploadId (required), filename (string)',
     },
     {
         toolName: 'remove_idea_attachment',

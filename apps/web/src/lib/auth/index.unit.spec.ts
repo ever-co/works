@@ -116,18 +116,35 @@ describe('getAuthFromCookie while the API is down', () => {
         expect(removeAuthAccessCookiesMock).not.toHaveBeenCalled();
     });
 
-    it('reports no session when the token holds no data of the person', async () => {
-        const { getAuthFromCookie } = await importAuthModule();
-        const { NoAnswerError } = await import('../no-answer-error');
-        getAuthFromRequestMock.mockResolvedValue({
-            ...jwtSession,
-            isOpaqueToken: true,
-            user: undefined,
-        });
-        getProfileMock.mockRejectedValue(new NoAnswerError('Brak odpowiedzi', lostConnection()));
+    describe('when the token holds no data of the person', () => {
+        const opaqueSession = { ...jwtSession, isOpaqueToken: true, user: undefined };
 
-        await expect(getAuthFromCookie()).resolves.toBeNull();
-        expect(removeAuthAccessCookiesMock).not.toHaveBeenCalled();
+        it.each(['getAuthFromCookie', 'getAuthFromAPI'] as const)(
+            '%s does not report the person as signed out',
+            async (check) => {
+                const auth = await importAuthModule();
+                const { NoAnswerError } = await import('../no-answer-error');
+                const noAnswer = new NoAnswerError('Brak odpowiedzi', lostConnection());
+                getAuthFromRequestMock.mockResolvedValue(opaqueSession);
+                getProfileMock.mockRejectedValue(noAnswer);
+                getFreshProfileMock.mockRejectedValue(noAnswer);
+
+                await expect(auth[check]()).rejects.toBe(noAnswer);
+                expect(removeAuthAccessCookiesMock).not.toHaveBeenCalled();
+            },
+        );
+
+        it('still shows the sign-in page', async () => {
+            const { getAuthFromCookieOnSignIn } = await importAuthModule();
+            const { NoAnswerError } = await import('../no-answer-error');
+            getAuthFromRequestMock.mockResolvedValue(opaqueSession);
+            getProfileMock.mockRejectedValue(
+                new NoAnswerError('Brak odpowiedzi', lostConnection()),
+            );
+
+            await expect(getAuthFromCookieOnSignIn()).resolves.toBeNull();
+            expect(removeAuthAccessCookiesMock).not.toHaveBeenCalled();
+        });
     });
 });
 
