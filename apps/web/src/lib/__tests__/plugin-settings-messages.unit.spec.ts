@@ -61,14 +61,14 @@ describeAreaStrings({
         'capabilities.database': ['it', 'nl'],
         'capabilities.connector': ['nl'],
     },
-    leafCount: 214,
+    leafCount: 216,
 });
 
 describeAreaStrings({
     name: 'Git account choice',
     root: 'dashboard.gitProvider',
     sameInEveryLocale: ['selector.managed.title'],
-    leafCount: 36,
+    leafCount: 37,
     numericValues: { count: 3 },
     requirePluralForms: true,
 });

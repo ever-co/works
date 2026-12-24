@@ -13,6 +13,7 @@ import {
 import type {
     ComposioConnectedAccount,
     ComposioToolkit,
+    InitiateConnectionRequest,
 } from '@/lib/api/plugins-capabilities/composio';
 import { isValidRedirectUrl } from '@/lib/utils';
 
@@ -24,6 +25,27 @@ interface ComposioConnectionsPanelProps {
 const ACTIVE_STATUS = 'ACTIVE';
 const POLL_INTERVAL_MS = 2000;
 const POLL_TIMEOUT_MS = 5 * 60 * 1000;
+
+/**
+ * True once the connection just started is ACTIVE. On Reconnect the older connection of the
+ * toolkit is already ACTIVE, so the one the call returned is the one to wait for.
+ */
+function isNewConnectionActive(
+    accounts: ComposioConnectedAccount[],
+    toolkitSlug: string,
+    connectedAccountId: string | undefined,
+): boolean {
+    if (connectedAccountId) {
+        return accounts.some(
+            (account) => account.id === connectedAccountId && account.status === ACTIVE_STATUS,
+        );
+    }
+    const upper = toolkitSlug.toUpperCase();
+    return accounts.some(
+        (account) =>
+            (account.toolkitSlug ?? '').toUpperCase() === upper && account.status === ACTIVE_STATUS,
+    );
+}
 
 /**
  * Settings-page panel that lists the Composio toolkit catalog the caller's
@@ -85,17 +107,13 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
     }, []);
 
     const startPolling = useCallback(
-        (toolkitSlug: string) => {
+        (toolkitSlug: string, connectedAccountId: string | undefined) => {
             if (pollTimerRef.current !== null) window.clearInterval(pollTimerRef.current);
             setPollingSlug(toolkitSlug);
             const startedAt = Date.now();
-            const upper = toolkitSlug.toUpperCase();
             pollTimerRef.current = window.setInterval(async () => {
                 const latest = await refreshAccounts();
-                const active = latest.some(
-                    (a) =>
-                        (a.toolkitSlug ?? '').toUpperCase() === upper && a.status === ACTIVE_STATUS,
-                );
+                const active = isNewConnectionActive(latest, toolkitSlug, connectedAccountId);
                 if (active || Date.now() - startedAt > POLL_TIMEOUT_MS) {
                     if (pollTimerRef.current !== null) {
                         window.clearInterval(pollTimerRef.current);
@@ -109,7 +127,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
     );
 
     const handleConnect = useCallback(
-        async (toolkit: ComposioToolkit) => {
+        async (toolkit: ComposioToolkit, reconnect: boolean) => {
             const authConfigId = (authConfigBySlug[toolkit.slug] ?? '').trim();
             if (!authConfigId) {
                 setError(t('authConfigMissing', { toolkit: toolkit.slug }));
@@ -117,12 +135,15 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
             }
             setError(null);
             setConnectingSlug(toolkit.slug);
+            const request: InitiateConnectionRequest = { toolkitSlug: toolkit.slug, authConfigId };
+            if (callbackUrl) {
+                request.callbackUrl = callbackUrl;
+            }
+            if (reconnect) {
+                request.allowMultiple = true;
+            }
             try {
-                const result = await initiateComposioConnection({
-                    toolkitSlug: toolkit.slug,
-                    authConfigId,
-                    ...(callbackUrl ? { callbackUrl } : {}),
-                });
+                const result = await initiateComposioConnection(request);
                 if (!result.success || !result.data) {
                     setError(result.error ?? t('connectFailed'));
                     return;
@@ -138,7 +159,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                     return;
                 }
                 window.open(redirectUrl, '_blank', 'noopener,noreferrer,width=600,height=700');
-                startPolling(toolkit.slug);
+                startPolling(toolkit.slug, result.data.connectedAccountId);
             } finally {
                 setConnectingSlug(null);
             }
@@ -242,7 +263,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                     <Button
                                         variant="primary"
                                         size="sm"
-                                        onClick={() => void handleConnect(toolkit)}
+                                        onClick={() => void handleConnect(toolkit, isActive)}
                                         disabled={isConnecting || isPolling}
                                         loading={isConnecting || isPolling}
                                     >

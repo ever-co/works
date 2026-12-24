@@ -18,6 +18,7 @@ import { GenerateStatusType } from '@src/entities/types';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
 import { buildWorkChangelog } from '@src/utils/work-changelog.utils';
 import { sanitizeSvg } from './category-icon/svg-sanitizer';
+import { findTaxonomyEntry, isNameTaken } from './taxonomy-entry';
 
 /**
  * Service for managing work taxonomy (categories and tags).
@@ -170,6 +171,7 @@ export class WorkTaxonomyService {
         categoryId: string,
         dto: UpdateCategoryDto,
         userId: string,
+        currentName?: string,
     ): Promise<{ status: string; category: Category }> {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
@@ -178,20 +180,11 @@ export class WorkTaxonomyService {
         const { categories } = await this.dataGenerator.getCategoriesTags(work, user);
 
         // Find the category to update
-        const categoryIndex = categories.findIndex((c) => c.id === categoryId);
-        if (categoryIndex === -1) {
-            throw new NotFoundException('Category not found');
-        }
+        const categoryIndex = findTaxonomyEntry(categories, categoryId, currentName, 'category');
 
         // Check for duplicate name if name is being changed
-        if (dto.name) {
-            const normalizedName = dto.name.toLowerCase().trim();
-            const existingWithName = categories.find(
-                (c) => c.id !== categoryId && c.name.toLowerCase() === normalizedName,
-            );
-            if (existingWithName) {
-                throw new BadRequestException('A category with this name already exists');
-            }
+        if (dto.name && isNameTaken(categories, categoryIndex, dto.name)) {
+            throw new BadRequestException('A category with this name already exists');
         }
 
         // Update category
@@ -243,6 +236,7 @@ export class WorkTaxonomyService {
         workId: string,
         categoryId: string,
         userId: string,
+        currentName?: string,
     ): Promise<{ status: string; message: string }> {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
@@ -251,10 +245,7 @@ export class WorkTaxonomyService {
         const { categories } = await this.dataGenerator.getCategoriesTags(work, user);
 
         // Find the category
-        const categoryIndex = categories.findIndex((c) => c.id === categoryId);
-        if (categoryIndex === -1) {
-            throw new NotFoundException('Category not found');
-        }
+        const categoryIndex = findTaxonomyEntry(categories, categoryId, currentName, 'category');
 
         const removedCategory = categories[categoryIndex];
         // Remove category
@@ -349,6 +340,7 @@ export class WorkTaxonomyService {
         tagId: string,
         dto: UpdateTagDto,
         userId: string,
+        currentName?: string,
     ): Promise<{ status: string; tag: Tag }> {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
@@ -357,20 +349,11 @@ export class WorkTaxonomyService {
         const { tags } = await this.dataGenerator.getCategoriesTags(work, user);
 
         // Find the tag to update
-        const tagIndex = tags.findIndex((t) => t.id === tagId);
-        if (tagIndex === -1) {
-            throw new NotFoundException('Tag not found');
-        }
+        const tagIndex = findTaxonomyEntry(tags, tagId, currentName, 'tag');
 
         // Check for duplicate name if name is being changed
-        if (dto.name) {
-            const normalizedName = dto.name.toLowerCase().trim();
-            const existingWithName = tags.find(
-                (t) => t.id !== tagId && t.name.toLowerCase() === normalizedName,
-            );
-            if (existingWithName) {
-                throw new BadRequestException('A tag with this name already exists');
-            }
+        if (dto.name && isNameTaken(tags, tagIndex, dto.name)) {
+            throw new BadRequestException('A tag with this name already exists');
         }
 
         // Update tag
@@ -412,6 +395,7 @@ export class WorkTaxonomyService {
         workId: string,
         tagId: string,
         userId: string,
+        currentName?: string,
     ): Promise<{ status: string; message: string }> {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
@@ -420,10 +404,7 @@ export class WorkTaxonomyService {
         const { tags } = await this.dataGenerator.getCategoriesTags(work, user);
 
         // Find the tag
-        const tagIndex = tags.findIndex((t) => t.id === tagId);
-        if (tagIndex === -1) {
-            throw new NotFoundException('Tag not found');
-        }
+        const tagIndex = findTaxonomyEntry(tags, tagId, currentName, 'tag');
 
         const removedTag = tags[tagIndex];
         // Remove tag
@@ -522,6 +503,7 @@ export class WorkTaxonomyService {
         collectionId: string,
         dto: UpdateCollectionDto,
         userId: string,
+        currentName?: string,
     ): Promise<{ status: string; collection: Collection }> {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
@@ -530,20 +512,16 @@ export class WorkTaxonomyService {
         const { collections } = await this.dataGenerator.getCategoriesTags(work, user);
 
         // Find the collection to update
-        const collectionIndex = collections.findIndex((c) => c.id === collectionId);
-        if (collectionIndex === -1) {
-            throw new NotFoundException('Collection not found');
-        }
+        const collectionIndex = findTaxonomyEntry(
+            collections,
+            collectionId,
+            currentName,
+            'collection',
+        );
 
         // Check for duplicate name if name is being changed
-        if (dto.name) {
-            const normalizedName = dto.name.toLowerCase().trim();
-            const existingWithName = collections.find(
-                (c) => c.id !== collectionId && c.name.toLowerCase() === normalizedName,
-            );
-            if (existingWithName) {
-                throw new BadRequestException('A collection with this name already exists');
-            }
+        if (dto.name && isNameTaken(collections, collectionIndex, dto.name)) {
+            throw new BadRequestException('A collection with this name already exists');
         }
 
         // Update collection
@@ -595,6 +573,7 @@ export class WorkTaxonomyService {
         workId: string,
         collectionId: string,
         userId: string,
+        currentName?: string,
     ): Promise<{ status: string; message: string }> {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
@@ -603,10 +582,12 @@ export class WorkTaxonomyService {
         const { collections } = await this.dataGenerator.getCategoriesTags(work, user);
 
         // Find the collection
-        const collectionIndex = collections.findIndex((c) => c.id === collectionId);
-        if (collectionIndex === -1) {
-            throw new NotFoundException('Collection not found');
-        }
+        const collectionIndex = findTaxonomyEntry(
+            collections,
+            collectionId,
+            currentName,
+            'collection',
+        );
 
         const removedCollection = collections[collectionIndex];
         // Remove collection

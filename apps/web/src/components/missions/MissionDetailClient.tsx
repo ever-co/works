@@ -27,6 +27,8 @@ import { toast } from 'sonner';
 import { Textarea } from '@/components/ui/textarea';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import { cn } from '@/lib/utils/cn';
 import { MissionStatusPill } from './MissionStatusPill';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -72,6 +74,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 
@@ -228,9 +231,8 @@ export function MissionDetailClient({
     const [scheduleDraft, setScheduleDraft] = useState<string>(mission.schedule ?? '');
     const [autoBuildDraft, setAutoBuildDraft] = useState<boolean>(mission.autoBuildWorks);
     const [capInherit, setCapInherit] = useState<boolean>(mission.outstandingIdeasCap === null);
-    const [capValue, setCapValue] = useState<number>(
-        mission.outstandingIdeasCap === null ? 20 : mission.outstandingIdeasCap,
-    );
+    const [capValue, setCapValue] = useState<FieldNumber>(mission.outstandingIdeasCap ?? 20);
+    const numbersToSave = useNumbersToSave();
 
     const acceptedWorkLinks = useMemo(
         () =>
@@ -271,12 +273,21 @@ export function MissionDetailClient({
     const taskOutputWorks = missionTaskOutputWorks(workRelations);
 
     const saveSettings = () => {
+        const numbers = numbersToSave({
+            cap: {
+                label: t('fields.outstandingCap'),
+                value: capValue,
+                isNeeded: !capInherit,
+                isHidden: capInherit,
+            },
+        });
+        if (!numbers) return;
         startSettings(async () => {
             try {
                 const updated = await updateMissionAction(mission.id, {
                     schedule: mission.type === 'scheduled' ? scheduleDraft.trim() || null : null,
                     autoBuildWorks: autoBuildDraft,
-                    outstandingIdeasCap: capInherit ? null : capValue,
+                    outstandingIdeasCap: capInherit ? null : numbers.cap,
                 });
                 setMission(updated);
                 toast.success(t('toasts.settingsSaved'));
@@ -723,7 +734,9 @@ export function MissionDetailClient({
                     {/* ── Attachments ──────────────────────────────────── */}
                     <EntityAttachmentsSection
                         initial={attachments}
-                        onAttach={(uploadId) => attachUploadToMissionAction(mission.id, uploadId)}
+                        onAttach={(uploadId, filename) =>
+                            attachUploadToMissionAction(mission.id, uploadId, filename)
+                        }
                         onDetach={(attachmentId) =>
                             detachMissionAttachmentAction(mission.id, attachmentId)
                         }
@@ -821,13 +834,13 @@ export function MissionDetailClient({
                                     </label>
                                 )}
                                 {!capInherit && (
-                                    <Input
-                                        type="number"
+                                    <NumberInput
                                         label={t('fields.outstandingCap')}
                                         value={capValue}
                                         min={-1}
                                         max={1000}
-                                        onChange={(e) => setCapValue(Number(e.target.value))}
+                                        isWhole
+                                        onChange={setCapValue}
                                     />
                                 )}
                             </div>

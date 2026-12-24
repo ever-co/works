@@ -42,10 +42,14 @@ export interface ComposioSdkLike {
                 userId?: string;
             }>;
         }>;
-        initiate(
+        /**
+         * `@composio/core` sends this to `POST /api/v3/connected_accounts/link`. Composio stops
+         * the older `initiate()` endpoint for its own OAuth apps from 2026-07-03.
+         */
+        link(
             userId: string,
             authConfigId: string,
-            options?: { callbackUrl?: string },
+            options?: { callbackUrl?: string; allowMultiple?: boolean },
         ): Promise<{
             id?: string;
             connectionRequest?: { redirectUrl?: string };
@@ -186,8 +190,12 @@ export class ComposioService {
                 );
             }
         }
+        // The SDK's usage reporting adds process-wide SIGTERM, SIGINT and beforeExit listeners and
+        // sends usage data to Composio; its version check asks the npm registry for every new client.
         return new Composio({
             apiKey,
+            allowTracking: false,
+            disableVersionCheck: true,
             ...(baseUrl ? { baseURL: baseUrl } : {}),
         }) as unknown as ComposioSdkLike;
     }
@@ -266,11 +274,16 @@ export class ComposioService {
         // (undefined) so Composio falls back to its configured default rather
         // than redirecting the victim's browser to an attacker origin.
         const safeCallbackUrl = this.validateCallbackUrl(body.callbackUrl);
+        const linkOptions: { callbackUrl?: string; allowMultiple?: boolean } = {};
+        if (safeCallbackUrl) {
+            linkOptions.callbackUrl = safeCallbackUrl;
+        }
+        if (body.allowMultiple === true) {
+            linkOptions.allowMultiple = true;
+        }
         const sdk = await this.getSdk(userId);
         try {
-            const result = await sdk.connectedAccounts.initiate(userId, body.authConfigId, {
-                ...(safeCallbackUrl ? { callbackUrl: safeCallbackUrl } : {}),
-            });
+            const result = await sdk.connectedAccounts.link(userId, body.authConfigId, linkOptions);
             const redirectUrl = result.connectionRequest?.redirectUrl ?? result.redirectUrl;
             if (!redirectUrl) {
                 throw new Error('Composio did not return a redirect URL for the new connection.');
@@ -403,7 +416,7 @@ export class ComposioService {
         const safeContext = sanitizeContext(context);
         if (!(error instanceof Error)) return new Error(`Unexpected error during ${safeContext}.`);
         const status = readNumberProp(error, 'status') ?? readNumberProp(error, 'statusCode');
-        const message = error.message || String(error);
+        const message = upstreamErrorDetail(error);
         if (status === 401 || status === 403) {
             return new UnauthorizedException(
                 `Composio rejected the API key (HTTP ${status}) during ${safeContext}. Verify it under Settings → Plugins → Composio.`,
@@ -441,6 +454,24 @@ function readString(source: Record<string, unknown> | null, key: string): string
     if (typeof value !== 'string') return undefined;
     const trimmed = value.trim();
     return trimmed === '' ? undefined : trimmed;
+}
+
+/**
+ * The SDK's message, followed by the message of the error it wraps. `link()` replaces Composio's
+ * answer with a fixed text and keeps the answer itself in `cause`.
+ */
+function upstreamErrorDetail(error: Error): string {
+    const message = error.message || String(error);
+    const cause = error.cause;
+    if (!(cause instanceof Error)) {
+        return message;
+    }
+    const causeMessage = cause.message;
+    const causeAddsDetail = causeMessage !== '' && causeMessage !== message;
+    if (!causeAddsDetail) {
+        return message;
+    }
+    return `${message}: ${causeMessage}`;
 }
 
 function readNumberProp(target: object, prop: string): number | undefined {

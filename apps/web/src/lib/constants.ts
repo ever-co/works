@@ -178,7 +178,7 @@ export const ROUTES = {
     DASHBOARD_WORK_HISTORY: (id: string) => `/works/${id}/generator/history`,
     DASHBOARD_WORK_COMPARISONS: (id: string) => `/works/${id}/generator/comparisons`,
     DASHBOARD_WORK_COMPARISON: (id: string, slug: string) =>
-        `/works/${id}/generator/comparisons/${slug}`,
+        `/works/${id}/generator/comparisons/${encodeURIComponent(slug)}`,
     DASHBOARD_WORK_DEPLOY: (id: string) => `/works/${id}/deploy`,
     DASHBOARD_WORK_MEMBERS: (id: string) => `/works/${id}/settings/members`,
     DASHBOARD_WORK_SETTINGS: (id: string) => `/works/${id}/settings`,

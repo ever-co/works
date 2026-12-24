@@ -11,10 +11,13 @@ import {
     toApiScopeHeader,
 } from '../workspace-scope';
 import type { ActiveScopeResponse } from '@ever-works/contracts/api';
+import { gitProviderErrorKey } from './git-provider-error';
+import { isRequestLimit } from './request-limit';
 import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
 import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
+import { failureTextKey, failureWithoutReason } from './answer-without-reason';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
 
 export class ApiResponseError extends Error {
@@ -23,8 +26,9 @@ export class ApiResponseError extends Error {
         public readonly statusCode: number,
         public readonly code?: string,
         public readonly details?: Record<string, unknown>,
+        options?: ErrorOptions,
     ) {
-        super(message);
+        super(message, options);
         this.name = 'ApiResponseError';
     }
 }
@@ -99,7 +103,8 @@ export async function getFrontendUrl(): Promise<string> {
 }
 
 interface ServerFetchOptions extends RequestInit {
-    rawResponse?: boolean;
+    /** `true` hands over every answer as it came; `'when-ok'` throws for a failed one, like a plain read. */
+    rawResponse?: boolean | 'when-ok';
     /** Public server routes outside the workspace proxy may opt into personal scope only. */
     publicRouteScope?: 'personal';
     /**
@@ -109,8 +114,9 @@ interface ServerFetchOptions extends RequestInit {
      */
     authToken?: string;
     /**
-     * This request changes nothing although its method says so (a sign-in, a search, a preview).
-     * When no answer comes, the person is then not asked to look for their change.
+     * This request leaves the person no change to look for although its method says so: a
+     * sign-in, a search, a preview, an e-mail or a test message sent to them. When no answer
+     * comes, they are only asked to try again. Leave it out when in doubt.
      */
     changesNothing?: boolean;
 }
@@ -145,18 +151,20 @@ export async function serverFetch<T>(
     endpoint: string,
     { changesNothing, ...options }: ServerFetchOptions = {},
 ): Promise<T> {
+    const method = (options.method ?? 'GET').toUpperCase();
+    const isReading = READING_METHODS.includes(method);
+    const leavesAllAsItIs = isReading || changesNothing === true;
     try {
-        return await callApi<T>(endpoint, options);
+        return await callApi<T>(endpoint, options, leavesAllAsItIs);
     } catch (error) {
-        const method = (options.method ?? 'GET').toUpperCase();
-        const isReading = READING_METHODS.includes(method);
-        throw await withNoAnswerText(error, method, isReading || changesNothing === true);
+        throw await withNoAnswerText(error, method, leavesAllAsItIs);
     }
 }
 
 async function callApi<T>(
     endpoint: string,
     options: Omit<ServerFetchOptions, 'changesNothing'>,
+    changesNothing: boolean,
 ): Promise<T> {
     const requestHeaders = await headers();
     const {
@@ -199,7 +207,9 @@ async function callApi<T>(
     const response = await doFetch(token);
 
     // Return raw response for streaming
-    if (rawResponse) {
+    const isRawFailureWanted = rawResponse === true;
+    const isAnswerWanted = response.ok || isRawFailureWanted;
+    if (rawResponse && isAnswerWanted) {
         return response as T;
     }
 
@@ -268,6 +278,16 @@ async function callApi<T>(
             errorMessage = (await getTranslations('anonymousAccount.required'))(accountKey);
         }
 
+        const gitProviderKey = gitProviderErrorKey(errorDetails?.error);
+        if (gitProviderKey) {
+            errorMessage = (await getTranslations('dashboard.gitProvider'))(gitProviderKey);
+        }
+
+        if (isRequestLimit(response.status, errorMessage)) {
+            const tErrors = await getTranslations('anonymousAccount.save.errors');
+            errorMessage = tErrors('tooManyAttempts');
+        }
+
         // Handle authentication errors
         if (response.status === 401) {
             throw new ApiResponseError(
@@ -293,11 +313,29 @@ async function callApi<T>(
             statusText: response.statusText,
         });
 
-        throw new ApiResponseError(
+        const apiError = new ApiResponseError(
             errorMessage || apiErro,
             response.status,
             errorCode,
             errorDetails,
+        );
+        const failure = failureWithoutReason({
+            status: response.status,
+            statusText: response.statusText,
+            message: errorMessage,
+            code: errorCode,
+        });
+        if (!failure) throw apiError;
+
+        // An answer that could be read is in the log already.
+        if (!errorDetails) console.error('API Error:', apiError);
+
+        throw new ApiResponseError(
+            t(failureTextKey(failure, changesNothing)),
+            response.status,
+            errorCode,
+            errorDetails,
+            { cause: apiError },
         );
     }
 

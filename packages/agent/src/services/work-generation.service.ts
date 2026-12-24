@@ -1702,7 +1702,12 @@ Only include image URLs that are absolute URLs (starting with http).`;
                     work,
                     user,
                     dto.website_repository_creation_method,
-                    { signal },
+                    {
+                        signal,
+                        onWarning: (warning) => {
+                            acc.warnings = [...(acc.warnings || []), warning];
+                        },
+                    },
                 );
             } catch (error) {
                 if (

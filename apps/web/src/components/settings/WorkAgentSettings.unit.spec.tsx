@@ -1,12 +1,13 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkAgentPreferences } from '@/lib/api/work-agent';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 
-const { savePreferences, toastError } = vi.hoisted(() => ({
+const { savePreferences, queueRequest, toastError } = vi.hoisted(() => ({
     savePreferences: vi.fn(),
+    queueRequest: vi.fn(),
     toastError: vi.fn(),
 }));
 
@@ -17,7 +18,7 @@ vi.mock('@/i18n/navigation', () => ({
 vi.mock('@/app/actions/server-answers', () => ({ serverAnswersAction: vi.fn() }));
 vi.mock('@/app/actions/settings/work-agent', () => ({
     cancelWorkBuildRequestAction: vi.fn(),
-    createWorkBuildRequestAction: vi.fn(),
+    createWorkBuildRequestAction: queueRequest,
     updateWorkAgentPreferencesAction: savePreferences,
 }));
 vi.mock('@/components/anonymous/AccountRequiredNote', () => ({ AccountRequiredNote: () => null }));
@@ -245,5 +246,161 @@ describe('WorkAgentSettings amounts', () => {
         const label = texts.fields.exponentialBackoffFactor;
         const message = `${label}: Geben Sie einen Wert von 1 bis 4 ein`;
         expect(toastError).toHaveBeenCalledWith(message);
+    });
+});
+
+/** The page asks for the stored settings every few seconds. */
+describe('WorkAgentSettings while the page refreshes', () => {
+    const NUMBERS = [
+        ['maxWorksPerRun', '4'],
+        ['maxItemsPerWork', '20'],
+        ['autoGenerateCadenceMinutes', '120'],
+        ['autoGenerateBatchSize', '7'],
+        ['autoBuildThrottlePerDay', '8'],
+        ['missionDefaultOutstandingCap', '9'],
+        ['maxAutoRetries', '4'],
+        ['backoffSeconds', '90'],
+    ];
+    const SWITCHES = [
+        'enabled',
+        'autoApproveLowImpact',
+        'dailySuggestions',
+        'dryRunByDefault',
+        'confirmBeforeCreate',
+        'confirmBeforeDelete',
+        'dryRunThisGoal',
+        'accountWideCapEnabled',
+        'accountWideAllowOverage',
+    ];
+
+    function openControls() {
+        const view = render(page('en', PREFERENCES));
+        const { fields, actions } = (localeMessages('en') as any).dashboard.settings.workAgent;
+        const control = (key: string) => screen.getByLabelText<HTMLInputElement>(fields[key]);
+        const set = (key: string, value: string) =>
+            fireEvent.change(control(key), { target: { value } });
+        const refresh = (changes: Partial<WorkAgentPreferences> = {}) =>
+            view.rerender(page('en', { ...structuredClone(PREFERENCES), ...changes }));
+        return { actions, control, set, refresh };
+    }
+
+    beforeEach(() => savePreferences.mockReset());
+    afterEach(cleanup);
+
+    it.each(NUMBERS)('keeps the number typed for %s', (key, typed) => {
+        const { control, set, refresh } = openControls();
+
+        set(key, typed);
+        refresh();
+
+        expect(control(key)).toHaveDisplayValue(typed);
+    });
+
+    it.each(SWITCHES)('keeps the switch %s', async (key) => {
+        const { control, refresh } = openControls();
+        const wasOn = control(key).checked;
+
+        await userEvent.click(control(key));
+        refresh();
+
+        expect(control(key).checked).toBe(!wasOn);
+    });
+
+    it('shows what was stored elsewhere in the fields nobody touched', () => {
+        const { control, set, refresh } = openControls();
+        set('maxWorksPerRun', '4');
+
+        const guardrails = { ...PREFERENCES.guardrails, maxItemsPerWork: 30 };
+        refresh({ guardrails, enabled: false, autoGenerateBatchSize: 12, backoffSeconds: 300 });
+
+        expect(control('maxWorksPerRun')).toHaveDisplayValue('4');
+        expect(control('maxItemsPerWork')).toHaveDisplayValue('30');
+        expect(control('enabled')).not.toBeChecked();
+        expect(control('autoGenerateBatchSize')).toHaveDisplayValue('12');
+        expect(control('backoffSeconds')).toHaveDisplayValue('300');
+    });
+
+    it('keeps the entries of the other sections when one section is saved', async () => {
+        const { actions, control, set } = openControls();
+        savePreferences.mockResolvedValue({ ...PREFERENCES, autoGenerateBatchSize: 7 });
+        set('maxWorksPerRun', '4');
+        set('autoGenerateBatchSize', '7');
+
+        const section = control('autoGenerateBatchSize').closest('section') as HTMLElement;
+        const saveButton = within(section).getByRole('button', { name: actions.saveSection });
+        await userEvent.click(saveButton);
+
+        await waitFor(() => expect(savePreferences).toHaveBeenCalledTimes(1));
+        expect(control('maxWorksPerRun')).toHaveDisplayValue('4');
+        expect(control('autoGenerateBatchSize')).toHaveDisplayValue('7');
+    });
+
+    it('shows the stored settings once they are saved, and follows them again', async () => {
+        const { actions, control, set, refresh } = openControls();
+        const guardrails = { ...PREFERENCES.guardrails, maxWorksPerRun: 3 };
+        savePreferences.mockResolvedValue({ ...PREFERENCES, guardrails });
+        set('maxWorksPerRun', '4');
+
+        await userEvent.click(screen.getByRole('button', { name: actions.saveSettings }));
+        await waitFor(() => expect(control('maxWorksPerRun')).toHaveDisplayValue('3'));
+
+        refresh({ guardrails: { ...guardrails, maxWorksPerRun: 5 } });
+        expect(control('maxWorksPerRun')).toHaveDisplayValue('5');
+    });
+});
+
+describe('WorkAgentSettings build request', () => {
+    const TEXT = 'Add a page about the opening hours.';
+
+    function openRequest() {
+        const guardrails = { ...PREFERENCES.guardrails, dryRunByDefault: true };
+        const view = render(page('en', { ...PREFERENCES, guardrails }));
+        const {
+            fields,
+            actions,
+            queue: texts,
+        } = (localeMessages('en') as any).dashboard.settings.workAgent;
+        const dryRun = screen.getByLabelText(fields.dryRunThisGoal);
+        const text = screen.getByPlaceholderText(texts.placeholder);
+        const queue = async () => {
+            fireEvent.change(text, { target: { value: TEXT } });
+            const button = screen.getByRole('button', { name: actions.preparePlan });
+            await userEvent.click(button);
+        };
+        const refresh = () =>
+            view.rerender(page('en', { ...PREFERENCES, guardrails: { ...guardrails } }));
+        return { dryRun, text, queue, refresh };
+    }
+
+    beforeEach(() => {
+        queueRequest.mockReset();
+    });
+    afterEach(cleanup);
+
+    it('goes back to a dry run once a request without one is queued', async () => {
+        const { dryRun, text, queue, refresh } = openRequest();
+        await userEvent.click(dryRun);
+
+        await queue();
+        refresh();
+        expect(queueRequest).toHaveBeenLastCalledWith({ instruction: TEXT, dryRun: false });
+        expect(text).toHaveDisplayValue('');
+        expect(dryRun).toBeChecked();
+
+        await queue();
+        expect(queueRequest).toHaveBeenLastCalledWith({ instruction: TEXT, dryRun: true });
+    });
+
+    it('keeps the text and the switch when the request fails', async () => {
+        queueRequest.mockRejectedValue(new Error('Not now'));
+        const { dryRun, text, queue, refresh } = openRequest();
+        await userEvent.click(dryRun);
+
+        await queue();
+        refresh();
+
+        expect(toastError).toHaveBeenLastCalledWith('Not now');
+        expect(text).toHaveDisplayValue(TEXT);
+        expect(dryRun).not.toBeChecked();
     });
 });

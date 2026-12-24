@@ -49,6 +49,7 @@ export const screenshotAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -58,6 +59,7 @@ export const screenshotAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 };
