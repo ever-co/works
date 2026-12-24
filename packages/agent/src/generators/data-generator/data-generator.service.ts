@@ -59,6 +59,7 @@ import { worksConfigSpecSource } from '@src/works-config/works-config-spec';
 import type { ResolvedWorksConfig } from '@src/works-config/services/works-config.service';
 import { redactSecrets } from '../../utils/secret-scan';
 import { commitAndPushChange } from '../../utils/git-push.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 import { PullRequestGateService } from '../../policy/pull-request-gate.service';
 import { SiteContentGeneratorService } from '../site-content/site-content-generator.service';
 import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/generation-profile';
@@ -1215,7 +1216,9 @@ export class DataGeneratorService {
      * because somebody pushed after the pull is tried once more on top of their commits: `write`
      * runs again on a repository read anew, since this one keeps what it read the first time.
      * `write` puts each file it writes in `touched` before writing it: a refused commit is taken
-     * back for those only.
+     * back for those only. The change takes the turn of the Work's item calls on the shared copy,
+     * so that it is never taken back while one of them is between its write and its commit, and
+     * nothing pulls over what one of them staged.
      */
     private async commitDataChange<T>(
         work: Work,
@@ -1232,25 +1235,27 @@ export class DataGeneratorService {
             workId: work.id,
         };
 
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: work.getRepoOwner(), repo, committer },
-            gitOptions,
-        );
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const dest = await this.gitFacade.cloneOrPull(
+                { owner: work.getRepoOwner(), repo, committer },
+                gitOptions,
+            );
 
-        return commitAndPushChange(this.gitFacade, {
-            provider: work.gitProvider,
-            owner: work.getRepoOwner(),
-            repo,
-            dir: dest,
-            committer,
-            gitOptions,
-            writeAndStage: async (touched) => {
-                const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-                const written = await write(data, touched);
-                await this.gitFacade.addAll(work.gitProvider, data.dir);
-                return written;
-            },
-            commitMessage: () => message,
+            return commitAndPushChange(this.gitFacade, {
+                provider: work.gitProvider,
+                owner: work.getRepoOwner(),
+                repo,
+                dir: dest,
+                committer,
+                gitOptions,
+                writeAndStage: async (touched) => {
+                    const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
+                    const written = await write(data, touched);
+                    await this.gitFacade.addAll(work.gitProvider, data.dir);
+                    return written;
+                },
+                commitMessage: () => message,
+            });
         });
     }
 
