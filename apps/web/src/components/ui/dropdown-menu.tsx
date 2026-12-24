@@ -143,7 +143,7 @@ export function DropdownMenuItem({
         <MenuItem disabled={disabled}>
             {({ active, disabled: itemDisabled }) => {
                 const itemClassName = cn(
-                    'relative flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none',
+                    'relative flex w-full cursor-default select-none items-center rounded-sm px-2 py-1.5 text-start text-sm outline-none',
                     'transition-colors',
                     active && !itemDisabled && 'bg-surface-hover dark:bg-surface-hover-dark',
                     // `pointer-events-none` blocks navigation on the asChild
