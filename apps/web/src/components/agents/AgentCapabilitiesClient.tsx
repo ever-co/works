@@ -28,6 +28,7 @@ import { ROUTES } from '@/lib/constants';
 import type { Agent } from '@/lib/api/agents';
 import type { AgentMcpServerState } from '@/lib/api/mcp-connections';
 import type { AgentRepoDto } from '@/lib/api/repo-connections';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { listAgentSkillsAction, updateAgentAction } from '@/app/actions/agents';
 import {
     clearAgentMcpBindingAction,
@@ -178,6 +179,7 @@ export function AgentCapabilitiesClient({
     const t = useTranslations('dashboard.agentsPage.capabilities');
     const tPermissions = useTranslations('dashboard.agentsPage.permissions');
     const tSkills = useTranslations('dashboard.agentsPage.skillBindings');
+    const tSettings = useTranslations('dashboard.agentsPage.settings.toast');
     const locale = useLocale();
     const oneDecimal = new Intl.NumberFormat(locale, {
         minimumFractionDigits: 1,
@@ -242,7 +244,7 @@ export function AgentCapabilitiesClient({
                     setCaps(await setAgentToolGrantAction(agent.id, grant));
                     refreshAccessLevels();
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyTool(null);
                 }
@@ -260,7 +262,7 @@ export function AgentCapabilitiesClient({
                     setCaps(await resetAgentToolGrantAction(agent.id, row.id));
                     refreshAccessLevels();
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyTool(null);
                 }
@@ -313,7 +315,7 @@ export function AgentCapabilitiesClient({
                     await refreshSkills();
                     setSkillPick('');
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusySkill(null);
                 }
@@ -330,7 +332,7 @@ export function AgentCapabilitiesClient({
                     await unbindSkillFromAgentAction(agent.id, bindingId);
                     await refreshSkills();
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusySkill(null);
                 }
@@ -360,7 +362,7 @@ export function AgentCapabilitiesClient({
                     const next = await listAgentMcpServersAction(agent.id);
                     setMcpRows(next.data);
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setBusyMcp(null);
                 }
@@ -425,7 +427,7 @@ export function AgentCapabilitiesClient({
                     toast.success(t('environment.saved'));
                 } catch (err) {
                     setEnvironmentId(previous);
-                    toast.error(err instanceof Error ? err.message : String(err));
+                    toast.error(readableErrorMessage(err, tSettings('saveFailed')));
                 } finally {
                     setSavingEnvironment(false);
                 }

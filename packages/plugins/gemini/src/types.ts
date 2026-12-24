@@ -28,7 +28,7 @@ export function isGeminiStepId(value: string): value is GeminiStepId {
 }
 
 /**
- * Base temporary work for all Gemini operations
+ * Base temporary folder for all Gemini operations
  */
 // Forward-slash form so downstream `path.posix.join` calls don't treat the
 // drive letter as relative on Windows. Node accepts `/` on Windows for FS ops.

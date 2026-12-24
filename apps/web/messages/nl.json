@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Deze run is al afgelopen: start een nieuwe run om door te gaan.",
                     "interrupt": "Onderbreken",
                     "cancel": "Annuleren",
+                    "controlFailed": "Dat is niet gelukt. Controleer of deze run nog loopt en probeer het opnieuw.",
                     "runBy": "Uitgevoerd door {agent}",
                     "receiptHeading": "Bon"
                 },
@@ -6842,6 +6843,7 @@
                 "test": "Testen",
                 "testOk": "Gelukt: {count} tools ({tools})",
                 "testFailed": "Verbindingstest mislukt.",
+                "addFailed": "De verbinding kon niet worden toegevoegd. Controleer het adres en de toegangsgegevens en probeer het opnieuw.",
                 "delete": "Verwijderen",
                 "form": {
                     "provider": "Type verbinding",
@@ -8518,6 +8520,7 @@
                     "categoriesRequired": "Selecteer minstens één categorie",
                     "tags": "Tags",
                     "tagPlaceholder": "Voeg een tag toe en druk op Enter",
+                    "removeTag": "Tag {tag} verwijderen",
                     "slug": "Slug (optioneel)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL-vriendelijke identificatie. Wordt automatisch gegenereerd als je het leeg laat",
@@ -8556,6 +8559,8 @@
                 },
                 "editDisplay": "Weergave bewerken",
                 "editDisplayDescription": "Schakel uitgelichte status in/uit en stel weergavevolgorde in.",
+                "editTags": "Tags bewerken",
+                "editTagsDescription": "Voeg tags toe of verwijder ze. Een item kan ook zonder tags blijven.",
                 "editContent": "Inhoud bewerken",
                 "editContentDescription": "Bewerk de uitgebreide Markdown-tekst van dit item. Wordt geschreven naar '<slug>'.md in de data-repository.",
                 "editContentSuccess": "Inhoud van het item bijgewerkt.",
@@ -13762,6 +13767,7 @@
             "settingsSaved": "Instellingen succesvol opgeslagen",
             "noSettings": "Deze plug-in heeft geen configureerbare instellingen",
             "couldNotLoad": "Deze plug-in kon op deze server niet worden geladen. Meld het aan de operator van deze installatie.",
+            "notSavedCouldNotLoad": "Je instellingen zijn niet opgeslagen, omdat deze plug-in op deze server niet kon worden geladen. Meld het aan de operator van deze installatie.",
             "builtIn": "Ingebouwd",
             "system": "Systeem",
             "docs": "Documentatie",
@@ -15815,7 +15821,8 @@
             "title": "Er is iets misgegaan",
             "description": "Er is een onverwachte fout opgetreden. Probeer het opnieuw of neem contact op met de ondersteuning als het probleem aanhoudt.",
             "errorId": "Fout-ID",
-            "tryAgain": "Probeer opnieuw"
+            "tryAgain": "Probeer opnieuw",
+            "tryingAgain": "Nieuwe poging…"
         }
     },
     "metadata": {
@@ -16343,6 +16350,7 @@
             "addNew": "Organisatie toevoegen",
             "loading": "Laden…",
             "switchFailed": "Kon niet van organisatie wisselen. Probeer het opnieuw.",
+            "createdNotOpened": "De organisatie is gemaakt, maar kon niet worden geopend. Sluit dit venster en wissel daarna naar de nieuwe organisatie.",
             "personal": "Persoonlijk",
             "switching": "Wisselen naar {name}…",
             "lostAccess": "Je hebt geen toegang meer tot die organisatie."
@@ -16389,7 +16397,8 @@
             "cancel": "Annuleren",
             "errors": {
                 "notAvailable": "Verplaatsen is niet beschikbaar voor deze organisatie. Je bestaande items blijven in je persoonlijke account.",
-                "generic": "Je bestaande items konden niet worden verplaatst"
+                "generic": "Je bestaande items konden niet worden verplaatst",
+                "notOpened": "De organisatie is gemaakt, maar kon niet worden geopend. Probeer het opnieuw."
             }
         },
         "registerCompany": {

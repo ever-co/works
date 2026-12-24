@@ -5,6 +5,10 @@ import {
     failureWithoutReason,
     type FailureWithoutReason,
 } from '@/lib/api/answer-without-reason';
+import { gotNoAnswer } from '@/lib/no-answer-error';
+
+const NO_ANSWER = 0;
+const UNREADABLE_SUCCESS = 200;
 
 interface FailedBrowserAnswer {
     /** 0 when no answer came, as `XMLHttpRequest` reports it. */
@@ -38,6 +42,12 @@ function failureOf(status: number, message: string | null): FailureWithoutReason
     if (isFailureWithoutText) return 'serverFailed';
 
     return failureWithoutReason({ status, statusText: '', message, code: undefined });
+}
+
+/** The answer behind an error thrown while a request ran: none came, or a success could not be read. */
+export function answerOfThrownError(error: unknown): FailedBrowserAnswer {
+    if (gotNoAnswer(error)) return { status: NO_ANSWER, body: null };
+    return { status: UNREADABLE_SUCCESS, body: null };
 }
 
 /**

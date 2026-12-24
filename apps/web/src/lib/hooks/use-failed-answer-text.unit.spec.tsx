@@ -16,7 +16,7 @@ vi.mock('next-intl', async (importOriginal) => {
     };
 });
 
-import { useFailedAnswerText } from './use-failed-answer-text';
+import { answerOfThrownError, useFailedAnswerText } from './use-failed-answer-text';
 
 const FALLBACK = 'Nie udało się przesłać pliku';
 const FAILED = rawText('pl', 'api.errors.serverFailed');
@@ -81,5 +81,25 @@ describe('useFailedAnswerText', () => {
         ['an empty message', { message: '' }],
     ])("shows the page's own text for a refusal with %s", (_case, body) => {
         expect(textFor(413, body)).toBe(FALLBACK);
+    });
+});
+
+describe('answerOfThrownError', () => {
+    function textForThrown(error: unknown): string {
+        const { status, body } = answerOfThrownError(error);
+        return textFor(status, body);
+    }
+
+    it('takes a lost connection and a passed time limit as no answer', () => {
+        expect(textForThrown(new TypeError('Failed to fetch'))).toBe(LOOK_FIRST);
+        expect(textForThrown(new DOMException('signal timed out', 'TimeoutError'))).toBe(
+            LOOK_FIRST,
+        );
+    });
+
+    it('takes a success that could not be read as a failure of the server', () => {
+        expect(textForThrown(new SyntaxError('Unexpected end of JSON input'))).toBe(
+            FAILED_LOOK_FIRST,
+        );
     });
 });

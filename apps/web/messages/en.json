@@ -2568,6 +2568,7 @@
                     "steerNewRun": "This run already finished — start a new run to continue.",
                     "interrupt": "Interrupt",
                     "cancel": "Cancel",
+                    "controlFailed": "That didn't work. Check whether this run is still going, then try again.",
                     "runBy": "Run by {agent}",
                     "receiptHeading": "Receipt"
                 },
@@ -7414,6 +7415,7 @@
                 "test": "Test",
                 "testOk": "OK — {count} tools ({tools})",
                 "testFailed": "Connection test failed.",
+                "addFailed": "The connection couldn't be added. Check the address and the access details, then try again.",
                 "delete": "Delete",
                 "form": {
                     "provider": "Connection type",
@@ -9016,6 +9018,7 @@
                     "categoriesRequired": "Select at least one category",
                     "tags": "Tags",
                     "tagPlaceholder": "Add a tag and press Enter",
+                    "removeTag": "Remove tag {tag}",
                     "slug": "Slug (Optional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL-friendly identifier. Will be auto-generated if left empty",
@@ -9054,6 +9057,8 @@
                 },
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",
+                "editTags": "Edit tags",
+                "editTagsDescription": "Add tags or take them away. An item can also have no tags.",
                 "editContent": "Edit content",
                 "editContentDescription": "Edit the long-form markdown body for this item. Written to '<slug>'.md in the data repository.",
                 "editContentSuccess": "Item content updated.",
@@ -14536,6 +14541,7 @@
             "settingsSaved": "Settings saved successfully",
             "noSettings": "This plugin has no configurable settings",
             "couldNotLoad": "This plugin could not be loaded on this server. Tell the person who runs this installation.",
+            "notSavedCouldNotLoad": "Your settings were not saved, because this plugin could not be loaded on this server. Tell the person who runs this installation.",
             "builtIn": "Built-in",
             "system": "System",
             "docs": "Docs",
@@ -15991,7 +15997,8 @@
             "title": "Something went wrong",
             "description": "An unexpected error occurred. Please try again or contact support if the problem persists.",
             "errorId": "Error ID",
-            "tryAgain": "Try again"
+            "tryAgain": "Try again",
+            "tryingAgain": "Trying again…"
         }
     },
     "metadata": {
@@ -16521,6 +16528,7 @@
             "addNew": "Add organization",
             "loading": "Loading…",
             "switchFailed": "Couldn't switch organization. Try again.",
+            "createdNotOpened": "The organization was created, but it couldn't be opened. Close this window, then switch to it.",
             "personal": "Personal",
             "switching": "Switching to {name}…",
             "lostAccess": "You no longer have access to that organization."
@@ -16567,7 +16575,8 @@
             "cancel": "Cancel",
             "errors": {
                 "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "generic": "Failed to move your existing items",
+                "notOpened": "The organization was created, but it couldn't be opened. Try again."
             }
         },
         "registerCompany": {

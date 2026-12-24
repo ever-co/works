@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import {
     Dialog,
     DialogClose,
@@ -15,6 +16,8 @@ import {
 } from '@/components/ui/dialog';
 import { configureAppDependencyAction } from '@/app/actions/dashboard/app-dependencies';
 import type { AppDependencyEntry } from '@/lib/api/app-dependencies.types';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 export interface AppDependencyConfigureDialogProps {
     workId: string;
@@ -38,6 +41,18 @@ const CONFIGURE_REFUSALS = {
 } as const;
 type ConfigureRefusalLeaf = (typeof CONFIGURE_REFUSALS)[keyof typeof CONFIGURE_REFUSALS];
 
+function isSizeInvalid(size: FieldNumber, minSize: number): boolean {
+    if (size instanceof UnreadableNumber) return true;
+    return size !== null && size < minSize;
+}
+
+/** The size to ask for, when the field holds another one than the volume has. */
+function changedSize(size: FieldNumber, currentSize: number | null | undefined) {
+    const isChanged = typeof size === 'number' && size !== currentSize;
+    if (isChanged) return size;
+    return undefined;
+}
+
 /**
  * Lane aw-ops (APW-07 T29) — **Configure** a dependency: pick a provider among the ones this
  * target offers, give its prompted settings, and grow the volume.
@@ -60,7 +75,7 @@ export function AppDependencyConfigureDialog({
     const providers = entry.availableProviders ?? [];
     const [provider, setProvider] = useState<string>(entry.provider.providerId);
     const [values, setValues] = useState<Record<string, string>>({});
-    const [size, setSize] = useState<string>(entry.sizeGiB ? String(entry.sizeGiB) : '');
+    const [size, setSize] = useState<FieldNumber>(entry.sizeGiB || null);
     const [pending, setPending] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
     const inFlight = useRef(false);
@@ -68,9 +83,8 @@ export function AppDependencyConfigureDialog({
     const chosen = providers.find((option) => option.providerId === provider) ?? null;
     const fields = chosen?.promptFields ?? [];
     const minSize = entry.sizeGiB ?? 1;
-    const sizeNumber = size.trim() === '' ? null : Number(size);
-    const sizeInvalid =
-        sizeNumber !== null && (!Number.isInteger(sizeNumber) || sizeNumber < minSize);
+    const sizeInvalid = isSizeInvalid(size, minSize);
+    const newSize = changedSize(size, entry.sizeGiB);
     const missingRequired = fields.some(
         (field) => field.required && !field.set && !(values[field.key] ?? '').trim(),
     );
@@ -89,9 +103,7 @@ export function AppDependencyConfigureDialog({
             const result = await configureAppDependencyAction(workId, entry.kind, {
                 ...(provider !== entry.provider.providerId ? { providerId: provider } : {}),
                 ...(Object.keys(config).length > 0 ? { config } : {}),
-                ...(sizeNumber !== null && sizeNumber !== entry.sizeGiB
-                    ? { sizeGiB: sizeNumber }
-                    : {}),
+                ...(newSize !== undefined && { sizeGiB: newSize }),
             });
             if (result.success) {
                 toast.success(t('saved', { kind: kindLabel }));
@@ -119,7 +131,7 @@ export function AppDependencyConfigureDialog({
     const nothingToSend =
         provider === entry.provider.providerId &&
         Object.values(values).every((value) => !value) &&
-        (sizeNumber === null || sizeNumber === entry.sizeGiB);
+        newSize === undefined;
 
     return (
         <Dialog open onOpenChange={onOpenChange}>
@@ -173,13 +185,12 @@ export function AppDependencyConfigureDialog({
 
                     <label htmlFor={sizeId} className="block space-y-1 text-sm">
                         <span className="block text-xs text-text-secondary">{t('size')}</span>
-                        <Input
+                        <NumberInput
                             id={sizeId}
-                            type="number"
                             min={minSize}
-                            step={1}
+                            isWhole
                             value={size}
-                            onChange={(event) => setSize(event.target.value)}
+                            onChange={setSize}
                             data-testid="app-dependency-configure-size"
                         />
                         <span className="block text-xs text-text-muted">

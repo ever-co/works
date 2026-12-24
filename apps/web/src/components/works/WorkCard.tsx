@@ -22,6 +22,7 @@ import { AnimatedClock } from '../ui/AnimatedClock';
 import { HoverPopup } from './detail/items/HoverPopup';
 import { WorkKindBadge } from './shared/WorkKindBadge';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
+import { workAccount } from '@/lib/works/work-account.shared';
 
 interface WorkCardProps {
     work: Work;
@@ -168,6 +169,7 @@ const formatScheduledDate = (date: string, locale: string) => {
 
 export function WorkCard({ work }: WorkCardProps) {
     const t = useTranslations('dashboard.workCard');
+    const account = workAccount(work);
     const tStatus = useTranslations('dashboard.workDetail.status');
     const tSchedule = useTranslations('dashboard.workDetail.schedule.card.summary');
     const pathname = usePathname();
@@ -316,9 +318,9 @@ export function WorkCard({ work }: WorkCardProps) {
                                 dir="auto"
                                 className="text-xs text-gray-600 dark:text-gray-200 truncate"
                             >
-                                {work.owner && (
+                                {account && (
                                     <span className="text-gray-400 dark:text-gray-400">
-                                        {work.owner}/
+                                        {account}/
                                     </span>
                                 )}
                                 {work.slug}
