@@ -351,9 +351,9 @@ export class Task {
     /**
      * When the nightly branch clean-up last looked at this Task's branches and left one in place.
      * It looks at a limited number of Tasks a night, those looked at longest ago first. NULL = not
-     * looked at yet.
+     * looked at yet. Only the clean-up's own query needs it, so other reads leave it out.
      */
-    @PortableDateColumn({ nullable: true })
+    @Column({ type: Date, nullable: true, select: false })
     branchCleanupCheckedAt?: Date | null;
 
     /** Bounded check summary for the pill tooltip (plain text names only). */
