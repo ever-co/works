@@ -19,6 +19,7 @@ import type { ComparisonData } from '@ever-works/contracts';
 import type { FacadeOptions } from '@ever-works/plugin';
 import { DataRepository, type IDataConfig } from '../generators/data-generator/data-repository';
 import { CACHE_MANAGER, type Cache } from '../cache';
+import { COMPARISON_LOCK_KEY_PREFIX } from '../cache/lock-keys';
 import { WorkScheduleCadence, GenerateStatusType } from '../entities/types';
 import {
     DEFAULT_COMPARISON_SETTINGS,
@@ -101,7 +102,7 @@ export class ComparisonGenerationService {
     }
 
     private generationLockKey(workId: string): string {
-        return `comparison-generation-lock:${workId}`;
+        return `${COMPARISON_LOCK_KEY_PREFIX}${workId}`;
     }
 
     private async setProgress(
