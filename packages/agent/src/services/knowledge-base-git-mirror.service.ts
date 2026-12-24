@@ -542,8 +542,10 @@ export class KnowledgeBaseGitMirrorService {
 
         try {
             if (await isInGit()) return;
-            const savedAs = await this.commitDocument(work.id, doc.id);
-            if (savedAs) return;
+            if (!isAppWork(work)) {
+                const savedAs = await this.commitDocument(work.id, doc.id);
+                if (savedAs) return;
+            }
         } catch (error) {
             const reason = error instanceof Error ? error.message : String(error);
             this.logger.warn(`Current text of KB document ${doc.id} not copied to Git: ${reason}`);
@@ -552,6 +554,11 @@ export class KnowledgeBaseGitMirrorService {
         // The regular copy of the same text may have been faster.
         const wasCopiedMeanwhile = await isInGit().catch(() => false);
         if (wasCopiedMeanwhile) return;
+        if (isAppWork(work)) {
+            throw new ConflictException(
+                'The current text is not in the history, and documents of an App Work are not copied there. No version was restored, because the text would be lost.',
+            );
+        }
         throw new ServiceUnavailableException(
             'The current text could not be saved to the history, so no version was restored. Try again in a moment.',
         );

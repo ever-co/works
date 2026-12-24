@@ -612,7 +612,8 @@ export class KbController {
     @ApiResponse({ status: 404, description: 'Document or commit not found' })
     @ApiResponse({
         status: 409,
-        description: 'The document was changed meanwhile. Nothing was restored.',
+        description:
+            'The document was changed meanwhile, or it belongs to an App Work and its current text is not in Git. Nothing was restored.',
     })
     @ApiResponse({
         status: 503,

@@ -883,6 +883,16 @@ describe('KnowledgeBaseGitMirrorService', () => {
                 expect(gitFacade.push).toHaveBeenCalledTimes(1);
             });
 
+            it('stays in an App Work, whose documents are not copied to Git', async () => {
+                gitHolds('# Brand voice\n');
+                workRepository.findById.mockResolvedValue(buildWork({ kind: 'app' }));
+
+                await expect(restore()).rejects.toBeInstanceOf(ConflictException);
+
+                expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+                expect(restoredTexts()).toEqual([]);
+            });
+
             it('may have been copied by the regular run in the meantime', async () => {
                 const git = gitHolds('# Brand voice\n');
                 gitFacade.push.mockImplementation(async () => {
