@@ -44,6 +44,61 @@ type WrittenItem = { item: MutableItemData; replaced: boolean };
 /** The item was no longer in the checkout when it was to be removed or changed. */
 class ItemNotInCheckoutError extends Error {}
 
+/** The fields an update of an item writes, and what kind of change they make. */
+type ItemUpdate = {
+    updates: {
+        featured?: boolean;
+        order?: number;
+        source_url?: string;
+        health?: { status: 'unchecked' };
+        source_validation?: undefined;
+        markdown?: string;
+    };
+    sourceUrlChanged: boolean;
+    markdownChanged: boolean;
+};
+
+/** What updating `existingItem` with `updateItemDto` changes in it. */
+function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): ItemUpdate {
+    const sourceUrlChanged =
+        updateItemDto.source_url !== undefined &&
+        updateItemDto.source_url !== existingItem.source_url;
+
+    // Use `typeof === 'string'` (not `!== undefined`) so a client
+    // sending `"markdown": null` does NOT slip into the write branch
+    // — `class-validator`'s `@IsOptional()` short-circuits on null,
+    // so the DTO accepts it, but `fs.writeFile(path, null)` would
+    // throw downstream. Codex P1 on PR #786.
+    const markdownChanged =
+        typeof updateItemDto.markdown === 'string' &&
+        updateItemDto.markdown !== existingItem.markdown;
+
+    const itemUpdates: ItemUpdate['updates'] = {};
+
+    if (updateItemDto.featured !== undefined) {
+        itemUpdates.featured = updateItemDto.featured;
+    }
+
+    if (updateItemDto.order !== undefined && updateItemDto.order !== null) {
+        itemUpdates.order = updateItemDto.order;
+    }
+
+    if (updateItemDto.source_url !== undefined) {
+        itemUpdates.source_url = updateItemDto.source_url;
+    }
+
+    if (sourceUrlChanged) {
+        itemUpdates.health = { status: 'unchecked' };
+        itemUpdates.source_validation = undefined;
+    }
+
+    if (markdownChanged) {
+        itemUpdates.markdown = updateItemDto.markdown;
+    }
+
+    return { updates: itemUpdates, sourceUrlChanged, markdownChanged };
+}
+
 function updateCommitMessage(
     name: string,
     markdownChanged: boolean,
@@ -785,48 +840,11 @@ export class ItemSubmissionService {
             });
         }
 
-        const sourceUrlChanged =
-            updateItemDto.source_url !== undefined &&
-            updateItemDto.source_url !== existingItem.source_url;
-
-        // Use `typeof === 'string'` (not `!== undefined`) so a client
-        // sending `"markdown": null` does NOT slip into the write branch
-        // — `class-validator`'s `@IsOptional()` short-circuits on null,
-        // so the DTO accepts it, but `fs.writeFile(path, null)` would
-        // throw downstream. Codex P1 on PR #786.
-        const markdownChanged =
-            typeof updateItemDto.markdown === 'string' &&
-            updateItemDto.markdown !== existingItem.markdown;
-
-        const itemUpdates: {
-            featured?: boolean;
-            order?: number;
-            source_url?: string;
-            health?: { status: 'unchecked' };
-            source_validation?: undefined;
-            markdown?: string;
-        } = {};
-
-        if (updateItemDto.featured !== undefined) {
-            itemUpdates.featured = updateItemDto.featured;
-        }
-
-        if (updateItemDto.order !== undefined && updateItemDto.order !== null) {
-            itemUpdates.order = updateItemDto.order;
-        }
-
-        if (updateItemDto.source_url !== undefined) {
-            itemUpdates.source_url = updateItemDto.source_url;
-        }
-
-        if (sourceUrlChanged) {
-            itemUpdates.health = { status: 'unchecked' };
-            itemUpdates.source_validation = undefined;
-        }
-
-        if (markdownChanged) {
-            itemUpdates.markdown = updateItemDto.markdown;
-        }
+        const {
+            updates: itemUpdates,
+            sourceUrlChanged,
+            markdownChanged,
+        } = itemUpdateFor(existingItem, updateItemDto);
 
         // Each try applies the person's fields to the item as the checkout holds it, so after a
         // refused push the fields somebody else changed meanwhile are kept.
