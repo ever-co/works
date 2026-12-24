@@ -505,7 +505,7 @@
                     "status": {
                         "title": "Geräteauthentifizierungsstatus",
                         "fallback": "Geräteauthentifizierung für dieses Plugin starten oder aktualisieren.",
-                        "backendHint": "Geräteauthentifizierung wird in einem verwalteten Backend-Arbeitsbereich für Ihr Benutzerkonto gespeichert. Sie muss auf demselben Ever Works-Installation abgeschlossen und verwendet werden.",
+                        "backendHint": "Geräteauthentifizierung wird in einem verwalteten Backend-Arbeitsbereich für Ihr Benutzerkonto gespeichert. Sie muss auf derselben Ever Works-Installation abgeschlossen und verwendet werden.",
                         "deviceCode": "Gerätecode",
                         "verificationUrl": "Verifizierungs-URL"
                     },
@@ -12071,7 +12071,7 @@
                 "status": {
                     "pending": "Ausstehend",
                     "awaitingConfig": "Benötigt Ihre Einstellungen",
-                    "provisioning": "Wird bereitgestellt",
+                    "provisioning": "Wird eingerichtet",
                     "ready": "Bereit",
                     "degraded": "Beeinträchtigt",
                     "failed": "Fehlgeschlagen",
