@@ -381,7 +381,10 @@ export async function decideExistingWebsiteRepository(
 async function otherWorksOwningWebsite(
     work: WebsiteRepositoryOwner,
     target: WebsiteRepositoryTarget,
-    reads: ExistingWebsiteRepositoryReads,
+    reads: Pick<
+        ExistingWebsiteRepositoryReads,
+        'identity' | 'otherWebsiteWorks' | 'isSharedOrganization'
+    >,
 ): Promise<number> {
     const others = await reads.otherWebsiteWorks(target.owner, target.repo);
     if (others.length === 0) {
@@ -427,6 +430,13 @@ export function websiteRepositoryRefusal(
     return { status: 'error', code, repository: fullName, message };
 }
 
+/** What the decision on a forwarded website name reads: GitHub's ids, other Works, this Work's past. */
+export type ForwardedWebsiteNameReads = WebsiteRepositoryOwnershipReads &
+    Pick<
+        ExistingWebsiteRepositoryReads,
+        'otherWebsiteWorks' | 'isSharedOrganization' | 'earlierWebsite'
+    >;
+
 /** What a create for the website's name may do when GitHub answered it under another name. */
 export type ForwardedWebsiteNameDecision =
     /** The website this Work recorded, renamed or moved by the person: write to it there. */
@@ -434,17 +444,26 @@ export type ForwardedWebsiteNameDecision =
     /** Another repository left the name: the name is free, so the website is made there. */
     | { readonly action: 'create' }
     /**
-     * The Work reserved the name and made nothing yet: the website takes its unique name, as
-     * for a taken name, and the name keeps leading where it leads.
+     * A name the Work reserved, or an imported Work with no website of its own yet: the
+     * website takes its unique name, as for a taken name, and the name keeps leading where it
+     * leads.
      */
     | { readonly action: 'rename' }
+    /**
+     * The name is another Work's website, which may still reach its repository through the
+     * name: a repository made there would end that.
+     */
+    | { readonly action: 'shared' }
+    /** This Work had a website and no record of it: its own may have been renamed away. */
+    | { readonly action: 'renameBack'; readonly reason: string }
     | { readonly action: 'refuse'; readonly reason: string };
 
 /**
  * A create for `target` answered `answered` instead: GitHub forwards the old name of a
  * repository renamed or moved away from it, so the name now leads there. The id this Work
  * recorded for `target` says whose that repository is; a name it reserved and has not made yet
- * goes the way of a taken name; without either, nothing does.
+ * goes the way of a taken name; without either, the other Works and this Work's own past decide
+ * (`decideUnrecordedForwardedName`). A name left free is checked against the other Works first.
  *
  * Reads fail loudly (the caller's create fails before anything is made or pushed).
  */
@@ -452,17 +471,14 @@ export async function decideForwardedWebsiteName(
     work: WebsiteRepositoryOwner,
     target: WebsiteRepositoryTarget,
     answered: string,
-    reads: WebsiteRepositoryOwnershipReads,
+    reads: ForwardedWebsiteNameReads,
 ): Promise<ForwardedWebsiteNameDecision> {
     const recordedId = recordedIdFor(work, target);
     if (!recordedId && recordedForTarget(work, target)) {
         return { action: 'rename' };
     }
     if (!recordedId) {
-        return {
-            action: 'refuse',
-            reason: `GitHub leads that name on to ${answered}, which was renamed or moved, and this Work has no record of creating it. If that is this Work's website, rename it back to ${target.repo}, then run this Work again`,
-        };
+        return decideUnrecordedForwardedName(work, target, answered, reads);
     }
     const identity = await reads.identity(target.owner, target.repo);
     if (!identity) {
@@ -474,7 +490,53 @@ export async function decideForwardedWebsiteName(
     if (identity.id === recordedId) {
         return { action: 'follow', id: recordedId };
     }
+    const shared = await isAnotherWorksWebsite(work, target, reads);
+    if (shared) {
+        return { action: 'shared' };
+    }
     return { action: 'create' };
+}
+
+/**
+ * A forwarded name this Work has no record of. Another Work's website comes first, in the
+ * order of `decideExistingWebsiteRepository`. A Work with a website past of its own (a deploy,
+ * a template update, a finished run), and no record under another name where that past
+ * happened, may have had its website renamed away: it stops and says how to get it back.
+ * Otherwise an imported Work takes its unique name, and a Work made in the app, which cannot
+ * carry another name, makes its website under the name GitHub no longer holds.
+ */
+async function decideUnrecordedForwardedName(
+    work: WebsiteRepositoryOwner,
+    target: WebsiteRepositoryTarget,
+    answered: string,
+    reads: ForwardedWebsiteNameReads,
+): Promise<ForwardedWebsiteNameDecision> {
+    const shared = await isAnotherWorksWebsite(work, target, reads);
+    if (shared) {
+        return { action: 'shared' };
+    }
+    if (!recordsAnyWebsiteRepository(work)) {
+        const earlier = await reads.earlierWebsite();
+        if (earlier) {
+            return {
+                action: 'renameBack',
+                reason: `it now leads on to ${answered}, and this Work has no record of creating it, though ${earlier}. If that is this Work's website, rename or move it back to ${target.fullName}, then run this Work again. Otherwise, create this Work again under another name, then run it again`,
+            };
+        }
+    }
+    if (work.sourceRepository) {
+        return { action: 'rename' };
+    }
+    return { action: 'create' };
+}
+
+async function isAnotherWorksWebsite(
+    work: WebsiteRepositoryOwner,
+    target: WebsiteRepositoryTarget,
+    reads: ForwardedWebsiteNameReads,
+): Promise<boolean> {
+    const sharedWith = await otherWorksOwningWebsite(work, target, reads);
+    return sharedWith > 0;
 }
 
 /** The 409 a refused reuse answers; nothing was pushed to the repository. */
@@ -501,6 +563,20 @@ export function websiteRepositoryTakenError(fullName: string): ConflictException
             'website_repository_taken',
             fullName,
             `Website repository ${fullName} already exists and holds nothing made for this Work, so nothing was written to it. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.`,
+        ),
+    );
+}
+
+/**
+ * The 409 for a website name that leads on to a repository renamed or moved away from it, which
+ * may be this Work's own website: renamed back, the run goes on. Nothing was pushed.
+ */
+export function websiteRepositoryRenamedError(fullName: string, reason: string): ConflictException {
+    return new ConflictException(
+        websiteRepositoryRefusal(
+            'website_repository_renamed',
+            fullName,
+            `Website repository ${fullName} was renamed or moved on GitHub, so nothing was written to it: ${reason}.`,
         ),
     );
 }

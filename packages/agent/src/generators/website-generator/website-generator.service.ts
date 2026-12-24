@@ -28,6 +28,7 @@ import {
     uniqueWebsiteRepositoryName,
     websiteRepositoryCheckFailedError,
     websiteRepositoryNotOwnedError,
+    websiteRepositoryRenamedError,
     websiteRepositorySharedError,
     websiteRepositoryTakenError,
     websiteRepositoryTarget,
@@ -76,6 +77,8 @@ interface WebsiteCreateAnswer {
     repository: GitRepository;
     /** The website this Work recorded, found under the new name the person gave it on GitHub. */
     followed: boolean;
+    /** The name only leads on to a repository renamed away from it: the website takes its unique name. */
+    uniqueName?: boolean;
 }
 
 /**
@@ -433,6 +436,9 @@ export class WebsiteGeneratorService {
         if (answer.followed) {
             return { repository: found, created: false };
         }
+        if (answer.uniqueName) {
+            return this.createUnderUniqueName(work, workOwnerId, create, target);
+        }
         if (found.id) {
             await this.recordWebsiteRepository(work, found, false);
             return { repository: found, created: true };
@@ -515,9 +521,10 @@ export class WebsiteGeneratorService {
      * One create call, its answer checked against the name asked for. GitHub forwards the old
      * name of a repository renamed or moved away from it, so a create can answer that repository
      * instead (`decideForwardedWebsiteName`): this Work's recorded website is followed to its new
-     * name, a name this Work reserved and has not made yet takes its unique name as a taken one
-     * does, and any other repository leaves the name free, so it is made there. Any other answer
-     * under another name throws as before (a wrong account).
+     * name; another Work's website name, or a Work whose own website may have been renamed away,
+     * stops; an imported Work otherwise takes its unique name as for a taken one, and a Work made
+     * in the app makes its website under the name left free. Any other answer under another name
+     * throws as before (a wrong account).
      */
     private async createAndCheckTarget(
         work: Work,
@@ -538,7 +545,7 @@ export class WebsiteGeneratorService {
             work,
             target,
             repository.fullName,
-            this.repositoryReads.ownership(work, workOwnerId),
+            this.repositoryReads.forwarded(work, workOwnerId),
         );
         if (decision.action === 'refuse') {
             throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
@@ -548,8 +555,13 @@ export class WebsiteGeneratorService {
             return { repository, followed: true };
         }
         if (decision.action === 'rename') {
-            // Answered as found: the found-repository rule gives the reserved name its unique one.
-            return { repository, followed: false };
+            return { repository, followed: false, uniqueName: true };
+        }
+        if (decision.action === 'shared') {
+            throw websiteRepositorySharedError(target.fullName);
+        }
+        if (decision.action === 'renameBack') {
+            throw websiteRepositoryRenamedError(target.fullName, decision.reason);
         }
         this.logger.warn(
             `Work ${work.id}: GitHub leads ${target.fullName} on to ${repository.fullName}, which is not this Work's website; making ${target.fullName}`,

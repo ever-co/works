@@ -9,6 +9,7 @@ import {
     websiteRepositoryTarget,
     type ExistingWebsiteRepositoryDecision,
     type ExistingWebsiteRepositoryReads,
+    type ForwardedWebsiteNameReads,
     type WebsiteRepositoryOwnershipReads,
 } from '../../works/website-repository-ownership';
 
@@ -79,6 +80,24 @@ export class WebsiteRepositoryReads {
         };
     }
 
+    /** The reads of the decision on a forwarded website name (`decideForwardedWebsiteName`). */
+    forwarded(
+        work: Work,
+        workOwnerId: string,
+        previous?: PreviousWebsiteTemplate,
+    ): ForwardedWebsiteNameReads {
+        return {
+            ...this.ownership(work, workOwnerId),
+            otherWebsiteWorks: async (owner, repo) =>
+                this.workRepository
+                    ? this.workRepository.findOtherWebsiteWorks(owner, repo, work.id)
+                    : [],
+            isSharedOrganization: (owner) =>
+                owner.toLowerCase() === config.everWorks.git.getOrg().toLowerCase(),
+            earlierWebsite: () => this.earlierWebsiteOf(work, previous),
+        };
+    }
+
     /**
      * The ownership decision for the Work's website repository, which exists; a read without
      * an answer stops it with `website_repository_check_failed`. `found` is what a create call
@@ -117,17 +136,10 @@ export class WebsiteRepositoryReads {
             workId: work.id,
         };
         return {
-            ...this.ownership(work, workOwnerId),
-            otherWebsiteWorks: async (owner, repo) =>
-                this.workRepository
-                    ? this.workRepository.findOtherWebsiteWorks(owner, repo, work.id)
-                    : [],
-            isSharedOrganization: (owner) =>
-                owner.toLowerCase() === config.everWorks.git.getOrg().toLowerCase(),
+            ...this.forwarded(work, workOwnerId, previous),
             isEmpty: (owner, repo) => this.isEmptyRepository(owner, repo, found, providerOptions),
             templateSign: (owner, repo) =>
                 this.templateSignOf(owner, repo, templates, providerOptions),
-            earlierWebsite: () => this.earlierWebsiteOf(work, previous),
         };
     }
 

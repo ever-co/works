@@ -8,6 +8,7 @@ import {
     uniqueWebsiteRepositoryName,
     websiteRepositoryCheckFailedError,
     websiteRepositoryNotOwnedError,
+    websiteRepositoryRenamedError,
     websiteRepositorySharedError,
     websiteRepositoryTakenError,
     type ExistingWebsiteRepositoryReads,
@@ -454,6 +455,22 @@ describe('the refusals a found repository answers', () => {
         });
     });
 
+    it('says a name that leads on to a renamed repository may be renamed back, under a code of its own', () => {
+        const error = websiteRepositoryRenamedError(
+            'mara/bakery-website',
+            "it now leads on to mara/bakery-2025, and this Work has no record of creating it, though it was deployed. If that is this Work's website, rename or move it back to mara/bakery-website, then run this Work again. Otherwise, create this Work again under another name, then run it again",
+        );
+
+        expect(error).toBeInstanceOf(ConflictException);
+        expect(error.getResponse()).toEqual({
+            status: 'error',
+            code: 'website_repository_renamed',
+            repository: 'mara/bakery-website',
+            message:
+                "Website repository mara/bakery-website was renamed or moved on GitHub, so nothing was written to it: it now leads on to mara/bakery-2025, and this Work has no record of creating it, though it was deployed. If that is this Work's website, rename or move it back to mara/bakery-website, then run this Work again. Otherwise, create this Work again under another name, then run it again.",
+        });
+    });
+
     it('says a check without an answer can be tried again, with a code and never the error text', () => {
         const failure = Object.assign(new Error('secret-bearing URL https://x:token@host'), {
             status: 429,
@@ -477,13 +494,16 @@ describe('the refusals a found repository answers', () => {
 describe('decideForwardedWebsiteName (GitHub answers the name under another one)', () => {
     const TARGET = { owner: ORG, repo: 'tools-website', fullName: `${ORG}/tools-website` };
     const MOVED = `${ORG}/tools-old`;
+    const PAST = 'a run of this Work finished before website repositories were recorded';
+    const OTHER_WORK = { id: 'w-a', userId: 'user-mara', recordedId: null };
+    const IMPORTED = { sourceRepository: {} };
 
     it('follows the website this Work recorded to the name the person gave it', async () => {
         const decision = await decideForwardedWebsiteName(
             work(),
             TARGET,
             MOVED,
-            reads({ identity: { id: '987654321', fullName: MOVED } }),
+            foundReads({ identity: { id: '987654321', fullName: MOVED } }),
         );
 
         expect(decision).toEqual({ action: 'follow', id: '987654321' });
@@ -494,50 +514,98 @@ describe('decideForwardedWebsiteName (GitHub answers the name under another one)
             work(),
             TARGET,
             MOVED,
-            reads({ identity: { id: '555', fullName: MOVED } }),
+            foundReads({ identity: { id: '555', fullName: MOVED } }),
         );
 
         expect(decision).toEqual({ action: 'create' });
     });
 
+    it('keeps a name that is the website of another Work, which a repository made there would cut off', async () => {
+        const decision = await decideForwardedWebsiteName(
+            work(),
+            TARGET,
+            MOVED,
+            foundReads({ identity: { id: '555', fullName: MOVED }, websites: [OTHER_WORK] }),
+        );
+
+        expect(decision).toEqual({ action: 'shared' });
+    });
+
     it('gives a name the Work reserved and has not made yet its unique name, as for a taken name', async () => {
-        const identity = reads();
+        const read = foundReads();
         const decision = await decideForwardedWebsiteName(
             work({ websiteRepositoryId: null }),
             TARGET,
             MOVED,
-            identity,
+            read,
         );
 
         expect(decision).toEqual({ action: 'rename' });
-        expect(identity.identity).not.toHaveBeenCalled();
+        expect(read.identity).not.toHaveBeenCalled();
     });
 
-    it('refuses for a Work with no record at all, and says how to get its own website back', async () => {
-        const identity = reads();
-        const decision = await decideForwardedWebsiteName(
-            work({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
-            TARGET,
-            MOVED,
-            identity,
-        );
+    describe('for a Work with no record at all', () => {
+        it('asks for the other Works first', async () => {
+            const read = foundReads({ websites: [OTHER_WORK], earlier: PAST });
+            const decision = await decideForwardedWebsiteName(
+                work(UNRECORDED),
+                TARGET,
+                MOVED,
+                read,
+            );
 
-        expect(decision).toEqual({
-            action: 'refuse',
-            reason: `GitHub leads that name on to ${MOVED}, which was renamed or moved, and this Work has no record of creating it. If that is this Work's website, rename it back to tools-website, then run this Work again`,
+            expect(decision).toEqual({ action: 'shared' });
+            expect(read.earlierWebsite).not.toHaveBeenCalled();
         });
-        expect(identity.identity).not.toHaveBeenCalled();
+
+        it('stops a Work that had a website, and says how to get it back', async () => {
+            const decision = await decideForwardedWebsiteName(
+                work({ ...UNRECORDED, ...IMPORTED }),
+                TARGET,
+                MOVED,
+                foundReads({ earlier: PAST }),
+            );
+
+            expect(decision).toEqual({
+                action: 'renameBack',
+                reason: `it now leads on to ${MOVED}, and this Work has no record of creating it, though ${PAST}. If that is this Work's website, rename or move it back to ${ORG}/tools-website, then run this Work again. Otherwise, create this Work again under another name, then run it again`,
+            });
+        });
+
+        it('gives an imported Work that never had a website its unique name', async () => {
+            const decision = await decideForwardedWebsiteName(
+                work({ ...UNRECORDED, ...IMPORTED }),
+                TARGET,
+                MOVED,
+                foundReads(),
+            );
+
+            expect(decision).toEqual({ action: 'rename' });
+        });
+
+        it('makes the website of a Work made in the app under the name left free', async () => {
+            const decision = await decideForwardedWebsiteName(
+                work(UNRECORDED),
+                TARGET,
+                MOVED,
+                foundReads(),
+            );
+
+            expect(decision).toEqual({ action: 'create' });
+        });
     });
 
-    it('refuses for a record of another name: the unique name a Work did not record', async () => {
+    it('does not count the past of a Work recorded under another name, where that past happened', async () => {
+        const read = foundReads({ earlier: PAST });
         const decision = await decideForwardedWebsiteName(
             work(),
             { owner: ORG, repo: 'tools-website-0f1e2d3', fullName: `${ORG}/tools-website-0f1e2d3` },
             MOVED,
-            reads(),
+            read,
         );
 
-        expect(decision).toMatchObject({ action: 'refuse' });
+        expect(decision).toEqual({ action: 'create' });
+        expect(read.earlierWebsite).not.toHaveBeenCalled();
     });
 
     it('refuses when GitHub does not say which repository the name leads to', async () => {
@@ -545,7 +613,7 @@ describe('decideForwardedWebsiteName (GitHub answers the name under another one)
             work(),
             TARGET,
             MOVED,
-            reads({ identity: null }),
+            foundReads({ identity: null }),
         );
 
         expect(decision).toEqual({
@@ -556,10 +624,9 @@ describe('decideForwardedWebsiteName (GitHub answers the name under another one)
 
     it('fails loudly when GitHub cannot be asked', async () => {
         const failure = Object.assign(new Error('rate limited'), { status: 403 });
+        const read = { ...foundReads(), identity: jest.fn().mockRejectedValue(failure) };
 
-        await expect(
-            decideForwardedWebsiteName(work(), TARGET, MOVED, reads({ identity: failure })),
-        ).rejects.toBe(failure);
+        await expect(decideForwardedWebsiteName(work(), TARGET, MOVED, read)).rejects.toBe(failure);
     });
 });
 

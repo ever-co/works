@@ -704,26 +704,30 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
         expect(gitFacade.push).toHaveBeenCalledTimes(1);
     });
 
-    it('refuses a forwarded name for a Work with no record of it, and makes nothing', async () => {
+    it('gives an imported Work with no record and no website of its own its unique name', async () => {
+        const fallback = uniqueWebsiteRepositoryName('tools-website', WORK_ID);
         const { service, gitFacade, works } = harness({
-            created: [forwarded('marie-own-site')],
+            created: [forwarded('marie-own-site'), repository(fallback, '777')],
             identity: { id: '999', fullName: `${ORG}/marie-own-site` },
         });
         const work = managedWork();
 
-        await expect(
-            service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
-        ).rejects.toMatchObject({
-            response: expect.objectContaining({
-                code: 'website_repository_not_owned',
-                message: expect.stringContaining(
-                    `GitHub leads that name on to ${ORG}/marie-own-site, which was renamed or moved, and this Work has no record of creating it. If that is this Work's website, rename it back to tools-website, then run this Work again`,
-                ),
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(2);
+        expect(gitFacade.createRepository).toHaveBeenNthCalledWith(
+            2,
+            expect.objectContaining({ name: fallback }),
+            expect.anything(),
+        );
+        expect(works.update).toHaveBeenCalledWith(
+            WORK_ID,
+            expect.objectContaining({
+                websiteRepositoryFullName: `${ORG}/${fallback}`,
+                websiteRepositoryId: '777',
             }),
-        });
-        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
-        expect(works.update).not.toHaveBeenCalled();
-        expect(gitFacade.push).not.toHaveBeenCalled();
+        );
+        expect(work.getWebsiteRepo()).toBe(fallback);
     });
 
     it('makes nothing and writes nothing when GitHub does not say which repository the name leads to', async () => {
@@ -855,6 +859,11 @@ function smallGitHub(start: {
 // second and third must find the same website again, make nothing more and write no new record.
 describe('WebsiteGeneratorService — three runs after a website repository was renamed, moved or deleted', () => {
     const FALLBACK = uniqueWebsiteRepositoryName('tools-website', WORK_ID);
+    /** Mara's own repository renamed out of the way of the Work's website name. */
+    const RENAMED_AWAY = {
+        repositories: { [`${ORG}/marie-own-site`]: '999' },
+        forwards: { [`${ORG}/tools-website`]: `${ORG}/marie-own-site` },
+    };
 
     const cases = [
         {
@@ -910,6 +919,17 @@ describe('WebsiteGeneratorService — three runs after a website repository was 
             made: 1,
         },
         {
+            name: 'an imported Work with no record whose name only leads on to a renamed repository',
+            organization: true,
+            record: { fullName: null, id: null },
+            github: {
+                repositories: { [`${ORG}/marie-own-site`]: '999' },
+                forwards: { [`${ORG}/tools-website`]: `${ORG}/marie-own-site` },
+            },
+            website: { fullName: `${ORG}/${FALLBACK}`, id: '777' },
+            made: 1,
+        },
+        {
             name: 'a reserved name that only leads on to a renamed repository (a first run)',
             organization: true,
             record: { fullName: `${ORG}/tools-website`, id: null },
@@ -958,7 +978,7 @@ describe('WebsiteGeneratorService — three runs after a website repository was 
 
     it('leaves the reserved name leading where it led', async () => {
         const { service, gitFacade } = harness({ created: [] });
-        const github = smallGitHub(cases[5].github);
+        const github = smallGitHub(RENAMED_AWAY);
         github.wire(gitFacade);
         const work = managedWork({ websiteRepositoryFullName: `${ORG}/tools-website` });
 
@@ -968,21 +988,73 @@ describe('WebsiteGeneratorService — three runs after a website repository was 
         expect(work.getWebsiteRepo()).toBe(FALLBACK);
     });
 
-    it('stops on every run for a Work with no record of its name, and makes nothing', async () => {
+    it('makes the website of a Work made in the app under the name left free, once', async () => {
         const { service, gitFacade } = harness({ created: [] });
-        const github = smallGitHub(cases[5].github);
+        const github = smallGitHub(RENAMED_AWAY);
         github.wire(gitFacade);
-        const work = managedWork();
-        Object.assign(work, { sourceRepository: null });
+        const work = managedWork({ imported: false });
+
+        for (let run = 1; run <= 3; run += 1) {
+            await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+            expect({
+                run,
+                fullName: work.websiteRepositoryFullName,
+                id: work.websiteRepositoryId,
+            }).toEqual({
+                run,
+                fullName: `${ORG}/tools-website`,
+                id: '777',
+            });
+        }
+        expect(github.ids.size).toBe(2);
+        expect(github.ids.get(`${ORG}/marie-own-site`)).toBe('999');
+    });
+
+    it('stops on every run where the name is the website of another Work, and makes nothing', async () => {
+        const { service, gitFacade } = harness({ created: [], others: ['w-app'] });
+        const github = smallGitHub(RENAMED_AWAY);
+        github.wire(gitFacade);
+        const work = managedWork({ imported: false });
 
         for (let run = 1; run <= 3; run += 1) {
             await expect(
                 service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
             ).rejects.toMatchObject({
-                response: expect.objectContaining({ code: 'website_repository_not_owned' }),
+                response: expect.objectContaining({ code: 'website_repository_shared' }),
             });
         }
         expect(github.ids.size).toBe(1);
-        expect(work.websiteRepositoryId).toBeNull();
+        expect(github.forwards.get(`${ORG}/tools-website`)).toBe(`${ORG}/marie-own-site`);
+    });
+
+    it('stops a Work that had a website on every run, and goes on once it is renamed back', async () => {
+        const { service, gitFacade, branchSync } = harness({ created: [], finishedRun: true });
+        const github = smallGitHub(RENAMED_AWAY);
+        github.wire(gitFacade);
+        const work = managedWork();
+
+        for (let run = 1; run <= 3; run += 1) {
+            await expect(
+                service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
+            ).rejects.toMatchObject({
+                response: expect.objectContaining({
+                    code: 'website_repository_renamed',
+                    message: expect.stringContaining(
+                        `rename or move it back to ${ORG}/tools-website, then run this Work again. Otherwise, create this Work again under another name`,
+                    ),
+                }),
+            });
+        }
+        expect(github.ids.size).toBe(1);
+
+        github.ids.delete(`${ORG}/marie-own-site`);
+        github.ids.set(`${ORG}/tools-website`, '999');
+        github.forwards.delete(`${ORG}/tools-website`);
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(github.ids.size).toBe(1);
+        expect(gitFacade.push).not.toHaveBeenCalled();
+        expect(branchSync.addMissingFromTemplate).toHaveBeenCalledTimes(1);
     });
 });
