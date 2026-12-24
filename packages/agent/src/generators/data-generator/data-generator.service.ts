@@ -195,6 +195,12 @@ export type WebsiteCustomMenu = {
     }>;
 };
 
+/**
+ * One person's change to a list of the data repository (categories, tags or collections): it gets
+ * the list as the checkout holds it and answers the list to write, and what goes back to the caller.
+ */
+export type DataListChange<T, R> = (entries: T[]) => { entries: T[]; result: R };
+
 /** What a save of the website settings changes in `.works/works.yml`. */
 type WebsiteSettingsChange = {
     settings: WebsiteSettings;
@@ -1180,6 +1186,40 @@ export class DataGeneratorService {
             tags,
             collections,
         };
+    }
+
+    /**
+     * Change the Work's categories as its data repository holds them. `change` gets the list read
+     * from the checkout, again after the pull that follows a refused push, so what somebody else
+     * pushed meanwhile stays; what it answers besides the list comes back.
+     */
+    async changeCategories<R>(work: Work, user: User, change: DataListChange<Category, R>) {
+        return this.commitDataChange(work, user, 'update categories', async (data, touched) => {
+            touched.push(data.getListFile('categories'));
+            const changed = change(await data.getCategories());
+            await data.writeCategories(changed.entries);
+            return changed.result;
+        });
+    }
+
+    /** Change the Work's tags as its data repository holds them, as `changeCategories` does. */
+    async changeTags<R>(work: Work, user: User, change: DataListChange<Tag, R>) {
+        return this.commitDataChange(work, user, 'update tags', async (data, touched) => {
+            touched.push(data.getListFile('tags'));
+            const changed = change(await data.getTags());
+            await data.writeTags(changed.entries);
+            return changed.result;
+        });
+    }
+
+    /** Change the Work's collections as its data repository holds them, as `changeCategories` does. */
+    async changeCollections<R>(work: Work, user: User, change: DataListChange<Collection, R>) {
+        return this.commitDataChange(work, user, 'update collections', async (data, touched) => {
+            touched.push(data.getListFile('collections'));
+            const changed = change(await data.getCollections());
+            await data.writeCollections(changed.entries);
+            return changed.result;
+        });
     }
 
     /**

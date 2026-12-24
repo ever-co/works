@@ -133,6 +133,85 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
         },
     );
 
+    describe('a change of one entry of a list', () => {
+        type Apply = (service: DataGeneratorService, change: unknown) => Promise<unknown>;
+        const CHANGES: Array<{ changer: string; file: string; apply: Apply }> = [
+            {
+                changer: 'changeCategories',
+                file: 'categories.yml',
+                apply: (service, change) =>
+                    service.changeCategories(work as never, user as never, change as never),
+            },
+            {
+                changer: 'changeTags',
+                file: 'tags.yml',
+                apply: (service, change) =>
+                    service.changeTags(work as never, user as never, change as never),
+            },
+            {
+                changer: 'changeCollections',
+                file: 'collections.yml',
+                apply: (service, change) =>
+                    service.changeCollections(work as never, user as never, change as never),
+            },
+        ];
+
+        function writeList(file: string, entries: unknown[]): Promise<void> {
+            return fs.promises.writeFile(path.join(dir, file), yaml.stringify(entries), 'utf-8');
+        }
+
+        it.each(CHANGES)(
+            '$changer applies it to the list somebody else pushed meanwhile',
+            async ({ file, apply }) => {
+                await writeList(file, [{ id: 'maps', name: 'Maps' }]);
+                const gitFacade = makeGitFacade({
+                    push: jest
+                        .fn()
+                        .mockRejectedValueOnce(new Error(REFUSED))
+                        .mockResolvedValue(undefined),
+                    pull: jest.fn(() =>
+                        writeList(file, [
+                            { id: 'maps', name: 'Maps' },
+                            { id: 'coasts', name: 'Coasts' },
+                        ]),
+                    ),
+                });
+                const rename = (entries: Array<{ id: string; name: string }>) => {
+                    const renamed = entries.map((entry) => {
+                        if (entry.id !== 'maps') {
+                            return entry;
+                        }
+                        return { ...entry, name: 'World maps' };
+                    });
+                    return { entries: renamed, result: renamed.length };
+                };
+
+                const result = await apply(makeService(gitFacade), rename);
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(result).toBe(2);
+                expect(readList(file)).toEqual([
+                    { id: 'maps', name: 'World maps' },
+                    { id: 'coasts', name: 'Coasts' },
+                ]);
+            },
+        );
+
+        it('answers the refusal of the change without committing anything', async () => {
+            const gitFacade = makeGitFacade();
+            const refuse = () => {
+                throw new Error('No category with this id');
+            };
+
+            await expect(
+                makeService(gitFacade).changeCategories(work as never, user as never, refuse),
+            ).rejects.toThrow('No category with this id');
+
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+        });
+    });
+
     it('keeps the website settings somebody else saved meanwhile', async () => {
         await writeWorksConfig({ settings: { header: { submit_enabled: true } } });
         const gitFacade = makeGitFacade({
