@@ -2,6 +2,7 @@ import { ConflictException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import type { RosterProvisionState } from '@ever-works/contracts/api';
+import { ROSTER_RUN_STALE_AFTER_MS } from '@ever-works/agent/agents';
 import { OnboardingChecklistRepository } from '@ever-works/agent/database';
 import { OnboardingChecklist } from '@ever-works/agent/entities';
 import { OnboardingRosterController } from './onboarding-roster.controller';
@@ -111,4 +112,34 @@ describe('OnboardingRosterController POST /provision with the real checklist sto
             expect(second.runId).not.toBe(first.runId);
         },
     );
+    async function runStartedAgo(userId: string, ageMs: number): Promise<void> {
+        const row = await checklists.find(userId, null);
+        if (!row?.provisioning) throw new Error('the first run was not stored');
+        const startedAt = new Date(Date.now() - ageMs).toISOString();
+        await checklists.patch(userId, null, {
+            provisioning: { ...row.provisioning, state: 'creating', startedAt },
+        });
+    }
+
+    it('starts a new run once a run that never ended is past the stale limit', async () => {
+        const { controller, dispatcher } = controllerFor();
+        const marie = person();
+        const first = await controller.provision(marie, body);
+        await runStartedAgo(marie.userId, ROSTER_RUN_STALE_AFTER_MS + 60_000);
+
+        const second = await controller.provision(marie, body);
+
+        expect(second.state).toBe('queued');
+        expect(second.runId).not.toBe(first.runId);
+        expect(dispatcher.dispatchRosterProvision).toHaveBeenCalledTimes(2);
+    });
+
+    it('still refuses while that run is inside the stale limit', async () => {
+        const { controller } = controllerFor();
+        const marie = person();
+        await controller.provision(marie, body);
+        await runStartedAgo(marie.userId, ROSTER_RUN_STALE_AFTER_MS - 60_000);
+
+        await expect(controller.provision(marie, body)).rejects.toBeInstanceOf(ConflictException);
+    });
 });

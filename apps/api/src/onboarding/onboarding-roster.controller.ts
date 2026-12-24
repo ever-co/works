@@ -19,9 +19,9 @@ import { Throttle } from '@nestjs/throttler';
 import {
     AgentRepository,
     LANE_CATALOG,
-    ROSTER_IN_FLIGHT_STATES,
     getAgentTemplate,
     getLaneSpec,
+    isRosterRunGoing,
     laneCapForTeamSize,
     listLaneCatalog,
     proposeRoster,
@@ -165,7 +165,7 @@ export class OnboardingRosterController {
         await this.checklists.ensure(auth.userId, organizationId);
         const stored = await this.checklists.findStoredProvisioning(auth.userId, organizationId);
         const current = stored?.record ?? null;
-        if (current && ROSTER_IN_FLIGHT_STATES.has(current.state)) {
+        if (current && isRosterRunGoing(current, new Date())) {
             throw new ConflictException({
                 message: 'A roster is already being set up.',
                 error: 'roster_provision_in_flight',

@@ -60,6 +60,30 @@ export const ROSTER_IN_FLIGHT_STATES: ReadonlySet<RosterProvisionState> =
     new Set<RosterProvisionState>(['queued', 'creating', 'binding']);
 
 /**
+ * How long a run that never wrote its end keeps the button busy.
+ *
+ * A worker stops starting lanes at `runBudgetMs`, gives up each attempt
+ * after `attemptTimeoutMs`, and its job runtime ends the task at 180 s
+ * (`roster-provision.task.ts`). So no run still working is older than
+ * that, and the record's `startedAt` is enough: the press's time while the
+ * job waits, the worker's own once it runs. It does not need to move with
+ * progress. Ten minutes past the budget, the worker died or the job was
+ * lost, and a new press may start a run. A late job of the old run then
+ * finds the new run's record and ends.
+ */
+export const ROSTER_RUN_STALE_AFTER_MS = ROSTER_PROVISION_LIMITS.runBudgetMs + 10 * 60_000;
+
+/** True while a stored run keeps the button busy: in flight, and not past the stale limit. */
+export function isRosterRunGoing(record: RosterProvisionRecord, now: Date): boolean {
+    const inFlight = ROSTER_IN_FLIGHT_STATES.has(record.state);
+    if (!inFlight) return false;
+    const startedAt = Date.parse(record.startedAt);
+    if (Number.isNaN(startedAt)) return true;
+    const age = now.getTime() - startedAt;
+    return age < ROSTER_RUN_STALE_AFTER_MS;
+}
+
+/**
  * AW-20 P1 — provision a roster: a coordinator plus lane-owning
  * specialists, wired to report to it and to be delegated to by it.
  *
