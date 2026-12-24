@@ -5496,7 +5496,8 @@
                     "tasks": "任务",
                     "taskChat": "任务聊天记录",
                     "taskChatNote": "聊天记录可能会让体积大幅增加。仅在需要时开启。",
-                    "knowledgeBaseNote": "知识库文档不包含在导出内容中。"
+                    "knowledgeBaseNote": "知识库文档不包含在导出内容中。",
+                    "knowledgeBaseSyncNote": "知识库文档不包含在同步内容中。"
                 },
                 "exportButton": "导出数据",
                 "exporting": "正在导出...",

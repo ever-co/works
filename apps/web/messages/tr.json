@@ -5496,7 +5496,8 @@
                     "tasks": "Görevler",
                     "taskChat": "Görev sohbet dizileri",
                     "taskChatNote": "Sohbet dizileri boyutu çok büyütebilir. Yalnızca gerektiğinde açın.",
-                    "knowledgeBaseNote": "Bilgi Tabanı belgeleri dışa aktarmaya dahil değildir."
+                    "knowledgeBaseNote": "Bilgi Tabanı belgeleri dışa aktarmaya dahil değildir.",
+                    "knowledgeBaseSyncNote": "Bilgi Tabanı belgeleri eşitlemeye dahil değildir."
                 },
                 "exportButton": "Veriyi Dışa Aktar",
                 "exporting": "Dışa aktarılıyor...",

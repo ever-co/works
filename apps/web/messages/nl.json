@@ -5496,7 +5496,8 @@
                     "tasks": "Taken",
                     "taskChat": "Chatgesprekken van taken",
                     "taskChatNote": "Chatgesprekken kunnen het geheel flink groter maken. Zet ze alleen aan als je ze nodig hebt.",
-                    "knowledgeBaseNote": "Documenten uit de kennisbank maken geen deel uit van de export."
+                    "knowledgeBaseNote": "Documenten uit de kennisbank maken geen deel uit van de export.",
+                    "knowledgeBaseSyncNote": "Documenten uit de kennisbank maken geen deel uit van de synchronisatie."
                 },
                 "exportButton": "Gegevens exporteren",
                 "exporting": "Bezig met exporteren...",
