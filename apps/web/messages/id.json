@@ -5549,6 +5549,8 @@
                     "validationErrors": "Kesalahan Validasi",
                     "resultSuccess": "Impor Selesai dengan Sukses",
                     "resultFailed": "Impor Gagal",
+                    "resultPartial": "Impor selesai, tetapi sebagian konten tidak sampai",
+                    "createdRepositories": "Repositori yang dibuat",
                     "worksCreated": "Works dibuat",
                     "worksUpdated": "Works diperbarui",
                     "worksSkipped": "Works dilewati",

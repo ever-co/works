@@ -5549,6 +5549,8 @@
                     "validationErrors": "验证错误",
                     "resultSuccess": "导入成功完成",
                     "resultFailed": "导入失败",
+                    "resultPartial": "导入已完成，但部分内容未到达",
+                    "createdRepositories": "已创建的仓库",
                     "worksCreated": "Works 已创建",
                     "worksUpdated": "Works 已更新",
                     "worksSkipped": "Works 已跳过",

@@ -5790,6 +5790,8 @@
                     "validationErrors": "שגיאות ולידציה",
                     "resultSuccess": "ייבוא הושלם בהצלחה",
                     "resultFailed": "ייבוא נכשל",
+                    "resultPartial": "הייבוא הסתיים, אך חלק מהתוכן לא הגיע",
+                    "createdRepositories": "מאגרים שנוצרו",
                     "worksCreated": "Works נוצרו",
                     "worksUpdated": "Works עודכנו",
                     "worksSkipped": "Works דולגו",

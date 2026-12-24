@@ -5549,6 +5549,8 @@
                     "validationErrors": "Błędy walidacji",
                     "resultSuccess": "Import zakończony pomyślnie",
                     "resultFailed": "Import nie powiódł się",
+                    "resultPartial": "Import zakończony, ale część treści nie dotarła",
+                    "createdRepositories": "Utworzone repozytoria",
                     "worksCreated": "Works utworzone",
                     "worksUpdated": "Works zaktualizowane",
                     "worksSkipped": "Works pominięte",

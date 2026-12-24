@@ -6121,6 +6121,8 @@
                     "validationErrors": "Validation Errors",
                     "resultSuccess": "Import Completed Successfully",
                     "resultFailed": "Import Failed",
+                    "resultPartial": "Import finished, but some content did not arrive",
+                    "createdRepositories": "Repositories created",
                     "worksCreated": "Works created",
                     "worksUpdated": "Works updated",
                     "worksSkipped": "Works skipped",

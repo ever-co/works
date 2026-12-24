@@ -5549,6 +5549,8 @@
                     "validationErrors": "सत्यापन त्रुटियाँ",
                     "resultSuccess": "आयात सफलतापूर्वक पूरा हुआ",
                     "resultFailed": "आयात विफल",
+                    "resultPartial": "आयात पूरा हुआ, लेकिन कुछ सामग्री नहीं पहुँची",
+                    "createdRepositories": "बनाई गई रिपॉजिटरी",
                     "worksCreated": "Works बनाए गए",
                     "worksUpdated": "Works अपडेट किए गए",
                     "worksSkipped": "Works छोड़ दिए गए",

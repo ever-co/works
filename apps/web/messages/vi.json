@@ -5549,6 +5549,8 @@
                     "validationErrors": "Lỗi xác thực",
                     "resultSuccess": "Nhập hoàn tất thành công",
                     "resultFailed": "Nhập thất bại",
+                    "resultPartial": "Đã nhập xong, nhưng một phần nội dung chưa đến",
+                    "createdRepositories": "Kho lưu trữ đã tạo",
                     "worksCreated": "Works được tạo",
                     "worksUpdated": "Works được cập nhật",
                     "worksSkipped": "Works bị bỏ qua",

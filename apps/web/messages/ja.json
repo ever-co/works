@@ -5549,6 +5549,8 @@
                     "validationErrors": "検証エラー",
                     "resultSuccess": "インポートが正常に完了しました",
                     "resultFailed": "インポートに失敗しました",
+                    "resultPartial": "インポートは完了しましたが、一部のコンテンツが届いていません",
+                    "createdRepositories": "作成されたリポジトリ",
                     "worksCreated": "Works が作成されました",
                     "worksUpdated": "Works が更新されました",
                     "worksSkipped": "Works がスキップされました",

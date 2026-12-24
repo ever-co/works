@@ -5549,6 +5549,8 @@
                     "validationErrors": "Ошибки валидации",
                     "resultSuccess": "Импорт успешно завершен",
                     "resultFailed": "Импорт не удался",
+                    "resultPartial": "Импорт завершён, но часть содержимого не поступила",
+                    "createdRepositories": "Созданные репозитории",
                     "worksCreated": "Works созданы",
                     "worksUpdated": "Works обновлены",
                     "worksSkipped": "Works пропущены",

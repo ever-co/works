@@ -5790,6 +5790,8 @@
                     "validationErrors": "أخطاء التحقق",
                     "resultSuccess": "اكتمل الاستيراد بنجاح",
                     "resultFailed": "فشل الاستيراد",
+                    "resultPartial": "اكتمل الاستيراد، لكن بعض المحتوى لم يصل",
+                    "createdRepositories": "المستودعات التي تم إنشاؤها",
                     "worksCreated": "الـ Works المُنشأة",
                     "worksUpdated": "الـ Works المُحدثة",
                     "worksSkipped": "الـ Works المُتجاهلة",

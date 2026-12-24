@@ -5790,6 +5790,8 @@
                     "validationErrors": "Грешки при валидация",
                     "resultSuccess": "Импортът завърши успешно",
                     "resultFailed": "Импортът се провали",
+                    "resultPartial": "Импортът завърши, но част от съдържанието не пристигна",
+                    "createdRepositories": "Създадени хранилища",
                     "worksCreated": "Създадени Works",
                     "worksUpdated": "Актуализирани Works",
                     "worksSkipped": "Прескочени Works",

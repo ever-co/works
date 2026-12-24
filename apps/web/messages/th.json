@@ -5549,6 +5549,8 @@
                     "validationErrors": "ข้อผิดพลาดการตรวจสอบความถูกต้อง",
                     "resultSuccess": "นำเข้าสำเร็จ",
                     "resultFailed": "นำเข้าล้มเหลว",
+                    "resultPartial": "นำเข้าเสร็จแล้ว แต่เนื้อหาบางส่วนยังมาไม่ถึง",
+                    "createdRepositories": "คลังที่สร้างขึ้น",
                     "worksCreated": "Works ที่สร้าง",
                     "worksUpdated": "Works ที่อัปเดต",
                     "worksSkipped": "Works ที่ข้าม",

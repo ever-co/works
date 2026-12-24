@@ -5790,6 +5790,8 @@
                     "validationErrors": "Validierungsfehler",
                     "resultSuccess": "Import erfolgreich abgeschlossen",
                     "resultFailed": "Import fehlgeschlagen",
+                    "resultPartial": "Import abgeschlossen, aber ein Teil der Inhalte ist nicht angekommen",
+                    "createdRepositories": "Erstellte Repositorys",
                     "worksCreated": "Works erstellt",
                     "worksUpdated": "Works aktualisiert",
                     "worksSkipped": "Works übersprungen",

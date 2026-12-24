@@ -5549,6 +5549,8 @@
                     "validationErrors": "Validatiefouten",
                     "resultSuccess": "Import succesvol voltooid",
                     "resultFailed": "Import mislukt",
+                    "resultPartial": "Import voltooid, maar een deel van de inhoud is niet aangekomen",
+                    "createdRepositories": "Aangemaakte repository's",
                     "worksCreated": "Works aangemaakt",
                     "worksUpdated": "Works bijgewerkt",
                     "worksSkipped": "Works overgeslagen",

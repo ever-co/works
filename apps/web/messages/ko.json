@@ -5549,6 +5549,8 @@
                     "validationErrors": "유효성 검사 오류",
                     "resultSuccess": "가져오기가 성공적으로 완료되었습니다",
                     "resultFailed": "가져오기 실패",
+                    "resultPartial": "가져오기가 끝났지만 일부 콘텐츠가 도착하지 않았습니다",
+                    "createdRepositories": "생성된 저장소",
                     "worksCreated": "Works 생성됨",
                     "worksUpdated": "Works 업데이트됨",
                     "worksSkipped": "Works 건너뜀",
