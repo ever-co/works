@@ -659,6 +659,7 @@
             "noRolesNotice": "我们为您选了一个起点，您可以随意更改。",
             "readOnlyNotice": "此操作需要由有权添加智能体的人来完成。",
             "provisionFailed": "无法开始设置您的智能体。请重试。",
+            "alreadyRunning": "您的智能体已在设置中。请等待约一分钟，然后刷新页面。",
             "lanes": {
                 "coordination": "协调",
                 "research": "研究",

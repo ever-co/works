@@ -659,6 +659,7 @@
             "noRolesNotice": "시작할 구성을 저희가 골라 두었습니다. 원하는 대로 바꾸세요.",
             "readOnlyNotice": "에이전트 추가 권한이 있는 사람이 해야 하는 작업입니다.",
             "provisionFailed": "에이전트 설정을 시작하지 못했습니다. 다시 시도하세요.",
+            "alreadyRunning": "에이전트를 이미 설정하고 있습니다. 1분 정도 기다린 후 페이지를 새로고침하세요.",
             "lanes": {
                 "coordination": "조율",
                 "research": "리서치",

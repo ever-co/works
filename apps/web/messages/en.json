@@ -771,6 +771,7 @@
             "readOnlyNotice": "Someone with permission to add agents needs to do this.",
             "copyNote": "Copy note",
             "provisionFailed": "We couldn't start setting up your agents. Try again.",
+            "alreadyRunning": "Your agents are already being set up. Wait about a minute, then reload the page.",
             "lanes": {
                 "coordination": "Coordination",
                 "research": "Research",

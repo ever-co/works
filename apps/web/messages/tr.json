@@ -659,6 +659,7 @@
             "noRolesNotice": "Bir başlangıç noktası seçtik. Dilediğinizi değiştirin.",
             "readOnlyNotice": "Bunu ajan ekleme izni olan birinin yapması gerekiyor.",
             "provisionFailed": "Ajanlarınızı kurmaya başlayamadık. Tekrar deneyin.",
+            "alreadyRunning": "Ajanlarınız zaten kuruluyor. Yaklaşık bir dakika bekleyin, ardından sayfayı yeniden yükleyin.",
             "lanes": {
                 "coordination": "Koordinasyon",
                 "research": "Araştırma",
