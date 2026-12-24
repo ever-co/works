@@ -37,7 +37,8 @@ import { AgentMembershipRepository } from '../database/repositories/agent-member
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { createHash } from 'crypto';
-import { slugifyText } from '../utils/text.utils';
+import { losesLettersInSlug, slugifyOrHash, slugifyText } from '../utils/text.utils';
+import { AGENT_SLUG_PREFIX } from './agent-slug';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
 import type { AgentDto } from './types';
@@ -106,17 +107,26 @@ function scheduleRefusal(cadence: string | null): ScheduleRefusal | null {
     return null;
 }
 
+function hasLatinLetterOrDigit(slug: string): boolean {
+    return /[a-z0-9]/.test(slug);
+}
+
 /**
- * The slug an imported Agent takes: the one its name gives, else the one it was exported with. A
- * name without a Latin letter or digit gives none, or only a dash.
+ * The slug an imported Agent takes: the one its name gives, else the one it was exported with. The
+ * slug of a name in another alphabet leaves letters out and can be the slug of another Agent of the
+ * same file, so there the exported one counts.
  */
 function importSlugOf(envelope: AgentExportEnvelope): string {
     const { name, slug: exportedSlug } = envelope.identity;
-    const slug = slugifyText(name);
-    if (/[a-z0-9]/.test(slug)) {
-        return slug;
+    const nameSlug = slugifyText(name);
+    if (hasLatinLetterOrDigit(nameSlug) && !losesLettersInSlug(name)) {
+        return nameSlug;
     }
-    return exportedSlug || slug;
+    const ownSlug = slugifyText(exportedSlug ?? '');
+    if (hasLatinLetterOrDigit(ownSlug)) {
+        return ownSlug;
+    }
+    return slugifyOrHash(name, AGENT_SLUG_PREFIX);
 }
 
 /** When an Agent on `cadence` runs next, counted from now, as a save sets it. */

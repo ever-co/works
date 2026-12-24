@@ -793,6 +793,25 @@ describe('AgentExportService', () => {
                 expect(svc.accountImportSlugOf(envelope)).toBe('agent-0123456789');
             });
 
+            it('keeps two Agents apart whose names give one slug', () => {
+                const slugs = ['-2026', 'agent-0123456789'].map((slug, index) => {
+                    const envelope = baseEnvelope();
+                    envelope.identity.name = ['Отчёт 2026', 'План 2026'][index];
+                    envelope.identity.slug = slug;
+                    return svc.accountImportSlugOf(envelope);
+                });
+
+                expect(slugs).toEqual(['-2026', 'agent-0123456789']);
+            });
+
+            it.each(['', '-'])('gives a name of its own when the file says "%s"', (slug) => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'メモ';
+                envelope.identity.slug = slug;
+
+                expect(svc.accountImportSlugOf(envelope)).toMatch(/^agent-[0-9a-f]{10}$/);
+            });
+
             it('gives none for an envelope that is not valid', () => {
                 const envelope = {
                     ...baseEnvelope(),
