@@ -1,12 +1,13 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Injectable, Logger, Optional } from '@nestjs/common';
-import { GitFacadeService } from '../facades/git.facade';
+import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository, IDataConfig } from '../generators/data-generator/data-repository';
 import { slugifyOrHash, slugifyText, trimEdgeChars } from '../utils/text.utils';
 import { ScreenshotFacadeService } from '../facades/screenshot.facade';
 import type { ItemData, MutableItemData } from '@ever-works/contracts';
+import type { GitCommitter } from '@ever-works/plugin';
 import {
     SubmitItemDto,
     SubmitItemResponseDto,
@@ -17,8 +18,27 @@ import {
 import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
+import { isNonFastForwardPushError } from '../utils/git-push.utils';
+import { getErrorMessage } from '../utils/error.util';
 
 const MAX_SLUG_VARIANTS = 100;
+
+/** Pushes of a new item in all, when the one before was refused because somebody pushed after the pull. */
+const PUSH_ATTEMPTS = 2;
+
+/** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
+type ItemPublication = {
+    provider: string;
+    dir: string;
+    data: DataRepository;
+    item: MutableItemData;
+    replaceExisting: boolean;
+    committer: GitCommitter;
+    gitOptions: GitFacadeOptions;
+};
+
+/** The item as written, under the slug it got, and the item that stood there before. */
+type WrittenItem = { item: MutableItemData; replaced: ItemData | null };
 
 /** An address without the differences that never lead to another page. */
 function comparableUrl(value: string | undefined): string {
@@ -191,6 +211,103 @@ export class ItemSubmissionService {
     }
 
     /**
+     * Commit the item on the default branch and push it. A push refused because somebody pushed
+     * after the pull gets their commits pulled in and is tried once more, with the slug chosen
+     * again, so an item that took the same slug meanwhile keeps it. A commit whose push fails for
+     * good is taken back: the next push from this checkout would otherwise publish an item the
+     * person was told had failed.
+     */
+    private async publishOnDefaultBranch(publication: ItemPublication): Promise<WrittenItem> {
+        for (let attempt = 1; ; attempt += 1) {
+            const anchor = await this.gitFacade.resolveRef(
+                publication.provider,
+                publication.dir,
+                'HEAD',
+            );
+            try {
+                return await this.commitAndPushItem(publication);
+            } catch (error) {
+                await this.takeBackCommit(publication, anchor);
+                const canTryAgain = attempt < PUSH_ATTEMPTS && isNonFastForwardPushError(error);
+                if (!canTryAgain) {
+                    throw error;
+                }
+                await this.gitFacade.pull(
+                    publication.dir,
+                    publication.committer,
+                    publication.gitOptions,
+                );
+            }
+        }
+    }
+
+    /** Point the checkout's branch back at `anchor`, the commit it was on before the item was written. */
+    private async takeBackCommit(
+        publication: ItemPublication,
+        anchor: string | null,
+    ): Promise<void> {
+        if (anchor === null) {
+            return;
+        }
+        try {
+            const branch = await this.gitFacade.getCurrentBranch(
+                publication.provider,
+                publication.dir,
+            );
+            if (branch) {
+                await this.gitFacade.resetBranchTo(
+                    publication.provider,
+                    publication.dir,
+                    branch,
+                    anchor,
+                );
+            }
+        } catch (error) {
+            this.logger.warn(
+                `Could not take back the unpublished commit in ${publication.dir}: ${getErrorMessage(error)}`,
+            );
+        }
+    }
+
+    /** Write the item to its own slug, with its markdown, then commit and push it. */
+    private async commitAndPushItem(publication: ItemPublication): Promise<WrittenItem> {
+        const written = await this.writeItemFiles(publication);
+        await this.gitFacade.add(publication.provider, publication.dir, '.');
+        await this.gitFacade.commit(
+            publication.provider,
+            publication.dir,
+            `Add ${written.item.name}`,
+            publication.committer,
+        );
+        await this.gitFacade.push({ dir: publication.dir }, publication.gitOptions);
+        return written;
+    }
+
+    private async writeItemFiles(publication: ItemPublication): Promise<WrittenItem> {
+        const { data, item: sent } = publication;
+        const { slug, replaced } = await this.writeToOwnSlug(
+            data,
+            sent,
+            publication.replaceExisting,
+        );
+        const item = replaced ? withFieldsOf(replaced, sent) : { ...sent };
+        item.slug = slug;
+
+        await data.createItemDir(item);
+        await data.writeItem(item);
+
+        const keepsArticle =
+            replaced !== null &&
+            sent.markdown === undefined &&
+            (await this.hasOwnArticle(data, replaced, slug));
+        if (!keepsArticle) {
+            const markdown = item.markdown || defaultArticle(item);
+            await data.writeItemMarkdown(item, markdown);
+        }
+        return { item, replaced };
+    }
+
+    /**
      * Submit a single item to a work's data repo.
      *
      * Credential / attribution split: the **work owner's** git
@@ -349,45 +466,26 @@ export class ItemSubmissionService {
 
             // TODO: Badge processing and markdown generation should use pipeline step executors
             // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
-            const { slug: itemSlug, replaced } = await this.writeToOwnSlug(
-                data,
-                itemData,
-                submitItemDto.replace_existing === true,
-            );
-            const itemWithMarkdown = replaced ? withFieldsOf(replaced, itemData) : { ...itemData };
-            itemWithMarkdown.slug = itemSlug;
-
-            // Create item work and write files
-            await data.createItemDir(itemWithMarkdown);
-            await data.writeItem(itemWithMarkdown);
-
-            const keepsArticle =
-                replaced !== null &&
-                itemData.markdown === undefined &&
-                (await this.hasOwnArticle(data, replaced, itemSlug));
-            if (!keepsArticle) {
-                const markdown = itemWithMarkdown.markdown || defaultArticle(itemWithMarkdown);
-                await data.writeItemMarkdown(itemWithMarkdown, markdown);
-            }
-
-            // Commit changes
-            await this.gitFacade.add(provider, dest, '.');
-            await this.gitFacade.commit(
+            const publication: ItemPublication = {
                 provider,
-                dest,
-                `Add ${itemWithMarkdown.name}`,
-                work.resolveCommitter(user),
-            );
-
-            // Push changes
-            await this.gitFacade.push(
-                { dir: dest },
-                {
+                dir: dest,
+                data,
+                item: itemData,
+                replaceExisting: submitItemDto.replace_existing === true,
+                committer: work.resolveCommitter(user),
+                gitOptions: {
                     userId: workOwner.id,
                     providerId: work.gitProvider,
                     workId: work.id,
                 },
-            );
+            };
+            let written: WrittenItem;
+            if (shouldCreatePR) {
+                written = await this.commitAndPushItem(publication);
+            } else {
+                written = await this.publishOnDefaultBranch(publication);
+            }
+            const { item: itemWithMarkdown, replaced } = written;
 
             // If direct commit, return success without PR
             if (!shouldCreatePR) {

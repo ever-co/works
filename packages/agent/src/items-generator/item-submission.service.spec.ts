@@ -65,6 +65,10 @@ function makeGitFacade(overrides: Record<string, jest.Mock> = {}) {
         addAll: jest.fn().mockResolvedValue(undefined),
         commit: jest.fn().mockResolvedValue('sha-1'),
         push: jest.fn().mockResolvedValue(undefined),
+        pull: jest.fn().mockResolvedValue(undefined),
+        resolveRef: jest.fn().mockResolvedValue('sha-0'),
+        getCurrentBranch: jest.fn().mockResolvedValue('main'),
+        resetBranchTo: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
             number: 7,
             url: 'https://github.com/acme/best-tools-data/pull/7',
@@ -223,6 +227,123 @@ describe('ItemSubmissionService', () => {
             expect(result.direct_commit).toBe(true);
             expect(result.message).toContain('committed directly to main');
             expect(result.pr_number).toBeUndefined();
+        });
+
+        describe('when the push to main is refused', () => {
+            const DIRECT_DTO = {
+                name: 'Tool A',
+                description: 'desc',
+                source_url: 'https://example.com',
+                category: 'AI',
+                pay_and_publish_now: true,
+            };
+            const refused = () =>
+                new Error(
+                    'Push rejected because it was not a simple fast-forward. Use "force: true" to override.',
+                );
+
+            it('takes the commit back, pulls and pushes once more', async () => {
+                const dataRepo = makeDataRepoMock();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-pulled'),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledTimes(1);
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-before',
+                );
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(gitFacade.commit).toHaveBeenCalledTimes(2);
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(dataRepo.writeItem).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('success');
+                expect(result.direct_commit).toBe(true);
+            });
+
+            it('leaves no commit behind when the second push is refused too', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(refused()),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-pulled'),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(gitFacade.resetBranchTo).toHaveBeenLastCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-pulled',
+                );
+                expect(result.status).toBe('error');
+            });
+
+            it('takes the commit back without trying again when the push fails for another reason', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(new Error('HTTP Error: 403 Forbidden')),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(gitFacade.pull).not.toHaveBeenCalled();
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-0',
+                );
+                expect(result.status).toBe('error');
+                expect(result.message).toBe('HTTP Error: 403 Forbidden');
+            });
+
+            it('keeps the pull request mode as it was', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(refused()),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { ...DIRECT_DTO, pay_and_publish_now: false } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(result.status).toBe('error');
+            });
         });
 
         it('commits directly to main when config.autoapproval is true', async () => {

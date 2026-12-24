@@ -50,6 +50,10 @@ function makeGitFacade() {
         addAll: jest.fn().mockResolvedValue(undefined),
         commit: jest.fn().mockResolvedValue('sha-1'),
         push: jest.fn().mockResolvedValue(undefined),
+        pull: jest.fn().mockResolvedValue(undefined),
+        resolveRef: jest.fn().mockResolvedValue('sha-0'),
+        getCurrentBranch: jest.fn().mockResolvedValue('main'),
+        resetBranchTo: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
             number: 7,
             url: 'https://github.com/acme/best-tools-data/pull/7',
