@@ -550,12 +550,13 @@ export class DataRepository {
         return this.asGitPath(this.configPath);
     }
 
-    /** The file of the categories, tags or collections, as git names its paths. */
-    getListFile(list: 'categories' | 'tags' | 'collections'): string {
+    /** The file of the categories, tags, collections or references, as git names its paths. */
+    getListFile(list: 'categories' | 'tags' | 'collections' | 'references'): string {
         const files = {
             categories: this.categoriesPath,
             tags: this.tagsPath,
             collections: this.collectionsPath,
+            references: this.referencesPath,
         };
         return this.asGitPath(files[list]);
     }
