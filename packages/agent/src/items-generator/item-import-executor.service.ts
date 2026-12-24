@@ -136,7 +136,7 @@ export class ItemImportExecutorService {
         });
         const autoApproval = config?.autoapproval === true;
         if (!autoApproval) {
-            return this.importAsPullRequest(work, input, data, committer, gitOptions);
+            return this.importAsPullRequest(work, input, dest, data, committer, gitOptions);
         }
         return this.importDirectly(work, input, dest, committer, gitOptions);
     }
@@ -200,12 +200,12 @@ export class ItemImportExecutorService {
     private async importAsPullRequest(
         work: Work,
         input: ExecuteImportInput,
+        dest: string,
         data: DataRepository,
         committer: GitCommitter,
         gitOptions: GitFacadeOptions,
     ): Promise<ExecuteImportResult> {
         const provider = work.gitProvider;
-        const dest = data.dir;
 
         // The default settings that reading them wrote go out with the rows, as when the whole
         // checkout was staged.
