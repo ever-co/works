@@ -1,10 +1,4 @@
-import { Test } from '@nestjs/testing';
 import type { WorkflowGraph } from '@ever-works/contracts';
-import { AgentRepository } from '../../database/repositories/agent.repository';
-import type { Agent } from '../../entities/agent.entity';
-import { AGENT_DOMAIN_TOOL_SOURCES } from '../agent-domain-tool-sources';
-import { AgentToolService } from '../agent-tool.service';
-import { AgentsService } from '../agents.service';
 import type { WorkflowRunResult } from '../workflow-graph-executor.service';
 import {
     admitModelAuthoredGraph,
@@ -457,48 +451,5 @@ describe('buildWorkflowTools', () => {
         const result = await validate.invoke({ graph: graph({ entryNodeId: 'nope' }) });
 
         expect(result).toMatchObject({ valid: false, reason: expect.stringContaining('invalid') });
-    });
-});
-
-describe('a workflow graph in a run', () => {
-    const agent = { id: 'agent-1', userId: 'user-1', workId: 'work-1' };
-    type RunContext = Parameters<AgentToolService['resolveGrantedTools']>[1];
-
-    const contextIn = async (run: Partial<RunContext>): Promise<Record<string, unknown>> => {
-        const execute = jest.fn().mockResolvedValue({ status: 'completed', output: null });
-        const module = await Test.createTestingModule({
-            providers: [
-                AgentToolService,
-                { provide: AgentRepository, useValue: {} },
-                { provide: AgentsService, useValue: {} },
-                {
-                    provide: AGENT_DOMAIN_TOOL_SOURCES,
-                    useValue: { workflow: { executor: { execute } } },
-                },
-            ],
-        }).compile();
-        const { tools } = await module
-            .get(AgentToolService)
-            .resolveGrantedTools(
-                { ...agent, permissions: { canAssignTasks: true } } as unknown as Agent,
-                { runId: 'run-1', editsThisRunByFile: new Set(), ...run } as RunContext,
-            );
-        await tools.find((tool) => tool.name === 'run_workflow_graph')!.invoke({ graph: graph() });
-        return execute.mock.calls[0][1].context;
-    };
-
-    it('may read the documents of its Work without a Task and in a Task of its Work', async () => {
-        const ownTask = { taskId: 'task-1', taskWorkIds: ['work-1'] };
-
-        expect(await contextIn({})).not.toHaveProperty('documentsRefusal');
-        expect(await contextIn(ownTask)).not.toHaveProperty('documentsRefusal');
-    });
-
-    it('is told not to read them in a Task of another Work', async () => {
-        const context = await contextIn({ taskId: 'task-1', taskWorkIds: ['work-2'] });
-
-        expect(context.documentsRefusal).toBe(
-            'This run helps with a Task outside your Work, so the documents of your Work were not read.',
-        );
     });
 });

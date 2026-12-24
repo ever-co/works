@@ -160,8 +160,6 @@ export class WorkflowNodeRunnerService implements WorkflowNodeRunner {
         if (!this.kb) {
             return { ok: false, failureCode: 'kb-unavailable', error: 'KB service not bound' };
         }
-        const refusal = this.contextString(context, 'documentsRefusal');
-        if (refusal) return { ok: false, failureCode: 'kb-not-read', error: refusal };
         const query = this.stringConfig(node, 'query') ?? this.asString(inputs['query']);
         const workId = this.contextString(context, 'workId');
         const userId = this.contextString(context, 'userId');

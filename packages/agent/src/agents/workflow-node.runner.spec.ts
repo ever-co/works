@@ -404,19 +404,6 @@ describe('WorkflowNodeRunnerService', () => {
         expect(kb.listDocumentsForModel).not.toHaveBeenCalled();
     });
 
-    it('does not search when the run may not read the documents of the Work', async () => {
-        const documentsRefusal = 'This run helps with a Task outside your Work.';
-
-        const result = await runner.run(
-            { id: 'n1', kind: 'kb.search', config: { query: 'voice' } },
-            {},
-            ctx({ documentsRefusal }) as never,
-        );
-
-        expect(result).toEqual({ ok: false, failureCode: 'kb-not-read', error: documentsRefusal });
-        expect(kb.listDocumentsForModel).not.toHaveBeenCalled();
-    });
-
     it('hands on what kb.search found and how many documents were left out', async () => {
         const items = [{ id: 'd1', title: 'Brand voice' }];
         kb.listDocumentsForModel.mockResolvedValue({ items, total: 1, leftOut: 1 });

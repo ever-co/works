@@ -338,8 +338,6 @@ export function buildWorkflowTools(args: {
     resolveParentToolNames?: () => string[];
     /** Whether this agent may reach the network at all. ANDed into the child's scope. */
     networkAccess?: boolean;
-    /** Why this run reads no documents of the Agent's Work. Missing or `null`: it may read. */
-    documentsRefusal?: string | null;
     executor: Pick<WorkflowGraphExecutorService, 'execute'>;
 }): AgentToolDescriptor[] {
     const out: AgentToolDescriptor[] = [];
@@ -392,9 +390,6 @@ export function buildWorkflowTools(args: {
                         agentId: args.agentId,
                         workId: args.workId ?? null,
                         organizationId: args.organizationId ?? null,
-                        ...(args.documentsRefusal
-                            ? { documentsRefusal: args.documentsRefusal }
-                            : {}),
                         // The anchor for delegation depth. The node runner
                         // hands this to the delegation as `parentRunId`, and
                         // the resolver walks agent_run -> task ->
