@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import { BillingProviderError, BillingProviderNotConfiguredError } from './billing.provider';
 import {
     billingProviderFailureOf,
+    payerTextOf,
     StripeBillingProvider,
     STRIPE_METADATA_KEYS,
     STRIPE_PERPETUAL_LICENCE,
@@ -2216,6 +2217,26 @@ describe('StripeBillingProvider — paid-plan checkout (audit B24)', () => {
             name: 'BillingProviderError',
             message: 'Checkout session could not be read',
         });
+    });
+});
+
+describe('payerTextOf', () => {
+    const { errors } = Stripe;
+
+    it('gives the text of a declined card', () => {
+        const error = new errors.StripeCardError({ message: 'Your card was declined.' });
+
+        expect(payerTextOf(error)).toBe('Your card was declined.');
+    });
+
+    it.each([
+        new errors.StripeInvalidRequestError({ message: "No such customer: 'cus_1'" }),
+        new errors.StripeAuthenticationError({ message: 'Invalid API Key provided' }),
+        new errors.StripeConnectionError({ message: 'reset' }),
+        new Error('ours'),
+        null,
+    ])('gives no text for any other error', (error) => {
+        expect(payerTextOf(error)).toBeNull();
     });
 });
 
