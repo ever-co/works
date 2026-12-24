@@ -59,6 +59,12 @@ const SHARED_WORDS: readonly SharedWord[] = [
     // The menu calls the page Inbox.
     { key: 'dashboard.tasksPage.detail.runControls.answerInInbox', words: { th: 'กล่องจดหมายเข้า' } },
     { key: 'dashboard.tasksPage.detail.runControls.fleetLiveHint', words: { th: 'กล่องจดหมายเข้า' } },
+    // The menu calls the page Agents, and these languages have a plural of their own for it.
+    {
+        key: 'fleet.overview.needsALook.messages.agentNotReady',
+        words: { de: 'Agenten', nl: 'agenten' },
+    },
+    { key: 'dashboard.workDetail.settings.appSpec.sections.agents', words: { de: 'Agenten' } },
     // The Ideas filter calls the state Pending.
     {
         key: 'dashboard.missionDetail.clone.description',

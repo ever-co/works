@@ -9438,7 +9438,7 @@
                         "domains": "Domains",
                         "smoke": "Smoke-Tests",
                         "checks": "Checks",
-                        "agents": "Agents",
+                        "agents": "Agenten",
                         "upstream": "Upstream"
                     },
                     "issues": {
@@ -17374,7 +17374,7 @@
                         "repositoryCacheCorrupt": "Der Repository-Cache des Computers ist beschädigt oder gesperrt",
                         "permissionDenied": "Der Computer hat das Schreiben in den Arbeitsordner verweigert"
                     },
-                    "agentNotReady": "Kann keine Agents ausführen: {causes}",
+                    "agentNotReady": "Kann keine Agenten ausführen: {causes}",
                     "agentCauses": {
                         "notInstalled": "{count, plural, one {{names} ist nicht installiert} other {{names} sind nicht installiert}}",
                         "sessionExpired": "{count, plural, one {{names} ist abgemeldet (Sitzung abgelaufen)} other {{names} sind abgemeldet (Sitzung abgelaufen)}}",
