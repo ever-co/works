@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
@@ -14,6 +14,7 @@ import type { WorkAgentRun, WorkAgentRunLog } from '@/lib/api/work-agent';
 import { capInputToCents } from '@/components/agents/agent-budget-cap';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { shortMoneyText, type TypedMoney } from '@/lib/utils/typed-money';
 
 vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
@@ -24,6 +25,15 @@ function EnglishPage({ children }: { children: ReactNode }) {
             {children}
         </NextIntlClientProvider>
     );
+}
+
+function Limit({ onChange }: { onChange: (value: FieldNumber) => void }) {
+    const [value, setValue] = useState<FieldNumber>(5);
+    const change = (next: FieldNumber) => {
+        onChange(next);
+        setValue(next);
+    };
+    return <NumberField label="Max works" value={value} min={1} max={25} onChange={change} />;
 }
 
 function Budget({ cents, onRead }: { cents: number; onRead?: (typed: TypedMoney) => void }) {
@@ -85,28 +95,21 @@ describe('work-agent primitives — snapshot lock', () => {
         expect(onChange).toHaveBeenCalledWith(true);
     });
 
-    it('NumberField renders min/max bounds + the current value', () => {
-        const { container } = render(
-            <NumberField label="Max works" value={5} min={1} max={25} onChange={() => undefined} />,
-        );
-        expect(container.firstChild).toMatchInlineSnapshot(`
-          <label
-            class="space-y-1.5"
-          >
-            <span
-              class="text-xs text-text-muted dark:text-text-muted-dark"
-            >
-              Max works
-            </span>
-            <input
-              class="w-full h-9 rounded-lg border border-border dark:border-border-dark bg-background dark:bg-background-dark px-3 text-sm text-text dark:text-text-dark outline-none focus:ring-2 focus:ring-primary/25"
-              max="25"
-              min="1"
-              type="number"
-              value="5"
-            />
-          </label>
-        `);
+    it.each([
+        ['30', '25', 25],
+        ['0', '1', 1],
+        ['12', '12', 12],
+    ])('NumberField stays within its bounds for %s', (typed, shown, value) => {
+        const onChange = vi.fn();
+        render(<Limit onChange={onChange} />, { wrapper: EnglishPage });
+        const field = screen.getByLabelText('Max works');
+        expect(field).toHaveDisplayValue('5');
+
+        fireEvent.change(field, { target: { value: typed } });
+        fireEvent.blur(field);
+
+        expect(field).toHaveDisplayValue(shown);
+        expect(onChange).toHaveBeenLastCalledWith(value);
     });
 
     it('MoneyField converts cents → dollars on render', () => {
