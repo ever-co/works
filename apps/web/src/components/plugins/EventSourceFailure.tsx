@@ -1,6 +1,7 @@
 'use client';
 
 import {
+    eventSourceFailureLeavesAPart,
     eventSourceFailureNeedsAttention,
     readEventSourceFailure,
     type EventSourceFailure,
@@ -45,14 +46,18 @@ export function EventSourceFailureLabel({
 }) {
     const t = useTranslations('dashboard.plugins.eventSource');
 
-    if (!failureToShow(plugin)) {
+    const failure = failureToShow(plugin);
+
+    if (!failure) {
         return null;
     }
+
+    const isReadInPart = eventSourceFailureLeavesAPart(failure);
 
     return (
         <span className={cn('inline-flex items-center gap-1 text-warning', className)}>
             <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-warning" />
-            {t('notReading')}
+            {isReadInPart ? t('notReadingAll') : t('notReading')}
         </span>
     );
 }
@@ -67,9 +72,13 @@ export function EventSourceFailureNotice({ plugin }: { plugin: UserPlugin }) {
     }
 
     const name = serviceName(plugin);
+    const lastReadAt = failure.lastPartReadAt ?? failure.lastReadAt;
     let sinceWhen = t('never', { name });
-    if (failure.lastReadAt) {
-        const date = dateTimeText(failure.lastReadAt, SHORT_DATE);
+    if (eventSourceFailureLeavesAPart(failure)) {
+        const date = dateTimeText(failure.lastReadAt ?? failure.firstFailedAt, SHORT_DATE);
+        sinceWhen = date && t('notAllSince', { name, date });
+    } else if (lastReadAt) {
+        const date = dateTimeText(lastReadAt, SHORT_DATE);
         sinceWhen = date && t('sinceDate', { name, date });
     }
 

@@ -14024,7 +14024,9 @@
             "notSavedCouldNotLoad": "Ihre Einstellungen wurden nicht gespeichert, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
             "eventSource": {
                 "notReading": "Liest keine Ereignisse",
+                "notReadingAll": "Liest nicht alle Ereignisse",
                 "sinceDate": "Seit dem {date} wurden keine neuen Ereignisse von {name} gelesen.",
+                "notAllSince": "Seit dem {date} wurden nicht alle Ereignisse von {name} gelesen.",
                 "never": "Von {name} wurden noch keine Ereignisse gelesen.",
                 "credentialRejected": "Der Dienst hat den Schlüssel oder das Token abgelehnt. Geben Sie unten einen neuen Wert ein und speichern Sie. Der nächste Versuch folgt in wenigen Minuten.",
                 "permissionMissing": "Der Schlüssel funktioniert, darf diese Ereignisse aber nicht lesen. Geben Sie ihm beim Dienst die fehlende Berechtigung oder tragen Sie unten einen anderen Schlüssel ein.",
