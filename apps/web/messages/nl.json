@@ -9633,7 +9633,7 @@
                             "layoutSelectorHelper": "Laat gebruikers schakelen tussen lay-outs",
                             "languageSelector": "Taalselector",
                             "languageSelectorHelper": "Laat gebruikers de taal wijzigen",
-                            "themeSelector": "Theませlectie",
+                            "themeSelector": "Themakiezer",
                             "themeSelectorHelper": "Laat gebruikers schakelen tussen thema's",
                             "defaults": "Standaarden",
                             "defaultLayout": "Standaardlay-out",
@@ -9671,7 +9671,7 @@
                             "subscribeHelper": "Toon nieuwsbriefabonnementsformulier",
                             "version": "Versieweergave",
                             "versionHelper": "Toon versie-informatie in voettekst",
-                            "themeSelector": "Voetteksttheませlectie",
+                            "themeSelector": "Themakiezer in voettekst",
                             "themeSelectorHelper": "Toon themaschakelaar in voettekst"
                         },
                         "customMenu": {

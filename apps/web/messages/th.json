@@ -428,7 +428,7 @@
                 },
                 "feature2": {
                     "title": "เผยแพร่ทันที",
-                    "description": "部署ไปยัง Vercel ด้วยคลิกเดียว — ไม่ต้องตั้งค่าเซิร์ฟเวอร์"
+                    "description": "ปรับใช้ไปยัง Vercel ได้ในคลิกเดียว ไม่ต้องตั้งค่าเซิร์ฟเวอร์"
                 },
                 "feature3": {
                     "title": "รองรับ Git",
@@ -7641,7 +7641,7 @@
             },
             "noDescription": "ไม่มีคำอธิบาย",
             "items": "{count} รายการ",
-            "views": "{count} ยอด查看",
+            "views": "ดู {count} ครั้ง",
             "updated": "อัปเดต {date}",
             "viewAction": "ดู →",
             "openingTitle": "กำลังเปิด Work",
@@ -8284,7 +8284,7 @@
                     "generation": "การสร้าง",
                     "items": "รายการ",
                     "comparisons": "การเปรียบเทียบ",
-                    "taxonomy": "ระบบ分類",
+                    "taxonomy": "การจัดหมวดหมู่",
                     "community_pr": "PR จากชุมชน"
                 },
                 "pagination": {
@@ -8860,10 +8860,10 @@
                 "categoriesKeywords": "หมวดหมู่และคำหลัก",
                 "categoriesDescription": "กำหนดหมวดหมู่และคำหลักสำหรับการจัดระเบียบเนื้อหา",
                 "initialCategories": "หมวดหมู่เริ่มต้น",
-                "priorityCategories": "หมวดหมู่優先",
+                "priorityCategories": "หมวดหมู่ที่มีความสำคัญสูง",
                 "targetKeywords": "คำหลักเป้าหมาย",
                 "addCategoryPlaceholder": "เพิ่มหมวดหมู่",
-                "addPriorityCategoryPlaceholder": "เพิ่มหมวดหมู่優先",
+                "addPriorityCategoryPlaceholder": "เพิ่มหมวดหมู่ที่มีความสำคัญสูง",
                 "addKeywordPlaceholder": "เพิ่มคำหลัก",
                 "add": "เพิ่ม",
                 "sourceUrls": "URL แหล่งที่มา",
@@ -12706,7 +12706,7 @@
                 },
                 "mentions": {
                     "label": "การกล่าวถึง",
-                    "description": "รับการแจ้งเตือนเมื่อ有人กล่าวถึงคุณ"
+                    "description": "รับการแจ้งเตือนเมื่อมีคนกล่าวถึงคุณ"
                 },
                 "systemUpdates": {
                     "label": "การอัปเดตระบบ",
