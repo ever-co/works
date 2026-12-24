@@ -405,7 +405,12 @@ function throwIfValyuRefused(response: { success?: boolean; error?: string | nul
 	if (response.success !== false) {
 		return;
 	}
-	throw new Error(response.error || 'Valyu refused the call without a reason');
+	const reason = response.error;
+	const valyuGaveAReason = typeof reason === 'string' && reason.length > 0;
+	if (valyuGaveAReason) {
+		throw new Error(reason);
+	}
+	throw new Error('Valyu refused the call without a reason');
 }
 
 /** A result Valyu could not fetch (`failed` / `not_found`); it has no content. */
