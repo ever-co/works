@@ -10418,7 +10418,7 @@
                     "descriptionLabel": "Descrizione (facoltativa)",
                     "tagsLabel": "Tag",
                     "tagsPlaceholder": "Digita per cercare o aggiungere un tag, Invio per confermare",
-                    "tagsFetchFailed": "Impossibile caricare i tag esistenti ({error}). Puoi comunque digitare nuovi tag.",
+                    "tagsFetchFailed": "Impossibile caricare i tag esistenti. Puoi comunque digitare nuovi tag.",
                     "titleLabel": "Titolo",
                     "removeTag": "Rimuovi il tag {tag}",
                     "cancel": "Annulla",
@@ -10479,7 +10479,7 @@
                     "hint": "Digita almeno {min} caratteri per cercare.",
                     "loading": "Ricerca in corso…",
                     "empty": "Nessun documento corrisponde a «{query}».",
-                    "error": "Ricerca non riuscita ({error})."
+                    "error": "Ricerca non riuscita."
                 },
                 "wikilink": {
                     "hint": "Digita per cercare un documento della base di conoscenza…",

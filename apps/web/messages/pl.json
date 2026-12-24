@@ -10418,7 +10418,7 @@
                     "descriptionLabel": "Opis (opcjonalnie)",
                     "tagsLabel": "Tagi",
                     "tagsPlaceholder": "Wpisz, aby wyszukać lub dodać tag, Enter potwierdza",
-                    "tagsFetchFailed": "Nie udało się wczytać istniejących tagów ({error}). Nadal możesz wpisywać nowe tagi.",
+                    "tagsFetchFailed": "Nie udało się wczytać istniejących tagów. Nadal możesz wpisywać nowe tagi.",
                     "titleLabel": "Tytuł",
                     "removeTag": "Usuń tag {tag}",
                     "cancel": "Anuluj",
@@ -10479,7 +10479,7 @@
                     "hint": "Wpisz co najmniej {min} znaki, aby wyszukać.",
                     "loading": "Wyszukiwanie…",
                     "empty": "Brak dokumentów pasujących do „{query}”.",
-                    "error": "Wyszukiwanie nie powiodło się ({error})."
+                    "error": "Wyszukiwanie nie powiodło się."
                 },
                 "wikilink": {
                     "hint": "Wpisz, aby wyszukać dokument w bazie wiedzy…",

@@ -136,6 +136,21 @@ describe('KbXlsxViewer', () => {
 });
 
 describe('KbXlsxViewerCanvas: a file that could not be read', () => {
+    it('leaves the status number out when the file cannot be fetched', async () => {
+        const fetchMock = vi.fn().mockResolvedValue(new Response('', { status: 503 }));
+        const { KbXlsxViewerCanvas } = await import('./KbXlsxViewerCanvas');
+        render(
+            <KbXlsxViewerCanvas
+                url="https://files.example/x.xlsx"
+                filename="x.xlsx"
+                fetchImpl={fetchMock as unknown as typeof fetch}
+            />,
+        );
+
+        const shown = await screen.findByText(/renderFailedWithoutReason/);
+        expect(shown.textContent).not.toContain('HTTP');
+    });
+
     it('shows no browser text when the connection was lost', async () => {
         const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
         const { KbXlsxViewerCanvas } = await import('./KbXlsxViewerCanvas');
