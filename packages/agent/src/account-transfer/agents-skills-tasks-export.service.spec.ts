@@ -520,6 +520,34 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
         ]);
     });
 
+    it('gives each Task and Skill part it could not read its place in the file', async () => {
+        const { svc, tasks, chat, reviewers, approvers, skills, skillFiles } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        reviewers.findByTaskId.mockRejectedValue(new Error('connection lost'));
+        approvers.findByTaskId.mockRejectedValue(new Error('connection lost'));
+        chat.findNewestByTaskId.mockResolvedValue(messagesOfDecember(500));
+        chat.countByTaskId.mockRejectedValue(new Error('connection lost'));
+        skills.findByUserIdFiltered.mockResolvedValue({
+            rows: [{ id: 's1', slug: 'weekly-digest', ownerType: 'tenant', frontmatter: {} }],
+            total: 1,
+        });
+        skillFiles.findBySkillId.mockRejectedValue(new Error('connection lost'));
+        const unread = new ExportUnreadParts();
+
+        await svc.exportTail(
+            'u1',
+            { includeSkills: true, includeTasks: true, includeTaskChat: true },
+            unread,
+        );
+
+        expect(unread.places).toEqual([
+            { section: 'skills', slug: 'weekly-digest', field: 'files' },
+            { section: 'tasks', slug: 'T-7', field: 'reviewers' },
+            { section: 'tasks', slug: 'T-7', field: 'approvers' },
+            { section: 'tasks', slug: 'T-7', field: 'chatMessagesLeftOut' },
+        ]);
+    });
+
     it('names nothing when every read works', async () => {
         const { svc, tasks } = makeSvc();
         tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });

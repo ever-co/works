@@ -11,6 +11,7 @@ import {
 import { RequiredFields } from './RequiredFields';
 import { UpdateItemsFields } from './UpdateItemsFields';
 import { DynamicPluginFields } from './DynamicPluginFields';
+import { sentPluginConfig, unreadableFields } from './plugin-config';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
@@ -66,6 +67,7 @@ export function GeneratorForm({
     const router = useRouter();
     const t = useTranslations('dashboard.workDetail.generator');
     const deployT = useTranslations('dashboard.workDetail.deploy');
+    const pluginT = useTranslations('dashboard.plugins');
     const { updateGenerateStatus } = useWorkDetail();
     const [isPending, startTransition] = useTransition();
     const [optimisticGenerating, setOptimisticGenerating] = useState(startInProgressView);
@@ -266,6 +268,12 @@ export function GeneratorForm({
             return;
         }
 
+        const unreadable = unreadableFields(formSchema?.pluginFields ?? [], pluginConfig);
+        if (requiresFullGeneration && unreadable.length > 0) {
+            toast.error(pluginT('invalidNumbers', { fields: unreadable.join(', ') }));
+            return;
+        }
+
         if (hasLockedTemplateChange) {
             setConfirmTemplateSwitch(true);
             return;
@@ -309,7 +317,7 @@ export function GeneratorForm({
                     update_with_pull_request: coreData.update_with_pull_request,
                     website_repository_creation_method: coreData.website_repository_creation_method,
                     providers: selectedProviders,
-                    pluginConfig: Object.keys(pluginConfig).length > 0 ? pluginConfig : undefined,
+                    pluginConfig: sentPluginConfig(pluginConfig),
                 };
 
                 result = await generateItems(workId, generateData);

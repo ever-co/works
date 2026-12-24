@@ -466,6 +466,28 @@ export class Work {
     @Column({ type: 'varchar', length: 32, nullable: true })
     websiteRepositoryId?: string | null;
 
+    /**
+     * The data repository and the main repository (the `work` role) THIS Work made for itself,
+     * as `owner/repo`, and GitHub's id of each (migration
+     * 1798540000000-AddWorkContentRepositoryOwnership). The Work delete removes one only with
+     * this record (`works/content-repository-ownership.ts`).
+     *
+     * Written only when a create call of this Work MADE the repository, never for one it found
+     * or was linked to, and never from a request. On Ever Works Git storage the record is
+     * `sourceRepository.repositoryId` instead. `NULL` on every Work from before.
+     */
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    dataRepositoryFullName?: string | null;
+
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    dataRepositoryId?: string | null;
+
+    @Column({ type: 'varchar', length: 255, nullable: true })
+    mainRepositoryFullName?: string | null;
+
+    @Column({ type: 'varchar', length: 32, nullable: true })
+    mainRepositoryId?: string | null;
+
     // Repository FIELDS
     @Column('simple-json', { nullable: true })
     lastPullRequest?: { main?: PRUpdate; data?: PRUpdate };

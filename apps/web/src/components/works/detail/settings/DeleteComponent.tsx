@@ -26,6 +26,35 @@ import { useWorkPermissions } from '../WorkDetailContext';
 import { TriangleAlertIcon } from 'lucide-react';
 import { getWorkCapabilities, isRepositoryWorkKind } from '@ever-works/contracts';
 
+/** A sentence about a repository that stays needs longer than the four seconds of a plain toast. */
+const KEPT_REPOSITORIES_TOAST_MS = 12_000;
+
+type GeneratedRepositoryRole = 'data' | 'work' | 'website';
+
+/** `owner/name` as the API resolves it: the recorded repository, else the name after the slug. */
+function generatedRepositoryFullName(
+    work: Work,
+    role: GeneratedRepositoryRole,
+    nameAfterSlug: string,
+): string {
+    const recorded = work.sourceRepository?.relatedRepositories?.[role];
+    const owner = recorded?.owner || work.owner;
+    const name = recorded?.repo || nameAfterSlug;
+    return owner ? `${owner}/${name}` : name;
+}
+
+/** What a box deletes, and the repository on GitHub by its full name. */
+function RepositoryBoxDescription({ text, fullName }: { text: string; fullName: string }) {
+    return (
+        <>
+            {text}
+            <span className="mt-0.5 block font-mono text-text-secondary [overflow-wrap:anywhere] dark:text-text-secondary-dark">
+                <bdi dir="ltr">{fullName}</bdi>
+            </span>
+        </>
+    );
+}
+
 /**
  * The danger zone's delete dialog, per Work kind.
  *
@@ -47,10 +76,11 @@ import { getWorkCapabilities, isRepositoryWorkKind } from '@ever-works/contracts
  *      when the fork box is ticked AND the typed name matches, `delete_stored_data`
  *      only when the stored-data box is ticked AND the typed slug matches.
  *
- * Every other kind keeps the legacy three-checkbox dialog exactly as it was: the
- * kind's provisioned roles still decide which boxes exist
- * (`WORK_KIND_CAPABILITIES`), and the legacy `delete_website_repository` /
- * `delete_markdown_repository` flags are still what they always were for them.
+ * Every other kind keeps the legacy three-checkbox dialog: the kind's provisioned
+ * roles still decide which boxes exist (`WORK_KIND_CAPABILITIES`), and the legacy
+ * `delete_website_repository` / `delete_markdown_repository` flags are still what
+ * they always were for them. Each box names its repository, and the API deletes it
+ * only with the proof that this Work created it; the toast names the ones that stay.
  */
 export function DeleteComponent({ work }: { work: Work }) {
     const permissions = useWorkPermissions();
@@ -197,7 +227,15 @@ export function DeleteComponent({ work }: { work: Work }) {
             const result = await deleteWork(work.id, payload);
 
             if (result.success) {
-                toast.success(result.message || t('deleteSuccess'));
+                const message = result.message || t('deleteSuccess');
+                if (result.keptRepositoriesNote) {
+                    toast.success(message, {
+                        description: result.keptRepositoriesNote,
+                        duration: KEPT_REPOSITORIES_TOAST_MS,
+                    });
+                } else {
+                    toast.success(message);
+                }
                 router.push(ROUTES.DASHBOARD_WORKS);
             } else {
                 toast.error(result.error || t('deleteFailed'));
@@ -482,7 +520,16 @@ export function DeleteComponent({ work }: { work: Work }) {
                                                 }))
                                             }
                                             label={t('deleteDataRepository')}
-                                            description={t('deleteDataRepositoryDescription')}
+                                            description={
+                                                <RepositoryBoxDescription
+                                                    text={t('deleteDataRepositoryDescription')}
+                                                    fullName={generatedRepositoryFullName(
+                                                        work,
+                                                        'data',
+                                                        `${work.slug}-data`,
+                                                    )}
+                                                />
+                                            }
                                             variant="form"
                                         />
                                     </div>
@@ -500,7 +547,16 @@ export function DeleteComponent({ work }: { work: Work }) {
                                                 }))
                                             }
                                             label={t('deleteMarkdownRepository')}
-                                            description={t('deleteMarkdownRepositoryDescription')}
+                                            description={
+                                                <RepositoryBoxDescription
+                                                    text={t('deleteMarkdownRepositoryDescription')}
+                                                    fullName={generatedRepositoryFullName(
+                                                        work,
+                                                        'work',
+                                                        work.slug,
+                                                    )}
+                                                />
+                                            }
                                             variant="form"
                                         />
                                     </div>
@@ -518,7 +574,16 @@ export function DeleteComponent({ work }: { work: Work }) {
                                                 }))
                                             }
                                             label={t('deleteWebsiteRepository')}
-                                            description={t('deleteWebsiteRepositoryDescription')}
+                                            description={
+                                                <RepositoryBoxDescription
+                                                    text={t('deleteWebsiteRepositoryDescription')}
+                                                    fullName={generatedRepositoryFullName(
+                                                        work,
+                                                        'website',
+                                                        `${work.slug}-website`,
+                                                    )}
+                                                />
+                                            }
                                             variant="form"
                                         />
                                     </div>

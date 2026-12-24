@@ -48,7 +48,7 @@ export function getFormFields(): FormFieldDefinition[] {
 			label: 'Per-Session Budget (USD)',
 			description:
 				'Optional hard spend ceiling per managed-agent session. The session stops issuing model requests once its tracked cost reaches this amount.',
-			validation: { min: 1, max: MAX_PER_SESSION_BUDGET_USD },
+			validation: { min: 1, max: MAX_PER_SESSION_BUDGET_USD, decimals: true },
 			group: 'scope'
 		},
 		{
