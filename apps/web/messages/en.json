@@ -956,7 +956,7 @@
                 },
                 "deploy": {
                     "ever-works": {
-                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active work} other {up to # active works}} per account).",
+                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active Work} other {up to # active Works}} per account).",
                         "planned": "Coming soon — managed deploys on the Ever Works tenant cluster."
                     },
                     "vercel": {

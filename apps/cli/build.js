@@ -43,7 +43,7 @@ async function buildCLI() {
     const buildDir = path.join(__dirname, 'dist');
     const packageJsonPath = path.join(__dirname, 'package.json');
 
-    // Clean build works
+    // Clean build folders
     await fs.remove(buildDir);
     await fs.ensureDir(buildDir);
 
@@ -173,7 +173,7 @@ async function buildCLI() {
     }
 
     console.log('CLI build completed successfully!');
-    console.log(`Output work: ${buildDir}`);
+    console.log(`Output folder: ${buildDir}`);
 }
 
 buildCLI().catch((error) => {

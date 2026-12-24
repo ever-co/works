@@ -10,7 +10,7 @@ import { handleCliError } from './error';
 
 @SubCommand({
     name: 'update-website',
-    description: 'Update the website repository for a work',
+    description: 'Update the website repository for a Work',
 })
 export class UpdateWebsiteSubCommand extends CommandRunner {
     constructor(
@@ -43,7 +43,7 @@ export class UpdateWebsiteSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 

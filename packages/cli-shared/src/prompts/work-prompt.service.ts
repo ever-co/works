@@ -181,7 +181,7 @@ export class WorkPromptService extends BasePromptService {
 
 	async promptWorkCreation(ownerDefault?: string, orgs?: { name: string; value: any }[]): Promise<WorkInputData> {
 		this.displaySectionHeader('Work Creation');
-		this.displayInfo('Please provide the following information to create a new work:');
+		this.displayInfo('Please provide the following information to create a new Work:');
 
 		// Required fields - start with name first
 		const name = await this.promptRequiredText(
@@ -223,7 +223,7 @@ export class WorkPromptService extends BasePromptService {
 		const action = await this.promptSelect('What would you like to do?', [
 			{ name: `Use suggested slug: "${suggestedSlug}"`, value: 'use_suggested' },
 			{ name: 'Modify the slug manually', value: 'modify' },
-			{ name: 'Cancel work creation', value: 'cancel' }
+			{ name: 'Cancel Work creation', value: 'cancel' }
 		]);
 
 		if (action === 'modify') {
@@ -240,8 +240,8 @@ export class WorkPromptService extends BasePromptService {
 	 */
 	async promptWorkSelection(works?: Work[]): Promise<WorkSelection> {
 		if (!works || works.length === 0) {
-			console.log(chalk.yellow('\nNo works found.'));
-			console.log(chalk.gray('Create your first work with: ') + chalk.cyan('work create'));
+			console.log(chalk.yellow('\nNo Works found.'));
+			console.log(chalk.gray('Create your first Work with: ') + chalk.cyan('work create'));
 			return { work: null, cancelled: true };
 		}
 
@@ -270,7 +270,7 @@ export class WorkPromptService extends BasePromptService {
 			{
 				type: 'list',
 				name: 'selectedWork',
-				message: 'Select a work:',
+				message: 'Select a Work:',
 				choices,
 				pageSize: 15
 			}
