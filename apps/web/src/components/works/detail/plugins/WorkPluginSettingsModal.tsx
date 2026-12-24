@@ -120,7 +120,13 @@ export function WorkPluginSettingsModal({
         // We rely on saveSuccess being set after a successful save
     };
 
+    const handleOpenChange = (isOpen: boolean) => {
+        if (!isOpen) setResetError(null);
+        onOpenChange(isOpen);
+    };
+
     const handleReset = async () => {
+        setResetError(null);
         const settingsToReset: Record<string, null> = {};
         const secretSettingsToReset: Record<string, null> = {};
 
@@ -145,7 +151,6 @@ export function WorkPluginSettingsModal({
         }
 
         setIsResetting(true);
-        setResetError(null);
         try {
             const result = await updateWorkPluginSettings(workId, plugin.pluginId, {
                 settings: Object.keys(settingsToReset).length > 0 ? settingsToReset : undefined,
@@ -180,9 +185,9 @@ export function WorkPluginSettingsModal({
     const hasWorkOverrides = Object.keys(workSettings).length > 0;
 
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
+        <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogContent className="max-w-xl">
-                <DialogClose onClose={() => onOpenChange(false)} />
+                <DialogClose onClose={() => handleOpenChange(false)} />
                 <DialogHeader>
                     <div className="flex items-center gap-3">
                         <PluginIcon icon={plugin.icon} name={plugin.name} size={40} />
@@ -285,7 +290,7 @@ export function WorkPluginSettingsModal({
                                 {saveMessage || t('saved')}
                             </span>
                         )}
-                        <Button variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
+                        <Button variant="ghost" size="sm" onClick={() => handleOpenChange(false)}>
                             {t('cancel')}
                         </Button>
                         <Button

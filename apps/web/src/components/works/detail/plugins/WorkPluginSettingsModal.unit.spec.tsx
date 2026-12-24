@@ -98,4 +98,20 @@ describe('taking back the settings of a Work', () => {
 
         expect((await screen.findByRole('alert')).textContent).toBe(texts.resetError);
     });
+
+    it('does not show an old refusal when the settings are opened again', async () => {
+        update.mockResolvedValue({ success: false, error: 'x' });
+        const { rerender } = render(dialog(true, OVERRIDDEN));
+        await userEvent.click(await screen.findByRole('button', { name: texts.resetToDefaults }));
+        await confirmReset();
+        await screen.findByRole('alert');
+
+        await userEvent.keyboard('{Escape}');
+        rerender(dialog(false, OVERRIDDEN));
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+        rerender(dialog(true, OVERRIDDEN));
+
+        await screen.findByRole('dialog');
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
 });
