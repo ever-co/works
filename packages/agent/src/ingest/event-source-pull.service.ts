@@ -1,10 +1,23 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
-import type { IEventSourcePlugin, IPlugin } from '@ever-works/plugin';
+import {
+    EVENT_SOURCE_FAILURE_METADATA_KEY,
+    readEventSourceFailure,
+    type EventSourceFailure,
+    type EventSourceFailureReason,
+} from '@ever-works/contracts';
+import type {
+    EventSourcePullInput,
+    EventSourcePullResult,
+    IEventSourcePlugin,
+    IPlugin,
+} from '@ever-works/plugin';
 import { PLUGIN_CAPABILITIES, supportsEventSourceBackfill } from '@ever-works/plugin';
 import { PluginRegistryService } from '../plugins/services/plugin-registry.service';
 import { PluginSettingsService } from '../plugins/services/plugin-settings.service';
 import { pluginLoadFailure } from '../plugins/services/plugin-operation.util';
+import type { UserPluginEntity } from '../plugins/entities/user-plugin.entity';
 import { UserPluginRepository } from '../plugins/repositories/user-plugin.repository';
+import { eventSourceFailureReason } from './event-source-failure-reason';
 import { EventIngestService } from './event-ingest.service';
 import { IngestCursorRepository } from './ingest-cursor.repository';
 
@@ -76,6 +89,21 @@ export const EVENT_SOURCE_BACKFILL_PAGE_BUDGET = 20;
 /** `since` handed to a source that has never completed a sweep. */
 const EPOCH_ISO = new Date(0).toISOString();
 
+/** What a connector threw at a pull, told apart from a failure of the code around it. */
+class EventSourceCallError extends Error {
+    constructor(readonly thrown: unknown) {
+        super('The event source did not answer the pull');
+    }
+}
+
+/** Some clients throw the answer of the service itself, a plain object with an `error` text. */
+function textOf(thrown: unknown): string {
+    if (thrown instanceof Error) return thrown.message;
+    const answer = (thrown ?? {}) as { message?: unknown; error?: unknown };
+    const text = answer.message ?? answer.error;
+    return typeof text === 'string' ? text : String(thrown);
+}
+
 /**
  * Event-ingest spine (Wave 8) — the PULL half of the
  * `event-ingest-tick` cron.
@@ -109,6 +137,10 @@ const EPOCH_ISO = new Date(0).toISOString();
  * never stops the rest of the batch. `EventSourceNotConfiguredError`
  * is the expected quiet case (enabled but not yet configured) — debug,
  * not warn.
+ *
+ * What a person sees of a failure: the reason, the count and the dates stay in
+ * the `metadata` of their plugin until a pull works again. The text of the
+ * service only goes to the log. A source is never switched off for failing.
  *
  * The plugin-system dependencies are `@Optional()`: they are `@Global`
  * providers in the API process (the only place this service runs — the
@@ -166,6 +198,7 @@ export class EventSourcePullService {
 
             for (const row of rows) {
                 if (!row.enabled || !row.userId) continue;
+                const pagesBefore = result.pages;
                 try {
                     const enabled = await this.registry.isPluginEnabledForScope(
                         pluginId,
@@ -180,26 +213,94 @@ export class EventSourcePullService {
                         pageBudget,
                         result,
                     );
-                    if (pulled) result.pulled += 1;
+                    if (pulled) {
+                        result.pulled += 1;
+                        await this.forgetFailure(row);
+                    }
                 } catch (error) {
                     // Isolation contract: one (plugin, user) failure never
                     // stops the rest of the batch.
                     result.errors += 1;
-                    const message = `Event-source pull failed for ${pluginId} / user ${row.userId}: ${
-                        error instanceof Error ? error.message : String(error)
-                    }`;
+                    const isServiceError = error instanceof EventSourceCallError;
+                    const thrown = isServiceError ? error.thrown : error;
+                    const message = `Event-source pull failed for ${pluginId} / user ${row.userId}: ${textOf(thrown)}`;
                     const notConfigured =
-                        error instanceof Error && error.name === 'EventSourceNotConfiguredError';
+                        thrown instanceof Error && thrown.name === 'EventSourceNotConfiguredError';
                     if (notConfigured) {
                         this.logger.debug(message);
+                        await this.forgetFailure(row);
                     } else {
                         this.logger.warn(message);
+                        const reason = isServiceError ? eventSourceFailureReason(thrown) : 'failed';
+                        const readSomething = result.pages > pagesBefore;
+                        await this.rememberFailure(row, reason, readSomething);
                     }
                 }
             }
         }
 
         return result;
+    }
+
+    /** Never throws: a failure that cannot be stored must not stop the other sources either. */
+    private async rememberFailure(
+        { userId, pluginId }: UserPluginEntity,
+        reason: EventSourceFailureReason,
+        readSomething: boolean,
+    ): Promise<void> {
+        const now = new Date().toISOString();
+        const readJustNow = readSomething ? now : null;
+        try {
+            const lastCompletePull = await this.lastCompletePull(userId, pluginId);
+            await this.userPluginRepository!.changeMetadata(userId, pluginId, (metadata) => {
+                const before = readEventSourceFailure(metadata);
+                const failure: EventSourceFailure = {
+                    reason,
+                    count: (before?.count ?? 0) + 1,
+                    firstFailedAt: before?.firstFailedAt ?? now,
+                    lastFailedAt: now,
+                    lastReadAt: lastCompletePull ?? before?.lastReadAt ?? readJustNow,
+                };
+                return { ...metadata, [EVENT_SOURCE_FAILURE_METADATA_KEY]: failure };
+            });
+        } catch (error) {
+            this.logger.warn(
+                `Could not store the failed pull of ${pluginId} / user ${userId}: ${textOf(error)}`,
+            );
+        }
+    }
+
+    /** The cursor row is only written after a pull that worked, so it tells when that was. */
+    private async lastCompletePull(userId: string, pluginId: string): Promise<string | null> {
+        const row = await this.cursorRepository.findByUserAndPlugin(userId, pluginId);
+        const lastRead = row?.sweepStartedAt ?? row?.watermark;
+        return lastRead?.toISOString() ?? null;
+    }
+
+    private async forgetFailure({ userId, pluginId, metadata }: UserPluginEntity): Promise<void> {
+        if (!metadata?.[EVENT_SOURCE_FAILURE_METADATA_KEY]) return;
+        try {
+            await this.userPluginRepository!.changeMetadata(userId, pluginId, (current) => {
+                const rest = { ...current };
+                delete rest[EVENT_SOURCE_FAILURE_METADATA_KEY];
+                return rest;
+            });
+        } catch (error) {
+            this.logger.warn(
+                `Could not clear the failed pull of ${pluginId} / user ${userId}: ${textOf(error)}`,
+            );
+        }
+    }
+
+    private async askSource(
+        plugin: IEventSourcePlugin,
+        input: EventSourcePullInput,
+    ): Promise<EventSourcePullResult> {
+        try {
+            return await plugin.pullEvents(input);
+        } catch (error) {
+            throw new EventSourceCallError(error);
+        }
     }
 
     private async pullForUser(
@@ -231,7 +332,7 @@ export class EventSourcePullService {
         const sweepStartedAt = cursor && row?.sweepStartedAt ? row.sweepStartedAt : new Date();
 
         for (let page = 0; page < pageBudget; page += 1) {
-            const pull = await plugin.pullEvents({
+            const pull = await this.askSource(plugin, {
                 since,
                 ...(cursor ? { cursor } : {}),
                 settings,
