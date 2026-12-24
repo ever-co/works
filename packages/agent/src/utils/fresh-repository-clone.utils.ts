@@ -34,6 +34,11 @@ type FreshRepositoryCloneOptions = {
     owner: string;
     repo: string;
     committer?: GitCommitter;
+    /**
+     * The default branch the host answered for the new repository. A repository without a commit
+     * does not tell its clone, so the first commit goes there, not to the plugin's `main`.
+     */
+    branch?: string;
     userId: string;
     providerId: string;
     workId?: string;
@@ -41,7 +46,7 @@ type FreshRepositoryCloneOptions = {
 
 export async function cloneFreshRepository(
     gitFacade: CloneFacade,
-    { owner, repo, committer, userId, providerId, workId }: FreshRepositoryCloneOptions,
+    { owner, repo, committer, branch, userId, providerId, workId }: FreshRepositoryCloneOptions,
     logger?: Pick<LoggerService, 'warn'>,
 ): Promise<string> {
     let lastError: unknown;
@@ -49,7 +54,7 @@ export async function cloneFreshRepository(
     for (let attempt = 1; attempt <= FRESH_REPOSITORY_CLONE_MAX_ATTEMPTS; attempt++) {
         try {
             return await gitFacade.cloneOrPull(
-                { owner, repo, committer },
+                { owner, repo, committer, branch },
                 { userId, providerId, workId },
             );
         } catch (error) {

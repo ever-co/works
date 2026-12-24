@@ -65,6 +65,23 @@ describe('fresh-repository-clone.utils', () => {
         expect(logger.warn).not.toHaveBeenCalled();
     });
 
+    it('clones on the default branch the host answered for the new repository', async () => {
+        const gitFacade = { cloneOrPull: jest.fn().mockResolvedValue('/tmp/fresh-repo') };
+
+        await cloneFreshRepository(gitFacade, {
+            owner: 'nadia',
+            repo: 'atlases-data',
+            branch: 'trunk',
+            userId: 'user-1',
+            providerId: 'github',
+        });
+
+        expect(gitFacade.cloneOrPull).toHaveBeenCalledWith(
+            expect.objectContaining({ owner: 'nadia', repo: 'atlases-data', branch: 'trunk' }),
+            { userId: 'user-1', providerId: 'github', workId: undefined },
+        );
+    });
+
     it('classifies transient fresh-repository clone errors correctly', () => {
         expect(isFreshRepositoryCloneRetryable(new Error('HTTP Error: 404 Not Found'))).toBe(true);
         expect(isFreshRepositoryCloneRetryable(new Error('ECONNRESET while cloning'))).toBe(true);

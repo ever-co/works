@@ -300,6 +300,23 @@ describe('MarkdownGeneratorService', () => {
             });
         });
 
+        it('clones the README repository it made on the default branch the host answered', async () => {
+            const gitFacade = createGitFacadeMock();
+            (gitFacade.createRepository as jest.Mock).mockResolvedValue({
+                owner: 'acme',
+                name: 'test-work',
+                fullName: 'acme/test-work',
+                defaultBranch: 'trunk',
+            });
+            mountDataRepoMock();
+
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+            await service.initialize(createWork(), createUser());
+
+            const [, args] = cloneFreshRepositoryMock.mock.calls[0];
+            expect(args).toMatchObject({ owner: 'acme', repo: 'test-work', branch: 'trunk' });
+        });
+
         it('clones data repo via cloneOrPull with the data-repo coordinates', async () => {
             const gitFacade = createGitFacadeMock();
             const workOps = createWorkOpsMock();

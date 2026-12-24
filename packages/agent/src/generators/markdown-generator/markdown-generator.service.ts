@@ -282,6 +282,7 @@ export class MarkdownGeneratorService {
                 owner: markdownRepository.owner,
                 repo: markdownRepository.name,
                 committer,
+                branch: markdownRepository.defaultBranch,
                 userId: workOwner.id,
                 providerId: work.gitProvider,
                 workId: work.id,

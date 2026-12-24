@@ -8,6 +8,7 @@ import * as path from 'node:path';
 import type { User } from '../../entities/user.entity';
 import type { Work } from '../../entities/work.entity';
 import { GenerationMethod } from '../../items-generator/dto';
+import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
 import { DataGeneratorService } from './data-generator.service';
 
 /**
@@ -103,6 +104,22 @@ describe('DataGeneratorService records the data repository it made', () => {
         await run(MADE).catch(() => undefined);
         expect(updateWork).toHaveBeenCalledWith('work-1', RECORD);
     });
+
+    it.each([
+        ['a generation', generate],
+        ['an import', importData],
+    ])(
+        '%s clones the repository it made on the default branch the host answered',
+        async (_label, run) => {
+            await run({ ...MADE, defaultBranch: 'trunk' }).catch(() => undefined);
+
+            expect(cloneFreshRepository).toHaveBeenLastCalledWith(
+                expect.anything(),
+                expect.objectContaining({ owner: 'acme', repo: 'kiln-data', branch: 'trunk' }),
+                expect.anything(),
+            );
+        },
+    );
 
     it.each([
         ['a generation', generate],
