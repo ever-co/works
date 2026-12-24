@@ -8,25 +8,25 @@ The command-line interface for Ever Works - Open Work Builder Platform.
 npm install -g ever-works-cli
 ```
 
-Requires Node.js 20 or later. The package installs one binary, `ever-works`.
+Requires Node.js 20 or later. The package installs one program under two names, `works` and `ever-works`. With the [Ever CLI](https://github.com/ever-co/cli) installed, `ever works ...` does the same. This page writes the short form.
 
 ## Usage
 
 ```bash
-ever-works --help
-ever-works auth login --api-url https://api.ever.works
+works --help
+works auth login --api-url https://api.ever.works
 ```
 
-Every command and group accepts `--help`, for example `ever-works fleet commands run --help`.
+Every command and group accepts `--help`, for example `works fleet commands run --help`.
 
 ## Commands
 
-- `ever-works auth` - Sign in (browser, pasted token or Ever ID code), check the session, sign out
-- `ever-works work` - Create, generate, update, deploy and delete works; submit and remove items; register a repository
-- `ever-works plugins` - Browse, enable and configure plugins
-- `ever-works kb` - List, read, upload and lock Knowledge Base documents of a work
-- `ever-works fleet` - Your computers: sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners
-- `ever-works completion <bash|zsh|fish>` - Print a shell completion script
+- `works auth` - Sign in (browser, pasted token or Ever ID code), check the session, sign out
+- `works work` - Create, generate, update, deploy and delete works; submit and remove items; register a repository
+- `works plugins` - Browse, enable and configure plugins
+- `works kb` - List, read, upload and lock Knowledge Base documents of a work
+- `works fleet` - Your computers: sessions, commands, checkouts, logs, services, Docker, ports, schedules, virtual and cloud computers, usage, Actions runners
+- `works completion <bash|zsh|fish>` - Print a shell completion script
 
 Documentation: [docs.ever.works/cli](https://docs.ever.works/cli/)
 

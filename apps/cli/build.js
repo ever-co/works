@@ -130,6 +130,7 @@ async function buildCLI() {
         },
         keywords: ['cli', 'work', 'builder', 'ever-works', 'automation', 'ai'],
         bin: {
+            works: './cli.js',
             'ever-works': './cli.js',
         },
         main: './cli.js',
@@ -149,7 +150,7 @@ async function buildCLI() {
         },
         scripts: {
             postinstall:
-                'echo "Ever Works CLI installed successfully! Run \'ever-works --help\' to get started."',
+                'echo "Ever Works CLI installed successfully! Run \'works --help\' to get started."',
         },
     };
 

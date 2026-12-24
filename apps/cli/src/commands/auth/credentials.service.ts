@@ -139,9 +139,7 @@ export class CredentialsService {
     static async requireAuth(): Promise<Credentials> {
         const credentials = await this.get();
         if (!credentials) {
-            console.error(
-                chalk.red('\n✗ Not authenticated. Please run "ever-works auth login" first.'),
-            );
+            console.error(chalk.red('\n✗ Not authenticated. Please run "works auth login" first.'));
             process.exit(1);
         }
 

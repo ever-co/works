@@ -7,16 +7,16 @@ description: Install ever-works-cli, sign in, and drive Works, plugins and the K
 
 # CLI Quickstart
 
-The **Ever Works CLI** is a published npm package (`ever-works-cli`, `0.1.5` at the time of writing) that installs one binary — `ever-works` — and talks to the same REST API the dashboard uses, signed in as you. It ships six command groups, wired in `apps/cli/src/main.ts`:
+The **Ever Works CLI** is a published npm package (`ever-works-cli`, `0.1.5` at the time of writing) that installs one program under two names — `works` and `ever-works` — and talks to the same REST API the dashboard uses, signed in as you. It ships six command groups, wired in `apps/cli/src/main.ts`:
 
-| Group        | Command                                   | What it covers                                                                                |
-| ------------ | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `auth`       | `ever-works auth …`                       | Browser (OAuth), Ever ID code or manual login, session status, logout                         |
-| `work`       | `ever-works work …`                       | Create, generate, update, deploy, delete a Work; submit/remove items                          |
-| `plugins`    | `ever-works plugins …`                    | Enable, configure and (in dynamic mode) install plugins for your user; inspect Agent Plugins  |
-| `kb`         | `ever-works kb …`                         | List, read, upload and lock Knowledge Base documents on a Work                                |
-| `fleet`      | `ever-works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker and more |
-| `completion` | `ever-works completion <bash\|zsh\|fish>` | Shell completion for every command above                                                      |
+| Group        | Command                              | What it covers                                                                                |
+| ------------ | ------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `auth`       | `works auth …`                       | Browser (OAuth), Ever ID code or manual login, session status, logout                         |
+| `work`       | `works work …`                       | Create, generate, update, deploy, delete a Work; submit/remove items                          |
+| `plugins`    | `works plugins …`                    | Enable, configure and (in dynamic mode) install plugins for your user; inspect Agent Plugins  |
+| `kb`         | `works kb …`                         | List, read, upload and lock Knowledge Base documents on a Work                                |
+| `fleet`      | `works fleet …`                      | Your computers: status, nodes, sessions, commands, checkouts, logs, services, Docker and more |
+| `completion` | `works completion <bash\|zsh\|fish>` | Shell completion for every command above                                                      |
 
 Two things to know before you start, because they shape everything below:
 
@@ -27,13 +27,13 @@ Dashboard routes in this guide are written the way the address bar shows them: t
 
 ```mermaid
 flowchart LR
-    I["npm i -g ever-works-cli"] --> A["ever-works auth login<br/>--api-url https://api.ever.works"]
-    A --> C["ever-works work create"]
-    C --> G["ever-works work generate"]
-    G --> S["ever-works work status"]
-    S --> D["ever-works work deploy"]
-    A --> K["ever-works kb upload"]
-    A --> P["ever-works plugins"]
+    I["npm i -g ever-works-cli"] --> A["works auth login<br/>--api-url https://api.ever.works"]
+    A --> C["works work create"]
+    C --> G["works work generate"]
+    G --> S["works work status"]
+    S --> D["works work deploy"]
+    A --> K["works kb upload"]
+    A --> P["works plugins"]
 ```
 
 ## Before you start
@@ -49,8 +49,10 @@ flowchart LR
 
 ```bash
 npm install -g ever-works-cli
-ever-works --help
+works --help
 ```
+
+This guide writes `works ...`; `ever-works ...` does the same, and so does `ever works ...` when the [Ever CLI](https://github.com/ever-co/cli) is installed. Version `0.1.5` installs only `ever-works`: the short name comes with the version after it.
 
 Or run it without installing:
 
@@ -58,12 +60,12 @@ Or run it without installing:
 npx ever-works-cli work list
 ```
 
-`ever-works --version` prints the package version. `ever-works` with no arguments prints the top-level help on stdout and exits 0, like `ever-works --help`; `ever-works work` with no subcommand prints the `work` group's own menu (create, list, generate, update, submit-item, remove-item, regenerate-markdown, update-website, deploy, delete, status, plugins, register).
+`works --version` prints the package version. `works` with no arguments prints the top-level help on stdout and exits 0, like `works --help`; `works work` with no subcommand prints the `work` group's own menu (create, list, generate, update, submit-item, remove-item, regenerate-markdown, update-website, deploy, delete, status, plugins, register).
 
 ## 2. Sign in
 
 ```bash
-ever-works auth login --api-url https://api.ever.works
+works auth login --api-url https://api.ever.works
 ```
 
 | Option            | Default                               | What it does                                                                                |
@@ -94,7 +96,7 @@ The whole flow times out after **5 minutes**. If you are already logged in, the 
 ### The manual flow
 
 ```bash
-ever-works auth login --manual
+works auth login --manual
 ```
 
 You are prompted for the API URL and then for a token (input hidden). The CLI writes the token to a temporary credentials file, calls the profile endpoint to prove it works, and **rolls back your previous login** if verification fails — so a mistyped token never clobbers a working session.
@@ -104,7 +106,7 @@ The token can be a session token or an `ew_live_…` [API key](../features/api-k
 ### The Ever ID flow
 
 ```bash
-ever-works auth login --ever-id --api-url https://api.ever.works
+works auth login --ever-id --api-url https://api.ever.works
 ```
 
 For a terminal with no browser. The CLI prints Ever ID's verification address and a user code (_"To sign in, open … and enter the code: …"_), waits while you enter the code there and approve the sign-in, then stores the session in the same `~/.ever-works/.credentials.json` as the browser flow. Only the address and the code are printed; the device code and the tokens never are. Ever ID has to be connected to your Ever Works account first (**Settings → Security**), and the server has to offer it; otherwise the command says so. Every failure prints one line and exits `1`.
@@ -112,8 +114,8 @@ For a terminal with no browser. The CLI prints Ever ID's verification address an
 ### Check and end the session
 
 ```bash
-ever-works auth status   # email, username, email-verified, API URL, expiry, live token check
-ever-works auth logout   # deletes ~/.ever-works/.credentials.json
+works auth status   # email, username, email-verified, API URL, expiry, live token check
+works auth logout   # deletes ~/.ever-works/.credentials.json
 ```
 
 `auth status` prints the stored identity, then verifies the token against the API. The time left is shown only for a token that says it. If the token is expired or malformed, the credentials file is removed on the spot and you are told to log in again.
@@ -123,7 +125,7 @@ One safety rule applies to every request: the client refuses to attach your bear
 ## 3. Create your first Work
 
 ```bash
-ever-works work create
+works work create
 ```
 
 The command is a guided sequence — no flags:
@@ -140,7 +142,7 @@ On success it prints the name, slug, owner and description, and tells you to run
 ## 4. Generate content, then watch it
 
 ```bash
-ever-works work generate
+works work generate
 ```
 
 Select the Work, then walk the configuration: **pipeline** (for example `agent-pipeline`, `standard-pipeline`, `claude-code`), **providers** for the categories that pipeline requires (AI, search, content extraction, screenshots), the **generation prompt** (pre-filled from your last run), any **pipeline-specific fields** from the plugin's schema, and — on an existing Work — the generation method (`CREATE_UPDATE` or `RECREATE`), whether to open a pull request, and how the website repository should be created. Unconfigured providers are listed before anything starts, with a pointer to Settings > Plugins.
@@ -148,7 +150,7 @@ Select the Work, then walk the configuration: **pipeline** (for example `agent-p
 Then follow it:
 
 ```bash
-ever-works work status
+works work status
 ```
 
 `work status` polls every 5 seconds for up to 30 minutes, showing the current step, percentage, items processed and elapsed time. It stops on `GENERATED`, `ERROR` or `CANCELLED`, handles `Ctrl+C` cleanly, and prints a summary: name, generation status, deploy provider, deployment state, last deployment time and website URL.
@@ -156,7 +158,7 @@ ever-works work status
 ## 5. Deploy the site
 
 ```bash
-ever-works work deploy
+works work deploy
 ```
 
 Content must be generated first — the command refuses with _"Work content must be generated before deploying"_ otherwise. From there it resolves one of four states:
@@ -198,7 +200,7 @@ Every one of these requires a login; `generate`, `update`, `update-website`, `de
 
 ```bash
 export GITHUB_TOKEN=ghp_…
-ever-works work register \
+works work register \
   --repo https://github.com/acme/awesome-observability \
   --email ops@acme.example \
   --subdomain awesome-observability \
@@ -223,8 +225,8 @@ On acceptance it prints the **Onboarding ID**, **Work ID**, **Status**, **Subdom
 ## 7. Manage plugins
 
 ```bash
-ever-works plugins                    # interactive browser over all your plugins
-ever-works plugins --category search   # filter to one category
+works plugins                    # interactive browser over all your plugins
+works plugins --category search   # filter to one category
 ```
 
 The interactive view is a type-ahead search grouped by category, with a filled dot for enabled and a hollow one for disabled. Select a plugin to see its id, version, category, status, capabilities and settings-field count, then act on it:
@@ -245,16 +247,16 @@ These four are non-interactive and map 1:1 onto the plugin REST surface:
 | `plugins install-status <pluginId>` | —                                                                             | `GET /api/plugins/:pluginId/install-status` |
 
 ```bash
-ever-works plugins catalog
-ever-works plugins install notion-extractor --version 1.2.0
-ever-works plugins install-status notion-extractor
+works plugins catalog
+works plugins install notion-extractor --version 1.2.0
+works plugins install-status notion-extractor
 ```
 
 Each row prints the install state (`available`, `installing`, `installed`, `error`), the source, and the installed version. A deployment running in bundled mode returns an **empty catalog** rather than an error — the commands are safe to call anywhere, but only a platform started with `PLUGIN_DISTRIBUTION_MODE=dynamic` has anything to install. A degraded catalog prints its reason before the rows.
 
 ### Agent Plugins packages
 
-`ever-works plugins agent-plugins …` inspects the [Agent Plugins](../features/agent-plugins.md) packages (the open skills + MCP package format) installed on the deployment. All four subcommands are non-interactive:
+`works plugins agent-plugins …` inspects the [Agent Plugins](../features/agent-plugins.md) packages (the open skills + MCP package format) installed on the deployment. All four subcommands are non-interactive:
 
 | Command                            | Flags                           | What it does                                                                         |
 | ---------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------ |
@@ -267,7 +269,7 @@ When the deployment has the feature off, each command says so and names the sett
 
 ## 8. Drive the Knowledge Base
 
-The `kb` group is mounted at the top level (`ever-works kb …`, not under `work`) and mirrors the per-Work KB REST surface. Every subcommand takes the **Work UUID** as its first argument — copy it from the address bar on `/works/:id`.
+The `kb` group is mounted at the top level (`works kb …`, not under `work`) and mirrors the per-Work KB REST surface. Every subcommand takes the **Work UUID** as its first argument — copy it from the address bar on `/works/:id`.
 
 | Command                                | Arguments                | Flags                                                     |
 | -------------------------------------- | ------------------------ | --------------------------------------------------------- |
@@ -280,13 +282,13 @@ The `kb` group is mounted at the top level (`ever-works kb …`, not under `work
 ```bash
 WORK=5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
 
-ever-works kb list  $WORK --class brand --limit 50
-ever-works kb list  $WORK --q "tone of voice"
-ever-works kb get   $WORK brand/voice
-ever-works kb get   $WORK brand/voice --json | jq '.tags'
-ever-works kb upload $WORK ./brand-guide.pdf --class brand --title "Brand guide v3"
-ever-works kb lock  $WORK legal/disclaimer --mode full
-ever-works kb unlock $WORK legal/disclaimer
+works kb list  $WORK --class brand --limit 50
+works kb list  $WORK --q "tone of voice"
+works kb get   $WORK brand/voice
+works kb get   $WORK brand/voice --json | jq '.tags'
+works kb upload $WORK ./brand-guide.pdf --class brand --title "Brand guide v3"
+works kb lock  $WORK legal/disclaimer --mode full
+works kb unlock $WORK legal/disclaimer
 ```
 
 `kb get` renders metadata plus the raw markdown body to stdout, so it pipes into `bat`, `glow` or a file; `--json` emits the DTO for `jq`. `kb list` prints a compact table (id, class, status, lock, path, title) and the total. Paths keep their slashes — only the segments are URL-encoded — so `brand/voice` works as an identifier exactly as a UUID does. `kb lock` resolves a path to a UUID before issuing the request, because the lock route is UUID-scoped on the server.
@@ -311,12 +313,12 @@ Five pipeline plugins are coding agents, and each needs its own credential befor
 
 ### The device-code flow (Codex)
 
-**There is no `ever-works auth device` subcommand today.** Connect the pipeline once in the dashboard, then use it from the CLI:
+**There is no `works auth device` subcommand today.** Connect the pipeline once in the dashboard, then use it from the CLI:
 
 1. Open `/settings/plugins/pipeline` in the dashboard and pick **Codex**.
 2. Start the connection. The card shows the verification URL (`https://auth.openai.com/codex/device` unless the CLI reports another) and the user code, with a button that opens the URL in a new tab.
 3. Enter the code on OpenAI's page. The card polls until it flips to connected.
-4. Back in the terminal, run `ever-works work generate` and select Codex — the stored token is used server-side, so nothing sensitive is ever handed to the CLI.
+4. Back in the terminal, run `works work generate` and select Codex — the stored token is used server-side, so nothing sensitive is ever handed to the CLI.
 
 Headless hosts can drive the same two endpoints directly with your session token:
 
@@ -337,9 +339,9 @@ There is nothing to poll — you are just filling in a settings form:
 
 1. Open `/settings/plugins/pipeline` and pick the plugin.
 2. Enable it and fill the required fields. Secrets are masked in the form and stored as secret settings.
-3. Run `ever-works work generate` and select that pipeline.
+3. Run `works work generate` and select that pipeline.
 
-The CLI can do step 2 as well: `ever-works plugins --category pipeline` opens the browser from [Manage plugins](#7-manage-plugins) filtered to pipelines, and enabling a plugin there prompts for exactly the required fields its schema declares.
+The CLI can do step 2 as well: `works plugins --category pipeline` opens the browser from [Manage plugins](#7-manage-plugins) filtered to pipelines, and enabling a plugin there prompts for exactly the required fields its schema declares.
 
 ## Scripting the CLI
 
@@ -359,7 +361,7 @@ Register a repo and wait for it, entirely unattended:
 #!/usr/bin/env bash
 set -euo pipefail
 
-out=$(ever-works work register --repo "https://github.com/acme/awesome-observability")
+out=$(works work register --repo "https://github.com/acme/awesome-observability")
 status_url=$(printf '%s\n' "$out" | awk '/Status URL/ { print $3 }')
 
 until curl -fsS "$status_url" -H "X-GitHub-Token: $GITHUB_TOKEN" | jq -e '.status == "deployed"' >/dev/null; do
@@ -374,17 +376,17 @@ Seed a Work's Knowledge Base from a folder, then lock the legal pages:
 WORK=5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
 
 for f in ./kb-seed/*.md; do
-  ever-works kb upload "$WORK" "$f" --class brand
+  works kb upload "$WORK" "$f" --class brand
 done
 
-ever-works kb list "$WORK" --class legal --limit 100
-ever-works kb lock "$WORK" legal/disclaimer --mode full
+works kb list "$WORK" --class legal --limit 100
+works kb lock "$WORK" legal/disclaimer --mode full
 ```
 
 Export one document's tags for a downstream job:
 
 ```bash
-ever-works kb get "$WORK" brand/voice --json | jq -r '.tags[]'
+works kb get "$WORK" brand/voice --json | jq -r '.tags[]'
 ```
 
 ### Exit codes and errors
@@ -396,7 +398,7 @@ ever-works kb get "$WORK" brand/voice --json | jq -r '.tags[]'
 | `2`   | `work register`: missing GitHub token, unsafe `--api-url`, or a non-HTTPS `--webhook-url`. `fleet`: a usage error or a missing confirmation |
 | `124` | `fleet` only: a command timed out                                                                                                           |
 
-API failures are printed by a shared handler that shows the server's message, and a `404` on a Work adds _"Work not found"_. A `401` on any request prints `Authentication failed. Please login again with "ever-works auth login".` and exits `1` at once — re-run `ever-works auth login`.
+API failures are printed by a shared handler that shows the server's message, and a `404` on a Work adds _"Work not found"_. A `401` on any request prints `Authentication failed. Please login again with "works auth login".` and exits `1` at once — re-run `works auth login`.
 
 ## What the CLI cannot do yet
 

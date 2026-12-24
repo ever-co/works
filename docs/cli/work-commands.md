@@ -33,13 +33,13 @@ apps/cli/src/commands/work/
 
 Every subcommand except `register` requires a stored session (via `requireAuth()`) and uses the shared API service to communicate with the backend. `register` authenticates with a GitHub token instead.
 
-Running `ever-works work` without a subcommand prints the list of subcommands and exits with code `0`.
+Running `works work` without a subcommand prints the list of subcommands and exits with code `0`.
 
 Most subcommands start with the same work picker (`Select a work:`), which lists the first 50 Works you own or share with your role on each, plus a `Cancel` entry. Write commands then check your role: `owner`, `manager` or `editor` may continue; any other role prints `Your role: <role>. Required: editor or higher.` and stops. `delete` is owner-only.
 
 ## Commands
 
-### `ever-works work create`
+### `works work create`
 
 Interactive work creation. Walks through:
 
@@ -51,7 +51,7 @@ Interactive work creation. Walks through:
 
 On success it prints the work's name, slug, owner and description. The Work is created with `POST /api/works`.
 
-### `ever-works work list`
+### `works work list`
 
 List the works you own or that are shared with you (`GET /api/works?limit=<n>`).
 
@@ -61,9 +61,9 @@ List the works you own or that are shared with you (`GET /api/works?limit=<n>`).
 
 A value that is not a positive integer prints `Error: --limit must be a positive integer` and exits with code `1`, before any request.
 
-Each work is printed with its name, your role, its slug, its description and its website when it has one, followed by the total and how many are owned and how many are shared with you. With no works, the command suggests `ever-works work create`.
+Each work is printed with its name, your role, its slug, its description and its website when it has one, followed by the total and how many are owned and how many are shared with you. With no works, the command suggests `works work create`.
 
-### `ever-works work generate`
+### `works work generate`
 
 Full content generation flow with pipeline and provider selection.
 
@@ -83,11 +83,11 @@ Full content generation flow with pipeline and provider selection.
 
 For new works, the generation method is `CREATE_UPDATE` without a pull request, and nothing is asked. The website repository creation method is never asked: the CLI sends the last run's value, or `CREATE_USING_TEMPLATE`. See [CLI Generation Commands](./generation-commands.md) for each step.
 
-### `ever-works work update`
+### `works work update`
 
 Update an existing work and its repository with the saved settings, without choosing providers again (`POST /api/works/:id/update`). It asks for the generation method (`Create/Update (incremental)` by default, or `Recreate (full rebuild)`, which asks for one more confirmation) and `Update with pull request?` (default No), shows a summary, and asks `Proceed with update?`.
 
-### `ever-works work deploy`
+### `works work deploy`
 
 Deploy the website for a work. Implements a state machine with four states:
 
@@ -109,7 +109,7 @@ Deploy the website for a work. Implements a state machine with four states:
 
 The work must have content generated before deploying. See [Deploy Website](./generation-commands.md#deploy-website).
 
-### `ever-works work status`
+### `works work status`
 
 Monitor work generation status in real time.
 
@@ -119,23 +119,23 @@ Monitor work generation status in real time.
 - `Ctrl+C` stops it with `Status check cancelled by user.` and exit code `0`
 - Prints a work summary on completion (name, generation status, deploy provider, deployment state, website URL)
 
-### `ever-works work submit-item`
+### `works work submit-item`
 
 Submit a new item to an existing work (`POST /api/works/:id/submit-item`). It asks for the item URL, name, description and category (all required), then tags, brand, brand logo URL and image URLs (optional, comma-separated where several are allowed) and `Mark as featured?`, shows a summary, and asks `Submit this item?`. A new item never replaces another one; with `--replace-existing` it writes over the item that already has the slug, for example to correct its source URL. The whole item is written: tags, a brand, images or an article that you do not enter again are lost.
 
-### `ever-works work remove-item`
+### `works work remove-item`
 
 Remove an item from a work (`POST /api/works/:id/remove-item`). It asks for the item slug and an optional reason, then `Are you sure you want to remove this item?`.
 
-### `ever-works work regenerate-markdown`
+### `works work regenerate-markdown`
 
 Regenerate the readme markdown file for a work (`POST /api/works/:id/regenerate-markdown`). See [Regenerate Markdown](./generation-commands.md#regenerate-markdown).
 
-### `ever-works work update-website`
+### `works work update-website`
 
 Update the website repository for a work without running a full generation (`POST /api/works/:id/update-website`). See [Update Website](./generation-commands.md#update-website).
 
-### `ever-works work delete`
+### `works work delete`
 
 Delete a work (`POST /api/works/:id/delete`). Only the work owner can delete it; any other role prints `Only the work owner can delete a work.`
 
@@ -145,11 +145,11 @@ When the data and the README are in one repository, as on Ever Works Git storage
 
 At the end the command lists the repositories the API deleted, the ones it kept with the reason, and the ones you did not choose, which you may want to delete by hand.
 
-### `ever-works work plugins`
+### `works work plugins`
 
 Manage plugins configured for a specific work. See [Work Plugin Management](./plugin-commands.md#work-plugin-management).
 
-### `ever-works work register`
+### `works work register`
 
 Register a GitHub repository that carries a `.works/works.yml` manifest and queue a Work from it, creating an account if needed. It is the one non-interactive `work` subcommand, and the only one that needs no `auth login`. Options, exit codes and the request it sends are in the [CLI Command Reference](./commands.md#register).
 
