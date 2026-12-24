@@ -1,24 +1,22 @@
 'use client';
 
 import { useRouter } from '@/i18n/navigation';
-import { useState, useTransition, type KeyboardEvent } from 'react';
+import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { Input, type StepDirection } from '@/components/ui/input';
+import { DigitsInput } from '@/components/ui/digits-input';
 import type { Task } from '@/lib/api/tasks';
-import { directionOfKey } from '@/lib/hooks/use-typed-draft';
 import { setTaskRecurringAction } from '@/app/actions/tasks';
 import {
     MAX_OPEN_INSTANCES_LIMIT,
     formatMaxOpenInstances,
     parseMaxOpenInstances,
-    steppedMaxOpenInstances,
 } from './recurring-overlap';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /* Same rail scale as `TaskRecurringSection` (label, `xs` input height). */
 const FIELD_LABEL_CLASS = 'block text-[10px] uppercase tracking-wide text-text-muted mb-1';
-const FIELD_CLASS = 'h-8 px-2 py-0 text-xs pe-8 rtl:pr-2 rtl:pl-8 rtl:text-right';
+const FIELD_CLASS = 'h-8 px-2 py-0 text-xs';
 const HINT_CLASS = 'mt-1 text-[10px] leading-relaxed text-text-muted dark:text-text-muted-dark';
 
 /**
@@ -39,32 +37,17 @@ export function MaxOpenInstancesField({
     const t = useTranslations('dashboard.tasksPage.recurring');
     const invalid = !parseMaxOpenInstances(value).ok;
     const hintId = `${id}-hint`;
-
-    const step = (direction: StepDirection) => {
-        onChange(steppedMaxOpenInstances(value, direction));
-    };
-
-    const stepWithArrowKeys = (event: KeyboardEvent) => {
-        const direction = directionOfKey(event.key);
-        if (direction === null) return;
-        event.preventDefault();
-        step(direction);
-    };
-
     return (
         <div>
             <label htmlFor={id} className={FIELD_LABEL_CLASS}>
                 {t('maxOpenInstances')}
             </label>
-            <Input
+            <DigitsInput
                 id={id}
-                type="text"
-                inputMode="numeric"
-                dir="ltr"
                 value={value}
-                onChange={(event) => onChange(event.target.value)}
-                onKeyDown={stepWithArrowKeys}
-                onStep={step}
+                onChange={onChange}
+                min={1}
+                max={MAX_OPEN_INSTANCES_LIMIT}
                 placeholder="∞"
                 disabled={disabled}
                 variant="form"

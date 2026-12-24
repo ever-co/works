@@ -2503,7 +2503,8 @@
                     "saved": "Livello di accesso per {provider} salvato",
                     "appliesNext": "Le modifiche si applicano alla prossima chiamata a strumento di questo agente. Non viene riavviato nulla.",
                     "blockedByExistingRule": "Bloccato da una regola esistente: {rules}. I livelli di accesso non rimuovono mai una regola aggiunta a questo agente. Riattiva lo strumento per usare questo livello."
-                }
+                },
+                "savedNotShown": "La modifica è salvata, ma non è stato possibile caricare l'elenco. Ricarica la pagina per vederla."
             },
             "messageAgent": "Scrivi a {agent}",
             "subTabsLabel": "Sezioni di Agenti",
@@ -14306,6 +14307,8 @@
             "resetToDefaults": "Reimposta sui valori predefiniti",
             "resetConfirm": "Questo cancellerà tutte le sovrascritture specifiche del Work. Le impostazioni torneranno ai valori a livello utente.",
             "resetSuccess": "Impostazioni reimpostate sui valori predefiniti",
+            "resetError": "Impossibile reimpostare le impostazioni. Riprova.",
+            "resetCouldNotLoad": "Le impostazioni non sono state reimpostate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "cancel": "Annulla",
             "clickToConfigure": "Clicca per configurare",
             "changeModels": "Cambia",
@@ -15778,7 +15781,8 @@
             "submit": "Aggiungi all'elenco",
             "required": "Il nome del pacchetto e l'intervallo di versioni sono obbligatori.",
             "empty": "L'elenco è ancora vuoto. Aggiungi un pacchetto qui sopra.",
-            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?"
+            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?",
+            "changeFailed": "Impossibile modificare l'elenco dei plugin consentiti. Riprova."
         }
     },
     "layout": {

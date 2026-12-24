@@ -2503,7 +2503,8 @@
                     "saved": "{provider} 액세스 수준이 저장되었습니다",
                     "appliesNext": "변경 사항은 이 에이전트의 다음 도구 호출부터 적용됩니다. 다시 시작되는 것은 없습니다.",
                     "blockedByExistingRule": "기존 규칙에 의해 차단됨: {rules}. 액세스 수준은 이 에이전트에 추가된 규칙을 제거하지 않습니다. 이 수준을 사용하려면 도구를 다시 켜세요."
-                }
+                },
+                "savedNotShown": "변경 사항은 저장되었지만 목록을 불러오지 못했습니다. 페이지를 새로고침하여 확인하세요."
             },
             "messageAgent": "{agent}에게 메시지 보내기",
             "subTabsLabel": "에이전트 섹션",
@@ -14306,6 +14307,8 @@
             "resetToDefaults": "기본값으로 재설정",
             "resetConfirm": "이 작업은 모든 Work별 재정의를 지웁니다. 설정은 사용자 수준 값으로 되돌아갑니다.",
             "resetSuccess": "설정이 기본값으로 재설정되었습니다",
+            "resetError": "설정을 재설정하지 못했습니다. 다시 시도해 주세요.",
+            "resetCouldNotLoad": "이 서버에서 이 플러그인을 불러오지 못해 설정이 재설정되지 않았습니다. 이 설치의 운영자에게 알려 주세요.",
             "cancel": "취소",
             "clickToConfigure": "구성 클릭",
             "changeModels": "변경",
@@ -15778,7 +15781,8 @@
             "submit": "허용 목록에 추가",
             "required": "패키지 이름과 버전 범위는 필수입니다.",
             "empty": "허용 목록이 아직 비어 있습니다. 위에서 패키지를 추가하세요.",
-            "confirmRemove": "허용 목록에서 \"{name}\"을(를) 제거할까요?"
+            "confirmRemove": "허용 목록에서 \"{name}\"을(를) 제거할까요?",
+            "changeFailed": "허용 목록을 변경하지 못했습니다. 다시 시도하세요."
         }
     },
     "layout": {

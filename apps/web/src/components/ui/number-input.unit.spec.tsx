@@ -11,7 +11,7 @@ vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 
 afterEach(cleanup);
 
-function Field({ staysInside }: { staysInside?: boolean }) {
+function Field({ staysInside, step }: { staysInside?: boolean; step?: number }) {
     const [value, setValue] = useState<FieldNumber>(60);
     return (
         <>
@@ -21,6 +21,7 @@ function Field({ staysInside }: { staysInside?: boolean }) {
                 min={15}
                 max={1440}
                 isWhole
+                step={step}
                 staysInside={staysInside}
                 onChange={setValue}
             />
@@ -92,6 +93,21 @@ describe('NumberInput, when the person leaves the field', () => {
 
         fireEvent.keyDown(field, { key: 'Enter' });
         expect(field).toHaveDisplayValue('50');
+    });
+
+    it('steps by as much as the page says and stays inside the limits', () => {
+        render(
+            <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+                <Field step={700} />
+            </NextIntlClientProvider>,
+        );
+        const field = screen.getByLabelText('Minutes');
+
+        fireEvent.keyDown(field, { key: 'ArrowUp' });
+        expect(screen.getByRole('status')).toHaveTextContent('760');
+
+        fireEvent.keyDown(field, { key: 'ArrowUp' });
+        expect(screen.getByRole('status')).toHaveTextContent('1440');
     });
 
     it('leaves a number outside the limits where the page does not ask for the nearest one', () => {

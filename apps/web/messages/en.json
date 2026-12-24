@@ -2752,7 +2752,8 @@
                     "saved": "Init script saved",
                     "bytes": "{used} / {max} KB",
                     "tooLong": "Init script exceeds 16 KB."
-                }
+                },
+                "savedNotShown": "The change is saved, but the list couldn't be loaded. Reload the page to see it."
             },
             "messageAgent": "Message {agent}",
             "subTabsLabel": "Agents sections",
@@ -15079,6 +15080,8 @@
             "resetToDefaults": "Reset to Defaults",
             "resetConfirm": "This will clear all Work-specific overrides. Settings will fall back to your user-level values.",
             "resetSuccess": "Settings reset to defaults",
+            "resetError": "Could not reset the settings. Please try again.",
+            "resetCouldNotLoad": "The settings were not reset, because this plugin could not be loaded on this server. Tell the person who runs this installation.",
             "cancel": "Cancel",
             "clickToConfigure": "Click to configure",
             "changeModels": "Change",
@@ -15826,7 +15829,8 @@
             "submit": "Add to allowlist",
             "required": "Package name and version range are required.",
             "empty": "No allowlist entries yet. Add a package above.",
-            "confirmRemove": "Remove \"{name}\" from the allowlist?"
+            "confirmRemove": "Remove \"{name}\" from the allowlist?",
+            "changeFailed": "The allowlist couldn't be changed. Please try again."
         }
     },
     "anonymousAccount": {

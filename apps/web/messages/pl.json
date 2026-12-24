@@ -2503,7 +2503,8 @@
                     "saved": "Zapisano poziom dostępu dla {provider}",
                     "appliesNext": "Zmiany obowiązują od następnego wywołania narzędzia przez tego agenta. Nic nie jest uruchamiane ponownie.",
                     "blockedByExistingRule": "Zablokowane przez istniejącą regułę: {rules}. Poziomy dostępu nigdy nie usuwają reguły dodanej dla tego agenta. Włącz narzędzie ponownie, aby używać tego poziomu."
-                }
+                },
+                "savedNotShown": "Zmiana została zapisana, ale nie udało się wczytać listy. Odśwież stronę, aby ją zobaczyć."
             },
             "messageAgent": "Napisz do {agent}",
             "subTabsLabel": "Sekcje agentów",
@@ -14306,6 +14307,8 @@
             "resetToDefaults": "Resetuj do domyślnych",
             "resetConfirm": "To wyczyści wszystkie nadpisania specyficzne dla tego Work. Ustawienia wrócą do wartości na poziomie użytkownika.",
             "resetSuccess": "Ustawienia zresetowane do domyślnych",
+            "resetError": "Nie udało się zresetować ustawień. Spróbuj ponownie.",
+            "resetCouldNotLoad": "Ustawienia nie zostały zresetowane, ponieważ nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
             "cancel": "Anuluj",
             "clickToConfigure": "Kliknij, aby skonfigurować",
             "changeModels": "Zmiana",
@@ -15778,7 +15781,8 @@
             "submit": "Dodaj do listy",
             "required": "Nazwa pakietu i zakres wersji są wymagane.",
             "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
-            "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?"
+            "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?",
+            "changeFailed": "Nie udało się zmienić listy dozwolonych wtyczek. Spróbuj ponownie."
         }
     },
     "layout": {

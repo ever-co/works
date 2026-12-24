@@ -124,6 +124,46 @@ describe('BudgetsUsageClient', () => {
         expect(save.parentElement).not.toBe(spent?.parentElement);
     });
 
+    // The page behind the alert's button said 150% for $250 of a $100 cap, and 100% for $99.60.
+    describe('the share of a cap', () => {
+        const budget = (scope: 'global' | 'plugin', monthlyCapCents: number) => ({
+            id: `b-${scope}`,
+            workId: 'work-1',
+            scope,
+            pluginId: scope === 'plugin' ? 'openai' : null,
+            monthlyCapCents,
+            currency: 'usd',
+            allowOverage: true,
+        });
+
+        it('says how far past the cap the Work went, with the bar full', () => {
+            const props = makeProps({
+                initialSummary: { ...makeProps().initialSummary, totalSpendCents: 25_000 },
+                initialBudgets: [budget('global', 10_000)],
+            });
+            const { container } = render(<BudgetsUsageClient {...(props as any)} />);
+
+            expect(screen.getByText(/^rowSpend/).textContent).toContain('"percent":250');
+            const bar = container.querySelector('[style*="width"]');
+            expect(bar?.getAttribute('style')).toContain('width: 100%');
+        });
+
+        it('never says the whole cap of a plugin while its spend is below it', () => {
+            const props = makeProps({
+                initialSummary: {
+                    ...makeProps().initialSummary,
+                    perPlugin: [
+                        { pluginId: 'openai', capability: 'ai', units: 10, costCents: 9_960 },
+                    ],
+                },
+                initialBudgets: [budget('plugin', 10_000)],
+            });
+            render(<BudgetsUsageClient {...(props as any)} />);
+
+            expect(screen.getByText(/^rowSpend/).textContent).toContain('"percent":99');
+        });
+    });
+
     it('renders the spend-by-plugin breakdown table when perPlugin is non-empty', () => {
         const props = makeProps({
             initialSummary: {

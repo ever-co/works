@@ -2503,7 +2503,8 @@
                     "saved": "Nível de acesso para {provider} salvo",
                     "appliesNext": "As alterações valem a partir da próxima chamada de ferramenta deste agente. Nada é reiniciado.",
                     "blockedByExistingRule": "Bloqueado por uma regra existente: {rules}. Os níveis de acesso nunca removem uma regra adicionada neste agente. Reative a ferramenta para usar este nível."
-                }
+                },
+                "savedNotShown": "A alteração foi salva, mas não foi possível carregar a lista. Recarregue a página para vê-la."
             },
             "messageAgent": "Enviar mensagem para {agent}",
             "subTabsLabel": "Seções de agentes",
@@ -14306,6 +14307,8 @@
             "resetToDefaults": "Repor Predefinições",
             "resetConfirm": "Isto limpará todas as sobrescritas específicas do Work. As definições reverterão para os valores ao nível do utilizador.",
             "resetSuccess": "Definições repostas para predefinições",
+            "resetError": "Não foi possível repor as definições. Tente novamente.",
+            "resetCouldNotLoad": "As definições não foram repostas, porque não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
             "cancel": "Cancelar",
             "clickToConfigure": "Clique para configurar",
             "changeModels": "Alterar",
@@ -15778,7 +15781,8 @@
             "submit": "Adicionar à lista",
             "required": "O nome do pacote e o intervalo de versões são obrigatórios.",
             "empty": "A lista ainda está vazia. Adicione um pacote acima.",
-            "confirmRemove": "Remover \"{name}\" da lista de plugins permitidos?"
+            "confirmRemove": "Remover \"{name}\" da lista de plugins permitidos?",
+            "changeFailed": "Não foi possível alterar a lista de plugins permitidos. Tente novamente."
         }
     },
     "layout": {

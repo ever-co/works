@@ -2534,7 +2534,8 @@
                     "saved": "Niveau d'accès pour {provider} enregistré",
                     "appliesNext": "Les modifications s'appliquent au prochain appel d'outil de cet agent. Rien n'est redémarré.",
                     "blockedByExistingRule": "Bloqué par une règle existante : {rules}. Les niveaux d'accès ne suppriment jamais une règle ajoutée à cet agent. Réactivez l'outil pour utiliser ce niveau."
-                }
+                },
+                "savedNotShown": "La modification est enregistrée, mais la liste n'a pas pu être chargée. Rechargez la page pour la voir."
             },
             "messageAgent": "Écrire à {agent}",
             "subTabsLabel": "Sections de la page Agents",
@@ -14546,6 +14547,8 @@
             "resetToDefaults": "Réinitialiser par défaut",
             "resetConfirm": "Cela effacera toutes les surcharges spécifiques au Work. Les paramètres reviendront à vos valeurs au niveau utilisateur.",
             "resetSuccess": "Paramètres réinitialisés par défaut",
+            "resetError": "Impossible de réinitialiser les paramètres. Veuillez réessayer.",
+            "resetCouldNotLoad": "Les paramètres n’ont pas été réinitialisés, car ce plugin n’a pas pu être chargé sur ce serveur. Prévenez l’opérateur de cette installation.",
             "cancel": "Annuler",
             "clickToConfigure": "Cliquez pour configurer",
             "changeModels": "Changer",
@@ -15777,7 +15780,8 @@
             "submit": "Ajouter à la liste",
             "required": "Le nom du paquet et la plage de versions sont obligatoires.",
             "empty": "La liste est encore vide. Ajoutez un paquet ci-dessus.",
-            "confirmRemove": "Retirer « {name} » de la liste des plugins autorisés ?"
+            "confirmRemove": "Retirer « {name} » de la liste des plugins autorisés ?",
+            "changeFailed": "La liste des plugins autorisés n'a pas pu être modifiée. Veuillez réessayer."
         }
     },
     "layout": {

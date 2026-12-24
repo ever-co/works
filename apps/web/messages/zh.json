@@ -2503,7 +2503,8 @@
                     "saved": "{provider} 的访问级别已保存",
                     "appliesNext": "更改将在此智能体下次调用工具时生效，不会重启任何内容。",
                     "blockedByExistingRule": "被现有规则阻止：{rules}。访问级别绝不会移除在此智能体上添加的规则。要使用此级别，请重新开启该工具。"
-                }
+                },
+                "savedNotShown": "更改已保存，但无法加载列表。请刷新页面查看。"
             },
             "messageAgent": "给 {agent} 发消息",
             "subTabsLabel": "智能体分区",
@@ -14306,6 +14307,8 @@
             "resetToDefaults": "重置为默认值",
             "resetConfirm": "这将清除所有 Work 特定覆盖。设置将回退到用户级值。",
             "resetSuccess": "设置已重置为默认值",
+            "resetError": "无法重置设置。请重试。",
+            "resetCouldNotLoad": "由于无法在此服务器上加载此插件，设置未重置。请告知此安装的运维人员。",
             "cancel": "取消",
             "clickToConfigure": "点击配置",
             "changeModels": "更改",
@@ -15778,7 +15781,8 @@
             "submit": "添加到允许列表",
             "required": "软件包名称和版本范围为必填项。",
             "empty": "允许列表目前为空。请在上方添加软件包。",
-            "confirmRemove": "要从允许列表中移除“{name}”吗？"
+            "confirmRemove": "要从允许列表中移除“{name}”吗？",
+            "changeFailed": "无法更改允许列表。请重试。"
         }
     },
     "layout": {

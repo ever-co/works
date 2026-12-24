@@ -2503,7 +2503,8 @@
                     "saved": "Tingkat akses untuk {provider} disimpan",
                     "appliesNext": "Perubahan berlaku pada panggilan alat berikutnya oleh agen ini. Tidak ada yang dimulai ulang.",
                     "blockedByExistingRule": "Diblokir oleh aturan yang sudah ada: {rules}. Tingkat akses tidak pernah menghapus aturan yang ditambahkan pada agen ini. Hidupkan kembali alat tersebut untuk memakai tingkat ini."
-                }
+                },
+                "savedNotShown": "Perubahan sudah disimpan, tetapi daftar tidak dapat dimuat. Muat ulang halaman untuk melihatnya."
             },
             "messageAgent": "Kirim pesan ke {agent}",
             "subTabsLabel": "Bagian Agen",
@@ -14306,6 +14307,8 @@
             "resetToDefaults": "Atur ulang ke Default",
             "resetConfirm": "Ini akan menghapus semua timpaan khusus Work. Pengaturan akan kembali ke nilai tingkat pengguna Anda.",
             "resetSuccess": "Pengaturan diatur ulang ke default",
+            "resetError": "Pengaturan tidak dapat diatur ulang. Silakan coba lagi.",
+            "resetCouldNotLoad": "Pengaturan tidak diatur ulang karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "cancel": "Batal",
             "clickToConfigure": "Klik untuk mengonfigurasi",
             "changeModels": "Ubah",
@@ -15778,7 +15781,8 @@
             "submit": "Tambahkan ke daftar",
             "required": "Nama paket dan rentang versi wajib diisi.",
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
-            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?"
+            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?",
+            "changeFailed": "Daftar plugin yang diizinkan tidak dapat diubah. Silakan coba lagi."
         }
     },
     "layout": {

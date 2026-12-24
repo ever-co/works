@@ -2534,7 +2534,8 @@
                     "saved": "Zugriffsstufe für {provider} gespeichert",
                     "appliesNext": "Änderungen gelten ab dem nächsten Werkzeugaufruf dieses Agenten. Nichts wird neu gestartet.",
                     "blockedByExistingRule": "Durch eine bestehende Regel blockiert: {rules}. Zugriffsstufen entfernen nie eine Regel, die für diesen Agenten hinzugefügt wurde. Schalten Sie das Werkzeug wieder ein, um diese Stufe zu nutzen."
-                }
+                },
+                "savedNotShown": "Die Änderung ist gespeichert, aber die Liste konnte nicht geladen werden. Laden Sie die Seite neu, um sie zu sehen."
             },
             "messageAgent": "Nachricht an {agent} senden",
             "subTabsLabel": "Bereiche der Agenten-Seite",
@@ -14546,6 +14547,8 @@
             "resetToDefaults": "Auf Standard zurücksetzen",
             "resetConfirm": "Dies löscht alle Work-spezifischen Überschreibungen. Einstellungen fallen auf Ihre Benutzerebene-Werte zurück.",
             "resetSuccess": "Einstellungen auf Standard zurückgesetzt",
+            "resetError": "Die Einstellungen konnten nicht zurückgesetzt werden. Bitte versuchen Sie es erneut.",
+            "resetCouldNotLoad": "Die Einstellungen wurden nicht zurückgesetzt, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
             "cancel": "Abbrechen",
             "clickToConfigure": "Zum Konfigurieren klicken",
             "changeModels": "Ändern",
@@ -15777,7 +15780,8 @@
             "submit": "Zur Zulassungsliste hinzufügen",
             "required": "Paketname und Versionsbereich sind erforderlich.",
             "empty": "Die Zulassungsliste ist noch leer. Fügen Sie oben ein Paket hinzu.",
-            "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?"
+            "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?",
+            "changeFailed": "Die Zulassungsliste konnte nicht geändert werden. Bitte versuchen Sie es erneut."
         }
     },
     "layout": {

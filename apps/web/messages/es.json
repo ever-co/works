@@ -2534,7 +2534,8 @@
                     "saved": "Nivel de acceso para {provider} guardado",
                     "appliesNext": "Los cambios se aplican en la próxima llamada a herramienta de este agente. No se reinicia nada.",
                     "blockedByExistingRule": "Bloqueado por una regla existente: {rules}. Los niveles de acceso nunca eliminan una regla añadida a este agente. Vuelve a activar la herramienta para usar este nivel."
-                }
+                },
+                "savedNotShown": "El cambio está guardado, pero no se pudo cargar la lista. Recarga la página para verlo."
             },
             "messageAgent": "Escribir a {agent}",
             "subTabsLabel": "Secciones de Agentes",
@@ -14546,6 +14547,8 @@
             "resetToDefaults": "Restablecer valores predeterminados",
             "resetConfirm": "Esto eliminará todas las anulaciones específicas del Work. La configuración volverá a tus valores a nivel de usuario.",
             "resetSuccess": "Configuración restablecida a predeterminados",
+            "resetError": "No se pudo restablecer la configuración. Inténtalo de nuevo.",
+            "resetCouldNotLoad": "No se restableció la configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "cancel": "Cancelar",
             "clickToConfigure": "Haz clic para configurar",
             "changeModels": "Cambio",
@@ -15777,7 +15780,8 @@
             "submit": "Añadir a la lista",
             "required": "El nombre del paquete y el rango de versiones son obligatorios.",
             "empty": "La lista aún está vacía. Añade un paquete arriba.",
-            "confirmRemove": "¿Quitar «{name}» de la lista de complementos permitidos?"
+            "confirmRemove": "¿Quitar «{name}» de la lista de complementos permitidos?",
+            "changeFailed": "No se pudo cambiar la lista de complementos permitidos. Vuelve a intentarlo."
         }
     },
     "layout": {

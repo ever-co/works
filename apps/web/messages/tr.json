@@ -2503,7 +2503,8 @@
                     "saved": "{provider} için erişim düzeyi kaydedildi",
                     "appliesNext": "Değişiklikler bu ajanın bir sonraki araç çağrısında geçerli olur. Hiçbir şey yeniden başlatılmaz.",
                     "blockedByExistingRule": "Mevcut bir kural tarafından engellendi: {rules}. Erişim düzeyleri bu ajana eklenmiş bir kuralı asla kaldırmaz. Bu düzeyi kullanmak için aracı yeniden açın."
-                }
+                },
+                "savedNotShown": "Değişiklik kaydedildi, ancak liste yüklenemedi. Görmek için sayfayı yeniden yükleyin."
             },
             "messageAgent": "Mesaj gönder: {agent}",
             "subTabsLabel": "Ajan bölümleri",
@@ -14306,6 +14307,8 @@
             "resetToDefaults": "Varsayılana Sıfırla",
             "resetConfirm": "Bu, Work'e özel tüm geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
             "resetSuccess": "Ayarlar varsayılana sıfırlandı",
+            "resetError": "Ayarlar sıfırlanamadı. Lütfen tekrar deneyin.",
+            "resetCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlar sıfırlanmadı. Bu kurulumun operatörüne haber verin.",
             "cancel": "İptal",
             "clickToConfigure": "Yapılandırmak için tıklayın",
             "changeModels": "Değiştir",
@@ -15778,7 +15781,8 @@
             "submit": "Listeye ekle",
             "required": "Paket adı ve sürüm aralığı zorunludur.",
             "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
-            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?"
+            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?",
+            "changeFailed": "İzin verilen eklentiler listesi değiştirilemedi. Lütfen yeniden deneyin."
         }
     },
     "layout": {
