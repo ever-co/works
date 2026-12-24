@@ -35,7 +35,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/goals/actions.ts': 1,
     'components/ideas/AssignIdeaAgentDialog.tsx': 2,
     'components/ideas/IdeaDetailClient.tsx': 3,
-    'components/inbox/InboxReplyComposer.tsx': 1,
     'components/kb/workbench/KbGitHistoryModal.tsx': 2,
     'components/meetings/MeetingDetailClient.tsx': 4,
     'components/meetings/MeetingForm.tsx': 1,
