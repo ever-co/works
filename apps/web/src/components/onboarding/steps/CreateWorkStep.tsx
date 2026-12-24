@@ -6,6 +6,7 @@ import { ArrowRight, FolderPlus } from 'lucide-react';
 import { desktopNextStep, type OnboardingDesktopChoice } from '@ever-works/contracts/api';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { GenerationConsole } from '../GenerationConsole';
 import { workLandingHref, type ConsolePhase, type StartedWork } from '../generation-console';
 import {
@@ -169,9 +170,9 @@ export function CreateWorkStep({
             run.started(started);
             onGenerationStarted?.(started);
         } catch (cause) {
-            const message = cause instanceof Error ? cause.message : String(cause);
+            const message = readableErrorMessage(cause, tConsole('errors.start'));
             const code = cause instanceof Error ? cause.cause : undefined;
-            run.startFailed(message || tConsole('errors.start'), code);
+            run.startFailed(message, code);
             onBusyChange?.(false);
         } finally {
             setSubmitting(false);
