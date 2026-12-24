@@ -29,7 +29,7 @@ jest.setTimeout(120_000);
 const DATA = { owner: 'acme', repo: 'field-notes-data' };
 const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
 
-type OtherItem = { name: string; slug: string; source_url: string };
+type OtherItem = { name: string; slug: string; source_url: string; description?: string };
 
 const ATLAS: OtherItem = { name: 'Atlas', slug: 'atlas', source_url: 'https://example.com/atlas' };
 const GLOBE: OtherItem = { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' };
@@ -61,7 +61,7 @@ const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.
             const data = await DataRepository.create(dir);
             const item: MutableItemData = {
                 name: other.name,
-                description: `About ${other.name}`,
+                description: other.description ?? `About ${other.name}`,
                 source_url: other.source_url,
                 category: 'notes',
                 tags: [],
@@ -93,6 +93,19 @@ const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.
                 { id: 'user-1' } as never,
                 { item_slug: slug } as never,
             );
+        }
+
+        function feature(slug: string) {
+            return service.updateItem(
+                work as never,
+                { id: 'user-1' } as never,
+                { item_slug: slug, featured: true } as never,
+            );
+        }
+
+        /** The item's file as the repository's `main` holds it. */
+        function publishedItem(slug: string): string {
+            return runGit(['show', `main:data/${slug}/${slug}.yml`], remotes.dir(DATA));
         }
 
         /** The slugs of the items on the repository's `main`. */
@@ -217,6 +230,17 @@ const MAP: OtherItem = { name: 'Map', slug: 'map', source_url: 'https://example.
             expect(refused.status).toBe('error');
             expect(next.status).toBe('success');
             expect(publishedSlugs()).toEqual(['atlas', 'compass', 'globe', 'map']);
+        });
+
+        it('updates an item on top of the change somebody else pushed to it meanwhile', async () => {
+            await pushElsewhere(ATLAS);
+            pushedFirst = [{ ...ATLAS, description: 'Maps of every coast' }];
+
+            const result = await feature('atlas');
+
+            expect(result.status).toBe('success');
+            expect(publishedItem('atlas')).toContain('featured: true');
+            expect(publishedItem('atlas')).toContain('Maps of every coast');
         });
     },
 );

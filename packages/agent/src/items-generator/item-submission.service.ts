@@ -43,6 +43,20 @@ type WrittenItem = { item: MutableItemData; replaced: boolean };
 /** The item was no longer in the checkout when it was to be removed or changed. */
 class ItemNotInCheckoutError extends Error {}
 
+function updateCommitMessage(
+    name: string,
+    markdownChanged: boolean,
+    sourceUrlChanged: boolean,
+): string {
+    if (markdownChanged) {
+        return `Update ${name} content`;
+    }
+    if (sourceUrlChanged) {
+        return `Update ${name} source`;
+    }
+    return `Update ${name} metadata`;
+}
+
 function itemCommitMessage(written: WrittenItem): string {
     return `Add ${written.item.name}`;
 }
@@ -791,9 +805,50 @@ export class ItemSubmissionService {
                 itemUpdates.markdown = updateItemDto.markdown;
             }
 
-            const updatedItem = await data.updateItemMetadata(itemSlug, itemUpdates);
+            // Each try applies the person's fields to the item as the checkout holds it, so after a
+            // refused push the fields somebody else changed meanwhile are kept.
+            const update: CheckoutChange<ItemData> = {
+                provider,
+                dir: dest,
+                committer,
+                gitOptions: {
+                    userId: workOwner.id,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                },
+                writeAndStage: async () => {
+                    const written = await data.updateItemMetadata(itemSlug, itemUpdates);
+                    if (!written) {
+                        throw new ItemNotInCheckoutError();
+                    }
 
-            if (!updatedItem) {
+                    // The site renders from `data/<slug>/<slug>.md` (the YAML `markdown`
+                    // field is only a fallback). Keep both channels in sync when the
+                    // body changes so the next site generation picks up the edit.
+                    if (markdownChanged) {
+                        // `markdownChanged` is a `typeof === 'string'` check, so the
+                        // non-null assertion is provably safe here (null is excluded).
+                        await data.writeItemMarkdown(written, updateItemDto.markdown!);
+                    }
+
+                    await this.gitFacade.addAll(provider, dest);
+                    return written;
+                },
+                commitMessage: (written) =>
+                    updateCommitMessage(written.name, markdownChanged, sourceUrlChanged),
+            };
+
+            let updatedItem: ItemData;
+            try {
+                if (shouldCreatePR) {
+                    updatedItem = await commitAndPushOnce(this.gitFacade, update);
+                } else {
+                    updatedItem = await commitAndPushChange(this.gitFacade, update);
+                }
+            } catch (error) {
+                if (!(error instanceof ItemNotInCheckoutError)) {
+                    throw error;
+                }
                 return {
                     status: 'error',
                     slug: work.slug,
@@ -802,31 +857,6 @@ export class ItemSubmissionService {
                     message: `Failed to update item '${itemSlug}'`,
                 };
             }
-
-            // The site renders from `data/<slug>/<slug>.md` (the YAML `markdown`
-            // field is only a fallback). Keep both channels in sync when the
-            // body changes so the next site generation picks up the edit.
-            if (markdownChanged) {
-                // `markdownChanged` is a `typeof === 'string'` check, so the
-                // non-null assertion is provably safe here (null is excluded).
-                await data.writeItemMarkdown(updatedItem, updateItemDto.markdown!);
-            }
-
-            await this.gitFacade.addAll(provider, dest);
-            const commitMessage = markdownChanged
-                ? `Update ${updatedItem.name} content`
-                : sourceUrlChanged
-                  ? `Update ${updatedItem.name} source`
-                  : `Update ${updatedItem.name} metadata`;
-            await this.gitFacade.commit(provider, dest, commitMessage, work.resolveCommitter(user));
-            await this.gitFacade.push(
-                { dir: dest },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            );
 
             if (shouldCreatePR && branchName && defaultBranch) {
                 const prKind = markdownChanged
