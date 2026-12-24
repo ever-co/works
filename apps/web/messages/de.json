@@ -3091,8 +3091,8 @@
             },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
-                "promoteToRecurring": "Zu wiederkehrenden Aufgabe heraufstufen",
-                "demote": "Einmalig herabstufen",
+                "promoteToRecurring": "In eine wiederkehrende Aufgabe umwandeln",
+                "demote": "In eine einmalige Aufgabe umwandeln",
                 "daily": "Täglich",
                 "weekly": "Wöchentlich",
                 "monthly": "Monatlich",
@@ -3117,7 +3117,7 @@
                 "rulePreview": "Regelvorschau",
                 "ruleInvalid": "ungültig",
                 "cancel": "Abbrechen",
-                "inactiveHint": "Diese Aufgabe wiederholt sich nicht. Stufen Sie sie zu einer wiederkehrenden Vorlage hoch, um nach Zeitplan neue Instanzen zu erzeugen.",
+                "inactiveHint": "Diese Aufgabe wiederholt sich nicht. Wandeln Sie sie in eine wiederkehrende Aufgabe um, damit nach Zeitplan neue Instanzen entstehen.",
                 "rule": "Regel",
                 "nextAt": "Nächste am",
                 "ends": "Endet",
@@ -8274,7 +8274,8 @@
                         "notConfigured": "nicht konfiguriert"
                     },
                     "providers": {
-                        "title": "Aktive Anbieter für nächsten Lauf"
+                        "title": "Aktive Anbieter für nächsten Lauf",
+                        "sessionBudget": "Budget pro Sitzung: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonnement",
@@ -9462,7 +9463,7 @@
                         "domains": "Domains",
                         "smoke": "Smoke-Tests",
                         "checks": "Checks",
-                        "agents": "Agents",
+                        "agents": "Agenten",
                         "upstream": "Upstream"
                     },
                     "issues": {
@@ -15853,6 +15854,8 @@
             "unexpected": "Unerwarteter Serverfehler aufgetreten.",
             "noAnswer": "Der Server hat nicht geantwortet. Versuchen Sie es gleich noch einmal.",
             "noAnswerToChange": "Der Server hat nicht geantwortet. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
+            "serverFailed": "Auf dem Server ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal.",
+            "serverFailedToChange": "Auf dem Server ist etwas schiefgelaufen. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
             "apiError": "API-Fehler: {status} {statusText}",
             "loginFailed": "Anmeldung fehlgeschlagen",
             "registerFailed": "Registrierung fehlgeschlagen",
@@ -15896,6 +15899,9 @@
             "invalidId": "Ungültige Work-ID",
             "deleteSuccess": "Work erfolgreich gelöscht",
             "deletePending": "Wird gelöscht… Die App wird dort entfernt, wo sie läuft. Das Work verschwindet, sobald das abgeschlossen ist.",
+            "deleteKeptRepositories": "{count, plural, one {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehört. Das Repository bleibt deshalb auf GitHub, wo Sie es selbst löschen können.} other {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehören. Die Repositories bleiben deshalb auf GitHub, wo Sie sie selbst löschen können.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {Wir haben {names} behalten, weil ein anderes Work das Repository verwendet.} other {Wir haben {names} behalten, weil ein anderes Work die Repositories verwendet.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehört. Das Repository bleibt deshalb in der GitHub-Organisation von Ever Works. Kontaktieren Sie den Support, um es entfernen zu lassen.} other {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehören. Die Repositories bleiben deshalb in der GitHub-Organisation von Ever Works. Kontaktieren Sie den Support, um sie entfernen zu lassen.}}",
             "deleteFailed": "Work konnte nicht gelöscht werden",
             "fetchFailed": "Works konnten nicht abgerufen werden",
             "organization": {
@@ -17411,7 +17417,7 @@
                         "repositoryCacheCorrupt": "Der Repository-Cache des Computers ist beschädigt oder gesperrt",
                         "permissionDenied": "Der Computer hat das Schreiben in den Arbeitsordner verweigert"
                     },
-                    "agentNotReady": "Kann keine Agents ausführen: {causes}",
+                    "agentNotReady": "Kann keine Agenten ausführen: {causes}",
                     "agentCauses": {
                         "notInstalled": "{count, plural, one {{names} ist nicht installiert} other {{names} sind nicht installiert}}",
                         "sessionExpired": "{count, plural, one {{names} ist abgemeldet (Sitzung abgelaufen)} other {{names} sind abgemeldet (Sitzung abgelaufen)}}",

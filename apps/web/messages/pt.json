@@ -6162,7 +6162,7 @@
                     "licenceBody": "Sua licença comercial {name} foi registrada com este pagamento. Ela vale para a instalação que você mesmo opera; seu plano e seus créditos neste serviço hospedado não mudam."
                 },
                 "refusals": {
-                    "paidPlan": "Os planos pagos são ativados pelo faturamento e você não pode atribuí-los por conta própria.",
+                    "paidPlan": "Os planos pagos são ativados pela página Cobrança e você não pode atribuí-los por conta própria.",
                     "changesOff": "A mudança de plano não está disponível nesta instalação.",
                     "planNotFound": "Plano não encontrado.",
                     "cardPaymentsOff": "Os pagamentos com cartão ainda não estão ativados nesta instalação.",
@@ -6176,7 +6176,7 @@
                     "seatsNotSold": "Este plano não oferece assentos adicionais.",
                     "nothingToCancel": "Não há nenhuma assinatura ativa para cancelar.",
                     "alreadyEnded": "Esta assinatura já terminou.",
-                    "noBillingAccount": "Ainda não há uma conta de faturamento para gerenciar.",
+                    "noBillingAccount": "Ainda não há uma conta de cobrança para gerenciar.",
                     "methodGone": "Essa forma de pagamento não está mais disponível.",
                     "lastMethod": "Adicione outra forma de pagamento antes de remover a última em um plano pago."
                 }
@@ -8033,7 +8033,8 @@
                         "notConfigured": "não configurado"
                     },
                     "providers": {
-                        "title": "Provedores ativos para próxima execução"
+                        "title": "Provedores ativos para próxima execução",
+                        "sessionBudget": "Orçamento por sessão: {amount}"
                     },
                     "billing": {
                         "subscription": "Assinatura",
@@ -15854,6 +15855,8 @@
             "unexpected": "Ocorreu um erro inesperado do servidor.",
             "noAnswer": "O servidor não respondeu. Tente novamente em instantes.",
             "noAnswerToChange": "O servidor não respondeu. Verifique se a sua alteração está lá antes de tentar novamente.",
+            "serverFailed": "Algo deu errado no servidor. Tente novamente em instantes.",
+            "serverFailedToChange": "Algo deu errado no servidor. Verifique se a sua alteração está lá antes de tentar novamente.",
             "apiError": "Erro de API: {status} {statusText}",
             "loginFailed": "Falha no login",
             "registerFailed": "Falha ao registrar",
@@ -15897,6 +15900,9 @@
             "invalidId": "ID de Work inválido",
             "deleteSuccess": "Work excluído com sucesso",
             "deletePending": "Excluindo… O aplicativo está sendo removido de onde é executado. O Work desaparece quando isso terminar.",
+            "deleteKeptRepositories": "{count, plural, one {Não podemos confirmar que {names} pertence apenas a este Work, então o repositório continua no GitHub, onde você mesmo pode excluí-lo.} other {Não podemos confirmar que {names} pertencem apenas a este Work, então os repositórios continuam no GitHub, onde você mesmo pode excluí-los.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {Mantivemos {names} porque outro Work usa o repositório.} other {Mantivemos {names} porque outro Work usa os repositórios.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {Não podemos confirmar que {names} pertence apenas a este Work, então o repositório continua na organização do Ever Works no GitHub. Entre em contato com o suporte para removê-lo.} other {Não podemos confirmar que {names} pertencem apenas a este Work, então os repositórios continuam na organização do Ever Works no GitHub. Entre em contato com o suporte para removê-los.}}",
             "deleteFailed": "Falha ao excluir o Work",
             "fetchFailed": "Falha ao buscar Works",
             "organization": {

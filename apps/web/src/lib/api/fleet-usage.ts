@@ -49,5 +49,6 @@ export const fleetUsageAPI = {
             data: { nodeId },
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         }),
 };

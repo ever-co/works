@@ -8033,7 +8033,8 @@
                         "notConfigured": "nie skonfigurowano"
                     },
                     "providers": {
-                        "title": "Aktywne dostawcy dla następnego uruchomienia"
+                        "title": "Aktywne dostawcy dla następnego uruchomienia",
+                        "sessionBudget": "Budżet na sesję: {amount}"
                     },
                     "billing": {
                         "subscription": "Subskrypcja",
@@ -15854,6 +15855,8 @@
             "unexpected": "Wystąpił nieoczekiwany błąd serwera.",
             "noAnswer": "Serwer nie odpowiedział. Spróbuj ponownie za chwilę.",
             "noAnswerToChange": "Serwer nie odpowiedział. Sprawdź, czy Twoja zmiana została zapisana, zanim spróbujesz ponownie.",
+            "serverFailed": "Coś poszło nie tak na serwerze. Spróbuj ponownie za chwilę.",
+            "serverFailedToChange": "Coś poszło nie tak na serwerze. Sprawdź, czy Twoja zmiana została zapisana, zanim spróbujesz ponownie.",
             "apiError": "Błąd API: {status} {statusText}",
             "loginFailed": "Nie udało się zalogować",
             "registerFailed": "Nie udało się zarejestrować",
@@ -15897,6 +15900,9 @@
             "invalidId": "Nieprawidłowe ID Work",
             "deleteSuccess": "Work usunięty pomyślnie",
             "deletePending": "Usuwanie… Aplikacja jest usuwana z miejsca, w którym działa. Work zniknie, gdy to się zakończy.",
+            "deleteKeptRepositories": "{count, plural, one {Nie możemy potwierdzić, że {names} należy tylko do tego Work, więc repozytorium pozostaje na GitHubie, gdzie możesz je usunąć.} few {Nie możemy potwierdzić, że {names} należą tylko do tego Work, więc repozytoria pozostają na GitHubie, gdzie możesz je usunąć.} many {Nie możemy potwierdzić, że {names} należą tylko do tego Work, więc repozytoria pozostają na GitHubie, gdzie możesz je usunąć.} other {Nie możemy potwierdzić, że {names} należą tylko do tego Work, więc repozytoria pozostają na GitHubie, gdzie możesz je usunąć.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {Zachowaliśmy {names}, ponieważ inny Work używa tego repozytorium.} few {Zachowaliśmy {names}, ponieważ inny Work używa tych repozytoriów.} many {Zachowaliśmy {names}, ponieważ inny Work używa tych repozytoriów.} other {Zachowaliśmy {names}, ponieważ inny Work używa tych repozytoriów.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {Nie możemy potwierdzić, że {names} należy tylko do tego Work, więc repozytorium pozostaje w organizacji Ever Works w serwisie GitHub. Skontaktuj się z pomocą, aby je usunąć.} few {Nie możemy potwierdzić, że {names} należą tylko do tego Work, więc repozytoria pozostają w organizacji Ever Works w serwisie GitHub. Skontaktuj się z pomocą, aby je usunąć.} many {Nie możemy potwierdzić, że {names} należą tylko do tego Work, więc repozytoria pozostają w organizacji Ever Works w serwisie GitHub. Skontaktuj się z pomocą, aby je usunąć.} other {Nie możemy potwierdzić, że {names} należą tylko do tego Work, więc repozytoria pozostają w organizacji Ever Works w serwisie GitHub. Skontaktuj się z pomocą, aby je usunąć.}}",
             "deleteFailed": "Nie udało się usunąć Work",
             "fetchFailed": "Nie udało się pobrać Works",
             "organization": {

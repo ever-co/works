@@ -38,6 +38,39 @@ describe('ExportUnreadParts', () => {
         ]);
     });
 
+    it('keeps the place of a part that could not be read, and none for a read that worked', async () => {
+        const unread = new ExportUnreadParts();
+
+        await unread.readOr(Promise.resolve(['a']), [], 'Task T-4', 'its assignees', {
+            section: 'tasks',
+            slug: 'T-4',
+            field: 'assignees',
+        });
+        await unread.readOr(
+            Promise.reject(new Error('lost')),
+            [],
+            'Task T-5',
+            'its chat messages',
+            {
+                section: 'tasks',
+                slug: 'T-5',
+                field: 'chat',
+            },
+        );
+        unread.exportedWithout('Work garden', 'the text of its comparison a-vs-b', {
+            section: 'comparisons',
+            workSlug: 'garden',
+            slug: 'a-vs-b',
+        });
+        unread.notExported('Agent Scout');
+
+        expect(unread.places).toEqual([
+            { section: 'tasks', slug: 'T-5', field: 'chat' },
+            { section: 'comparisons', workSlug: 'garden', slug: 'a-vs-b' },
+        ]);
+        expect(unread.lines).toHaveLength(3);
+    });
+
     it('keeps the reason of a failure out of the line', async () => {
         const unread = new ExportUnreadParts();
 

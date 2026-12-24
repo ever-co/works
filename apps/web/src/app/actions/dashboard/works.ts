@@ -20,7 +20,7 @@ import {
 } from '@/lib/api';
 import type { Work } from '@/lib/api/types-only';
 import { marketplaceInstallClaim } from '@/lib/works/blueprint-handoff.shared';
-import type { AppDeletionPreviewResponse } from '@/lib/api/work';
+import type { AppDeletionPreviewResponse, KeptRepository } from '@/lib/api/work';
 import type {
     MergePolicyOverride,
     TaskAcceptanceCheck,
@@ -61,10 +61,11 @@ import {
     workRegeneratesReadmeOnSave,
 } from '@/lib/works/work-settings-update.shared';
 import { acceptanceCheckSchema } from '@/lib/works/acceptance-checks.shared';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { revalidatePath } from 'next/cache';
 import { ROUTES } from '@/lib/constants';
 import { redirect } from 'next/navigation';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { sanitizeName, sanitizeDescription, sanitizePrompt } from '@/lib/utils/sanitize';
 import { targetKeywordsFor } from '@/lib/works/target-keywords.shared';
 import {
@@ -1058,6 +1059,33 @@ export async function getAppDeletionPreview(workId: string): Promise<{
     }
 }
 
+const KEPT_REPOSITORIES_SENTENCES = [
+    { reason: 'not_proven', key: 'deleteKeptRepositories' },
+    { reason: 'used_by_another_work', key: 'deleteKeptRepositoriesUsed' },
+    { reason: 'platform_storage', key: 'deleteKeptRepositoriesSupport' },
+] as const;
+
+/** One sentence for each reason a repository the person asked to delete is still there. */
+async function describeKeptRepositories(kept: KeptRepository[]): Promise<string | undefined> {
+    if (kept.length === 0) {
+        return undefined;
+    }
+
+    const t = await getTranslations('actions.works');
+    const locale = await getLocale();
+    const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+    const sentences: string[] = [];
+    for (const { reason, key } of KEPT_REPOSITORIES_SENTENCES) {
+        const matching = kept.filter((entry) => entry.reason === reason);
+        if (matching.length === 0) {
+            continue;
+        }
+        const names = list.format(matching.map((entry) => isolateLeftToRight(entry.repository)));
+        sentences.push(t(key, { count: matching.length, names }));
+    }
+    return sentences.join(' ') || undefined;
+}
+
 export async function deleteWork(workId: string, options?: DeleteWorkDto) {
     // Security: verify authentication at the server-action boundary.
     const user = await getAuthFromCookie();
@@ -1095,6 +1123,7 @@ export async function deleteWork(workId: string, options?: DeleteWorkDto) {
             success: true,
             deleting,
             message: deleting ? t('deletePending') : t('deleteSuccess'),
+            keptRepositoriesNote: await describeKeptRepositories(result?.kept_repositories ?? []),
         };
     } catch (error) {
         console.error('Failed to delete Work:', error);

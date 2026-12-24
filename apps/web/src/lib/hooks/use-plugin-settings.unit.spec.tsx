@@ -9,7 +9,7 @@ vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn() }),
 }));
 
-import { UnreadableNumber } from '@/components/plugins/form/unreadable-number';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 import { usePluginSettings } from './use-plugin-settings';
 
 const schema: PluginSettingsSchema = {

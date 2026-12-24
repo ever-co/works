@@ -194,7 +194,7 @@ describe('useNeedsALookText', () => {
                 signedOut: ['Claude Code', 'Codex'],
             }).title,
         ).toBe(
-            'Kann keine Agents ausführen: Gemini CLI ist nicht installiert; Claude Code und Codex sind abgemeldet',
+            'Kann keine Agenten ausführen: Gemini CLI ist nicht installiert; Claude Code und Codex sind abgemeldet',
         );
     });
 
