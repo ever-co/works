@@ -415,7 +415,7 @@ export function ComparisonDetailClient({
                                         ) : (
                                             <span
                                                 className="break-all text-text-secondary dark:text-text-secondary-dark line-through"
-                                                title="Unsafe URL scheme (blocked by L-10 allow-list)"
+                                                title={t('notAWebAddress')}
                                             >
                                                 {source.url}
                                             </span>
