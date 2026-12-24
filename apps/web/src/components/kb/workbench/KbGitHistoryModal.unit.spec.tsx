@@ -4,6 +4,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { KbDocumentDto } from '@ever-works/contracts';
 import { localeMessages, rawText } from '@/lib/__tests__/locale-messages';
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
+
 import { KbGitHistoryModal } from './KbGitHistoryModal';
 
 const HISTORY = 'dashboard.workDetail.kb.workbench.history';
