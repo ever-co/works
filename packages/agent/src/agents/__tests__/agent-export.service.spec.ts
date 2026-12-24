@@ -785,6 +785,14 @@ describe('AgentExportService', () => {
                 expect(svc.accountImportSlugOf(envelope)).toBe('harbor-writer-imported');
             });
 
+            it.each(['メモ', 'Новый помощник'])('keeps the exported slug of "%s"', (name) => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = name;
+                envelope.identity.slug = 'agent-0123456789';
+
+                expect(svc.accountImportSlugOf(envelope)).toBe('agent-0123456789');
+            });
+
             it('gives none for an envelope that is not valid', () => {
                 const envelope = {
                     ...baseEnvelope(),

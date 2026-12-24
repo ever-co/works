@@ -67,10 +67,15 @@ export async function startCreditCheckoutAction(packId: string) {
     } catch (error) {
         // Security: log full error server-side; return a generic client-safe message.
         console.error('[startCreditCheckoutAction]', error);
-        const message = await billingErrorText(error, 'credits.checkoutError', {
-            400: 'packGone',
-            503: 'cardPaymentsOff',
-        });
+        const message = await billingErrorText(
+            error,
+            'credits.checkoutError',
+            {
+                400: 'packGone',
+                503: 'cardPaymentsOff',
+            },
+            { changesNothing: true },
+        );
         return {
             success: false as const,
             url: null,
@@ -104,11 +109,16 @@ export async function startPlanCheckoutAction(planCode: string, options: PlanChe
     } catch (error) {
         // Security: log full error server-side; return a generic client-safe message.
         console.error('[startPlanCheckoutAction]', error);
-        const message = await billingErrorText(error, 'credits.checkoutError', {
-            400: 'planNotForSale',
-            404: 'planNotFound',
-            503: 'cardPaymentsOff',
-        });
+        const message = await billingErrorText(
+            error,
+            'credits.checkoutError',
+            {
+                400: 'planNotForSale',
+                404: 'planNotFound',
+                503: 'cardPaymentsOff',
+            },
+            { changesNothing: true },
+        );
         return {
             success: false as const,
             url: null,
@@ -277,10 +287,15 @@ export async function openBillingPortalAction() {
         return { success: true as const, url: result.url, error: null };
     } catch (error) {
         console.error('[openBillingPortalAction]', error);
-        const message = await billingErrorText(error, 'pastDue.error', {
-            409: 'noBillingAccount',
-            503: 'cardPaymentsOff',
-        });
+        const message = await billingErrorText(
+            error,
+            'pastDue.error',
+            {
+                409: 'noBillingAccount',
+                503: 'cardPaymentsOff',
+            },
+            { changesNothing: true },
+        );
         return { success: false as const, url: null, error: message };
     }
 }
@@ -306,9 +321,14 @@ export async function startPaymentMethodSetupAction() {
     } catch (error) {
         // Security: log full error server-side; return a generic client-safe message.
         console.error('[startPaymentMethodSetupAction]', error);
-        const message = await billingErrorText(error, 'paymentMethod.addError', {
-            503: 'cardPaymentsOff',
-        });
+        const message = await billingErrorText(
+            error,
+            'paymentMethod.addError',
+            {
+                503: 'cardPaymentsOff',
+            },
+            { changesNothing: true },
+        );
         return {
             success: false as const,
             url: null,

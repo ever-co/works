@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { deployAPI, Work, workAPI, type WebsiteTemplateOption } from '@/lib/api';
 import { notFound, redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
+import { inCurrentWorkspace } from '@/lib/current-workspace';
 import { DeployForm } from '@/components/works/detail/deploy/DeployForm';
 import { DeployTokenAlert } from '@/components/works/detail/deploy/DeployTokenAlert';
 import { DeployProviderSelector } from '@/components/works/detail/deploy/DeployProviderSelector';
@@ -112,7 +113,7 @@ export default async function DeployPage({ params }: DeployPageParams) {
     }
 
     if (!work.websiteRepositoryInitialized && !work.website) {
-        redirect(ROUTES.DASHBOARD_WORK(id));
+        redirect(await inCurrentWorkspace(ROUTES.DASHBOARD_WORK(id)));
     }
 
     // Always fetch providers for the selector

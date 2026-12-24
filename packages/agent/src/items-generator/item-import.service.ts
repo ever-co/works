@@ -1,7 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type * as ExcelJS from 'exceljs';
 import Papa from 'papaparse';
-import type { ItemData } from '@ever-works/contracts';
 import {
     ALL_IMPORT_FIELDS,
     ARRAY_IMPORT_FIELDS,
@@ -15,12 +14,12 @@ import {
     parseBooleanCell,
     parseIntegerCell,
 } from './column-mapping';
-import { slugifyText } from '../utils/text.utils';
 // `exceljs` loads lazily — see `lazy-office-libs.ts` for why.
 import { loadExcelJs } from '../utils/lazy-office-libs';
+import { ImportIdentities } from './item-import-identity';
+import type { ImportExistingItem } from './item-import-identity';
 import type {
     ColumnMapping,
-    ImportDuplicateMatch,
     ImportRowData,
     ImportRowValidation,
     ImportValidationResponse,
@@ -136,47 +135,31 @@ export class ItemImportService {
     validateRows(
         parsed: ParsedFile,
         mapping: ColumnMapping,
-        existingItems: ReadonlyArray<Pick<ItemData, 'slug' | 'source_url'>>,
+        existingItems: ReadonlyArray<ImportExistingItem>,
     ): ImportValidationResponse {
         const suggestedMapping = inferColumnMapping(parsed.headers);
         const effectiveMapping = Object.keys(mapping).length > 0 ? mapping : suggestedMapping;
         const reverseMapping = invertMapping(effectiveMapping);
 
-        const existingSlugs = new Set<string>();
-        const existingUrls = new Set<string>();
-        for (const item of existingItems) {
-            if (item.slug) existingSlugs.add(item.slug);
-            if (item.source_url) existingUrls.add(item.source_url);
-        }
+        const parsedRows = parsed.rows.map((row, index) =>
+            this.validateSingleRow(row, index, reverseMapping),
+        );
+        const identities = new ImportIdentities(
+            existingItems,
+            parsedRows.flatMap((row) => row.data ?? []),
+        );
 
-        const seenSlugs = new Set<string>();
-        const seenUrls = new Set<string>();
         const validationResults: ImportRowValidation[] = [];
         let validCount = 0;
         let duplicateCount = 0;
 
-        for (let i = 0; i < parsed.rows.length; i += 1) {
-            const rowResult = this.validateSingleRow(parsed.rows[i], i, reverseMapping);
+        for (const rowResult of parsedRows) {
             if (rowResult.data) {
-                // Compute the EFFECTIVE slug — what the executor will actually
-                // write — so two rows with the same name and no explicit slug
-                // are detected as duplicates here, before any git work
-                // happens. Mirrors `ItemImportExecutorService.buildItemData`.
-                const effectiveSlug = effectiveSlugFor(rowResult.data);
-                const dup = detectDuplicate(
-                    rowResult.data,
-                    effectiveSlug,
-                    existingSlugs,
-                    existingUrls,
-                    seenSlugs,
-                    seenUrls,
-                );
-                if (dup) {
-                    rowResult.duplicate = dup;
+                const { duplicate } = identities.identify(rowResult.data);
+                if (duplicate) {
+                    rowResult.duplicate = duplicate;
                     duplicateCount += 1;
                 }
-                if (effectiveSlug) seenSlugs.add(effectiveSlug);
-                if (rowResult.data.source_url) seenUrls.add(rowResult.data.source_url);
             }
             if (rowResult.valid) {
                 validCount += 1;
@@ -349,36 +332,6 @@ function invertMapping(mapping: ColumnMapping): Record<ImportFieldName, string> 
 
 function isImportFieldName(value: string): value is ImportFieldName {
     return (ALL_IMPORT_FIELDS as readonly string[]).includes(value);
-}
-
-/**
- * Returns the slug the executor will actually write for `row`, mirroring
- * `ItemImportExecutorService.buildItemData`'s `slugifyText(row.slug || row.name)`
- * call. Validating against this — not the raw `row.slug` — catches collisions
- * driven by name-derived slugs, accent normalization, and casing differences
- * that would otherwise only surface (silently) at execute time.
- */
-function effectiveSlugFor(row: ImportRowData): string {
-    const source = row.slug && row.slug.length > 0 ? row.slug : row.name;
-    return source ? slugifyText(source) : '';
-}
-
-function detectDuplicate(
-    row: ImportRowData,
-    effectiveSlug: string,
-    existingSlugs: ReadonlySet<string>,
-    existingUrls: ReadonlySet<string>,
-    seenSlugs: ReadonlySet<string>,
-    seenUrls: ReadonlySet<string>,
-): ImportDuplicateMatch | undefined {
-    const match: ImportDuplicateMatch = {};
-    if (effectiveSlug && (existingSlugs.has(effectiveSlug) || seenSlugs.has(effectiveSlug))) {
-        match.slug = effectiveSlug;
-    }
-    if (row.source_url && (existingUrls.has(row.source_url) || seenUrls.has(row.source_url))) {
-        match.source_url = row.source_url;
-    }
-    return match.slug || match.source_url ? match : undefined;
 }
 
 function isValidHttpUrl(value: string): boolean {

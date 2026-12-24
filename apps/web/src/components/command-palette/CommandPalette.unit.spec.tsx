@@ -19,6 +19,7 @@ vi.mock('next-intl', async () => {
     const { createEnTranslator: create } = await import('./__tests__/en-translator');
     const root = create();
     return {
+        useLocale: () => 'en',
         useTranslations: (namespace?: string) => {
             if (!namespace) return root;
             const scoped = (key: string, values?: Record<string, string | number | Date>) =>

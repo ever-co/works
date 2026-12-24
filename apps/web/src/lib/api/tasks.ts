@@ -858,10 +858,11 @@ export const tasksAPI = {
         id: string,
         uploadId: string,
         role: TaskAttachmentRole = 'initial',
+        filename?: string,
     ): Promise<TaskAttachmentRow> {
         return serverMutation<TaskAttachmentRow>({
             endpoint: `/tasks/${id}/attachments`,
-            data: { uploadId, role },
+            data: { uploadId, role, filename },
             method: 'POST',
             wrapInData: false,
         });
@@ -921,6 +922,8 @@ export interface TaskAttachmentRow {
     id: string;
     taskId: string;
     uploadId: string;
+    /** The name it was attached under; `upload.filename` is the one of the stored file. */
+    filename?: string | null;
     /** `initial` (input, default) | `result` (agent/human output). */
     role?: TaskAttachmentRole;
     createdAt: string;

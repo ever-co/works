@@ -477,7 +477,7 @@
             "skipHint": "You can connect these anytime from Settings → Plugins."
         },
         "profileStep": {
-            "title": "What do you do",
+            "title": "What do you do?",
             "description": "Tell us about your role and team so we can suggest better starting points — pick as many roles as apply. Nothing is hidden based on your answers.",
             "rolesLabel": "Your roles",
             "teamSizeLabel": "Team size",
@@ -863,7 +863,7 @@
                 "deploy-choice": "Your deployment",
                 "deploy-config": "Configure deployment",
                 "desktop-choice": "Where it runs",
-                "profile": "What do you do",
+                "profile": "What do you do?",
                 "roster": "Your agents",
                 "communication": "Communication",
                 "plugins-catalog": "Plugins & Integrations",
@@ -922,12 +922,12 @@
                 },
                 "storage": {
                     "ever-works-git": {
-                        "description": "Push your work repos to a managed Ever Works GitHub org.",
-                        "planned": "Coming soon — a managed Ever Works GitHub org for your work repos."
+                        "description": "Push your Work repos to a managed Ever Works GitHub org.",
+                        "planned": "Coming soon — a managed Ever Works GitHub org for your Work repos."
                     },
                     "user-github": {
                         "title": "Your GitHub",
-                        "description": "Push work repos to your own GitHub account or org."
+                        "description": "Push Work repos to your own GitHub account or org."
                     },
                     "user-gitlab": {
                         "title": "Your GitLab",
@@ -945,7 +945,7 @@
                     },
                     "custom": {
                         "title": "Custom DB",
-                        "description": "Bring your own database — enter the connection string during setup (used for all your Works; a database is created per Work)."
+                        "description": "Bring your own database. You enter its connection details on the Deploy page of each Work."
                     }
                 },
                 "deploy": {
@@ -1253,7 +1253,7 @@
                 "matcherSourcePlaceholder": "Source, e.g. slack-connector or github*",
                 "matcherKindPlaceholder": "Kind, e.g. github.push or github.*",
                 "matcherWorkIdPlaceholder": "Work ID (optional, exact match)",
-                "matcherHint": "source and kind allow a trailing * wildcard; all filled fields must match.",
+                "matcherHint": "Source and Kind allow a trailing * wildcard; all filled fields must match.",
                 "taskTitle": "Task title template",
                 "taskTitlePlaceholder": "Trigger: '{name}'",
                 "templateHint": "Placeholders: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
@@ -1339,7 +1339,7 @@
                 "copyCurl": "Copy example",
                 "curlHint": "The signed timestamp must be within {window} seconds.",
                 "rotate": "Rotate secret",
-                "rotateHint": "The current secret stops working after a 24-hour grace period.",
+                "rotateHint": "After a rotation the old secret keeps working for 24 hours, then stops.",
                 "rotateConfirm": "Rotate the signing secret? The old one keeps working for 24 hours, then stops.",
                 "secretWarning": "Copy the new secret now — you won't be able to see it again.",
                 "recentFires": "Recent fires",
@@ -3446,7 +3446,7 @@
                 "none": "No checks"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
+                "title": "This may re-open {count, plural, one {# settled decision} other {# settled decisions}}",
                 "subtitle": "Your organization already recorded a call on this subject.",
                 "overlap": "Shared terms: {terms}",
                 "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
@@ -4453,7 +4453,7 @@
                 "empty": "Activity timeline will appear here once Mission ticks start running."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Spend chart will appear here once budgets are set up."
             },
             "clone": {
                 "title": "Clone this Mission",
@@ -4492,7 +4492,7 @@
                 "deleted": "Mission deleted",
                 "deleteError": "Couldn't delete",
                 "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
+                "cloned": "Cloned: {ideasCloned, plural, one {# Idea} other {# Ideas}} carried over, {ideasSkipped, plural, one {# dismissed Idea} other {# dismissed Ideas}} skipped.",
                 "cloneError": "Couldn't clone Mission",
                 "runNow": {
                     "noop-placeholder": "Run-now queued (placeholder)",
@@ -4787,8 +4787,8 @@
                     "deleting": "Deleting…",
                     "error": "Failed to delete Idea",
                     "blocked": {
-                        "linked-works": "Can't delete: this Idea is linked to {count} Work(s). Delete or unlink them first.",
-                        "idea-agents": "Can't delete: {count} Agent(s) are scoped to this Idea. Delete or re-scope them first.",
+                        "linked-works": "Can't delete: this Idea is linked to {count, plural, one {# Work. Delete or unlink it first.} other {# Works. Delete or unlink them first.}}",
+                        "idea-agents": "Can't delete: {count, plural, one {# Agent is scoped to this Idea. Delete or re-scope it first.} other {# Agents are scoped to this Idea. Delete or re-scope them first.}}",
                         "build-in-flight": "Can't delete while a build is running. Wait for it to finish.",
                         "unknown": "Can't delete this Idea right now."
                     },
@@ -6859,10 +6859,10 @@
                 "limits": {
                     "title": "Resource limits",
                     "hint": "The node enforces the lower of its own start flags (--concurrency, --max-cpu, --max-memory) and this ceiling, from its next heartbeat. A ceiling can only lower what the machine does, and a reinstall on that machine cannot undo it. Leave a field empty for no ceiling on it.",
-                    "enforcing": "Enforcing {jobs} job(s) at once · CPU {cpu} · memory {memory}",
+                    "enforcing": "Enforcing {jobs, plural, one {# job} other {# jobs}} at once · CPU {cpu} · memory {memory}",
                     "notReported": "Limits not reported by this node (an older daemon, or one not started with --work).",
                     "noCeilingValue": "no ceiling",
-                    "ceilingSummary": "Platform ceiling: {jobs} job(s) · CPU {cpu} · memory {memory}",
+                    "ceilingSummary": "Platform ceiling: jobs {jobs} · CPU {cpu} · memory {memory}",
                     "noCeiling": "No platform ceiling — the node runs on its own limits.",
                     "fields": {
                         "maxConcurrentJobs": "Max jobs at once (1–16)",
@@ -7318,6 +7318,10 @@
                     "noBillingAccount": "There is no billing account to manage yet.",
                     "methodGone": "That payment method is no longer available.",
                     "lastMethod": "Add another payment method before removing the last one on a paid plan."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Billing is not reachable right now. Nothing was changed. Please try again in a few minutes.",
+                    "mayHaveChanged": "Billing did not answer in time. The change may still have gone through, so check your billing page before you try again."
                 }
             },
             "usage": {
@@ -7504,7 +7508,7 @@
                 "imported": "Repository imported",
                 "importError": "Failed to import repository",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
+                    "masked": "{count, plural, one {# env file} other {# env files}} stored. Contents are hidden until revealed.",
                     "reveal": "Reveal",
                     "revealError": "Failed to load env files",
                     "add": "Add .env file",
@@ -8895,6 +8899,7 @@
                 "title": "Activity Feed",
                 "subtitle": "Everything that's happening on this Work",
                 "noActivity": "No activity yet",
+                "loadFailed": "The activity could not be loaded. Try again in a moment.",
                 "created": "Work Created",
                 "workCreated": "Work was successfully created",
                 "justNow": "Just now",
@@ -10071,6 +10076,8 @@
                 "deleteDataRepositoryDescription": "Remove the JSON data repository from GitHub",
                 "deleteMarkdownRepository": "Delete markdown repository",
                 "deleteMarkdownRepositoryDescription": "Remove the markdown repository containing the README",
+                "deleteDataAndMarkdownRepository": "Delete data and markdown repository",
+                "deleteDataAndMarkdownRepositoryDescription": "Remove the one repository on GitHub that has both the JSON data and the README",
                 "deleteWebsiteRepository": "Delete Work repository",
                 "deleteWebsiteRepositoryDescription": "Remove the deployed Work repository",
                 "deleteAppWorkloadsNote": "The app is stopped and removed from {target}. Stored data is kept unless you choose otherwise.",
@@ -10789,6 +10796,7 @@
                     "added": "Domain added. Configure DNS to verify it.",
                     "addedAndVerified": "Domain added and verified!",
                     "addFailed": "Failed to add domain",
+                    "invalidFormat": "Enter a domain such as example.com.",
                     "removed": "Domain removed",
                     "removeFailed": "Failed to remove domain",
                     "verified": "Domain verified successfully!",
@@ -10851,6 +10859,7 @@
                     "switchedToShared": "Switched to the Ever Works DB. Redeploy to apply it to the live site.",
                     "saved": "DATABASE_URL saved. Redeploy to apply it to the live site.",
                     "saveFailed": "Failed to save database settings",
+                    "invalidDatabaseUrl": "The address of the database must start with postgres:// or postgresql://.",
                     "testSucceeded": "Connection succeeded.",
                     "testFailed": "Connection failed.",
                     "sharedTitle": "Ever Works DB",
@@ -11188,7 +11197,7 @@
                             "tags": "Tags",
                             "tagsPlaceholder": "Type a tag and press Enter",
                             "description": "Description",
-                            "descriptionPlaceholder": "Short summary of the file(s) you are uploading",
+                            "descriptionPlaceholder": "Short summary of the files you are uploading",
                             "autoClassify": "Let the agent reclassify after extraction",
                             "upload": "Upload",
                             "cancel": "Cancel"
@@ -13265,6 +13274,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "This Git provider is not available. Turn on its plugin in Settings → Plugins, then try again."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} not connected",
@@ -13284,7 +13296,7 @@
                 "connectError": "Failed to connect",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Your repositories are created in the managed Ever Works GitHub org, so there is nothing to connect. Change this in onboarding under “Your Git Storage”."
                 }
             },
             "settings": {
@@ -14523,6 +14535,7 @@
             "settingsTitle": "Plugin Settings",
             "settingsSaved": "Settings saved successfully",
             "noSettings": "This plugin has no configurable settings",
+            "couldNotLoad": "This plugin could not be loaded on this server. Tell the person who runs this installation.",
             "builtIn": "Built-in",
             "system": "System",
             "docs": "Docs",
@@ -16081,6 +16094,7 @@
             "deleteKeptRepositories": "{count, plural, one {We can't confirm that {names} belongs to this Work alone, so it stays on GitHub, where you can delete it yourself.} other {We can't confirm that {names} belong to this Work alone, so they stay on GitHub, where you can delete them yourself.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {We kept {names} because another Work uses it.} other {We kept {names} because another Work uses them.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {We can't confirm that {names} belongs to this Work alone, so it stays in the Ever Works GitHub organization. Contact support to have it removed.} other {We can't confirm that {names} belong to this Work alone, so they stay in the Ever Works GitHub organization. Contact support to have them removed.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {We couldn't confirm that {names} was deleted from GitHub, so it may still be there.} other {We couldn't confirm that {names} were deleted from GitHub, so they may still be there.}}",
             "deleteFailed": "Failed to delete Work",
             "fetchFailed": "Failed to fetch Works",
             "organization": {
@@ -16232,7 +16246,7 @@
             "web": "Web",
             "api": "API",
             "about": "About",
-            "copyright": "© {year}-Present, <link>{company}</link> By {owner} All rights reserved.",
+            "copyright": "© {year}-present, <link>{company}</link> by {owner}. All rights reserved.",
             "visit": "Visit {company} website"
         },
         "markdown": {
@@ -19972,7 +19986,7 @@
                 "topModel": "top model {model}",
                 "tokensOnly": "tokens only",
                 "unknownModels": "excludes {count} requests on unknown models ({models}) — tokens only",
-                "excludedNodes": "Not shown: {count} computer(s) you may not see",
+                "excludedNodes": "Not shown: {count, plural, one {# computer} other {# computers}} you may not see",
                 "otherHidden": "Not shown: sessions not started from Ever Works on computers you do not own",
                 "priceList": "Priced at model list prices v{version}.",
                 "priceListMixed": "Priced at model list prices {versions}; v{version} in effect since {since}.",

@@ -14,6 +14,8 @@ interface NumberValueOptions {
     max?: number;
     /** The field takes no decimals. */
     isWhole?: boolean;
+    /** When the person leaves the field, a number outside the limits becomes the nearest one inside. */
+    staysInside?: boolean;
     onChange: (value: FieldNumber) => void;
 }
 
@@ -43,6 +45,7 @@ export function useNumberValue({
     min = -Infinity,
     max = Infinity,
     isWhole = false,
+    staysInside = false,
     onChange,
 }: NumberValueOptions) {
     const draft = useNumberDraft({
@@ -64,10 +67,17 @@ export function useNumberValue({
         else draft.changeDraft(text);
     });
 
-    /** For the moment the person leaves the field: shows the thousand it took, or asks. */
+    const inside = (number: number) => Math.min(max, Math.max(min, number));
+
+    /** For the moment the person leaves the field: shows the number it took, or asks. */
     const leave = () => {
+        const typed = draft.readDraft();
+        const isOutside = typed.kind === 'number' && inside(typed.value) !== typed.value;
+        if (staysInside && isOutside) {
+            draft.choose(inside(typed.value));
+            return;
+        }
         if (isWhole) draft.settle();
-        else draft.readDraft();
     };
 
     return { ...draft, leave };
