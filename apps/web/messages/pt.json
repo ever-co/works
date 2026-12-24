@@ -1676,7 +1676,7 @@
                 "open": "Aberta",
                 "subtitle": "O que os seus agentes recordam das execuções — separado dos ficheiros carregados.",
                 "title": "Memória dos agentes",
-                "unavailable": "Nenhum fornecedor de memória de agentes ativado.",
+                "unavailable": "Nenhum provedor de memória de agentes ativado.",
                 "unavailableHint": "Para usar um, ative um plugin de memória de agentes na página {plugins}."
             },
             "review": {
@@ -13450,7 +13450,7 @@
                 "failed": "Falha no carregamento"
             },
             "dictation": {
-                "provider": "Fornecedor de voz",
+                "provider": "Provedor de voz",
                 "providerAuto": "Automático",
                 "start": "Ditar",
                 "stop": "Parar gravação",
@@ -14267,9 +14267,9 @@
             "noInstalledPlugins": "Nenhum plugin está instalado. Visite as definições de Plugins para instalar plugins.",
             "noPlugins": "Nenhum plugin disponível",
             "showAllPlugins": "Mostrar todos os plugins",
-            "capabilityProviders": "Fornecedores de Capacidades",
+            "capabilityProviders": "Provedores de Capacidades",
             "capabilityProvidersDescription": "Selecione qual plugin fornece cada capacidade para este Work",
-            "noProvidersAvailable": "Nenhum fornecedor disponível",
+            "noProvidersAvailable": "Nenhum provedor disponível",
             "categories": {
                 "git": "Git",
                 "deployment": "Implantação",
