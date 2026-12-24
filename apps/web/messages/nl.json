@@ -9501,6 +9501,8 @@
                 "deleteDataRepositoryDescription": "Verwijder de JSON-data-repository van GitHub",
                 "deleteMarkdownRepository": "Markdown-repository verwijderen",
                 "deleteMarkdownRepositoryDescription": "Verwijder de markdown-repository met de README",
+                "deleteDataAndMarkdownRepository": "Data- en markdown-repository verwijderen",
+                "deleteDataAndMarkdownRepositoryDescription": "Verwijder de ene repository met zowel de JSON-data als de README van GitHub",
                 "deleteWebsiteRepository": "Work-repository verwijderen",
                 "deleteWebsiteRepositoryDescription": "Verwijder de gedeployde Work-repository",
                 "deleteAppWorkloadsNote": "De app wordt gestopt en verwijderd uit {target}. Opgeslagen gegevens blijven bewaard, tenzij je anders kiest.",
@@ -15903,6 +15905,7 @@
             "deleteKeptRepositories": "{count, plural, one {We kunnen niet bevestigen dat {names} alleen bij dit Work hoort. De repository blijft daarom op GitHub staan, waar je die zelf kunt verwijderen.} other {We kunnen niet bevestigen dat {names} alleen bij dit Work horen. De repositories blijven daarom op GitHub staan, waar je ze zelf kunt verwijderen.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {We hebben {names} behouden, omdat een ander Work de repository gebruikt.} other {We hebben {names} behouden, omdat een ander Work de repositories gebruikt.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {We kunnen niet bevestigen dat {names} alleen bij dit Work hoort. De repository blijft daarom in de GitHub-organisatie van Ever Works staan. Neem contact op met de ondersteuning om die te laten verwijderen.} other {We kunnen niet bevestigen dat {names} alleen bij dit Work horen. De repositories blijven daarom in de GitHub-organisatie van Ever Works staan. Neem contact op met de ondersteuning om ze te laten verwijderen.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {We konden niet bevestigen dat {names} van GitHub is verwijderd. De repository kan er dus nog staan.} other {We konden niet bevestigen dat {names} van GitHub zijn verwijderd. De repositories kunnen er dus nog staan.}}",
             "deleteFailed": "Work verwijderen mislukt",
             "fetchFailed": "Works ophalen mislukt",
             "organization": {

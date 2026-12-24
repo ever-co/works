@@ -9501,6 +9501,8 @@
                 "deleteDataRepositoryDescription": "Xóa kho lưu trữ dữ liệu JSON khỏi GitHub",
                 "deleteMarkdownRepository": "Xóa kho lưu trữ markdown",
                 "deleteMarkdownRepositoryDescription": "Xóa kho lưu trữ markdown chứa README",
+                "deleteDataAndMarkdownRepository": "Xóa kho lưu trữ dữ liệu và markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Xóa khỏi GitHub kho lưu trữ duy nhất chứa cả dữ liệu JSON và README",
                 "deleteWebsiteRepository": "Xóa kho lưu trữ Work",
                 "deleteWebsiteRepositoryDescription": "Xóa kho lưu trữ Work đã triển khai",
                 "deleteAppWorkloadsNote": "Ứng dụng bị dừng và gỡ khỏi {target}. Dữ liệu đã lưu được giữ lại, trừ khi bạn chọn khác.",
@@ -15903,6 +15905,7 @@
             "deleteKeptRepositories": "{count, plural, other {Chúng tôi không thể xác nhận {names} chỉ thuộc về Work này, nên kho lưu trữ vẫn còn trên GitHub và bạn có thể tự xóa ở đó.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, other {Chúng tôi giữ lại {names} vì một Work khác đang dùng kho lưu trữ này.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {Chúng tôi không thể xác nhận {names} chỉ thuộc về Work này, nên kho lưu trữ vẫn còn trong tổ chức GitHub của Ever Works. Hãy liên hệ hỗ trợ để xóa.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {Chúng tôi không thể xác nhận {names} đã được xóa khỏi GitHub, nên kho lưu trữ có thể vẫn còn ở đó.}}",
             "deleteFailed": "Xóa Work thất bại",
             "fetchFailed": "Lấy danh sách Works thất bại",
             "organization": {

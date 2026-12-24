@@ -9501,6 +9501,8 @@
                 "deleteDataRepositoryDescription": "GitHub'dan JSON veri deposunu kaldırın",
                 "deleteMarkdownRepository": "Markdown deposunu sil",
                 "deleteMarkdownRepositoryDescription": "README içeren markdown deposunu kaldırın",
+                "deleteDataAndMarkdownRepository": "Veri ve markdown deposunu sil",
+                "deleteDataAndMarkdownRepositoryDescription": "Hem JSON verilerini hem README'yi içeren tek depoyu GitHub'dan kaldırın",
                 "deleteWebsiteRepository": "Work deposunu sil",
                 "deleteWebsiteRepositoryDescription": "Dağıtılmış Work deposunu kaldırın",
                 "deleteAppWorkloadsNote": "Uygulama durdurulur ve {target} üzerinden kaldırılır. Aksini seçmediğiniz sürece saklanan veriler korunur.",
@@ -15903,6 +15905,7 @@
             "deleteKeptRepositories": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo GitHub'da kalıyor ve oradan kendiniz silebilirsiniz.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar GitHub'da kalıyor ve oradan kendiniz silebilirsiniz.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {{names} deposunu koruduk, çünkü başka bir Work onu kullanıyor.} other {{names} depolarını koruduk, çünkü başka bir Work onları kullanıyor.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo Ever Works’ün GitHub kuruluşunda kalıyor. Silinmesi için destekle iletişime geçin.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar Ever Works’ün GitHub kuruluşunda kalıyor. Silinmeleri için destekle iletişime geçin.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {{names} deposunun GitHub'dan silindiğini doğrulayamadık, bu yüzden hâlâ orada olabilir.} other {{names} depolarının GitHub'dan silindiğini doğrulayamadık, bu yüzden hâlâ orada olabilirler.}}",
             "deleteFailed": "Work silinemedi",
             "fetchFailed": "Works getirilemedi",
             "organization": {

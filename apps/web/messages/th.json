@@ -9501,6 +9501,8 @@
                 "deleteDataRepositoryDescription": "ลบคลังข้อมูล JSON ออกจาก GitHub",
                 "deleteMarkdownRepository": "ลบคลัง Markdown",
                 "deleteMarkdownRepositoryDescription": "ลบคลัง Markdown ที่มี README",
+                "deleteDataAndMarkdownRepository": "ลบคลังข้อมูลและ Markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "ลบคลังเดียวที่มีทั้งข้อมูล JSON และ README ออกจาก GitHub",
                 "deleteWebsiteRepository": "ลบคลัง Work",
                 "deleteWebsiteRepositoryDescription": "ลบคลัง Work ที่ปรับใช้แล้ว",
                 "deleteAppWorkloadsNote": "แอปจะหยุดทำงานและถูกนำออกจาก {target} ข้อมูลที่จัดเก็บไว้จะยังคงอยู่ เว้นแต่คุณจะเลือกเป็นอย่างอื่น",
@@ -15903,6 +15905,7 @@
             "deleteKeptRepositories": "{count, plural, other {เราไม่สามารถยืนยันได้ว่า {names} เป็นของ Work นี้เท่านั้น คลังจึงยังอยู่บน GitHub และคุณลบเองได้ที่นั่น}}",
             "deleteKeptRepositoriesUsed": "{count, plural, other {เราเก็บ {names} ไว้ เพราะ Work อื่นใช้คลังนี้อยู่}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {เราไม่สามารถยืนยันได้ว่า {names} เป็นของ Work นี้เท่านั้น คลังจึงยังอยู่ในองค์กร GitHub ของ Ever Works หากต้องการให้ลบ กรุณาติดต่อฝ่ายสนับสนุน}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {เราไม่สามารถยืนยันได้ว่า {names} ถูกลบออกจาก GitHub แล้ว คลังจึงอาจยังอยู่ที่นั่น}}",
             "deleteFailed": "ลบ Work ล้มเหลว",
             "fetchFailed": "ดึงข้อมูล Works ล้มเหลว",
             "organization": {

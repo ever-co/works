@@ -9742,6 +9742,8 @@
                 "deleteDataRepositoryDescription": "Eliminar el repositorio de datos JSON de GitHub",
                 "deleteMarkdownRepository": "Eliminar repositorio de markdown",
                 "deleteMarkdownRepositoryDescription": "Eliminar el repositorio de markdown que contiene el README",
+                "deleteDataAndMarkdownRepository": "Eliminar repositorio de datos y markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Eliminar de GitHub el repositorio único que contiene los datos JSON y el README",
                 "deleteWebsiteRepository": "Eliminar repositorio del Work",
                 "deleteWebsiteRepositoryDescription": "Eliminar el repositorio del Work desplegado",
                 "deleteAppWorkloadsNote": "La app se detiene y se elimina de {target}. Los datos almacenados se conservan, salvo que elijas lo contrario.",
@@ -15902,6 +15904,7 @@
             "deleteKeptRepositories": "{count, plural, one {No podemos confirmar que {names} pertenezca solo a este Work, así que el repositorio sigue en GitHub, donde puedes eliminarlo tú.} other {No podemos confirmar que {names} pertenezcan solo a este Work, así que los repositorios siguen en GitHub, donde puedes eliminarlos tú.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {Hemos conservado {names} porque otro Work usa el repositorio.} other {Hemos conservado {names} porque otro Work usa los repositorios.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {No podemos confirmar que {names} pertenezca solo a este Work, así que el repositorio sigue en la organización de GitHub de Ever Works. Contacta con soporte para que lo eliminen.} other {No podemos confirmar que {names} pertenezcan solo a este Work, así que los repositorios siguen en la organización de GitHub de Ever Works. Contacta con soporte para que los eliminen.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {No hemos podido confirmar que {names} se haya eliminado de GitHub, así que el repositorio puede seguir ahí.} other {No hemos podido confirmar que {names} se hayan eliminado de GitHub, así que los repositorios pueden seguir ahí.}}",
             "deleteFailed": "Fallo al eliminar el Work",
             "fetchFailed": "Fallo al obtener Works",
             "organization": {

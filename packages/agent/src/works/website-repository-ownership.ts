@@ -74,7 +74,10 @@ export interface WebsiteRepositoryDeletionDecision {
     readonly remove: boolean;
     readonly target: WebsiteRepositoryTarget;
     readonly reason?: string;
-    /** GitHub answers no repository under that name: there may be nothing left to delete. */
+    /**
+     * GitHub answers no repository under that name, or could not be asked: nobody knows whether
+     * one is there.
+     */
     readonly unanswered?: boolean;
     /** Another Work of this database, of any account, names the repository. */
     readonly usedByAnotherWork?: boolean;
@@ -207,7 +210,10 @@ export async function decideOwnRepositoryDeletion(
     try {
         identity = await reads.identity(target.owner, target.repo);
     } catch (error) {
-        return keep(`GitHub could not be asked about it (${failureCode(error)})`);
+        return {
+            ...keep(`GitHub could not be asked about it (${failureCode(error)})`),
+            unanswered: true,
+        };
     }
     if (!identity) {
         return {

@@ -9501,6 +9501,8 @@
                 "deleteDataRepositoryDescription": "从 GitHub 删除 JSON 数据仓库",
                 "deleteMarkdownRepository": "删除 Markdown 仓库",
                 "deleteMarkdownRepositoryDescription": "删除包含 README 的 Markdown 仓库",
+                "deleteDataAndMarkdownRepository": "删除数据和 Markdown 仓库",
+                "deleteDataAndMarkdownRepositoryDescription": "从 GitHub 删除同时包含 JSON 数据和 README 的仓库",
                 "deleteWebsiteRepository": "删除 Work 仓库",
                 "deleteWebsiteRepositoryDescription": "移除已部署的 Work 仓库",
                 "deleteAppWorkloadsNote": "应用将被停止并从 {target} 移除。除非您另行选择，否则已存储的数据会保留。",
@@ -15903,6 +15905,7 @@
             "deleteKeptRepositories": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此它仍保留在 GitHub 上，您可以在那里自行删除。}}",
             "deleteKeptRepositoriesUsed": "{count, plural, other {我们保留了 {names}，因为另一个 Work 正在使用。}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此仍保留在 Ever Works 的 GitHub 组织中。如需删除，请联系支持。}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {我们无法确认 {names} 已从 GitHub 删除，因此可能仍然存在。}}",
             "deleteFailed": "删除 Work 失败",
             "fetchFailed": "获取 Works 失败",
             "organization": {

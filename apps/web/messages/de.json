@@ -9742,6 +9742,8 @@
                 "deleteDataRepositoryDescription": "Das JSON-Daten-Repository von GitHub entfernen",
                 "deleteMarkdownRepository": "Markdown-Repository löschen",
                 "deleteMarkdownRepositoryDescription": "Das Markdown-Repository, das die README enthält, entfernen",
+                "deleteDataAndMarkdownRepository": "Daten- und Markdown-Repository löschen",
+                "deleteDataAndMarkdownRepositoryDescription": "Das gemeinsame Repository mit den JSON-Daten und der README von GitHub entfernen",
                 "deleteWebsiteRepository": "Work-Repository löschen",
                 "deleteWebsiteRepositoryDescription": "Das bereitgestellte Work-Repository entfernen",
                 "deleteAppWorkloadsNote": "Die App wird gestoppt und aus {target} entfernt. Gespeicherte Daten bleiben erhalten, sofern Sie nichts anderes wählen.",
@@ -15902,6 +15904,7 @@
             "deleteKeptRepositories": "{count, plural, one {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehört. Das Repository bleibt deshalb auf GitHub, wo Sie es selbst löschen können.} other {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehören. Die Repositories bleiben deshalb auf GitHub, wo Sie sie selbst löschen können.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {Wir haben {names} behalten, weil ein anderes Work das Repository verwendet.} other {Wir haben {names} behalten, weil ein anderes Work die Repositories verwendet.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehört. Das Repository bleibt deshalb in der GitHub-Organisation von Ever Works. Kontaktieren Sie den Support, um es entfernen zu lassen.} other {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehören. Die Repositories bleiben deshalb in der GitHub-Organisation von Ever Works. Kontaktieren Sie den Support, um sie entfernen zu lassen.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {Wir können nicht bestätigen, dass {names} von GitHub gelöscht wurde. Das Repository ist also möglicherweise noch da.} other {Wir können nicht bestätigen, dass {names} von GitHub gelöscht wurden. Die Repositories sind also möglicherweise noch da.}}",
             "deleteFailed": "Work konnte nicht gelöscht werden",
             "fetchFailed": "Works konnten nicht abgerufen werden",
             "organization": {
