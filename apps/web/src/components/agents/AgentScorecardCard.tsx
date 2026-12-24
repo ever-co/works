@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Pencil, Plus, Save, Target, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,7 @@ import { useRouter } from '@/i18n/navigation';
 import { updateAgentAction } from '@/app/actions/agents';
 import type { Agent, AgentScorecardMetric, AgentScorecardPeriod } from '@/lib/api/agents';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { numberText } from '@/lib/utils/typed-number';
 import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 import { ScorecardNumberField } from './ScorecardNumberField';
 
@@ -167,6 +168,7 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
         return tEditor('removeMetric', { label });
     };
     const router = useRouter();
+    const locale = useLocale();
     const [metrics, setMetrics] = useState<AgentScorecardMetric[]>(agent.scorecard ?? []);
     const [drafts, setDrafts] = useState<DraftMetric[]>([]);
     const [isEditing, setIsEditing] = useState(false);
@@ -392,7 +394,8 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                                 </div>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                     <bdi dir="ltr">
-                                        {metric.current} / {metric.target}
+                                        {numberText(metric.current, locale)} /{' '}
+                                        {numberText(metric.target, locale)}
                                     </bdi>
                                     {metric.unit ? ` ${metric.unit}` : ''}
                                     {' · '}
