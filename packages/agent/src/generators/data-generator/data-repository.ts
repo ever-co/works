@@ -37,6 +37,13 @@ export const SITE_CONTENT_FILE = 'site.yml';
  * dangling link sits on the way, because creating a file through it would
  * land wherever the link points.
  */
+function hasArticle(text: string | undefined): text is string {
+    if (typeof text !== 'string') {
+        return false;
+    }
+    return text.trim().length > 0;
+}
+
 async function realPathOf(target: string): Promise<string | null> {
     let probe = path.resolve(target);
     const tail: string[] = [];
@@ -661,7 +668,47 @@ export class DataRepository {
         return this.countNonEmptyWorks(this.dataDir);
     }
 
+    /**
+     * An item with its article. An item whose yml holds no article, as an account import wrote
+     * it before, gets the text of its `<slug>.md`; an article in the yml stays as it is.
+     */
     async getItem(slug: string): Promise<ItemData | null> {
+        const item = await this.readItemFile(slug);
+        if (!item) {
+            return null;
+        }
+        if (hasArticle(item.markdown)) {
+            return item;
+        }
+        const article = await this.readArticleFile(slug);
+        if (!article) {
+            return item;
+        }
+        return { ...item, markdown: article };
+    }
+
+    /**
+     * The text of an item's `<slug>.md`, or `undefined` when it has none. A file that cannot
+     * be read, a link out of the repository included, leaves the item without its article
+     * rather than failing the read of the item.
+     */
+    private async readArticleFile(slug: string): Promise<string | undefined> {
+        let article: string | undefined;
+        try {
+            article = await this.getMarkdown(slug);
+        } catch {
+            DataRepository.logger.warn(
+                `The article of item "${slug}" could not be read; the item is read without it.`,
+            );
+            return undefined;
+        }
+        if (!hasArticle(article)) {
+            return undefined;
+        }
+        return article;
+    }
+
+    private async readItemFile(slug: string): Promise<ItemData | null> {
         const ymlPath = path.join(this.getItemPath(slug), `${slug}.yml`);
 
         try {
