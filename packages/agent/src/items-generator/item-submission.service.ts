@@ -18,7 +18,7 @@ import {
 import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
-import { isNonFastForwardPushError } from '../utils/git-push.utils';
+import { canPushAgainAfterPull } from '../utils/git-push.utils';
 import { withOwnCheckouts } from '../utils/own-checkout.utils';
 import { getErrorMessage } from '../utils/error.util';
 
@@ -142,6 +142,20 @@ function withFieldsOf(
     return merged;
 }
 
+/**
+ * Whether the item goes straight to the default branch rather than as a pull request.
+ * If create_pull_request is explicitly true, always create PR (no auto-merge)
+ * If create_pull_request is false/undefined and (pay_and_publish_now OR autoapproval), commit directly
+ */
+function publishesDirectly(submitItemDto: SubmitItemDto, config: IDataConfig | null): boolean {
+    const forceCreatePR = submitItemDto.create_pull_request === true;
+    if (forceCreatePR) {
+        return false;
+    }
+    const autoApproved = config?.autoapproval === true;
+    return Boolean(submitItemDto.pay_and_publish_now) || autoApproved;
+}
+
 @Injectable()
 export class ItemSubmissionService {
     private readonly logger = new Logger(ItemSubmissionService.name);
@@ -232,10 +246,10 @@ export class ItemSubmissionService {
 
     /**
      * Commit the item on the default branch and push it. A push refused because somebody pushed
-     * after the pull gets their commits pulled in and is tried once more, with the slug chosen
-     * again, so an item that took the same slug meanwhile keeps it. A commit whose push fails for
-     * good is taken back: the next push from this checkout would otherwise publish an item the
-     * person was told had failed.
+     * after the pull, or because the branch moved while the push was on its way, gets their commits
+     * pulled in and is tried once more, with the slug chosen again, so an item that took the same
+     * slug meanwhile keeps it. A commit whose push fails for good is taken back: the next push from
+     * this checkout would otherwise publish an item the person was told had failed.
      */
     private async publishOnDefaultBranch(publication: ItemPublication): Promise<WrittenItem> {
         for (let attempt = 1; ; attempt += 1) {
@@ -248,7 +262,7 @@ export class ItemSubmissionService {
                 return await this.commitAndPushItem(publication);
             } catch (error) {
                 await this.takeBackCommit(publication, anchor);
-                const canTryAgain = attempt < PUSH_ATTEMPTS && isNonFastForwardPushError(error);
+                const canTryAgain = attempt < PUSH_ATTEMPTS && canPushAgainAfterPull(error);
                 if (!canTryAgain) {
                     throw error;
                 }
@@ -363,19 +377,31 @@ export class ItemSubmissionService {
             const repo = work.getDataRepo();
             const owner = work.getRepoOwner();
 
-            // A copy of the data repository for this submission alone: a refused commit is taken
-            // back with a forced checkout, which in a copy shared by the Work's submissions would
-            // also remove what another submission has written and not committed yet.
+            const gitOptions = {
+                userId: workOwner.id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            };
+
+            // Clone or pull the data repository
+            const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+            const config = await this.readDataConfig(dest);
+
+            // A pull request is made from the shared copy, as before: the README step that follows
+            // switches that copy to the item's branch.
+            if (!publishesDirectly(submitItemDto, config)) {
+                return await this.submitInCheckout(work, user, submitItemDto, dest, config);
+            }
+
+            // An item published straight away is written in a copy of its own: a refused push is
+            // taken back with a forced checkout, which in the shared copy would also remove what
+            // another submission has written and not committed yet.
             return await withOwnCheckouts(
                 this.gitFacade,
                 `work:${work.id}:item-submission`,
                 [{ owner, repo, committer }],
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-                ([dest]) => this.submitInCheckout(work, user, submitItemDto, dest),
+                gitOptions,
+                ([own]) => this.submitInCheckout(work, user, submitItemDto, own, config),
             );
         } catch (error) {
             this.logger.error('Failed to submit item', error);
@@ -388,12 +414,24 @@ export class ItemSubmissionService {
         }
     }
 
-    /** Submit the item from `dest`, a checkout of the Work's data repository. */
+    /** The settings of the data repository checked out in `dest`, or none when they cannot be read. */
+    private async readDataConfig(dest: string): Promise<IDataConfig | null> {
+        const data = await DataRepository.create(dest);
+
+        // Get config to check autoapproval settings
+        return data.getConfig().catch((error) => {
+            this.logger.warn('Failed to get config, using defaults', error);
+            return null;
+        });
+    }
+
+    /** Submit the item from `dest`, a checkout of the Work's data repository with settings `config`. */
     private async submitInCheckout(
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
         dest: string,
+        config: IDataConfig | null,
     ): Promise<SubmitItemResponseDto> {
         const workOwner = work.user as User;
         const repo = work.getDataRepo();
@@ -401,20 +439,9 @@ export class ItemSubmissionService {
 
         const data = await DataRepository.create(dest);
 
-        // Get config to check autoapproval settings
-        const config: IDataConfig | null = await data.getConfig().catch((error) => {
-            this.logger.warn('Failed to get config, using defaults', error);
-            return null;
-        });
-
-        // Determine if we should create a PR or commit directly to main
-        // If create_pull_request is explicitly true, always create PR (no auto-merge)
-        // If create_pull_request is false/undefined and (pay_and_publish_now OR autoapproval), commit directly
         const forceCreatePR = submitItemDto.create_pull_request === true;
-        const shouldDirectCommit =
-            !forceCreatePR &&
-            (submitItemDto.pay_and_publish_now || (config && config.autoapproval === true));
-        const shouldCreatePR = forceCreatePR || !shouldDirectCommit;
+        const shouldDirectCommit = publishesDirectly(submitItemDto, config);
+        const shouldCreatePR = !shouldDirectCommit;
 
         this.logger.log(
             `Item submission mode: ${shouldDirectCommit ? 'direct commit to main' : 'create PR'}${forceCreatePR ? ' (forced by user)' : ''}`,

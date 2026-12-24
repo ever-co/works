@@ -1,5 +1,5 @@
 import * as fs from 'node:fs';
-import type { Server } from 'node:http';
+import { createServer, request, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import * as os from 'node:os';
 import * as path from 'node:path';
@@ -37,6 +37,36 @@ type GitStepHooks = {
     beforePush?: () => Promise<void>;
 };
 
+/**
+ * A server in front of `backend` that runs `beforeReceive` when a push reaches it, after the push
+ * read the branches and before the server takes its commits.
+ */
+function serveInFrontOf(backend: Server, beforeReceive: () => Promise<void>): Promise<Server> {
+    const backendPort = (backend.address() as AddressInfo).port;
+    const front = createServer(async (incoming, answer) => {
+        const url = incoming.url ?? '';
+        const isPush = incoming.method === 'POST' && url.endsWith('/git-receive-pack');
+        if (isPush) {
+            await beforeReceive();
+        }
+        const passedOn = request(
+            {
+                host: '127.0.0.1',
+                port: backendPort,
+                path: url,
+                method: incoming.method,
+                headers: incoming.headers,
+            },
+            (reply) => {
+                answer.writeHead(reply.statusCode ?? 502, reply.headers);
+                reply.pipe(answer);
+            },
+        );
+        incoming.pipe(passedOn);
+    });
+    return new Promise((resolve) => front.listen(0, '127.0.0.1', () => resolve(front)));
+}
+
 /** A promise the test opens by hand. */
 function gate() {
     let open: () => void = () => undefined;
@@ -62,6 +92,8 @@ function gate() {
         let root: string;
         let server: Server;
         let remotes: BareRemotes;
+        /** The git layer reaching the repositories at `url`, with folders named `name`. */
+        let makeOps: (name: string, url?: string) => GitOperations;
         let somebodyElse: GitOperations;
         let service: ItemSubmissionService;
         /** The git layer of the API process: every service made here shares its folders. */
@@ -165,10 +197,10 @@ function gate() {
 
             server = await serveGitHttpBackend(remotes.gitRoot);
             const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-            const makeOps = (name: string) =>
+            makeOps = (name: string, url = baseUrl) =>
                 new GitOperations(
                     () => ({ username: 'x-access-token', password: 'token' }),
-                    (owner, repo) => `${baseUrl}/${owner}/${repo}.git`,
+                    (owner, repo) => `${url}/${owner}/${repo}.git`,
                     { baseDir: path.join(root, name) },
                 );
             ops = makeOps('api');
@@ -220,6 +252,35 @@ function gate() {
             expect(published).toContain('https://example.com/new');
             expect(published).toContain('maps');
             expect(published).toContain('collection: europe');
+        });
+
+        it('publishes the item when the branch moved while its push was on its way', async () => {
+            let movedOnce = false;
+            const front = await serveInFrontOf(server, async () => {
+                if (movedOnce) {
+                    return;
+                }
+                movedOnce = true;
+                await pushElsewhere({
+                    name: 'Globe',
+                    slug: 'globe',
+                    source_url: 'https://example.com/globe',
+                });
+            });
+            ops = makeOps(
+                'api-behind-front',
+                `http://127.0.0.1:${(front.address() as AddressInfo).port}`,
+            );
+
+            try {
+                const result = await submit('Atlas', 'https://example.com/atlas');
+
+                expect(result.status).toBe('success');
+                expect(publishedSlugs()).toEqual(['atlas', 'globe']);
+            } finally {
+                front.closeAllConnections();
+                await new Promise((resolve) => front.close(resolve));
+            }
         });
 
         it('does not publish a refused item later with the next one', async () => {
