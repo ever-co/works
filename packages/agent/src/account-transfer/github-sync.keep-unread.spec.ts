@@ -374,9 +374,9 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
     });
 
     const emptyRepositoryLine =
-        'Work garden-tools: its data repository is empty now, the last copy was kept';
+        'Work garden-tools: its data repository holds no Work data now, the last copy was kept';
 
-    it('keeps the content of a Work whose data repository holds nothing now, and says so', async () => {
+    it('keeps the content of a Work whose data repository holds no Work data now, and says so', async () => {
         const { push, pull } = makeSync();
         await push({ works: [fullGardenWork] });
 
@@ -395,7 +395,7 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
         expect((await pull()).data.works[0].tags).toEqual([shadeTag]);
     });
 
-    it('names no Work whose data repository holds nothing when no copy was kept', async () => {
+    it('names no Work whose data repository holds no Work data when no copy was kept', async () => {
         const { push } = makeSync();
 
         const message = await push({

@@ -422,7 +422,7 @@ export class GitHubSyncService {
     /**
      * `kept` are the places of the parts the export could not read: each keeps the copy an
      * earlier sync wrote, so a failed read never replaces it with an empty part. The Works of
-     * `emptyRepositories`, whose data repository holds nothing at all, keep their content the
+     * `emptyRepositories`, whose data repository holds no Work data, keep their content the
      * same way. Answers a line for each of those Works that did keep a copy.
      */
     private writeExportFiles(
@@ -540,7 +540,7 @@ export class GitHubSyncService {
             writePart('comparisons.json', comparisonRows, hasRows(comparisons), 'comparisons');
             if (keptForEmptyRepository) {
                 keptCopies.push(
-                    `Work ${work.slug}: its data repository is empty now, the last copy was kept`,
+                    `Work ${work.slug}: its data repository holds no Work data now, the last copy was kept`,
                 );
             }
         }
