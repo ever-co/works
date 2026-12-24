@@ -15896,6 +15896,9 @@
             "invalidId": "מזהה Work לא תקין",
             "deleteSuccess": "ה-Work נמחק בהצלחה",
             "deletePending": "מוחק… האפליקציה מוסרת מהמקום שבו היא פועלת. ה-Work ייעלם כשזה יסתיים.",
+            "deleteKeptRepositories": "{count, plural, one {אי אפשר לאשר שהמאגר {names} שייך רק ל-Work הזה, ולכן הוא נשאר ב-GitHub, ושם אפשר למחוק אותו.} two {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים ב-GitHub, ושם אפשר למחוק אותם.} other {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים ב-GitHub, ושם אפשר למחוק אותם.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {שמרנו את המאגר {names} כי Work אחר משתמש בו.} two {שמרנו את המאגרים {names} כי Work אחר משתמש בהם.} other {שמרנו את המאגרים {names} כי Work אחר משתמש בהם.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {אי אפשר לאשר שהמאגר {names} שייך רק ל-Work הזה, ולכן הוא נשאר בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותו.} two {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותם.} other {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותם.}}",
             "deleteFailed": "נכשל במחיקת ה-Work",
             "fetchFailed": "נכשל בקבלת Works",
             "organization": {

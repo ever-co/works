@@ -520,11 +520,22 @@ export interface WorkStatsResponse {
     totalIdeas: number;
 }
 
+/** Why a repository the person asked to delete is still there. */
+export type KeptRepositoryReason = 'not_proven' | 'used_by_another_work' | 'platform_storage';
+
+export interface KeptRepository {
+    /** `owner/name`. */
+    repository: string;
+    reason: KeptRepositoryReason;
+}
+
 export interface DeleteWorkResponse {
     status: 'success' | 'error' | 'pending';
     slug: string;
     message: string;
     deleted_repositories?: string[];
+    /** Each repository the person asked to delete that is still there. */
+    kept_repositories?: KeptRepository[];
     /**
      * APW-01 T39 (FR-40a, ACC-NEG-07) — `true` when the App runtime took the removal
      * over: the Work stays (it reads **Deleting…**) until it reports back. Absent on

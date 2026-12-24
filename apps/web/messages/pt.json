@@ -15897,6 +15897,9 @@
             "invalidId": "ID de Work inválido",
             "deleteSuccess": "Work excluído com sucesso",
             "deletePending": "Excluindo… O aplicativo está sendo removido de onde é executado. O Work desaparece quando isso terminar.",
+            "deleteKeptRepositories": "{count, plural, one {Não podemos confirmar que {names} pertence apenas a este Work, então o repositório continua no GitHub, onde você mesmo pode excluí-lo.} other {Não podemos confirmar que {names} pertencem apenas a este Work, então os repositórios continuam no GitHub, onde você mesmo pode excluí-los.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {Mantivemos {names} porque outro Work usa o repositório.} other {Mantivemos {names} porque outro Work usa os repositórios.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {Não podemos confirmar que {names} pertence apenas a este Work, então o repositório continua na organização do Ever Works no GitHub. Entre em contato com o suporte para removê-lo.} other {Não podemos confirmar que {names} pertencem apenas a este Work, então os repositórios continuam na organização do Ever Works no GitHub. Entre em contato com o suporte para removê-los.}}",
             "deleteFailed": "Falha ao excluir o Work",
             "fetchFailed": "Falha ao buscar Works",
             "organization": {

@@ -15897,6 +15897,9 @@
             "invalidId": "无效的 Work ID",
             "deleteSuccess": "Work 删除成功",
             "deletePending": "正在删除… 应用正从其运行位置移除。完成后，该 Work 将会消失。",
+            "deleteKeptRepositories": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此它仍保留在 GitHub 上，您可以在那里自行删除。}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, other {我们保留了 {names}，因为另一个 Work 正在使用。}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此仍保留在 Ever Works 的 GitHub 组织中。如需删除，请联系支持。}}",
             "deleteFailed": "删除 Work 失败",
             "fetchFailed": "获取 Works 失败",
             "organization": {

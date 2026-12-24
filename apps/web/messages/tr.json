@@ -15897,6 +15897,9 @@
             "invalidId": "Geçersiz Work kimliği",
             "deleteSuccess": "Work başarıyla silindi",
             "deletePending": "Siliniyor… Uygulama çalıştığı yerden kaldırılıyor. Bu tamamlandığında Work kaybolur.",
+            "deleteKeptRepositories": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo GitHub'da kalıyor ve oradan kendiniz silebilirsiniz.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar GitHub'da kalıyor ve oradan kendiniz silebilirsiniz.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {{names} deposunu koruduk, çünkü başka bir Work onu kullanıyor.} other {{names} depolarını koruduk, çünkü başka bir Work onları kullanıyor.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo Ever Works’ün GitHub kuruluşunda kalıyor. Silinmesi için destekle iletişime geçin.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar Ever Works’ün GitHub kuruluşunda kalıyor. Silinmeleri için destekle iletişime geçin.}}",
             "deleteFailed": "Work silinemedi",
             "fetchFailed": "Works getirilemedi",
             "organization": {

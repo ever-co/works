@@ -15897,6 +15897,9 @@
             "invalidId": "無効な Work ID です",
             "deleteSuccess": "Work が正常に削除されました",
             "deletePending": "削除しています… アプリを実行環境から取り除いています。完了すると、この Work は表示されなくなります。",
+            "deleteKeptRepositories": "{count, plural, other {{names} がこの Work だけのものか確認できないため、GitHub に残しています。GitHub で削除できます。}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, other {{names} は別の Work が使用しているため、残しています。}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, other {{names} がこの Work だけのものか確認できないため、Ever Works の GitHub 組織に残しています。削除を希望する場合は、サポートに連絡してください。}}",
             "deleteFailed": "Work の削除に失敗しました",
             "fetchFailed": "Works の取得に失敗しました",
             "organization": {
