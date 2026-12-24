@@ -3,8 +3,17 @@ import type { AgentExportService } from '../agents/agent-export.service';
 import type { SkillsService } from '../skills/skills.service';
 import type { ExportedAgent, ExportedSkill } from './agents-skills-tasks-types';
 
-function agent(slug: string): ExportedAgent {
-    return { __kind: 'agent', identity: { name: slug, slug } } as unknown as ExportedAgent;
+function agent(slug: string, scope = 'tenant', exportedSlug = slug): ExportedAgent {
+    const identity = { name: slug, slug: exportedSlug, scope };
+    return { __kind: 'agent', identity } as unknown as ExportedAgent;
+}
+
+/** Stands in for the import's own rule: the name gives the slug, and a Work Agent is refused. */
+function slugUnlessRefused(envelope: ExportedAgent): string | null {
+    if (envelope.identity.scope !== 'tenant') {
+        return null;
+    }
+    return envelope.identity.name;
 }
 
 function skill(slug: string, ownerType: ExportedSkill['ownerType'] = 'tenant'): ExportedSkill {
@@ -18,8 +27,10 @@ function counterWith(takenAgents: string[], takenSkills: string[]) {
     const isAccountSlugTaken = jest.fn((_userId: string, input: { slug?: string }) =>
         Promise.resolve(takenSkills.includes(input.slug ?? '')),
     );
-    const agentExport = { isImportSlugTaken } as unknown as AgentExportService;
-    const skills = { isAccountSlugTaken } as unknown as SkillsService;
+    const accountImportSlugOf = jest.fn(slugUnlessRefused);
+    const accountSlugOf = jest.fn((input: { slug?: string }) => input.slug ?? '');
+    const agentExport = { isImportSlugTaken, accountImportSlugOf } as unknown as AgentExportService;
+    const skills = { isAccountSlugTaken, accountSlugOf } as unknown as SkillsService;
     const counter = new AccountImportSkipCounter(agentExport, skills);
     return { counter, isImportSlugTaken, isAccountSlugTaken };
 }
@@ -50,6 +61,42 @@ describe('AccountImportSkipCounter', () => {
         const counts = await counter.countSkippedOnImport('u1', { agents: [], skills: [broken] });
         expect(counts).toEqual({ agents: 0, skills: 0 });
         expect(isAccountSlugTaken).not.toHaveBeenCalled();
+    });
+
+    it('counts the second of two Agents of the file whose names give the same slug', async () => {
+        const { counter, isImportSlugTaken } = counterWith([], []);
+        const counts = await counter.countSkippedOnImport('u1', {
+            agents: [
+                agent('harbor-writer-imported', 'tenant', 'harbor-writer-2'),
+                agent('harbor-writer-imported', 'tenant', 'harbor-writer-3'),
+            ],
+            skills: [],
+        });
+        expect(counts).toEqual({ agents: 1, skills: 0 });
+        expect(isImportSlugTaken).toHaveBeenCalledTimes(1);
+    });
+
+    it('lets only a row the import creates take its slug', async () => {
+        const { counter } = counterWith(['harbor-editor'], []);
+        const counts = await counter.countSkippedOnImport('u1', {
+            agents: [
+                agent('harbor-writer', 'work'),
+                agent('harbor-writer'),
+                agent('harbor-editor'),
+                agent('harbor-editor'),
+            ],
+            skills: [],
+        });
+        expect(counts).toEqual({ agents: 2, skills: 0 });
+    });
+
+    it('counts the second of two Skills of the file with the same slug', async () => {
+        const { counter } = counterWith([], []);
+        const counts = await counter.countSkippedOnImport('u1', {
+            agents: [],
+            skills: [skill('harbor-notes', 'work'), skill('harbor-notes'), skill('harbor-notes')],
+        });
+        expect(counts).toEqual({ agents: 0, skills: 2 });
     });
 
     it('asks for the importing account', async () => {

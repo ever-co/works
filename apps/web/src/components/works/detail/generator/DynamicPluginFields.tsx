@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import type { FormFieldDefinition, FormFieldGroup } from '@/lib/api/types-only';
 import { useState, useCallback, useMemo } from 'react';
+import { numberStep } from './number-step';
 
 interface DynamicPluginFieldsProps {
     fields: FormFieldDefinition[];
@@ -156,6 +157,7 @@ export function DynamicPluginFields({
                             variant="form"
                             min={field.validation?.min?.toString()}
                             max={field.validation?.max?.toString()}
+                            step={numberStep(field)}
                         />
                     );
 

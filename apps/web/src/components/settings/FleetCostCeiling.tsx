@@ -45,20 +45,20 @@ export function FleetCostCeiling() {
             const result = await getFleetCostCeilingAction();
             if (result.success) {
                 setView(result.data);
-                changeDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents, locale));
                 setLoadError(null);
             } else {
                 setLoadError(result.error);
             }
         });
-    }, [changeDraft]);
+    }, [changeDraft, locale]);
 
     const submit = (cents: number | null) => {
         startTransition(async () => {
             const result = await setFleetCostCeilingAction(cents);
             if (result.success) {
                 setView(result.data);
-                changeDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents, locale));
                 toast.success(cents === null ? t('cleared') : t('saved'));
             } else {
                 toast.error(result.error);
@@ -74,7 +74,7 @@ export function FleetCostCeiling() {
     };
 
     const handleChoice = (cents: number) => {
-        changeDraft(centsToUsdInput(cents));
+        changeDraft(centsToUsdInput(cents, locale));
         submit(cents);
     };
 

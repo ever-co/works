@@ -173,7 +173,7 @@ export function useNewPrompt({
                         }
                         if (failed.length > 0) {
                             toast.warning(
-                                `${failed.length} attachment(s) couldn't be linked to the Mission — they're still saved in your uploads.`,
+                                t('toasts.attachmentsNotLinked', { count: failed.length }),
                             );
                         }
                     }

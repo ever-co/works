@@ -57,11 +57,11 @@ describeAreaStrings({
         'capabilities.screenshot': ['de', 'it', 'nl'],
         'capabilities.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'th', 'vi'],
         'capabilities.build': ['de', 'fr', 'id', 'it', 'nl', 'pt'],
-        'capabilities.deployment': ['id', 'nl'],
+        'capabilities.deployment': ['nl'],
         'capabilities.database': ['it', 'nl'],
         'capabilities.connector': ['nl'],
     },
-    leafCount: 208,
+    leafCount: 214,
 });
 
 describeAreaStrings({

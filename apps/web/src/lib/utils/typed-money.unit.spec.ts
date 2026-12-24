@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { localeNames } from '@/lib/__tests__/locale-messages';
 import { usdInputToCents } from '@/components/settings/fleet-cost-ceiling.shared';
 import { formatMoney } from './money';
-import { moneyDraftText, readTypedMoney, steppedCents, type TypedMoney } from './typed-money';
+import {
+    moneyDraftText,
+    readTypedMoney,
+    steppedCents,
+    type TypedMoney,
+    shortMoneyText,
+} from './typed-money';
 
 describe('readTypedMoney', () => {
     it.each(['en', 'de', 'fr', 'ja'])(
@@ -71,6 +77,16 @@ describe('readTypedMoney', () => {
             kind: 'amount',
             cents: 1250,
         });
+    });
+
+    it('takes cents without a zero where the comma is the decimal sign', () => {
+        for (const value of [',5', ',50']) {
+            expect(readTypedMoney(value, 'de', usdInputToCents)).toEqual({
+                kind: 'amount',
+                cents: 50,
+            });
+            expect(readTypedMoney(value, 'en', usdInputToCents)).toEqual({ kind: 'invalid' });
+        }
     });
 
     it.each([
@@ -244,5 +260,17 @@ describe('steppedCents', () => {
     it('leaves an amount alone that it cannot read', () => {
         expect(steppedCents({ kind: 'invalid' }, 1, 1)).toBeNull();
         expect(steppedCents({ kind: 'unclear', choices: [123_400, 123] }, 1, 1)).toBeNull();
+    });
+});
+
+describe('shortMoneyText', () => {
+    it.each([
+        [2500, 'de', '25'],
+        [1250, 'de', '12,50'],
+        [1250, 'en', '12.50'],
+        [123400, 'de', '1234'],
+        [0, 'en', '0'],
+    ])('writes %i cents on a %s page as %s', (cents, locale, text) => {
+        expect(shortMoneyText(cents, locale)).toBe(text);
     });
 });
