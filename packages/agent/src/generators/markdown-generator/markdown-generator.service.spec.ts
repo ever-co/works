@@ -1528,6 +1528,50 @@ describe('MarkdownGeneratorService', () => {
         });
     });
 
+    describe('the local folder when the data is in another account', () => {
+        const accounts: Record<string, string> = { data: 'acme', work: 'marie' };
+        const importedWork = () =>
+            createWork({
+                getRepoOwner: jest.fn((role = 'data') => accounts[role]),
+                getMainRepo: jest.fn().mockReturnValue('recipes'),
+                getDataRepo: jest.fn().mockReturnValue('recipes'),
+            });
+        const gitFacadeWithFolders = () => {
+            const gitFacade = createGitFacadeMock();
+            gitFacade.getLocalDir.mockImplementation(
+                async (_provider: string, owner: string, repo: string) => `/tmp/${owner}/${repo}`,
+            );
+            return gitFacade;
+        };
+        const removedFolders = () =>
+            cleanupSpy.mock.contexts.map((repository) => (repository as MarkdownRepository).dir);
+
+        it('removes the one of the README after its repository was deleted', async () => {
+            const gitFacade = gitFacadeWithFolders();
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+            await service.removeRepository(importedWork(), createUser());
+
+            expect(gitFacade.deleteRepository).toHaveBeenCalledWith(
+                'marie',
+                'recipes',
+                expect.objectContaining({ providerId: 'github' }),
+            );
+            expect(gitFacade.getLocalDir.mock.calls).toEqual([['github', 'marie', 'recipes']]);
+            expect(removedFolders()).toEqual(['/tmp/marie/recipes']);
+        });
+
+        it('removes the one of the README when the Work goes and the repository stays', async () => {
+            const gitFacade = gitFacadeWithFolders();
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+            await service.cleanup(importedWork());
+
+            expect(gitFacade.getLocalDir.mock.calls).toEqual([['github', 'marie', 'recipes']]);
+            expect(removedFolders()).toEqual(['/tmp/marie/recipes']);
+        });
+    });
+
     describe('private — generateReadme + sortCategoriesByPriority', () => {
         const callPrivate = (
             service: MarkdownGeneratorService,

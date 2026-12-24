@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Seu plano não tem mais assentos livres. Os agentes que criamos estão prontos para trabalhar. Se outra pessoa paga pelo plano, peça a ela para adicionar assentos.",
             "noSeatsTitle": "Seu plano não tem assentos livres",
             "noSeatsBody": "Nada foi criado. Seu plano precisa de mais assentos. Se outra pessoa paga por ele, peça a ela para adicionar assentos.",
+            "heldElsewhereTitle": "Todas essas funções já estão ocupadas",
+            "heldElsewhereBody": "Nenhum agente foi criado. Cada linha acima mostra qual agente já faz o trabalho.",
             "backToTeam": "Voltar para minha equipe",
             "finishNow": "Concluir configuração",
             "failedTitle": "Não foi possível configurar seus agentes",
@@ -714,7 +716,11 @@
                 "noSeat": "Não há assentos suficientes no seu plano",
                 "permissionDenied": "Você não tem permissão para adicionar agentes",
                 "timedOut": "Demorou demais: tente novamente",
-                "unknown": "Algo deu errado do nosso lado"
+                "unknown": "Algo deu errado do nosso lado",
+                "filledInPersonal": "Já é feito por <agent>{name}</agent> no seu espaço de trabalho pessoal",
+                "filledInOrganization": "Já é feito por <agent>{name}</agent> em {organization}",
+                "filledInOtherOrganization": "Já é feito por {name} em outra organização",
+                "filledByArchivedAgent": "Já é feito por <agent>{name}</agent>, que está arquivado"
             }
         },
         "introduction": {
@@ -1686,7 +1692,7 @@
                 "open": "Aberta",
                 "subtitle": "O que os seus agentes recordam das execuções — separado dos ficheiros carregados.",
                 "title": "Memória dos agentes",
-                "unavailable": "Nenhum fornecedor de memória de agentes ativado.",
+                "unavailable": "Nenhum provedor de memória de agentes ativado.",
                 "unavailableHint": "Para usar um, ative um plugin de memória de agentes na página {plugins}."
             },
             "review": {
@@ -13467,7 +13473,7 @@
                 "failed": "Falha no carregamento"
             },
             "dictation": {
-                "provider": "Fornecedor de voz",
+                "provider": "Provedor de voz",
                 "providerAuto": "Automático",
                 "start": "Ditar",
                 "stop": "Parar gravação",
@@ -14284,9 +14290,9 @@
             "noInstalledPlugins": "Nenhum plugin está instalado. Visite as definições de Plugins para instalar plugins.",
             "noPlugins": "Nenhum plugin disponível",
             "showAllPlugins": "Mostrar todos os plugins",
-            "capabilityProviders": "Fornecedores de Capacidades",
+            "capabilityProviders": "Provedores de Capacidades",
             "capabilityProvidersDescription": "Selecione qual plugin fornece cada capacidade para este Work",
-            "noProvidersAvailable": "Nenhum fornecedor disponível",
+            "noProvidersAvailable": "Nenhum provedor disponível",
             "categories": {
                 "git": "Git",
                 "deployment": "Implantação",

@@ -67,6 +67,7 @@ export type {
 	LaneOutcome,
 	LaneFailureReason,
 	RosterLaneResult,
+	RosterLaneHolder,
 	RosterProvisionRecord
 } from './first-hour.js';
 export {
