@@ -12921,6 +12921,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "مزود Git هذا غير متاح. فعّل إضافته من الإعدادات ← الإضافات، ثم حاول مرة أخرى."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} غير متصل",

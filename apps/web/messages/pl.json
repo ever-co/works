@@ -12681,6 +12681,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Ten dostawca Git jest niedostępny. Włącz jego wtyczkę w Ustawienia → Wtyczki i spróbuj ponownie."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} nie jest podłączony",

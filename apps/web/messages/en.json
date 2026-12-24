@@ -13274,6 +13274,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "This Git provider is not available. Turn on its plugin in Settings → Plugins, then try again."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} not connected",

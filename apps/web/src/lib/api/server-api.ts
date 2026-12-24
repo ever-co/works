@@ -11,6 +11,8 @@ import {
     toApiScopeHeader,
 } from '../workspace-scope';
 import type { ActiveScopeResponse } from '@ever-works/contracts/api';
+import { gitProviderErrorKey } from './git-provider-error';
+import { isRequestLimit } from './request-limit';
 import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
@@ -271,6 +273,16 @@ async function callApi<T>(
         const accountKey = accountRequiredKey(errorCode, errorDetails?.action);
         if (accountKey) {
             errorMessage = (await getTranslations('anonymousAccount.required'))(accountKey);
+        }
+
+        const gitProviderKey = gitProviderErrorKey(errorDetails?.error);
+        if (gitProviderKey) {
+            errorMessage = (await getTranslations('dashboard.gitProvider'))(gitProviderKey);
+        }
+
+        if (isRequestLimit(response.status, errorMessage)) {
+            const tErrors = await getTranslations('anonymousAccount.save.errors');
+            errorMessage = tErrors('tooManyAttempts');
         }
 
         // Handle authentication errors
