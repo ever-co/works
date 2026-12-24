@@ -128,10 +128,10 @@ The `deleteWork` method requires **Owner** role and accepts a `DeleteWorkDto` th
 The deletion flow:
 
 1. Validates ownership via `ownershipService.ensureIsOwner()`.
-2. Deletes each repository based on the flags, collecting deleted repository names.
+2. Deletes each repository the flags ask for, as long as it is provably this Work's (see below), collecting deleted repository names.
 3. Removes the work record from the database.
 4. Runs cleanup operations for all three generators in parallel (`dataGenerator.cleanup()`, `markdownGenerator.cleanup()`, `websiteGenerator.cleanup()`).
-5. Returns a `DeleteWorkResponseDto` with the list of deleted repositories.
+5. Returns a `DeleteWorkResponseDto` with the list of deleted repositories and, when a repository was kept, the list of those (`kept_repositories`).
 
 ```typescript
 const result = await lifecycleService.deleteWork(
@@ -145,6 +145,16 @@ const result = await lifecycleService.deleteWork(
 );
 // result.deleted_repositories: ['owner/my-tools-data', 'owner/my-tools']
 ```
+
+### Which Repositories Are Deleted
+
+Repositories are found by name (`<slug>-data`, `<slug>`, `<slug>-website`, or the name of a linked repository), and a person can own a repository of that name the Work never made. So a repository is deleted only when all of these hold:
+
+- The Work recorded creating it: the full name and GitHub's id are stored on the Work when the create call makes the repository. A linked repository, and one that already existed under the name, is never recorded.
+- No other Work uses that repository.
+- GitHub still answers that name with the recorded id.
+
+Otherwise the repository stays on GitHub, its name is in `kept_repositories` and in `message`, and the Work itself is still deleted. That is also the case for Works that generated their repositories before the record existed. The person can delete such a repository on GitHub.
 
 Repository deletion errors for individual repositories are caught and logged but do not prevent the overall deletion from proceeding. Only `HttpException` errors are re-thrown.
 
