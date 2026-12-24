@@ -64,6 +64,8 @@ describe('PluginNumberField', () => {
         ['de', SCALE, '1,5', 1.5],
         ['de', TIMEOUT, '1.500', 1500],
         ['de', RETRIES, '1.234', 1234],
+        ['de', RETRIES, '1.000', 1000],
+        ['en', RETRIES, '1.000', 1000],
         ['en', RETRIES, '7', 7],
         ['de', TEMPERATURE, '0,7', 0.7],
         ['de', SIMILARITY, '0,125', 0.125],

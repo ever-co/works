@@ -4,7 +4,7 @@ import { NumberChoice } from '@/components/ui/number-choice';
 import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
 import { useNumberDraft } from '@/lib/hooks/use-number-draft';
 import { useOutsideValue } from '@/lib/hooks/use-outside-value';
-import { numberText, readTypedNumber, withPossibleReading } from '@/lib/utils/typed-number';
+import { numberText, type TypedNumber } from '@/lib/utils/typed-number';
 import { UnreadableNumber } from './unreadable-number';
 import { isType } from './utils';
 
@@ -33,27 +33,20 @@ export function PluginNumberField({ schema, value, required, onChange }: PluginN
     const isWhole = isType(schema.type, 'integer');
     const { minimum: min = -Infinity, maximum: max = Infinity } = schema;
 
-    const isPossible = (number: number) => {
-        const isInside = number >= min && number <= max;
-        const hasAllowedDecimals = !isWhole || Number.isInteger(number);
-        return isInside && hasAllowedDecimals;
-    };
-
-    const settingOf = (text: string): unknown => {
-        const typed = withPossibleReading(readTypedNumber(text, locale), isPossible);
+    const settingOf = (text: string, typed: TypedNumber): unknown => {
         if (typed.kind === 'empty') return null;
-        const isReadable = typed.kind === 'number' && (!isWhole || Number.isInteger(typed.value));
-        if (!isReadable) return new UnreadableNumber(text);
-        return typed.value;
+        if (typed.kind === 'number') return typed.value;
+        return new UnreadableNumber(text);
     };
 
     const draft = useNumberDraft({
         initial: shownNumber(value, schema.default),
         min,
         max,
-        isPossible,
-        onEdit: (text) => {
-            const setting = settingOf(text);
+        isWhole,
+        isPossible: (number) => number >= min && number <= max,
+        onEdit: (text, typed) => {
+            const setting = settingOf(text, typed);
             handOver(setting);
             onChange(setting);
         },
