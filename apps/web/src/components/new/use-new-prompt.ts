@@ -13,6 +13,7 @@ import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
 import { attachUploadToMissionAction, createMissionAction } from '@/app/actions/dashboard/missions';
 import { canonicalRepositoryUrl } from '@/lib/work-kinds/repository-url';
 import { isHiddenWhenDisabled } from '@/lib/work-kinds/flag-gated-kinds';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import {
     CHIP_ICONS,
     CHIP_INTENT_LABEL,
@@ -184,7 +185,7 @@ export function useNewPrompt({
                     }
                     onMissionCreated?.(mission);
                 } catch (err) {
-                    toast.error(err instanceof Error ? err.message : t('toasts.submitError'));
+                    toast.error(readableErrorMessage(err, t('toasts.submitError')));
                 }
                 return;
             }

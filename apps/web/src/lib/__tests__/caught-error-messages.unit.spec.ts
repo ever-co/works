@@ -42,7 +42,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/missions/MissionDetailClient.tsx': 6,
     'components/missions/MissionGoalsPanel.tsx': 3,
     'components/missions/MissionOutputCard.tsx': 1,
-    'components/new/use-new-prompt.ts': 1,
     'components/onboarding/steps/CreateWorkStep.tsx': 1,
     'components/organizations/CreateOrganizationModal.tsx': 2,
     'components/organizations/RegisterCompanyDialog.tsx': 1,
