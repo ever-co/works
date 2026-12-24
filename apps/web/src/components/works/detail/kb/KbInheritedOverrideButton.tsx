@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { overrideInheritedKbDocumentAction } from '@/app/actions/works/kb-document';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 
 interface KbInheritedOverrideButtonProps {
     workId: string;
@@ -68,7 +69,9 @@ export function KbInheritedOverrideButton({
             // defensively so a future contract change doesn't crash
             // the navigation.
             if (result.success && result.data) {
-                router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${result.data.path}`);
+                router.push(
+                    `${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(result.data.path)}`,
+                );
             } else if (!result.success) {
                 setError(result.error || t('inherited.overrideErrorFallback'));
             } else {

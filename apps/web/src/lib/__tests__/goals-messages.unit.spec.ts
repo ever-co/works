@@ -52,7 +52,7 @@ describeAreaStrings({
         'window.total': ['es', 'fr', 'id'],
         'details.minutes': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
         'details.deadline': ['nl'],
-        'details.plugin': ['nl'],
+        'details.plugin': ['it', 'nl'],
         'tabs.sessions': ['fr'],
         'tabs.orchestrator': ['de', 'nl'],
         'loop.iteration': ['de'],

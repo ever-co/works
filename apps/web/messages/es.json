@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Tu plan no tiene más asientos libres. Los agentes que hemos creado están listos para trabajar. Si otra persona paga el plan, pídele que añada asientos.",
             "noSeatsTitle": "Tu plan no tiene asientos libres",
             "noSeatsBody": "No se ha creado nada. Tu plan necesita más asientos. Si otra persona lo paga, pídele que añada asientos.",
+            "heldElsewhereTitle": "Todos estos roles ya están cubiertos",
+            "heldElsewhereBody": "No se ha creado ningún agente. Cada fila de arriba indica qué agente ya hace el trabajo.",
             "backToTeam": "Volver a mi equipo",
             "finishNow": "Terminar la configuración",
             "failedTitle": "No pudimos configurar tus agentes",
@@ -714,7 +716,11 @@
                 "noSeat": "No hay suficientes asientos en tu plan",
                 "permissionDenied": "No tienes permiso para añadir agentes",
                 "timedOut": "Tardó demasiado. Inténtalo de nuevo",
-                "unknown": "Algo salió mal por nuestra parte"
+                "unknown": "Algo salió mal por nuestra parte",
+                "filledInPersonal": "Ya lo hace <agent>{name}</agent> en tu espacio de trabajo personal",
+                "filledInOrganization": "Ya lo hace <agent>{name}</agent> en {organization}",
+                "filledInOtherOrganization": "Ya lo hace {name} en otra organización",
+                "filledByArchivedAgent": "Ya lo hace <agent>{name}</agent>, que está archivado"
             }
         },
         "introduction": {

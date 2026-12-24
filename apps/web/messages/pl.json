@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "W Twoim planie nie ma już wolnych miejsc. Utworzeni agenci są gotowi do pracy. Jeśli za plan płaci ktoś inny, poproś tę osobę o dodanie miejsc.",
             "noSeatsTitle": "W Twoim planie nie ma wolnych miejsc",
             "noSeatsBody": "Nic nie zostało utworzone. Twój plan potrzebuje więcej miejsc. Jeśli płaci za niego ktoś inny, poproś tę osobę o dodanie miejsc.",
+            "heldElsewhereTitle": "Wszystkie te role są już obsadzone",
+            "heldElsewhereBody": "Nie utworzono żadnego agenta. Każdy wiersz powyżej podaje, który agent już wykonuje tę pracę.",
             "backToTeam": "Wróć do mojego zespołu",
             "finishNow": "Dokończ konfigurację",
             "failedTitle": "Nie udało się skonfigurować Twoich agentów",
@@ -714,7 +716,11 @@
                 "noSeat": "Za mało miejsc w Twoim planie",
                 "permissionDenied": "Nie masz uprawnień do dodawania agentów",
                 "timedOut": "Trwało to zbyt długo: spróbuj ponownie",
-                "unknown": "Coś poszło nie tak po naszej stronie"
+                "unknown": "Coś poszło nie tak po naszej stronie",
+                "filledInPersonal": "Już zajmuje się tym <agent>{name}</agent> w Twojej osobistej przestrzeni roboczej",
+                "filledInOrganization": "Już zajmuje się tym <agent>{name}</agent> w organizacji {organization}",
+                "filledInOtherOrganization": "Już zajmuje się tym {name} w innej organizacji",
+                "filledByArchivedAgent": "Już zajmuje się tym <agent>{name}</agent>, który jest zarchiwizowany"
             }
         },
         "introduction": {

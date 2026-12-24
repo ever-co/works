@@ -297,7 +297,15 @@ export type RosterProvisionState = (typeof ROSTER_PROVISION_STATES)[number];
 export const LANE_OUTCOMES = ['pending', 'created', 'reused', 'skippedNoSeat', 'failed'] as const;
 export type LaneOutcome = (typeof LANE_OUTCOMES)[number];
 
-export const LANE_FAILURE_REASONS = ['nameUnavailable', 'noSeat', 'permissionDenied', 'timedOut', 'unknown'] as const;
+export const LANE_FAILURE_REASONS = [
+	'nameUnavailable',
+	'noSeat',
+	'permissionDenied',
+	'timedOut',
+	'unknown',
+	'filledInOtherWorkspace',
+	'filledByArchivedAgent'
+] as const;
 export type LaneFailureReason = (typeof LANE_FAILURE_REASONS)[number];
 ```
 
@@ -938,11 +946,13 @@ activity and must not appear in an audit trail.
 | One milestone's completion fact is unreadable          | `Promise.allSettled` marks that milestone `unknown: true`, `pending`; the rest evaluate normally                            | FR-59                |
 | Provisioning dispatched with no job runtime configured | Dispatcher returns `null`; record goes to `failed`; the failed panel offers **Try again**                                   | §6.3                 |
 | Provisioning job dies mid-run                          | Lanes stay at their last recorded outcome; the client stalls at 150 s; the next request finishes the outstanding lanes only | FR-15, scenario 3.7  |
+| The same job is delivered twice                        | Each write checks the record still names this run and has not ended; the other starts the Agents it made, then stops        | FR-16                |
 | Seat limit reached mid-run                             | `SeatLimitExceededError` → the current and remaining lanes report `skippedNoSeat`; run ends `partial`                       | FR-19, scenario 3.5  |
 | Name collision                                         | Suffix 2–9; exhausted → that lane alone `failed: nameUnavailable`                                                           | FR-18, scenario 3.6  |
 | Skill binding fails                                    | Recorded in `skillWarnings`; the lane still succeeds                                                                        | FR-23                |
 | Two provisioning requests race                         | The unique `(userId, scopeKey)` row plus a compare-and-set on `provisioning.state` means the second gets `409`              | FR-16, scenario 3.8  |
-| The lane unique index rejects a write                  | Treated as "already filled" → `reused`                                                                                      | FR-15/FR-28          |
+| The lane unique index rejects a write                  | Its holder, working in this workspace → `reused`; archived → `failed: filledByArchivedAgent`                                | FR-15/FR-28          |
+| The lane is filled in another workspace                | `failed: filledInOtherWorkspace`, with the Agent and its workspace in `filledBy`                                            | FR-15/FR-28          |
 | Starter-task assignment fails                          | The Task is kept in `backlog`; the response reports `dispatched: false`; the user can assign it by hand                     | §4.3                 |
 | Caller lacks agent-create permission                   | Roster preview is read-only; provisioning is refused before any write; milestone 2 reads _waiting on an admin_              | FR-63, scenario 3.12 |
 
