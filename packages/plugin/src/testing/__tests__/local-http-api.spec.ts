@@ -35,6 +35,16 @@ describe('startLocalApi', () => {
 		expect(first.headers.authorization).toBe('Bearer test-key');
 		expect(second).toMatchObject({ method: 'GET', path: '/v1/nothing', rawBody: '', json: undefined });
 	});
+
+	it('sends bytes as they are', async () => {
+		const bytes = Uint8Array.from([0x50, 0x4b, 0x03, 0x04, 0xff]);
+		api = await startLocalApi(() => ({ body: bytes, headers: { 'content-type': 'application/zip' } }));
+
+		const answer = await fetch(`${api.url}/archive.zip`);
+
+		expect(answer.headers.get('content-type')).toBe('application/zip');
+		expect(new Uint8Array(await answer.arrayBuffer())).toEqual(bytes);
+	});
 });
 
 describe('refuseOutsideHosts', () => {

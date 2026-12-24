@@ -14,7 +14,7 @@ export interface LocalApiRequest {
 	json: unknown;
 }
 
-/** What the local API answers. A string body is sent as is, anything else as JSON. */
+/** What the local API answers. A string or bytes are sent as they are, anything else as JSON. */
 export interface LocalApiReply {
 	status?: number;
 	body?: unknown;
@@ -66,11 +66,14 @@ async function recordRequest(request: IncomingMessage): Promise<LocalApiRequest>
 	};
 }
 
-function encodeBody(body: unknown): string {
+function encodeBody(body: unknown): string | Uint8Array {
 	if (body === undefined) {
 		return '';
 	}
 	if (typeof body === 'string') {
+		return body;
+	}
+	if (body instanceof Uint8Array) {
 		return body;
 	}
 	return JSON.stringify(body);
