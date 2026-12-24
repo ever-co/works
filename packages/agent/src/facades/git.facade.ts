@@ -2650,19 +2650,26 @@ export class GitFacadeService implements IGitFacade {
         return impl.call(plugin, dir, ref);
     }
 
-    /** Point local `branch` at `sha` and check it out (C-10 rollback). Throws when unsupported. */
+    /**
+     * Point local `branch` at `sha` and check it out (C-10 rollback), only `paths` when they are given.
+     * Throws when unsupported.
+     */
     async resetBranchTo(
         providerId: string,
         dir: string,
         branch: string,
         sha: string,
+        paths?: readonly string[],
     ): Promise<void> {
         const plugin = await this.getPlugin(providerId);
         const impl = plugin.resetBranchTo;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('resetBranchTo', plugin.id);
         }
-        return impl.call(plugin, dir, branch, sha);
+        if (paths === undefined) {
+            return impl.call(plugin, dir, branch, sha);
+        }
+        return impl.call(plugin, dir, branch, sha, paths);
     }
 
     async getStatus(providerId: string, dir: string): Promise<GitFileChange[]> {
