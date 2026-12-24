@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { GitOperations } from '@ever-works/plugin/git';
-import type { MutableItemData } from '@ever-works/contracts';
+import type { ItemData, MutableItemData } from '@ever-works/contracts';
 import { GitFacadeService } from '../facades/git.facade';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import {
@@ -29,7 +29,7 @@ jest.setTimeout(120_000);
 const DATA = { owner: 'acme', repo: 'field-notes-data' };
 const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
 
-type OtherItem = { name: string; slug: string; source_url: string };
+type OtherItem = Pick<ItemData, 'name' | 'slug' | 'source_url'> & Partial<ItemData>;
 
 (hasGit ? describe : describe.skip)(
     'ItemSubmissionService, a push refused because somebody pushed first',
@@ -56,14 +56,12 @@ type OtherItem = { name: string; slug: string; source_url: string };
             const dir = await somebodyElse.cloneOrPull({ ...DATA, token: 'token' });
             const data = await DataRepository.create(dir);
             const item: MutableItemData = {
-                name: other.name,
                 description: `About ${other.name}`,
-                source_url: other.source_url,
                 category: 'notes',
                 tags: [],
                 featured: false,
-                slug: other.slug,
                 images: [],
+                ...other,
             };
             await data.createItemDir(item);
             await data.writeItem(item);
@@ -72,13 +70,14 @@ type OtherItem = { name: string; slug: string; source_url: string };
             await somebodyElse.push({ dir, token: 'token' });
         }
 
-        function submit(name: string, sourceUrl: string) {
+        function submit(name: string, sourceUrl: string, more: Record<string, unknown> = {}) {
             const item = {
                 name,
                 description: `About ${name}`,
                 source_url: sourceUrl,
                 category: 'notes',
                 pay_and_publish_now: true,
+                ...more,
             };
             return service.submitItem(work as never, { id: 'user-1' } as never, item as never);
         }
@@ -167,6 +166,22 @@ type OtherItem = { name: string; slug: string; source_url: string };
             expect(result.status).toBe('success');
             expect(result.item_slug).toBe('atlas-2');
             expect(publishedSlugs()).toEqual(['atlas', 'atlas-2']);
+        });
+
+        it('keeps the fields somebody gave the replaced item meanwhile', async () => {
+            const atlas = { name: 'Atlas', slug: 'atlas', source_url: 'https://example.com/atlas' };
+            pushedFirst = [{ ...atlas, tags: ['maps'], collection: 'europe' }];
+
+            const result = await submit('Atlas', 'https://example.com/new', {
+                slug: 'atlas',
+                replace_existing: true,
+            });
+
+            expect(result).toMatchObject({ status: 'success', replaced: true });
+            const published = runGit(['show', 'main:data/atlas/atlas.yml'], remotes.dir(DATA));
+            expect(published).toContain('https://example.com/new');
+            expect(published).toContain('maps');
+            expect(published).toContain('collection: europe');
         });
 
         it('does not publish a refused item later with the next one', async () => {

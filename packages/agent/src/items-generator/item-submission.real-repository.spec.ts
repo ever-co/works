@@ -192,7 +192,6 @@ describe('ItemSubmissionService, in a real repository', () => {
             expect(result).toMatchObject({ status: 'success', item_slug: 'atals', replaced: true });
             expect(await itemNow()).toMatchObject({
                 name: 'Atlas',
-                tags: [],
                 collection: 'europe',
                 price: '$10',
                 relations: [{ type: 'similar', slug: 'globe' }],
@@ -201,6 +200,35 @@ describe('ItemSubmissionService, in a real repository', () => {
                 subtitle: 'A key of the template',
             });
             expect(await articleOf()).toBe('# Atlas\n\nA long article.\n');
+        });
+
+        it('keeps what the submission left out', async () => {
+            await existingItem(
+                `${ATALS}\nbrand: Maps Ltd\nfeatured: true\norder: 3\nimages: [a.png]`,
+            );
+
+            await submit('Atlas', 'https://example.com/one', REPLACE);
+
+            expect(await itemNow()).toMatchObject({
+                name: 'Atlas',
+                tags: ['maps'],
+                brand: 'Maps Ltd',
+                featured: true,
+                order: 3,
+                images: ['a.png'],
+            });
+        });
+
+        it('writes what was sent, an empty list too', async () => {
+            await existingItem(`${ATALS}\nfeatured: true\nimages: [a.png]`);
+
+            const sent = { ...REPLACE, tags: [], images: ['b.png'], featured: false };
+            await submit('Atlas', 'https://example.com/one', sent);
+
+            const item = await itemNow();
+            expect(item?.tags).toEqual([]);
+            expect(item?.images).toEqual(['b.png']);
+            expect(item?.featured).toBe(false);
         });
 
         it('checks a new source again', async () => {

@@ -26,12 +26,26 @@ const MAX_SLUG_VARIANTS = 100;
 /** Pushes of a new item in all, when the one before was refused because somebody pushed after the pull. */
 const PUSH_ATTEMPTS = 2;
 
+/** What a submission can leave out. An item that is written again keeps its own value then. */
+const OPTIONAL_FIELDS = [
+    'tags',
+    'featured',
+    'order',
+    'brand',
+    'brand_logo_url',
+    'images',
+    'markdown',
+] as const;
+
+type OptionalField = (typeof OPTIONAL_FIELDS)[number];
+
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
     provider: string;
     dir: string;
     data: DataRepository;
     item: MutableItemData;
+    leftOut: ReadonlyArray<OptionalField>;
     replaceExisting: boolean;
     committer: GitCommitter;
     gitOptions: GitFacadeOptions;
@@ -97,22 +111,27 @@ function isSameItem(existing: ItemData, sent: ItemData): boolean {
 }
 
 /**
- * The item to write in the place of `existing`. What a submission cannot carry (the collection, the
- * price, the relations, the badges and any key a template added) stays, and so does the article
- * when none was sent. The health of a source that changed starts again, as in an update.
+ * The item to write in the place of `existing`. What the submission left out stays, and so does
+ * what a submission cannot carry (the collection, the price, the relations, the badges and any key
+ * a template added). The health of a source that changed starts again, as in an update.
  */
-function withFieldsOf(existing: ItemData, sent: MutableItemData): MutableItemData {
-    const stored = withoutDefaultArticle(existing);
+function withFieldsOf(
+    existing: ItemData,
+    sent: MutableItemData,
+    leftOut: ReadonlyArray<string>,
+): MutableItemData {
     const kept: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(contentOf(stored))) {
+    for (const [key, value] of Object.entries(contentOf(withoutDefaultArticle(existing)))) {
         if (!(key in sent)) {
+            kept[key] = value;
+            continue;
+        }
+        const isEmptyList = Array.isArray(value) && value.length === 0;
+        if (leftOut.includes(key) && !isEmptyList) {
             kept[key] = value;
         }
     }
     const merged: MutableItemData = { ...sent, ...kept };
-    if (sent.markdown === undefined) {
-        merged.markdown = stored.markdown;
-    }
     if (existing.source_url !== sent.source_url && existing.health) {
         merged.health = { status: 'unchecked' };
     }
@@ -290,7 +309,7 @@ export class ItemSubmissionService {
             sent,
             publication.replaceExisting,
         );
-        const item = replaced ? withFieldsOf(replaced, sent) : { ...sent };
+        const item = replaced ? withFieldsOf(replaced, sent, publication.leftOut) : { ...sent };
         item.slug = slug;
 
         await data.createItemDir(item);
@@ -298,7 +317,7 @@ export class ItemSubmissionService {
 
         const keepsArticle =
             replaced !== null &&
-            sent.markdown === undefined &&
+            publication.leftOut.includes('markdown') &&
             (await this.hasOwnArticle(data, replaced, slug));
         if (!keepsArticle) {
             const markdown = item.markdown || defaultArticle(item);
@@ -471,6 +490,7 @@ export class ItemSubmissionService {
                 dir: dest,
                 data,
                 item: itemData,
+                leftOut: OPTIONAL_FIELDS.filter((field) => submitItemDto[field] === undefined),
                 replaceExisting: submitItemDto.replace_existing === true,
                 committer: work.resolveCommitter(user),
                 gitOptions: {
