@@ -4,14 +4,14 @@ import { textsOf } from './locale-messages';
 /** Words for a provider that some languages used next to the one most of their texts use. */
 const OTHER_WORDS: Record<string, RegExp> = {
     ar: /مزوّد|الموفّ?ر|موفّ?ر الهوية/,
-    de: /provider/i,
+    de: /provider|bereitsteller/i,
     it: /fornitor[ei](?! di servizi di pagamento)/i,
     ja: /プロバイダ(?!ー)/,
     ko: /공급자|프로바이더|(?<!결제 서비스 )제공업체/,
     pt: /fornecedor/i,
     ru: /поставщик/i,
     uk: /провайдер/i,
-    zh: /提供方|提供者|供应商/,
+    zh: /提供方|提供者|供应商|提供程序/,
 };
 
 /** Texts of App Works that change on their own, all in one go. */
