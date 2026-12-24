@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { AgentExportService } from '../agents/agent-export.service';
 import { SkillsService } from '../skills/skills.service';
+import { isSameEntryName } from '../utils/free-slug';
 import type { ExportedAgent, ExportedSkill } from './agents-skills-tasks-types';
 
 /** How many of a file's Agents and Skills an account import will skip. */
@@ -40,19 +41,21 @@ export class AccountImportSkipCounter {
         return { agents, skills };
     }
 
+    /** An Agent is skipped when the account, or an earlier row of the file, has its name already. */
     private async countSkippedAgents(userId: string, agents: ExportedAgent[]): Promise<number> {
-        const takenByEarlierRows = new Set<string>();
+        const createdNames: string[] = [];
         let skipped = 0;
         for (const agent of agents) {
-            const slug = this.agentExport.accountImportSlugOf(agent);
-            if (slug === null) {
+            if (this.agentExport.accountImportSlugOf(agent) === null) {
                 continue;
             }
-            const skippedOnImport = await this.isTaken(slug, takenByEarlierRows, () =>
-                this.agentExport.isImportSlugTaken(userId, agent),
-            );
-            if (skippedOnImport) {
+            const { name } = agent.identity;
+            const isRepeat = createdNames.some((created) => isSameEntryName(created, name));
+            const isSkipped = isRepeat || (await this.agentExport.isImportSlugTaken(userId, agent));
+            if (isSkipped) {
                 skipped += 1;
+            } else {
+                createdNames.push(name);
             }
         }
         return skipped;

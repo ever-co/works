@@ -1,3 +1,5 @@
+import { encodeAddressPart } from '@/lib/utils/address-part';
+
 interface TaxonomyEntry {
     id: string;
     name: string;
@@ -16,7 +18,7 @@ export function taxonomyEntryKey(entry: TaxonomyEntry): string {
  * the current name tells the API which of several entries with one id is meant.
  */
 export function taxonomyEntryPath(id: string, currentName?: string): string {
-    const segment = encodeURIComponent(id || '-');
+    const segment = encodeAddressPart(id || '-');
     if (!currentName) {
         return segment;
     }

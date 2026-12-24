@@ -161,7 +161,7 @@ interface ListRepositoriesOptions {
 | `getFileContent(owner, repo, path, ref, token)` | Read a file from a repo. Base64-decoded to UTF-8.              |
 | `getReadme(owner, repo, ref, token)`            | Get README using the dedicated API, with fallback file lookup. |
 | `getRawFileUrl(owner, repo, branch, path)`      | Build `raw.githubusercontent.com` URL.                         |
-| `getWorkContents(owner, repo, path, token)`     | List files and works at a path.                                |
+| `getWorkContents(owner, repo, path, token)`     | List files and folders at a path.                              |
 
 ## GitHub Actions Service
 
@@ -213,7 +213,7 @@ Local git operations are provided by `GitOperations` from `@ever-works/plugin/gi
 | `getCurrentBranch(dir)`             | Get current branch name.                           |
 | `switchBranch(dir, branch, create)` | Switch branches, optionally creating a new one.    |
 | `getStatus(dir)`                    | List file changes.                                 |
-| `getLocalDir(owner, repo)`          | Get the local work path for a repo.                |
+| `getLocalDir(owner, repo)`          | Get the local folder path for a repo.              |
 
 ## Error Handling
 

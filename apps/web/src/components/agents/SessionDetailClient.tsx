@@ -32,6 +32,7 @@ import {
     steerAgentRunAction,
 } from '@/app/actions/agents';
 import { useSessionDetailPolling } from '@/lib/hooks/use-session-detail-polling';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
 import { GateChip } from '@/components/tasks/GateChip';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
@@ -316,7 +317,7 @@ export function SessionDetailClient({
             setSteerMessage('');
             setSteerNotice(res.dispatched === 'injected' ? td('steerQueued') : td('steerNewRun'));
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         } finally {
             setSteerBusy(false);
         }
@@ -328,9 +329,9 @@ export function SessionDetailClient({
             await interruptAgentRunAction(run.agentId, run.id);
             refresh();
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         }
-    }, [run.agentId, run.id, refresh]);
+    }, [run.agentId, run.id, refresh, td]);
 
     const cancel = useCallback(async () => {
         setControlError(null);
@@ -338,9 +339,9 @@ export function SessionDetailClient({
             await cancelAgentRunAction(run.agentId, run.id);
             refresh();
         } catch (err) {
-            setControlError(err instanceof Error ? err.message : String(err));
+            setControlError(readableErrorMessage(err, td('controlFailed')));
         }
-    }, [run.agentId, run.id, refresh]);
+    }, [run.agentId, run.id, refresh, td]);
 
     const durationMs = runDurationMs(run);
     const tone = STATUS_TONES[run.status] ?? STATUS_TONES.cancelled;

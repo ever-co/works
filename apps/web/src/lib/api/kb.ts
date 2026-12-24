@@ -1,4 +1,5 @@
 import 'server-only';
+import { encodeAddressPart } from '../utils/address-part';
 import { serverFetch, serverMutation } from './server-api';
 import type {
     CreateKbDocumentInput,
@@ -105,7 +106,7 @@ export const kbAPI = {
         orgId: string,
         idOrPath: string,
     ): Promise<KbDocumentBodyDto> => {
-        const encodedPath = idOrPath.split('/').map(encodeURIComponent).join('/');
+        const encodedPath = idOrPath.split('/').map(encodeAddressPart).join('/');
         return serverFetch<KbDocumentBodyDto>(
             `/works/${workId}/kb/inheritable/${encodedPath}?orgId=${encodeURIComponent(orgId)}`,
         );

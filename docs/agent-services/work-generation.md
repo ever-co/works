@@ -15,19 +15,19 @@ The `WorkGenerationService` is the central orchestrator for all content generati
 
 This service handles both initial generation (creating items from scratch) and incremental updates (adding new items or refreshing existing ones). It supports both synchronous (in-process) and asynchronous (dispatched to Trigger.dev) execution modes.
 
-| Operation                 | Required Role | Description                                            |
-| ------------------------- | ------------- | ------------------------------------------------------ |
-| `generateItems`           | Editor        | Triggers initial item generation from a prompt         |
-| `updateItemsGenerator`    | Editor        | Re-runs generation with updated parameters             |
-| `submitItem`              | Editor        | Submits a single item to the work                      |
-| `removeItem`              | Editor        | Removes a single item from the work                    |
-| `updateItemMetadata`      | Editor        | Updates metadata (featured, order) on an existing item |
-| `regenerateMarkdown`      | Editor        | Recreates the markdown repository from data            |
-| `updateReadme`            | Editor        | Updates the README from markdown templates             |
-| `updateWebsiteRepository` | Editor        | Pushes latest changes to the website repository        |
-| `bulkCaptureImages`       | Editor        | Captures screenshots for items missing images          |
-| `updateDomainType`        | Editor        | Sets the domain classification for a work              |
-| `runScheduledUpdate`      | System        | Executes a scheduled generation run                    |
+| Operation                 | Required Role | Description                                          |
+| ------------------------- | ------------- | ---------------------------------------------------- |
+| `generateItems`           | Editor        | Triggers initial item generation from a prompt       |
+| `updateItemsGenerator`    | Editor        | Re-runs generation with updated parameters           |
+| `submitItem`              | Editor        | Submits a single item to the work                    |
+| `removeItem`              | Editor        | Removes a single item from the work                  |
+| `updateItemMetadata`      | Editor        | Updates featured, order and tags of an existing item |
+| `regenerateMarkdown`      | Editor        | Recreates the markdown repository from data          |
+| `updateReadme`            | Editor        | Updates the README from markdown templates           |
+| `updateWebsiteRepository` | Editor        | Pushes latest changes to the website repository      |
+| `bulkCaptureImages`       | Editor        | Captures screenshots for items missing images        |
+| `updateDomainType`        | Editor        | Sets the domain classification for a work            |
+| `runScheduledUpdate`      | System        | Executes a scheduled generation run                  |
 
 ## Generation Pipeline
 
@@ -120,7 +120,7 @@ Delegates to `ItemSubmissionService.submitItem()`, which creates a new item in t
 
 ### Remove Item
 
-Delegates to `ItemSubmissionService.removeItem()`, which removes an item work from the data repository and triggers markdown regeneration with `CREATE_UPDATE` method.
+Delegates to `ItemSubmissionService.removeItem()`, which removes an item folder from the data repository and triggers markdown regeneration with `CREATE_UPDATE` method.
 
 ### Update Item Metadata
 

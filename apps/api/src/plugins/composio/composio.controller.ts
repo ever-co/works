@@ -68,7 +68,7 @@ export class ComposioController {
     @ApiOperation({
         summary: 'Initiate a Composio OAuth connection',
         description:
-            'Initiates a new connected account via `connectedAccounts.initiate`. Returns the OAuth redirect URL the frontend should open in a popup. The frontend polls `/connected-accounts` to detect the ACTIVE transition.',
+            'Initiates a new connected account via `connectedAccounts.link`. Returns the OAuth redirect URL the frontend should open in a popup. The frontend polls `/connected-accounts` to detect the ACTIVE transition.',
     })
     @ApiResponse({ status: 200, type: InitiateConnectionResponseDto })
     async initiateConnection(

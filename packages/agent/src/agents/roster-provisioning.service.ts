@@ -11,7 +11,10 @@ import { AgentStatus } from '../entities/agent.entity';
 import type { OwnershipScope } from '../database/ownership-scope';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentCollaboratorRepository } from '../database/repositories/agent-collaborator.repository';
-import { OnboardingChecklistRepository } from '../database/repositories/onboarding-checklist.repository';
+import {
+    OnboardingChecklistRepository,
+    type StoredProvisioning,
+} from '../database/repositories/onboarding-checklist.repository';
 import { AgentsService } from './agents.service';
 import { AgentTemplatesService } from './agent-templates.service';
 import { getAgentTemplate } from './agent-templates';
@@ -51,6 +54,34 @@ export const ROSTER_PROVISION_LIMITS = Object.freeze({
     /** Highest numeric suffix tried when a name is taken (2 … 9). */
     maxNameSuffix: 9,
 });
+
+/** Provisioning states that mean "a run is going right now". */
+export const ROSTER_IN_FLIGHT_STATES: ReadonlySet<RosterProvisionState> =
+    new Set<RosterProvisionState>(['queued', 'creating', 'binding']);
+
+/**
+ * How long a run that never wrote its end keeps the button busy.
+ *
+ * A worker stops starting lanes at `runBudgetMs`, gives up each attempt
+ * after `attemptTimeoutMs`, and its job runtime ends the task at 180 s
+ * (`roster-provision.task.ts`). So no run still working is older than
+ * that, and the record's `startedAt` is enough: the press's time while the
+ * job waits, the worker's own once it runs. It does not need to move with
+ * progress. Ten minutes past the budget, the worker died or the job was
+ * lost, and a new press may start a run. A late job of the old run then
+ * finds the new run's record and ends.
+ */
+export const ROSTER_RUN_STALE_AFTER_MS = ROSTER_PROVISION_LIMITS.runBudgetMs + 10 * 60_000;
+
+/** True while a stored run keeps the button busy: in flight, and not past the stale limit. */
+export function isRosterRunGoing(record: RosterProvisionRecord, now: Date): boolean {
+    const inFlight = ROSTER_IN_FLIGHT_STATES.has(record.state);
+    if (!inFlight) return false;
+    const startedAt = Date.parse(record.startedAt);
+    if (Number.isNaN(startedAt)) return true;
+    const age = now.getTime() - startedAt;
+    return age < ROSTER_RUN_STALE_AFTER_MS;
+}
 
 /**
  * AW-20 P1 — provision a roster: a coordinator plus lane-owning
@@ -143,7 +174,8 @@ export class RosterProvisioningService {
         }
 
         let record = this.buildRecord(input, 'creating', startedAt, lanes, null);
-        await this.persist(input, record);
+        const recordOfAnotherRun = await this.takeOverRun(input, record);
+        if (recordOfAnotherRun) return recordOfAnotherRun;
 
         // Which lanes does this user already hold? Asked once, before any
         // write: this is what makes a second run fill gaps rather than
@@ -404,6 +436,55 @@ export class RosterProvisioningService {
     }
 
     /**
+     * Make the stored record this job's, unless the run is no longer its own.
+     *
+     * A runtime can hand a job over late: after the person started a newer
+     * run, or a second time after this run already finished. Such a job must
+     * neither overwrite that record nor bind a roster again, so it ends here
+     * and returns the record it found. The takeover is a compare-and-set on
+     * the stored text, the same guard as the press, so a press and a late
+     * job that meet still leave one run.
+     *
+     * Returns null when this job goes on. When the record cannot be read the
+     * job goes on as it always did: a lane already held is reused, so the
+     * roster is still not doubled.
+     */
+    private async takeOverRun(
+        input: RosterProvisionInput,
+        first: RosterProvisionRecord,
+    ): Promise<RosterProvisionRecord | null> {
+        const stored = await this.readStoredRun(input);
+        if (!stored || !this.checklists) {
+            await this.persist(input, first);
+            return null;
+        }
+        const current = stored.record;
+        const ownRunStillGoing = isOwnRunStillGoing(current, input.runId);
+        if (current && !ownRunStillGoing) return current;
+        let taken: boolean;
+        try {
+            taken = await this.checklists.startProvisioningIfUnchanged(stored, first);
+        } catch (error) {
+            this.logger.warn(`Could not take over the stored run: ${describe(error)}`);
+            await this.persist(input, first);
+            return null;
+        }
+        if (taken) return null;
+        const replaced = await this.readStoredRun(input);
+        return replaced?.record ?? current ?? first;
+    }
+
+    private async readStoredRun(input: RosterProvisionInput): Promise<StoredProvisioning | null> {
+        if (!this.checklists) return null;
+        try {
+            return await this.checklists.findStoredProvisioning(input.userId, input.organizationId);
+        } catch (error) {
+            this.logger.warn(`Could not read the stored run: ${describe(error)}`);
+            return null;
+        }
+    }
+
+    /**
      * Write progress. Best-effort on purpose: losing a progress write
      * must not abandon a run that is creating real rows. The next write
      * carries the same lanes, so a dropped one self-heals.
@@ -510,6 +591,13 @@ function isSeatLimitError(error: unknown): boolean {
 function isLaneTakenError(error: unknown): boolean {
     const message = error instanceof Error ? error.message : String(error);
     return message.includes('uq_agents_user_lane');
+}
+
+/** True when the stored record names this job's run and that run has not ended. */
+function isOwnRunStillGoing(current: RosterProvisionRecord | null, runId: string): boolean {
+    if (!current) return false;
+    const namesThisRun = current.runId === runId;
+    return namesThisRun && ROSTER_IN_FLIGHT_STATES.has(current.state);
 }
 
 function describe(error: unknown): string {

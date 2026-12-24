@@ -9,7 +9,7 @@ export interface ExecuteOptions {
 	readonly prompt: string;
 	/** System prompt (passed as --append-system-prompt) */
 	readonly systemPrompt: string;
-	/** Working work (workspace path) */
+	/** Working folder (workspace path) */
 	readonly cwd: string;
 	/** Environment variables to set */
 	readonly env: Record<string, string>;

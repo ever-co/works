@@ -1031,9 +1031,14 @@ export interface IGitOperations {
  * (the caller gave up — a timeout or a deadline): a provider passes it to its
  * HTTP client so the call does not linger in retry or rate-limit queues.
  * Optional everywhere; a provider that ignores it still works.
+ *
+ * `failFast` = say at once that the request limit is reached or that the
+ * provider does not answer, for a caller that comes back later by itself.
+ * Without it a provider may wait and ask again on its own.
  */
 export interface GitProviderRequestOptions {
 	readonly signal?: AbortSignal;
+	readonly failFast?: boolean;
 }
 
 export interface IGitProviderPlugin extends IPlugin, IGitOperations {
@@ -1103,11 +1108,23 @@ export interface IGitProviderPlugin extends IPlugin, IGitOperations {
 	// Branch operations
 	listBranches(owner: string, repo: string, token: string): Promise<GitBranch[]>;
 	createBranch?(owner: string, repo: string, name: string, fromRef: string, token: string): Promise<GitBranch>;
-	deleteBranch?(owner: string, repo: string, name: string, token: string): Promise<void>;
+	deleteBranch?(
+		owner: string,
+		repo: string,
+		name: string,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<void>;
 
 	// Pull request operations
 	createPullRequest(options: CreatePROptions, token: string): Promise<GitPullRequest>;
-	getPullRequest?(owner: string, repo: string, prNumber: number, token: string): Promise<GitPullRequest | null>;
+	getPullRequest?(
+		owner: string,
+		repo: string,
+		prNumber: number,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<GitPullRequest | null>;
 	mergePullRequest(
 		owner: string,
 		repo: string,
@@ -1234,7 +1251,8 @@ export interface IGitProviderPlugin extends IPlugin, IGitOperations {
 		repo: string,
 		ancestorSha: string,
 		descendantSha: string,
-		token: string
+		token: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<boolean | null>;
 	createPullRequestComment?(
 		owner: string,
@@ -1277,7 +1295,13 @@ export interface IGitProviderPlugin extends IPlugin, IGitOperations {
 	 * without it a tag cannot be pinned, and the caller falls back to a branch head it
 	 * reads with `getLatestCommit`.
 	 */
-	getCommitShaForRef?(owner: string, repo: string, ref: string, token: string): Promise<string | null>;
+	getCommitShaForRef?(
+		owner: string,
+		repo: string,
+		ref: string,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<string | null>;
 
 	// Content access (for analyzing repositories)
 	getFileContent?(

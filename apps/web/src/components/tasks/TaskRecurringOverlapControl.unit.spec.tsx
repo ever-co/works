@@ -138,6 +138,38 @@ describe('MaxOpenInstancesEditor (a Task that is already recurring)', () => {
         expect(setTaskRecurringAction).not.toHaveBeenCalled();
     });
 
+    it.each(['1,5', '1.5'])('refuses "%s" and leaves it in the field', (typed) => {
+        render(<MaxOpenInstancesEditor task={makeTask()} />);
+        const field = screen.getByTestId('task-recurring-max-open');
+        fireEvent.change(field, { target: { value: typed } });
+
+        expect(field).toHaveDisplayValue(typed);
+        expect(screen.getByText('maxOpenInstancesInvalid({"max":100})')).toBeInTheDocument();
+        expect(screen.getByTestId('task-recurring-max-open-save')).toBeDisabled();
+    });
+
+    it.each([
+        ['100', 'increment', '100'],
+        ['1', 'decrement', '1'],
+        ['', 'increment', '1'],
+        ['1,5', 'increment', '1,5'],
+    ])('goes from "%s" with "%s" to "%s"', (typed, button, shown) => {
+        render(<MaxOpenInstancesEditor task={makeTask()} />);
+        const field = screen.getByTestId('task-recurring-max-open');
+        fireEvent.change(field, { target: { value: typed } });
+        fireEvent.mouseDown(screen.getByRole('button', { name: button }));
+        expect(field).toHaveDisplayValue(shown);
+    });
+
+    it('steps with the arrow keys', () => {
+        render(<MaxOpenInstancesEditor task={makeTask()} />);
+        const field = screen.getByTestId('task-recurring-max-open');
+        fireEvent.keyDown(field, { key: 'ArrowUp' });
+        expect(field).toHaveDisplayValue('4');
+        fireEvent.keyDown(field, { key: 'ArrowDown' });
+        expect(field).toHaveDisplayValue('3');
+    });
+
     it('shows the server refusal', async () => {
         setTaskRecurringAction.mockRejectedValueOnce(new Error('Refused by the server'));
         render(<MaxOpenInstancesEditor task={makeTask()} />);

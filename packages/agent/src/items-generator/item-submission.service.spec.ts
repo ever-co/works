@@ -1898,6 +1898,26 @@ describe('ItemSubmissionService', () => {
             });
         });
 
+        it.each([
+            ['the tags that were sent', ['Maps', 'Travel'], { tags: ['Maps', 'Travel'] }],
+            ['no tags for an empty list', [], { tags: [] }],
+            ['nothing about tags when they were left out', undefined, {}],
+            ['nothing about tags for null', null, {}],
+        ])('writes %s', async (_case, tags, expected) => {
+            const item = { name: 'Atlas', source_url: 'https://example.com', tags: ['Maps'] };
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue(item),
+                updateItemMetadata: jest.fn().mockResolvedValue(item),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service } = makeService();
+
+            const sent = { item_slug: 'atlas', tags } as any;
+            await service.updateItem(makeWork() as any, makeUser() as any, sent);
+
+            expect(dataRepo.updateItemMetadata).toHaveBeenCalledWith('atlas', expected);
+        });
+
         it('treats order:null as "not provided" (does NOT include in updates)', async () => {
             const dataRepo = makeDataRepoMock({
                 getItem: jest.fn().mockResolvedValue({

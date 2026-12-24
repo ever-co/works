@@ -21,6 +21,7 @@ import { PullRequestGateService } from '../policy/pull-request-gate.service';
 import { canPushAgainAfterPull } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { getErrorMessage } from '../utils/error.util';
+import { tagsAfterEdit } from './item-tags';
 
 const MAX_SLUG_VARIANTS = 100;
 
@@ -1059,6 +1060,7 @@ export class ItemSubmissionService {
             const itemUpdates: {
                 featured?: boolean;
                 order?: number;
+                tags?: ItemData['tags'];
                 source_url?: string;
                 health?: { status: 'unchecked' };
                 source_validation?: undefined;
@@ -1071,6 +1073,10 @@ export class ItemSubmissionService {
 
             if (updateItemDto.order !== undefined && updateItemDto.order !== null) {
                 itemUpdates.order = updateItemDto.order;
+            }
+
+            if (Array.isArray(updateItemDto.tags)) {
+                itemUpdates.tags = tagsAfterEdit(existingItem.tags, updateItemDto.tags);
             }
 
             if (updateItemDto.source_url !== undefined) {

@@ -40,6 +40,7 @@ describe('SkillsService', () => {
             findById: jest.fn(),
             findByIdAndUser: jest.fn(),
             findByOwnerSlug: jest.fn(),
+            findTitlesOfOwner: jest.fn(async () => []),
             findByUserIdFiltered: jest.fn(),
             create: jest.fn(),
             updateById: jest.fn(),
@@ -110,6 +111,28 @@ describe('SkillsService', () => {
                     instructionsMd: 'x',
                 }),
             ).rejects.toThrow(ConflictException);
+        });
+
+        it('takes another title that gives the same slug, and still refuses one it was sent', async () => {
+            const holder = makeSkill({ title: 'Отчёт 2026', slug: '-2026' });
+            skills.findByOwnerSlug.mockImplementation(async (_type, _owner, slug) =>
+                slug === '-2026' ? holder : null,
+            );
+            const input = {
+                ownerType: 'tenant' as const,
+                ownerId: 'u1',
+                title: 'План 2026',
+                description: 'd',
+                instructionsMd: 'x',
+            };
+
+            await svc.create('u1', input);
+
+            const [created] = skills.create.mock.calls[0];
+            expect(created.slug).toMatch(/^skill-[0-9a-f]{10}$/);
+            await expect(svc.create('u1', { ...input, slug: '-2026' })).rejects.toThrow(
+                ConflictException,
+            );
         });
 
         it('rejects tenant scope for another user id', async () => {
@@ -183,7 +206,11 @@ describe('SkillsService', () => {
         });
 
         it('agrees with create', async () => {
-            skills.findByOwnerSlug.mockResolvedValue({ id: 's1', slug: 'harbor-notes' });
+            skills.findByOwnerSlug.mockResolvedValue({
+                id: 's1',
+                slug: 'harbor-notes',
+                title: 'Harbor Notes',
+            });
             await expect(svc.isAccountSlugTaken('u1', { title: 'Harbor Notes' })).resolves.toBe(
                 true,
             );
@@ -205,6 +232,16 @@ describe('SkillsService', () => {
                 'harbor-notes',
             );
             expect(svc.accountSlugOf({ title: 'Release Notes' })).toBe('release-notes');
+        });
+
+        it('gives two titles in another alphabet two slugs', () => {
+            const first = svc.accountSlugOf({ title: 'Новые заметки' });
+            const second = svc.accountSlugOf({ title: 'Старые заметки' });
+
+            expect(first).toMatch(/^skill-[0-9a-f]{10}$/);
+            expect(second).toMatch(/^skill-[0-9a-f]{10}$/);
+            expect(first).not.toBe(second);
+            expect(svc.accountSlugOf({ title: 'メモ' })).toMatch(/^skill-[0-9a-f]{10}$/);
         });
     });
 

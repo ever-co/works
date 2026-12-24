@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * The bug: `createWork` / `createWorkWithAI` gated on a *personal* connected
  * git provider before ever calling the API. A freshly registered user who
  * took the onboarding wizard's DEFAULT storage option ("Ever Works Git —
- * push your work repos to a managed Ever Works GitHub org") therefore could
+ * push your Work repos to a managed Ever Works GitHub org") therefore could
  * not create a Work at all: the form showed "Git Provider — Not connected"
  * and Generate returned `requiresGitProvider` without creating anything.
  *
@@ -125,7 +125,7 @@ function catalogWithEverWorksGit(available: boolean) {
             {
                 choice: 'ever-works-git',
                 title: 'Ever Works Git',
-                description: 'Push your work repos to a managed Ever Works GitHub org.',
+                description: 'Push your Work repos to a managed Ever Works GitHub org.',
                 default: true,
                 available,
                 badges: available ? ['default'] : ['default', 'planned'],
@@ -133,7 +133,7 @@ function catalogWithEverWorksGit(available: boolean) {
             {
                 choice: 'user-github',
                 title: 'Your GitHub',
-                description: 'Push work repos to your own GitHub account or org.',
+                description: 'Push Work repos to your own GitHub account or org.',
                 default: false,
                 available: true,
                 badges: [],
@@ -1293,6 +1293,21 @@ describe('deleteWork — the repositories that stay on GitHub', () => {
                 `deleteKeptRepositoriesUsed:${JSON.stringify(used)}`,
                 `deleteKeptRepositoriesSupport:${JSON.stringify(support)}`,
             ].join(' '),
+        );
+    });
+
+    it('says that a repository may still be there when its delete is not confirmed', async () => {
+        deleteWorkMock.mockResolvedValue({
+            status: 'success',
+            kept_repositories: [{ repository: 'marie/recipes-data', reason: 'not_confirmed' }],
+        });
+        const { deleteWork } = await import('./works');
+
+        const result = await deleteWork(WORK_ID, { delete_data_repository: true });
+
+        const values = { count: 1, names: '\u2066marie/recipes-data\u2069' };
+        expect(result.keptRepositoriesNote).toBe(
+            `deleteKeptRepositoriesUnconfirmed:${JSON.stringify(values)}`,
         );
     });
 

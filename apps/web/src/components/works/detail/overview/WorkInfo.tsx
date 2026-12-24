@@ -26,6 +26,7 @@ import { WorkKindBadge } from '../../shared/WorkKindBadge';
 import { InfoPopover } from '@/components/ui/InfoPopover';
 import { formatGitProviderName } from '@/lib/utils/git-provider';
 import { safeWebUrl } from '@/lib/utils/safe-link';
+import { workAccount } from '@/lib/works/work-account.shared';
 
 interface WorkInfoProps {
     work: Work;
@@ -112,6 +113,10 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
 
     const userRole = work.userRole;
     const isShared = userRole && userRole !== WorkMemberRole.OWNER;
+    let organization = t('no');
+    if (work.organization) {
+        organization = workAccount(work) || t('yes');
+    }
 
     const infoItems = [
         {
@@ -185,7 +190,7 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
         },
         {
             label: t('organization'),
-            value: work.organization ? work.owner || t('yes') : t('no'),
+            value: organization,
             icon: <Building2 className="w-3.5 h-3.5" />,
         },
         {

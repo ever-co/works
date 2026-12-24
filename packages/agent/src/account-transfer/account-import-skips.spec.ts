@@ -76,6 +76,15 @@ describe('AccountImportSkipCounter', () => {
         expect(isImportSlugTaken).toHaveBeenCalledTimes(1);
     });
 
+    it('counts none of two Agents whose different names give one slug', async () => {
+        const { counter } = counterWith([], []);
+        const counts = await counter.countSkippedOnImport('u1', {
+            agents: [agent('C++ Reviewer'), agent('C# Reviewer'), agent('c# reviewer')],
+            skills: [],
+        });
+        expect(counts).toEqual({ agents: 1, skills: 0 });
+    });
+
     it('lets only a row the import creates take its slug', async () => {
         const { counter } = counterWith(['harbor-editor'], []);
         const counts = await counter.countSkippedOnImport('u1', {

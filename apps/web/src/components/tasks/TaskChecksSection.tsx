@@ -16,6 +16,8 @@ import { ChecksEditor } from './ChecksEditor';
 import {
     acceptanceChecksForSave,
     acceptanceChecksSaveProblem,
+    readableChecks,
+    type EditedAcceptanceCheck,
 } from '@/lib/tasks/acceptance-checks-for-save.shared';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 
@@ -170,12 +172,13 @@ export function TaskChecksSection({
 }) {
     const t = useTranslations('dashboard.tasksPage.checks');
     const tEditor = useTranslations('dashboard.tasksPage.checksEditor');
+    const tNumbers = useTranslations('dashboard.plugins');
     const [editing, setEditing] = useState(false);
     const [declaredChecks, setDeclaredChecks] = useState<TaskAcceptanceCheck[] | null>(
         task.acceptanceChecks ?? null,
     );
     const [maxAttempts, setMaxAttempts] = useState<number | null>(task.maxGateAttempts ?? null);
-    const [draftChecks, setDraftChecks] = useState<TaskAcceptanceCheck[]>([]);
+    const [draftChecks, setDraftChecks] = useState<EditedAcceptanceCheck[]>([]);
     const [draftMaxAttempts, setDraftMaxAttempts] = useState<string>('inherit');
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
@@ -200,7 +203,12 @@ export function TaskChecksSection({
         // Rows the API would refuse (no command, blank name, a too-long id,
         // timeout 0) are fixed or dropped here; too many checks or a too-long
         // command are the user's to fix, so say which instead of a generic 400.
-        const rows = acceptanceChecksForSave(draftChecks);
+        const checks = readableChecks(draftChecks);
+        if (!checks) {
+            setError(tNumbers('wholeNumbersNeeded', { fields: tEditor('timeout') }));
+            return;
+        }
+        const rows = acceptanceChecksForSave(checks);
         const problem = acceptanceChecksSaveProblem(rows);
         if (problem) {
             setError(tEditor(problem.reason, { ...problem }));
@@ -276,7 +284,7 @@ export function TaskChecksSection({
                         disabled={pending}
                         testIdPrefix="task-checks-editor"
                     />
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                         <label className="flex items-center gap-2 text-xs text-text-secondary dark:text-text-secondary-dark">
                             {t('maxAttempts')}
                             <Select

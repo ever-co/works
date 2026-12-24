@@ -402,6 +402,72 @@ describe('WorkLifecycleService.deleteWork — the data and main repositories go 
         expect(mocks.markdownGenerator.removeRepository).not.toHaveBeenCalled();
         expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
         expect(result.message).toContain('GitHub could not be asked about it (HTTP 502)');
+        expect(result.kept_repositories).toEqual([
+            { repository: 'acme/best-tools-data', reason: 'not_confirmed' },
+            { repository: 'acme/best-tools', reason: 'not_confirmed' },
+        ]);
+    });
+
+    it('says that a repository may still be there when GitHub does not answer the one it made', async () => {
+        const { service, mocks } = makeService(directoryWork());
+        onlyOnGitHub(mocks, 'acme/best-tools-data');
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(result.deleted_repositories).toEqual(['acme/best-tools-data']);
+        expect(result.kept_repositories).toEqual([
+            { repository: 'acme/best-tools', reason: 'not_confirmed' },
+        ]);
+    });
+
+    it('says so when GitHub refuses the delete, and still deletes the Work', async () => {
+        const { service, mocks } = makeService(directoryWork());
+        const refusal = Object.assign(new Error('boom'), { status: 403 });
+        mocks.dataGenerator.removeRepository.mockRejectedValue(refusal);
+        mocks.markdownGenerator.removeRepository.mockRejectedValue(refusal);
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
+        expect(result.deleted_repositories).toEqual([]);
+        expect(result.message).toContain('acme/best-tools-data (its removal failed: http_403)');
+        expect(result.kept_repositories).toEqual([
+            { repository: 'acme/best-tools-data', reason: 'not_confirmed' },
+            { repository: 'acme/best-tools', reason: 'not_confirmed' },
+        ]);
+    });
+
+    it('says so for a Work from before the records that has generated', async () => {
+        const { service, mocks } = makeService({
+            ...directoryWork(),
+            ...NO_RECORD,
+            generationStartedAt: new Date('2026-09-01T00:00:00.000Z'),
+        });
+        onlyOnGitHub(mocks);
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(result.kept_repositories).toEqual([
+            { repository: 'acme/best-tools-data', reason: 'not_confirmed' },
+            { repository: 'acme/best-tools', reason: 'not_confirmed' },
+        ]);
+        expect(result.message).toContain('GitHub does not answer for it');
+        expect(result.message).not.toContain('you can delete it');
+    });
+
+    it('names no main repository when the Work recorded only the data repository it made', async () => {
+        const { service, mocks } = makeService({
+            ...directoryWork(),
+            mainRepositoryFullName: null,
+            mainRepositoryId: null,
+            generationStartedAt: new Date('2026-12-24T00:00:00.000Z'),
+        });
+        onlyOnGitHub(mocks, 'acme/best-tools-data');
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(result.deleted_repositories).toEqual(['acme/best-tools-data']);
+        expect(result).not.toHaveProperty('kept_repositories');
     });
 
     it('names no repository for a Work that never made one', async () => {

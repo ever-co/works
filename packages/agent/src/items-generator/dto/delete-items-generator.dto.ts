@@ -66,9 +66,12 @@ export class DeleteWorkDto {
  *   - `not_proven`: nothing proves that this Work created it. Its owner can delete it on GitHub.
  *   - `used_by_another_work`: another Work names it.
  *   - `platform_storage`: not proven either, and it lives in the platform's own organization,
- *     where the caller cannot delete it.
+ *     where the caller cannot delete it;
+ *   - `not_confirmed`: GitHub does not answer for it or did not delete it, so it may still be
+ *     there.
  */
-export type KeptRepositoryReason = 'not_proven' | 'used_by_another_work' | 'platform_storage';
+export type KeptRepositoryReason =
+    'not_proven' | 'used_by_another_work' | 'platform_storage' | 'not_confirmed';
 
 export interface KeptRepositoryDto {
     /** `owner/name`. */
@@ -81,7 +84,7 @@ export interface DeleteWorkResponseDto {
     slug: string;
     message: string;
     deleted_repositories?: string[];
-    /** Each repository the caller asked to delete that is still there. Absent when none is. */
+    /** Each repository the caller asked to delete that is or may be still there, else absent. */
     kept_repositories?: KeptRepositoryDto[];
     /**
      * APW-01 T39 (FR-40a, ACC-NEG-07) — `true` when the App runtime took over the
