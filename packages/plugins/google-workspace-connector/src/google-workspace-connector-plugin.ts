@@ -18,7 +18,12 @@ import type {
 	PluginSettings,
 	JsonSchema
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, EventSourceNotConfiguredError, clampEventSourceBackfillDays } from '@ever-works/plugin';
+import {
+	PLUGIN_CAPABILITIES,
+	EventSourceNotConfiguredError,
+	clampEventSourceBackfillDays,
+	eventSourcePartStart
+} from '@ever-works/plugin';
 import type { IngestedEventEnvelope } from '@ever-works/contracts';
 
 /**
@@ -517,38 +522,51 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 		}
 
 		const client = this.createClient(credentials);
+		const calendarId = calendarIds[calendarIndex] ?? 'primary';
+		let part = 'Google Drive';
+		if (phase === 'calendar') part = `Google Calendar (${calendarId})`;
+		const start = eventSourcePartStart(input, part, { since, backfill });
 		const events: IngestedEventEnvelope[] = [];
 		let nextPageToken: string | undefined;
 
-		if (phase === 'drive') {
-			const page = await client.listDriveFiles({
-				q: buildDriveQuery(since, resolveDriveFolderIds(input.settings)),
-				pageSize: GOOGLE_PULL_PAGE_SIZE,
-				...(pageToken ? { pageToken } : {})
-			});
-			const wantTranscripts = input.settings?.meetTranscripts !== false;
-			for (const file of page.files ?? []) {
-				const envelope = await this.normalizeDriveFile(file, client, wantTranscripts);
-				if (envelope) events.push(envelope);
+		try {
+			if (phase === 'drive') {
+				const page = await client.listDriveFiles({
+					q: buildDriveQuery(start.since, resolveDriveFolderIds(input.settings)),
+					pageSize: GOOGLE_PULL_PAGE_SIZE,
+					...(pageToken ? { pageToken } : {})
+				});
+				const wantTranscripts = input.settings?.meetTranscripts !== false;
+				for (const file of page.files ?? []) {
+					const envelope = await this.normalizeDriveFile(file, client, wantTranscripts);
+					if (envelope) events.push(envelope);
+				}
+				nextPageToken = page.nextPageToken ?? undefined;
+			} else {
+				const page = await client.listCalendarEvents({
+					calendarId,
+					updatedMin: toIso(start.since),
+					maxResults: GOOGLE_PULL_PAGE_SIZE,
+					...(pageToken ? { pageToken } : {})
+				});
+				for (const event of page.items ?? []) {
+					const envelope = this.normalizeCalendarEvent(event, calendarId);
+					if (envelope) events.push(envelope);
+				}
+				nextPageToken = page.nextPageToken ?? undefined;
 			}
-			nextPageToken = page.nextPageToken ?? undefined;
-		} else {
-			const calendarId = calendarIds[calendarIndex] ?? 'primary';
-			const page = await client.listCalendarEvents({
-				calendarId,
-				updatedMin: toIso(since),
-				maxResults: GOOGLE_PULL_PAGE_SIZE,
-				...(pageToken ? { pageToken } : {})
-			});
-			for (const event of page.items ?? []) {
-				const envelope = this.normalizeCalendarEvent(event, calendarId);
-				if (envelope) events.push(envelope);
-			}
-			nextPageToken = page.nextPageToken ?? undefined;
+		} catch (error) {
+			const after = this.advancePhase({ phase, calendarIndex, since, backfill, surfaces, calendarIds });
+			const isFirstPart = phase === surfaces[0] && calendarIndex === 0;
+			const isOnlyPart = isFirstPart && !after;
+			if (isOnlyPart) throw error;
+			const failed: EventSourcePullResult = { events: [], failedParts: [{ part, start, error }] };
+			if (after) failed.nextCursor = JSON.stringify(after);
+			return failed;
 		}
 
 		pagesUsed += 1;
-		const pageBudgetExhausted = backfill && pagesUsed >= GOOGLE_BACKFILL_MAX_PAGES;
+		const pageBudgetExhausted = start.backfill && pagesUsed >= GOOGLE_BACKFILL_MAX_PAGES;
 
 		let next: GooglePullCursor | undefined;
 		if (nextPageToken && !pageBudgetExhausted) {
@@ -620,6 +638,8 @@ export class GoogleWorkspaceConnectorPlugin implements IConnectorPlugin, IEventS
 			cursor,
 			...(input.settings ? { settings: input.settings } : {})
 		});
+		const [failedPart] = page.failedParts ?? [];
+		if (failedPart) throw failedPart.error;
 
 		return page.nextCursor
 			? { events: page.events, nextCursor: page.nextCursor }
