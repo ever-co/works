@@ -58,7 +58,7 @@ function isDefaultItemArticle(
         return false;
     }
     const heading = form[1].trim();
-    if (heading !== (item.name ?? '').trim()) {
+    if (heading !== String(item.name ?? '').trim()) {
         return false;
     }
     const middle = form[2].trim();

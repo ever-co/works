@@ -308,6 +308,16 @@ describe('DataRepository', () => {
             },
         );
 
+        it('reads an item whose name is a number next to its default lines', async () => {
+            await writeItemFiles('name: 1984\ndescription: A novel\n', '# 1984\n\nA novel\n\n[]()');
+
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.getItems()).resolves.toEqual([
+                { name: 1984, slug: 'atlas', description: 'A novel' },
+            ]);
+        });
+
         it('still reads a real article an earlier import left in the article file', async () => {
             const article =
                 '# Atlas\n\nEvery country.\n\n## Rivers\n\nThe long ones.\n\n[Maps](https://atlas.example.com)';
