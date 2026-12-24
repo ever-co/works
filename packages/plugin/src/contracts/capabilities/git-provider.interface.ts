@@ -154,6 +154,11 @@ export interface GitFileBytes {
 export interface GitAddAllOptions {
 	/** Re-read tracked content after replacing a checkout, even when cached size and timestamps match. */
 	readonly rereadTrackedFiles?: boolean;
+	/**
+	 * Stage only the changes under these files and folders, from the root of the repository: what
+	 * another caller of a shared checkout changed elsewhere stays out. Without it, every change.
+	 */
+	readonly paths?: readonly string[];
 }
 
 export interface GitCloneOptions {

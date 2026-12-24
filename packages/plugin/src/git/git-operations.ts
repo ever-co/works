@@ -531,7 +531,7 @@ export class GitOperations implements IGitOperations {
 	 */
 	async addAll(dir: string, options?: GitAddAllOptions): Promise<void> {
 		const cache = {};
-		const statusMatrix = await git.statusMatrix({ fs, dir, cache });
+		const statusMatrix = await this.statusUnder(dir, cache, options?.paths);
 		const changed: string[] = [];
 
 		for (const [filepath, headStatus, workdirStatus, stageStatus] of statusMatrix) {
@@ -548,6 +548,14 @@ export class GitOperations implements IGitOperations {
 		for (let start = 0; start < changed.length; start += ADD_ALL_BATCH_SIZE) {
 			await git.add({ fs, dir, filepath: changed.slice(start, start + ADD_ALL_BATCH_SIZE), cache });
 		}
+	}
+
+	/** The status of every path of `dir`, or of those under `paths` when they are given. */
+	private statusUnder(dir: string, cache: object, paths?: readonly string[]) {
+		if (paths === undefined) {
+			return git.statusMatrix({ fs, dir, cache });
+		}
+		return git.statusMatrix({ fs, dir, cache, filepaths: [...paths] });
 	}
 
 	/**
