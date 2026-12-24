@@ -107,10 +107,29 @@ describe('readTypedNumber', () => {
     });
 
     it.each([
+        ['4.5', '5', 4.5],
+        ['50', '0', 50],
+        ['12', '2', 12],
+        ['99.1', '1', 99.1],
+        ['11', '1', 11],
+        ['-5', '-', -5],
+        ['5000', '000', 5000],
+        ['12 m2', 'm2', 12],
+        ['25 \u00b0', '\u00b0', 25],
+    ])('keeps every sign of %s next to the unit "%s"', (typed, unit, value) => {
+        for (const locale of localeNames()) {
+            const read = readTypedNumber(typed, locale, unit);
+            expect(read, locale).toEqual({ kind: 'number', value });
+        }
+    });
+
+    it.each([
         ['12 months', 'users'],
         ['users', 'users'],
         ['12k', 'k users'],
         ['$', 'usd'],
+        ['12 1', '1'],
+        ['5 -', '-'],
     ])('refuses %s next to the unit "%s"', (typed, unit) => {
         expect(readTypedNumber(typed, 'en', unit)).toEqual({ kind: 'invalid' });
     });
