@@ -29,7 +29,7 @@ jest.setTimeout(120_000);
 const DATA = { owner: 'acme', repo: 'field-notes-data' };
 const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
 
-type OtherItem = Pick<ItemData, 'name' | 'slug' | 'source_url'> & Partial<ItemData>;
+type OtherItem = Pick<ItemData, 'name' | 'slug' | 'source_url'> & Partial<MutableItemData>;
 
 (hasGit ? describe : describe.skip)(
     'ItemSubmissionService, a push refused because somebody pushed first',
