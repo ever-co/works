@@ -3668,7 +3668,9 @@
                     "save": "Lưu",
                     "saving": "Đang lưu…",
                     "savedNote": "Đã lưu",
-                    "saveFailed": "Lưu thất bại"
+                    "saveFailed": "Lưu thất bại",
+                    "commandInvalid": "Lệnh này chỉ có thể gồm các chữ cái từ a đến z, chữ số và dấu gạch nối. Lệnh bắt đầu bằng một chữ cái hoặc chữ số.",
+                    "commandTaken": "Một Skill khác của bạn đã dùng {command}. Hãy chọn lệnh khác."
                 },
                 "files": {
                     "title": "Tệp",
@@ -3783,6 +3785,7 @@
                 "create": "Tạo Skill",
                 "creating": "Đang tạo...",
                 "titleRequired": "Tiêu đề là bắt buộc.",
+                "titleTaken": "Đã có một Skill với tiêu đề này. Hãy chọn tiêu đề khác.",
                 "parentRequired": "Hãy chọn mục cấp trên cho phạm vi này.",
                 "createFailed": "Không thể tạo Skill",
                 "invocationLabel": "Slug để gọi (tùy chọn)",

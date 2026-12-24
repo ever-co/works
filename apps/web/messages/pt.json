@@ -3668,7 +3668,9 @@
                     "save": "Salvar",
                     "saving": "Salvando…",
                     "savedNote": "Salvo",
-                    "saveFailed": "Falha ao salvar"
+                    "saveFailed": "Falha ao salvar",
+                    "commandInvalid": "Este comando só pode ter as letras de a a z, números e hifens. Ele começa com uma letra ou um número.",
+                    "commandTaken": "Outra das suas habilidades já usa {command}. Escolha outro comando."
                 },
                 "files": {
                     "title": "Arquivos",
@@ -3783,6 +3785,7 @@
                 "create": "Criar habilidade",
                 "creating": "Criando...",
                 "titleRequired": "O título é obrigatório.",
+                "titleTaken": "Já existe uma habilidade com este título. Escolha outro título.",
                 "parentRequired": "Escolha um objeto pai para este escopo.",
                 "createFailed": "Falha ao criar a habilidade",
                 "invocationLabel": "Slug de invocação (opcional)",

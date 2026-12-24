@@ -3746,7 +3746,9 @@
                     "save": "Guardar",
                     "saving": "Guardando…",
                     "savedNote": "Guardado",
-                    "saveFailed": "No se pudo guardar"
+                    "saveFailed": "No se pudo guardar",
+                    "commandInvalid": "Este comando solo puede tener las letras de la a a la z, números y guiones. Empieza por una letra o un número.",
+                    "commandTaken": "Otra de tus habilidades ya usa {command}. Elige otro comando."
                 },
                 "files": {
                     "title": "Archivos",
@@ -3814,6 +3816,7 @@
                 "create": "Crear habilidad",
                 "creating": "Creando...",
                 "titleRequired": "El título es obligatorio.",
+                "titleTaken": "Ya existe una habilidad con este título. Elige otro título.",
                 "parentRequired": "Elige un elemento padre para este alcance.",
                 "createFailed": "No se pudo crear la habilidad",
                 "invocationLabel": "Slug de invocación (opcional)",

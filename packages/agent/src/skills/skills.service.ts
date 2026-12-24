@@ -31,6 +31,7 @@ import { assertNoInjectionTokens } from '../utils/content-policy';
 import { findFreeSlug } from '../utils/free-slug';
 import { hasLetterOrDigit, slugifyOrHash, slugifyText } from '../utils/text.utils';
 import { normalizeInvocationSlug } from './skill-invocation';
+import { skillBadRequest, skillConflict } from './skill-refusals';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
@@ -231,7 +232,8 @@ export class SkillsService {
 
         const slug = await this.findFreeSlugFor(input, wantedSlug, input.ownerType, input.ownerId);
         if (slug === null) {
-            throw new ConflictException(
+            throw skillConflict(
+                'skill_slug_taken',
                 `A Skill with slug "${wantedSlug}" already exists at ${input.ownerType}:${input.ownerId}.`,
             );
         }
@@ -525,13 +527,15 @@ export class SkillsService {
         if (raw === undefined || raw === null || raw.trim() === '') return null;
         const normalized = normalizeInvocationSlug(raw);
         if (!normalized) {
-            throw new BadRequestException(
+            throw skillBadRequest(
+                'skill_command_invalid',
                 'invocationSlug must be lowercase letters, digits and hyphens, starting with a letter or digit (max 64 chars).',
             );
         }
         const conflict = await this.skills.findByUserAndInvocationSlug(userId, normalized);
         if (conflict && conflict.id !== excludeSkillId) {
-            throw new ConflictException(
+            throw skillConflict(
+                'skill_command_taken',
                 `Invocation slug "/${normalized}" is already used by skill "${conflict.title}".`,
             );
         }

@@ -3668,7 +3668,9 @@
                     "save": "Simpan",
                     "saving": "Menyimpan…",
                     "savedNote": "Tersimpan",
-                    "saveFailed": "Gagal menyimpan"
+                    "saveFailed": "Gagal menyimpan",
+                    "commandInvalid": "Perintah ini hanya boleh berisi huruf a sampai z, angka, dan tanda hubung. Awalnya harus huruf atau angka.",
+                    "commandTaken": "Keterampilan Anda yang lain sudah memakai {command}. Pilih perintah lain."
                 },
                 "files": {
                     "title": "Berkas",
@@ -3783,6 +3785,7 @@
                 "create": "Buat Keterampilan",
                 "creating": "Membuat...",
                 "titleRequired": "Judul wajib diisi.",
+                "titleTaken": "Sudah ada Keterampilan dengan judul ini. Pilih judul lain.",
                 "parentRequired": "Pilih pemilik Keterampilan untuk cakupan ini.",
                 "createFailed": "Gagal membuat Keterampilan",
                 "invocationLabel": "Slug pemanggilan (opsional)",

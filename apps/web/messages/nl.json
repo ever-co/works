@@ -3668,7 +3668,9 @@
                     "save": "Opslaan",
                     "saving": "Opslaan…",
                     "savedNote": "Opgeslagen",
-                    "saveFailed": "Opslaan mislukt"
+                    "saveFailed": "Opslaan mislukt",
+                    "commandInvalid": "Deze opdracht kan alleen de letters a tot en met z, cijfers en koppeltekens bevatten. De opdracht begint met een letter of een cijfer.",
+                    "commandTaken": "Een andere vaardigheid van je gebruikt {command} al. Kies een andere opdracht."
                 },
                 "files": {
                     "title": "Bestanden",
@@ -3783,6 +3785,7 @@
                 "create": "Vaardigheid maken",
                 "creating": "Maken...",
                 "titleRequired": "Titel is verplicht.",
+                "titleTaken": "Er bestaat al een vaardigheid met deze titel. Kies een andere titel.",
                 "parentRequired": "Kies een bovenliggend item voor deze scope.",
                 "createFailed": "Vaardigheid maken mislukt",
                 "invocationLabel": "Aanroep-slug (optioneel)",

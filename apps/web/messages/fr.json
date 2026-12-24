@@ -3746,7 +3746,9 @@
                     "save": "Enregistrer",
                     "saving": "Enregistrement…",
                     "savedNote": "Enregistré",
-                    "saveFailed": "Échec de l'enregistrement"
+                    "saveFailed": "Échec de l'enregistrement",
+                    "commandInvalid": "Cette commande ne peut contenir que les lettres de a à z, des chiffres et des traits d'union. Elle commence par une lettre ou un chiffre.",
+                    "commandTaken": "Une autre de vos compétences utilise déjà {command}. Choisissez une autre commande."
                 },
                 "files": {
                     "title": "Fichiers",
@@ -3814,6 +3816,7 @@
                 "create": "Créer la compétence",
                 "creating": "Création...",
                 "titleRequired": "Le titre est obligatoire.",
+                "titleTaken": "Une compétence porte déjà ce titre. Choisissez un autre titre.",
                 "parentRequired": "Choisissez un parent pour cette portée.",
                 "createFailed": "Échec de la création de la compétence",
                 "invocationLabel": "Slug d'appel (facultatif)",
