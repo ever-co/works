@@ -21,6 +21,7 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
         works: ['Werke'],
         'settings.workAgent': ['Arbeits-Agent'],
         'work.deploy': ['Bereitstellen'],
+        'work.items': ['Elemente'],
     },
     es: {
         works: ['Trabajos'],

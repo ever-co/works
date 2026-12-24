@@ -5693,7 +5693,7 @@
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Elemente"
+                    "items": "Einträge"
                 },
                 "labels": {
                     "dryRun": "Testlauf",
@@ -8114,7 +8114,7 @@
             "tabs": {
                 "overview": "Übersicht",
                 "activity": "Aktivität",
-                "items": "Elemente",
+                "items": "Einträge",
                 "generator": "Worker",
                 "schedule": "Zeitplan",
                 "history": "Verlauf",
@@ -8561,7 +8561,7 @@
                     "label": "Aktivität",
                     "all": "Alle Aktivitäten",
                     "generation": "Generierung",
-                    "items": "Elemente",
+                    "items": "Einträge",
                     "comparisons": "Vergleiche",
                     "taxonomy": "Taxonomie",
                     "community_pr": "Community-PR"
@@ -8654,7 +8654,7 @@
                     "label": "Nach Kategorie filtern",
                     "all": "Alle",
                     "generation": "Generierung",
-                    "items": "Elemente",
+                    "items": "Einträge",
                     "deployment": "Bereitstellung",
                     "settings": "Einstellungen",
                     "comparisons": "Vergleiche",
@@ -13646,7 +13646,7 @@
             "inCanvas": "im Canvas",
             "stats": {
                 "works": "Works",
-                "items": "Elemente",
+                "items": "Einträge",
                 "websites": "Websites"
             },
             "historyEmpty": "Noch keine Unterhaltungen. Fragen Sie Ever SI etwas, um eine zu beginnen.",
@@ -13845,7 +13845,7 @@
                     "templates": "Vorlagen",
                     "comparisons": "Vergleiche",
                     "members": "Mitglieder",
-                    "items": "Elemente",
+                    "items": "Einträge",
                     "activity": "Aktivität",
                     "channels": "Benachrichtigungskanäle",
                     "deliveries": "Webhook-Zustellungen",
@@ -13863,13 +13863,13 @@
                 "labels": {
                     "totalSpend": "Gesamtausgaben",
                     "period": "Zeitraum",
-                    "items": "Elemente",
+                    "items": "Einträge",
                     "categories": "Kategorien",
                     "tags": "Tags",
                     "comparisons": "Vergleiche",
                     "count": "Anzahl",
                     "events": "Ereignisse",
-                    "newItems": "Neue Elemente",
+                    "newItems": "Neue Einträge",
                     "spend": "Ausgaben ($)",
                     "pluginsBilled": "Abgerechnete Plugins",
                     "budgetUsed": "Verbrauchtes Budget",
@@ -15817,7 +15817,7 @@
             "newWork": "Neues Work",
             "work": "Work",
             "overview": "Übersicht",
-            "items": "Elemente",
+            "items": "Einträge",
             "generator": "Worker",
             "settings": "Einstellungen",
             "deploy": "Bereitstellung",
