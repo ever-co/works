@@ -80,7 +80,9 @@ const kbSearchInputSchema = z.object({
 	status: z
 		.enum(KB_STATUS_VALUES)
 		.optional()
-		.describe('Filter by lifecycle status (default behavior covers active).'),
+		.describe(
+			'Filter by lifecycle status. Only active documents are given; for another status you only learn how many there are.'
+		),
 	limit: z.number().int().optional().describe('Maximum results to return (default 20, clamped to 50).')
 });
 
@@ -123,7 +125,7 @@ const kbUnlockInputSchema = z.object({
 export function createKbSearchTool(ctx: KbToolBuilderContext) {
 	return tool({
 		description:
-			'Search the Knowledge Base. Returns metadata-only matches (no body) so the model decides which to read next.',
+			'Search the Knowledge Base. Returns metadata-only matches (no body) so the model decides which to read next. Only accepted, active documents are given; a note says how many others were left out.',
 		inputSchema: kbSearchInputSchema,
 		execute: async (input) => {
 			try {
@@ -140,7 +142,7 @@ export function createKbSearchTool(ctx: KbToolBuilderContext) {
 export function createKbReadTool(ctx: KbToolBuilderContext) {
 	return tool({
 		description:
-			'Fetch a single Knowledge Base document by id or `<class>/<slug>` path. Returns the full body for citing.',
+			'Fetch a single Knowledge Base document by id or `<class>/<slug>` path. Returns the full body for citing. A document that is not accepted or not active is not read, and the answer says why.',
 		inputSchema: kbReadInputSchema,
 		execute: async ({ idOrPath }) => {
 			try {

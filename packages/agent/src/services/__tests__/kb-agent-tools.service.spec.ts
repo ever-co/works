@@ -71,7 +71,8 @@ function makeDtoFromBody(b: KbDocumentBodyDto): KbDocumentDto {
 describe('KbAgentToolsService', () => {
     let service: KbAgentToolsService;
     let kb: {
-        listDocuments: jest.Mock;
+        listDocumentsForModel: jest.Mock;
+        getDocumentForModel: jest.Mock;
         getDocument: jest.Mock;
         createDocument: jest.Mock;
         updateDocument: jest.Mock;
@@ -81,7 +82,8 @@ describe('KbAgentToolsService', () => {
 
     beforeEach(async () => {
         kb = {
-            listDocuments: jest.fn(),
+            listDocumentsForModel: jest.fn(),
+            getDocumentForModel: jest.fn(),
             getDocument: jest.fn(),
             createDocument: jest.fn(),
             updateDocument: jest.fn(),
@@ -97,16 +99,17 @@ describe('KbAgentToolsService', () => {
     describe('kbSearch', () => {
         it('returns { ok: true, data: { items, total } } on happy path', async () => {
             const doc = makeBody({ id: 'd1' });
-            kb.listDocuments.mockResolvedValueOnce({
+            kb.listDocumentsForModel.mockResolvedValueOnce({
                 items: [makeDtoFromBody(doc)],
                 total: 1,
+                leftOut: 0,
             });
 
             const result = await service.kbSearch(WORK_ID, USER_ID, { q: 'voice', limit: 5 });
             const data = expectOk(result);
             expect(data.total).toBe(1);
             expect(data.items).toHaveLength(1);
-            expect(kb.listDocuments).toHaveBeenCalledWith(WORK_ID, USER_ID, {
+            expect(kb.listDocumentsForModel).toHaveBeenCalledWith(WORK_ID, USER_ID, {
                 q: 'voice',
                 class: undefined,
                 status: undefined,
@@ -115,26 +118,26 @@ describe('KbAgentToolsService', () => {
         });
 
         it('clamps limit to <=50 and defaults to 20 when omitted', async () => {
-            kb.listDocuments.mockResolvedValueOnce({ items: [], total: 0 });
+            kb.listDocumentsForModel.mockResolvedValueOnce({ items: [], total: 0, leftOut: 0 });
 
             await service.kbSearch(WORK_ID, USER_ID, { limit: 999 });
-            expect(kb.listDocuments).toHaveBeenLastCalledWith(
+            expect(kb.listDocumentsForModel).toHaveBeenLastCalledWith(
                 WORK_ID,
                 USER_ID,
                 expect.objectContaining({ limit: 50 }),
             );
 
-            kb.listDocuments.mockResolvedValueOnce({ items: [], total: 0 });
+            kb.listDocumentsForModel.mockResolvedValueOnce({ items: [], total: 0, leftOut: 0 });
             await service.kbSearch(WORK_ID, USER_ID, {});
-            expect(kb.listDocuments).toHaveBeenLastCalledWith(
+            expect(kb.listDocumentsForModel).toHaveBeenLastCalledWith(
                 WORK_ID,
                 USER_ID,
                 expect.objectContaining({ limit: 20 }),
             );
 
-            kb.listDocuments.mockResolvedValueOnce({ items: [], total: 0 });
+            kb.listDocumentsForModel.mockResolvedValueOnce({ items: [], total: 0, leftOut: 0 });
             await service.kbSearch(WORK_ID, USER_ID, { limit: 0 });
-            expect(kb.listDocuments).toHaveBeenLastCalledWith(
+            expect(kb.listDocumentsForModel).toHaveBeenLastCalledWith(
                 WORK_ID,
                 USER_ID,
                 expect.objectContaining({ limit: 1 }),
@@ -142,44 +145,69 @@ describe('KbAgentToolsService', () => {
         });
 
         it('returns { ok: false, error } when ensureCanView denies access', async () => {
-            kb.listDocuments.mockRejectedValueOnce(new ForbiddenException('no access'));
+            kb.listDocumentsForModel.mockRejectedValueOnce(new ForbiddenException('no access'));
 
             const result = await service.kbSearch(WORK_ID, USER_ID, {});
             expect(expectErr(result)).toMatch(/no access|Forbidden/);
         });
 
         it('forwards optional class + status filters verbatim', async () => {
-            kb.listDocuments.mockResolvedValueOnce({ items: [], total: 0 });
+            kb.listDocumentsForModel.mockResolvedValueOnce({ items: [], total: 0, leftOut: 0 });
             await service.kbSearch(WORK_ID, USER_ID, {
                 q: 'foo',
                 class: 'brand',
                 status: 'archived',
             });
-            expect(kb.listDocuments).toHaveBeenCalledWith(WORK_ID, USER_ID, {
+            expect(kb.listDocumentsForModel).toHaveBeenCalledWith(WORK_ID, USER_ID, {
                 q: 'foo',
                 class: 'brand',
                 status: 'archived',
                 limit: 20,
             });
         });
+
+        it('says how many documents were left out, and only then', async () => {
+            const items = [makeDtoFromBody(makeBody())];
+            kb.listDocumentsForModel.mockResolvedValueOnce({ items, total: 1, leftOut: 0 });
+            expect(await service.kbSearch(WORK_ID, USER_ID, { q: 'voice' })).toEqual({
+                ok: true,
+                data: { items, total: 1 },
+            });
+
+            kb.listDocumentsForModel.mockResolvedValueOnce({ items, total: 1, leftOut: 3 });
+            const data = expectOk(await service.kbSearch(WORK_ID, USER_ID, { q: 'voice' }));
+            expect(data.note).toMatch(/^3 more documents are left out here/);
+        });
     });
 
     describe('kbRead', () => {
         it('returns the doc body on happy path', async () => {
             const doc = makeBody({ id: 'd1' });
-            kb.getDocument.mockResolvedValueOnce(doc);
+            kb.getDocumentForModel.mockResolvedValueOnce({ document: doc });
 
             const result = await service.kbRead(WORK_ID, USER_ID, 'brand/voice.md');
             const data = expectOk(result);
             expect(data.id).toBe('d1');
-            expect(kb.getDocument).toHaveBeenCalledWith(WORK_ID, 'brand/voice.md', USER_ID);
+            expect(kb.getDocumentForModel).toHaveBeenCalledWith(WORK_ID, 'brand/voice.md', USER_ID);
         });
 
         it('returns { ok: false, error } on NotFound', async () => {
-            kb.getDocument.mockRejectedValueOnce(new NotFoundException('missing'));
+            kb.getDocumentForModel.mockRejectedValueOnce(new NotFoundException('missing'));
 
             const result = await service.kbRead(WORK_ID, USER_ID, 'brand/ghost');
             expect(expectErr(result)).toContain('missing');
+        });
+
+        it('says why a document was not read', async () => {
+            kb.getDocumentForModel.mockResolvedValueOnce({
+                withheld: 'waits_for_review',
+                path: 'brand/voice.md',
+            });
+
+            expect(await service.kbRead(WORK_ID, USER_ID, 'brand/voice.md')).toEqual({
+                ok: false,
+                error: 'The document "brand/voice.md" waits for review by a person, so it was not read.',
+            });
         });
     });
 
