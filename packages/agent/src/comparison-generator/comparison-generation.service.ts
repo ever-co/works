@@ -35,9 +35,12 @@ import {
     type ComparisonProgressStage,
     type ComparisonProgressInfo,
     type ComparisonProgressCallback,
+    type ComparisonGenerationResult,
 } from './comparison';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
+import { commitAndPushChange } from '../utils/git-push.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { normalizeGeneratorError } from '../services/utils/error.utils';
 import { isSafeWebhookUrl } from '../utils/ssrf-guard';
 
@@ -57,6 +60,20 @@ const comparisonStructureSchema = z.object({
         }),
     ),
 });
+
+/** The comparison was no longer in the checkout when it was to be removed. */
+class ComparisonNotInCheckoutError extends Error {}
+
+type ComparisonState = NonNullable<NonNullable<IDataConfig['metadata']>['comparison_state']>;
+
+function comparisonStateOf(config: IDataConfig): ComparisonState {
+    return (
+        config.metadata?.comparison_state ?? {
+            generated_pairs: [],
+            total_generated: 0,
+        }
+    );
+}
 
 export interface ComparisonResult {
     status: 'success' | 'skipped' | 'error';
@@ -463,14 +480,7 @@ export class ComparisonGenerationService {
                 return { status: 'skipped', message: 'No more pairs available for comparison' };
             }
 
-            return this.generateComparisonForPair(
-                pair,
-                work,
-                dataRepo,
-                config,
-                comparisonState,
-                gitOptions,
-            );
+            return this.generateComparisonForPair(pair, work, gitOptions);
         } finally {
             await this.releaseGenerationLock(workId, lockToken);
         }
@@ -576,14 +586,7 @@ export class ComparisonGenerationService {
                 }
             }
 
-            return this.generateComparisonForPair(
-                pair,
-                work,
-                dataRepo,
-                config,
-                comparisonState,
-                gitOptions,
-            );
+            return this.generateComparisonForPair(pair, work, gitOptions);
         } finally {
             await this.releaseGenerationLock(workId, lockToken);
         }
@@ -675,35 +678,25 @@ export class ComparisonGenerationService {
 
         const gitOptions = this.getWorkGitOptions(work);
 
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: work.getRepoOwner(), repo: work.getDataRepo() },
-            gitOptions,
-        );
-        const dataRepo = await DataRepository.create(dest);
-
-        const removed = await dataRepo.removeComparison(slug);
-        if (!removed) {
-            return { status: 'error', message: `Comparison not found: ${slug}` };
+        try {
+            await this.inDataTurn(work, gitOptions, (dir) =>
+                commitAndPushChange(this.gitFacade, {
+                    provider: work.gitProvider,
+                    owner: work.getRepoOwner(),
+                    repo: work.getDataRepo(),
+                    dir,
+                    gitOptions,
+                    writeAndStage: (touched) =>
+                        this.removeComparisonFiles(work.gitProvider, dir, slug, touched),
+                    commitMessage: () => `chore: remove comparison - ${slug}`,
+                }),
+            );
+        } catch (error) {
+            if (error instanceof ComparisonNotInCheckoutError) {
+                return { status: 'error', message: `Comparison not found: ${slug}` };
+            }
+            throw error;
         }
-
-        // Update comparison state
-        const config = await dataRepo.getConfig();
-        const comparisonState = config.metadata?.comparison_state ?? {
-            generated_pairs: [],
-            total_generated: 0,
-        };
-
-        comparisonState.generated_pairs = comparisonState.generated_pairs.filter((p) => p !== slug);
-        comparisonState.total_generated = Math.max(0, comparisonState.total_generated - 1);
-
-        await dataRepo.mergeConfig({
-            metadata: { ...config.metadata, comparison_state: comparisonState },
-        });
-
-        // Commit and push
-        await this.gitFacade.add(work.gitProvider, dest, '.');
-        await this.gitFacade.commit(work.gitProvider, dest, `chore: remove comparison - ${slug}`);
-        await this.gitFacade.push({ dir: dest }, gitOptions);
 
         await this.recordComparisonHistory({
             workId,
@@ -723,16 +716,107 @@ export class ComparisonGenerationService {
         return { status: 'success', slug, message: 'Comparison deleted' };
     }
 
+    /** Run `use` on the shared copy of the Work's data repository, pulled, in the Work's turn on it. */
+    private inDataTurn<T>(
+        work: Work,
+        gitOptions: GitFacadeOptions,
+        use: (dir: string) => Promise<T>,
+    ): Promise<T> {
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const dir = await this.gitFacade.cloneOrPull(
+                { owner: work.getRepoOwner(), repo: work.getDataRepo() },
+                gitOptions,
+            );
+            return use(dir);
+        });
+    }
+
+    /**
+     * Save a generated comparison in the Work's turn on the shared copy of its data repository. After
+     * a push refused because somebody pushed first, it is written again onto the pulled copy, with
+     * the comparison state read there.
+     */
+    private async saveComparison(
+        work: Work,
+        gitOptions: GitFacadeOptions,
+        generated: ComparisonGenerationResult,
+        commitMessage: string,
+    ): Promise<void> {
+        await this.inDataTurn(work, gitOptions, (dir) =>
+            commitAndPushChange(this.gitFacade, {
+                provider: work.gitProvider,
+                owner: work.getRepoOwner(),
+                repo: work.getDataRepo(),
+                dir,
+                gitOptions,
+                writeAndStage: (touched) =>
+                    this.writeComparisonFiles(work.gitProvider, dir, generated, touched),
+                commitMessage: () => commitMessage,
+            }),
+        );
+    }
+
+    private async writeComparisonFiles(
+        provider: string,
+        dir: string,
+        generated: ComparisonGenerationResult,
+        touched: string[],
+    ): Promise<void> {
+        const dataRepo = await DataRepository.create(dir);
+        const slug = generated.comparison.slug;
+        touched.push(dataRepo.getComparisonFolder(slug));
+        await dataRepo.writeComparison(generated.comparison);
+        await dataRepo.writeComparisonMarkdown(slug, generated.markdown);
+        if (generated.extendedAnalysisMarkdown) {
+            await dataRepo.writeComparisonExtendedMarkdown(
+                slug,
+                generated.extendedAnalysisMarkdown,
+            );
+        }
+
+        touched.push(dataRepo.getConfigFile());
+        const config = await dataRepo.getConfig();
+        const comparisonState = comparisonStateOf(config);
+        comparisonState.generated_pairs.push(slug);
+        comparisonState.last_generated_at = new Date().toISOString();
+        comparisonState.total_generated += 1;
+
+        await dataRepo.mergeConfig({
+            settings: { comparisons_enabled: true },
+            metadata: { ...config.metadata, comparison_state: comparisonState },
+        });
+        await this.gitFacade.addAll(provider, dir, { paths: touched });
+    }
+
+    private async removeComparisonFiles(
+        provider: string,
+        dir: string,
+        slug: string,
+        touched: string[],
+    ): Promise<void> {
+        const dataRepo = await DataRepository.create(dir);
+        const isThere = await dataRepo.comparisonExists(slug);
+        if (!isThere) {
+            throw new ComparisonNotInCheckoutError(slug);
+        }
+        touched.push(dataRepo.getComparisonFolder(slug));
+        await dataRepo.removeComparison(slug);
+
+        touched.push(dataRepo.getConfigFile());
+        const config = await dataRepo.getConfig();
+        const comparisonState = comparisonStateOf(config);
+        comparisonState.generated_pairs = comparisonState.generated_pairs.filter((p) => p !== slug);
+        comparisonState.total_generated = Math.max(0, comparisonState.total_generated - 1);
+
+        await dataRepo.mergeConfig({
+            metadata: { ...config.metadata, comparison_state: comparisonState },
+        });
+        await this.gitFacade.addAll(provider, dir, { paths: touched });
+    }
+
     private async generateComparisonForPair(
         pair: ComparisonPair,
         work: Work,
-        dataRepo: DataRepository,
-        config: IDataConfig,
-        comparisonState: {
-            generated_pairs: string[];
-            last_generated_at?: string;
-            total_generated: number;
-        },
         gitOptions: GitFacadeOptions,
     ): Promise<ComparisonResult> {
         const startedAt = new Date().toISOString();
@@ -824,35 +908,14 @@ export class ComparisonGenerationService {
                 onProgress,
             );
 
-            // 3. Write to data repo
+            // 3. Write to data repo, then commit and push
             onProgress('saving');
-            await dataRepo.writeComparison(result.comparison);
-            await dataRepo.writeComparisonMarkdown(result.comparison.slug, result.markdown);
-            if (result.extendedAnalysisMarkdown) {
-                await dataRepo.writeComparisonExtendedMarkdown(
-                    result.comparison.slug,
-                    result.extendedAnalysisMarkdown,
-                );
-            }
-
-            // 4. Update comparison state
-            comparisonState.generated_pairs.push(result.comparison.slug);
-            comparisonState.last_generated_at = new Date().toISOString();
-            comparisonState.total_generated += 1;
-
-            await dataRepo.mergeConfig({
-                settings: { comparisons_enabled: true },
-                metadata: { ...config.metadata, comparison_state: comparisonState },
-            });
-
-            // 5. Commit and push
-            await this.gitFacade.add(work.gitProvider, dataRepo.dir, '.');
-            await this.gitFacade.commit(
-                work.gitProvider,
-                dataRepo.dir,
+            await this.saveComparison(
+                work,
+                gitOptions,
+                result,
                 `chore: add comparison - ${pair.itemA.name} vs ${pair.itemB.name}`,
             );
-            await this.gitFacade.push({ dir: dataRepo.dir }, gitOptions);
 
             this.logger.log(`Comparison generated: ${result.comparison.slug}`);
 
