@@ -89,20 +89,6 @@ export function recordedContentRepositoryId(
 }
 
 /**
- * Whether the Work records `fullName` as the `role` repository a create call of its own made,
- * whatever name the role resolves to now.
- */
-export function recordsCreatedContentRepository(
-    work: ContentRepositoryOwner,
-    role: ContentRepositoryRole,
-    fullName: string,
-): boolean {
-    const own = ownCreatedRecord(work, role);
-    const isSameName = sameFullName(own.fullName, fullName);
-    return isSameName && validId(own.id) !== null;
-}
-
-/**
  * The record of a repository a create call answered. `null` when that call made nothing: the
  * provider answers a repository that already existed without an id.
  */

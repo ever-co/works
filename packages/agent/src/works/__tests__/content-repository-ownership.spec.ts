@@ -3,7 +3,6 @@ import {
     createdContentRepositoryRecord,
     recordCreatedContentRepository,
     recordedContentRepositoryId,
-    recordsCreatedContentRepository,
     type ContentRepositoryOwner,
 } from '../content-repository-ownership';
 
@@ -70,28 +69,6 @@ describe('recordedContentRepositoryId', () => {
     it('answers nothing for a value that is no GitHub id', () => {
         expect(recordedContentRepositoryId(work({ dataRepositoryId: '  ' }), 'data')).toBeNull();
         expect(recordedContentRepositoryId(work({ dataRepositoryId: 'R_kg' }), 'data')).toBeNull();
-    });
-});
-
-describe('recordsCreatedContentRepository', () => {
-    it('knows a repository the Work made under another login than its owner now', () => {
-        const moved = work({ dataRepositoryFullName: 'nadia/bakery-data' });
-
-        expect(recordsCreatedContentRepository(moved, 'data', 'Nadia/Bakery-Data')).toBe(true);
-    });
-
-    it('does not take a name recorded without an id', () => {
-        const withoutId = work({
-            dataRepositoryFullName: 'nadia/bakery-data',
-            dataRepositoryId: null,
-        });
-
-        expect(recordsCreatedContentRepository(withoutId, 'data', 'nadia/bakery-data')).toBe(false);
-    });
-
-    it('does not take the record of the other role', () => {
-        expect(recordsCreatedContentRepository(work(), 'data', 'marie/bakery')).toBe(false);
-        expect(recordsCreatedContentRepository(work(), 'work', 'marie/bakery')).toBe(true);
     });
 });
 

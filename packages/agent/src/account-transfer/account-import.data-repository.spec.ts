@@ -135,28 +135,6 @@ describe("AccountImportService, a moved Work's data repository", () => {
         expect(work.dataRepositoryId).toBe('7001');
     });
 
-    it('goes on in the repository an earlier import of the same Work made before it broke off', async () => {
-        work.dataRepositoryFullName = 'nadia/atlases-data';
-        work.dataRepositoryId = '7001';
-        gitFacade.createRepository.mockResolvedValue({
-            owner: 'nadia',
-            name: 'atlases-data',
-            fullName: 'nadia/atlases-data',
-        });
-
-        const result = await importContent();
-
-        expect(gitFacade.cloneOrPull).toHaveBeenLastCalledWith(
-            expect.objectContaining({ owner: 'nadia', repo: 'atlases-data' }),
-            { userId: 'user-2', providerId: 'github', workId: 'work-1' },
-        );
-        expect(gitFacade.push).toHaveBeenCalled();
-        expect(work.owner).toBe('nadia');
-        expect(result.createdRepositories).toBeUndefined();
-        expect(result.worksWithoutContent).toBeUndefined();
-        expect(result.warnings).toEqual([]);
-    });
-
     it('points the Work at the account the repository was created in', async () => {
         await importContent();
 
