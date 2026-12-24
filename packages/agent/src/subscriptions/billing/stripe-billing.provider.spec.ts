@@ -2969,6 +2969,7 @@ describe('StripeBillingProvider — seats (billing spec §3.6)', () => {
     const withSeatPrice = (
         seatItem: Record<string, unknown> | null,
         planLookupKey = 'ever_works_cloud_pro_monthly',
+        secondSeatItem: Record<string, unknown> | null = null,
     ) => {
         const subscription = {
             id: 'sub_plan',
@@ -2980,6 +2981,7 @@ describe('StripeBillingProvider — seats (billing spec §3.6)', () => {
                 data: [
                     { id: 'si_plan', price: { lookup_key: planLookupKey } },
                     ...(seatItem ? [seatItem] : []),
+                    ...(secondSeatItem ? [secondSeatItem] : []),
                 ],
             },
         };
@@ -3090,6 +3092,27 @@ describe('StripeBillingProvider — seats (billing spec §3.6)', () => {
             expect.objectContaining({ quantity: 2 }),
         );
     });
+
+    it.each([
+        { stored: 'si_second', changed: 'si_second' },
+        { stored: null, changed: 'si_seat' },
+    ])(
+        'changes only $changed on a subscription with two seat items when $stored is stored',
+        async ({ stored, changed }) => {
+            const second = { ...seatItem(5), id: 'si_second' };
+            const { provider, client } = withSeatPrice(seatItem(5), undefined, second);
+            const change = { subscriptionId: 'sub_plan', seatLookupKeys, seatItemId: stored };
+
+            await provider.updateSeatQuantity({ ...change, quantity: 3 });
+            await provider.updateSeatQuantity({ ...change, quantity: 0 });
+
+            expect(client.subscriptionItems.update.mock.calls).toEqual([
+                [changed, { quantity: 3 }],
+            ]);
+            expect(client.subscriptionItems.del.mock.calls).toEqual([[changed]]);
+            expect(client.subscriptionItems.create).not.toHaveBeenCalled();
+        },
+    );
 
     it('keeps changing the stored seat item after a repricing took the lookup key from its price', async () => {
         const repriced = { id: 'si_seat', quantity: 4, price: { lookup_key: null } };
