@@ -2223,10 +2223,18 @@ describe('StripeBillingProvider — paid-plan checkout (audit B24)', () => {
 describe('payerTextOf', () => {
     const { errors } = Stripe;
 
-    it('gives the text of a declined card', () => {
-        const error = new errors.StripeCardError({ message: 'Your card was declined.' });
+    it('gives the text of a declined card without the id of the request', () => {
+        const message = 'Your card was declined.';
+        const error = new errors.StripeCardError({ message, requestId: 'req_1' });
 
-        expect(payerTextOf(error)).toBe('Your card was declined.');
+        expect(error.message).toBe(`[req_1] ${message}`);
+        expect(payerTextOf(error)).toBe(message);
+    });
+
+    it('gives no text when a card error brings none', () => {
+        const error = new errors.StripeCardError({ requestId: 'req_1' } as never);
+
+        expect(payerTextOf(error)).toBeNull();
     });
 
     it.each([

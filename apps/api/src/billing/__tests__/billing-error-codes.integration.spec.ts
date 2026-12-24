@@ -220,8 +220,8 @@ describe('the reason code of a refused billing request', () => {
 
     it('passes on what the provider wrote for the person who pays', async () => {
         const message = 'Your card has expired.';
-        const cardError = { type: 'StripeCardError', statusCode: 402 };
-        client = failingClient(Object.assign(new Error(message), cardError));
+        const cardError = { type: 'StripeCardError', statusCode: 402, raw: { message } };
+        client = failingClient(Object.assign(new Error(`[req_1] ${message}`), cardError));
 
         const answer = await cancel();
 
