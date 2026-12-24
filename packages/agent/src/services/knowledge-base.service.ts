@@ -205,7 +205,7 @@ interface CreateDocumentInput {
 const KB_CREATE_PATH_ATTEMPTS = 3;
 
 export type KbDocumentForModel =
-    { withheld: KbWithheldReason; path: string } | { withheld: null; document: KbDocumentBodyDto };
+    { withheld: KbWithheldReason; path: string } | { document: KbDocumentBodyDto };
 
 interface UpdateDocumentInput {
     title?: string;
@@ -1004,7 +1004,7 @@ export class KnowledgeBaseService {
 
         const withheld = whyWithheldFromModels(doc);
         if (withheld) return { withheld, path: doc.path };
-        return { withheld: null, document: this.toBodyDto(doc) };
+        return { document: this.toBodyDto(doc) };
     }
 
     /**
