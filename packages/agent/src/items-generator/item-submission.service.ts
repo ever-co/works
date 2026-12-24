@@ -18,13 +18,13 @@ import {
 import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
-import { isNonFastForwardPushError } from '../utils/git-push.utils';
-import { getErrorMessage } from '../utils/error.util';
+import {
+    type CheckoutChange,
+    commitAndPushChange,
+    commitAndPushOnce,
+} from '../utils/git-push.utils';
 
 const MAX_SLUG_VARIANTS = 100;
-
-/** Pushes of a new item in all, when the one before was refused because somebody pushed after the pull. */
-const PUSH_ATTEMPTS = 2;
 
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
@@ -39,6 +39,10 @@ type ItemPublication = {
 
 /** The item as written, under the slug it got. */
 type WrittenItem = { item: MutableItemData; replaced: boolean };
+
+function itemCommitMessage(written: WrittenItem): string {
+    return `Add ${written.item.name}`;
+}
 
 /** An address without the differences that never lead to another page. */
 function comparableUrl(value: string | undefined): string {
@@ -145,75 +149,23 @@ export class ItemSubmissionService {
     }
 
     /**
-     * Commit the item on the default branch and push it. A push refused because somebody pushed
-     * after the pull gets their commits pulled in and is tried once more, with the slug chosen
-     * again, so an item that took the same slug meanwhile keeps it. A commit whose push fails for
-     * good is taken back: the next push from this checkout would otherwise publish an item the
-     * person was told had failed.
+     * The new item as a change of the checkout. Each try writes it to its own slug again, so after
+     * a refused push an item that took the same slug meanwhile keeps it.
      */
-    private async publishOnDefaultBranch(publication: ItemPublication): Promise<WrittenItem> {
-        for (let attempt = 1; ; attempt += 1) {
-            const anchor = await this.gitFacade.resolveRef(
-                publication.provider,
-                publication.dir,
-                'HEAD',
-            );
-            try {
-                return await this.commitAndPushItem(publication);
-            } catch (error) {
-                await this.takeBackCommit(publication, anchor);
-                const canTryAgain = attempt < PUSH_ATTEMPTS && isNonFastForwardPushError(error);
-                if (!canTryAgain) {
-                    throw error;
-                }
-                await this.gitFacade.pull(
-                    publication.dir,
-                    publication.committer,
-                    publication.gitOptions,
-                );
-            }
-        }
+    private itemChange(publication: ItemPublication): CheckoutChange<WrittenItem> {
+        return {
+            provider: publication.provider,
+            dir: publication.dir,
+            committer: publication.committer,
+            gitOptions: publication.gitOptions,
+            writeAndStage: () => this.writeAndStageItem(publication),
+            commitMessage: itemCommitMessage,
+        };
     }
 
-    /** Point the checkout's branch back at `anchor`, the commit it was on before the item was written. */
-    private async takeBackCommit(
-        publication: ItemPublication,
-        anchor: string | null,
-    ): Promise<void> {
-        if (anchor === null) {
-            return;
-        }
-        try {
-            const branch = await this.gitFacade.getCurrentBranch(
-                publication.provider,
-                publication.dir,
-            );
-            if (branch) {
-                await this.gitFacade.resetBranchTo(
-                    publication.provider,
-                    publication.dir,
-                    branch,
-                    anchor,
-                );
-            }
-        } catch (error) {
-            this.logger.warn(
-                `Could not take back the unpublished commit in ${publication.dir}: ${getErrorMessage(error)}`,
-            );
-        }
-    }
-
-    /** Write the item to its own slug, with its markdown, then commit and push it. */
-    private async commitAndPushItem(publication: ItemPublication): Promise<WrittenItem> {
+    private async writeAndStageItem(publication: ItemPublication): Promise<WrittenItem> {
         const written = await this.writeItemFiles(publication);
         await this.gitFacade.add(publication.provider, publication.dir, '.');
-        await this.gitFacade.commit(
-            publication.provider,
-            publication.dir,
-            `Add ${written.item.name}`,
-            publication.committer,
-        );
-        await this.gitFacade.push({ dir: publication.dir }, publication.gitOptions);
         return written;
     }
 
@@ -409,11 +361,12 @@ export class ItemSubmissionService {
                     workId: work.id,
                 },
             };
+            const change = this.itemChange(publication);
             let written: WrittenItem;
             if (shouldCreatePR) {
-                written = await this.commitAndPushItem(publication);
+                written = await commitAndPushOnce(this.gitFacade, change);
             } else {
-                written = await this.publishOnDefaultBranch(publication);
+                written = await commitAndPushChange(this.gitFacade, change);
             }
             const { item: itemWithMarkdown, replaced } = written;
 
