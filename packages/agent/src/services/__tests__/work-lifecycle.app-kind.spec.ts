@@ -818,9 +818,9 @@ describe('deleteWork — every other kind keeps the behaviour it had', () => {
         expect(result.status).toBe('success');
         expect(result.deleted_repositories).toEqual([]);
         expect(result.kept_repositories).toEqual([
-            'acme/best-tools-data',
-            'acme/best-tools',
-            'acme/best-tools-website',
+            { repository: 'acme/best-tools-data', reason: 'not_proven' },
+            { repository: 'acme/best-tools', reason: 'not_proven' },
+            { repository: 'acme/best-tools-website', reason: 'not_proven' },
         ]);
         expect(result.message).toContain('acme/best-tools-website (kept: this Work has no record');
     });

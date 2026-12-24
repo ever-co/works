@@ -76,6 +76,8 @@ export interface WebsiteRepositoryDeletionDecision {
     readonly reason?: string;
     /** GitHub answers no repository under that name: there may be nothing left to delete. */
     readonly unanswered?: boolean;
+    /** Another Work of this database, of any account, names the repository. */
+    readonly usedByAnotherWork?: boolean;
 }
 
 export type ExistingWebsiteRepositoryDecision =
@@ -177,7 +179,7 @@ export async function decideRecordedRepositoryDeletion(
         return keep(`the other Works naming it could not be listed (${failureCode(error)})`);
     }
     if (others.length > 0) {
-        return keep(`${others.length} other Work(s) name it`);
+        return { ...keep(`${others.length} other Work(s) name it`), usedByAnotherWork: true };
     }
 
     let identity: GitRepositoryIdentity | null;

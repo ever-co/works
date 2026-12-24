@@ -41,7 +41,7 @@ import { WebsiteGeneratorService } from '@src/generators/website-generator/websi
 import { WebsiteUpdateService } from '@src/generators/website-generator/website-update.service';
 import { CreateWorkDto } from '@src/dto/create-work.dto';
 import { UpdateWorkDto } from '@src/dto';
-import { DeleteWorkDto, DeleteWorkResponseDto } from '@src/items-generator/dto';
+import { DeleteWorkDto, DeleteWorkResponseDto, KeptRepositoryDto } from '@src/items-generator/dto';
 import {
     type MarkdownReadmeConfig,
     normalizeCreateWorkKind,
@@ -123,10 +123,12 @@ import { assertNotAppWork } from '@src/works/app-work-guard';
 import {
     contentRepositoryTarget,
     decideContentRepositoryDeletion,
+    isInOrganization,
     type ContentRepositoryRole,
 } from '@src/works/content-repository-ownership';
 import {
     decideWebsiteRepositoryDeletion,
+    hasWebsiteRepositoryReservation,
     type WebsiteRepositoryDeletionDecision,
     type WebsiteRepositoryOwnershipReads,
 } from '@src/works/website-repository-ownership';
@@ -3016,14 +3018,14 @@ export class WorkLifecycleService {
         // remains and why"). Empty for every kind that deletes everything it was
         // asked for, so their message is byte-identical to before.
         const keptNotes: string[] = [];
-        // The ones among them nothing proves to be this Work's alone (`kept_repositories`).
-        const unprovenRepositories: string[] = [];
+        // The ones among them that were asked for and could have been deleted (`kept_repositories`).
+        const keptRepositories: KeptRepositoryDto[] = [];
         const keepContentRepository = (decision: WebsiteRepositoryDeletionDecision): void => {
             if (decision.unanswered) {
                 return;
             }
             keptNotes.push(`${decision.target.fullName} (kept: ${decision.reason})`);
-            unprovenRepositories.push(decision.target.fullName);
+            keptRepositories.push(keptRepository(decision));
         };
 
         // APW-01 T39 (FR-37 … FR-40b, Resolution R-15) — the App Work delete
@@ -3161,10 +3163,8 @@ export class WorkLifecycleService {
                     `${work.getRepoOwner('website')}/${work.getWebsiteRepo()} ` +
                         `(${websiteRoleRemoval.keepBecause})`,
                 );
-                if (websiteRoleRemoval.unproven) {
-                    unprovenRepositories.push(
-                        `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
-                    );
+                if (websiteRoleRemoval.kept) {
+                    keptRepositories.push(websiteRoleRemoval.kept);
                 }
             }
 
@@ -3185,7 +3185,7 @@ export class WorkLifecycleService {
                         keptNotes,
                     ),
                     deleted_repositories: deletedRepositories,
-                    ...keptRepositoriesField(unprovenRepositories),
+                    ...keptRepositoriesField(keptRepositories),
                 };
             }
 
@@ -3255,7 +3255,7 @@ export class WorkLifecycleService {
                     keptNotes,
                 ),
                 deleted_repositories: deletedRepositories,
-                ...keptRepositoriesField(unprovenRepositories),
+                ...keptRepositoriesField(keptRepositories),
             };
         } catch (error) {
             rethrowAsNormalized(error, this.logger, 'deleting work', {
@@ -3696,7 +3696,7 @@ export class WorkLifecycleService {
     private async websiteRepositoryRemoval(
         work: Work,
         dto: DeleteWorkDto,
-    ): Promise<{ remove: boolean; keepBecause?: string; unproven?: boolean }> {
+    ): Promise<{ remove: boolean; keepBecause?: string; kept?: KeptRepositoryDto }> {
         const removal = this.websiteRoleRemoval(work, dto);
         if (!removal.remove || isAppWorkKind(work.kind) || !hasRepositoryRole(work, 'website')) {
             return removal;
@@ -3714,11 +3714,13 @@ export class WorkLifecycleService {
                 `Work ${work.id}: kept website repository ${decision.target.fullName}: ${decision.reason}`,
             ),
         );
-        return {
-            remove: false,
-            keepBecause: `kept: ${decision.reason}`,
-            unproven: !decision.unanswered,
-        };
+        const keepBecause = `kept: ${decision.reason}`;
+        // A reserved name without an id: this Work never made a website repository.
+        const neverMade = hasWebsiteRepositoryReservation(work);
+        if (neverMade || decision.unanswered) {
+            return { remove: false, keepBecause };
+        }
+        return { remove: false, keepBecause, kept: keptRepository(decision) };
     }
 
     /**
@@ -3844,9 +3846,21 @@ function withDeleteNotes(base: string, notes: string[]): string {
 
 /** Absent when every repository asked for was deleted, so that answer keeps its shape. */
 function keptRepositoriesField(
-    repositories: string[],
+    repositories: KeptRepositoryDto[],
 ): Pick<DeleteWorkResponseDto, 'kept_repositories'> {
     return repositories.length > 0 ? { kept_repositories: repositories } : {};
+}
+
+/** A repository that stays, with the reason the person is told. */
+function keptRepository(decision: WebsiteRepositoryDeletionDecision): KeptRepositoryDto {
+    const repository = decision.target.fullName;
+    if (decision.usedByAnotherWork) {
+        return { repository, reason: 'used_by_another_work' };
+    }
+    if (isInOrganization(decision.target, config.everWorks.git.getOrg())) {
+        return { repository, reason: 'platform_storage' };
+    }
+    return { repository, reason: 'not_proven' };
 }
 
 /** Whether the `data` and `work` roles resolve to one repository (Ever Works Git storage). */

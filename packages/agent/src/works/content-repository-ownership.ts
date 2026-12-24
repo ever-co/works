@@ -160,6 +160,12 @@ async function answersNothing(
     }
 }
 
+/** Whether a repository lives in the platform's own organization, where no person can delete it. */
+export function isInOrganization(target: WebsiteRepositoryTarget, organization: string): boolean {
+    const name = organization.trim().toLowerCase();
+    return name !== '' && target.owner.toLowerCase() === name;
+}
+
 function sameFullName(recorded: string | null | undefined, fullName: string): boolean {
     return (recorded ?? '').trim().toLowerCase() === fullName.toLowerCase();
 }

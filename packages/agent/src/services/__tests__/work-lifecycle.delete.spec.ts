@@ -326,7 +326,9 @@ describe('WorkLifecycleService.deleteWork — the data and main repositories go 
         expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
         expect(result.status).toBe('success');
         expect(result.deleted_repositories).toEqual([]);
-        expect(result.kept_repositories).toEqual(['marie/recipes-data']);
+        expect(result.kept_repositories).toEqual([
+            { repository: 'marie/recipes-data', reason: 'not_proven' },
+        ]);
         expect(result.message).toContain(
             'Kept: marie/recipes-data (kept: nothing records that this Work created it, you can delete it on GitHub yourself).',
         );
@@ -351,7 +353,9 @@ describe('WorkLifecycleService.deleteWork — the data and main repositories go 
         expect(mocks.dataGenerator.removeRepository).toHaveBeenCalledTimes(1);
         expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
         expect(result.deleted_repositories).toEqual(['marie/bakery-data']);
-        expect(result.kept_repositories).toEqual(['marie/bakery']);
+        expect(result.kept_repositories).toEqual([
+            { repository: 'marie/bakery', reason: 'not_proven' },
+        ]);
     });
 
     it('keeps both when another Work names them', async () => {
@@ -367,7 +371,10 @@ describe('WorkLifecycleService.deleteWork — the data and main repositories go 
             'best-tools',
             'w-dir',
         );
-        expect(result.kept_repositories).toEqual(['acme/best-tools-data', 'acme/best-tools']);
+        expect(result.kept_repositories).toEqual([
+            { repository: 'acme/best-tools-data', reason: 'used_by_another_work' },
+            { repository: 'acme/best-tools', reason: 'used_by_another_work' },
+        ]);
     });
 
     it('keeps both when GitHub answers another repository under the name', async () => {
@@ -521,11 +528,25 @@ describe('WorkLifecycleService.deleteWork — the website repository goes only w
         expect(result.message).toContain(
             'Kept: ever-works-cloud/tools-website (kept: this Work has no record of creating it',
         );
+        expect(result.kept_repositories).toEqual([
+            { repository: 'ever-works-cloud/tools-website', reason: 'platform_storage' },
+        ]);
         expect(warn).toHaveBeenCalledWith(
             expect.stringContaining(
                 'Work w-managed-site: kept website repository ever-works-cloud/tools-website: this Work has no record',
             ),
         );
+    });
+
+    it('says nothing on the screen about a reserved name it never made a website under', async () => {
+        const { service, mocks } = makeService(
+            managedWork({ websiteRepositoryFullName: 'ever-works-cloud/tools-website' }),
+        );
+
+        const result = await service.deleteWork('w-managed-site', WEBSITE_ONLY, user);
+
+        expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(result).not.toHaveProperty('kept_repositories');
     });
 
     it('keeps it when another Work of this database names it', async () => {
@@ -542,6 +563,9 @@ describe('WorkLifecycleService.deleteWork — the website repository goes only w
         expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
         expect(mocks.gitFacade.getRepositoryIdentity).not.toHaveBeenCalled();
         expect(result.message).toContain('(kept: 1 other Work(s) name it)');
+        expect(result.kept_repositories).toEqual([
+            { repository: 'ever-works-cloud/tools-website', reason: 'used_by_another_work' },
+        ]);
     });
 
     it('keeps it when GitHub answers another repository under that name', async () => {
