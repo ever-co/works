@@ -2,6 +2,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import git from 'isomorphic-git';
+import * as yaml from 'yaml';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
@@ -124,6 +125,15 @@ describe('An item article across an account import and the next export, in a rea
         const items = await exportedItems();
         expect(items).toHaveLength(1);
         expect(items[0].markdown).toBe(ARTICLE);
+    });
+
+    it('writes an imported article to the yml and to its own file, as the generator does', async () => {
+        await importItems([atlas(ARTICLE)]);
+
+        const itemDir = path.join(dir, 'data', 'atlas');
+        const yml = yaml.parse(fs.readFileSync(path.join(itemDir, 'atlas.yml'), 'utf-8'));
+        expect(yml.markdown).toBe(ARTICLE);
+        expect(fs.readFileSync(path.join(itemDir, 'atlas.md'), 'utf-8')).toBe(ARTICLE);
     });
 
     it('exports an item an earlier import wrote with its article only in its own file', async () => {

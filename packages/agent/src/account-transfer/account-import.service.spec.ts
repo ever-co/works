@@ -1970,10 +1970,10 @@ describe('AccountImportService', () => {
             expect(data.writeTags).toHaveBeenCalledWith([{ id: 't1', name: 'T' }]);
             expect(data.writeCollections).toHaveBeenCalledWith([{ id: 'col1', name: 'Col' }]);
 
-            // Item: markdown is stripped from the data write and re-written separately
-            expect(data.writeItem).toHaveBeenCalledWith(expect.objectContaining({ name: 'A' }));
-            const itemCallArg = data.writeItem.mock.calls[0][0];
-            expect(itemCallArg.markdown).toBeUndefined();
+            // Item: the article goes to the yml and to its own file, as the generator writes it
+            expect(data.writeItem).toHaveBeenCalledWith(
+                expect.objectContaining({ name: 'A', markdown: '# md' }),
+            );
             expect(data.writeItemMarkdown).toHaveBeenCalledWith(expect.anything(), '# md');
 
             // Comparison: same markdown-strip pattern

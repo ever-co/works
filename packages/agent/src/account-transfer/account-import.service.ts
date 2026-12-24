@@ -1399,11 +1399,12 @@ export class AccountImportService {
                         );
                         continue;
                     }
+                    // The article goes to the yml and to <slug>.md, as the generator and
+                    // a submitted item write it.
                     await data.createItemDir(item as any);
-                    const { markdown, ...itemData } = item;
-                    await data.writeItem(itemData as any);
-                    if (markdown) {
-                        await data.writeItemMarkdown(item as any, markdown);
+                    await data.writeItem(item as any);
+                    if (item.markdown) {
+                        await data.writeItemMarkdown(item as any, item.markdown);
                     }
                 }
             }
