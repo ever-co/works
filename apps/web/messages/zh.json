@@ -14,8 +14,8 @@
             "oauth": {
                 "missingCode": "缺少授权码。请再次尝试登录。",
                 "invalidState": "无效的授权状态。请再次尝试登录。",
-                "unsupportedProvider": "不支持此身份验证提供程序。",
-                "providerConflict": "此提供程序帐户已链接到另一个用户。如果这是意外情况，请使用其他帐户或联系支持。",
+                "unsupportedProvider": "不支持此身份验证提供商。",
+                "providerConflict": "此提供商帐户已链接到另一个用户。如果这是意外情况，请使用其他帐户或联系支持。",
                 "existingAccountUnverified": "使用此电子邮件地址的帐户已存在，但该邮箱从未经过验证，因此我们无法将此次登录与该帐户关联。如果该帐户是您创建的，请使用当时的方式登录。如果不是，请联系支持。",
                 "callbackFailed": "无法完成身份验证。请重试。"
             },
@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "您的套餐已没有空余席位。已创建的智能体可以开始工作了。如果套餐由其他人付费，请让对方添加席位。",
             "noSeatsTitle": "您的套餐没有空余席位",
             "noSeatsBody": "没有创建任何内容。您的套餐需要更多席位。如果套餐由其他人付费，请让对方添加席位。",
+            "heldElsewhereTitle": "这些角色都已有人负责",
+            "heldElsewhereBody": "没有创建任何智能体。上方每一行都写明了已在负责这项工作的智能体。",
             "backToTeam": "返回我的团队",
             "finishNow": "完成设置",
             "failedTitle": "无法设置您的智能体",
@@ -714,7 +716,11 @@
                 "noSeat": "您的套餐席位不足",
                 "permissionDenied": "您没有添加智能体的权限",
                 "timedOut": "耗时过长，请重试",
-                "unknown": "我们这边出了问题"
+                "unknown": "我们这边出了问题",
+                "filledInPersonal": "已由你个人工作区中的<agent>{name}</agent>负责",
+                "filledInOrganization": "已由{organization}中的<agent>{name}</agent>负责",
+                "filledInOtherOrganization": "已由其他组织中的{name}负责",
+                "filledByArchivedAgent": "已由已归档的<agent>{name}</agent>负责"
             }
         },
         "introduction": {
@@ -1683,7 +1689,7 @@
                 "open": "进行中",
                 "subtitle": "智能体从运行中记住的内容 — 与上传的文档相互独立。",
                 "title": "智能体记忆",
-                "unavailable": "未启用智能体记忆提供程序。",
+                "unavailable": "未启用智能体记忆提供商。",
                 "unavailableHint": "如需使用，请在“{plugins}”页面启用一个智能体记忆插件。"
             },
             "review": {
@@ -4042,7 +4048,7 @@
                 },
                 "buildItYourself": "自行搭建",
                 "buildItYourselfHint": "从一个智能体开始，按照上面的步骤操作。剧本的一步式设置即将推出。",
-                "providedContentNote": "剧本文字来自其目录提供方，并按提供方的原文显示。"
+                "providedContentNote": "剧本文字来自其目录提供商，并按提供商的原文显示。"
             },
             "pagination": {
                 "showing": "显示 {from}–{to} / {total}",
@@ -4808,7 +4814,7 @@
                     "identityUnlinked": "已解除关联身份",
                     "logout": "退出登录",
                     "delegatedAccess": "委托访问",
-                    "identityProviderConfigChanged": "已配置身份提供方",
+                    "identityProviderConfigChanged": "已配置身份提供商",
                     "appChange": "应用变更",
                     "agentCreated": "智能体已创建",
                     "agentArchived": "智能体已归档",
@@ -8050,7 +8056,7 @@
                         "notConfigured": "未配置"
                     },
                     "providers": {
-                        "title": "下次运行的活动提供程序",
+                        "title": "下次运行的活动提供商",
                         "sessionBudget": "每个会话的预算：{amount}"
                     },
                     "billing": {
@@ -8200,12 +8206,12 @@
                 },
                 "aiModel": {
                     "title": "AI 模型",
-                    "provider": "提供程序",
+                    "provider": "提供商",
                     "model": "模型",
                     "default": "默认",
                     "defaultSuffix": "(默认)",
                     "loadingModels": "加载模型中...",
-                    "providerDefault": "提供程序默认",
+                    "providerDefault": "提供商默认",
                     "extendedAnalysisLabel": "扩展分析",
                     "extendedAnalysisDescription": "为每个比较生成深入的深度分析"
                 },
@@ -8361,7 +8367,7 @@
                 "dataRepo": "数据仓库",
                 "websiteRepo": "Work 仓库",
                 "mainRepo": "{provider} 仓库",
-                "gitProvider": "Git 提供程序",
+                "gitProvider": "Git 提供商",
                 "organization": "组织",
                 "created": "创建时间",
                 "lastUpdated": "最后更新",
@@ -8371,7 +8377,7 @@
                 "customOverwrite": "自定义（覆盖）",
                 "yes": "是",
                 "no": "否",
-                "deployProvider": "部署提供程序",
+                "deployProvider": "部署提供商",
                 "notConnected": "未连接",
                 "notConfigured": "未配置",
                 "viewSite": "查看站点",
@@ -8900,7 +8906,7 @@
                 "modelOverride": "AI 模型覆盖",
                 "modelOverridePlaceholder": "例如 openai/gpt-6.1-sol 或 openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "可选。默认使用导入或之前的模型，除非在此处覆盖。",
-                "modelOverrideUnavailable": "请先选择一个已配置的 AI 提供方，以便从可用列表中选择模型。",
+                "modelOverrideUnavailable": "请先选择一个已配置的 AI 提供商，以便从可用列表中选择模型。",
                 "websiteTemplateHelperText": "选择首次创建 Work 仓库时将使用的 Work 模板。",
                 "websiteTemplateLockedHelperText": "模板选择在首次网站生成后被锁定。",
                 "recommended": "推荐",
@@ -10933,7 +10939,7 @@
                     "works_yml_not_writable": "Ever Works 无法在不重写整个文件的情况下更新 .works/works.yml，因此保留了该文件原样。此 Work 的活动中列出了需要手动进行的更改：请在文件中进行该更改，然后重试。",
                     "works_yml_other_kind": ".works/works.yml 已声明了其他类型的 Work。请设置 kind: app 或删除该文件，然后重试。",
                     "push_rejected": "GitHub 一直拒绝添加 .works/works.yml 的提交。",
-                    "provider_unsupported": "此仓库的 Git 提供方无法自动设置。",
+                    "provider_unsupported": "此仓库的 Git 提供商无法自动设置。",
                     "too_large_for_private_copy": "该仓库过大，无法创建私有副本。请改为创建复刻。",
                     "uses_lfs": "该仓库使用了 Git LFS，私有副本无法携带。请改为创建复刻。",
                     "other": "设置仓库时出现问题。"
@@ -11193,7 +11199,7 @@
                     "commitNotReachable": "该提交不在被跟踪的分支上。",
                     "nothingToBuild": "此 App Work 运行的是已发布的镜像，因此无需构建。",
                     "notCancellable": "此构建已完成，因此无法取消。",
-                    "providerUnavailable": "目前没有可用的构建提供方。请稍后再试。",
+                    "providerUnavailable": "目前没有可用的构建提供商。请稍后再试。",
                     "startFailed": "无法启动构建。请重试。",
                     "cancelFailed": "无法取消此构建。请重试。",
                     "detailFailed": "无法加载此构建。请重试。"
@@ -11905,7 +11911,7 @@
                     "healthy": "备份：上次完成于 {time}",
                     "overdue": "备份：已逾期——上次完成于 {time}",
                     "failing": "备份：上次尝试失败",
-                    "external": "备份：由您的 {kind} 提供方管理",
+                    "external": "备份：由您的 {kind} 提供商管理",
                     "unknown": "备份：无法检查"
                 },
                 "reasons": {
@@ -11927,7 +11933,7 @@
                     "sizeShrinkRefused": "依赖的存储无法缩小。如需更小的存储，请先删除其数据。",
                     "relayIneligible": "此应用无法使用 Ever Works 邮件中继。",
                     "relaySuspended": "Ever Works 邮件中继已暂停。",
-                    "providerNotSupported": "该提供方无法提供此依赖。",
+                    "providerNotSupported": "该提供商无法提供此依赖。",
                     "dependencyNotDeclared": "应用规范未声明此依赖。",
                     "confirmationMismatch": "您输入的名称不匹配。",
                     "deleteInProgress": "此依赖的数据已在删除中。",
@@ -13363,7 +13369,7 @@
             "expandChat": "以整页打开",
             "dockChat": "在页面旁显示 Ever SI",
             "openPanel": "打开 Ever SI",
-            "providersError": "无法加载 AI 提供方。Ever SI 可能无法正确回答。",
+            "providersError": "无法加载 AI 提供商。Ever SI 可能无法正确回答。",
             "providerNotConfigured": "此提供商未配置。请在插件中设置。",
             "editMessage": "编辑消息",
             "saveEdit": "保存并提交",
@@ -13467,7 +13473,7 @@
                 "failed": "上传失败"
             },
             "dictation": {
-                "provider": "语音提供程序",
+                "provider": "语音提供商",
                 "providerAuto": "自动",
                 "start": "语音输入",
                 "stop": "停止录音",
@@ -14284,9 +14290,9 @@
             "noInstalledPlugins": "未安装插件。请访问插件设置安装插件。",
             "noPlugins": "没有可用的插件",
             "showAllPlugins": "显示所有插件",
-            "capabilityProviders": "能力提供者",
+            "capabilityProviders": "能力提供商",
             "capabilityProvidersDescription": "选择为该 Work 提供每个能力的插件",
-            "noProvidersAvailable": "没有可用的提供者",
+            "noProvidersAvailable": "没有可用的提供商",
             "categories": {
                 "git": "Git",
                 "deployment": "部署",
@@ -14982,7 +14988,7 @@
                 "workNone": "全组织（不关联 Work）",
                 "workHint": "将会议指向某个 Work，或保留为全组织。",
                 "sourceUrl": "录制文件链接（可选）",
-                "externalId": "提供方会议 ID（可选）",
+                "externalId": "提供商会议 ID（可选）",
                 "externalIdHint": "用于在连接器日后同步同一会议时避免重复。",
                 "participants": "参与者",
                 "transcript": "转录内容（可选）",
@@ -15026,7 +15032,7 @@
             "summary": {
                 "generating": "正在生成摘要…",
                 "generatingHint": "正在阅读转录内容并撰写摘要，通常需要几秒钟。",
-                "notGenerated": "未为此转录内容生成摘要。请启用 AI 提供方，然后重新附加转录内容再试一次。",
+                "notGenerated": "未为此转录内容生成摘要。请启用 AI 提供商，然后重新附加转录内容再试一次。",
                 "noTranscript": "附加转录内容即可生成摘要。"
             },
             "transcript": {
@@ -15043,7 +15049,7 @@
                 "duration": "时长",
                 "work": "Work",
                 "orgWide": "全组织",
-                "externalId": "提供方 ID",
+                "externalId": "提供商 ID",
                 "createdAt": "记录于",
                 "participants": "参与者",
                 "noParticipants": "未记录任何参与者。"

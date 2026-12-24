@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Planınızda boş koltuk kalmadı. Oluşturduğumuz ajanlar çalışmaya hazır. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
             "noSeatsTitle": "Planınızda boş koltuk yok",
             "noSeatsBody": "Hiçbir şey oluşturulmadı. Planınızın daha fazla koltuğa ihtiyacı var. Ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
+            "heldElsewhereTitle": "Bu rollerin hepsi zaten dolu",
+            "heldElsewhereBody": "Hiç ajan oluşturulmadı. Yukarıdaki her satır, bu işi zaten hangi ajanın yaptığını gösteriyor.",
             "backToTeam": "Ekibime dön",
             "finishNow": "Kurulumu tamamla",
             "failedTitle": "Ajanlarınızı kuramadık",
@@ -714,7 +716,11 @@
                 "noSeat": "Planınızda yeterli koltuk yok",
                 "permissionDenied": "Ajan ekleme izniniz yok",
                 "timedOut": "Çok uzun sürdü, tekrar deneyin",
-                "unknown": "Bizim tarafımızda bir sorun oluştu"
+                "unknown": "Bizim tarafımızda bir sorun oluştu",
+                "filledInPersonal": "Bu işi kişisel çalışma alanınızdaki <agent>{name}</agent> zaten yapıyor",
+                "filledInOrganization": "Bu işi {organization} içindeki <agent>{name}</agent> zaten yapıyor",
+                "filledInOtherOrganization": "Bu işi başka bir kuruluştaki {name} zaten yapıyor",
+                "filledByArchivedAgent": "Bu işi arşivlenmiş <agent>{name}</agent> zaten yapıyor"
             }
         },
         "introduction": {

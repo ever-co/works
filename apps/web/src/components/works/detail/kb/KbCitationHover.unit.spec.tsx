@@ -141,7 +141,7 @@ describe('KbCitationHover', () => {
             'The voice is friendly',
         );
         const link = screen.getByTestId('kb-citation-popover-link') as HTMLAnchorElement;
-        expect(link.getAttribute('href')).toBe('/works/work-1/kb/brand/voice');
+        expect(link.getAttribute('href')).toBe('/works/work-1/kb/brand/voice.md');
     });
 
     it('shows missing state when the proxy returns `{ document: null }`', async () => {

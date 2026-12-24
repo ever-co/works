@@ -2,6 +2,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import * as fs from 'node:fs';
 import * as crypto from 'node:crypto';
+import type { Socket } from 'node:net';
 import git from 'isomorphic-git';
 import { Agent as HttpAgent } from 'node:http';
 import { Agent as HttpsAgent } from 'node:https';
@@ -53,8 +54,25 @@ const GIT_HTTP_TIMEOUT_MS = Number(process.env.GIT_HTTP_TIMEOUT_MS ?? 300_000);
  */
 export const ADD_ALL_BATCH_SIZE = 500;
 
-const gitHttpAgent = new HttpAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS });
-const gitHttpsAgent = new HttpsAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS });
+/**
+ * Makes `GIT_HTTP_TIMEOUT_MS` hold on a connection that is used again, too.
+ *
+ * While a connection waits for its next request, Node lowers its deadline to the keep-alive time the server
+ * announced, less one second, and does not raise it when the next request takes the connection. After
+ * `Keep-Alive: timeout=5` a push had four seconds to be answered, then counted as timed out and went out
+ * again. Only the connection in use gets our deadline back: a waiting one still closes before the server does.
+ */
+function keepTimeoutOnReuse<GitAgent extends HttpAgent>(agent: GitAgent): GitAgent {
+	const reuseSocket = agent.reuseSocket.bind(agent);
+	agent.reuseSocket = (socket, request) => {
+		reuseSocket(socket, request);
+		(socket as Socket).setTimeout(GIT_HTTP_TIMEOUT_MS || 0);
+	};
+	return agent;
+}
+
+const gitHttpAgent = keepTimeoutOnReuse(new HttpAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS }));
+const gitHttpsAgent = keepTimeoutOnReuse(new HttpsAgent({ keepAlive: true, timeout: GIT_HTTP_TIMEOUT_MS }));
 
 /**
  * Drop-in replacement for the raw `isomorphic-git/http/node` client that injects the agents above.
@@ -405,13 +423,31 @@ export class GitOperations implements IGitOperations {
 	 * A checkout that holds a ref under `refs/remotes/origin/` did see commits of the repository, by a clone or
 	 * a push. If the repository is empty now, it was deleted and made again under the same name, and the pull
 	 * keeps failing so that `cloneOrPull` drops the old checkout instead of pushing its files into the new one.
+	 *
+	 * A folder without a HEAD is no checkout at all: a clone that failed, of a repository read before it
+	 * existed, leaves its folder behind. The pull keeps failing there too, so that it is cloned again: kept, no
+	 * commit could ever be made in it.
 	 */
 	private async hadNothingToPull(dir: string, url: string, auth: GitAuth): Promise<boolean> {
+		if (!(await this.hasHead(dir))) {
+			return false;
+		}
 		const seenRemoteRefs = await git.listRefs({ fs, dir, filepath: 'refs/remotes/origin' });
 		if (seenRemoteRefs.length > 0) {
 			return false;
 		}
 		return this.remoteHasNoRefs(url, auth);
+	}
+
+	/** Whether the checkout in `dir` has a HEAD, one that names a branch without a commit yet included. */
+	private async hasHead(dir: string): Promise<boolean> {
+		try {
+			// Depth 2 stops at the branch HEAD names instead of following it to a commit.
+			await git.resolveRef({ fs, dir, ref: 'HEAD', depth: 2 });
+			return true;
+		} catch {
+			return false;
+		}
 	}
 
 	/**
