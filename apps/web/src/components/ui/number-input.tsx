@@ -6,7 +6,7 @@ import { NumberChoice } from '@/components/ui/number-choice';
 import { useNumberValue, type FieldNumber } from '@/lib/hooks/use-number-value';
 import { cn } from '@/lib/utils/cn';
 
-type NumberProp = 'type' | 'value' | 'min' | 'max' | 'onChange' | 'onBlur' | 'onStep';
+type NumberProp = 'type' | 'value' | 'min' | 'max' | 'step' | 'onChange' | 'onBlur' | 'onStep';
 
 interface NumberInputProps extends Omit<InputProps, NumberProp> {
     value: unknown;
@@ -14,6 +14,8 @@ interface NumberInputProps extends Omit<InputProps, NumberProp> {
     fallback?: unknown;
     min?: number;
     max?: number;
+    /** What one step of the arrows adds. */
+    step?: number;
     /** The field takes no decimals. */
     isWhole?: boolean;
     /**
@@ -30,13 +32,23 @@ export function NumberInput({
     fallback,
     min,
     max,
+    step,
     isWhole,
     staysInside,
     onChange,
     className,
     ...input
 }: NumberInputProps) {
-    const draft = useNumberValue({ value, fallback, min, max, isWhole, staysInside, onChange });
+    const draft = useNumberValue({
+        value,
+        fallback,
+        min,
+        max,
+        step,
+        isWhole,
+        staysInside,
+        onChange,
+    });
 
     const takeKey = (event: KeyboardEvent<HTMLInputElement>) => {
         draft.field.onKeyDown(event);

@@ -7,7 +7,7 @@ import type {
     RosterProvisionRecord,
     RosterProvisionState,
 } from '@ever-works/contracts/api';
-import { AgentStatus } from '../entities/agent.entity';
+import { AgentStatus, type Agent } from '../entities/agent.entity';
 import type { OwnershipScope } from '../database/ownership-scope';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { AgentCollaboratorRepository } from '../database/repositories/agent-collaborator.repository';
@@ -260,6 +260,7 @@ export class RosterProvisioningService {
         deadline: number,
     ): Promise<RosterLaneResult> {
         let lastReason: LaneFailureReason = 'unknown';
+        let earlierAttemptTimedOut = false;
 
         for (let attempt = 1; attempt <= ROSTER_PROVISION_LIMITS.attemptsPerLane; attempt += 1) {
             if (Date.now() >= deadline) {
@@ -269,12 +270,7 @@ export class RosterProvisioningService {
                 const created = await this.withTimeout(
                     this.createWithFreeName(input, scope, lane.requestedName, spec),
                 );
-                return {
-                    ...lane,
-                    outcome: 'created',
-                    agentId: created.id,
-                    finalName: created.name === lane.requestedName ? null : created.name,
-                };
+                return createdLane(lane, created);
             } catch (error) {
                 if (isSeatLimitError(error)) {
                     // The plan is out of seats. This lane and every lane
@@ -285,6 +281,17 @@ export class RosterProvisioningService {
                 if (error instanceof NameUnavailableError) {
                     return { ...lane, outcome: 'failed', failureReason: 'nameUnavailable' };
                 }
+                if (error instanceof LaneFilledError) {
+                    // An attempt given up after its time can still go
+                    // through: its Agent then holds the lane, as a draft
+                    // in this workspace. It is this run's own, so it gets
+                    // its skills and starts like any created Agent.
+                    const madeBySlowAttempt =
+                        earlierAttemptTimedOut && isDraftInWorkspace(error.holder, scope);
+                    if (madeBySlowAttempt) return createdLane(lane, error.holder);
+                    return filledLane(lane, scope, error.holder);
+                }
+                if (error instanceof AttemptTimeoutError) earlierAttemptTimedOut = true;
                 lastReason = error instanceof AttemptTimeoutError ? 'timedOut' : 'unknown';
                 this.logger.warn(
                     `Roster lane "${lane.laneKey}" attempt ${attempt} failed: ${describe(error)}`,
@@ -322,14 +329,17 @@ export class RosterProvisioningService {
                 );
                 return { id: created.id, name: created.name };
             } catch (error) {
-                if (error instanceof ConflictException) continue;
-                // The partial unique index on (userId, lane) rejecting the
-                // insert means somebody filled this lane between our read
-                // and our write. That is "already filled", not a failure —
-                // rethrow as a conflict so the caller reuses rather than
-                // retries into the same wall.
-                if (isLaneTakenError(error)) throw new ConflictException('Lane already filled.');
-                throw error;
+                const refused = error instanceof ConflictException || isLaneTakenError(error);
+                if (!refused) throw error;
+                // `uq_agents_user_lane` gives a person one Agent per lane in
+                // all their workspaces, archived ones included, and the
+                // create reports its refusal as a taken name. Another name
+                // is worth trying only while nothing holds the lane.
+                const holder = await this.agentRepository.findLaneHolder(
+                    input.userId,
+                    spec.laneKey,
+                );
+                if (holder) throw new LaneFilledError(holder);
             }
         }
         throw new NameUnavailableError(requestedName);
@@ -601,6 +611,14 @@ class NameUnavailableError extends Error {
     }
 }
 
+/** Another Agent of the person holds the lane. */
+class LaneFilledError extends Error {
+    constructor(readonly holder: Agent) {
+        super(`Agent ${holder.id} already fills the "${holder.lane}" lane.`);
+        this.name = 'RosterLaneFilledError';
+    }
+}
+
 /** One create attempt ran past its ceiling. */
 class AttemptTimeoutError extends Error {
     constructor() {
@@ -633,6 +651,54 @@ function terminalState(lanes: readonly RosterLaneResult[]): RosterProvisionState
  */
 function isSeatLimitError(error: unknown): boolean {
     return error instanceof Error && error.name === 'SeatLimitExceededError';
+}
+
+function createdLane(
+    lane: RosterLaneResult,
+    created: { id: string; name: string },
+): RosterLaneResult {
+    return {
+        ...lane,
+        outcome: 'created',
+        agentId: created.id,
+        finalName: created.name === lane.requestedName ? null : created.name,
+    };
+}
+
+function isInWorkspace(holder: Agent, scope: OwnershipScope): boolean {
+    const holderOrganizationId = holder.organizationId ?? null;
+    return holderOrganizationId === (scope.organizationId ?? null);
+}
+
+function isDraftInWorkspace(holder: Agent, scope: OwnershipScope): boolean {
+    const isDraft = holder.status === AgentStatus.DRAFT;
+    return isDraft && isInWorkspace(holder, scope);
+}
+
+/**
+ * The lane an Agent of the person already fills. Working in this workspace,
+ * it is this lane's Agent: a run beside this one made it after the read of
+ * held lanes. Archived or in another workspace, the person cannot see it
+ * from here, so the lane names it.
+ */
+function filledLane(
+    lane: RosterLaneResult,
+    scope: OwnershipScope,
+    holder: Agent,
+): RosterLaneResult {
+    const isArchived = holder.status === AgentStatus.ARCHIVED;
+    if (isInWorkspace(holder, scope) && !isArchived) {
+        return { ...lane, outcome: 'reused', agentId: holder.id };
+    }
+    const filledBy = {
+        agentId: holder.id,
+        name: holder.name,
+        organizationId: holder.organizationId ?? null,
+    };
+    if (isArchived) {
+        return { ...lane, outcome: 'failed', failureReason: 'filledByArchivedAgent', filledBy };
+    }
+    return { ...lane, outcome: 'failed', failureReason: 'filledInOtherWorkspace', filledBy };
 }
 
 /** The partial unique index on `(userId, lane)` rejected the insert. */

@@ -107,11 +107,23 @@ export function navigateToWorkspaceDashboard(
     scope: WorkspaceScope,
     location: WorkspaceLocation = currentLocation(),
 ): void {
+    navigateToWorkspacePage(scope, '/dashboard', location);
+}
+
+/**
+ * {@link navigateToWorkspaceDashboard} for any page of a workspace, given as
+ * its unprefixed path (`/agents/<id>`).
+ */
+export function navigateToWorkspacePage(
+    scope: WorkspaceScope,
+    page: string,
+    location: WorkspaceLocation = currentLocation(),
+): void {
     if (scope.kind === 'organization' && !isOrganizationSlug(scope.slug)) {
         throw new Error('Invalid Organization workspace');
     }
 
-    const pathname = buildWorkspaceHref(scope, '/dashboard');
+    const pathname = buildWorkspaceHref(scope, page);
     const target = new URL(pathname, location.origin);
     if (target.origin !== location.origin) {
         throw new Error('Workspace navigation must remain same-origin');

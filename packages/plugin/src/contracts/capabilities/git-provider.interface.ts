@@ -154,6 +154,11 @@ export interface GitFileBytes {
 export interface GitAddAllOptions {
 	/** Re-read tracked content after replacing a checkout, even when cached size and timestamps match. */
 	readonly rereadTrackedFiles?: boolean;
+	/**
+	 * Stage only the changes under these files and folders, from the root of the repository: what
+	 * another caller of a shared checkout changed elsewhere stays out. Without it, every change.
+	 */
+	readonly paths?: readonly string[];
 }
 
 export interface GitCloneOptions {
@@ -973,8 +978,11 @@ export interface IGitOperations {
 	 * discarding the working tree and index. Used to drop a commit this process just made when its push
 	 * failed, so the shared checkout is not left ahead of the remote (C-10). Optional, like
 	 * {@link readLocalCommit}.
+	 *
+	 * With `paths`, only those files and folders are put back as they are at `sha`: whatever else is
+	 * changed or staged in the working copy, by another caller of a shared checkout, stays as it is.
 	 */
-	resetBranchTo?(dir: string, branch: string, sha: string): Promise<void>;
+	resetBranchTo?(dir: string, branch: string, sha: string, paths?: readonly string[]): Promise<void>;
 	/**
 	 * Absolute path of the working copy for `owner/repo`.
 	 *

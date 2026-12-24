@@ -11,6 +11,7 @@ import {
 } from '@headlessui/react';
 import { toast } from 'sonner';
 import { useLocale, useTranslations } from 'next-intl';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
 import { formatMoneyCents } from '@/lib/utils/money';
 import { moneyDraftText } from '@/lib/utils/typed-money';
@@ -20,6 +21,8 @@ import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboar
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import type { UsageSummary, WorkBudget, PerPluginSpend } from '@/lib/api/types-only';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 export interface BudgetEligiblePlugin {
     pluginId: string;
@@ -52,6 +55,7 @@ export function BudgetsUsageClient({
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const tBreakdown = useTranslations('dashboard.workDetail.settings.budgets.spendByPlugin');
     const tExport = useTranslations('dashboard.workDetail.settings.budgets.export');
+    const failedAnswerText = useFailedAnswerText();
     const { usageName } = usePluginNames();
     const locale = useLocale();
     const [isPending, startTransition] = useTransition();
@@ -113,7 +117,14 @@ export function BudgetsUsageClient({
                 cache: 'no-store',
             });
             if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
+                const body: unknown = await response.json().catch(() => null);
+                toast.error(
+                    failedAnswerText(
+                        { status: response.status, body },
+                        { fallback: tExport('csvFailed'), changesNothing: true },
+                    ),
+                );
+                return;
             }
             const blob = await response.blob();
             const filename = (() => {
@@ -130,7 +141,7 @@ export function BudgetsUsageClient({
             link.remove();
             URL.revokeObjectURL(url);
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : tExport('csvFailed'));
+            toast.error(readableErrorMessage(error, tExport('csvFailed')));
         } finally {
             setIsExporting(false);
         }
@@ -355,10 +366,10 @@ function GlobalCapForm({
     const [allowOverage, setAllowOverage] = useState(existing?.allowOverage ?? false);
     const [error, setError] = useState<string | null>(null);
 
-    const percent =
-        existing && existing.monthlyCapCents > 0
-            ? Math.min(150, Math.round((spendCents / existing.monthlyCapCents) * 100))
-            : 0;
+    let percent = 0;
+    if (existing) {
+        percent = shownShareOfCap(spendCents, existing.monthlyCapCents);
+    }
     // Derive isOver from raw cents — `percent` is rounded, so 99.6%
     // would flip the bar red one tick before the cap is actually hit.
     const isOver = existing != null && spendCents >= existing.monthlyCapCents;
@@ -506,10 +517,7 @@ function PluginBudgetRow({
     const [allowOverage, setAllowOverage] = useState(budget.allowOverage);
     const [error, setError] = useState<string | null>(null);
 
-    const percent =
-        budget.monthlyCapCents > 0
-            ? Math.min(150, Math.round((spendCents / budget.monthlyCapCents) * 100))
-            : 0;
+    const percent = shownShareOfCap(spendCents, budget.monthlyCapCents);
 
     const save = (cents: number) => {
         const patch: { monthlyCapCents?: number; allowOverage?: boolean } = {};

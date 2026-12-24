@@ -1,12 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { AlertTriangle, Check, CircleDashed, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from '@/i18n/navigation';
+import { ROUTES } from '@/lib/constants';
 import { getRosterState } from '@/app/actions/onboarding/roster';
 import type { RosterStateResponse } from '@/lib/api/onboarding';
-import type { LaneOutcome, RosterLaneResult } from '@ever-works/contracts/api';
+import type { LaneOutcome, RosterLaneHolder, RosterLaneResult } from '@ever-works/contracts/api';
+import { RosterFilledLaneNote } from './RosterFilledLaneNote';
 import { RosterIntroduction } from './RosterIntroduction';
 
 /** How often the panel asks what happened, while a run is still going. */
@@ -22,6 +25,12 @@ export interface RosterProvisionProgressProps {
     readonly initialState?: RosterStateResponse;
     readonly onRetry?: () => void;
     readonly onFinished?: () => void;
+    /**
+     * Fires when a link takes the person to another page. The setup wizard is
+     * a dialog over the dashboard and stays open while the page behind it
+     * changes, so it closes itself here.
+     */
+    readonly onLeave?: () => void;
 }
 
 /**
@@ -45,6 +54,7 @@ export function RosterProvisionProgress({
     initialState,
     onRetry,
     onFinished,
+    onLeave,
 }: RosterProvisionProgressProps) {
     const t = useTranslations('onboarding.provisioning');
     const [state, setState] = useState<RosterStateResponse | null>(initialState ?? null);
@@ -91,6 +101,9 @@ export function RosterProvisionProgress({
         (lane) => lane.outcome === 'created' || lane.outcome === 'reused',
     ).length;
     const total = lanes.length;
+    const outOfSeats = ranOutOfSeats(lanes);
+    const heldElsewhere = everyLaneHeldElsewhere(lanes);
+    const failedForAnotherReason = !outOfSeats && !heldElsewhere;
 
     // Declared here rather than at module scope so they keep next-intl's
     // inferred key typing: a message key that does not exist is a compile
@@ -99,7 +112,18 @@ export function RosterProvisionProgress({
         if (stalled) return t('stalledTitle');
         if (runState === 'failed') return t('failedTitle');
         if (runState === 'ready') return t('readyTitle');
+        if (runState === 'partial') return t('partialHeadline');
         return t('working');
+    };
+
+    /**
+     * Why a partial run stopped short: the plan's seats, or how many agents
+     * were not set up. Nothing checked the seats in the second case, so the
+     * text says nothing about them.
+     */
+    const partialBody = (): string => {
+        if (outOfSeats) return t('noSeatsPartialBody');
+        return t('partialBody', { count: Math.max(0, total - done) });
     };
 
     /**
@@ -134,6 +158,19 @@ export function RosterProvisionProgress({
         return t('outcomes.pending');
     };
 
+    /** A lane another Agent of the person fills names that Agent, with a way to it. */
+    const outcomeText = (lane: RosterLaneResult): ReactNode => {
+        const filledBy = filledByOf(lane);
+        if (filledBy === null) return outcomeLabel(lane);
+        return (
+            <RosterFilledLaneNote
+                filledBy={filledBy}
+                isArchived={lane.failureReason === 'filledByArchivedAgent'}
+                onLeave={onLeave}
+            />
+        );
+    };
+
     return (
         <div
             className="space-y-5 max-w-3xl"
@@ -164,7 +201,7 @@ export function RosterProvisionProgress({
                             {lane.finalName ?? lane.requestedName}
                         </span>
                         <span className="text-xs text-text-muted dark:text-text-muted-dark text-end">
-                            {outcomeLabel(lane)}
+                            {outcomeText(lane)}
                         </span>
                     </li>
                 ))}
@@ -204,9 +241,10 @@ export function RosterProvisionProgress({
                         {t('partialTitle', { done, total })}
                     </p>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                        {t('partialBody', { remaining: Math.max(0, total - done) })}
+                        {partialBody()}
                     </p>
                     <div className="flex gap-2">
+                        {outOfSeats && <SeePlansLink label={t('seePlans')} onLeave={onLeave} />}
                         <Button size="sm" variant="secondary" onClick={() => onRetry?.()}>
                             {t('finishNow')}
                         </Button>
@@ -216,13 +254,48 @@ export function RosterProvisionProgress({
 
             {!inFlight && !stalled && runState === 'failed' ? (
                 <div className="space-y-2" data-testid="roster-provision-failed">
-                    <p className="text-sm text-text dark:text-text-dark">{t('failedTitle')}</p>
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                        {t('failedBody')}
-                    </p>
-                    <Button size="sm" onClick={() => onRetry?.()}>
-                        {t('retry')}
-                    </Button>
+                    {outOfSeats && (
+                        <>
+                            <p className="text-sm text-text dark:text-text-dark">
+                                {t('noSeatsTitle')}
+                            </p>
+                            <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                {t('noSeatsBody')}
+                            </p>
+                            <div className="flex gap-2">
+                                <SeePlansLink label={t('seePlans')} onLeave={onLeave} />
+                                <Button size="sm" variant="secondary" onClick={() => onRetry?.()}>
+                                    {t('backToTeam')}
+                                </Button>
+                            </div>
+                        </>
+                    )}
+                    {heldElsewhere && (
+                        <>
+                            <p className="text-sm text-text dark:text-text-dark">
+                                {t('heldElsewhereTitle')}
+                            </p>
+                            <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                {t('heldElsewhereBody')}
+                            </p>
+                            <Button size="sm" variant="secondary" onClick={() => onRetry?.()}>
+                                {t('backToTeam')}
+                            </Button>
+                        </>
+                    )}
+                    {failedForAnotherReason && (
+                        <>
+                            <p className="text-sm text-text dark:text-text-dark">
+                                {t('failedTitle')}
+                            </p>
+                            <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                {t('failedBody')}
+                            </p>
+                            <Button size="sm" onClick={() => onRetry?.()}>
+                                {t('retry')}
+                            </Button>
+                        </>
+                    )}
                 </div>
             ) : null}
 
@@ -242,6 +315,55 @@ export function RosterProvisionProgress({
                 onClose={() => setIntroOpen(false)}
             />
         </div>
+    );
+}
+
+/** True when at least one lane was not set up because the plan had no seat left for it. */
+function ranOutOfSeats(lanes: readonly RosterLaneResult[]): boolean {
+    return lanes.some((lane) => {
+        const skipped = lane.outcome === 'skippedNoSeat';
+        const refusedForSeat = lane.outcome === 'failed' && lane.failureReason === 'noSeat';
+        return skipped || refusedForSeat;
+    });
+}
+
+function isHeldByAnotherAgent(lane: RosterLaneResult): boolean {
+    const isFilledElsewhere = lane.failureReason === 'filledInOtherWorkspace';
+    const isFilledByArchived = lane.failureReason === 'filledByArchivedAgent';
+    const namesAHolder = isFilledElsewhere || isFilledByArchived;
+    return lane.outcome === 'failed' && namesAHolder;
+}
+
+/** The Agent that keeps a failed lane, when the run named one. */
+function filledByOf(lane: RosterLaneResult): RosterLaneHolder | null {
+    if (!isHeldByAnotherAgent(lane)) return null;
+    return lane.filledBy ?? null;
+}
+
+/** Trying again gives the same answer when another Agent of the person holds every lane. */
+function everyLaneHeldElsewhere(lanes: readonly RosterLaneResult[]): boolean {
+    if (lanes.length === 0) return false;
+    return lanes.every(isHeldByAnotherAgent);
+}
+
+/** The way to the plans, where seats are added. */
+function SeePlansLink({
+    label,
+    onLeave,
+}: {
+    readonly label: string;
+    readonly onLeave?: () => void;
+}) {
+    return (
+        <Button size="sm" asChild>
+            <Link
+                href={ROUTES.DASHBOARD_SETTINGS_BILLING}
+                onClick={onLeave}
+                data-testid="roster-provision-see-plans"
+            >
+                {label}
+            </Link>
+        </Button>
     );
 }
 

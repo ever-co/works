@@ -5,6 +5,7 @@ import {
     failureWithoutReason,
     type FailureWithoutReason,
 } from '@/lib/api/answer-without-reason';
+import { isRequestLimit } from '@/lib/api/request-limit';
 import { gotNoAnswer } from '@/lib/no-answer-error';
 
 const NO_ANSWER = 0;
@@ -56,6 +57,7 @@ export function answerOfThrownError(error: unknown): FailedBrowserAnswer {
  */
 export function useFailedAnswerText() {
     const t = useTranslations('api.errors');
+    const tLimit = useTranslations('anonymousAccount.save.errors');
 
     return useCallback(
         (
@@ -63,10 +65,12 @@ export function useFailedAnswerText() {
             { fallback, changesNothing = false }: FailedAnswerTextOptions,
         ): string => {
             const message = messageOf(body);
+            if (isRequestLimit(status, message)) return tLimit('tooManyAttempts');
+
             const failure = failureOf(status, message);
             if (failure) return t(failureTextKey(failure, changesNothing));
             return message ?? fallback;
         },
-        [t],
+        [t, tLimit],
     );
 }

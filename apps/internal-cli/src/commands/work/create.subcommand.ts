@@ -10,7 +10,7 @@ import { WorkLifecycleService } from '@ever-works/agent/services';
 
 @SubCommand({
     name: 'create',
-    description: 'Create a new work',
+    description: 'Create a new Work',
 })
 export class CreateSubCommand extends CommandRunner {
     constructor(
@@ -68,7 +68,7 @@ export class CreateSubCommand extends CommandRunner {
             }
 
             // Create the work
-            const creationSpinner = ora('Creating work...').start();
+            const creationSpinner = ora('Creating Work...').start();
 
             try {
                 await this.workLifecycleService.createWork(
@@ -92,7 +92,7 @@ export class CreateSubCommand extends CommandRunner {
                     chalk.gray(`Organization: ${workData.owner ? 'Yes' : 'No (Personal)'}`),
                 );
             } catch (error) {
-                creationSpinner.fail('Failed to create work');
+                creationSpinner.fail('Failed to create Work');
                 throw error;
             }
         } catch (error) {
