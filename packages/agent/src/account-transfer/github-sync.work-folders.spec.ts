@@ -311,4 +311,76 @@ describe('GitHubSyncService, two Works with one short name', () => {
             true,
         );
     });
+
+    describe('a short name that is not a safe folder name', () => {
+        let parent: string;
+        let accountDir: string;
+
+        beforeEach(() => {
+            parent = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-work-folders-parent-'));
+            accountDir = path.join(parent, 'account');
+            fs.mkdirSync(accountDir);
+        });
+
+        afterEach(() => {
+            fs.rmSync(parent, { recursive: true, force: true });
+        });
+
+        it.each([
+            ['".."', '..'],
+            ['"../outside"', '../outside'],
+            ['with a "/"', 'garden/tools'],
+            ['empty', ''],
+        ])('never leaves the folder of the account when it is %s', async (_case, slug) => {
+            const { push, pull } = makeFolderSync(accountDir);
+            const unsafe = (owner: string) => ({ ...work(owner), slug }) as ExportedWork;
+
+            await push({ works: [unsafe('octocat'), unsafe('garden-club'), personal] });
+
+            expect(fs.readdirSync(parent)).toEqual(['account']);
+            expect(fs.readdirSync(path.join(accountDir, 'works'))).toEqual(['garden-tools']);
+            expect(fs.existsSync(path.join(accountDir, 'works-by-owner'))).toBe(false);
+            const { works } = (await pull()).data;
+            expect(works.map((restored) => restored.slug)).toEqual(['garden-tools']);
+        });
+
+        it('restores no Work from an owner folder whose name reads as an unsafe short name', async () => {
+            const { push, pull } = makeFolderSync(accountDir);
+            await push({ works: [personal] });
+            const crafted = path.join(accountDir, 'works-by-owner', 'garden-club', '__2e__2e_');
+            fs.mkdirSync(crafted, { recursive: true });
+            fs.writeFileSync(path.join(crafted, 'config.json'), JSON.stringify({ name: 'Up' }));
+
+            const { works } = (await pull()).data;
+
+            expect(works.map((restored) => restored.slug)).toEqual(['garden-tools']);
+        });
+    });
+
+    it('keeps short names that differ only in capitals in folders of their own', async () => {
+        const capitals = [
+            { ...work('nadia', { items: [{ slug: 'small', name: 'Small' }] }), slug: 'recipes' },
+            {
+                ...work('nadia', { items: [{ slug: 'capital', name: 'Capital' }] }),
+                slug: 'Recipes',
+            },
+            {
+                ...work('garden-club', { items: [{ slug: 'club', name: 'Club' }] }),
+                slug: 'recipes',
+            },
+        ] as ExportedWork[];
+        const { push, pull } = makeFolderSync(repoDir);
+
+        await push({ works: capitals });
+        await push({ works: [...capitals].reverse() });
+
+        const restored = (await pull()).data.works;
+        const restoredItems = (owner: string, slug: string) =>
+            restored.find((candidate) => candidate.owner === owner && candidate.slug === slug)
+                ?.items;
+        expect(restored).toHaveLength(3);
+        expect(restoredItems('nadia', 'recipes')).toEqual([{ slug: 'small', name: 'Small' }]);
+        expect(restoredItems('nadia', 'Recipes')).toEqual([{ slug: 'capital', name: 'Capital' }]);
+        expect(restoredItems('garden-club', 'recipes')).toEqual([{ slug: 'club', name: 'Club' }]);
+    });
 });

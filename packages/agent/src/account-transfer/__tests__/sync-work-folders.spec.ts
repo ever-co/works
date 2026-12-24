@@ -1,4 +1,9 @@
-import { ownerFolderName, syncWorkFolders, workFolderSeeds } from '../sync-work-folders';
+import {
+    safeFolderName,
+    syncWorkFolders,
+    textOfSafeFolderName,
+    workFolderSeeds,
+} from '../sync-work-folders';
 
 describe('syncWorkFolders', () => {
     const personal = { slug: 'garden-tools', owner: 'octocat' };
@@ -145,14 +150,14 @@ describe('workFolderSeeds', () => {
     });
 });
 
-describe('ownerFolderName', () => {
+describe('safeFolderName', () => {
     it('keeps an owner of small letters, digits and dashes as it is', () => {
-        expect(ownerFolderName('garden-club-2')).toBe('garden-club-2');
+        expect(safeFolderName('garden-club-2')).toBe('garden-club-2');
     });
 
     it('gives each owner its own folder, also on a disk that does not tell capitals apart', () => {
         const names = ['nadia.k', 'nadia k', 'Nadia.K', 'nadia_k', 'nadia-k', 'Nadia-K'].map(
-            ownerFolderName,
+            safeFolderName,
         );
 
         expect(names).toEqual([
@@ -172,9 +177,9 @@ describe('ownerFolderName', () => {
     it('answers a short digest of the same form for a very long owner', () => {
         const long = 'Ä'.repeat(60);
 
-        expect(ownerFolderName(long)).toMatch(/^__-[0-9a-f]{64}$/);
-        expect(ownerFolderName(long)).toBe(ownerFolderName(long));
-        expect(ownerFolderName(long)).not.toBe(ownerFolderName(`${long}b`));
+        expect(safeFolderName(long)).toMatch(/^__-[0-9a-f]{64}$/);
+        expect(safeFolderName(long)).toBe(safeFolderName(long));
+        expect(safeFolderName(long)).not.toBe(safeFolderName(`${long}b`));
     });
 });
 
@@ -200,5 +205,41 @@ describe('syncWorkFolders, owners written with other capitals', () => {
             ['works-by-owner', '_nadia__2e__k', 'garden-tools'],
             ['works', 'garden-tools'],
         ]);
+    });
+});
+
+describe('textOfSafeFolderName', () => {
+    it.each(['garden-tools', 'Recipes', 'nadia.k', 'nadia k', 'my_org', 'Ä-ü', '😀'])(
+        'reads back %s',
+        (text) => {
+            expect(textOfSafeFolderName(safeFolderName(text))).toBe(text);
+        },
+    );
+
+    it.each(['Recipes', '_', '_1', '__2e', '__zz_', '__110000_', '__61_', `__-${'a'.repeat(64)}`])(
+        'reads no text from %s, a name the sync never writes',
+        (name) => {
+            expect(textOfSafeFolderName(name)).toBeNull();
+        },
+    );
+});
+
+describe('syncWorkFolders, short names that differ only in capitals', () => {
+    const small = { slug: 'recipes', owner: 'nadia' };
+    const capital = { slug: 'Recipes', owner: 'nadia' };
+    const club = { slug: 'recipes', owner: 'garden-club' };
+
+    it('never gives two of them one folder, whatever the order of the export', () => {
+        const oneOrder = syncWorkFolders([small, capital, club], () => null);
+        const otherOrder = syncWorkFolders([club, capital, small], () => null);
+
+        expect(oneOrder).toEqual([
+            ['works-by-owner', 'nadia', 'recipes'],
+            ['works-by-owner', 'nadia', '_recipes'],
+            ['works', 'recipes'],
+        ]);
+        expect(otherOrder).toEqual([oneOrder[2], oneOrder[1], oneOrder[0]]);
+        const folders = oneOrder.map((segments) => segments.join('/').toLowerCase());
+        expect(new Set(folders).size).toBe(3);
     });
 });

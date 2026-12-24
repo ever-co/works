@@ -12,6 +12,7 @@ import { ExportUnreadParts } from './export-unread-parts';
 import {
     OWNER_WORKS_FOLDER,
     syncWorkFolders,
+    textOfSafeFolderName,
     workFolderSeeds,
     type WorkFolderSeed,
 } from './sync-work-folders';
@@ -497,13 +498,13 @@ export class GitHubSyncService {
             const folder = this.workFolderPath(dir, segments);
             return folder !== null && isPlainFile(path.join(folder, 'config.json'));
         };
-        const works = payload.data.works;
+        const works = this.worksWithSafeSlugs(payload.data.works, worksDir);
         const folders = syncWorkFolders(works, earlierOwnerOf, hasEarlierFolder);
         const seeds = workFolderSeeds(works, folders, earlierOwnerOf, hasEarlierFolder);
         this.seedWorkFolders(dir, folders, seeds);
         const ownerFolders = new Set<string>();
 
-        for (const [index, work] of payload.data.works.entries()) {
+        for (const [index, work] of works.entries()) {
             const dirPath = this.workFolderPath(dir, folders[index]);
             if (!dirPath) {
                 this.logger.warn(`Skipping work with invalid slug: ${work.slug}`);
@@ -868,6 +869,20 @@ export class GitHubSyncService {
         }
     }
 
+    /**
+     * The Works whose short name is a safe folder name of `works/`; any other is skipped, as an
+     * owner folder writes its short name in a form that would let it through.
+     */
+    private worksWithSafeSlugs(works: ExportedWork[], worksDir: string): ExportedWork[] {
+        return works.filter((work) => {
+            const isSafe = this.safeSlugDir(worksDir, work.slug) !== null;
+            if (!isSafe) {
+                this.logger.warn(`Skipping work with invalid slug: ${work.slug}`);
+            }
+            return isSafe;
+        });
+    }
+
     /** The folder at `segments` from the repository root, or `null` when one is not safe. */
     private workFolderPath(dir: string, segments: readonly string[]): string | null {
         let folder: string | null = dir;
@@ -924,16 +939,20 @@ export class GitHubSyncService {
     /**
      * The Works of `works-by-owner/<owner>/<slug>/`, none in a repository without it. A folder
      * without its `config.json`, as one a sync emptied around a file of someone else, holds no
-     * Work.
+     * Work, and neither does one whose name is not a safe short name written the way a sync
+     * writes it.
      */
     private readOwnerWorkFolders(dir: string): ExportedWork[] {
         const ownersDir = path.join(dir, OWNER_WORKS_FOLDER);
         const works: ExportedWork[] = [];
         for (const owner of realChildFolders(ownersDir)) {
             const ownerDir = path.join(ownersDir, owner);
-            for (const slug of realChildFolders(ownerDir)) {
-                const workDir = path.join(ownerDir, slug);
-                if (isPlainFile(path.join(workDir, 'config.json'))) {
+            for (const folderName of realChildFolders(ownerDir)) {
+                const slug = textOfSafeFolderName(folderName);
+                const isSafeSlug = slug !== null && SAFE_SLUG_PATTERN.test(slug);
+                const workDir = path.join(ownerDir, folderName);
+                const holdsWork = isPlainFile(path.join(workDir, 'config.json'));
+                if (isSafeSlug && holdsWork) {
                     works.push(this.readWorkFolder(workDir, slug));
                 }
             }
