@@ -124,6 +124,8 @@ flowchart TD
 
 **Pull.** The cron resolves, for every loaded `event-source` plugin, the users who enabled it, resolves their settings, and calls `pullEvents` with a persisted per-(user, plugin) watermark and continuation cursor. A sweep that exhausts its page budget — **5 pages** per pair per tick — saves its cursor and resumes on the next tick with the same watermark. On completion the watermark advances to when the sweep _started_, never to "now", so events that landed mid-sweep are re-covered next time.
 
+**A cursor the service refuses.** Services let a cursor expire. One that is refused three times in a row is dropped, and the next sweep starts again at the watermark, as it does after a pause of the same length. Events already ingested are dropped as duplicates. A very first sweep has no watermark yet: it starts again from `backfillDays` ago when that is set, and otherwise from the moment the stopped sweep began, never from the epoch. A refused key, a missing permission, a rate limit or a service that is down keeps the cursor.
+
 **Push.** `POST /api/ingest/events` takes a batch of envelopes for the authenticated caller. It is the same road: pushed and pulled events are indistinguishable downstream.
 
 | Guarantee             | Detail                                                                                                                                                                      |

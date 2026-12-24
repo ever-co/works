@@ -11,10 +11,15 @@ import type {
     IEventSourcePlugin,
     IPlugin,
 } from '@ever-works/plugin';
-import { PLUGIN_CAPABILITIES, supportsEventSourceBackfill } from '@ever-works/plugin';
+import {
+    clampEventSourceBackfillDays,
+    PLUGIN_CAPABILITIES,
+    supportsEventSourceBackfill,
+} from '@ever-works/plugin';
 import { PluginRegistryService } from '../plugins/services/plugin-registry.service';
 import { PluginSettingsService } from '../plugins/services/plugin-settings.service';
 import { pluginLoadFailure } from '../plugins/services/plugin-operation.util';
+import type { IngestCursor } from '../entities/ingest-cursor.entity';
 import type { UserPluginEntity } from '../plugins/entities/user-plugin.entity';
 import { UserPluginRepository } from '../plugins/repositories/user-plugin.repository';
 import { eventSourceFailureReason } from './event-source-failure-reason';
@@ -88,6 +93,11 @@ export const EVENT_SOURCE_BACKFILL_PAGE_BUDGET = 20;
 
 /** `since` handed to a source that has never completed a sweep. */
 const EPOCH_ISO = new Date(0).toISOString();
+
+/** One odd answer is no proof: a long first read would lose its place. */
+const REFUSALS_BEFORE_RESTART = 3;
+
+type PullOutcome = 'skipped' | 'stopped-midway' | 'complete';
 
 /** What a connector threw at a pull, told apart from a failure of the code around it. */
 class EventSourceCallError extends Error {
@@ -206,16 +216,10 @@ export class EventSourcePullService {
                         row.userId,
                     );
                     if (!enabled) continue;
-                    const pulled = await this.pullForUser(
-                        reg,
-                        pluginId,
-                        row.userId,
-                        pageBudget,
-                        result,
-                    );
-                    if (pulled) {
+                    const outcome = await this.pullForUser(reg, pluginId, row, pageBudget, result);
+                    if (outcome !== 'skipped') {
                         result.pulled += 1;
-                        await this.forgetFailure(row);
+                        await this.forgetFailure(row, outcome);
                     }
                 } catch (error) {
                     // Isolation contract: one (plugin, user) failure never
@@ -228,7 +232,7 @@ export class EventSourcePullService {
                         thrown instanceof Error && thrown.name === 'EventSourceNotConfiguredError';
                     if (notConfigured) {
                         this.logger.debug(message);
-                        await this.forgetFailure(row);
+                        await this.forgetFailure(row, 'complete');
                     } else {
                         this.logger.warn(message);
                         const reason = isServiceError ? eventSourceFailureReason(thrown) : 'failed';
@@ -251,7 +255,7 @@ export class EventSourcePullService {
         const now = new Date().toISOString();
         const readJustNow = readSomething ? now : null;
         try {
-            const lastCompletePull = await this.lastCompletePull(userId, pluginId);
+            const lastPull = await this.lastPullThatWorked(userId, pluginId);
             await this.userPluginRepository!.changeMetadata(userId, pluginId, (metadata) => {
                 const before = readEventSourceFailure(metadata);
                 const failure: EventSourceFailure = {
@@ -259,7 +263,7 @@ export class EventSourcePullService {
                     count: (before?.count ?? 0) + 1,
                     firstFailedAt: before?.firstFailedAt ?? now,
                     lastFailedAt: now,
-                    lastReadAt: lastCompletePull ?? before?.lastReadAt ?? readJustNow,
+                    lastReadAt: before?.lastReadAt ?? lastPull ?? readJustNow,
                 };
                 return { ...metadata, [EVENT_SOURCE_FAILURE_METADATA_KEY]: failure };
             });
@@ -271,14 +275,21 @@ export class EventSourcePullService {
     }
 
     /** The cursor row is only written after a pull that worked, so it tells when that was. */
-    private async lastCompletePull(userId: string, pluginId: string): Promise<string | null> {
+    private async lastPullThatWorked(userId: string, pluginId: string): Promise<string | null> {
         const row = await this.cursorRepository.findByUserAndPlugin(userId, pluginId);
         const lastRead = row?.sweepStartedAt ?? row?.watermark;
         return lastRead?.toISOString() ?? null;
     }
 
-    private async forgetFailure({ userId, pluginId, metadata }: UserPluginEntity): Promise<void> {
-        if (!metadata?.[EVENT_SOURCE_FAILURE_METADATA_KEY]) return;
+    private async forgetFailure(
+        { userId, pluginId, metadata }: UserPluginEntity,
+        outcome: PullOutcome,
+    ): Promise<void> {
+        const failure = readEventSourceFailure(metadata);
+        if (!failure) return;
+        // A refused position starts the read again, so its first pages work even if it never gets
+        // to the end.
+        if (failure.reason === 'failed' && outcome !== 'complete') return;
         try {
             await this.userPluginRepository!.changeMetadata(userId, pluginId, (current) => {
                 const rest = { ...current };
@@ -303,21 +314,51 @@ export class EventSourcePullService {
         }
     }
 
+    /**
+     * Services let the position of a stopped read expire. One that stays refused is forgotten, and the
+     * next pull reads from the last complete read, as it does after a pause of the same length.
+     *
+     * A first read has no complete read before it. It starts where the stopped one began, not at the
+     * epoch: a connector may take that as its whole history. Only the days a person asked for are read
+     * again.
+     */
+    private async dropRefusedPosition(
+        row: IngestCursor | null,
+        settings: Record<string, unknown>,
+        error: EventSourceCallError,
+        failure: EventSourceFailure | null,
+    ): Promise<void> {
+        if (!row?.cursor) return;
+        if (eventSourceFailureReason(error.thrown) !== 'failed') return;
+        const refusedBefore = failure?.reason === 'failed' ? failure.count : 0;
+        if (refusedBefore + 1 < REFUSALS_BEFORE_RESTART) return;
+
+        const readsDaysBack = clampEventSourceBackfillDays(settings.backfillDays) > 0;
+        const firstReadFrom = readsDaysBack ? null : row.sweepStartedAt;
+        await this.cursorRepository.save({
+            userId: row.userId,
+            pluginId: row.pluginId,
+            cursor: null,
+            watermark: row.watermark ?? firstReadFrom,
+            sweepStartedAt: row.sweepStartedAt,
+        });
+    }
+
     private async pullForUser(
         candidate: RegistryEntryForUse,
         pluginId: string,
-        userId: string,
+        { userId, metadata }: UserPluginEntity,
         pageBudget: number,
         result: PullSourcesResult,
-    ): Promise<boolean> {
+    ): Promise<PullOutcome> {
         const plugin = (await this.materializeForUse(candidate)) as IEventSourcePlugin | null;
         // Its onLoad failed on this first use: skipped, as the eager boot
         // skipped a plugin whose onLoad failed at boot.
-        if (!plugin) return false;
+        if (!plugin) return 'skipped';
         // Lazy proxies over-report optional methods — tolerate a source
         // that materializes without a real pullEvents (see the lazy-plugin
         // proxy over-reporting gotcha).
-        if (typeof plugin.pullEvents !== 'function') return false;
+        if (typeof plugin.pullEvents !== 'function') return 'skipped';
 
         const settings = await this.settingsService!.getSettings(pluginId, {
             userId,
@@ -332,10 +373,13 @@ export class EventSourcePullService {
         const sweepStartedAt = cursor && row?.sweepStartedAt ? row.sweepStartedAt : new Date();
 
         for (let page = 0; page < pageBudget; page += 1) {
-            const pull = await this.askSource(plugin, {
-                since,
-                ...(cursor ? { cursor } : {}),
-                settings,
+            const input = { since, ...(cursor ? { cursor } : {}), settings };
+            const pull = await this.askSource(plugin, input).catch(async (error) => {
+                if (page === 0) {
+                    const failure = readEventSourceFailure(metadata);
+                    await this.dropRefusedPosition(row, settings, error, failure);
+                }
+                throw error;
             });
             result.pages += 1;
 
@@ -371,7 +415,7 @@ export class EventSourcePullService {
                 sweepStartedAt: null,
             });
         }
-        return true;
+        return cursor ? 'stopped-midway' : 'complete';
     }
 
     /**
