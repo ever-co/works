@@ -21,7 +21,6 @@ describeAreaStrings({
         'rosterStep.noRolesAction',
         'rosterStep.copyNote',
         'provisioning.continue',
-        'provisioning.seePlans',
         'provisioning.finishLater',
         'provisioning.inFlight',
         'provisioning.skillWarning',

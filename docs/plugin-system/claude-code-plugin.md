@@ -62,9 +62,9 @@ The plugin runs 6 sequential steps:
 | 1    | `setup-claude-code`   | Downloads and caches the Claude Code CLI binary for the configured version | ~5s      |
 | 2    | `prepare-context`     | Creates a temp workspace, seeds it with existing items and work metadata   | ~2s      |
 | 3    | `generate-items`      | Runs the Claude Code CLI to research and generate items as JSON files      | ~60-180s |
-| 4    | `collect-results`     | Reads generated JSON files from the workspace work                         | ~2s      |
+| 4    | `collect-results`     | Reads generated JSON files from the workspace folder                       | ~2s      |
 | 5    | `capture-screenshots` | Takes screenshots for items that need images (optional)                    | ~30s     |
-| 6    | `cleanup`             | Removes the temporary workspace work                                       | ~1s      |
+| 6    | `cleanup`             | Removes the temporary workspace folder                                     | ~1s      |
 
 ## Configuration
 
@@ -140,7 +140,7 @@ The `ensureBinary()` utility in `utils/binary-manager.ts` handles downloading an
 
 Each generation runs in an isolated temporary workspace:
 
-1. **Creation** -- a unique work is created under a base temp work
+1. **Creation** -- a unique folder is created under a base temp folder
 2. **Seeding** -- existing items are written as reference files, and metadata (work name, description, categories, tags, brands) is written as context files
 3. **Onboarding config** -- ensures the Claude Code CLI has necessary configuration
 4. **Cleanup** -- the workspace is removed after generation, even if an error occurs

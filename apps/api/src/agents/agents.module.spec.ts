@@ -41,6 +41,9 @@ jest.mock('@ever-works/agent/agents', () => ({
     AGENT_MCP_TOOL_SOURCE: 'AGENT_MCP_TOOL_SOURCE',
     // Skill files (#2080) — the uploads-spine content-reader seam.
     SKILL_FILE_CONTENT_READER: 'SKILL_FILE_CONTENT_READER',
+    KB_DOCUMENT_READER: 'KB_DOCUMENT_READER',
+    RUN_TASK_READER: 'RUN_TASK_READER',
+    WORK_ACTIVITY_READER: 'WORK_ACTIVITY_READER',
     // Panic controls (EW-778) — the global stop flag seam.
     RUN_KILL_SWITCH: 'RUN_KILL_SWITCH',
 }));
@@ -155,6 +158,8 @@ jest.mock('@ever-works/agent/policy', () => ({
     ToolGrantService: class ToolGrantService {},
 }));
 jest.mock('@ever-works/agent/services', () => ({
+    KnowledgeBaseModule: class KnowledgeBaseModule {},
+    KnowledgeBaseService: class KnowledgeBaseService {},
     WorkOwnershipService: class WorkOwnershipService {},
 }));
 // Safety rails (AW-24) — the one gate every side-effectful action passes
@@ -208,6 +213,7 @@ import 'reflect-metadata';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AgentsModule } from './agents.module';
+import { WorkActivityReaderService } from './work-activity-reader.service';
 import { EventIngestModule, IngestedEventRepository } from '@ever-works/agent/ingest';
 import { DigestModule, DigestService } from '@ever-works/agent/digest';
 import { MeetingsModule, MeetingRepository } from '@ever-works/agent/meetings';
@@ -239,7 +245,11 @@ import { FleetTaskHandoffService } from '../fleet/tasks/fleet-task-handoff.servi
 import { FleetPullRequestService } from '../fleet/session-git/fleet-pull-request.service';
 import { PrReviewModule, PrReviewService } from '@ever-works/agent/pr-review';
 import { PolicyModule, MergePolicyService, ToolGrantService } from '@ever-works/agent/policy';
-import { WorkOwnershipService } from '@ever-works/agent/services';
+import {
+    KnowledgeBaseModule,
+    KnowledgeBaseService,
+    WorkOwnershipService,
+} from '@ever-works/agent/services';
 import {
     TasksService,
     TaskChatService,
@@ -493,6 +503,32 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
         );
         expect(provider).toBeDefined();
         expect(meta('exports')).toContain('SKILL_FILE_CONTENT_READER');
+    });
+
+    it('binds + exports KB_DOCUMENT_READER to the service that checks who may view the Work', () => {
+        expect(meta('imports')).toContain(KnowledgeBaseModule);
+        expect(meta('providers')).toContainEqual({
+            provide: 'KB_DOCUMENT_READER',
+            useExisting: KnowledgeBaseService,
+        });
+        expect(meta('exports')).toContain('KB_DOCUMENT_READER');
+    });
+
+    it('binds + exports RUN_TASK_READER, without which a Task run reads no documents', () => {
+        expect(meta('providers')).toContainEqual({
+            provide: 'RUN_TASK_READER',
+            useExisting: TaskRepository,
+        });
+        expect(meta('exports')).toContain('RUN_TASK_READER');
+    });
+
+    it('binds + exports WORK_ACTIVITY_READER, without which getActivity reads nothing', () => {
+        expect(meta('providers')).toContain(WorkActivityReaderService);
+        expect(meta('providers')).toContainEqual({
+            provide: 'WORK_ACTIVITY_READER',
+            useExisting: WorkActivityReaderService,
+        });
+        expect(meta('exports')).toContain('WORK_ACTIVITY_READER');
     });
 
     /**

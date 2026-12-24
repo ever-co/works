@@ -240,12 +240,17 @@ export class ConversationRepository {
 
     async appendMessage(input: AppendMessageInput): Promise<ConversationMessage> {
         if (hasDisplayOnlyContext(input)) throw new BadRequestException();
-        const message = this.messageRepo.create(withLegacyAuthor(withStorableContent(input)));
+        // Explicit millisecond `createdAt`, as `insertMessage` does: the stream
+        // pages with a millisecond cursor, which a column default does not match.
+        const now = new Date();
+        const message = this.messageRepo.create({
+            ...withLegacyAuthor(withStorableContent(input)),
+            createdAt: now,
+        });
         const saved = await this.messageRepo.save(message);
 
         // Touch the conversation's updatedAt — and its last activity, which
         // named-Conversation lists order by.
-        const now = new Date();
         await this.conversationRepo.update(input.conversationId, {
             updatedAt: now,
             lastMessageAt: now,

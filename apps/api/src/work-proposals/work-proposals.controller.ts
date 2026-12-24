@@ -588,7 +588,7 @@ export class WorkProposalsController {
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body: AddWorkProposalAttachmentDto,
     ) {
-        return this.service.addAttachment(auth.userId, id, body?.uploadId);
+        return this.service.addAttachment(auth.userId, id, body?.uploadId, body?.filename);
     }
 
     @Delete(':id/attachments/:attachmentId')

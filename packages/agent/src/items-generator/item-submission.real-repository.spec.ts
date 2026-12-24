@@ -25,6 +25,8 @@ describe('ItemSubmissionService, in a real repository', () => {
     const gitFacade = {
         cloneOrPull: async () => dir,
         getMainBranch: async () => 'main',
+        getCurrentBranch: (_provider: string, repoDir: string) =>
+            git.currentBranch({ fs, dir: repoDir }).then((branch) => branch ?? null),
         switchBranch: async (_provider: string, _dir: string, branch: string) => branch,
         add: (_provider: string, repoDir: string, filepath: string) =>
             git.add({ fs, dir: repoDir, filepath }),

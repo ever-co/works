@@ -28,6 +28,7 @@ import {
     type TaskIsolationMode,
 } from '@ever-works/agent/tasks-domain';
 import { AcceptanceCheckDto, TaskExtraRepoDto } from '@ever-works/agent/dto';
+import { SentFileName } from '../common/sent-file-name.decorator';
 
 // Why every field carries `@ApiProperty`: the API build runs no
 // `@nestjs/swagger` CLI plugin, so a DTO field without an explicit decorator
@@ -669,6 +670,9 @@ export class AddAttachmentDto {
     @IsOptional()
     @IsIn(['initial', 'result'])
     role?: 'initial' | 'result';
+
+    @SentFileName()
+    filename?: string | null;
 }
 
 /** Schedule mode "Scheduled" — `POST /api/tasks/:id/schedule`. */

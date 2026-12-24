@@ -15,28 +15,35 @@ vi.mock('@/app/actions/tasks', () => ({
 }));
 
 // The shared tile grid is exercised by its own specs; here it is reduced
-// to the two seams this wrapper owns — the attach callback and the per-row
-// `badge` the wrapper derives from the attachment's role.
+// to the seams this wrapper owns — the attach callback, the name of the
+// file and the `badge` the wrapper derives from the attachment's role.
 vi.mock('@/components/common/EntityAttachmentsSection', () => ({
     EntityAttachmentsSection: ({
         initial,
         onAttach,
     }: {
-        initial: Array<{ id: string; badge?: string | null }>;
-        onAttach: (uploadId: string) => Promise<unknown>;
+        initial: Array<{ id: string; badge?: string | null; filename?: string | null }>;
+        onAttach: (uploadId: string, filename: string) => Promise<unknown>;
     }) =>
         React.createElement(
             'div',
             null,
             React.createElement(
                 'button',
-                { 'data-testid': 'fake-attach', onClick: () => void onAttach('upload-1') },
+                {
+                    'data-testid': 'fake-attach',
+                    onClick: () => void onAttach('upload-1', 'notes.txt'),
+                },
                 'attach',
             ),
             ...initial.map((row) =>
                 React.createElement(
                     'span',
-                    { key: row.id, 'data-testid': `tile-${row.id}` },
+                    {
+                        key: row.id,
+                        'data-testid': `tile-${row.id}`,
+                        title: row.filename ?? undefined,
+                    },
                     row.badge ?? '(no badge)',
                 ),
             ),
@@ -74,7 +81,12 @@ describe('TaskAttachmentsSection', () => {
         fireEvent.click(screen.getByTestId('fake-attach'));
 
         await waitFor(() => expect(attachUploadAction).toHaveBeenCalledTimes(1));
-        expect(attachUploadAction).toHaveBeenCalledWith('task-1', 'upload-1', 'initial');
+        expect(attachUploadAction).toHaveBeenCalledWith(
+            'task-1',
+            'upload-1',
+            'initial',
+            'notes.txt',
+        );
     });
 
     it('attaches as `result` once the role is switched', async () => {
@@ -83,7 +95,12 @@ describe('TaskAttachmentsSection', () => {
         fireEvent.click(screen.getByTestId('fake-attach'));
 
         await waitFor(() => expect(attachUploadAction).toHaveBeenCalledTimes(1));
-        expect(attachUploadAction).toHaveBeenCalledWith('task-1', 'upload-1', 'result');
+        expect(attachUploadAction).toHaveBeenCalledWith(
+            'task-1',
+            'upload-1',
+            'result',
+            'notes.txt',
+        );
     });
 
     it('chips a `result` row and leaves an `initial` row unmarked', () => {
@@ -99,6 +116,27 @@ describe('TaskAttachmentsSection', () => {
         );
         expect(screen.getByTestId('tile-att-in').textContent).toBe('(no badge)');
         expect(screen.getByTestId('tile-att-out').textContent).toBe('attachmentRoleResult');
+    });
+
+    it('names a file as it was attached, and an older row as its upload', () => {
+        const upload = {
+            id: 'upload-1',
+            filename: 'draft.txt',
+            contentType: 'text/plain',
+            sizeBytes: 12,
+        };
+        render(
+            <TaskAttachmentsSection
+                taskId="task-1"
+                workId="work-1"
+                initial={[
+                    makeRow({ id: 'att-new', filename: 'notes.txt', upload }),
+                    makeRow({ id: 'att-old', filename: null, upload }),
+                ]}
+            />,
+        );
+        expect(screen.getByTestId('tile-att-new')).toHaveAttribute('title', 'notes.txt');
+        expect(screen.getByTestId('tile-att-old')).toHaveAttribute('title', 'draft.txt');
     });
 
     it('hides the role picker on a Task that cannot own attachments', () => {

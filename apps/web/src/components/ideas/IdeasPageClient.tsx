@@ -291,7 +291,7 @@ export function IdeasPageClient({
                             defaultValue={filters?.search ?? ''}
                             placeholder={t('filterBar.searchPlaceholder')}
                             maxLength={500}
-                            className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark ps-9 pe-4 py-2 h-9 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
+                            className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark ps-9 pe-4 py-1.5 h-8 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
                         />
                     </div>
                 </label>
@@ -314,7 +314,7 @@ export function IdeasPageClient({
                     </Button>
                     <Link
                         href={withRecordTab(ROUTES.DASHBOARD_IDEAS, tab)}
-                        className="inline-flex h-9 items-center justify-center rounded-md px-3 text-sm font-medium text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark"
+                        className="inline-flex h-8 items-center justify-center rounded-md px-3 text-sm font-medium text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark"
                     >
                         {t('filterBar.reset')}
                     </Link>

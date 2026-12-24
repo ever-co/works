@@ -10,6 +10,7 @@ import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import { Save, Check, AlertCircle, Server } from 'lucide-react';
 import { updatePluginSettings } from '@/app/actions/plugins';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
+import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { PluginSettingsField } from '@/components/plugins/form/PluginSettingsField';
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
@@ -17,6 +18,7 @@ import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnecti
 import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
+import { PluginSaveError } from '@/lib/plugin-save-error';
 
 // Security: `plugin.uiHints.setupLink.url` originates from an untrusted
 // plugin manifest and is typed as a plain string with no protocol
@@ -79,7 +81,7 @@ export function PluginSettingsInline({
         }) => {
             const result = await updatePluginSettings(plugin.pluginId, data);
             if (!result.success) {
-                throw new Error(result.error);
+                throw new PluginSaveError(result);
             }
 
             const validation = (result.data as Record<string, unknown>)?.validation as
@@ -317,15 +319,40 @@ export function PluginSettingsInline({
                             )}
                         </div>
                     </div>
-                ) : !hasOAuth && !hasDeviceAuth ? (
-                    <div className="py-4 text-center">
-                        <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {t('noSettings')}
-                        </p>
-                    </div>
-                ) : null}
+                ) : (
+                    <NoFieldsNote
+                        couldNotLoad={plugin.state === 'error'}
+                        hasConnection={hasOAuth || hasDeviceAuth}
+                    />
+                )}
             </div>
         </CollapsibleCard>
+    );
+}
+
+/** Stands in place of the fields when a plugin has none. */
+function NoFieldsNote({
+    couldNotLoad,
+    hasConnection,
+}: {
+    couldNotLoad: boolean;
+    hasConnection: boolean;
+}) {
+    const t = useTranslations('dashboard.plugins');
+
+    if (couldNotLoad) {
+        return (
+            <div className="py-4 text-center">
+                <PluginLoadFailure />
+            </div>
+        );
+    }
+    if (hasConnection) return null;
+
+    return (
+        <div className="py-4 text-center">
+            <p className="text-sm text-text-muted dark:text-text-muted-dark">{t('noSettings')}</p>
+        </div>
     );
 }
 

@@ -21,6 +21,7 @@ import {
     LANE_CATALOG,
     getAgentTemplate,
     getLaneSpec,
+    isRosterRunGoing,
     laneCapForTeamSize,
     listLaneCatalog,
     proposeRoster,
@@ -51,9 +52,6 @@ import {
     RosterStateResponseDto,
     type RosterAgentDto,
 } from './dto/onboarding-roster.dto';
-
-/** Provisioning states that mean "a run is going right now". */
-const IN_FLIGHT_STATES = new Set(['queued', 'creating', 'binding']);
 
 /**
  * AW-20 P1 — the roster endpoints behind the setup wizard's
@@ -164,12 +162,14 @@ export class OnboardingRosterController {
         const organizationId = this.scopeContext?.getScope().organizationId ?? null;
         const tenantId = this.scopeContext?.getScope().tenantId ?? null;
 
-        const row = await this.checklists.ensure(auth.userId, organizationId);
-        if (row.provisioning && IN_FLIGHT_STATES.has(row.provisioning.state)) {
+        await this.checklists.ensure(auth.userId, organizationId);
+        const stored = await this.checklists.findStoredProvisioning(auth.userId, organizationId);
+        const current = stored?.record ?? null;
+        if (current && isRosterRunGoing(current, new Date())) {
             throw new ConflictException({
                 message: 'A roster is already being set up.',
                 error: 'roster_provision_in_flight',
-                runId: row.provisioning.runId,
+                runId: current.runId,
                 statusCode: HttpStatus.CONFLICT,
             });
         }
@@ -190,16 +190,14 @@ export class OnboardingRosterController {
             })),
         };
 
-        // Compare-and-set on the row the check above read. Two tabs
+        // Compare-and-set on the record the check above read. Two tabs
         // pressing the button within a second of each other both see
         // `idle`; only one write lands, and the other is told a run is
         // already going instead of queueing a second identical roster.
-        const claimed = await this.checklists.startProvisioningIfUnchanged(
-            auth.userId,
-            organizationId,
-            row.updatedAt,
-            queued,
-        );
+        let claimed = false;
+        if (stored) {
+            claimed = await this.checklists.startProvisioningIfUnchanged(stored, queued);
+        }
         if (!claimed) {
             throw new ConflictException({
                 message: 'A roster is already being set up.',

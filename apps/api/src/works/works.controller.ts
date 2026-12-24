@@ -319,7 +319,11 @@ export class WorksController {
         description:
             'Only Works of this kind (exact persisted kind, e.g. `project`). An unknown kind answers 400.',
     })
-    @ApiResponse({ status: 200, description: 'List of works' })
+    @ApiResponse({
+        status: 200,
+        description:
+            'List of works, each with the full names of its repositories (`repositoryNames`)',
+    })
     async getWorks(
         @CurrentUser() auth: AuthenticatedUser,
         @Query('limit') limit?: string,
@@ -752,7 +756,10 @@ export class WorksController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({ summary: 'Get work', description: 'Get a specific work by ID' })
     @ApiParam({ name: 'id', description: 'Work ID' })
-    @ApiResponse({ status: 200, description: 'Work details' })
+    @ApiResponse({
+        status: 200,
+        description: 'Work details, with the full names of its repositories (`repositoryNames`)',
+    })
     @ApiResponse({ status: 404, description: 'Work not found' })
     async getWork(@CurrentUser() auth: AuthenticatedUser, @Param('id') id: string) {
         const user = await this.authService.getUser(auth.userId);
@@ -1717,7 +1724,7 @@ export class WorksController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
         summary: 'Update item',
-        description: 'Update item metadata (featured status, display order)',
+        description: 'Update item metadata (featured status, display order, tags)',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item updated successfully' })
@@ -1742,6 +1749,7 @@ export class WorksController {
                     itemSlug: updateItemDto.item_slug,
                     featured: updateItemDto.featured,
                     order: updateItemDto.order,
+                    tags: updateItemDto.tags,
                 },
             })
             .catch(() => {});

@@ -37,6 +37,7 @@ import { TaxonomyResolver, normalizeTaxonomyKey } from './taxonomy-resolver';
 import { DataRepository } from '../data-generator/data-repository';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
 import { createGenerationCancelledError } from '../../utils/generation-cancellation.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 import type { GitFacadeService } from '../../facades/git.facade';
 import type { WorkOperationsService } from '@src/work-operations';
 import type { Work } from '../../entities/work.entity';
@@ -259,6 +260,23 @@ describe('MarkdownGeneratorService', () => {
             const service = new MarkdownGeneratorService(gitFacade, workOps);
             await expect(service.initialize(createWork(), createUser())).rejects.toThrow(
                 /Markdown repository was created as someone-else\/test-work/,
+            );
+        });
+
+        it('names the new name of a repository that was renamed', async () => {
+            const gitFacade = createGitFacadeMock();
+            gitFacade.createRepository.mockResolvedValueOnce({
+                owner: 'acme',
+                name: 'handbook',
+                fullName: 'acme/handbook',
+                movedFrom: 'acme/test-work',
+            } as any);
+            const workOps = createWorkOpsMock();
+            mountDataRepoMock();
+
+            const service = new MarkdownGeneratorService(gitFacade, workOps);
+            await expect(service.initialize(createWork(), createUser())).rejects.toThrow(
+                'The markdown repository is now called acme/handbook. Rename it back to test-work, then run it again.',
             );
         });
 
@@ -1288,6 +1306,74 @@ describe('MarkdownGeneratorService', () => {
             await expect(service.initialize(createWork(), createUser())).rejects.toThrow(
                 'addAll failed',
             );
+        });
+    });
+
+    describe('initialize — the copy of the data repository shared with the item calls', () => {
+        /** A promise the test opens by hand. */
+        function gate() {
+            let open: () => void = () => undefined;
+            const passed = new Promise<void>((resolve) => {
+                open = resolve;
+            });
+            return { open: () => open(), passed };
+        }
+
+        it('pulls the data repository only once the item call holding its copy is done', async () => {
+            const gitFacade = createGitFacadeMock();
+            mountDataRepoMock();
+            const work = createWork();
+            const itemCallDone = gate();
+            const itemCall = inTurnOnSharedCheckout(
+                dataCheckoutOf(work),
+                () => itemCallDone.passed,
+            );
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+            const step = service.initialize(work, createUser());
+            await new Promise((resolve) => setTimeout(resolve, 20));
+
+            expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+            itemCallDone.open();
+            await itemCall;
+            await step;
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+        });
+
+        it('keeps an item call of the Work out of the copy while it is on the branch of a pull request', async () => {
+            const gitFacade = createGitFacadeMock();
+            const switched = gate();
+            const renderGoesOn = gate();
+            const steps: string[] = [];
+            gitFacade.switchBranch.mockImplementation(async (_provider, dir, branch) => {
+                if (dir === '/tmp/data-repo') {
+                    steps.push(`data copy on ${branch}`);
+                    switched.open();
+                    await renderGoesOn.passed;
+                }
+                return branch;
+            });
+            mountDataRepoMock();
+            const work = createWork();
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+            gitFacade.createPullRequest.mockImplementation(async () => {
+                steps.push('pull request opened');
+                return { number: 42, url: 'https://pr/42' } as never;
+            });
+            const step = service.initialize(work, createUser(), {
+                generation_method: GenerationMethod.CREATE_UPDATE,
+                pr_update: { branch: 'add-atlas', title: 'Add Atlas', body: 'b' },
+            });
+            await switched.passed;
+            const itemCall = inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+                steps.push('item call');
+            });
+            renderGoesOn.open();
+            await step;
+            await itemCall;
+
+            expect(steps).toEqual(['data copy on add-atlas', 'pull request opened', 'item call']);
         });
     });
 

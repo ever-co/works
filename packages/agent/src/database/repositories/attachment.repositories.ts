@@ -13,7 +13,7 @@ import { AgentAttachment } from '../../entities/agent-attachment.entity';
  *
  * Each repository:
  *   - `findByParentId(parentId)` — list attachments for one parent
- *   - `add(parentId, uploadId)` — create the edge; relies on the
+ *   - `add(parentId, uploadId, filename)` — create the edge; relies on the
  *     unique (parentId, uploadId) index for "already attached" idempotency
  *     (callers can catch the QueryFailedError on the duplicate path)
  *   - `findOne(id)` — fetch one edge (used by detach to validate
@@ -45,8 +45,12 @@ export class MissionAttachmentRepository {
     async findOne(id: string): Promise<MissionAttachment | null> {
         return this.repo.findOne({ where: { id } });
     }
-    async add(missionId: string, uploadId: string): Promise<MissionAttachment> {
-        const entity = this.repo.create({ missionId, uploadId });
+    async add(
+        missionId: string,
+        uploadId: string,
+        filename: string | null = null,
+    ): Promise<MissionAttachment> {
+        const entity = this.repo.create({ missionId, uploadId, filename });
         return this.repo.save(entity);
     }
     async remove(id: string): Promise<void> {
@@ -75,8 +79,12 @@ export class WorkProposalAttachmentRepository {
     async findOne(id: string): Promise<WorkProposalAttachment | null> {
         return this.repo.findOne({ where: { id } });
     }
-    async add(workProposalId: string, uploadId: string): Promise<WorkProposalAttachment> {
-        const entity = this.repo.create({ workProposalId, uploadId });
+    async add(
+        workProposalId: string,
+        uploadId: string,
+        filename: string | null = null,
+    ): Promise<WorkProposalAttachment> {
+        const entity = this.repo.create({ workProposalId, uploadId, filename });
         return this.repo.save(entity);
     }
     async remove(id: string): Promise<void> {
@@ -104,8 +112,12 @@ export class AgentAttachmentRepository {
     async findOne(id: string): Promise<AgentAttachment | null> {
         return this.repo.findOne({ where: { id } });
     }
-    async add(agentId: string, uploadId: string): Promise<AgentAttachment> {
-        const entity = this.repo.create({ agentId, uploadId });
+    async add(
+        agentId: string,
+        uploadId: string,
+        filename: string | null = null,
+    ): Promise<AgentAttachment> {
+        const entity = this.repo.create({ agentId, uploadId, filename });
         return this.repo.save(entity);
     }
     async remove(id: string): Promise<void> {

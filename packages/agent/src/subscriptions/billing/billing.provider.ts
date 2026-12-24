@@ -42,7 +42,14 @@ export class BillingProviderNotConfiguredError extends Error {
 
 export const BILLING_PROVIDER_ERROR_CODES = {
     CHECKOUT_SESSION_NOT_FOUND: 'checkout-session-not-found',
+    /** The provider gave no clear answer, so nobody knows whether the change went through. */
+    NO_ANSWER: 'no-answer',
+    /** The provider answered, and refused. */
+    REFUSED: 'refused',
 } as const;
+
+export type BillingProviderFailure =
+    typeof BILLING_PROVIDER_ERROR_CODES.NO_ANSWER | typeof BILLING_PROVIDER_ERROR_CODES.REFUSED;
 
 /** A provider call failed for a reason the caller may surface as 4xx. */
 export class BillingProviderError extends Error {

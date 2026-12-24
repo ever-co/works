@@ -426,9 +426,13 @@ export async function resumeAgentRunAction(id: string, runId: string, message?: 
 // /new (Agent chip). Lets the caller wire uploads to an Agent once
 // we have its id.
 
-export async function attachUploadToAgentAction(agentId: string, uploadId: string) {
+export async function attachUploadToAgentAction(
+    agentId: string,
+    uploadId: string,
+    filename?: string,
+) {
     await ensureAuth();
-    const row = await agentsAPI.addAttachment(agentId, uploadId);
+    const row = await agentsAPI.addAttachment(agentId, uploadId, filename);
     revalidatePath(`/agents/${agentId}`);
     return row;
 }

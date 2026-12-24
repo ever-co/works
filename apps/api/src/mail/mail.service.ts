@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { config } from '../config/constants';
 import { MailerService } from './providers/mailer.service';
 import {
@@ -569,13 +570,7 @@ export class MailService {
             }
 
             const locale = pickEmailLocale(context.locale);
-            const percent =
-                context.capCents > 0
-                    ? Math.min(
-                          150,
-                          Math.round((context.currentSpendCents / context.capCents) * 100),
-                      )
-                    : 0;
+            const percent = shownShareOfCap(context.currentSpendCents, context.capCents);
             const isError = context.threshold === '100' || context.threshold === 'overage';
             const thresholdIcon = isError ? '⛔' : '⚠️';
             let guidance = 'guidance';

@@ -10,6 +10,8 @@ export interface UpdateItemDto {
 	featured?: boolean;
 	/** Display order */
 	order?: number;
+	/** The names of all tags the item should have. An empty list takes all of them away. */
+	tags?: string[];
 	/** Whether to create a pull request */
 	create_pull_request?: boolean;
 	/** Long-form markdown body. When provided, replaces the existing

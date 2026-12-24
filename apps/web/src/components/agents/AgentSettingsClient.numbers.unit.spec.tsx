@@ -90,7 +90,7 @@ describe('AgentSettingsClient numbers', () => {
         const field = await typeAndSave('de', label, typed);
 
         expect(updateAgentAction).not.toHaveBeenCalled();
-        expect(toast.error).toHaveBeenCalledWith(`invalidNumbers ${label}`);
+        expect(toast.error).toHaveBeenCalledWith(`wholeNumbersNeeded ${label}`);
         expect(field).toHaveDisplayValue(typed);
     });
 });

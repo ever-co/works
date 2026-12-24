@@ -1,17 +1,22 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { NO_ANSWER_DIGEST } from '@/lib/no-answer-error';
+import { cn } from '@/lib/utils';
 
 export default function DashboardError({
     error,
-    reset,
+    retry,
 }: {
     error: Error & { digest?: string };
-    reset: () => void;
+    retry: () => void;
 }) {
     const t = useTranslations('errors.dashboard');
+    const tApi = useTranslations('api.errors');
+    const gotNoAnswer = error.digest === NO_ANSWER_DIGEST;
+    const [isRetrying, startRetry] = useTransition();
 
     useEffect(() => {
         // Security: log only the opaque digest to avoid exposing server-side stack traces or
@@ -29,22 +34,32 @@ export default function DashboardError({
                     {t('title')}
                 </h2>
                 <p className="text-text-muted dark:text-text-muted-dark mb-6 leading-relaxed">
-                    {t('description')}
+                    {gotNoAnswer && tApi('noAnswer')}
+                    {!gotNoAnswer && t('description')}
                 </p>
-                {error.digest && (
+                {error.digest && !gotNoAnswer && (
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mb-6 font-mono bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-1.5 rounded-md inline-block">
                         {t('errorId')}: {error.digest}
                     </p>
                 )}
                 <div className="flex items-center justify-center gap-3">
                     <button
-                        onClick={reset}
+                        onClick={() => startRetry(retry)}
                         className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg font-medium transition-colors bg-primary text-white hover:bg-primary-hover"
                     >
-                        <RefreshCw className="w-4 h-4" />
-                        {t('tryAgain')}
+                        <RefreshCw
+                            className={cn(
+                                'w-4 h-4',
+                                isRetrying && 'animate-spin motion-reduce:animate-none',
+                            )}
+                        />
+                        {isRetrying && t('tryingAgain')}
+                        {!isRetrying && t('tryAgain')}
                     </button>
                 </div>
+                <p role="status" className="sr-only">
+                    {isRetrying && t('tryingAgain')}
+                </p>
             </div>
         </div>
     );

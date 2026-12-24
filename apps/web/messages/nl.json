@@ -659,6 +659,7 @@
             "noRolesNotice": "We hebben een startpunt gekozen. Pas aan wat je wilt.",
             "readOnlyNotice": "Dit moet worden gedaan door iemand die agenten mag toevoegen.",
             "provisionFailed": "We konden niet beginnen met het instellen van je agenten. Probeer het opnieuw.",
+            "alreadyRunning": "Je agenten worden al ingesteld. Wacht ongeveer een minuut en laad de pagina daarna opnieuw.",
             "lanes": {
                 "coordination": "Coördinatie",
                 "research": "Onderzoek",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Je agenten worden ingesteld…",
             "readyTitle": "Je agenten zijn klaar",
+            "partialHeadline": "Een deel van je agenten is klaar",
             "progress": "{done} van {total}",
             "hint": "Dit duurt ongeveer een minuut. Je kunt gewoon doorgaan, wij ronden het op de achtergrond af.",
             "meetThem": "Maak kennis met je agenten",
             "renamed": "Heet {finalName}: je had al een agent met de naam {requestedName}",
             "partialTitle": "{done} van de {total} agenten ingesteld",
-            "partialBody": "Aantal extra agenten waarvoor je abonnement nog ruimte heeft: {remaining}. De agenten die we hebben gemaakt, kunnen aan de slag.",
+            "partialBody": "{count, plural, one {# agent is niet ingesteld.} other {# agenten zijn niet ingesteld.}} De agenten die we hebben gemaakt, kunnen aan de slag.",
+            "seePlans": "Abonnementen bekijken",
+            "noSeatsPartialBody": "Je abonnement heeft geen vrije plaatsen meer. De agenten die we hebben gemaakt, zijn klaar om te werken. Betaalt iemand anders voor het abonnement? Vraag die persoon dan om plaatsen toe te voegen.",
+            "noSeatsTitle": "Je abonnement heeft geen vrije plaatsen",
+            "noSeatsBody": "Er is niets aangemaakt. Je abonnement heeft meer plaatsen nodig. Betaalt iemand anders ervoor? Vraag die persoon dan om plaatsen toe te voegen.",
+            "backToTeam": "Terug naar mijn team",
             "finishNow": "Instellen afronden",
             "failedTitle": "We konden je agenten niet instellen",
             "failedBody": "Er is niets aangemaakt, dus er is ook niets half af. Probeer het opnieuw, of ga verder en stel ze later in via Agenten.",
@@ -936,7 +943,7 @@
                     },
                     "custom": {
                         "title": "Eigen database",
-                        "description": "Gebruik je eigen database: vul tijdens de installatie de verbindingsreeks in (die geldt voor al je Works, en voor elk Work wordt een database aangemaakt)."
+                        "description": "Gebruik je eigen database. De verbindingsgegevens vul je bij elk Work in op de pagina “Deployen”."
                     }
                 },
                 "deploy": {
@@ -2318,6 +2325,7 @@
                     "steerNewRun": "Deze run is al afgelopen: start een nieuwe run om door te gaan.",
                     "interrupt": "Onderbreken",
                     "cancel": "Annuleren",
+                    "controlFailed": "Dat is niet gelukt. Controleer of deze run nog loopt en probeer het opnieuw.",
                     "runBy": "Uitgevoerd door {agent}",
                     "receiptHeading": "Bon"
                 },
@@ -2495,7 +2503,8 @@
                     "saved": "Toegangsniveau voor {provider} opgeslagen",
                     "appliesNext": "Wijzigingen gelden vanaf de volgende toolaanroep van deze agent. Er wordt niets opnieuw gestart.",
                     "blockedByExistingRule": "Geblokkeerd door een bestaande regel: {rules}. Toegangsniveaus verwijderen nooit een regel die voor deze agent is toegevoegd. Schakel de tool weer in om dit niveau te gebruiken."
-                }
+                },
+                "savedNotShown": "De wijziging is opgeslagen, maar de lijst kon niet worden geladen. Laad de pagina opnieuw om de wijziging te zien."
             },
             "messageAgent": "{agent} een bericht sturen",
             "subTabsLabel": "Onderdelen van Agenten",
@@ -3200,7 +3209,7 @@
                 "none": "Geen controles"
             },
             "decisionConflicts": {
-                "title": "Dit kan eerder genomen beslissingen weer openen: {count}",
+                "title": "Dit kan {count, plural, one {# eerder genomen beslissing} other {# eerder genomen beslissingen}} weer openen",
                 "subtitle": "Je organisatie heeft over dit onderwerp al een beslissing vastgelegd.",
                 "overlap": "Gemeenschappelijke termen: {terms}",
                 "advisory": "Alleen ter informatie: er is niets geblokkeerd. Open een beslissing om de onderbouwing te lezen, of vervang die als het besluit is veranderd.",
@@ -4246,7 +4255,7 @@
                 "deleted": "Missie verwijderd",
                 "deleteError": "Kan niet verwijderen",
                 "runNowError": "Kan nu niet uitvoeren",
-                "cloned": "Gekloond: {ideasCloned} idee(ën) overgenomen, {ideasSkipped} afgewezen overgeslagen.",
+                "cloned": "Gekloond: {ideasCloned, plural, one {# idee} other {# ideeën}} overgenomen, {ideasSkipped, plural, one {# afgewezen idee} other {# afgewezen ideeën}} overgeslagen.",
                 "cloneError": "Kan Missie niet klonen",
                 "runNow": {
                     "noop-placeholder": "‘Nu uitvoeren’ in de wachtrij gezet (voorlopig)",
@@ -4541,8 +4550,8 @@
                     "deleting": "Verwijderen…",
                     "error": "Idee kon niet worden verwijderd",
                     "blocked": {
-                        "linked-works": "Verwijderen niet mogelijk: dit Idee is gekoppeld aan {count} Work(s). Verwijder of ontkoppel ze eerst.",
-                        "idea-agents": "Verwijderen niet mogelijk: {count} Agent(s) horen bij dit Idee. Verwijder ze of wijzig hun scope.",
+                        "linked-works": "Verwijderen niet mogelijk: dit Idee is gekoppeld aan {count, plural, one {# Work. Verwijder of ontkoppel het eerst.} other {# Works. Verwijder of ontkoppel ze eerst.}}",
+                        "idea-agents": "Verwijderen niet mogelijk: {count, plural, one {# Agent hoort bij dit Idee. Verwijder die eerst of wijzig de scope.} other {# Agents horen bij dit Idee. Verwijder ze eerst of wijzig hun scope.}}",
                         "build-in-flight": "Verwijderen kan niet tijdens een build. Wacht tot die klaar is.",
                         "unknown": "Dit Idee kan nu niet worden verwijderd."
                     },
@@ -5627,7 +5636,7 @@
                 "backToCategory": "Terug naar {category}",
                 "pipelineDefault": {
                     "title": "Standaardpipeline",
-                    "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van werk-items.",
+                    "description": "Kies welke pipeline standaard wordt gebruikt bij het genereren van items.",
                     "autoLabel": "Automatisch",
                     "autoDescription": "Gebruik de door het systeem opgeloste pipeline voor elk Work",
                     "enforceLabel": "Deze standaard afdwingen",
@@ -6569,10 +6578,10 @@
                 "limits": {
                     "title": "Resourcelimieten",
                     "hint": "De node hanteert de laagste waarde van zijn eigen startvlaggen (--concurrency, --max-cpu, --max-memory) en dit plafond, vanaf zijn volgende hartslag. Een plafond kan alleen verlagen wat de machine doet, en een herinstallatie op die machine kan het niet ongedaan maken. Laat een veld leeg voor geen plafond daarop.",
-                    "enforcing": "Afgedwongen: {jobs} job(s) tegelijk · CPU {cpu} · geheugen {memory}",
+                    "enforcing": "Afgedwongen: {jobs, plural, one {# job} other {# jobs}} tegelijk · CPU {cpu} · geheugen {memory}",
                     "notReported": "Deze node meldt geen limieten (een oudere daemon, of een die niet met --work is gestart).",
                     "noCeilingValue": "geen plafond",
-                    "ceilingSummary": "Plafond van het platform: {jobs} job(s) · CPU {cpu} · geheugen {memory}",
+                    "ceilingSummary": "Plafond van het platform: jobs {jobs} · CPU {cpu} · geheugen {memory}",
                     "noCeiling": "Geen plafond van het platform: de node draait op zijn eigen limieten.",
                     "fields": {
                         "maxConcurrentJobs": "Max. jobs tegelijk (1–16)",
@@ -6842,6 +6851,7 @@
                 "test": "Testen",
                 "testOk": "Gelukt: {count} tools ({tools})",
                 "testFailed": "Verbindingstest mislukt.",
+                "addFailed": "De verbinding kon niet worden toegevoegd. Controleer het adres en de toegangsgegevens en probeer het opnieuw.",
                 "delete": "Verwijderen",
                 "form": {
                     "provider": "Type verbinding",
@@ -6936,7 +6946,7 @@
                 "imported": "Repository geïmporteerd",
                 "importError": "Kon repository niet importeren",
                 "envFiles": {
-                    "masked": "Opgeslagen env-bestanden: {count}. De inhoud blijft verborgen tot je die laat zien.",
+                    "masked": "{count, plural, one {# env-bestand} other {# env-bestanden}} opgeslagen. De inhoud blijft verborgen tot je die laat zien.",
                     "reveal": "Tonen",
                     "revealError": "Kon env-bestanden niet laden",
                     "add": ".env-bestand toevoegen",
@@ -8401,6 +8411,7 @@
                 "title": "Activiteitenfeed",
                 "subtitle": "Alles wat er gebeurt in dit Work",
                 "noActivity": "Nog geen activiteit",
+                "loadFailed": "De activiteit kon niet worden geladen. Probeer het zo meteen opnieuw.",
                 "created": "Work aangemaakt",
                 "workCreated": "Work is succesvol aangemaakt",
                 "justNow": "Zojuist",
@@ -8517,6 +8528,7 @@
                     "categoriesRequired": "Selecteer minstens één categorie",
                     "tags": "Tags",
                     "tagPlaceholder": "Voeg een tag toe en druk op Enter",
+                    "removeTag": "Tag {tag} verwijderen",
                     "slug": "Slug (optioneel)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL-vriendelijke identificatie. Wordt automatisch gegenereerd als je het leeg laat",
@@ -8555,6 +8567,8 @@
                 },
                 "editDisplay": "Weergave bewerken",
                 "editDisplayDescription": "Schakel uitgelichte status in/uit en stel weergavevolgorde in.",
+                "editTags": "Tags bewerken",
+                "editTagsDescription": "Voeg tags toe of verwijder ze. Een item kan ook zonder tags blijven.",
                 "editContent": "Inhoud bewerken",
                 "editContentDescription": "Bewerk de uitgebreide Markdown-tekst van dit item. Wordt geschreven naar '<slug>'.md in de data-repository.",
                 "editContentSuccess": "Inhoud van het item bijgewerkt.",
@@ -10225,6 +10239,7 @@
                     "added": "Domein toegevoegd. Configureer DNS om het te verifiëren.",
                     "addedAndVerified": "Domein toegevoegd en geverifieerd!",
                     "addFailed": "Domein toevoegen mislukt",
+                    "invalidFormat": "Voer een domein in, bijvoorbeeld example.com.",
                     "removed": "Domein verwijderd",
                     "removeFailed": "Domein verwijderen mislukt",
                     "verified": "Domein succesvol geverifieerd!",
@@ -10287,6 +10302,7 @@
                     "switchedToShared": "Overgeschakeld naar Ever Works DB. Deploy opnieuw om het op de live site toe te passen.",
                     "saved": "DATABASE_URL opgeslagen. Deploy opnieuw om het op de live site toe te passen.",
                     "saveFailed": "De database-instellingen konden niet worden opgeslagen",
+                    "invalidDatabaseUrl": "Het adres van de database moet beginnen met postgres:// of postgresql://.",
                     "testSucceeded": "Verbinding gelukt.",
                     "testFailed": "Verbinding mislukt.",
                     "sharedTitle": "Ever Works DB",
@@ -10412,6 +10428,7 @@
                     "label": "DOCX-viewer",
                     "loading": "Word-document weergeven…",
                     "renderFailed": "Deze DOCX kon niet op de pagina worden weergegeven ({error}).",
+                    "renderFailedWithoutReason": "Deze DOCX kon niet op de pagina worden weergegeven.",
                     "tooLargeTitle": "DOCX te groot voor een voorbeeld op de pagina",
                     "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Word te openen.",
                     "download": "DOCX downloaden"
@@ -10420,6 +10437,7 @@
                     "label": "Spreadsheetviewer",
                     "loading": "Spreadsheet weergeven…",
                     "renderFailed": "Deze XLSX kon niet op de pagina worden weergegeven ({error}).",
+                    "renderFailedWithoutReason": "Deze XLSX kon niet op de pagina worden weergegeven.",
                     "tooLargeTitle": "Spreadsheet te groot voor een voorbeeld op de pagina",
                     "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Excel te openen.",
                     "download": "XLSX downloaden",
@@ -10474,6 +10492,7 @@
                     "loading": "Bronverwijzing laden…",
                     "missing": "Bronverwijzing \"{raw}\" niet gevonden in deze kennisbank.",
                     "error": "Bronverwijzing kon niet worden opgezocht ({error}).",
+                    "errorWithoutReason": "Bronverwijzing kon niet worden opgezocht.",
                     "open": "Document openen",
                     "citedLabel": "Geciteerd:"
                 },
@@ -10733,8 +10752,11 @@
                         "placeholder": "Nog geen commits voor dit document.",
                         "placeholderDescription": "Het achtergrondproces dat naar Git spiegelt, vult deze lijst na de volgende bewerking. Blijft dit zo, dan wordt het backend-endpoint mogelijk nog uitgerold: volg de voortgang in EW-732.",
                         "restore": "Herstellen",
+                        "restoreQuestion": "De huidige tekst vervangen door deze versie? Tekst die nog niet in deze lijst staat, gaat verloren.",
                         "restored": "Hersteld",
+                        "restoredNote": "Het document bevat nu de tekst van deze versie.",
                         "failed": "Herstellen mislukt",
+                        "loadFailed": "De geschiedenis kon niet worden geladen. Sluit dit venster en open het opnieuw om het nog eens te proberen.",
                         "close": "Sluiten"
                     }
                 },
@@ -12678,6 +12700,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Deze Git-provider is niet beschikbaar. Zet de plug-in ervan aan via Instellingen → Plug-ins en probeer het opnieuw."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} niet verbonden",
@@ -12697,7 +12722,7 @@
                 "connectError": "Verbinding mislukt",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Je repository’s worden aangemaakt in de GitHub-organisatie die Ever Works beheert. Je hoeft niets te koppelen. Je kunt dit wijzigen in de onboarding onder Opslag."
+                    "description": "Je repository’s worden aangemaakt in de GitHub-organisatie die Ever Works beheert. Je hoeft niets te koppelen. Je kunt dit wijzigen in de onboarding onder “Je Git-opslag”."
                 }
             },
             "settings": {
@@ -13755,6 +13780,8 @@
             "settingsTitle": "Plug-ininstellingen",
             "settingsSaved": "Instellingen succesvol opgeslagen",
             "noSettings": "Deze plug-in heeft geen configureerbare instellingen",
+            "couldNotLoad": "Deze plug-in kon op deze server niet worden geladen. Meld het aan de operator van deze installatie.",
+            "notSavedCouldNotLoad": "Je instellingen zijn niet opgeslagen, omdat deze plug-in op deze server niet kon worden geladen. Meld het aan de operator van deze installatie.",
             "builtIn": "Ingebouwd",
             "system": "Systeem",
             "docs": "Documentatie",
@@ -13850,6 +13877,7 @@
             "cancel": "Annuleren",
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",
             "invalidNumbers": "Voer een geldig getal in: {fields}",
+            "wholeNumbersNeeded": "Voer een geheel getal in: {fields}",
             "saveError": "Kon instellingen niet opslaan. Probeer het opnieuw.",
             "enableFirstToSave": "Schakel deze plug-in eerst in, sla vervolgens de instellingen op.",
             "goToPluginSettings": "Ga naar plug-in-instellingen",
@@ -14279,6 +14307,8 @@
             "resetToDefaults": "Herstellen naar standaardwaarden",
             "resetConfirm": "Dit wist alle Work-specifieke overschrijvingen. Instellingen vallen terug op je gebruikersniveauwaarden.",
             "resetSuccess": "Instellingen hersteld naar standaardwaarden",
+            "resetError": "Kon de instellingen niet herstellen. Probeer het opnieuw.",
+            "resetCouldNotLoad": "De instellingen zijn niet hersteld, omdat deze plug-in op deze server niet kon worden geladen. Meld het aan de operator van deze installatie.",
             "cancel": "Annuleren",
             "clickToConfigure": "Klik om te configureren",
             "changeModels": "Wijzigen",
@@ -14794,7 +14824,7 @@
                 "copyCurl": "Voorbeeld kopiëren",
                 "curlHint": "De ondertekende tijdstempel mag maximaal {window} seconden afwijken van de huidige tijd.",
                 "rotate": "Geheim roteren",
-                "rotateHint": "Het huidige geheim werkt na een overgangsperiode van 24 uur niet meer.",
+                "rotateHint": "Na het roteren blijft het oude geheim nog 24 uur werken en daarna niet meer.",
                 "rotateConfirm": "Het ondertekeningsgeheim roteren? Het oude blijft nog 24 uur werken en daarna niet meer.",
                 "secretWarning": "Kopieer het nieuwe geheim nu: je kunt het later niet meer zien.",
                 "recentFires": "Recente activeringen",
@@ -15751,7 +15781,8 @@
             "submit": "Aan de lijst toevoegen",
             "required": "Pakketnaam en versiebereik zijn verplicht.",
             "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
-            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?"
+            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?",
+            "changeFailed": "De lijst met toegestane plug-ins kon niet worden gewijzigd. Probeer het opnieuw."
         }
     },
     "layout": {
@@ -15807,7 +15838,8 @@
             "title": "Er is iets misgegaan",
             "description": "Er is een onverwachte fout opgetreden. Probeer het opnieuw of neem contact op met de ondersteuning als het probleem aanhoudt.",
             "errorId": "Fout-ID",
-            "tryAgain": "Probeer opnieuw"
+            "tryAgain": "Probeer opnieuw",
+            "tryingAgain": "Nieuwe poging…"
         }
     },
     "metadata": {
@@ -16335,6 +16367,7 @@
             "addNew": "Organisatie toevoegen",
             "loading": "Laden…",
             "switchFailed": "Kon niet van organisatie wisselen. Probeer het opnieuw.",
+            "createdNotOpened": "De organisatie is gemaakt, maar kon niet worden geopend. Sluit dit venster en wissel daarna naar de nieuwe organisatie.",
             "personal": "Persoonlijk",
             "switching": "Wisselen naar {name}…",
             "lostAccess": "Je hebt geen toegang meer tot die organisatie."
@@ -16381,7 +16414,8 @@
             "cancel": "Annuleren",
             "errors": {
                 "notAvailable": "Verplaatsen is niet beschikbaar voor deze organisatie. Je bestaande items blijven in je persoonlijke account.",
-                "generic": "Je bestaande items konden niet worden verplaatst"
+                "generic": "Je bestaande items konden niet worden verplaatst",
+                "notOpened": "De organisatie is gemaakt, maar kon niet worden geopend. Probeer het opnieuw."
             }
         },
         "registerCompany": {
@@ -19738,7 +19772,7 @@
                 "topModel": "belangrijkste model {model}",
                 "tokensOnly": "alleen tokens",
                 "unknownModels": "zonder {count} verzoeken aan onbekende modellen ({models}): alleen tokens",
-                "excludedNodes": "Niet getoonde computers die je niet mag zien: {count}",
+                "excludedNodes": "Niet getoond: {count, plural, one {# computer die je niet mag zien} other {# computers die je niet mag zien}}",
                 "otherHidden": "Niet getoond: sessies die niet vanuit Ever Works zijn gestart, op computers waarvan je geen eigenaar bent",
                 "priceList": "Berekend tegen de lijstprijzen van de modellen, v{version}.",
                 "priceListMixed": "Berekend tegen de lijstprijzen van de modellen, {versions}; v{version} geldt sinds {since}.",

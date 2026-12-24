@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
     ArrowLeft,
@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { SkillMarkdownEditor } from '@/components/skills/SkillMarkdownEditor';
 import { SkillReadinessPanel } from '@/components/skills/SkillReadinessPanel';
@@ -47,10 +48,23 @@ import {
     updateSkillAction,
 } from '@/app/actions/skills';
 import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { sizeText } from '@/lib/utils/size-text';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 const AUTOSAVE_DELAY_MS = 800;
+
+/** What the API takes for an empty priority, with its `@Max`. */
+const DEFAULT_PRIORITY = 100;
+const MIN_PRIORITY = 1;
+const MAX_PRIORITY = 1000;
+
+/** The number to save when the person adds the Skill before leaving the field. */
+function allowedPriority(typed: number | null): number {
+    const priority = typed ?? DEFAULT_PRIORITY;
+    return Math.min(MAX_PRIORITY, Math.max(MIN_PRIORITY, priority));
+}
 
 type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -533,6 +547,17 @@ const TARGET_TYPE_ICONS: Record<SkillBindingTargetType, LucideIcon> = {
     idea: Lightbulb,
 };
 
+/** The same icons for the "Bind to" field, which draws the one of the chosen type itself. */
+const BIND_TO_ICONS: Record<string, ReactNode> = Object.fromEntries(
+    Object.entries(TARGET_TYPE_ICONS).map(([targetType, TypeIcon]) => [
+        targetType,
+        <TypeIcon
+            key={targetType}
+            className="w-3.5 h-3.5 text-text-muted dark:text-text-muted-dark"
+        />,
+    ]),
+);
+
 function BindingsPanel({
     skillId,
     initialBindings,
@@ -541,10 +566,11 @@ function BindingsPanel({
     initialBindings: SkillBinding[];
 }) {
     const t = useTranslations('dashboard.skillsPage.detail');
+    const tNumbers = useTranslations('dashboard.plugins');
     const [bindings, setBindings] = useState(initialBindings);
     const [targetType, setTargetType] = useState<SkillBindingTargetType>('tenant');
     const [targetId, setTargetId] = useState('');
-    const [priority, setPriority] = useState(100);
+    const [priority, setPriority] = useState<FieldNumber>(DEFAULT_PRIORITY);
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
 
@@ -554,6 +580,10 @@ function BindingsPanel({
             setError(t('targetRequired'));
             return;
         }
+        if (priority instanceof UnreadableNumber) {
+            setError(tNumbers('wholeNumbersNeeded', { fields: t('priority') }));
+            return;
+        }
         setError(null);
         startTransition(() => {
             void (async () => {
@@ -561,12 +591,12 @@ function BindingsPanel({
                     const created = await createBindingAction(skillId, {
                         targetType,
                         targetId: targetType === 'tenant' ? null : targetId.trim(),
-                        priority,
+                        priority: allowedPriority(priority),
                     });
                     setBindings((prev) => [...prev, created]);
                     setTargetId('');
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('bindFailed'));
+                    setError(readableErrorMessage(err, t('bindFailed')));
                 }
             })();
         });
@@ -587,9 +617,6 @@ function BindingsPanel({
 
     const sorted = useMemo(() => [...bindings].sort((a, b) => a.priority - b.priority), [bindings]);
     const targetNames = useBindingTargetNames(bindings);
-
-    // Prefix icon inside the "Bind to" trigger — tracks the selected type.
-    const TargetTypeIcon = TARGET_TYPE_ICONS[targetType];
 
     return (
         // `id` is the Skills shelf's "Attach it" anchor (additive).
@@ -628,13 +655,10 @@ function BindingsPanel({
                                         {t(b.targetType)}
                                     </span>
                                     {b.targetId && (
-                                        <span
-                                            dir="auto"
-                                            className="font-mono text-[11px] text-text-muted"
-                                        >
-                                            {targetNames.get(b.targetId) ??
-                                                `${b.targetId.slice(0, 8)}…`}
-                                        </span>
+                                        <BindingTargetLabel
+                                            name={targetNames.get(b.targetId)}
+                                            targetId={b.targetId}
+                                        />
                                     )}
                                     <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-info/10 text-info border border-info/20">
                                         {t('priority')} {b.priority}
@@ -678,22 +702,30 @@ function BindingsPanel({
                         >
                             {t('targetType')}
                         </label>
-                        <div className="relative w-32">
-                            <TargetTypeIcon className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
-                            <Select
-                                id="skill-binding-target-type"
-                                size="xs"
-                                value={targetType}
-                                onValueChange={(v) => setTargetType(v as SkillBindingTargetType)}
-                                className="w-32 [&>button]:ps-7"
-                            >
-                                <option value="tenant">{t('tenant')}</option>
-                                <option value="agent">{t('agent')}</option>
-                                <option value="work">{t('work')}</option>
-                                <option value="mission">{t('mission')}</option>
-                                <option value="idea">{t('idea')}</option>
-                            </Select>
-                        </div>
+                        <Select
+                            id="skill-binding-target-type"
+                            size="xs"
+                            value={targetType}
+                            onValueChange={(v) => setTargetType(v as SkillBindingTargetType)}
+                            iconMap={BIND_TO_ICONS}
+                            className="w-40"
+                        >
+                            <option value="tenant" data-icon="tenant">
+                                {t('tenant')}
+                            </option>
+                            <option value="agent" data-icon="agent">
+                                {t('agent')}
+                            </option>
+                            <option value="work" data-icon="work">
+                                {t('work')}
+                            </option>
+                            <option value="mission" data-icon="mission">
+                                {t('mission')}
+                            </option>
+                            <option value="idea" data-icon="idea">
+                                {t('idea')}
+                            </option>
+                        </Select>
                     </div>
                     <div>
                         {/* Tenant scope renders a static readout (no input), so only
@@ -717,16 +749,20 @@ function BindingsPanel({
                         >
                             {t('priority')}
                         </label>
-                        <Input
-                            id="skill-binding-priority"
-                            variant="form"
-                            type="number"
-                            value={priority}
-                            onChange={(e) => setPriority(parseInt(e.target.value, 10) || 100)}
-                            min={1}
-                            max={9999}
-                            className="w-24 h-8 px-2 text-xs"
-                        />
+                        <div className="w-24">
+                            <NumberInput
+                                id="skill-binding-priority"
+                                variant="form"
+                                value={priority}
+                                onChange={setPriority}
+                                min={MIN_PRIORITY}
+                                max={MAX_PRIORITY}
+                                isWhole
+                                staysInside
+                                placeholder={String(DEFAULT_PRIORITY)}
+                                className="h-8 px-2 pe-8 rtl:pr-2 text-xs"
+                            />
+                        </div>
                     </div>
                     <Button type="submit" size="sm" disabled={pending}>
                         <Plus className="w-3.5 h-3.5 me-1" />
@@ -956,6 +992,22 @@ function SkillBindingTargetPicker({
                 </ul>
             )}
         </div>
+    );
+}
+
+/** A target's name reads in the text font; only the short id of a target without a name is code. */
+function BindingTargetLabel({ name, targetId }: { name: string | undefined; targetId: string }) {
+    if (name) {
+        return (
+            <span dir="auto" className="text-[11px] text-text-muted">
+                {name}
+            </span>
+        );
+    }
+    return (
+        <span dir="auto" className="font-mono text-[11px] text-text-muted">
+            {`${targetId.slice(0, 8)}…`}
+        </span>
     );
 }
 

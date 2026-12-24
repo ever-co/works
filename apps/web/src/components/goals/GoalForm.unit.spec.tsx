@@ -649,6 +649,6 @@ describe('GoalForm — how often a Goal is checked', () => {
         clickCreate();
         expect(createGoalAction).not.toHaveBeenCalled();
         expect(frequency()).toHaveDisplayValue('1,5');
-        expect(toastError).toHaveBeenCalledWith(expect.stringContaining('invalidNumbers'));
+        expect(toastError).toHaveBeenCalledWith(expect.stringContaining('wholeNumbersNeeded'));
     });
 });

@@ -282,13 +282,17 @@ export async function deleteIdeaAction(proposalId: string) {
 // /new (Idea chip) and the standalone /ideas quick-add. Lets the
 // caller wire uploads to a freshly-created Idea once we have its id.
 
-export async function attachUploadToIdeaAction(ideaId: string, uploadId: string) {
+export async function attachUploadToIdeaAction(
+    ideaId: string,
+    uploadId: string,
+    filename?: string,
+) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
-    const row = await workProposalsAPI.addAttachment(ideaId, uploadId);
+    const row = await workProposalsAPI.addAttachment(ideaId, uploadId, filename);
     revalidatePath(`/[locale]/(dashboard)/ideas/${ideaId}`, 'page');
     return row;
 }

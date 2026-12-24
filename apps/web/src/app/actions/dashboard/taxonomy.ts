@@ -5,6 +5,7 @@ import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
 import { revalidatePath } from 'next/cache';
+import { getTranslations } from 'next-intl/server';
 
 // Category CRUD operations
 
@@ -14,6 +15,7 @@ export async function createCategory(workId: string, data: Partial<Category>) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.createCategory(workId, data);
 
@@ -28,7 +30,7 @@ export async function createCategory(workId: string, data: Partial<Category>) {
 
         return {
             success: false,
-            error: 'Failed to create category',
+            error: t('categories.createFailed'),
         };
     } catch (error) {
         console.error('Create category error:', error);
@@ -50,6 +52,7 @@ export async function updateCategory(
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.updateCategory(workId, categoryId, data, currentName);
 
@@ -64,7 +67,7 @@ export async function updateCategory(
 
         return {
             success: false,
-            error: 'Failed to update category',
+            error: t('categories.updateFailed'),
         };
     } catch (error) {
         console.error('Update category error:', error);
@@ -81,6 +84,7 @@ export async function deleteCategory(workId: string, categoryId: string, current
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.deleteCategory(workId, categoryId, currentName);
 
@@ -94,7 +98,7 @@ export async function deleteCategory(workId: string, categoryId: string, current
 
         return {
             success: false,
-            error: 'Failed to delete category',
+            error: t('categories.deleteFailed'),
         };
     } catch (error) {
         console.error('Delete category error:', error);
@@ -113,6 +117,7 @@ export async function createTag(workId: string, data: Partial<Tag>) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.createTag(workId, data);
 
@@ -127,7 +132,7 @@ export async function createTag(workId: string, data: Partial<Tag>) {
 
         return {
             success: false,
-            error: 'Failed to create tag',
+            error: t('tags.createFailed'),
         };
     } catch (error) {
         console.error('Create tag error:', error);
@@ -149,6 +154,7 @@ export async function updateTag(
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.updateTag(workId, tagId, data, currentName);
 
@@ -163,7 +169,7 @@ export async function updateTag(
 
         return {
             success: false,
-            error: 'Failed to update tag',
+            error: t('tags.updateFailed'),
         };
     } catch (error) {
         console.error('Update tag error:', error);
@@ -180,6 +186,7 @@ export async function deleteTag(workId: string, tagId: string, currentName?: str
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.deleteTag(workId, tagId, currentName);
 
@@ -193,7 +200,7 @@ export async function deleteTag(workId: string, tagId: string, currentName?: str
 
         return {
             success: false,
-            error: 'Failed to delete tag',
+            error: t('tags.deleteFailed'),
         };
     } catch (error) {
         console.error('Delete tag error:', error);
@@ -212,6 +219,7 @@ export async function createCollection(workId: string, data: Partial<Collection>
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.createCollection(workId, data);
 
@@ -226,7 +234,7 @@ export async function createCollection(workId: string, data: Partial<Collection>
 
         return {
             success: false,
-            error: 'Failed to create collection',
+            error: t('collections.createFailed'),
         };
     } catch (error) {
         console.error('Create collection error:', error);
@@ -248,6 +256,7 @@ export async function updateCollection(
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.updateCollection(workId, collectionId, data, currentName);
 
@@ -262,7 +271,7 @@ export async function updateCollection(
 
         return {
             success: false,
-            error: 'Failed to update collection',
+            error: t('collections.updateFailed'),
         };
     } catch (error) {
         console.error('Update collection error:', error);
@@ -279,6 +288,7 @@ export async function deleteCollection(workId: string, collectionId: string, cur
         redirect(ROUTES.AUTH_LOGIN);
     }
 
+    const t = await getTranslations('dashboard.workDetail.items.taxonomy');
     try {
         const response = await workAPI.deleteCollection(workId, collectionId, currentName);
 
@@ -292,7 +302,7 @@ export async function deleteCollection(workId: string, collectionId: string, cur
 
         return {
             success: false,
-            error: 'Failed to delete collection',
+            error: t('collections.deleteFailed'),
         };
     } catch (error) {
         console.error('Delete collection error:', error);
