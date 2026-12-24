@@ -1259,7 +1259,7 @@ export class DataGeneratorService {
      * `write` puts each file it writes in `touched` before writing it: a refused commit is taken
      * back for those only. The change takes the turn of the Work's item calls on the shared copy,
      * so that it is never taken back while one of them is between its write and its commit, and
-     * nothing pulls over what one of them staged.
+     * nothing pulls over what one of them staged. A Work without a repository is refused first.
      */
     private async commitDataChange<T>(
         work: Work,
@@ -1267,6 +1267,7 @@ export class DataGeneratorService {
         message: string,
         write: (data: DataRepository, touched: string[]) => Promise<T>,
     ): Promise<T> {
+        assertWorkHasRepository(work);
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
         const repo = work.getDataRepo();
@@ -1497,7 +1498,6 @@ export class DataGeneratorService {
         companyWebsite?: string,
         aiChat?: DirectoryChatConfig,
     ): Promise<void> {
-        assertWorkHasRepository(work);
         const change: WebsiteSettingsChange = {
             settings,
             customMenu,

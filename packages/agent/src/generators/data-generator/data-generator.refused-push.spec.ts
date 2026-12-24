@@ -262,6 +262,45 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
         );
     });
 
+    describe('a Work without a repository', () => {
+        const projectWork = { ...work, kind: 'project' };
+
+        it.each(WRITERS)('$writer refuses it before cloning anything', async ({ writer }) => {
+            const gitFacade = makeGitFacade();
+
+            await expect(
+                makeService(gitFacade)[writer](projectWork as never, user as never, [] as never),
+            ).rejects.toThrow('has no repository');
+
+            expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+        });
+
+        it('answers the README template of one whose derived repository is missing as before', async () => {
+            const gitFacade = makeGitFacade({
+                repositoryExists: jest.fn().mockResolvedValue(false),
+            });
+
+            const answer = await makeService(gitFacade).updateMarkdownTemplate(
+                projectWork as never,
+                user as never,
+            );
+
+            expect(answer).toMatchObject({ updated: false, reason: 'not_initialized' });
+            expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+        });
+
+        it('refuses to write its README template into a repository of its derived name', async () => {
+            const gitFacade = makeGitFacade();
+
+            await expect(
+                makeService(gitFacade).updateMarkdownTemplate(projectWork as never, user as never),
+            ).rejects.toThrow('has no repository');
+
+            expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+        });
+    });
+
     it('keeps the website settings somebody else saved meanwhile', async () => {
         await writeWorksConfig({ settings: { header: { submit_enabled: true } } });
         const gitFacade = makeGitFacade({
