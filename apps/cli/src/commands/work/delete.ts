@@ -168,7 +168,7 @@ export const deleteCommand = new Command('delete').description('Delete a work').
             printRepositories('\nKept repositories:', describeKeptRepositories(kept));
 
             const reported = [...deleted, ...kept.map((entry) => entry.repository)];
-            const notChosen = repositoriesNotChosen(repositoryNames, deleteOptions, reported);
+            const notChosen = repositoriesNotChosen(repositoryNames, deleteDto, reported);
             if (notChosen.length > 0) {
                 console.log(chalk.yellow('\n⚠ Note: Some repositories were not deleted.'));
                 printRepositories(
