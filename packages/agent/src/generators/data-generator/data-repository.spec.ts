@@ -473,6 +473,40 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    it('names the folder of an item from the root of the repository, as git does', async () => {
+        const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        await fs.mkdir(path.join(repoDir, 'data'), { recursive: true });
+
+        const repository = await DataRepository.create(repoDir);
+
+        expect(repository.getItemFolder('atlas')).toBe('data/atlas');
+        expect(() => repository.getItemFolder('../outside')).toThrow();
+
+        await fs.rm(repoDir, { recursive: true, force: true });
+    });
+
+    it('tells when reading the settings wrote the default ones, and names their file', async () => {
+        const bare = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        const settled = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        await fs.mkdir(path.join(settled, '.works'), { recursive: true });
+        await fs.writeFile(path.join(settled, '.works', 'works.yml'), 'autoapproval: true\n');
+
+        const withoutSettings = await DataRepository.create(bare);
+        const withSettings = await DataRepository.create(settled);
+        await withoutSettings.getConfig();
+        await withSettings.getConfig();
+
+        expect(withoutSettings.wroteDefaultConfig).toBe(true);
+        expect(withSettings.wroteDefaultConfig).toBe(false);
+        expect(withoutSettings.getConfigFile()).toBe('.works/works.yml');
+        await expect(withoutSettings.hasConfigFile()).resolves.toBe(true);
+        await fs.rm(path.join(bare, '.works', 'works.yml'));
+        await expect(withoutSettings.hasConfigFile()).resolves.toBe(false);
+
+        await fs.rm(bare, { recursive: true, force: true });
+        await fs.rm(settled, { recursive: true, force: true });
+    });
+
     it('treats missing categories.yml and tags.yml as empty taxonomy lists', async () => {
         const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
         await fs.mkdir(path.join(repoDir, 'data'), { recursive: true });

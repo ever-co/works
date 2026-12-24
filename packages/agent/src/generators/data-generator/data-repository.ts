@@ -424,6 +424,7 @@ export class DataRepository {
     private static readonly logger = new Logger(DataRepository.name);
     private static readonly CONFIG_FILEPATH = '.works/works.yml';
     private config?: IDataConfig;
+    private defaultConfigWritten = false;
     private categories?: Category[];
 
     private constructor(
@@ -560,6 +561,26 @@ export class DataRepository {
         return this.confineSlugPath(this.dataDir, slug);
     }
 
+    /** The folder of the item `slug`, from the root of the repository, as git names its paths. */
+    getItemFolder(slug: string): string {
+        return path.relative(this.dir, this.getItemPath(slug)).split(path.sep).join('/');
+    }
+
+    /** The settings file, from the root of the repository, as git names its paths. */
+    getConfigFile(): string {
+        return path.relative(this.dir, this.configPath).split(path.sep).join('/');
+    }
+
+    /** Whether {@link getConfig} wrote the default settings, the repository having none. */
+    get wroteDefaultConfig(): boolean {
+        return this.defaultConfigWritten;
+    }
+
+    /** Whether the settings file is in the checkout now. */
+    hasConfigFile(): Promise<boolean> {
+        return this.fileExists(this.configPath);
+    }
+
     async cleanup() {
         await fs.rm(this.dir, { recursive: true, force: true });
     }
@@ -621,6 +642,7 @@ export class DataRepository {
 
         const defaultConfig = createDefaultConfig(this.defaultConfigOverrides);
         await this.writeConfig(defaultConfig);
+        this.defaultConfigWritten = true;
         return defaultConfig;
     }
 

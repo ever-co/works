@@ -659,6 +659,7 @@
             "noRolesNotice": "Escolhemos um ponto de partida: mude o que quiser.",
             "readOnlyNotice": "Isso precisa ser feito por alguém com permissão para adicionar agentes.",
             "provisionFailed": "Não foi possível iniciar a configuração dos seus agentes. Tente novamente.",
+            "alreadyRunning": "Seus agentes já estão sendo configurados. Aguarde cerca de um minuto e recarregue a página.",
             "lanes": {
                 "coordination": "Coordenação",
                 "research": "Pesquisa",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Configurando seus agentes…",
             "readyTitle": "Seus agentes estão prontos",
+            "partialHeadline": "Alguns dos seus agentes estão prontos",
             "progress": "{done} de {total}",
             "hint": "Isso leva cerca de um minuto. Você pode continuar: terminamos em segundo plano.",
             "meetThem": "Conhecer seus agentes",
             "renamed": "Recebeu o nome {finalName}: você já tinha {requestedName}",
             "partialTitle": "Agentes configurados: {done} de {total}",
-            "partialBody": "Vagas para mais agentes no seu plano: {remaining}. Os que criamos estão prontos para trabalhar.",
+            "partialBody": "{count, plural, one {# agente não foi configurado.} other {# agentes não foram configurados.}} Os que criamos estão prontos para trabalhar.",
+            "seePlans": "Ver planos",
+            "noSeatsPartialBody": "Seu plano não tem mais assentos livres. Os agentes que criamos estão prontos para trabalhar. Se outra pessoa paga pelo plano, peça a ela para adicionar assentos.",
+            "noSeatsTitle": "Seu plano não tem assentos livres",
+            "noSeatsBody": "Nada foi criado. Seu plano precisa de mais assentos. Se outra pessoa paga por ele, peça a ela para adicionar assentos.",
+            "backToTeam": "Voltar para minha equipe",
             "finishNow": "Concluir configuração",
             "failedTitle": "Não foi possível configurar seus agentes",
             "failedBody": "Nada foi criado, então nada ficou pela metade. Tente novamente ou siga em frente e configure-os depois em Agentes.",
@@ -2496,7 +2503,8 @@
                     "saved": "Nível de acesso para {provider} salvo",
                     "appliesNext": "As alterações valem a partir da próxima chamada de ferramenta deste agente. Nada é reiniciado.",
                     "blockedByExistingRule": "Bloqueado por uma regra existente: {rules}. Os níveis de acesso nunca removem uma regra adicionada neste agente. Reative a ferramenta para usar este nível."
-                }
+                },
+                "savedNotShown": "A alteração foi salva, mas não foi possível carregar a lista. Recarregue a página para vê-la."
             },
             "messageAgent": "Enviar mensagem para {agent}",
             "subTabsLabel": "Seções de agentes",
@@ -10420,6 +10428,7 @@
                     "label": "Visualizador de DOCX",
                     "loading": "Renderizando documento do Word…",
                     "renderFailed": "Não foi possível exibir este DOCX na página ({error}).",
+                    "renderFailedWithoutReason": "Não foi possível exibir este DOCX na página.",
                     "tooLargeTitle": "DOCX grande demais para pré-visualizar na página",
                     "tooLargeBody": "Este arquivo tem {size}, acima do limite de {cap} para exibição na página. Clique para baixá-lo e abri-lo no Word.",
                     "download": "Baixar DOCX"
@@ -10428,6 +10437,7 @@
                     "label": "Visualizador de planilhas",
                     "loading": "Renderizando planilha…",
                     "renderFailed": "Não foi possível exibir este XLSX na página ({error}).",
+                    "renderFailedWithoutReason": "Não foi possível exibir este XLSX na página.",
                     "tooLargeTitle": "Planilha grande demais para pré-visualizar na página",
                     "tooLargeBody": "Este arquivo tem {size}, acima do limite de {cap} para exibição na página. Clique para baixá-lo e abri-lo no Excel.",
                     "download": "Baixar XLSX",
@@ -10482,6 +10492,7 @@
                     "loading": "Carregando citação…",
                     "missing": "A citação \"{raw}\" não foi encontrada nesta base de conhecimento.",
                     "error": "Falha ao resolver a citação ({error}).",
+                    "errorWithoutReason": "Falha ao resolver a citação.",
                     "open": "Abrir documento",
                     "citedLabel": "Citado:"
                 },
@@ -10741,8 +10752,11 @@
                         "placeholder": "Ainda não há commits para este documento.",
                         "placeholderDescription": "O processo em segundo plano de espelhamento no Git preencherá esta lista após a próxima edição. Se isso persistir, o endpoint do backend talvez ainda esteja sendo implantado: acompanhe em EW-732.",
                         "restore": "Restaurar",
+                        "restoreQuestion": "Substituir o texto atual por esta versão? O texto que ainda não está nesta lista será perdido.",
                         "restored": "Restaurado",
+                        "restoredNote": "O documento agora tem o texto desta versão.",
                         "failed": "Falha ao restaurar",
+                        "loadFailed": "Não foi possível carregar o histórico. Feche esta janela e abra-a novamente para tentar de novo.",
                         "close": "Fechar"
                     }
                 },
@@ -14293,6 +14307,8 @@
             "resetToDefaults": "Repor Predefinições",
             "resetConfirm": "Isto limpará todas as sobrescritas específicas do Work. As definições reverterão para os valores ao nível do utilizador.",
             "resetSuccess": "Definições repostas para predefinições",
+            "resetError": "Não foi possível repor as definições. Tente novamente.",
+            "resetCouldNotLoad": "As definições não foram repostas, porque não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
             "cancel": "Cancelar",
             "clickToConfigure": "Clique para configurar",
             "changeModels": "Alterar",
@@ -15765,7 +15781,8 @@
             "submit": "Adicionar à lista",
             "required": "O nome do pacote e o intervalo de versões são obrigatórios.",
             "empty": "A lista ainda está vazia. Adicione um pacote acima.",
-            "confirmRemove": "Remover \"{name}\" da lista de plugins permitidos?"
+            "confirmRemove": "Remover \"{name}\" da lista de plugins permitidos?",
+            "changeFailed": "Não foi possível alterar a lista de plugins permitidos. Tente novamente."
         }
     },
     "layout": {

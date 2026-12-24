@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { ExcelWorkbook } from './exceljs-types';
 import { createExceljsWorkbook } from './load-exceljs-workbook';
 import { formatExcelCellValue } from './format-excel-cell';
@@ -93,7 +94,7 @@ export function KbXlsxViewerCanvas({
                 setStatus('ready');
             } catch (e: unknown) {
                 if (reqId !== requestRef.current) return;
-                setError(e instanceof Error ? e.message : 'XLSX render failed');
+                setError(readableErrorMessage(e, ''));
                 setStatus('failed');
             }
         };
@@ -130,6 +131,9 @@ export function KbXlsxViewerCanvas({
     }
 
     if (status === 'failed') {
+        let failedText = t('renderFailedWithoutReason');
+        if (error) failedText = t('renderFailed', { error });
+
         return (
             <div
                 data-testid="kb-xlsx-error"
@@ -139,7 +143,7 @@ export function KbXlsxViewerCanvas({
                     'text-red-700 dark:text-red-300',
                 )}
             >
-                {t('renderFailed', { error: error ?? 'unknown error' })}{' '}
+                {failedText}{' '}
                 <a
                     href={url}
                     download={filename}
