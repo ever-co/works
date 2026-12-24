@@ -14560,6 +14560,7 @@
                 "notReadingAll": "Not reading all events",
                 "sinceDate": "No new events have been read from {name} since {date}.",
                 "notAllSince": "Not all events from {name} have been read since {date}.",
+                "notRead": "Not read: <parts></parts>.",
                 "never": "No events have been read from {name} yet.",
                 "credentialRejected": "The service refused the key or token. Enter a new one below and save. The next try follows within a few minutes.",
                 "permissionMissing": "The key works, but it may not read these events. Give it the missing permission at the service, or enter another key below.",

@@ -13787,6 +13787,7 @@
                 "notReadingAll": "Nie odczytuje wszystkich zdarzeń",
                 "sinceDate": "Od {date} nie odczytano nowych zdarzeń z {name}.",
                 "notAllSince": "Od {date} nie odczytano wszystkich zdarzeń z {name}.",
+                "notRead": "Nie odczytano: <parts></parts>.",
                 "never": "Nie odczytano jeszcze żadnych zdarzeń z {name}.",
                 "credentialRejected": "Usługa odrzuciła klucz lub token. Wpisz nowy poniżej i zapisz. Następna próba nastąpi w ciągu kilku minut.",
                 "permissionMissing": "Klucz działa, ale nie może odczytywać tych zdarzeń. Nadaj mu brakujące uprawnienie w usłudze lub wpisz poniżej inny klucz.",

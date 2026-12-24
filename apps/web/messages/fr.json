@@ -14027,6 +14027,7 @@
                 "notReadingAll": "Lecture incomplète",
                 "sinceDate": "Aucun nouvel événement de {name} n’a été lu depuis le {date}.",
                 "notAllSince": "Une partie des événements de {name} n’a pas été lue depuis le {date}.",
+                "notRead": "Non lu : <parts></parts>.",
                 "never": "Aucun événement de {name} n’a encore été lu.",
                 "credentialRejected": "Le service a refusé la clé ou le jeton. Saisissez-en un nouveau ci-dessous et enregistrez. La prochaine tentative aura lieu dans quelques minutes.",
                 "permissionMissing": "La clé fonctionne, mais elle n’a pas le droit de lire ces événements. Accordez-lui l’autorisation manquante auprès du service, ou saisissez une autre clé ci-dessous.",

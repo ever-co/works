@@ -14027,6 +14027,7 @@
                 "notReadingAll": "No lee todos los eventos",
                 "sinceDate": "No se han leído eventos nuevos de {name} desde el {date}.",
                 "notAllSince": "No se han leído todos los eventos de {name} desde el {date}.",
+                "notRead": "Sin leer: <parts></parts>.",
                 "never": "Todavía no se ha leído ningún evento de {name}.",
                 "credentialRejected": "El servicio rechazó la clave o el token. Introduce uno nuevo abajo y guarda. El siguiente intento será en unos minutos.",
                 "permissionMissing": "La clave funciona, pero no puede leer estos eventos. Dale en el servicio el permiso que falta o introduce otra clave abajo.",

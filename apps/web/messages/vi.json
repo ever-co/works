@@ -13787,6 +13787,7 @@
                 "notReadingAll": "Không đọc được hết sự kiện",
                 "sinceDate": "Không có sự kiện mới nào được đọc từ {name} kể từ ngày {date}.",
                 "notAllSince": "Chưa đọc được hết sự kiện từ {name} kể từ ngày {date}.",
+                "notRead": "Chưa đọc: <parts></parts>.",
                 "never": "Chưa đọc được sự kiện nào từ {name}.",
                 "credentialRejected": "Dịch vụ đã từ chối khóa hoặc token. Hãy nhập giá trị mới bên dưới rồi lưu. Lần thử tiếp theo sẽ diễn ra trong vài phút.",
                 "permissionMissing": "Khóa hoạt động nhưng không được phép đọc các sự kiện này. Hãy cấp quyền còn thiếu tại dịch vụ hoặc nhập khóa khác bên dưới.",

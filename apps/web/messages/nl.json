@@ -13787,6 +13787,7 @@
                 "notReadingAll": "Leest niet alle gebeurtenissen",
                 "sinceDate": "Sinds {date} zijn er geen nieuwe gebeurtenissen van {name} gelezen.",
                 "notAllSince": "Sinds {date} zijn niet alle gebeurtenissen van {name} gelezen.",
+                "notRead": "Niet gelezen: <parts></parts>.",
                 "never": "Er zijn nog geen gebeurtenissen van {name} gelezen.",
                 "credentialRejected": "De dienst heeft de sleutel of het token geweigerd. Voer hieronder een nieuwe in en sla op. De volgende poging volgt binnen enkele minuten.",
                 "permissionMissing": "De sleutel werkt, maar mag deze gebeurtenissen niet lezen. Geef de sleutel bij de dienst de ontbrekende machtiging of voer hieronder een andere sleutel in.",

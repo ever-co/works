@@ -61,7 +61,7 @@ describeAreaStrings({
         'capabilities.database': ['it', 'nl'],
         'capabilities.connector': ['nl'],
     },
-    leafCount: 227,
+    leafCount: 228,
 });
 
 describeAreaStrings({

@@ -13787,6 +13787,7 @@
                 "notReadingAll": "Tidak membaca semua peristiwa",
                 "sinceDate": "Tidak ada peristiwa baru yang dibaca dari {name} sejak {date}.",
                 "notAllSince": "Tidak semua peristiwa dari {name} dibaca sejak {date}.",
+                "notRead": "Tidak dibaca: <parts></parts>.",
                 "never": "Belum ada peristiwa yang dibaca dari {name}.",
                 "credentialRejected": "Layanan menolak kunci atau token. Masukkan yang baru di bawah, lalu simpan. Percobaan berikutnya dilakukan dalam beberapa menit.",
                 "permissionMissing": "Kunci berfungsi, tetapi tidak boleh membaca peristiwa ini. Berikan izin yang kurang di layanan tersebut, atau masukkan kunci lain di bawah.",

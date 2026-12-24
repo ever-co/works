@@ -13787,6 +13787,7 @@
                 "notReadingAll": "部分事件未读取",
                 "sinceDate": "自{date}起未能从 {name} 读取新事件。",
                 "notAllSince": "自{date}起未能从 {name} 读取部分事件。",
+                "notRead": "未读取：<parts></parts>。",
                 "never": "尚未从 {name} 读取到任何事件。",
                 "credentialRejected": "该服务拒绝了密钥或令牌。请在下方输入新的并保存。几分钟内会再次尝试。",
                 "permissionMissing": "密钥有效，但无权读取这些事件。请在该服务中授予缺少的权限，或在下方输入其他密钥。",
