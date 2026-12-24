@@ -332,3 +332,176 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
         expect(gitFacade.push).not.toHaveBeenCalled();
     });
 });
+
+// GitHub forwards the old name of a repository renamed or moved away from it, so the read a
+// create does first answers that repository under its new name (`movedFrom` names the old one).
+describe('WebsiteGeneratorService — a website name GitHub forwards to a renamed or moved repository', () => {
+    function forwarded(name: string) {
+        return { ...repository(name), movedFrom: `${ORG}/tools-website` };
+    }
+
+    function recordedWork() {
+        return managedWork({
+            websiteRepositoryFullName: `${ORG}/tools-website`,
+            websiteRepositoryId: '555',
+        });
+    }
+
+    it.each([
+        WebsiteRepositoryCreationMethod.DUPLICATE,
+        WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE,
+    ])(
+        'follows the website this Work recorded to its new name, records it and makes no second repository (%s)',
+        async (method) => {
+            const { service, gitFacade, branchSync, works } = harness({
+                created: [forwarded('tools-old')],
+                identity: { id: '555', fullName: `${ORG}/tools-old` },
+            });
+            const work = recordedWork();
+
+            await service.initialize(work, user, method);
+
+            expect(works.update).toHaveBeenCalledWith(
+                WORK_ID,
+                expect.objectContaining({
+                    websiteRepositoryFullName: `${ORG}/tools-old`,
+                    websiteRepositoryId: '555',
+                }),
+            );
+            expect(work.getWebsiteRepo()).toBe('tools-old');
+            const creates =
+                gitFacade.createRepository.mock.calls.length +
+                gitFacade.createRepositoryFromTemplate.mock.calls.length;
+            expect(creates).toBe(1);
+            expect(gitFacade.push).not.toHaveBeenCalled();
+            expect(branchSync.syncFromTemplate).not.toHaveBeenCalled();
+        },
+    );
+
+    it('follows it for a Work made in the app without moving a role it does not have', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [forwarded('tools-old')],
+            identity: { id: '555', fullName: `${ORG}/tools-old` },
+        });
+        const work = recordedWork();
+        Object.assign(work, { sourceRepository: null });
+
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(works.update).not.toHaveBeenCalled();
+        expect(work.websiteRepositoryFullName).toBe(`${ORG}/tools-website`);
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(gitFacade.push).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['createRepository', WebsiteRepositoryCreationMethod.DUPLICATE],
+        ['createRepositoryFromTemplate', WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE],
+    ] as const)(
+        'makes the website at its name when the name leads to a repository that is not the recorded one (%s)',
+        async (call, method) => {
+            const { service, gitFacade, works } = harness({
+                created: [forwarded('marie-own-site'), repository('tools-website', '777')],
+                identity: { id: '999', fullName: `${ORG}/marie-own-site` },
+            });
+            const work = recordedWork();
+
+            await service.initialize(work, user, method);
+
+            const createCalls = gitFacade[call].mock.calls as unknown[][];
+            expect(createCalls).toHaveLength(2);
+            const second = JSON.stringify(createCalls[1]);
+            expect(second).toContain('"createOverForwardedName":true');
+            expect(second).toContain('"name":"tools-website"');
+            expect(works.update).toHaveBeenCalledWith(WORK_ID, {
+                websiteRepositoryFullName: `${ORG}/tools-website`,
+                websiteRepositoryId: '777',
+            });
+            expect(work.websiteRepositoryId).toBe('777');
+        },
+    );
+
+    it('uses the new website once GitHub answers the name itself again, and makes nothing more', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [repository('tools-website')],
+            identity: { id: '777', fullName: `${ORG}/tools-website` },
+        });
+        const work = managedWork({
+            websiteRepositoryFullName: `${ORG}/tools-website`,
+            websiteRepositoryId: '777',
+        });
+
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(works.update).not.toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+    });
+
+    it('records the website a run makes after the recorded one was deleted (555 becomes 777)', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [repository('tools-website', '777')],
+        });
+        const work = recordedWork();
+
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(works.update).toHaveBeenCalledWith(WORK_ID, {
+            websiteRepositoryFullName: `${ORG}/tools-website`,
+            websiteRepositoryId: '777',
+        });
+        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+    });
+
+    it('refuses a forwarded name for a Work with no record of it, and makes nothing', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [forwarded('marie-own-site')],
+            identity: { id: '999', fullName: `${ORG}/marie-own-site` },
+        });
+        const work = managedWork();
+
+        await expect(
+            service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
+        ).rejects.toMatchObject({
+            response: expect.objectContaining({
+                code: 'website_repository_not_owned',
+                message: expect.stringContaining(
+                    `GitHub leads that name on to ${ORG}/marie-own-site, which was renamed or moved`,
+                ),
+            }),
+        });
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(works.update).not.toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+    });
+
+    it('makes nothing and writes nothing when GitHub does not say which repository the name leads to', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [forwarded('marie-own-site')],
+            identity: null,
+        });
+        const work = recordedWork();
+
+        await expect(
+            service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
+        ).rejects.toBeInstanceOf(ConflictException);
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(works.update).not.toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+    });
+
+    it('stops when a second create still answers a forwarded name', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [forwarded('marie-own-site'), forwarded('marie-own-site')],
+            identity: { id: '999', fullName: `${ORG}/marie-own-site` },
+        });
+        const work = recordedWork();
+
+        await expect(
+            service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
+        ).rejects.toBeInstanceOf(ConflictException);
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(2);
+        expect(works.update).not.toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+    });
+});
