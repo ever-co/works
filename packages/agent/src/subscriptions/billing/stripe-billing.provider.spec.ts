@@ -3043,6 +3043,68 @@ describe('StripeBillingProvider — seats (billing spec §3.6)', () => {
         expect(removing.client.subscriptionItems.del).toHaveBeenCalledWith('si_seat');
     });
 
+    const seatLookupKeys = {
+        monthly: 'ever_works_cloud_pro_seat_monthly',
+        annual: 'ever_works_cloud_pro_seat_annual',
+    };
+
+    it('changes a seat item that only the subscription knows, instead of adding a second one', async () => {
+        const { provider, client } = withSeatPrice(seatItem(5));
+
+        const snapshot = await provider.updateSeatQuantity({
+            subscriptionId: 'sub_plan',
+            seatLookupKeys,
+            seatItemId: null,
+            quantity: 5,
+        });
+
+        expect(client.subscriptionItems.update).toHaveBeenCalledWith('si_seat', { quantity: 5 });
+        expect(client.subscriptionItems.create).not.toHaveBeenCalled();
+        expect(snapshot.seatItemId).toBe('si_seat');
+    });
+
+    it('removes a seat item that only the subscription knows, so it is not billed any longer', async () => {
+        const { provider, client } = withSeatPrice(seatItem(5));
+
+        await provider.updateSeatQuantity({
+            subscriptionId: 'sub_plan',
+            seatLookupKeys,
+            seatItemId: null,
+            quantity: 0,
+        });
+
+        expect(client.subscriptionItems.del).toHaveBeenCalledWith('si_seat');
+    });
+
+    it('does not touch a stored seat item the subscription no longer has', async () => {
+        const removing = withSeatPrice(null);
+        const change = { subscriptionId: 'sub_plan', seatLookupKeys, seatItemId: 'si_gone' };
+
+        await removing.provider.updateSeatQuantity({ ...change, quantity: 0 });
+        expect(removing.client.subscriptionItems.del).not.toHaveBeenCalled();
+
+        const adding = withSeatPrice(null);
+        await adding.provider.updateSeatQuantity({ ...change, quantity: 2 });
+        expect(adding.client.subscriptionItems.update).not.toHaveBeenCalled();
+        expect(adding.client.subscriptionItems.create).toHaveBeenCalledWith(
+            expect.objectContaining({ quantity: 2 }),
+        );
+    });
+
+    it('keeps changing the stored seat item after a repricing took the lookup key from its price', async () => {
+        const repriced = { id: 'si_seat', quantity: 4, price: { lookup_key: null } };
+        const { provider, client } = withSeatPrice(repriced);
+
+        await provider.updateSeatQuantity({
+            subscriptionId: 'sub_plan',
+            seatLookupKeys,
+            seatItemId: 'si_seat',
+            quantity: 6,
+        });
+
+        expect(client.subscriptionItems.update).toHaveBeenCalledWith('si_seat', { quantity: 6 });
+    });
+
     it('creates the seat item from the CATALOG price when there is none yet', async () => {
         const { provider, client } = withSeatPrice(null);
         await provider.updateSeatQuantity({

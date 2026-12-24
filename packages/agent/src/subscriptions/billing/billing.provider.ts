@@ -386,7 +386,7 @@ export interface SeatQuantityRequest {
      * cannot reliably identify a renewed monthly subscription.
      */
     readonly seatLookupKeys: Readonly<Record<'monthly' | 'annual', string>>;
-    /** Existing seat item, when the subscription already has one. */
+    /** The seat item as stored here. The provider also looks for one this side does not know. */
     readonly seatItemId?: string | null;
     readonly quantity: number;
 }
