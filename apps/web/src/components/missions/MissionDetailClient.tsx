@@ -52,6 +52,7 @@ import type {
     OwnerBudgetSummary,
 } from '@/lib/api/missions';
 import type { WorkProposal } from '@/lib/api/work-proposals';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { IdeaCard } from '@/components/ideas';
 import { MissionAttachedWorksPanel, type AttachableWorkOption } from './MissionAttachedWorksPanel';
 import { MissionOutputCard } from './MissionOutputCard';
@@ -292,7 +293,7 @@ export function MissionDetailClient({
                 setMission(updated);
                 toast.success(t('toasts.settingsSaved'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(err, t('toasts.settingsError')));
             }
         });
     };
@@ -304,7 +305,7 @@ export function MissionDetailClient({
                 setMission(updated);
                 toast.success(t(`toasts.${verb}d`));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t(`toasts.${verb}Error`));
+                toast.error(readableErrorMessage(err, t(`toasts.${verb}Error`)));
             }
         });
     };
@@ -332,7 +333,7 @@ export function MissionDetailClient({
                 setOutcomeDraft('');
                 toast.success(t('toasts.completed'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.completeError'));
+                toast.error(readableErrorMessage(err, t('toasts.completeError')));
             }
         });
     };
@@ -354,7 +355,7 @@ export function MissionDetailClient({
                     toast.success(t('toasts.runNowStatus', { status: result.status }));
                 }
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.runNowError'));
+                toast.error(readableErrorMessage(err, t('toasts.runNowError')));
             }
         });
     };
@@ -376,7 +377,7 @@ export function MissionDetailClient({
                 setCloneTitleDraft('');
                 router.push(ROUTES.DASHBOARD_MISSION(result.mission.id));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.cloneError'));
+                toast.error(readableErrorMessage(err, t('toasts.cloneError')));
             }
         });
     };
@@ -400,7 +401,7 @@ export function MissionDetailClient({
                 toast.success(t('toasts.deleted'));
                 router.push(ROUTES.DASHBOARD_MISSIONS);
             } catch (err) {
-                setDeleteError(err instanceof Error ? err.message : t('deleteDialog.error'));
+                setDeleteError(readableErrorMessage(err, t('deleteDialog.error')));
             }
         });
     };
