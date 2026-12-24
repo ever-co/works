@@ -9,6 +9,7 @@ const ctorMock = vi.fn();
 const clientOptionsMock = vi.fn();
 
 vi.mock('@slack/web-api', () => ({
+	ErrorCode: { PlatformError: 'slack_webapi_platform_error' },
 	WebClient: class {
 		constructor(token: string, options?: unknown) {
 			ctorMock(token);
@@ -477,7 +478,9 @@ describe('SlackConnectorPlugin', () => {
 		});
 
 		it('tolerates permalink failures (drops sourceUrl) and truncates oversized text', async () => {
-			permalinkMock.mockRejectedValue(new Error('permalink boom'));
+			permalinkMock.mockRejectedValue(
+				Object.assign(new Error('permalink boom'), { code: 'slack_webapi_platform_error' })
+			);
 			historyMock.mockResolvedValueOnce({
 				ok: true,
 				messages: [{ type: 'message', user: 'U1', text: 'x'.repeat(5000), ts: '5.1' }]

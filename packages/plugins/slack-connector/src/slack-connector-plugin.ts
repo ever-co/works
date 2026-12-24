@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { WebClient } from '@slack/web-api';
+import { ErrorCode, WebClient } from '@slack/web-api';
 import type { ChatPostMessageArguments, ChatPostMessageResponse, WebClientOptions } from '@slack/web-api';
 import type {
 	IConnectorPlugin,
@@ -136,9 +136,17 @@ interface SlackHistoryMessage {
  * but the people after this one wait for a pull, and the next tick asks again anyway.
  */
 const PULL_CLIENT_OPTIONS: WebClientOptions = {
-	retryConfig: { retries: 1, minTimeout: 1_000 },
-	timeout: 30_000
+	retryConfig: { retries: 2, minTimeout: 1_000 },
+	timeout: 20_000
 };
+
+/**
+ * Slack itself said no. After anything else (an outage, a limit, no connection) the page has to be
+ * read again: an event is stored once, so a missing link or a missed mention would stay for good.
+ */
+function isRefusalBySlack(err: unknown): boolean {
+	return (err as { code?: string } | null)?.code === ErrorCode.PlatformError;
+}
 
 /**
  * Slack connector — a first-party BIDIRECTIONAL connector.
@@ -491,12 +499,13 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		};
 	}
 
-	/** Permalink lookup is best-effort — a failure just drops `sourceUrl`. */
+	/** A message Slack gives no link for is kept without `sourceUrl`. */
 	private async tryGetPermalink(client: WebClient, channel: string, ts: string): Promise<string | undefined> {
 		try {
 			const res = await client.chat.getPermalink({ channel, message_ts: ts });
 			return typeof res.permalink === 'string' ? res.permalink : undefined;
-		} catch {
+		} catch (err) {
+			if (!isRefusalBySlack(err)) throw err;
 			return undefined;
 		}
 	}
@@ -510,7 +519,8 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 				this.botUserIdCache.set(token, res.user_id);
 				return res.user_id;
 			}
-		} catch {
+		} catch (err) {
+			if (!isRefusalBySlack(err)) throw err;
 			// Mention detection degrades gracefully — events land as slack.message.
 		}
 		return undefined;
