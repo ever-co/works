@@ -3891,7 +3891,8 @@
                 "agent": "Agente",
                 "skill": "Competenza",
                 "task": "Task"
-            }
+            },
+            "notAvailable": "Non puoi ancora iniziare da questo modello."
         },
         "catalogPage": {
             "title": "Cosa puoi fare",
@@ -8213,7 +8214,8 @@
                     "article": "Articolo",
                     "extendedAnalysis": "Analisi estesa",
                     "sources": "Fonti"
-                }
+                },
+                "notAWebAddress": "Non è un indirizzo web, quindi non si apre."
             },
             "history": {
                 "title": "Cronologia generazioni",
@@ -11881,7 +11883,8 @@
                 "ideaCreated": "Idea aggiunta",
                 "submitError": "La creazione non è riuscita. Riprova.",
                 "agentDraft": "Apertura della configurazione dell’agente: completala per crearlo.",
-                "taskDraft": "Apertura della configurazione del Task: completala per crearlo."
+                "taskDraft": "Apertura della configurazione del Task: completala per crearlo.",
+                "attachmentsNotLinked": "{count, plural, one {Non è stato possibile collegare # allegato alla missione. È ancora salvato tra i tuoi caricamenti.} many {Non è stato possibile collegare # di allegati alla missione. Sono ancora salvati tra i tuoi caricamenti.} other {Non è stato possibile collegare # allegati alla missione. Sono ancora salvati tra i tuoi caricamenti.}}"
             },
             "cards": {
                 "ai": {
@@ -13873,6 +13876,13 @@
                     "lastFired": "ultima attivazione: {date}",
                     "delete": "Elimina il trigger {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cluster condiviso di Ever Works per i clienti",
+                "internal": "Cluster interno di Ever Works (solo amministratori)",
+                "internalHint": "Il repository del sito web deve trovarsi nell'organizzazione ever-works su GitHub.",
+                "own": "Personale: incolla il tuo kubeconfig",
+                "ownHint": "Incolla qui sotto il tuo kubeconfig."
             }
         },
         "templates": {

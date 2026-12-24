@@ -4137,7 +4137,8 @@
                 "agent": "Agent",
                 "skill": "Skill",
                 "task": "Task"
-            }
+            },
+            "notAvailable": "You cannot start from this template yet."
         },
         "catalogPage": {
             "title": "What you can do",
@@ -8711,7 +8712,8 @@
                     "article": "Article",
                     "extendedAnalysis": "Extended Analysis",
                     "sources": "Sources"
-                }
+                },
+                "notAWebAddress": "This is not a web address, so it does not open."
             },
             "history": {
                 "title": "Generation History",
@@ -12475,7 +12477,8 @@
                 "ideaCreated": "Idea added",
                 "agentDraft": "Opening Agent setup — finish to create.",
                 "taskDraft": "Opening Task setup — finish to create.",
-                "submitError": "Couldn't create. Please try again."
+                "submitError": "Couldn't create. Please try again.",
+                "attachmentsNotLinked": "{count, plural, one {# attachment could not be linked to the Mission. It is still saved in your uploads.} other {# attachments could not be linked to the Mission. They are still saved in your uploads.}}"
             },
             "cards": {
                 "ai": {
@@ -14647,6 +14650,13 @@
                     "lastFired": "last fired {date}",
                     "delete": "Delete trigger {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works shared customer cluster",
+                "internal": "Ever Works internal cluster (admin only)",
+                "internalHint": "The website repository must live in the ever-works organization on GitHub.",
+                "own": "Custom: paste your own kubeconfig",
+                "ownHint": "Paste your own kubeconfig below."
             }
         },
         "templates": {

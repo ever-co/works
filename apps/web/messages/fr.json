@@ -3922,7 +3922,8 @@
                 "agent": "Agent",
                 "skill": "Compétence",
                 "task": "Tâche"
-            }
+            },
+            "notAvailable": "Vous ne pouvez pas encore partir de ce modèle."
         },
         "catalogPage": {
             "title": "Ce que vous pouvez faire",
@@ -8454,7 +8455,8 @@
                     "article": "Article",
                     "extendedAnalysis": "Analyse étendue",
                     "sources": "Sources"
-                }
+                },
+                "notAWebAddress": "Ce n'est pas une adresse web, elle ne s'ouvre donc pas."
             },
             "history": {
                 "title": "Historique des générations",
@@ -12122,7 +12124,8 @@
                 "ideaCreated": "Idée ajoutée",
                 "agentDraft": "Ouverture de la configuration de l'Agent — terminez pour créer.",
                 "taskDraft": "Ouverture de la configuration de la Tâche — terminez pour créer.",
-                "submitError": "La création n’a pas abouti. Veuillez réessayer."
+                "submitError": "La création n’a pas abouti. Veuillez réessayer.",
+                "attachmentsNotLinked": "{count, plural, one {# pièce jointe n’a pas pu être liée à la mission. Elle reste enregistrée dans vos fichiers importés.} many {# de pièces jointes n’ont pas pu être liées à la mission. Elles restent enregistrées dans vos fichiers importés.} other {# pièces jointes n’ont pas pu être liées à la mission. Elles restent enregistrées dans vos fichiers importés.}}"
             },
             "cards": {
                 "ai": {
@@ -14113,6 +14116,13 @@
                     "lastFired": "dernier déclenchement : {date}",
                     "delete": "Supprimer le déclencheur {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cluster partagé d'Ever Works pour les clients",
+                "internal": "Cluster interne d'Ever Works (réservé aux administrateurs)",
+                "internalHint": "Le dépôt du site web doit se trouver dans l'organisation ever-works sur GitHub.",
+                "own": "Personnel : collez votre propre kubeconfig",
+                "ownHint": "Collez votre propre kubeconfig ci-dessous."
             }
         },
         "templates": {

@@ -3891,7 +3891,8 @@
                 "agent": "智能体",
                 "skill": "技能",
                 "task": "任务"
-            }
+            },
+            "notAvailable": "目前还不能从此模板开始。"
         },
         "catalogPage": {
             "title": "您可以做什么",
@@ -8213,7 +8214,8 @@
                     "article": "文章",
                     "extendedAnalysis": "扩展分析",
                     "sources": "来源"
-                }
+                },
+                "notAWebAddress": "这不是网址，因此无法打开。"
             },
             "history": {
                 "title": "生成历史",
@@ -11881,7 +11883,8 @@
                 "ideaCreated": "想法已添加",
                 "submitError": "无法创建。请重试。",
                 "agentDraft": "正在打开智能体设置，完成后即可创建。",
-                "taskDraft": "正在打开任务设置，完成后即可创建。"
+                "taskDraft": "正在打开任务设置，完成后即可创建。",
+                "attachmentsNotLinked": "{count, plural, other {有 # 个附件无法关联到使命。它们仍保存在您的上传文件中。}}"
             },
             "cards": {
                 "ai": {
@@ -13873,6 +13876,13 @@
                     "lastFired": "上次触发：{date}",
                     "delete": "删除触发器 {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works 客户共享集群",
+                "internal": "Ever Works 内部集群（仅限管理员）",
+                "internalHint": "网站仓库必须位于 GitHub 上的 ever-works 组织中。",
+                "own": "自定义：粘贴您自己的 kubeconfig",
+                "ownHint": "请在下方粘贴您自己的 kubeconfig。"
             }
         },
         "templates": {

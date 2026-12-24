@@ -3891,7 +3891,8 @@
                 "agent": "Agent",
                 "skill": "Umiejętność",
                 "task": "Zadanie"
-            }
+            },
+            "notAvailable": "Nie można jeszcze zacząć od tego szablonu."
         },
         "catalogPage": {
             "title": "Co możesz zrobić",
@@ -8213,7 +8214,8 @@
                     "article": "Artykuł",
                     "extendedAnalysis": "Rozszerzona analiza",
                     "sources": "Źródła"
-                }
+                },
+                "notAWebAddress": "To nie jest adres internetowy, dlatego się nie otwiera."
             },
             "history": {
                 "title": "Historia generowania",
@@ -11881,7 +11883,8 @@
                 "ideaCreated": "Dodano pomysł",
                 "submitError": "Nie udało się utworzyć. Spróbuj ponownie.",
                 "agentDraft": "Otwieranie konfiguracji agenta: dokończ ją, aby go utworzyć.",
-                "taskDraft": "Otwieranie konfiguracji zadania: dokończ ją, aby je utworzyć."
+                "taskDraft": "Otwieranie konfiguracji zadania: dokończ ją, aby je utworzyć.",
+                "attachmentsNotLinked": "{count, plural, one {Nie udało się powiązać # załącznika z misją. Nadal jest zapisany w przesłanych plikach.} few {Nie udało się powiązać # załączników z misją. Nadal są zapisane w przesłanych plikach.} many {Nie udało się powiązać # załączników z misją. Nadal są zapisane w przesłanych plikach.} other {Nie udało się powiązać # załącznika z misją. Nadal są zapisane w przesłanych plikach.}}"
             },
             "cards": {
                 "ai": {
@@ -13873,6 +13876,13 @@
                     "lastFired": "ostatnie wywołanie: {date}",
                     "delete": "Usuń wyzwalacz {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Współdzielony klaster Ever Works dla klientów",
+                "internal": "Wewnętrzny klaster Ever Works (tylko dla administratorów)",
+                "internalHint": "Repozytorium strony musi znajdować się w organizacji ever-works na GitHubie.",
+                "own": "Własny: wklej swój kubeconfig",
+                "ownHint": "Wklej poniżej swój kubeconfig."
             }
         },
         "templates": {
