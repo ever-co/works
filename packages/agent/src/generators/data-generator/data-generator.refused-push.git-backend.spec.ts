@@ -183,6 +183,25 @@ function delay(ms: number): Promise<void> {
             expect(published('categories.yml')).toContain('Maps');
         });
 
+        it('leaves what another writer has not committed out of a save of tags', async () => {
+            const dir = await ops.cloneOrPull({ ...DATA, token: 'token' });
+            await fs.promises.mkdir(path.join(dir, 'data', 'dune'), { recursive: true });
+            await fs.promises.writeFile(path.join(dir, 'data', 'dune', 'dune.yml'), 'name: Dune\n');
+
+            await makeService().saveTags(
+                work as never,
+                user as never,
+                [{ id: 'coasts', name: 'Coasts' }] as never,
+            );
+
+            const lastCommit = runGit(
+                ['show', '--name-only', '--format=', 'main'],
+                remotes.dir(DATA),
+            );
+            expect(lastCommit.split('\n')).toEqual(['tags.yml']);
+            expect(fs.existsSync(path.join(dir, 'data', 'dune', 'dune.yml'))).toBe(true);
+        });
+
         it('takes back the refused save of tags for its file only, then saves it on top', async () => {
             const tookBack = gate();
             const service = makeService({ afterReset: () => tookBack.open() });

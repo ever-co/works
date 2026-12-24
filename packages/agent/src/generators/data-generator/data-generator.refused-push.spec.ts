@@ -42,7 +42,7 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
         return {
             cloneOrPull: jest.fn().mockResolvedValue(dir),
             repositoryExists: jest.fn().mockResolvedValue(true),
-            getStatus: jest.fn().mockResolvedValue([{ path: '.works/templates/header.md' }]),
+            getStatus: jest.fn().mockResolvedValue([{ path: 'markdown/header.md' }]),
             addAll: jest.fn().mockResolvedValue(undefined),
             commit: jest.fn(async () => {
                 head = 'sha-new';
@@ -109,6 +109,14 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
         expect(readList(file)).toEqual(list);
     });
 
+    it.each(WRITERS)('$writer stages its own file only', async ({ writer, file }) => {
+        const gitFacade = makeGitFacade();
+
+        await makeService(gitFacade)[writer](work as never, user as never, [] as never);
+
+        expect(gitFacade.addAll).toHaveBeenCalledWith('github', dir, { paths: [file] });
+    });
+
     it.each(WRITERS)(
         '$writer takes the commit back without trying again when the push fails for another reason',
         async ({ writer }) => {
@@ -171,7 +179,7 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
             push: jest.fn().mockRejectedValueOnce(new Error(REFUSED)).mockResolvedValue(undefined),
             getStatus: jest
                 .fn()
-                .mockResolvedValueOnce([{ path: '.works/templates/header.md' }])
+                .mockResolvedValueOnce([{ path: 'markdown/header.md' }])
                 .mockResolvedValue([]),
         });
 
@@ -182,6 +190,30 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
 
         expect(gitFacade.push).toHaveBeenCalledTimes(1);
         expect(result).toMatchObject({ updated: false, reason: 'no_changes' });
+    });
+
+    it('commits nothing when only files outside the README template changed', async () => {
+        const gitFacade = makeGitFacade({
+            getStatus: jest.fn().mockResolvedValue([{ path: 'data/compass/compass.yml' }]),
+        });
+
+        const result = await makeService(gitFacade).updateMarkdownTemplate(
+            work as never,
+            user as never,
+        );
+
+        expect(gitFacade.commit).not.toHaveBeenCalled();
+        expect(result).toMatchObject({ updated: false, reason: 'no_changes' });
+    });
+
+    it('stages the header and footer of the README template only', async () => {
+        const gitFacade = makeGitFacade();
+
+        await makeService(gitFacade).updateMarkdownTemplate(work as never, user as never);
+
+        expect(gitFacade.addAll).toHaveBeenCalledWith('github', dir, {
+            paths: ['markdown/header.md', 'markdown/footer.md'],
+        });
     });
 
     it('commits nothing when the README template is already up to date', async () => {

@@ -1084,7 +1084,8 @@ export class DataGeneratorService {
                     await dataRepo.writeMarkdownTemplate(header, footer);
 
                     const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepo.dir);
-                    if (changes.length === 0) {
+                    const templateChanged = changes.some((change) => touched.includes(change.path));
+                    if (!templateChanged) {
                         throw new NothingToCommitError();
                     }
                 },
@@ -1251,7 +1252,7 @@ export class DataGeneratorService {
                 writeAndStage: async (touched) => {
                     const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
                     const written = await write(data, touched);
-                    await this.gitFacade.addAll(work.gitProvider, data.dir);
+                    await this.gitFacade.addAll(work.gitProvider, data.dir, { paths: touched });
                     return written;
                 },
                 commitMessage: () => message,
