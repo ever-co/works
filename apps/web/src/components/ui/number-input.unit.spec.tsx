@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
@@ -55,6 +56,26 @@ describe('NumberInput, when the person leaves the field', () => {
 
     it.each(['', '1,5', 'soon'])('leaves "%s" as it is', (typed) => {
         expect(typeAndLeave('de', typed, true)).toHaveDisplayValue(typed);
+    });
+
+    it('hands over the number inside the limits before Enter sends the form', async () => {
+        const send = vi.fn();
+        const sendShownNumber = (event: FormEvent) => {
+            event.preventDefault();
+            send(screen.getByRole('status').textContent);
+        };
+        render(
+            <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+                <form onSubmit={sendShownNumber}>
+                    <Field staysInside />
+                </form>
+            </NextIntlClientProvider>,
+        );
+
+        await userEvent.type(screen.getByLabelText('Minutes'), '00{Enter}');
+
+        expect(send.mock.calls).toEqual([['1440']]);
+        expect(screen.getByLabelText('Minutes')).toHaveDisplayValue('1440');
     });
 
     it('leaves a number outside the limits where the page does not ask for the nearest one', () => {
