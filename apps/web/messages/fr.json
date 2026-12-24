@@ -2245,7 +2245,7 @@
                 "capHint": "Les exécutions qui démarrent une fois que les dépenses de cet agent ont atteint le plafond sont arrêtées jusqu'au début de la période suivante.",
                 "saveCap": "Enregistrer le plafond",
                 "removeCap": "Supprimer le plafond",
-                "capInvalid": "Saisissez un montant de 0 ou plus, par exemple 50.00.",
+                "capInvalid": "Saisissez un montant de 0 ou plus, par exemple 50,00.",
                 "capSaved": "Plafond de dépenses enregistré",
                 "capRemoved": "Plafond de dépenses supprimé",
                 "capSaveFailed": "Impossible d'enregistrer le plafond de dépenses. Réessayez.",
@@ -3084,7 +3084,8 @@
                 "openAgent": "Ouvrir cet Agent",
                 "extraRepos": "Également dans",
                 "extraReposUpdateError": "Échec de la mise à jour des dépôts supplémentaires",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Impossible d’envoyer le message. Réessayez."
             },
             "recurring": {
                 "section": "Calendrier récurrent",
@@ -5736,7 +5737,8 @@
                     "tasks": "Tâches",
                     "taskChat": "Fils de discussion des tâches",
                     "taskChatNote": "Les fils de discussion peuvent beaucoup alourdir le contenu. Activez-les uniquement si vous en avez besoin.",
-                    "knowledgeBaseNote": "Les documents de la base de connaissances ne font pas partie de l'export."
+                    "knowledgeBaseNote": "Les documents de la base de connaissances ne font pas partie de l'export.",
+                    "knowledgeBaseSyncNote": "Les documents de la base de connaissances ne font pas partie de la synchronisation."
                 },
                 "exportButton": "Exporter les données",
                 "exporting": "Exportation…",
@@ -5761,6 +5763,8 @@
                     "agents": "Agents",
                     "skills": "Compétences",
                     "tasks": "Tâches",
+                    "willBeSkipped": "{count} à ignorer",
+                    "skippedReason": "Un Agent ou une Compétence est ignoré quand votre compte utilise déjà son nom court. Une Compétence qui n’appartenait qu’à une partie du compte, par exemple un Work, est aussi ignorée.",
                     "version": "Version du format",
                     "missingPlugins": "Ces plugins ne sont pas installés et seront ignorés",
                     "conflicts": "Conflits de slug",
@@ -5776,6 +5780,7 @@
                     "importSuccess": "Données importées avec succès",
                     "importFailed": "Importation terminée avec des erreurs",
                     "importError": "Échec de l’importation des données",
+                    "applyUnanswered": "Le serveur n’a pas répondu. L’importation est peut-être encore en cours : vérifiez vos Works et vos tâches avant d’importer ce fichier à nouveau.",
                     "cancel": "Annuler",
                     "done": "Terminé",
                     "validationErrors": "Erreurs de validation",
@@ -7892,7 +7897,16 @@
                 "warningsTitle": "Terminé avec des avertissements",
                 "viewDetails": "Voir les détails de génération",
                 "syncErrorLabel": "Erreur de synchronisation",
-                "syncErrorTitle": "Échec de la synchronisation de la configuration"
+                "syncErrorTitle": "Échec de la synchronisation de la configuration",
+                "actions": {
+                    "configureAi": "Configurer le fournisseur d’IA",
+                    "connectGithub": "Connecter GitHub",
+                    "updateGit": "Modifier les paramètres Git",
+                    "viewBudgets": "Voir l’utilisation et les budgets",
+                    "openPlugins": "Aller aux plugins"
+                },
+                "copy": "Copier l’erreur",
+                "copied": "Copié !"
             }
         },
         "workList": {
@@ -9046,6 +9060,14 @@
                         "rowErrors": "Erreurs par ligne",
                         "rowError": "<strong>Ligne {row} :</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exporter",
+                    "exporting": "Exportation…",
+                    "downloadingCsv": "Téléchargement du CSV…",
+                    "downloadingExcel": "Téléchargement du fichier Excel…",
+                    "failed": "Échec de l’exportation",
+                    "failedWith": "Échec de l’exportation : {reason}"
                 }
             },
             "generator": {
@@ -9581,7 +9603,7 @@
                         "removeButton": "Supprimer",
                         "rowSpend": "Dépensé {spent} de {cap} ({percent} %)",
                         "overageSuffix": " · dépassement autorisé",
-                        "errorPositive": "Entrez une valeur de plafond positive (par ex. 50.00).",
+                        "errorPositive": "Entrez une valeur de plafond positive (par ex. 50,00).",
                         "createSuccess": "Création du plafond global réussie",
                         "createError": "Échec de la création du plafond global",
                         "updateSuccess": "Mise à jour du plafond global réussie",
@@ -10248,7 +10270,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Chargement du statut de déploiement...",
-                    "openWebsite": "Ouvrir le site web"
+                    "openWebsite": "Ouvrir le site web",
+                    "states": {
+                        "initializing": {
+                            "title": "Préparation du déploiement",
+                            "message": "Préparation de l’environnement de déploiement."
+                        },
+                        "queued": {
+                            "title": "En file d'attente",
+                            "message": "En attente du démarrage du workflow de déploiement."
+                        },
+                        "building": {
+                            "title": "Construction en cours",
+                            "message": "Construction de l’image du conteneur et envoi vers le registre."
+                        },
+                        "ready": {
+                            "title": "Déploiement réussi",
+                            "message": "Votre site web est en ligne."
+                        },
+                        "error": {
+                            "title": "Échec du déploiement",
+                            "message": "Le workflow de déploiement s’est terminé par une erreur. Consultez les journaux GitHub Actions du dépôt du site web pour en savoir plus."
+                        },
+                        "canceled": {
+                            "title": "Déploiement annulé",
+                            "message": "Le déploiement a été annulé."
+                        },
+                        "timeout": {
+                            "title": "Délai de déploiement dépassé",
+                            "message": "Le déploiement a pris trop de temps. Le cluster est peut-être encore en train de le terminer."
+                        },
+                        "unknown": {
+                            "title": "Statut inconnu",
+                            "message": "Aucun déploiement récent pour le moment."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Aucun fournisseur de déploiement",
@@ -10864,7 +10920,9 @@
                         "deleteConfirmInstruction": "Saisissez « {name} » pour confirmer. Cette action est irréversible.",
                         "deleteConfirmInput": "Nom du document",
                         "deleteCancel": "Annuler",
-                        "deleteConfirm": "Supprimer"
+                        "deleteConfirm": "Supprimer",
+                        "duplicateFailed": "Impossible de dupliquer le document. Réessayez.",
+                        "copyFailed": "Impossible de copier dans le presse-papiers"
                     },
                     "search": {
                         "placeholder": "Rechercher dans les documents de la base de connaissances…",
@@ -12579,7 +12637,8 @@
                     "showingOrgRepos": "Affichage des dépôts pour {org}",
                     "errors": {
                         "fetchFailed": "Échec du chargement des dépôts"
-                    }
+                    },
+                    "noDescription": "Aucune description"
                 },
                 "chooseMode": {
                     "title": "Choisir la méthode d'import",
@@ -15930,7 +15989,12 @@
             "increment": "Incrémenter",
             "decrement": "Décrémenter",
             "yes": "Oui",
-            "no": "Non"
+            "no": "Non",
+            "listLoadFailed": "Impossible de charger cette liste. Réessayez.",
+            "noMatches": "Aucun résultat pour « {query} »",
+            "nothingToChoose": "Aucun choix disponible",
+            "customValue": "Saisir une valeur personnalisée…",
+            "setValue": "Appliquer"
         },
         "theme": {
             "toggle": "Basculer le thème",
@@ -15942,7 +16006,7 @@
             "public": "Public"
         },
         "footer": {
-            "build": "Construction",
+            "build": "Build",
             "web": "Web",
             "api": "API",
             "about": "À propos",
@@ -16056,7 +16120,8 @@
                 "reading": "Lecture du fichier…",
                 "truncated": "Seuls les {size} premiers de ce fichier sont affichés.",
                 "unreadable": "Impossible de lire ce fichier."
-            }
+            },
+            "dropHint": "Déposez des fichiers ou un dossier pour les joindre"
         },
         "uploadErrors": {
             "aborted": "Envoi annulé",
@@ -16583,6 +16648,7 @@
             "organizationHint": "Tous les membres de l'organisation.",
             "saving": "Enregistrement…",
             "error": "Impossible de modifier la visibilité.",
+            "loading": "Chargement de la visibilité…",
             "loadError": "Impossible de charger la visibilité."
         },
         "teams": {

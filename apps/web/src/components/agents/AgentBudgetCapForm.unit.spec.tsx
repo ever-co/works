@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
 
 const { setCapMock, toastSuccess, toastError } = vi.hoisted(() => ({
@@ -8,7 +8,10 @@ const { setCapMock, toastSuccess, toastError } = vi.hoisted(() => ({
     toastError: vi.fn(),
 }));
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
+    useLocale: () => page.locale,
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${JSON.stringify(values)}` : key,
 }));
@@ -58,6 +61,7 @@ describe('AgentBudgetCapForm', () => {
         setCapMock.mockReset();
         toastSuccess.mockReset();
         toastError.mockReset();
+        page.locale = 'en';
     });
 
     it('starts empty with a monthly label and no remove button when there is no cap', () => {
@@ -103,15 +107,71 @@ describe('AgentBudgetCapForm', () => {
         await waitFor(() => expect(setCapMock).toHaveBeenCalledWith('agent-1', 0));
     });
 
-    it.each(['', '-5', 'abc'])('refuses %p without calling the API', (value) => {
+    it('keeps the comma of an amount typed on a German page', async () => {
+        page.locale = 'de';
+        setCapMock.mockResolvedValueOnce({ ok: true, budget: capped(1250) });
         renderForm(snapshot());
 
-        typeCap(value);
+        typeCap('12,50');
         fireEvent.click(screen.getByTestId('agent-budget-cap-save'));
 
-        expect(screen.getByRole('alert')).toHaveTextContent('capInvalid');
-        expect(setCapMock).not.toHaveBeenCalled();
+        await waitFor(() => expect(setCapMock).toHaveBeenCalledWith('agent-1', 1250));
+        expect(screen.getByTestId('agent-budget-cap-input')).toHaveDisplayValue('12,50');
     });
+
+    it('asks which amount 1.234 is on a German page and saves the one that is clicked', async () => {
+        page.locale = 'de';
+        setCapMock.mockResolvedValueOnce({ ok: true, budget: capped(123_400) });
+        renderForm(snapshot());
+
+        typeCap('1.234');
+        fireEvent.click(screen.getByTestId('agent-budget-cap-save'));
+
+        expect(setCapMock).not.toHaveBeenCalled();
+        const question = screen.getByTestId('amount-choice');
+        fireEvent.click(within(question).getByText('1.234,00 $'));
+
+        await waitFor(() => expect(setCapMock).toHaveBeenCalledWith('agent-1', 123_400));
+        expect(screen.queryByTestId('amount-choice')).toBeNull();
+    });
+
+    it('steps the amount by one cent with the arrow keys, down to zero', () => {
+        renderForm(snapshot({ capCents: 1 }));
+        const input = screen.getByTestId('agent-budget-cap-input');
+
+        fireEvent.keyDown(input, { key: 'ArrowUp' });
+        expect(input).toHaveDisplayValue('0.02');
+
+        fireEvent.keyDown(input, { key: 'ArrowDown' });
+        fireEvent.keyDown(input, { key: 'ArrowDown' });
+        fireEvent.keyDown(input, { key: 'ArrowDown' });
+        expect(input).toHaveDisplayValue('0.00');
+    });
+
+    it('keeps the two step buttons, which count in the language of the page', () => {
+        page.locale = 'de';
+        renderForm(snapshot({ capCents: 1250 }));
+        const input = screen.getByTestId('agent-budget-cap-input');
+
+        fireEvent.mouseDown(screen.getByRole('button', { name: 'increment' }));
+        expect(input).toHaveDisplayValue('12,51');
+
+        fireEvent.mouseDown(screen.getByRole('button', { name: 'decrement' }));
+        expect(input).toHaveDisplayValue('12,50');
+    });
+
+    it.each(['', '-5', 'abc', '$', '€', 'usd', ' ', '.', ',', '-'])(
+        'refuses %p without calling the API',
+        (value) => {
+            renderForm(snapshot());
+
+            typeCap(value);
+            fireEvent.click(screen.getByTestId('agent-budget-cap-save'));
+
+            expect(screen.getByRole('alert')).toHaveTextContent('capInvalid');
+            expect(setCapMock).not.toHaveBeenCalled();
+        },
+    );
 
     it('keeps the minus and plus keys out of the field, as the API refuses a negative cap', () => {
         renderForm(snapshot());

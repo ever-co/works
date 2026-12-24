@@ -84,7 +84,7 @@ function SectionHeading({
         >
             {Icon && <Icon className="h-3.5 w-3.5" aria-hidden="true" />}
             <span>{children}</span>
-            {trailing && <span className="ml-auto">{trailing}</span>}
+            {trailing && <span className="ms-auto">{trailing}</span>}
         </h3>
     );
 }
@@ -225,16 +225,16 @@ export function HelpDrawer({
                 {/* Drawer */}
                 <div className="fixed inset-0 overflow-hidden">
                     <div className="absolute inset-0 overflow-hidden">
-                        <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+                        <div className="pointer-events-none fixed inset-y-0 end-0 flex max-w-full ps-10">
                             <TransitionChild
                                 enter="transform transition ease-in-out duration-300"
-                                enterFrom="translate-x-full"
+                                enterFrom="translate-x-full rtl:-translate-x-full"
                                 enterTo="translate-x-0"
                                 leave="transform transition ease-in-out duration-200"
                                 leaveFrom="translate-x-0"
-                                leaveTo="translate-x-full"
+                                leaveTo="translate-x-full rtl:-translate-x-full"
                             >
-                                <DialogPanel className="pointer-events-auto w-screen max-w-md">
+                                <DialogPanel className="pointer-events-auto w-screen min-w-0 max-w-md">
                                     <div
                                         className={cn(
                                             'flex h-full flex-col overflow-y-auto',
@@ -246,6 +246,7 @@ export function HelpDrawer({
                                         <div
                                             className={cn(
                                                 'sticky top-0 z-10 px-6 pt-4',
+                                                'border-b border-border dark:border-border-dark',
                                                 'bg-white/90 dark:bg-surface-dark/90 backdrop-blur',
                                             )}
                                         >
@@ -281,10 +282,7 @@ export function HelpDrawer({
                                             <div
                                                 role="tablist"
                                                 aria-label={t('title')}
-                                                className={cn(
-                                                    '-mx-6 mt-4 flex items-center gap-6 px-6',
-                                                    'border-b border-border dark:border-border-dark',
-                                                )}
+                                                className="-mx-6 -mb-px mt-4 flex items-center gap-6 overflow-x-auto px-6"
                                             >
                                                 {tabs.map((tab) => {
                                                     const active = activeTab === tab.id;
@@ -296,7 +294,7 @@ export function HelpDrawer({
                                                             aria-selected={active}
                                                             onClick={() => setActiveTab(tab.id)}
                                                             className={cn(
-                                                                'relative -mb-px whitespace-nowrap border-b-2 pb-2.5 pt-1',
+                                                                'relative whitespace-nowrap border-b-2 pb-2.5 pt-1',
                                                                 'text-xs font-medium transition-colors',
                                                                 active
                                                                     ? 'border-primary text-text dark:text-text-dark'

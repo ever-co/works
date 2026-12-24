@@ -716,7 +716,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                             <div className="mb-2 flex items-center gap-1.5 text-xs text-text-muted dark:text-text-muted-dark">
                                 <Users className="h-3 w-3 shrink-0" />
                                 <span>{t('details.participants')}</span>
-                                <span className="ml-auto rounded-full border border-border bg-surface-secondary px-2 py-0.5 text-[11px] font-medium tabular-nums dark:border-border-dark dark:bg-surface-secondary-dark">
+                                <span className="ms-auto rounded-full border border-border bg-surface-secondary px-2 py-0.5 text-[11px] font-medium tabular-nums dark:border-border-dark dark:bg-surface-secondary-dark">
                                     {meeting.participants.length}
                                 </span>
                                 <MeetingParticipantQuickAdd

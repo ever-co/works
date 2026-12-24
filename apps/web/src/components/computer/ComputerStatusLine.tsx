@@ -47,12 +47,12 @@ export function ComputerStatusLine({
             className="text-sm text-text dark:text-text-dark"
         >
             <span data-testid="computer-mode-sentence">{mode}</span>
-            {controlNote ? <span className="ml-1">{controlNote}</span> : null}
+            {controlNote ? <span className="ms-1">{controlNote}</span> : null}
             {stall === 'stalled' || stall === 'auto-refresh' ? (
-                <span className="ml-1">{t('stall.staleNote')}</span>
+                <span className="ms-1">{t('stall.staleNote')}</span>
             ) : null}
             {lowered ? (
-                <span className="ml-1 text-warning">
+                <span className="ms-1 text-warning">
                     {t('quality.autoLowered', {
                         tier: t(`quality.${lowered.tier}`),
                         chosen: t(`quality.${lowered.chosen}`),

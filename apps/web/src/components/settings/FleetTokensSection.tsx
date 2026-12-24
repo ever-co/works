@@ -106,7 +106,7 @@ export function FleetTokensSection({
                                     <td className="px-4 py-3 font-medium text-text dark:text-text-dark">
                                         {token.name}
                                         {token.rotated ? (
-                                            <span className="ml-2 px-1.5 py-0.5 rounded text-xs bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted dark:text-text-muted-dark">
+                                            <span className="ms-2 px-1.5 py-0.5 rounded text-xs bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted dark:text-text-muted-dark">
                                                 {t('tokens.rotated')}
                                             </span>
                                         ) : null}

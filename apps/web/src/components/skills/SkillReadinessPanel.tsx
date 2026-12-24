@@ -243,7 +243,7 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                                                 {requirement.status !== 'met' && href ? (
                                                     <Link
                                                         href={href}
-                                                        className="ml-2 text-primary underline-offset-2 hover:underline"
+                                                        className="ms-2 text-primary underline-offset-2 hover:underline"
                                                     >
                                                         {t(
                                                             skillRequirementFixLabelKey(
@@ -254,7 +254,7 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                                                 ) : null}
                                                 {requirement.status !== 'met' &&
                                                 requirement.kind === 'credential' ? (
-                                                    <span className="ml-2 text-text-muted dark:text-text-muted-dark">
+                                                    <span className="ms-2 text-text-muted dark:text-text-muted-dark">
                                                         {t('fixCredentialHint')}
                                                     </span>
                                                 ) : null}

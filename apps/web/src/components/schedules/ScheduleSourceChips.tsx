@@ -59,7 +59,7 @@ export function ScheduleSourceChips({
                     testId={`schedules-source-chip-${source}`}
                 />
             ))}
-            <label className="ml-auto inline-flex cursor-pointer select-none items-center gap-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark">
+            <label className="ms-auto inline-flex cursor-pointer select-none items-center gap-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark">
                 <input
                     type="checkbox"
                     checked={value.activeOnly}
