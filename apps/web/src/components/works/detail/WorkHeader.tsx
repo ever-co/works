@@ -21,6 +21,7 @@ import { AppSourceRelation } from '../app/AppSourceRelation';
 import type { AppSourceRelationSummary } from '@/lib/works/app-source-relation';
 import type { Agent } from '@/lib/api/agents';
 import { safeWebUrl } from '@/lib/utils/safe-link';
+import { workAccount } from '@/lib/works/work-account.shared';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 
 interface WorkHeaderProps {
@@ -43,6 +44,7 @@ export function WorkHeader({
     appSource = null,
 }: WorkHeaderProps) {
     const t = useTranslations('dashboard.workDetail');
+    const account = workAccount(work);
     const dateTimeText = useDateTimeText();
     const { repoLinks } = useWorkDetail();
     const { role, canEdit } = useWorkPermissions();
@@ -155,10 +157,10 @@ export function WorkHeader({
                                 </code>
                             </div>
 
-                            {work.organization && work.owner && (
+                            {work.organization && account && (
                                 <div className="flex items-center gap-1 text-[11px] text-text-secondary dark:text-text-secondary-dark">
                                     <Users className="w-3.5 h-3.5 opacity-60" />
-                                    <span>{work.owner}</span>
+                                    <span>{account}</span>
                                 </div>
                             )}
 

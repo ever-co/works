@@ -88,3 +88,31 @@ describe('WorkCard status projection', () => {
         expect(screen.getByTestId('work-last-run')).toHaveTextContent('Error');
     });
 });
+
+describe('WorkCard: the account before the slug', () => {
+    it('is the one of the Work when its data was imported from another one', () => {
+        const work = {
+            id: 'work-1',
+            slug: 'recipes',
+            name: 'Recipes',
+            description: '',
+            owner: 'acme',
+            organization: false,
+            gitProvider: 'github',
+            createdAt: '2026-05-01T10:00:00.000Z',
+            updatedAt: '2026-05-01T10:05:00.000Z',
+            sourceRepository: {
+                relatedRepositories: { data: { owner: 'acme', repo: 'recipes' } },
+            },
+            repositoryNames: {
+                data: 'acme/recipes',
+                markdown: 'marie/recipes',
+                website: 'marie/recipes-website',
+            },
+        } as unknown as Work;
+        render(<WorkCard work={work} />);
+
+        expect(screen.getByText('marie/')).toBeInTheDocument();
+        expect(screen.queryByText('acme/')).not.toBeInTheDocument();
+    });
+});
