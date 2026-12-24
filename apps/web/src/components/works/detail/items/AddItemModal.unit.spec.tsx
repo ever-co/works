@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
@@ -19,19 +19,32 @@ vi.mock('./AddItemForm', () => ({
         formData: ItemFormData;
         setFormData: (data: ItemFormData) => void;
     }) => (
-        <button
-            type="button"
-            onClick={() =>
-                setFormData({
-                    ...formData,
-                    name: 'Example tool',
-                    description: 'A tool used in the example',
-                    source_url: 'https://example.com',
-                })
-            }
-        >
-            fill text fields
-        </button>
+        <>
+            <button
+                type="button"
+                onClick={() =>
+                    setFormData({
+                        ...formData,
+                        name: 'Example tool',
+                        description: 'A tool used in the example',
+                        source_url: 'https://example.com',
+                    })
+                }
+            >
+                fill text fields
+            </button>
+            <button
+                type="button"
+                onClick={() => setFormData({ ...formData, categories: ['tools'] })}
+            >
+                pick a category
+            </button>
+            <input
+                aria-label="name"
+                value={formData.name}
+                onChange={(event) => setFormData({ ...formData, name: event.target.value })}
+            />
+        </>
     ),
 }));
 
@@ -73,5 +86,31 @@ describe('AddItemModal', () => {
             'Bitte füllen Sie alle erforderlichen Felder aus',
         );
         expect(mocks.addItem).not.toHaveBeenCalled();
+    });
+
+    async function slugSentFor(name: string): Promise<string> {
+        mocks.addItem.mockResolvedValue({ status: 'success' });
+        renderModal('de');
+        fireEvent.click(screen.getByRole('button', { name: 'fill text fields' }));
+        fireEvent.click(screen.getByRole('button', { name: 'pick a category' }));
+        fireEvent.change(screen.getByLabelText('name'), { target: { value: name } });
+        submit('de');
+        await waitFor(() => expect(mocks.addItem).toHaveBeenCalled());
+        const [, item] = mocks.addItem.mock.calls.at(-1) ?? [];
+        cleanup();
+        return item.slug;
+    }
+
+    it('makes the slug from the name', async () => {
+        expect(await slugSentFor('Example tool, part 2')).toBe('example-tool-part-2');
+    });
+
+    it('gives two names in another alphabet two slugs, so neither replaces the other', async () => {
+        const first = await slugSentFor('メモ');
+        const second = await slugSentFor('地図');
+
+        expect(first).toMatch(/^item-[a-z0-9]+$/);
+        expect(second).toMatch(/^item-[a-z0-9]+$/);
+        expect(second).not.toBe(first);
     });
 });
