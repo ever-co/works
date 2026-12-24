@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { localeMessages, rawText } from '@/lib/__tests__/locale-messages';
@@ -131,6 +132,33 @@ describe('priority of a Skill on a German page', () => {
                 targetId: null,
                 priority,
             }),
+        );
+    });
+
+    it.each([
+        ['0', '1', 1],
+        ['2000', '1000', 1000],
+    ])('shows %s as %s before the Skill is added', async (typed, shown, priority) => {
+        expect(addWithPriority(typed)).toHaveDisplayValue(shown);
+        await waitFor(() =>
+            expect(createBinding).toHaveBeenCalledWith(
+                'skill-1',
+                expect.objectContaining({ priority }),
+            ),
+        );
+    });
+
+    it('takes the largest priority when Enter is pressed in the field', async () => {
+        createBinding.mockResolvedValue({ id: 'binding-1', targetType: 'tenant', priority: 1000 });
+        render(page());
+
+        await userEvent.type(screen.getByLabelText(text('priority')), '00{Enter}');
+
+        await waitFor(() =>
+            expect(createBinding).toHaveBeenCalledWith(
+                'skill-1',
+                expect.objectContaining({ priority: 1000 }),
+            ),
         );
     });
 

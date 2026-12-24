@@ -57,7 +57,14 @@ const AUTOSAVE_DELAY_MS = 800;
 
 /** What the API takes for an empty priority, with its `@Max`. */
 const DEFAULT_PRIORITY = 100;
+const MIN_PRIORITY = 1;
 const MAX_PRIORITY = 1000;
+
+/** The number to save when the person adds the Skill before leaving the field. */
+function allowedPriority(typed: number | null): number {
+    const priority = typed ?? DEFAULT_PRIORITY;
+    return Math.min(MAX_PRIORITY, Math.max(MIN_PRIORITY, priority));
+}
 
 type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -573,7 +580,7 @@ function BindingsPanel({
                     const created = await createBindingAction(skillId, {
                         targetType,
                         targetId: targetType === 'tenant' ? null : targetId.trim(),
-                        priority: priority ?? DEFAULT_PRIORITY,
+                        priority: allowedPriority(priority),
                     });
                     setBindings((prev) => [...prev, created]);
                     setTargetId('');
@@ -734,9 +741,10 @@ function BindingsPanel({
                             variant="form"
                             value={priority}
                             onChange={setPriority}
-                            min={1}
+                            min={MIN_PRIORITY}
                             max={MAX_PRIORITY}
                             isWhole
+                            staysInside
                             placeholder={String(DEFAULT_PRIORITY)}
                             className="w-24 h-8 px-2 pe-8 rtl:pr-2 text-xs"
                         />
