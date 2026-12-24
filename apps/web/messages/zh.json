@@ -13759,6 +13759,7 @@
             "confirmDisable": "确认禁用",
             "cancel": "取消",
             "missingRequiredFields": "缺少必需字段：{fields}",
+            "invalidNumbers": "请输入有效的数字：{fields}",
             "saveError": "保存设置失败。请重试。",
             "enableFirstToSave": "先启用此插件，然后保存其设置。",
             "goToPluginSettings": "转到插件设置",

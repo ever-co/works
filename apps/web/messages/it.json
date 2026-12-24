@@ -13759,6 +13759,7 @@
             "confirmDisable": "Conferma disabilitazione",
             "cancel": "Annulla",
             "missingRequiredFields": "Campi obbligatori mancanti: {fields}",
+            "invalidNumbers": "Inserisci un numero valido: {fields}",
             "saveError": "Impossibile salvare le impostazioni. Riprova.",
             "enableFirstToSave": "Abilita prima questo plugin, poi salva le sue impostazioni.",
             "goToPluginSettings": "Vai alle impostazioni del plugin",

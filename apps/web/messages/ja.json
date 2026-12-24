@@ -13759,6 +13759,7 @@
             "confirmDisable": "無効化の確認",
             "cancel": "キャンセル",
             "missingRequiredFields": "必須フィールドが不足しています: {fields}",
+            "invalidNumbers": "有効な数値を入力してください: {fields}",
             "saveError": "設定の保存に失敗しました。もう一度お試しください。",
             "enableFirstToSave": "まずこのプラグインを有効にしてから設定を保存してください。",
             "goToPluginSettings": "プラグイン設定に移動",

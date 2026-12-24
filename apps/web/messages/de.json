@@ -13999,6 +13999,7 @@
             "confirmDisable": "Deaktivierung bestätigen",
             "cancel": "Abbrechen",
             "missingRequiredFields": "Fehlende Pflichtfelder: {fields}",
+            "invalidNumbers": "Geben Sie eine gültige Zahl ein: {fields}",
             "saveError": "Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.",
             "enableFirstToSave": "Aktivieren Sie dieses Plugin zuerst, dann speichern Sie seine Einstellungen.",
             "goToPluginSettings": "Zu Plugin-Einstellungen",

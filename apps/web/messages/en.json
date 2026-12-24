@@ -14534,6 +14534,7 @@
             "confirmDisable": "Confirm Disable",
             "cancel": "Cancel",
             "missingRequiredFields": "Missing required fields: {fields}",
+            "invalidNumbers": "Enter a valid number: {fields}",
             "saveError": "Failed to save settings. Please try again.",
             "enableFirstToSave": "Enable this plugin first, then save its settings.",
             "goToPluginSettings": "Go to plugin settings",

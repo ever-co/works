@@ -13759,6 +13759,7 @@
             "confirmDisable": "Potwierdź wyłączenie",
             "cancel": "Anuluj",
             "missingRequiredFields": "Brakujące wymagane pola: {fields}",
+            "invalidNumbers": "Wpisz prawidłową liczbę: {fields}",
             "saveError": "Nie udało się zapisać ustawień. Spróbuj ponownie.",
             "enableFirstToSave": "Najpierw włącz tę wtyczkę, a następnie zapisz jej ustawienia.",
             "goToPluginSettings": "Przejdź do ustawień wtyczki",

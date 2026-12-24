@@ -13759,6 +13759,7 @@
             "confirmDisable": "Xác nhận tắt",
             "cancel": "Hủy",
             "missingRequiredFields": "Thiếu các trường bắt buộc: {fields}",
+            "invalidNumbers": "Nhập một số hợp lệ: {fields}",
             "saveError": "Không thể lưu cài đặt. Vui lòng thử lại.",
             "enableFirstToSave": "Hãy bật plugin này trước, sau đó lưu cài đặt của nó.",
             "goToPluginSettings": "Đi đến cài đặt plugin",

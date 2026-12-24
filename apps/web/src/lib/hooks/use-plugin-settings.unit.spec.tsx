@@ -9,6 +9,7 @@ vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn() }),
 }));
 
+import { UnreadableNumber } from '@/components/plugins/form/unreadable-number';
 import { usePluginSettings } from './use-plugin-settings';
 
 const schema: PluginSettingsSchema = {
@@ -24,6 +25,14 @@ const schema: PluginSettingsSchema = {
             ],
         },
         format: { type: 'string', title: 'Format', enum: ['png', 'jpg'] },
+        budget: { type: 'number', title: 'Budget' },
+        retries: { type: 'integer', title: 'Retries' },
+        sizes: {
+            type: 'object',
+            title: 'Sizes',
+            properties: { postgres: { type: 'integer', minimum: 1 } },
+        },
+        ports: { type: 'array', title: 'Ports', items: { type: 'integer' } },
     },
 };
 
@@ -63,5 +72,40 @@ describe('usePluginSettings choice errors', () => {
         });
 
         expect(result.current.validationError).toBe('Format must be one of: png, jpg');
+    });
+});
+
+describe('usePluginSettings numbers', () => {
+    const unclear = new UnreadableNumber('1.234');
+
+    it.each([
+        ['budget', unclear],
+        ['retries', unclear],
+        ['sizes', { postgres: unclear }],
+        ['ports', [80, unclear]],
+    ])('does not save %s while a number in it is unclear', async (key, value) => {
+        const { result, onSave } = renderSettings({});
+
+        act(() => result.current.handleFieldChange(key, value, false));
+        await act(async () => {
+            await result.current.handleSave();
+        });
+
+        expect(result.current.validationError).toBe('invalidNumbers');
+        expect(onSave).not.toHaveBeenCalled();
+    });
+
+    it('saves a number the way the field handed it over', async () => {
+        const { result, onSave } = renderSettings({});
+
+        act(() => result.current.handleFieldChange('budget', 12.5, false));
+        await act(async () => {
+            await result.current.handleSave();
+        });
+
+        expect(onSave).toHaveBeenCalledWith({
+            settings: { budget: 12.5 },
+            secretSettings: undefined,
+        });
     });
 });
