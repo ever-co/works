@@ -16,11 +16,19 @@ const form = { isOpen: true, onClose: vi.fn(), onSave, existingNames: [] };
 const stored = { id: 'plants', name: 'Plants', priority: 20 };
 
 const MODALS = [
-    ['CategoryModal', () => <CategoryModal {...form} category={stored} />],
-    ['CollectionModal', () => <CollectionModal {...form} collection={stored} />],
+    [
+        'CategoryModal',
+        () => <CategoryModal {...form} category={stored} />,
+        () => <CategoryModal {...form} category={null} />,
+    ],
+    [
+        'CollectionModal',
+        () => <CollectionModal {...form} collection={stored} />,
+        () => <CollectionModal {...form} collection={null} />,
+    ],
 ] as const;
 
-describe.each(MODALS)('%s, the priority on a German page', (_name, modal) => {
+describe.each(MODALS)('%s, the priority on a German page', (_name, modal, emptyModal) => {
     beforeEach(() => {
         onSave.mockReset();
         onSave.mockResolvedValue(true);
@@ -47,6 +55,15 @@ describe.each(MODALS)('%s, the priority on a German page', (_name, modal) => {
         expect(field).toHaveDisplayValue(shown);
         await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
         expect(onSave.mock.calls[0]![0].priority).toBe(priority);
+    });
+
+    it('leaves an empty priority out for a new entry', async () => {
+        render(emptyModal());
+        fireEvent.change(screen.getByLabelText(/^name/), { target: { value: 'Herbs' } });
+        fireEvent.click(screen.getByRole('button', { name: 'create' }));
+
+        await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+        expect(onSave.mock.calls[0]![0].priority).toBeUndefined();
     });
 
     it('asks for a whole number instead of taking "1,5"', () => {

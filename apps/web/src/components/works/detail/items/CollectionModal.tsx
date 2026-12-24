@@ -82,6 +82,9 @@ function CollectionModalContent({
         setIsSaving(true);
         setError(null);
 
+        // Null removes a stored priority. A new entry leaves the field out: an older API stores the null.
+        const emptied = isEditing ? null : undefined;
+
         const data: TaxonomyEntryInput<Collection> = {
             name: name.trim(),
             // Editing: an emptied field goes out as '' so the API clears it — it
@@ -89,7 +92,7 @@ function CollectionModalContent({
             // modal report success while the old value came back on reload.
             description: description.trim() || (isEditing ? '' : undefined),
             icon_url: iconUrl.trim() || (isEditing ? '' : undefined),
-            priority,
+            priority: priority ?? emptied,
         };
 
         const success = await onSave(data);
