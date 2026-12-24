@@ -3923,7 +3923,8 @@
                 "agent": "Agente",
                 "skill": "Habilidad",
                 "task": "Tarea"
-            }
+            },
+            "notAvailable": "Todavía no puedes empezar desde esta plantilla."
         },
         "catalogPage": {
             "title": "Qué puedes hacer",
@@ -8468,7 +8469,8 @@
                     "article": "Artículo",
                     "extendedAnalysis": "Análisis extendido",
                     "sources": "Fuentes"
-                }
+                },
+                "notAWebAddress": "No es una dirección web, por eso no se abre."
             },
             "history": {
                 "title": "Historial de generación",
@@ -12180,7 +12182,8 @@
                 "ideaCreated": "Idea añadida",
                 "agentDraft": "Abriendo la configuración del Agente — termina para crear.",
                 "taskDraft": "Abriendo la configuración de la Tarea — termina para crear.",
-                "submitError": "No se pudo crear. Inténtalo de nuevo."
+                "submitError": "No se pudo crear. Inténtalo de nuevo.",
+                "attachmentsNotLinked": "{count, plural, one {No se pudo vincular # archivo adjunto a la misión. Sigue guardado en tus archivos subidos.} many {No se pudieron vincular # de archivos adjuntos a la misión. Siguen guardados en tus archivos subidos.} other {No se pudieron vincular # archivos adjuntos a la misión. Siguen guardados en tus archivos subidos.}}"
             },
             "cards": {
                 "ai": {
@@ -14172,6 +14175,13 @@
                     "lastFired": "último disparo: {date}",
                     "delete": "Eliminar el disparador {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Clúster compartido de Ever Works para clientes",
+                "internal": "Clúster interno de Ever Works (solo administradores)",
+                "internalHint": "El repositorio del sitio web debe estar en la organización ever-works de GitHub.",
+                "own": "Propio: pega tu kubeconfig",
+                "ownHint": "Pega tu kubeconfig a continuación."
             }
         },
         "templates": {

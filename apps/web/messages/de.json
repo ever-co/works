@@ -3923,7 +3923,8 @@
                 "agent": "Agent",
                 "skill": "Fähigkeit",
                 "task": "Aufgabe"
-            }
+            },
+            "notAvailable": "Mit dieser Vorlage können Sie noch nicht beginnen."
         },
         "catalogPage": {
             "title": "Was Sie tun können",
@@ -8468,7 +8469,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Erweiterte Analyse",
                     "sources": "Quellen"
-                }
+                },
+                "notAWebAddress": "Das ist keine Webadresse, deshalb lässt sie sich nicht öffnen."
             },
             "history": {
                 "title": "Generierungsverlauf",
@@ -12180,7 +12182,8 @@
                 "ideaCreated": "Idee hinzugefügt",
                 "agentDraft": "Agenteneinstellung wird geöffnet — zum Erstellen fertigstellen.",
                 "taskDraft": "Aufgabeneinstellung wird geöffnet — zum Erstellen fertigstellen.",
-                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut."
+                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut.",
+                "attachmentsNotLinked": "{count, plural, one {# Anhang konnte nicht mit der Mission verknüpft werden. Er bleibt in Ihren Uploads gespeichert.} other {# Anhänge konnten nicht mit der Mission verknüpft werden. Sie bleiben in Ihren Uploads gespeichert.}}"
             },
             "cards": {
                 "ai": {
@@ -14172,6 +14175,13 @@
                     "lastFired": "zuletzt ausgelöst: {date}",
                     "delete": "Auslöser {name} löschen"
                 }
+            },
+            "clusterSource": {
+                "shared": "Gemeinsamer Kunden-Cluster von Ever Works",
+                "internal": "Interner Cluster von Ever Works (nur für Admins)",
+                "internalHint": "Das Repository der Website muss in der GitHub-Organisation ever-works liegen.",
+                "own": "Eigener Cluster: eigene kubeconfig einfügen",
+                "ownHint": "Fügen Sie unten Ihre eigene kubeconfig ein."
             }
         },
         "templates": {

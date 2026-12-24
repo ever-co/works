@@ -3892,7 +3892,8 @@
                 "agent": "Agen",
                 "skill": "Keterampilan",
                 "task": "Tugas"
-            }
+            },
+            "notAvailable": "Anda belum dapat memulai dari templat ini."
         },
         "catalogPage": {
             "title": "Yang bisa Anda lakukan",
@@ -8227,7 +8228,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Analisis Lanjutan",
                     "sources": "Sumber"
-                }
+                },
+                "notAWebAddress": "Ini bukan alamat web, jadi tidak dapat dibuka."
             },
             "history": {
                 "title": "Riwayat Generasi",
@@ -11939,7 +11941,8 @@
                 "ideaCreated": "Ide ditambahkan",
                 "submitError": "Tidak dapat membuat. Silakan coba lagi.",
                 "agentDraft": "Membuka penyiapan Agen. Selesaikan untuk membuatnya.",
-                "taskDraft": "Membuka penyiapan Tugas. Selesaikan untuk membuatnya."
+                "taskDraft": "Membuka penyiapan Tugas. Selesaikan untuk membuatnya.",
+                "attachmentsNotLinked": "{count, plural, other {# lampiran tidak dapat ditautkan ke Misi. Lampiran tetap tersimpan di unggahan Anda.}}"
             },
             "cards": {
                 "ai": {
@@ -13932,6 +13935,13 @@
                     "lastFired": "terakhir dipicu: {date}",
                     "delete": "Hapus pemicu {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Kluster pelanggan bersama Ever Works",
+                "internal": "Kluster internal Ever Works (khusus admin)",
+                "internalHint": "Repositori situs web harus berada di organisasi ever-works di GitHub.",
+                "own": "Kustom: tempelkan kubeconfig Anda sendiri",
+                "ownHint": "Tempelkan kubeconfig Anda sendiri di bawah."
             }
         },
         "templates": {

@@ -3892,7 +3892,8 @@
                 "agent": "Agent",
                 "skill": "Vaardigheid",
                 "task": "Taak"
-            }
+            },
+            "notAvailable": "Je kunt nog niet met deze template beginnen."
         },
         "catalogPage": {
             "title": "Wat je kunt doen",
@@ -8227,7 +8228,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Uitgebreide analyse",
                     "sources": "Bronnen"
-                }
+                },
+                "notAWebAddress": "Dit is geen webadres en opent daarom niet."
             },
             "history": {
                 "title": "Generatiegeschiedenis",
@@ -11939,7 +11941,8 @@
                 "ideaCreated": "Idee toegevoegd",
                 "submitError": "Aanmaken is niet gelukt. Probeer het opnieuw.",
                 "agentDraft": "Agentinstellingen worden geopend: rond ze af om de agent aan te maken.",
-                "taskDraft": "Taakinstellingen worden geopend: rond ze af om de taak aan te maken."
+                "taskDraft": "Taakinstellingen worden geopend: rond ze af om de taak aan te maken.",
+                "attachmentsNotLinked": "{count, plural, one {# bijlage kon niet aan de missie worden gekoppeld. De bijlage blijft bewaard bij je uploads.} other {# bijlagen konden niet aan de missie worden gekoppeld. Ze blijven bewaard bij je uploads.}}"
             },
             "cards": {
                 "ai": {
@@ -13932,6 +13935,13 @@
                     "lastFired": "laatst geactiveerd: {date}",
                     "delete": "Trigger {name} verwijderen"
                 }
+            },
+            "clusterSource": {
+                "shared": "Gedeelde klantcluster van Ever Works",
+                "internal": "Interne cluster van Ever Works (alleen beheerders)",
+                "internalHint": "De repository van de website moet in de GitHub-organisatie ever-works staan.",
+                "own": "Eigen cluster: plak je eigen kubeconfig",
+                "ownHint": "Plak hieronder je eigen kubeconfig."
             }
         },
         "templates": {

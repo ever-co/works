@@ -3892,7 +3892,8 @@
                 "agent": "Agente",
                 "skill": "Habilidade",
                 "task": "Tarefa"
-            }
+            },
+            "notAvailable": "Você ainda não pode começar por este modelo."
         },
         "catalogPage": {
             "title": "O que você pode fazer",
@@ -8227,7 +8228,8 @@
                     "article": "Artigo",
                     "extendedAnalysis": "Análise Estendida",
                     "sources": "Fontes"
-                }
+                },
+                "notAWebAddress": "Este não é um endereço da web, por isso não abre."
             },
             "history": {
                 "title": "Histórico de Geração",
@@ -11939,7 +11941,8 @@
                 "ideaCreated": "Ideia adicionada",
                 "submitError": "Não foi possível criar. Tente novamente.",
                 "agentDraft": "Abrindo a configuração do Agente: conclua para criar.",
-                "taskDraft": "Abrindo a configuração da Tarefa: conclua para criar."
+                "taskDraft": "Abrindo a configuração da Tarefa: conclua para criar.",
+                "attachmentsNotLinked": "{count, plural, one {Não foi possível vincular # anexo à missão. Ele continua salvo nos seus envios.} many {Não foi possível vincular # de anexos à missão. Eles continuam salvos nos seus envios.} other {Não foi possível vincular # anexos à missão. Eles continuam salvos nos seus envios.}}"
             },
             "cards": {
                 "ai": {
@@ -13932,6 +13935,13 @@
                     "lastFired": "último disparo: {date}",
                     "delete": "Excluir o gatilho {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cluster compartilhado da Ever Works para clientes",
+                "internal": "Cluster interno da Ever Works (somente administradores)",
+                "internalHint": "O repositório do site precisa estar na organização ever-works no GitHub.",
+                "own": "Próprio: cole o seu kubeconfig",
+                "ownHint": "Cole o seu kubeconfig abaixo."
             }
         },
         "templates": {

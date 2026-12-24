@@ -3892,7 +3892,8 @@
                 "agent": "Ajan",
                 "skill": "Yetenek",
                 "task": "Görev"
-            }
+            },
+            "notAvailable": "Bu şablonla henüz başlayamazsınız."
         },
         "catalogPage": {
             "title": "Neler yapabilirsiniz",
@@ -8227,7 +8228,8 @@
                     "article": "Makale",
                     "extendedAnalysis": "Genişletilmiş Analiz",
                     "sources": "Kaynaklar"
-                }
+                },
+                "notAWebAddress": "Bu bir web adresi değil, bu yüzden açılmaz."
             },
             "history": {
                 "title": "Oluşturma Geçmişi",
@@ -11939,7 +11941,8 @@
                 "ideaCreated": "Fikir eklendi",
                 "submitError": "Oluşturulamadı. Lütfen yeniden deneyin.",
                 "agentDraft": "Ajan kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
-                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın."
+                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
+                "attachmentsNotLinked": "{count, plural, one {# ek Misyona bağlanamadı. Yüklemelerinizde kayıtlı kalır.} other {# ek Misyona bağlanamadı. Yüklemelerinizde kayıtlı kalırlar.}}"
             },
             "cards": {
                 "ai": {
@@ -13932,6 +13935,13 @@
                     "lastFired": "son tetiklenme: {date}",
                     "delete": "{name} tetikleyicisini sil"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works'ün paylaşılan müşteri kümesi",
+                "internal": "Ever Works'ün iç kümesi (yalnızca yöneticiler)",
+                "internalHint": "Web sitesinin deposu, GitHub'daki ever-works organizasyonunda olmalıdır.",
+                "own": "Özel: kendi kubeconfig dosyanızı yapıştırın",
+                "ownHint": "Kendi kubeconfig dosyanızı aşağıya yapıştırın."
             }
         },
         "templates": {
