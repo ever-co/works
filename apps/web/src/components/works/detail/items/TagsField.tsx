@@ -7,6 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils/cn';
 
+/** The longest tag the API takes. */
+const MAX_TAG_LENGTH = 50;
+
 /** The tags with the typed one added, unless nothing was typed or it is there already. */
 export function withTag(tags: string[], typed: string): string[] {
     const tag = typed.trim();
@@ -35,6 +38,7 @@ export const TagsField = memo(function TagsField({
     isPending,
 }: TagsFieldProps) {
     const t = useTranslations('dashboard.workDetail.items.addModal');
+    const tTags = useTranslations('dashboard.workDetail.items.taxonomy.tags');
 
     return (
         <div className="space-y-2">
@@ -51,6 +55,8 @@ export const TagsField = memo(function TagsField({
                         }
                     }}
                     placeholder={t('tagPlaceholder')}
+                    aria-label={t('tags')}
+                    maxLength={MAX_TAG_LENGTH}
                     variant="form"
                     className="flex-1"
                     disabled={isPending}
@@ -60,6 +66,7 @@ export const TagsField = memo(function TagsField({
                     variant="secondary"
                     onClick={onAddTag}
                     disabled={isPending || !tagInput.trim()}
+                    aria-label={tTags('add')}
                 >
                     <Plus className="w-4 h-4" />
                 </Button>
@@ -79,6 +86,8 @@ export const TagsField = memo(function TagsField({
                             <button
                                 type="button"
                                 onClick={() => onRemoveTag(tag)}
+                                disabled={isPending}
+                                aria-label={t('removeTag', { tag })}
                                 className="hover:opacity-70"
                             >
                                 <X className="w-3 h-3" />
