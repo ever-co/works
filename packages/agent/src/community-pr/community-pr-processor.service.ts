@@ -10,6 +10,7 @@ import type { CommunityPrState } from '../entities/types';
 import type { GitPullRequest } from '@ever-works/plugin';
 import type { Category, ItemData } from '@ever-works/contracts';
 import { assignItemSlugs } from '../generators/data-generator/item-slugs';
+import { hasLetterOrDigit } from '../utils/text.utils';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { GenerateStatusType } from '../entities/types';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
@@ -558,6 +559,12 @@ export class CommunityPrProcessorService {
 
         for (const [index, item] of itemsToConsider.entries()) {
             const slug = itemSlugs[index];
+            if (!hasLetterOrDigit(item.name)) {
+                this.logger.warn(
+                    `Skipping community PR item "${item.name}" for work ${work.id} because it has no name`,
+                );
+                continue;
+            }
             if (seenSlugs.has(slug) || (await data.itemExists(slug))) {
                 this.logger.warn(
                     `Skipping community PR item "${item.name}" for work ${work.id} because slug "${slug}" already exists`,

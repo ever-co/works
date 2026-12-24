@@ -46,6 +46,11 @@ export function slugifyOrHash(text: string, prefix: string): string {
     return `${prefix}-${hash}`;
 }
 
+/** Whether a text has a letter or a digit of any alphabet, so that it can name something. */
+export function hasLetterOrDigit(text: string): boolean {
+    return /[\p{L}\p{N}]/u.test(text);
+}
+
 /**
  * Convert a slug back to a human-readable title-cased string.
  *
