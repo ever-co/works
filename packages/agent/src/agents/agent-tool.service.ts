@@ -26,6 +26,7 @@ import {
     KB_DOCUMENT_READER,
     type KbDocumentReader,
 } from './agent-tools-kb-document';
+import type { OwnWorkRun } from './own-work-run';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import {
     AGENT_GIT_FACADE,
@@ -532,14 +533,15 @@ export class AgentToolService {
         // getActivity — a placeholder that documents the surface; the real
         // implementation lands alongside the activity log read surface.
         tools.push(this.buildGetActivityTool(agent));
+        const ownWorkRun: OwnWorkRun = {
+            workId: agent.workId,
+            userId: agent.userId,
+            taskId: runContext.taskId,
+            taskWorkIds: runContext.taskWorkIds,
+            isAppWorkRun: runContext.appWorkTask === true || runContext.appWorkRun === true,
+        };
         tools.push(
-            createGetKbDocumentTool(this.kbDocumentReader, {
-                workId: agent.workId,
-                userId: agent.userId,
-                taskId: runContext.taskId,
-                taskWorkIds: runContext.taskWorkIds,
-                isAppWorkRun: runContext.appWorkTask === true || runContext.appWorkRun === true,
-            }) as AgentToolDescriptor,
+            createGetKbDocumentTool(this.kbDocumentReader, ownWorkRun) as AgentToolDescriptor,
         );
 
         // Domain chat tools — the per-entity surfaces the program's DoD

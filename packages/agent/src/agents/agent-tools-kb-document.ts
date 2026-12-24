@@ -4,6 +4,7 @@ import type { KbWithheldReason } from '../services/kb-withheld-documents';
 import type { KbDocumentForModel, KnowledgeBaseService } from '../services/knowledge-base.service';
 import { neutralizeUntrustedLine } from '../utils/untrusted-content';
 import type { AgentToolDescriptor } from './agent-tool.service';
+import { ownWorkOf, type OwnWorkRun, type OwnWorkWords } from './own-work-run';
 
 export const KB_DOCUMENT_READER = 'KB_DOCUMENT_READER';
 
@@ -40,16 +41,6 @@ export interface KbDocumentChoice {
     documents: Array<{ title: string; path: string }>;
 }
 
-export interface GetKbDocumentContext {
-    workId: string | null | undefined;
-    /** The person the run belongs to. */
-    userId: string;
-    taskId?: string;
-    /** The Works of the run's Task and of the Tasks above it. Missing with a Task: unknown. */
-    taskWorkIds?: Array<string | null>;
-    isAppWorkRun?: boolean;
-}
-
 const logger = new Logger('getKbDocument');
 
 const WITHHELD_WORDS: Record<KbWithheldReason, string> = {
@@ -59,18 +50,11 @@ const WITHHELD_WORDS: Record<KbWithheldReason, string> = {
     replaced: 'was replaced by a merged document',
 };
 
-/** Why this run reads no documents at all, or `null` when it may. */
-function describeClosedRun(workId: string, context: GetKbDocumentContext): string | null {
-    const { taskId, taskWorkIds, isAppWorkRun } = context;
-    if (isAppWorkRun) return 'This run works on an App Work, and such a run reads no documents.';
-    if (!taskId) return null;
-    if (!taskWorkIds) {
-        return 'It could not be checked which Work this Task belongs to, so nothing was read.';
-    }
-    const isOwnWork = taskWorkIds.every((taskWorkId) => taskWorkId === workId);
-    if (isOwnWork) return null;
-    return 'This run helps with a Task outside your Work, so the documents of your Work were not read.';
-}
+const WORDS: OwnWorkWords = {
+    nothingThere: 'are no documents to read',
+    readsNothing: 'reads no documents',
+    notRead: 'documents of your Work were not read',
+};
 
 /** The Knowledge base finds a document by path or by id. Any other text is not sent to it as an id. */
 function canNameDocument(name: string): boolean {
@@ -165,9 +149,9 @@ function describeFailure(error: unknown): string {
 /** Reads one document of the Agent's own Work, or names the ones there are. */
 export function createGetKbDocumentTool(
     reader: KbDocumentReader | undefined,
-    context: GetKbDocumentContext,
+    run: OwnWorkRun,
 ): AgentToolDescriptor<GetKbDocumentArgs, KbDocumentText | KbDocumentChoice> {
-    const { workId, userId } = context;
+    const { userId } = run;
     return {
         name: 'getKbDocument',
         description:
@@ -184,13 +168,8 @@ export function createGetKbDocumentTool(
             required: [],
         },
         invoke: async (args) => {
-            if (!workId) {
-                return {
-                    error: 'This Agent belongs to no Work, so there are no documents to read.',
-                };
-            }
-            const closed = describeClosedRun(workId, context);
-            if (closed) return { error: closed };
+            const { workId, refusal } = ownWorkOf(run, WORDS);
+            if (refusal !== null) return { error: refusal };
             if (!reader) {
                 return { error: 'The Knowledge base is not connected here, so nothing was read.' };
             }
