@@ -227,6 +227,38 @@ export class ItemSubmissionService {
      *   `.works/works.yml` has `autoapproval: true`.
      * - In all other cases the change goes to a PR.
      */
+    /**
+     * Run `use` on a copy of the Work's data repository that only this call uses, removed
+     * afterwards. A refused commit is taken back with a forced checkout, which in a copy shared by
+     * the Work's submissions would also remove what another one has written and not committed yet.
+     */
+    private inOwnDataCheckout<T>(
+        work: Work,
+        user: User,
+        use: (dest: string) => Promise<T>,
+    ): Promise<T> {
+        // Use work owner's credentials (they set up the repos)
+        // but use current user as committer for attribution
+        const workOwner = work.user as User;
+        const clone = {
+            owner: work.getRepoOwner(),
+            repo: work.getDataRepo(),
+            committer: work.resolveCommitter(user),
+        };
+        const gitOptions = {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
+        return withOwnCheckouts(
+            this.gitFacade,
+            `work:${work.id}:item-submission`,
+            [clone],
+            gitOptions,
+            ([dest]) => use(dest),
+        );
+    }
+
     async submitItem(
         work: Work,
         user: User,
@@ -235,27 +267,8 @@ export class ItemSubmissionService {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
         try {
-            // Use work owner's credentials (they set up the repos)
-            // but use current user as committer for attribution
-            const workOwner = work.user as User;
-            const committer = work.resolveCommitter(user);
-
-            const repo = work.getDataRepo();
-            const owner = work.getRepoOwner();
-
-            // A copy of the data repository for this submission alone: a refused commit is taken
-            // back with a forced checkout, which in a copy shared by the Work's submissions would
-            // also remove what another submission has written and not committed yet.
-            return await withOwnCheckouts(
-                this.gitFacade,
-                `work:${work.id}:item-submission`,
-                [{ owner, repo, committer }],
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-                ([dest]) => this.submitInCheckout(work, user, submitItemDto, dest),
+            return await this.inOwnDataCheckout(work, user, (dest) =>
+                this.submitInCheckout(work, user, submitItemDto, dest),
             );
         } catch (error) {
             this.logger.error('Failed to submit item', error);
