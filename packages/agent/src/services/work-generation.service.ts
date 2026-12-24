@@ -198,6 +198,13 @@ export class WorkGenerationService {
         const access = await this.ownershipService.ensureCanEdit(workId, user.id);
         this.ensureNotRepositoryWork(access.work);
         const triggerContext = this.resolveContext(context);
+        const scopeOptions = { userId: user.id, workId };
+
+        if (isGenerating(access.work)) {
+            throw this.alreadyGenerating(access.work);
+        }
+        // Before the claim: of several starts at once, each one hears which provider is missing.
+        await this.checkProviders(dto, scopeOptions);
 
         const startedAt = await this.claimStart(access.work);
         if (!startedAt) {
@@ -205,7 +212,7 @@ export class WorkGenerationService {
         }
 
         const { work, history } = await this.prepareStart(access.work, startedAt, async () => {
-            await this.prepareProviders(dto, { userId: user.id, workId });
+            await this.prepareProviders(dto, scopeOptions);
             const work = await this.provisionDemoRepository(access.work, user);
             await this.confirmStart(work, startedAt);
             const history = await this.createGenerationHistoryRecord(
@@ -1361,10 +1368,21 @@ Only include image URLs that are absolute URLs (starting with http).`;
         return this.workLifecycle.provisionDemoRepositoryForGeneration(work, user);
     }
 
-    private async prepareProviders(
+    /** Refuses a request whose providers cannot be used. Changes nothing but the request. */
+    private async checkProviders(
         dto: CreateItemsGeneratorDto,
         scopeOptions: { userId: string; workId: string },
     ): Promise<void> {
+        this.nameDemoPipeline(dto);
+        await this.dropDisabledProviders(dto.providers, scopeOptions.workId, scopeOptions.userId);
+        await this.generatorFormSchemaService.validateSelectedProviders(
+            dto.providers,
+            scopeOptions,
+        );
+        await this.generatorFormSchemaService.validateFormSchemaPlugins(scopeOptions);
+    }
+
+    private nameDemoPipeline(dto: CreateItemsGeneratorDto): void {
         // Platform demo mode runs `standard-pipeline` only (the orchestrator holds
         // to it as well); the request names it — also when it named no providers —
         // so the run is enabled, validated and recorded as the pipeline it really is.
@@ -1372,6 +1390,13 @@ Only include image URLs that are absolute URLs (starting with http).`;
         if (demoPipeline) {
             dto.providers = { ...dto.providers, pipeline: demoPipeline };
         }
+    }
+
+    private async prepareProviders(
+        dto: CreateItemsGeneratorDto,
+        scopeOptions: { userId: string; workId: string },
+    ): Promise<void> {
+        this.nameDemoPipeline(dto);
         await this.ensureProvidersEnabledForWork(
             dto.providers,
             scopeOptions.workId,
@@ -1391,28 +1416,24 @@ Only include image URLs that are absolute URLs (starting with http).`;
         dto._processedPluginConfig = processed.pluginConfig;
     }
 
+    private selectedProviderKeys(providers: ProvidersDto | undefined): Array<keyof ProvidersDto> {
+        const categories = Object.values(SELECTABLE_PROVIDER_CATEGORIES) as Array<{
+            uiKey: keyof ProvidersDto;
+        }>;
+        return categories.map(({ uiKey }) => uiKey).filter((uiKey) => providers?.[uiKey]);
+    }
+
     /**
-     * Auto-enable selected providers for a work before generation starts.
      * Respects explicit disables: if a provider was explicitly disabled for this work,
      * it is removed from the dto so the pipeline falls back to the default provider.
      */
-    private async ensureProvidersEnabledForWork(
+    private async dropDisabledProviders(
         providers: ProvidersDto | undefined,
         workId: string,
         userId: string,
     ): Promise<void> {
-        if (!providers) return;
-
-        const uiKeys = (
-            Object.values(SELECTABLE_PROVIDER_CATEGORIES) as Array<{ uiKey: keyof ProvidersDto }>
-        ).map((category) => category.uiKey);
-
-        for (const uiKey of uiKeys) {
+        for (const uiKey of this.selectedProviderKeys(providers)) {
             const pluginId = providers[uiKey];
-            if (!pluginId) continue;
-
-            // Check if the plugin is currently enabled for this scope.
-            // If it was explicitly disabled, don't re-enable — clear it so the system falls back.
             const isEnabled = await this.pluginRegistryService.isPluginEnabledForScope(
                 pluginId,
                 workId,
@@ -1424,9 +1445,20 @@ Only include image URLs that are absolute URLs (starting with http).`;
                     `Provider "${pluginId}" (${uiKey}) is disabled for work ${workId}, removing from request`,
                 );
                 delete providers[uiKey];
-                continue;
             }
+        }
+    }
 
+    /** Auto-enable selected providers for a work before generation starts. */
+    private async ensureProvidersEnabledForWork(
+        providers: ProvidersDto | undefined,
+        workId: string,
+        userId: string,
+    ): Promise<void> {
+        await this.dropDisabledProviders(providers, workId, userId);
+
+        for (const uiKey of this.selectedProviderKeys(providers)) {
+            const pluginId = providers[uiKey];
             try {
                 const capability = getCapabilityFromUIKey(uiKey);
                 await this.pluginOperationsService.enablePluginForWork(workId, pluginId, userId, {

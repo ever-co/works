@@ -12,6 +12,7 @@ jest.mock('@src/generators/website-generator/website-update.service', () => ({
     WebsiteUpdateService: class {},
 }));
 
+import { BadRequestException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { agentTestDatabaseEngines } from '@src/database/__tests__/agent-database-engines.test-helpers';
 import { WorkRepository } from '@src/database/repositories/work.repository';
@@ -42,6 +43,7 @@ describe.each(agentTestDatabaseEngines())(
         let createEntry: jest.Mock;
         let getConfig: jest.Mock;
         let checkProviders: jest.Mock;
+        let readPluginConfig: jest.Mock;
         let syncWork: jest.Mock;
         let finalizeScheduleRun: jest.Mock;
 
@@ -81,6 +83,7 @@ describe.each(agentTestDatabaseEngines())(
                 metadata: { last_request_data: { name: 'Plants', prompt: 'Plants' } },
             });
             checkProviders = jest.fn().mockResolvedValue(undefined);
+            readPluginConfig = jest.fn().mockResolvedValue({ config: {}, pluginConfig: {} });
             syncWork = jest.fn().mockResolvedValue({ success: true });
             finalizeScheduleRun = jest.fn().mockResolvedValue(undefined);
         });
@@ -119,9 +122,7 @@ describe.each(agentTestDatabaseEngines())(
                 {
                     validateSelectedProviders: checkProviders,
                     validateFormSchemaPlugins: jest.fn().mockResolvedValue(undefined),
-                    processFormConfig: jest
-                        .fn()
-                        .mockResolvedValue({ config: {}, pluginConfig: {} }),
+                    processFormConfig: readPluginConfig,
                 } as never,
                 { enablePluginForWork: jest.fn() } as never,
                 { isPluginEnabledForScope: jest.fn().mockResolvedValue(true) } as never,
@@ -170,9 +171,10 @@ describe.each(agentTestDatabaseEngines())(
             const arrived = new Promise<void>((resolve) => {
                 arrive = resolve;
             });
-            checkProviders.mockImplementationOnce(async () => {
+            readPluginConfig.mockImplementationOnce(async () => {
                 arrive();
                 await opened;
+                return { config: {}, pluginConfig: {} };
             });
             return { open, arrived };
         }
@@ -201,6 +203,16 @@ describe.each(agentTestDatabaseEngines())(
             expect(dispatch).toHaveBeenCalledTimes(1);
         });
 
+        it('tells each of four starts at once which provider is missing', async () => {
+            const missing = new BadRequestException({ providerErrors: { search: 'Not set up' } });
+            checkProviders.mockRejectedValue(missing);
+
+            const answers = await Promise.allSettled([1, 2, 3, 4].map(() => generate(server())));
+
+            expect(answers).toEqual(Array(4).fill({ status: 'rejected', reason: missing }));
+            expect(await storedRun()).toEqual(LAST_RUN);
+        });
+
         it('starts the next run once the first has finished', async () => {
             await generate();
             await works.recordGenerationFinishTime(PLANTS, new Date());
@@ -214,6 +226,7 @@ describe.each(agentTestDatabaseEngines())(
         describe('gives the work back when the start fails', () => {
             it.each([
                 ['generate', 'a provider is not set up', generate, () => checkProviders],
+                ['generate', 'a plugin cannot be loaded', generate, () => readPluginConfig],
                 ['generate', 'the history cannot be written', generate, () => createEntry],
                 ['update', 'a provider is not set up', update, () => checkProviders],
                 ['update', 'the Git host is away', update, () => getConfig],
@@ -236,7 +249,7 @@ describe.each(agentTestDatabaseEngines())(
                     generationFinishedAt: null,
                 };
                 await dataSource.getRepository(Work).update(PLANTS, never);
-                checkProviders.mockRejectedValueOnce(new Error('refused'));
+                readPluginConfig.mockRejectedValueOnce(new Error('refused'));
 
                 await expect(generate()).rejects.toThrow('refused');
 
