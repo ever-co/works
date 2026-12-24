@@ -124,6 +124,8 @@ flowchart TD
 
 **Pull.** The cron resolves, for every loaded `event-source` plugin, the users who enabled it, resolves their settings, and calls `pullEvents` with a persisted per-(user, plugin) watermark and continuation cursor. A sweep that exhausts its page budget — **5 pages** per pair per tick — saves its cursor and resumes on the next tick with the same watermark. On completion the watermark advances to when the sweep _started_, never to "now", so events that landed mid-sweep are re-covered next time.
 
+**A slow service.** The pairs are pulled one after another, so each one has a time limit. After one minute no further page is begun, and the next tick goes on from the saved cursor. A pair that takes longer than two minutes in all counts as failed: the next pair is pulled, and this one is tried again on the next tick. A connector whose client repeats failed calls for a long time should give up early in `pullEvents`, as the Slack connector does.
+
 **Push.** `POST /api/ingest/events` takes a batch of envelopes for the authenticated caller. It is the same road: pushed and pulled events are indistinguishable downstream.
 
 | Guarantee             | Detail                                                                                                                                                                      |
