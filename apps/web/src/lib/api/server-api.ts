@@ -103,7 +103,8 @@ export async function getFrontendUrl(): Promise<string> {
 }
 
 interface ServerFetchOptions extends RequestInit {
-    rawResponse?: boolean;
+    /** `true` hands over every answer as it came; `'when-ok'` throws for a failed one, like a plain read. */
+    rawResponse?: boolean | 'when-ok';
     /** Public server routes outside the workspace proxy may opt into personal scope only. */
     publicRouteScope?: 'personal';
     /**
@@ -206,7 +207,9 @@ async function callApi<T>(
     const response = await doFetch(token);
 
     // Return raw response for streaming
-    if (rawResponse) {
+    const isRawFailureWanted = rawResponse === true;
+    const isAnswerWanted = response.ok || isRawFailureWanted;
+    if (rawResponse && isAnswerWanted) {
         return response as T;
     }
 
