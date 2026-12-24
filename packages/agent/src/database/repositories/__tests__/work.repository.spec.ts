@@ -1,5 +1,5 @@
 import type { Repository, SelectQueryBuilder, Brackets } from 'typeorm';
-import { In, IsNull, LessThanOrEqual, Like } from 'typeorm';
+import { In, IsNull, LessThanOrEqual, Like, Not } from 'typeorm';
 import { WorkRepository } from '../work.repository';
 import { Work } from '../../../entities/work.entity';
 import { Mission } from '../../../entities/mission.entity';
@@ -604,6 +604,26 @@ describe('WorkRepository', () => {
 
             expect(repository.count).toHaveBeenCalledWith({
                 where: { userId: 'u1', slug: 'site' },
+            });
+        });
+
+        it("findMovedByImport reads only the person's Works an import moved from that owner", async () => {
+            repository.find.mockResolvedValueOnce([]);
+            await service.findMovedByImport({
+                userId: 'u1',
+                importedFromOwner: 'nadia-old',
+                slug: 'site',
+            });
+
+            expect(repository.find).toHaveBeenCalledWith({
+                where: {
+                    userId: 'u1',
+                    slug: 'site',
+                    importedFromOwner: 'nadia-old',
+                    owner: Not('nadia-old'),
+                },
+                relations: ['user'],
+                order: { createdAt: 'ASC' },
             });
         });
 

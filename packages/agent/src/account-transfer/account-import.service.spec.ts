@@ -91,6 +91,7 @@ describe('AccountImportService', () => {
         const workRepository = {
             findByUser: jest.fn().mockResolvedValue([]),
             findByOwnerAndSlug: jest.fn().mockResolvedValue(null),
+            findMovedByImport: jest.fn().mockResolvedValue([]),
             existsByUserAndSlug: jest.fn().mockResolvedValue(false),
             create: jest.fn(),
             update: jest.fn(),

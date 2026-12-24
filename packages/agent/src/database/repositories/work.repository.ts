@@ -1119,6 +1119,26 @@ export class WorkRepository {
         return count > 0;
     }
 
+    /**
+     * The person's Works of this short name that an account import made from `importedFromOwner`
+     * and then moved to another Git login (`Work.importedFromOwner`).
+     */
+    async findMovedByImport({
+        userId,
+        importedFromOwner,
+        slug,
+    }: {
+        userId: string;
+        importedFromOwner: string;
+        slug: string;
+    }): Promise<Work[]> {
+        return this.repository.find({
+            where: { userId, slug, importedFromOwner, owner: Not(importedFromOwner) },
+            relations: ['user'],
+            order: { createdAt: 'ASC' },
+        });
+    }
+
     /** How many of the person's Works have this short name, under any owner. */
     async countByUserAndSlug(userId: string, slug: string): Promise<number> {
         return this.repository.count({ where: { userId, slug } });

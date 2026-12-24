@@ -35,6 +35,7 @@ import type {
 import { containsMaskedSecrets, MASKED_SECRET_PREFIX } from './types';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import { AccountImportSkipCounter } from './account-import-skips';
+import { fileOwnerOf, hasRepositoryContent } from './imported-work';
 import type { AccountExportV2Tail } from './agents-skills-tasks-types';
 import {
     DEFAULT_TAIL_IMPORT_OPTIONS,
@@ -848,11 +849,9 @@ export class AccountImportService {
         result: ImportResult,
     ): Promise<void> {
         let slug = dir.slug;
-        const existing = await this.workRepository.findByOwnerAndSlug({
-            userId,
-            owner: dir.owner || user.username,
-            slug,
-        });
+        const fileOwner = fileOwnerOf(dir, user.username);
+        const earlier = await this.findEarlierWork(userId, fileOwner, slug);
+        const existing = earlier.work;
 
         // APW-01 T41 (FR-54, lane aw-safety 2026-10-26) — an import never creates an App Work and
         // never converts one: an entry that claims `kind: 'app'` creates nothing, and an existing
@@ -898,6 +897,12 @@ export class AccountImportService {
                     result.worksSkipped++;
                     return;
                 }
+            }
+
+            if (resolution.strategy === 'overwrite' && earlier.others.length > 0) {
+                result.worksSkipped++;
+                result.warnings.push(ambiguousEarlierWorkWarning(dir.slug, earlier));
+                return;
             }
 
             if (resolution.strategy === 'overwrite') {
@@ -1007,7 +1012,7 @@ export class AccountImportService {
             name: dir.name,
             slug,
             description: dir.description,
-            owner: dir.owner || user.username,
+            owner: fileOwner,
             userId,
             gitProvider: dir.gitProvider,
             deployProvider: dir.deployProvider,
@@ -1074,12 +1079,42 @@ export class AccountImportService {
         if (importedMaxGateAttempts !== undefined) {
             createData.maxGateAttempts = importedMaxGateAttempts;
         }
+        if (hasRepositoryContent(dir)) {
+            createData.importedFromOwner = fileOwner;
+        }
         const newDir = await this.workRepository.create(createData, user);
 
         await this.importWorkRelations(newDir.id, userId, dir, includesSecrets, result);
         const isMadeNow = true;
         await this.importWorkRepoData(newDir, dir, user, result, isMadeNow);
         result.worksCreated++;
+    }
+
+    /**
+     * The Work this entry of the file was imported into before: the person's Work of the file's
+     * owner and short name, as always, else the one an earlier import made from that owner and
+     * moved to the Git login it created the data repository under. `others` holds any further
+     * Work such an import made, which leaves the choice open.
+     */
+    private async findEarlierWork(
+        userId: string,
+        fileOwner: string,
+        slug: string,
+    ): Promise<EarlierWork> {
+        const byOwner = await this.workRepository.findByOwnerAndSlug({
+            userId,
+            owner: fileOwner,
+            slug,
+        });
+        if (byOwner) {
+            return { work: byOwner, others: [] };
+        }
+        const [moved = null, ...others] = await this.workRepository.findMovedByImport({
+            userId,
+            importedFromOwner: fileOwner,
+            slug,
+        });
+        return { work: moved, others };
     }
 
     private async importWorkRelations(
@@ -1540,7 +1575,7 @@ export class AccountImportService {
         const hasMarkdownTemplate =
             dir.markdownTemplate && (dir.markdownTemplate.header || dir.markdownTemplate.footer);
 
-        if (!hasItems && !hasComparisons && !hasSiteConfig && !hasMarkdownTemplate) {
+        if (!hasRepositoryContent(dir)) {
             return;
         }
 
@@ -1664,6 +1699,18 @@ export class AccountImportService {
             (result.worksWithoutContent ??= []).push(dir.slug);
         }
     }
+}
+
+/** What `findEarlierWork` found for one entry of the file. */
+interface EarlierWork {
+    work: Work | null;
+    others: Work[];
+}
+
+function ambiguousEarlierWorkWarning(slug: string, earlier: EarlierWork): string {
+    const candidates = [earlier.work, ...earlier.others].filter((work) => work !== null);
+    const names = candidates.map((work) => `${work.owner}/${work.slug}`).join(', ');
+    return `"${slug}" was not overwritten: an earlier import made more than one of your Works from it (${names}). Choose "Import with new slug" to import it as another Work.`;
 }
 
 /** A create call answers an id only for a repository it made; one it found has none. */
