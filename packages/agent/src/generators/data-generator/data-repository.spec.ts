@@ -277,6 +277,37 @@ describe('DataRepository', () => {
             },
         );
 
+        it('reads the default lines of an item whose description holds an empty line without an article', async () => {
+            await writeItemFiles(
+                'name: Atlas\ndescription: |-\n  Every country.\n\n  Every river.\n',
+                '# Atlas\n\nEvery country.\n\nEvery river.\n\n[https://atlas.example.com](https://atlas.example.com)',
+            );
+
+            const repository = await DataRepository.create(repoDir);
+            const item = await repository.getItem('atlas');
+
+            expect(item?.markdown).toBeUndefined();
+        });
+
+        it.each([
+            [
+                'a link',
+                'name: Atlas\ndescription: Every country\n',
+                '# Atlas\n\nEvery country\n\n[]()',
+            ],
+            ['a description', 'name: Atlas\n', '# Atlas\n\nundefined\n\n[undefined](undefined)'],
+        ])(
+            'reads the default lines of an item without %s without an article',
+            async (_missing, yml, lines) => {
+                await writeItemFiles(yml, lines);
+
+                const repository = await DataRepository.create(repoDir);
+                const item = await repository.getItem('atlas');
+
+                expect(item?.markdown).toBeUndefined();
+            },
+        );
+
         it('still reads a real article an earlier import left in the article file', async () => {
             const article =
                 '# Atlas\n\nEvery country.\n\n## Rivers\n\nThe long ones.\n\n[Maps](https://atlas.example.com)';

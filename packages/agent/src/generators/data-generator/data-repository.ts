@@ -38,22 +38,35 @@ function hasArticle(text: string | undefined): text is string {
     return text.trim().length > 0;
 }
 
-/** A heading, one paragraph and one link, and nothing else. */
-const DEFAULT_ARTICLE_FORM = /^# ([^\n]*)\n\n((?:(?!\n\n)[\s\S])*)\n\n\[[^\n]*\]\([^\n]*\)$/;
+/** A heading block, then anything, then a block of one link, and nothing else. */
+const DEFAULT_ARTICLE_FORM = /^# ([^\n]*)\n\n([\s\S]*)\n\n\[[^\n]*\]\([^\n]*\)$/;
 
 /**
  * Whether `article` holds only the lines the generator, a submission and a community item
  * write for an item without an article of its own: a heading with its name, its description
- * and its link. Those lines are no one's text, and the file can be older than the item, so
- * the form decides, not today's description or link.
+ * and its link, which may be empty. Those lines are no one's text, and the file can be older
+ * than the item, so the form decides, not today's link: between the heading and the link
+ * stands one paragraph, or more only when they are the item's own description, as the
+ * writers put it in.
  */
-function isDefaultItemArticle(article: string, itemName: string | undefined): boolean {
+function isDefaultItemArticle(
+    article: string,
+    item: Pick<ItemData, 'name' | 'description'>,
+): boolean {
     const form = DEFAULT_ARTICLE_FORM.exec(article.trim());
     if (!form) {
         return false;
     }
     const heading = form[1].trim();
-    return heading === (itemName ?? '').trim();
+    if (heading !== (item.name ?? '').trim()) {
+        return false;
+    }
+    const middle = form[2].trim();
+    const isOneParagraph = !middle.includes('\n\n');
+    if (isOneParagraph) {
+        return true;
+    }
+    return middle === String(item.description ?? '').trim();
 }
 
 /**
@@ -703,7 +716,7 @@ export class DataRepository {
         if (!article) {
             return item;
         }
-        if (isDefaultItemArticle(article, item.name)) {
+        if (isDefaultItemArticle(article, item)) {
             return item;
         }
         return { ...item, markdown: article };
