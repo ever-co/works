@@ -14288,6 +14288,8 @@
             "resetToDefaults": "Đặt lại mặc định",
             "resetConfirm": "Thao tác này sẽ xóa tất cả các ghi đè dành riêng cho Work. Cài đặt sẽ quay về giá trị cấp người dùng của bạn.",
             "resetSuccess": "Đã đặt lại cài đặt về mặc định",
+            "resetError": "Không thể đặt lại cài đặt. Vui lòng thử lại.",
+            "resetCouldNotLoad": "Cài đặt chưa được đặt lại vì không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
             "cancel": "Hủy",
             "clickToConfigure": "Nhấp để cấu hình",
             "changeModels": "Thay đổi",

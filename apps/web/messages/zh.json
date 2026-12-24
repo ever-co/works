@@ -14288,6 +14288,8 @@
             "resetToDefaults": "重置为默认值",
             "resetConfirm": "这将清除所有 Work 特定覆盖。设置将回退到用户级值。",
             "resetSuccess": "设置已重置为默认值",
+            "resetError": "无法重置设置。请重试。",
+            "resetCouldNotLoad": "由于无法在此服务器上加载此插件，设置未重置。请告知此安装的运维人员。",
             "cancel": "取消",
             "clickToConfigure": "点击配置",
             "changeModels": "更改",

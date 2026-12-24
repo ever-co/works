@@ -14288,6 +14288,8 @@
             "resetToDefaults": "Herstellen naar standaardwaarden",
             "resetConfirm": "Dit wist alle Work-specifieke overschrijvingen. Instellingen vallen terug op je gebruikersniveauwaarden.",
             "resetSuccess": "Instellingen hersteld naar standaardwaarden",
+            "resetError": "Kon de instellingen niet herstellen. Probeer het opnieuw.",
+            "resetCouldNotLoad": "De instellingen zijn niet hersteld, omdat deze plug-in op deze server niet kon worden geladen. Meld het aan de operator van deze installatie.",
             "cancel": "Annuleren",
             "clickToConfigure": "Klik om te configureren",
             "changeModels": "Wijzigen",

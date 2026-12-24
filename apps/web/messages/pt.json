@@ -14288,6 +14288,8 @@
             "resetToDefaults": "Repor Predefinições",
             "resetConfirm": "Isto limpará todas as sobrescritas específicas do Work. As definições reverterão para os valores ao nível do utilizador.",
             "resetSuccess": "Definições repostas para predefinições",
+            "resetError": "Não foi possível repor as definições. Tente novamente.",
+            "resetCouldNotLoad": "As definições não foram repostas, porque não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
             "cancel": "Cancelar",
             "clickToConfigure": "Clique para configurar",
             "changeModels": "Alterar",

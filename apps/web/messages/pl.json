@@ -14288,6 +14288,8 @@
             "resetToDefaults": "Resetuj do domyślnych",
             "resetConfirm": "To wyczyści wszystkie nadpisania specyficzne dla tego Work. Ustawienia wrócą do wartości na poziomie użytkownika.",
             "resetSuccess": "Ustawienia zresetowane do domyślnych",
+            "resetError": "Nie udało się zresetować ustawień. Spróbuj ponownie.",
+            "resetCouldNotLoad": "Ustawienia nie zostały zresetowane, ponieważ nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
             "cancel": "Anuluj",
             "clickToConfigure": "Kliknij, aby skonfigurować",
             "changeModels": "Zmiana",

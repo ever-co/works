@@ -14528,6 +14528,8 @@
             "resetToDefaults": "Restablecer valores predeterminados",
             "resetConfirm": "Esto eliminará todas las anulaciones específicas del Work. La configuración volverá a tus valores a nivel de usuario.",
             "resetSuccess": "Configuración restablecida a predeterminados",
+            "resetError": "No se pudo restablecer la configuración. Inténtalo de nuevo.",
+            "resetCouldNotLoad": "No se restableció la configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "cancel": "Cancelar",
             "clickToConfigure": "Haz clic para configurar",
             "changeModels": "Cambio",
