@@ -185,11 +185,11 @@ export function MissionsList({
                 </div>
             </div>
 
-            <form className="mb-5 flex flex-col gap-2 @lg/main:flex-row @lg/main:items-end">
+            <form className="mb-5 flex flex-col gap-2 @lg/main:flex-row @lg/main:flex-wrap @lg/main:items-end">
                 {tab !== 'mine' ? (
                     <input type="hidden" name={RECORD_TAB_PARAM} value={tab} />
                 ) : null}
-                <label className="flex-1 min-w-0">
+                <label className="min-w-0 flex-1 @lg/main:min-w-48">
                     <span className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {t('filterBar.search')}
                     </span>
