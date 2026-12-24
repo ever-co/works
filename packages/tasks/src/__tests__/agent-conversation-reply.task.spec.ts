@@ -195,6 +195,25 @@ describe('agentConversationReplyTask', () => {
         });
     });
 
+    it('tells the run which files came with the message and with the earlier ones', async () => {
+        const context = await messages.loadReplyContext();
+        const attachments = [
+            { uploadId: 'upload-1', filename: 'notes.txt', mimeType: 'text/plain', sizeBytes: 12 },
+        ];
+        messages.loadReplyContext.mockResolvedValue({
+            ...context,
+            triggering: { ...context.triggering, attachments },
+            recent: [{ ...context.recent[0], attachments }],
+        });
+
+        await config.run(payload);
+
+        const [brief] = runner.execute.mock.calls[0];
+        expect(brief.attachedFiles).toEqual(attachments);
+        expect(brief.conversationContext[0].files).toEqual(attachments);
+        expect(brief.immediateInput).toBe('draft the plan');
+    });
+
     it('records nothing when the run produced no reply', async () => {
         runner.execute.mockResolvedValue({ status: 'dispatched', outcome: { replyBody: '   ' } });
         await config.run(payload);

@@ -42,7 +42,7 @@ export function createDatabaseModuleWithEnv(envVars: Record<string, string>) {
  */
 export const DatabaseConfigurations = {
     /**
-     * CLI configuration - uses persistent SQLite file in user's home work
+     * CLI configuration - uses persistent SQLite file in user's home folder
      */
     cli: () => {
         return createDatabaseModuleWithEnv({

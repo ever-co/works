@@ -8,14 +8,16 @@ import { WorkGenerationHistoryRepository } from '../database/repositories/work-g
 import type { Work } from '../entities/work.entity';
 import type { CommunityPrState } from '../entities/types';
 import type { GitPullRequest } from '@ever-works/plugin';
-import type { Category } from '@ever-works/contracts';
-import { slugifyText } from '../utils/text.utils';
+import type { Category, ItemData } from '@ever-works/contracts';
+import { assignItemSlugs } from '../generators/data-generator/item-slugs';
+import { hasLetterOrDigit } from '../utils/text.utils';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { GenerateStatusType } from '../entities/types';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
 import { assertNotRepositoryWork, isRepositoryWork } from '../works/repository-work-guard';
 import { assertNotAppWork, isAppWork } from '../works/app-work-guard';
+import { recordedContentRepositoryId } from '../works/content-repository-ownership';
 
 const MAX_PROCESSED_PR_NUMBERS = 500;
 const MAX_CHANGE_CONTEXT_LENGTH = 50_000;
@@ -299,6 +301,55 @@ export class CommunityPrProcessorService {
         }
     }
 
+    /**
+     * The pull requests of a state without `repository` were looked up in the account of the DATA
+     * repository. When the README is in another account they belong to somebody else's repository,
+     * and their numbers say nothing about the ones here. A state with `repository` is kept whatever
+     * name it holds: a renamed or transferred repository keeps its numbers.
+     */
+    private withoutForeignPullRequests(
+        state: CommunityPrState,
+        mainRepoOwner: string,
+        dataRepoOwner: string,
+    ): CommunityPrState {
+        if (state.repository || this.isSameAccount(mainRepoOwner, dataRepoOwner)) {
+            return state;
+        }
+        return { ...state, processedPrNumbers: [], processedPrs: [] };
+    }
+
+    private isSameAccount(firstOwner: string, secondOwner: string): boolean {
+        return firstOwner.toLowerCase() === secondOwner.toLowerCase();
+    }
+
+    /**
+     * An import can take over somebody else's repository as the README of a Work, and GitHub lets
+     * anybody comment on a public one. So a README in another account than the data is answered
+     * only with write access to it.
+     *
+     * GitHub answers an App token "no" for every right, even the one to read. The README then
+     * counts as the Work's own when a create call of this Work made it.
+     */
+    private async mayAnswerPullRequests(
+        work: Work,
+        mainRepoOwner: string,
+        mainRepo: string,
+        gitOptions: GitFacadeOptions,
+    ): Promise<boolean> {
+        const repository = await this.gitFacade.getRepository(mainRepoOwner, mainRepo, gitOptions);
+        if (!repository) {
+            return false;
+        }
+        if (repository.permissions?.push) {
+            return true;
+        }
+        const areRightsReported = repository.permissions?.pull === true;
+        if (areRightsReported) {
+            return false;
+        }
+        return recordedContentRepositoryId(work, 'work') !== null;
+    }
+
     async processAllWorks(
         triggeredBy: CommunityPrTriggerSource = 'schedule',
     ): Promise<CommunityPrProcessingResult> {
@@ -357,16 +408,32 @@ export class CommunityPrProcessorService {
         const lockResult = await this.taskLockService.runExclusive(
             this.workLockKey(work.id),
             async () => {
-                const owner = work.getRepoOwner();
+                const mainRepoOwner = work.getRepoOwner('work');
                 const mainRepo = work.getMainRepo();
+                const dataRepoOwner = work.getRepoOwner('data');
                 const gitOptions: GitFacadeOptions = {
                     userId: work.userId,
                     providerId: work.gitProvider,
                     workId: work.id,
                 };
 
+                if (!this.isSameAccount(mainRepoOwner, dataRepoOwner)) {
+                    const mayAnswer = await this.mayAnswerPullRequests(
+                        work,
+                        mainRepoOwner,
+                        mainRepo,
+                        gitOptions,
+                    );
+                    if (!mayAnswer) {
+                        this.logger.log(
+                            `Skipping community PR processing for work ${work.id}: no write access to ${mainRepoOwner}/${mainRepo}`,
+                        );
+                        return 0;
+                    }
+                }
+
                 const openPRs = await this.gitFacade.listPullRequests(
-                    owner,
+                    mainRepoOwner,
                     mainRepo,
                     { state: 'open', perPage: 100 },
                     gitOptions,
@@ -376,11 +443,16 @@ export class CommunityPrProcessorService {
                     return 0;
                 }
 
-                const currentState: CommunityPrState = state ||
+                const storedState: CommunityPrState = state ||
                     work.communityPrState || {
                         processedPrNumbers: [],
                         totalItemsAdded: 0,
                     };
+                const currentState = this.withoutForeignPullRequests(
+                    storedState,
+                    mainRepoOwner,
+                    dataRepoOwner,
+                );
 
                 const shouldAutoClose =
                     autoClose === undefined ? work.communityPrAutoClose : autoClose;
@@ -416,6 +488,7 @@ export class CommunityPrProcessorService {
                     }
                 }
 
+                currentState.repository = `${mainRepoOwner}/${mainRepo}`;
                 currentState.lastProcessedAt = new Date().toISOString();
                 currentState.lastError = lastError;
                 currentState.totalItemsAdded =
@@ -481,13 +554,14 @@ export class CommunityPrProcessorService {
             return { outcome: 'ignored', itemsAdded: 0 };
         }
 
-        const owner = work.getRepoOwner();
+        const mainRepoOwner = work.getRepoOwner('work');
         const mainRepo = work.getMainRepo();
+        const dataRepoOwner = work.getRepoOwner('data');
         const dataRepo = work.getDataRepo();
 
         // Get PR file changes
         const files = await this.gitFacade.getPullRequestFiles(
-            owner,
+            mainRepoOwner,
             mainRepo,
             pr.number,
             gitOptions,
@@ -509,7 +583,10 @@ export class CommunityPrProcessorService {
         }
 
         // Clone/pull data repo
-        const dest = await this.gitFacade.cloneOrPull({ owner, repo: dataRepo }, gitOptions);
+        const dest = await this.gitFacade.cloneOrPull(
+            { owner: dataRepoOwner, repo: dataRepo },
+            gitOptions,
+        );
 
         const data = await DataRepository.create(dest);
         const categories = await data.getCategories().catch((): Category[] => []);
@@ -552,10 +629,19 @@ export class CommunityPrProcessorService {
         // Write items to data repo
         const addedEntries: WorkHistoryChangeEntry[] = [];
         const seenSlugs = new Set<string>();
+        // Without a readable list, a slug that is in use is still found by `itemExists` below.
+        const existingItems = await data.getItems().catch((): ItemData[] => []);
+        const itemSlugs = assignItemSlugs(itemsToConsider, { existing: existingItems });
 
-        for (const item of itemsToConsider) {
-            const slug = slugifyText(item.name);
-            if (!slug || seenSlugs.has(slug) || (await data.itemExists(slug))) {
+        for (const [index, item] of itemsToConsider.entries()) {
+            const slug = itemSlugs[index];
+            if (!hasLetterOrDigit(item.name)) {
+                this.logger.warn(
+                    `Skipping community PR item "${item.name}" for work ${work.id} because it has no name`,
+                );
+                continue;
+            }
+            if (seenSlugs.has(slug) || (await data.itemExists(slug))) {
                 this.logger.warn(
                     `Skipping community PR item "${item.name}" for work ${work.id} because slug "${slug}" already exists`,
                 );
@@ -629,7 +715,7 @@ export class CommunityPrProcessorService {
         const itemNames = addedEntries.map((entry) => `- ${entry.name}`).join('\n');
         try {
             await this.gitFacade.createPullRequestComment(
-                owner,
+                mainRepoOwner,
                 mainRepo,
                 pr.number,
                 `Thank you for your contribution! The following items have been added to the work:\n\n${itemNames}\n\nThe data repository has been updated automatically.`,
@@ -645,7 +731,12 @@ export class CommunityPrProcessorService {
         // Optionally close the PR
         if (autoClose) {
             try {
-                await this.gitFacade.closePullRequest(owner, mainRepo, pr.number, gitOptions);
+                await this.gitFacade.closePullRequest(
+                    mainRepoOwner,
+                    mainRepo,
+                    pr.number,
+                    gitOptions,
+                );
             } catch (error) {
                 const message = error instanceof Error ? error.message : String(error);
                 this.logger.warn(

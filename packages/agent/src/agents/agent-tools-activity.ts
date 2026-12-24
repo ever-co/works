@@ -40,6 +40,8 @@ export interface WorkActivityReader {
 export const AGENT_VISIBLE_ACTIVITY_TYPES: ActivityActionType[] = [
     ActivityActionType.GENERATION,
     ActivityActionType.COMPARISON_GENERATION,
+    ActivityActionType.IMPORT,
+    ActivityActionType.EXPORT,
     ActivityActionType.DEPLOYMENT,
     ActivityActionType.WORK_CREATED,
     ActivityActionType.WORK_UPDATED,
@@ -133,7 +135,7 @@ export function createGetActivityTool(
     return {
         name: 'getActivity',
         description:
-            'Read the last entries of the activity log of the Work you belong to: generations, deployments, changes of items, settings, schedules and documents. Newest first. Useful when you need to look up what happened.',
+            'Read the last entries of the activity log of the Work you belong to: generations, imports, exports, deployments, changes of items, settings, schedules and documents. Newest first. Useful when you need to look up what happened.',
         parameters: {
             type: 'object',
             properties: {

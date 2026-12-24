@@ -46,6 +46,9 @@ export interface BackupArchiveEntry {
      * is captured here and the zip entry is closed cleanly with whatever
      * rows arrived — the manifest then marks that domain `failed` with the
      * error code, and its record count still equals the file's line count.
+     *
+     * An uploaded file whose storage broke part way through carries it too:
+     * the entry then holds only the beginning of the file.
      */
     readonly error?: unknown;
 }
@@ -118,6 +121,43 @@ function normalize(value: unknown): unknown {
         out[key] = normalize(entry);
     }
     return out;
+}
+
+/**
+ * How many bytes of JSONL lines travel to the compressor together.
+ *
+ * The compressor works on another thread, so every chunk handed to it waits
+ * for two thread switches. One chunk per row made a file of 5,000 rows
+ * take over half a minute on a busy machine, nearly all of it waiting.
+ */
+const JSONL_BLOCK_BYTES = 64 * 1024;
+
+/**
+ * Join lines into blocks of at most {@link JSONL_BLOCK_BYTES}. A line is never
+ * split, and one that is larger than a block passes on its own, so what waits
+ * here never grows with the number of rows.
+ */
+async function* inBlocks(lines: AsyncIterable<Buffer>): AsyncGenerator<Buffer> {
+    let waiting: Buffer[] = [];
+    let waitingBytes = 0;
+
+    for await (const line of lines) {
+        if (waitingBytes > 0 && waitingBytes + line.length > JSONL_BLOCK_BYTES) {
+            yield Buffer.concat(waiting, waitingBytes);
+            waiting = [];
+            waitingBytes = 0;
+        }
+        if (line.length >= JSONL_BLOCK_BYTES) {
+            yield line;
+            continue;
+        }
+        waiting.push(line);
+        waitingBytes += line.length;
+    }
+
+    if (waitingBytes > 0) {
+        yield Buffer.concat(waiting, waitingBytes);
+    }
 }
 
 /** The checksum file every archive ends with, in `sha256sum` format. */
@@ -228,7 +268,7 @@ export class BackupArchiveWriter {
     /**
      * One newline-delimited JSON file. Each row becomes one LF-terminated
      * line with its keys in a stable order; rows are consumed lazily, so a
-     * collector paging a million rows costs one page of memory.
+     * collector paging a million rows costs one page and one block of memory.
      */
     addJsonlEntry(
         name: string,
@@ -240,24 +280,28 @@ export class BackupArchiveWriter {
             let bytes = 0;
             let failure: unknown;
 
-            const source = Readable.from(
-                (async function* serialise() {
-                    try {
-                        for await (const row of rows) {
-                            const line = `${stableStringify(row)}\n`;
-                            const chunk = Buffer.from(line, 'utf8');
-                            hash.update(chunk);
-                            records += 1;
-                            bytes += chunk.length;
-                            yield chunk;
-                        }
-                    } catch (error) {
-                        // End the entry cleanly and report out of band, so
-                        // one domain's failure costs only that domain.
-                        failure = error;
+            const isAborted = () => this.aborted !== null;
+            const lines = (async function* serialise() {
+                try {
+                    for await (const row of rows) {
+                        // An aborted archiver throws away what it is given,
+                        // but goes on taking it: without this the rest of the
+                        // table would be read for nothing.
+                        if (isAborted()) return;
+                        const line = `${stableStringify(row)}\n`;
+                        const chunk = Buffer.from(line, 'utf8');
+                        hash.update(chunk);
+                        records += 1;
+                        bytes += chunk.length;
+                        yield chunk;
                     }
-                })(),
-            );
+                } catch (error) {
+                    // End the entry cleanly and report out of band, so
+                    // one domain's failure costs only that domain.
+                    failure = error;
+                }
+            })();
+            const source = Readable.from(inBlocks(lines));
 
             await this.appendAndDrain(source, name);
             return {
@@ -274,24 +318,51 @@ export class BackupArchiveWriter {
      * An uploaded file's actual bytes. The caller has already asked
      * {@link canAcceptFile}; this charges the attachment budget as the bytes
      * go past, so a source that lied about its size still cannot overrun it.
+     *
+     * A source that breaks costs its own file, never the archive. Before the
+     * first byte this rejects and the archive has no such entry. After it the
+     * bytes already in the zip cannot be taken back, so the entry ends there
+     * and carries the `error`: the caller has to say it is not the whole file.
      */
     addFileEntry(name: string, source: Readable, sizeBytes: number): Promise<BackupArchiveEntry> {
-        return this.enqueue(name, async () => {
+        // An error nobody listens to ends the process, and this one can come
+        // before the file's turn. The read below still reports it.
+        source.on('error', () => undefined);
+
+        const adding = this.enqueue(name, async () => {
             const hash = createHash('sha256');
             let bytes = 0;
+            let failure: unknown;
 
-            const metered = new PassThrough();
-            source.on('error', (error) => metered.destroy(error));
-            source.on('data', (chunk: Buffer) => {
-                hash.update(chunk);
-                bytes += chunk.length;
-            });
-            source.pipe(metered);
+            const chunks: AsyncIterator<Buffer> = source[Symbol.asyncIterator]();
+            const first = await this.unlessAborted(chunks.next());
 
-            await this.appendAndDrain(metered, name);
+            const content = (async function* read() {
+                try {
+                    for (let next = first; !next.done; next = await chunks.next()) {
+                        hash.update(next.value);
+                        bytes += next.value.length;
+                        yield next.value;
+                    }
+                } catch (error) {
+                    failure = error;
+                }
+            })();
+
+            await this.appendAndDrain(Readable.from(content), name);
             this.attachmentBytesUsed += bytes || sizeBytes;
-            return { name, records: 0, sha256: hash.digest('hex'), bytes };
+            return {
+                name,
+                records: 0,
+                sha256: hash.digest('hex'),
+                bytes,
+                ...(failure === undefined ? {} : { error: failure }),
+            };
         });
+        // Nobody takes the rest of a file that did not make it into the
+        // archive, so its storage must not go on sending it.
+        adding.catch(() => source.destroy());
+        return adding;
     }
 
     /**
@@ -314,7 +385,8 @@ export class BackupArchiveWriter {
         }
         await this.queue;
         this.closed = true;
-        await this.archive.finalize();
+        // `finalize()` never settles once the archive is stopped.
+        await this.unlessAborted(this.archive.finalize());
         await this.finished;
         if (this.aborted) {
             throw this.aborted;
@@ -368,6 +440,14 @@ export class BackupArchiveWriter {
         this.queue = next.catch(() => undefined);
         void this.queue;
         return next;
+    }
+
+    /** Wait for something outside the archive, but no longer than the archive lives. */
+    private unlessAborted<T>(waiting: Promise<T>): Promise<T> {
+        return new Promise<T>((resolve, reject) => {
+            this.pending.add(reject);
+            waiting.then(resolve, reject).finally(() => this.pending.delete(reject));
+        });
     }
 
     /**

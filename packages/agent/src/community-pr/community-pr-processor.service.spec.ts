@@ -24,6 +24,8 @@ interface WorkLike {
     communityPrAutoClose?: boolean;
     communityPrEnabled?: boolean;
     communityPrState?: CommunityPrState | null;
+    mainRepositoryFullName?: string;
+    mainRepositoryId?: string;
     getRepoOwner: jest.Mock<string, [unknown?]>;
     getMainRepo: jest.Mock<string, []>;
     getDataRepo: jest.Mock<string, []>;
@@ -67,12 +69,20 @@ function makePr(
     };
 }
 
+/** The rights GitHub answers with a repository. An App token gets `unreported`, whatever it may do. */
+const RIGHTS = {
+    write: { admin: false, push: true, pull: true },
+    read: { admin: false, push: false, pull: true },
+    unreported: { admin: false, push: false, pull: false },
+};
+
 function makeDataRepoMock() {
     return {
         getCategories: jest.fn().mockResolvedValue([
             { id: 'ai', name: 'AI', slug: 'ai' },
             { id: 'dev', name: 'Dev', slug: 'dev' },
         ]),
+        getItems: jest.fn().mockResolvedValue([]),
         itemExists: jest.fn().mockResolvedValue(false),
         createItemDir: jest.fn().mockResolvedValue(undefined),
         writeItem: jest.fn().mockResolvedValue(undefined),
@@ -90,6 +100,7 @@ function makeService(
     }> = {},
 ) {
     const gitFacade = overrides.gitFacade ?? {
+        getRepository: jest.fn().mockResolvedValue({ permissions: RIGHTS.write }),
         listPullRequests: jest.fn().mockResolvedValue([]),
         getPullRequestFiles: jest.fn().mockResolvedValue([]),
         cloneOrPull: jest.fn().mockResolvedValue('/tmp/repo'),
@@ -1283,6 +1294,59 @@ describe('CommunityPrProcessorService', () => {
             expect(dataRepo.writeItemMarkdown).toHaveBeenCalledTimes(1);
         });
 
+        it('adds different items whose names lead to one slug', async () => {
+            const dataRepo = makeDataRepoMock();
+            const existing = [
+                { slug: 'c', name: 'C', source_url: 'https://c.example' },
+                { slug: 'acme-inc', name: 'Acme, Inc.', source_url: 'https://acme.example' },
+            ];
+            dataRepo.getItems.mockResolvedValue(existing);
+            dataRepo.itemExists.mockImplementation(async (slug: string) =>
+                existing.some((item) => item.slug === slug),
+            );
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const gitFacade = {
+                listPullRequests: jest.fn().mockResolvedValue([makePr()]),
+                getPullRequestFiles: jest
+                    .fn()
+                    .mockResolvedValue([{ filename: 'a.yml', status: 'added', patch: '+ added' }]),
+                cloneOrPull: jest.fn().mockResolvedValue('/tmp/repo'),
+                add: jest.fn().mockResolvedValue(undefined),
+                commit: jest.fn().mockResolvedValue(undefined),
+                push: jest.fn().mockResolvedValue(undefined),
+                createPullRequestComment: jest.fn().mockResolvedValue(undefined),
+                closePullRequest: jest.fn().mockResolvedValue(undefined),
+            };
+            const proposed = (name: string, address: string) => ({
+                name,
+                description: 'a',
+                source_url: `https://${address}.example`,
+                category: 'AI',
+                tags: [],
+            });
+            const aiFacade = {
+                askJson: jest.fn().mockResolvedValue({
+                    result: {
+                        items: [
+                            proposed('C', 'c'),
+                            proposed('Acme Inc', 'www.acme'),
+                            proposed('C#', 'csharp'),
+                            proposed('メモ', 'm'),
+                        ],
+                    },
+                }),
+            };
+            const { service } = makeService({ gitFacade, aiFacade });
+
+            await service.processWork(makeWork() as any);
+
+            const written = dataRepo.writeItem.mock.calls.map(([item]) => [item.name, item.slug]);
+            expect(written).toEqual([
+                ['C#', 'c-2'],
+                ['メモ', expect.stringMatching(/^item-[0-9a-f]{10}$/)],
+            ]);
+        });
+
         it('returns ignored/0 when EVERY proposed item has a duplicate slug', async () => {
             const pr = makePr();
             const file = { filename: 'a.yml', status: 'added', patch: '+ added' };
@@ -1811,6 +1875,180 @@ describe('CommunityPrProcessorService', () => {
             expect(markdown).toContain('# Tool');
             expect(markdown).toContain('A useful tool.');
             expect(markdown).toContain('[https://tool.example](https://tool.example)');
+        });
+    });
+
+    describe('a README in another account than the data', () => {
+        /** The data comes from `acme/recipes`; people contribute to the README in `marie/recipes`. */
+        function makeImportedWork(overrides: Partial<WorkLike> = {}): WorkLike {
+            const accounts: Record<string, string> = { data: 'acme', work: 'marie' };
+            return makeWork({
+                getRepoOwner: jest.fn((role: unknown = 'data') => accounts[String(role)]),
+                getMainRepo: jest.fn().mockReturnValue('recipes'),
+                getDataRepo: jest.fn().mockReturnValue('recipes'),
+                ...overrides,
+            });
+        }
+
+        function makeServiceWith(pr: ReturnType<typeof makePr>) {
+            dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+            const made = makeService({
+                aiFacade: {
+                    askJson: jest.fn().mockResolvedValue({
+                        result: {
+                            items: [
+                                {
+                                    name: 'Lemon Cake',
+                                    description: 'A cake',
+                                    source_url: 'https://cakes.example.com/lemon',
+                                    category: 'Cakes',
+                                    tags: [],
+                                },
+                            ],
+                        },
+                    }),
+                },
+            });
+            made.gitFacade.listPullRequests.mockResolvedValue([pr]);
+            made.gitFacade.getPullRequestFiles.mockResolvedValue([
+                { filename: 'README.md', status: 'modified', patch: '+ Lemon Cake' },
+            ]);
+            return made;
+        }
+
+        function savedState(workRepository: { update: jest.Mock }): CommunityPrState {
+            return workRepository.update.mock.calls[0][1].communityPrState;
+        }
+
+        it('reads, answers and closes the pull request in the README repository only', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+
+            await service.processWork(makeImportedWork() as any, undefined, true);
+
+            const calls = [
+                gitFacade.listPullRequests,
+                gitFacade.getPullRequestFiles,
+                gitFacade.createPullRequestComment,
+                gitFacade.closePullRequest,
+            ].map((call: jest.Mock) => call.mock.calls.map((args) => args.slice(0, 2)));
+            expect(calls).toEqual(Array(4).fill([['marie', 'recipes']]));
+        });
+
+        it('writes the new item to the data repository', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+
+            await service.processWork(makeImportedWork() as any);
+
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            expect(gitFacade.cloneOrPull.mock.calls[0][0]).toEqual({
+                owner: 'acme',
+                repo: 'recipes',
+            });
+        });
+
+        it('does not take a number stored from the other repository for one of its own', async () => {
+            const pr = makePr({ number: 12 });
+            const { service, gitFacade, workRepository } = makeServiceWith(pr);
+            const work = makeImportedWork({
+                communityPrState: {
+                    processedPrNumbers: [12, 13],
+                    processedPrs: [{ number: 12, updatedAt: pr.updatedAt, outcome: 'ignored' }],
+                    totalItemsAdded: 3,
+                },
+            });
+
+            const added = await service.processWork(work as any);
+
+            expect(added).toBe(1);
+            expect(gitFacade.getPullRequestFiles).toHaveBeenCalledTimes(1);
+            expect(savedState(workRepository)).toMatchObject({
+                repository: 'marie/recipes',
+                processedPrNumbers: [12],
+                processedPrs: [{ number: 12, updatedAt: pr.updatedAt, outcome: 'applied' }],
+                totalItemsAdded: 4,
+            });
+        });
+
+        it('handles the same pull request once when the numbers are from the README repository', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+            const work = makeImportedWork({
+                communityPrState: { repository: 'marie/recipes', processedPrNumbers: [12] },
+            });
+
+            await service.processWork(work as any);
+
+            expect(gitFacade.getPullRequestFiles).not.toHaveBeenCalled();
+        });
+
+        it.each([
+            ['with the right to read only', { permissions: RIGHTS.read }],
+            ['when an App token is told no rights', { permissions: RIGHTS.unreported }],
+            ['when GitHub does not know it', null],
+        ])("leaves somebody else's README repository alone %s", async (_when, repository) => {
+            const { service, gitFacade, workRepository } = makeServiceWith(makePr({ number: 12 }));
+            gitFacade.getRepository.mockResolvedValue(repository);
+
+            const added = await service.processWork(makeImportedWork() as any, undefined, true);
+
+            expect(added).toBe(0);
+            expect(gitFacade.getRepository.mock.calls[0].slice(0, 2)).toEqual(['marie', 'recipes']);
+            for (const untouched of [
+                gitFacade.listPullRequests,
+                gitFacade.getPullRequestFiles,
+                gitFacade.push,
+                gitFacade.createPullRequestComment,
+                gitFacade.closePullRequest,
+                workRepository.update,
+            ]) {
+                expect(untouched).not.toHaveBeenCalled();
+            }
+        });
+
+        it('answers with an App token in a README repository the Work created', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+            gitFacade.getRepository.mockResolvedValue({ permissions: RIGHTS.unreported });
+            const work = makeImportedWork({
+                mainRepositoryFullName: 'marie/recipes',
+                mainRepositoryId: '4711',
+            });
+
+            await expect(service.processWork(work as any)).resolves.toBe(1);
+
+            expect(gitFacade.createPullRequestComment).toHaveBeenCalledTimes(1);
+        });
+
+        it('leaves a repository alone the Work created and may only read now', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+            gitFacade.getRepository.mockResolvedValue({ permissions: RIGHTS.read });
+            const work = makeImportedWork({
+                mainRepositoryFullName: 'marie/recipes',
+                mainRepositoryId: '4711',
+            });
+
+            await expect(service.processWork(work as any)).resolves.toBe(0);
+
+            expect(gitFacade.listPullRequests).not.toHaveBeenCalled();
+        });
+
+        it('does not ask for the rights when both repositories are in one account', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+
+            await expect(service.processWork(makeWork() as any)).resolves.toBe(1);
+
+            expect(gitFacade.getRepository).not.toHaveBeenCalled();
+        });
+
+        it('keeps the numbers of an older state when both repositories are in one account', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+            const accounts: Record<string, string> = { data: 'marie', work: 'Marie' };
+            const work = makeImportedWork({
+                getRepoOwner: jest.fn((role: unknown = 'data') => accounts[String(role)]),
+                communityPrState: { processedPrNumbers: [12] },
+            });
+
+            await service.processWork(work as any);
+
+            expect(gitFacade.getPullRequestFiles).not.toHaveBeenCalled();
         });
     });
 

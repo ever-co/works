@@ -6,9 +6,9 @@ import { GitFacadeService } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository } from '../generators/data-generator/data-repository';
-import { slugifyText } from '../utils/text.utils';
 import { config as appConfig } from '../config';
 import { ItemImportService } from './item-import.service';
+import { ImportIdentities } from './item-import-identity';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
 import type {
     ImportDuplicateStrategy,
@@ -110,23 +110,10 @@ export class ItemImportExecutorService {
         const existingItems = (await data.getItems()).filter(
             (entry): entry is NonNullable<typeof entry> => entry !== null,
         );
-        const existingSlugs = new Set<string>();
-        const existingUrls = new Set<string>();
-        // Map source_url → existing item's slug. When `duplicate_strategy=update`
-        // matches a row by URL only and the incoming row's slug differs from
-        // the existing item's directory, the update must target the existing
-        // slug — otherwise `writeItem` (which skips `createItemDir` on update)
-        // tries to write into a directory that doesn't exist.
-        const urlToExistingSlug = new Map<string, string>();
         // An import file has no relations column, so an item it updates keeps
         // the relations its YAML has.
         const relationsBySlug = new Map<string, ItemRelation[]>();
         for (const item of existingItems) {
-            if (item.slug) existingSlugs.add(item.slug);
-            if (item.source_url) {
-                existingUrls.add(item.source_url);
-                if (item.slug) urlToExistingSlug.set(item.source_url, item.slug);
-            }
             if (item.slug && Array.isArray(item.relations)) {
                 relationsBySlug.set(item.slug, [...item.relations]);
             }
@@ -156,26 +143,19 @@ export class ItemImportExecutorService {
         let skippedCount = 0;
         const errors: { rowIndex: number; message: string }[] = [];
 
-        // Two-pass design — the previous single-pass loop ran in `pMap` with
-        // concurrency=5 AND mutated the shared `existingSlugs` / `existingUrls`
-        // sets after each write. Two rows whose name-derived slugs collide
-        // could both pass `existingSlugs.has(slug)` before either had finished
-        // writing, so the second `writeItem` would silently overwrite the
-        // first while the result counter said "2 created".
-        //
-        // Pass 1 (this loop): serial. Revalidate, build the canonical
-        // `itemData`, classify as create/update/skip/error, and **claim** the
-        // slug + source_url against the shared sets immediately. This is
-        // CPU-only — no I/O — so going serial here is cheap and gives us
-        // deterministic intra-batch collision detection.
-        //
-        // Pass 2 (the `pMap` below): parallel. Only the disk + git writes,
-        // each operating on the already-classified plan entry. No shared
-        // mutation, no race.
+        // Pass 1 (this loop) is serial and CPU-only: it revalidates each row,
+        // decides which item it is and claims the slug, so two rows of the
+        // file never get one place without either of them knowing.
+        // Pass 2 (the `pMap` below) only writes what the plan says.
         type PlanEntry =
             | { kind: 'create'; rowIndex: number; itemData: MutableItemData }
             | { kind: 'update'; rowIndex: number; itemData: MutableItemData };
         const plan: PlanEntry[] = [];
+        const identities = new ImportIdentities(
+            existingItems,
+            validRows.map((row) => row.data),
+            input.duplicate_strategy,
+        );
 
         for (const row of validRows) {
             const revalidated = this.itemImportService.revalidateImportRowData(
@@ -189,70 +169,54 @@ export class ItemImportExecutorService {
                 });
                 continue;
             }
-            const itemData = this.buildItemData(revalidated.data);
-            const slug = itemData.slug ?? '';
-            const isDuplicate =
-                (slug.length > 0 && existingSlugs.has(slug)) ||
-                (typeof itemData.source_url === 'string' && existingUrls.has(itemData.source_url));
-
-            if (isDuplicate) {
-                if (input.duplicate_strategy === 'skip') {
-                    skippedCount += 1;
-                    continue;
-                }
-                const matchedBySlug = slug.length > 0 && existingSlugs.has(slug);
-                const sourceUrl =
-                    typeof itemData.source_url === 'string' ? itemData.source_url : undefined;
-                // If the row matched only by source_url and the incoming slug
-                // differs from the existing item's directory, rewrite the slug
-                // so `writeItem` targets the correct existing directory.
-                const existingSlug = sourceUrl ? urlToExistingSlug.get(sourceUrl) : undefined;
-                const updateData: MutableItemData =
-                    !matchedBySlug && existingSlug && existingSlug !== slug
-                        ? { ...itemData, slug: existingSlug }
-                        : itemData;
-                const existingRelations = relationsBySlug.get(updateData.slug ?? '');
-                if (existingRelations) {
-                    updateData.relations = existingRelations;
-                }
-                plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData: updateData });
-                // Even on update, mark the URL as taken so a subsequent row
-                // with the same source_url is also routed to update / skip
-                // instead of trying to create a fresh item directory.
-                if (sourceUrl) existingUrls.add(sourceUrl);
+            const { slug, duplicate, isRepeat } = identities.identify(revalidated.data);
+            if (duplicate && input.duplicate_strategy === 'skip') {
+                skippedCount += 1;
+                continue;
+            }
+            if (isRepeat) {
+                errors.push({
+                    rowIndex: row.rowIndex,
+                    message: `Not written: an earlier row of the file is the same item ("${slug}")`,
+                });
                 continue;
             }
 
-            plan.push({ kind: 'create', rowIndex: row.rowIndex, itemData });
-            if (slug.length > 0) existingSlugs.add(slug);
-            if (typeof itemData.source_url === 'string') existingUrls.add(itemData.source_url);
+            const itemData = this.buildItemData(revalidated.data, slug);
+            if (!duplicate) {
+                plan.push({ kind: 'create', rowIndex: row.rowIndex, itemData });
+                continue;
+            }
+
+            const existingRelations = relationsBySlug.get(slug);
+            if (existingRelations) {
+                itemData.relations = existingRelations;
+            }
+            plan.push({ kind: 'update', rowIndex: row.rowIndex, itemData });
         }
 
-        await pMap(
-            plan,
-            async (entry) => {
-                try {
-                    if (entry.kind === 'update') {
-                        await data.writeItem(entry.itemData);
-                        updatedCount += 1;
-                        return;
-                    }
-                    await data.createItemDir(entry.itemData);
+        const writeEntry = async (entry: PlanEntry): Promise<void> => {
+            try {
+                if (entry.kind === 'update') {
                     await data.writeItem(entry.itemData);
-                    createdCount += 1;
-                } catch (error) {
-                    this.logger.error(
-                        `Failed to write item at row ${entry.rowIndex}`,
-                        error instanceof Error ? error.stack : String(error),
-                    );
-                    errors.push({
-                        rowIndex: entry.rowIndex,
-                        message: error instanceof Error ? error.message : String(error),
-                    });
+                    updatedCount += 1;
+                    return;
                 }
-            },
-            { concurrency: WRITE_CONCURRENCY },
-        );
+                await data.createItemDir(entry.itemData);
+                await data.writeItem(entry.itemData);
+                createdCount += 1;
+            } catch (error) {
+                this.logger.error(
+                    `Failed to write item at row ${entry.rowIndex}`,
+                    error instanceof Error ? error.stack : String(error),
+                );
+                errors.push({
+                    rowIndex: entry.rowIndex,
+                    message: error instanceof Error ? error.message : String(error),
+                });
+            }
+        };
+        await pMap(plan, writeEntry, { concurrency: WRITE_CONCURRENCY });
 
         const wrote = createdCount + updatedCount;
         if (wrote === 0) {
@@ -347,7 +311,7 @@ export class ItemImportExecutorService {
         };
     }
 
-    private buildItemData(row: ImportRowData): MutableItemData {
+    private buildItemData(row: ImportRowData, slug: string): MutableItemData {
         // Prefer `categories` (array) when provided; fall back to `category`
         // string. Matches `ItemSubmissionService.submitItem`'s handling.
         const category: MutableItemData['category'] | undefined =
@@ -356,7 +320,6 @@ export class ItemImportExecutorService {
                 : row.category && row.category.length > 0
                   ? row.category
                   : undefined;
-        const slug = slugifyText(row.slug || row.name);
         return {
             name: row.name,
             description: row.description,

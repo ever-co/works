@@ -205,6 +205,224 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    describe('a checkout that holds no Work data', () => {
+        let repoDir: string;
+
+        beforeEach(async () => {
+            repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-nothing-'));
+            await fs.mkdir(path.join(repoDir, '.git'));
+        });
+
+        afterEach(async () => {
+            await fs.rm(repoDir, { recursive: true, force: true });
+        });
+
+        it('holds no Work data with only the git folder', async () => {
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.holdsNoWorkData()).resolves.toBe(true);
+        });
+
+        it.each([
+            ['a README', ['README.md']],
+            ['a README and a licence', ['README.md', 'LICENSE']],
+        ])('holds no Work data with only %s', async (_files, names) => {
+            for (const name of names) {
+                await fs.writeFile(path.join(repoDir, name), 'Atlas\n', 'utf-8');
+            }
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.holdsNoWorkData()).resolves.toBe(true);
+        });
+
+        it('holds Work data with its settings file', async () => {
+            await fs.mkdir(path.join(repoDir, '.works'));
+            await fs.writeFile(
+                path.join(repoDir, '.works', 'works.yml'),
+                'company_name: Atlas\n',
+                'utf-8',
+            );
+            await fs.writeFile(path.join(repoDir, 'README.md'), 'Atlas\n', 'utf-8');
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.holdsNoWorkData()).resolves.toBe(false);
+        });
+
+        it.each(['categories.yml', 'tags.yml', 'collections.yml'])(
+            'holds Work data with an empty list in %s',
+            async (name) => {
+                await fs.writeFile(path.join(repoDir, name), '[]\n', 'utf-8');
+                const repository = await DataRepository.create(repoDir);
+
+                await expect(repository.holdsNoWorkData()).resolves.toBe(false);
+            },
+        );
+
+        it('holds no Work data once the checkout is gone', async () => {
+            const repository = await DataRepository.create(repoDir);
+            await fs.rm(repoDir, { recursive: true, force: true });
+
+            await expect(repository.holdsNoWorkData()).resolves.toBe(true);
+        });
+    });
+
+    describe("an item's article", () => {
+        let repoDir: string;
+
+        beforeEach(async () => {
+            repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-article-'));
+            await fs.mkdir(path.join(repoDir, 'data', 'atlas'), { recursive: true });
+        });
+
+        afterEach(async () => {
+            await fs.rm(repoDir, { recursive: true, force: true });
+        });
+
+        const writeItemFiles = async (yml: string, article?: string) => {
+            const itemDir = path.join(repoDir, 'data', 'atlas');
+            await fs.writeFile(path.join(itemDir, 'atlas.yml'), yml, 'utf-8');
+            if (article !== undefined) {
+                await fs.writeFile(path.join(itemDir, 'atlas.md'), article, 'utf-8');
+            }
+        };
+
+        it('reads the article from its own file when the yml holds none', async () => {
+            await writeItemFiles('name: Atlas\n', '# Atlas\n\nEvery country.\n');
+
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.getItem('atlas')).resolves.toMatchObject({
+                name: 'Atlas',
+                markdown: '# Atlas\n\nEvery country.\n',
+            });
+            await expect(repository.getItems()).resolves.toEqual([
+                expect.objectContaining({ markdown: '# Atlas\n\nEvery country.\n' }),
+            ]);
+        });
+
+        it('keeps the article the yml holds', async () => {
+            await writeItemFiles('name: Atlas\nmarkdown: From the yml\n', 'From the file\n');
+
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.getItem('atlas')).resolves.toMatchObject({
+                markdown: 'From the yml',
+            });
+        });
+
+        it.each([
+            [
+                'the generator',
+                '[https://atlas.example.com/maps\\[1\\]](https://atlas.example.com/maps[1])',
+            ],
+            [
+                'a submission or a community item',
+                '[https://atlas.example.com](https://atlas.example.com)',
+            ],
+        ])(
+            'reads an item whose article file holds only the default lines of %s without an article',
+            async (_writer, link) => {
+                await writeItemFiles(
+                    'name: Atlas\ndescription: Every country, now with rivers\n',
+                    `# Atlas\n\nEvery country\n\n${link}`,
+                );
+
+                const repository = await DataRepository.create(repoDir);
+                const item = await repository.getItem('atlas');
+
+                expect(item).toEqual({
+                    name: 'Atlas',
+                    slug: 'atlas',
+                    description: 'Every country, now with rivers',
+                });
+            },
+        );
+
+        it('reads the default lines of an item whose description holds an empty line without an article', async () => {
+            await writeItemFiles(
+                'name: Atlas\ndescription: |-\n  Every country.\n\n  Every river.\n',
+                '# Atlas\n\nEvery country.\n\nEvery river.\n\n[https://atlas.example.com](https://atlas.example.com)',
+            );
+
+            const repository = await DataRepository.create(repoDir);
+            const item = await repository.getItem('atlas');
+
+            expect(item?.markdown).toBeUndefined();
+        });
+
+        it.each([
+            [
+                'a link',
+                'name: Atlas\ndescription: Every country\n',
+                '# Atlas\n\nEvery country\n\n[]()',
+            ],
+            ['a description', 'name: Atlas\n', '# Atlas\n\nundefined\n\n[undefined](undefined)'],
+        ])(
+            'reads the default lines of an item without %s without an article',
+            async (_missing, yml, lines) => {
+                await writeItemFiles(yml, lines);
+
+                const repository = await DataRepository.create(repoDir);
+                const item = await repository.getItem('atlas');
+
+                expect(item?.markdown).toBeUndefined();
+            },
+        );
+
+        it('reads the default lines of an item whose name changed only its capitals without an article', async () => {
+            await writeItemFiles(
+                'name: ATLAS\ndescription: Every country\n',
+                '# Atlas\n\nEvery country\n\n[https://atlas.example.com](https://atlas.example.com)',
+            );
+
+            const repository = await DataRepository.create(repoDir);
+            const item = await repository.getItem('atlas');
+
+            expect(item?.markdown).toBeUndefined();
+        });
+
+        it('reads an item whose name is a number next to its default lines', async () => {
+            await writeItemFiles('name: 1984\ndescription: A novel\n', '# 1984\n\nA novel\n\n[]()');
+
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.getItems()).resolves.toEqual([
+                { name: 1984, slug: 'atlas', description: 'A novel' },
+            ]);
+        });
+
+        it('reads an article with a long last line quickly', async () => {
+            const article = `# Atlas\n\nEvery country\n\n[${'a]('.repeat(50_000)}`;
+            await writeItemFiles('name: Atlas\ndescription: Every country\n', article);
+
+            const repository = await DataRepository.create(repoDir);
+            const started = Date.now();
+            const item = await repository.getItem('atlas');
+
+            expect(Date.now() - started).toBeLessThan(5000);
+            expect(item?.markdown).toBe(article);
+        });
+
+        it('still reads a real article an earlier import left in the article file', async () => {
+            const article =
+                '# Atlas\n\nEvery country.\n\n## Rivers\n\nThe long ones.\n\n[Maps](https://atlas.example.com)';
+            await writeItemFiles('name: Atlas\n', article);
+
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.getItem('atlas')).resolves.toMatchObject({ markdown: article });
+        });
+
+        it('reads an item without an article file as before', async () => {
+            await writeItemFiles('name: Atlas\n');
+
+            const repository = await DataRepository.create(repoDir);
+            const item = await repository.getItem('atlas');
+
+            expect(item).toEqual({ name: 'Atlas', slug: 'atlas' });
+        });
+    });
+
     it('counts item works without parsing malformed item YAML', async () => {
         const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
         const itemDir = path.join(repoDir, 'data', 'broken-item');
@@ -253,6 +471,40 @@ describe('DataRepository', () => {
         await expect(repository.assertRuntimeCompatible()).resolves.toBeUndefined();
 
         await fs.rm(repoDir, { recursive: true, force: true });
+    });
+
+    it('names the folder of an item from the root of the repository, as git does', async () => {
+        const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        await fs.mkdir(path.join(repoDir, 'data'), { recursive: true });
+
+        const repository = await DataRepository.create(repoDir);
+
+        expect(repository.getItemFolder('atlas')).toBe('data/atlas');
+        expect(() => repository.getItemFolder('../outside')).toThrow();
+
+        await fs.rm(repoDir, { recursive: true, force: true });
+    });
+
+    it('tells when reading the settings wrote the default ones, and names their file', async () => {
+        const bare = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        const settled = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        await fs.mkdir(path.join(settled, '.works'), { recursive: true });
+        await fs.writeFile(path.join(settled, '.works', 'works.yml'), 'autoapproval: true\n');
+
+        const withoutSettings = await DataRepository.create(bare);
+        const withSettings = await DataRepository.create(settled);
+        await withoutSettings.getConfig();
+        await withSettings.getConfig();
+
+        expect(withoutSettings.wroteDefaultConfig).toBe(true);
+        expect(withSettings.wroteDefaultConfig).toBe(false);
+        expect(withoutSettings.getConfigFile()).toBe('.works/works.yml');
+        await expect(withoutSettings.hasConfigFile()).resolves.toBe(true);
+        await fs.rm(path.join(bare, '.works', 'works.yml'));
+        await expect(withoutSettings.hasConfigFile()).resolves.toBe(false);
+
+        await fs.rm(bare, { recursive: true, force: true });
+        await fs.rm(settled, { recursive: true, force: true });
     });
 
     it('treats missing categories.yml and tags.yml as empty taxonomy lists', async () => {
@@ -509,6 +761,20 @@ describe('DataRepository', () => {
             await expect(repository.getLicense()).rejects.toThrow(
                 /link out of the data repository/,
             );
+        });
+
+        it('reads an item without its article when the article file links out of the repository', async () => {
+            const itemDir = path.join(repoDir, 'data', 'box');
+            await fs.mkdir(itemDir, { recursive: true });
+            await fs.writeFile(path.join(itemDir, 'box.yml'), 'name: Box\n', 'utf-8');
+            await linkFile(path.join(outsideDir, 'secret.md'), path.join(itemDir, 'box.md'));
+            jest.spyOn((DataRepository as any).logger, 'warn').mockImplementation();
+
+            const repository = await DataRepository.create(repoDir);
+            const item = await repository.getItem('box');
+
+            expect(item).toEqual({ name: 'Box', slug: 'box' });
+            expect(JSON.stringify(item)).not.toContain('hunter2');
         });
 
         it('refuses to write through a link out of the repository', async () => {

@@ -76,11 +76,13 @@ Keep the reply focused on the chat question.
 
 Composed of:
 
-| #   | Content                                                                                                                                                                                   |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | The **immediate input** — for heartbeat, the literal string `"What's the next action you should take? Choose ONE."`; for task, the Task description; for chat, the new chat message body. |
-| 2   | The **conversation context** — for task, the most recent 20 `task_chat_messages` of that task (newest last); for chat, the same. For heartbeat, omitted.                                  |
-| 3   | **Attachments / mentions / KB references** rendered inline as fenced blocks the model can read. KB references injected as their `instructionsMd` body.                                    |
+| #   | Content                                                                                                                                                                                                                                                                                                |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | The **immediate input** — for heartbeat, the literal string `"What's the next action you should take? Choose ONE."`; for task, the Task description; for chat, the new chat message body.                                                                                                              |
+| 2   | The **conversation context** — for task, the most recent 20 `task_chat_messages` of that task (newest last); for chat, the same. For heartbeat, omitted.                                                                                                                                               |
+| 3   | **Mentions / KB references** rendered inline as fenced blocks the model can read. KB references injected as their `instructionsMd` body.                                                                                                                                                               |
+| 4   | **Files sent with a chat message** — name, type and size of each, in a fenced block of their own after the message, and at the end of an earlier message's turn. The content is not given, and the block says so. A file name is untrusted text and never stands inside the message the Agent answers. |
+| 5   | **Files of a Task** — name, type and size of each input file, oldest first, in the same kind of block after the Task brief. Files with the role `result` are left out, since an earlier run made them. A review run gets no list.                                                                      |
 
 ## 4. Memory model
 

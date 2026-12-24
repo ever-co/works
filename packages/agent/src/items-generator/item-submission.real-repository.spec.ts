@@ -25,12 +25,17 @@ describe('ItemSubmissionService, in a real repository', () => {
     const gitFacade = {
         cloneOrPull: async () => dir,
         getMainBranch: async () => 'main',
+        getCurrentBranch: (_provider: string, repoDir: string) =>
+            git.currentBranch({ fs, dir: repoDir }).then((branch) => branch ?? null),
         switchBranch: async (_provider: string, _dir: string, branch: string) => branch,
         add: (_provider: string, repoDir: string, filepath: string) =>
             git.add({ fs, dir: repoDir, filepath }),
         commit: (_provider: string, repoDir: string, message: string) =>
             git.commit({ fs, dir: repoDir, message, author: AUTHOR }),
         push: async () => undefined,
+        resolveRef: (_provider: string, repoDir: string, ref: string) =>
+            git.resolveRef({ fs, dir: repoDir, ref }).catch(() => null),
+        removeLocalDir: async () => undefined,
     };
 
     beforeEach(async () => {

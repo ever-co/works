@@ -18,9 +18,9 @@ export interface PluginEnvironment {
 	readonly baseUrl?: string;
 	/** API base URL */
 	readonly apiBaseUrl?: string;
-	/** Temporary work path */
+	/** Temporary folder path */
 	readonly tempDir: string;
-	/** Plugin data work path */
+	/** Plugin data folder path */
 	readonly dataDir: string;
 	/** Available features/flags */
 	readonly features: ReadonlySet<string>;

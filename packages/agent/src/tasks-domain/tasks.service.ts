@@ -56,6 +56,7 @@ import { approverDecisionCountsTowardDone, resolveCompletionGateHead } from './t
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
+import { attachmentName } from '../utils/attachment-name';
 import {
     cloneRecurringTaskAsInstance,
     computeNextTemplateOccurrence,
@@ -95,6 +96,8 @@ import { describeTaskPatchIn } from '../domain-events/domain-event-task-fields';
 import { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { optionalTextWithoutNul } from '../utils/sanitize.util';
+import type { AttachedFile } from '../utils/attached-files';
+import { readTaskInputFiles } from './task-input-files';
 import { RepoConnectionRepository } from '../database/repositories/repo-connection.repository';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
 import {
@@ -3013,6 +3016,19 @@ export class TasksService {
         return this.attachments.findByTaskId(taskId);
     }
 
+    /** What the run of a Task is told about the files a person gave it to work with. */
+    async describeInputFiles(
+        userId: string,
+        taskId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AttachedFile[]> {
+        const task = await this.getOne(userId, taskId, ownershipScope);
+        return readTaskInputFiles(task, {
+            attachments: this.attachments,
+            uploads: this.workUploads,
+        });
+    }
+
     /**
      * Attach an existing `work_knowledge_upload` row to a Task. The
      * upload itself flows through the existing KB upload pipeline
@@ -3020,6 +3036,7 @@ export class TasksService {
      * to a Task / KB doc / etc.). Cross-user 404 enforced on the
      * Task; the uploadId is taken as-is — ownership validation of
      * the upload row lives in the existing KB upload service.
+     * The row keeps `sentName`, or else the name of the upload.
      */
     async addAttachment(
         userId: string,
@@ -3027,6 +3044,7 @@ export class TasksService {
         uploadId: string,
         role: 'initial' | 'result' = 'initial',
         ownershipScope?: OwnershipScope,
+        sentName?: string | null,
     ) {
         const task = await this.getOne(userId, taskId, ownershipScope);
         if (!uploadId) throw new BadRequestException('uploadId is required.');
@@ -3049,9 +3067,10 @@ export class TasksService {
             throw new BadRequestException(`Upload ${uploadId} not found for this Task's Work.`);
         }
         const attachments = this.attachments;
+        const filename = attachmentName(sentName, upload.originalFilename);
         try {
             return await this.withTaskEvent(
-                (manager) => attachments.add(taskId, uploadId, role, ...managerArg(manager)),
+                (manager) => attachments.add(taskId, uploadId, role, manager, filename),
                 (publisher, manager) =>
                     publisher.child(
                         manager,

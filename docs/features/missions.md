@@ -216,11 +216,11 @@ What to know about the limits and the storage model:
 
 The same affordance exists earlier in the flow: the prompt composer on `/missions`, `/ideas`, `/new` and `/works/new` can attach files while you are still writing the prompt, so a Mission can arrive with its brief already on it.
 
-| Request                                                 | Answer                                                 |
-| ------------------------------------------------------- | ------------------------------------------------------ |
-| `GET /api/me/missions/:id/attachments`                  | The Mission's attachment rows.                         |
-| `POST /api/me/missions/:id/attachments` `{ uploadId }`  | `201` with the row. Idempotent per (Mission, upload).  |
-| `DELETE /api/me/missions/:id/attachments/:attachmentId` | `{ deleted: true }`; an unknown attachment id → `404`. |
+| Request                                                           | Answer                                                                                                                                            |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/me/missions/:id/attachments`                            | The Mission's attachment rows.                                                                                                                    |
+| `POST /api/me/missions/:id/attachments` `{ uploadId, filename? }` | `201` with the row. `filename` is the name shown for the file; without it the row takes the name of the upload. Idempotent per (Mission, upload). |
+| `DELETE /api/me/missions/:id/attachments/:attachmentId`           | `{ deleted: true }`; an unknown attachment id → `404`.                                                                                            |
 
 ## Cloning a Mission
 

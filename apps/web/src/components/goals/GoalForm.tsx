@@ -7,11 +7,14 @@ import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Input } from '@/components/ui/input';
 import { NumberChoice } from '@/components/ui/number-choice';
+import { NumberInput } from '@/components/ui/number-input';
 import { Textarea } from '@/components/ui/textarea';
 import { MarkdownField, isOverMarkdownLimit } from '@/components/markdown/MarkdownField';
 import { Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { useNumberDraft } from '@/lib/hooks/use-number-draft';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import { cn } from '@/lib/utils/cn';
 import { formatMoney, WHOLE_AMOUNT } from '@/lib/utils/money';
 import type { TypedNumber } from '@/lib/utils/typed-number';
@@ -24,6 +27,7 @@ import {
     type GoalKind,
     type GoalWindow,
 } from '@/lib/api/goals.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { WorkSelect } from '@/components/tasks/WorkSelect';
 import { createGoalAction } from './actions';
 import { buildCreateGoalPayload, validateGoalFormFields } from './goal-form-payload';
@@ -94,9 +98,10 @@ export function GoalForm() {
     const [metricWindow, setMetricWindow] = useState<GoalWindow>('month');
     const [dodText, setDodText] = useState('');
     const [deadline, setDeadline] = useState('');
-    const [checkFrequencyMinutes, setCheckFrequencyMinutes] = useState(
-        String(DEFAULT_CHECK_FREQUENCY_MINUTES),
+    const [checkFrequencyMinutes, setCheckFrequencyMinutes] = useState<FieldNumber>(
+        DEFAULT_CHECK_FREQUENCY_MINUTES,
     );
+    const numbersToSave = useNumbersToSave();
     // APW-08 T33 (FR-45) — the optional Work the Goal's iterations are filed on. `''` = none.
     const [workId, setWorkId] = useState('');
 
@@ -177,16 +182,19 @@ export function GoalForm() {
             deadlineIso = new Date(ms).toISOString();
         }
 
-        // Within what the API accepts: 0.4 rounded to 0 (`@Min(1)` → 400) and
-        // 3e9 overflowed the column. The service clamps to the 15-minute floor.
-        const freq = Number(checkFrequencyMinutes);
-        const checkFreq =
-            Number.isFinite(freq) && freq > 0
-                ? Math.min(
-                      MAX_CHECK_FREQUENCY_MINUTES,
-                      Math.max(MIN_CHECK_FREQUENCY_MINUTES, Math.round(freq)),
-                  )
-                : DEFAULT_CHECK_FREQUENCY_MINUTES;
+        const numbers = numbersToSave({
+            checkFrequency: { label: t('fields.checkFrequency'), value: checkFrequencyMinutes },
+        });
+        if (!numbers) return;
+        // Within what the API accepts: 3e9 overflowed the column, and the service
+        // clamps to the 15-minute floor.
+        const checkFreq = Math.min(
+            MAX_CHECK_FREQUENCY_MINUTES,
+            Math.max(
+                MIN_CHECK_FREQUENCY_MINUTES,
+                numbers.checkFrequency ?? DEFAULT_CHECK_FREQUENCY_MINUTES,
+            ),
+        );
 
         const payload = buildCreateGoalPayload(kind, {
             ...fields,
@@ -201,7 +209,7 @@ export function GoalForm() {
                 toast.success(t('created'));
                 router.push(`/goals/${goal.id}`);
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('errors.createFailed'));
+                toast.error(readableErrorMessage(err, t('errors.createFailed')));
             }
         });
     };
@@ -416,14 +424,14 @@ export function GoalForm() {
                     {t('sections.cadence')}
                 </h2>
                 <div className="grid gap-4 @lg/main:grid-cols-2">
-                    <Input
-                        type="number"
+                    <NumberInput
                         label={t('fields.checkFrequency')}
                         value={checkFrequencyMinutes}
                         min={MIN_CHECK_FREQUENCY_MINUTES}
                         max={MAX_CHECK_FREQUENCY_MINUTES}
-                        step={1}
-                        onChange={(e) => setCheckFrequencyMinutes(e.target.value)}
+                        isWhole
+                        staysInside
+                        onChange={setCheckFrequencyMinutes}
                         helperText={t('fields.checkFrequencyHint', {
                             min: MIN_CHECK_FREQUENCY_MINUTES,
                         })}

@@ -1309,9 +1309,9 @@ describe('BillingService — subscription cancel / resume (B07)', () => {
         });
         const { service, provider } = build({ profiles });
 
-        await expect(service.resumeSubscription('u1')).rejects.toBeInstanceOf(
-            NoActiveSubscriptionError,
-        );
+        const refusal = service.resumeSubscription('u1');
+        await expect(refusal).rejects.toBeInstanceOf(NoActiveSubscriptionError);
+        await expect(refusal).rejects.toMatchObject({ reason: 'ended' });
         expect(provider.resumeSubscription).not.toHaveBeenCalled();
     });
 

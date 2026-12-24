@@ -57,6 +57,7 @@ function agentsServiceWith(seatGuard: SeatsService) {
     let created = 0;
     const agents = {
         findByUserIdAndSlug: jest.fn(async () => null),
+        findNamesInScope: jest.fn(async () => []),
         create: jest.fn(async (row: Record<string, unknown>) => ({
             id: `agent-${++created}`,
             targets: null,

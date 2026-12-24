@@ -50,6 +50,7 @@ import {
 // Entity-free validation subpath on purpose — see the docstring on
 // `@ever-works/agent/validation`.
 import { MergePolicyDto } from '@ever-works/agent/validation';
+import { SentFileName } from '../../common/sent-file-name.decorator';
 
 /**
  * AW-20 — accepted shape of `agents.lane`: kebab-case, at most 32
@@ -874,6 +875,9 @@ export class AddAgentAttachmentDto {
     @IsString()
     @Matches(/^[0-9a-f]{64}$/i)
     uploadId: string;
+
+    @SentFileName()
+    filename?: string | null;
 }
 
 /**

@@ -72,6 +72,16 @@ describe('getActivity', () => {
         expect(listWorkActivity).toHaveBeenCalledWith(expect.objectContaining({ limit: expected }));
     });
 
+    it.each([ActivityActionType.IMPORT, ActivityActionType.EXPORT])(
+        'asks for the entries about an %s of items',
+        async (type) => {
+            await tool.invoke({});
+
+            const [query] = listWorkActivity.mock.calls[0];
+            expect(query.actionTypes).toContain(type);
+        },
+    );
+
     it('starts at the given moment and refuses what is not a date', async () => {
         await tool.invoke({ since: '2026-12-24T08:00:00Z' });
         expect(listWorkActivity).toHaveBeenCalledWith(

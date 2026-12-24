@@ -36,6 +36,15 @@ describe('codex prompts', () => {
 		workspacePath: '/tmp/codex-generator/user1/dir1'
 	};
 
+	it('keeps the agent inside the folder it names', () => {
+		const prompt = buildSystemPrompt(baseOptions);
+
+		expect(prompt).toContain(
+			'**Workspace path:** `/tmp/codex-generator/user1/dir1`\nYou are sandboxed to this folder.'
+		);
+		expect(prompt).toContain('The `_meta/` folder contains');
+	});
+
 	it('builds system prompt variables with workspace and target context', () => {
 		const vars = buildSystemPromptVariables(baseOptions);
 

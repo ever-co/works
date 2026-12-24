@@ -1,9 +1,15 @@
 import type { ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { InboxItem } from '@/lib/api/inbox.shared';
+import { INBOX_POLL_INTERVAL_MS, type InboxItem } from '@/lib/api/inbox.shared';
 import { InboxClient } from './InboxClient';
 
+const { router, serverAnswersAction } = vi.hoisted(() => ({
+    router: { push: vi.fn(), refresh: vi.fn(), replace: vi.fn() },
+    serverAnswersAction: vi.fn(),
+}));
+
+vi.mock('@/app/actions/server-answers', () => ({ serverAnswersAction }));
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
     useFormatter: () => ({ dateTime: () => '' }),
@@ -14,7 +20,7 @@ vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href }: { children: ReactNode; href: string }) => (
         <a href={href}>{children}</a>
     ),
-    useRouter: () => ({ push: vi.fn(), refresh: vi.fn(), replace: vi.fn() }),
+    useRouter: () => router,
 }));
 
 vi.mock('@/app/actions/dashboard/inbox', () => ({
@@ -48,6 +54,25 @@ const NOTICE: InboxItem = {
 };
 
 describe('InboxClient', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it('reloads by itself only while the server answers', async () => {
+        vi.useFakeTimers();
+        serverAnswersAction.mockResolvedValue(false);
+        render(<InboxClient items={[NOTICE]} unreadCount={1} view="active" />);
+
+        await vi.advanceTimersByTimeAsync(INBOX_POLL_INTERVAL_MS);
+        expect(serverAnswersAction).toHaveBeenCalledTimes(1);
+        expect(router.refresh).not.toHaveBeenCalled();
+
+        serverAnswersAction.mockResolvedValue(true);
+        await vi.advanceTimersByTimeAsync(INBOX_POLL_INTERVAL_MS);
+
+        expect(router.refresh).toHaveBeenCalledTimes(1);
+    });
+
     it('keeps a gap between the icon and the text of every entry in the row menu', () => {
         render(<InboxClient items={[NOTICE]} unreadCount={1} view="active" />);
         fireEvent.click(screen.getByTestId('inbox-row-menu'));
