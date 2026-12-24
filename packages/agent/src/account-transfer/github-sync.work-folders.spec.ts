@@ -220,6 +220,73 @@ describe('GitHubSyncService, two Works with one short name', () => {
         expect(club?.tags).toEqual([{ id: 'shade', name: 'Shade' }]);
     });
 
+    describe('when the Work of the folder of the name is gone', () => {
+        const anna = work('anna', { items: [{ slug: 'rake', name: 'Rake' }] });
+        const zoe = work('zoe', { items: [{ slug: 'hoe', name: 'Hoe' }] });
+        const zoeUnread = work('zoe');
+
+        async function pushBoth(): Promise<ReturnType<typeof makeFolderSync>> {
+            const sync = makeFolderSync(repoDir);
+            await sync.push({ works: [anna, zoe] });
+            expect(readRepoFile('works', 'garden-tools', 'config.json').owner).toBe('anna');
+            return sync;
+        }
+
+        function expectOnlyZoe(works: ExportedWork[]): void {
+            expect(restoredOwners(works)).toEqual(['zoe']);
+            expect(works[0].items).toEqual([{ slug: 'hoe', name: 'Hoe' }]);
+            expect(hasFolder('works-by-owner')).toBe(false);
+        }
+
+        it('keeps the files of the Work that takes the folder over when its repository is empty', async () => {
+            const { push, pull } = await pushBoth();
+
+            await push({ works: [zoeUnread], emptyRepositories: ['garden-tools'] });
+
+            expect(readRepoFile('works', 'garden-tools', 'config.json').owner).toBe('zoe');
+            expectOnlyZoe((await pull()).data.works);
+        });
+
+        it('keeps the files of the Work that takes the folder over when they could not be read', async () => {
+            const { push, pull } = await pushBoth();
+
+            await push({
+                works: [zoeUnread],
+                failedReads: [
+                    {
+                        owner: 'Work garden-tools',
+                        part: 'its content',
+                        place: { section: 'works', slug: 'garden-tools', field: 'content' },
+                    },
+                ],
+            });
+
+            expectOnlyZoe((await pull()).data.works);
+        });
+
+        it('keeps each Work its own files when the Work of the folder moved to another owner', async () => {
+            const { push, pull } = await pushBoth();
+
+            await push({
+                works: [work('zinnia'), zoeUnread],
+                failedReads: [
+                    {
+                        owner: 'Work garden-tools',
+                        part: 'its content',
+                        place: { section: 'works', slug: 'garden-tools', field: 'content' },
+                    },
+                ],
+            });
+
+            const { works } = (await pull()).data;
+            expect(restoredOwners(works)).toEqual(['zinnia', 'zoe']);
+            const itemsOf = (owner: string) =>
+                works.find((restored) => restored.owner === owner)?.items;
+            expect(itemsOf('zinnia')).toEqual([{ slug: 'rake', name: 'Rake' }]);
+            expect(itemsOf('zoe')).toEqual([{ slug: 'hoe', name: 'Hoe' }]);
+        });
+    });
+
     it('gives every owner its own folder, the same on every sync', async () => {
         const owners = ['nadia.k', 'nadia k', 'Nadia.K'];
         const works = owners.map((owner) =>

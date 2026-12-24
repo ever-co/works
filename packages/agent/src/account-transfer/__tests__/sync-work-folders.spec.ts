@@ -1,4 +1,4 @@
-import { ownerFolderName, syncWorkFolders } from '../sync-work-folders';
+import { ownerFolderName, syncWorkFolders, workFolderSeeds } from '../sync-work-folders';
 
 describe('syncWorkFolders', () => {
     const personal = { slug: 'garden-tools', owner: 'octocat' };
@@ -75,6 +75,73 @@ describe('syncWorkFolders', () => {
             ['works-by-owner', '_', 'garden-tools'],
             ['works', 'garden-tools'],
         ]);
+    });
+
+    it('keeps the folder of the name for the Work of the earlier folder that moved to another owner', () => {
+        const moved = { slug: 'garden-tools', owner: 'zinnia' };
+        const hasOwnFolder = (segments: readonly string[]) => segments[1] === 'octocat';
+
+        const folders = syncWorkFolders([personal, moved], () => 'garden-club', hasOwnFolder);
+
+        expect(folders).toEqual([
+            ['works-by-owner', 'octocat', 'garden-tools'],
+            ['works', 'garden-tools'],
+        ]);
+    });
+});
+
+describe('workFolderSeeds', () => {
+    const anna = { slug: 'garden-tools', owner: 'anna' };
+    const zoe = { slug: 'garden-tools', owner: 'zoe' };
+    const zoeFolder = ['works-by-owner', 'zoe', 'garden-tools'];
+    const hasZoeFolder = (segments: readonly string[]) => segments[1] === 'zoe';
+
+    it('leaves alone a Work that stays in its folder', () => {
+        const folders = syncWorkFolders([anna, zoe], () => 'anna', hasZoeFolder);
+
+        expect(workFolderSeeds([anna, zoe], folders, () => 'anna', hasZoeFolder)).toEqual([
+            null,
+            null,
+        ]);
+    });
+
+    it('gives a Work that takes over the folder of the name its own files', () => {
+        const folders = syncWorkFolders([zoe], () => 'anna', hasZoeFolder);
+
+        expect(folders).toEqual([['works', 'garden-tools']]);
+        expect(workFolderSeeds([zoe], folders, () => 'anna', hasZoeFolder)).toEqual([
+            { from: zoeFolder },
+        ]);
+    });
+
+    it('empties the folder of the name for a new Work when it holds another Work', () => {
+        const newWork = { slug: 'garden-tools', owner: 'aaron' };
+        const folders = [
+            ['works', 'garden-tools'],
+            ['works-by-owner', 'anna', 'garden-tools'],
+        ];
+
+        expect(
+            workFolderSeeds(
+                [newWork, anna],
+                folders,
+                () => 'anna',
+                () => false,
+            ),
+        ).toEqual([{ from: null }, { from: ['works', 'garden-tools'] }]);
+    });
+
+    it('takes nothing for a single Work whatever its owner, as before', () => {
+        const folders = syncWorkFolders([zoe], () => 'anna');
+
+        expect(
+            workFolderSeeds(
+                [zoe],
+                folders,
+                () => 'anna',
+                () => false,
+            ),
+        ).toEqual([null]);
     });
 });
 

@@ -9,7 +9,12 @@ import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { redactSecrets } from '../utils/secret-scan';
 import { ExportUnreadParts } from './export-unread-parts';
-import { OWNER_WORKS_FOLDER, syncWorkFolders } from './sync-work-folders';
+import {
+    OWNER_WORKS_FOLDER,
+    syncWorkFolders,
+    workFolderSeeds,
+    type WorkFolderSeed,
+} from './sync-work-folders';
 import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import type {
     SyncStatus,
@@ -481,9 +486,21 @@ export class GitHubSyncService {
         const worksDir = path.join(dir, 'works');
         fs.mkdirSync(worksDir, { recursive: true });
         const keptCopies: string[] = [];
-        const folders = syncWorkFolders(payload.data.works, (slug) =>
-            this.earlierOwnerOf(worksDir, slug),
-        );
+        const earlierOwners = new Map<string, string | null>();
+        const earlierOwnerOf = (slug: string): string | null => {
+            if (!earlierOwners.has(slug)) {
+                earlierOwners.set(slug, this.earlierOwnerOf(worksDir, slug));
+            }
+            return earlierOwners.get(slug) ?? null;
+        };
+        const hasEarlierFolder = (segments: readonly string[]): boolean => {
+            const folder = this.workFolderPath(dir, segments);
+            return folder !== null && isPlainFile(path.join(folder, 'config.json'));
+        };
+        const works = payload.data.works;
+        const folders = syncWorkFolders(works, earlierOwnerOf, hasEarlierFolder);
+        const seeds = workFolderSeeds(works, folders, earlierOwnerOf, hasEarlierFolder);
+        this.seedWorkFolders(dir, folders, seeds);
         const ownerFolders = new Set<string>();
 
         for (const [index, work] of payload.data.works.entries()) {
@@ -772,6 +789,82 @@ export class GitHubSyncService {
             return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
         } catch {
             return null;
+        }
+    }
+
+    /**
+     * Gives each folder of `seeds` the files the earlier sync wrote for its Work, or none, before
+     * the Works are written. All are read before any is written, as two Works can trade folders.
+     * A folder under `works-by-owner/` a Work left this way, and no Work is written to now, is
+     * emptied too, so a pull never brings that Work back twice.
+     */
+    private seedWorkFolders(
+        dir: string,
+        folders: readonly string[][],
+        seeds: readonly (WorkFolderSeed | null)[],
+    ): void {
+        const copies = seeds.map((seed) => this.readSeedFiles(dir, seed));
+        const targets = new Set<string>();
+        for (const segments of folders) {
+            const target = this.workFolderPath(dir, segments);
+            if (target) {
+                targets.add(target);
+            }
+        }
+        for (const [index, seed] of seeds.entries()) {
+            const target = this.workFolderPath(dir, folders[index]);
+            if (seed && target) {
+                this.replaceWorkFiles(target, copies[index]);
+            }
+        }
+        for (const seed of seeds) {
+            const source = this.seedSourceFolder(dir, seed);
+            const isOwnerFolder = seed?.from?.[0] === OWNER_WORKS_FOLDER;
+            const isLeft = source !== null && !targets.has(source);
+            if (isOwnerFolder && isLeft) {
+                this.replaceWorkFiles(source, new Map());
+                removeIfEmpty(source);
+                removeIfEmpty(path.dirname(source));
+            }
+        }
+        removeIfEmpty(path.join(dir, OWNER_WORKS_FOLDER));
+    }
+
+    /** The files a sync writes for a Work, as `seed.from` holds them; none without one. */
+    private readSeedFiles(dir: string, seed: WorkFolderSeed | null): Map<string, Buffer> {
+        const files = new Map<string, Buffer>();
+        const source = this.seedSourceFolder(dir, seed);
+        if (!source) {
+            return files;
+        }
+        for (const fileName of WORK_FOLDER_FILES) {
+            const filePath = path.join(source, fileName);
+            if (isPlainFile(filePath)) {
+                files.set(fileName, fs.readFileSync(filePath));
+            }
+        }
+        return files;
+    }
+
+    /** The folder `seed` takes the files from, or `null` when it takes none. */
+    private seedSourceFolder(dir: string, seed: WorkFolderSeed | null): string | null {
+        const from = seed?.from;
+        if (!from) {
+            return null;
+        }
+        return this.workFolderPath(dir, from);
+    }
+
+    /** Makes the files a sync writes in `folder` exactly `files`; nothing else there changes. */
+    private replaceWorkFiles(folder: string, files: ReadonlyMap<string, Buffer>): void {
+        fs.mkdirSync(folder, { recursive: true });
+        for (const fileName of WORK_FOLDER_FILES) {
+            const filePath = path.join(folder, fileName);
+            this.removeEarlierCopy(filePath);
+            const content = files.get(fileName);
+            if (content) {
+                fs.writeFileSync(filePath, content);
+            }
         }
     }
 
