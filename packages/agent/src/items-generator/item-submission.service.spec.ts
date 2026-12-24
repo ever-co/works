@@ -156,7 +156,6 @@ describe('ItemSubmissionService', () => {
                     owner: 'acme',
                     repo: 'best-tools-data',
                     committer: { name: 'Octocat', email: 'octo@example.com' },
-                    checkoutKey: expect.stringMatching(/^work:work-1:item-submission:/),
                 },
                 {
                     userId: 'owner-1',
@@ -348,7 +347,7 @@ describe('ItemSubmissionService', () => {
             });
         });
 
-        describe('in a copy of the data repository of its own', () => {
+        describe('published straight away, in a copy of the data repository of its own', () => {
             const PUBLISHED_NOW = {
                 name: 'Tool A',
                 description: 'desc',
@@ -372,8 +371,12 @@ describe('ItemSubmissionService', () => {
                     PUBLISHED_NOW as any,
                 );
 
-                const keys = gitFacade.cloneOrPull.mock.calls.map(([clone]) => clone.checkoutKey);
+                const keys = gitFacade.cloneOrPull.mock.calls
+                    .map(([clone]) => clone.checkoutKey)
+                    .filter((key) => key !== undefined);
+                expect(keys).toHaveLength(2);
                 expect(new Set(keys).size).toBe(2);
+                expect(keys[0]).toMatch(/^work:work-1:item-submission:/);
                 expect(gitFacade.removeLocalDir).toHaveBeenCalledWith(
                     'github',
                     'acme',
@@ -405,7 +408,7 @@ describe('ItemSubmissionService', () => {
                 expect(gitFacade.removeLocalDir).toHaveBeenCalledTimes(1);
             });
 
-            it('opens the pull request from its own copy too', async () => {
+            it('opens a pull request from the shared copy, which the README step switches to its branch', async () => {
                 dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
                 const { service, gitFacade } = makeService();
 
@@ -416,9 +419,10 @@ describe('ItemSubmissionService', () => {
                 );
 
                 const [[clone]] = gitFacade.cloneOrPull.mock.calls;
-                expect(clone.checkoutKey).toMatch(/^work:work-1:item-submission:/);
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+                expect(clone.checkoutKey).toBeUndefined();
                 expect(result.pr_number).toBe(7);
-                expect(gitFacade.removeLocalDir).toHaveBeenCalledTimes(1);
+                expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
             });
         });
 

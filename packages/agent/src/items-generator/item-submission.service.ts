@@ -288,19 +288,31 @@ export class ItemSubmissionService {
             const repo = work.getDataRepo();
             const owner = work.getRepoOwner();
 
-            // A copy of the data repository for this submission alone: a refused commit is taken
-            // back with a forced checkout, which in a copy shared by the Work's submissions would
-            // also remove what another submission has written and not committed yet.
+            const gitOptions = {
+                userId: workOwner.id,
+                providerId: work.gitProvider,
+                workId: work.id,
+            };
+
+            // Clone or pull the data repository
+            const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+            const config = await this.readDataConfig(dest);
+
+            // A pull request is made from the shared copy, as before: the README step that follows
+            // switches that copy to the item's branch.
+            if (!publishesDirectly(submitItemDto, config)) {
+                return await this.submitInCheckout(work, user, submitItemDto, dest, config);
+            }
+
+            // An item published straight away is written in a copy of its own: a refused push is
+            // taken back with a forced checkout, which in the shared copy would also remove what
+            // another submission has written and not committed yet.
             return await withOwnCheckouts(
                 this.gitFacade,
                 `work:${work.id}:item-submission`,
                 [{ owner, repo, committer }],
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-                ([dest]) => this.submitInCheckout(work, user, submitItemDto, dest),
+                gitOptions,
+                ([own]) => this.submitInCheckout(work, user, submitItemDto, own, config),
             );
         } catch (error) {
             this.logger.error('Failed to submit item', error);
@@ -324,19 +336,19 @@ export class ItemSubmissionService {
         });
     }
 
-    /** Submit the item from `dest`, a checkout of the Work's data repository. */
+    /** Submit the item from `dest`, a checkout of the Work's data repository with settings `config`. */
     private async submitInCheckout(
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
         dest: string,
+        config: IDataConfig | null,
     ): Promise<SubmitItemResponseDto> {
         const workOwner = work.user as User;
         const repo = work.getDataRepo();
         const owner = work.getRepoOwner();
 
         const data = await DataRepository.create(dest);
-        const config = await this.readDataConfig(dest);
 
         const forceCreatePR = submitItemDto.create_pull_request === true;
         const shouldDirectCommit = publishesDirectly(submitItemDto, config);
