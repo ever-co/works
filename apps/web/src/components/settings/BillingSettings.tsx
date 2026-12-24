@@ -20,9 +20,12 @@ import {
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import {
     cancelSubscriptionAction,
     changePlanAction,
@@ -109,6 +112,9 @@ const LEDGER_PAGE_SIZE = 10;
 
 /** The API's seat cap (`SetSeatsDto`, `@Max(10_000)` in apps/api/src/billing/dto/seats.dto.ts). */
 const MAX_SEATS = 10_000;
+
+const FIELD_STYLE =
+    'rounded-md border-border dark:border-border-dark bg-transparent dark:bg-transparent px-3 py-1.5 pe-8 rtl:pr-3 text-xs';
 
 const KIND_TONE_CLASSES: Record<ReturnType<typeof ledgerKindTone>, string> = {
     positive:
@@ -265,6 +271,7 @@ export function BillingSettings({
     const dateTimeText = useDateTimeText();
     const locale = useLocale();
     const countText = useCallback((count: number) => count.toLocaleString(locale), [locale]);
+    const numbersToSave = useNumbersToSave();
     const [isPending, startTransition] = useTransition();
 
     const subscriptionsEnabled = initialPlans?.enabled ?? initialPlan?.enabled ?? false;
@@ -375,29 +382,27 @@ export function BillingSettings({
 
     // ── Seats (billing spec §3.6) — employees OR agents ───────────────
     const [seats, setSeats] = useState<SeatsState | null>(initialSeats);
-    const [seatsInput, setSeatsInput] = useState(
-        initialSeats?.allowance != null ? String(initialSeats.allowance) : '',
-    );
+    const [seatsInput, setSeatsInput] = useState<FieldNumber>(initialSeats?.allowance ?? null);
     const [seatsSaving, setSeatsSaving] = useState(false);
     const seatsManageable = canManageSeats(seats, paymentsEnabled);
 
     const handleSaveSeats = useCallback(async () => {
-        const wanted = Number(seatsInput);
-        if (!Number.isFinite(wanted) || wanted < 0) {
-            return;
-        }
-        // The input's `max` only bounds its spinner (it is in no form), so a
-        // typed 15000 reached the API, whose `@Max` answered a generic 400.
-        if (Math.round(wanted) > MAX_SEATS) {
+        const numbers = numbersToSave({
+            seats: { label: t('seats.totalLabel'), value: seatsInput, isNeeded: true },
+        });
+        if (numbers === null) return;
+        // The field's `max` only bounds its arrows, so a typed 15000 reached the API, whose `@Max`
+        // answered a generic 400.
+        if (numbers.seats > MAX_SEATS) {
             toast.error(t('seats.tooMany', { max: countText(MAX_SEATS) }));
             return;
         }
         setSeatsSaving(true);
         try {
-            const result = await updateSeatsAction(Math.round(wanted));
+            const result = await updateSeatsAction(numbers.seats);
             if (result.success && result.seats) {
                 setSeats(result.seats);
-                setSeatsInput(result.seats.allowance != null ? String(result.seats.allowance) : '');
+                setSeatsInput(result.seats.allowance);
                 toast.success(t('seats.saved'));
             } else {
                 toast.error(result.error ?? t('seats.saveError'));
@@ -405,7 +410,7 @@ export function BillingSettings({
         } finally {
             setSeatsSaving(false);
         }
-    }, [seatsInput, countText, t]);
+    }, [seatsInput, numbersToSave, countText, t]);
 
     const invoices = initialInvoices?.invoices ?? [];
     const paymentMethodLabel = formatPaymentMethod(overview?.paymentMethod ?? null);
@@ -1337,17 +1342,17 @@ export function BillingSettings({
                             <div className="flex flex-wrap items-end gap-3">
                                 <label className="flex flex-col gap-1 text-xs text-text-muted dark:text-text-muted-dark">
                                     {t('seats.totalLabel')}
-                                    <input
-                                        type="number"
-                                        min={seats.used}
-                                        max={MAX_SEATS}
-                                        step="1"
-                                        inputMode="numeric"
-                                        value={seatsInput}
-                                        data-testid="billing-seats-input"
-                                        onChange={(e) => setSeatsInput(e.target.value)}
-                                        className="w-28 rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-1.5 text-xs text-text dark:text-text-dark"
-                                    />
+                                    <div className="w-28">
+                                        <NumberInput
+                                            value={seatsInput}
+                                            onChange={setSeatsInput}
+                                            min={seats.used}
+                                            max={MAX_SEATS}
+                                            isWhole
+                                            data-testid="billing-seats-input"
+                                            className={FIELD_STYLE}
+                                        />
+                                    </div>
                                 </label>
                                 {seats.seatPriceCents ? (
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
