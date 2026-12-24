@@ -1,4 +1,7 @@
-import { EVENT_SOURCE_FAILURE_METADATA_KEY } from '@ever-works/contracts';
+import {
+    EVENT_SOURCE_FAILURE_METADATA_KEY,
+    EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY,
+} from '@ever-works/contracts';
 import type { Repository } from 'typeorm';
 import type { UserPluginEntity } from '../entities/user-plugin.entity';
 
@@ -51,5 +54,6 @@ export async function changeUserPluginMetadata(
 export function metadataFromRequest(metadata: Metadata): Metadata {
     const fromRequest = { ...metadata };
     delete fromRequest[EVENT_SOURCE_FAILURE_METADATA_KEY];
+    delete fromRequest[EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY];
     return fromRequest;
 }
