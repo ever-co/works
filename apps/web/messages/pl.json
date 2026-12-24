@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "Repozytorium strony {repository} nie należy do tego Work, więc nic w nim nie zapisano. Zmień nazwę tego repozytorium lub przenieś je na GitHubie albo utwórz ten Work ponownie pod inną nazwą, a potem uruchom go jeszcze raz.",
+            "taken": "Repozytorium strony {repository} już istnieje i nie zawiera niczego utworzonego dla tego Work, więc nic w nim nie zapisano. Zmień nazwę tego repozytorium lub przenieś je na GitHubie albo utwórz ten Work ponownie pod inną nazwą, a potem uruchom go jeszcze raz.",
+            "shared": "Repozytorium strony {repository} jest też stroną innego Work, więc nic w nim nie zapisano. Usuń tamten Work, jeśli jest Twój, albo utwórz ten Work ponownie pod inną nazwą, a potem uruchom go jeszcze raz.",
+            "renamed": "GitHub przekierowuje repozytorium strony {repository} do repozytorium, którego nazwę zmieniono lub które przeniesiono, a ten Work nie ma zapisu, że je utworzył, więc nic w nim nie zapisano. Jeśli to repozytorium jest stroną tego Work, zmień jego nazwę lub przenieś je z powrotem do {repository}, a potem uruchom ten Work jeszcze raz. W przeciwnym razie utwórz ten Work ponownie pod inną nazwą, a potem uruchom go jeszcze raz.",
+            "checkFailed": "Nie udało się sprawdzić repozytorium strony {repository}, więc nic w nim nie zapisano. Spróbuj ponownie za kilka minut."
+        },
         "errors": {
             "unauthorized": "Nie masz uprawnień do wykonania tej akcji",
             "unauthorizedLogin": "Brak autoryzacji: Zaloguj się ponownie.",

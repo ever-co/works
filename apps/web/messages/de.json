@@ -15860,6 +15860,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "Das Repository der Website {repository} gehört nicht zu diesem Work, daher wurde nichts hineingeschrieben. Benennen Sie das Repository auf GitHub um oder verschieben Sie es, oder erstellen Sie dieses Work unter einem anderen Namen neu, und führen Sie es dann erneut aus.",
+            "taken": "Das Repository der Website {repository} existiert bereits und enthält nichts, was für dieses Work erstellt wurde, daher wurde nichts hineingeschrieben. Benennen Sie das Repository auf GitHub um oder verschieben Sie es, oder erstellen Sie dieses Work unter einem anderen Namen neu, und führen Sie es dann erneut aus.",
+            "shared": "Das Repository der Website {repository} ist auch die Website eines anderen Works, daher wurde nichts hineingeschrieben. Löschen Sie das andere Work, wenn es Ihnen gehört, oder erstellen Sie dieses Work unter einem anderen Namen neu, und führen Sie es dann erneut aus.",
+            "renamed": "GitHub leitet das Repository der Website {repository} an ein umbenanntes oder verschobenes Repository weiter, und dieses Work hat keinen Eintrag, dass es dieses erstellt hat, daher wurde nichts hineingeschrieben. Wenn dieses Repository die Website dieses Works ist, benennen Sie es zurück in {repository} um oder verschieben Sie es dorthin zurück, und führen Sie dieses Work dann erneut aus. Andernfalls erstellen Sie dieses Work unter einem anderen Namen neu und führen Sie es dann erneut aus.",
+            "checkFailed": "Das Repository der Website {repository} konnte nicht geprüft werden, daher wurde nichts hineingeschrieben. Versuchen Sie es in ein paar Minuten erneut."
+        },
         "errors": {
             "unauthorized": "Sie sind nicht berechtigt, diese Aktion auszuführen",
             "unauthorizedLogin": "Nicht autorisiert: Bitte melden Sie sich erneut an.",

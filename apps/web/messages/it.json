@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "Il repository del sito web {repository} non appartiene a questo Work, quindi non vi è stato scritto nulla. Rinomina o sposta quel repository su GitHub, oppure crea di nuovo questo Work con un altro nome, poi eseguilo di nuovo.",
+            "taken": "Il repository del sito web {repository} esiste già e non contiene nulla creato per questo Work, quindi non vi è stato scritto nulla. Rinomina o sposta quel repository su GitHub, oppure crea di nuovo questo Work con un altro nome, poi eseguilo di nuovo.",
+            "shared": "Il repository del sito web {repository} è anche il sito web di un altro Work, quindi non vi è stato scritto nulla. Elimina l’altro Work se è tuo, oppure crea di nuovo questo Work con un altro nome, poi eseguilo di nuovo.",
+            "renamed": "GitHub inoltra il repository del sito web {repository} a un repository rinominato o spostato, e questo Work non ha traccia di averlo creato, quindi non vi è stato scritto nulla. Se quel repository è il sito web di questo Work, rinominalo o spostalo di nuovo in {repository}, poi esegui di nuovo questo Work. Altrimenti, crea di nuovo questo Work con un altro nome, poi eseguilo di nuovo.",
+            "checkFailed": "Non è stato possibile verificare il repository del sito web {repository}, quindi non vi è stato scritto nulla. Riprova tra qualche minuto."
+        },
         "errors": {
             "unauthorized": "Non sei autorizzato a eseguire questa azione",
             "unauthorizedLogin": "Non autorizzato: Accedi di nuovo.",

@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "{repository} 웹사이트 저장소는 이 Work의 것이 아니어서 아무것도 쓰지 않았습니다. GitHub에서 해당 저장소의 이름을 바꾸거나 옮기거나, 이 Work를 다른 이름으로 다시 만든 다음 다시 실행하세요.",
+            "taken": "{repository} 웹사이트 저장소가 이미 있고 이 Work를 위해 만든 내용이 없어서 아무것도 쓰지 않았습니다. GitHub에서 해당 저장소의 이름을 바꾸거나 옮기거나, 이 Work를 다른 이름으로 다시 만든 다음 다시 실행하세요.",
+            "shared": "{repository} 웹사이트 저장소는 다른 Work의 웹사이트이기도 해서 아무것도 쓰지 않았습니다. 다른 Work가 내 것이면 삭제하거나, 이 Work를 다른 이름으로 다시 만든 다음 다시 실행하세요.",
+            "renamed": "GitHub가 {repository} 웹사이트 저장소를 이름이 바뀌었거나 옮겨진 저장소로 연결하고 있고, 이 Work에는 그 저장소를 만든 기록이 없어서 아무것도 쓰지 않았습니다. 그 저장소가 이 Work의 웹사이트라면 이름을 바꾸거나 옮겨서 {repository}(으)로 되돌린 다음 이 Work를 다시 실행하세요. 그렇지 않다면 이 Work를 다른 이름으로 다시 만든 다음 다시 실행하세요.",
+            "checkFailed": "{repository} 웹사이트 저장소를 확인할 수 없어서 아무것도 쓰지 않았습니다. 몇 분 후에 다시 시도하세요."
+        },
         "errors": {
             "unauthorized": "이 작업을 수행할 권한이 없습니다",
             "unauthorizedLogin": "승인되지 않음: 다시 로그인하세요.",

@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "O repositório do site {repository} não é deste Work, por isso nada foi gravado nele. Renomeie ou mova esse repositório no GitHub, ou crie este Work de novo com outro nome e execute-o novamente.",
+            "taken": "O repositório do site {repository} já existe e não contém nada criado para este Work, por isso nada foi gravado nele. Renomeie ou mova esse repositório no GitHub, ou crie este Work de novo com outro nome e execute-o novamente.",
+            "shared": "O repositório do site {repository} também é o site de outro Work, por isso nada foi gravado nele. Exclua o outro Work se ele for seu, ou crie este Work de novo com outro nome e execute-o novamente.",
+            "renamed": "O GitHub redireciona o repositório do site {repository} para um repositório renomeado ou movido, e este Work não tem registro de tê-lo criado, por isso nada foi gravado nele. Se esse repositório for o site deste Work, renomeie-o ou mova-o de volta para {repository} e execute este Work novamente. Caso contrário, crie este Work de novo com outro nome e execute-o novamente.",
+            "checkFailed": "Não foi possível verificar o repositório do site {repository}, por isso nada foi gravado nele. Tente novamente em alguns minutos."
+        },
         "errors": {
             "unauthorized": "Você não está autorizado a realizar esta ação",
             "unauthorizedLogin": "Não autorizado: Faça login novamente.",

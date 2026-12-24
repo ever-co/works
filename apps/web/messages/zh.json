@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "网站仓库 {repository} 不属于此 Work，因此没有向其中写入任何内容。请在 GitHub 上重命名或移动该仓库，或者用其他名称重新创建此 Work，然后再次运行。",
+            "taken": "网站仓库 {repository} 已存在，且其中没有为此 Work 创建的任何内容，因此没有向其中写入任何内容。请在 GitHub 上重命名或移动该仓库，或者用其他名称重新创建此 Work，然后再次运行。",
+            "shared": "网站仓库 {repository} 也是另一个 Work 的网站，因此没有向其中写入任何内容。如果另一个 Work 是您的，请将其删除，或者用其他名称重新创建此 Work，然后再次运行。",
+            "renamed": "GitHub 将网站仓库 {repository} 转发到一个已被重命名或移动的仓库，而此 Work 没有创建该仓库的记录，因此没有向其中写入任何内容。如果该仓库是此 Work 的网站，请将其重命名或移回 {repository}，然后再次运行此 Work。否则，请用其他名称重新创建此 Work，然后再次运行。",
+            "checkFailed": "无法检查网站仓库 {repository}，因此没有向其中写入任何内容。请过几分钟再试。"
+        },
         "errors": {
             "unauthorized": "您无权执行此操作",
             "unauthorizedLogin": "未授权：请重新登录。",

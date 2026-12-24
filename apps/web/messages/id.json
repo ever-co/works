@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "Repositori situs web {repository} bukan milik Work ini, jadi tidak ada yang ditulis ke dalamnya. Ganti nama atau pindahkan repositori itu di GitHub, atau buat ulang Work ini dengan nama lain, lalu jalankan lagi.",
+            "taken": "Repositori situs web {repository} sudah ada dan tidak berisi apa pun yang dibuat untuk Work ini, jadi tidak ada yang ditulis ke dalamnya. Ganti nama atau pindahkan repositori itu di GitHub, atau buat ulang Work ini dengan nama lain, lalu jalankan lagi.",
+            "shared": "Repositori situs web {repository} juga merupakan situs web Work lain, jadi tidak ada yang ditulis ke dalamnya. Hapus Work lain itu jika milik Anda, atau buat ulang Work ini dengan nama lain, lalu jalankan lagi.",
+            "renamed": "GitHub meneruskan repositori situs web {repository} ke repositori yang telah diganti namanya atau dipindahkan, dan Work ini tidak punya catatan telah membuatnya, jadi tidak ada yang ditulis ke dalamnya. Jika repositori itu adalah situs web Work ini, ganti nama atau pindahkan kembali menjadi {repository}, lalu jalankan Work ini lagi. Jika tidak, buat ulang Work ini dengan nama lain, lalu jalankan lagi.",
+            "checkFailed": "Repositori situs web {repository} tidak dapat diperiksa, jadi tidak ada yang ditulis ke dalamnya. Coba lagi dalam beberapa menit."
+        },
         "errors": {
             "unauthorized": "Anda tidak berwenang untuk melakukan tindakan ini",
             "unauthorizedLogin": "Tidak berwenang: Silakan masuk lagi.",

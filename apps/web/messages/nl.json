@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "De repository van de website {repository} hoort niet bij dit Work, dus er is niets in geschreven. Geef die repository op GitHub een andere naam of verplaats hem, of maak dit Work opnieuw aan onder een andere naam, en voer het daarna opnieuw uit.",
+            "taken": "De repository van de website {repository} bestaat al en bevat niets dat voor dit Work is gemaakt, dus er is niets in geschreven. Geef die repository op GitHub een andere naam of verplaats hem, of maak dit Work opnieuw aan onder een andere naam, en voer het daarna opnieuw uit.",
+            "shared": "De repository van de website {repository} is ook de website van een ander Work, dus er is niets in geschreven. Verwijder het andere Work als het van jou is, of maak dit Work opnieuw aan onder een andere naam, en voer het daarna opnieuw uit.",
+            "renamed": "GitHub stuurt de repository van de website {repository} door naar een repository die een andere naam kreeg of verplaatst is, en dit Work heeft geen gegevens dat het die heeft aangemaakt, dus er is niets in geschreven. Als die repository de website van dit Work is, geef hem dan weer de naam {repository} of verplaats hem daarheen terug, en voer dit Work daarna opnieuw uit. Maak anders dit Work opnieuw aan onder een andere naam, en voer het daarna opnieuw uit.",
+            "checkFailed": "De repository van de website {repository} kon niet worden gecontroleerd, dus er is niets in geschreven. Probeer het over een paar minuten opnieuw."
+        },
         "errors": {
             "unauthorized": "Je bent niet geautoriseerd om deze actie uit te voeren",
             "unauthorizedLogin": "Niet geautoriseerd: log opnieuw in.",

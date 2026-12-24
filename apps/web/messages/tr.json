@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "{repository} web sitesi deposu bu Work’e ait değil, bu yüzden içine hiçbir şey yazılmadı. GitHub’da bu deponun adını değiştirin veya taşıyın ya da bu Work’ü başka bir adla yeniden oluşturun, ardından tekrar çalıştırın.",
+            "taken": "{repository} web sitesi deposu zaten var ve bu Work için oluşturulmuş hiçbir şey içermiyor, bu yüzden içine hiçbir şey yazılmadı. GitHub’da bu deponun adını değiştirin veya taşıyın ya da bu Work’ü başka bir adla yeniden oluşturun, ardından tekrar çalıştırın.",
+            "shared": "{repository} web sitesi deposu aynı zamanda başka bir Work’ün web sitesi, bu yüzden içine hiçbir şey yazılmadı. Size aitse diğer Work’ü silin ya da bu Work’ü başka bir adla yeniden oluşturun, ardından tekrar çalıştırın.",
+            "renamed": "GitHub, {repository} web sitesi deposunu adı değiştirilmiş veya taşınmış bir depoya yönlendiriyor ve bu Work’ün onu oluşturduğuna dair bir kaydı yok, bu yüzden içine hiçbir şey yazılmadı. O depo bu Work’ün web sitesiyse adını değiştirerek veya taşıyarak onu yeniden {repository} yapın, ardından bu Work’ü tekrar çalıştırın. Değilse bu Work’ü başka bir adla yeniden oluşturun, ardından tekrar çalıştırın.",
+            "checkFailed": "{repository} web sitesi deposu kontrol edilemedi, bu yüzden içine hiçbir şey yazılmadı. Birkaç dakika sonra tekrar deneyin."
+        },
         "errors": {
             "unauthorized": "Bu eylemi gerçekleştirmek için yetkiniz yok",
             "unauthorizedLogin": "Yetkisiz: Lütfen tekrar oturum açın.",

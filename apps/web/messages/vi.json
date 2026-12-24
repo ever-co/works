@@ -15861,6 +15861,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "Kho mã của trang web {repository} không thuộc về Work này, nên không có gì được ghi vào đó. Hãy đổi tên hoặc di chuyển kho mã đó trên GitHub, hoặc tạo lại Work này với tên khác, rồi chạy lại.",
+            "taken": "Kho mã của trang web {repository} đã tồn tại và không chứa gì được tạo cho Work này, nên không có gì được ghi vào đó. Hãy đổi tên hoặc di chuyển kho mã đó trên GitHub, hoặc tạo lại Work này với tên khác, rồi chạy lại.",
+            "shared": "Kho mã của trang web {repository} cũng là trang web của một Work khác, nên không có gì được ghi vào đó. Hãy xóa Work kia nếu nó là của bạn, hoặc tạo lại Work này với tên khác, rồi chạy lại.",
+            "renamed": "GitHub chuyển hướng kho mã của trang web {repository} sang một kho mã đã được đổi tên hoặc di chuyển, và Work này không có ghi nhận nào về việc đã tạo kho mã đó, nên không có gì được ghi vào đó. Nếu kho mã đó là trang web của Work này, hãy đổi tên hoặc di chuyển nó trở lại thành {repository}, rồi chạy lại Work này. Nếu không, hãy tạo lại Work này với tên khác, rồi chạy lại.",
+            "checkFailed": "Không thể kiểm tra kho mã của trang web {repository}, nên không có gì được ghi vào đó. Hãy thử lại sau vài phút."
+        },
         "errors": {
             "unauthorized": "Bạn không được phép thực hiện hành động này",
             "unauthorizedLogin": "Không được phép: Vui lòng đăng nhập lại.",

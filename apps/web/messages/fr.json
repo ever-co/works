@@ -15860,6 +15860,13 @@
         }
     },
     "api": {
+        "websiteRepositoryRefusals": {
+            "notOwned": "Le dépôt du site web {repository} n’appartient pas à ce Work, donc rien n’y a été écrit. Renommez ou déplacez ce dépôt sur GitHub, ou recréez ce Work sous un autre nom, puis relancez-le.",
+            "taken": "Le dépôt du site web {repository} existe déjà et ne contient rien de créé pour ce Work, donc rien n’y a été écrit. Renommez ou déplacez ce dépôt sur GitHub, ou recréez ce Work sous un autre nom, puis relancez-le.",
+            "shared": "Le dépôt du site web {repository} est aussi le site web d’un autre Work, donc rien n’y a été écrit. Supprimez l’autre Work s’il vous appartient, ou recréez ce Work sous un autre nom, puis relancez-le.",
+            "renamed": "GitHub redirige le dépôt du site web {repository} vers un dépôt renommé ou déplacé, et ce Work n’a aucune trace de sa création, donc rien n’y a été écrit. Si ce dépôt est le site web de ce Work, renommez-le ou déplacez-le pour qu’il redevienne {repository}, puis relancez ce Work. Sinon, recréez ce Work sous un autre nom, puis relancez-le.",
+            "checkFailed": "Le dépôt du site web {repository} n’a pas pu être vérifié, donc rien n’y a été écrit. Réessayez dans quelques minutes."
+        },
         "errors": {
             "unauthorized": "Vous n'êtes pas autorisé à effectuer cette action",
             "unauthorizedLogin": "Non autorisé : Veuillez vous reconnecter.",
