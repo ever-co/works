@@ -243,15 +243,23 @@ input: {
     slug?: string;                           // path ("brand/voice.md") or id; left out: the list
 }
 output:
-    | { slug: string; title: string; status: string; body: string; note?: string }
+    | { slug: string; title: string; decision?: string; body: string; note?: string }
     | { message: string; documents: { title: string; path: string }[] };
 ```
 
-Without a path, or with one that does not exist, the answer names the active and draft documents of the Work: title and path, at most 50, the last changed first. The message says how many there are. A body is cut at 20,000 characters, and `note` then says so and gives the full length.
+Without a path, or with one that does not exist, the answer names the documents of the Work it may read: title and path, at most 50, the last changed first. The message says how many there are. A body is cut at 20,000 characters, and `note` then says so and gives the full length. `decision` is the state of a decision, so a superseded one is not taken for what holds today.
+
+It reads the documents that may also be added to a prompt: accepted, active, and not replaced by a merged one. The path of another document gets one sentence with the reason: it waits for review, is a draft, is archived, or was replaced.
 
 **Side-effects**: none.
 
-**Permission gate**: only documents of the Work the Agent belongs to, and only while the person the run belongs to may view that Work. This is checked on every call, by the service the Knowledge base page uses. An Agent without a Work keeps the tool and is told that there are no documents to read. Documents a Work inherits from its organization are not included.
+**Permission gate**: only documents of the Work the Agent belongs to, and only while the person the run belongs to may view that Work. This is checked on every call, by the service the Knowledge base page uses. An Agent without a Work keeps the tool and is told that there are no documents to read. The same holds, each with its own sentence:
+
+- in a Task that is not part of the Agent's Work, and in a run that helps with such a Task,
+- when the Work of the Task could not be read,
+- in a run on an App Work.
+
+Documents a Work inherits from its organization are not included.
 
 A document is text written by people. Like every tool result, it reaches the model inside a fenced block that is marked as data, see [`security-agents-skills-tasks.md` §3](./security-agents-skills-tasks.md).
 
