@@ -132,6 +132,8 @@ async function buildCLI() {
         bin: {
             works: './cli.js',
             'ever-works': './cli.js',
+            // `pnpm dlx ever-works-cli` needs a command named like the package once there is more than one.
+            'ever-works-cli': './cli.js',
         },
         main: './cli.js',
         files: ['cli.js', 'README.md', 'LICENSE'],
