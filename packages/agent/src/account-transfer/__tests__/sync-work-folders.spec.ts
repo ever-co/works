@@ -33,6 +33,30 @@ describe('syncWorkFolders', () => {
         ]);
     });
 
+    it('chooses the same Work on a server whose language orders text another way', () => {
+        const reversed = jest.spyOn(String.prototype, 'localeCompare').mockImplementation(function (
+            this: string,
+            other: string,
+        ) {
+            if (this < other) {
+                return 1;
+            }
+            if (this > other) {
+                return -1;
+            }
+            return 0;
+        });
+
+        try {
+            expect(syncWorkFolders([personal, club], noEarlierFolder)).toEqual([
+                ['works-by-owner', 'octocat', 'garden-tools'],
+                ['works', 'garden-tools'],
+            ]);
+        } finally {
+            reversed.mockRestore();
+        }
+    });
+
     it('chooses by owner when the Work of the earlier folder moved to another owner', () => {
         const moved = { slug: 'garden-tools', owner: 'allotments' };
 

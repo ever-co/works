@@ -54,8 +54,19 @@ function folderHolder(group: readonly SyncedWork[], earlierOwner: string | null)
             return earlierHolder;
         }
     }
-    const byOwner = [...group].sort((a, b) => ownerKey(a).localeCompare(ownerKey(b)));
+    const byOwner = [...group].sort((a, b) => compareCodeUnits(ownerKey(a), ownerKey(b)));
     return byOwner[0];
+}
+
+/** Orders two texts by their code units, the same on every server whatever its language. */
+function compareCodeUnits(a: string, b: string): number {
+    if (a < b) {
+        return -1;
+    }
+    if (a > b) {
+        return 1;
+    }
+    return 0;
 }
 
 function ownerKey(work: SyncedWork): string {
