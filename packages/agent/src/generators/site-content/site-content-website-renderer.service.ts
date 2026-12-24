@@ -110,11 +110,11 @@ export function buildReadsDataRepository(
  * repository, in the files the `web` template reads.
  *
  * Why after the sync: the website repository is replaced from its template
- * on every generation and every template update (`BranchSyncService`
+ * when a run creates it and on every template update (`BranchSyncService`
  * force-pushes), and the `web` template reads nothing from the data
  * repository. So the data repository holds the content (posts as items,
  * copy in `site.yml`) and this renders it into the template's default
- * branch each time that branch has just been reset.
+ * branch after each run, on top of what that branch holds.
  *
  * Callers {@link prepare} BEFORE the sync and {@link apply} after it, so a
  * broken `site.yml` or post fails the run while the website still shows its
