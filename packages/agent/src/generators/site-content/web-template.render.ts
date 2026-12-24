@@ -120,10 +120,10 @@ export function renderSiteConfigLiteral(
 }
 
 /**
- * The template's `site.config.ts` with its `siteConfig` literal replaced and
- * everything before it (the `SiteConfig` interfaces) kept as the template
- * ships it. Throws when the file does not have the expected shape (the
- * literal declared once and closing the file), rather than guessing.
+ * The template's `site.config.ts` with its `siteConfig` literal replaced, everything before it
+ * (the `SiteConfig` interfaces) kept as the template ships it, and anything after it (a line its
+ * owner added) kept as it is. Throws when the file does not have the expected shape (the literal
+ * declared, and closed by a brace this can find), rather than guessing.
  */
 export function renderSiteConfigSource(
     source: string,
@@ -136,14 +136,133 @@ export function renderSiteConfigSource(
             `${WEB_TEMPLATE_SITE_CONFIG_PATH} has no "export const siteConfig: SiteConfig = {" declaration`,
         );
     }
-    const end = source.lastIndexOf('};');
-    if (end < match.index || source.slice(end + 2).trim() !== '') {
+    const open = match.index + match[0].length - 1;
+    const close = closingBraceOf(source, open);
+    if (close < 0) {
         throw new Error(
-            `${WEB_TEMPLATE_SITE_CONFIG_PATH} does not end with the siteConfig literal`,
+            `${WEB_TEMPLATE_SITE_CONFIG_PATH} has a siteConfig literal whose end cannot be found`,
         );
     }
     const features = detectWebTemplateFeatures(source.slice(0, match.index));
-    return `${source.slice(0, match.index)}${renderSiteConfigLiteral(site, features, options)}\n`;
+    const literal = renderSiteConfigLiteral(site, features, options);
+    const after = afterLiteral(source, close);
+    if (after.trim() === '') {
+        return `${source.slice(0, match.index)}${literal}\n`;
+    }
+    return `${source.slice(0, match.index)}${literal}${after}`;
+}
+
+/** What follows the literal closing at `close`, its own `;` left out. */
+function afterLiteral(source: string, close: number): string {
+    const rest = source.slice(close + 1);
+    if (rest.startsWith(';')) {
+        return rest.slice(1);
+    }
+    return rest;
+}
+
+/**
+ * Index of the `}` closing the object literal that opens at `open`, or -1 when the text cannot
+ * be followed that far. Strings, template literals (their `${}` parts included) and comments
+ * are skipped.
+ */
+function closingBraceOf(source: string, open: number): number {
+    let depth = 0;
+    let index = open;
+    while (index < source.length) {
+        const skipTo = endOfSkippedText(source, index);
+        if (skipTo === -1) {
+            return -1;
+        }
+        if (skipTo > index) {
+            index = skipTo;
+            continue;
+        }
+        const char = source[index];
+        if (char === '{') {
+            depth += 1;
+        }
+        if (char === '}') {
+            depth -= 1;
+        }
+        if (depth === 0) {
+            return index;
+        }
+        index += 1;
+    }
+    return -1;
+}
+
+/**
+ * Where a string, template literal or comment starting at `index` ends (the index after it),
+ * `index` itself when none starts there, or -1 when one starts and is never closed.
+ */
+function endOfSkippedText(source: string, index: number): number {
+    const char = source[index];
+    if (char === '`') {
+        return endOfTemplateLiteral(source, index);
+    }
+    if (char === '"' || char === "'") {
+        return endOfQuotedString(source, index);
+    }
+    if (source.startsWith('//', index)) {
+        return endOfMarker(source, '\n', index + 2, 0);
+    }
+    if (source.startsWith('/*', index)) {
+        return endOfMarker(source, '*/', index + 2, 2);
+    }
+    return index;
+}
+
+function endOfMarker(source: string, marker: string, from: number, length: number): number {
+    const found = source.indexOf(marker, from);
+    if (found < 0) {
+        return -1;
+    }
+    return found + length;
+}
+
+function endOfTemplateLiteral(source: string, start: number): number {
+    let index = start + 1;
+    while (index < source.length) {
+        if (source[index] === '\\') {
+            index += 2;
+            continue;
+        }
+        if (source[index] === '`') {
+            return index + 1;
+        }
+        if (source.startsWith('${', index)) {
+            const close = closingBraceOf(source, index + 1);
+            if (close < 0) {
+                return -1;
+            }
+            index = close + 1;
+            continue;
+        }
+        index += 1;
+    }
+    return -1;
+}
+
+function endOfQuotedString(source: string, start: number): number {
+    const quote = source[start];
+    let index = start + 1;
+    while (index < source.length) {
+        const char = source[index];
+        if (char === '\\') {
+            index += 2;
+            continue;
+        }
+        if (char === quote) {
+            return index + 1;
+        }
+        if (char === '\n') {
+            return -1;
+        }
+        index += 1;
+    }
+    return -1;
 }
 
 /** `value` with every `{ href: '/pages' }` link pointed at {@link PAGES_INDEX_FALLBACK_HREF}. */

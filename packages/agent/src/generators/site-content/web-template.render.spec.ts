@@ -102,13 +102,48 @@ describe('web template rendering', () => {
             ]);
         });
 
-        it('refuses a file that does not end with the literal, rather than guessing', () => {
+        it('refuses a file without the literal, rather than guessing', () => {
             expect(() => renderSiteConfigSource('export const other = 1;\n', site)).toThrow(
                 /no "export const siteConfig/,
             );
-            expect(() =>
-                renderSiteConfigSource(`${TEMPLATE_SITE_CONFIG}\nexport const extra = 1;\n`, site),
-            ).toThrow(/does not end with the siteConfig literal/);
+        });
+
+        it('keeps what its owner added after the literal, and replaces only the literal', () => {
+            const ownLines = '\nexport const extra = 1;\n// opening hours: see the footer\n';
+            const out = renderSiteConfigSource(
+                `${TEMPLATE_SITE_CONFIG.trimEnd()}${ownLines}`,
+                site,
+            );
+
+            expect(out).toBe(`${rendered.trimEnd()}${ownLines}`);
+            expect(renderSiteConfigSource(out, site)).toBe(out);
+        });
+
+        it('finds the end of a literal holding braces in strings, template literals and comments', () => {
+            const literal = [
+                'export const siteConfig: SiteConfig = {',
+                '  name: "Rooted {beta}", // a } in a comment',
+                "  tagline: '}{',",
+                '  legal: `© ${new Date().getFullYear()} Rooted, ${{ a: "}" }.a}`,',
+                '  /* { */',
+                '};',
+            ].join('\n');
+            const out = renderSiteConfigSource(`${literal}\nexport const extra = 1;\n`, site);
+
+            expect(out).toContain('"name": "Rooted"');
+            expect(out).not.toContain('Rooted {beta}');
+            expect(out.endsWith('\nexport const extra = 1;\n')).toBe(true);
+        });
+
+        it('refuses a literal whose end it cannot follow', () => {
+            const unclosedTemplate = 'export const siteConfig: SiteConfig = { name: `${a} };\n';
+            expect(() => renderSiteConfigSource(unclosedTemplate, site)).toThrow(
+                /whose end cannot be found/,
+            );
+            const unclosed = 'export const siteConfig: SiteConfig = { name: "Rooted",\n';
+            expect(() => renderSiteConfigSource(unclosed, site)).toThrow(
+                /whose end cannot be found/,
+            );
         });
 
         it('is idempotent: rendering a rendered file gives the same file', () => {
