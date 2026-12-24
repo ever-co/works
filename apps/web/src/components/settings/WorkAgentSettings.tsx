@@ -234,6 +234,7 @@ export function WorkAgentSettings({
                     dryRun,
                 });
                 setInstruction('');
+                setDryRun(preferences.guardrails.dryRunByDefault);
                 router.refresh();
                 toast.success(t('toasts.goalQueued'));
             } catch (error) {

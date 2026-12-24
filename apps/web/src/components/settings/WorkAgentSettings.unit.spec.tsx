@@ -5,8 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkAgentPreferences } from '@/lib/api/work-agent';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 
-const { savePreferences, toastError } = vi.hoisted(() => ({
+const { savePreferences, queueRequest, toastError } = vi.hoisted(() => ({
     savePreferences: vi.fn(),
+    queueRequest: vi.fn(),
     toastError: vi.fn(),
 }));
 
@@ -16,7 +17,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/app/actions/settings/work-agent', () => ({
     cancelWorkBuildRequestAction: vi.fn(),
-    createWorkBuildRequestAction: vi.fn(),
+    createWorkBuildRequestAction: queueRequest,
     updateWorkAgentPreferencesAction: savePreferences,
 }));
 vi.mock('@/components/anonymous/AccountRequiredNote', () => ({ AccountRequiredNote: () => null }));
@@ -344,5 +345,61 @@ describe('WorkAgentSettings while the page refreshes', () => {
 
         refresh({ guardrails: { ...guardrails, maxWorksPerRun: 5 } });
         expect(control('maxWorksPerRun')).toHaveDisplayValue('5');
+    });
+});
+
+describe('WorkAgentSettings build request', () => {
+    const TEXT = 'Add a page about the opening hours.';
+
+    function openRequest() {
+        const guardrails = { ...PREFERENCES.guardrails, dryRunByDefault: true };
+        const view = render(page('en', { ...PREFERENCES, guardrails }));
+        const {
+            fields,
+            actions,
+            queue: texts,
+        } = (localeMessages('en') as any).dashboard.settings.workAgent;
+        const dryRun = screen.getByLabelText(fields.dryRunThisGoal);
+        const text = screen.getByPlaceholderText(texts.placeholder);
+        const queue = async () => {
+            fireEvent.change(text, { target: { value: TEXT } });
+            const button = screen.getByRole('button', { name: actions.preparePlan });
+            await userEvent.click(button);
+        };
+        const refresh = () =>
+            view.rerender(page('en', { ...PREFERENCES, guardrails: { ...guardrails } }));
+        return { dryRun, text, queue, refresh };
+    }
+
+    beforeEach(() => {
+        queueRequest.mockReset();
+    });
+    afterEach(cleanup);
+
+    it('goes back to a dry run once a request without one is queued', async () => {
+        const { dryRun, text, queue, refresh } = openRequest();
+        await userEvent.click(dryRun);
+
+        await queue();
+        refresh();
+        expect(queueRequest).toHaveBeenLastCalledWith({ instruction: TEXT, dryRun: false });
+        expect(text).toHaveDisplayValue('');
+        expect(dryRun).toBeChecked();
+
+        await queue();
+        expect(queueRequest).toHaveBeenLastCalledWith({ instruction: TEXT, dryRun: true });
+    });
+
+    it('keeps the text and the switch when the request fails', async () => {
+        queueRequest.mockRejectedValue(new Error('Not now'));
+        const { dryRun, text, queue, refresh } = openRequest();
+        await userEvent.click(dryRun);
+
+        await queue();
+        refresh();
+
+        expect(toastError).toHaveBeenLastCalledWith('Not now');
+        expect(text).toHaveDisplayValue(TEXT);
+        expect(dryRun).not.toBeChecked();
     });
 });
