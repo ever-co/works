@@ -28,7 +28,7 @@ interface NumberDraftOptions {
     staysInside?: boolean;
     /** The field takes no decimals. */
     isWhole?: boolean;
-    /** Which numbers the field can take. An unclear `1.234` with one possible reading is clear. */
+    /** Which numbers the field can take. `1.234` is the thousand where 1.234 is not one of them. */
     isPossible?: (value: number) => boolean;
     onEdit?: (text: string, typed: TypedNumber) => void;
 }

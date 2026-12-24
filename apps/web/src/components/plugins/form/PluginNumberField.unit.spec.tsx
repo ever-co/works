@@ -121,6 +121,16 @@ describe('PluginNumberField', () => {
         expect(screen.queryByTestId('number-choice')).toBeNull();
     });
 
+    it('asks about 1.000 where only the 1 is inside the limits', async () => {
+        const { onChange, type } = openField('de', SCALE);
+
+        await type('1.000');
+        await userEvent.tab();
+
+        expect(onChange).toHaveBeenLastCalledWith(new UnreadableNumber('1.000'));
+        expect(screen.getByTestId('number-choice')).toBeInTheDocument();
+    });
+
     it.each([
         [BUDGET, '$'],
         [BUDGET, '-'],

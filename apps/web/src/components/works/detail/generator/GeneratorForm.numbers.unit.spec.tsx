@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { toast } from 'sonner';
@@ -99,6 +99,21 @@ describe('GeneratorForm: the numbers of the pipeline', () => {
 
         await waitFor(() => expect(generateItems).toHaveBeenCalledTimes(1));
         expect(sentConfig()).toEqual({ budget: 2.5, items: 50 });
+    });
+
+    it('sends no budget of 1 for 1.000, asks and names the limits for the thousand', async () => {
+        await typeInto('Budget', '1.000');
+        await send();
+        expect(generateItems).not.toHaveBeenCalled();
+
+        const question = within(screen.getByTestId('number-choice'));
+        await userEvent.click(question.getByText('1000'));
+        await send();
+
+        expect(generateItems).not.toHaveBeenCalled();
+        const budget = screen.getByRole<HTMLInputElement>('textbox', { name: 'Budget' });
+        const limits = 'Budget: Geben Sie einen Wert von 1 bis 500 ein';
+        expect(budget.validationMessage).toBe(limits);
     });
 
     it('leaves an emptied number to the pipeline', async () => {

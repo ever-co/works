@@ -217,7 +217,7 @@ describe('withPossibleReading', () => {
 
     it.each([
         ['both readings', upTo(5000), { kind: 'unclear', choices: [1234, 1.234] }],
-        ['the smaller one', upTo(100), { kind: 'number', value: 1.234 }],
+        ['the smaller one', upTo(100), { kind: 'unclear', choices: [1234, 1.234] }],
         ['whole numbers', Number.isInteger, { kind: 'number', value: 1234 }],
         ['neither', upTo(1), { kind: 'number', value: 1234 }],
     ])('reads 1.234 where a field can take %s', (_, isPossible, expected) => {
