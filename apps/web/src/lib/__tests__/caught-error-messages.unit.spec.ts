@@ -47,10 +47,8 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/ideas/AssignIdeaAgentDialog.tsx': 2,
     'components/ideas/IdeaDetailClient.tsx': 3,
     'components/inbox/InboxReplyComposer.tsx': 1,
-    'components/kb/workbench/KbDocumentContextMenu.tsx': 2,
     'components/kb/workbench/KbGitHistoryModal.tsx': 2,
     'components/kb/workbench/KbOriginalsPanel.tsx': 2,
-    'components/kb/workbench/KbTreePanel.tsx': 1,
     'components/kb/workbench/WorkbenchUploadCoordinator.tsx': 2,
     'components/meetings/MeetingDetailClient.tsx': 4,
     'components/meetings/MeetingForm.tsx': 1,
@@ -64,7 +62,7 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/organizations/RegisterCompanyDialog.tsx': 1,
     'components/organizations/UpgradeOrCreateDialog.tsx': 3,
     'components/plugins/form/GithubPackagesOAuthButton.tsx': 1,
-    'components/plugins/form/GithubRepoWidgets.tsx': 2,
+    'components/plugins/form/GithubRepoWidgets.tsx': 1,
     'components/settings/McpConnectionsClient.tsx': 1,
     'components/settings/WorkAgentSettings.tsx': 7,
     'components/settings/notifications/NotificationMatrix.tsx': 1,
@@ -75,7 +73,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/works/detail/deploy/RuntimeEnvManagement.tsx': 1,
     'components/works/detail/deploy/SubdomainManagement.tsx': 1,
     'components/works/detail/items/ItemImportWizard.tsx': 3,
-    'components/works/detail/items/ItemsExportButton.tsx': 1,
     'components/works/detail/kb/KbAddDocModal.tsx': 1,
     'components/works/detail/kb/KbCitationHover.tsx': 1,
     'components/works/detail/kb/KbClassifyModal.tsx': 1,
@@ -143,8 +140,15 @@ function instanceofErrorSubject(node: ts.ConditionalExpression): ts.Identifier |
     return ts.isIdentifier(subject) ? subject : null;
 }
 
+/** Parsing takes nearly all the time of this check, so a file that cannot hold a place is not parsed. */
+function mayReadCaughtMessage(source: string): boolean {
+    const catchesAnError = source.includes('catch') || source.includes('instanceof');
+    return catchesAnError && source.includes('message');
+}
+
 /** The 1-based lines where `source` reads `.message` on a caught error. */
 function caughtErrorMessageLines(source: string, fileName: string): number[] {
+    if (!mayReadCaughtMessage(source)) return [];
     const kind = fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
     const file = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, kind);
     const places = new Map<number, number>();

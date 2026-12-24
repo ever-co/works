@@ -79,21 +79,21 @@ export interface QdrantClientPort {
 			}>;
 		}
 	): Promise<unknown>;
-	search(
+	query(
 		collectionName: string,
 		params: {
-			vector: number[];
+			query: number[];
 			limit: number;
 			filter?: QdrantFilter;
 			with_payload?: boolean;
 		}
-	): Promise<
-		Array<{
+	): Promise<{
+		points: Array<{
 			id: string | number;
 			score: number;
 			payload?: Record<string, unknown> | null;
-		}>
-	>;
+		}>;
+	}>;
 	delete(collectionName: string, params: { filter: QdrantFilter; wait?: boolean }): Promise<unknown>;
 }
 
@@ -355,12 +355,13 @@ export class QdrantPlugin extends BaseVectorStore {
 
 		let rawResults: Array<{ id: string | number; score: number; payload?: Record<string, unknown> | null }>;
 		try {
-			rawResults = await client.search(collection, {
-				vector: [...embedding],
+			const answer = await client.query(collection, {
+				query: [...embedding],
 				limit: input.topK,
 				filter: buildQdrantFilter(input.filter),
 				with_payload: true
 			});
+			rawResults = answer.points;
 		} catch (err) {
 			// A missing collection is the most common operator mistake →
 			// surface as `not-found` rather than `internal` so the facade

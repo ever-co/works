@@ -24,7 +24,7 @@ import {
 import type { Task, TaskExternalAuthor } from '../entities/task.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
-import { assertNoSecrets } from '../utils/secret-scan';
+import { assertTaskChatBody } from './task-chat-body';
 import { optionalTextWithoutNul } from '../utils/sanitize.util';
 import { AGENT_CHAT_REPLY_DISPATCHER, type AgentChatReplyDispatcher } from './task-dispatcher';
 import { RUN_STEERING_PORT, type RunSteeringPort } from './run-steering-port';
@@ -62,7 +62,6 @@ import { renderTaskThreadPost, taskThreadPost, type TaskThreadPost } from './tas
  * window, the API returns 403 (not 400) — the user IS authorized to
  * edit, just not anymore. Mirrors GitHub PR comment behavior.
  */
-const MAX_CHAT_BYTES = 16 * 1024;
 const EDIT_WINDOW_MS = 5 * 60_000;
 
 const MENTION_RE = /@([a-z0-9-]{1,80})\b/g;
@@ -842,18 +841,7 @@ export class TaskChatService {
     }
 
     private assertBody(body: string): void {
-        if (!body || body.trim().length === 0) {
-            throw new BadRequestException('Chat body is required.');
-        }
-        // Review 2026-10-17 F40: counted in characters (code points), as the integration
-        // DTO (`@Length`) and the contract (`maxLength`) count them: an emoji is one, not
-        // two UTF-16 units. A body within the cap in UTF-16 units is within it in
-        // characters too, so only a longer one is counted.
-        const length = body.length <= MAX_CHAT_BYTES ? body.length : [...body].length;
-        if (length > MAX_CHAT_BYTES) {
-            throw new BadRequestException(`Chat body exceeds max ${MAX_CHAT_BYTES} characters.`);
-        }
-        assertNoSecrets(body, 'task.chat.body');
+        assertTaskChatBody(body);
     }
 
     /**

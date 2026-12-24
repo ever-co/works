@@ -102,7 +102,7 @@ export function ConversationHeader({
                         {title}
                     </span>
                 )}
-                <div className="ml-auto flex items-center gap-0.5">
+                <div className="ms-auto flex items-center gap-0.5">
                     {onRename && (
                         <button
                             type="button"
@@ -148,7 +148,7 @@ function ContextChip({ context }: { context: ChatConversationContext }) {
     const label = context.label ? t('contextChip', { type, name: context.label }) : type;
     const href = contextHref(context);
     const chipClass =
-        'mt-1 ml-1.5 inline-flex max-w-full items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[11px] text-text-secondary dark:border-white/10 dark:text-text-secondary-dark';
+        'mt-1 ms-1.5 inline-flex max-w-full items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[11px] text-text-secondary dark:border-white/10 dark:text-text-secondary-dark';
 
     const body = (
         <>

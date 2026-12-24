@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createFormatter } from 'next-intl';
 import { durationUnitText } from '@/lib/hooks/use-duration-unit-text';
@@ -26,6 +26,11 @@ vi.mock('next-intl', async (importOriginal) => {
         useFormatter: () => format,
     };
 });
+
+const listAgentOptionsAction = vi.fn(async () => [] as Array<{ id: string; name: string }>);
+vi.mock('@/app/actions/agents', () => ({
+    listAgentOptionsAction: () => listAgentOptionsAction(),
+}));
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, ...props }: { children: React.ReactNode }) => <a {...props}>{children}</a>,
@@ -145,6 +150,35 @@ describe('TaskRunsHistory', () => {
         expect(row.textContent).not.toContain('runChip.tokens');
         expect(row.textContent).not.toContain('gateChip');
         expect(row.textContent).not.toContain('±');
+    });
+});
+
+describe("TaskRunsHistory: the run's Agent", () => {
+    it('names the Agent the person has, and links it to its page', async () => {
+        listAgentOptionsAction.mockResolvedValueOnce([{ id: 'agent-abcdef12', name: 'Scout' }]);
+
+        render(<TaskRunsHistory runs={[run()]} />);
+
+        const agent = await screen.findByRole('link', { name: 'Scout' });
+        expect(agent.getAttribute('href')).toBe('/agents/agent-abcdef12');
+    });
+
+    it('shows the start of the id for an Agent the person does not have', async () => {
+        listAgentOptionsAction.mockResolvedValueOnce([{ id: 'agent-other', name: 'Other' }]);
+
+        render(<TaskRunsHistory runs={[run()]} />);
+
+        await waitFor(() => expect(listAgentOptionsAction).toHaveBeenCalled());
+        expect(screen.getByRole('link', { name: 'agent-ab…' })).toBeInTheDocument();
+        expect(screen.queryByText('Other')).toBeNull();
+    });
+
+    it('reads no Agents for a Task without runs', () => {
+        listAgentOptionsAction.mockClear();
+
+        render(<TaskRunsHistory runs={[]} />);
+
+        expect(listAgentOptionsAction).not.toHaveBeenCalled();
     });
 });
 

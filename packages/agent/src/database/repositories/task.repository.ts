@@ -657,6 +657,15 @@ export class TaskRepository {
     }
 
     /**
+     * An imported Task's finish time, written as its last change too: it has not changed
+     * since, so nothing that reads recent changes counts it as finished at the import.
+     */
+    async restoreFinishTime(id: string, finishedAt: Date, manager?: EntityManager): Promise<void> {
+        const repository = manager ? manager.getRepository(Task) : this.repository;
+        await repository.update(id, { completedAt: finishedAt, updatedAt: finishedAt });
+    }
+
+    /**
      * Branch-GC candidates (worktree-per-Task M6): Tasks that still hold
      * a live branch (`branchState` pushed/pr-open/conflict/created) and
      * are either TERMINAL (done/cancelled — eligible immediately, the

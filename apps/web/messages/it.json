@@ -2068,8 +2068,8 @@
                 "noIdeas": "Non hai ancora idee: aggiungine una per collegarvi un agente.",
                 "templateStepTitle": "Parti da un modello (facoltativo)",
                 "startFromScratch": "Parti da zero",
-                "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Tenant.",
-                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Tenant per continuare."
+                "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Spazio di lavoro.",
+                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare."
             },
             "settings": {
                 "identity": {
@@ -2190,7 +2190,7 @@
                 "capHint": "Le esecuzioni avviate dopo che la spesa di questo agente ha raggiunto il limite vengono fermate fino all'inizio del periodo successivo.",
                 "saveCap": "Salva limite",
                 "removeCap": "Rimuovi limite",
-                "capInvalid": "Inserisci un importo pari o superiore a 0, ad esempio 50.00.",
+                "capInvalid": "Inserisci un importo pari o superiore a 0, ad esempio 50,00.",
                 "capSaved": "Limite di spesa salvato",
                 "capRemoved": "Limite di spesa rimosso",
                 "capSaveFailed": "Impossibile salvare il limite di spesa. Riprova.",
@@ -3053,7 +3053,8 @@
                 "openAgent": "Apri questo Agente",
                 "extraRepos": "Anche in",
                 "extraReposUpdateError": "Impossibile aggiornare i repository aggiuntivi",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Impossibile inviare il messaggio. Riprova."
             },
             "recurring": {
                 "section": "Programma ricorrente",
@@ -5495,7 +5496,8 @@
                     "tasks": "Task",
                     "taskChat": "Thread di chat dei task",
                     "taskChatNote": "I thread di chat possono aumentare molto le dimensioni. Attivali solo quando ti servono.",
-                    "knowledgeBaseNote": "I documenti della base di conoscenza non fanno parte dell'esportazione."
+                    "knowledgeBaseNote": "I documenti della base di conoscenza non fanno parte dell'esportazione.",
+                    "knowledgeBaseSyncNote": "I documenti della base di conoscenza non fanno parte della sincronizzazione."
                 },
                 "exportButton": "Esporta dati",
                 "exporting": "Esportazione in corso...",
@@ -5520,6 +5522,8 @@
                     "agents": "Agenti",
                     "skills": "Competenze",
                     "tasks": "Task",
+                    "willBeSkipped": "{count} da ignorare",
+                    "skippedReason": "Un Agente o una Competenza viene ignorato quando il tuo account usa già il suo nome breve. Viene ignorata anche una Competenza che apparteneva solo a una parte dell’account, come un Work.",
                     "version": "Versione formato",
                     "missingPlugins": "Questi plugin non sono installati e verranno ignorati",
                     "conflicts": "Conflitti slug",
@@ -5535,6 +5539,7 @@
                     "importSuccess": "Dati importati con successo",
                     "importFailed": "Importazione completata con errori",
                     "importError": "Errore nell'importazione dei dati",
+                    "applyUnanswered": "Il server non ha risposto. L'importazione potrebbe essere ancora in corso: controlla i tuoi Works e i task prima di importare di nuovo questo file.",
                     "cancel": "Annulla",
                     "done": "Fatto",
                     "validationErrors": "Errori di validazione",
@@ -7651,7 +7656,16 @@
                 "warningsTitle": "Completato con avvisi",
                 "viewDetails": "Visualizza i dettagli della generazione",
                 "syncErrorLabel": "Errore di sincronizzazione",
-                "syncErrorTitle": "Sincronizzazione configurazione non riuscita"
+                "syncErrorTitle": "Sincronizzazione configurazione non riuscita",
+                "actions": {
+                    "configureAi": "Configura il provider IA",
+                    "connectGithub": "Collega GitHub",
+                    "updateGit": "Modifica le impostazioni Git",
+                    "viewBudgets": "Vedi utilizzo e budget",
+                    "openPlugins": "Vai ai plugin"
+                },
+                "copy": "Copia l’errore",
+                "copied": "Copiato!"
             }
         },
         "workList": {
@@ -8805,6 +8819,14 @@
                         "rowErrors": "Errori per riga",
                         "rowError": "<strong>Riga {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Esporta",
+                    "exporting": "Esportazione…",
+                    "downloadingCsv": "Download del CSV…",
+                    "downloadingExcel": "Download del file Excel…",
+                    "failed": "Esportazione non riuscita",
+                    "failedWith": "Esportazione non riuscita: {reason}"
                 }
             },
             "generator": {
@@ -10007,7 +10029,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Caricamento dello stato di distribuzione...",
-                    "openWebsite": "Apri il sito web"
+                    "openWebsite": "Apri il sito web",
+                    "states": {
+                        "initializing": {
+                            "title": "Preparazione della distribuzione",
+                            "message": "Preparazione dell’ambiente di distribuzione."
+                        },
+                        "queued": {
+                            "title": "In coda",
+                            "message": "In attesa dell’avvio del workflow di distribuzione."
+                        },
+                        "building": {
+                            "title": "Compilazione in corso",
+                            "message": "Creazione dell’immagine del container e caricamento nel registro."
+                        },
+                        "ready": {
+                            "title": "Distribuzione riuscita",
+                            "message": "Il tuo sito web è online."
+                        },
+                        "error": {
+                            "title": "Distribuzione non riuscita",
+                            "message": "Il workflow di distribuzione è terminato con un errore. Per i dettagli, consulta i log di GitHub Actions nel repository del sito web."
+                        },
+                        "canceled": {
+                            "title": "Distribuzione annullata",
+                            "message": "La distribuzione è stata annullata."
+                        },
+                        "timeout": {
+                            "title": "Tempo scaduto per la distribuzione",
+                            "message": "La distribuzione ha richiesto troppo tempo. Il cluster potrebbe essere ancora in aggiornamento."
+                        },
+                        "unknown": {
+                            "title": "Stato sconosciuto",
+                            "message": "Ancora nessuna distribuzione recente."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Nessun Provider di Distribuzione",
@@ -10623,7 +10679,9 @@
                         "deleteConfirmInstruction": "Digita «{name}» per confermare. L'operazione non può essere annullata.",
                         "deleteConfirmInput": "Nome del documento",
                         "deleteCancel": "Annulla",
-                        "deleteConfirm": "Elimina"
+                        "deleteConfirm": "Elimina",
+                        "duplicateFailed": "Impossibile duplicare il documento. Riprova.",
+                        "copyFailed": "Impossibile copiare negli appunti"
                     },
                     "search": {
                         "placeholder": "Cerca nei documenti della base di conoscenza…",
@@ -12307,7 +12365,8 @@
                     "showingOrgRepos": "Visualizzazione repository per {org}",
                     "errors": {
                         "fetchFailed": "Impossibile caricare i repository"
-                    }
+                    },
+                    "noDescription": "Nessuna descrizione"
                 },
                 "chooseMode": {
                     "title": "Scegli Metodo di Importazione",
@@ -15931,7 +15990,12 @@
             "increment": "Incrementa",
             "decrement": "Decrementa",
             "yes": "Sì",
-            "no": "No"
+            "no": "No",
+            "listLoadFailed": "Impossibile caricare questo elenco. Riprova.",
+            "noMatches": "Nessun risultato per «{query}»",
+            "nothingToChoose": "Nessuna opzione disponibile",
+            "customValue": "Inserisci un valore personalizzato…",
+            "setValue": "Applica"
         },
         "theme": {
             "toggle": "Attiva/disattiva tema",
@@ -16057,7 +16121,8 @@
                 "reading": "Lettura del file…",
                 "truncated": "Sono mostrati i primi {size} di questo file.",
                 "unreadable": "Impossibile leggere questo file."
-            }
+            },
+            "dropHint": "Rilascia file o una cartella per allegarli"
         },
         "uploadErrors": {
             "aborted": "Caricamento annullato",
@@ -16584,6 +16649,7 @@
             "organizationHint": "Tutti i membri dell'organizzazione.",
             "saving": "Salvataggio…",
             "error": "Impossibile modificare la visibilità.",
+            "loading": "Caricamento della visibilità…",
             "loadError": "Impossibile caricare la visibilità."
         },
         "teams": {

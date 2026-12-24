@@ -27,6 +27,8 @@ import type {
 } from './types';
 import { containsMaskedSecrets, MASKED_SECRET_PREFIX } from './types';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
+import { AccountImportSkipCounter } from './account-import-skips';
+import type { AccountExportV2Tail } from './agents-skills-tasks-types';
 import {
     DEFAULT_TAIL_IMPORT_OPTIONS,
     readImportTail,
@@ -267,6 +269,11 @@ export class AccountImportService {
          * import reports those rows as not imported instead of dropping them unseen.
          */
         @Optional() private readonly agentsSkillsTasksImport?: AgentsSkillsTasksImportService,
+        /**
+         * Counts what the replay above will skip, for the preview. Trailing and `@Optional()` for
+         * the same reason; unbound, the preview reads as it did before it could count them.
+         */
+        @Optional() private readonly importSkipCounter?: AccountImportSkipCounter,
     ) {}
 
     async previewImport(userId: string, payload: AccountExportPayload): Promise<ImportPreview> {
@@ -475,8 +482,30 @@ export class AccountImportService {
             preview.agentCount = tail.agents.length;
             preview.skillCount = tail.skills.length;
             preview.taskCount = tail.tasks.length;
+            await this.recordSkippedOnImport(userId, tail, preview);
         }
         return preview;
+    }
+
+    /**
+     * Adds how many of the file's Agents and Skills the import will skip. A count that fails
+     * leaves the preview as it was without it: the result still reports what was skipped.
+     */
+    private async recordSkippedOnImport(
+        userId: string,
+        tail: Required<AccountExportV2Tail>,
+        preview: ImportPreview,
+    ): Promise<void> {
+        if (!this.importSkipCounter) {
+            return;
+        }
+        try {
+            const skipped = await this.importSkipCounter.countSkippedOnImport(userId, tail);
+            preview.agentsSkipped = skipped.agents;
+            preview.skillsSkipped = skipped.skills;
+        } catch (error) {
+            this.logger.warn(`Counting the rows an import skips failed: ${getErrorMessage(error)}`);
+        }
     }
 
     async applyImport(

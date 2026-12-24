@@ -73,10 +73,10 @@ function Timeline({ props }: { props: Record<string, unknown> }) {
     const items = asArray(props.items);
     if (!items.length) return <Empty text="empty.events" />;
     return (
-        <ol className="relative ml-2 border-l border-border pl-4 dark:border-border-dark">
+        <ol className="relative ms-2 border-s border-border ps-4 dark:border-border-dark">
             {items.map((item, i) => (
                 <li key={i} className="mb-4 last:mb-0">
-                    <span className="absolute -left-[5px] mt-1 h-2.5 w-2.5 rounded-full bg-primary" />
+                    <span className="absolute -start-[5px] mt-1 h-2.5 w-2.5 rounded-full bg-primary" />
                     <p className="text-xs font-medium text-text dark:text-text-dark">
                         {str(item.title)}
                     </p>
@@ -767,7 +767,7 @@ function HitlQuestionBody({ question }: { question: HitlQuestion }) {
                             {question.action}
                         </p>
                         {question.risks?.length ? (
-                            <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                            <ul className="mt-1 list-disc space-y-0.5 ps-4">
                                 {question.risks.map((risk, i) => (
                                     <li
                                         key={i}

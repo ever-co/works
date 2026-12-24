@@ -69,7 +69,7 @@ export function ClaimForm({ token, preview }: ClaimFormProps) {
                 {keptRepositories.length > 0 ? (
                     <div className="space-y-1">
                         <p>{t('form.keptRepositories', { count: keptRepositories.length })}</p>
-                        <ul className="list-disc space-y-1 pl-5">
+                        <ul className="list-disc space-y-1 ps-5">
                             {keptRepositories.map((record) => (
                                 <li key={`${record.owner ?? ''}/${record.repo}`}>
                                     <KeptRepositoryName record={record} />:{' '}

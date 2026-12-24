@@ -66,7 +66,7 @@ export function FeedFilters({
                     aria-label={t('agentsGroup')}
                     className="flex flex-wrap items-center gap-1.5"
                 >
-                    <span className="mr-1 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                    <span className="me-1 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                         {t('agentsLabel')}
                     </span>
                     <button
@@ -114,7 +114,7 @@ export function FeedFilters({
                 aria-label={t('kindsGroup')}
                 className="flex flex-wrap items-center gap-1.5"
             >
-                <span className="mr-1 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                <span className="me-1 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                     {t('kindsLabel')}
                 </span>
                 {FEED_KINDS.map((kind) => {
@@ -137,7 +137,7 @@ export function FeedFilters({
                         </button>
                     );
                 })}
-                <label className="ml-2 inline-flex cursor-pointer items-center gap-1.5 text-xs text-text dark:text-text-dark">
+                <label className="ms-2 inline-flex cursor-pointer items-center gap-1.5 text-xs text-text dark:text-text-dark">
                     <input
                         type="checkbox"
                         data-testid="feed-only-failed"
@@ -159,7 +159,7 @@ export function FeedFilters({
                     <button
                         type="button"
                         onClick={onClearFilters}
-                        className="ml-auto text-xs font-medium text-text-secondary dark:text-text-secondary-dark underline-offset-2 hover:underline"
+                        className="ms-auto text-xs font-medium text-text-secondary dark:text-text-secondary-dark underline-offset-2 hover:underline"
                     >
                         {t('clearFilters')}
                     </button>

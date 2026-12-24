@@ -90,7 +90,7 @@ describe("TaskDetailClient: a refusal hidden by a production build shows the pag
         transitionTaskBoardAction.mockRejectedValueOnce(hiddenServerError());
         renderTask();
         fireEvent.click(screen.getByRole('button', { name: 'in_progress' }));
-        expect(await screen.findByText('Transition failed')).toBeInTheDocument();
+        expect(await screen.findByText('board.transitionFailed')).toBeInTheDocument();
         expect(screen.queryByText(/Minified React error/)).not.toBeInTheDocument();
     });
 

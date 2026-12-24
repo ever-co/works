@@ -143,7 +143,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                             {/* Opens a Conversation with this Agent in the docked panel, in place. */}
                             <MessageAgentButton
                                 agent={{ id: agent.id, name: agent.name, status: agent.status }}
-                                className="ml-auto"
+                                className="ms-auto"
                             />
                         </div>
                         <p

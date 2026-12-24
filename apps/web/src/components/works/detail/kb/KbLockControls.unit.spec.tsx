@@ -254,4 +254,13 @@ describe('KbLockControls', () => {
         fireEvent.change(mode, { target: { value: 'additions-only' } });
         expect(lockActionMock).not.toHaveBeenCalled();
     });
+
+    it("shows the page's own text when the lock fails without a reason", async () => {
+        lockActionMock.mockResolvedValueOnce({ success: false });
+        const { container } = render(<KbLockControls doc={doc({ locked: false })} />);
+        fireEvent.click(screen.getByTestId('kb-side-panel-lock-toggle'));
+        await waitFor(() =>
+            expect(container.textContent).toContain('workbench.contextMenu.updateFailed'),
+        );
+    });
 });

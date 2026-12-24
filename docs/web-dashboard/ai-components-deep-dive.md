@@ -40,7 +40,7 @@ The `ChatProvider` wraps the entire AI chat experience in a React Context, makin
 
 `ChatProvider` is a React Context provider that composes two hooks:
 
-1. **`useChat`** (from `@ai-sdk/react`) - Manages the message array, streaming status, and errors. Saved conversations are loaded and stored through the conversation server actions (`listConversations`, `getConversation`, `createConversation`, `deleteConversation`).
+1. **`useChat`** (from `@ai-sdk/react`) - Manages the message array, streaming status, and errors. Saved conversations are listed, loaded and deleted through the conversation server actions (`listConversations`, `getConversation`, `deleteConversation`). A new chat creates its conversation with a `POST` to `/api/chat/conversations`, so the first message does not wait for other calls of the page.
 2. **`useLocalStorage`** - Keeps the selected AI provider (`chat-ai-provider`) and the model chosen for the next chat (`chat-ai-model`).
 
 On mount, it fetches the global form schema via `getGlobalFormSchema` server action, then uses `resolveEffectiveDefault` from `@ever-works/plugin` to determine the default AI provider. This means the chat automatically selects whatever AI provider the user has configured as their default, unless the browser already holds a configured provider choice.
@@ -111,7 +111,7 @@ import { ChatInterface } from '@/components/ai/ChatInterface';
 
 The chat uses the AI SDK's UI message stream over HTTP. `ChatProvider` creates one `DefaultChatTransport` for `useChat`:
 
-1. A POST request is sent to `/api/chat` with the messages, plus `providerOverride`, `conversationId`, `currentPageUrl`, `attachmentIds` and, when one is pinned, `model`.
+1. A POST request is sent to `/api/chat` with the messages, plus `providerOverride`, `conversationId`, `currentPageUrl`, `locale`, `attachmentIds` and, when one is pinned, `model`.
 2. `prepareChatRequest` adds the tab's workspace scope header to every request.
 3. The route (`apps/web/src/app/api/chat/route.ts`) runs the model with its tools and answers with `toUIMessageStreamResponse`.
 4. `useChat` reads the stream and updates the assistant message's parts as they arrive.

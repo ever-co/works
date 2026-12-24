@@ -2245,7 +2245,7 @@
                 "capHint": "Läufe, die starten, nachdem die Ausgaben dieses Agenten das Limit erreicht haben, werden bis zum Beginn des nächsten Zeitraums gestoppt.",
                 "saveCap": "Limit speichern",
                 "removeCap": "Limit entfernen",
-                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
+                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50,00.",
                 "capSaved": "Ausgabenlimit gespeichert",
                 "capRemoved": "Ausgabenlimit entfernt",
                 "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuchen Sie es erneut.",
@@ -3084,7 +3084,8 @@
                 "openAgent": "Diesen Agent öffnen",
                 "extraRepos": "Auch in",
                 "extraReposUpdateError": "Die zusätzlichen Repositorys konnten nicht aktualisiert werden",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
             },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
@@ -5736,7 +5737,8 @@
                     "tasks": "Aufgaben",
                     "taskChat": "Chatverläufe der Aufgaben",
                     "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen.",
-                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports."
+                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports.",
+                    "knowledgeBaseSyncNote": "Dokumente der Wissensdatenbank sind nicht Teil der Synchronisation."
                 },
                 "exportButton": "Daten exportieren",
                 "exporting": "Exportiere…",
@@ -5761,6 +5763,8 @@
                     "agents": "Agenten",
                     "skills": "Fähigkeiten",
                     "tasks": "Aufgaben",
+                    "willBeSkipped": "{count, plural, one {# wird übersprungen} other {# werden übersprungen}}",
+                    "skippedReason": "Ein Agent oder eine Fähigkeit wird übersprungen, wenn Ihr Konto den Kurznamen bereits verwendet. Eine Fähigkeit, die nur zu einem Teil des Kontos gehörte, etwa zu einem Work, wird ebenfalls übersprungen.",
                     "version": "Formatversion",
                     "missingPlugins": "Diese Plugins sind nicht installiert und werden übersprungen",
                     "conflicts": "Slug-Konflikte",
@@ -5776,6 +5780,7 @@
                     "importSuccess": "Daten erfolgreich importiert",
                     "importFailed": "Import mit Fehlern abgeschlossen",
                     "importError": "Fehler beim Importieren der Daten",
+                    "applyUnanswered": "Vom Server kam keine Antwort. Der Import läuft möglicherweise noch: Prüfen Sie Ihre Works und Aufgaben, bevor Sie diese Datei erneut importieren.",
                     "cancel": "Abbrechen",
                     "done": "Fertig",
                     "validationErrors": "Validierungsfehler",
@@ -7892,7 +7897,16 @@
                 "warningsTitle": "Mit Warnungen abgeschlossen",
                 "viewDetails": "Generierungsdetails anzeigen",
                 "syncErrorLabel": "Synchronisierungsfehler",
-                "syncErrorTitle": "Konfigurationssynchronisierung fehlgeschlagen"
+                "syncErrorTitle": "Konfigurationssynchronisierung fehlgeschlagen",
+                "actions": {
+                    "configureAi": "KI-Anbieter einrichten",
+                    "connectGithub": "GitHub verbinden",
+                    "updateGit": "Git-Einstellungen ändern",
+                    "viewBudgets": "Nutzung und Budgets ansehen",
+                    "openPlugins": "Zu den Plugins"
+                },
+                "copy": "Fehler kopieren",
+                "copied": "Kopiert!"
             }
         },
         "workList": {
@@ -9046,6 +9060,14 @@
                         "rowErrors": "Fehler pro Zeile",
                         "rowError": "<strong>Zeile {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exportieren",
+                    "exporting": "Wird exportiert…",
+                    "downloadingCsv": "CSV wird heruntergeladen…",
+                    "downloadingExcel": "Excel wird heruntergeladen…",
+                    "failed": "Export fehlgeschlagen",
+                    "failedWith": "Export fehlgeschlagen: {reason}"
                 }
             },
             "generator": {
@@ -10247,8 +10269,42 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Deploy-Status wird geladen...",
-                    "openWebsite": "Website öffnen"
+                    "loadingStatus": "Bereitstellungsstatus wird geladen...",
+                    "openWebsite": "Website öffnen",
+                    "states": {
+                        "initializing": {
+                            "title": "Bereitstellung wird vorbereitet",
+                            "message": "Die Umgebung für die Bereitstellung wird eingerichtet."
+                        },
+                        "queued": {
+                            "title": "In der Warteschlange",
+                            "message": "Es wird darauf gewartet, dass der Workflow für die Bereitstellung startet."
+                        },
+                        "building": {
+                            "title": "Wird gebaut",
+                            "message": "Das Container-Image wird gebaut und in die Registry hochgeladen."
+                        },
+                        "ready": {
+                            "title": "Erfolgreich bereitgestellt",
+                            "message": "Ihre Website ist online."
+                        },
+                        "error": {
+                            "title": "Bereitstellung fehlgeschlagen",
+                            "message": "Der Workflow für die Bereitstellung wurde mit einem Fehler beendet. Einzelheiten finden Sie in den Protokollen von GitHub Actions im Repository der Website."
+                        },
+                        "canceled": {
+                            "title": "Bereitstellung abgebrochen",
+                            "message": "Die Bereitstellung wurde abgebrochen."
+                        },
+                        "timeout": {
+                            "title": "Zeitüberschreitung bei der Bereitstellung",
+                            "message": "Die Bereitstellung hat zu lange gedauert. Möglicherweise wird sie im Cluster noch ausgerollt."
+                        },
+                        "unknown": {
+                            "title": "Status unbekannt",
+                            "message": "Bisher keine aktuellen Bereitstellungen."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Kein Bereitstellungsanbieter",
@@ -10864,7 +10920,9 @@
                         "deleteConfirmInstruction": "Geben Sie „{name}“ zur Bestätigung ein. Dies kann nicht rückgängig gemacht werden.",
                         "deleteConfirmInput": "Dokumentname",
                         "deleteCancel": "Abbrechen",
-                        "deleteConfirm": "Löschen"
+                        "deleteConfirm": "Löschen",
+                        "duplicateFailed": "Das Dokument konnte nicht dupliziert werden. Versuchen Sie es erneut.",
+                        "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen"
                     },
                     "search": {
                         "placeholder": "Dokumente der Wissensdatenbank durchsuchen…",
@@ -12579,7 +12637,8 @@
                     "showingOrgRepos": "Zeige Repositories für {org}",
                     "errors": {
                         "fetchFailed": "Fehler beim Laden der Repositories"
-                    }
+                    },
+                    "noDescription": "Keine Beschreibung"
                 },
                 "chooseMode": {
                     "title": "Import-Methode wählen",
@@ -15930,7 +15989,12 @@
             "increment": "Erhöhen",
             "decrement": "Verringern",
             "yes": "Ja",
-            "no": "Nein"
+            "no": "Nein",
+            "listLoadFailed": "Diese Liste konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+            "noMatches": "Keine Treffer für „{query}“",
+            "nothingToChoose": "Nichts zur Auswahl vorhanden",
+            "customValue": "Eigenen Wert eingeben…",
+            "setValue": "Übernehmen"
         },
         "theme": {
             "toggle": "Theme umschalten",
@@ -16056,7 +16120,8 @@
                 "reading": "Datei wird gelesen…",
                 "truncated": "Die ersten {size} dieser Datei werden angezeigt.",
                 "unreadable": "Diese Datei konnte nicht gelesen werden."
-            }
+            },
+            "dropHint": "Dateien oder einen Ordner hier ablegen, um sie anzuhängen"
         },
         "uploadErrors": {
             "aborted": "Upload abgebrochen",
@@ -16583,6 +16648,7 @@
             "organizationHint": "Alle in der Organisation.",
             "saving": "Wird gespeichert…",
             "error": "Die Sichtbarkeit konnte nicht geändert werden.",
+            "loading": "Sichtbarkeit wird geladen…",
             "loadError": "Die Sichtbarkeit konnte nicht geladen werden."
         },
         "teams": {

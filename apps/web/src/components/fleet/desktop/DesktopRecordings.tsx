@@ -232,14 +232,17 @@ export function DesktopRecordingPlayer({
             </div>
             <div className="relative h-2 rounded bg-muted" aria-hidden="true">
                 {recording.spans.map((span, index) => {
-                    const left = duration > 0 ? (span.startMs / duration) * 100 : 0;
+                    const start = duration > 0 ? (span.startMs / duration) * 100 : 0;
                     const end = span.endMs ?? duration;
                     const width = duration > 0 ? ((end - span.startMs) / duration) * 100 : 0;
                     return (
                         <span
                             key={index}
                             className="absolute top-0 h-2 rounded bg-amber-500"
-                            style={{ left: `${left}%`, width: `${Math.max(0.5, width)}%` }}
+                            style={{
+                                insetInlineStart: `${start}%`,
+                                width: `${Math.max(0.5, width)}%`,
+                            }}
                         />
                     );
                 })}

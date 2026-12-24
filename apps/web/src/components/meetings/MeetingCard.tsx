@@ -41,7 +41,7 @@ export function MeetingCard({ meeting }: { meeting: Meeting }) {
                 'no-underline',
             )}
         >
-            <div className="mb-3 flex min-w-0 items-start gap-3 pr-6">
+            <div className="mb-3 flex min-w-0 items-start gap-3 pe-6">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-info/20 bg-info/10">
                     <Video strokeWidth={1.4} className="h-4 w-4 text-info" />
                 </div>

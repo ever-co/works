@@ -447,7 +447,7 @@ export default function NewWorkClient({
                             'border border-card-border dark:border-border-secondary-dark',
                         )}
                     >
-                        <div className="absolute -top-5 -right-6 w-30 h-30 rounded-full dark:bg-accent-indigo/10 bg-accent-indigo/10 blur-xl pointer-events-none" />
+                        <div className="absolute -top-5 -end-6 w-30 h-30 rounded-full dark:bg-accent-indigo/10 bg-accent-indigo/10 blur-xl pointer-events-none" />
                         <div className="relative z-20 mb-4">
                             <h3 className="font-bold text-sm text-text dark:text-text-dark mb-2">
                                 {t('sidebar.selectedProvider')}

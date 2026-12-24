@@ -139,7 +139,7 @@ function NeverIncluded() {
             <h3 className="text-sm font-semibold text-text dark:text-text-dark">
                 {t('neverIncluded.title')}
             </h3>
-            <ul className="list-disc pl-5 text-sm text-text-muted dark:text-text-muted-dark space-y-1">
+            <ul className="list-disc ps-5 text-sm text-text-muted dark:text-text-muted-dark space-y-1">
                 {NEVER_INCLUDED.map((key) => (
                     <li key={key}>{t(`neverIncluded.items.${key}`)}</li>
                 ))}
@@ -336,7 +336,7 @@ function OperatorView({
                                 <h4 className="text-xs font-semibold text-text dark:text-text-dark">
                                     {t('last.refusedFields')}
                                 </h4>
-                                <ul className="list-disc pl-5 text-xs text-text-muted dark:text-text-muted-dark">
+                                <ul className="list-disc ps-5 text-xs text-text-muted dark:text-text-muted-dark">
                                     {last.errors.map((error, index) => (
                                         <li key={`${error.path}-${index}`}>
                                             <code className="break-all">{error.path || '/'}</code>

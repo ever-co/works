@@ -135,6 +135,26 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
             expect('extraRepos' in tasksService.create.mock.calls[0][1]).toBe(false);
         });
 
+        it('names the extra repositories it dropped in the lines of the Task', async () => {
+            const { svc } = makeSvcWithRepos({ 'conn-1': { enabled: true } });
+            const twoRepos = [...EXTRA, { repoConnectionId: 'conn-gone', mountDir: 'site' }];
+
+            const summary = await svc.importTail(
+                'u-1',
+                {
+                    tasks: [
+                        makeTask({ slug: 'T-1', status: 'backlog', extraRepos: EXTRA }),
+                        makeTask({ slug: 'T-2', status: 'backlog', extraRepos: twoRepos }),
+                    ],
+                } as any,
+                { importTasks: true } as any,
+            );
+
+            expect(summary.tasks.leftBehind).toEqual([
+                expect.stringMatching(/^Task T-2: .*without 1 of its 2 extra repositories$/),
+            ]);
+        });
+
         it('drops a disabled connection', async () => {
             // `normalizeExtraRepos` refuses a disabled connection on the write
             // path too, so keeping it would only move the failure to the next edit.

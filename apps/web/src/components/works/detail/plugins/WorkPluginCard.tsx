@@ -107,7 +107,7 @@ export function WorkPluginCard({ workId, plugin }: WorkPluginCardProps) {
                         <p className="text-[11px] text-text-muted dark:text-text-muted-dark mt-0.5">
                             v{plugin.version}
                             {isEnabled && (
-                                <span className="ml-1 text-success">&middot; {t('active')}</span>
+                                <span className="ms-1 text-success">&middot; {t('active')}</span>
                             )}
                         </p>
                     </div>
@@ -181,7 +181,7 @@ export function WorkPluginCard({ workId, plugin }: WorkPluginCardProps) {
                     )}
 
                     {plugin.systemPlugin ? (
-                        <span className="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary flex items-center gap-1">
+                        <span className="ms-auto text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary flex items-center gap-1">
                             <Shield className="w-3 h-3" />
                             {t('system')}
                         </span>
@@ -196,7 +196,7 @@ export function WorkPluginCard({ workId, plugin }: WorkPluginCardProps) {
                             disabled={isPending || (!canEnable && !isEnabled)}
                             loading={isPending}
                             className={cn(
-                                'ml-auto shrink-0 px-2.5 py-1 text-xs rounded-md gap-1',
+                                'ms-auto shrink-0 px-2.5 py-1 text-xs rounded-md gap-1',
                                 isEnabled && 'text-danger hover:text-danger hover:bg-danger/10',
                             )}
                             title={

@@ -240,4 +240,23 @@ describe('Job runtime page', () => {
         expect(container.textContent).toContain('Fleet-Nodes');
         expect(container.textContent).not.toContain('Fleet nodes');
     });
+
+    it.each([
+        ['pgboss', 'pg-boss'],
+        ['node', 'Fleet-Nodes'],
+    ] as const)('names the saved %s provider by its name in the readout', (providerId, name) => {
+        const config = savedConfig(providerId, 'byo');
+        const page = (
+            <JobRuntimeSettings
+                initialConfig={config}
+                availableProviders={[providerId]}
+                loadError={null}
+            />
+        );
+        render(withLocale(page, 'de', localeMessages('de')));
+
+        const readoutLabel = screen.getByText('Aktiver Anbieter');
+
+        expect(readoutLabel.nextElementSibling?.textContent).toBe(name);
+    });
 });
