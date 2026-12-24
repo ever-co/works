@@ -41,10 +41,26 @@ describe('BudgetSummaryCard (Phase 7 PR V)', () => {
     });
 
     it('formats the cap line when capCents is set', () => {
-        const { container } = render(<BudgetSummaryCard summary={mkSummary({ capCents: 9999 })} />);
+        const { container } = render(
+            <BudgetSummaryCard summary={mkSummary({ currentSpendCents: 3000, capCents: 9999 })} />,
+        );
         expect(container.textContent).toContain('$99.99');
         expect(container.textContent).toContain('percentUsed');
         expect(container.textContent).toContain('"percent":"30.0"');
+    });
+
+    it('never writes the whole cap while the spend is below it', () => {
+        const { container } = render(
+            <BudgetSummaryCard
+                summary={mkSummary({
+                    currentSpendCents: 9_996,
+                    capCents: 10_000,
+                    percentUsed: 99.96,
+                })}
+            />,
+        );
+        expect(container.textContent).toContain('"percent":"99.9"');
+        expect(container.textContent).not.toContain('overCap');
     });
 
     it('renders the "No cap set" hint when capCents is null', () => {
