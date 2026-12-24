@@ -30,10 +30,10 @@ function runGit(args: string[], cwd?: string): string {
 	return result.stdout.trim();
 }
 
-/** A bare repository with no commit, served at `<base>/o/<name>.git`. */
-function makeEmptyRemote(name: string): string {
+/** A bare repository with no commit, served at `<base>/o/<name>.git`, whose HEAD names `initialBranch`. */
+function makeEmptyRemote(name: string, initialBranch = 'main'): string {
 	const bare = path.join(root, 'o', `${name}.git`);
-	runGit(['init', '--quiet', '--bare', '--initial-branch=main', bare]);
+	runGit(['init', '--quiet', '--bare', `--initial-branch=${initialBranch}`, bare]);
 	return bare;
 }
 
@@ -155,6 +155,41 @@ describe.skipIf(!hasGit)('GitOperations — a repository with no commit yet', ()
 		});
 
 		expect(await git.currentBranch({ fs, dir })).toBe('develop');
+	});
+
+	describe('whose default branch is not main', () => {
+		// An empty repository does not name its default branch to isomorphic-git: its ref advertisement carries
+		// no `symref=HEAD:` capability until a branch exists. The checkout takes the caller's branch, else main.
+
+		it('pushes its first commit to the default branch the caller passes', async () => {
+			const bare = makeEmptyRemote('trunk-asked', 'trunk');
+			const ops = makeOps('trunk-asked');
+			const dir = await ops.cloneOrPull({ owner: 'o', repo: 'trunk-asked', token: 't', branch: 'trunk' });
+
+			const commit = await commitWorksConfig(dir);
+			await ops.push({ dir, token: 't' });
+
+			expect(runGit(['for-each-ref', '--format=%(refname) %(objectname)'], bare)).toBe(
+				`refs/heads/trunk ${commit}`
+			);
+			const reader = path.join(root, 'trunk-asked-reader');
+			runGit(['clone', '--quiet', bare, reader]);
+			expect(fs.existsSync(path.join(reader, '.works', 'works.yml'))).toBe(true);
+		});
+
+		it('pushes its first commit to main when the caller passes no branch', async () => {
+			const bare = makeEmptyRemote('trunk-unasked', 'trunk');
+			const ops = makeOps('trunk-unasked');
+			const dir = await ops.cloneOrPull({ owner: 'o', repo: 'trunk-unasked', token: 't' });
+
+			const commit = await commitWorksConfig(dir);
+			await ops.push({ dir, token: 't' });
+
+			expect(runGit(['for-each-ref', '--format=%(refname) %(objectname)'], bare)).toBe(
+				`refs/heads/main ${commit}`
+			);
+			expect(runGit(['symbolic-ref', 'HEAD'], bare)).toBe('refs/heads/trunk');
+		});
 	});
 
 	it('moves a checkout made on master before, still without a commit, to main', async () => {
