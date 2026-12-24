@@ -70,14 +70,16 @@ curl -X POST http://localhost:3100/api/works/:id/generate \
 
 ## Item Management
 
-| Method | Endpoint                             | Description                           |
-| ------ | ------------------------------------ | ------------------------------------- |
-| `POST` | `/api/works/:id/submit-item`         | Add a new item to the work            |
-| `POST` | `/api/works/:id/remove-item`         | Remove an item                        |
-| `POST` | `/api/works/:id/update-item`         | Update item metadata                  |
-| `POST` | `/api/extract-item-details`          | Extract item details from a URL       |
-| `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk |
-| `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items       |
+| Method | Endpoint                             | Description                                                           |
+| ------ | ------------------------------------ | --------------------------------------------------------------------- |
+| `POST` | `/api/works/:id/submit-item`         | Add a new item to the work, or write over one with `replace_existing` |
+| `POST` | `/api/works/:id/remove-item`         | Remove an item                                                        |
+| `POST` | `/api/works/:id/update-item`         | Update item metadata                                                  |
+| `POST` | `/api/extract-item-details`          | Extract item details from a URL                                       |
+| `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk                                 |
+| `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items                                       |
+
+A new item never replaces another one. When its slug is taken it gets the next free one, for example `atlas-2`, and the answer carries it in `item_slug`. The same name with the same `source_url` is the same item and is written again. `update-item` changes `featured`, `order`, `source_url` and `markdown`; for the other fields, send the item to `submit-item` again, with its `slug` and `replace_existing: true` when its name or `source_url` changes too. The answer says in `replaced` whether an item was written over.
 
 ### Fill Item Relations
 

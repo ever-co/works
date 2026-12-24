@@ -1650,7 +1650,11 @@ export class WorksController {
 
     @Post('works/:id/submit-item')
     @HttpCode(HttpStatus.OK)
-    @ApiOperation({ summary: 'Submit item', description: 'Add a single item to a work' })
+    @ApiOperation({
+        summary: 'Submit item',
+        description:
+            'Add a single item to a work. A new item never replaces another one: when its slug is taken it gets the next free one, for example `atlas-2`. The same name with the same `source_url` is the same item and is written again. To change the name or the `source_url` of an item, send it with its `slug` and `replace_existing: true`.',
+    })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item submitted successfully' })
     async submitItem(

@@ -167,6 +167,52 @@ describe('ItemSubmissionService, in a real repository', () => {
         expect(fs.existsSync(path.join(folder, 'atlas.yml'))).toBe(false);
     });
 
+    it('writes over the item with the slug when the caller asks for it', async () => {
+        await submit('Atals', 'https://example.com/one', { slug: 'atlas' });
+        const corrected = await submit('Atlas', 'https://example.com/two', {
+            slug: 'atlas',
+            replace_existing: true,
+        });
+
+        expect(corrected).toMatchObject({ status: 'success', item_slug: 'atlas', replaced: true });
+        expect(await committedItems()).toEqual({ atlas: 'Atlas' });
+    });
+
+    it('goes by the name when the item to write over is named without a slug', async () => {
+        await submit('Atlas', 'https://example.com/one');
+        const moved = await submit('Atlas', 'https://example.com/two', { replace_existing: true });
+
+        expect(moved).toMatchObject({ item_slug: 'atlas', replaced: true });
+        expect(await committedItems()).toEqual({ atlas: 'Atlas' });
+    });
+
+    it('reaches an item whose slug is only a hyphen', async () => {
+        const folder = path.join(dir, 'data', '-');
+        await fs.promises.mkdir(folder, { recursive: true });
+        await fs.promises.writeFile(path.join(folder, '-.yml'), 'name: Новая заметка\n');
+
+        const corrected = await submit('Новая карта', 'https://example.com/one', {
+            slug: '-',
+            replace_existing: true,
+        });
+
+        expect(corrected).toMatchObject({ item_slug: '-', replaced: true });
+    });
+
+    it('adds the item when there is none to write over', async () => {
+        const added = await submit('Atlas', 'https://example.com/one', { replace_existing: true });
+
+        expect(added).toMatchObject({ status: 'success', item_slug: 'atlas', replaced: false });
+    });
+
+    it('says that a corrected name without that wish became a second item', async () => {
+        await submit('Atals', 'https://example.com/one', { slug: 'atlas' });
+        const second = await submit('Atlas', 'https://example.com/one', { slug: 'atlas' });
+
+        expect(second).toMatchObject({ item_slug: 'atlas-2', replaced: false });
+        expect(await committedItems()).toEqual({ atlas: 'Atals', 'atlas-2': 'Atlas' });
+    });
+
     it('gives a name without Latin letters the same slug every time', async () => {
         const one = await submit('メモ', 'https://example.com/one');
         const again = await submit('メモ', 'https://example.com/one');
