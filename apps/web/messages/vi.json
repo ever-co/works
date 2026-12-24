@@ -10427,6 +10427,7 @@
                     "label": "Trình xem DOCX",
                     "loading": "Đang hiển thị tài liệu Word…",
                     "renderFailed": "Không thể hiển thị trực tiếp tệp DOCX này ({error}).",
+                    "renderFailedWithoutReason": "Không thể hiển thị trực tiếp tệp DOCX này.",
                     "tooLargeTitle": "DOCX quá lớn để xem trước trực tiếp",
                     "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và mở bằng Word.",
                     "download": "Tải xuống DOCX"
@@ -10435,6 +10436,7 @@
                     "label": "Trình xem bảng tính",
                     "loading": "Đang hiển thị bảng tính…",
                     "renderFailed": "Không thể hiển thị trực tiếp tệp XLSX này ({error}).",
+                    "renderFailedWithoutReason": "Không thể hiển thị trực tiếp tệp XLSX này.",
                     "tooLargeTitle": "Bảng tính quá lớn để xem trước trực tiếp",
                     "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và mở bằng Excel.",
                     "download": "Tải xuống XLSX",
@@ -10489,6 +10491,7 @@
                     "loading": "Đang tải trích dẫn…",
                     "missing": "Không tìm thấy trích dẫn \"{raw}\" trong cơ sở tri thức này.",
                     "error": "Không thể xác định trích dẫn ({error}).",
+                    "errorWithoutReason": "Không thể xác định trích dẫn.",
                     "open": "Mở tài liệu",
                     "citedLabel": "Trích dẫn:"
                 },
@@ -10750,6 +10753,7 @@
                         "restore": "Khôi phục",
                         "restored": "Đã khôi phục",
                         "failed": "Khôi phục thất bại",
+                        "loadFailed": "Không thể tải lịch sử. Hãy đóng cửa sổ này rồi mở lại để thử lại.",
                         "close": "Đóng"
                     }
                 },

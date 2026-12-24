@@ -10427,6 +10427,7 @@
                     "label": "DOCX görüntüleyici",
                     "loading": "Word belgesi işleniyor…",
                     "renderFailed": "Bu DOCX sayfa içinde görüntülenemedi ({error}).",
+                    "renderFailedWithoutReason": "Bu DOCX sayfa içinde görüntülenemedi.",
                     "tooLargeTitle": "DOCX, sayfada önizlenemeyecek kadar büyük",
                     "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Word’de açmak için tıklayın.",
                     "download": "DOCX’i indir"
@@ -10435,6 +10436,7 @@
                     "label": "Elektronik tablo görüntüleyici",
                     "loading": "Elektronik tablo işleniyor…",
                     "renderFailed": "Bu XLSX sayfa içinde görüntülenemedi ({error}).",
+                    "renderFailedWithoutReason": "Bu XLSX sayfa içinde görüntülenemedi.",
                     "tooLargeTitle": "Elektronik tablo, sayfada önizlenemeyecek kadar büyük",
                     "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Excel’de açmak için tıklayın.",
                     "download": "XLSX’i indir",
@@ -10489,6 +10491,7 @@
                     "loading": "Atıf yükleniyor…",
                     "missing": "\"{raw}\" atfı bu bilgi tabanında bulunamadı.",
                     "error": "Atıf çözümlenemedi ({error}).",
+                    "errorWithoutReason": "Atıf çözümlenemedi.",
                     "open": "Belgeyi aç",
                     "citedLabel": "Atıf yapılanlar:"
                 },
@@ -10750,6 +10753,7 @@
                         "restore": "Geri yükle",
                         "restored": "Geri yüklendi",
                         "failed": "Geri yükleme başarısız",
+                        "loadFailed": "Geçmiş yüklenemedi. Yeniden denemek için bu pencereyi kapatıp tekrar açın.",
                         "close": "Kapat"
                     }
                 },

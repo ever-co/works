@@ -10996,6 +10996,7 @@
                     "label": "DOCX viewer",
                     "loading": "Rendering Word document…",
                     "renderFailed": "Could not render this DOCX inline ({error}).",
+                    "renderFailedWithoutReason": "Could not render this DOCX inline.",
                     "tooLargeTitle": "DOCX too large to preview inline",
                     "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Word.",
                     "download": "Download DOCX"
@@ -11004,6 +11005,7 @@
                     "label": "Spreadsheet viewer",
                     "loading": "Rendering spreadsheet…",
                     "renderFailed": "Could not render this XLSX inline ({error}).",
+                    "renderFailedWithoutReason": "Could not render this XLSX inline.",
                     "tooLargeTitle": "Spreadsheet too large to preview inline",
                     "tooLargeBody": "This file is {size}, above the {cap} inline limit. Click to download and open in Excel.",
                     "download": "Download XLSX",
@@ -11058,6 +11060,7 @@
                     "loading": "Loading citation…",
                     "missing": "Citation \"{raw}\" not found in this knowledge base.",
                     "error": "Failed to resolve citation ({error}).",
+                    "errorWithoutReason": "Failed to resolve citation.",
                     "open": "Open document",
                     "citedLabel": "Cited:"
                 },
@@ -11319,6 +11322,7 @@
                         "restore": "Restore",
                         "restored": "Restored",
                         "failed": "Restore failed",
+                        "loadFailed": "The history couldn't be loaded. Close this window and open it again to retry.",
                         "close": "Close"
                     }
                 },

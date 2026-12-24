@@ -10668,6 +10668,7 @@
                     "label": "DOCX-Anzeige",
                     "loading": "Word-Dokument wird gerendert…",
                     "renderFailed": "Diese DOCX-Datei konnte nicht in der Vorschau dargestellt werden ({error}).",
+                    "renderFailedWithoutReason": "Diese DOCX-Datei konnte nicht in der Vorschau dargestellt werden.",
                     "tooLargeTitle": "DOCX zu groß für die Vorschau",
                     "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und in Word zu öffnen.",
                     "download": "DOCX herunterladen"
@@ -10676,6 +10677,7 @@
                     "label": "Tabellenanzeige",
                     "loading": "Tabelle wird gerendert…",
                     "renderFailed": "Diese XLSX-Datei konnte nicht in der Vorschau dargestellt werden ({error}).",
+                    "renderFailedWithoutReason": "Diese XLSX-Datei konnte nicht in der Vorschau dargestellt werden.",
                     "tooLargeTitle": "Tabelle zu groß für die Vorschau",
                     "tooLargeBody": "Diese Datei ist {size} groß und liegt über der Vorschaugrenze von {cap}. Klicken Sie, um sie herunterzuladen und in Excel zu öffnen.",
                     "download": "XLSX herunterladen",
@@ -10730,6 +10732,7 @@
                     "loading": "Quellenverweis wird geladen…",
                     "missing": "Quellenverweis „{raw}“ wurde in dieser Wissensdatenbank nicht gefunden.",
                     "error": "Quellenverweis konnte nicht aufgelöst werden ({error}).",
+                    "errorWithoutReason": "Quellenverweis konnte nicht aufgelöst werden.",
                     "open": "Dokument öffnen",
                     "citedLabel": "Zitiert:"
                 },
@@ -10991,6 +10994,7 @@
                         "restore": "Wiederherstellen",
                         "restored": "Wiederhergestellt",
                         "failed": "Wiederherstellung fehlgeschlagen",
+                        "loadFailed": "Der Verlauf konnte nicht geladen werden. Schließen Sie dieses Fenster und öffnen Sie es erneut, um es noch einmal zu versuchen.",
                         "close": "Schließen"
                     }
                 },

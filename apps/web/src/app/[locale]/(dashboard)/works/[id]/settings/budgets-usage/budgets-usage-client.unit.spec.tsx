@@ -182,6 +182,21 @@ describe('BudgetsUsageClient', () => {
         }
     });
 
+    it('says in the page language that the export failed, without the number of the error', async () => {
+        const fetchSpy = vi
+            .spyOn(global, 'fetch')
+            .mockResolvedValue(new Response(null, { status: 404 }));
+        try {
+            render(<BudgetsUsageClient {...(makeProps() as any)} />);
+            const buttons = screen.getAllByRole('button');
+            const exportButton = buttons.find((b) => /downloadCsv/.test(b.textContent ?? ''));
+            await userEvent.click(exportButton!);
+            await waitFor(() => expect(toastError).toHaveBeenCalledWith('csvFailed'));
+        } finally {
+            fetchSpy.mockRestore();
+        }
+    });
+
     it('falls back to "this period" label and currency=usd when initialSummary is null', () => {
         const props = makeProps({ initialSummary: null });
         const { container } = render(<BudgetsUsageClient {...(props as any)} />);

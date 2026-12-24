@@ -10427,6 +10427,7 @@
                     "label": "Visualizzatore DOCX",
                     "loading": "Rendering del documento Word…",
                     "renderFailed": "Impossibile mostrare l'anteprima di questo DOCX ({error}).",
+                    "renderFailedWithoutReason": "Impossibile mostrare l'anteprima di questo DOCX.",
                     "tooLargeTitle": "DOCX troppo grande per l'anteprima",
                     "tooLargeBody": "Questo file pesa {size}, oltre il limite di anteprima di {cap}. Fai clic per scaricarlo e aprirlo in Word.",
                     "download": "Scarica DOCX"
@@ -10435,6 +10436,7 @@
                     "label": "Visualizzatore di fogli di calcolo",
                     "loading": "Rendering del foglio di calcolo…",
                     "renderFailed": "Impossibile mostrare l'anteprima di questo XLSX ({error}).",
+                    "renderFailedWithoutReason": "Impossibile mostrare l'anteprima di questo XLSX.",
                     "tooLargeTitle": "Foglio di calcolo troppo grande per l'anteprima",
                     "tooLargeBody": "Questo file pesa {size}, oltre il limite di anteprima di {cap}. Fai clic per scaricarlo e aprirlo in Excel.",
                     "download": "Scarica XLSX",
@@ -10489,6 +10491,7 @@
                     "loading": "Caricamento della citazione…",
                     "missing": "Citazione «{raw}» non trovata in questa base di conoscenza.",
                     "error": "Impossibile risolvere la citazione ({error}).",
+                    "errorWithoutReason": "Impossibile risolvere la citazione.",
                     "open": "Apri documento",
                     "citedLabel": "Citato:"
                 },
@@ -10750,6 +10753,7 @@
                         "restore": "Ripristina",
                         "restored": "Ripristinato",
                         "failed": "Ripristino non riuscito",
+                        "loadFailed": "Impossibile caricare la cronologia. Chiudi questa finestra e riaprila per riprovare.",
                         "close": "Chiudi"
                     }
                 },

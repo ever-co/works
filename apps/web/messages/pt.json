@@ -10427,6 +10427,7 @@
                     "label": "Visualizador de DOCX",
                     "loading": "Renderizando documento do Word…",
                     "renderFailed": "Não foi possível exibir este DOCX na página ({error}).",
+                    "renderFailedWithoutReason": "Não foi possível exibir este DOCX na página.",
                     "tooLargeTitle": "DOCX grande demais para pré-visualizar na página",
                     "tooLargeBody": "Este arquivo tem {size}, acima do limite de {cap} para exibição na página. Clique para baixá-lo e abri-lo no Word.",
                     "download": "Baixar DOCX"
@@ -10435,6 +10436,7 @@
                     "label": "Visualizador de planilhas",
                     "loading": "Renderizando planilha…",
                     "renderFailed": "Não foi possível exibir este XLSX na página ({error}).",
+                    "renderFailedWithoutReason": "Não foi possível exibir este XLSX na página.",
                     "tooLargeTitle": "Planilha grande demais para pré-visualizar na página",
                     "tooLargeBody": "Este arquivo tem {size}, acima do limite de {cap} para exibição na página. Clique para baixá-lo e abri-lo no Excel.",
                     "download": "Baixar XLSX",
@@ -10489,6 +10491,7 @@
                     "loading": "Carregando citação…",
                     "missing": "A citação \"{raw}\" não foi encontrada nesta base de conhecimento.",
                     "error": "Falha ao resolver a citação ({error}).",
+                    "errorWithoutReason": "Falha ao resolver a citação.",
                     "open": "Abrir documento",
                     "citedLabel": "Citado:"
                 },
@@ -10750,6 +10753,7 @@
                         "restore": "Restaurar",
                         "restored": "Restaurado",
                         "failed": "Falha ao restaurar",
+                        "loadFailed": "Não foi possível carregar o histórico. Feche esta janela e abra-a novamente para tentar de novo.",
                         "close": "Fechar"
                     }
                 },

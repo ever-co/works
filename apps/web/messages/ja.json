@@ -10427,6 +10427,7 @@
                     "label": "DOCX ビューアー",
                     "loading": "Word 文書をレンダリング中…",
                     "renderFailed": "この DOCX をインラインでレンダリングできませんでした ({error})。",
+                    "renderFailedWithoutReason": "この DOCX をインラインでレンダリングできませんでした。",
                     "tooLargeTitle": "DOCX が大きすぎるため、インラインでプレビューできません",
                     "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、Word で開いてください。",
                     "download": "DOCX をダウンロード"
@@ -10435,6 +10436,7 @@
                     "label": "スプレッドシートビューアー",
                     "loading": "スプレッドシートをレンダリング中…",
                     "renderFailed": "この XLSX をインラインでレンダリングできませんでした ({error})。",
+                    "renderFailedWithoutReason": "この XLSX をインラインでレンダリングできませんでした。",
                     "tooLargeTitle": "スプレッドシートが大きすぎるため、インラインでプレビューできません",
                     "tooLargeBody": "このファイルは {size} で、インライン表示の上限 {cap} を超えています。クリックしてダウンロードし、Excel で開いてください。",
                     "download": "XLSX をダウンロード",
@@ -10489,6 +10491,7 @@
                     "loading": "引用を読み込み中…",
                     "missing": "引用「{raw}」はこのナレッジベースに見つかりません。",
                     "error": "引用を解決できませんでした ({error})。",
+                    "errorWithoutReason": "引用を解決できませんでした。",
                     "open": "ドキュメントを開く",
                     "citedLabel": "引用元:"
                 },
@@ -10750,6 +10753,7 @@
                         "restore": "復元",
                         "restored": "復元しました",
                         "failed": "復元に失敗しました",
+                        "loadFailed": "履歴を読み込めませんでした。このウィンドウを閉じて開き直し、もう一度お試しください。",
                         "close": "閉じる"
                     }
                 },

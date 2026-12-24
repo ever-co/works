@@ -10427,6 +10427,7 @@
                     "label": "DOCX 查看器",
                     "loading": "正在渲染 Word 文档…",
                     "renderFailed": "无法内嵌渲染此 DOCX（{error}）。",
+                    "renderFailedWithoutReason": "无法内嵌渲染此 DOCX。",
                     "tooLargeTitle": "DOCX 过大，无法内嵌预览",
                     "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Word 中打开。",
                     "download": "下载 DOCX"
@@ -10435,6 +10436,7 @@
                     "label": "电子表格查看器",
                     "loading": "正在渲染电子表格…",
                     "renderFailed": "无法内嵌渲染此 XLSX（{error}）。",
+                    "renderFailedWithoutReason": "无法内嵌渲染此 XLSX。",
                     "tooLargeTitle": "电子表格过大，无法内嵌预览",
                     "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Excel 中打开。",
                     "download": "下载 XLSX",
@@ -10489,6 +10491,7 @@
                     "loading": "正在加载引用…",
                     "missing": "在此知识库中找不到引用“{raw}”。",
                     "error": "无法解析引用（{error}）。",
+                    "errorWithoutReason": "无法解析引用。",
                     "open": "打开文档",
                     "citedLabel": "引用："
                 },
@@ -10750,6 +10753,7 @@
                         "restore": "恢复",
                         "restored": "已恢复",
                         "failed": "恢复失败",
+                        "loadFailed": "无法加载历史记录。请关闭此窗口并重新打开以重试。",
                         "close": "关闭"
                     }
                 },
