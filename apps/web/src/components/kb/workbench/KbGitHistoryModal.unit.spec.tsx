@@ -104,6 +104,13 @@ describe('KbGitHistoryModal: restoring a version', () => {
         expect(row).toHaveTextContent(/0?1\.12\.2026/);
         expect(row).not.toHaveTextContent(COMMIT.authoredAt);
     });
+
+    it('keeps the name apart from the date, so a page in Arabic does not mix them', async () => {
+        await askToRestore();
+        const row = screen.getByTestId('kb-workbench-history-modal-row');
+        const apart = [...row.querySelectorAll('bdi')].map((part) => part.textContent);
+        expect(apart).toEqual([COMMIT.authorName, expect.stringMatching(/2026/)]);
+    });
 });
 
 describe('KbGitHistoryModal: a request that failed', () => {

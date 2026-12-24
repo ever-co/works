@@ -290,7 +290,8 @@ function HistoryBody({
                                     {commit.message}
                                 </span>
                                 <span className="text-[11px] text-text-muted">
-                                    {commit.authorName} · {dateTimeText(commit.authoredAt)} ·{' '}
+                                    <bdi>{commit.authorName}</bdi> ·{' '}
+                                    <bdi>{dateTimeText(commit.authoredAt)}</bdi> ·{' '}
                                     <code className="font-mono">{commit.sha.slice(0, 7)}</code>
                                 </span>
                             </div>
