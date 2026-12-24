@@ -8,6 +8,12 @@ describe('shownShareOfCap', () => {
 		expect(shownShareOfCap(7_549, 10_000)).toBe(75);
 	});
 
+	it('rounds a half percent up, as a person does', () => {
+		expect(shownShareOfCap(145, 1_000)).toBe(15);
+		expect(shownShareOfCap(12_550, 10_000)).toBe(126);
+		expect(shownShareOfCap(595, 10_000, 1)).toBe(6);
+	});
+
 	it('says how far past the cap the spending went', () => {
 		expect(shownShareOfCap(25_000, 10_000)).toBe(250);
 		expect(shownShareOfCap(10_000, 10_000)).toBe(100);
