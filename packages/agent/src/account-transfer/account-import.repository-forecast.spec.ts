@@ -122,6 +122,20 @@ describe('AccountImportService preview, the repositories the import creates', ()
         expect(result.repositoriesToCreate).toBeUndefined();
     });
 
+    it('counts no repository whose name the connected login already holds', async () => {
+        gitFacade.repositoryExists.mockImplementation(
+            async (owner: string, repo: string) => owner === 'nadia' && repo === 'recipes-data',
+        );
+
+        const result = await preview([work('recipes', 'nadia-old')]);
+
+        expect(gitFacade.repositoryExists).toHaveBeenCalledWith('nadia', 'recipes-data', {
+            userId: 'user-2',
+            providerId: 'github',
+        });
+        expect(result.repositoriesToCreate).toBeUndefined();
+    });
+
     it('counts a short name in use only for "Import with new slug" when its Work is in use', async () => {
         existingWorks = [{ id: 'work-1', slug: 'recipes', owner: 'nadia-old', name: 'Recipes' }];
 

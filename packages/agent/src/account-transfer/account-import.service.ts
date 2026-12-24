@@ -1652,7 +1652,10 @@ export class AccountImportService {
         };
     }
 
-    /** The repository the import would create for `candidate`, under the account it would use. */
+    /**
+     * The repository the import would create for `candidate`, under the account it would use. The
+     * import leaves a name already taken in that account as it is, so the count leaves it out too.
+     */
     private async forecastRepository(
         userId: string,
         candidate: RepositoryCandidate,
@@ -1661,10 +1664,8 @@ export class AccountImportService {
         const providerId = candidate.dir.gitProvider;
         const login = logins.byProvider.get(String(providerId));
         const repo = `${candidate.workSlug}-data`;
-        const presence = await this.dataRepositoryPresence(candidate.owner, repo, {
-            userId,
-            providerId,
-        });
+        const gitOptions = { userId, providerId };
+        const presence = await this.dataRepositoryPresence(candidate.owner, repo, gitOptions);
         const isAbsent = presence === 'absent';
         if (!isAbsent || !login) {
             return null;
@@ -1672,6 +1673,13 @@ export class AccountImportService {
         let account = login;
         if (candidate.isOrganization) {
             account = candidate.owner;
+        }
+        const isAnotherAccount = account !== candidate.owner;
+        if (isAnotherAccount) {
+            const presenceInAccount = await this.dataRepositoryPresence(account, repo, gitOptions);
+            if (presenceInAccount !== 'absent') {
+                return null;
+            }
         }
         const toCreate: ImportRepositoryToCreate = {
             slug: candidate.dir.slug,
