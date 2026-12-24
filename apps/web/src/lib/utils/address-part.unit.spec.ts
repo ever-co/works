@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { decodeAddressPart, decodeAddressPath, encodeAddressPart } from './address-part';
+import {
+    decodeAddressPart,
+    decodeAddressPath,
+    encodeAddressPart,
+    encodeAddressPath,
+} from './address-part';
 
 const NAMES = [
     'maps/europe',
@@ -67,4 +72,19 @@ describe('decodeAddressPath', () => {
             expect(decodeAddressPath(['brand', part])).toBe('');
         },
     );
+});
+
+describe('encodeAddressPath', () => {
+    it.each([
+        'brand/voice.md',
+        'brand/Über uns.md',
+        'brand/100%.md',
+        'brand/what?.md',
+        'c#/a b.md',
+    ])('gives a link that leads to "%s"', (path) => {
+        const link = new URL(`https://app.example.com/kb/${encodeAddressPath(path)}`);
+
+        expect(link.search + link.hash).toBe('');
+        expect(decodeAddressPath(link.pathname.split('/').slice(2))).toBe(path);
+    });
 });

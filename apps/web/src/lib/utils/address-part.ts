@@ -19,6 +19,14 @@ export function decodeAddressPart(part: string): string {
     }
 }
 
+/** A path such as `brand/voice.md` for a link. Its slashes stay, a name keeps every other letter. */
+export function encodeAddressPath(path: string): string {
+    return path
+        .split('/')
+        .map((part) => encodeURIComponent(part))
+        .join('/');
+}
+
 const PARTS_WITHOUT_A_NAME = new Set(['', '.', '..']);
 
 /**
