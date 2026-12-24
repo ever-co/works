@@ -90,6 +90,10 @@ export interface ImportResult {
     skillsSkipped?: number;
     tasksImported?: number;
     tasksSkipped?: number;
+    /** The data repositories the import created, as `owner/name`, when it created any. */
+    createdRepositories?: string[];
+    /** The Works whose content stayed in the file; `warnings` says why and what to do. */
+    worksWithoutContent?: string[];
     errors: string[];
     warnings: string[];
 }
