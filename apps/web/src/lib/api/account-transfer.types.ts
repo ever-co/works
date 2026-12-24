@@ -64,6 +64,20 @@ export interface ImportPreview {
      */
     agentsSkipped?: number;
     skillsSkipped?: number;
+    /** The data repositories applying the file will create. Present only when there is one. */
+    repositoriesToCreate?: ImportRepositoryToCreate[];
+    /** The Works whose content stays out until a Git account is connected. */
+    worksWithoutGitAccount?: string[];
+}
+
+/** One data repository the import will create in the person's Git account. */
+export interface ImportRepositoryToCreate {
+    /** The Work's short name in the file. */
+    slug: string;
+    /** `account/name` of the repository. */
+    repository: string;
+    /** For a short name in use: the answer to that conflict that makes the import create it. */
+    onStrategy?: 'overwrite' | 'rename';
 }
 
 export interface ConflictResolution {
