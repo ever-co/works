@@ -381,6 +381,11 @@ const CASES: Array<
         },
     ],
     [
+        'a machine the idle rule powered off that bills nothing while it is off',
+        () => cloud({ powerState: 'off', poweredOffByPolicyAt: RECENT_BEAT, billsWhileOff: false }),
+        { code: 'machine-powered-off', facts: { name, hours: 2, billsWhileOff: false } },
+    ],
+    [
         'an idle machine',
         () => cloud({ idleWindowReached: true, idleSince: minutesAgo(180) }),
         { code: 'machine-idle', facts: { name, hours: 3, idleCents: 21, ...price } },
