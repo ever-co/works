@@ -156,6 +156,8 @@ describe('LicenceMembersNotice', () => {
         expect(isAdminArea('/')).toBe(false);
         expect(isAdminArea('/works/acme')).toBe(false);
         expect(isAdminArea('/settingsx')).toBe(false);
+        expect(isAdminArea('/org/balcony-club/settings/ever-platform')).toBe(true);
+        expect(isAdminArea('/org/balcony-club/works/acme')).toBe(false);
 
         nav.pathname = '/works/acme';
         renderNotice(over(27, 25));
