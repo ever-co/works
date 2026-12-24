@@ -8,6 +8,7 @@ import {
 import { getAuthFromCookie } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
+import { getTranslations } from 'next-intl/server';
 
 export async function getActivityFeed(
     workId: string,
@@ -32,9 +33,10 @@ export async function getActivityFeed(
         // error.message — backend/network exception text (internal hostnames,
         // stack details) must not cross the server/client boundary. The full
         // error is already logged server-side above.
+        const t = await getTranslations('dashboard.workDetail.activity');
         return {
             success: false,
-            error: 'Failed to get activity feed',
+            error: t('loadFailed'),
         };
     }
 }

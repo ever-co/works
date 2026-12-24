@@ -18,8 +18,15 @@ vi.mock('@/i18n/navigation', () => ({
 const WORK_PAGE = '/works/11111111-1111-4111-8111-111111111111';
 const screens = screensFor(WORK_PAGE, { fleetHubEnabled: true });
 
+// A language has thousands of texts, so each one is read and merged only once.
+const messagesByLocale = new Map(localeNames().map((name) => [name, localeMessages(name)]));
+
+function messagesOf(locale: string): ReturnType<typeof localeMessages> {
+    return messagesByLocale.get(locale) ?? localeMessages(locale);
+}
+
 function foundScreens(locale: string, query: string): string[] {
-    const translator = createTranslator({ locale, messages: localeMessages(locale) });
+    const translator = createTranslator({ locale, messages: messagesOf(locale) });
     const sections = buildPaletteSections({
         t: translator as unknown as PaletteTranslator,
         locale,
@@ -37,7 +44,7 @@ function foundScreens(locale: string, query: string): string[] {
 }
 
 function screenTitle(locale: string, screenId: string): string {
-    const translator = createTranslator({ locale, messages: localeMessages(locale) });
+    const translator = createTranslator({ locale, messages: messagesOf(locale) });
     const screen = screens.find(({ id }) => id === screenId);
     return screen?.title(translator as unknown as PaletteTranslator) ?? '';
 }
@@ -83,12 +90,13 @@ describe('former names of the palette screens', () => {
     const otherMeanings = ['work.deploy', 'work.generator', 'work.kb'];
     // The English "Works" of this message is a verb.
     const verbPath = 'dashboard.settings.admin.everId.checkOk';
+    const englishTexts = textsOf(messagesOf('en'));
     const nouns = formerNames.filter(({ screenId }) => !otherMeanings.includes(screenId));
 
     it.each(nouns)('$locale: no other label says "$name" for $screenId', (former) => {
         const englishTitle = screenTitle('en', former.screenId);
-        const translated = new Map(textsOf(localeMessages(former.locale)));
-        const oldLabels = textsOf(localeMessages('en'))
+        const translated = new Map(textsOf(messagesOf(former.locale)));
+        const oldLabels = englishTexts
             .filter(([, text]) => text === englishTitle)
             .map(([path]) => path)
             .filter((path) => path !== verbPath)

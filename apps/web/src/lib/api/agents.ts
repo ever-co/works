@@ -828,10 +828,14 @@ export const agentsAPI = {
         });
     },
 
-    async addAttachment(id: string, uploadId: string): Promise<AgentAttachmentRow> {
+    async addAttachment(
+        id: string,
+        uploadId: string,
+        filename?: string,
+    ): Promise<AgentAttachmentRow> {
         return serverMutation<AgentAttachmentRow>({
             endpoint: `/agents/${id}/attachments`,
-            data: { uploadId },
+            data: { uploadId, filename },
             method: 'POST',
             wrapInData: false,
         });

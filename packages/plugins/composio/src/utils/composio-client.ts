@@ -101,7 +101,13 @@ export class ComposioClient {
 	}
 
 	private buildSdk(apiKey: string, baseUrl: string | undefined): ComposioSdkLike {
-		const sdkConfig: { apiKey: string; baseURL?: string } = { apiKey };
+		// The SDK's usage reporting adds process-wide SIGTERM, SIGINT and beforeExit listeners and
+		// sends usage data to Composio; its version check asks the npm registry for every new client.
+		const sdkConfig: { apiKey: string; baseURL?: string; allowTracking: boolean; disableVersionCheck: boolean } = {
+			apiKey,
+			allowTracking: false,
+			disableVersionCheck: true
+		};
 		if (baseUrl) {
 			// Composio's SDK config uses `baseURL` (capital L) — the underlying
 			// `@composio/client` follows axios-style naming. Strip trailing

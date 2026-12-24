@@ -11,6 +11,8 @@ import {
     toApiScopeHeader,
 } from '../workspace-scope';
 import type { ActiveScopeResponse } from '@ever-works/contracts/api';
+import { gitProviderErrorKey } from './git-provider-error';
+import { isRequestLimit } from './request-limit';
 import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
@@ -101,7 +103,8 @@ export async function getFrontendUrl(): Promise<string> {
 }
 
 interface ServerFetchOptions extends RequestInit {
-    rawResponse?: boolean;
+    /** `true` hands over every answer as it came; `'when-ok'` throws for a failed one, like a plain read. */
+    rawResponse?: boolean | 'when-ok';
     /** Public server routes outside the workspace proxy may opt into personal scope only. */
     publicRouteScope?: 'personal';
     /**
@@ -204,7 +207,9 @@ async function callApi<T>(
     const response = await doFetch(token);
 
     // Return raw response for streaming
-    if (rawResponse) {
+    const isRawFailureWanted = rawResponse === true;
+    const isAnswerWanted = response.ok || isRawFailureWanted;
+    if (rawResponse && isAnswerWanted) {
         return response as T;
     }
 
@@ -271,6 +276,16 @@ async function callApi<T>(
         const accountKey = accountRequiredKey(errorCode, errorDetails?.action);
         if (accountKey) {
             errorMessage = (await getTranslations('anonymousAccount.required'))(accountKey);
+        }
+
+        const gitProviderKey = gitProviderErrorKey(errorDetails?.error);
+        if (gitProviderKey) {
+            errorMessage = (await getTranslations('dashboard.gitProvider'))(gitProviderKey);
+        }
+
+        if (isRequestLimit(response.status, errorMessage)) {
+            const tErrors = await getTranslations('anonymousAccount.save.errors');
+            errorMessage = tErrors('tooManyAttempts');
         }
 
         // Handle authentication errors

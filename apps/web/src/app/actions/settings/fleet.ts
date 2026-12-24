@@ -579,7 +579,7 @@ export async function fetchFleetNeedsALookAction(): Promise<
         return {
             success: false,
             data: null,
-            error: errorMessage(error, 'Could not load what needs a look'),
+            error: await loadErrorText(error),
         };
     }
 }
@@ -596,7 +596,7 @@ export async function fetchFleetNodeNeedsALookAction(
         return {
             success: false,
             data: null,
-            error: errorMessage(error, 'Could not load what needs a look'),
+            error: await loadErrorText(error),
         };
     }
 }

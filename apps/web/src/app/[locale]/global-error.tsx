@@ -6,10 +6,10 @@ import { themeInitScript } from '@/lib/theme-init';
 
 export default function GlobalError({
     error,
-    reset,
+    retry,
 }: {
     error: Error & { digest?: string };
-    reset: () => void;
+    retry: () => void;
 }) {
     const t = useTranslations('errors.global');
 
@@ -58,7 +58,7 @@ export default function GlobalError({
                             </p>
                         )}
                         <button
-                            onClick={() => reset()}
+                            onClick={retry}
                             className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg font-medium transition-colors bg-[#6366f1] text-white hover:bg-[#4f46e5]"
                         >
                             <svg

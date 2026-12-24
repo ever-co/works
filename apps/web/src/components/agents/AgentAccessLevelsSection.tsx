@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import type { AgentCapabilitiesPayload, ConnectionScopePresetId } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { setAgentAccessLevelAction } from '@/app/actions/agent-capabilities';
 import {
     blockingRules,
@@ -48,6 +49,7 @@ export function AgentAccessLevelsSection({
     className,
 }: Props) {
     const t = useTranslations('dashboard.agentsPage.capabilities.accessLevels');
+    const tSettings = useTranslations('dashboard.agentsPage.settings.toast');
     const [items, setItems] = useState(() => composeAgentAccessLevels(rows));
     // `rows` is re-read by the page whenever something else rewrote the same
     // grant row (a per-tool switch, "Reset to inherited"): adopt the fresh
@@ -87,7 +89,7 @@ export function AgentAccessLevelsSection({
                         toast.error(result.error);
                     }
                 } catch (error) {
-                    toast.error(error instanceof Error ? error.message : String(error));
+                    toast.error(readableErrorMessage(error, tSettings('saveFailed')));
                 } finally {
                     setBusyProvider(null);
                 }
