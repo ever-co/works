@@ -77,7 +77,7 @@ You need the **editor** role or higher on the Work — viewers see the list with
 3. Paste the **Source URL** and click **Retrieve**. The platform fetches the page and uses AI to fill in name, description, tags, categories, brand and images — the toast reads _"Item details retrieved successfully"_. Skip this step and type everything yourself if you prefer.
 4. Check **Name** and **Description**, and pick at least one **Category** (search the existing ones, or type a new name and click **Create**).
 5. Add **Tags** — type one and press Enter for each.
-6. Optionally set **Slug**, **Brand** and **Brand Logo URL**. An empty slug is generated from the name.
+6. Optionally set **Slug**, **Brand** and **Brand Logo URL**. An empty slug is generated from the name. If another item already has the slug, the new item gets a number at the end, for example `atlas-2`.
 7. Write the **Content (Markdown, optional)** body — see [the markdown editor](#the-markdown-body-editor) below.
 8. Add **Images** by URL, or click **Capture Screenshot** to grab one from the source URL (see [Screenshots](#screenshots)).
 9. Toggle **Featured Item** to pin it to the top of the list and of the generated site.
