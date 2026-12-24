@@ -74,7 +74,7 @@ import {
     resumeWorkAction,
     updateProviderRepositorySettings,
 } from './dashboard/works';
-import { revokeInvitation } from './invitations';
+import { createInvitation, revokeInvitation } from './invitations';
 import {
     createAgentFromTemplateForOnboarding,
     seedRoleStarterAgents,
@@ -137,6 +137,7 @@ describe('what an action answers when something went wrong', () => {
             () => updateProviderRepositorySettings('w', {}),
         ],
         ['organizations.settings.members.errors.revokeFailed', () => revokeInvitation('w', 'i')],
+        [`${MEMBERS}.invite.errors.failed`, () => createInvitation('w', {} as never)],
         [`${SUGGESTIONS}.createFailed`, () => createAgentFromTemplateForOnboarding('writer')],
         [`${SUGGESTIONS}.seedFailed`, () => seedRoleStarterAgents(['founder'])],
         ['onboarding.setup.saveFailed', () => completeOnboarding()],
