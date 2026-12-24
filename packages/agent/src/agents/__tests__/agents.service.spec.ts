@@ -21,13 +21,13 @@ import {
  *
  * NOT run by /loop — operator runs full suite later.
  */
+const HASH_SLUG = /^agent-[0-9a-f]{10}$/;
+
 /**
  * Stand-in for the tx-scoped EntityManager `AgentRepository.withTransaction`
  * hands its callback. Assertions match on it to prove the targets write and
  * the membership write were enlisted in the SAME transaction.
  */
-const HASH_SLUG = /^agent-[0-9a-f]{10}$/;
-
 const TX_MANAGER = { __txScopedEntityManager: true };
 
 function makeRepo<T extends object>(overrides: Partial<T> = {}): jest.Mocked<T> {
@@ -280,6 +280,19 @@ describe('AgentsService', () => {
                 'a1',
                 expect.objectContaining({ name: 'メモ', slug: expect.stringMatching(HASH_SLUG) }),
             );
+        });
+
+        it('keeps the slug of an imported Agent when its settings are saved', async () => {
+            const imported = makeAgent({ name: 'メモ', slug: 'memo' });
+            agents.findByIdAndUser.mockResolvedValueOnce(imported);
+            agents.findByUserIdAndSlug.mockResolvedValue(makeAgent({ id: 'another' }));
+            agents.findById.mockResolvedValueOnce(imported);
+
+            await svc.update('u1', 'a1', { name: 'メモ', title: 'Notes' });
+
+            const [, patch] = agents.updateById.mock.calls[0];
+            expect(patch).toMatchObject({ title: 'Notes' });
+            expect(patch).not.toHaveProperty('slug');
         });
 
         it('rejects invalid cadence on update', async () => {

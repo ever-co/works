@@ -703,7 +703,9 @@ export class AgentsService {
 
         const patch: Partial<Agent> = {};
 
-        if (input.name !== undefined) {
+        // The settings page sends the name with every save. An imported Agent can have a slug that its
+        // name does not give, so only a new name may change it.
+        if (input.name !== undefined && input.name !== agent.name) {
             const slug = agentSlugOf(input.name);
             if (slug !== agent.slug) {
                 const conflict = await this.agents.findByUserIdAndSlug(
