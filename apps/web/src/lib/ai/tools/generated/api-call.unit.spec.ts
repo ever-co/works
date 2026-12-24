@@ -53,6 +53,17 @@ describe('callApi marks every assistant call', () => {
         expect(ASSISTANT_RELAY_HEADER_VALUE).toBe('assistant');
     });
 
+    it('answers with a failure when a value cannot be part of an address', async () => {
+        const result = await callApi({
+            method: 'DELETE',
+            path: '/api/works/{id}/tags/{tagId}',
+            pathParams: { id: 'w1', tagId: '..' },
+        });
+
+        expect(result).toEqual({ success: false, error: '".." cannot be part of an address' });
+        expect(serverMutation).not.toHaveBeenCalled();
+    });
+
     it('sends the marker on a mutation (the task-chat post)', async () => {
         await callApi({
             method: 'POST',
