@@ -18,6 +18,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { useOrganizations } from '@/lib/hooks/use-organizations';
 import { UpgradeOrCreateDialog } from './UpgradeOrCreateDialog';
 import { browserApiFetch } from '@/lib/api/browser-api';
@@ -109,6 +110,7 @@ type SlugStatus =
 export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizationModalProps) {
     const t = useTranslations('organizations.create');
     const tSwitcher = useTranslations('organizations.switcher');
+    const failedAnswerText = useFailedAnswerText();
     const { organizations, mutate } = useOrganizations();
 
     const [name, setName] = useState('');
@@ -266,21 +268,18 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                         },
                     );
                     if (!res.ok) {
-                        const body = await res.json().catch(() => ({}));
+                        const body: unknown = await res.json().catch(() => null);
+                        const fallback = t('errors.generic');
+                        const reason = failedAnswerText({ status: res.status, body }, { fallback });
                         // Security: cap displayed server message length to avoid leaking
                         // verbose internal error details (stack traces, DB constraint names).
                         // Fall back to the generic i18n string for unexpected errors.
                         const MAX_ERR_LEN = 200;
-                        const rawMsg =
-                            (body as { message?: string; error?: string }).message ??
-                            (body as { error?: string }).error;
-                        const displayMsg =
-                            typeof rawMsg === 'string' && rawMsg.length > 0
-                                ? rawMsg.length <= MAX_ERR_LEN
-                                    ? rawMsg
-                                    : t('errors.generic')
-                                : t('errors.generic');
-                        setSubmitError(displayMsg);
+                        if (reason.length > MAX_ERR_LEN) {
+                            setSubmitError(fallback);
+                            return;
+                        }
+                        setSubmitError(reason);
                         return;
                     }
                     const payload = (await res.json()) as
@@ -321,7 +320,13 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                         // pattern before interpolating into the router path to prevent
                         // an open redirect if the API ever returns a malformed slug.
                         if (/^[a-z0-9-]+$/.test(org.slug)) {
-                            await persistActiveOrganization(org.slug);
+                            try {
+                                await persistActiveOrganization(org.slug);
+                            } catch (err) {
+                                console.error('Failed to open the new Organization:', err);
+                                setSubmitError(tSwitcher('createdNotOpened'));
+                                return;
+                            }
                             onOpenChange(false);
                             showWorkspaceSwitch(
                                 tSwitcher('switching', { name: org.displayName ?? org.slug }),
@@ -333,11 +338,23 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                         }
                     }
                 } catch (err) {
-                    setSubmitError(err instanceof Error ? err.message : t('errors.generic'));
+                    console.error('Failed to create the Organization:', err);
+                    const fallback = t('errors.generic');
+                    setSubmitError(failedAnswerText(answerOfThrownError(err), { fallback }));
                 }
             })();
         });
-    }, [name, vision, selectedTemplate, organizations.length, mutate, onOpenChange, t]);
+    }, [
+        name,
+        vision,
+        selectedTemplate,
+        organizations.length,
+        mutate,
+        onOpenChange,
+        t,
+        tSwitcher,
+        failedAnswerText,
+    ]);
 
     const handlePickTemplate = useCallback(
         (slug: string | null) => {

@@ -16,6 +16,7 @@ import { localeNames, readLocaleBundle } from '@/lib/__tests__/locale-messages';
 const updateAgentAction = vi.fn();
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string) => key,
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() } }));

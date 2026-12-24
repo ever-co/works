@@ -1,6 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import { serverFetch, serverMutation, ApiResponseError } from './server-api';
+import { encodeAddressPart } from '../utils/address-part';
 import { taxonomyEntryPath } from '../works/taxonomy-entry.shared';
 import {
     GenerateStatusType,
@@ -24,6 +25,7 @@ import {
     type RepoVisibility as ContractRepoVisibility,
     type RepositoryTarget as ContractRepositoryTarget,
     type SourceRepository as ContractSourceRepository,
+    type WorkRepositoryNames,
     type WorksConfigSnapshot as ContractWorksConfigSnapshot,
     type WorkCurrentHealthDto,
     type WorkLastRunDto,
@@ -444,6 +446,8 @@ export interface Work {
     comparisonsEnabled?: boolean;
     // Import Source FIELDS
     sourceRepository?: SourceRepository;
+    /** Absent from an API older than the field. */
+    repositoryNames?: WorkRepositoryNames;
     repoVisibility?: RepoVisibility;
     // Git committer overrides
     committerName?: string | null;
@@ -521,8 +525,9 @@ export interface WorkStatsResponse {
     totalIdeas: number;
 }
 
-/** Why a repository the person asked to delete is still there. */
-export type KeptRepositoryReason = 'not_proven' | 'used_by_another_work' | 'platform_storage';
+/** Why a repository the person asked to delete is, or may be, still there. */
+export type KeptRepositoryReason =
+    'not_proven' | 'used_by_another_work' | 'platform_storage' | 'not_confirmed';
 
 export interface KeptRepository {
     /** `owner/name`. */
@@ -535,7 +540,7 @@ export interface DeleteWorkResponse {
     slug: string;
     message: string;
     deleted_repositories?: string[];
-    /** Each repository the person asked to delete that is still there. */
+    /** Each repository the person asked to delete that is or may be still there. */
     kept_repositories?: KeptRepository[];
     /**
      * APW-01 T39 (FR-40a, ACC-NEG-07) — `true` when the App runtime took the removal
@@ -1402,7 +1407,7 @@ export const workAPI = {
             comparison: ComparisonData;
             markdown?: string;
             extendedAnalysisMarkdown?: string;
-        }>(`/works/${id}/comparisons/${slug}`);
+        }>(`/works/${id}/comparisons/${encodeAddressPart(slug)}`);
     },
 
     getRemainingComparisonCount: async (id: string) => {
@@ -1439,7 +1444,7 @@ export const workAPI = {
 
     deleteComparison: async (id: string, slug: string) => {
         return serverMutation<ComparisonResult>({
-            endpoint: `/works/${id}/comparisons/${slug}`,
+            endpoint: `/works/${id}/comparisons/${encodeAddressPart(slug)}`,
             data: {},
             method: 'DELETE',
             wrapInData: false,

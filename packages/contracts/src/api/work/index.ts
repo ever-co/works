@@ -15,6 +15,7 @@ export type {
 	WorkCurrentHealthDto,
 	WorkStatusProjectionDto
 } from './work-status.dto.js';
+export type { WorkRepositoryNames } from './work-repository-names.dto.js';
 export type {
 	GenerationMetrics,
 	WorkChangelog,

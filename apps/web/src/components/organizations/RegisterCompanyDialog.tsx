@@ -15,6 +15,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { useOrganizations } from '@/lib/hooks/use-organizations';
 import {
     navigateToWorkspaceDashboard,
@@ -59,6 +60,7 @@ export interface RegisterCompanyDialogProps {
 export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDialogProps) {
     const t = useTranslations('organizations.registerCompany');
     const tSwitcher = useTranslations('organizations.switcher');
+    const failedAnswerText = useFailedAnswerText();
     const { organizations, isLoading, error: orgsError, mutate } = useOrganizations();
 
     const [name, setName] = useState('');
@@ -146,12 +148,9 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
                 }),
             });
             if (!res.ok) {
-                const body = await res.json().catch(() => ({}));
-                setSubmitError(
-                    (body as { message?: string; error?: string }).message ??
-                        (body as { error?: string }).error ??
-                        t('errors.generic'),
-                );
+                const body: unknown = await res.json().catch(() => null);
+                const fallback = t('errors.generic');
+                setSubmitError(failedAnswerText({ status: res.status, body }, { fallback }));
                 return;
             }
             const org = (await res.json()) as OrganizationResponse;
@@ -168,13 +167,21 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
                 setCreatedOrg(org);
                 setShowUpgradeDialog(true);
             } else {
-                await persistActiveOrganization(org.slug);
+                try {
+                    await persistActiveOrganization(org.slug);
+                } catch (err) {
+                    console.error('Failed to open the new Organization:', err);
+                    setSubmitError(tSwitcher('createdNotOpened'));
+                    return;
+                }
                 onOpenChange(false);
                 showWorkspaceSwitch(tSwitcher('switching', { name: org.displayName ?? org.slug }));
                 navigateToWorkspaceDashboard({ kind: 'organization', slug: org.slug });
             }
         } catch (err) {
-            setSubmitError(err instanceof Error ? err.message : t('errors.generic'));
+            console.error('Failed to register the company:', err);
+            const fallback = t('errors.generic');
+            setSubmitError(failedAnswerText(answerOfThrownError(err), { fallback }));
         } finally {
             setIsSubmitting(false);
         }
@@ -188,6 +195,8 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
         mutate,
         onOpenChange,
         t,
+        tSwitcher,
+        failedAnswerText,
     ]);
 
     const handleUpgradeDialogClose = useCallback(

@@ -34,7 +34,7 @@ import {
     TASK_PR_NOT_FOUND_STATE,
 } from './task-open-work';
 import {
-    prReadCredentialKey,
+    currentPrReadCredentialKey,
     prReadEffectiveRetryAt,
     prReadNextDueMs,
     prReadRateLimitedUntil,
@@ -1041,20 +1041,9 @@ export class TaskPrStatusService {
         if (!task.workId) return null;
         if (cache.has(task.workId)) return cache.get(task.workId) ?? null;
         const work = await this.works.findById(task.workId).catch(() => null);
-        const key = work ? this.credentialKeyOfWork(work, task.userId) : null;
+        const key = work ? currentPrReadCredentialKey(work, task.userId) : null;
         cache.set(task.workId, key);
         return key;
-    }
-
-    private credentialKeyOfWork(
-        work: Parameters<typeof prReadCredentialKey>[0],
-        userId: string,
-    ): string {
-        return prReadCredentialKey(work, userId, {
-            // The facade reads with the platform's token only while that storage is configured.
-            platformTokenActive:
-                config.everWorks.git.isEnabled() && config.everWorks.git.hasCredential(),
-        });
     }
 
     /**
@@ -1247,7 +1236,7 @@ export class TaskPrStatusService {
             configuredBase: work.taskIsolationBaseBranch?.trim() || null,
             gitOptions: { userId, providerId: work.gitProvider, workId: work.id },
             workKind: work.kind ?? null,
-            credentialKey: this.credentialKeyOfWork(work, userId),
+            credentialKey: currentPrReadCredentialKey(work, userId),
         };
     }
 

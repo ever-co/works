@@ -28,6 +28,12 @@ import {
     UnknownSubscriptionPlanError,
 } from '@ever-works/agent/subscriptions';
 import { OrganizationMembershipService } from '@src/organizations/organization-membership.service';
+import {
+    BILLING_ERROR_CODES,
+    billingRefusal,
+    codedProviderFailure,
+    codeOfProviderError,
+} from './billing-error-code';
 import { CreatePlanCheckoutDto, PlanCheckoutReturnQueryDto } from './dto/plan-checkout.dto';
 
 /**
@@ -175,21 +181,36 @@ export class PlanCheckoutController {
  */
 export function mapPlanBillingError(error: unknown): unknown {
     if (error instanceof BillingProviderNotConfiguredError) {
-        return new ServiceUnavailableException(error.message);
+        return billingRefusal(
+            ServiceUnavailableException,
+            error,
+            BILLING_ERROR_CODES.notConfigured,
+        );
     }
-    if (error instanceof UnknownSubscriptionPlanError || error instanceof PlanNotPurchasableError) {
-        return new BadRequestException(error.message);
+    if (error instanceof UnknownSubscriptionPlanError) {
+        return billingRefusal(BadRequestException, error, BILLING_ERROR_CODES.unknownPlan);
+    }
+    if (error instanceof PlanNotPurchasableError) {
+        return billingRefusal(BadRequestException, error, BILLING_ERROR_CODES.planNotPurchasable);
     }
     if (error instanceof CheckoutSessionNotFoundError) {
         // Existence-leak contract: "not yours" is indistinguishable from
         // "does not exist".
-        return new NotFoundException(error.message);
+        return billingRefusal(
+            NotFoundException,
+            error,
+            BILLING_ERROR_CODES.checkoutSessionNotFound,
+        );
     }
     if (error instanceof ActivePlanSubscriptionError) {
-        return new ConflictException(error.message);
+        const isLicence = error.name === 'LicenceAlreadyOwnedError';
+        const code = isLicence
+            ? BILLING_ERROR_CODES.licenceAlreadyOwned
+            : BILLING_ERROR_CODES.activePlanSubscription;
+        return billingRefusal(ConflictException, error, code);
     }
     if (error instanceof BillingProviderError) {
-        return new ConflictException(error.message);
+        return billingRefusal(ConflictException, error, codeOfProviderError(error));
     }
-    return error;
+    return codedProviderFailure(error);
 }

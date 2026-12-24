@@ -332,7 +332,7 @@ An automated process that periodically runs pipeline tasks to refresh work data.
 
 ### Facade
 
-A design pattern used in the Platform to provide a simplified interface to a complex subsystem. The `AiFacadeService` is the primary example: it wraps multiple AI provider plugins behind a single interface, handling provider selection, fallback logic, and configuration. Facades live in the `packages/agent/src/facades/` work.
+A design pattern used in the Platform to provide a simplified interface to a complex subsystem. The `AiFacadeService` is the primary example: it wraps multiple AI provider plugins behind a single interface, handling provider selection, fallback logic, and configuration. Facades live in the `packages/agent/src/facades/` folder.
 
 ### Repository
 

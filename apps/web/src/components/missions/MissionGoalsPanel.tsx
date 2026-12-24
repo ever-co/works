@@ -30,6 +30,7 @@ import {
 import type { MissionGoalLinkDto } from '@/lib/api/missions';
 // `goals.shared` (not `goals`) — the latter is `server-only`.
 import type { GoalStatus } from '@/lib/api/goals.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Goals & Metrics PR-8 (web) — the "Goals" panel on the Mission
@@ -122,7 +123,7 @@ export function MissionGoalsPanel({
                 setPrimaryDraft(false);
                 toast.success(t('toasts.attached'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.attachError'));
+                toast.error(readableErrorMessage(err, t('toasts.attachError')));
             }
         });
     };
@@ -155,8 +156,8 @@ export function MissionGoalsPanel({
             } catch (err) {
                 // Surfaced inside the dialog (not just a toast) so the
                 // failure sits next to the button that caused it.
-                setDetachError(err instanceof Error ? err.message : t('detachDialog.error'));
-                toast.error(err instanceof Error ? err.message : t('toasts.detachError'));
+                setDetachError(readableErrorMessage(err, t('detachDialog.error')));
+                toast.error(readableErrorMessage(err, t('toasts.detachError')));
             }
         });
     };

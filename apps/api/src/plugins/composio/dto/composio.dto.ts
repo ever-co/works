@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsOptional, IsUrl } from 'class-validator';
+import { IsBoolean, IsString, IsNotEmpty, IsOptional, IsUrl } from 'class-validator';
 
 export class ComposioToolkitDto {
     @ApiProperty({ description: 'Toolkit slug (e.g. GMAIL, GITHUB)' })
@@ -64,6 +64,14 @@ export class InitiateConnectionRequestDto {
     // schemes unless protocols/require_protocol are set explicitly.
     @IsUrl({ require_tld: false, require_protocol: true, protocols: ['http', 'https'] })
     callbackUrl?: string;
+
+    @ApiPropertyOptional({
+        description:
+            'Add a connection when the user already has an ACTIVE one on this auth config (Reconnect). Without it Composio refuses a second ACTIVE connection.',
+    })
+    @IsOptional()
+    @IsBoolean()
+    allowMultiple?: boolean;
 }
 
 export class InitiateConnectionResponseDto {
@@ -72,7 +80,7 @@ export class InitiateConnectionResponseDto {
 
     @ApiPropertyOptional({
         description:
-            'Composio connected-account id created by `initiate`. Stays INITIATED until the user completes OAuth, then transitions to ACTIVE. Poll `/connected-accounts` to detect the transition.',
+            'Composio connected-account id created by `link`. Stays INITIATED until the user completes OAuth, then transitions to ACTIVE. Poll `/connected-accounts` to detect the transition.',
     })
     connectedAccountId?: string;
 }
