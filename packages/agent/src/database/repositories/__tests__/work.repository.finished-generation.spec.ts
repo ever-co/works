@@ -57,9 +57,16 @@ describe('WorkRepository.hasFinishedGeneration', () => {
         await dataSource.query('DELETE FROM "work_generation_history"');
     });
 
-    async function history(workId: string, status: GenerateStatusType): Promise<void> {
+    async function history(
+        workId: string,
+        status: GenerateStatusType,
+        startedAt?: Date,
+    ): Promise<void> {
         const rows = dataSource.getRepository(WorkGenerationHistory);
-        await rows.save(rows.create({ workId, userId: USER_A, status }));
+        const row = await rows.save(rows.create({ workId, userId: USER_A, status }));
+        if (startedAt) {
+            await rows.update(row.id, { createdAt: startedAt });
+        }
     }
 
     it('answers yes once a run of the Work finished well', async () => {
@@ -75,6 +82,17 @@ describe('WorkRepository.hasFinishedGeneration', () => {
         await history(WORK_A, GenerateStatusType.CANCELLED);
 
         await expect(works.hasFinishedGeneration(WORK_A)).resolves.toBe(false);
+    });
+
+    it('counts only a run that started before the given moment', async () => {
+        const recordSince = new Date('2026-12-09T03:00:00.000Z');
+        await history(WORK_A, GenerateStatusType.GENERATED, new Date('2026-12-10T08:00:00.000Z'));
+
+        await expect(works.hasFinishedGeneration(WORK_A, recordSince)).resolves.toBe(false);
+
+        await history(WORK_A, GenerateStatusType.GENERATED, new Date('2026-12-08T22:00:00.000Z'));
+
+        await expect(works.hasFinishedGeneration(WORK_A, recordSince)).resolves.toBe(true);
     });
 
     it('answers no when only another Work has a finished run', async () => {

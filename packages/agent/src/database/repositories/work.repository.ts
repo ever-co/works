@@ -6,6 +6,7 @@ import {
     Not,
     Brackets,
     Raw,
+    LessThan,
     LessThanOrEqual,
     In,
     Like,
@@ -691,14 +692,20 @@ export class WorkRepository {
     }
 
     /**
-     * Whether a generation run of this Work ever finished well, as its history records it. The
-     * website create reads it for a Work from before the website record: such a Work had a
-     * website, so a repository it finds under that name is not taken for somebody else's.
+     * Whether a generation run of this Work ever finished well, as its history records it; with
+     * `startedBefore`, only a run that started before that moment counts. The website create
+     * reads it for a Work from before the website record: such a Work had a website, so a
+     * repository it finds under that name is not taken for somebody else's.
      */
-    async hasFinishedGeneration(workId: string): Promise<boolean> {
-        const finished = await this.repository.manager.count(WorkGenerationHistory, {
-            where: { workId, status: GenerateStatusType.GENERATED },
-        });
+    async hasFinishedGeneration(workId: string, startedBefore?: Date): Promise<boolean> {
+        const where: FindOptionsWhere<WorkGenerationHistory> = {
+            workId,
+            status: GenerateStatusType.GENERATED,
+        };
+        if (startedBefore) {
+            where.createdAt = LessThan(startedBefore);
+        }
+        const finished = await this.repository.manager.count(WorkGenerationHistory, { where });
         return finished > 0;
     }
 

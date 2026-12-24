@@ -425,7 +425,10 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
 
         await service.initialize(managedWork(), user, WebsiteRepositoryCreationMethod.DUPLICATE);
 
-        expect(works.hasFinishedGeneration).toHaveBeenCalledWith(WORK_ID);
+        expect(works.hasFinishedGeneration).toHaveBeenCalledWith(
+            WORK_ID,
+            new Date('2026-12-09T03:00:00.000Z'),
+        );
         expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
         expect(gitFacade.push).not.toHaveBeenCalled();
         expect(branchSync.addMissingFromTemplate).toHaveBeenCalledTimes(1);

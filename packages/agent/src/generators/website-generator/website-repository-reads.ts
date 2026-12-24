@@ -32,6 +32,13 @@ const GITHUB_FIRST_COMMIT_FILES: ReadonlySet<string> = new Set([
 const TEMPLATE_SIGN_PATH = 'package.json';
 const TEMPLATE_SIGN_COMMITS = 10;
 
+/**
+ * When the service started recording the website repository a run creates. A run that started
+ * before it could make a website without leaving a record; a later one that made a website
+ * recorded it, so a later run that finished proves nothing (it may have skipped the website).
+ */
+const WEBSITE_RECORD_SINCE = new Date('2026-12-09T03:00:00.000Z');
+
 /** The commit the template update writes when it replaces a website's files (`WebsiteUpdateService`). */
 const TEMPLATE_UPDATE_COMMIT_PREFIX = 'Update website from template (';
 
@@ -182,9 +189,12 @@ export class WebsiteRepositoryReads {
         if (!this.workRepository) {
             return null;
         }
-        const finished = await this.workRepository.hasFinishedGeneration(work.id);
+        const finished = await this.workRepository.hasFinishedGeneration(
+            work.id,
+            WEBSITE_RECORD_SINCE,
+        );
         if (finished) {
-            return 'an earlier run of this Work finished';
+            return 'a run of this Work finished before website repositories were recorded';
         }
         return null;
     }
