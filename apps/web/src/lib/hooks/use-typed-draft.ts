@@ -15,6 +15,8 @@ interface TypedDraftRules<Typed> {
 
 interface TypedDraftOptions<Typed> {
     initial: number | null;
+    /** What the person typed before the field was taken off the page, shown in place of `initial`. */
+    initialText?: string;
     /** The number pad of a phone has no minus sign. */
     inputMode: 'decimal' | 'text';
     /** Hears every text the person types, steps to or picks, with what it means. */
@@ -41,13 +43,13 @@ function directionOfKey(key: string): StepDirection | null {
  */
 export function useTypedDraft<Typed extends TypedMoney | TypedNumber>(
     { read, textOf, stepFrom, limit = NO_LIMIT }: TypedDraftRules<Typed>,
-    { initial, inputMode, onEdit }: TypedDraftOptions<Typed>,
+    { initial, initialText, inputMode, onEdit }: TypedDraftOptions<Typed>,
 ) {
     const textOrEmpty = (value: number | null) => {
         if (value === null) return '';
         return textOf(value);
     };
-    const [draft, setDraft] = useState(() => textOrEmpty(initial));
+    const [draft, setDraft] = useState(() => initialText ?? textOrEmpty(initial));
     const [choices, setChoices] = useState<readonly number[]>([]);
 
     const changeDraft = useCallback((text: string) => {

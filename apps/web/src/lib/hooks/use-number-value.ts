@@ -31,6 +31,11 @@ function fieldNumber(text: string, typed: TypedNumber): FieldNumber {
     return new UnreadableNumber(text);
 }
 
+function unreadableText(value: unknown): string | undefined {
+    if (value instanceof UnreadableNumber) return value.text;
+    return undefined;
+}
+
 /** The draft of a number field whose value is kept by the form around it. */
 export function useNumberValue({
     value,
@@ -42,6 +47,7 @@ export function useNumberValue({
 }: NumberValueOptions) {
     const draft = useNumberDraft({
         initial: shownNumber(value, fallback),
+        initialText: unreadableText(value),
         min,
         max,
         isWhole,
@@ -52,9 +58,11 @@ export function useNumberValue({
             onChange(next);
         },
     });
-    const handOver = useOutsideValue(value, (next) =>
-        draft.changeValue(shownNumber(next, fallback)),
-    );
+    const handOver = useOutsideValue(value, (next) => {
+        const text = unreadableText(next);
+        if (text === undefined) draft.changeValue(shownNumber(next, fallback));
+        else draft.changeDraft(text);
+    });
 
     return draft;
 }
