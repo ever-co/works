@@ -24,12 +24,6 @@ const SRC = join(__dirname, '..', '..');
 const KNOWN_PLACES: Record<string, number> = {
     'app/[locale]/(dashboard)/admin/plugins/allowlist/allowlist-manager.client.tsx': 3,
     'app/[locale]/(dashboard)/works/[id]/settings/budgets-usage/budgets-usage-client.tsx': 1,
-    'components/agents/AgentGuardrailsCard.tsx': 2,
-    'components/agents/AgentScorecardCard.tsx': 1,
-    'components/agents/ArchiveAgentDialog.tsx': 1,
-    'components/agents/ArchivedAgentsList.tsx': 1,
-    'components/agents/DeleteAgentDialog.tsx': 1,
-    'components/agents/NewAgentDialog.tsx': 1,
     'components/common/PromptComposer.tsx': 1,
     'components/common/RecordEditDialog.tsx': 2,
     'components/fleet/computer/tabs/OverviewTab.tsx': 1,
