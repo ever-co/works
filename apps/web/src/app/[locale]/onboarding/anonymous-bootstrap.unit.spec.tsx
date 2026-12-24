@@ -12,7 +12,7 @@ vi.mock('@/app/actions/onboarding/anonymous', () => ({
 vi.mock('@/components/onboarding/use-turnstile', () => ({
     useTurnstile: () => ({
         getToken: async () => '',
-        ready: true,
+        box: { hostRef: { current: null }, asking: false },
     }),
 }));
 vi.mock('@/i18n/navigation', () => ({
@@ -108,7 +108,7 @@ describe('a second start in the same tab', () => {
             retry.click();
         });
 
-        expect(screen.getByRole('status')).toHaveTextContent(texts('starting'));
+        expect(screen.getByText(texts('starting'))).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: texts('retry') })).toBeNull();
         await waitFor(() => expect(start).toHaveBeenCalledTimes(2));
     });
