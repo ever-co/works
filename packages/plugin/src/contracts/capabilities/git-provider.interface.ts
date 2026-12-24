@@ -154,6 +154,11 @@ export interface GitFileBytes {
 export interface GitAddAllOptions {
 	/** Re-read tracked content after replacing a checkout, even when cached size and timestamps match. */
 	readonly rereadTrackedFiles?: boolean;
+	/**
+	 * Stage only the changes under these files and folders, from the root of the repository: what
+	 * another caller of a shared checkout changed elsewhere stays out. Without it, every change.
+	 */
+	readonly paths?: readonly string[];
 }
 
 export interface GitCloneOptions {
@@ -973,8 +978,11 @@ export interface IGitOperations {
 	 * discarding the working tree and index. Used to drop a commit this process just made when its push
 	 * failed, so the shared checkout is not left ahead of the remote (C-10). Optional, like
 	 * {@link readLocalCommit}.
+	 *
+	 * With `paths`, only those files and folders are put back as they are at `sha`: whatever else is
+	 * changed or staged in the working copy, by another caller of a shared checkout, stays as it is.
 	 */
-	resetBranchTo?(dir: string, branch: string, sha: string): Promise<void>;
+	resetBranchTo?(dir: string, branch: string, sha: string, paths?: readonly string[]): Promise<void>;
 	/**
 	 * Absolute path of the working copy for `owner/repo`.
 	 *
@@ -1028,9 +1036,14 @@ export interface IGitOperations {
  * (the caller gave up — a timeout or a deadline): a provider passes it to its
  * HTTP client so the call does not linger in retry or rate-limit queues.
  * Optional everywhere; a provider that ignores it still works.
+ *
+ * `failFast` = say at once that the request limit is reached or that the
+ * provider does not answer, for a caller that comes back later by itself.
+ * Without it a provider may wait and ask again on its own.
  */
 export interface GitProviderRequestOptions {
 	readonly signal?: AbortSignal;
+	readonly failFast?: boolean;
 }
 
 export interface IGitProviderPlugin extends IPlugin, IGitOperations {
@@ -1100,11 +1113,23 @@ export interface IGitProviderPlugin extends IPlugin, IGitOperations {
 	// Branch operations
 	listBranches(owner: string, repo: string, token: string): Promise<GitBranch[]>;
 	createBranch?(owner: string, repo: string, name: string, fromRef: string, token: string): Promise<GitBranch>;
-	deleteBranch?(owner: string, repo: string, name: string, token: string): Promise<void>;
+	deleteBranch?(
+		owner: string,
+		repo: string,
+		name: string,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<void>;
 
 	// Pull request operations
 	createPullRequest(options: CreatePROptions, token: string): Promise<GitPullRequest>;
-	getPullRequest?(owner: string, repo: string, prNumber: number, token: string): Promise<GitPullRequest | null>;
+	getPullRequest?(
+		owner: string,
+		repo: string,
+		prNumber: number,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<GitPullRequest | null>;
 	mergePullRequest(
 		owner: string,
 		repo: string,
@@ -1231,7 +1256,8 @@ export interface IGitProviderPlugin extends IPlugin, IGitOperations {
 		repo: string,
 		ancestorSha: string,
 		descendantSha: string,
-		token: string
+		token: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<boolean | null>;
 	createPullRequestComment?(
 		owner: string,
@@ -1274,7 +1300,13 @@ export interface IGitProviderPlugin extends IPlugin, IGitOperations {
 	 * without it a tag cannot be pinned, and the caller falls back to a branch head it
 	 * reads with `getLatestCommit`.
 	 */
-	getCommitShaForRef?(owner: string, repo: string, ref: string, token: string): Promise<string | null>;
+	getCommitShaForRef?(
+		owner: string,
+		repo: string,
+		ref: string,
+		token: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<string | null>;
 
 	// Content access (for analyzing repositories)
 	getFileContent?(

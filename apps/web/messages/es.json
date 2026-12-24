@@ -659,6 +659,7 @@
             "noRolesNotice": "Hemos elegido un punto de partida. Cambia lo que quieras.",
             "readOnlyNotice": "Esto debe hacerlo alguien con permiso para añadir agentes.",
             "provisionFailed": "No pudimos empezar a configurar tus agentes. Inténtalo de nuevo.",
+            "alreadyRunning": "Tus agentes ya se están configurando. Espera alrededor de un minuto y recarga la página.",
             "lanes": {
                 "coordination": "Coordinación",
                 "research": "Investigación",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Configurando tus agentes…",
             "readyTitle": "Tus agentes están listos",
+            "partialHeadline": "Algunos de tus agentes están listos",
             "progress": "{done} de {total}",
             "hint": "Esto tarda alrededor de un minuto. Puedes continuar, terminaremos en segundo plano.",
             "meetThem": "Conoce a tus agentes",
             "renamed": "Se llama {finalName}: ya tenías un agente llamado {requestedName}",
             "partialTitle": "Agentes configurados: {done} de {total}",
-            "partialBody": "Agentes adicionales que aún caben en tu plan: {remaining}. Los que hemos creado están listos para trabajar.",
+            "partialBody": "{count, plural, one {# agente no se ha configurado.} other {# agentes no se han configurado.}} Los que hemos creado están listos para trabajar.",
+            "seePlans": "Ver planes",
+            "noSeatsPartialBody": "Tu plan no tiene más asientos libres. Los agentes que hemos creado están listos para trabajar. Si otra persona paga el plan, pídele que añada asientos.",
+            "noSeatsTitle": "Tu plan no tiene asientos libres",
+            "noSeatsBody": "No se ha creado nada. Tu plan necesita más asientos. Si otra persona lo paga, pídele que añada asientos.",
+            "backToTeam": "Volver a mi equipo",
             "finishNow": "Terminar la configuración",
             "failedTitle": "No pudimos configurar tus agentes",
             "failedBody": "No se ha creado nada, así que no hay nada a medias. Inténtalo de nuevo, o continúa y configúralos más tarde desde Agentes.",
@@ -936,7 +943,7 @@
                     },
                     "custom": {
                         "title": "Tu propia base de datos",
-                        "description": "Usa tu propia base de datos: introduce la cadena de conexión durante la configuración (sirve para todos tus Works, y se crea una base de datos para cada Work)."
+                        "description": "Usa tu propia base de datos. Introduces los datos de conexión en la página «Despliegue» de cada Work."
                     }
                 },
                 "deploy": {
@@ -2349,6 +2356,7 @@
                     "steerNewRun": "Esta ejecución ya terminó: inicia una nueva para continuar.",
                     "interrupt": "Interrumpir",
                     "cancel": "Cancelar",
+                    "controlFailed": "No ha funcionado. Comprueba si esta ejecución sigue en curso y vuelve a intentarlo.",
                     "runBy": "Ejecutada por {agent}",
                     "receiptHeading": "Recibo"
                 },
@@ -3231,7 +3239,7 @@
                 "none": "Sin comprobaciones"
             },
             "decisionConflicts": {
-                "title": "Esto puede reabrir decisiones ya tomadas: {count}",
+                "title": "Esto puede reabrir {count, plural, one {# decisión ya tomada} other {# decisiones ya tomadas}}",
                 "subtitle": "Tu organización ya registró una decisión sobre este tema.",
                 "overlap": "Términos en común: {terms}",
                 "advisory": "Solo es un aviso: no hay nada bloqueado. Abre una decisión para leer sus motivos, o reemplázala si el criterio ha cambiado.",
@@ -4277,7 +4285,7 @@
                 "deleted": "Misión eliminada",
                 "deleteError": "No se pudo eliminar",
                 "runNowError": "No se pudo ejecutar ahora",
-                "cloned": "Clonada: {ideasCloned} idea(s) trasladada(s), {ideasSkipped} descartada(s) omitida(s).",
+                "cloned": "Clonada: {ideasCloned, plural, one {# idea trasladada} other {# ideas trasladadas}}, {ideasSkipped, plural, one {# descartada omitida} other {# descartadas omitidas}}.",
                 "cloneError": "No se pudo clonar la Misión",
                 "runNow": {
                     "noop-placeholder": "Ejecución inmediata en cola (marcador de posición)",
@@ -4572,8 +4580,8 @@
                     "deleting": "Eliminando…",
                     "error": "No se pudo eliminar la Idea",
                     "blocked": {
-                        "linked-works": "No se puede eliminar: esta Idea está vinculada a {count} Work(s). Elimínalos o desvincúlalos primero.",
-                        "idea-agents": "No se puede eliminar: {count} Agente(s) están asignados a esta Idea. Elimínalos o cambia su alcance.",
+                        "linked-works": "No se puede eliminar: esta Idea está vinculada a {count, plural, one {# Work. Elimínalo o desvincúlalo primero.} other {# Works. Elimínalos o desvincúlalos primero.}}",
+                        "idea-agents": "No se puede eliminar: {count, plural, one {# Agente está asignado a esta Idea. Elimínalo primero o cambia su alcance.} other {# Agentes están asignados a esta Idea. Elimínalos primero o cambia su alcance.}}",
                         "build-in-flight": "No se puede eliminar mientras se construye. Espera a que termine.",
                         "unknown": "No se puede eliminar esta Idea ahora mismo."
                     },
@@ -5868,7 +5876,7 @@
                 "backToCategory": "Volver a {category}",
                 "pipelineDefault": {
                     "title": "Pipeline predeterminado",
-                    "description": "Elige qué pipeline se usa por defecto al generar elementos de trabajo.",
+                    "description": "Elige qué pipeline se usa por defecto al generar elementos.",
                     "autoLabel": "Automático",
                     "autoDescription": "Usar el pipeline resuelto por el sistema para cada Work",
                     "enforceLabel": "Forzar este predeterminado",
@@ -6810,10 +6818,10 @@
                 "limits": {
                     "title": "Límites de recursos",
                     "hint": "A partir de su siguiente latido, el nodo aplica el menor valor entre sus propias opciones de inicio (--concurrency, --max-cpu, --max-memory) y este tope. Un tope solo puede reducir lo que hace la máquina, y una reinstalación en esa máquina no puede deshacerlo. Deja un campo vacío para no ponerle tope.",
-                    "enforcing": "Aplicando {jobs} job(s) a la vez · CPU {cpu} · memoria {memory}",
+                    "enforcing": "Aplicando {jobs, plural, one {# job} other {# jobs}} a la vez · CPU {cpu} · memoria {memory}",
                     "notReported": "Este nodo no informa sus límites (un daemon antiguo, o uno no iniciado con --work).",
                     "noCeilingValue": "sin tope",
-                    "ceilingSummary": "Tope de la plataforma: {jobs} job(s) · CPU {cpu} · memoria {memory}",
+                    "ceilingSummary": "Tope de la plataforma: jobs {jobs} · CPU {cpu} · memoria {memory}",
                     "noCeiling": "Sin tope de la plataforma: el nodo funciona con sus propios límites.",
                     "fields": {
                         "maxConcurrentJobs": "Máx. de jobs a la vez (1–16)",
@@ -7083,6 +7091,7 @@
                 "test": "Probar",
                 "testOk": "OK: {count} herramientas ({tools})",
                 "testFailed": "La prueba de conexión falló.",
+                "addFailed": "No se pudo añadir la conexión. Comprueba la dirección y los datos de acceso y vuelve a intentarlo.",
                 "delete": "Eliminar",
                 "form": {
                     "provider": "Tipo de conexión",
@@ -7177,7 +7186,7 @@
                 "imported": "Repositorio importado",
                 "importError": "Error al importar el repositorio",
                 "envFiles": {
-                    "masked": "{count} archivo(s) env guardado(s). El contenido permanece oculto hasta que lo muestres.",
+                    "masked": "{count, plural, one {# archivo env guardado} other {# archivos env guardados}}. El contenido permanece oculto hasta que lo muestres.",
                     "reveal": "Mostrar",
                     "revealError": "Error al cargar los archivos env",
                     "add": "Añadir archivo .env",
@@ -7806,9 +7815,9 @@
             "activeWebsites": "Sitios web activos",
             "monthSpend": "Gasto del mes",
             "agents": "Agentes",
-            "agentsActive": "{count} activos",
+            "agentsActive": "{count, plural, one {# activo} other {# activos}}",
             "tasksInFlight": "Tareas en progreso",
-            "tasksBlocked": "{count} bloqueados",
+            "tasksBlocked": "{count, plural, one {# bloqueada} other {# bloqueadas}}",
             "tasksNoBlockers": "sin bloqueadores",
             "fromLastMonth": "del último mes",
             "teams": "Equipos"
@@ -8642,6 +8651,7 @@
                 "title": "Feed de actividad",
                 "subtitle": "Todo lo que está pasando en este Work",
                 "noActivity": "Aún no hay actividad",
+                "loadFailed": "No se pudo cargar la actividad. Inténtalo de nuevo en un momento.",
                 "created": "Work creado",
                 "workCreated": "El Work se creó exitosamente",
                 "justNow": "Ahora mismo",
@@ -8758,6 +8768,7 @@
                     "categoriesRequired": "Selecciona al menos una categoría",
                     "tags": "Etiquetas",
                     "tagPlaceholder": "Agrega una etiqueta y presiona Enter",
+                    "removeTag": "Quitar la etiqueta {tag}",
                     "slug": "Slug (Opcional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificador compatible con URL. Se generará automáticamente si se deja vacío",
@@ -8796,6 +8807,8 @@
                 },
                 "editDisplay": "Editar visualización",
                 "editDisplayDescription": "Alterna el estado destacado y establece el orden de visualización.",
+                "editTags": "Editar etiquetas",
+                "editTagsDescription": "Agrega o quita etiquetas. Un elemento también puede quedarse sin etiquetas.",
                 "editContent": "Editar contenido",
                 "editContentDescription": "Edita el cuerpo en formato Markdown para este elemento. Se escribe en '<slug>'.md en el repositorio de datos.",
                 "editContentSuccess": "Contenido del elemento actualizado.",
@@ -10466,6 +10479,7 @@
                     "added": "Dominio añadido. Configura DNS para verificarlo.",
                     "addedAndVerified": "¡Dominio añadido y verificado!",
                     "addFailed": "Error al añadir dominio",
+                    "invalidFormat": "Introduce un dominio como example.com.",
                     "removed": "Dominio eliminado",
                     "removeFailed": "Error al eliminar dominio",
                     "verified": "¡Dominio verificado exitosamente!",
@@ -10528,6 +10542,7 @@
                     "switchedToShared": "Se ha cambiado a Ever Works DB. Vuelve a desplegar para aplicarlo al sitio en vivo.",
                     "saved": "DATABASE_URL guardada. Vuelve a desplegar para aplicarla al sitio en vivo.",
                     "saveFailed": "No se pudo guardar la configuración de la base de datos",
+                    "invalidDatabaseUrl": "La dirección de la base de datos debe empezar por postgres:// o postgresql://.",
                     "testSucceeded": "Conexión correcta.",
                     "testFailed": "La conexión falló.",
                     "sharedTitle": "Ever Works DB",
@@ -10653,6 +10668,7 @@
                     "label": "Visor de DOCX",
                     "loading": "Renderizando documento de Word…",
                     "renderFailed": "No se pudo mostrar la vista previa de este DOCX ({error}).",
+                    "renderFailedWithoutReason": "No se pudo mostrar la vista previa de este DOCX.",
                     "tooLargeTitle": "DOCX demasiado grande para la vista previa",
                     "tooLargeBody": "Este archivo ocupa {size}, por encima del límite de vista previa de {cap}. Haz clic para descargarlo y abrirlo en Word.",
                     "download": "Descargar DOCX"
@@ -10661,6 +10677,7 @@
                     "label": "Visor de hojas de cálculo",
                     "loading": "Renderizando hoja de cálculo…",
                     "renderFailed": "No se pudo mostrar la vista previa de este XLSX ({error}).",
+                    "renderFailedWithoutReason": "No se pudo mostrar la vista previa de este XLSX.",
                     "tooLargeTitle": "Hoja de cálculo demasiado grande para la vista previa",
                     "tooLargeBody": "Este archivo ocupa {size}, por encima del límite de vista previa de {cap}. Haz clic para descargarlo y abrirlo en Excel.",
                     "download": "Descargar XLSX",
@@ -10715,6 +10732,7 @@
                     "loading": "Cargando la cita…",
                     "missing": "No se encontró la cita «{raw}» en esta base de conocimiento.",
                     "error": "No se pudo resolver la cita ({error}).",
+                    "errorWithoutReason": "No se pudo resolver la cita.",
                     "open": "Abrir documento",
                     "citedLabel": "Citado:"
                 },
@@ -10974,8 +10992,11 @@
                         "placeholder": "Aún no hay commits para este documento.",
                         "placeholderDescription": "El proceso en segundo plano de réplica en Git completará esta lista tras la próxima edición. Si esto persiste, puede que el endpoint del backend aún se esté desplegando: el seguimiento está en EW-732.",
                         "restore": "Restaurar",
+                        "restoreQuestion": "¿Reemplazar el texto actual por esta versión? El texto que aún no esté en esta lista se perderá.",
                         "restored": "Restaurado",
+                        "restoredNote": "El documento tiene ahora el texto de esta versión.",
                         "failed": "Error al restaurar",
+                        "loadFailed": "No se pudo cargar el historial. Cierra esta ventana y vuelve a abrirla para intentarlo de nuevo.",
                         "close": "Cerrar"
                     }
                 },
@@ -12918,6 +12939,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Este proveedor de Git no está disponible. Activa su complemento en Configuración → Complementos e inténtalo de nuevo."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} no conectado",
@@ -12937,7 +12961,7 @@
                 "connectError": "Error al conectar",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Tus repositorios se crean en la organización de GitHub gestionada por Ever Works: no tienes que conectar nada. Puedes cambiarlo en la configuración inicial, en Almacenamiento."
+                    "description": "Tus repositorios se crean en la organización de GitHub gestionada por Ever Works: no tienes que conectar nada. Puedes cambiarlo en la configuración inicial, en «Tu almacenamiento Git»."
                 }
             },
             "settings": {
@@ -13995,6 +14019,8 @@
             "settingsTitle": "Configuración del complemento",
             "settingsSaved": "Configuración guardada correctamente",
             "noSettings": "Este complemento no tiene configuración personalizable",
+            "couldNotLoad": "No se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
+            "notSavedCouldNotLoad": "No se guardó tu configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",
@@ -14090,6 +14116,7 @@
             "cancel": "Cancelar",
             "missingRequiredFields": "Faltan campos obligatorios: {fields}",
             "invalidNumbers": "Introduce un número válido: {fields}",
+            "wholeNumbersNeeded": "Introduce un número entero: {fields}",
             "saveError": "Error al guardar la configuración. Inténtalo de nuevo.",
             "enableFirstToSave": "Habilita primero este complemento, luego guarda su configuración.",
             "goToPluginSettings": "Ir a la configuración del complemento",
@@ -14824,7 +14851,7 @@
                 "copyCurl": "Copiar ejemplo",
                 "curlHint": "La marca de tiempo firmada no puede diferir más de {window} segundos de la hora actual.",
                 "rotate": "Rotar secreto",
-                "rotateHint": "El secreto actual deja de funcionar tras un período de gracia de 24 horas.",
+                "rotateHint": "Tras la rotación, el secreto anterior sigue funcionando durante 24 horas y luego deja de hacerlo.",
                 "rotateConfirm": "¿Rotar el secreto de firma? El anterior seguirá funcionando durante 24 horas y luego dejará de hacerlo.",
                 "secretWarning": "Copia el nuevo secreto ahora: no podrás verlo de nuevo.",
                 "recentFires": "Activaciones recientes",
@@ -15806,7 +15833,8 @@
             "title": "Algo salió mal",
             "description": "Ocurrió un error inesperado. Por favor, intenta de nuevo o contacta con soporte si el problema persiste.",
             "errorId": "ID de error",
-            "tryAgain": "Intentar de nuevo"
+            "tryAgain": "Intentar de nuevo",
+            "tryingAgain": "Intentándolo de nuevo…"
         }
     },
     "metadata": {
@@ -16334,6 +16362,7 @@
             "addNew": "Añadir organización",
             "loading": "Cargando…",
             "switchFailed": "No se pudo cambiar de organización. Inténtalo de nuevo.",
+            "createdNotOpened": "La organización se creó, pero no se pudo abrir. Cierra esta ventana y cambia a ella.",
             "personal": "Personal",
             "switching": "Cambiando a {name}…",
             "lostAccess": "Ya no tienes acceso a esa organización."
@@ -16380,7 +16409,8 @@
             "cancel": "Cancelar",
             "errors": {
                 "notAvailable": "No es posible mover elementos a esta organización. Tus elementos existentes se quedarán en tu cuenta personal.",
-                "generic": "No se pudieron mover tus elementos existentes"
+                "generic": "No se pudieron mover tus elementos existentes",
+                "notOpened": "La organización se creó, pero no se pudo abrir. Inténtalo de nuevo."
             }
         },
         "registerCompany": {
@@ -19737,7 +19767,7 @@
                 "topModel": "modelo principal {model}",
                 "tokensOnly": "solo tokens",
                 "unknownModels": "sin contar {count} solicitudes a modelos desconocidos ({models}): solo tokens",
-                "excludedNodes": "Computadoras no mostradas que no puedes ver: {count}",
+                "excludedNodes": "{count, plural, one {No se muestra # computadora que no puedes ver} other {No se muestran # computadoras que no puedes ver}}",
                 "otherHidden": "No se muestran: sesiones no iniciadas desde Ever Works en computadoras que no son tuyas",
                 "priceList": "Calculado con los precios de lista de los modelos, v{version}.",
                 "priceListMixed": "Calculado con los precios de lista de los modelos, {versions}; v{version} vigente desde el {since}.",

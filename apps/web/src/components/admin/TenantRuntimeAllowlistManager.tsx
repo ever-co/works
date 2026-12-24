@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, Save, Eraser, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -53,6 +53,7 @@ export function TenantRuntimeAllowlistManager({
     initial,
 }: TenantRuntimeAllowlistManagerProps) {
     const t = useTranslations('dashboard.adminTenantRuntimeAllowlist');
+    const locale = useLocale();
     const tRuntime = useTranslations('dashboard.settings.jobRuntime');
     const nodeProviderName = tRuntime('node.providerName');
     const [saved, setSaved] = useState<TenantRuntimeAllowlistResponse>(initial);
@@ -131,9 +132,8 @@ export function TenantRuntimeAllowlistManager({
     // on/off + saved-list empty/populated — so resolve it once here
     // rather than scattering ternaries through JSX.
     const gatingDisabled = !saved.perTenantGatingEnabled;
-    const savedList = saved.providerIds
-        .map((id) => jobRuntimeProviderLabel(id, nodeProviderName))
-        .join(', ');
+    const savedNames = saved.providerIds.map((id) => jobRuntimeProviderLabel(id, nodeProviderName));
+    const savedList = new Intl.ListFormat(locale, { type: 'conjunction' }).format(savedNames);
 
     return (
         <div className="space-y-8">

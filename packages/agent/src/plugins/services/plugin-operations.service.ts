@@ -72,6 +72,23 @@ import { materializePlugin, materializeUsablePlugin } from './plugin-operation.u
 import { WorkOwnershipService } from '../../services/work-ownership.service';
 import { assertK8sIngressHostAllowed } from './k8s-ingress-host.rule';
 
+type Settings = Record<string, unknown>;
+
+/** Whether a request sets this setting. `null` clears it. */
+function isGiven(settings: Settings | undefined, key: string): boolean {
+    return (settings?.[key] ?? null) !== null;
+}
+
+/** The settings a Work goes on taking from the account: all but the ones it is given itself. */
+function inheritedSettings(
+    accountSettings: Settings | null | undefined,
+    ...given: (Settings | undefined)[]
+): Settings {
+    return pickBy(accountSettings, (_value, key) => {
+        return !given.some((settings) => isGiven(settings, key));
+    });
+}
+
 @Injectable()
 export class PluginOperationsService {
     private readonly logger = new Logger(PluginOperationsService.name);
@@ -597,13 +614,24 @@ export class PluginOperationsService {
 
         const schema = registered.plugin.settingsSchema;
 
+        // Check if user already has this plugin
+        let userPlugin = await this.userPluginRepository.findOne({
+            where: { userId, pluginId },
+        });
+
         // Validate combined settings+secretSettings together against schema
         if (settings || secretSettings) {
             const allSettings = {
                 ...(settings || {}),
                 ...(secretSettings || {}),
             };
-            await this.validateSettingsOrThrow(allSettings, schema, 'user', registered.plugin);
+            await this.validateSettingsOrThrow(
+                allSettings,
+                schema,
+                'user',
+                registered.plugin,
+                userPlugin?.settings,
+            );
         }
 
         // Get the plugin entity from database
@@ -613,11 +641,6 @@ export class PluginOperationsService {
         if (!pluginEntity) {
             throw new NotFoundException(`Plugin entity "${pluginId}" not found in database`);
         }
-
-        // Check if user already has this plugin
-        let userPlugin = await this.userPluginRepository.findOne({
-            where: { userId, pluginId },
-        });
 
         // Security: a NEW k8s `ingressHost` under a platform root is refused before anything is
         // written (coded 400); a value equal to the stored one passes. The secret bag is judged
@@ -808,7 +831,13 @@ export class PluginOperationsService {
             };
             // Strip null values before validation — null means "cleared"
             const cleanedSettings = this.stripNullValues(allSettings);
-            await this.validateSettingsOrThrow(cleanedSettings, schema, 'user', registered.plugin);
+            await this.validateSettingsOrThrow(
+                cleanedSettings,
+                schema,
+                'user',
+                registered.plugin,
+                userPlugin.settings,
+            );
         }
 
         // Strip masked placeholders then merge settings, clearing null keys.
@@ -1227,6 +1256,11 @@ export class PluginOperationsService {
 
         this.validateUserLevelRequiredFields(userPlugin, registered.plugin.settingsSchema);
 
+        // Check if work already has this plugin configured
+        let workPlugin = await this.workPluginRepository.findOne({
+            where: { workId, pluginId },
+        });
+
         // Validate settings against schema if provided, using merged (user + new) settings
         if (options?.settings) {
             const allSettings = {
@@ -1234,7 +1268,10 @@ export class PluginOperationsService {
                 ...(userPlugin?.secretSettings || {}),
                 ...options.settings,
             };
-            await this.validateSettingsOrThrow(allSettings, schema, 'work', registered.plugin);
+            await this.validateSettingsOrThrow(allSettings, schema, 'work', registered.plugin, {
+                ...workPlugin?.settings,
+                ...inheritedSettings(userPlugin?.settings, options.settings),
+            });
         }
 
         // Get the plugin entity
@@ -1244,11 +1281,6 @@ export class PluginOperationsService {
         if (!pluginEntity) {
             throw new NotFoundException(`Plugin entity "${pluginId}" not found`);
         }
-
-        // Check if work already has this plugin configured
-        let workPlugin = await this.workPluginRepository.findOne({
-            where: { workId, pluginId },
-        });
 
         // Security: a NEW k8s `ingressHost` under a platform root is refused before anything is
         // written (coded 400); a value equal to the stored Work value, or to the inherited user
@@ -1435,6 +1467,13 @@ export class PluginOperationsService {
                 ...(secretSettings || {}),
             });
 
+            // A cleared setting falls back to the stored one of the user. One that arrives as a
+            // secret leaves the settings below and is saved as a new secret.
+            const keptSettings = pickBy(workPlugin.settings, (_value, key) => {
+                const isCleared = settings?.[key] === null;
+                return !isCleared && !isGiven(secretSettings, key);
+            });
+
             // NOW merge with user settings for validation
             const allSettingsForValidation = {
                 ...(userPlugin?.settings || {}),
@@ -1448,6 +1487,10 @@ export class PluginOperationsService {
                 schema,
                 'work',
                 registered.plugin,
+                {
+                    ...inheritedSettings(userPlugin?.settings, settings, secretSettings),
+                    ...keptSettings,
+                },
             );
         }
 
@@ -2234,12 +2277,14 @@ export class PluginOperationsService {
      * then run the plugin's custom validateSettings hook if defined.
      * Throws BadRequestException if validation fails, and
      * ServiceUnavailableException if the plugin cannot be loaded.
+     * A value of `storedSettings` that comes back unchanged passes the schema.
      */
     private async validateSettingsOrThrow(
         settings: Record<string, unknown>,
         schema: JsonSchema | undefined,
         scope: SettingsScope,
         plugin?: IPlugin,
+        storedSettings?: Record<string, unknown> | null,
     ): Promise<void> {
         // An empty optional value is "not set" for the schema check (it is still
         // stored as the user saved it) — see `withoutBlankOptionalValues`.
@@ -2247,6 +2292,7 @@ export class PluginOperationsService {
             withoutBlankOptionalValues(settings, schema),
             schema,
             scope,
+            { storedSettings },
         );
         if (!result.valid) {
             throw new BadRequestException({

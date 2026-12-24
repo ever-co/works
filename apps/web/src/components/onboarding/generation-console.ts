@@ -3,6 +3,7 @@ import { demoErrorKey } from '@/lib/demo/demo-errors';
 import { GenerateStatusType } from '@/lib/api/enums';
 import type { GenerateStatus, GenerationStepLog } from '@/lib/api/types-only';
 import { ROUTES } from '@/lib/constants';
+import { GIT_PROVIDER_CODE, REQUEST_LIMIT_CODE } from '@/lib/works/start-refusal';
 
 /**
  * The onboarding generation console — what the visitor sees after pressing
@@ -498,7 +499,9 @@ export function nextStepsFor(
             actions: ['dashboard'],
         };
     }
-    if (/not configured|providers? (?:is|are) not available/i.test(text)) {
+    const isRequestLimited = errorCode === REQUEST_LIMIT_CODE;
+    const isGitProviderOff = errorCode === GIT_PROVIDER_CODE;
+    if (isGitProviderOff || /not configured|providers? (?:is|are) not available/i.test(text)) {
         return {
             hint: t('hints.providers'),
             actions: ['plugins', 'retry'],
@@ -516,7 +519,7 @@ export function nextStepsFor(
             actions: ['retry'],
         };
     }
-    if (/too many requests|throttl/i.test(text)) {
+    if (isRequestLimited || /too many requests|throttl/i.test(text)) {
         return {
             hint: t('hints.throttled'),
             actions: ['retry'],

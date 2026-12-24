@@ -9,7 +9,7 @@ import type {
     NeedsALookItem,
 } from '@ever-works/contracts';
 import { NEEDS_A_LOOK_PARTIAL_HEADER } from '@ever-works/contracts';
-import { ApiResponseError, serverFetch, serverMutation } from './server-api';
+import { serverFetch, serverMutation } from './server-api';
 
 /**
  * Fleet (Wave 12, slice 1) — web client for the fleet node registry
@@ -173,12 +173,6 @@ const BASE = '/fleet';
 
 /** Read a needs-a-look answer off a raw response: the list, and whether a producer was skipped. */
 async function readNeedsALook(response: Response): Promise<FleetNeedsALookResult> {
-    if (!response.ok) {
-        throw new ApiResponseError(
-            `Could not load what needs a look (${response.status})`,
-            response.status,
-        );
-    }
     // A 2xx body that does not parse, or is not a list, is NOT "nothing needs
     // a look": it is an answer we could not read, so it is reported partial.
     const body = (await response.json().catch(() => undefined)) as unknown;
@@ -208,7 +202,7 @@ export const fleetAPI = {
     needsALook: async (): Promise<FleetNeedsALookResult> => {
         return readNeedsALook(
             await serverFetch<Response>(`${BASE}/needs-a-look`, {
-                rawResponse: true,
+                rawResponse: 'when-ok',
                 cache: 'no-store',
             }),
         );
@@ -220,7 +214,7 @@ export const fleetAPI = {
             await serverFetch<Response>(
                 `${BASE}/nodes/${encodeURIComponent(nodeId)}/needs-a-look`,
                 {
-                    rawResponse: true,
+                    rawResponse: 'when-ok',
                     cache: 'no-store',
                 },
             ),

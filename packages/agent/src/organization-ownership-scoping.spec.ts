@@ -402,7 +402,7 @@ describe('Organization ownership scoping', () => {
             // user_uploads.sha256 is stored lowercase; persisting the raw
             // uppercase input would create an edge the upload join (and the
             // duplicate-recovery re-read) could never resolve again.
-            expect(attachments.add).toHaveBeenCalledWith(ownedMission.id, uploadSha);
+            expect(attachments.add).toHaveBeenCalledWith(ownedMission.id, uploadSha, null);
         });
 
         it('keeps legacy personal Agent attachment metadata and URL readable', async () => {
@@ -717,6 +717,7 @@ describe('Organization ownership scoping', () => {
                         scopedRows(rows, userId, scope).find((row) => row.id === id) ?? null,
                 ),
                 findByUserIdAndSlug: jest.fn(async () => null),
+                findNamesInScope: jest.fn(async () => []),
                 create: jest.fn(async (partial: Partial<Agent>) => {
                     const saved = agent({ ...partial, ...EVER_SCOPE });
                     rows.push(saved);
@@ -793,6 +794,7 @@ describe('Organization ownership scoping', () => {
             } as Work;
             const agents = {
                 findByUserIdAndSlug: jest.fn(async () => null),
+                findNamesInScope: jest.fn(async () => []),
                 create: jest.fn(async (partial: Partial<Agent>) => agent(partial)),
             };
             const memberships = { replaceForAgent: jest.fn(async () => undefined) };

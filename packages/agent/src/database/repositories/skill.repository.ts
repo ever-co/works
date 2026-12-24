@@ -170,6 +170,17 @@ export class SkillRepository {
         return this.repository.findOne({ where: { ownerType, ownerId, slug } });
     }
 
+    /** The titles of all Skills of an owner, to see whether a title is there already. */
+    async findTitlesOfOwner(
+        ownerType: SkillOwnerType,
+        ownerId: string,
+    ): Promise<Array<Pick<Skill, 'id' | 'title'>>> {
+        return this.repository.find({
+            select: { id: true, title: true },
+            where: { ownerType, ownerId },
+        });
+    }
+
     async findByUserIdFiltered(
         userId: string,
         filter: ListSkillsFilter = {},

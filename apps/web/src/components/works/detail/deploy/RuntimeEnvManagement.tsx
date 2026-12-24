@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Work } from '@/lib/api';
 import type { RuntimeEnvVarState } from '@/lib/api/plugins-capabilities/deploy';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { toast } from 'sonner';
 import { useRouter } from '@/i18n/navigation';
 import {
@@ -87,7 +88,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
             .catch((err: unknown) => {
                 if (cancelled) return;
                 setDatabaseUrl({ configured: false, masked: null });
-                setLoadError({ message: err instanceof Error ? err.message : undefined });
+                setLoadError({ message: readableErrorMessage(err, '') });
             });
         return () => {
             cancelled = true;

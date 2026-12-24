@@ -2052,6 +2052,7 @@ describe('PluginOperationsService', () => {
                 }),
                 schemaWithRequired,
                 'user',
+                { storedSettings: {} },
             );
         });
 

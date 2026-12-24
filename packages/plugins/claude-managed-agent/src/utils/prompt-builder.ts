@@ -79,7 +79,7 @@ export function buildUserPrompt(
 		`Workspace path: ${workspacePath}`,
 		`Today: ${currentDate}`,
 		'You are managing work item JSON files inside this workspace.',
-		'The workspace root contains item JSON files. The `_meta/` work contains the request, work metadata, taxonomy references, and the seeded baseline.',
+		'The workspace root contains item JSON files. The `_meta/` folder contains the request, work metadata, taxonomy references, and the seeded baseline.',
 		'Start by reading `_meta/request.json` and `_meta/work.json`.',
 		'Use `_meta/existing-items.jsonl` for quick duplicate checks and read seeded item files when you need full item details.',
 		'When modifying existing items, write changes back to the same filename. When creating new items, add new JSON files in the workspace root.',
@@ -170,7 +170,7 @@ export function buildWorkspaceSeedPrompt(manifest: WorkspaceSeedManifest): strin
 		`Read the mounted manifest file at: ${WORKSPACE_SEED_MANIFEST_MOUNT_PATH}`,
 		`Create or replace the workspace at: ${manifest.workspacePath}`,
 		'Materialize every file from the manifest exactly as provided using UTF-8 encoding.',
-		'This bootstrap step is allowed to create the `_meta/` work and all seed files.',
+		'This bootstrap step is allowed to create the `_meta/` folder and all seed files.',
 		'After writing all files, verify that the number of created files matches the manifest.',
 		'Reply with the exact text `WORKSPACE_READY` once the workspace is ready.'
 	].join('\n');

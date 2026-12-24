@@ -846,9 +846,11 @@ export class GitHubApiService {
 	 */
 	constructor(private readonly verifiedOrgService: GitHubVerifiedOrgService = new GitHubVerifiedOrgService()) {}
 
-	private createOctokit(token: string, baseUrl?: string): Octokit {
+	/** At a request limit the client sleeps until it is over, up to an hour, unless the caller asks to `failFast`. */
+	private createOctokit(token: string, baseUrl?: string, requestOptions?: GitProviderRequestOptions): Octokit {
 		return new Octokit({
 			...(token ? { auth: token } : {}),
+			...(requestOptions?.failFast ? { throttle: { enabled: false }, retry: { enabled: false } } : {}),
 			baseUrl: baseUrl || 'https://api.github.com'
 		});
 	}
@@ -865,17 +867,21 @@ export class GitHubApiService {
 	 *   the membership lookup so the operator doesn't need a second
 	 *   credential.
 	 * @param baseUrl GitHub Enterprise base URL, if any.
+	 * @param requestOptions With `failFast` nothing is asked, and `orgVerified` stays absent.
 	 */
 	private async buildPrAuthor(
 		user: { login?: string | null; type?: string | null } | null | undefined,
 		token: string,
-		baseUrl?: string
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<GitPullRequestAuthor | undefined> {
 		if (!user?.login) return undefined;
 
 		const verifiedOrgs = parseVerifiedOrgs(process.env.COMMUNITY_PR_VERIFIED_ORGS);
 		let orgVerified: boolean | undefined;
-		if (verifiedOrgs.length > 0) {
+		// The membership lookup waits at a request limit, and keeps a failed answer for later callers.
+		const canLookUp = verifiedOrgs.length > 0 && !requestOptions?.failFast;
+		if (canLookUp) {
 			try {
 				orgVerified = await this.verifiedOrgService.isVerifiedMember({
 					username: user.login,
@@ -929,7 +935,7 @@ export class GitHubApiService {
 		baseUrl?: string,
 		requestOptions?: GitProviderRequestOptions
 	): Promise<GitRepositoryWithPermissions | null> {
-		const octokit = this.createOctokit(token, baseUrl);
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 
 		try {
 			const { data } = await octokit.rest.repos.get(withSignal({ owner, repo }, requestOptions));
@@ -1800,8 +1806,15 @@ export class GitHubApiService {
 		};
 	}
 
-	async deleteBranch(owner: string, repo: string, name: string, token: string, baseUrl?: string): Promise<void> {
-		const octokit = this.createOctokit(token, baseUrl);
+	async deleteBranch(
+		owner: string,
+		repo: string,
+		name: string,
+		token: string,
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
+	): Promise<void> {
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 		await octokit.rest.git.deleteRef({
 			owner,
 			repo,
@@ -2093,9 +2106,10 @@ export class GitHubApiService {
 		repo: string,
 		ref: string,
 		token: string,
-		baseUrl?: string
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<string | null> {
-		const octokit = this.createOctokit(token, baseUrl);
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 		try {
 			const { data } = await octokit.rest.repos.getCommit({ owner, repo, ref, per_page: 1 });
 			return typeof data?.sha === 'string' && /^[0-9a-f]{40}$/i.test(data.sha) ? data.sha.toLowerCase() : null;
@@ -2168,9 +2182,10 @@ export class GitHubApiService {
 		repo: string,
 		prNumber: number,
 		token: string,
-		baseUrl?: string
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<GitPullRequest | null> {
-		const octokit = this.createOctokit(token, baseUrl);
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 
 		try {
 			const { data } = await octokit.rest.pulls.get({
@@ -2179,7 +2194,7 @@ export class GitHubApiService {
 				pull_number: prNumber
 			});
 
-			const author = await this.buildPrAuthor(data.user, token, baseUrl);
+			const author = await this.buildPrAuthor(data.user, token, baseUrl, requestOptions);
 			const labels = labelNames(data.labels);
 			return {
 				number: data.number,
@@ -2697,9 +2712,10 @@ export class GitHubApiService {
 		ancestorSha: string,
 		descendantSha: string,
 		token: string,
-		baseUrl?: string
+		baseUrl?: string,
+		requestOptions?: GitProviderRequestOptions
 	): Promise<boolean | null> {
-		const octokit = this.createOctokit(token, baseUrl);
+		const octokit = this.createOctokit(token, baseUrl, requestOptions);
 		let status: string | undefined;
 		try {
 			const { data } = await octokit.rest.repos.compareCommitsWithBasehead({
