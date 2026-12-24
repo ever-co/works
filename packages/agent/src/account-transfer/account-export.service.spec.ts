@@ -7,6 +7,7 @@ jest.mock('../generators/data-generator/data-repository', () => ({
 import { AccountExportService } from './account-export.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { MASKED_SECRET_PREFIX } from './types';
+import { ExportUnreadParts } from './export-unread-parts';
 
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
 
@@ -696,6 +697,34 @@ describe('AccountExportService', () => {
             expect(w.siteConfig).toBeUndefined();
             expect(w.comparisons).toEqual([]);
             expect(w.markdownTemplate).toBeUndefined();
+            const parts = [
+                'its items',
+                'its categories',
+                'its tags',
+                'its collections',
+                'its settings',
+                'its comparisons',
+                'its Markdown template',
+            ];
+            expect(result.notRead).toEqual(
+                parts.map(
+                    (part) => `Work ${w.slug}: exported without ${part}, which could not be read`,
+                ),
+            );
+        });
+
+        it('takes a missing file for a part the Work does not have', async () => {
+            const missing = () => Object.assign(new Error('no such file'), { code: 'ENOENT' });
+            const { service } = setupOneWork({
+                getItems: jest.fn().mockRejectedValue(missing()),
+                readMarkdownTemplate: jest.fn().mockRejectedValue(missing()),
+            });
+
+            const result = await service.exportAccountData('user-1');
+
+            expect(result.data.works[0].items).toEqual([]);
+            expect(result.data.works[0].markdownTemplate).toBeUndefined();
+            expect(result).not.toHaveProperty('notRead');
         });
 
         it('falls back to the empty-state object when cloneOrPull rejects (export does not abort)', async () => {
@@ -711,6 +740,20 @@ describe('AccountExportService', () => {
             expect(w.siteConfig).toBeUndefined();
             expect(w.comparisons).toEqual([]);
             expect(w.markdownTemplate).toBeUndefined();
+            expect(result.notRead).toEqual([
+                `Work ${w.slug}: exported without its content, which could not be read`,
+            ]);
+        });
+
+        it('names nothing for a Work whose kind has no data repository', async () => {
+            const { service, mocks } = setupOneWork();
+            mocks.workRepository.findByUser.mockResolvedValue([makeWork({ kind: 'app' })]);
+            mocks.gitFacade.cloneOrPull.mockRejectedValue(new Error('repository not found'));
+
+            const result = await service.exportAccountData('user-1');
+
+            expect(result.data.works[0].items).toEqual([]);
+            expect(result).not.toHaveProperty('notRead');
         });
 
         it('falls back to the empty-state object when DataRepository.create rejects', async () => {
@@ -757,6 +800,23 @@ describe('AccountExportService', () => {
             expect(result.data.works[0].comparisons).toEqual([
                 { id: 'c1', slug: 'a-vs-b', title: 'A vs B', markdown: undefined },
             ]);
+        });
+
+        it("gives a comparison text it could not read its place in the caller's list", async () => {
+            const { service } = setupOneWork({
+                getComparisons: jest
+                    .fn()
+                    .mockResolvedValue([{ id: 'c1', slug: 'a-vs-b', title: 'A vs B' }]),
+                getComparisonMarkdown: jest.fn().mockRejectedValue(new Error('connection lost')),
+            });
+            const unread = new ExportUnreadParts();
+
+            const result = await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'comparisons', workSlug: 'best-tools', slug: 'a-vs-b' },
+            ]);
+            expect(result.notRead).toEqual(unread.lines);
         });
 
         it('emits markdownTemplate ONLY when at least one of header/footer is truthy', async () => {
@@ -850,12 +910,16 @@ describe('AccountExportService', () => {
                 includeTasks: true,
                 includeTaskChat: true,
             });
-            expect(tailService.exportTail).toHaveBeenCalledWith('user-1', {
-                includeAgents: true,
-                includeSkills: true,
-                includeTasks: true,
-                includeTaskChat: true,
-            });
+            expect(tailService.exportTail).toHaveBeenCalledWith(
+                'user-1',
+                {
+                    includeAgents: true,
+                    includeSkills: true,
+                    includeTasks: true,
+                    includeTaskChat: true,
+                },
+                expect.any(ExportUnreadParts),
+            );
             expect(result.version).toBe(2);
             expect((result.data as any).agents).toHaveLength(1);
             expect((result.data as any).skills).toHaveLength(1);
@@ -887,6 +951,26 @@ describe('AccountExportService', () => {
             });
             expect(result.version).toBe(1);
             expect((result.data as any).agents).toBeUndefined();
+            expect(result.notRead).toEqual([
+                'Agents, Skills and Tasks: none exported, because their list could not be read',
+            ]);
+        });
+
+        it('writes the parts the tail could not read into the file', async () => {
+            const { service, tailService } = makeServiceWithTail({});
+            tailService.exportTail.mockImplementationOnce(
+                async (_userId: string, _options: unknown, unread: ExportUnreadParts) => {
+                    unread.exportedWithout('Task T-5', 'its chat messages');
+                    return { tasks: [{ __kind: 'task', slug: 'T-5' }] };
+                },
+            );
+
+            const result = await service.exportAccountData('user-1', { includeTasks: true });
+
+            expect(result.data.tasks).toHaveLength(1);
+            expect(result.notRead).toEqual([
+                'Task T-5: exported without its chat messages, which could not be read',
+            ]);
         });
 
         it('does NOT call tail service when bound but no toggle is set', async () => {

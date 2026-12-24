@@ -69,6 +69,8 @@ The export produces a versioned JSON file (v1, or v2 when Agents, Skills or Task
 
 The last four are the boxes under **Also export**, and they start unticked. The file holds at most 1,000 Agents, 1,000 Skills and 1,000 Tasks, the most recently changed ones, and the newest 500 messages of each Task's chat. For a longer chat, the Task's `chatMessagesLeftOut` says how many older messages are not in the file.
 
+When a part of the account cannot be read, the export still finishes, and the file's `notRead` list names that part, as in `Task T-5: exported without its chat messages, which could not be read`. An empty part that is not in the list had nothing in it. The list is absent when every read worked.
+
 Knowledge Base documents are not part of the export. A [Workspace Backup](./workspace-backup.md) carries them.
 
 ### Secret Handling
@@ -285,6 +287,8 @@ GitHub Sync follows the same security model as export:
 Exports all account data, writes the structured files to the repository, commits, and pushes.
 
 Under **Also sync**, four boxes add **Agents**, **Skills and their bindings**, **Tasks** and **Task chat threads** to the push. They start unticked, an unticked part is left out, and Task chat threads needs Tasks. The limits are those of an export. A script that calls `POST /api/account/sync/push` can send `includeSecrets`, `includeAgents`, `includeSkills`, `includeTasks` and `includeTaskChat`. Without these fields the API pushes Agents and Skills and leaves Tasks out.
+
+When the export behind a push cannot read a part, such as a Task's chat messages, the repository keeps the copy of that part from the last push instead of an empty one. The manifest's `notRead` and the commit message name each such part, and the next push that can read it writes it again. A part you emptied yourself arrives empty.
 
 ### Pull
 

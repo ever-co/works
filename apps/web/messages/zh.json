@@ -3054,6 +3054,8 @@
                 "extraRepos": "附加仓库",
                 "extraReposUpdateError": "更新附加仓库失败",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "已删除的账户",
+                "deletedAgentAuthor": "已删除的智能体",
                 "postFailed": "无法发送消息，请重试。"
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "智能体",
                 "skill": "技能",
                 "task": "任务"
-            }
+            },
+            "notAvailable": "目前还不能从此模板开始。"
         },
         "catalogPage": {
             "title": "您可以做什么",
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Work 智能体计划已准备好",
                     "goalError": "将构建请求加入队列失败",
                     "goalCanceled": "Work 智能体构建请求已取消",
-                    "cancelError": "取消构建请求失败"
+                    "cancelError": "取消构建请求失败",
+                    "numberNeeded": "{field}：请输入 {min} 到 {max} 之间的值"
                 },
                 "statuses": {
                     "pending": "待处理",
@@ -6156,6 +6160,25 @@
                     "confirmed": "付款已确认，谢谢。",
                     "settling": "已收到付款，正在处理中，此页面稍后会更新。",
                     "licenceBody": "您的 {name} 商业许可证已关联此笔付款记录。它适用于您自行运行的部署，您在此托管服务上的套餐和积分不受影响。"
+                },
+                "refusals": {
+                    "paidPlan": "付费套餐通过账单页面开通，无法自行分配。",
+                    "changesOff": "此安装不支持更改套餐。",
+                    "planNotFound": "未找到该套餐。",
+                    "cardPaymentsOff": "此安装尚未启用银行卡支付。",
+                    "packGone": "该积分包已不再提供。",
+                    "planNotForSale": "该套餐无法购买。",
+                    "rechargeNeedsCard": "请先添加支付方式，再启用自动充值。",
+                    "rechargeInvalid": "这些自动充值设置无效。",
+                    "paygNeedsCard": "请先添加支付方式，再启用按量付费。",
+                    "capOutOfRange": "该月度上限超出允许范围。",
+                    "seatsInUse": "该席位数少于您当前使用的数量。",
+                    "seatsNotSold": "此套餐不提供额外席位。",
+                    "nothingToCancel": "没有可取消的有效订阅。",
+                    "alreadyEnded": "此订阅已结束。",
+                    "noBillingAccount": "目前还没有可管理的账单账户。",
+                    "methodGone": "该支付方式已不可用。",
+                    "lastMethod": "对于付费套餐，请先添加其他支付方式，再移除最后一个。"
                 }
             },
             "usage": {
@@ -8010,7 +8033,8 @@
                         "notConfigured": "未配置"
                     },
                     "providers": {
-                        "title": "下次运行的活动提供程序"
+                        "title": "下次运行的活动提供程序",
+                        "sessionBudget": "每个会话的预算：{amount}"
                     },
                     "billing": {
                         "subscription": "订阅",
@@ -8227,7 +8251,8 @@
                     "article": "文章",
                     "extendedAnalysis": "扩展分析",
                     "sources": "来源"
-                }
+                },
+                "notAWebAddress": "这不是网址，因此无法打开。"
             },
             "history": {
                 "title": "生成历史",
@@ -11939,7 +11964,8 @@
                 "ideaCreated": "想法已添加",
                 "submitError": "无法创建。请重试。",
                 "agentDraft": "正在打开智能体设置，完成后即可创建。",
-                "taskDraft": "正在打开任务设置，完成后即可创建。"
+                "taskDraft": "正在打开任务设置，完成后即可创建。",
+                "attachmentsNotLinked": "{count, plural, other {有 # 个附件无法关联到使命。它们仍保存在您的上传文件中。}}"
             },
             "cards": {
                 "ai": {
@@ -12468,6 +12494,7 @@
                 "objectiveLabel": "目的",
                 "objectivePlaceholder": "与平台工程团队预约 25 场高质量演示",
                 "targetLabel": "目标值（可选）",
+                "targetInvalid": "请输入 1 或更大的整数，或留空。",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "演示",
                 "channelsLabel": "渠道（可选）",
@@ -13816,6 +13843,7 @@
             "confirmDisable": "确认禁用",
             "cancel": "取消",
             "missingRequiredFields": "缺少必需字段：{fields}",
+            "invalidNumbers": "请输入有效的数字：{fields}",
             "saveError": "保存设置失败。请重试。",
             "enableFirstToSave": "先启用此插件，然后保存其设置。",
             "goToPluginSettings": "转到插件设置",
@@ -13932,6 +13960,13 @@
                     "lastFired": "上次触发：{date}",
                     "delete": "删除触发器 {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works 客户共享集群",
+                "internal": "Ever Works 内部集群（仅限管理员）",
+                "internalHint": "网站仓库必须位于 GitHub 上的 ever-works 组织中。",
+                "own": "自定义：粘贴您自己的 kubeconfig",
+                "ownHint": "请在下方粘贴您自己的 kubeconfig。"
             }
         },
         "templates": {
@@ -15818,6 +15853,10 @@
             "forbidden": "禁止：您没有权限执行此操作。",
             "serverError": "服务器错误：{message}",
             "unexpected": "发生了意外的服务器错误。",
+            "noAnswer": "服务器没有响应。请稍后重试。",
+            "noAnswerToChange": "服务器没有响应。请先确认更改是否已生效，然后再重试。",
+            "serverFailed": "服务器出了点问题。请稍后重试。",
+            "serverFailedToChange": "服务器出了点问题。请先确认更改是否已生效，然后再重试。",
             "apiError": "API 错误：{status} {statusText}",
             "loginFailed": "登录失败",
             "registerFailed": "注册失败",
@@ -15861,6 +15900,9 @@
             "invalidId": "无效的 Work ID",
             "deleteSuccess": "Work 删除成功",
             "deletePending": "正在删除… 应用正从其运行位置移除。完成后，该 Work 将会消失。",
+            "deleteKeptRepositories": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此它仍保留在 GitHub 上，您可以在那里自行删除。}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, other {我们保留了 {names}，因为另一个 Work 正在使用。}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此仍保留在 Ever Works 的 GitHub 组织中。如需删除，请联系支持。}}",
             "deleteFailed": "删除 Work 失败",
             "fetchFailed": "获取 Works 失败",
             "organization": {
@@ -15995,7 +16037,8 @@
             "noMatches": "没有与“{query}”匹配的项",
             "nothingToChoose": "没有可选项",
             "customValue": "输入自定义值…",
-            "setValue": "设置"
+            "setValue": "设置",
+            "whichNumber": "您指的是哪个数字？"
         },
         "theme": {
             "toggle": "切换主题",

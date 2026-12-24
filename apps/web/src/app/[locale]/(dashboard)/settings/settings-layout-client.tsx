@@ -32,6 +32,7 @@ import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import type { SettingsMenuResponse, SettingsMenuCategory } from '@/lib/api/plugins';
 import { ROUTES } from '@/lib/constants';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { getCategoryIcon } from '@/lib/utils/plugin-category-icons';
 import { pluginCategoryName } from '@/components/settings/plugin-category-name';
 
@@ -143,7 +144,7 @@ export function SettingsLayoutClient({
     // Default true: the tab is hidden only when the API answered 404.
     everPlatformEnabled = true,
 }: SettingsLayoutClientProps) {
-    const pathname = usePathname();
+    const pathname = withoutWorkspacePrefix(usePathname());
     const t = useTranslations('dashboard.settings');
 
     const baseSettingsPath = '/settings';

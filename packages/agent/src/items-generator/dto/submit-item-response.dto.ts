@@ -5,6 +5,8 @@ export interface SubmitItemResponseDto {
     slug: string;
     item_name: string;
     item_slug?: string;
+    /** On success: `true` when an item that had this slug was written over, `false` for a new item. */
+    replaced?: boolean;
     message: string;
     pr_number?: number;
     pr_url?: string;

@@ -94,6 +94,7 @@ export interface SubmitItemDto {
     featured?: boolean;
     pay_and_publish_now?: boolean;
     slug?: string;
+    replace_existing?: boolean;
     create_pull_request?: boolean;
 }
 

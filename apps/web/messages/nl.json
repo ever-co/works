@@ -3054,6 +3054,8 @@
                 "extraRepos": "Ook in",
                 "extraReposUpdateError": "Bijwerken van de extra repositories mislukt",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Verwijderd account",
+                "deletedAgentAuthor": "Verwijderde agent",
                 "postFailed": "Het bericht kon niet worden verzonden. Probeer het opnieuw."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agent",
                 "skill": "Vaardigheid",
                 "task": "Taak"
-            }
+            },
+            "notAvailable": "Je kunt nog niet met deze template beginnen."
         },
         "catalogPage": {
             "title": "Wat je kunt doen",
@@ -5431,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Standaardlimiet voor openstaande Ideeën per Missie (-1 = onbeperkt)",
                     "maxAutoRetries": "Max. aantal nieuwe pogingen (0–5)",
                     "backoffSeconds": "Eerste wachttijd (seconden, 10–3600)",
-                    "exponentialBackoffFactor": "Wachttijdfactor (1.0–4.0)",
+                    "exponentialBackoffFactor": "Wachttijdfactor (1,0–4,0)",
                     "accountWideCapEnabled": "Een maandlimiet instellen",
                     "accountWideMonthlyCap": "Maandelijkse uitgavenlimiet (USD)",
                     "accountWideAllowOverage": "Overschrijding van de limiet toestaan (met waarschuwing)"
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Plan van Work Agent opgesteld",
                     "goalError": "Kon bouwverzoek niet in de wachtrij zetten",
                     "goalCanceled": "Bouwverzoek van Work Agent geannuleerd",
-                    "cancelError": "Kon bouwverzoek niet annuleren"
+                    "cancelError": "Kon bouwverzoek niet annuleren",
+                    "numberNeeded": "{field}: voer een waarde in van {min} tot en met {max}"
                 },
                 "statuses": {
                     "pending": "In afwachting",
@@ -6156,6 +6160,25 @@
                     "confirmed": "Betaling bevestigd. Bedankt.",
                     "settling": "Betaling ontvangen. Deze wordt nog verwerkt; deze pagina toont dat binnenkort.",
                     "licenceBody": "Je commerciële licentie {name} is aan deze betaling gekoppeld. Ze geldt voor de installatie die je zelf draait; je abonnement en credits op deze gehoste dienst blijven ongewijzigd."
+                },
+                "refusals": {
+                    "paidPlan": "Betaalde abonnementen worden via de facturering geactiveerd; je kunt ze niet zelf toewijzen.",
+                    "changesOff": "Abonnementswijzigingen zijn op deze installatie niet beschikbaar.",
+                    "planNotFound": "Abonnement niet gevonden.",
+                    "cardPaymentsOff": "Kaartbetalingen zijn op deze installatie nog niet ingeschakeld.",
+                    "packGone": "Dat tegoedpakket is niet meer beschikbaar.",
+                    "planNotForSale": "Dat abonnement is niet te koop.",
+                    "rechargeNeedsCard": "Voeg een betaalmethode toe voordat je automatisch opwaarderen inschakelt.",
+                    "rechargeInvalid": "Die instellingen voor automatisch opwaarderen zijn ongeldig.",
+                    "paygNeedsCard": "Voeg een betaalmethode toe voordat je betalen naar gebruik inschakelt.",
+                    "capOutOfRange": "Die maandlimiet valt buiten het toegestane bereik.",
+                    "seatsInUse": "Dat zijn minder plaatsen dan je al gebruikt.",
+                    "seatsNotSold": "Bij dit abonnement kun je geen extra plaatsen kopen.",
+                    "nothingToCancel": "Er is geen actief abonnement om op te zeggen.",
+                    "alreadyEnded": "Dit abonnement is al beëindigd.",
+                    "noBillingAccount": "Er is nog geen factureringsaccount om te beheren.",
+                    "methodGone": "Die betaalmethode is niet meer beschikbaar.",
+                    "lastMethod": "Voeg een andere betaalmethode toe voordat je de laatste verwijdert bij een betaald abonnement."
                 }
             },
             "usage": {
@@ -6441,7 +6464,7 @@
                     "todaySpend": "Uitgaven vandaag ({day} UTC)",
                     "trippedOn": "Laatst overschreden",
                     "inputLabel": "Plafond per dag voor de hele Fleet (USD)",
-                    "inputPlaceholder": "bijv. 25.00, laat leeg voor geen plafond",
+                    "inputPlaceholder": "bijv. 25,00, laat leeg voor geen plafond",
                     "hint": "Hele centen, maximaal {max} per dag. Leeg wist je waarde en valt terug op de standaard van de installatie.",
                     "save": "Opslaan",
                     "clear": "Wissen",
@@ -8010,7 +8033,8 @@
                         "notConfigured": "niet geconfigureerd"
                     },
                     "providers": {
-                        "title": "Actieve providers voor volgende uitvoering"
+                        "title": "Actieve providers voor volgende uitvoering",
+                        "sessionBudget": "Budget per sessie: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonnement",
@@ -8227,7 +8251,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Uitgebreide analyse",
                     "sources": "Bronnen"
-                }
+                },
+                "notAWebAddress": "Dit is geen webadres en opent daarom niet."
             },
             "history": {
                 "title": "Generatiegeschiedenis",
@@ -11939,7 +11964,8 @@
                 "ideaCreated": "Idee toegevoegd",
                 "submitError": "Aanmaken is niet gelukt. Probeer het opnieuw.",
                 "agentDraft": "Agentinstellingen worden geopend: rond ze af om de agent aan te maken.",
-                "taskDraft": "Taakinstellingen worden geopend: rond ze af om de taak aan te maken."
+                "taskDraft": "Taakinstellingen worden geopend: rond ze af om de taak aan te maken.",
+                "attachmentsNotLinked": "{count, plural, one {# bijlage kon niet aan de missie worden gekoppeld. De bijlage blijft bewaard bij je uploads.} other {# bijlagen konden niet aan de missie worden gekoppeld. Ze blijven bewaard bij je uploads.}}"
             },
             "cards": {
                 "ai": {
@@ -12468,6 +12494,7 @@
                 "objectiveLabel": "Doelstelling",
                 "objectivePlaceholder": "25 gekwalificeerde demo’s boeken met platformengineeringteams",
                 "targetLabel": "Streefwaarde (optioneel)",
+                "targetInvalid": "Voer een geheel getal van 1 of meer in, of laat het veld leeg.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo’s",
                 "channelsLabel": "Kanalen (optioneel)",
@@ -13816,6 +13843,7 @@
             "confirmDisable": "Bevestig uitschakelen",
             "cancel": "Annuleren",
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",
+            "invalidNumbers": "Voer een geldig getal in: {fields}",
             "saveError": "Kon instellingen niet opslaan. Probeer het opnieuw.",
             "enableFirstToSave": "Schakel deze plug-in eerst in, sla vervolgens de instellingen op.",
             "goToPluginSettings": "Ga naar plug-in-instellingen",
@@ -13932,6 +13960,13 @@
                     "lastFired": "laatst geactiveerd: {date}",
                     "delete": "Trigger {name} verwijderen"
                 }
+            },
+            "clusterSource": {
+                "shared": "Gedeelde klantcluster van Ever Works",
+                "internal": "Interne cluster van Ever Works (alleen beheerders)",
+                "internalHint": "De repository van de website moet in de GitHub-organisatie ever-works staan.",
+                "own": "Eigen cluster: plak je eigen kubeconfig",
+                "ownHint": "Plak hieronder je eigen kubeconfig."
             }
         },
         "templates": {
@@ -15818,6 +15853,10 @@
             "forbidden": "Verboden: je hebt geen toestemming om deze actie uit te voeren.",
             "serverError": "Serverfout: {message}",
             "unexpected": "Onverwachte serverfout opgetreden.",
+            "noAnswer": "De server reageerde niet. Probeer het over een ogenblik opnieuw.",
+            "noAnswerToChange": "De server reageerde niet. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
+            "serverFailed": "Er is iets misgegaan op de server. Probeer het over een ogenblik opnieuw.",
+            "serverFailedToChange": "Er is iets misgegaan op de server. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
             "apiError": "API-fout: {status} {statusText}",
             "loginFailed": "Inloggen mislukt",
             "registerFailed": "Registreren mislukt",
@@ -15861,6 +15900,9 @@
             "invalidId": "Ongeldige Work-ID",
             "deleteSuccess": "Work succesvol verwijderd",
             "deletePending": "Wordt verwijderd… De app wordt weggehaald van de plek waar die draait. Het Work verdwijnt zodra dat klaar is.",
+            "deleteKeptRepositories": "{count, plural, one {We kunnen niet bevestigen dat {names} alleen bij dit Work hoort. De repository blijft daarom op GitHub staan, waar je die zelf kunt verwijderen.} other {We kunnen niet bevestigen dat {names} alleen bij dit Work horen. De repositories blijven daarom op GitHub staan, waar je ze zelf kunt verwijderen.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {We hebben {names} behouden, omdat een ander Work de repository gebruikt.} other {We hebben {names} behouden, omdat een ander Work de repositories gebruikt.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {We kunnen niet bevestigen dat {names} alleen bij dit Work hoort. De repository blijft daarom in de GitHub-organisatie van Ever Works staan. Neem contact op met de ondersteuning om die te laten verwijderen.} other {We kunnen niet bevestigen dat {names} alleen bij dit Work horen. De repositories blijven daarom in de GitHub-organisatie van Ever Works staan. Neem contact op met de ondersteuning om ze te laten verwijderen.}}",
             "deleteFailed": "Work verwijderen mislukt",
             "fetchFailed": "Works ophalen mislukt",
             "organization": {
@@ -15995,7 +16037,8 @@
             "noMatches": "Geen resultaten voor “{query}”",
             "nothingToChoose": "Er is niets om uit te kiezen",
             "customValue": "Eigen waarde invoeren…",
-            "setValue": "Toepassen"
+            "setValue": "Toepassen",
+            "whichNumber": "Welk getal bedoel je?"
         },
         "theme": {
             "toggle": "Thema wisselen",
@@ -17375,7 +17418,7 @@
                         "repositoryCacheCorrupt": "de repositorycache van de computer is beschadigd of vergrendeld",
                         "permissionDenied": "de computer weigerde te schrijven in de werkmap"
                     },
-                    "agentNotReady": "Kan geen agents uitvoeren: {causes}",
+                    "agentNotReady": "Kan geen agenten uitvoeren: {causes}",
                     "agentCauses": {
                         "notInstalled": "{count, plural, one {{names} is niet geïnstalleerd} other {{names} zijn niet geïnstalleerd}}",
                         "sessionExpired": "{count, plural, one {{names} is afgemeld (sessie verlopen)} other {{names} zijn afgemeld (sessie verlopen)}}",

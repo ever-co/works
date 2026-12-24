@@ -121,6 +121,7 @@ import { SafetyApiModule } from './safety/safety.module';
 import { FunnelAnalyticsBindingModule } from './telemetry/funnel-analytics-binding.module';
 import { AppWorksTelemetryBindingModule } from './telemetry/app-works-telemetry-binding.module';
 import { AppsTierPolicyBindingModule } from './app-works/apps-tier-policy-binding.module';
+import { MultipartNamesModule } from './uploads/multipart-names.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { MemoryFilesApiModule } from './memory-files/memory-files.module';
 import { MemoryFactsApiModule } from './memory-facts/memory-facts.module';
@@ -203,6 +204,8 @@ import { DemoModule } from './demo/demo.module';
         // KnowledgeBaseService's DI graph is resolved (WorksModule
         // imports KnowledgeBaseModule, which depends on the token).
         KbStorageModule,
+        // Global: every multipart route reads the names of uploaded files the same way.
+        MultipartNamesModule,
         WorksModule,
         MailModule,
         // Notifications v2 (EW-650 + EW-663) — additive surfaces. v1

@@ -156,9 +156,23 @@ describe('LicenceMembersNotice', () => {
         expect(isAdminArea('/')).toBe(false);
         expect(isAdminArea('/works/acme')).toBe(false);
         expect(isAdminArea('/settingsx')).toBe(false);
+        expect(isAdminArea('/org/balcony-club/settings/ever-platform')).toBe(true);
+        expect(isAdminArea('/org/balcony-club/works/acme')).toBe(false);
 
         nav.pathname = '/works/acme';
         renderNotice(over(27, 25));
+        await hidden();
+    });
+
+    it('inside an Organization the same people see it, with the same action', async () => {
+        nav.pathname = '/org/balcony-club/settings/members';
+        const { unmount } = renderNotice(over(27, 25));
+        await shown();
+        expect(screen.getByRole('button', { name: /^Add members/ })).toBeInTheDocument();
+        unmount();
+
+        // The API gives a regular member no summary, in no workspace.
+        renderNotice(null);
         await hidden();
     });
 

@@ -230,6 +230,7 @@ export const deployAPI = {
             data: { token },
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -240,6 +241,7 @@ export const deployAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -251,6 +253,7 @@ export const deployAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -261,6 +264,7 @@ export const deployAPI = {
             data: data ? { teamScope: data.teamScope } : {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -274,6 +278,7 @@ export const deployAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -336,6 +341,7 @@ export const deployAPI = {
             data: { databaseUrl },
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

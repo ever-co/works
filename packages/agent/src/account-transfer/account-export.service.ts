@@ -29,6 +29,9 @@ import type {
 import { maskSecretSettings } from './types';
 import { getActiveCapabilities } from '../plugins/utils/active-capabilities.util';
 import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.service';
+import { ExportUnreadParts } from './export-unread-parts';
+import type { UnreadPlace } from './export-unread-parts';
+import { hasRepositoryRole } from '../works/repository-work-guard';
 
 /**
  * What one Work's data repo holds, as {@link AccountExportService.readWorkRepoContent}
@@ -72,9 +75,14 @@ export class AccountExportService {
         @Optional() private readonly agentsSkillsTasksExport?: AgentsSkillsTasksExportService,
     ) {}
 
+    /**
+     * The whole export. A caller that keeps a copy of an earlier export, such as the GitHub
+     * sync, passes its own `unread` to learn where the parts that could not be read sit.
+     */
     async exportAccountData(
         userId: string,
         options: ExportOptions = {},
+        unread: ExportUnreadParts = new ExportUnreadParts(),
     ): Promise<AccountExportPayload> {
         const { includeSecrets = false } = options;
 
@@ -89,7 +97,7 @@ export class AccountExportService {
         // to be one `Promise.all` over every Work, i.e. a clone-or-pull of
         // every data repo at once on the API's single event loop.
         const exportedWorks: ExportedWork[] = [];
-        for await (const exported of this.exportWorksInOrder(works, includeSecrets)) {
+        for await (const exported of this.exportWorksInOrder(works, includeSecrets, unread)) {
             exportedWorks.push(exported);
         }
 
@@ -97,6 +105,7 @@ export class AccountExportService {
         const { tailAgents, tailSkills, tailTasks } = await this.exportTailSections(
             userId,
             options,
+            unread,
         );
         const hasTailRows = !!(tailAgents || tailSkills || tailTasks);
 
@@ -112,6 +121,7 @@ export class AccountExportService {
                 ...(tailSkills ? { skills: tailSkills } : {}),
                 ...(tailTasks ? { tasks: tailTasks } : {}),
             },
+            ...this.notReadField(userId, unread),
         };
     }
 
@@ -147,10 +157,12 @@ export class AccountExportService {
             throw new Error('User not found');
         }
         const works = await this.workRepository.findByUser(userId);
+        const unread = new ExportUnreadParts();
         const exportedUserPlugins = await this.exportUserPlugins(userId, includeSecrets);
         const { tailAgents, tailSkills, tailTasks } = await this.exportTailSections(
             userId,
             options,
+            unread,
         );
         const hasTailRows = !!(tailAgents || tailSkills || tailTasks);
 
@@ -161,7 +173,7 @@ export class AccountExportService {
         )},"works":[`;
 
         let index = 0;
-        for await (const exported of this.exportWorksInOrder(works, includeSecrets)) {
+        for await (const exported of this.exportWorksInOrder(works, includeSecrets, unread)) {
             yield `${index > 0 ? ',' : ''}${JSON.stringify(exported)}`;
             index += 1;
         }
@@ -170,7 +182,25 @@ export class AccountExportService {
         if (tailAgents) tail += `,"agents":${JSON.stringify(tailAgents)}`;
         if (tailSkills) tail += `,"skills":${JSON.stringify(tailSkills)}`;
         if (tailTasks) tail += `,"tasks":${JSON.stringify(tailTasks)}`;
-        yield `${tail}}}`;
+        tail += '}';
+        const notRead = this.notReadField(userId, unread).notRead;
+        if (notRead) tail += `,"notRead":${JSON.stringify(notRead)}`;
+        yield `${tail}}`;
+    }
+
+    /**
+     * The file's `notRead` list, only when a read failed, with one log line that counts the
+     * parts and names none of them.
+     */
+    private notReadField(userId: string, unread: ExportUnreadParts): { notRead?: string[] } {
+        const lines = unread.lines;
+        if (lines.length === 0) {
+            return {};
+        }
+        this.logger.warn(
+            `Export for user ${userId} left out ${lines.length} part(s) it could not read`,
+        );
+        return { notRead: lines };
     }
 
     /**
@@ -191,13 +221,14 @@ export class AccountExportService {
     private async *exportWorksInOrder(
         works: readonly any[],
         includeSecrets: boolean,
+        unread: ExportUnreadParts,
     ): AsyncGenerator<ExportedWork, void, undefined> {
         const inFlight: Promise<ExportedWork>[] = [];
         let next = 0;
         const startNext = () => {
             if (next >= works.length) return;
             const dir = works[next++];
-            const pending = this.exportWork(dir.id, dir, includeSecrets);
+            const pending = this.exportWork(dir.id, dir, includeSecrets, unread);
             pending.catch(() => undefined);
             inFlight.push(pending);
         };
@@ -239,6 +270,7 @@ export class AccountExportService {
     private async exportTailSections(
         userId: string,
         options: ExportOptions,
+        unread: ExportUnreadParts,
     ): Promise<{
         tailAgents: AccountExportPayload['data']['agents'];
         tailSkills: AccountExportPayload['data']['skills'];
@@ -251,12 +283,16 @@ export class AccountExportService {
         let tailTasks: AccountExportPayload['data']['tasks'];
         if (wantsTail && this.agentsSkillsTasksExport) {
             try {
-                const tail = await this.agentsSkillsTasksExport.exportTail(userId, {
-                    includeAgents: options.includeAgents,
-                    includeSkills: options.includeSkills,
-                    includeTasks: options.includeTasks,
-                    includeTaskChat: options.includeTaskChat,
-                });
+                const tail = await this.agentsSkillsTasksExport.exportTail(
+                    userId,
+                    {
+                        includeAgents: options.includeAgents,
+                        includeSkills: options.includeSkills,
+                        includeTasks: options.includeTasks,
+                        includeTaskChat: options.includeTaskChat,
+                    },
+                    unread,
+                );
                 if (tail.agents && tail.agents.length > 0) tailAgents = tail.agents;
                 if (tail.skills && tail.skills.length > 0) tailSkills = tail.skills;
                 if (tail.tasks && tail.tasks.length > 0) tailTasks = tail.tasks;
@@ -268,6 +304,7 @@ export class AccountExportService {
                         err instanceof Error ? err.message : String(err)
                     }`,
                 );
+                unread.noneExported('Agents, Skills and Tasks');
             }
         }
         return { tailAgents, tailSkills, tailTasks };
@@ -334,6 +371,7 @@ export class AccountExportService {
         workId: string,
         dir: any,
         includeSecrets: boolean,
+        unread: ExportUnreadParts,
     ): Promise<ExportedWork> {
         const [members, customDomains, workPlugins, prompts, scheduleEntity] = await Promise.all([
             this.workMemberRepository.findByWork(workId),
@@ -344,7 +382,7 @@ export class AccountExportService {
         ]);
 
         // Fetch items, config, comparisons, and markdown template from the data repo
-        const repoData = await this.fetchWorkRepoData(dir);
+        const repoData = await this.fetchWorkRepoData(dir, unread);
 
         // Build schedule if configured
         let schedule: ExportedSchedule | undefined;
@@ -505,7 +543,10 @@ export class AccountExportService {
         return this.fetchWorkRepoData(work);
     }
 
-    private async fetchWorkRepoData(dir: any): Promise<{
+    private async fetchWorkRepoData(
+        dir: any,
+        unread: ExportUnreadParts = new ExportUnreadParts(),
+    ): Promise<{
         items: ExportedWorkItem[];
         categories: ExportedWorkCategory[];
         tags: ExportedWorkTag[];
@@ -535,22 +576,34 @@ export class AccountExportService {
             );
 
             const data = await DataRepository.create(dest);
+            const owner = `Work ${dir.slug}`;
+            const readPart = <T>(
+                reading: Promise<T>,
+                fallback: T,
+                part: string,
+                place?: UnreadPlace,
+            ) => unread.readOr(missingFileIsEmpty(reading, fallback), fallback, owner, part, place);
 
             const [items, categories, tags, collections, siteConfig, comparisons, mdTemplate] =
                 await Promise.all([
-                    data.getItems().catch(() => []),
-                    data.getCategories().catch(() => []),
-                    data.getTags().catch(() => []),
-                    data.getCollections().catch(() => []),
-                    data.getConfig().catch(() => null),
-                    data.getComparisons().catch(() => []),
-                    data.readMarkdownTemplate().catch(() => null),
+                    readPart(data.getItems(), [], 'its items'),
+                    readPart(data.getCategories(), [], 'its categories'),
+                    readPart(data.getTags(), [], 'its tags'),
+                    readPart(data.getCollections(), [], 'its collections'),
+                    readPart(data.getConfig(), null, 'its settings'),
+                    readPart(data.getComparisons(), [], 'its comparisons'),
+                    readPart(data.readMarkdownTemplate(), null, 'its Markdown template'),
                 ]);
 
             // Build comparisons with markdown
             const exportedComparisons: ExportedComparison[] = [];
             for (const comp of comparisons) {
-                const md = await data.getComparisonMarkdown(comp.slug).catch(() => undefined);
+                const md = await readPart(
+                    data.getComparisonMarkdown(comp.slug),
+                    undefined,
+                    `the text of its comparison ${comp.slug}`,
+                    { section: 'comparisons', workSlug: dir.slug, slug: comp.slug },
+                );
                 exportedComparisons.push({ ...comp, markdown: md } as ExportedComparison);
             }
 
@@ -568,7 +621,22 @@ export class AccountExportService {
             this.logger.warn(
                 `Failed to fetch repo data for work "${dir.slug}": ${error instanceof Error ? error.message : String(error)}`,
             );
+            if (hasRepositoryRole(dir, 'data')) {
+                unread.exportedWithout(`Work ${dir.slug}`, 'its content');
+            }
             return empty;
         }
+    }
+}
+
+/** A missing file is a part the Work does not have, not one that could not be read. */
+async function missingFileIsEmpty<T>(reading: Promise<T>, fallback: T): Promise<T> {
+    try {
+        return await reading;
+    } catch (err) {
+        if ((err as NodeJS.ErrnoException | undefined)?.code === 'ENOENT') {
+            return fallback;
+        }
+        throw err;
     }
 }

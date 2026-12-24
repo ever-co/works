@@ -11,6 +11,7 @@ import { AstTemplatesBrowser } from '@/components/templates/AstTemplatesBrowser'
 // stays: it browses single-Task shapes, a different thing.
 import { taskTemplatesAPI } from '@/lib/api/task-templates';
 import type { TaskTemplateRow } from '@/lib/api/task-templates.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { TaskWorkflowTemplatesList } from '@/components/tasks/TaskWorkflowTemplatesList';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,7 +38,7 @@ export default async function TaskTemplatesPage() {
             .then((res) => ({ rows: res.data ?? ([] as TaskTemplateRow[]), error: null }))
             .catch((err: unknown) => ({
                 rows: [] as TaskTemplateRow[],
-                error: err instanceof Error ? err.message : t('newDialog.templatesLoadError'),
+                error: readableErrorMessage(err, t('newDialog.templatesLoadError')),
             })),
     ]);
     return (

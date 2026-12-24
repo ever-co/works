@@ -100,6 +100,7 @@ export const itemsGeneratorAPI = {
             data: { prompt },
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -168,6 +169,7 @@ export const itemsGeneratorAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

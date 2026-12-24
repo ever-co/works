@@ -7,6 +7,7 @@ import {
     type FleetExecutionPreferenceView,
     type FleetNodeView,
 } from '@/lib/api/fleet';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import {
     isFleetCloudEnabled,
     isFleetVirtualEnabled,
@@ -53,23 +54,11 @@ export default async function FleetComputersPage({
         fleetAPI.listExecutionPreferences(),
     ]);
     if (nodesResult.status === 'fulfilled') initialNodes = nodesResult.value;
-    else
-        loadError =
-            nodesResult.reason instanceof Error
-                ? nodesResult.reason.message
-                : 'Failed to load fleet nodes';
+    else loadError = await loadErrorText(nodesResult.reason);
     if (tokensResult.status === 'fulfilled') initialTokens = tokensResult.value;
-    else
-        tokensError =
-            tokensResult.reason instanceof Error
-                ? tokensResult.reason.message
-                : 'Failed to load outstanding enrollment tokens';
+    else tokensError = await loadErrorText(tokensResult.reason);
     if (preferencesResult.status === 'fulfilled') initialPreferences = preferencesResult.value;
-    else
-        preferencesError =
-            preferencesResult.reason instanceof Error
-                ? preferencesResult.reason.message
-                : 'Failed to load execution preferences';
+    else preferencesError = await loadErrorText(preferencesResult.reason);
 
     const downloads = resolveFleetDownloadUrls();
 
