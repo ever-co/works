@@ -153,7 +153,7 @@ const result = await submissionService.updateItem(work, user, {
 });
 ```
 
-Supports updating `featured` status and `order` position. Uses the same branch/PR strategy as other operations.
+Supports updating `featured` status, `order` position and `tags`: the list that is sent replaces the tags of the item, and an empty list removes them all. Uses the same branch/PR strategy as other operations.
 
 ## DTOs
 

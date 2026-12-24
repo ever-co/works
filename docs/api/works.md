@@ -74,7 +74,7 @@ curl -X POST http://localhost:3100/api/works/:id/generate \
 | ------ | ------------------------------------ | --------------------------------------------------------------------- |
 | `POST` | `/api/works/:id/submit-item`         | Add a new item to the work, or write over one with `replace_existing` |
 | `POST` | `/api/works/:id/remove-item`         | Remove an item                                                        |
-| `POST` | `/api/works/:id/update-item`         | Update item metadata                                                  |
+| `POST` | `/api/works/:id/update-item`         | Update item metadata, tags included                                   |
 | `POST` | `/api/extract-item-details`          | Extract item details from a URL                                       |
 | `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk                                 |
 | `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items                                       |
