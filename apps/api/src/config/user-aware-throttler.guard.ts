@@ -35,6 +35,13 @@ type ThrottledRequest = Record<string, unknown> & {
     };
 };
 
+/** Test/CI only, see `canActivate`: the auth limits are off, never in production. */
+export function authThrottleOffForE2e(): boolean {
+    return (
+        process.env.E2E_DISABLE_AUTH_THROTTLE === 'true' && process.env.NODE_ENV !== 'production'
+    );
+}
+
 @Injectable()
 export class UserAwareThrottlerGuard extends ThrottlerGuard {
     private readonly refusals = new Logger(UserAwareThrottlerGuard.name);
@@ -51,10 +58,7 @@ export class UserAwareThrottlerGuard extends ThrottlerGuard {
      */
     async canActivate(context: ExecutionContext): Promise<boolean> {
         if (this.requiresSharedStorage(context)) return this.enforceSharedLimit(context);
-        if (
-            process.env.E2E_DISABLE_AUTH_THROTTLE === 'true' &&
-            process.env.NODE_ENV !== 'production'
-        ) {
+        if (authThrottleOffForE2e()) {
             const req = context.switchToHttp().getRequest<ThrottledRequest>();
             const rawUrl =
                 (typeof req.originalUrl === 'string' && req.originalUrl) ||
