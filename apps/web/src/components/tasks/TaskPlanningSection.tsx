@@ -6,7 +6,11 @@ import { useTranslations } from 'next-intl';
 import { CalendarRange } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
 import type { Task } from '@/lib/api/tasks';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { isEstimateMinutes, MAX_ESTIMATE_MINUTES } from '@/lib/tasks/estimate-minutes';
+import { cn } from '@/lib/utils/cn';
 import { updateTaskPlanningAction } from '@/app/actions/tasks';
 
 /** `<input type="date">` wants `YYYY-MM-DD` in LOCAL time. */
@@ -29,11 +33,7 @@ export function TaskPlanningSection({ task }: { task: Task }) {
     const router = useRouter();
     const [due, setDue] = useState(toDateInput(task.dueAt));
     const [start, setStart] = useState(toDateInput(task.startAt));
-    const [estimate, setEstimate] = useState(
-        task.estimateMinutes === null || task.estimateMinutes === undefined
-            ? ''
-            : String(task.estimateMinutes),
-    );
+    const [estimate, setEstimate] = useState<FieldNumber>(task.estimateMinutes ?? null);
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
 
@@ -44,14 +44,9 @@ export function TaskPlanningSection({ task }: { task: Task }) {
             setError(t('errorStartAfterDue'));
             return;
         }
-        let estimateMinutes: number | null = null;
-        if (estimate.trim() !== '') {
-            const n = Number(estimate);
-            if (!Number.isInteger(n) || n < 0 || n > 525600) {
-                setError(t('errorEstimate'));
-                return;
-            }
-            estimateMinutes = n;
+        if (!isEstimateMinutes(estimate)) {
+            setError(t('errorEstimate'));
+            return;
         }
         // Send only what the user changed: a date another system set with a
         // time of day (e.g. a Gauzy due date at 10:00) must not be rewritten to
@@ -66,8 +61,7 @@ export function TaskPlanningSection({ task }: { task: Task }) {
         if (start !== toDateInput(task.startAt)) {
             patch.startAt = startAt ? startAt.toISOString() : null;
         }
-        if (estimateMinutes !== (task.estimateMinutes ?? null))
-            patch.estimateMinutes = estimateMinutes;
+        if (estimate !== (task.estimateMinutes ?? null)) patch.estimateMinutes = estimate;
         setError(null);
         if (Object.keys(patch).length === 0) return;
         // An async transition: `pending` covers the request itself, so the
@@ -144,18 +138,16 @@ export function TaskPlanningSection({ task }: { task: Task }) {
                     >
                         {t('estimateMinutes')}
                     </label>
-                    <input
+                    <NumberInput
                         id="task-planning-estimate"
-                        type="number"
                         min={0}
-                        max={525600}
-                        step={1}
-                        inputMode="numeric"
+                        max={MAX_ESTIMATE_MINUTES}
+                        isWhole
                         value={estimate}
-                        onChange={(e) => setEstimate(e.target.value)}
+                        onChange={setEstimate}
                         disabled={pending}
                         data-testid="task-planning-estimate"
-                        className={inputClass}
+                        className={cn(inputClass, 'pe-8 rtl:pr-2')}
                     />
                 </div>
             </div>

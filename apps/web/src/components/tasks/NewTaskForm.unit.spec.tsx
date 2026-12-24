@@ -18,6 +18,7 @@ const { editor, workSelectProps, push } = vi.hoisted(() => ({
 }));
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'de',
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
@@ -132,6 +133,32 @@ describe('NewTaskForm — acceptance-check limits', () => {
         expect(createTask.mock.calls[0]![0].acceptanceChecks).toHaveLength(20);
         expect(push).toHaveBeenCalled();
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+});
+
+describe('NewTaskForm — the estimate', () => {
+    function createWithEstimate(typed: string) {
+        render(<NewTaskForm createTask={createTask} />);
+        fireEvent.change(screen.getByPlaceholderText('namePlaceholder'), {
+            target: { value: 'Ship the release' },
+        });
+        fireEvent.change(screen.getByTestId('new-task-estimate'), { target: { value: typed } });
+        fireEvent.click(screen.getByRole('button', { name: 'create' }));
+    }
+
+    it.each([
+        ['1.000', 1000],
+        ['', undefined],
+    ])('creates the Task for "%s" on a German page with %s', async (typed, estimateMinutes) => {
+        createWithEstimate(typed);
+        await waitFor(() => expect(createTask).toHaveBeenCalledTimes(1));
+        expect(createTask.mock.calls[0]![0].estimateMinutes).toBe(estimateMinutes);
+    });
+
+    it('creates nothing for "1,5"', async () => {
+        createWithEstimate('1,5');
+        expect(await screen.findByRole('alert')).toHaveTextContent('errorEstimate');
+        expect(createTask).not.toHaveBeenCalled();
     });
 });
 

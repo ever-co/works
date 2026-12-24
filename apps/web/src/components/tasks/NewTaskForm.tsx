@@ -6,12 +6,15 @@ import { ChevronDown, ChevronRight, ListChecks } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import type { TaskAcceptanceCheck, TaskExtraRepo } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
 import { MarkdownField } from '@/components/markdown/MarkdownField';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/utils/cn';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Task, TaskPriority } from '@/lib/api/tasks';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { isEstimateMinutes, MAX_ESTIMATE_MINUTES } from '@/lib/tasks/estimate-minutes';
 import { TASK_PRIORITY_PRESENTATION } from '@/lib/task-priorities/catalog';
 import { ChecksEditor } from './ChecksEditor';
 import {
@@ -126,7 +129,7 @@ type CreationMode = 'blank' | 'template';
 export function planningPayload(
     dueDate: string,
     startDate: string,
-    estimateRaw: string,
+    estimate: FieldNumber,
 ): {
     dueAt?: string;
     startAt?: string;
@@ -138,16 +141,11 @@ export function planningPayload(
     if (dueAt && startAt && startAt.getTime() > dueAt.getTime()) {
         return { error: 'errorStartAfterDue' };
     }
-    let estimateMinutes: number | undefined;
-    if (estimateRaw.trim() !== '') {
-        const n = Number(estimateRaw);
-        if (!Number.isInteger(n) || n < 0 || n > 525600) return { error: 'errorEstimate' };
-        estimateMinutes = n;
-    }
+    if (!isEstimateMinutes(estimate)) return { error: 'errorEstimate' };
     return {
         dueAt: dueAt && !Number.isNaN(dueAt.getTime()) ? dueAt.toISOString() : undefined,
         startAt: startAt && !Number.isNaN(startAt.getTime()) ? startAt.toISOString() : undefined,
-        estimateMinutes,
+        estimateMinutes: estimate ?? undefined,
     };
 }
 
@@ -172,7 +170,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     // EW-P2-3 — planning: due date, start date (YYYY-MM-DD) and estimate (minutes).
     const [dueDate, setDueDate] = useState('');
     const [startDate, setStartDate] = useState('');
-    const [estimateRaw, setEstimateRaw] = useState('');
+    const [estimate, setEstimate] = useState<FieldNumber>(null);
     // Once the user edits the Labels field (or a template/URL pre-fills it) we
     // stop auto-deriving labels from the title so we never clobber their input.
     const [labelsTouched, setLabelsTouched] = useState(false);
@@ -362,7 +360,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                         .split(',')
                         .map((l) => l.trim().slice(0, MAX_LABEL_LENGTH).trim())
                         .filter(Boolean);
-                    const planning = planningPayload(dueDate, startDate, estimateRaw);
+                    const planning = planningPayload(dueDate, startDate, estimate);
                     if (planning.error) {
                         setError(t(planning.error));
                         return;
@@ -704,18 +702,16 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                             >
                                 {t('estimateMinutes')}
                             </label>
-                            <input
+                            <NumberInput
                                 id="new-task-estimate"
-                                type="number"
                                 min={0}
-                                max={525600}
-                                step={1}
-                                inputMode="numeric"
-                                value={estimateRaw}
-                                onChange={(e) => setEstimateRaw(e.target.value)}
+                                max={MAX_ESTIMATE_MINUTES}
+                                isWhole
+                                value={estimate}
+                                onChange={setEstimate}
                                 disabled={pending}
                                 data-testid="new-task-estimate"
-                                className="w-full rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 h-9 text-sm text-text dark:text-text-dark"
+                                className="w-full rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 pe-8 rtl:pr-3 h-9 text-sm text-text dark:text-text-dark"
                             />
                         </div>
                     </div>
