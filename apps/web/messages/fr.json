@@ -659,6 +659,7 @@
             "noRolesNotice": "Nous avons choisi un point de départ. Modifiez tout ce que vous voulez.",
             "readOnlyNotice": "Cette étape doit être effectuée par une personne autorisée à ajouter des agents.",
             "provisionFailed": "Impossible de lancer la configuration de vos agents. Réessayez.",
+            "alreadyRunning": "La configuration de vos agents est déjà en cours. Attendez environ une minute, puis rechargez la page.",
             "lanes": {
                 "coordination": "Coordination",
                 "research": "Recherche",

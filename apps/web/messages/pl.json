@@ -659,6 +659,7 @@
             "noRolesNotice": "Wybraliśmy punkt wyjścia: zmień, co tylko chcesz.",
             "readOnlyNotice": "Musi to zrobić ktoś, kto ma uprawnienia do dodawania agentów.",
             "provisionFailed": "Nie udało się rozpocząć konfigurowania Twoich agentów. Spróbuj ponownie.",
+            "alreadyRunning": "Twoi agenci są już konfigurowani. Odczekaj około minuty, a potem odśwież stronę.",
             "lanes": {
                 "coordination": "Koordynacja",
                 "research": "Badania",

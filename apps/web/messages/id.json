@@ -659,6 +659,7 @@
             "noRolesNotice": "Kami telah memilih titik awal. Ubah apa pun sesuka Anda.",
             "readOnlyNotice": "Ini harus dilakukan oleh seseorang yang memiliki izin menambahkan agen.",
             "provisionFailed": "Kami tidak dapat mulai menyiapkan agen Anda. Coba lagi.",
+            "alreadyRunning": "Agen Anda sudah sedang disiapkan. Tunggu sekitar satu menit, lalu muat ulang halaman.",
             "lanes": {
                 "coordination": "Koordinasi",
                 "research": "Riset",

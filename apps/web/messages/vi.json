@@ -659,6 +659,7 @@
             "noRolesNotice": "Chúng tôi đã chọn sẵn một điểm khởi đầu. Bạn cứ thay đổi tùy ý.",
             "readOnlyNotice": "Việc này cần do người có quyền thêm Agent thực hiện.",
             "provisionFailed": "Không thể bắt đầu thiết lập các Agent của bạn. Hãy thử lại.",
+            "alreadyRunning": "Các Agent của bạn đang được thiết lập rồi. Hãy đợi khoảng một phút rồi tải lại trang.",
             "lanes": {
                 "coordination": "Điều phối",
                 "research": "Nghiên cứu",
