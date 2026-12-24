@@ -5536,6 +5536,7 @@
                     "importSuccess": "Dane zaimportowane pomyślnie",
                     "importFailed": "Import zakończony z błędami",
                     "importError": "Nie udało się zaimportować danych",
+                    "applyUnanswered": "Serwer nie odpowiedział. Import może nadal trwać: sprawdź swoje Works i zadania, zanim ponownie zaimportujesz ten plik.",
                     "cancel": "Anuluj",
                     "done": "Gotowe",
                     "validationErrors": "Błędy walidacji",

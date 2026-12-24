@@ -5536,6 +5536,7 @@
                     "importSuccess": "数据导入成功",
                     "importFailed": "导入完成但有错误",
                     "importError": "导入数据失败",
+                    "applyUnanswered": "服务器没有返回响应。导入可能仍在进行：再次导入此文件之前，请先检查你的 Works 和任务。",
                     "cancel": "取消",
                     "done": "完成",
                     "validationErrors": "验证错误",

@@ -5536,6 +5536,7 @@
                     "importSuccess": "Data berhasil diimpor",
                     "importFailed": "Impor selesai dengan kesalahan",
                     "importError": "Gagal mengimpor data",
+                    "applyUnanswered": "Tidak ada jawaban dari server. Impor mungkin masih berjalan: periksa Works dan tugas Anda sebelum mengimpor file ini lagi.",
                     "cancel": "Batal",
                     "done": "Selesai",
                     "validationErrors": "Kesalahan Validasi",

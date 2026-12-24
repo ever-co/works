@@ -5536,6 +5536,7 @@
                     "importSuccess": "Gegevens succesvol geïmporteerd",
                     "importFailed": "Import voltooid met fouten",
                     "importError": "Kon gegevens niet importeren",
+                    "applyUnanswered": "Er kwam geen antwoord van de server. De import loopt mogelijk nog: controleer je Works en taken voordat je dit bestand opnieuw importeert.",
                     "cancel": "Annuleren",
                     "done": "Klaar",
                     "validationErrors": "Validatiefouten",

@@ -5536,6 +5536,7 @@
                     "importSuccess": "Veri başarıyla içe aktarıldı",
                     "importFailed": "İçe aktarma hatalarla tamamlandı",
                     "importError": "Veri içe aktarılamadı",
+                    "applyUnanswered": "Sunucudan yanıt gelmedi. İçe aktarma hâlâ sürüyor olabilir: Bu dosyayı yeniden içe aktarmadan önce Works ve görevlerinizi kontrol edin.",
                     "cancel": "İptal",
                     "done": "Tamam",
                     "validationErrors": "Doğrulama Hataları",

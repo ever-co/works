@@ -44,6 +44,8 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
     });
     const [isPending, startTransition] = useTransition();
     const [dragOver, setDragOver] = useState(false);
+    // No answer came back for this file's import: it may still be running on the server.
+    const [applyUnanswered, setApplyUnanswered] = useState(false);
 
     const handleFile = useCallback(
         (file: File) => {
@@ -57,6 +59,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                 try {
                     const data = JSON.parse(e.target?.result as string) as AccountExportPayload;
                     setPayload(data);
+                    setApplyUnanswered(false);
 
                     startTransition(async () => {
                         try {
@@ -115,6 +118,11 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                 } else if (payload) {
                     const res = await applyAccountImport(payload, resolutionsList);
                     importResult = res.success ? res.data : null;
+                    if (!res.success && res.unanswered) {
+                        setApplyUnanswered(true);
+                        toast.error(t('applyUnanswered'));
+                        return;
+                    }
                     if (!res.success) {
                         toast.error(res.error || t('importError'));
                         return;
@@ -368,6 +376,16 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                             </div>
                         )}
                     </>
+                )}
+
+                {applyUnanswered && (
+                    <div
+                        role="status"
+                        className="p-3.5 rounded-xl bg-warning/10 border border-warning/20 text-sm flex items-start gap-2"
+                    >
+                        <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
+                        <span className="leading-relaxed">{t('applyUnanswered')}</span>
+                    </div>
                 )}
 
                 <div className="flex gap-2.5">

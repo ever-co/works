@@ -5536,6 +5536,7 @@
                     "importSuccess": "Dati importati con successo",
                     "importFailed": "Importazione completata con errori",
                     "importError": "Errore nell'importazione dei dati",
+                    "applyUnanswered": "Il server non ha risposto. L'importazione potrebbe essere ancora in corso: controlla i tuoi Works e i task prima di importare di nuovo questo file.",
                     "cancel": "Annulla",
                     "done": "Fatto",
                     "validationErrors": "Errori di validazione",

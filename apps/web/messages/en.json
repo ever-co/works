@@ -6108,6 +6108,7 @@
                     "importSuccess": "Data imported successfully",
                     "importFailed": "Import completed with errors",
                     "importError": "Failed to import data",
+                    "applyUnanswered": "No answer came back from the server. The import may still be running: check your Works and Tasks before you import this file again.",
                     "cancel": "Cancel",
                     "done": "Done",
                     "validationErrors": "Validation Errors",

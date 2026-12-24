@@ -5777,6 +5777,7 @@
                     "importSuccess": "Daten erfolgreich importiert",
                     "importFailed": "Import mit Fehlern abgeschlossen",
                     "importError": "Fehler beim Importieren der Daten",
+                    "applyUnanswered": "Vom Server kam keine Antwort. Der Import läuft möglicherweise noch: Prüfen Sie Ihre Works und Aufgaben, bevor Sie diese Datei erneut importieren.",
                     "cancel": "Abbrechen",
                     "done": "Fertig",
                     "validationErrors": "Validierungsfehler",
