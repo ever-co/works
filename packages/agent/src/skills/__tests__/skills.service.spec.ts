@@ -206,7 +206,11 @@ describe('SkillsService', () => {
         });
 
         it('agrees with create', async () => {
-            skills.findByOwnerSlug.mockResolvedValue({ id: 's1', slug: 'harbor-notes' });
+            skills.findByOwnerSlug.mockResolvedValue({
+                id: 's1',
+                slug: 'harbor-notes',
+                title: 'Harbor Notes',
+            });
             await expect(svc.isAccountSlugTaken('u1', { title: 'Harbor Notes' })).resolves.toBe(
                 true,
             );
