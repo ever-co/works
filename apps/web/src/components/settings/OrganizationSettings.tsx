@@ -204,6 +204,7 @@ export function OrganizationSettings() {
                             <Select
                                 value={selectedOrgId ?? undefined}
                                 onValueChange={(value) => setSelectedOrgId(value)}
+                                disabled={saving}
                                 data-testid="organization-settings-org-select"
                             >
                                 {orgs.map((org) => (

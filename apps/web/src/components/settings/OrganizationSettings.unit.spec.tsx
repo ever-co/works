@@ -149,7 +149,13 @@ describe('OrganizationSettings scoped BFF writes', () => {
         });
     });
 
-    it('takes no other text and no second press while the Vision is being saved', async () => {
+    it('takes no other text, press or Organization while the Vision is being saved', async () => {
+        const acme = { ...ORGANIZATION, id: 'org-acme', slug: 'acme', displayName: 'Acme' };
+        __seedOrganizationsStoreForTests({
+            data: [ORGANIZATION, acme],
+            isLoading: false,
+            error: null,
+        });
         installRealOrganizationPatchBoundary();
         await renderLoadedSettings();
         const answered = vi.mocked(fetch).getMockImplementation();
@@ -169,6 +175,8 @@ describe('OrganizationSettings scoped BFF writes', () => {
         });
         const field = screen.getByTestId('organization-settings-vision-input');
         const save = screen.getByTestId('organization-settings-vision-save');
+        const choice = screen.getByTestId('organization-settings-org-select');
+        expect(choice).toBeEnabled();
 
         fireEvent.change(field, { target: { value: 'Build humane companies.' } });
         fireEvent.click(save);
@@ -176,6 +184,7 @@ describe('OrganizationSettings scoped BFF writes', () => {
         await act(async () => {});
 
         expect(field).toBeDisabled();
+        expect(choice).toBeDisabled();
         fireEvent.click(save);
         expect(saves).toHaveBeenCalledTimes(1);
 
