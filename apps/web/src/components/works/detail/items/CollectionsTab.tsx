@@ -14,6 +14,7 @@ import {
     updateCollection,
     deleteCollection,
 } from '@/app/actions/dashboard/taxonomy';
+import { taxonomyEntryKey } from '@/lib/works/taxonomy-entry.shared';
 import { toast } from 'sonner';
 
 /**
@@ -57,6 +58,7 @@ export function CollectionsTab({
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingCollection, setEditingCollection] = useState<Collection | null>(null);
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
+    const editingKey = editingCollection && taxonomyEntryKey(editingCollection);
 
     // Count items per collection
     const itemCounts = useMemo(() => {
@@ -101,11 +103,12 @@ export function CollectionsTab({
             return;
         }
 
-        setIsDeleting(collection.id);
+        const key = taxonomyEntryKey(collection);
+        setIsDeleting(key);
         try {
-            const result = await deleteCollection(workId, collection.id);
+            const result = await deleteCollection(workId, collection.id, collection.name);
             if (result.success) {
-                setCollections((prev) => prev.filter((c) => c.id !== collection.id));
+                setCollections((prev) => prev.filter((c) => taxonomyEntryKey(c) !== key));
                 toast.success(t('collections.deleteSuccess'));
                 router.refresh();
             } else {
@@ -121,10 +124,17 @@ export function CollectionsTab({
     const handleSave = async (data: Partial<Collection>) => {
         try {
             if (editingCollection) {
-                const result = await updateCollection(workId, editingCollection.id, data);
+                const result = await updateCollection(
+                    workId,
+                    editingCollection.id,
+                    data,
+                    editingCollection.name,
+                );
                 if (result.success && result.collection) {
                     setCollections((prev) =>
-                        prev.map((c) => (c.id === editingCollection.id ? result.collection! : c)),
+                        prev.map((c) =>
+                            taxonomyEntryKey(c) === editingKey ? result.collection! : c,
+                        ),
                     );
                     toast.success(t('collections.updateSuccess'));
                     router.refresh();
@@ -238,7 +248,7 @@ export function CollectionsTab({
                                 const iconUrl = safeImageUrl(collection.icon_url);
                                 return (
                                     <tr
-                                        key={collection.id}
+                                        key={taxonomyEntryKey(collection)}
                                         className="hover:bg-muted/20 dark:hover:bg-muted/10 transition-colors"
                                     >
                                         <td className="px-4 py-3">
@@ -303,7 +313,10 @@ export function CollectionsTab({
                                                         variant="ghost"
                                                         size="sm"
                                                         onClick={() => handleDelete(collection)}
-                                                        disabled={isDeleting === collection.id}
+                                                        disabled={
+                                                            isDeleting ===
+                                                            taxonomyEntryKey(collection)
+                                                        }
                                                         className="p-2 text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-900/20"
                                                     >
                                                         <Trash2
@@ -332,7 +345,7 @@ export function CollectionsTab({
                 onSave={handleSave}
                 collection={editingCollection}
                 existingNames={collections
-                    .filter((c) => c.id !== editingCollection?.id)
+                    .filter((c) => taxonomyEntryKey(c) !== editingKey)
                     .map((c) => c.name.toLowerCase())}
             />
         </div>
