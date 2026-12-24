@@ -368,19 +368,62 @@ export class GitOperations implements IGitOperations {
 		const auth = this.getAuth(token);
 		const resolvedCommitter = this.mergeCommitter(committer);
 
-		await git.pull({
-			onAuth: () => auth,
-			onProgress: yieldToEventLoop,
-			fs,
-			http,
-			dir,
-			author: resolvedCommitter,
-			singleBranch: true,
-			// See `remoteUrl`: the checkout's config never chooses where this goes.
-			remote: 'origin',
-			url,
-			corsProxy: NO_CORS_PROXY
-		});
+		try {
+			await git.pull({
+				onAuth: () => auth,
+				onProgress: yieldToEventLoop,
+				fs,
+				http,
+				dir,
+				author: resolvedCommitter,
+				singleBranch: true,
+				// See `remoteUrl`: the checkout's config never chooses where this goes.
+				remote: 'origin',
+				url,
+				corsProxy: NO_CORS_PROXY
+			});
+		} catch (error: unknown) {
+			if (await this.hadNothingToPull(dir, url, auth)) {
+				return;
+			}
+			throw error;
+		}
+	}
+
+	/**
+	 * Whether a failed pull had nothing to bring in: the repository has no commit yet, and the checkout never
+	 * saw one of it. isomorphic-git fails such a pull with a TypeError: its fetch finds nothing to merge and the
+	 * merge reads it anyway.
+	 *
+	 * A checkout that holds a ref under `refs/remotes/origin/` did see commits of the repository, by a clone or
+	 * a push. If the repository is empty now, it was deleted and made again under the same name, and the pull
+	 * keeps failing so that `cloneOrPull` drops the old checkout instead of pushing its files into the new one.
+	 */
+	private async hadNothingToPull(dir: string, url: string, auth: GitAuth): Promise<boolean> {
+		const seenRemoteRefs = await git.listRefs({ fs, dir, filepath: 'refs/remotes/origin' });
+		if (seenRemoteRefs.length > 0) {
+			return false;
+		}
+		return this.remoteHasNoRefs(url, auth);
+	}
+
+	/**
+	 * Whether the repository at `url` has no ref at all: created, never pushed to. Reads the remote's ref
+	 * advertisement only; `false` when even that fails.
+	 */
+	private async remoteHasNoRefs(url: string, auth: GitAuth): Promise<boolean> {
+		try {
+			const serverRefs = await git.listServerRefs({
+				http,
+				url,
+				onAuth: () => auth,
+				protocolVersion: 1,
+				corsProxy: NO_CORS_PROXY
+			});
+			return serverRefs.length === 0;
+		} catch {
+			return false;
+		}
 	}
 
 	/** Whether `dir` is a shallow checkout: git lists the commits whose parents it lacks in `.git/shallow`. */

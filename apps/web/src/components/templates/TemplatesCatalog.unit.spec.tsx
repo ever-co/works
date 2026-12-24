@@ -1,0 +1,35 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { TemplatesCatalog } from './TemplatesCatalog';
+
+/**
+ * On a phone the last of the three buttons ended behind the edge of the page. The buttons move
+ * below the search field where both do not fit, and break into two lines where the page is
+ * narrower than the three of them.
+ */
+
+vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
+vi.mock('@/app/actions/dashboard/templates', () => ({}));
+vi.mock('./CreateCustomTemplateDialog', () => ({ CreateCustomTemplateDialog: () => null }));
+
+describe('TemplatesCatalog on a phone', () => {
+    it('keeps its buttons inside the page', () => {
+        render(
+            <TemplatesCatalog
+                kind="website"
+                templates={[]}
+                defaultTemplateId={null}
+                forkTargets={[]}
+                customizationProviders={[]}
+                customizationAiProviders={[]}
+            />,
+        );
+
+        const buttons = screen.getByText('actions.addTemplate').closest('button')?.parentElement;
+        const search = screen.getByPlaceholderText('filters.searchPlaceholder');
+        expect(buttons).toHaveClass('flex-wrap', 'max-w-full');
+        expect(buttons?.parentElement).toHaveClass('flex-wrap');
+        expect(search.closest('.flex-1')).toHaveClass('min-w-60');
+    });
+});
