@@ -23,7 +23,8 @@ const SCHEMA = {
 
 function createService(plugin: Partial<ColdPluginSpec>) {
     const registry = createRegistry();
-    registerColdPlugin(registry, { id: PLUGIN_ID, settingsSchema: SCHEMA, ...plugin });
+    // Assigned onto the caller's object: a spread would read a `failing` getter once.
+    registerColdPlugin(registry, Object.assign(plugin, { id: PLUGIN_ID, settingsSchema: SCHEMA }));
 
     const row = { pluginId: PLUGIN_ID, enabled: true, settings: {}, secretSettings: {} };
     const pluginRows = { findOne: jest.fn(async () => ({ id: 'entity-1', pluginId: PLUGIN_ID })) };
@@ -100,6 +101,23 @@ describe('PluginOperationsService: settings of a plugin that cannot be loaded', 
 
         await service.updateWorkPluginSettings('work-1', PLUGIN_ID, 'user-1', settings);
 
+        expect(workRows.save).toHaveBeenCalledWith(
+            expect.objectContaining({ settings: expect.objectContaining(settings) }),
+        );
+    });
+
+    it('saves them when the plugin loads on a second try and has no check of its own', async () => {
+        let tries = 0;
+        const { service, workRows } = createService({
+            get failing() {
+                tries += 1;
+                return tries === 1;
+            },
+        });
+
+        await service.updateWorkPluginSettings('work-1', PLUGIN_ID, 'user-1', settings);
+
+        expect(tries).toBe(2);
         expect(workRows.save).toHaveBeenCalledWith(
             expect.objectContaining({ settings: expect.objectContaining(settings) }),
         );

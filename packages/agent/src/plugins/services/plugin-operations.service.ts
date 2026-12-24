@@ -2255,8 +2255,9 @@ export class PluginOperationsService {
             });
         }
 
+        // Loaded first: until then a plugin seems to have every optional method.
+        if (plugin) await this.loadPluginOrThrow(plugin);
         if (plugin?.validateSettings) {
-            await this.loadPluginOrThrow(plugin);
             const pluginResult = await plugin.validateSettings(settings);
             // Under lazy plugin loading the proxy exposes optional lifecycle
             // methods (validateSettings is optional) as a forwarding wrapper
