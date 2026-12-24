@@ -102,6 +102,8 @@ export function RosterProvisionProgress({
     ).length;
     const total = lanes.length;
     const outOfSeats = ranOutOfSeats(lanes);
+    const heldElsewhere = everyLaneHeldElsewhere(lanes);
+    const failedForAnotherReason = !outOfSeats && !heldElsewhere;
 
     // Declared here rather than at module scope so they keep next-intl's
     // inferred key typing: a message key that does not exist is a compile
@@ -252,7 +254,7 @@ export function RosterProvisionProgress({
 
             {!inFlight && !stalled && runState === 'failed' ? (
                 <div className="space-y-2" data-testid="roster-provision-failed">
-                    {outOfSeats ? (
+                    {outOfSeats && (
                         <>
                             <p className="text-sm text-text dark:text-text-dark">
                                 {t('noSeatsTitle')}
@@ -267,7 +269,21 @@ export function RosterProvisionProgress({
                                 </Button>
                             </div>
                         </>
-                    ) : (
+                    )}
+                    {heldElsewhere && (
+                        <>
+                            <p className="text-sm text-text dark:text-text-dark">
+                                {t('heldElsewhereTitle')}
+                            </p>
+                            <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                {t('heldElsewhereBody')}
+                            </p>
+                            <Button size="sm" variant="secondary" onClick={() => onRetry?.()}>
+                                {t('backToTeam')}
+                            </Button>
+                        </>
+                    )}
+                    {failedForAnotherReason && (
                         <>
                             <p className="text-sm text-text dark:text-text-dark">
                                 {t('failedTitle')}
@@ -311,13 +327,23 @@ function ranOutOfSeats(lanes: readonly RosterLaneResult[]): boolean {
     });
 }
 
-/** The Agent that keeps a failed lane, when the run named one. */
-function filledByOf(lane: RosterLaneResult): RosterLaneHolder | null {
+function isHeldByAnotherAgent(lane: RosterLaneResult): boolean {
     const isFilledElsewhere = lane.failureReason === 'filledInOtherWorkspace';
     const isFilledByArchived = lane.failureReason === 'filledByArchivedAgent';
     const namesAHolder = isFilledElsewhere || isFilledByArchived;
-    if (lane.outcome !== 'failed' || !namesAHolder) return null;
+    return lane.outcome === 'failed' && namesAHolder;
+}
+
+/** The Agent that keeps a failed lane, when the run named one. */
+function filledByOf(lane: RosterLaneResult): RosterLaneHolder | null {
+    if (!isHeldByAnotherAgent(lane)) return null;
     return lane.filledBy ?? null;
+}
+
+/** Trying again gives the same answer when another Agent of the person holds every lane. */
+function everyLaneHeldElsewhere(lanes: readonly RosterLaneResult[]): boolean {
+    if (lanes.length === 0) return false;
+    return lanes.every(isHeldByAnotherAgent);
 }
 
 /** The way to the plans, where seats are added. */

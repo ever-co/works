@@ -22,7 +22,7 @@ vi.mock('@/lib/hooks/use-organizations', () => ({
 
 import { RosterProvisionProgress } from './RosterProvisionProgress';
 import type { RosterStateResponse } from '@/lib/api/onboarding';
-import type { LaneOutcome, RosterLaneResult } from '@ever-works/contracts/api';
+import type { LaneOutcome, RosterLaneKey, RosterLaneResult } from '@ever-works/contracts/api';
 
 /**
  * The English texts of a partial run that stopped for a reason other than
@@ -56,6 +56,43 @@ function partialRun(
     };
 }
 
+/** A run that created nothing, with the given lanes. */
+function failedRun(lanes: RosterLaneResult[]): RosterStateResponse {
+    return {
+        state: 'failed',
+        provisioning: {
+            runId: 'run-1',
+            blueprintSlug: 'general',
+            state: 'failed',
+            startedAt: new Date().toISOString(),
+            finishedAt: new Date().toISOString(),
+            lanes,
+        },
+        acknowledgedAt: null,
+        agents: [],
+        canCreateAgents: true,
+    };
+}
+
+function failedLane(laneKey: RosterLaneKey): RosterLaneResult {
+    return {
+        laneKey,
+        templateSlug: 'template',
+        requestedName: `Marie's ${laneKey}`,
+        outcome: 'failed',
+        failureReason: 'unknown',
+    };
+}
+
+/** A lane another Agent of the person, in the personal workspace, already fills. */
+function heldLane(laneKey: RosterLaneKey): RosterLaneResult {
+    return {
+        ...failedLane(laneKey),
+        failureReason: 'filledInOtherWorkspace',
+        filledBy: { agentId: `agent-${laneKey}`, name: `Marie's ${laneKey}`, organizationId: null },
+    };
+}
+
 describe('RosterProvisionProgress texts in English', () => {
     it('says one agent was not set up', () => {
         render(
@@ -84,35 +121,10 @@ describe('RosterProvisionProgress texts in English', () => {
     });
 
     it('names the Agent of the personal workspace on each lane it already fills', () => {
-        const lanes: RosterLaneResult[] = ['research', 'content'].map((laneKey) => ({
-            laneKey: laneKey as RosterLaneResult['laneKey'],
-            templateSlug: 'template',
-            requestedName: `Marie's ${laneKey}`,
-            outcome: 'failed',
-            failureReason: 'filledInOtherWorkspace',
-            filledBy: {
-                agentId: `agent-${laneKey}`,
-                name: `Marie's ${laneKey}`,
-                organizationId: null,
-            },
-        }));
         render(
             <RosterProvisionProgress
                 runId="run-1"
-                initialState={{
-                    state: 'failed',
-                    provisioning: {
-                        runId: 'run-1',
-                        blueprintSlug: 'general',
-                        state: 'failed',
-                        startedAt: new Date().toISOString(),
-                        finishedAt: new Date().toISOString(),
-                        lanes,
-                    },
-                    acknowledgedAt: null,
-                    agents: [],
-                    canCreateAgents: true,
-                }}
+                initialState={failedRun([heldLane('research'), heldLane('content')])}
             />,
         );
 
@@ -151,5 +163,36 @@ describe('RosterProvisionProgress texts in English', () => {
         expect(failed).toHaveTextContent('Nothing was created. Your plan needs more seats.');
         expect(screen.getByRole('button', { name: 'Back to my team' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+    });
+
+    it('says every role is already filled and offers no retry when other Agents hold every lane', () => {
+        render(
+            <RosterProvisionProgress
+                runId="run-1"
+                initialState={failedRun([heldLane('research'), heldLane('content')])}
+            />,
+        );
+
+        const failed = screen.getByTestId('roster-provision-failed');
+        expect(failed).toHaveTextContent('All of these roles are already filled');
+        expect(failed).toHaveTextContent(
+            'No agents were created. Each row above says which agent already does the job.',
+        );
+        expect(screen.getByRole('button', { name: 'Back to my team' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+    });
+
+    it('keeps the retry when one lane failed for another reason', () => {
+        render(
+            <RosterProvisionProgress
+                runId="run-1"
+                initialState={failedRun([heldLane('research'), failedLane('content')])}
+            />,
+        );
+
+        const failed = screen.getByTestId('roster-provision-failed');
+        expect(failed).toHaveTextContent("We couldn't set up your agents");
+        expect(failed).not.toHaveTextContent('already filled');
+        expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
     });
 });
