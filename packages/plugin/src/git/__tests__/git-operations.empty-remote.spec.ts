@@ -134,6 +134,39 @@ describe.skipIf(!hasGit)('GitOperations — a repository with no commit yet', ()
 		expect(fs.existsSync(path.join(dir, 'data', 'old', 'old.yml'))).toBe(false);
 	});
 
+	it('clones it on main, so the first push creates main', async () => {
+		const bare = makeEmptyRemote('first-push');
+		const ops = makeOps('first-push');
+		const dir = await ops.cloneOrPull({ owner: 'o', repo: 'first-push', token: 't' });
+		expect(await ops.getCurrentBranch(dir)).toBe('main');
+
+		const commit = await commitWorksConfig(dir);
+		await ops.push({ dir, token: 't' });
+		expect(runGit(['for-each-ref', '--format=%(refname) %(objectname)'], bare)).toBe(`refs/heads/main ${commit}`);
+	});
+
+	it('clones it on the branch the caller asks for', async () => {
+		makeEmptyRemote('asked-branch');
+		const dir = await makeOps('asked-branch').cloneOrPull({
+			owner: 'o',
+			repo: 'asked-branch',
+			token: 't',
+			branch: 'develop'
+		});
+
+		expect(await git.currentBranch({ fs, dir })).toBe('develop');
+	});
+
+	it('moves a checkout made on master before, still without a commit, to main', async () => {
+		makeEmptyRemote('older-checkout');
+		const ops = makeOps('older-checkout');
+		const dir = await ops.cloneOrPull({ owner: 'o', repo: 'older-checkout', token: 't' });
+		await git.writeRef({ fs, dir, ref: 'HEAD', value: 'refs/heads/master', symbolic: true, force: true });
+
+		expect(await ops.cloneOrPull({ owner: 'o', repo: 'older-checkout', token: 't' })).toBe(dir);
+		expect(await git.currentBranch({ fs, dir })).toBe('main');
+	});
+
 	it('still refuses a pull from a repository that has commits but not the branch', async () => {
 		const bare = makeEmptyRemote('renamed');
 		const ops = makeOps('renamed');

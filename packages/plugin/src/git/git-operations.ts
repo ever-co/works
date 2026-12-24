@@ -316,6 +316,7 @@ export class GitOperations implements IGitOperations {
 					// A full checkout serves a `depth` caller as well: the pull only
 					// brings what changed.
 					await this.pullFrom(dir, token, url, committer);
+					await this.pointEmptyCheckoutAt(dir, branch || 'main');
 					return dir;
 				}
 				if (depth !== undefined) {
@@ -346,6 +347,7 @@ export class GitOperations implements IGitOperations {
 				singleBranch: true,
 				...(depth !== undefined ? { depth } : {})
 			});
+			await this.pointEmptyCheckoutAt(dir, branch || 'main');
 		} catch (error: unknown) {
 			if (this.isMissingRemoteError(error)) {
 				if (expectExisting === true) {
@@ -431,6 +433,19 @@ export class GitOperations implements IGitOperations {
 		} catch {
 			return false;
 		}
+	}
+
+	/**
+	 * Point a checkout that has no commit at `branch`, as the `init` fallback below does. isomorphic-git's clone
+	 * of a repository with no commit stops after its `init`, whose branch is `master` whatever the caller asked
+	 * for, so the first push from the checkout would create `master`.
+	 */
+	private async pointEmptyCheckoutAt(dir: string, branch: string): Promise<void> {
+		const head = await this.resolveRef(dir, 'HEAD');
+		if (head !== null) {
+			return;
+		}
+		await git.writeRef({ fs, dir, ref: 'HEAD', value: `refs/heads/${branch}`, symbolic: true, force: true });
 	}
 
 	/** Whether `dir` is a shallow checkout: git lists the commits whose parents it lacks in `.git/shallow`. */
