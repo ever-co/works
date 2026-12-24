@@ -37,7 +37,7 @@ interface ExecuteToolOptions {
  */
 export interface ComposioSdkLike {
 	toolkits: {
-		/** Since `@composio/core` 0.33 the list resolves to the toolkits themselves, not `{ items }`. */
+		/** `@composio/core` resolves the list to the toolkits themselves, not `{ items }` (0.10 did too). */
 		get(query?: { limit?: number }): Promise<ComposioToolkitEntry[]>;
 	};
 	connectedAccounts: {
@@ -186,8 +186,8 @@ export class ComposioClient {
 			.execute(ref.toolSlug, {
 				userId: ref.userId,
 				arguments: args,
-				// Since `@composio/core` 0.33 a run whose toolkit version resolves to
-				// "latest" is refused unless this is set. A version pinned through
+				// `@composio/core` refuses a run whose toolkit version resolves to
+				// "latest" unless this is set (0.10 did too). A version pinned through
 				// COMPOSIO_TOOLKIT_VERSION_<TOOLKIT> is still sent as is; without a
 				// pin the tool runs at its latest version.
 				dangerouslySkipVersionCheck: true
