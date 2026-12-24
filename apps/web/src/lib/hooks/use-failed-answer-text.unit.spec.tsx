@@ -80,6 +80,10 @@ describe('useFailedAnswerText', () => {
         expect(textFor(429, { message: reason })).toBe(reason);
     });
 
+    it.each([null, {}, { message: '' }])("uses the page's own text for a limit with %j", (body) => {
+        expect(textFor(429, body)).toBe(FALLBACK);
+    });
+
     it('shows every reason of an answer with several', () => {
         expect(textFor(400, { message: ['kind is unknown', 'file is empty'] })).toBe(
             'kind is unknown, file is empty',
