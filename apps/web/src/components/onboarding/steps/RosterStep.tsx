@@ -36,6 +36,8 @@ export interface RosterStepProps {
     readonly initialBlueprints?: RosterBlueprintsResponse;
     /** Fires when a provisioning run reaches a terminal state. */
     readonly onProvisioned?: () => void;
+    /** Fires when the step sends the person to another page; see `RosterProvisionProgress`. */
+    readonly onLeave?: () => void;
 }
 
 /**
@@ -50,7 +52,7 @@ export interface RosterStepProps {
  * Always skippable through the wizard's own footer: skipping records the
  * skip and creates nothing. Nothing downstream is gated on it.
  */
-export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps) {
+export function RosterStep({ initialBlueprints, onProvisioned, onLeave }: RosterStepProps) {
     const t = useTranslations('onboarding.rosterStep');
 
     const [blueprints, setBlueprints] = useState<RosterBlueprintsResponse | null>(
@@ -155,6 +157,7 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
                 runId={runId}
                 onRetry={() => setRunId(null)}
                 onFinished={onProvisioned}
+                onLeave={onLeave}
             />
         );
     }
