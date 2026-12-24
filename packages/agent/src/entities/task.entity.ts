@@ -363,6 +363,14 @@ export class Task {
     @Column({ type: Date, nullable: true, select: false })
     branchCleanupFailedAt?: Date | null;
 
+    /**
+     * Since when a merged branch of this Task waits for the nightly clean-up. NULL = none waits:
+     * nothing merged, all of them deleted, or merged before this column existed. Those last ones
+     * the clean-up leaves alone.
+     */
+    @Column({ type: Date, nullable: true, select: false })
+    mergedBranchPendingSince?: Date | null;
+
     /** Bounded check summary for the pill tooltip (plain text names only). */
     @Column({ type: 'simple-json', nullable: true })
     prChecks?: Array<{
