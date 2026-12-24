@@ -2068,8 +2068,8 @@
                 "noIdeas": "Você ainda não tem ideias: adicione uma para limitar um agente a ela.",
                 "templateStepTitle": "Comece com um modelo (opcional)",
                 "startFromScratch": "Começar do zero",
-                "pickParentHint": "Para continuar, escolha acima um objeto do tipo {scope} ou o escopo “Inquilino”.",
-                "nextDisabledReason": "Para continuar, escolha a missão, o Work ou a ideia do agente, ou o escopo “Inquilino”."
+                "pickParentHint": "Para continuar, escolha acima um objeto do tipo {scope} ou o escopo “Espaço de trabalho”.",
+                "nextDisabledReason": "Para continuar, escolha a missão, o Work ou a ideia do agente, ou o escopo “Espaço de trabalho”."
             },
             "settings": {
                 "identity": {

@@ -2068,8 +2068,8 @@
                 "noIdeas": "Non hai ancora idee: aggiungine una per collegarvi un agente.",
                 "templateStepTitle": "Parti da un modello (facoltativo)",
                 "startFromScratch": "Parti da zero",
-                "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Tenant.",
-                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Tenant per continuare."
+                "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Spazio di lavoro.",
+                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare."
             },
             "settings": {
                 "identity": {

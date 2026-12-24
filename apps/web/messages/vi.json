@@ -2068,8 +2068,8 @@
                 "noIdeas": "Bạn chưa có ý tưởng nào. Hãy thêm một ý tưởng để giới hạn phạm vi Agent tại đây.",
                 "templateStepTitle": "Bắt đầu từ mẫu (tùy chọn)",
                 "startFromScratch": "Bắt đầu từ đầu",
-                "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi toàn bộ tenant.",
-                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi toàn bộ tenant để tiếp tục."
+                "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi “Không gian làm việc”.",
+                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi “Không gian làm việc” để tiếp tục."
             },
             "settings": {
                 "identity": {

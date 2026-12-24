@@ -2068,8 +2068,8 @@
                 "noIdeas": "您还没有想法。添加一个后，即可在此处将智能体的范围限定于它。",
                 "templateStepTitle": "从模板开始（可选）",
                 "startFromScratch": "从头开始",
-                "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“租户”范围。",
-                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“租户”范围。"
+                "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“工作区”范围。",
+                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“工作区”范围。"
             },
             "settings": {
                 "identity": {

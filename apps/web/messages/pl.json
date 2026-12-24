@@ -2068,8 +2068,8 @@
                 "noIdeas": "Nie masz jeszcze żadnych pomysłów: dodaj pomysł, aby ograniczyć do niego agenta.",
                 "templateStepTitle": "Zacznij od szablonu (opcjonalnie)",
                 "startFromScratch": "Zacznij od zera",
-                "pickParentHint": "Aby kontynuować, wybierz powyżej obiekt typu {scope} albo zasięg „Organizacja”.",
-                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Organizacja”."
+                "pickParentHint": "Aby kontynuować, wybierz powyżej obiekt typu {scope} albo zasięg „Obszar roboczy”.",
+                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Obszar roboczy”."
             },
             "settings": {
                 "identity": {
