@@ -77,6 +77,32 @@ export const EVENT_SOURCE_BACKFILL_PAGE_BUDGET = 20;
 const EPOCH_ISO = new Date(0).toISOString();
 
 /**
+ * The sources are read one after another, so a slow one keeps the people behind it waiting. After
+ * this time no further page is begun: the next tick goes on from there.
+ */
+const NEW_PAGES_FOR_MS = 60_000;
+
+/**
+ * How long a source may take in all. Most clients wait for ever when a service takes the call and
+ * never answers. It is longer than the time for new pages, because one page can stand for a hundred
+ * requests, and a page that is cut off is read again from its start.
+ */
+const SOURCE_TIME_LIMIT_MS = 120_000;
+
+/** Stops waiting for an answer, not the work behind it: what comes later is ignored. */
+function withinTimeLimit<T>(answer: Promise<T>, waitForMs: number): Promise<T> {
+    let timer: NodeJS.Timeout;
+    const limit = new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => {
+            const error = new Error(`Took longer than ${SOURCE_TIME_LIMIT_MS / 1000} seconds`);
+            error.name = 'TimeoutError';
+            reject(error);
+        }, waitForMs);
+    });
+    return Promise.race([answer, limit]).finally(() => clearTimeout(timer));
+}
+
+/**
  * Event-ingest spine (Wave 8) — the PULL half of the
  * `event-ingest-tick` cron.
  *
@@ -230,12 +256,15 @@ export class EventSourcePullService {
         // sweep starts now — the watermark advances to this on completion.
         const sweepStartedAt = cursor && row?.sweepStartedAt ? row.sweepStartedAt : new Date();
 
+        const startedAt = Date.now();
         for (let page = 0; page < pageBudget; page += 1) {
-            const pull = await plugin.pullEvents({
+            const answer = plugin.pullEvents({
                 since,
                 ...(cursor ? { cursor } : {}),
                 settings,
             });
+            const timeLeft = startedAt + SOURCE_TIME_LIMIT_MS - Date.now();
+            const pull = await withinTimeLimit(answer, timeLeft);
             result.pages += 1;
 
             if (pull.events.length > 0) {
@@ -248,10 +277,11 @@ export class EventSourcePullService {
 
             cursor = pull.nextCursor;
             if (!cursor) break;
+            if (Date.now() - startedAt >= NEW_PAGES_FOR_MS) break;
         }
 
         if (cursor) {
-            // Budget exhausted mid-sweep — persist the resume point and keep
+            // Budget or time exhausted mid-sweep — persist the resume point and keep
             // the old watermark so later pages use the same window.
             await this.cursorRepository.save({
                 userId,
