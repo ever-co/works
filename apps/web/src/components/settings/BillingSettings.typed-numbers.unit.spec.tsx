@@ -1,0 +1,152 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { BillingOverview, SeatsState } from '@/lib/api/billing.shared';
+import type { SubscriptionPlanList, SubscriptionPlanListItem } from '@/lib/api/credits.shared';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
+
+const actions = vi.hoisted(() => ({
+    updateSeatsAction: vi.fn(),
+    updateAutoRechargeAction: vi.fn(),
+    updatePaygAction: vi.fn(),
+    startPlanCheckoutAction: vi.fn(),
+}));
+const { toastError } = vi.hoisted(() => ({ toastError: vi.fn() }));
+
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: toastError, info: vi.fn() } }));
+vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({}) }));
+vi.mock('@/app/actions/dashboard/billing', () => actions);
+
+import { BillingSettings } from './BillingSettings';
+
+const SEATS: SeatsState = {
+    included: 15,
+    purchased: 5,
+    allowance: 20,
+    members: 10,
+    agents: 2,
+    used: 12,
+    available: 8,
+    seatPriceCents: 900,
+    purchasable: true,
+};
+
+const PAYG = {
+    available: true,
+    enabled: true,
+    subscriptionStatus: 'active',
+    pastDue: false,
+    monthlyCapCredits: 5000,
+    defaultMonthlyCapCredits: 5000,
+    minMonthlyCapCredits: 500,
+    maxMonthlyCapCredits: 1_000_000,
+    cycleUsedCredits: 0,
+    cycleEstimateCents: 0,
+    periodStart: null,
+    periodEnd: null,
+    tiers: [{ upTo: null, centsPerCredit: 1 }],
+    invoiceThresholdCents: 10_000,
+};
+
+const OVERVIEW = {
+    status: 'success',
+    providerConfigured: true,
+    providerId: 'demo',
+    currency: 'usd',
+    packs: [{ id: 'small', priceCents: 1000, credits: 1000, currency: 'usd', label: 'Small' }],
+    balanceCredits: 100,
+    paymentMethod: { brand: 'visa', last4: '4242', expMonth: 1, expYear: 2030 },
+    autoRecharge: { enabled: true, thresholdCredits: 200, packId: 'small', failureCount: 0 },
+    payg: PAYG,
+} as unknown as BillingOverview;
+
+const PRO = {
+    code: 'pro',
+    name: 'Pro',
+    maxWorks: 10,
+    allowedCadences: [],
+    monthlyPrice: '40',
+    annualPrice: null,
+    seatsIncluded: 15,
+    seatMonthlyPrice: '9',
+    overagePricePerRun: '0',
+    currency: 'usd',
+    isCurrent: false,
+    dailyFreeCredits: 0,
+} as unknown as SubscriptionPlanListItem;
+
+const PLANS = {
+    status: 'success',
+    enabled: true,
+    currentPlanCode: 'free',
+    plans: [PRO],
+} as unknown as SubscriptionPlanList;
+
+function renderPage(locale = 'de') {
+    render(
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
+            <BillingSettings
+                paymentsEnabled
+                initialPlan={null}
+                initialPlans={PLANS}
+                initialBalance={null}
+                initialLedger={null}
+                initialOverview={OVERVIEW}
+                initialInvoices={null}
+                initialSeats={SEATS}
+            />
+        </NextIntlClientProvider>,
+    );
+}
+
+const field = (testId: string) => screen.getByTestId<HTMLInputElement>(testId);
+
+function type(testId: string, text: string): void {
+    fireEvent.change(field(testId), { target: { value: text } });
+}
+
+const press = (testId: string) => fireEvent.click(screen.getByTestId(testId));
+
+const NO_WHOLE_NUMBER = ['1,5', '12 Plätze', '-'];
+
+const FIELDS = [
+    {
+        name: 'the seats',
+        input: 'billing-seats-input',
+        save: 'billing-seats-save',
+        action: actions.updateSeatsAction,
+        sent: (number: number) => [number],
+        refused: [...NO_WHOLE_NUMBER, ''],
+    },
+];
+
+describe.each(FIELDS)('$name', ({ input, save, action, sent, refused }) => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        for (const answer of Object.values(actions)) {
+            answer.mockResolvedValue({ success: false, error: 'demo' });
+        }
+    });
+
+    it.each([
+        ['de', '1.200'],
+        ['de', '1200'],
+        ['en', '1,200'],
+        ['fr', '1 200'],
+    ])('are 1200 on a %s page when %s is typed', async (locale, text) => {
+        renderPage(locale);
+        type(input, text);
+        press(save);
+        await waitFor(() => expect(action).toHaveBeenCalledWith(...sent(1200)));
+        expect(field(input).value.replace(/\D/g, '')).toBe('1200');
+    });
+
+    it.each(refused)('stay as typed and send nothing for "%s"', async (text) => {
+        renderPage();
+        type(input, text);
+        press(save);
+        await waitFor(() => expect(toastError).toHaveBeenCalled());
+        expect(field(input)).toHaveValue(text);
+        expect(action).not.toHaveBeenCalled();
+    });
+});
