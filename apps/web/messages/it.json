@@ -15759,6 +15759,7 @@
             "forbidden": "Proibito: Non hai il permesso di eseguire questa azione.",
             "serverError": "Errore server: {message}",
             "unexpected": "Si è verificato un errore server imprevisto.",
+            "noAnswer": "Il server non ha risposto. Ricarica la pagina per riprovare.",
             "apiError": "Errore API: {status} {statusText}",
             "loginFailed": "Accesso fallito",
             "registerFailed": "Registrazione fallita",

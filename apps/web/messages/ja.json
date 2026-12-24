@@ -15759,6 +15759,7 @@
             "forbidden": "禁止: この操作を実行する権限がありません。",
             "serverError": "サーバーエラー: {message}",
             "unexpected": "予期しないサーバーエラーが発生しました。",
+            "noAnswer": "サーバーから応答がありませんでした。ページを再読み込みしてもう一度お試しください。",
             "apiError": "APIエラー: {status} {statusText}",
             "loginFailed": "ログインに失敗しました",
             "registerFailed": "登録に失敗しました",

@@ -15758,6 +15758,7 @@
             "forbidden": "Prohibido: No tienes permiso para realizar esta acción.",
             "serverError": "Error del servidor: {message}",
             "unexpected": "Ocurrió un error inesperado del servidor.",
+            "noAnswer": "El servidor no respondió. Recarga la página para intentarlo de nuevo.",
             "apiError": "Error de API: {status} {statusText}",
             "loginFailed": "Fallo al iniciar sesión",
             "registerFailed": "Fallo al registrarse",

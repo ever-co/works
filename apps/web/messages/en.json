@@ -15937,6 +15937,7 @@
             "forbidden": "Forbidden: You do not have permission to perform this action.",
             "serverError": "Server error: {message}",
             "unexpected": "Unexpected server error occurred.",
+            "noAnswer": "The server did not answer. Reload the page to try again.",
             "apiError": "API Error: {status} {statusText}",
             "loginFailed": "Login failed",
             "registerFailed": "Failed to register",

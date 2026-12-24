@@ -15758,6 +15758,7 @@
             "forbidden": "Interdit : Vous n'avez pas la permission d'effectuer cette action.",
             "serverError": "Erreur serveur : {message}",
             "unexpected": "Une erreur serveur inattendue s'est produite.",
+            "noAnswer": "Le serveur n'a pas répondu. Rechargez la page pour réessayer.",
             "apiError": "Erreur API : {status} {statusText}",
             "loginFailed": "Échec de la connexion",
             "registerFailed": "Échec de l'inscription",

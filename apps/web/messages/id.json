@@ -15759,6 +15759,7 @@
             "forbidden": "Dilarang: Anda tidak memiliki izin untuk melakukan tindakan ini.",
             "serverError": "Kesalahan server: {message}",
             "unexpected": "Terjadi kesalahan server tak terduga.",
+            "noAnswer": "Server tidak merespons. Muat ulang halaman untuk mencoba lagi.",
             "apiError": "Kesalahan API: {status} {statusText}",
             "loginFailed": "Gagal masuk",
             "registerFailed": "Gagal mendaftar",

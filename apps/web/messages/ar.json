@@ -15758,6 +15758,7 @@
             "forbidden": "ممنوع: ليس لديك إذن لإجراء هذا الإجراء.",
             "serverError": "خطأ في الخادم: {message}",
             "unexpected": "حدث خطأ غير متوقع في الخادم.",
+            "noAnswer": "لم يستجب الخادم. أعد تحميل الصفحة للمحاولة مجددًا.",
             "apiError": "خطأ API: {status} {statusText}",
             "loginFailed": "فشل تسجيل الدخول",
             "registerFailed": "فشل في التسجيل",

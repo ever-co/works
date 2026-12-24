@@ -15759,6 +15759,7 @@
             "forbidden": "Yasak: Bu eylemi gerçekleştirmek için izniniz yok.",
             "serverError": "Sunucu hatası: {message}",
             "unexpected": "Beklenmeyen sunucu hatası oluştu.",
+            "noAnswer": "Sunucu yanıt vermedi. Tekrar denemek için sayfayı yenileyin.",
             "apiError": "API Hatası: {status} {statusText}",
             "loginFailed": "Oturum açma başarısız",
             "registerFailed": "Kayıt başarısız",

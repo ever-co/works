@@ -15759,6 +15759,7 @@
             "forbidden": "禁止：您没有权限执行此操作。",
             "serverError": "服务器错误：{message}",
             "unexpected": "发生了意外的服务器错误。",
+            "noAnswer": "服务器没有响应。请重新加载页面后重试。",
             "apiError": "API 错误：{status} {statusText}",
             "loginFailed": "登录失败",
             "registerFailed": "注册失败",
