@@ -5466,7 +5466,8 @@
                     "goalQueued": "План Work Agent підготовлено",
                     "goalError": "Не вдалося поставити запит на збірку в чергу",
                     "goalCanceled": "Запит на збірку Work Agent скасовано",
-                    "cancelError": "Не вдалося скасувати запит на збірку"
+                    "cancelError": "Не вдалося скасувати запит на збірку",
+                    "numberNeeded": "{field}: введіть значення від {min} до {max}"
                 },
                 "statuses": {
                     "pending": "Очікує",

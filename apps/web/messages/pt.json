@@ -5466,7 +5466,8 @@
                     "goalQueued": "Plano do Agente Work preparado",
                     "goalError": "Falha ao colocar a solicitação de build na fila",
                     "goalCanceled": "Solicitação de build do Agente Work cancelada",
-                    "cancelError": "Falha ao cancelar a solicitação de build"
+                    "cancelError": "Falha ao cancelar a solicitação de build",
+                    "numberNeeded": "{field}: digite um valor de {min} a {max}"
                 },
                 "statuses": {
                     "pending": "Pendente",

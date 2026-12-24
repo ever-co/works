@@ -5707,7 +5707,8 @@
                     "goalQueued": "تم إعداد خطة وكيل Work",
                     "goalError": "فشل وضع طلب البناء في قائمة الانتظار",
                     "goalCanceled": "تم إلغاء طلب البناء الخاص بوكيل Work",
-                    "cancelError": "فشل إلغاء طلب البناء"
+                    "cancelError": "فشل إلغاء طلب البناء",
+                    "numberNeeded": "{field}: أدخل قيمة من {min} إلى {max}"
                 },
                 "statuses": {
                     "pending": "معلق",

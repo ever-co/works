@@ -5466,7 +5466,8 @@
                     "goalQueued": "Work एजेंट योजना तैयार हो गई",
                     "goalError": "बिल्ड अनुरोध कतार में डालने में विफल",
                     "goalCanceled": "Work एजेंट बिल्ड अनुरोध रद्द किया गया",
-                    "cancelError": "बिल्ड अनुरोध रद्द करने में विफल"
+                    "cancelError": "बिल्ड अनुरोध रद्द करने में विफल",
+                    "numberNeeded": "{field}: {min} से {max} तक का मान दर्ज करें"
                 },
                 "statuses": {
                     "pending": "लंबित",

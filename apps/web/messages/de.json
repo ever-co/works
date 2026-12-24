@@ -5707,7 +5707,8 @@
                     "goalQueued": "Plan des Work-Agenten vorbereitet",
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
                     "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
-                    "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
+                    "cancelError": "Build-Anfrage konnte nicht abgebrochen werden",
+                    "numberNeeded": "{field}: Geben Sie einen Wert von {min} bis {max} ein"
                 },
                 "statuses": {
                     "pending": "Ausstehend",

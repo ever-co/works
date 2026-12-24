@@ -5466,7 +5466,8 @@
                     "goalQueued": "Work ajanı planı hazırlandı",
                     "goalError": "Oluşturma isteği sıraya alınamadı",
                     "goalCanceled": "Work ajanı oluşturma isteği iptal edildi",
-                    "cancelError": "Oluşturma isteği iptal edilemedi"
+                    "cancelError": "Oluşturma isteği iptal edilemedi",
+                    "numberNeeded": "{field}: {min} ile {max} arasında bir değer girin"
                 },
                 "statuses": {
                     "pending": "Beklemede",

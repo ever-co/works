@@ -5466,7 +5466,8 @@
                     "goalQueued": "Piano dell’Agente Work preparato",
                     "goalError": "Impossibile mettere in coda la richiesta di build",
                     "goalCanceled": "Richiesta di build dell’Agente Work annullata",
-                    "cancelError": "Impossibile annullare la richiesta di build"
+                    "cancelError": "Impossibile annullare la richiesta di build",
+                    "numberNeeded": "{field}: inserisci un valore compreso tra {min} e {max}"
                 },
                 "statuses": {
                     "pending": "In attesa",
