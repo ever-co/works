@@ -6,11 +6,13 @@ const authTestMock = vi.fn();
 const historyMock = vi.fn();
 const permalinkMock = vi.fn();
 const ctorMock = vi.fn();
+const clientOptionsMock = vi.fn();
 
 vi.mock('@slack/web-api', () => ({
 	WebClient: class {
-		constructor(token: string) {
+		constructor(token: string, options?: unknown) {
 			ctorMock(token);
+			clientOptionsMock(options);
 		}
 		chat = { postMessage: postMessageMock, getPermalink: permalinkMock };
 		auth = { test: authTestMock };
@@ -33,6 +35,7 @@ describe('SlackConnectorPlugin', () => {
 		historyMock.mockReset();
 		permalinkMock.mockReset();
 		ctorMock.mockReset();
+		clientOptionsMock.mockReset();
 	});
 
 	it('declares the connector + connector-slack + event-source capabilities and bidirectional metadata', () => {
@@ -157,6 +160,15 @@ describe('SlackConnectorPlugin', () => {
 				{ connectorId: 'conn-1' }
 			);
 			expect(postMessageMock.mock.calls[0][0].channel).toBe('C999');
+		});
+
+		it('keeps the many tries of the SDK, because a message has to arrive', async () => {
+			postMessageMock.mockResolvedValueOnce({ ok: true, ts: '1700000000.000100' });
+			await plugin.send(
+				{ text: 'hello', messageRef: 'ref-1', attribution: { userId: 'u1' }, target: TARGET },
+				{ connectorId: 'conn-1' }
+			);
+			expect(clientOptionsMock).toHaveBeenCalledExactlyOnceWith(undefined);
 		});
 
 		it('posts into a thread when the target carries a threadTs', async () => {
@@ -340,6 +352,18 @@ describe('SlackConnectorPlugin', () => {
 	});
 
 	describe('pullEvents (event source)', () => {
+		it('does not wait for ever for a Slack that never answers', async () => {
+			historyMock.mockResolvedValueOnce({ messages: [] });
+			authTestMock.mockResolvedValueOnce({ user_id: 'U0BOT' });
+			await plugin.pullEvents({
+				since: '2026-12-17T08:00:00.000Z',
+				settings: { botToken: 'xoxb-123', eventChannelIds: 'C1' }
+			});
+			const [{ timeout, retryConfig }] = clientOptionsMock.mock.calls[0];
+			const longestWaitMs = timeout * (retryConfig.retries + 1);
+			expect(longestWaitMs).toBeLessThanOrEqual(60_000);
+		});
+
 		const SETTINGS = { botToken: 'xoxb-123', eventChannelIds: 'C1, C2' };
 
 		beforeEach(() => {

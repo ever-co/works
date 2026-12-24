@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { WebClient } from '@slack/web-api';
-import type { ChatPostMessageArguments, ChatPostMessageResponse } from '@slack/web-api';
+import type { ChatPostMessageArguments, ChatPostMessageResponse, WebClientOptions } from '@slack/web-api';
 import type {
 	IConnectorPlugin,
 	IEventSourcePlugin,
@@ -130,6 +130,15 @@ interface SlackHistoryMessage {
 	thread_ts?: string;
 	team?: string;
 }
+
+/**
+ * The SDK repeats a call ten times over half an hour. That is right for a message that has to arrive,
+ * but the people after this one wait for a pull, and the next tick asks again anyway.
+ */
+const PULL_CLIENT_OPTIONS: WebClientOptions = {
+	retryConfig: { retries: 1, minTimeout: 1_000 },
+	timeout: 30_000
+};
 
 /**
  * Slack connector — a first-party BIDIRECTIONAL connector.
@@ -407,7 +416,7 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		if (channelIndex === -1) channelIndex = 0;
 		const channel = channels[channelIndex];
 
-		const client = new WebClient(token);
+		const client = new WebClient(token, PULL_CLIENT_OPTIONS);
 		const history = await client.conversations.history({
 			channel,
 			oldest: isoToSlackTs(input.since),

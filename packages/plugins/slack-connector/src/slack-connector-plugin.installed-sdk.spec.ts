@@ -82,4 +82,34 @@ describe('SlackConnectorPlugin through the installed Slack Web API SDK', () => {
 			)
 		).rejects.toThrow('Slack chat.postMessage failed: channel_not_found');
 	});
+
+	describe('pullEvents', () => {
+		const pull = () =>
+			new SlackConnectorPlugin().pullEvents({
+				since: '2026-12-17T08:00:00.000Z',
+				settings: { botToken: 'xoxb-test-token', eventChannelIds: 'C0GARDEN' }
+			});
+
+		it('gives up after one more try when Slack is down, the next tick asks again', async () => {
+			await serve({ status: 503, body: 'down' });
+
+			await expect(pull()).rejects.toThrow();
+
+			expect(api.requests).toHaveLength(2);
+		}, 20_000);
+
+		it('still waits as long as Slack asks for before it goes on', async () => {
+			const replies: LocalApiReply[] = [
+				{ status: 429, headers: { 'Retry-After': '2' }, body: {} },
+				{ body: { ok: true, messages: [] } }
+			];
+			api = await startLocalApi(() => replies.shift() ?? { body: { ok: true, user_id: 'U0BOT' } });
+			restoreFetch = refuseOutsideHosts({ redirect: { 'slack.com': api.url } }).restore;
+			const startedAt = Date.now();
+
+			await expect(pull()).resolves.toEqual({ events: [] });
+
+			expect(Date.now() - startedAt).toBeGreaterThanOrEqual(1_900);
+		}, 20_000);
+	});
 });
