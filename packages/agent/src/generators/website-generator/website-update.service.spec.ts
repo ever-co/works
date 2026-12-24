@@ -50,7 +50,8 @@ describe('WebsiteUpdateService', () => {
 
     beforeEach(() => {
         jest.clearAllMocks();
-        fsMock.readdir.mockResolvedValue([]);
+        // A template checkout holds files; a test of an empty one says so.
+        fsMock.readdir.mockResolvedValue([{ name: 'README.md', isDirectory: () => false }]);
         fsMock.rm.mockResolvedValue(undefined);
         fsMock.mkdir.mockResolvedValue(undefined);
         fsMock.copyFile.mockResolvedValue(undefined);
@@ -342,6 +343,23 @@ describe('WebsiteUpdateService', () => {
             expect(fsMock.rm).not.toHaveBeenCalled();
             expect(gitFacade.commit).not.toHaveBeenCalled();
             expect(gitFacade.push).not.toHaveBeenCalled();
+        });
+
+        it('pushes nothing when the template branch holds no files', async () => {
+            const work = makeWork();
+            gitFacade.repositoryExists.mockResolvedValue(true);
+            gitFacade.getLatestCommit.mockResolvedValue({ sha: 'a' });
+            gitFacade.cloneOrPull.mockResolvedValue('/tmp/template');
+            fsMock.readdir.mockResolvedValue([{ name: '.git', isDirectory: () => true }]);
+            jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
+            jest.spyOn((service as any).logger, 'error').mockImplementation(() => undefined);
+
+            await expect(service.updateRepository(work as any, { id: 'u' } as any)).rejects.toThrow(
+                "All update methods failed. Last error: The branch 'main' of the template ever-works/directory-web-template has no files, so the website was not changed.",
+            );
+            expect(gitFacade.replaceRemote).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+            expect(fsMock.rm).not.toHaveBeenCalled();
         });
 
         it('uses options.branch when provided, falling back to template.branch otherwise', async () => {

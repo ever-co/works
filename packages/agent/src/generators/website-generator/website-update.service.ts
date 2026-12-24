@@ -345,6 +345,7 @@ export class WebsiteUpdateService {
 
                 // Remove existing origin and add new one
                 await this.gitFacade.switchBranch(work.gitProvider, originalDir, resolvedBranch);
+                await this.assertTemplateHasFiles(originalDir, template, resolvedBranch);
                 await this.gitFacade.replaceRemote(
                     work.gitProvider,
                     originalDir,
@@ -425,8 +426,8 @@ export class WebsiteUpdateService {
     }
 
     /**
-     * The template method deletes every file of the website before it copies the template's, then
-     * force-pushes: a template checkout with nothing in it would leave an empty website.
+     * Both methods force-push what the template checkout holds, the template method after deleting
+     * every file of the website: a checkout with nothing in it would leave an empty website.
      */
     private async assertTemplateHasFiles(
         templateDir: string,

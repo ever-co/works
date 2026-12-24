@@ -144,6 +144,18 @@ function makeWork() {
         expect(remotes.tip(WEBSITE, 'main')).toBe(website);
     });
 
+    it('leaves the website as it is when the last commit of the template removed every file', async () => {
+        const template = remotes.commitFiles(TEMPLATE, 'main', TEMPLATE_FILES);
+        remotes.commitFiles(TEMPLATE, 'main', {}, template);
+        const website = remotes.commitFiles(WEBSITE, 'main', WEBSITE_FILES);
+
+        await expect(service.updateRepository(work, user)).rejects.toThrow(
+            "The branch 'main' of the template ever-works/directory-web-template has no files, so the website was not changed.",
+        );
+
+        expect(remotes.tip(WEBSITE, 'main')).toBe(website);
+    });
+
     it('updates a website from a template on master', async () => {
         const template = remotes.commitFiles(TEMPLATE, 'master', TEMPLATE_FILES);
         remotes.setDefaultBranch(TEMPLATE, 'master');
