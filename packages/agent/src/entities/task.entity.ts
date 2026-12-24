@@ -348,6 +348,14 @@ export class Task {
     @PortableDateColumn({ nullable: true })
     prNotFoundSince?: Date | null;
 
+    /**
+     * When the nightly branch clean-up last looked at this Task's branches and left one in place.
+     * It looks at a limited number of Tasks a night, those looked at longest ago first. NULL = not
+     * looked at yet.
+     */
+    @PortableDateColumn({ nullable: true })
+    branchCleanupCheckedAt?: Date | null;
+
     /** Bounded check summary for the pill tooltip (plain text names only). */
     @Column({ type: 'simple-json', nullable: true })
     prChecks?: Array<{
