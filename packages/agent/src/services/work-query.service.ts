@@ -756,11 +756,7 @@ export class WorkQueryService {
 
             const errMessage = normalizeGeneratorError(error);
             if (this.isReadOnlyRepoUnavailable(errMessage)) {
-                return {
-                    status: 'success',
-                    config: null,
-                    unavailable: true,
-                };
+                return this.emptyAnswer({ status: 'success', config: null }, work, error);
             }
 
             this.logger.error('Failed to get work config:', error);
@@ -960,13 +956,11 @@ export class WorkQueryService {
 
             const errMessage = normalizeGeneratorError(error);
             if (this.isReadOnlyRepoUnavailable(errMessage)) {
-                return {
-                    status: 'success',
-                    items: 0,
-                    categories: 0,
-                    tags: 0,
-                    unavailable: true,
-                };
+                return this.emptyAnswer(
+                    { status: 'success', items: 0, categories: 0, tags: 0 },
+                    work,
+                    error,
+                );
             }
 
             this.logger.error('Failed to get work count:', error);
@@ -1006,13 +1000,11 @@ export class WorkQueryService {
             const errMessage = normalizeGeneratorError(error);
 
             if (this.isReadOnlyRepoUnavailable(errMessage)) {
-                return {
-                    status: 'success',
-                    categories: [],
-                    tags: [],
-                    collections: [],
-                    unavailable: true,
-                };
+                return this.emptyAnswer(
+                    { status: 'success', categories: [], tags: [], collections: [] },
+                    work,
+                    error,
+                );
             }
 
             this.logger.error('Failed to get work categories and tags:', error);
@@ -1112,6 +1104,22 @@ export class WorkQueryService {
             default:
                 return undefined;
         }
+    }
+
+    /**
+     * Before its first generation a Work has no data repository: that is empty. Every other time
+     * the repository can't be read, the answer says so.
+     */
+    private async emptyAnswer<T extends object>(
+        answer: T,
+        work: Work,
+        error: unknown,
+    ): Promise<T & { unavailable?: true }> {
+        const isNotCreatedYet = await this.dataGenerator.isDataRepositoryAbsent(work, error);
+        if (isNotCreatedYet) {
+            return answer;
+        }
+        return { ...answer, unavailable: true };
     }
 
     private isReadOnlyRepoUnavailable(message: string): boolean {

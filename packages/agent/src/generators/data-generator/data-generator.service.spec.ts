@@ -336,6 +336,25 @@ describe('DataGeneratorService runtime YAML certification', () => {
         });
     });
 
+    describe('isDataRepositoryAbsent', () => {
+        const notFound = new Error('HTTP Error: 404 Not Found');
+
+        it('says yes only when the provider confirms that the repository does not exist', async () => {
+            gitFacade.repositoryExists.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+
+            await expect(service.isDataRepositoryAbsent(work, notFound)).resolves.toBe(true);
+            await expect(service.isDataRepositoryAbsent(work, notFound)).resolves.toBe(false);
+        });
+
+        it('says no without asking the provider when the Git account has to be reconnected', async () => {
+            gitFacade.repositoryExists.mockClear();
+            const disconnected = new Error('Please reconnect your Git account to continue.');
+
+            await expect(service.isDataRepositoryAbsent(work, disconnected)).resolves.toBe(false);
+            expect(gitFacade.repositoryExists).not.toHaveBeenCalled();
+        });
+    });
+
     it('never clones a derived data repository for a Work with no repository (EW-P2-4 Project Work)', async () => {
         const projectWork = { ...work, kind: 'project' } as unknown as Work;
         // A tolerant read answers empty; a direct repository read is refused.

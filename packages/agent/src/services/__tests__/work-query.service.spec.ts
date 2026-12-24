@@ -212,6 +212,7 @@ describe('WorkQueryService', () => {
             dataGenerator.getConfig = jest.fn().mockRejectedValue(disconnected);
             dataGenerator.count = jest.fn().mockRejectedValue(disconnected);
             dataGenerator.getCategoriesTags = jest.fn().mockRejectedValue(disconnected);
+            dataGenerator.isDataRepositoryAbsent = jest.fn().mockResolvedValue(false);
 
             const answers = await Promise.all([
                 service.workItems('w1', user),
@@ -223,6 +224,32 @@ describe('WorkQueryService', () => {
             for (const answer of answers) {
                 expect(answer).toMatchObject({ status: 'success', unavailable: true });
             }
+        });
+
+        it('answers empty without the mark while the first generation has not created the repository', async () => {
+            const notCreatedYet = new Error('HTTP Error: 404 Not Found');
+            dataGenerator.getConfig = jest.fn().mockRejectedValue(notCreatedYet);
+            dataGenerator.count = jest.fn().mockRejectedValue(notCreatedYet);
+            dataGenerator.getCategoriesTags = jest.fn().mockRejectedValue(notCreatedYet);
+            dataGenerator.isDataRepositoryAbsent = jest.fn().mockResolvedValue(true);
+
+            await expect(service.workConfig('w1', user)).resolves.toEqual({
+                status: 'success',
+                config: null,
+            });
+            await expect(service.workCount('w1', user)).resolves.toEqual({
+                status: 'success',
+                items: 0,
+                categories: 0,
+                tags: 0,
+            });
+            await expect(service.workCategoriesTags('w1', user)).resolves.toEqual({
+                status: 'success',
+                categories: [],
+                tags: [],
+                collections: [],
+            });
+            expect(dataGenerator.isDataRepositoryAbsent).toHaveBeenCalledWith(work, notCreatedYet);
         });
     });
 

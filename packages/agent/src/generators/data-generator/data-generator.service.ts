@@ -1841,6 +1841,18 @@ export class DataGeneratorService {
     }
 
     /**
+     * Did reading the data repository of a Work fail because it does not exist yet? It is created
+     * at the end of the first generation, so until then there is nothing to read.
+     */
+    async isDataRepositoryAbsent(work: Work, error: unknown): Promise<boolean> {
+        return this.isAbsentRepository(error, work.getRepoOwner(), work.getDataRepo(), {
+            userId: this.getWorkOwner(work).id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        });
+    }
+
+    /**
      * Did `cloneOrPull` fail because the repository does not exist?
      *
      * A clone of a missing GitHub repository fails with isomorphic-git's
