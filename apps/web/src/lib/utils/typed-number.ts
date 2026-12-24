@@ -146,11 +146,12 @@ function withSign(written: WrittenNumber, isNegative: boolean): WrittenNumber {
     return { kind: 'unclear', choices: [-asThousands, -asDecimals] };
 }
 
-/**
- * Reads a number that is not an amount of money: it can be negative and have any decimals. The unit
- * may stand next to it, as in `1000 users`.
- */
-export function readTypedNumber(value: string, locale: string, unit = ''): TypedNumber {
+function readSignedNumber(
+    value: string,
+    locale: string,
+    unit: string,
+    readSize: (size: string) => WrittenNumber,
+): TypedNumber {
     const isEmpty = value.trim() === '';
     if (isEmpty) return { kind: 'empty' };
 
@@ -158,7 +159,28 @@ export function readTypedNumber(value: string, locale: string, unit = ''): Typed
     const typed = withoutSigns(copied, signsOfUnit(unit, locale)).replace(UNIT_AROUND, '');
     const isNegative = MINUS_IN_FRONT.test(typed);
     const size = typed.replace(SIGN_IN_FRONT, '').replace(UNIT_AROUND, '');
-    return withSign(readWrittenNumber(size, locale, readPlainNumber, Infinity), isNegative);
+    return withSign(readSize(size), isNegative);
+}
+
+/**
+ * Reads a number that is not an amount of money: it can be negative and have any decimals. The unit
+ * may stand next to it, as in `1000 users`.
+ */
+export function readTypedNumber(value: string, locale: string, unit = ''): TypedNumber {
+    return readSignedNumber(value, locale, unit, (size) =>
+        readWrittenNumber(size, locale, readPlainNumber, Infinity),
+    );
+}
+
+/** Reads a number without decimals: `1.000` is a thousand in every language, `1,5` is no number. */
+export function readWholeNumber(value: string, locale: string, unit = ''): TypedNumber {
+    return readSignedNumber(value, locale, unit, (size) => {
+        const withoutGrouping = size.replace(ONE_SIGN_THREE_DIGITS, '$1$2');
+        const written = readWrittenNumber(withoutGrouping, locale, readPlainNumber, Infinity);
+        const isWhole = written.kind === 'number' && Number.isInteger(written.value);
+        if (!isWhole) return { kind: 'invalid' };
+        return written;
+    });
 }
 
 /**
