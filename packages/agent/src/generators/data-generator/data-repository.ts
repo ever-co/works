@@ -497,6 +497,23 @@ export class DataRepository {
         ]);
     }
 
+    /**
+     * Whether the checkout holds nothing besides git's own folder: a repository made again
+     * empty on the provider, or a checkout another run removed.
+     */
+    async holdsNothing(): Promise<boolean> {
+        let entries: string[];
+        try {
+            entries = await fs.readdir(this.dir);
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+                return true;
+            }
+            throw error;
+        }
+        return entries.every((name) => name === '.git');
+    }
+
     async getConfig(): Promise<IDataConfig> {
         if (this.config) {
             return this.config;

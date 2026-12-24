@@ -205,6 +205,39 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    describe('a checkout that holds nothing', () => {
+        let repoDir: string;
+
+        beforeEach(async () => {
+            repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-nothing-'));
+            await fs.mkdir(path.join(repoDir, '.git'));
+        });
+
+        afterEach(async () => {
+            await fs.rm(repoDir, { recursive: true, force: true });
+        });
+
+        it('holds nothing with only the git folder', async () => {
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.holdsNothing()).resolves.toBe(true);
+        });
+
+        it('holds something with any file of the Work', async () => {
+            await fs.writeFile(path.join(repoDir, 'config.yml'), 'company_name: Atlas\n', 'utf-8');
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.holdsNothing()).resolves.toBe(false);
+        });
+
+        it('holds nothing once the checkout is gone', async () => {
+            const repository = await DataRepository.create(repoDir);
+            await fs.rm(repoDir, { recursive: true, force: true });
+
+            await expect(repository.holdsNothing()).resolves.toBe(true);
+        });
+    });
+
     it('counts item works without parsing malformed item YAML', async () => {
         const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
         const itemDir = path.join(repoDir, 'data', 'broken-item');
