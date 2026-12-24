@@ -12,6 +12,7 @@ import { useRouter } from '@/i18n/navigation';
 import { getCategoryNames } from '@/lib/utils/items';
 import { CategoryModal } from './CategoryModal';
 import { createCategory, updateCategory, deleteCategory } from '@/app/actions/dashboard/taxonomy';
+import { taxonomyEntryKey } from '@/lib/works/taxonomy-entry.shared';
 import { toast } from 'sonner';
 
 /**
@@ -91,6 +92,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingCategory, setEditingCategory] = useState<Category | null>(null);
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
+    const editingKey = editingCategory && taxonomyEntryKey(editingCategory);
 
     // Count items per category (items store slugified category, match against category.id)
     const itemCounts = useMemo(() => {
@@ -136,11 +138,12 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
             return;
         }
 
-        setIsDeleting(category.id);
+        const key = taxonomyEntryKey(category);
+        setIsDeleting(key);
         try {
-            const result = await deleteCategory(workId, category.id);
+            const result = await deleteCategory(workId, category.id, category.name);
             if (result.success) {
-                setCategories((prev) => prev.filter((c) => c.id !== category.id));
+                setCategories((prev) => prev.filter((c) => taxonomyEntryKey(c) !== key));
                 toast.success(t('categories.deleteSuccess'));
                 router.refresh();
             } else {
@@ -157,10 +160,17 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
         try {
             if (editingCategory) {
                 // Update existing category
-                const result = await updateCategory(workId, editingCategory.id, data);
+                const result = await updateCategory(
+                    workId,
+                    editingCategory.id,
+                    data,
+                    editingCategory.name,
+                );
                 if (result.success && result.category) {
                     setCategories((prev) =>
-                        prev.map((c) => (c.id === editingCategory.id ? result.category! : c)),
+                        prev.map((c) =>
+                            taxonomyEntryKey(c) === editingKey ? result.category! : c,
+                        ),
                     );
                     toast.success(t('categories.updateSuccess'));
                     router.refresh();
@@ -270,7 +280,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                                 const count = itemCounts[category.id.toLowerCase().trim()] || 0;
                                 return (
                                     <tr
-                                        key={category.id}
+                                        key={taxonomyEntryKey(category)}
                                         className="hover:bg-muted/20 dark:hover:bg-muted/10 transition-colors"
                                     >
                                         <td className="px-4 py-3">
@@ -324,7 +334,10 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                                                         variant="ghost"
                                                         size="sm"
                                                         onClick={() => handleDelete(category)}
-                                                        disabled={isDeleting === category.id}
+                                                        disabled={
+                                                            isDeleting ===
+                                                            taxonomyEntryKey(category)
+                                                        }
                                                         className="p-2 text-red-600 hover:text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:text-red-300 dark:hover:bg-red-900/20"
                                                     >
                                                         <Trash2
@@ -353,7 +366,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                 onSave={handleSave}
                 category={editingCategory}
                 existingNames={categories
-                    .filter((c) => c.id !== editingCategory?.id)
+                    .filter((c) => taxonomyEntryKey(c) !== editingKey)
                     .map((c) => c.name.toLowerCase())}
             />
         </div>

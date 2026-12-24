@@ -13,8 +13,13 @@ import { assertCreatedRepositoryTarget } from '../../utils/git-repository.utils'
 import { withOwnCheckouts } from '../../utils/own-checkout.utils';
 import { throwIfGenerationCancelled } from '../../utils/generation-cancellation.utils';
 import { WebsiteTemplateResolverService } from './website-template-resolver.service';
+import { WebsiteUpdateService } from './website-update.service';
 import { assertNotAppWorkTemplateTarget } from '../../works/repository-work-guard';
-import { SiteContentWebsiteRendererService } from '../site-content/site-content-website-renderer.service';
+import {
+    SiteContentWebsiteRendererService,
+    type SiteContentRenderPlan,
+    type SiteContentSkipReason,
+} from '../site-content/site-content-website-renderer.service';
 import {
     decideExistingWebsiteRepository,
     GITHUB_REPOSITORY_ID,
@@ -26,7 +31,34 @@ import {
 
 type WebsiteGenerationOptions = {
     signal?: AbortSignal;
+    /** Hears each sentence the run's warnings should carry (a file of the website left as it is). */
+    onWarning?: (warning: string) => void;
 };
+
+/**
+ * What the website step found. `fresh`: this run created the website repository, or found it
+ * without a single branch, so it gets the full setup. `existing`: it already holds branches, the
+ * person's own work among them, so the template is never force-pushed over it here.
+ */
+type WebsiteRepositoryFound = 'fresh' | 'existing';
+
+/** What `SiteContentWebsiteRendererService.prepare` answered, or nothing without a renderer. */
+type PreparedSiteContent = SiteContentRenderPlan | { skipped: SiteContentSkipReason } | undefined;
+
+/** The website repository a create call answered, and whether that call made it. */
+interface OwnWebsiteRepository {
+    repository: GitRepository;
+    created: boolean;
+}
+
+/**
+ * One run's website step. `madeRepository` survives the fallback from create-using-template to
+ * duplicate: the second create finds the repository the first one made, and that repository is
+ * still this run's to set up.
+ */
+interface WebsiteSetupRun {
+    madeRepository: boolean;
+}
 
 @Injectable()
 export class WebsiteGeneratorService {
@@ -45,6 +77,10 @@ export class WebsiteGeneratorService {
         // last for the same positional constructions; unbound, nothing is recorded and no other
         // Work is seen (a found repository is then reused as before).
         @Optional() private readonly workRepository?: WorkRepository,
+        // The documented update path a later run takes when "Update automatically" is on.
+        // @Optional() and appended last for the same positional constructions; unbound, a later
+        // run leaves the website repository as it is.
+        @Optional() private readonly websiteUpdate?: WebsiteUpdateService,
     ) {}
 
     private async waitForTargetRepository(
@@ -109,7 +145,12 @@ export class WebsiteGeneratorService {
         }
     }
 
-    private async duplicate(work: Work, user: User, options: WebsiteGenerationOptions = {}) {
+    private async duplicate(
+        work: Work,
+        user: User,
+        options: WebsiteGenerationOptions,
+        run: WebsiteSetupRun,
+    ): Promise<WebsiteRepositoryFound> {
         throwIfGenerationCancelled(options.signal);
 
         const workOwner = getWorkOwner(work);
@@ -126,7 +167,7 @@ export class WebsiteGeneratorService {
             providerId: work.gitProvider,
             workId: work.id,
         };
-        await withOwnCheckouts(
+        const found = await withOwnCheckouts(
             this.gitFacade,
             `work:${work.id}:website-create`,
             [
@@ -138,12 +179,12 @@ export class WebsiteGeneratorService {
                 },
             ],
             gitOptions,
-            async ([templateDir]) => {
+            async ([templateDir]): Promise<WebsiteRepositoryFound> => {
                 throwIfGenerationCancelled(options.signal);
 
                 // Create target repo — or reuse it only when it is this Work's (see createOwnWebsiteRepository)
                 const websiteOwner = work.getRepoOwner('website');
-                const websiteRepository = await this.createOwnWebsiteRepository(
+                const ownRepository = await this.createOwnWebsiteRepository(
                     work,
                     workOwner.id,
                     (name) =>
@@ -157,11 +198,21 @@ export class WebsiteGeneratorService {
                             gitOptions,
                         ),
                 );
-                if (!websiteRepository) {
+                if (!ownRepository) {
                     throw new Error(
                         `Website repository ${websiteOwner}/${work.getWebsiteRepo()} was not created`,
                     );
                 }
+                const fresh = await this.isFreshWebsiteRepository(
+                    work,
+                    workOwner.id,
+                    ownRepository,
+                    run,
+                );
+                if (!fresh) {
+                    return 'existing';
+                }
+                const websiteRepository = ownRepository.repository;
 
                 await this.waitForTargetRepository(
                     work,
@@ -188,56 +239,97 @@ export class WebsiteGeneratorService {
                     targetCloneUrl,
                 );
 
-                // Push to target
+                // Push to target: a repository made now, or one without a branch, has nothing to lose.
                 await this.gitFacade.push({ dir: templateDir, force: true }, gitOptions);
+                return 'fresh';
             },
         );
+        if (found === 'existing') {
+            return found;
+        }
         throwIfGenerationCancelled(options.signal);
 
         await this.ensureTemplateDefaultBranch(work, workOwner.id);
+        return found;
     }
 
     private async createUsingTemplate(
         work: Work,
         user: User,
-        options: WebsiteGenerationOptions = {},
-    ) {
+        options: WebsiteGenerationOptions,
+        run: WebsiteSetupRun,
+    ): Promise<WebsiteRepositoryFound> {
         throwIfGenerationCancelled(options.signal);
 
         const workOwner = getWorkOwner(work);
         const websiteOwner = work.getRepoOwner('website');
         const template = await this.websiteTemplateResolver.resolveForWork(work);
 
-        const createdWebsiteRepository = await this.createOwnWebsiteRepository(
-            work,
-            workOwner.id,
-            (name) =>
-                this.gitFacade.createRepositoryFromTemplate(
-                    template.owner,
-                    template.repo,
-                    {
-                        name,
-                        organization: work.organization ? websiteOwner : undefined,
-                        isPrivate: true,
-                    },
-                    {
-                        userId: workOwner.id,
-                        providerId: work.gitProvider,
-                        workId: work.id,
-                    },
-                ),
+        const ownRepository = await this.createOwnWebsiteRepository(work, workOwner.id, (name) =>
+            this.gitFacade.createRepositoryFromTemplate(
+                template.owner,
+                template.repo,
+                {
+                    name,
+                    organization: work.organization ? websiteOwner : undefined,
+                    isPrivate: true,
+                },
+                {
+                    userId: workOwner.id,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                },
+            ),
         );
         throwIfGenerationCancelled(options.signal);
 
-        if (createdWebsiteRepository) {
-            await this.waitForTargetRepository(
-                work,
-                user,
-                createdWebsiteRepository.owner,
-                createdWebsiteRepository.name,
-                options,
-            );
+        if (!ownRepository) {
+            return 'fresh';
         }
+        const fresh = await this.isFreshWebsiteRepository(work, workOwner.id, ownRepository, run);
+        if (!fresh) {
+            return 'existing';
+        }
+        if (!ownRepository.created) {
+            // Found without a branch: the provider generated nothing into it, so the template is
+            // pushed as a duplicate would.
+            return this.duplicate(work, user, options, run);
+        }
+        await this.waitForTargetRepository(
+            work,
+            user,
+            ownRepository.repository.owner,
+            ownRepository.repository.name,
+            options,
+        );
+        return 'fresh';
+    }
+
+    /**
+     * Whether the website setup may lay the template over the repository a create answered: it
+     * made it, or it holds no branch yet. A branch list that fails stops the run: read as "no
+     * branch", it would let the template replace every branch the repository has.
+     */
+    private async isFreshWebsiteRepository(
+        work: Work,
+        workOwnerId: string,
+        ownRepository: OwnWebsiteRepository,
+        run: WebsiteSetupRun,
+    ): Promise<boolean> {
+        if (ownRepository.created) {
+            run.madeRepository = true;
+            return true;
+        }
+        if (run.madeRepository) {
+            return true;
+        }
+        const { owner, name } = ownRepository.repository;
+        const branches = await this.gitFacade.listBranches(owner, name, {
+            userId: workOwnerId,
+            providerId: work.gitProvider,
+            workId: work.id,
+        });
+        return branches.length === 0;
     }
 
     /**
@@ -261,7 +353,7 @@ export class WebsiteGeneratorService {
         work: Work,
         workOwnerId: string,
         create: (name: string) => Promise<GitRepository | null>,
-    ): Promise<GitRepository | null> {
+    ): Promise<OwnWebsiteRepository | null> {
         const target = websiteRepositoryTarget(work);
         const found = await this.createAndCheckTarget(create, target.owner, target.repo);
         if (!found) {
@@ -270,7 +362,7 @@ export class WebsiteGeneratorService {
         }
         if (found.id) {
             await this.recordWebsiteRepository(work, found, false);
-            return found;
+            return { repository: found, created: true };
         }
 
         const decision = await decideExistingWebsiteRepository(
@@ -283,7 +375,7 @@ export class WebsiteGeneratorService {
                     `Work ${work.id}: website repository ${target.fullName}: ${decision.note}`,
                 );
             }
-            return found;
+            return { repository: found, created: false };
         }
         if (decision.action === 'refuse') {
             throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
@@ -308,7 +400,7 @@ export class WebsiteGeneratorService {
             `Work ${work.id}: website repository ${target.fullName} already exists and is not this Work's; created ${made.fullName} instead`,
         );
         await this.recordWebsiteRepository(work, made, true);
-        return made;
+        return { repository: made, created: true };
     }
 
     /** One create call, its answer checked against the name asked for (wrong account → throws). */
@@ -409,29 +501,95 @@ export class WebsiteGeneratorService {
 
         throwIfGenerationCancelled(options.signal);
 
-        if (operation === WebsiteRepositoryCreationMethod.DUPLICATE) {
-            await this.duplicate(work, user, options);
-        } else if (operation === WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE) {
-            try {
-                await this.createUsingTemplate(work, user, options);
-            } catch {
-                throwIfGenerationCancelled(options.signal);
-                await this.duplicate(work, user, options);
-            }
-        } else {
-            await this.duplicate(work, user, options);
+        const found = await this.provision(work, user, operation, options);
+        throwIfGenerationCancelled(options.signal);
+        if (found === 'existing') {
+            await this.keepExistingWebsite(work, user, siteContent, options);
+            return;
         }
 
-        throwIfGenerationCancelled(options.signal);
         await this.syncAllBranchesFromTemplate(work, user, true);
         throwIfGenerationCancelled(options.signal);
         await this.ensureTemplateDefaultBranch(work, workOwner.id);
         // The sync just reset the website to its template: put a content
         // kind's generated content back (nothing to do for a directory).
-        if (siteContent && !('skipped' in siteContent)) {
-            await this.siteContentRenderer.apply(work, user, siteContent, {
-                signal: options.signal,
-            });
+        await this.applySiteContent(work, user, siteContent, options);
+    }
+
+    /** Create the website repository, or find it, and push the template into it when it is fresh. */
+    private async provision(
+        work: Work,
+        user: User,
+        operation: WebsiteRepositoryCreationMethod,
+        options: WebsiteGenerationOptions,
+    ): Promise<WebsiteRepositoryFound> {
+        const run: WebsiteSetupRun = { madeRepository: false };
+        if (operation !== WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE) {
+            return this.duplicate(work, user, options, run);
+        }
+        try {
+            return await this.createUsingTemplate(work, user, options, run);
+        } catch {
+            throwIfGenerationCancelled(options.signal);
+            return this.duplicate(work, user, options, run);
+        }
+    }
+
+    /**
+     * A later run on a website repository that already holds branches. The full setup would
+     * force-push the template over `main`, `stage` and `develop` and delete every other branch,
+     * so it never runs here. With "Update automatically" on, the run takes the update path the
+     * person asked for (the template on those three branches, no other branch deleted); with it
+     * off, nothing is pushed over the repository: only a template branch it lacks is added (a
+     * first run that stopped half way). A content kind's posts are still rendered, on top of what
+     * the repository holds.
+     */
+    private async keepExistingWebsite(
+        work: Work,
+        user: User,
+        siteContent: PreparedSiteContent,
+        options: WebsiteGenerationOptions,
+    ): Promise<void> {
+        const updatesWanted = work.websiteTemplateAutoUpdate === true;
+        if (updatesWanted && this.websiteUpdate) {
+            // The update renders a content kind's posts itself, after the template.
+            await this.websiteUpdate.updateRepository(work, user);
+            return;
+        }
+        if (updatesWanted) {
+            this.logger.warn(
+                `Work ${work.id}: no website update path bound; the website repository is left as it is`,
+            );
+        }
+        const added = await this.branchSyncService.addMissingFromTemplate(work, user);
+        if (added.errors > 0) {
+            this.logger.warn(
+                `Work ${work.id}: ${added.errors} template branch(es) missing from the website repository could not be added`,
+            );
+        }
+        throwIfGenerationCancelled(options.signal);
+        // Not reset first: a site config its owner changed or moved is left as it is.
+        await this.applySiteContent(work, user, siteContent, options, true);
+    }
+
+    private async applySiteContent(
+        work: Work,
+        user: User,
+        siteContent: PreparedSiteContent,
+        options: WebsiteGenerationOptions,
+        leaveUnreadableSiteConfig = false,
+    ): Promise<void> {
+        if (!siteContent || 'skipped' in siteContent) {
+            return;
+        }
+        const result = await this.siteContentRenderer.apply(work, user, siteContent, {
+            signal: options.signal,
+            leaveUnreadableSiteConfig,
+        });
+        const left = result.rendered && result.siteConfigLeft;
+        if (left) {
+            this.logger.warn(`Work ${work.id}: ${left}`);
+            options.onWarning?.(left);
         }
     }
 

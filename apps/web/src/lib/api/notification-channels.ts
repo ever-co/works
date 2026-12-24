@@ -62,6 +62,7 @@ export const notificationChannelsAPI = {
             endpoint: `/notification-channels/${id}/test`,
             data: {},
             wrapInData: false,
+            changesNothing: true,
         });
     },
 };

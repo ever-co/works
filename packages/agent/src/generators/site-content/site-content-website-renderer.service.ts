@@ -31,8 +31,38 @@ import {
 } from './web-template.render';
 
 export type SiteContentRenderResult =
-    | { rendered: true; filesChanged: number; commitSha: string | null }
+    | {
+          rendered: true;
+          filesChanged: number;
+          commitSha: string | null;
+          /** Why the site config was left as it is (see `leaveUnreadableSiteConfig`). */
+          siteConfigLeft?: string;
+      }
     | { rendered: false; reason: SiteContentSkipReason };
+
+/** How `apply` writes into the website repository. */
+export interface SiteContentApplyOptions {
+    signal?: AbortSignal;
+    /**
+     * The website repository was not just reset from its template, so its `site.config.ts` may
+     * have been changed or moved by its owner. One the renderer cannot read is then left as it
+     * is, the posts and pages are still written, and the result says why in `siteConfigLeft`.
+     * Off, such a file fails the render, as a template that does not have it would.
+     */
+    leaveUnreadableSiteConfig?: boolean;
+}
+
+function renderedResult(
+    filesChanged: number,
+    commitSha: string | null,
+    siteConfigLeft: string | null,
+): SiteContentRenderResult {
+    const result: SiteContentRenderResult = { rendered: true, filesChanged, commitSha };
+    if (siteConfigLeft) {
+        result.siteConfigLeft = siteConfigLeft;
+    }
+    return result;
+}
 
 export type SiteContentSkipReason = 'directory-kind' | 'template-not-supported' | 'no-content';
 
@@ -80,11 +110,11 @@ export function buildReadsDataRepository(
  * repository, in the files the `web` template reads.
  *
  * Why after the sync: the website repository is replaced from its template
- * on every generation and every template update (`BranchSyncService`
+ * when a run creates it and on every template update (`BranchSyncService`
  * force-pushes), and the `web` template reads nothing from the data
  * repository. So the data repository holds the content (posts as items,
  * copy in `site.yml`) and this renders it into the template's default
- * branch each time that branch has just been reset.
+ * branch after each run, on top of what that branch holds.
  *
  * Callers {@link prepare} BEFORE the sync and {@link apply} after it, so a
  * broken `site.yml` or post fails the run while the website still shows its
@@ -169,7 +199,7 @@ export class SiteContentWebsiteRendererService {
         work: Work,
         user: User,
         plan: SiteContentRenderPlan,
-        options: { signal?: AbortSignal } = {},
+        options: SiteContentApplyOptions = {},
     ): Promise<SiteContentRenderResult> {
         const { profile, template, site, posts } = plan;
         const workOwner = getWorkOwner(work);
@@ -201,8 +231,13 @@ export class SiteContentWebsiteRendererService {
             );
             throwIfGenerationCancelled(options.signal);
 
+            let siteConfigLeft: string | null = null;
             if (site) {
-                await this.writeSiteConfig(websiteDir, site);
+                siteConfigLeft = await this.writeSiteConfig(
+                    websiteDir,
+                    site,
+                    options.leaveUnreadableSiteConfig === true,
+                );
             } else {
                 this.logger.warn(
                     `Work ${work.id} has no ${SITE_CONTENT_FILE}; only its posts are rendered.`,
@@ -220,7 +255,7 @@ export class SiteContentWebsiteRendererService {
 
             const changes = await this.gitFacade.getStatus(work.gitProvider, websiteDir);
             if (changes.length === 0) {
-                return { rendered: true, filesChanged: 0, commitSha: null };
+                return renderedResult(0, null, siteConfigLeft);
             }
             await this.gitFacade.addAll(work.gitProvider, websiteDir);
             const commitSha = await this.gitFacade.commit(
@@ -235,7 +270,7 @@ export class SiteContentWebsiteRendererService {
                 `Rendered ${profile} content into ${websiteOwner}/${websiteRepo}@${template.branch} ` +
                     `(${changes.length} file(s), ${posts.length} post(s)).`,
             );
-            return { rendered: true, filesChanged: changes.length, commitSha };
+            return renderedResult(changes.length, commitSha, siteConfigLeft);
         } finally {
             await this.gitFacade
                 .removeLocalDir(work.gitProvider, websiteOwner, websiteRepo, checkoutKey)
@@ -305,9 +340,20 @@ export class SiteContentWebsiteRendererService {
         return posts;
     }
 
-    private async writeSiteConfig(websiteDir: string, site: SiteContent): Promise<void> {
+    /**
+     * Write the site's copy into the template's `site.config.ts`. Answers null, or, with
+     * `leaveUnreadable`, the sentence saying why a file it cannot read was left as it is.
+     */
+    private async writeSiteConfig(
+        websiteDir: string,
+        site: SiteContent,
+        leaveUnreadable: boolean,
+    ): Promise<string | null> {
         const file = await confinedPath(websiteDir, WEB_TEMPLATE_SITE_CONFIG_PATH);
-        const source = await fs.readFile(file, 'utf-8');
+        const source = await readSiteConfig(file, leaveUnreadable);
+        if (source === null) {
+            return `${WEB_TEMPLATE_SITE_CONFIG_PATH} is not in the website repository any more, so the site's name and texts were not written; the posts and pages were.`;
+        }
         // An older copy of the template has no `/pages` index: its links are
         // pointed at the home page instead of a 404.
         const pagesIndex = await confinedPath(websiteDir, WEB_TEMPLATE_PAGES_INDEX_PATH)
@@ -316,7 +362,17 @@ export class SiteContentWebsiteRendererService {
                 (stat) => stat.isFile(),
                 () => false,
             );
-        await fs.writeFile(file, renderSiteConfigSource(source, site, { pagesIndex }), 'utf-8');
+        let rendered: string;
+        try {
+            rendered = renderSiteConfigSource(source, site, { pagesIndex });
+        } catch (error) {
+            if (!leaveUnreadable) {
+                throw error;
+            }
+            return `${WEB_TEMPLATE_SITE_CONFIG_PATH} was changed in the website repository, so it was left as it is: the posts and pages were written, the site's name and texts were not.`;
+        }
+        await fs.writeFile(file, rendered, 'utf-8');
+        return null;
     }
 
     /** Replace every Markdown file in one of the template's content folders with `entries`. */
@@ -340,6 +396,19 @@ export class SiteContentWebsiteRendererService {
             await fs.rm(file, { force: true });
             await fs.writeFile(file, render(entry), 'utf-8');
         }
+    }
+}
+
+/** The file's text, or null when it is gone and `missingIsExpected`. */
+async function readSiteConfig(file: string, missingIsExpected: boolean): Promise<string | null> {
+    try {
+        return await fs.readFile(file, 'utf-8');
+    } catch (error) {
+        const missing = (error as NodeJS.ErrnoException).code === 'ENOENT';
+        if (missing && missingIsExpected) {
+            return null;
+        }
+        throw error;
     }
 }
 

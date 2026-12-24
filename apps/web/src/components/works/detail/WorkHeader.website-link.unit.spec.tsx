@@ -1,0 +1,67 @@
+import type { ReactNode } from 'react';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Work } from '@/lib/api/types-only';
+import { WorkHeader } from './WorkHeader';
+
+/** On the page of a comparison the link leads to the same comparison on the published site. */
+
+const nav = vi.hoisted(() => ({ pathname: '/works/w1' }));
+
+vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('@/i18n/navigation', () => ({
+    usePathname: () => nav.pathname,
+    Link: ({ href, children }: { href: string; children: ReactNode }) => (
+        <a href={href} data-testid="website-link">
+            {children}
+        </a>
+    ),
+}));
+vi.mock('@/components/ui/show-datetime', () => ({
+    SHORT_DATE: {},
+    useDateTimeText: () => () => '1 May 2026',
+}));
+vi.mock('./WorkDetailContext', () => ({
+    useWorkDetail: () => ({ repoLinks: null }),
+    useWorkPermissions: () => ({ role: 'owner', canEdit: false }),
+}));
+vi.mock('./WorkAgentsDropdown', () => ({ WorkAgentsDropdown: () => null }));
+vi.mock('./WorkPauseControl', () => ({ WorkPauseControl: () => null }));
+vi.mock('../shared/WorkKindBadge', () => ({ WorkKindBadge: () => null }));
+
+const SITE = 'https://herbs.example.com';
+const work = {
+    id: 'w1',
+    name: 'Herbs',
+    slug: 'herbs',
+    kind: 'default',
+    website: SITE,
+    gitProvider: 'github',
+    createdAt: '2026-05-01T09:00:00.000Z',
+} as unknown as Work;
+
+function websiteLink(pathname: string): string | null {
+    nav.pathname = pathname;
+    render(<WorkHeader work={work} />);
+    return screen.getByTestId('website-link').getAttribute('href');
+}
+
+describe('WorkHeader: the link to the published site', () => {
+    afterEach(cleanup);
+
+    it.each([
+        '/works/w1/generator/comparisons/basil-or-mint',
+        '/org/balcony-club/works/w1/generator/comparisons/basil-or-mint',
+        '/org/comparisons/works/w1/generator/comparisons/basil-or-mint',
+    ])('leads to the comparison on %s', (pathname) => {
+        expect(websiteLink(pathname)).toBe(`${SITE}/comparisons/basil-or-mint`);
+    });
+
+    it.each([
+        '/works/w1/generator/comparisons',
+        '/org/comparisons/works/w1/items',
+        '/works/w1/kb/comparisons/basil-or-mint',
+    ])('leads to the site itself on %s', (pathname) => {
+        expect(websiteLink(pathname)).toBe(SITE);
+    });
+});

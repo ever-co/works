@@ -122,6 +122,13 @@ function harness(options: {
             errors: 0,
             results: [],
         }),
+        addMissingFromTemplate: jest.fn().mockResolvedValue({
+            totalBranches: 1,
+            synced: 0,
+            skipped: 1,
+            errors: 0,
+            results: [],
+        }),
     };
     const resolver = {
         resolve: jest.fn().mockResolvedValue(TEMPLATE),
@@ -204,8 +211,8 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
         expect(branchSync.syncFromTemplate).not.toHaveBeenCalled();
     });
 
-    it('reuses a found repository GitHub answers with the id this Work recorded (a regeneration)', async () => {
-        const { service, gitFacade, works } = harness({
+    it('reuses a found repository GitHub answers with the id this Work recorded (a regeneration), without pushing over its branches', async () => {
+        const { service, gitFacade, branchSync, works } = harness({
             created: [repository('tools-website')],
             identity: { id: '555', fullName: `${ORG}/tools-website` },
             others: ['w-would-not-matter'],
@@ -217,7 +224,10 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
 
         await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
 
-        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+        expect(gitFacade.getRepositoryIdentity).toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+        expect(branchSync.syncFromTemplate).not.toHaveBeenCalled();
+        expect(branchSync.addMissingFromTemplate).toHaveBeenCalledTimes(1);
         expect(works.update).not.toHaveBeenCalled();
     });
 
@@ -291,13 +301,16 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
     });
 
     it('keeps the old behaviour for a Work from before the record when no other Work names the found repository', async () => {
-        const { service, gitFacade, works } = harness({
+        const { service, gitFacade, branchSync, works } = harness({
             created: [repository('tools-website')],
         });
 
         await service.initialize(managedWork(), user, WebsiteRepositoryCreationMethod.DUPLICATE);
 
-        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+        // Reused, not refused; it already holds branches, so nothing is pushed over them.
+        expect(works.findOtherWorksResolvingToRepository).toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+        expect(branchSync.addMissingFromTemplate).toHaveBeenCalledTimes(1);
         // Reused, but nothing recorded: the Work delete will keep it.
         expect(works.update).not.toHaveBeenCalled();
     });
