@@ -15,6 +15,8 @@ interface NumberDraftOptions {
     unit?: string;
     /** The number the field starts with. */
     initial?: number | null;
+    /** What the person typed before the field was taken off the page, shown in place of `initial`. */
+    initialText?: string;
     /** The smallest number the arrow keys reach. */
     min?: number;
     /** The largest number the arrow keys reach. */
@@ -34,6 +36,7 @@ const EVERY_NUMBER = () => true;
 export function useNumberDraft({
     unit = '',
     initial = null,
+    initialText,
     min = -Infinity,
     max = Infinity,
     step = 1,
@@ -55,7 +58,7 @@ export function useNumberDraft({
             },
             limit: staysInside ? inside : undefined,
         },
-        { initial, inputMode, onEdit },
+        { initial, initialText, inputMode, onEdit },
     );
 }
 
