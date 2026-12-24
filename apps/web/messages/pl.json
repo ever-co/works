@@ -14788,7 +14788,7 @@
                 "copyCurl": "Kopiuj przykład",
                 "curlHint": "Podpisany znacznik czasu może różnić się od bieżącego czasu najwyżej o {window} s.",
                 "rotate": "Zmień sekret",
-                "rotateHint": "Obecny sekret przestanie działać po 24-godzinnym okresie przejściowym.",
+                "rotateHint": "Po zmianie stary sekret działa jeszcze przez 24 godziny, a potem przestaje.",
                 "rotateConfirm": "Zmienić sekret podpisu? Stary będzie działać jeszcze przez 24 godziny, a potem przestanie.",
                 "secretWarning": "Skopiuj nowy sekret teraz: nie zobaczysz go ponownie.",
                 "recentFires": "Ostatnie uruchomienia",

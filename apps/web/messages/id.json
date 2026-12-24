@@ -14788,7 +14788,7 @@
                 "copyCurl": "Salin contoh",
                 "curlHint": "Selisih antara stempel waktu bertanda tangan dan waktu saat ini maksimal {window} detik.",
                 "rotate": "Putar rahasia",
-                "rotateHint": "Rahasia saat ini berhenti berfungsi setelah masa tenggang 24 jam.",
+                "rotateHint": "Setelah dirotasi, rahasia yang lama tetap berfungsi selama 24 jam, lalu berhenti.",
                 "rotateConfirm": "Putar rahasia penandatanganan? Rahasia yang lama tetap berfungsi selama 24 jam, lalu berhenti.",
                 "secretWarning": "Salin rahasia baru sekarang, Anda tidak akan bisa melihatnya lagi.",
                 "recentFires": "Pemicuan terakhir",

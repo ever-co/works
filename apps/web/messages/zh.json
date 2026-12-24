@@ -14788,7 +14788,7 @@
                 "copyCurl": "复制示例",
                 "curlHint": "已签名的时间戳必须在 {window} 秒以内。",
                 "rotate": "轮换密钥",
-                "rotateHint": "当前密钥将在 24 小时宽限期结束后失效。",
+                "rotateHint": "轮换后，旧密钥在 24 小时内仍可使用，之后将失效。",
                 "rotateConfirm": "轮换签名密钥？旧密钥在 24 小时内仍可使用，之后将失效。",
                 "secretWarning": "请立即复制新密钥，之后将无法再次查看。",
                 "recentFires": "近期触发记录",

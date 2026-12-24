@@ -14788,7 +14788,7 @@
                 "copyCurl": "Voorbeeld kopiëren",
                 "curlHint": "De ondertekende tijdstempel mag maximaal {window} seconden afwijken van de huidige tijd.",
                 "rotate": "Geheim roteren",
-                "rotateHint": "Het huidige geheim werkt na een overgangsperiode van 24 uur niet meer.",
+                "rotateHint": "Na het roteren blijft het oude geheim nog 24 uur werken en daarna niet meer.",
                 "rotateConfirm": "Het ondertekeningsgeheim roteren? Het oude blijft nog 24 uur werken en daarna niet meer.",
                 "secretWarning": "Kopieer het nieuwe geheim nu: je kunt het later niet meer zien.",
                 "recentFires": "Recente activeringen",

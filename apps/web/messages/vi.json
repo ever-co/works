@@ -14788,7 +14788,7 @@
                 "copyCurl": "Sao chép ví dụ",
                 "curlHint": "Dấu thời gian đã ký phải nằm trong vòng {window} giây.",
                 "rotate": "Xoay khóa bí mật",
-                "rotateHint": "Khóa bí mật hiện tại sẽ ngừng hoạt động sau thời gian ân hạn 24 giờ.",
+                "rotateHint": "Sau khi xoay, khóa bí mật cũ vẫn hoạt động trong 24 giờ, sau đó sẽ ngừng.",
                 "rotateConfirm": "Xoay khóa bí mật dùng để ký? Khóa cũ vẫn hoạt động trong 24 giờ, sau đó sẽ ngừng.",
                 "secretWarning": "Sao chép khóa bí mật mới ngay, bạn sẽ không thể xem lại.",
                 "recentFires": "Các lần kích hoạt gần đây",

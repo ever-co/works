@@ -1339,7 +1339,7 @@
                 "copyCurl": "Copy example",
                 "curlHint": "The signed timestamp must be within {window} seconds.",
                 "rotate": "Rotate secret",
-                "rotateHint": "The current secret stops working after a 24-hour grace period.",
+                "rotateHint": "After a rotation the old secret keeps working for 24 hours, then stops.",
                 "rotateConfirm": "Rotate the signing secret? The old one keeps working for 24 hours, then stops.",
                 "secretWarning": "Copy the new secret now — you won't be able to see it again.",
                 "recentFires": "Recent fires",

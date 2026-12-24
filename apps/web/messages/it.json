@@ -14788,7 +14788,7 @@
                 "copyCurl": "Copia esempio",
                 "curlHint": "Il timestamp firmato non può discostarsi di più di {window} secondi dall’ora attuale.",
                 "rotate": "Ruota segreto",
-                "rotateHint": "Il segreto attuale smette di funzionare dopo un periodo di tolleranza di 24 ore.",
+                "rotateHint": "Dopo la rotazione il segreto precedente continua a funzionare per 24 ore, poi smette.",
                 "rotateConfirm": "Ruotare il segreto di firma? Quello precedente continua a funzionare per 24 ore, poi smette.",
                 "secretWarning": "Copia subito il nuovo segreto: non potrai vederlo di nuovo.",
                 "recentFires": "Attivazioni recenti",

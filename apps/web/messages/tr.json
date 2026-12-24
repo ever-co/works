@@ -14788,7 +14788,7 @@
                 "copyCurl": "Örneği kopyala",
                 "curlHint": "İmzalı zaman damgası ile şu anki saat arasında en fazla {window} saniye fark olabilir.",
                 "rotate": "Gizli anahtarı değiştir",
-                "rotateHint": "Mevcut gizli anahtar, 24 saatlik ek sürenin ardından çalışmayı durdurur.",
+                "rotateHint": "Değiştirdikten sonra eski gizli anahtar 24 saat daha çalışır, sonra durur.",
                 "rotateConfirm": "İmzalama gizli anahtarı değiştirilsin mi? Eskisi 24 saat daha çalışır, sonra durur.",
                 "secretWarning": "Yeni gizli anahtarı şimdi kopyalayın, bir daha göremezsiniz.",
                 "recentFires": "Son tetiklemeler",

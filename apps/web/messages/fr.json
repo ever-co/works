@@ -14818,7 +14818,7 @@
                 "copyCurl": "Copier l’exemple",
                 "curlHint": "L’horodatage signé ne doit pas s’écarter de plus de {window} secondes de l’heure actuelle.",
                 "rotate": "Renouveler le secret",
-                "rotateHint": "Le secret actuel cesse de fonctionner après un délai de grâce de 24 heures.",
+                "rotateHint": "Après un renouvellement, l’ancien secret fonctionne encore pendant 24 heures, puis cesse de fonctionner.",
                 "rotateConfirm": "Renouveler le secret de signature ? L’ancien fonctionne encore pendant 24 heures, puis cesse de fonctionner.",
                 "secretWarning": "Copiez le nouveau secret maintenant : vous ne pourrez plus le voir.",
                 "recentFires": "Déclenchements récents",

@@ -14788,7 +14788,7 @@
                 "copyCurl": "Copiar exemplo",
                 "curlHint": "O horário assinado pode diferir do horário atual em no máximo {window} segundos.",
                 "rotate": "Rotacionar segredo",
-                "rotateHint": "O segredo atual para de funcionar depois de um período de tolerância de 24 horas.",
+                "rotateHint": "Depois da rotação, o segredo antigo continua funcionando por 24 horas e depois para.",
                 "rotateConfirm": "Rotacionar o segredo de assinatura? O antigo continua funcionando por 24 horas e depois para.",
                 "secretWarning": "Copie o novo segredo agora: você não poderá vê-lo novamente.",
                 "recentFires": "Disparos recentes",

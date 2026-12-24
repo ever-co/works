@@ -14818,7 +14818,7 @@
                 "copyCurl": "Beispiel kopieren",
                 "curlHint": "Der signierte Zeitstempel darf höchstens {window} Sekunden von der aktuellen Zeit abweichen.",
                 "rotate": "Geheimnis rotieren",
-                "rotateHint": "Das aktuelle Geheimnis funktioniert nach einer Übergangsfrist von 24 Stunden nicht mehr.",
+                "rotateHint": "Nach dem Rotieren funktioniert das alte Geheimnis noch 24 Stunden, danach nicht mehr.",
                 "rotateConfirm": "Signaturgeheimnis rotieren? Das alte funktioniert noch 24 Stunden, danach nicht mehr.",
                 "secretWarning": "Kopieren Sie das neue Geheimnis jetzt: Sie können es später nicht mehr sehen.",
                 "recentFires": "Letzte Auslösungen",

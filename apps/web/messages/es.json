@@ -14818,7 +14818,7 @@
                 "copyCurl": "Copiar ejemplo",
                 "curlHint": "La marca de tiempo firmada no puede diferir más de {window} segundos de la hora actual.",
                 "rotate": "Rotar secreto",
-                "rotateHint": "El secreto actual deja de funcionar tras un período de gracia de 24 horas.",
+                "rotateHint": "Tras la rotación, el secreto anterior sigue funcionando durante 24 horas y luego deja de hacerlo.",
                 "rotateConfirm": "¿Rotar el secreto de firma? El anterior seguirá funcionando durante 24 horas y luego dejará de hacerlo.",
                 "secretWarning": "Copia el nuevo secreto ahora: no podrás verlo de nuevo.",
                 "recentFires": "Activaciones recientes",

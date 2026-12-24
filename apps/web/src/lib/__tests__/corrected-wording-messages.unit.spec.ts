@@ -28,3 +28,32 @@ describe('the choice of your own database', () => {
         expect(lowerCase(locale, 'onboarding.setup.cards.db.custom.description')).toContain(page);
     });
 });
+
+describe('the hint beside the button that rotates a trigger secret', () => {
+    it.each([
+        ['ar', 'القديم'],
+        ['bg', 'старият'],
+        ['de', 'alte'],
+        ['en', 'old'],
+        ['es', 'anterior'],
+        ['fr', 'ancien'],
+        ['he', 'הישן'],
+        ['hi', 'पुराना'],
+        ['id', 'yang lama'],
+        ['it', 'precedente'],
+        ['ja', '古い'],
+        ['ko', '이전'],
+        ['nl', 'oude'],
+        ['pl', 'stary'],
+        ['pt', 'antigo'],
+        ['ru', 'старый'],
+        ['th', 'เดิม'],
+        ['tr', 'eski'],
+        ['uk', 'старий'],
+        ['vi', 'cũ'],
+        ['zh', '旧'],
+    ])('speaks of the old secret, as the question behind the button does, in %s', (locale, old) => {
+        expect(lowerCase(locale, 'dashboard.taskTriggers.detail.rotateConfirm')).toContain(old);
+        expect(lowerCase(locale, 'dashboard.taskTriggers.detail.rotateHint')).toContain(old);
+    });
+});
