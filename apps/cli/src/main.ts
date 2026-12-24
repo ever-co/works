@@ -22,7 +22,10 @@ program
     .name(PROGRAM_NAME)
     .description('Ever Works CLI - Open Work Builder Platform')
     .version(packageJson.version)
-    .addHelpText('after', '\n`ever-works ...` and `ever works ...` do the same.');
+    .addHelpText(
+        'after',
+        '\n`ever-works ...` does the same, and so does `ever works ...` with the Ever CLI installed.',
+    );
 
 // commands
 program.addCommand(authCommand);

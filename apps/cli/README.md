@@ -8,7 +8,7 @@ The command-line interface for Ever Works - Open Work Builder Platform.
 npm install -g ever-works-cli
 ```
 
-Requires Node.js 20 or later. The package installs one program under two names, `works` and `ever-works`. With the [Ever CLI](https://github.com/ever-co/cli) installed, `ever works ...` does the same. This page writes the short form.
+Requires Node.js 20 or later. The package installs one program under two names, `works` and `ever-works`. This page writes the short form. `ever works ...` does the same with an [Ever CLI](https://github.com/ever-co/cli) that forwards to product command lines (`ever-cli` 0.0.13 on npm does not yet).
 
 ## Usage
 

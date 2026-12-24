@@ -52,7 +52,7 @@ npm install -g ever-works-cli
 works --help
 ```
 
-This guide writes `works ...`; `ever-works ...` does the same, and so does `ever works ...` when the [Ever CLI](https://github.com/ever-co/cli) is installed. Version `0.1.5` installs only `ever-works`: the short name comes with the version after it.
+This guide writes `works ...`; `ever-works ...` does the same, and so does `ever works ...` with an [Ever CLI](https://github.com/ever-co/cli) that forwards to product command lines (`ever-cli` 0.0.13 on npm does not yet). Version `0.1.5` installs only `ever-works`: the short name comes with the version after it.
 
 Or run it without installing:
 

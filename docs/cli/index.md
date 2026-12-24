@@ -35,7 +35,7 @@ You can install the CLI globally using npm:
 npm install -g ever-works-cli
 ```
 
-This installs `works` and `ever-works`, two names for the same program. These pages write `works ...`; `ever-works ...` does the same, and so does `ever works ...` when the [Ever CLI](https://github.com/ever-co/cli) is installed. Version `0.1.5` installs only `ever-works`: the short name comes with the version after it.
+This installs `works` and `ever-works`, two names for the same program. These pages write `works ...`; `ever-works ...` does the same, and so does `ever works ...` with an [Ever CLI](https://github.com/ever-co/cli) that forwards to product command lines (`ever-cli` 0.0.13 on npm does not yet). Version `0.1.5` installs only `ever-works`: the short name comes with the version after it.
 
 Or run it directly via npx:
 
@@ -75,7 +75,7 @@ Commands:
   kb                  Knowledge Base commands (list, get, upload, lock, unlock)
   help [command]      display help for command
 
-`ever-works ...` and `ever works ...` do the same.
+`ever-works ...` does the same, and so does `ever works ...` with the Ever CLI installed.
 ```
 
 Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
