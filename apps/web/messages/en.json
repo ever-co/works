@@ -8531,7 +8531,8 @@
                         "notConfigured": "not configured"
                     },
                     "providers": {
-                        "title": "Active providers for next run"
+                        "title": "Active providers for next run",
+                        "sessionBudget": "Budget per session: {amount}"
                     },
                     "billing": {
                         "subscription": "Subscription",

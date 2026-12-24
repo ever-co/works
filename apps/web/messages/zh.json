@@ -8033,7 +8033,8 @@
                         "notConfigured": "未配置"
                     },
                     "providers": {
-                        "title": "下次运行的活动提供程序"
+                        "title": "下次运行的活动提供程序",
+                        "sessionBudget": "每个会话的预算：{amount}"
                     },
                     "billing": {
                         "subscription": "订阅",

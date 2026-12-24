@@ -8033,7 +8033,8 @@
                         "notConfigured": "tidak dikonfigurasi"
                     },
                     "providers": {
-                        "title": "Penyedia aktif untuk pelaksanaan berikutnya"
+                        "title": "Penyedia aktif untuk pelaksanaan berikutnya",
+                        "sessionBudget": "Anggaran per sesi: {amount}"
                     },
                     "billing": {
                         "subscription": "Langganan",

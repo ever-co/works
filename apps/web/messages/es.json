@@ -8274,7 +8274,8 @@
                         "notConfigured": "no configurado"
                     },
                     "providers": {
-                        "title": "Proveedores activos para la próxima ejecución"
+                        "title": "Proveedores activos para la próxima ejecución",
+                        "sessionBudget": "Presupuesto por sesión: {amount}"
                     },
                     "billing": {
                         "subscription": "Suscripción",
