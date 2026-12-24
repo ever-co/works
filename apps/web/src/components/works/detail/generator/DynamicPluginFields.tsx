@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl';
 import type { FormFieldDefinition, FormFieldGroup } from '@/lib/api/types-only';
 import { useState, useCallback, useMemo } from 'react';
 import { isFieldShown } from './field-conditions';
-import { numberStep } from './number-step';
+import { GeneratorNumberField } from './GeneratorNumberField';
 
 interface DynamicPluginFieldsProps {
     fields: FormFieldDefinition[];
@@ -91,21 +91,11 @@ export function DynamicPluginFields({
 
                 case 'number':
                     return (
-                        <Input
+                        <GeneratorNumberField
                             key={field.name}
-                            label={field.label}
-                            type="number"
-                            value={value !== undefined ? String(value) : ''}
-                            onChange={(e) =>
-                                handleFieldChange(field.name, parseFloat(e.target.value) || 0)
-                            }
-                            placeholder={field.placeholder}
-                            helperText={field.description}
-                            required={field.validation?.required}
-                            variant="form"
-                            min={field.validation?.min?.toString()}
-                            max={field.validation?.max?.toString()}
-                            step={numberStep(field)}
+                            field={field}
+                            value={values[field.name]}
+                            onChange={(number) => handleFieldChange(field.name, number)}
                         />
                     );
 
