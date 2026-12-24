@@ -25,6 +25,9 @@ describe('WorkTaxonomyService', () => {
         saveCategories: jest.Mock;
         saveTags: jest.Mock;
         saveCollections: jest.Mock;
+        changeCategories: jest.Mock;
+        changeTags: jest.Mock;
+        changeCollections: jest.Mock;
     };
     let ownershipService: {
         ensureAccess: jest.Mock;
@@ -68,6 +71,47 @@ describe('WorkTaxonomyService', () => {
         ...overrides,
     });
 
+    /**
+     * A list change of the data service, as its checkout answers it here: the change gets the list
+     * `getCategoriesTags` reads, and the list it answers is saved with `save`.
+     */
+    const changeThrough = (
+        list: 'categories' | 'tags' | 'collections',
+        save: 'saveCategories' | 'saveTags' | 'saveCollections',
+    ) =>
+        jest.fn(
+            async (
+                work: Work,
+                user: User,
+                change: (entries: unknown[]) => { entries: unknown[]; result: unknown },
+            ) => {
+                const lists = await dataGenerator.getCategoriesTags(work, user);
+                const changed = change(lists[list]);
+                await dataGenerator[save](work, user, changed.entries);
+                return changed.result;
+            },
+        );
+
+    /**
+     * Let `changer` answer its change on `entries`, as the data repository's checkout holds them
+     * when the change is saved, and give back what the change wrote.
+     */
+    const holdInCheckout = (changer: jest.Mock, entries: unknown[]) => {
+        let written: unknown[] = [];
+        changer.mockImplementation(
+            async (
+                _work: Work,
+                _user: User,
+                change: (list: unknown[]) => { entries: unknown[]; result: unknown },
+            ) => {
+                const changed = change(structuredClone(entries));
+                written = changed.entries;
+                return changed.result;
+            },
+        );
+        return () => written;
+    };
+
     beforeEach(() => {
         dataGenerator = {
             getCategoriesTags: jest.fn().mockResolvedValue({
@@ -78,6 +122,9 @@ describe('WorkTaxonomyService', () => {
             saveCategories: jest.fn().mockResolvedValue(undefined),
             saveTags: jest.fn().mockResolvedValue(undefined),
             saveCollections: jest.fn().mockResolvedValue(undefined),
+            changeCategories: changeThrough('categories', 'saveCategories'),
+            changeTags: changeThrough('tags', 'saveTags'),
+            changeCollections: changeThrough('collections', 'saveCollections'),
         };
         ownershipService = {
             ensureAccess: jest.fn().mockResolvedValue({ work: buildWork() }),
@@ -722,6 +769,68 @@ describe('WorkTaxonomyService', () => {
             });
 
             await expect(service.getTags('w-1', 'u-1')).resolves.toEqual([]);
+        });
+    });
+
+    describe('a category change on the list the data repository holds when it is saved', () => {
+        const coasts = buildCategory({ id: 'coasts', name: 'Coasts' });
+
+        it('adds the category next to one somebody else added meanwhile', async () => {
+            const written = holdInCheckout(dataGenerator.changeCategories, [coasts]);
+
+            await service.createCategory('w-1', { name: 'Maps' } as any, 'u-1');
+
+            expect(written()).toEqual([
+                coasts,
+                expect.objectContaining({ id: 'maps', name: 'Maps' }),
+            ]);
+            expect(dataGenerator.getCategoriesTags).not.toHaveBeenCalled();
+        });
+
+        it('refuses a name that list already has', async () => {
+            holdInCheckout(dataGenerator.changeCategories, [
+                buildCategory({ id: 'maps', name: 'Maps' }),
+            ]);
+
+            await expect(
+                service.createCategory('w-1', { name: 'maps' } as any, 'u-1'),
+            ).rejects.toBeInstanceOf(BadRequestException);
+        });
+
+        it('renames the category in that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeCategories, [
+                buildCategory(),
+                coasts,
+            ]);
+
+            const result = await service.updateCategory(
+                'w-1',
+                'cat-1',
+                { name: 'Renamed' } as any,
+                'u-1',
+            );
+
+            expect(result.category.name).toBe('Renamed');
+            expect(written()).toEqual([buildCategory({ name: 'Renamed' }), coasts]);
+        });
+
+        it('answers that the category is gone when that list no longer has it', async () => {
+            holdInCheckout(dataGenerator.changeCategories, [coasts]);
+
+            await expect(
+                service.updateCategory('w-1', 'cat-1', { name: 'Renamed' } as any, 'u-1'),
+            ).rejects.toBeInstanceOf(NotFoundException);
+        });
+
+        it('removes the category from that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeCategories, [
+                buildCategory(),
+                coasts,
+            ]);
+
+            await service.deleteCategory('w-1', 'cat-1', 'u-1');
+
+            expect(written()).toEqual([coasts]);
         });
     });
 
