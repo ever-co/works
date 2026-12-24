@@ -32,6 +32,8 @@ import { ApiResponseError, serverFetch, serverMutation } from './server-api';
 
 const TRY_AGAIN = rawText('pl', 'api.errors.noAnswer');
 const LOOK_FIRST = rawText('pl', 'api.errors.noAnswerToChange');
+const FAILED = rawText('pl', 'api.errors.serverFailed');
+const FAILED_LOOK_FIRST = rawText('pl', 'api.errors.serverFailedToChange');
 
 const lostConnection = () => new TypeError('fetch failed');
 const timeLimit = () =>
@@ -105,7 +107,107 @@ describe('serverFetch without an answer', () => {
     });
 });
 
+describe('serverFetch with an answer that gives no reason', () => {
+    const unexpected = () =>
+        Response.json({ statusCode: 500, message: 'Internal server error' }, { status: 500 });
+    const gatewayPage = (status: number) =>
+        new Response('<html><h1>nginx</h1></html>', { status, statusText: 'Bad Gateway' });
+
+    it('says in the page language that the server failed', async () => {
+        fetchMock.mockResolvedValue(unexpected());
+
+        const error = await errorOf(serverFetch('/goals'));
+
+        expect(error).toBeInstanceOf(ApiResponseError);
+        expect(error).toMatchObject({ message: FAILED, statusCode: 500 });
+    });
+
+    it('asks to look for the change first after a change that failed', async () => {
+        fetchMock.mockResolvedValue(unexpected());
+
+        await expect(serverFetch('/goals/1', { method: 'PATCH' })).rejects.toThrow(
+            FAILED_LOOK_FIRST,
+        );
+    });
+
+    it('asks to try again after a POST that changes nothing', async () => {
+        fetchMock.mockResolvedValue(unexpected());
+        const request = serverFetch('/auth/login', { method: 'POST', changesNothing: true });
+
+        await expect(request).rejects.toThrow(FAILED);
+    });
+
+    it.each([502, 503, 504])(
+        'says after the page of a gateway (%i) that no answer came',
+        async (status) => {
+            fetchMock.mockImplementation(async () => gatewayPage(status));
+
+            await expect(serverFetch('/goals')).rejects.toMatchObject({
+                message: TRY_AGAIN,
+                statusCode: status,
+            });
+            await expect(serverFetch('/goals/1', { method: 'DELETE' })).rejects.toThrow(LOOK_FIRST);
+        },
+    );
+
+    it.each([
+        [502, 'Bad Gateway'],
+        [503, 'Service Unavailable'],
+        [504, 'Gateway Timeout'],
+    ])('takes the usual text of %i for no reason', async (status, message) => {
+        fetchMock.mockResolvedValue(Response.json({ statusCode: status, message }, { status }));
+
+        await expect(serverFetch('/goals')).rejects.toThrow(TRY_AGAIN);
+    });
+
+    it('keeps the original text for the code and in the log', async () => {
+        fetchMock.mockResolvedValue(unexpected());
+
+        const error = await errorOf(serverFetch('/goals'));
+
+        expect(error).toMatchObject({
+            cause: { message: 'Internal server error', statusCode: 500 },
+            details: { message: 'Internal server error' },
+        });
+        expect(logged).toHaveBeenCalledWith(
+            'API Error:',
+            expect.objectContaining({ message: 'Internal server error' }),
+        );
+    });
+
+    it('writes the status of a gateway page to the log', async () => {
+        fetchMock.mockResolvedValue(gatewayPage(502));
+
+        await errorOf(serverFetch('/goals'));
+
+        expect(logged).toHaveBeenCalledWith(
+            'API Error:',
+            expect.objectContaining({ statusCode: 502, message: expect.stringContaining('502') }),
+        );
+    });
+});
+
 describe('serverFetch with another failure', () => {
+    it.each([
+        [500, { message: 'The import stopped at row 12' }],
+        [502, { message: 'GitHub is not reachable' }],
+        [503, { message: 'The demo is full' }],
+        [400, { message: 'Internal server error' }],
+    ])('keeps the reason of an answer with status %i', async (status, answer) => {
+        fetchMock.mockResolvedValue(Response.json(answer, { status }));
+
+        await expect(serverFetch('/goals', { method: 'POST' })).rejects.toThrow(answer.message);
+    });
+
+    it('leaves a 503 with a code to the code that knows it', async () => {
+        fetchMock.mockResolvedValue(Response.json({ code: 'NOT_CONFIGURED' }, { status: 503 }));
+
+        const error = await errorOf(serverFetch('/goals'));
+
+        expect(error).toMatchObject({ code: 'NOT_CONFIGURED', statusCode: 503 });
+        expect(error).toHaveProperty('message', expect.stringContaining('503'));
+    });
+
     it('shows the reason the API gives', async () => {
         fetchMock.mockResolvedValue(Response.json({ message: 'Goal is locked' }, { status: 409 }));
 
