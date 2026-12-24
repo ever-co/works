@@ -50,7 +50,7 @@ const WITHHELD_WORDS: Record<KbWithheldReason, string> = {
     replaced: 'was replaced by a merged document',
 };
 
-const WORDS: OwnWorkWords = {
+export const KB_DOCUMENT_WORDS: OwnWorkWords = {
     nothingThere: 'are no documents to read',
     readsNothing: 'reads no documents',
     notRead: 'documents of your Work were not read',
@@ -168,7 +168,7 @@ export function createGetKbDocumentTool(
             required: [],
         },
         invoke: async (args) => {
-            const { workId, refusal } = ownWorkOf(run, WORDS);
+            const { workId, refusal } = ownWorkOf(run, KB_DOCUMENT_WORDS);
             if (refusal !== null) return { error: refusal };
             if (!reader) {
                 return { error: 'The Knowledge base is not connected here, so nothing was read.' };
