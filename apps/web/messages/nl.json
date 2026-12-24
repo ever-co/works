@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Deze run is al afgelopen: start een nieuwe run om door te gaan.",
                     "interrupt": "Onderbreken",
                     "cancel": "Annuleren",
+                    "controlFailed": "Dat is niet gelukt. Controleer of deze run nog loopt en probeer het opnieuw.",
                     "runBy": "Uitgevoerd door {agent}",
                     "receiptHeading": "Bon"
                 },

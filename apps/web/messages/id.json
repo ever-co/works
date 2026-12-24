@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Eksekusi ini sudah selesai. Mulai eksekusi baru untuk melanjutkan.",
                     "interrupt": "Interupsi",
                     "cancel": "Batalkan",
+                    "controlFailed": "Itu tidak berhasil. Periksa apakah eksekusi ini masih berjalan, lalu coba lagi.",
                     "runBy": "Dijalankan oleh {agent}",
                     "receiptHeading": "Tanda terima"
                 },

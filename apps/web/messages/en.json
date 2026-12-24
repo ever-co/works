@@ -2568,6 +2568,7 @@
                     "steerNewRun": "This run already finished — start a new run to continue.",
                     "interrupt": "Interrupt",
                     "cancel": "Cancel",
+                    "controlFailed": "That didn't work. Check whether this run is still going, then try again.",
                     "runBy": "Run by {agent}",
                     "receiptHeading": "Receipt"
                 },

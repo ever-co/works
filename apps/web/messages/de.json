@@ -2349,6 +2349,7 @@
                     "steerNewRun": "Diese Ausführung ist bereits beendet: Starten Sie eine neue, um fortzufahren.",
                     "interrupt": "Unterbrechen",
                     "cancel": "Abbrechen",
+                    "controlFailed": "Das hat nicht geklappt. Prüfen Sie, ob diese Ausführung noch läuft, und versuchen Sie es erneut.",
                     "runBy": "Ausgeführt von {agent}",
                     "receiptHeading": "Beleg"
                 },

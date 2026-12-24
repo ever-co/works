@@ -2318,6 +2318,7 @@
                     "steerNewRun": "To uruchomienie już się zakończyło: rozpocznij nowe, aby kontynuować.",
                     "interrupt": "Przerwij",
                     "cancel": "Anuluj",
+                    "controlFailed": "To się nie udało. Sprawdź, czy to uruchomienie nadal trwa, i spróbuj ponownie.",
                     "runBy": "Uruchomienie agenta {agent}",
                     "receiptHeading": "Potwierdzenie"
                 },

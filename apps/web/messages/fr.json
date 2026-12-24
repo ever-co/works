@@ -2349,6 +2349,7 @@
                     "steerNewRun": "Cette exécution est déjà terminée : lancez-en une nouvelle pour continuer.",
                     "interrupt": "Interrompre",
                     "cancel": "Annuler",
+                    "controlFailed": "L'action n'a pas abouti. Vérifiez si cette exécution est toujours en cours, puis réessayez.",
                     "runBy": "Exécutée par {agent}",
                     "receiptHeading": "Reçu"
                 },
