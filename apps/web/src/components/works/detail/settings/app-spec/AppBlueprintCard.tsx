@@ -205,7 +205,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                         {matchChip && (
                             <span
                                 data-testid="app-blueprint-match"
-                                className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-800"
+                                className="ms-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs dark:bg-gray-800"
                             >
                                 {matchChip}
                             </span>
@@ -288,7 +288,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                         </span>
                     )}
                     {canEdit && (
-                        <span className="ml-auto flex gap-2">
+                        <span className="ms-auto flex gap-2">
                             <Button
                                 size="sm"
                                 disabled={busy || running}
@@ -344,7 +344,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                                   })}
                         </a>
                         {proposal.breaking && (
-                            <span className="ml-2 text-xs font-medium">{t('breaking')}</span>
+                            <span className="ms-2 text-xs font-medium">{t('breaking')}</span>
                         )}
                     </p>
                     {proposal.baseKnown === false && <p>{t('baseUnknown')}</p>}
@@ -353,7 +353,7 @@ export function AppBlueprintCard({ workId, state, canEdit, onStateChange }: AppB
                             <p data-testid="app-blueprint-conflict-count">
                                 {t('conflicts', { count: proposal.conflictCount ?? 0 })}
                             </p>
-                            <ul className="list-disc pl-5" data-testid="app-blueprint-conflicts">
+                            <ul className="list-disc ps-5" data-testid="app-blueprint-conflicts">
                                 {(proposal.conflicts ?? []).map((conflict) => (
                                     <li key={conflict.path}>
                                         <code>{conflict.path}</code>

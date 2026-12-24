@@ -133,7 +133,7 @@ export function DangerZone({ user }: DangerZoneProps) {
                                         <p className="text-xs font-semibold text-danger mb-2">
                                             {t('delete.confirmTitle')}
                                         </p>
-                                        <ul className="text-xs text-text-muted dark:text-text-muted-dark space-y-1 pl-4 list-disc">
+                                        <ul className="text-xs text-text-muted dark:text-text-muted-dark space-y-1 ps-4 list-disc">
                                             <li>{t('delete.confirmItems.0')}</li>
                                             <li>{t('delete.confirmItems.1')}</li>
                                             <li>{t('delete.confirmItems.2')}</li>

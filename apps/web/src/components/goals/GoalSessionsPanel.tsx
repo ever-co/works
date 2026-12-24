@@ -74,7 +74,7 @@ export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
                                 >
                                     {session.taskSlug}
                                 </Link>
-                                <span className="ml-2 text-text-muted dark:text-text-muted-dark">
+                                <span className="ms-2 text-text-muted dark:text-text-muted-dark">
                                     {session.taskTitle}
                                 </span>
                             </td>

@@ -5588,7 +5588,7 @@
                 "placementDescription": "مكان الوصول إلى تطبيقات Ever الأخرى. يُطبَّق على هذا المتصفح فقط.",
                 "placementSidebar": "الشريط الجانبي",
                 "placementHeader": "الشريط العلوي",
-                "placementRail": "الشريط الأيسر",
+                "placementRail": "الشريط الأيمن",
                 "placementSaveFailed": "لم يحفظ هذا المتصفح الاختيار. حاول مرة أخرى."
             },
             "githubApp": {

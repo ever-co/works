@@ -418,7 +418,7 @@ function GlobalCapForm({
                     type="button"
                     onClick={handleSave}
                     disabled={disabled}
-                    className="ml-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
+                    className="ms-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
                 >
                     {existing ? tGlobal('saveButton') : tGlobal('createButton')}
                 </button>
@@ -840,7 +840,7 @@ function PluginBudgetForm({
                         type="button"
                         onClick={handleAdd}
                         disabled={disabled}
-                        className="ml-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
+                        className="ms-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
                     >
                         <Plus className="w-4 h-4" /> {tPlugin('addButton')}
                     </button>

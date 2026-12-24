@@ -145,7 +145,7 @@ export function BuildIdeaDialog({ idea, open, onOpenChange, onQueued }: BuildIde
         <Dialog open={open} onOpenChange={changeOpen}>
             <DialogContent className="max-w-lg p-5">
                 <DialogClose onClose={close} />
-                <DialogHeader className="mb-4 pr-8">
+                <DialogHeader className="mb-4 pe-8">
                     <DialogTitle className="text-sm font-semibold text-text dark:text-text-dark">
                         {t('title')}
                     </DialogTitle>

@@ -73,7 +73,7 @@ function DetailPanel({ details }: { details: Record<string, unknown> }) {
                     key={key}
                     className="grid grid-cols-[160px_1fr] items-start bg-card dark:bg-transparent hover:bg-muted/20 dark:hover:bg-muted/10 transition-colors"
                 >
-                    <div className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark border-r border-border dark:border-border-dark bg-muted/30 dark:bg-muted/10 self-stretch flex items-start">
+                    <div className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark border-e border-border dark:border-border-dark bg-muted/30 dark:bg-muted/10 self-stretch flex items-start">
                         {key.replace(/_/g, ' ')}
                     </div>
                     <div className="px-3 py-2.5 text-xs text-text dark:text-text-dark min-w-0">
@@ -191,7 +191,7 @@ export function ActivityDetailModal({ entry, onClose, onStopRequested }: Activit
                 <DialogClose onClose={onClose} />
 
                 {/* Header */}
-                <div className="flex items-start gap-3 pr-6 mb-4">
+                <div className="flex items-start gap-3 pe-6 mb-4">
                     <div className="flex-1 min-w-0 space-y-2">
                         <DialogTitle className="text-base font-semibold text-text dark:text-text-dark leading-tight">
                             {t('detail.title')}

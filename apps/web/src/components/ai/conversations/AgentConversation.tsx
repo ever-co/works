@@ -150,7 +150,7 @@ export function AgentConversation() {
                 <div ref={contentRef} className="space-y-3 px-4 py-3">
                     {outbox.loadState === 'loading' && rows.length === 0 ? (
                         <div className="space-y-2" aria-hidden="true">
-                            <div className="ml-auto h-8 w-2/3 animate-pulse rounded-lg bg-surface-secondary dark:bg-white/5" />
+                            <div className="ms-auto h-8 w-2/3 animate-pulse rounded-lg bg-surface-secondary dark:bg-white/5" />
                             <div className="h-12 w-3/4 animate-pulse rounded-lg bg-surface-secondary dark:bg-white/5" />
                         </div>
                     ) : outbox.loadState === 'error' && rows.length === 0 ? (

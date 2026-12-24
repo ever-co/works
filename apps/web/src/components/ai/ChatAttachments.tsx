@@ -300,7 +300,7 @@ export function ChatAttachmentChips({
                                 aria-label={t('remove')}
                                 data-testid="chat-attachment-remove"
                                 onClick={() => onRemove(item.localId)}
-                                className="ml-0.5 shrink-0 rounded hover:text-text dark:hover:text-white"
+                                className="ms-0.5 shrink-0 rounded hover:text-text dark:hover:text-white"
                             >
                                 <X className="h-3 w-3" />
                             </button>

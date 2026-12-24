@@ -465,7 +465,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                             {t('about')}
                         </h2>
                     </div>
-                    <div className="py-10 pl-12 pr-24">
+                    <div className="py-10 ps-12 pe-24">
                         <PluginReadme content={plugin.readme} />
                     </div>
                 </div>

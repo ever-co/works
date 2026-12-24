@@ -282,7 +282,7 @@ export function EnvironmentsSettings({
                         </DialogTitle>
                     </DialogHeader>
                     {editor ? (
-                        <div className="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
+                        <div className="space-y-4 max-h-[65vh] overflow-y-auto pe-1">
                             <Input
                                 label={t('fields.name')}
                                 value={editor.name}
@@ -320,6 +320,7 @@ export function EnvironmentsSettings({
                             <Textarea
                                 label={t('fields.pipPackages')}
                                 rows={3}
+                                dir="ltr"
                                 value={editor.pipPackages}
                                 onChange={(e) =>
                                     setEditor({ ...editor, pipPackages: e.target.value })
@@ -333,6 +334,7 @@ export function EnvironmentsSettings({
                             <Textarea
                                 label={t('fields.npmPackages')}
                                 rows={3}
+                                dir="ltr"
                                 value={editor.npmPackages}
                                 onChange={(e) =>
                                     setEditor({ ...editor, npmPackages: e.target.value })
@@ -375,6 +377,7 @@ export function EnvironmentsSettings({
                                     <Textarea
                                         label={t('fields.allowedHosts')}
                                         rows={4}
+                                        dir="ltr"
                                         value={editor.allowedHosts}
                                         onChange={(e) =>
                                             setEditor({ ...editor, allowedHosts: e.target.value })

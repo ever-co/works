@@ -159,7 +159,7 @@ export function RunReceiptView({
                                         <span className="font-medium text-text dark:text-text-dark">
                                             {usageName(line.capability)}
                                         </span>
-                                        <span className="ml-2 font-mono text-text-muted">
+                                        <span className="ms-2 font-mono text-text-muted">
                                             {line.modelId ?? t('noModel')}
                                         </span>
                                     </span>

@@ -86,7 +86,7 @@ export function KbInheritedOverrideButton({
                 data-testid="kb-inherited-override-cta"
                 data-busy={isPending ? 'true' : undefined}
                 className={cn(
-                    'ml-auto rounded-md px-3 py-1 text-xs font-medium',
+                    'ms-auto rounded-md px-3 py-1 text-xs font-medium',
                     'bg-amber-500/20 dark:bg-amber-400/20',
                     'text-amber-900 dark:text-amber-100',
                     'border border-amber-500/40 dark:border-amber-400/40',

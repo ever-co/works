@@ -92,7 +92,7 @@ function LogLine({ log }: { log: GenerationStepLog }) {
             <span className={cn('shrink-0 w-22.5 truncate', sourceColor)}>[{log.source}]</span>
             <span className={cn('flex-1 break-all', levelColor)}>{log.message}</span>
             {log.durationMs != null && (
-                <span className="shrink-0 ml-2 text-slate-600">
+                <span className="shrink-0 ms-2 text-slate-600">
                     {unitText(log.durationMs, 'millisecond')}
                 </span>
             )}
@@ -130,7 +130,7 @@ export function TerminalLogViewer({
                     <span className="h-2 w-2 rounded-full bg-emerald-400/60" />
                 </div>
                 {title && (
-                    <span className="text-[10px] font-medium text-text-muted dark:text-text-muted-dark uppercase tracking-wider ml-1">
+                    <span className="text-[10px] font-medium text-text-muted dark:text-text-muted-dark uppercase tracking-wider ms-1">
                         {title}
                     </span>
                 )}
