@@ -11,7 +11,7 @@ export const submitItemCommand = new Command('submit-item')
     .description('Submit an item to a work')
     .option(
         '--replace-existing',
-        'write over the item that already has this slug, instead of adding a second one',
+        'write over the whole item that already has this slug, instead of adding a second one',
     )
     .action(async (options: { replaceExisting?: boolean }) => {
         try {

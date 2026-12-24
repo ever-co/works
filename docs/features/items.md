@@ -236,15 +236,15 @@ Two practical consequences: give a hand-written item a slug the generator is unl
 
 The [MCP server](./mcp-server.md) exposes the item routes as tools, so an agent or an MCP-capable editor can manage items directly:
 
-| Tool                   | Endpoint behind it                   | What it does                                                                                                                        |
-| ---------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `get_work_items`       | `GET /api/works/:id/items`           | Returns every item in the Work.                                                                                                     |
-| `submit_item`          | `POST /api/works/:id/submit-item`    | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the item that has the slug. |
-| `update_item`          | `POST /api/works/:id/update-item`    | Updates one item's `featured`, `order`, `source_url` or `markdown`.                                                                 |
-| `remove_item`          | `POST /api/works/:id/remove-item`    | Removes one item by `item_slug`, with an optional `reason`.                                                                         |
-| `extract_item_details` | `POST /api/extract-item-details`     | The **Retrieve** button: AI-extracts item fields from a URL.                                                                        |
-| `update_items`         | `POST /api/works/:id/update`         | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                      |
-| `get_categories_tags`  | `GET /api/works/:id/categories-tags` | Reads the Work's taxonomy.                                                                                                          |
+| Tool                   | Endpoint behind it                   | What it does                                                                                                                                                   |
+| ---------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_work_items`       | `GET /api/works/:id/items`           | Returns every item in the Work.                                                                                                                                |
+| `submit_item`          | `POST /api/works/:id/submit-item`    | Adds one item, with the same payload as the Add Item form. With `replace_existing: true` it writes over the whole item that has the slug, so send every field. |
+| `update_item`          | `POST /api/works/:id/update-item`    | Updates one item's `featured`, `order`, `source_url` or `markdown`.                                                                                            |
+| `remove_item`          | `POST /api/works/:id/remove-item`    | Removes one item by `item_slug`, with an optional `reason`.                                                                                                    |
+| `extract_item_details` | `POST /api/extract-item-details`     | The **Retrieve** button: AI-extracts item fields from a URL.                                                                                                   |
+| `update_items`         | `POST /api/works/:id/update`         | Starts an **AI update run** over the Work's existing items — not a batch edit.                                                                                 |
+| `get_categories_tags`  | `GET /api/works/:id/categories-tags` | Reads the Work's taxonomy.                                                                                                                                     |
 
 Taxonomy writes and the import/export routes are not exposed as MCP tools — use the dashboard or the REST API for those.
 

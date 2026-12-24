@@ -119,7 +119,7 @@ export class SubmitItemDto implements ISubmitItemDto {
 
     @ApiPropertyOptional({
         description:
-            'Set to true to change an item that exists: the item with this slug (or with the slug made from the name) is written over. Without it, a new item never replaces another one and gets the next free slug, for example `atlas-2`.',
+            'Set to true to change an item that exists: the item with this slug (or with the slug made from the name) is written over. Send the complete item: what you leave out, such as tags, images or the article, is removed. Without it, a new item never replaces another one and gets the next free slug, for example `atlas-2`.',
         default: false,
     })
     @IsOptional()
