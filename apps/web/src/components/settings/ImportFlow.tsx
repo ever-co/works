@@ -12,6 +12,7 @@ import { applyPull } from '@/app/actions/account-transfer';
 import { applyAccountImport, previewAccountImport } from '@/lib/account/account-import.client';
 import { anyImportSkipped, importPreviewCounts } from '@/lib/account/import-preview-counts';
 import { importResultCounts } from '@/lib/account/import-result-counts';
+import { importOutcome, type ImportOutcome } from '@/lib/account/import-result-outcome';
 import type {
     AccountExportPayload,
     ImportPreview,
@@ -134,11 +135,11 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                 if (importResult) {
                     setResult(importResult);
                     setStep('result');
-                    if (importResult.success) {
-                        toast.success(t('importSuccess'));
-                    } else {
-                        toast.error(t('importFailed'));
-                    }
+                    showOutcomeToast(importOutcome(importResult), {
+                        success: t('importSuccess'),
+                        partial: t('resultPartial'),
+                        failed: t('importFailed'),
+                    });
                 }
             } catch {
                 toast.error(t('importError'));
@@ -427,38 +428,19 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
     // Result step
     if (step === 'result' && result) {
         const counts = importResultCounts(result);
+        const look = RESULT_LOOKS[importOutcome(result)];
+        const ResultIcon = look.Icon;
+        const createdRepositories = result.createdRepositories ?? [];
         return (
             <div className="space-y-4">
-                <div
-                    className={`rounded-xl border overflow-hidden ${
-                        result.success
-                            ? 'border-green-200 dark:border-green-800'
-                            : 'border-destructive/20'
-                    }`}
-                >
-                    <div
-                        className={`px-5 py-4 flex items-center gap-3 border-b ${
-                            result.success
-                                ? 'bg-green-50 dark:bg-green-900/10 border-green-200 dark:border-green-800'
-                                : 'bg-destructive/10 border-destructive/20'
-                        }`}
-                    >
+                <div className={`rounded-xl border overflow-hidden ${look.frame}`}>
+                    <div className={`px-5 py-4 flex items-center gap-3 border-b ${look.header}`}>
                         <div
-                            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                                result.success
-                                    ? 'bg-green-100 dark:bg-green-900/40'
-                                    : 'bg-destructive/15'
-                            }`}
+                            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${look.badge}`}
                         >
-                            {result.success ? (
-                                <Check className="w-4 h-4 text-green-600 dark:text-green-400" />
-                            ) : (
-                                <X className="w-4 h-4 text-destructive" />
-                            )}
+                            <ResultIcon className={`w-4 h-4 ${look.icon}`} />
                         </div>
-                        <h3 className="font-semibold text-sm">
-                            {result.success ? t('resultSuccess') : t('resultFailed')}
-                        </h3>
+                        <h3 className="font-semibold text-sm">{t(look.title)}</h3>
                     </div>
 
                     {counts.length > 0 && (
@@ -479,6 +461,26 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                         </div>
                     )}
                 </div>
+
+                {createdRepositories.length > 0 && (
+                    <div className="rounded-xl border border-border/50 dark:border-border-dark/50 overflow-hidden">
+                        <div className="px-4 py-3 border-b border-border/40 dark:border-border-dark/40 bg-surface-secondary dark:bg-surface-secondary-dark">
+                            <h4 className="text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                                {t('createdRepositories')}
+                            </h4>
+                        </div>
+                        <ul className="divide-y divide-border/30 dark:divide-border-dark/30">
+                            {createdRepositories.map((fullName) => (
+                                <li
+                                    key={fullName}
+                                    className="px-4 py-2.5 text-sm text-text dark:text-text-dark break-all"
+                                >
+                                    <span dir="auto">{fullName}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
 
                 {result.warnings.length > 0 && (
                     <div className="rounded-xl border border-warning/20 overflow-hidden">
@@ -535,4 +537,54 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
     }
 
     return null;
+}
+
+/** The frame, header, badge, icon and title of each way an import can end. */
+const RESULT_LOOKS: Record<
+    ImportOutcome,
+    {
+        frame: string;
+        header: string;
+        badge: string;
+        Icon: typeof Check;
+        icon: string;
+        title: 'resultSuccess' | 'resultPartial' | 'resultFailed';
+    }
+> = {
+    success: {
+        frame: 'border-green-200 dark:border-green-800',
+        header: 'bg-green-50 dark:bg-green-900/10 border-green-200 dark:border-green-800',
+        badge: 'bg-green-100 dark:bg-green-900/40',
+        Icon: Check,
+        icon: 'text-green-600 dark:text-green-400',
+        title: 'resultSuccess',
+    },
+    partial: {
+        frame: 'border-warning/20',
+        header: 'bg-warning/10 border-warning/20',
+        badge: 'bg-warning/15',
+        Icon: AlertTriangle,
+        icon: 'text-warning',
+        title: 'resultPartial',
+    },
+    failed: {
+        frame: 'border-destructive/20',
+        header: 'bg-destructive/10 border-destructive/20',
+        badge: 'bg-destructive/15',
+        Icon: X,
+        icon: 'text-destructive',
+        title: 'resultFailed',
+    },
+};
+
+function showOutcomeToast(outcome: ImportOutcome, texts: Record<ImportOutcome, string>): void {
+    if (outcome === 'success') {
+        toast.success(texts.success);
+        return;
+    }
+    if (outcome === 'partial') {
+        toast.warning(texts.partial);
+        return;
+    }
+    toast.error(texts.failed);
 }
