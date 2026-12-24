@@ -24,13 +24,14 @@ function answer(body: unknown, status: number): Response {
     return new Response(JSON.stringify(body), { status });
 }
 
-function openHistory() {
+function openHistory(backendAvailable = true) {
     render(
         <NextIntlClientProvider locale="de" messages={localeMessages('de')}>
             <KbGitHistoryModal
                 workId="w-1"
                 document={{ id: 'd-1' } as KbDocumentDto}
                 open
+                backendAvailable={backendAvailable}
                 onOpenChange={vi.fn()}
             />
         </NextIntlClientProvider>,
@@ -110,6 +111,15 @@ describe('KbGitHistoryModal: restoring a version', () => {
         const row = screen.getByTestId('kb-workbench-history-modal-row');
         const apart = [...row.querySelectorAll('bdi')].map((part) => part.textContent);
         expect(apart).toEqual([COMMIT.authorName, expect.stringMatching(/2026/)]);
+    });
+});
+
+describe('KbGitHistoryModal: without a history to ask for', () => {
+    it('says that there are no commits yet and sends no request', () => {
+        const request = vi.spyOn(global, 'fetch');
+        openHistory(false);
+        expect(screen.getByText(text(`${HISTORY}.placeholder`))).toBeInTheDocument();
+        expect(request).not.toHaveBeenCalled();
     });
 });
 
