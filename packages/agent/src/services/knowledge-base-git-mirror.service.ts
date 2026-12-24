@@ -238,10 +238,16 @@ export class KnowledgeBaseGitMirrorService {
      *
      * Idempotent — running twice with no DB change is a no-op commit
      * (Git returns `null` for an empty commit and the SHA stays put).
-     *
-     * Returns the SHA of the commit, or `null` when there was nothing to commit.
      */
-    async materializeDocument(workId: string, documentId: string): Promise<string | null> {
+    async materializeDocument(workId: string, documentId: string): Promise<void> {
+        await this.commitDocument(workId, documentId);
+    }
+
+    /**
+     * The commit behind {@link materializeDocument}: its SHA, or `null` when
+     * there was nothing to commit.
+     */
+    private async commitDocument(workId: string, documentId: string): Promise<string | null> {
         const doc = await this.documentRepository.findById(workId, documentId);
         if (!doc) {
             throw new NotFoundException(`KB document not found for mirror: ${documentId}`);
@@ -535,7 +541,7 @@ export class KnowledgeBaseGitMirrorService {
 
         try {
             if (await isInGit()) return;
-            const savedAs = await this.materializeDocument(work.id, doc.id);
+            const savedAs = await this.commitDocument(work.id, doc.id);
             if (savedAs) return;
         } catch (error) {
             const reason = error instanceof Error ? error.message : String(error);
