@@ -53,7 +53,10 @@ export class ZapierClient {
 			);
 		}
 
-		const sdkOptions: Parameters<typeof createZapierSdk>[0] = {};
+		// The SDK's usage events would also install process-wide SIGTERM, SIGINT, exit and
+		// uncaught-error listeners: an uncaught error no longer stops the server, and a stop
+		// exits it 300 ms later, before its own shutdown is done.
+		const sdkOptions: Parameters<typeof createZapierSdk>[0] = { eventEmission: { enabled: false } };
 		if (options.credentials) {
 			sdkOptions.credentials = {
 				clientId: options.credentials.clientId,
