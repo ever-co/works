@@ -35,6 +35,11 @@ interface MandrillErrorResponse {
 
 const ACCEPTED = new Set(['sent', 'queued', 'scheduled']);
 
+function refusalReasons(rejected: readonly { reason: string }[]): string {
+	const reasons = new Set(rejected.map((recipient) => recipient.reason));
+	return [...reasons].join(', ');
+}
+
 /**
  * Mailchimp Transactional (formerly Mandrill) outbound email plugin,
  * built on the official `@mailchimp/mailchimp_transactional` SDK.
@@ -119,6 +124,12 @@ export class MailchimpTransactionalPlugin implements IEmailOutboundPlugin {
 			.filter((r) => !ACCEPTED.has(r.status))
 			.map((r) => ({ address: r.email, reason: r.reject_reason ?? r.status }));
 		const firstId = results.find((r) => r._id)?._id;
+
+		// Nothing went out: the message must not be reported, cached or stored as sent.
+		const everyRecipientRefused = results.length > 0 && accepted.length === 0;
+		if (everyRecipientRefused) {
+			throw new Error(`Mailchimp Transactional refused every recipient: ${refusalReasons(rejected)}`);
+		}
 
 		const result: EmailSendResult = {
 			provider: this.id,
