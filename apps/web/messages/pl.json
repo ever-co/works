@@ -13782,6 +13782,16 @@
             "noSettings": "Ta wtyczka nie ma konfigurowalnych ustawień",
             "couldNotLoad": "Nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
             "notSavedCouldNotLoad": "Ustawienia nie zostały zapisane, ponieważ nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
+            "eventSource": {
+                "notReading": "Nie odczytuje zdarzeń",
+                "sinceDate": "Od {date} nie odczytano nowych zdarzeń z {name}.",
+                "never": "Nie odczytano jeszcze żadnych zdarzeń z {name}.",
+                "credentialRejected": "Usługa odrzuciła klucz lub token. Wpisz nowy poniżej i zapisz. Następna próba nastąpi w ciągu kilku minut.",
+                "permissionMissing": "Klucz działa, ale nie może odczytywać tych zdarzeń. Nadaj mu brakujące uprawnienie w usłudze lub wpisz poniżej inny klucz.",
+                "rateLimited": "Usługa ogranicza częstotliwość zapytań. Odczyt będzie kontynuowany samoczynnie, nie trzeba nic robić.",
+                "unreachable": "Usługa jest nieosiągalna. Odczyt ruszy samoczynnie, gdy tylko odpowie. Jeśli to potrwa, sprawdź ustawienia poniżej.",
+                "failed": "Coś poszło nie tak podczas odczytu. Sprawdź ustawienia poniżej i zapisz je. Jeśli to nie pomoże, powiadom operatora tej instalacji."
+            },
             "builtIn": "Wbudowane",
             "system": "System",
             "docs": "Dokumentacja",

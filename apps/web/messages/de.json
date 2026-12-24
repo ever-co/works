@@ -14022,6 +14022,16 @@
             "noSettings": "Dieses Plugin hat keine konfigurierbaren Einstellungen",
             "couldNotLoad": "Dieses Plugin konnte auf diesem Server nicht geladen werden. Bitte informieren Sie den Betreiber dieser Installation.",
             "notSavedCouldNotLoad": "Ihre Einstellungen wurden nicht gespeichert, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
+            "eventSource": {
+                "notReading": "Liest keine Ereignisse",
+                "sinceDate": "Seit dem {date} wurden keine neuen Ereignisse von {name} gelesen.",
+                "never": "Von {name} wurden noch keine Ereignisse gelesen.",
+                "credentialRejected": "Der Dienst hat den Schlüssel oder das Token abgelehnt. Geben Sie unten einen neuen Wert ein und speichern Sie. Der nächste Versuch folgt in wenigen Minuten.",
+                "permissionMissing": "Der Schlüssel funktioniert, darf diese Ereignisse aber nicht lesen. Geben Sie ihm beim Dienst die fehlende Berechtigung oder tragen Sie unten einen anderen Schlüssel ein.",
+                "rateLimited": "Der Dienst begrenzt, wie oft er abgefragt werden darf. Das Lesen geht von selbst weiter, Sie müssen nichts tun.",
+                "unreachable": "Der Dienst ist nicht erreichbar. Das Lesen geht von selbst weiter, sobald er antwortet. Falls das länger dauert, prüfen Sie die Einstellungen unten.",
+                "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie die Einstellungen unten und speichern Sie sie. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation."
+            },
             "builtIn": "Eingebaut",
             "system": "System",
             "docs": "Dokumentation",

@@ -1,0 +1,166 @@
+import {
+    EVENT_SOURCE_FAILURE_METADATA_KEY,
+    EVENT_SOURCE_FAILURE_REASONS,
+    type EventSourceFailure,
+} from '@ever-works/contracts';
+import { render, screen } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import type { ReactElement } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { localeMessages, localeNames, readLocaleBundle } from '@/lib/__tests__/locale-messages';
+import type { UserPlugin } from '@/lib/api/plugins';
+
+vi.mock('@/i18n/navigation', () => ({
+    Link: () => null,
+    useRouter: () => ({ refresh: vi.fn() }),
+}));
+vi.mock('@/app/actions/plugins', () => ({
+    updatePluginSettings: vi.fn(),
+    enablePlugin: vi.fn(),
+    disablePlugin: vi.fn(),
+}));
+vi.mock('@/components/settings/PluginOAuthConnection', () => ({
+    PluginOAuthConnection: () => null,
+}));
+vi.mock('./PluginReadme', () => ({ PluginReadme: () => null }));
+
+import { PluginSettingsInline } from '@/components/settings/PluginSettingsInline';
+import { PluginCard } from './PluginCard';
+import { PluginSettings } from './PluginSettings';
+
+const texts = localeMessages('de').dashboard.plugins;
+
+const REFUSED: EventSourceFailure = {
+    reason: 'credential_rejected',
+    count: 1,
+    firstFailedAt: '2026-12-17T12:05:00.000Z',
+    lastFailedAt: '2026-12-17T12:05:00.000Z',
+    lastReadAt: '2026-12-17T12:00:00.000Z',
+};
+
+function connector(failure: Partial<EventSourceFailure> | null, over = {}): UserPlugin {
+    const metadata = failure
+        ? { [EVENT_SOURCE_FAILURE_METADATA_KEY]: { ...REFUSED, ...failure } }
+        : undefined;
+    return {
+        id: 'tracker-connector',
+        pluginId: 'tracker-connector',
+        name: 'Tracker Connector',
+        category: 'connector',
+        capabilities: ['connector', 'event-source'],
+        state: 'loaded',
+        installed: true,
+        enabled: true,
+        visibility: 'public',
+        settings: {},
+        settingsSchema: {
+            type: 'object',
+            properties: { apiToken: { type: 'string', title: 'API-Token', 'x-scope': 'user' } },
+        },
+        metadata,
+        ...over,
+    } as unknown as UserPlugin;
+}
+
+function show(element: ReactElement) {
+    return render(
+        <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+            {element}
+        </NextIntlClientProvider>,
+    );
+}
+
+const PAGES = {
+    'in Settings, Connectors': (plugin: UserPlugin) => (
+        <PluginSettingsInline plugin={plugin} defaultExpanded />
+    ),
+    'on its own page': (plugin: UserPlugin) => <PluginSettings plugin={plugin} />,
+};
+
+describe.each(Object.entries(PAGES))('an event source that cannot be read, %s', (_where, page) => {
+    it('says since when and what to do, above the form', () => {
+        show(page(connector(REFUSED)));
+
+        const sinceWhen = screen.getByText(
+            'Seit dem 17. Dez. 2026 wurden keine neuen Ereignisse von Tracker gelesen.',
+        );
+        expect(screen.getByText(texts.eventSource.credentialRejected)).toBeTruthy();
+        const field = screen.getByText('API-Token');
+        const order = sinceWhen.compareDocumentPosition(field);
+        expect(order & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('does not name a date for a source that never worked', () => {
+        show(page(connector({ lastReadAt: null })));
+
+        expect(screen.getByText('Von Tracker wurden noch keine Ereignisse gelesen.')).toBeTruthy();
+    });
+
+    it('says that a limit of the service needs nothing from the person', () => {
+        show(page(connector({ reason: 'rate_limited', count: 3 })));
+
+        expect(screen.getByText(texts.eventSource.rateLimited)).toBeTruthy();
+    });
+
+    it.each([
+        ['it was read the last time', connector(null)],
+        ['only two pulls failed', connector({ reason: 'unreachable', count: 2 })],
+        ['the plugin is off', connector(REFUSED, { enabled: false })],
+    ])('says nothing while %s', (_case, plugin) => {
+        show(page(plugin));
+
+        expect(screen.queryByRole('status')).toBeNull();
+        expect(screen.queryByText(texts.eventSource.notReading)).toBeNull();
+    });
+});
+
+describe('the label of an event source that cannot be read', () => {
+    it('stands beside "Enabled" in Settings, Connectors, also while the block is closed', () => {
+        show(<PluginSettingsInline plugin={connector(REFUSED)} />);
+
+        expect(screen.getByText(texts.enabled)).toBeTruthy();
+        expect(screen.getByText(texts.eventSource.notReading)).toBeTruthy();
+    });
+
+    it('stands on the card in Plugins', () => {
+        show(<PluginCard plugin={connector(REFUSED)} />);
+
+        expect(screen.getByText(texts.eventSource.notReading)).toBeTruthy();
+    });
+
+    it('is not on the card of a source that works', () => {
+        show(<PluginCard plugin={connector(null)} />);
+
+        expect(screen.queryByText(texts.eventSource.notReading)).toBeNull();
+    });
+});
+
+describe('the texts of an event source that cannot be read', () => {
+    const own = (locale: string) =>
+        (readLocaleBundle(locale) as unknown as ReturnType<typeof localeMessages>).dashboard.plugins
+            .eventSource;
+    const english = own('en');
+
+    it('has something to do for every reason', () => {
+        const reasons = EVENT_SOURCE_FAILURE_REASONS.map((reason) => {
+            const { unmount } = show(<PluginSettings plugin={connector({ reason, count: 3 })} />);
+            const text = screen.getByRole('status').textContent;
+            unmount();
+            return text;
+        });
+
+        expect(new Set(reasons).size).toBe(EVENT_SOURCE_FAILURE_REASONS.length);
+    });
+
+    it.each(localeNames().filter((locale) => locale !== 'en'))('are translated in %s', (locale) => {
+        const translated = own(locale);
+
+        expect(Object.keys(translated)).toEqual(Object.keys(english));
+        for (const [key, text] of Object.entries(translated)) {
+            expect(text).not.toBe(english[key as keyof typeof english]);
+        }
+        expect(translated.sinceDate).toContain('{date}');
+        expect(translated.sinceDate).toContain('{name}');
+        expect(translated.never).toContain('{name}');
+    });
+});

@@ -13782,6 +13782,16 @@
             "noSettings": "Deze plug-in heeft geen configureerbare instellingen",
             "couldNotLoad": "Deze plug-in kon op deze server niet worden geladen. Meld het aan de operator van deze installatie.",
             "notSavedCouldNotLoad": "Je instellingen zijn niet opgeslagen, omdat deze plug-in op deze server niet kon worden geladen. Meld het aan de operator van deze installatie.",
+            "eventSource": {
+                "notReading": "Leest geen gebeurtenissen",
+                "sinceDate": "Sinds {date} zijn er geen nieuwe gebeurtenissen van {name} gelezen.",
+                "never": "Er zijn nog geen gebeurtenissen van {name} gelezen.",
+                "credentialRejected": "De dienst heeft de sleutel of het token geweigerd. Voer hieronder een nieuwe in en sla op. De volgende poging volgt binnen enkele minuten.",
+                "permissionMissing": "De sleutel werkt, maar mag deze gebeurtenissen niet lezen. Geef de sleutel bij de dienst de ontbrekende machtiging of voer hieronder een andere sleutel in.",
+                "rateLimited": "De dienst beperkt hoe vaak die mag worden bevraagd. Het lezen gaat vanzelf verder, je hoeft niets te doen.",
+                "unreachable": "De dienst is niet bereikbaar. Het lezen gaat vanzelf verder zodra de dienst antwoordt. Controleer de instellingen hieronder als dit aanhoudt.",
+                "failed": "Er ging iets mis bij het lezen. Controleer de instellingen hieronder en sla ze op. Helpt dat niet, meld het dan aan de operator van deze installatie."
+            },
             "builtIn": "Ingebouwd",
             "system": "Systeem",
             "docs": "Documentatie",

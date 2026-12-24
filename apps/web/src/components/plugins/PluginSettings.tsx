@@ -19,6 +19,7 @@ import {
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { updatePluginSettings } from '@/app/actions/plugins';
+import { EventSourceFailureNotice } from './EventSourceFailure';
 import { PluginIcon } from './PluginIcon';
 import { PluginSettingsFormFields } from './PluginSettingsFormFields';
 import { PluginReadme } from './PluginReadme';
@@ -308,6 +309,8 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 onConfirm={handleToggle}
                 isPending={isPending}
             />
+
+            <EventSourceFailureNotice plugin={plugin} />
 
             {/* OAuth Connection Section */}
             {plugin.capabilities.includes('oauth') && oauthConnection !== undefined && (

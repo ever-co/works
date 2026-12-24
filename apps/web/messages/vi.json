@@ -13782,6 +13782,16 @@
             "noSettings": "Plugin này không có cài đặt có thể cấu hình",
             "couldNotLoad": "Không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
             "notSavedCouldNotLoad": "Cài đặt của bạn chưa được lưu vì không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
+            "eventSource": {
+                "notReading": "Không đọc được sự kiện",
+                "sinceDate": "Không có sự kiện mới nào được đọc từ {name} kể từ ngày {date}.",
+                "never": "Chưa đọc được sự kiện nào từ {name}.",
+                "credentialRejected": "Dịch vụ đã từ chối khóa hoặc token. Hãy nhập giá trị mới bên dưới rồi lưu. Lần thử tiếp theo sẽ diễn ra trong vài phút.",
+                "permissionMissing": "Khóa hoạt động nhưng không được phép đọc các sự kiện này. Hãy cấp quyền còn thiếu tại dịch vụ hoặc nhập khóa khác bên dưới.",
+                "rateLimited": "Dịch vụ giới hạn tần suất truy vấn. Việc đọc sẽ tự tiếp tục, bạn không cần làm gì.",
+                "unreachable": "Không thể kết nối tới dịch vụ. Việc đọc sẽ tự tiếp tục ngay khi dịch vụ phản hồi. Nếu tình trạng này kéo dài, hãy kiểm tra cài đặt bên dưới.",
+                "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra cài đặt bên dưới rồi lưu. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này."
+            },
             "builtIn": "Tích hợp sẵn",
             "system": "Hệ thống",
             "docs": "Tài liệu",

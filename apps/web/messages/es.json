@@ -14022,6 +14022,16 @@
             "noSettings": "Este complemento no tiene configuración personalizable",
             "couldNotLoad": "No se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "notSavedCouldNotLoad": "No se guardó tu configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
+            "eventSource": {
+                "notReading": "No lee eventos",
+                "sinceDate": "No se han leído eventos nuevos de {name} desde el {date}.",
+                "never": "Todavía no se ha leído ningún evento de {name}.",
+                "credentialRejected": "El servicio rechazó la clave o el token. Introduce uno nuevo abajo y guarda. El siguiente intento será en unos minutos.",
+                "permissionMissing": "La clave funciona, pero no puede leer estos eventos. Dale en el servicio el permiso que falta o introduce otra clave abajo.",
+                "rateLimited": "El servicio limita la frecuencia de las consultas. La lectura continúa sola, no tienes que hacer nada.",
+                "unreachable": "No se puede acceder al servicio. La lectura continúa sola en cuanto responda. Si esto persiste, revisa la configuración de abajo.",
+                "failed": "Algo salió mal al leer. Revisa la configuración de abajo y guárdala. Si eso no ayuda, avisa al operador de esta instalación."
+            },
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",
