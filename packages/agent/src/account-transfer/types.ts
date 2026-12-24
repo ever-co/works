@@ -346,6 +346,29 @@ export interface ImportPreview {
      */
     agentsSkipped?: number;
     skillsSkipped?: number;
+    /**
+     * The data repositories applying the file will create in the person's Git account, read with
+     * the same existence check the import makes. Present only when there is at least one.
+     */
+    repositoriesToCreate?: ImportRepositoryToCreate[];
+    /**
+     * The Works of the file whose content stays out until a Git account is connected. Present
+     * only when there is at least one.
+     */
+    worksWithoutGitAccount?: string[];
+}
+
+/** One data repository the import will create. */
+export interface ImportRepositoryToCreate {
+    /** The Work's short name in the file. */
+    slug: string;
+    /** `owner/name` of the repository, under the connected Git login. */
+    repository: string;
+    /**
+     * For a short name the account already uses: the answer to that conflict that makes the
+     * import create it. Absent when the import makes the Work under its own short name.
+     */
+    onStrategy?: 'overwrite' | 'rename';
 }
 
 export interface ConflictResolution {
@@ -377,6 +400,16 @@ export interface ImportResult {
     skillsSkipped?: number;
     tasksImported?: number;
     tasksSkipped?: number;
+    /**
+     * The data repositories this import created as `owner/name`, for Works whose repository did
+     * not exist in the connected Git account. Absent when it created none.
+     */
+    createdRepositories?: string[];
+    /**
+     * The slugs of the Works whose repository content (items, comparisons, settings, template)
+     * did not arrive; `warnings` says why and what to do. Absent when every Work's content did.
+     */
+    worksWithoutContent?: string[];
     errors: string[];
     warnings: string[];
 }

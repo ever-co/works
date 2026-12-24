@@ -91,6 +91,8 @@ describe('AccountImportService', () => {
         const workRepository = {
             findByUser: jest.fn().mockResolvedValue([]),
             findByOwnerAndSlug: jest.fn().mockResolvedValue(null),
+            findMovedByImport: jest.fn().mockResolvedValue([]),
+            findImportedFromOwner: jest.fn().mockResolvedValue(null),
             existsByUserAndSlug: jest.fn().mockResolvedValue(false),
             create: jest.fn(),
             update: jest.fn(),
@@ -124,6 +126,9 @@ describe('AccountImportService', () => {
             getStatus: jest.fn().mockResolvedValue([]),
             commit: jest.fn().mockResolvedValue(undefined),
             push: jest.fn().mockResolvedValue(undefined),
+            // The checkout holds no commit its remote lacks unless a case says otherwise.
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+            resolveRef: jest.fn().mockResolvedValue('tip-of-main'),
         };
         // Every plugin is registered, loaded and NOT supplementary unless a case says
         // otherwise (C-1), so the cases below keep restoring their capabilities.
@@ -2008,6 +2013,40 @@ describe('AccountImportService', () => {
 
             expect(mocks.gitFacade.commit).not.toHaveBeenCalled();
             expect(mocks.gitFacade.push).not.toHaveBeenCalled();
+        });
+
+        it('pushes the commit an earlier import made but could not push', async () => {
+            const { service, mocks } = makeService();
+            mocks.userRepository.findById.mockResolvedValue({ id: 'user-1', username: 'octocat' });
+            mocks.workRepository.findByOwnerAndSlug.mockResolvedValue(null);
+            mocks.workRepository.create.mockResolvedValue({
+                id: 'w-1',
+                slug: 'a',
+                userId: 'user-1',
+                getRepoOwner: () => 'octocat',
+            });
+            mocks.gitFacade.getStatus.mockResolvedValue([]);
+            mocks.gitFacade.resolveRef.mockImplementation(
+                async (_provider: string, _dir: string, ref: string) => {
+                    if (ref === 'refs/heads/main') {
+                        return 'sha-of-the-earlier-import';
+                    }
+                    return 'sha-on-the-server';
+                },
+            );
+
+            const work = makeWork({
+                slug: 'a',
+                siteConfig: { siteName: 'x' },
+            });
+            const result = await service.applyImport('user-1', makePayload([work]), []);
+
+            expect(mocks.gitFacade.commit).not.toHaveBeenCalled();
+            expect(mocks.gitFacade.push).toHaveBeenCalledWith(
+                { dir: '/tmp/clone' },
+                { userId: 'user-1', providerId: 'github' },
+            );
+            expect(result.worksWithoutContent).toBeUndefined();
         });
 
         it('builds the "import: restore …" commit message from the present sections', async () => {
