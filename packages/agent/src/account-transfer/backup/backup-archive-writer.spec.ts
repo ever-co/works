@@ -82,8 +82,11 @@ function gate() {
     return { open, opened };
 }
 
+/** Gives up in the end: a wait that goes on after its test failed keeps the whole run open. */
 async function until(condition: () => boolean): Promise<void> {
+    const giveUpAt = Date.now() + 20_000;
     while (!condition()) {
+        if (Date.now() > giveUpAt) throw new Error('waited in vain');
         await new Promise((resolve) => setTimeout(resolve, 5));
     }
 }
