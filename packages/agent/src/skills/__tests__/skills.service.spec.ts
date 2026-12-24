@@ -112,6 +112,28 @@ describe('SkillsService', () => {
             ).rejects.toThrow(ConflictException);
         });
 
+        it('takes another title that gives the same slug, and still refuses one it was sent', async () => {
+            const holder = makeSkill({ title: 'Отчёт 2026', slug: '-2026' });
+            skills.findByOwnerSlug.mockImplementation(async (_type, _owner, slug) =>
+                slug === '-2026' ? holder : null,
+            );
+            const input = {
+                ownerType: 'tenant' as const,
+                ownerId: 'u1',
+                title: 'План 2026',
+                description: 'd',
+                instructionsMd: 'x',
+            };
+
+            await svc.create('u1', input);
+
+            const [created] = skills.create.mock.calls[0];
+            expect(created.slug).toMatch(/^skill-[0-9a-f]{10}$/);
+            await expect(svc.create('u1', { ...input, slug: '-2026' })).rejects.toThrow(
+                ConflictException,
+            );
+        });
+
         it('rejects tenant scope for another user id', async () => {
             await expect(
                 svc.create('u1', {
