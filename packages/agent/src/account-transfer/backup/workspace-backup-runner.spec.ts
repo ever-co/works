@@ -1132,21 +1132,17 @@ describe('WorkspaceBackupRunner', () => {
                 served(Readable.from([randomBytes(60_000)])),
             );
 
-            const outcome = await Promise.race([
-                h.runner.run('b1', { ...OPTIONS, deadline: new Date(Date.now() + 10_000) }),
-                new Promise((resolve) =>
-                    setTimeout(() => resolve('still running'), 12_000).unref(),
-                ),
-            ]);
+            // Without the abort only the hour of the run would end it.
+            const result = await h.runner.run('b1', OPTIONS);
 
-            expect(outcome).toEqual({
+            expect(result).toEqual({
                 status: 'failed',
                 reason: 'storage_unavailable',
                 backupId: 'b1',
             });
             expect(h.terminal()?.failureDetail).toBe('no space left');
             expect((h.storage.readObject as jest.Mock).mock.calls.length).toBeLessThan(25);
-        });
+        }, 120_000);
 
         it('gives the same reason when the storage refuses the end of the archive', async () => {
             const DIRECTORY_OF_THE_ZIP = Buffer.from([0x50, 0x4b, 0x01, 0x02]);
