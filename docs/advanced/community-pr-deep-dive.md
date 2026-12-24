@@ -37,7 +37,7 @@ The scheduler (via Trigger.dev or BullMQ) periodically calls `processAllWorks()`
 
 For each work, the service:
 
-1. Resolves the work owner and main repository name.
+1. Resolves the account and the name of the main repository (the one with the README). The data repository can be in another account. Then the run goes on only with write access to the main repository: an import can reuse somebody else's README.
 2. Lists open PRs via `gitFacade.listPullRequests()` (up to 100 per batch).
 3. Filters out already-processed PRs using `state.processedPrNumbers` (a Set for O(1) lookups).
 
@@ -48,7 +48,7 @@ For each unprocessed PR, `processSinglePr()` runs:
 #### Step 1: Extract Change Context
 
 ```typescript
-const files = await this.gitFacade.getPullRequestFiles(owner, mainRepo, pr.number, gitOptions);
+const files = await this.gitFacade.getPullRequestFiles(mainRepoOwner, mainRepo, pr.number, gitOptions);
 ```
 
 File patches are concatenated into a change context string, capped at 50,000 characters to prevent prompt overflow:
@@ -132,6 +132,7 @@ Each work maintains a `CommunityPrState` object:
 
 ```typescript
 interface CommunityPrState {
+	repository?: string; // 'owner/name' the numbers are from; absent in older states
 	processedPrNumbers: number[]; // PR numbers already processed
 	totalItemsAdded: number; // Cumulative items added
 	lastProcessedAt?: string; // ISO timestamp of last processing

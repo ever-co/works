@@ -85,6 +85,7 @@ The service tracks processing state in the `communityPrState` field on the work 
 
 ```typescript
 interface CommunityPrState {
+	repository?: string; // 'owner/name' the numbers are from; absent in older states
 	processedPrNumbers: number[]; // PR numbers already processed
 	totalItemsAdded: number; // running total of items added
 	lastProcessedAt?: string; // ISO timestamp of last processing run
