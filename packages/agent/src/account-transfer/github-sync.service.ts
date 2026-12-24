@@ -660,10 +660,6 @@ export class GitHubSyncService {
     }
 
     /**
-     * What an earlier sync wrote at `filePath`, or `null` when there is no plain file there to
-     * trust. A link is refused for the same reason {@link readJsonDir} refuses one.
-     */
-    /**
      * A part with content is written. A part the export read and found empty loses its file,
      * so the repository looks like that of a Work that never had it and a restore brings
      * nothing back: every reader of this layout reads a missing file as an empty part, while
@@ -700,6 +696,10 @@ export class GitHubSyncService {
         fs.unlinkSync(filePath);
     }
 
+    /**
+     * What an earlier sync wrote at `filePath`, or `null` when there is no plain file there to
+     * trust. A link is refused for the same reason {@link readJsonDir} refuses one.
+     */
     private readEarlierCopy(filePath: string): unknown {
         try {
             if (!fs.lstatSync(filePath).isFile()) {
