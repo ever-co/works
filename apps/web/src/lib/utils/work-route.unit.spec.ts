@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getWorkPart } from './work-route';
+import { getComparisonSlug, getWorkPart } from './work-route';
 
 describe('getWorkPart', () => {
     it.each([
@@ -12,5 +12,17 @@ describe('getWorkPart', () => {
         ['/tasks', null],
     ])('reads the part of %s', (pathname, part) => {
         expect(getWorkPart(pathname)).toBe(part);
+    });
+});
+
+describe('getComparisonSlug', () => {
+    it.each([
+        ['/works/w1/generator/comparisons/basil-or-mint', 'basil-or-mint'],
+        ['/works/w1/generator/comparisons', null],
+        ['/works/w1/generator', null],
+        ['/works/w1/kb/comparisons/basil-or-mint', null],
+        ['/works/comparisons/items', null],
+    ])('reads the comparison of %s', (pathname, slug) => {
+        expect(getComparisonSlug(pathname)).toBe(slug);
     });
 });
