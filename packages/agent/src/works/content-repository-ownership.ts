@@ -74,11 +74,9 @@ export function recordedContentRepositoryId(
     role: ContentRepositoryRole,
 ): string | null {
     const { fullName } = contentRepositoryTarget(work, role);
-    const isData = role === 'data';
-    const ownName = isData ? work.dataRepositoryFullName : work.mainRepositoryFullName;
-    const ownId = isData ? work.dataRepositoryId : work.mainRepositoryId;
-    if (sameFullName(ownName, fullName)) {
-        const id = validId(ownId);
+    const own = ownCreatedRecord(work, role);
+    if (sameFullName(own.fullName, fullName)) {
+        const id = validId(own.id);
         if (id) return id;
     }
 
@@ -199,6 +197,17 @@ function isPlatformRepositoryWithoutId(
     const hasId = (source.repositoryId ?? '').trim() !== '';
     const isRecorded = sameFullName(`${source.owner}/${source.repo}`, target.fullName);
     return !hasId && isRecorded && isInOrganization(target, platformOrg);
+}
+
+/** The name and id a Work recorded for the `role` repository its own create call made. */
+function ownCreatedRecord(
+    work: ContentRepositoryOwner,
+    role: ContentRepositoryRole,
+): { fullName?: string | null; id?: string | null } {
+    if (role === 'data') {
+        return { fullName: work.dataRepositoryFullName, id: work.dataRepositoryId };
+    }
+    return { fullName: work.mainRepositoryFullName, id: work.mainRepositoryId };
 }
 
 function sameFullName(recorded: string | null | undefined, fullName: string): boolean {
