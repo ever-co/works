@@ -44,6 +44,17 @@ describe('readTaskInputFiles', () => {
         ]);
     });
 
+    it('takes the name a file was attached under, and that of the upload for an older row', async () => {
+        const named = { ...attachment('a', 1), filename: 'offer-december.txt' };
+        const older = { ...attachment('b', 2), filename: null };
+        attachments.findByTaskId.mockResolvedValue([named, older]);
+        uploads.findByIds.mockResolvedValue([upload('a', 'offer.txt'), upload('b', 'notes.txt')]);
+
+        const files = await readTaskInputFiles(TASK, sources);
+
+        expect(files.map((file) => file.filename)).toEqual(['offer-december.txt', 'notes.txt']);
+    });
+
     it('leaves out what an earlier run attached as its result', async () => {
         attachments.findByTaskId.mockResolvedValue([
             attachment('a', 1),
@@ -56,7 +67,8 @@ describe('readTaskInputFiles', () => {
     });
 
     it('keeps a file without its name when the upload is not in the Work of the Task', async () => {
-        attachments.findByTaskId.mockResolvedValue([attachment('elsewhere', 1)]);
+        const elsewhere = { ...attachment('elsewhere', 1), filename: 'plan.txt' };
+        attachments.findByTaskId.mockResolvedValue([elsewhere]);
 
         const files = await readTaskInputFiles(TASK, sources);
 

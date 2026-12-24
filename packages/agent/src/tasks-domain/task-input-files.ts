@@ -2,6 +2,7 @@ import type { TaskAttachmentRepository } from '../database/repositories/task-sid
 import type { WorkKnowledgeUploadRepository } from '../database/repositories/work-knowledge-upload.repository';
 import type { Task } from '../entities/task.entity';
 import type { AttachedFile } from '../utils/attached-files';
+import { attachmentName } from '../utils/attachment-name';
 
 export interface TaskInputFileSources {
     attachments?: Pick<TaskAttachmentRepository, 'findByTaskId'>;
@@ -31,7 +32,7 @@ export async function readTaskInputFiles(
         const upload = uploadById.get(attachment.uploadId);
         if (!upload) return { filename: null, mimeType: null, sizeBytes: null };
         return {
-            filename: upload.originalFilename,
+            filename: attachmentName(attachment.filename, upload.originalFilename),
             mimeType: upload.mimeType,
             sizeBytes: Number(upload.fileSize),
         };
