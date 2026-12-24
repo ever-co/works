@@ -530,6 +530,11 @@ export class GitOperations implements IGitOperations {
 	 * it again.
 	 */
 	async addAll(dir: string, options?: GitAddAllOptions): Promise<void> {
+		// isomorphic-git's statusMatrix answers nothing at all, not an empty list, for no paths.
+		const hasNoPaths = options?.paths?.length === 0;
+		if (hasNoPaths) {
+			return;
+		}
 		const cache = {};
 		const statusMatrix = await this.statusUnder(dir, cache, options?.paths);
 		const changed: string[] = [];
