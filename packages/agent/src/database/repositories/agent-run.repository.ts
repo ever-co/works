@@ -19,6 +19,7 @@ import { Work } from '../../entities/work.entity';
 import { RUN_COST_SETTLER, type RunCostSettler } from '../run-cost-settler';
 import { AGENT_RUN_TERMINAL_EVENT, type AgentRunTerminalEvent } from '../agent-run-terminal.event';
 import { ownershipSqlPredicate, ownershipWhereWith, type OwnershipScope } from '../ownership-scope';
+import { databaseClockOffsetMs } from '../database-clock';
 import { addInsertionOrderTieBreak, isSqliteFamilyDriver } from '../insertion-order';
 import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key';
 import type { SubAgentScope } from '@ever-works/contracts';
@@ -119,6 +120,16 @@ export function advisoryLockObjectId(scopeKey: string): number {
         hash = Math.imul(hash, 0x01000193);
     }
     return hash | 0;
+}
+
+function shifted(moment: Date, byMs: number): Date {
+    return new Date(moment.getTime() + byMs);
+}
+
+/** Rows as read from the database, with `createdAt` in the server's time. */
+function inServerTime<T extends { createdAt: Date }>(rows: T[], offsetMs: number): T[] {
+    if (offsetMs === 0) return rows;
+    return rows.map((row) => ({ ...row, createdAt: shifted(row.createdAt, -offsetMs) }));
 }
 
 @Injectable()
@@ -561,11 +572,15 @@ export class AgentRunRepository {
      * same user-visible bug as an orphaned queued run, reached by a different
      * route.
      *
-     * `COALESCE(startedAt, createdAt)` covers both statuses in one predicate:
-     * `startedAt` is NULL while queued, and {@link markStarted} is provably the
+     * One predicate covers both statuses: `startedAt`, or `createdAt` while it
+     * is NULL. It is NULL while queued, and {@link markStarted} is provably the
      * only writer of `status='running'` and sets both in one atomic UPDATE, so
-     * `running` implies `startedAt IS NOT NULL` with no torn window. The
-     * COALESCE is also defence against a future second writer.
+     * `running` implies `startedAt IS NOT NULL` with no torn window. Asking for
+     * the NULL and not for the status is also defence against a future second
+     * writer.
+     *
+     * The two times have their own limits, because the server writes `startedAt`
+     * and the database writes `createdAt` (see `database-clock.ts`).
      *
      * Bounded by `limit` on purpose — see {@link markStuckFailed}.
      *
@@ -594,6 +609,7 @@ export class AgentRunRepository {
             | 'queuedReason'
         >[]
     > {
+        const offset = await databaseClockOffsetMs(this.repository.manager);
         const query = this.repository
             .createQueryBuilder('run')
             .select([
@@ -628,14 +644,18 @@ export class AgentRunRepository {
                 { exemptQueuedReasons: [...exemptQueuedReasons] },
             );
         }
-        return addInsertionOrderTieBreak(
+        const rows = await addInsertionOrderTieBreak(
             query
-                .andWhere('COALESCE(run.startedAt, run.createdAt) <= :cutoff', { cutoff })
+                .andWhere(
+                    '(run.startedAt <= :cutoff OR (run.startedAt IS NULL AND run.createdAt <= :queuedCutoff))',
+                    { cutoff, queuedCutoff: shifted(cutoff, offset) },
+                )
                 .orderBy('COALESCE(run.startedAt, run.createdAt)', 'ASC'),
             'ASC',
         )
             .limit(limit)
             .getMany();
+        return inServerTime(rows, offset);
     }
 
     /**
@@ -728,6 +748,9 @@ export class AgentRunRepository {
      * which is also what keeps the notification one-per-run instead of
      * one-per-tick: the flag write and the notification happen together,
      * and a flagged row never comes back through this query.
+     *
+     * `cutoff` and the returned `createdAt` are in the server's time (see
+     * `database-clock.ts`), so the caller can tell how long a run has waited.
      */
     async findQueuedTooLong(
         cutoff: Date,
@@ -740,6 +763,7 @@ export class AgentRunRepository {
             'id' | 'agentId' | 'userId' | 'taskId' | 'workId' | 'queuedReason' | 'createdAt'
         >[]
     > {
+        const offset = await databaseClockOffsetMs(this.repository.manager);
         const query = this.repository
             .createQueryBuilder('run')
             .select([
@@ -753,16 +777,17 @@ export class AgentRunRepository {
             ])
             .where('run.status = :queued', { queued: 'queued' })
             .andWhere('run.attentionReason IS NULL')
-            .andWhere('run.createdAt <= :cutoff', { cutoff });
+            .andWhere('run.createdAt <= :cutoff', { cutoff: shifted(cutoff, offset) });
         if (exemptQueuedReasons.length > 0) {
             query.andWhere(
                 '(run.queuedReason IS NULL OR run.queuedReason NOT IN (:...exemptQueuedReasons))',
                 { exemptQueuedReasons: [...exemptQueuedReasons] },
             );
         }
-        return addInsertionOrderTieBreak(query.orderBy('run.createdAt', 'ASC'), 'ASC')
+        const rows = await addInsertionOrderTieBreak(query.orderBy('run.createdAt', 'ASC'), 'ASC')
             .limit(limit)
             .getMany();
+        return inServerTime(rows, offset);
     }
 
     /**
