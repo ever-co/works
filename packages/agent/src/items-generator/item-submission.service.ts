@@ -99,6 +99,9 @@ function itemUpdateFor(existingItem: ItemData, updateItemDto: UpdateItemDto): It
     return { updates: itemUpdates, sourceUrlChanged, markdownChanged };
 }
 
+/** An item as an update wrote it, and what kind of change the update made. */
+type UpdatedItem = { item: ItemData } & Omit<ItemUpdate, 'updates'>;
+
 function updateCommitMessage(
     name: string,
     markdownChanged: boolean,
@@ -840,15 +843,11 @@ export class ItemSubmissionService {
             });
         }
 
-        const {
-            updates: itemUpdates,
-            sourceUrlChanged,
-            markdownChanged,
-        } = itemUpdateFor(existingItem, updateItemDto);
-
-        // Each try applies the person's fields to the item as the checkout holds it, so after a
-        // refused push the fields somebody else changed meanwhile are kept.
-        const update: CheckoutChange<ItemData> = {
+        // Each try works the update out against the item as the checkout holds it, so after a
+        // refused push the result is the same as if this request had come after the change pushed
+        // meanwhile: what that change set stays, and the source is checked again only when this
+        // update gives it another address.
+        const update: CheckoutChange<UpdatedItem> = {
             provider,
             dir: dest,
             committer,
@@ -858,7 +857,12 @@ export class ItemSubmissionService {
                 workId: work.id,
             },
             writeAndStage: async () => {
-                const written = await data.updateItemMetadata(itemSlug, itemUpdates);
+                const current = await data.getItem(itemSlug).catch(() => null);
+                if (!current) {
+                    throw new ItemNotInCheckoutError();
+                }
+                const change = itemUpdateFor(current, updateItemDto);
+                const written = await data.updateItemMetadata(itemSlug, change.updates);
                 if (!written) {
                     throw new ItemNotInCheckoutError();
                 }
@@ -866,25 +870,33 @@ export class ItemSubmissionService {
                 // The site renders from `data/<slug>/<slug>.md` (the YAML `markdown`
                 // field is only a fallback). Keep both channels in sync when the
                 // body changes so the next site generation picks up the edit.
-                if (markdownChanged) {
+                if (change.markdownChanged) {
                     // `markdownChanged` is a `typeof === 'string'` check, so the
                     // non-null assertion is provably safe here (null is excluded).
                     await data.writeItemMarkdown(written, updateItemDto.markdown!);
                 }
 
                 await this.gitFacade.addAll(provider, dest);
-                return written;
+                return {
+                    item: written,
+                    sourceUrlChanged: change.sourceUrlChanged,
+                    markdownChanged: change.markdownChanged,
+                };
             },
-            commitMessage: (written) =>
-                updateCommitMessage(written.name, markdownChanged, sourceUrlChanged),
+            commitMessage: (updated) =>
+                updateCommitMessage(
+                    updated.item.name,
+                    updated.markdownChanged,
+                    updated.sourceUrlChanged,
+                ),
         };
 
-        let updatedItem: ItemData;
+        let updated: UpdatedItem;
         try {
             if (shouldCreatePR) {
-                updatedItem = await commitAndPushOnce(this.gitFacade, update);
+                updated = await commitAndPushOnce(this.gitFacade, update);
             } else {
-                updatedItem = await commitAndPushChange(this.gitFacade, update);
+                updated = await commitAndPushChange(this.gitFacade, update);
             }
         } catch (error) {
             if (!(error instanceof ItemNotInCheckoutError)) {
@@ -898,6 +910,9 @@ export class ItemSubmissionService {
                 message: `Failed to update item '${itemSlug}'`,
             };
         }
+        const updatedItem = updated.item;
+        const sourceUrlChanged = updated.sourceUrlChanged;
+        const markdownChanged = updated.markdownChanged;
 
         if (shouldCreatePR && branchName && defaultBranch) {
             const prKind = markdownChanged

@@ -163,6 +163,14 @@ function gate() {
             );
         }
 
+        function featureWithSource(slug: string, sourceUrl: string) {
+            return service.updateItem(
+                work as never,
+                { id: 'user-1' } as never,
+                { item_slug: slug, featured: true, source_url: sourceUrl } as never,
+            );
+        }
+
         /** The item's file as the repository's `main` holds it. */
         function publishedItem(slug: string): string {
             return runGit(['show', `main:data/${slug}/${slug}.yml`], remotes.dir(DATA));
@@ -327,6 +335,22 @@ function gate() {
             changed.open();
             return { compass: await compass, result };
         }
+
+        it('does not check a source again that somebody else moved to the same address meanwhile', async () => {
+            const moved = 'https://example.com/atlas-world';
+            await pushElsewhere(ATLAS);
+            pushedFirst = [{ ...ATLAS, source_url: moved }];
+
+            const result = await featureWithSource('atlas', moved);
+
+            expect(result.status).toBe('success');
+            expect(publishedItem('atlas')).toContain('featured: true');
+            expect(publishedItem('atlas')).toContain(moved);
+            expect(publishedItem('atlas')).not.toContain('unchecked');
+            expect(runGit(['log', '-1', '--format=%s', 'main'], remotes.dir(DATA))).toContain(
+                'Update Atlas metadata',
+            );
+        });
 
         it('keeps an item another submission is writing while a refused removal is taken back', async () => {
             await pushElsewhere(ATLAS);

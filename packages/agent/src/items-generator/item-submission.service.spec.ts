@@ -1974,6 +1974,68 @@ describe('ItemSubmissionService', () => {
                 expect(result.message).toContain("Failed to update item 'tool-a'");
             });
 
+            it('works the update out again against the item the pull brought', async () => {
+                const found = { name: 'Tool A', source_url: 'https://example.com' };
+                const pulled = { name: 'Tool A', source_url: 'https://example.com/new' };
+                const dataRepo = updatableItem();
+                dataRepo.getItem
+                    .mockResolvedValueOnce(found)
+                    .mockResolvedValueOnce(found)
+                    .mockResolvedValue(pulled);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest
+                        .fn()
+                        .mockRejectedValueOnce(refusedPush())
+                        .mockResolvedValue(undefined),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.updateItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', source_url: 'https://example.com/new' } as any,
+                );
+
+                expect(result.status).toBe('success');
+                expect(dataRepo.updateItemMetadata).toHaveBeenLastCalledWith('tool-a', {
+                    source_url: 'https://example.com/new',
+                });
+                expect(gitFacade.commit).toHaveBeenLastCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'Update Tool A metadata',
+                    expect.any(Object),
+                );
+            });
+
+            it('answers that the item could not be updated when the pull removed it', async () => {
+                const dataRepo = updatableItem();
+                dataRepo.getItem
+                    .mockResolvedValueOnce({ name: 'Tool A', source_url: 'https://example.com' })
+                    .mockResolvedValueOnce({ name: 'Tool A', source_url: 'https://example.com' })
+                    .mockResolvedValue(null);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest
+                        .fn()
+                        .mockRejectedValueOnce(refusedPush())
+                        .mockResolvedValue(undefined),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.updateItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', featured: true } as any,
+                );
+
+                expect(dataRepo.updateItemMetadata).toHaveBeenCalledTimes(1);
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('error');
+                expect(result.message).toContain("Failed to update item 'tool-a'");
+            });
+
             it('keeps the pull request mode as it was', async () => {
                 dataRepoCreateMock.mockResolvedValue(updatableItem());
                 const gitFacade = makeGitFacade({
