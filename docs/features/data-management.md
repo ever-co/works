@@ -284,7 +284,7 @@ GitHub Sync follows the same security model as export:
 
 ### Push
 
-Exports all account data, writes the structured files to the repository, commits, and pushes.
+Exports all account data, writes the structured files to the repository, commits, and pushes. Push and pull use the branch your Git host names as the repository's default, so a new repository gets its first commit there and one with commits keeps its branch.
 
 Under **Also sync**, four boxes add **Agents**, **Skills and their bindings**, **Tasks** and **Task chat threads** to the push. They start unticked, an unticked part is left out, and Task chat threads needs Tasks. The limits are those of an export. A script that calls `POST /api/account/sync/push` can send `includeSecrets`, `includeAgents`, `includeSkills`, `includeTasks` and `includeTaskChat`. Without these fields the API pushes Agents and Skills and leaves Tasks out.
 
