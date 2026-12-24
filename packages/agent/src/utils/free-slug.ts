@@ -26,33 +26,49 @@ export function isSameEntryName(one: string, other: string): boolean {
     return slugifyText(one) === slugifyText(other) && isSameName(one, other);
 }
 
+/** The slug a name can take, or the entry that has this name already. */
+export type NamePlace =
+    | { readonly slug: string; readonly takenBy: null }
+    | { readonly slug: null; readonly takenBy: NamedEntry };
+
 /**
- * The slug a name can take, or `null` when the name is there already.
+ * Where a name goes among the entries of one place.
  *
  * A slug keeps only Latin letters and digits, so different names can give the same one: "Отчёт 2026"
  * and "План 2026" both give `-2026`, "AIアシスタント" and "AI" both give `ai`. The second one gets
  * `<prefix>-<hash of the name>`.
  */
-export async function findFreeSlug(options: FreeSlugOptions): Promise<string | null> {
+export async function findNamePlace(options: FreeSlugOptions): Promise<NamePlace> {
     const { name, slug, prefix, findEntries, findHolder, ownId } = options;
     const isTakenByAnother = (entry: NamedEntry | null): entry is NamedEntry =>
         entry !== null && entry.id !== ownId;
 
     const entries = await findEntries();
-    const others = entries.filter(isTakenByAnother);
-    if (others.some((entry) => isSameEntryName(entry.name, name))) {
-        return null;
+    const namesake = entries
+        .filter(isTakenByAnother)
+        .find((entry) => isSameEntryName(entry.name, name));
+    if (namesake) {
+        return { slug: null, takenBy: namesake };
     }
 
     const holder = await findHolder(slug);
     if (!isTakenByAnother(holder)) {
-        return slug;
+        return { slug, takenBy: null };
     }
     if (isSameEntryName(holder.name, name)) {
-        return null;
+        return { slug: null, takenBy: holder };
     }
 
     const ownSlug = hashSlug(name, prefix);
     const ownHolder = await findHolder(ownSlug);
-    return isTakenByAnother(ownHolder) ? null : ownSlug;
+    if (isTakenByAnother(ownHolder)) {
+        return { slug: null, takenBy: ownHolder };
+    }
+    return { slug: ownSlug, takenBy: null };
+}
+
+/** The slug a name can take, or `null` when the name is there already. */
+export async function findFreeSlug(options: FreeSlugOptions): Promise<string | null> {
+    const place = await findNamePlace(options);
+    return place.slug;
 }

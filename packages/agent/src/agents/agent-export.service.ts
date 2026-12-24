@@ -38,6 +38,7 @@ import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { createHash } from 'crypto';
 import { losesLettersInSlug, slugifyOrHash, slugifyText } from '../utils/text.utils';
+import { findNamePlace } from '../utils/free-slug';
 import { AGENT_SLUG_PREFIX } from './agent-slug';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
@@ -105,6 +106,12 @@ function scheduleRefusal(cadence: string | null): ScheduleRefusal | null {
         return 'no-upcoming-time';
     }
     return null;
+}
+
+interface AgentScopeTarget {
+    missionId?: string | null;
+    ideaId?: string | null;
+    workId?: string | null;
 }
 
 function hasLatinLetterOrDigit(slug: string): boolean {
@@ -409,19 +416,14 @@ export class AgentExportService {
 
     /**
      * Whether importing the envelope in skip mode would be skipped: this account already has an
-     * Agent with the slug it takes, in the scope it carries. The preview of an account import
-     * counts these. An envelope the import refuses is not counted: it ends as an error instead.
+     * Agent with its name, in the scope it carries. The preview of an account import counts these.
+     * An envelope the import refuses is not counted: it ends as an error instead.
      */
     async isImportSlugTaken(userId: string, envelope: AgentExportEnvelope): Promise<boolean> {
-        const slug = this.accountImportSlugOf(envelope);
-        if (slug === null) {
+        if (this.accountImportSlugOf(envelope) === null) {
             return false;
         }
-        const conflict = await this.agents.findByUserIdAndSlug(
-            userId,
-            envelope.identity.scope,
-            slug,
-        );
+        const { conflict } = await this.findImportPlace(userId, envelope, envelope.identity.scope);
         return conflict !== null;
     }
 
@@ -516,13 +518,11 @@ export class AgentExportService {
             }
         }
 
-        const originalSlug = importSlugOf(envelope);
         const mode = options.onConflict ?? 'rename';
-
-        const conflict = await this.agents.findByUserIdAndSlug(
+        const { slug: originalSlug, conflict } = await this.findImportPlace(
             userId,
+            envelope,
             scope,
-            originalSlug,
             { missionId, ideaId, workId },
             ownershipScope,
         );
@@ -906,6 +906,33 @@ export class AgentExportService {
             }
         }
         await this.agents.updateById(target.id, patch);
+    }
+
+    /**
+     * The slug an imported Agent takes, or the Agent that is there already under its name. An Agent
+     * with another name is no conflict, even when both names give one slug.
+     */
+    private async findImportPlace(
+        userId: string,
+        envelope: AgentExportEnvelope,
+        scope: AgentScope,
+        target: AgentScopeTarget = {},
+        ownershipScope?: OwnershipScope,
+    ): Promise<{ slug: string; conflict: Agent | null }> {
+        const wantedSlug = importSlugOf(envelope);
+        const place = await findNamePlace({
+            name: envelope.identity.name,
+            slug: wantedSlug,
+            prefix: AGENT_SLUG_PREFIX,
+            findEntries: () => this.agents.findNamesInScope(userId, scope, target),
+            findHolder: (candidate) =>
+                this.agents.findByUserIdAndSlug(userId, scope, candidate, target, ownershipScope),
+        });
+        if (place.takenBy === null) {
+            return { slug: place.slug, conflict: null };
+        }
+        const conflict = await this.agents.findById(place.takenBy.id);
+        return { slug: conflict?.slug ?? wantedSlug, conflict };
     }
 
     private async deriveUniqueSlug(
