@@ -1,7 +1,9 @@
 import {
     EVENT_SOURCE_FAILURE_METADATA_KEY,
     EVENT_SOURCE_FAILURE_REASONS,
+    EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY,
     type EventSourceFailure,
+    type EventSourceUnreadPart,
 } from '@ever-works/contracts';
 import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
@@ -166,6 +168,70 @@ describe('an event source of which only a part can be read', () => {
         expect(screen.getByRole('status').textContent).toContain(
             'Seit dem 19. Dez. 2026 wurden keine neuen Ereignisse von Tracker gelesen.',
         );
+    });
+});
+
+describe('an event source that is read except for some of its parts', () => {
+    const unread = (part: string, over: Partial<EventSourceUnreadPart> = {}) => ({
+        part,
+        reason: 'permission_missing',
+        count: 3,
+        firstFailedAt: '2026-12-17T12:05:00.000Z',
+        lastFailedAt: '2026-12-17T12:15:00.000Z',
+        start: { since: '2026-12-17T12:00:00.000Z', backfill: false },
+        failedInThisSweep: false,
+        ...over,
+    });
+    const withUnread = (...parts: unknown[]) =>
+        connector(null, { metadata: { [EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY]: parts } });
+
+    it.each(Object.entries(PAGES))('names them and says what to do, %s', (_where, page) => {
+        show(page(withUnread(unread('deals'), unread('persons'))));
+
+        expect(screen.getByRole('status').textContent).toBe(
+            'Seit dem 17. Dez. 2026 wurden nicht alle Ereignisse von Tracker gelesen.' +
+                `Nicht gelesen: deals und persons. ${texts.eventSource.permissionMissing}`,
+        );
+    });
+
+    it('says what to do for each reason, and names the first day', () => {
+        const failed = unread('team@example.com', {
+            reason: 'failed',
+            firstFailedAt: '2026-12-15T12:05:00.000Z',
+        });
+        show(<PluginSettings plugin={withUnread(unread('deals'), failed)} />);
+
+        const text = screen.getByRole('status').textContent;
+        expect(text).toContain('Seit dem 15. Dez. 2026');
+        expect(text).toContain(`Nicht gelesen: deals. ${texts.eventSource.permissionMissing}`);
+        expect(text).toContain(`Nicht gelesen: team@example.com. ${texts.eventSource.failed}`);
+    });
+
+    it('has the label for a part on the card and in Settings, Connectors', () => {
+        const plugin = withUnread(unread('deals'));
+        show(<PluginCard plugin={plugin} />);
+        show(<PluginSettingsInline plugin={plugin} />);
+
+        expect(screen.getAllByText(texts.eventSource.notReadingAll)).toHaveLength(2);
+    });
+
+    it('says nothing before the third failed read, nor for a connector that is switched off', () => {
+        show(<PluginSettings plugin={withUnread(unread('deals', { count: 2 }))} />);
+        show(<PluginSettings plugin={{ ...withUnread(unread('deals')), enabled: false }} />);
+
+        expect(screen.queryByRole('status')).toBeNull();
+    });
+
+    it('speaks of the source alone while nothing of it can be read', () => {
+        const metadata = {
+            [EVENT_SOURCE_FAILURE_METADATA_KEY]: REFUSED,
+            [EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY]: [unread('deals')],
+        };
+        show(<PluginSettings plugin={connector(null, { metadata })} />);
+
+        const text = screen.getByRole('status').textContent;
+        expect(text).toContain(texts.eventSource.credentialRejected);
+        expect(text).not.toContain('deals');
     });
 });
 

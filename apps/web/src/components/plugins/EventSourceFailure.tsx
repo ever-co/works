@@ -3,12 +3,16 @@
 import {
     eventSourceFailureLeavesAPart,
     eventSourceFailureNeedsAttention,
+    eventSourceUnreadPartNeedsAttention,
     readEventSourceFailure,
+    readEventSourceUnreadParts,
     type EventSourceFailure,
     type EventSourceFailureReason,
+    type EventSourceUnreadPart,
 } from '@ever-works/contracts';
 import { AlertTriangle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import type { UserPlugin } from '@/lib/api/plugins';
 import { cn } from '@/lib/utils/cn';
@@ -32,6 +36,14 @@ function failureToShow(plugin: UserPlugin): EventSourceFailure | null {
     return failure;
 }
 
+/** The parts to name while the source itself can be read. */
+function unreadPartsToShow(plugin: UserPlugin): EventSourceUnreadPart[] {
+    if (!plugin.enabled || failureToShow(plugin)) {
+        return [];
+    }
+    return readEventSourceUnreadParts(plugin.metadata).filter(eventSourceUnreadPartNeedsAttention);
+}
+
 /** "Pipedrive" for "Pipedrive Connector": the sentence is about the service. */
 function serviceName(plugin: UserPlugin): string {
     return plugin.name.replace(/ Connector$/, '');
@@ -47,12 +59,13 @@ export function EventSourceFailureLabel({
     const t = useTranslations('dashboard.plugins.eventSource');
 
     const failure = failureToShow(plugin);
+    const hasUnreadParts = unreadPartsToShow(plugin).length > 0;
 
-    if (!failure) {
+    if (!failure && !hasUnreadParts) {
         return null;
     }
 
-    const isReadInPart = eventSourceFailureLeavesAPart(failure);
+    const isReadInPart = hasUnreadParts || eventSourceFailureLeavesAPart(failure);
 
     return (
         <span className={cn('inline-flex items-center gap-1 text-warning', className)}>
@@ -62,13 +75,39 @@ export function EventSourceFailureLabel({
     );
 }
 
+function Notice({ sinceWhen, children }: { sinceWhen: string; children: ReactNode }) {
+    return (
+        <div
+            role="status"
+            className="flex items-start gap-2 p-3 bg-warning/10 border border-warning/20 rounded-lg"
+        >
+            <AlertTriangle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
+            <div className="min-w-0 space-y-1 text-sm">
+                {/* The date is empty until the page is mounted: the height keeps the form in its place. */}
+                <p className="min-h-5 wrap-anywhere font-medium text-text dark:text-text-dark">
+                    {sinceWhen}
+                </p>
+                {children}
+            </div>
+        </div>
+    );
+}
+
+function WhatToDo({ children }: { children: ReactNode }) {
+    return (
+        <p className="wrap-anywhere text-text-secondary dark:text-text-secondary-dark">
+            {children}
+        </p>
+    );
+}
+
 export function EventSourceFailureNotice({ plugin }: { plugin: UserPlugin }) {
     const t = useTranslations('dashboard.plugins.eventSource');
     const dateTimeText = useDateTimeText();
     const failure = failureToShow(plugin);
 
     if (!failure) {
-        return null;
+        return <UnreadPartsNotice plugin={plugin} />;
     }
 
     const name = serviceName(plugin);
@@ -83,20 +122,50 @@ export function EventSourceFailureNotice({ plugin }: { plugin: UserPlugin }) {
     }
 
     return (
-        <div
-            role="status"
-            className="flex items-start gap-2 p-3 bg-warning/10 border border-warning/20 rounded-lg"
-        >
-            <AlertTriangle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
-            <div className="min-w-0 space-y-1 text-sm">
-                {/* The date is empty until the page is mounted: the height keeps the form in its place. */}
-                <p className="min-h-5 wrap-anywhere font-medium text-text dark:text-text-dark">
-                    {sinceWhen}
-                </p>
-                <p className="wrap-anywhere text-text-secondary dark:text-text-secondary-dark">
-                    {t(WHAT_TO_DO[failure.reason])}
-                </p>
-            </div>
-        </div>
+        <Notice sinceWhen={sinceWhen}>
+            <WhatToDo>{t(WHAT_TO_DO[failure.reason])}</WhatToDo>
+        </Notice>
     );
+}
+
+function UnreadPartsNotice({ plugin }: { plugin: UserPlugin }) {
+    const t = useTranslations('dashboard.plugins.eventSource');
+    const dateTimeText = useDateTimeText();
+    const parts = unreadPartsToShow(plugin);
+
+    if (parts.length === 0) {
+        return null;
+    }
+
+    const [firstFailedAt] = parts.map((part) => part.firstFailedAt).sort();
+    const date = dateTimeText(firstFailedAt, SHORT_DATE);
+    const sinceWhen = date && t('notAllSince', { name: serviceName(plugin), date });
+    const reasons = [...new Set(parts.map((part) => part.reason))];
+
+    return (
+        <Notice sinceWhen={sinceWhen}>
+            {reasons.map((reason) => {
+                const names = parts
+                    .filter((part) => part.reason === reason)
+                    .map(({ part }) => part);
+                return (
+                    <WhatToDo key={reason}>
+                        {t.rich('notRead', { parts: () => <PartNames names={names} /> })}{' '}
+                        {t(WHAT_TO_DO[reason])}
+                    </WhatToDo>
+                );
+            })}
+        </Notice>
+    );
+}
+
+/** The names come from the settings of the source, so each one keeps its own writing direction. */
+function PartNames({ names }: { names: string[] }) {
+    const list = new Intl.ListFormat(useLocale(), { type: 'conjunction' });
+
+    return list
+        .formatToParts(names)
+        .map(({ type, value }, index) =>
+            type === 'element' ? <bdi key={index}>{value}</bdi> : value,
+        );
 }
