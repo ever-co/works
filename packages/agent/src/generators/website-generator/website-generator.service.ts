@@ -21,8 +21,8 @@ import {
     uniqueWebsiteRepositoryName,
     websiteRepositoryNotOwnedError,
     websiteRepositoryTarget,
-    type WebsiteRepositoryOwnershipReads,
 } from '../../works/website-repository-ownership';
+import { WebsiteRepositoryReads } from './website-repository-reads';
 
 type WebsiteGenerationOptions = {
     signal?: AbortSignal;
@@ -275,7 +275,7 @@ export class WebsiteGeneratorService {
 
         const decision = await decideExistingWebsiteRepository(
             work,
-            this.ownershipReads(work, workOwnerId),
+            this.repositoryReads.ownership(work, workOwnerId),
         );
         if (decision.action === 'reuse') {
             if (!decision.proven) {
@@ -371,19 +371,9 @@ export class WebsiteGeneratorService {
     }
 
     /** The reads the ownership decisions make, with the credential this Work's git calls use. */
-    private ownershipReads(work: Work, workOwnerId: string): WebsiteRepositoryOwnershipReads {
-        return {
-            otherWorksNaming: async (owner, repo) =>
-                this.workRepository
-                    ? this.workRepository.findOtherWorksResolvingToRepository(owner, repo, work.id)
-                    : [],
-            identity: (owner, repo) =>
-                this.gitFacade.getRepositoryIdentity(owner, repo, {
-                    userId: workOwnerId,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                }),
-        };
+    /** Built on use: the Work store is optional in the constructor. */
+    private get repositoryReads(): WebsiteRepositoryReads {
+        return new WebsiteRepositoryReads(this.gitFacade, this.workRepository);
     }
 
     async initialize(
