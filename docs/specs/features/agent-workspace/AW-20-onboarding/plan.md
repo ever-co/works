@@ -938,6 +938,7 @@ activity and must not appear in an audit trail.
 | One milestone's completion fact is unreadable          | `Promise.allSettled` marks that milestone `unknown: true`, `pending`; the rest evaluate normally                            | FR-59                |
 | Provisioning dispatched with no job runtime configured | Dispatcher returns `null`; record goes to `failed`; the failed panel offers **Try again**                                   | §6.3                 |
 | Provisioning job dies mid-run                          | Lanes stay at their last recorded outcome; the client stalls at 150 s; the next request finishes the outstanding lanes only | FR-15, scenario 3.7  |
+| The same job is delivered twice                        | Each write checks the record still names this run and has not ended; the other delivery stops                               | FR-16                |
 | Seat limit reached mid-run                             | `SeatLimitExceededError` → the current and remaining lanes report `skippedNoSeat`; run ends `partial`                       | FR-19, scenario 3.5  |
 | Name collision                                         | Suffix 2–9; exhausted → that lane alone `failed: nameUnavailable`                                                           | FR-18, scenario 3.6  |
 | Skill binding fails                                    | Recorded in `skillWarnings`; the lane still succeeds                                                                        | FR-23                |
