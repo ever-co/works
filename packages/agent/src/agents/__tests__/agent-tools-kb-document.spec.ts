@@ -20,7 +20,7 @@ const voice = {
     title: 'Voice',
     body: 'We write short sentences.',
 };
-const readable = (document: object) => ({ withheld: null, document });
+const readable = (document: object) => ({ document });
 
 describe('getKbDocument', () => {
     const getDocumentForModel = jest.fn();

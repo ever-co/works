@@ -79,7 +79,7 @@ async function findDocument(
 }
 
 function describeDocument(found: KbDocumentForModel): KbDocumentText | { error: string } {
-    if (found.withheld) {
+    if ('withheld' in found) {
         const path = neutralizeUntrustedLine(found.path, { maxChars: MAX_NAME_CHARS });
         const reason = WITHHELD_WORDS[found.withheld];
         return { error: `The document "${path}" ${reason}, so it was not read.` };
