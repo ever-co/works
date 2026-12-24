@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import {
     Loader2,
     MoreVertical,
@@ -38,6 +39,7 @@ import {
     FileText,
     Tags as TagsIcon,
 } from 'lucide-react';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { parseItemDisplayOrder } from '@/lib/works/item-display-order.shared';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
@@ -356,9 +358,7 @@ type DisplayDialogProps = {
 const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDialogProps) => {
     const t = useTranslations('dashboard.workDetail.items');
     const [featured, setFeatured] = useState<boolean>(!!item.featured);
-    const [order, setOrder] = useState<string>(
-        item.order === undefined || item.order === null ? '' : String(item.order),
-    );
+    const [order, setOrder] = useState<FieldNumber>(item.order ?? null);
     const [createPr, setCreatePr] = useState<boolean>(false);
     const [isSubmitting, startTransition] = useTransition();
     // The API takes a whole number of 0 or more (`@IsInt() @Min(0)`); say so
@@ -420,12 +420,11 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
                         <label className="text-sm font-medium text-text dark:text-text-dark">
                             {t('orderLabel', { defaultValue: 'Display order (optional)' })}
                         </label>
-                        <Input
-                            type="number"
+                        <NumberInput
                             min={0}
-                            step={1}
+                            isWhole
                             value={order}
-                            onChange={(e) => setOrder(e.target.value)}
+                            onChange={setOrder}
                             placeholder="0"
                             error={orderError}
                             aria-invalid={orderError ? true : undefined}
