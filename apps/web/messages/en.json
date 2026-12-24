@@ -16523,6 +16523,7 @@
             "addNew": "Add organization",
             "loading": "Loading…",
             "switchFailed": "Couldn't switch organization. Try again.",
+            "createdNotOpened": "The organization was created, but it couldn't be opened. Close this window, then switch to it.",
             "personal": "Personal",
             "switching": "Switching to {name}…",
             "lostAccess": "You no longer have access to that organization."
@@ -16569,7 +16570,8 @@
             "cancel": "Cancel",
             "errors": {
                 "notAvailable": "Move isn't available for this Organization — your existing items will stay in your personal account.",
-                "generic": "Failed to move your existing items"
+                "generic": "Failed to move your existing items",
+                "notOpened": "The organization was created, but it couldn't be opened. Try again."
             }
         },
         "registerCompany": {

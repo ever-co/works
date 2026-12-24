@@ -16345,6 +16345,7 @@
             "addNew": "添加组织",
             "loading": "加载中…",
             "switchFailed": "无法切换组织。请重试。",
+            "createdNotOpened": "组织已创建，但无法打开。请关闭此窗口，然后切换到新组织。",
             "personal": "个人",
             "switching": "正在切换到 {name}…",
             "lostAccess": "你已无法访问该组织。"
@@ -16391,7 +16392,8 @@
             "cancel": "取消",
             "errors": {
                 "notAvailable": "此组织无法使用移动功能，您现有的项目将保留在个人账户中。",
-                "generic": "无法移动您现有的项目"
+                "generic": "无法移动您现有的项目",
+                "notOpened": "组织已创建，但无法打开。请重试。"
             }
         },
         "registerCompany": {

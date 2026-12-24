@@ -16345,6 +16345,7 @@
             "addNew": "조직 추가",
             "loading": "불러오는 중…",
             "switchFailed": "조직을 전환할 수 없습니다. 다시 시도하세요.",
+            "createdNotOpened": "조직은 만들었지만 열지 못했습니다. 이 창을 닫은 다음 새 조직으로 전환하세요.",
             "personal": "개인",
             "switching": "{name}(으)로 전환하는 중…",
             "lostAccess": "더 이상 해당 조직에 액세스할 수 없습니다."
@@ -16391,7 +16392,8 @@
             "cancel": "취소",
             "errors": {
                 "notAvailable": "이 조직에서는 이동을 사용할 수 없습니다. 기존 항목은 개인 계정에 그대로 남습니다.",
-                "generic": "기존 항목을 이동하지 못했습니다"
+                "generic": "기존 항목을 이동하지 못했습니다",
+                "notOpened": "조직은 만들었지만 열지 못했습니다. 다시 시도하세요."
             }
         },
         "registerCompany": {

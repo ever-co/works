@@ -344,7 +344,7 @@ describe('RegisterCompanyDialog — EW-662 Phase 10', () => {
         });
         fireEvent.click(screen.getByTestId('register-company-submit'));
 
-        await screen.findByText('Failed to persist active Organization (404)');
+        await screen.findByText('organizations.switcher.createdNotOpened');
         expect(events).toEqual(['register', 'persist']);
         expect(navigateToWorkspaceDashboardMock).not.toHaveBeenCalled();
         expect(onOpenChange).not.toHaveBeenCalledWith(false);
@@ -365,7 +365,7 @@ describe('RegisterCompanyDialog — EW-662 Phase 10', () => {
         fireEvent.click(document.getElementById('upgrade-or-create-empty') as HTMLInputElement);
         fireEvent.click(screen.getByText('organizations.upgrade.confirm'));
 
-        await screen.findByText('Failed to persist active Organization (404)');
+        await screen.findByText('organizations.upgrade.errors.notOpened');
         expect(events).toEqual(['register', 'persist']);
         expect(screen.getByText('organizations.upgrade.title')).toBeInTheDocument();
         expect(navigateToWorkspaceDashboardMock).not.toHaveBeenCalled();
