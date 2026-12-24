@@ -615,7 +615,7 @@ describe('agentTaskExecuteTask — Task ownership IDOR guard', () => {
             expect(tasks.describeInputFiles).toHaveBeenCalledWith(OWNER, OWNED_TASK_ID);
             const [brief, files] = input().split('</task_brief');
             expect(brief).not.toContain('offer.pdf');
-            expect(files).toContain('belong to this Task');
+            expect(files).toContain('belong to this Task. You cannot open them');
             expect(files).toContain('- offer.pdf (application/pdf, 2048 bytes)');
         });
 
