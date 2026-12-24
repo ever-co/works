@@ -383,13 +383,28 @@ export class GitOperations implements IGitOperations {
 				corsProxy: NO_CORS_PROXY
 			});
 		} catch (error: unknown) {
-			// isomorphic-git fails this pull with a TypeError when the repository has no commit yet: its
-			// fetch finds nothing to merge and the merge reads it anyway. There is nothing to bring in then.
-			if (await this.remoteHasNoRefs(url, auth)) {
+			if (await this.hadNothingToPull(dir, url, auth)) {
 				return;
 			}
 			throw error;
 		}
+	}
+
+	/**
+	 * Whether a failed pull had nothing to bring in: the repository has no commit yet, and the checkout never
+	 * saw one of it. isomorphic-git fails such a pull with a TypeError: its fetch finds nothing to merge and the
+	 * merge reads it anyway.
+	 *
+	 * A checkout that holds a ref under `refs/remotes/origin/` did see commits of the repository, by a clone or
+	 * a push. If the repository is empty now, it was deleted and made again under the same name, and the pull
+	 * keeps failing so that `cloneOrPull` drops the old checkout instead of pushing its files into the new one.
+	 */
+	private async hadNothingToPull(dir: string, url: string, auth: GitAuth): Promise<boolean> {
+		const seenRemoteRefs = await git.listRefs({ fs, dir, filepath: 'refs/remotes/origin' });
+		if (seenRemoteRefs.length > 0) {
+			return false;
+		}
+		return this.remoteHasNoRefs(url, auth);
 	}
 
 	/**

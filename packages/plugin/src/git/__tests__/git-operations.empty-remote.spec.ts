@@ -46,12 +46,23 @@ function makeOps(name: string): GitOperations {
 	);
 }
 
+/** Write `filepath` in the checkout and commit it. */
+async function commitFile(dir: string, filepath: string): Promise<string> {
+	await fs.promises.mkdir(path.dirname(path.join(dir, filepath)), { recursive: true });
+	await fs.promises.writeFile(path.join(dir, filepath), `${filepath}\n`);
+	await git.add({ fs, dir, filepath });
+	return git.commit({ fs, dir, message: `add ${filepath}`, author: AUTHOR });
+}
+
 /** Write `.works/works.yml` in the checkout and commit it, as the works.yml sync does. */
-async function commitWorksConfig(dir: string): Promise<string> {
-	await fs.promises.mkdir(path.join(dir, '.works'), { recursive: true });
-	await fs.promises.writeFile(path.join(dir, '.works', 'works.yml'), 'name: demo\n');
-	await git.add({ fs, dir, filepath: '.works/works.yml' });
-	return git.commit({ fs, dir, message: 'sync .works/works.yml', author: AUTHOR });
+function commitWorksConfig(dir: string): Promise<string> {
+	return commitFile(dir, '.works/works.yml');
+}
+
+/** Delete the repository and make it again, empty, under the same name. */
+function remakeEmptyRemote(name: string): void {
+	fs.rmSync(path.join(root, 'o', `${name}.git`), { recursive: true, force: true });
+	makeEmptyRemote(name);
 }
 
 describe.skipIf(!hasGit)('GitOperations — a repository with no commit yet', () => {
@@ -88,6 +99,39 @@ describe.skipIf(!hasGit)('GitOperations — a repository with no commit yet', ()
 
 		expect(await ops.cloneOrPull({ owner: 'o', repo: 'again', token: 't' })).toBe(dir);
 		expect(await git.resolveRef({ fs, dir, ref: 'HEAD' })).toBe(commit);
+	});
+
+	it('drops the checkout of a repository that was deleted and made again empty', async () => {
+		const bare = makeEmptyRemote('remade');
+		const seed = makeOps('remade-seed');
+		const seedDir = await seed.cloneOrPull({ owner: 'o', repo: 'remade', token: 't' });
+		await commitFile(seedDir, 'data/old/old.yml');
+		await seed.push({ dir: seedDir, token: 't' });
+		// Like a hosted repository, HEAD names the branch the first push created.
+		runGit(['symbolic-ref', 'HEAD', `refs/heads/${await seed.getCurrentBranch(seedDir)}`], bare);
+		const ops = makeOps('remade');
+		const dir = await ops.cloneOrPull({ owner: 'o', repo: 'remade', token: 't' });
+		expect(fs.existsSync(path.join(dir, 'data', 'old', 'old.yml'))).toBe(true);
+
+		remakeEmptyRemote('remade');
+
+		await expect(ops.pull(dir, 't', AUTHOR)).rejects.toThrow();
+		expect(await ops.cloneOrPull({ owner: 'o', repo: 'remade', token: 't' })).toBe(dir);
+		expect(fs.existsSync(path.join(dir, 'data', 'old', 'old.yml'))).toBe(false);
+	});
+
+	it('drops the checkout that pushed the first commit of a repository deleted and made again since', async () => {
+		makeEmptyRemote('remade-own');
+		const ops = makeOps('remade-own');
+		const dir = await ops.cloneOrPull({ owner: 'o', repo: 'remade-own', token: 't' });
+		await commitFile(dir, 'data/old/old.yml');
+		await ops.push({ dir, token: 't' });
+
+		remakeEmptyRemote('remade-own');
+
+		await expect(ops.pull(dir, 't', AUTHOR)).rejects.toThrow();
+		expect(await ops.cloneOrPull({ owner: 'o', repo: 'remade-own', token: 't' })).toBe(dir);
+		expect(fs.existsSync(path.join(dir, 'data', 'old', 'old.yml'))).toBe(false);
 	});
 
 	it('still refuses a pull from a repository that has commits but not the branch', async () => {
