@@ -147,6 +147,93 @@ const getWorkDefaultDataConfig = (work: Work): Partial<IDataConfig> => ({
     ...(resolveGenerationProfile(work.kind) === 'store' ? STORE_DATA_CONFIG : {}),
 });
 
+export type WebsiteSettings = {
+    categories_enabled?: boolean;
+    collections_enabled?: boolean;
+    companies_enabled?: boolean;
+    tags_enabled?: boolean;
+    surveys_enabled?: boolean;
+    export_enabled?: boolean;
+    import_enabled?: boolean;
+    import_max_rows?: number;
+    header?: {
+        submit_enabled?: boolean;
+        pricing_enabled?: boolean;
+        layout_enabled?: boolean;
+        language_enabled?: boolean;
+        theme_enabled?: boolean;
+        layout_default?: string;
+        pagination_default?: string;
+        theme_default?: string;
+    };
+    homepage?: {
+        hero_enabled?: boolean;
+        search_enabled?: boolean;
+        default_view?: string;
+        default_sort?: string;
+    };
+    footer?: {
+        subscribe_enabled?: boolean;
+        version_enabled?: boolean;
+        theme_selector_enabled?: boolean;
+    };
+};
+
+export type WebsiteCustomMenu = {
+    header?: Array<{
+        label: string;
+        path: string;
+        target?: '_self' | '_blank';
+        icon?: string;
+    }>;
+    footer?: Array<{
+        label: string;
+        path: string;
+        target?: '_self' | '_blank';
+        icon?: string;
+    }>;
+};
+
+/** What a save of the website settings changes in `.works/works.yml`. */
+type WebsiteSettingsChange = {
+    settings: WebsiteSettings;
+    customMenu?: WebsiteCustomMenu;
+    companyName?: string;
+    companyWebsite?: string;
+    aiChat?: DirectoryChatConfig;
+};
+
+/** The config with the settings change applied, the settings' sections merged one by one. */
+function withWebsiteSettings(currentConfig: IDataConfig, change: WebsiteSettingsChange) {
+    const { settings, customMenu, companyName, companyWebsite, aiChat } = change;
+
+    // Deep merge settings
+    const newSettings = {
+        ...currentConfig.settings,
+        ...settings,
+        header: settings.header
+            ? { ...currentConfig.settings?.header, ...settings.header }
+            : currentConfig.settings?.header,
+        homepage: settings.homepage
+            ? { ...currentConfig.settings?.homepage, ...settings.homepage }
+            : currentConfig.settings?.homepage,
+        footer: settings.footer
+            ? { ...currentConfig.settings?.footer, ...settings.footer }
+            : currentConfig.settings?.footer,
+    };
+
+    // Build new config
+    return {
+        ...currentConfig,
+        company_name: companyName !== undefined ? companyName : currentConfig.company_name,
+        company_website:
+            companyWebsite !== undefined ? companyWebsite : currentConfig.company_website,
+        settings: newSettings,
+        ...(aiChat ? { aiChat: mergeDirectoryChat(currentConfig.aiChat, aiChat) } : {}),
+        custom_menu: customMenu !== undefined ? customMenu : currentConfig.custom_menu,
+    };
+}
+
 /**
  * Does this clone failure (or anything in its `cause` chain) say the remote
  * repository was not found? Matches isomorphic-git's `HttpError` with status
@@ -1355,51 +1442,8 @@ export class DataGeneratorService {
     async updateWebsiteSettings(
         work: Work,
         user: User,
-        settings: {
-            categories_enabled?: boolean;
-            collections_enabled?: boolean;
-            companies_enabled?: boolean;
-            tags_enabled?: boolean;
-            surveys_enabled?: boolean;
-            export_enabled?: boolean;
-            import_enabled?: boolean;
-            import_max_rows?: number;
-            header?: {
-                submit_enabled?: boolean;
-                pricing_enabled?: boolean;
-                layout_enabled?: boolean;
-                language_enabled?: boolean;
-                theme_enabled?: boolean;
-                layout_default?: string;
-                pagination_default?: string;
-                theme_default?: string;
-            };
-            homepage?: {
-                hero_enabled?: boolean;
-                search_enabled?: boolean;
-                default_view?: string;
-                default_sort?: string;
-            };
-            footer?: {
-                subscribe_enabled?: boolean;
-                version_enabled?: boolean;
-                theme_selector_enabled?: boolean;
-            };
-        },
-        customMenu?: {
-            header?: Array<{
-                label: string;
-                path: string;
-                target?: '_self' | '_blank';
-                icon?: string;
-            }>;
-            footer?: Array<{
-                label: string;
-                path: string;
-                target?: '_self' | '_blank';
-                icon?: string;
-            }>;
-        },
+        settings: WebsiteSettings,
+        customMenu?: WebsiteCustomMenu,
         companyName?: string,
         companyWebsite?: string,
         aiChat?: DirectoryChatConfig,
@@ -1410,31 +1454,13 @@ export class DataGeneratorService {
         const data = await this.repositoryData(work, user);
         const currentConfig = await data.getConfig();
 
-        // Deep merge settings
-        const newSettings = {
-            ...currentConfig.settings,
-            ...settings,
-            header: settings.header
-                ? { ...currentConfig.settings?.header, ...settings.header }
-                : currentConfig.settings?.header,
-            homepage: settings.homepage
-                ? { ...currentConfig.settings?.homepage, ...settings.homepage }
-                : currentConfig.settings?.homepage,
-            footer: settings.footer
-                ? { ...currentConfig.settings?.footer, ...settings.footer }
-                : currentConfig.settings?.footer,
-        };
-
-        // Build new config
-        const newConfig = {
-            ...currentConfig,
-            company_name: companyName !== undefined ? companyName : currentConfig.company_name,
-            company_website:
-                companyWebsite !== undefined ? companyWebsite : currentConfig.company_website,
-            settings: newSettings,
-            ...(aiChat ? { aiChat: mergeDirectoryChat(currentConfig.aiChat, aiChat) } : {}),
-            custom_menu: customMenu !== undefined ? customMenu : currentConfig.custom_menu,
-        };
+        const newConfig = withWebsiteSettings(currentConfig, {
+            settings,
+            customMenu,
+            companyName,
+            companyWebsite,
+            aiChat,
+        });
 
         await data.writeConfig(newConfig);
 
