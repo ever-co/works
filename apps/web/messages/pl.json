@@ -3779,6 +3779,7 @@
                 "create": "Utwórz umiejętność",
                 "creating": "Tworzenie...",
                 "titleRequired": "Tytuł jest wymagany.",
+                "titleTaken": "Umiejętność o tym tytule już istnieje. Wybierz inny tytuł.",
                 "parentRequired": "Wybierz obiekt nadrzędny dla tego zasięgu.",
                 "createFailed": "Nie udało się utworzyć umiejętności",
                 "invocationLabel": "Slug wywołania (opcjonalnie)",

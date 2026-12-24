@@ -3779,6 +3779,7 @@
                 "create": "Vaardigheid maken",
                 "creating": "Maken...",
                 "titleRequired": "Titel is verplicht.",
+                "titleTaken": "Er bestaat al een vaardigheid met deze titel. Kies een andere titel.",
                 "parentRequired": "Kies een bovenliggend item voor deze scope.",
                 "createFailed": "Vaardigheid maken mislukt",
                 "invocationLabel": "Aanroep-slug (optioneel)",

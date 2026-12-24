@@ -3810,6 +3810,7 @@
                 "create": "Créer la compétence",
                 "creating": "Création...",
                 "titleRequired": "Le titre est obligatoire.",
+                "titleTaken": "Une compétence porte déjà ce titre. Choisissez un autre titre.",
                 "parentRequired": "Choisissez un parent pour cette portée.",
                 "createFailed": "Échec de la création de la compétence",
                 "invocationLabel": "Slug d'appel (facultatif)",

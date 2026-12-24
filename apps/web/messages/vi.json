@@ -3779,6 +3779,7 @@
                 "create": "Tạo Skill",
                 "creating": "Đang tạo...",
                 "titleRequired": "Tiêu đề là bắt buộc.",
+                "titleTaken": "Đã có một Skill với tiêu đề này. Hãy chọn tiêu đề khác.",
                 "parentRequired": "Hãy chọn mục cấp trên cho phạm vi này.",
                 "createFailed": "Không thể tạo Skill",
                 "invocationLabel": "Slug để gọi (tùy chọn)",

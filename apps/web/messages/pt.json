@@ -3779,6 +3779,7 @@
                 "create": "Criar habilidade",
                 "creating": "Criando...",
                 "titleRequired": "O título é obrigatório.",
+                "titleTaken": "Já existe uma habilidade com este título. Escolha outro título.",
                 "parentRequired": "Escolha um objeto pai para este escopo.",
                 "createFailed": "Falha ao criar a habilidade",
                 "invocationLabel": "Slug de invocação (opcional)",

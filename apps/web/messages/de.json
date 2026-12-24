@@ -3810,6 +3810,7 @@
                 "create": "Fähigkeit erstellen",
                 "creating": "Wird erstellt...",
                 "titleRequired": "Titel ist erforderlich.",
+                "titleTaken": "Es gibt bereits eine Fähigkeit mit diesem Titel. Wählen Sie einen anderen Titel.",
                 "parentRequired": "Wählen Sie ein übergeordnetes Element für diesen Bereich.",
                 "createFailed": "Fähigkeit konnte nicht erstellt werden",
                 "invocationLabel": "Aufruf-Slug (optional)",

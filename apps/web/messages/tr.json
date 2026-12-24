@@ -3779,6 +3779,7 @@
                 "create": "Yetenek oluştur",
                 "creating": "Oluşturuluyor...",
                 "titleRequired": "Başlık gerekli.",
+                "titleTaken": "Bu başlıkta bir Yetenek zaten var. Farklı bir başlık seçin.",
                 "parentRequired": "Bu kapsam için Yeteneğin ait olacağı yeri seçin.",
                 "createFailed": "Yetenek oluşturulamadı",
                 "invocationLabel": "Çağırma slug’ı (isteğe bağlı)",

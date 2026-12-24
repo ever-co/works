@@ -3779,6 +3779,7 @@
                 "create": "スキルを作成",
                 "creating": "作成中...",
                 "titleRequired": "タイトルは必須です。",
+                "titleTaken": "このタイトルのスキルはすでにあります。別のタイトルを選んでください。",
                 "parentRequired": "このスコープの上位の項目を選択してください。",
                 "createFailed": "スキルを作成できませんでした",
                 "invocationLabel": "呼び出しスラッグ（任意）",

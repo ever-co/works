@@ -4024,6 +4024,7 @@
                 "create": "Create Skill",
                 "creating": "Creating...",
                 "titleRequired": "Title is required.",
+                "titleTaken": "A Skill with this title already exists. Choose a different title.",
                 "parentRequired": "Pick a parent for this scope.",
                 "createFailed": "Failed to create Skill",
                 "invocationLabel": "Invocation Slug (optional)",

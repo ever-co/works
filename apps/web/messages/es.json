@@ -3810,6 +3810,7 @@
                 "create": "Crear habilidad",
                 "creating": "Creando...",
                 "titleRequired": "El título es obligatorio.",
+                "titleTaken": "Ya existe una habilidad con este título. Elige otro título.",
                 "parentRequired": "Elige un elemento padre para este alcance.",
                 "createFailed": "No se pudo crear la habilidad",
                 "invocationLabel": "Slug de invocación (opcional)",

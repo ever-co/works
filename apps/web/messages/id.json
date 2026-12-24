@@ -3779,6 +3779,7 @@
                 "create": "Buat Keterampilan",
                 "creating": "Membuat...",
                 "titleRequired": "Judul wajib diisi.",
+                "titleTaken": "Sudah ada Keterampilan dengan judul ini. Pilih judul lain.",
                 "parentRequired": "Pilih pemilik Keterampilan untuk cakupan ini.",
                 "createFailed": "Gagal membuat Keterampilan",
                 "invocationLabel": "Slug pemanggilan (opsional)",

@@ -3779,6 +3779,7 @@
                 "create": "Crea competenza",
                 "creating": "Creazione in corso...",
                 "titleRequired": "Il titolo è obbligatorio.",
+                "titleTaken": "Esiste già una competenza con questo titolo. Scegli un altro titolo.",
                 "parentRequired": "Scegli un elemento superiore per questo ambito.",
                 "createFailed": "Impossibile creare la competenza",
                 "invocationLabel": "Slug di invocazione (facoltativo)",

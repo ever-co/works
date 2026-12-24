@@ -3779,6 +3779,7 @@
                 "create": "创建技能",
                 "creating": "正在创建...",
                 "titleRequired": "标题为必填项。",
+                "titleTaken": "已有使用此标题的技能。请选择其他标题。",
                 "parentRequired": "请为此范围选择一个上级对象。",
                 "createFailed": "创建技能失败",
                 "invocationLabel": "调用标识符（可选）",
