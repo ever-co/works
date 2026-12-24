@@ -34,6 +34,30 @@ function contentOf(item: ItemData & { updated_at?: string }): Record<string, unk
     return JSON.parse(JSON.stringify(content));
 }
 
+/** The article of an item that was sent without one. */
+function defaultArticle(item: Pick<ItemData, 'name' | 'description' | 'source_url'>): string {
+    return `# ${item.name}\n\n${item.description}\n\n[${item.source_url}](${item.source_url})`;
+}
+
+/** Whether the article is only the lines made from the item's name, description and source. */
+function isDefaultArticle(article: string, item: ItemData): boolean {
+    const text = article.trim();
+    const defaultStart = `# ${item.name}\n\n${item.description}\n\n[`;
+    if (!text.startsWith(defaultStart)) {
+        return false;
+    }
+    const link = text.slice(defaultStart.length);
+    return !link.includes('\n');
+}
+
+function withoutDefaultArticle(item: ItemData): ItemData {
+    if (!item.markdown || !isDefaultArticle(item.markdown, item)) {
+        return item;
+    }
+    const { markdown: _defaultArticle, ...rest } = item;
+    return rest;
+}
+
 /** One name from one source is one item. Without a source only the whole content can tell. */
 function isSameItem(existing: ItemData, sent: ItemData): boolean {
     const existingName = String(existing.name ?? '').trim();
@@ -46,12 +70,10 @@ function isSameItem(existing: ItemData, sent: ItemData): boolean {
     if (existingUrl || sentUrl) {
         return existingUrl === sentUrl;
     }
-    return isDeepStrictEqual(contentOf(existing), contentOf(sent));
-}
-
-/** The article of an item that was sent without one. */
-function defaultArticle(item: Pick<ItemData, 'name' | 'description' | 'source_url'>): string {
-    return `# ${item.name}\n\n${item.description}\n\n[${item.source_url}](${item.source_url})`;
+    return isDeepStrictEqual(
+        contentOf(withoutDefaultArticle(existing)),
+        contentOf(withoutDefaultArticle(sent)),
+    );
 }
 
 /**
@@ -60,15 +82,16 @@ function defaultArticle(item: Pick<ItemData, 'name' | 'description' | 'source_ur
  * when none was sent. The health of a source that changed starts again, as in an update.
  */
 function withFieldsOf(existing: ItemData, sent: MutableItemData): MutableItemData {
+    const stored = withoutDefaultArticle(existing);
     const kept: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(contentOf(existing))) {
+    for (const [key, value] of Object.entries(contentOf(stored))) {
         if (!(key in sent)) {
             kept[key] = value;
         }
     }
     const merged: MutableItemData = { ...sent, ...kept };
     if (sent.markdown === undefined) {
-        merged.markdown = existing.markdown;
+        merged.markdown = stored.markdown;
     }
     if (existing.source_url !== sent.source_url && existing.health) {
         merged.health = { status: 'unchecked' };
@@ -160,16 +183,11 @@ export class ItemSubmissionService {
         item: ItemData,
         slug: string,
     ): Promise<boolean> {
-        const article = (await data.getMarkdown(slug))?.trim();
-        if (!article) {
+        const article = await data.getMarkdown(slug);
+        if (!article?.trim()) {
             return false;
         }
-        const defaultStart = `# ${item.name}\n\n${item.description}\n\n[`;
-        if (!article.startsWith(defaultStart)) {
-            return true;
-        }
-        const afterLink = article.slice(defaultStart.length);
-        return afterLink.includes('\n');
+        return !isDefaultArticle(article, item);
     }
 
     /**

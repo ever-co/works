@@ -246,6 +246,27 @@ describe('ItemSubmissionService, in a real repository', () => {
             expect(await articleOf()).toMatch(/^# Atlas\n/);
         });
 
+        it('does not store the default lines of the old name', async () => {
+            const oldLines =
+                '# Atals\\n\\nAbout Atals\\n\\n[https://example.com/one](https://example.com/one)';
+            await existingItem(`${ATALS}\nmarkdown: "${oldLines}"`);
+
+            await submit('Atlas', 'https://example.com/one', REPLACE);
+
+            expect((await itemNow())?.markdown).toBeUndefined();
+            expect(await articleOf()).toMatch(/^# Atlas\n/);
+        });
+
+        it('knows an item without a source again when only the default lines are stored', async () => {
+            await submit('atals', '');
+            const file = path.join(dir, 'data', 'atals', 'atals.yml');
+            await fs.promises.appendFile(file, 'markdown: "# atals\\n\\nAbout atals\\n\\n[]()"\n');
+
+            const again = await submit('atals', '');
+
+            expect(again).toMatchObject({ item_slug: 'atals', replaced: true });
+        });
+
         it('keeps the same things when an item is only sent again', async () => {
             await existingItem(ATALS.replaceAll('Atals', 'atals'), 'A long article.');
 
