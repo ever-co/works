@@ -170,4 +170,15 @@ describe('priority of a Skill on a German page', () => {
         expect(screen.getByRole('alert')).toHaveTextContent(message);
         expect(createBinding).not.toHaveBeenCalled();
     });
+
+    it('says that the Skill could not be added when the answer gives no reason', async () => {
+        render(page());
+        createBinding.mockRejectedValue(
+            new Error('Minified React error #418; visit https://react.dev'),
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: text('add') }));
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(text('bindFailed'));
+    });
 });

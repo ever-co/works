@@ -585,7 +585,7 @@ function BindingsPanel({
                     setBindings((prev) => [...prev, created]);
                     setTargetId('');
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('bindFailed'));
+                    setError(readableErrorMessage(err, t('bindFailed')));
                 }
             })();
         });
