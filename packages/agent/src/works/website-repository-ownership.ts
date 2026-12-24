@@ -74,6 +74,8 @@ export interface WebsiteRepositoryDeletionDecision {
     readonly remove: boolean;
     readonly target: WebsiteRepositoryTarget;
     readonly reason?: string;
+    /** GitHub answers no repository under that name: there may be nothing left to delete. */
+    readonly unanswered?: boolean;
 }
 
 export type ExistingWebsiteRepositoryDecision =
@@ -140,14 +142,28 @@ export async function decideWebsiteRepositoryDeletion(
     work: WebsiteRepositoryOwner,
     reads: WebsiteRepositoryOwnershipReads,
 ): Promise<WebsiteRepositoryDeletionDecision> {
-    const target = websiteRepositoryTarget(work);
+    return decideRecordedRepositoryDeletion(
+        websiteRepositoryTarget(work),
+        recordedWebsiteRepositoryId(work),
+        reads,
+    );
+}
+
+/**
+ * The checks themselves, for any repository of a Work: `recordedId` is the id a create call of
+ * this Work got for `target`, or `null` when none was recorded.
+ */
+export async function decideRecordedRepositoryDeletion(
+    target: WebsiteRepositoryTarget,
+    recordedId: string | null,
+    reads: WebsiteRepositoryOwnershipReads,
+): Promise<WebsiteRepositoryDeletionDecision> {
     const keep = (reason: string): WebsiteRepositoryDeletionDecision => ({
         remove: false,
         target,
         reason,
     });
 
-    const recordedId = recordedWebsiteRepositoryId(work);
     if (!recordedId) {
         return keep(
             'this Work has no record of creating it (no GitHub id was recorded for that name), so it may be another Work’s',
@@ -171,7 +187,10 @@ export async function decideWebsiteRepositoryDeletion(
         return keep(`GitHub could not be asked about it (${failureCode(error)})`);
     }
     if (!identity) {
-        return keep('GitHub does not answer it (already gone, or not readable)');
+        return {
+            ...keep('GitHub does not answer it (already gone, or not readable)'),
+            unanswered: true,
+        };
     }
     if (!sameIdentity(identity, recordedId, target)) {
         return keep(
