@@ -15802,6 +15802,7 @@
             "invalidId": "ID ของ Work ไม่ถูกต้อง",
             "deleteSuccess": "ลบ Work สำเร็จ",
             "deletePending": "กำลังลบ… กำลังนำแอปออกจากที่ที่แอปทำงานอยู่ เมื่อเสร็จแล้ว Work จะหายไป",
+            "deleteKeptRepositories": "{count, plural, other {เราไม่สามารถยืนยันได้ว่า {names} เป็นของ Work นี้เท่านั้น คลังจึงยังอยู่บน GitHub และคุณลบเองได้ที่นั่น}}",
             "deleteFailed": "ลบ Work ล้มเหลว",
             "fetchFailed": "ดึงข้อมูล Works ล้มเหลว",
             "organization": {

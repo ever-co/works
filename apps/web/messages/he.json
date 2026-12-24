@@ -15801,6 +15801,7 @@
             "invalidId": "מזהה Work לא תקין",
             "deleteSuccess": "ה-Work נמחק בהצלחה",
             "deletePending": "מוחק… האפליקציה מוסרת מהמקום שבו היא פועלת. ה-Work ייעלם כשזה יסתיים.",
+            "deleteKeptRepositories": "{count, plural, one {אי אפשר לאשר שהמאגר {names} שייך רק ל-Work הזה, ולכן הוא נשאר ב-GitHub, ושם אפשר למחוק אותו.} two {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים ב-GitHub, ושם אפשר למחוק אותם.} other {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים ב-GitHub, ושם אפשר למחוק אותם.}}",
             "deleteFailed": "נכשל במחיקת ה-Work",
             "fetchFailed": "נכשל בקבלת Works",
             "organization": {

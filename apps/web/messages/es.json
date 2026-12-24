@@ -15801,6 +15801,7 @@
             "invalidId": "ID de Work inválido",
             "deleteSuccess": "Work eliminado exitosamente",
             "deletePending": "Eliminando… La App se está quitando del lugar donde se ejecuta. El Work desaparecerá cuando termine.",
+            "deleteKeptRepositories": "{count, plural, one {No podemos confirmar que {names} pertenezca solo a este Work, así que el repositorio sigue en GitHub, donde puedes eliminarlo tú.} other {No podemos confirmar que {names} pertenezcan solo a este Work, así que los repositorios siguen en GitHub, donde puedes eliminarlos tú.}}",
             "deleteFailed": "Fallo al eliminar el Work",
             "fetchFailed": "Fallo al obtener Works",
             "organization": {

@@ -15801,6 +15801,7 @@
             "invalidId": "Ungültige Work-ID",
             "deleteSuccess": "Work erfolgreich gelöscht",
             "deletePending": "Wird gelöscht… Die App wird dort entfernt, wo sie läuft. Das Work verschwindet, sobald das abgeschlossen ist.",
+            "deleteKeptRepositories": "{count, plural, one {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehört. Das Repository bleibt deshalb auf GitHub, wo Sie es selbst löschen können.} other {Wir können nicht bestätigen, dass {names} nur zu diesem Work gehören. Die Repositories bleiben deshalb auf GitHub, wo Sie sie selbst löschen können.}}",
             "deleteFailed": "Work konnte nicht gelöscht werden",
             "fetchFailed": "Works konnten nicht abgerufen werden",
             "organization": {

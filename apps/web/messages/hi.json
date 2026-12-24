@@ -15802,6 +15802,7 @@
             "invalidId": "अमान्य Work आईडी",
             "deleteSuccess": "Work सफलतापूर्वक हटाया गया",
             "deletePending": "हटाया जा रहा है… ऐप जहाँ चल रहा है, उसे वहाँ से हटाया जा रहा है। यह पूरा होते ही Work दिखना बंद हो जाएगा।",
+            "deleteKeptRepositories": "{count, plural, one {हम पुष्टि नहीं कर सकते कि {names} केवल इसी Work की है, इसलिए यह रिपॉजिटरी GitHub पर बनी रहेगी, जहाँ आप इसे खुद हटा सकते हैं।} other {हम पुष्टि नहीं कर सकते कि {names} केवल इसी Work की हैं, इसलिए ये रिपॉजिटरी GitHub पर बनी रहेंगी, जहाँ आप इन्हें खुद हटा सकते हैं।}}",
             "deleteFailed": "Work हटाने में विफल",
             "fetchFailed": "Works लाने में विफल",
             "organization": {

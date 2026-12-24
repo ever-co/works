@@ -15802,6 +15802,7 @@
             "invalidId": "Ongeldige Work-ID",
             "deleteSuccess": "Work succesvol verwijderd",
             "deletePending": "Wordt verwijderd… De app wordt weggehaald van de plek waar die draait. Het Work verdwijnt zodra dat klaar is.",
+            "deleteKeptRepositories": "{count, plural, one {We kunnen niet bevestigen dat {names} alleen bij dit Work hoort. De repository blijft daarom op GitHub staan, waar je die zelf kunt verwijderen.} other {We kunnen niet bevestigen dat {names} alleen bij dit Work horen. De repositories blijven daarom op GitHub staan, waar je ze zelf kunt verwijderen.}}",
             "deleteFailed": "Work verwijderen mislukt",
             "fetchFailed": "Works ophalen mislukt",
             "organization": {
