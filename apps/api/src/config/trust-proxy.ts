@@ -59,6 +59,23 @@ export function resolveTrustProxyHops(
 }
 
 /**
+ * `ip` as its /24 (IPv4) or /48 (IPv6) network, for logs and telemetry that must not hold a
+ * visitor's full address; `null` when it is no address.
+ */
+export function addressPrefix(ip: string | null): string | null {
+    if (!ip) return null;
+    if (ip.includes('.')) {
+        const parts = ip.split('.');
+        if (parts.length === 4) return `${parts[0]}.${parts[1]}.${parts[2]}.0/24`;
+        return null;
+    }
+    // IPv6: the first 3 hextets, the rest is dropped.
+    const hextets = ip.split(':');
+    if (hextets.length >= 3) return `${hextets[0]}:${hextets[1]}:${hextets[2]}::/48`;
+    return null;
+}
+
+/**
  * The client address of a request, as the throttler (`UserAwareThrottlerGuard.getTracker`)
  * keys it: `req.ip`, which Express resolves through `trust proxy` ({@link resolveTrustProxyHops},
  * counted from the right of the `X-Forwarded-For` chain, where the ingress appended the real

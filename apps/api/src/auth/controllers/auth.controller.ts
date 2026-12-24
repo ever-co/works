@@ -53,7 +53,8 @@ import { ActivityLogService } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
 import { AUTH_PROVIDER } from '../providers/auth-provider.constants';
 import { AuthProvider } from '../providers/auth-provider.abstract';
-import { trustedClientIp } from '../../config/trust-proxy';
+import { addressPrefix, trustedClientIp } from '../../config/trust-proxy';
+import { ThrottleRefusal } from '../../config/throttle-refusal';
 import { Inject } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { toHeaders } from '../providers/request-headers';
@@ -82,23 +83,6 @@ export class AuthController {
         private readonly authProvider: AuthProvider,
         private readonly savedAccountSession: SavedAccountSessionService,
     ) {}
-
-    /**
-     * EW-617 G8 — best-effort /24 (IPv4) or /48 (IPv6) prefix for telemetry.
-     * Truncating to a prefix means we never persist raw IPs in funnel events.
-     */
-    private truncateIp(ip: string | null): string | null {
-        if (!ip) return null;
-        if (ip.includes('.')) {
-            const parts = ip.split('.');
-            if (parts.length === 4) return `${parts[0]}.${parts[1]}.${parts[2]}.0/24`;
-            return null;
-        }
-        // IPv6 — keep first 3 hextets (~/48), drop the rest.
-        const v6 = ip.split(':');
-        if (v6.length >= 3) return `${v6[0]}:${v6[1]}:${v6[2]}::/48`;
-        return null;
-    }
 
     @Public()
     @Get('providers')
@@ -243,6 +227,7 @@ export class AuthController {
     // override matches no throttler in throttler.config.ts and is ignored,
     // silently falling back to the loose 1000/min global cap.
     @Throttle({ long: { limit: 5, ttl: 60 * 60 * 1000 } })
+    @ThrottleRefusal('too_many_starts')
     @HttpCode(HttpStatus.CREATED)
     @ApiOperation({
         summary: 'Create an anonymous (zero-friction) user',
@@ -255,7 +240,11 @@ export class AuthController {
         description:
             'Captcha verification failed. `code` says why: `captcha_missing`, `captcha_expired` (used or too old, a new token helps), `captcha_refused`, `captcha_unavailable` (the provider failed) or `captcha_not_configured` (this server is not set up for it).',
     })
-    @ApiResponse({ status: 429, description: 'Rate limit exceeded for this IP' })
+    @ApiResponse({
+        status: 429,
+        description:
+            'Rate limit exceeded for this IP: `code` is `too_many_starts`, `retryAfterSeconds` (and the `Retry-After` header) says how long to wait',
+    })
     async anonymous(@Request() req, @Body() body?: CreateAnonymousDto) {
         const ipAddress = trustedClientIp(req);
         const userAgent =
@@ -286,7 +275,7 @@ export class AuthController {
             if (!result.success) {
                 const code = captchaRefusalCode(result.errorCodes);
                 this.logger.warn(
-                    `guest start refused: ${describeCaptchaRefusal(code, result)} from=${this.truncateIp(ipAddress)}`,
+                    `guest start refused: ${describeCaptchaRefusal(code, result)} from=${addressPrefix(ipAddress)}`,
                 );
                 throw captchaRefusal(code);
             }
@@ -318,7 +307,7 @@ export class AuthController {
                 correlationId: body.correlationId,
                 anonUserId: response.user.id,
                 anonymousExpiresAt: String(response.user.anonymousExpiresAt ?? ''),
-                ipPrefix: this.truncateIp(ipAddress),
+                ipPrefix: addressPrefix(ipAddress),
             });
         }
 
