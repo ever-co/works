@@ -1,9 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 
-const { getWork, checkCapability } = vi.hoisted(() => ({
+const { getWork, checkCapability, workspace } = vi.hoisted(() => ({
     getWork: vi.fn(),
     checkCapability: vi.fn(),
+    workspace: { current: 'personal' },
+}));
+
+vi.mock('next/headers', () => ({
+    headers: async () => new Headers({ 'x-ever-workspace': workspace.current }),
+}));
+vi.mock('next/navigation', () => ({
+    redirect: (href: string) => {
+        throw new Error(`NEXT_REDIRECT ${href}`);
+    },
+    notFound: () => {
+        throw new Error('NEXT_NOT_FOUND');
+    },
 }));
 
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }));
@@ -106,5 +119,25 @@ describe('Deploy page of a temporary account', () => {
         const { container } = await openAsTemporaryAccount();
         expect(container).toHaveTextContent('app');
         expect(screen.getByTestId('account-required-publish')).toBeInTheDocument();
+    });
+});
+
+describe('Deploy page of a Work that has no website yet', () => {
+    beforeEach(() => {
+        getWork.mockResolvedValue({
+            work: { ...work, website: null, websiteRepositoryInitialized: false },
+        });
+        checkCapability.mockResolvedValue({ canDeploy: true });
+    });
+
+    it.each([
+        ['org:acme', '/org/acme/works/w1'],
+        ['personal', '/works/w1'],
+    ])('in the workspace %s it opens %s', async (selected, target) => {
+        workspace.current = selected;
+
+        await expect(DeployPage({ params: Promise.resolve({ id: 'w1' }) })).rejects.toThrow(
+            new Error(`NEXT_REDIRECT ${target}`),
+        );
     });
 });

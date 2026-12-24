@@ -43,9 +43,9 @@ describe('DashboardHeader on a phone', () => {
 
         const switcherSide = screen.getByLabelText('switcher').parentElement;
         const buttonSide = screen.getByTestId('header-help-button').closest('.shrink-0');
-        expect(switcherSide).toHaveClass('gap-1', '@md/main:gap-3');
-        expect(buttonSide).toHaveClass('gap-2', '@md/main:gap-4');
-        expect(screen.getByText('search')).toHaveClass('@md/main:mx-1');
+        expect(switcherSide).toHaveClass('gap-1', '@lg/main:gap-3');
+        expect(buttonSide).toHaveClass('gap-2', '@lg/main:gap-4');
+        expect(screen.getByText('search')).toHaveClass('@lg/main:mx-1');
         expect(screen.getByText('search')).not.toHaveClass('mx-1');
 
         expect(screen.getByLabelText('tooltips.openSidebar')).toBeInTheDocument();

@@ -8,8 +8,9 @@ import { WorkGenerationHistoryRepository } from '../database/repositories/work-g
 import type { Work } from '../entities/work.entity';
 import type { CommunityPrState } from '../entities/types';
 import type { GitPullRequest } from '@ever-works/plugin';
-import type { Category } from '@ever-works/contracts';
-import { slugifyText } from '../utils/text.utils';
+import type { Category, ItemData } from '@ever-works/contracts';
+import { assignItemSlugs } from '../generators/data-generator/item-slugs';
+import { hasLetterOrDigit } from '../utils/text.utils';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { GenerateStatusType } from '../entities/types';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
@@ -552,10 +553,19 @@ export class CommunityPrProcessorService {
         // Write items to data repo
         const addedEntries: WorkHistoryChangeEntry[] = [];
         const seenSlugs = new Set<string>();
+        // Without a readable list, a slug that is in use is still found by `itemExists` below.
+        const existingItems = await data.getItems().catch((): ItemData[] => []);
+        const itemSlugs = assignItemSlugs(itemsToConsider, { existing: existingItems });
 
-        for (const item of itemsToConsider) {
-            const slug = slugifyText(item.name);
-            if (!slug || seenSlugs.has(slug) || (await data.itemExists(slug))) {
+        for (const [index, item] of itemsToConsider.entries()) {
+            const slug = itemSlugs[index];
+            if (!hasLetterOrDigit(item.name)) {
+                this.logger.warn(
+                    `Skipping community PR item "${item.name}" for work ${work.id} because it has no name`,
+                );
+                continue;
+            }
+            if (seenSlugs.has(slug) || (await data.itemExists(slug))) {
                 this.logger.warn(
                     `Skipping community PR item "${item.name}" for work ${work.id} because slug "${slug}" already exists`,
                 );

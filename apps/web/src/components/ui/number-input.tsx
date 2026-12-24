@@ -15,6 +15,8 @@ interface NumberInputProps extends Omit<InputProps, NumberProp> {
     max?: number;
     /** The field takes no decimals. */
     isWhole?: boolean;
+    /** When the person leaves the field, a number outside the limits becomes the nearest one inside. */
+    staysInside?: boolean;
     onChange: (value: FieldNumber) => void;
 }
 
@@ -25,11 +27,12 @@ export function NumberInput({
     min,
     max,
     isWhole,
+    staysInside,
     onChange,
     className,
     ...input
 }: NumberInputProps) {
-    const draft = useNumberValue({ value, fallback, min, max, isWhole, onChange });
+    const draft = useNumberValue({ value, fallback, min, max, isWhole, staysInside, onChange });
     return (
         <div className="space-y-2">
             <Input

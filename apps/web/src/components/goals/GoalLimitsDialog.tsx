@@ -14,6 +14,7 @@ import {
 import { AmountChoice } from '@/components/ui/amount-choice';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 // Runtime values come from the CLIENT-SAFE module. `@/lib/api/goals` starts
 // with `import 'server-only'`, so a value import from it drags that module into
@@ -22,6 +23,8 @@ import { Select } from '@/components/ui/select';
 import { GOAL_EXECUTION_TARGETS } from '@/lib/api/goals.shared';
 import { type Goal, type GoalExecutionTarget, type UpdateGoalLimitsInput } from '@/lib/api/goals';
 import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import { updateGoalLimitsAction } from './actions';
 
 /**
@@ -47,22 +50,6 @@ interface GoalLimitsDialogProps {
      * history such a Goal routes to no Agent until the owner unpins it.
      */
     missingAgentId?: string | null;
-}
-
-/**
- * Empty input → `null` (CLEAR the ceiling), a number → that number.
- *
- * This is the whole reason the form keeps strings in state rather than
- * numbers: `0` and "cleared" are different intents, and a numeric state
- * that coerces `''` to `0` would silently turn "remove this cap" into
- * "set the cap to zero" — which would stop the loop forever.
- */
-function toNullableInt(value: string): number | null | undefined {
-    const trimmed = value.trim();
-    if (trimmed === '') return null;
-    const parsed = Number(trimmed);
-    if (!Number.isFinite(parsed)) return undefined;
-    return Math.round(parsed);
 }
 
 /** Zero is a real cap: it stops the loop. */
@@ -110,36 +97,38 @@ export function GoalLimitsDialog({
         minCents: 0,
         minimumDecimals: 0,
     });
-    const [wallClock, setWallClock] = useState(
-        goal.wallClockLimitHours === null ? '' : String(goal.wallClockLimitHours),
+    // An empty field is `null` and clears the ceiling. Zero is another wish: a cap of
+    // zero stops the loop forever.
+    const [wallClock, setWallClock] = useState<FieldNumber>(goal.wallClockLimitHours);
+    const [stuckThreshold, setStuckThreshold] = useState<FieldNumber>(
+        goal.stuckThresholdIterations,
     );
-    const [stuckThreshold, setStuckThreshold] = useState(
-        goal.stuckThresholdIterations === null ? '' : String(goal.stuckThresholdIterations),
+    const [maxConcurrentIterations, setMaxConcurrentIterations] = useState<FieldNumber>(
+        goal.maxConcurrentIterations ?? null,
     );
-    const [maxConcurrentIterations, setMaxConcurrentIterations] = useState(
-        goal.maxConcurrentIterations === null || goal.maxConcurrentIterations === undefined
-            ? ''
-            : String(goal.maxConcurrentIterations),
-    );
-    const [sessionBudget, setSessionBudget] = useState(
-        goal.sessionBudgetMinutes === null ? '' : String(goal.sessionBudgetMinutes),
-    );
-    const [grace, setGrace] = useState(
-        goal.gracePeriodMinutes === null ? '' : String(goal.gracePeriodMinutes),
-    );
+    const [sessionBudget, setSessionBudget] = useState<FieldNumber>(goal.sessionBudgetMinutes);
+    const [grace, setGrace] = useState<FieldNumber>(goal.gracePeriodMinutes);
+    const numbersToSave = useNumbersToSave();
     const [executionTarget, setExecutionTarget] = useState<string>(goal.executionTarget ?? '');
     const [plannerModel, setPlannerModel] = useState(goal.plannerModelHint ?? '');
     const [workerModel, setWorkerModel] = useState(goal.workerModelHint ?? '');
     const [assignedAgent, setAssignedAgent] = useState<string>(goal.assignedAgentId ?? '');
 
     const save = (spendCapCents: number | null) => {
+        const numbers = numbersToSave({
+            wallClockLimitHours: { label: t('fields.wallClock'), value: wallClock },
+            stuckThresholdIterations: { label: t('fields.stuckThreshold'), value: stuckThreshold },
+            maxConcurrentIterations: {
+                label: t('fields.maxConcurrentIterations'),
+                value: maxConcurrentIterations,
+            },
+            sessionBudgetMinutes: { label: t('fields.sessionBudget'), value: sessionBudget },
+            gracePeriodMinutes: { label: t('fields.gracePeriod'), value: grace },
+        });
+        if (!numbers) return;
         const input: UpdateGoalLimitsInput = {
             spendCapCents,
-            wallClockLimitHours: toNullableInt(wallClock),
-            stuckThresholdIterations: toNullableInt(stuckThreshold),
-            maxConcurrentIterations: toNullableInt(maxConcurrentIterations),
-            sessionBudgetMinutes: toNullableInt(sessionBudget),
-            gracePeriodMinutes: toNullableInt(grace),
+            ...numbers,
             executionTarget:
                 executionTarget === '' ? null : (executionTarget as GoalExecutionTarget),
             plannerModelHint: toNullableText(plannerModel),
@@ -240,49 +229,49 @@ export function GoalLimitsDialog({
                             onChoose={chooseSpendCap}
                         />
                     </div>
-                    <Input
+                    <NumberInput
                         label={t('fields.wallClock')}
                         helperText={t('fields.wallClockHelp')}
-                        type="number"
                         min={1}
+                        isWhole
                         value={wallClock}
-                        onChange={(e) => setWallClock(e.target.value)}
+                        onChange={setWallClock}
                     />
-                    <Input
+                    <NumberInput
                         label={t('fields.stuckThreshold')}
                         helperText={t('fields.stuckThresholdHelp')}
-                        type="number"
                         min={1}
+                        isWhole
                         value={stuckThreshold}
-                        onChange={(e) => setStuckThreshold(e.target.value)}
+                        onChange={setStuckThreshold}
                     />
                     {/* Concurrent iterations (slice AH). Empty = one at a
                         time, which is what every Goal did before and what
                         `toNullableInt` sends as `null`. */}
-                    <Input
+                    <NumberInput
                         label={t('fields.maxConcurrentIterations')}
                         helperText={t('fields.maxConcurrentIterationsHelp')}
-                        type="number"
                         min={1}
                         max={10}
+                        isWhole
                         value={maxConcurrentIterations}
-                        onChange={(e) => setMaxConcurrentIterations(e.target.value)}
+                        onChange={setMaxConcurrentIterations}
                     />
-                    <Input
+                    <NumberInput
                         label={t('fields.sessionBudget')}
                         helperText={t('fields.sessionBudgetHelp')}
-                        type="number"
                         min={1}
+                        isWhole
                         value={sessionBudget}
-                        onChange={(e) => setSessionBudget(e.target.value)}
+                        onChange={setSessionBudget}
                     />
-                    <Input
+                    <NumberInput
                         label={t('fields.gracePeriod')}
                         helperText={t('fields.gracePeriodHelp')}
-                        type="number"
                         min={0}
+                        isWhole
                         value={grace}
-                        onChange={(e) => setGrace(e.target.value)}
+                        onChange={setGrace}
                     />
                     <div>
                         <label className="mb-1 block text-xs font-medium text-text dark:text-text-dark">

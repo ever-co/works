@@ -820,6 +820,30 @@ describe('TasksService authorization guardrails', () => {
         expect(repos.workUploads.findById).toHaveBeenCalledWith('work-1', 'upload-1');
     });
 
+    it.each([
+        { sentName: 'notes.txt', kept: 'notes.txt' },
+        { sentName: undefined, kept: 'draft.txt' },
+    ])('attaches an upload sent as $sentName under the name $kept', async ({ sentName, kept }) => {
+        const task = makeTask({ workId: 'work-1' });
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task);
+        repos.workUploads.findById.mockResolvedValueOnce({
+            id: 'upload-1',
+            workId: 'work-1',
+            originalFilename: 'draft.txt',
+        });
+
+        await service.addAttachment('user-1', task.id, 'upload-1', 'result', undefined, sentName);
+
+        expect(repos.attachments.add).toHaveBeenCalledWith(
+            task.id,
+            'upload-1',
+            'result',
+            undefined,
+            kept,
+        );
+    });
+
     it('rejects a new title made only of the NUL character', async () => {
         const { service, repos } = makeService();
 

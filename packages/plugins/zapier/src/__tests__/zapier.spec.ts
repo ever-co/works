@@ -38,6 +38,7 @@ vi.mock('@zapier/zapier-sdk', () => {
 		readonly code = 'ZAPIER_ACTION_ERROR';
 	}
 	return {
+		createMemoryCache: vi.fn(() => ({})),
 		createZapierSdk: vi.fn().mockImplementation(() => ({
 			getAction: mockGetAction,
 			runAction: mockRunAction

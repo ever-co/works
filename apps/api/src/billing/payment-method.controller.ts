@@ -26,6 +26,12 @@ import {
     PaymentMethodNotFoundError,
     PaymentMethodService,
 } from '@ever-works/agent/subscriptions';
+import {
+    BILLING_ERROR_CODES,
+    billingRefusal,
+    codedProviderFailure,
+    codeOfProviderError,
+} from './billing-error-code';
 import { PaymentMethodParamDto, StartPaymentMethodSetupDto } from './dto/payment-method.dto';
 
 /**
@@ -171,16 +177,20 @@ export class PaymentMethodController {
  */
 export function mapPaymentMethodError(error: unknown): unknown {
     if (error instanceof PaymentMethodNotFoundError) {
-        return new NotFoundException(error.message);
+        return billingRefusal(NotFoundException, error, BILLING_ERROR_CODES.paymentMethodNotFound);
     }
     if (error instanceof LastPaymentMethodError) {
-        return new ConflictException(error.message);
+        return billingRefusal(ConflictException, error, BILLING_ERROR_CODES.lastPaymentMethod);
     }
     if (error instanceof BillingProviderNotConfiguredError) {
-        return new ServiceUnavailableException(error.message);
+        return billingRefusal(
+            ServiceUnavailableException,
+            error,
+            BILLING_ERROR_CODES.notConfigured,
+        );
     }
     if (error instanceof BillingProviderError) {
-        return new ConflictException(error.message);
+        return billingRefusal(ConflictException, error, codeOfProviderError(error));
     }
-    return error;
+    return codedProviderFailure(error);
 }

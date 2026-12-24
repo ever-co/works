@@ -1,4 +1,4 @@
-import type { GitFacadeService } from '../facades/git.facade';
+import type { GitFacadeService, GitFacadeUserAuth } from '../facades/git.facade';
 import { protectedTaskBranchReason } from './task-isolation';
 
 /** The provider reads the clean-up needs. */
@@ -15,7 +15,7 @@ export interface TaskBranchCleanupTarget {
     /** The branch it was cut from. `null` = the repository's default branch. */
     baseRef: string | null;
     prNumber: number | null;
-    gitOptions: { userId: string; providerId: string; workId: string };
+    gitOptions: GitFacadeUserAuth;
 }
 
 /**
@@ -40,7 +40,7 @@ export interface TaskBranchSweepSummary {
     cleaned: number;
     looked: number;
     startedAt: string;
-    /** False when the time of this call ran out and Tasks may be left for another one. */
+    /** False when Tasks may be left for another call tonight. */
     isFinished: boolean;
 }
 

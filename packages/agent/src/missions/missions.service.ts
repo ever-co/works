@@ -57,6 +57,7 @@ import { Agent } from '../entities/agent.entity';
 import { TitlerService } from '../titler/titler.service';
 import { GoalsService } from '../goals/goals.service';
 import { getOptionalProvider } from '../utils/optional-provider.util';
+import { attachmentName } from '../utils/attachment-name';
 import { MissionTickService } from './mission-tick.service';
 import { toMissionDto, type MissionDto } from './types';
 import {
@@ -1540,12 +1541,14 @@ export class MissionsService {
      * to a Mission. Idempotent at the DB layer — the unique
      * (missionId, uploadId) index turns a duplicate attach into a no-op
      * conflict that we swallow and return the existing row.
+     * The row keeps `sentName`, or else the name of the upload.
      */
     async addAttachment(
         userId: string,
         missionId: string,
         uploadId: string,
         scope?: OwnershipScope,
+        sentName?: string | null,
     ): Promise<MissionAttachment> {
         await this.findOrThrow(userId, missionId, scope);
         if (!uploadId || !SHA256_RE.test(uploadId)) {
@@ -1560,6 +1563,7 @@ export class MissionsService {
         // Security: the uploadId must reference a real upload owned by the
         // caller (404 — don't leak existence). Closes the dangling/foreign
         // attachment edge the hunt found.
+        let uploadName: string | null | undefined;
         if (this.uploadsRepo) {
             const owned = await this.uploadsRepo.findOne({
                 where: ownershipWhereWith<UserUpload>(userId, scope, {
@@ -1567,6 +1571,7 @@ export class MissionsService {
                 }),
             });
             if (!owned) throw new NotFoundException(`Upload ${uploadId} not found.`);
+            uploadName = owned.originalFilename;
         }
         if (!this.missionAttachments) {
             throw new BadRequestException(
@@ -1574,7 +1579,11 @@ export class MissionsService {
             );
         }
         try {
-            return await this.missionAttachments.add(missionId, canonicalUploadId);
+            return await this.missionAttachments.add(
+                missionId,
+                canonicalUploadId,
+                attachmentName(sentName, uploadName),
+            );
         } catch (err) {
             // Duplicate (missionId, uploadId) — swallow and re-read.
             // Mirrors the idempotency contract on Task attachments.

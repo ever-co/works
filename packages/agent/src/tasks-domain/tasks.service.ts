@@ -56,6 +56,7 @@ import { approverDecisionCountsTowardDone, resolveCompletionGateHead } from './t
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
+import { attachmentName } from '../utils/attachment-name';
 import {
     cloneRecurringTaskAsInstance,
     computeNextTemplateOccurrence,
@@ -3035,6 +3036,7 @@ export class TasksService {
      * to a Task / KB doc / etc.). Cross-user 404 enforced on the
      * Task; the uploadId is taken as-is — ownership validation of
      * the upload row lives in the existing KB upload service.
+     * The row keeps `sentName`, or else the name of the upload.
      */
     async addAttachment(
         userId: string,
@@ -3042,6 +3044,7 @@ export class TasksService {
         uploadId: string,
         role: 'initial' | 'result' = 'initial',
         ownershipScope?: OwnershipScope,
+        sentName?: string | null,
     ) {
         const task = await this.getOne(userId, taskId, ownershipScope);
         if (!uploadId) throw new BadRequestException('uploadId is required.');
@@ -3064,9 +3067,10 @@ export class TasksService {
             throw new BadRequestException(`Upload ${uploadId} not found for this Task's Work.`);
         }
         const attachments = this.attachments;
+        const filename = attachmentName(sentName, upload.originalFilename);
         try {
             return await this.withTaskEvent(
-                (manager) => attachments.add(taskId, uploadId, role, ...managerArg(manager)),
+                (manager) => attachments.add(taskId, uploadId, role, manager, filename),
                 (publisher, manager) =>
                     publisher.child(
                         manager,

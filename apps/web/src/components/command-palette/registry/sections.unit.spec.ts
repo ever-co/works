@@ -102,6 +102,7 @@ function input(overrides: Partial<BuildPaletteSectionsInput> = {}): BuildPalette
     const commandContext = ctx();
     return {
         t,
+        locale: 'en',
         query: '',
         filter: null,
         commandContext,
