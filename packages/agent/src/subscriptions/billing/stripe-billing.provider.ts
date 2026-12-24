@@ -1076,22 +1076,23 @@ export class StripeBillingProvider extends BillingProvider {
     async updateSeatQuantity(request: SeatQuantityRequest): Promise<BillingSubscriptionSnapshot> {
         const stripe = this.requireClient();
         const quantity = Math.max(0, Math.floor(request.quantity));
+        const subscription = await stripe.subscriptions.retrieve(request.subscriptionId);
+        const seatItemId = seatItemIdOf(subscription, request.seatItemId);
 
-        if (request.seatItemId) {
+        if (seatItemId) {
             if (quantity === 0) {
-                await stripe.subscriptionItems.del(request.seatItemId);
+                await stripe.subscriptionItems.del(seatItemId);
             } else {
-                await stripe.subscriptionItems.update(request.seatItemId, { quantity });
+                await stripe.subscriptionItems.update(seatItemId, { quantity });
             }
             return this.retrieveSubscriptionSnapshot(request.subscriptionId);
         }
 
         if (quantity === 0) {
             // Nothing to add and nothing to remove.
-            return this.retrieveSubscriptionSnapshot(request.subscriptionId);
+            return toSubscriptionSnapshot(subscription);
         }
 
-        const subscription = await stripe.subscriptions.retrieve(request.subscriptionId);
         const basePrice = subscription.items.data.find(
             (item) => !item.price.lookup_key?.includes('_seat_'),
         )?.price;
@@ -1985,6 +1986,21 @@ function subscriptionSeatInfo(subscription: Stripe.Subscription): {
         }
     }
     return { extraSeats: null, seatItemId: null };
+}
+
+/**
+ * The seat item to change. The stored id wins while the subscription still has that item, because
+ * a repricing takes the lookup key away from its price. Without it the subscription is searched:
+ * an earlier change can have reached the provider while its answer got lost, and a second item
+ * would be billed on top of the first.
+ */
+function seatItemIdOf(
+    subscription: Stripe.Subscription,
+    storedItemId: string | null | undefined,
+): string | null {
+    const items = subscription.items?.data ?? [];
+    const storedItem = items.find((item) => item.id === storedItemId);
+    return storedItem?.id ?? subscriptionSeatInfo(subscription).seatItemId;
 }
 
 function toSubscriptionSnapshot(subscription: Stripe.Subscription): BillingSubscriptionSnapshot {
