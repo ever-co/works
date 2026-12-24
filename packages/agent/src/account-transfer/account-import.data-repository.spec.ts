@@ -13,7 +13,7 @@ interface RepoDataImport {
         exported: ExportedWork,
         user: unknown,
         result: ImportResult,
-        isMadeNow: boolean,
+        target: { mayCreateRepository: boolean; importedFromOwner: string | null },
     ): Promise<void>;
 }
 
@@ -98,7 +98,10 @@ describe("AccountImportService, a moved Work's data repository", () => {
         jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
         jest.spyOn(logger, 'log').mockImplementation(() => undefined);
         const result = { warnings: [], errors: [] } as unknown as ImportResult;
-        await importer.importWorkRepoData(work, exported, user, result, isMadeNow);
+        await importer.importWorkRepoData(work, exported, user, result, {
+            mayCreateRepository: isMadeNow,
+            importedFromOwner: null,
+        });
         return result;
     }
 

@@ -264,6 +264,35 @@ describe('WorkRepository', () => {
         });
     });
 
+    describe('findImportedFromOwner', () => {
+        it('selects the column no default read loads, for one Work', async () => {
+            const { chain, fns } = buildChain('getRawOne', {
+                id: 'w1',
+                importedFromOwner: 'nadia-old',
+            });
+            repository.createQueryBuilder.mockReturnValueOnce(
+                chain as unknown as SelectQueryBuilder<Work>,
+            );
+
+            await expect(service.findImportedFromOwner('w1')).resolves.toBe('nadia-old');
+
+            expect(fns.addSelect).toHaveBeenCalledWith(
+                'work.importedFromOwner',
+                'importedFromOwner',
+            );
+            expect(fns.where).toHaveBeenCalledWith('work.id = :id', { id: 'w1' });
+        });
+
+        it('answers null for a Work that is gone', async () => {
+            const { chain } = buildChain('getRawOne', undefined);
+            repository.createQueryBuilder.mockReturnValueOnce(
+                chain as unknown as SelectQueryBuilder<Work>,
+            );
+
+            await expect(service.findImportedFromOwner('w1')).resolves.toBeNull();
+        });
+    });
+
     describe('findByIds', () => {
         it('returns [] without touching the repository when ids is empty (avoids `IN ()` SQL syntax error)', async () => {
             await expect(service.findByIds([])).resolves.toEqual([]);

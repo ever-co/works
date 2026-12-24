@@ -35,7 +35,7 @@ import type {
 import { containsMaskedSecrets, MASKED_SECRET_PREFIX } from './types';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import { AccountImportSkipCounter } from './account-import-skips';
-import { fileOwnerOf, hasRepositoryContent } from './imported-work';
+import { awaitsImportedContent, fileOwnerOf, hasRepositoryContent } from './imported-work';
 import type { AccountExportV2Tail } from './agents-skills-tasks-types';
 import {
     DEFAULT_TAIL_IMPORT_OPTIONS,
@@ -1000,8 +1000,13 @@ export class AccountImportService {
                 await this.workRepository.update(existing.id, updateData);
 
                 await this.importWorkRelations(existing.id, userId, dir, includesSecrets, result);
-                const isMadeNow = false;
-                await this.importWorkRepoData(existing, dir, user, result, isMadeNow);
+                const importedFromOwner = await this.workRepository.findImportedFromOwner(
+                    existing.id,
+                );
+                await this.importWorkRepoData(existing, dir, user, result, {
+                    mayCreateRepository: awaitsImportedContent(existing, importedFromOwner),
+                    importedFromOwner,
+                });
                 result.worksUpdated++;
                 return;
             }
@@ -1079,14 +1084,18 @@ export class AccountImportService {
         if (importedMaxGateAttempts !== undefined) {
             createData.maxGateAttempts = importedMaxGateAttempts;
         }
+        let importedFromOwner: string | null = null;
         if (hasRepositoryContent(dir)) {
-            createData.importedFromOwner = fileOwner;
+            importedFromOwner = fileOwner;
+            createData.importedFromOwner = importedFromOwner;
         }
         const newDir = await this.workRepository.create(createData, user);
 
         await this.importWorkRelations(newDir.id, userId, dir, includesSecrets, result);
-        const isMadeNow = true;
-        await this.importWorkRepoData(newDir, dir, user, result, isMadeNow);
+        await this.importWorkRepoData(newDir, dir, user, result, {
+            mayCreateRepository: true,
+            importedFromOwner,
+        });
         result.worksCreated++;
     }
 
@@ -1387,8 +1396,9 @@ export class AccountImportService {
      * The clone the import writes a Work's content into, or `null` when that content stays out,
      * with the reason in `result.warnings`. A data repository that does not exist, the normal
      * case of a move to a new account, is created the way the first generation creates it.
-     * Only a Work this import made gets one: a Work in use whose repository answers "not found",
-     * for example a private one the connected login may not see, keeps its owner and its record.
+     * Only a Work this import made, or one whose imported content never arrived, gets one: a Work
+     * in use whose repository answers "not found", for example a private one the connected login
+     * may not see, keeps its owner and its record.
      * Any other clone failure throws, as before.
      */
     private async openDataRepository(
@@ -1397,7 +1407,7 @@ export class AccountImportService {
         user: any,
         committer: any,
         result: ImportResult,
-        isMadeNow: boolean,
+        mayCreateRepository: boolean,
     ): Promise<string | null> {
         const owner = work.getRepoOwner?.() || dir.owner || user.username;
         const repo = `${work.slug || dir.slug}-data`;
@@ -1409,7 +1419,7 @@ export class AccountImportService {
                 leaveContentOut(result, work.slug || dir.slug, CONNECT_GIT_PROVIDER);
                 return null;
             }
-            if (!isMadeNow) {
+            if (!mayCreateRepository) {
                 throw error;
             }
             const isAbsent = await this.isAbsentDataRepository(
@@ -1552,6 +1562,18 @@ export class AccountImportService {
         );
     }
 
+    /**
+     * The content arrived under the owner in the file, so the Work is one in use from now on. A
+     * Work the import moved keeps the owner it came from: the next import finds it by that.
+     */
+    private async forgetArrivedImport(work: any, importedFromOwner: string | null): Promise<void> {
+        const isUnmoved = Boolean(importedFromOwner) && importedFromOwner === work.owner;
+        if (!isUnmoved) {
+            return;
+        }
+        await this.workRepository.update(work.id, { importedFromOwner: null });
+    }
+
     /** The Work's repositories now live under `owner`, the account its new repository was made in. */
     private async pointWorkAtOwner(work: any, owner: string): Promise<void> {
         const current = work.getRepoOwner?.() || work.owner;
@@ -1567,7 +1589,7 @@ export class AccountImportService {
         dir: ExportedWork,
         user: any,
         result: ImportResult,
-        isMadeNow: boolean,
+        target: ContentTarget,
     ): Promise<void> {
         const hasItems = dir.items && dir.items.length > 0;
         const hasComparisons = dir.comparisons && dir.comparisons.length > 0;
@@ -1587,7 +1609,7 @@ export class AccountImportService {
                 user,
                 committer,
                 result,
-                isMadeNow,
+                target.mayCreateRepository,
             );
             if (!dest) {
                 return;
@@ -1689,6 +1711,7 @@ export class AccountImportService {
                     { userId: user.id || work.userId, providerId: dir.gitProvider },
                 );
             }
+            await this.forgetArrivedImport(work, target.importedFromOwner);
         } catch (error) {
             this.logger.warn(
                 `Failed to import repo data for work "${dir.slug}": ${error instanceof Error ? error.message : String(error)}`,
@@ -1699,6 +1722,14 @@ export class AccountImportService {
             (result.worksWithoutContent ??= []).push(dir.slug);
         }
     }
+}
+
+/** What the import knows about the Work whose content it writes. */
+interface ContentTarget {
+    /** Its data repository may be created: the import made it now, or its content never arrived. */
+    mayCreateRepository: boolean;
+    /** `Work.importedFromOwner` as stored, which no default read loads. */
+    importedFromOwner: string | null;
 }
 
 /** What `findEarlierWork` found for one entry of the file. */

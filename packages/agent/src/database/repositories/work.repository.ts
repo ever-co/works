@@ -1139,6 +1139,17 @@ export class WorkRepository {
         });
     }
 
+    /** `Work.importedFromOwner`, which no default read selects; `null` for an unknown id. */
+    async findImportedFromOwner(id: string): Promise<string | null> {
+        const row = await this.repository
+            .createQueryBuilder('work')
+            .select('work.id', 'id')
+            .addSelect('work.importedFromOwner', 'importedFromOwner')
+            .where('work.id = :id', { id })
+            .getRawOne<{ id: string; importedFromOwner: string | null }>();
+        return row?.importedFromOwner ?? null;
+    }
+
     /** How many of the person's Works have this short name, under any owner. */
     async countByUserAndSlug(userId: string, slug: string): Promise<number> {
         return this.repository.count({ where: { userId, slug } });

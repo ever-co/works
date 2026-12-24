@@ -2,6 +2,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import type { Logger } from '@nestjs/common';
+import { NoGitCredentialsError } from '../facades/git.facade';
 import { AccountImportService } from './account-import.service';
 import type { ConflictResolution, ExportedWork, ImportResult } from './types';
 
@@ -60,6 +61,11 @@ class WorkRows {
                 )
                 .map((row) => this.read(row)),
     );
+
+    findImportedFromOwner = jest.fn(async (id: string) => {
+        const row = this.rows.find((candidate) => candidate.id === id);
+        return (row?.importedFromOwner as string | null | undefined) ?? null;
+    });
 
     countByUserAndSlug = jest.fn(
         async (userId: string, slug: string) =>
@@ -277,5 +283,103 @@ describe('AccountImportService, importing a file a second time', () => {
         expect(second.warnings).toEqual([
             expect.stringContaining('choose "Import with new slug" for it'),
         ]);
+    });
+
+    describe('a Work whose content stayed out of the first import', () => {
+        async function importAfter(firstImport: () => Promise<void>, cause: () => void) {
+            await firstImport();
+            const first = await importOnce(recipes);
+            expect(first.worksWithoutContent).toEqual(['recipes']);
+            cause();
+            return importOnce(recipes, [overwrite]);
+        }
+
+        function expectContentArrived(again: ImportResult): void {
+            expect(works.rows).toHaveLength(1);
+            expect(works.rows[0]).toEqual(
+                expect.objectContaining({ owner: 'nadia', importedFromOwner: 'nadia-old' }),
+            );
+            expect(again.worksWithoutContent).toBeUndefined();
+            expect(again.createdRepositories).toEqual(['nadia/recipes-data']);
+            expect(gitFacade.push).toHaveBeenCalledTimes(1);
+        }
+
+        it('gets its content once a Git account is connected', async () => {
+            const again = await importAfter(
+                async () => {
+                    gitFacade.cloneOrPull.mockRejectedValueOnce(
+                        new NoGitCredentialsError('github', 'user-2'),
+                    );
+                },
+                () => undefined,
+            );
+
+            expectContentArrived(again);
+        });
+
+        it('gets its content once its repository can be created', async () => {
+            const again = await importAfter(
+                async () => {
+                    gitFacade.createRepository.mockRejectedValueOnce(
+                        new Error('Resource not accessible'),
+                    );
+                },
+                () => undefined,
+            );
+
+            expectContentArrived(again);
+        });
+
+        it('gets its content once a repository of that name is renamed', async () => {
+            const taken = path.join(root, 'taken');
+            const again = await importAfter(
+                async () => {
+                    await fs.promises.mkdir(taken);
+                    repositories.set('nadia/recipes-data', taken);
+                },
+                () => {
+                    repositories.delete('nadia/recipes-data');
+                },
+            );
+
+            expectContentArrived(again);
+        });
+    });
+
+    it('takes a Work whose content arrived under the owner in the file for one in use', async () => {
+        const own = path.join(root, 'own');
+        await fs.promises.mkdir(own);
+        repositories.set('nadia-old/recipes-data', own);
+        await importOnce(recipes);
+        expect(works.rows[0].importedFromOwner).toBeNull();
+
+        repositories.delete('nadia-old/recipes-data');
+        const again = await importOnce(recipes, [overwrite]);
+
+        expect(gitFacade.createRepository).not.toHaveBeenCalled();
+        expect(works.rows[0].owner).toBe('nadia-old');
+        expect(again.warnings).toEqual([
+            'Repo data for work "recipes" could not be imported: HTTP Error: 404 Not Found',
+        ]);
+    });
+
+    it.each([
+        ['a Work in use', {}],
+        [
+            'a Work an import made that was generated since',
+            { importedFromOwner: 'nadia-old', generateStatus: { status: 'done' } },
+        ],
+        [
+            'a Work an import made that records a data repository',
+            { importedFromOwner: 'nadia-old', dataRepositoryFullName: 'nadia-old/recipes-data' },
+        ],
+    ])('creates nothing for %s', async (_case, fields) => {
+        works.seed({ userId: 'user-2', owner: 'nadia-old', slug: 'recipes', ...fields });
+
+        const result = await importOnce(recipes, [overwrite]);
+
+        expect(gitFacade.createRepository).not.toHaveBeenCalled();
+        expect(works.rows[0].owner).toBe('nadia-old');
+        expect(result.worksWithoutContent).toEqual(['recipes']);
     });
 });

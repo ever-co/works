@@ -24,7 +24,7 @@ interface RepoDataImport {
         exported: ExportedWork,
         user: unknown,
         result: ImportResult,
-        isMadeNow: boolean,
+        target: { mayCreateRepository: boolean; importedFromOwner: string | null },
     ): Promise<void>;
 }
 
@@ -151,7 +151,10 @@ const NEW_DATA: Coordinates = { owner: NEW_LOGIN, repo: 'atlases-data' };
         jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
         jest.spyOn(logger, 'log').mockImplementation(() => undefined);
         const result = { warnings: [], errors: [] } as unknown as ImportResult;
-        await importer.importWorkRepoData(work, exported, user, result, true);
+        await importer.importWorkRepoData(work, exported, user, result, {
+            mayCreateRepository: true,
+            importedFromOwner: null,
+        });
         return result;
     }
 
