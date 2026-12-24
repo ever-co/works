@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Esta execução já terminou: inicie uma nova para continuar.",
                     "interrupt": "Interromper",
                     "cancel": "Cancelar",
+                    "controlFailed": "Não deu certo. Verifique se esta execução ainda está em andamento e tente novamente.",
                     "runBy": "Executada por {agent}",
                     "receiptHeading": "Recibo"
                 },

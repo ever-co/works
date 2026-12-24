@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Bu çalıştırma zaten tamamlandı. Devam etmek için yeni bir çalıştırma başlatın.",
                     "interrupt": "Mevcut işlemi durdur",
                     "cancel": "İptal et",
+                    "controlFailed": "İşlem tamamlanamadı. Bu çalıştırmanın hâlâ sürüp sürmediğini kontrol edip yeniden deneyin.",
                     "runBy": "Çalıştıran: {agent}",
                     "receiptHeading": "Fiş"
                 },

@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Lượt chạy này đã kết thúc. Hãy bắt đầu một lượt chạy mới để tiếp tục.",
                     "interrupt": "Ngắt",
                     "cancel": "Hủy",
+                    "controlFailed": "Thao tác không thành công. Hãy kiểm tra xem lượt chạy này còn đang chạy không rồi thử lại.",
                     "runBy": "Chạy bởi {agent}",
                     "receiptHeading": "Biên nhận"
                 },
