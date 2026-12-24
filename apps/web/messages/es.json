@@ -8490,6 +8490,7 @@
                     "selectTwo": "Por favor, selecciona dos elementos para comparar",
                     "cannotCompareSelf": "No se puede comparar un elemento consigo mismo",
                     "noRemaining": "No hay pares restantes para generar",
+                    "alreadyRunning": "Ya hay una comparación en curso para este Work. Inténtalo de nuevo en unos minutos.",
                     "consecutiveErrors": "Detenido después de 3 errores consecutivos",
                     "deleted": "Comparación eliminada",
                     "scheduleOn": "Comparaciones programadas activadas",

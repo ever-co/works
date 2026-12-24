@@ -8249,6 +8249,7 @@
                     "selectTwo": "Selecteer twee items om te vergelijken",
                     "cannotCompareSelf": "Kan een item niet met zichzelf vergelijken",
                     "noRemaining": "Geen resterende paren om te genereren",
+                    "alreadyRunning": "Er loopt al een vergelijking voor dit Work. Probeer het over een paar minuten opnieuw.",
                     "consecutiveErrors": "Gestopt na 3 opeenvolgende fouten",
                     "deleted": "Vergelijking verwijderd",
                     "scheduleOn": "Geplande vergelijkingen ingeschakeld",

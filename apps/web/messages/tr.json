@@ -8249,6 +8249,7 @@
                     "selectTwo": "Lütfen karşılaştırmak için iki öğe seçin",
                     "cannotCompareSelf": "Bir öğe kendisiyle karşılaştırılamaz",
                     "noRemaining": "Oluşturulacak kalan çift yok",
+                    "alreadyRunning": "Bu Work için zaten bir karşılaştırma çalışıyor. Birkaç dakika sonra tekrar deneyin.",
                     "consecutiveErrors": "3 ardışık hata sonrası durduruldu",
                     "deleted": "Karşılaştırma silindi",
                     "scheduleOn": "Zamanlanmış karşılaştırmalar açıldı",

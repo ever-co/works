@@ -833,6 +833,7 @@ export interface ComparisonResult {
     status: 'success' | 'skipped' | 'error';
     slug?: string;
     message: string;
+    reason?: 'already_running';
 }
 
 /**

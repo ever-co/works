@@ -8249,6 +8249,7 @@
                     "selectTwo": "Vui lòng chọn hai mục để so sánh",
                     "cannotCompareSelf": "Không thể so sánh mục với chính nó",
                     "noRemaining": "Không còn cặp để tạo",
+                    "alreadyRunning": "Một so sánh đang chạy cho Work này. Hãy thử lại sau vài phút.",
                     "consecutiveErrors": "Dừng sau 3 lỗi liên tiếp",
                     "deleted": "Đã xóa so sánh",
                     "scheduleOn": "Đã bật so sánh theo lịch",
