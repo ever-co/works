@@ -90,7 +90,7 @@ export function AppLauncherPlacementTiles({ className }: { className?: string })
                                 {isPicked && (
                                     <span
                                         aria-hidden="true"
-                                        className="absolute bottom-1.5 left-1.5 inline-flex size-4 items-center justify-center rounded-full bg-primary text-white"
+                                        className="absolute bottom-1.5 start-1.5 inline-flex size-4 items-center justify-center rounded-full bg-primary text-white"
                                     >
                                         <Check className="size-3" strokeWidth={2.5} />
                                     </span>

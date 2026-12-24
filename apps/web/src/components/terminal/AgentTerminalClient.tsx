@@ -109,7 +109,7 @@ export function AgentTerminalClient({
                     onClick={() => void startSession()}
                     disabled={!selected || starting}
                     data-testid="terminal-start-session"
-                    className="ml-auto inline-flex items-center gap-1 rounded-md border border-border/60 dark:border-border-dark/60 px-2 h-8 text-xs text-text dark:text-text-dark hover:bg-card-hover dark:hover:bg-card-hover-dark disabled:opacity-50"
+                    className="ms-auto inline-flex items-center gap-1 rounded-md border border-border/60 dark:border-border-dark/60 px-2 h-8 text-xs text-text dark:text-text-dark hover:bg-card-hover dark:hover:bg-card-hover-dark disabled:opacity-50"
                 >
                     {starting ? t('startingSession') : t('startSession')}
                 </button>

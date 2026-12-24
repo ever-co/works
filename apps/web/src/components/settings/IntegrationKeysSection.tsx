@@ -396,7 +396,7 @@ export function IntegrationKeysSection({
                             </DialogFooter>
                         </>
                     ) : (
-                        <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+                        <div className="space-y-4 max-h-[70vh] overflow-y-auto pe-1">
                             <Input
                                 label={t('dialog.nameLabel')}
                                 value={name}

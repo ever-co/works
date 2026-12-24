@@ -323,7 +323,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                                             })}
                                         </p>
                                         <ul
-                                            className="list-disc pl-5"
+                                            className="list-disc ps-5"
                                             data-testid="app-delete-preview-removes"
                                         >
                                             {appPreview.removes.map((entry, index) => (
@@ -344,7 +344,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                                                 : t('deleteAppPreviewKeeps')}
                                         </p>
                                         <ul
-                                            className="list-disc pl-5"
+                                            className="list-disc ps-5"
                                             data-testid="app-delete-preview-keeps"
                                         >
                                             {(appStoredDataSatisfied

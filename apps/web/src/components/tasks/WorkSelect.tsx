@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Inbox } from 'lucide-react';
 import { Select } from '@/components/ui/select';
 import { getWorks } from '@/app/actions/dashboard/works';
@@ -77,6 +78,8 @@ export function WorkSelect({
 }: WorkSelectProps) {
     const [works, setWorks] = useState<WorkOption[]>([]);
     const [loading, setLoading] = useState(true);
+    const tUi = useTranslations('common.ui');
+    /** Empty when the failure came without a text of its own. */
     const [loadError, setLoadError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -104,7 +107,7 @@ export function WorkSelect({
                         if (cancelled) return;
                         if (!page.success) {
                             // Keep the Works already read; say the list may be short.
-                            setLoadError(page.error ?? 'Failed to load Works.');
+                            setLoadError(page.error ?? '');
                             break;
                         }
                         offset += page.works.length;
@@ -125,11 +128,11 @@ export function WorkSelect({
                             : loaded.length,
                     );
                 } else {
-                    setLoadError(res.error ?? 'Failed to load Works.');
+                    setLoadError(res.error ?? '');
                 }
             } catch (err) {
                 if (!cancelled) {
-                    setLoadError(readableErrorMessage(err, 'Failed to load Works.'));
+                    setLoadError(readableErrorMessage(err, ''));
                 }
             } finally {
                 if (!cancelled) setLoading(false);
@@ -174,9 +177,9 @@ export function WorkSelect({
                     </option>
                 ))}
             </Select>
-            {loadError && (
+            {loadError !== null && (
                 <p className="text-[11px] text-danger" role="alert">
-                    {loadError}
+                    {loadError || tUi('listLoadFailed')}
                 </p>
             )}
         </div>

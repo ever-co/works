@@ -320,7 +320,7 @@ describe('KbUploadZone', () => {
         expect(refreshMock).not.toHaveBeenCalled();
     });
 
-    it('handles network errors with a generic message', async () => {
+    it("names a network error in the page's language", async () => {
         render(<KbUploadZone workId="work-1" />);
         await pickAndConfirm(fileLike('voice.md'));
         await waitFor(() => expect(xhrInstances.length).toBe(1));
@@ -332,7 +332,7 @@ describe('KbUploadZone', () => {
         await waitFor(() => {
             const entry = screen.getByTestId('kb-upload-entry');
             expect(entry.getAttribute('data-status')).toBe('failed');
-            expect(entry.textContent).toContain('Network error');
+            expect(entry.textContent).toBe('voice.mdnetwork×');
         });
     });
 

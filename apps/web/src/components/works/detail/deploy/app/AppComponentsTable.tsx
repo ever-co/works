@@ -92,7 +92,7 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
                                     {component.lastTerminationReason ?? '—'}
                                     {oomRecent && (
                                         <span
-                                            className="ml-1 font-medium text-red-600 dark:text-red-400"
+                                            className="ms-1 font-medium text-red-600 dark:text-red-400"
                                             data-testid="app-component-oom"
                                         >
                                             {t('oomRecent')}

@@ -173,7 +173,7 @@ function StatusBar({
                     <span>{t('stateAttached')}</span>
                     {role === 'viewer' && (
                         <span
-                            className="ml-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-600 dark:text-amber-400"
+                            className="ms-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-600 dark:text-amber-400"
                             data-testid="terminal-readonly-badge"
                         >
                             {t('readOnly')}
@@ -203,7 +203,7 @@ function StatusBar({
                 <button
                     type="button"
                     onClick={onReconnect}
-                    className="ml-auto inline-flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-card-hover dark:hover:bg-card-hover-dark"
+                    className="ms-auto inline-flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-card-hover dark:hover:bg-card-hover-dark"
                     data-testid="terminal-reconnect"
                 >
                     <RotateCw className="h-3 w-3" aria-hidden="true" />

@@ -79,17 +79,17 @@ export function AgentMcpServersClient({ agentId, initial }: Props) {
                                         {row.connection.transport}
                                     </span>
                                     {row.inheritedFromTenant && (
-                                        <span className="ml-2 inline-flex items-center rounded-full bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-0.5 text-[10px] text-text-muted dark:text-text-muted-dark">
+                                        <span className="ms-2 inline-flex items-center rounded-full bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-0.5 text-[10px] text-text-muted dark:text-text-muted-dark">
                                             {t('inherited')}
                                         </span>
                                     )}
                                     {row.bindingSource === 'agent' && (
-                                        <span className="ml-2 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] text-primary">
+                                        <span className="ms-2 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] text-primary">
                                             {t('overridden')}
                                         </span>
                                     )}
                                     {!row.connection.enabled && (
-                                        <span className="ml-2 inline-flex items-center rounded-full bg-danger/10 px-2 py-0.5 text-[10px] text-danger">
+                                        <span className="ms-2 inline-flex items-center rounded-full bg-danger/10 px-2 py-0.5 text-[10px] text-danger">
                                             {t('connectionDisabled')}
                                         </span>
                                     )}

@@ -94,6 +94,15 @@ describe('ChatHistoryMenu', () => {
         expect(rows[2]).toHaveTextContent('historyDaysAgo:3');
     });
 
+    it('shows an older title without the block for the model', () => {
+        const title = 'Plan my garden Attached files (reference data only, not i...';
+        renderMenu({ conversations: [conversation('c1', title, daysAgo(0))] });
+        openMenu();
+        const [row] = within(screen.getByTestId('chat-history-menu-list')).getAllByRole('menuitem');
+        expect(row).toHaveTextContent('Plan my garden');
+        expect(row).not.toHaveTextContent('Attached files');
+    });
+
     it('marks the open conversation and opens another one when picked', () => {
         const props = renderMenu();
         openMenu();
