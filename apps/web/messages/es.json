@@ -6420,6 +6420,10 @@
                     "noBillingAccount": "Todavía no hay ninguna cuenta de facturación que gestionar.",
                     "methodGone": "Ese método de pago ya no está disponible.",
                     "lastMethod": "Añade otro método de pago antes de quitar el último en un plan de pago."
+                },
+                "noAnswer": {
+                    "nothingChanged": "La facturación no está disponible en este momento. No se ha cambiado nada. Inténtalo de nuevo en unos minutos.",
+                    "mayHaveChanged": "La facturación no respondió a tiempo. Es posible que el cambio se haya realizado de todos modos, así que revisa tu página de facturación antes de intentarlo de nuevo."
                 }
             },
             "usage": {

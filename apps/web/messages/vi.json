@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "Chưa có tài khoản thanh toán nào để quản lý.",
                     "methodGone": "Phương thức thanh toán đó không còn dùng được.",
                     "lastMethod": "Hãy thêm phương thức thanh toán khác trước khi xóa phương thức cuối cùng của gói trả phí."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Hiện không thể kết nối với hệ thống thanh toán. Chưa có gì thay đổi. Hãy thử lại sau vài phút.",
+                    "mayHaveChanged": "Hệ thống thanh toán không phản hồi kịp. Thay đổi có thể vẫn đã được thực hiện, vì vậy hãy kiểm tra trang thanh toán của bạn trước khi thử lại."
                 }
             },
             "usage": {

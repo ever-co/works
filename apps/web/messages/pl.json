@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "Nie ma jeszcze konta rozliczeniowego, którym można zarządzać.",
                     "methodGone": "Ta metoda płatności nie jest już dostępna.",
                     "lastMethod": "Dodaj inną metodę płatności, zanim usuniesz ostatnią w płatnym planie."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Rozliczenia są teraz niedostępne. Nic nie zostało zmienione. Spróbuj ponownie za kilka minut.",
+                    "mayHaveChanged": "Rozliczenia nie odpowiedziały na czas. Zmiana mogła mimo to zostać wprowadzona, więc sprawdź stronę rozliczeń, zanim spróbujesz ponownie."
                 }
             },
             "usage": {

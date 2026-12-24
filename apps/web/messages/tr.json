@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "Henüz yönetilecek bir faturalama hesabı yok.",
                     "methodGone": "Bu ödeme yöntemi artık kullanılamıyor.",
                     "lastMethod": "Ücretli bir planda son ödeme yöntemini kaldırmadan önce başka bir yöntem ekleyin."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Faturalamaya şu anda ulaşılamıyor. Hiçbir şey değiştirilmedi. Birkaç dakika sonra tekrar deneyin.",
+                    "mayHaveChanged": "Faturalama zamanında yanıt vermedi. Değişiklik yine de yapılmış olabilir, bu yüzden tekrar denemeden önce faturalama sayfanızı kontrol edin."
                 }
             },
             "usage": {

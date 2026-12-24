@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "Belum ada akun penagihan untuk dikelola.",
                     "methodGone": "Metode pembayaran itu tidak tersedia lagi.",
                     "lastMethod": "Tambahkan metode pembayaran lain sebelum menghapus yang terakhir pada paket berbayar."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Penagihan sedang tidak dapat dijangkau. Tidak ada yang diubah. Coba lagi dalam beberapa menit.",
+                    "mayHaveChanged": "Penagihan tidak merespons tepat waktu. Perubahannya mungkin tetap berhasil, jadi periksa halaman penagihan Anda sebelum mencoba lagi."
                 }
             },
             "usage": {

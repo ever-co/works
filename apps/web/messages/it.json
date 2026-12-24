@@ -6179,6 +6179,10 @@
                     "noBillingAccount": "Non c'è ancora un account di fatturazione da gestire.",
                     "methodGone": "Quel metodo di pagamento non è più disponibile.",
                     "lastMethod": "Aggiungi un altro metodo di pagamento prima di rimuovere l'ultimo in un piano a pagamento."
+                },
+                "noAnswer": {
+                    "nothingChanged": "La fatturazione non è raggiungibile in questo momento. Non è stato modificato nulla. Riprova tra qualche minuto.",
+                    "mayHaveChanged": "La fatturazione non ha risposto in tempo. La modifica potrebbe essere andata comunque a buon fine, quindi controlla la tua pagina di fatturazione prima di riprovare."
                 }
             },
             "usage": {

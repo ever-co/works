@@ -7318,6 +7318,10 @@
                     "noBillingAccount": "There is no billing account to manage yet.",
                     "methodGone": "That payment method is no longer available.",
                     "lastMethod": "Add another payment method before removing the last one on a paid plan."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Billing is not reachable right now. Nothing was changed. Please try again in a few minutes.",
+                    "mayHaveChanged": "Billing did not answer in time. The change may still have gone through, so check your billing page before you try again."
                 }
             },
             "usage": {
