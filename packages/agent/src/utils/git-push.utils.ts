@@ -52,7 +52,8 @@ export type CheckoutChange<T> = {
     owner: string;
     repo: string;
     dir: string;
-    committer: GitCommitter;
+    /** Left out, the git provider commits and pulls under its own name, as a plain commit does. */
+    committer?: GitCommitter;
     gitOptions: GitFacadeOptions;
     /**
      * Write the change into the checkout and stage it, and answer what the caller needs back. Each
