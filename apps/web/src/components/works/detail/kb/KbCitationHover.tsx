@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { KbDocumentBodyDto, KbDocumentClass } from '@ever-works/contracts';
 
 /**
@@ -135,7 +136,7 @@ export function KbCitationHover({
                 if ((error as Error).name === 'AbortError') return;
                 setState({
                     status: 'error',
-                    error: error instanceof Error ? error.message : 'fetch-failed',
+                    error: readableErrorMessage(error, ''),
                 });
                 // Allow a retry on the next hover so a transient blip
                 // doesn't permanently mark this citation un-resolvable.
@@ -204,6 +205,9 @@ export function KbCitationHover({
         ? `${routePrefix}/${encodeURIComponent(workId)}/kb/${encodeURIComponent(cls)}/${encodeURIComponent(slug)}`
         : null;
 
+    let errorText = t('errorWithoutReason');
+    if (state.status === 'error' && state.error) errorText = t('error', { error: state.error });
+
     return (
         <span
             ref={wrapperRef}
@@ -250,9 +254,7 @@ export function KbCitationHover({
                         </div>
                     )}
                     {state.status === 'error' && (
-                        <div data-testid="kb-citation-popover-error">
-                            {t('error', { error: state.error })}
-                        </div>
+                        <div data-testid="kb-citation-popover-error">{errorText}</div>
                     )}
                     {state.status === 'resolved' && resolvedDoc && (
                         <>

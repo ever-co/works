@@ -69,11 +69,8 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/works/detail/deploy/SubdomainManagement.tsx': 1,
     'components/works/detail/items/ItemImportWizard.tsx': 3,
     'components/works/detail/kb/KbAddDocModal.tsx': 1,
-    'components/works/detail/kb/KbCitationHover.tsx': 1,
     'components/works/detail/kb/KbClassifyModal.tsx': 1,
     'components/works/detail/kb/KbSearchPalette.tsx': 1,
-    'components/works/detail/kb/viewers/KbDocxViewerCanvas.tsx': 1,
-    'components/works/detail/kb/viewers/KbXlsxViewerCanvas.tsx': 1,
     'components/works/detail/plugins/WorkPluginCard.tsx': 1,
     'components/works/detail/settings/actions.ts': 1,
 };

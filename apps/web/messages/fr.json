@@ -10653,6 +10653,7 @@
                     "label": "Visionneuse DOCX",
                     "loading": "Rendu du document Word…",
                     "renderFailed": "Impossible d'afficher l'aperçu de ce DOCX ({error}).",
+                    "renderFailedWithoutReason": "Impossible d'afficher l'aperçu de ce DOCX.",
                     "tooLargeTitle": "DOCX trop volumineux pour l'aperçu",
                     "tooLargeBody": "Ce fichier fait {size}, au-delà de la limite d'aperçu de {cap}. Cliquez pour le télécharger et l'ouvrir dans Word.",
                     "download": "Télécharger le DOCX"
@@ -10661,6 +10662,7 @@
                     "label": "Visionneuse de tableur",
                     "loading": "Rendu du tableur…",
                     "renderFailed": "Impossible d'afficher l'aperçu de ce XLSX ({error}).",
+                    "renderFailedWithoutReason": "Impossible d'afficher l'aperçu de ce XLSX.",
                     "tooLargeTitle": "Tableur trop volumineux pour l'aperçu",
                     "tooLargeBody": "Ce fichier fait {size}, au-delà de la limite d'aperçu de {cap}. Cliquez pour le télécharger et l'ouvrir dans Excel.",
                     "download": "Télécharger le XLSX",
@@ -10715,6 +10717,7 @@
                     "loading": "Chargement de la citation…",
                     "missing": "Citation « {raw} » introuvable dans cette base de connaissances.",
                     "error": "Impossible de résoudre la citation ({error}).",
+                    "errorWithoutReason": "Impossible de résoudre la citation.",
                     "open": "Ouvrir le document",
                     "citedLabel": "Cité :"
                 },

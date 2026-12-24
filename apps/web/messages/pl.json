@@ -10412,6 +10412,7 @@
                     "label": "Przeglądarka DOCX",
                     "loading": "Renderowanie dokumentu Word…",
                     "renderFailed": "Nie udało się wyświetlić tego pliku DOCX na stronie ({error}).",
+                    "renderFailedWithoutReason": "Nie udało się wyświetlić tego pliku DOCX na stronie.",
                     "tooLargeTitle": "DOCX jest za duży na podgląd na stronie",
                     "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i otworzyć w programie Word.",
                     "download": "Pobierz DOCX"
@@ -10420,6 +10421,7 @@
                     "label": "Przeglądarka arkuszy",
                     "loading": "Renderowanie arkusza…",
                     "renderFailed": "Nie udało się wyświetlić tego pliku XLSX na stronie ({error}).",
+                    "renderFailedWithoutReason": "Nie udało się wyświetlić tego pliku XLSX na stronie.",
                     "tooLargeTitle": "Arkusz jest za duży na podgląd na stronie",
                     "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i otworzyć w programie Excel.",
                     "download": "Pobierz XLSX",
@@ -10474,6 +10476,7 @@
                     "loading": "Wczytywanie cytowania…",
                     "missing": "Nie znaleziono cytowania „{raw}” w tej bazie wiedzy.",
                     "error": "Nie udało się odczytać cytowania ({error}).",
+                    "errorWithoutReason": "Nie udało się odczytać cytowania.",
                     "open": "Otwórz dokument",
                     "citedLabel": "Cytowane:"
                 },

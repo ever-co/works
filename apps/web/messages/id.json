@@ -10412,6 +10412,7 @@
                     "label": "Penampil DOCX",
                     "loading": "Merender dokumen Word…",
                     "renderFailed": "Tidak dapat merender DOCX ini secara langsung ({error}).",
+                    "renderFailedWithoutReason": "Tidak dapat merender DOCX ini secara langsung.",
                     "tooLargeTitle": "DOCX terlalu besar untuk dipratinjau langsung",
                     "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Word.",
                     "download": "Unduh DOCX"
@@ -10420,6 +10421,7 @@
                     "label": "Penampil spreadsheet",
                     "loading": "Merender spreadsheet…",
                     "renderFailed": "Tidak dapat merender XLSX ini secara langsung ({error}).",
+                    "renderFailedWithoutReason": "Tidak dapat merender XLSX ini secara langsung.",
                     "tooLargeTitle": "Spreadsheet terlalu besar untuk dipratinjau langsung",
                     "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Excel.",
                     "download": "Unduh XLSX",
@@ -10474,6 +10476,7 @@
                     "loading": "Memuat kutipan…",
                     "missing": "Kutipan \"{raw}\" tidak ditemukan di basis pengetahuan ini.",
                     "error": "Gagal menemukan sumber kutipan ({error}).",
+                    "errorWithoutReason": "Gagal menemukan sumber kutipan.",
                     "open": "Buka dokumen",
                     "citedLabel": "Dikutip:"
                 },

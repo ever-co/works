@@ -10412,6 +10412,7 @@
                     "label": "DOCX-viewer",
                     "loading": "Word-document weergeven…",
                     "renderFailed": "Deze DOCX kon niet op de pagina worden weergegeven ({error}).",
+                    "renderFailedWithoutReason": "Deze DOCX kon niet op de pagina worden weergegeven.",
                     "tooLargeTitle": "DOCX te groot voor een voorbeeld op de pagina",
                     "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Word te openen.",
                     "download": "DOCX downloaden"
@@ -10420,6 +10421,7 @@
                     "label": "Spreadsheetviewer",
                     "loading": "Spreadsheet weergeven…",
                     "renderFailed": "Deze XLSX kon niet op de pagina worden weergegeven ({error}).",
+                    "renderFailedWithoutReason": "Deze XLSX kon niet op de pagina worden weergegeven.",
                     "tooLargeTitle": "Spreadsheet te groot voor een voorbeeld op de pagina",
                     "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Excel te openen.",
                     "download": "XLSX downloaden",
@@ -10474,6 +10476,7 @@
                     "loading": "Bronverwijzing laden…",
                     "missing": "Bronverwijzing \"{raw}\" niet gevonden in deze kennisbank.",
                     "error": "Bronverwijzing kon niet worden opgezocht ({error}).",
+                    "errorWithoutReason": "Bronverwijzing kon niet worden opgezocht.",
                     "open": "Document openen",
                     "citedLabel": "Geciteerd:"
                 },
