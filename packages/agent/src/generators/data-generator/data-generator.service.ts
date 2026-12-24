@@ -203,6 +203,20 @@ type WebsiteSettingsChange = {
     aiChat?: DirectoryChatConfig;
 };
 
+/**
+ * EW-P2-4 floor: a Work with no repository (a Project Work) must never
+ * clone the derived `<slug>-data` name — it does not exist, or is an
+ * unrelated repository. The read paths answer empty before getting
+ * here; anything else is refused.
+ */
+function assertWorkHasRepository(work: Work): void {
+    if (!workKindHasRepository(work.kind)) {
+        throw new BadRequestException(
+            `Work "${work.slug}" has no repository (kind "${work.kind}") — there is no data repository to read or write.`,
+        );
+    }
+}
+
 /** The config with the settings change applied, the settings' sections merged one by one. */
 function withWebsiteSettings(currentConfig: IDataConfig, change: WebsiteSettingsChange) {
     const { settings, customMenu, companyName, companyWebsite, aiChat } = change;
@@ -1488,15 +1502,7 @@ export class DataGeneratorService {
     }
 
     private async repositoryData(work: Work, user: User) {
-        // EW-P2-4 floor: a Work with no repository (a Project Work) must never
-        // clone the derived `<slug>-data` name — it does not exist, or is an
-        // unrelated repository. The read paths answer empty before getting
-        // here; anything else is refused.
-        if (!workKindHasRepository(work.kind)) {
-            throw new BadRequestException(
-                `Work "${work.slug}" has no repository (kind "${work.kind}") — there is no data repository to read or write.`,
-            );
-        }
+        assertWorkHasRepository(work);
         // Use work owner's credentials (they set up the repos)
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
