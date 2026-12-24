@@ -40,7 +40,7 @@ describe.each(MODALS)('%s, the priority on a German page', (_name, modal) => {
         ['1.000', '1000', 1000],
         ['0', '0', 0],
         ['-3', '0', 0],
-        ['', '', undefined],
+        ['', '', null],
     ])('takes "%s" as "%s"', async (typed, shown, priority) => {
         const field = saveWithPriority(typed);
 

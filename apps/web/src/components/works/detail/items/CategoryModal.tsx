@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Category } from '@/lib/api/types-only';
+import { Category, TaxonomyEntryInput } from '@/lib/api/types-only';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { NumberInput } from '@/components/ui/number-input';
@@ -14,7 +14,7 @@ import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 interface CategoryModalProps {
     isOpen: boolean;
     onClose: () => void;
-    onSave: (data: Partial<Category>) => Promise<boolean>;
+    onSave: (data: TaxonomyEntryInput<Category>) => Promise<boolean>;
     category: Category | null;
     existingNames: string[];
 }
@@ -82,14 +82,14 @@ function CategoryModalContent({
         setIsSaving(true);
         setError(null);
 
-        const data: Partial<Category> = {
+        const data: TaxonomyEntryInput<Category> = {
             name: name.trim(),
             // Editing: an emptied field goes out as '' so the API clears it — it
             // keeps any field the request leaves out, so `undefined` made the
             // modal report success while the old value came back on reload.
             description: description.trim() || (isEditing ? '' : undefined),
             icon_url: iconUrl.trim() || (isEditing ? '' : undefined),
-            priority: priority ?? undefined,
+            priority,
         };
 
         const success = await onSave(data);
