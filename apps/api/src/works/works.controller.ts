@@ -148,13 +148,15 @@ const QUICK_CREATE_PROVIDER_GATE_MESSAGE = 'One or more selected providers are n
 
 /**
  * Whether a quick-create retry of the same funnel may reuse an earlier Work
- * with this generation status: one whose generation never started (no status)
- * or ended without content being generated (error, cancelled).
+ * with this generation status: one whose generation never started (no status),
+ * still prepares its start, or ended without content being generated (error,
+ * cancelled).
  */
-function isQuickCreateRetryTarget(status: string | null | undefined): boolean {
-    return (
-        !status || status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED
-    );
+function isQuickCreateRetryTarget(generateStatus: GenerateStatus | null | undefined): boolean {
+    const status = generateStatus?.status;
+    const hasEndedWithoutContent =
+        status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED;
+    return !status || hasEndedWithoutContent || Boolean(generateStatus?.preparing);
 }
 // EW-P2-4 — validates the works-list `kind` filter.
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
@@ -169,7 +171,7 @@ import { WorkScheduleStatus } from '@ever-works/agent/entities';
 import { SubscriptionService } from '@ever-works/agent/subscriptions';
 import { ActivityLogService, workDeletedActivity } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
-import type { User } from '@ever-works/agent/entities';
+import type { GenerateStatus, User } from '@ever-works/agent/entities';
 import {
     WORK_CACHE_TTL_MS,
     getWorkCategoriesTagsCacheKey,
@@ -553,14 +555,16 @@ export class WorksController {
         //    left one more Work AND one more managed repository behind per
         //    click, and after three the visitor hit the Ever Works Deploy quota
         //    (3 active Works) and could not go on. Reused: a Work whose
-        //    generation never started (a refused start sets no status) or
-        //    ended in error / was cancelled. Not reused: one generating now or
+        //    generation never started (a refused start sets no status), still
+        //    prepares its start (the answer is then a 409, or the next start
+        //    when that server stopped), or ended in error / was cancelled.
+        //    Not reused: one generating now or
         //    already generated — a new Work is a new request.
         const earlier = dto.correlationId
             ? await this.workRepository.findLatestByUserAndCorrelationId(user.id, dto.correlationId)
             : null;
         let work: { id: string; slug: string; name: string };
-        if (earlier && isQuickCreateRetryTarget(earlier.generateStatus?.status)) {
+        if (earlier && isQuickCreateRetryTarget(earlier.generateStatus)) {
             work = earlier;
         } else {
             work = await this.createQuickCreateWork(dto, user);

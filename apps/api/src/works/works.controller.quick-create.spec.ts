@@ -396,6 +396,23 @@ describe('WorksController.quickCreateWork — a retry reuses the Work instead of
         },
     );
 
+    it('goes back to the Work whose start is still being prepared', async () => {
+        const { controller, createWork, generateItems } = makeController({
+            retryTarget: {
+                id: 'w-0',
+                slug: 'ai-coding-assistants-a1b2c3',
+                name: 'AI Coding Assistants',
+                userId: 'user-1',
+                generateStatus: { status: 'generating', preparing: true },
+            },
+        });
+
+        await (controller as any).quickCreateWork(auth, retryDto);
+
+        expect(createWork).not.toHaveBeenCalled();
+        expect(generateItems.mock.calls[0][0]).toBe('w-0');
+    });
+
     it.each(['generating', 'generated'])(
         'creates a new Work when the earlier one is %s',
         async (status) => {
