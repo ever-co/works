@@ -15800,7 +15800,8 @@
             "title": "Có điều gì đó không ổn",
             "description": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại hoặc liên hệ hỗ trợ nếu vấn đề vẫn tiếp diễn.",
             "errorId": "ID Lỗi",
-            "tryAgain": "Thử lại"
+            "tryAgain": "Thử lại",
+            "tryingAgain": "Đang thử lại…"
         }
     },
     "metadata": {

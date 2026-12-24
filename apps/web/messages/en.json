@@ -15976,7 +15976,8 @@
             "title": "Something went wrong",
             "description": "An unexpected error occurred. Please try again or contact support if the problem persists.",
             "errorId": "Error ID",
-            "tryAgain": "Try again"
+            "tryAgain": "Try again",
+            "tryingAgain": "Trying again…"
         }
     },
     "metadata": {

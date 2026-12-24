@@ -15800,7 +15800,8 @@
             "title": "Algo deu errado",
             "description": "Ocorreu um erro inesperado. Tente novamente ou contate o suporte se o problema persistir.",
             "errorId": "ID do Erro",
-            "tryAgain": "Tentar novamente"
+            "tryAgain": "Tentar novamente",
+            "tryingAgain": "Tentando novamente…"
         }
     },
     "metadata": {

@@ -15800,7 +15800,8 @@
             "title": "오류가 발생했습니다",
             "description": "예상치 못한 오류가 발생했습니다. 다시 시도하거나 문제가 지속되면 지원팀에 문의하세요.",
             "errorId": "오류 ID",
-            "tryAgain": "다시 시도"
+            "tryAgain": "다시 시도",
+            "tryingAgain": "다시 시도하는 중…"
         }
     },
     "metadata": {
