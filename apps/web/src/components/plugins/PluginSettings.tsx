@@ -23,6 +23,7 @@ import { PluginIcon } from './PluginIcon';
 import { PluginSettingsFormFields } from './PluginSettingsFormFields';
 import { PluginReadme } from './PluginReadme';
 import { PluginEnablePanel } from './PluginEnablePanel';
+import { PluginLoadFailure } from './PluginLoadFailure';
 import { PluginDisableWarning } from './PluginDisableWarning';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
 import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnection';
@@ -455,6 +456,8 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                     )}
                 </div>
             ) : null}
+
+            {!hasSettings && plugin.state === 'error' && <PluginLoadFailure />}
 
             {/* Readme Section */}
             {plugin.readme && (

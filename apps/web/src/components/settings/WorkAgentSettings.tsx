@@ -55,6 +55,7 @@ import { useOutsideValue } from '@/lib/hooks/use-outside-value';
 import { useStoredState } from '@/lib/hooks/use-stored-state';
 import { formatMoneyCents, WITHOUT_EMPTY_CENTS } from '@/lib/utils/money';
 import { shortMoneyText } from '@/lib/utils/typed-money';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** The three budgets go from $0 to $10,000 in steps of a dollar. */
 const BUDGET = { minCents: 0, maxCents: 1_000_000, stepCents: 100, textOf: shortMoneyText };
@@ -221,7 +222,7 @@ export function WorkAgentSettings({
                 router.refresh();
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -238,7 +239,7 @@ export function WorkAgentSettings({
                 router.refresh();
                 toast.success(t('toasts.goalQueued'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.goalError'));
+                toast.error(readableErrorMessage(error, t('toasts.goalError')));
             }
         });
     };
@@ -272,7 +273,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -303,7 +304,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -342,7 +343,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -390,7 +391,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -402,7 +403,7 @@ export function WorkAgentSettings({
                 router.refresh();
                 toast.success(t('toasts.goalCanceled'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.cancelError'));
+                toast.error(readableErrorMessage(error, t('toasts.cancelError')));
             }
         });
     };

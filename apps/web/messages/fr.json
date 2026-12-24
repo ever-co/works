@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Votre propre base de données",
-                        "description": "Utilisez votre propre base de données : saisissez la chaîne de connexion pendant la configuration (elle sert à tous vos Works, et une base de données est créée pour chaque Work)."
+                        "description": "Utilisez votre propre base de données. Vous saisissez les informations de connexion sur la page « Déploiement » de chaque Work."
                     }
                 },
                 "deploy": {
@@ -2349,6 +2349,7 @@
                     "steerNewRun": "Cette exécution est déjà terminée : lancez-en une nouvelle pour continuer.",
                     "interrupt": "Interrompre",
                     "cancel": "Annuler",
+                    "controlFailed": "L'action n'a pas abouti. Vérifiez si cette exécution est toujours en cours, puis réessayez.",
                     "runBy": "Exécutée par {agent}",
                     "receiptHeading": "Reçu"
                 },
@@ -2765,7 +2766,7 @@
                 "outcome": "Résultat",
                 "outcomeAll": "Tous les résultats",
                 "clear": "Effacer les filtres",
-                "activeCount": "{count} actif(s)",
+                "activeCount": "{count, plural, one {# actif} other {# actifs}}",
                 "archivedSuffix": "{name} (archivé)",
                 "searchTooShort": "Saisissez au moins 2 caractères"
             },
@@ -3231,7 +3232,7 @@
                 "none": "Aucun contrôle"
             },
             "decisionConflicts": {
-                "title": "Cela peut rouvrir des décisions déjà prises : {count}",
+                "title": "Cela peut rouvrir {count, plural, one {# décision déjà prise} other {# décisions déjà prises}}",
                 "subtitle": "Votre organisation a déjà consigné une décision à ce sujet.",
                 "overlap": "Termes communs : {terms}",
                 "advisory": "À titre indicatif : rien n’est bloqué. Ouvrez une décision pour en lire les raisons, ou remplacez-la si le choix a changé.",
@@ -3810,7 +3811,7 @@
                 "sortLabel": "Trier",
                 "sortUpdated": "Récemment mises à jour",
                 "sortName": "Nom (A–Z)",
-                "sortAttention": "D'abord celles qui nécessitent une attention",
+                "sortAttention": "D’abord celles nécessitant votre intervention",
                 "readinessLabel": "État",
                 "readinessAny": "Tout état",
                 "tagsLabel": "Étiquettes :",
@@ -4277,7 +4278,7 @@
                 "deleted": "Mission supprimée",
                 "deleteError": "Impossible de supprimer",
                 "runNowError": "Impossible d’exécuter maintenant",
-                "cloned": "Clonée : {ideasCloned} idée(s) reprise(s), {ideasSkipped} écartée(s) ignorée(s).",
+                "cloned": "Clonée : {ideasCloned, plural, one {# idée reprise} other {# idées reprises}}, {ideasSkipped, plural, one {# idée écartée ignorée} other {# idées écartées ignorées}}.",
                 "cloneError": "Impossible de cloner la Mission",
                 "runNow": {
                     "noop-placeholder": "Exécution immédiate mise en file d’attente (espace réservé)",
@@ -4572,8 +4573,8 @@
                     "deleting": "Suppression…",
                     "error": "Échec de la suppression de l'Idée",
                     "blocked": {
-                        "linked-works": "Suppression impossible : cette Idée est liée à {count} Work(s). Supprimez-les ou dissociez-les d'abord.",
-                        "idea-agents": "Suppression impossible : {count} Agent(s) sont rattachés à cette Idée. Supprimez-les ou changez leur portée.",
+                        "linked-works": "Suppression impossible : cette Idée est liée à {count, plural, one {# Work. Supprimez-le ou dissociez-le d’abord.} other {# Works. Supprimez-les ou dissociez-les d’abord.}}",
+                        "idea-agents": "Suppression impossible : {count, plural, one {# Agent est rattaché à cette Idée. Supprimez-le d’abord ou changez sa portée.} other {# Agents sont rattachés à cette Idée. Supprimez-les d’abord ou changez leur portée.}}",
                         "build-in-flight": "Suppression impossible pendant une construction. Attendez la fin.",
                         "unknown": "Impossible de supprimer cette Idée pour le moment."
                     },
@@ -5868,7 +5869,7 @@
                 "backToCategory": "Retour à {category}",
                 "pipelineDefault": {
                     "title": "Pipeline par défaut",
-                    "description": "Choisissez quel pipeline est utilisé par défaut lors de la génération des éléments de travail.",
+                    "description": "Choisissez quel pipeline est utilisé par défaut lors de la génération des éléments.",
                     "autoLabel": "Auto",
                     "autoDescription": "Utiliser le pipeline résolu par le système pour chaque Work",
                     "enforceLabel": "Imposer cette valeur par défaut",
@@ -6810,10 +6811,10 @@
                 "limits": {
                     "title": "Limites de ressources",
                     "hint": "À partir de son prochain signal de vie, le nœud applique la plus basse des valeurs entre ses propres options de démarrage (--concurrency, --max-cpu, --max-memory) et ce plafond. Un plafond ne peut que réduire ce que fait la machine, et une réinstallation sur cette machine ne peut pas l’annuler. Laissez un champ vide pour ne lui appliquer aucun plafond.",
-                    "enforcing": "Applique {jobs} job(s) à la fois · CPU {cpu} · mémoire {memory}",
+                    "enforcing": "Limites appliquées : {jobs, plural, one {# job} other {# jobs}} à la fois · CPU {cpu} · mémoire {memory}",
                     "notReported": "Limites non communiquées par ce nœud (un daemon plus ancien, ou un daemon non démarré avec --work).",
                     "noCeilingValue": "aucun plafond",
-                    "ceilingSummary": "Plafond de la plateforme : {jobs} job(s) · CPU {cpu} · mémoire {memory}",
+                    "ceilingSummary": "Plafond de la plateforme : jobs {jobs} · CPU {cpu} · mémoire {memory}",
                     "noCeiling": "Aucun plafond de la plateforme : le nœud fonctionne avec ses propres limites.",
                     "fields": {
                         "maxConcurrentJobs": "Jobs simultanés max. (1–16)",
@@ -7083,6 +7084,7 @@
                 "test": "Tester",
                 "testOk": "OK : {count} outils ({tools})",
                 "testFailed": "Échec du test de connexion.",
+                "addFailed": "La connexion n'a pas pu être ajoutée. Vérifiez l'adresse et les identifiants d'accès, puis réessayez.",
                 "delete": "Supprimer",
                 "form": {
                     "provider": "Type de connexion",
@@ -7177,7 +7179,7 @@
                 "imported": "Dépôt importé",
                 "importError": "Échec de l’importation du dépôt",
                 "envFiles": {
-                    "masked": "{count} fichier(s) env enregistré(s). Leur contenu reste masqué jusqu’à ce que vous l’affichiez.",
+                    "masked": "{count, plural, one {# fichier env enregistré} other {# fichiers env enregistrés}}. Le contenu reste masqué jusqu’à ce que vous l’affichiez.",
                     "reveal": "Afficher",
                     "revealError": "Échec du chargement des fichiers env",
                     "add": "Ajouter un fichier .env",
@@ -7806,9 +7808,9 @@
             "activeWebsites": "Sites web actifs",
             "monthSpend": "Dépenses du mois",
             "agents": "Agents",
-            "agentsActive": "{count} actif(s)",
+            "agentsActive": "{count, plural, one {# actif} other {# actifs}}",
             "tasksInFlight": "Tâches en cours",
-            "tasksBlocked": "{count} bloqué(s)",
+            "tasksBlocked": "{count, plural, one {# bloquée} other {# bloquées}}",
             "tasksNoBlockers": "aucun bloqueur",
             "fromLastMonth": "par rapport au mois dernier",
             "teams": "Équipes"
@@ -8474,7 +8476,7 @@
                 },
                 "generateAllDialog": {
                     "title": "Générer toutes les comparaisons",
-                    "confirmation": "Générer {count} {count, plural, one {comparaison} other {comparaisons}} restante(s) ? Cela peut prendre plusieurs minutes. Vous pouvez arrêter à tout moment."
+                    "confirmation": "Générer {count} {count, plural, one {comparaison restante} other {comparaisons restantes}} ? Cela peut prendre plusieurs minutes. Vous pouvez arrêter à tout moment."
                 },
                 "toast": {
                     "selectTwo": "Veuillez sélectionner deux éléments à comparer",
@@ -8642,6 +8644,7 @@
                 "title": "Fil d'activité",
                 "subtitle": "Tout ce qui se passe sur ce Work",
                 "noActivity": "Aucune activité pour le moment",
+                "loadFailed": "L'activité n'a pas pu être chargée. Réessayez dans un instant.",
                 "created": "Work créé",
                 "workCreated": "Work créé avec succès",
                 "justNow": "À l'instant",
@@ -10466,6 +10469,7 @@
                     "added": "Domaine ajouté. Configurez le DNS pour le vérifier.",
                     "addedAndVerified": "Domaine ajouté et vérifié !",
                     "addFailed": "Échec de l'ajout du domaine",
+                    "invalidFormat": "Saisissez un domaine, par exemple example.com.",
                     "removed": "Domaine supprimé",
                     "removeFailed": "Échec de la suppression du domaine",
                     "verified": "Domaine vérifié avec succès !",
@@ -10528,6 +10532,7 @@
                     "switchedToShared": "Passage à Ever Works DB effectué. Redéployez pour l’appliquer au site en ligne.",
                     "saved": "DATABASE_URL enregistrée. Redéployez pour l’appliquer au site en ligne.",
                     "saveFailed": "Impossible d’enregistrer les paramètres de la base de données",
+                    "invalidDatabaseUrl": "L'adresse de la base de données doit commencer par postgres:// ou postgresql://.",
                     "testSucceeded": "Connexion réussie.",
                     "testFailed": "Échec de la connexion.",
                     "sharedTitle": "Ever Works DB",
@@ -12922,6 +12927,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Ce fournisseur Git n'est pas disponible. Activez son plugin dans Paramètres → Plugins, puis réessayez."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} non connecté",
@@ -12941,7 +12949,7 @@
                 "connectError": "Échec de la connexion",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Vos dépôts sont créés dans l’organisation GitHub gérée par Ever Works : vous n’avez rien à connecter. Modifiez ce choix dans la configuration initiale, sous Stockage."
+                    "description": "Vos dépôts sont créés dans l’organisation GitHub gérée par Ever Works : vous n’avez rien à connecter. Modifiez ce choix dans la configuration initiale, sous « Votre stockage Git »."
                 }
             },
             "settings": {
@@ -13999,6 +14007,7 @@
             "settingsTitle": "Paramètres du plugin",
             "settingsSaved": "Paramètres enregistrés avec succès",
             "noSettings": "Ce plugin n'a pas de paramètres configurables",
+            "couldNotLoad": "Impossible de charger ce plugin sur ce serveur. Prévenez l’opérateur de cette installation.",
             "builtIn": "Intégré",
             "system": "Système",
             "docs": "Docs",
@@ -14094,6 +14103,7 @@
             "cancel": "Annuler",
             "missingRequiredFields": "Champs obligatoires manquants : {fields}",
             "invalidNumbers": "Saisissez un nombre valide : {fields}",
+            "wholeNumbersNeeded": "Saisissez un nombre entier : {fields}",
             "saveError": "Échec de l'enregistrement des paramètres. Veuillez réessayer.",
             "enableFirstToSave": "Activez d'abord ce plugin, puis enregistrez ses paramètres.",
             "goToPluginSettings": "Aller aux paramètres du plugin",
@@ -14828,7 +14838,7 @@
                 "copyCurl": "Copier l’exemple",
                 "curlHint": "L’horodatage signé ne doit pas s’écarter de plus de {window} secondes de l’heure actuelle.",
                 "rotate": "Renouveler le secret",
-                "rotateHint": "Le secret actuel cesse de fonctionner après un délai de grâce de 24 heures.",
+                "rotateHint": "Après un renouvellement, l’ancien secret fonctionne encore pendant 24 heures, puis cesse de fonctionner.",
                 "rotateConfirm": "Renouveler le secret de signature ? L’ancien fonctionne encore pendant 24 heures, puis cesse de fonctionner.",
                 "secretWarning": "Copiez le nouveau secret maintenant : vous ne pourrez plus le voir.",
                 "recentFires": "Déclenchements récents",
@@ -19743,7 +19753,7 @@
                 "topModel": "modèle principal {model}",
                 "tokensOnly": "jetons uniquement",
                 "unknownModels": "hors {count} requêtes sur des modèles inconnus ({models}) : jetons uniquement",
-                "excludedNodes": "Ordinateurs non affichés, que vous n’êtes pas autorisé à voir : {count}",
+                "excludedNodes": "{count, plural, one {Non affiché : # ordinateur que vous n’êtes pas autorisé à voir} other {Non affichés : # ordinateurs que vous n’êtes pas autorisé à voir}}",
                 "otherHidden": "Non affichées : les sessions non démarrées depuis Ever Works sur des ordinateurs dont vous n’êtes pas propriétaire",
                 "priceList": "Calculé aux prix catalogue des modèles, v{version}.",
                 "priceListMixed": "Calculé aux prix catalogue des modèles, {versions} ; v{version} en vigueur depuis le {since}.",
@@ -20215,7 +20225,7 @@
         "reminder": {
             "ready": "Votre Work est prêt",
             "kept": "Ce Work se trouve sur un compte temporaire",
-            "description": "Enregistrez votre compte pour conserver ce travail. Les comptes temporaires sont supprimés au bout de quelques jours.",
+            "description": "Enregistrez votre compte pour conserver ce Work. Les comptes temporaires sont supprimés au bout de quelques jours.",
             "action": "Enregistrer mon compte"
         },
         "login": {

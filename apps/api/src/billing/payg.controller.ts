@@ -23,6 +23,12 @@ import {
     PaygService,
     type PaygStateView,
 } from '@ever-works/agent/subscriptions';
+import {
+    BILLING_ERROR_CODES,
+    billingRefusal,
+    codedProviderFailure,
+    codeOfProviderError,
+} from './billing-error-code';
 import { UpdatePaygDto } from './dto/payg.dto';
 
 /**
@@ -111,16 +117,20 @@ export class PaygController {
 /** Stable-named domain errors → HTTP statuses (billing PRD §6: never an unmapped 500). */
 function mapPaygError(error: unknown): unknown {
     if (error instanceof BillingProviderNotConfiguredError) {
-        return new ServiceUnavailableException(error.message);
+        return billingRefusal(
+            ServiceUnavailableException,
+            error,
+            BILLING_ERROR_CODES.notConfigured,
+        );
     }
     if (error instanceof PaygCapOutOfRangeError) {
-        return new BadRequestException(error.message);
+        return billingRefusal(BadRequestException, error, BILLING_ERROR_CODES.paygCapOutOfRange);
     }
     if (error instanceof PaygPaymentMethodRequiredError) {
-        return new ConflictException(error.message);
+        return billingRefusal(ConflictException, error, BILLING_ERROR_CODES.paymentMethodRequired);
     }
     if (error instanceof BillingProviderError) {
-        return new ConflictException(error.message);
+        return billingRefusal(ConflictException, error, codeOfProviderError(error));
     }
-    return error;
+    return codedProviderFailure(error);
 }

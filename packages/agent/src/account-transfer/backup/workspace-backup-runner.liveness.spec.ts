@@ -62,8 +62,8 @@ function harness(
     tables: Record<string, Row[]>,
     options: {
         workContent?: BackupWorkContentSource;
-        /** Milliseconds every page query of this entity takes. */
-        slowPagesFor?: { entity: string; ms: number };
+        /** What every page query of this entity waits for before it answers. */
+        slowPagesFor?: { entity: string; lasts: () => Promise<void> };
     } = {},
 ) {
     const state = { status: 'queued' };
@@ -186,9 +186,7 @@ function harness(
                         at: Date.now(),
                     });
                     if (options.slowPagesFor?.entity === target) {
-                        await new Promise((resolve) =>
-                            setTimeout(resolve, options.slowPagesFor!.ms),
-                        );
+                        await options.slowPagesFor.lasts();
                     }
                     return matching()
                         .slice(offset, take === undefined ? undefined : offset + take)
@@ -252,6 +250,25 @@ function emptyTables(): Record<string, Row[]> {
 
 function run(h: ReturnType<typeof harness>, tuning: WorkspaceBackupRunTuning) {
     return h.runner.run('b1', { ...OPTIONS, tuning });
+}
+
+const BEATS_WANTED = 5;
+const SILENCE_LIMIT_MS = 10_000;
+
+/**
+ * One slow step: it lasts until enough heartbeats have come while it ran, or
+ * gives up on a run that stays silent. Returns how many came. A step of a
+ * fixed length counts the ticks a busy machine manages in that time, and too
+ * few of them say nothing about the run.
+ */
+async function lastsUntilBeats(h: ReturnType<typeof harness>): Promise<number> {
+    const beats = () => h.events.filter((event) => event.kind === 'beat').length;
+    const before = beats();
+    const givesUpAt = Date.now() + SILENCE_LIMIT_MS;
+    while (beats() - before < BEATS_WANTED && Date.now() < givesUpAt) {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    return beats() - before;
 }
 
 function worksDomain(terminal: Row | undefined) {
@@ -396,20 +413,24 @@ describe('the Works domain of a large workspace', () => {
         // A single page that takes far longer than the keepalive period: the
         // per-page beat only fires when the page is DONE, so without the
         // keepalive this whole wait is silent.
+        const beatsDuringPage: number[] = [];
         const h = harness(
             { ...emptyTables(), Work: Array.from({ length: 3 }, (_, i) => work(i)) },
-            { slowPagesFor: { entity: 'Work', ms: 400 } },
+            {
+                slowPagesFor: {
+                    entity: 'Work',
+                    lasts: async () => {
+                        beatsDuringPage.push(await lastsUntilBeats(h));
+                    },
+                },
+            },
         );
         const result = await run(h, { heartbeatIntervalMs: 20 });
 
         expect(result.status).toBe('ready');
         const works = h.during('works');
-        const page = works.findIndex((e) => e.kind === 'page' && e.entity === 'Work');
-        const pageAt = (works[page] as { at: number }).at;
-        const beatsDuringPage = works.filter(
-            (e) => e.kind === 'beat' && e.at > pageAt && e.at < pageAt + 400,
-        );
-        expect(beatsDuringPage.length).toBeGreaterThanOrEqual(5);
+        expect(works.some((e) => e.kind === 'page' && e.entity === 'Work')).toBe(true);
+        expect(Math.min(...beatsDuringPage)).toBeGreaterThanOrEqual(BEATS_WANTED);
     }, 30_000);
 });
 
@@ -434,12 +455,9 @@ describe('the Works content pass — one data repo per Work', () => {
     const never = () => new Promise<BackupWorkContent>(() => undefined);
 
     it('heartbeats while one Work’s repo takes a long time to read', async () => {
-        let readStarted = 0;
-        let readEnded = 0;
+        let beatsDuringRead = 0;
         const content = source(async () => {
-            readStarted = Date.now();
-            await new Promise((resolve) => setTimeout(resolve, 400));
-            readEnded = Date.now();
+            beatsDuringRead = await lastsUntilBeats(h);
             return { ...EMPTY_BACKUP_WORK_CONTENT, items: [{ slug: 'a' }] };
         });
         const h = harness(tablesWith(1), { workContent: content });
@@ -447,13 +465,7 @@ describe('the Works content pass — one data repo per Work', () => {
         const result = await run(h, { heartbeatIntervalMs: 20 });
 
         expect(result.status).toBe('ready');
-        const beats = h
-            .during('works')
-            .filter((e) => e.kind === 'beat' && e.at > readStarted && e.at < readEnded);
-        // ~20 keepalive ticks fit in the read; demand a fraction of them, so a
-        // loaded CI machine does not flake this, while a silent wait (zero)
-        // still fails it.
-        expect(beats.length).toBeGreaterThanOrEqual(5);
+        expect(beatsDuringRead).toBeGreaterThanOrEqual(BEATS_WANTED);
     }, 30_000);
 
     it('reports progress every few hundred rows of one Work with thousands of items', async () => {

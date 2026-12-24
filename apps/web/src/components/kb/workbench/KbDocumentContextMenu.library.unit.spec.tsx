@@ -88,6 +88,18 @@ beforeEach(() => {
 
 afterEach(cleanup);
 
+describe('KbDocumentContextMenu — name of the menu', () => {
+    it.each([
+        ['its title', 'Refund policy', 'Refund policy'],
+        ['its path without a title', '', 'brand/refunds.md'],
+    ])('names the document by %s, in the page language', (_case, title, named) => {
+        renderMenu({ ...activeDoc, title, path: 'brand/refunds.md' });
+
+        const menu = screen.getByTestId(`kb-workbench-context-menu-${activeDoc.id}`);
+        expect(menu.getAttribute('aria-label')).toBe(`moreActions:{"title":"${named}"}`);
+    });
+});
+
 describe('KbDocumentContextMenu — knowledge library entries', () => {
     it('does not read the library row until the menu opens', () => {
         render(

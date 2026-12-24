@@ -108,9 +108,13 @@ export async function cloneMissionAction(id: string, title?: string) {
 // on /new (Mission template inline-create path) to wire uploads into
 // the newly created Mission, and by future Mission detail pages.
 
-export async function attachUploadToMissionAction(missionId: string, uploadId: string) {
+export async function attachUploadToMissionAction(
+    missionId: string,
+    uploadId: string,
+    filename?: string,
+) {
     await requireMissionAuth();
-    const row = await missionsAPI.addAttachment(missionId, uploadId);
+    const row = await missionsAPI.addAttachment(missionId, uploadId, filename);
     revalidatePath(`/[locale]/(dashboard)/missions/${missionId}`, 'page');
     return row;
 }
