@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
     ArrowLeft,
@@ -547,6 +547,17 @@ const TARGET_TYPE_ICONS: Record<SkillBindingTargetType, LucideIcon> = {
     idea: Lightbulb,
 };
 
+/** The same icons for the "Bind to" field, which draws the one of the chosen type itself. */
+const BIND_TO_ICONS: Record<string, ReactNode> = Object.fromEntries(
+    Object.entries(TARGET_TYPE_ICONS).map(([targetType, TypeIcon]) => [
+        targetType,
+        <TypeIcon
+            key={targetType}
+            className="w-3.5 h-3.5 text-text-muted dark:text-text-muted-dark"
+        />,
+    ]),
+);
+
 function BindingsPanel({
     skillId,
     initialBindings,
@@ -606,9 +617,6 @@ function BindingsPanel({
 
     const sorted = useMemo(() => [...bindings].sort((a, b) => a.priority - b.priority), [bindings]);
     const targetNames = useBindingTargetNames(bindings);
-
-    // Prefix icon inside the "Bind to" trigger — tracks the selected type.
-    const TargetTypeIcon = TARGET_TYPE_ICONS[targetType];
 
     return (
         // `id` is the Skills shelf's "Attach it" anchor (additive).
@@ -697,22 +705,30 @@ function BindingsPanel({
                         >
                             {t('targetType')}
                         </label>
-                        <div className="relative w-32">
-                            <TargetTypeIcon className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
-                            <Select
-                                id="skill-binding-target-type"
-                                size="xs"
-                                value={targetType}
-                                onValueChange={(v) => setTargetType(v as SkillBindingTargetType)}
-                                className="w-32 [&>button]:ps-7"
-                            >
-                                <option value="tenant">{t('tenant')}</option>
-                                <option value="agent">{t('agent')}</option>
-                                <option value="work">{t('work')}</option>
-                                <option value="mission">{t('mission')}</option>
-                                <option value="idea">{t('idea')}</option>
-                            </Select>
-                        </div>
+                        <Select
+                            id="skill-binding-target-type"
+                            size="xs"
+                            value={targetType}
+                            onValueChange={(v) => setTargetType(v as SkillBindingTargetType)}
+                            iconMap={BIND_TO_ICONS}
+                            className="w-40"
+                        >
+                            <option value="tenant" data-icon="tenant">
+                                {t('tenant')}
+                            </option>
+                            <option value="agent" data-icon="agent">
+                                {t('agent')}
+                            </option>
+                            <option value="work" data-icon="work">
+                                {t('work')}
+                            </option>
+                            <option value="mission" data-icon="mission">
+                                {t('mission')}
+                            </option>
+                            <option value="idea" data-icon="idea">
+                                {t('idea')}
+                            </option>
+                        </Select>
                     </div>
                     <div>
                         {/* Tenant scope renders a static readout (no input), so only
