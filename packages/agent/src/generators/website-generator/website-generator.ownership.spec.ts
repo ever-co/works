@@ -169,6 +169,11 @@ function harness(options: {
     };
     const works = {
         findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue(options.others ?? []),
+        findOtherWebsiteWorks: jest
+            .fn()
+            .mockResolvedValue(
+                (options.others ?? []).map((id) => ({ id, userId: 'user-1', recordedId: null })),
+            ),
         findById: jest.fn().mockResolvedValue(null),
         update: jest.fn().mockResolvedValue(null),
         hasFinishedGeneration: jest.fn().mockResolvedValue(options.finishedRun ?? false),
@@ -205,7 +210,7 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
         expect(gitFacade.getRepositoryIdentity).not.toHaveBeenCalled();
     });
 
-    it('refuses a found repository another Work names, before anything is pushed', async () => {
+    it('refuses a found repository that is the website of another Work, before anything is pushed', async () => {
         const { service, gitFacade, branchSync, works } = harness({
             created: [repository('tools-website')],
             others: ['w-other-account'],
@@ -215,11 +220,7 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
             service.initialize(managedWork(), user, WebsiteRepositoryCreationMethod.DUPLICATE),
         ).rejects.toBeInstanceOf(ConflictException);
 
-        expect(works.findOtherWorksResolvingToRepository).toHaveBeenCalledWith(
-            ORG,
-            'tools-website',
-            WORK_ID,
-        );
+        expect(works.findOtherWebsiteWorks).toHaveBeenCalledWith(ORG, 'tools-website', WORK_ID);
         expect(gitFacade.replaceRemote).not.toHaveBeenCalled();
         expect(gitFacade.push).not.toHaveBeenCalled();
         expect(branchSync.syncFromTemplate).not.toHaveBeenCalled();
@@ -565,7 +566,7 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
             ),
         ).rejects.toThrow(`Website repository ${ORG}/tools-website was not created`);
         expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
-        expect(works.findOtherWorksResolvingToRepository).not.toHaveBeenCalled();
+        expect(works.findOtherWebsiteWorks).not.toHaveBeenCalled();
         expect(gitFacade.getRepositoryIdentity).not.toHaveBeenCalled();
         expect(works.update).not.toHaveBeenCalled();
         expect(gitFacade.push).not.toHaveBeenCalled();

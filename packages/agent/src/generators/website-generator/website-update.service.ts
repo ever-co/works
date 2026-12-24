@@ -18,6 +18,7 @@ import { SiteContentWebsiteRendererService } from '../site-content/site-content-
 import { WorkRepository } from '../../database/repositories/work.repository';
 import {
     websiteRepositoryNotOwnedError,
+    websiteRepositorySharedError,
     websiteRepositoryTakenError,
     websiteRepositoryTarget,
 } from '../../works/website-repository-ownership';
@@ -230,6 +231,9 @@ export class WebsiteUpdateService {
         const target = websiteRepositoryTarget(work);
         if (decision.action === 'refuse') {
             throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
+        }
+        if (decision.action === 'shared') {
+            throw websiteRepositorySharedError(target.fullName);
         }
         throw websiteRepositoryTakenError(target.fullName);
     }

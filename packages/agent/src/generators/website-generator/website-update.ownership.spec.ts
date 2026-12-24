@@ -32,6 +32,8 @@ interface Setup {
     readonly commits?: readonly { sha: string; message: string }[] | Error;
     readonly finishedRun?: boolean;
     readonly otherWorks?: readonly string[];
+    /** Other Works whose website the repository is; by default the `otherWorks`, of this account. */
+    readonly otherWebsites?: readonly { id: string; userId: string; recordedId: string | null }[];
 }
 
 function harness(setup: Setup = {}) {
@@ -59,6 +61,14 @@ function harness(setup: Setup = {}) {
     const resolver = { resolveForWork: jest.fn().mockResolvedValue(template) };
     const works = {
         findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue(setup.otherWorks ?? []),
+        findOtherWebsiteWorks: jest.fn().mockResolvedValue(
+            setup.otherWebsites ??
+                (setup.otherWorks ?? []).map((id) => ({
+                    id,
+                    userId: 'user-1',
+                    recordedId: null,
+                })),
+        ),
         hasFinishedGeneration: jest.fn().mockResolvedValue(setup.finishedRun ?? false),
     };
     const service = new WebsiteUpdateService(
@@ -70,6 +80,7 @@ function harness(setup: Setup = {}) {
     );
     const work = {
         id: WORK_ID,
+        userId: 'user-1',
         user: { id: 'user-1', username: 'mara' },
         gitProvider: 'github',
         websiteRepositoryFullName: setup.record?.fullName ?? null,
@@ -104,16 +115,33 @@ describe("WebsiteUpdateService.updateRepository, the Work's own website reposito
         expect(branchSyncService.syncFromTemplate).not.toHaveBeenCalled();
     });
 
-    it('refuses a repository another Work names', async () => {
+    it('refuses the website of another Work, and says what to do', async () => {
         const { service, gitFacade, work } = harness({
             otherWorks: ['22222222-0000-4000-8000-000000000002'],
             commits: [{ sha: TEMPLATE_COMMIT, message: 'Initial template' }],
         });
 
         await expect(service.updateRepository(work as any, user)).rejects.toMatchObject({
-            response: { code: 'website_repository_not_owned' },
+            response: {
+                code: 'website_repository_not_owned',
+                message: `Website repository ${ORG}/bakery-website is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.`,
+            },
         });
         expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
+    });
+
+    // Every other Work naming the repository stopped the update, one that only read it too.
+    it('goes on to the update when another Work only reads the website repository', async () => {
+        const { service, gitFacade, work } = harness({
+            otherWorks: ['22222222-0000-4000-8000-000000000002'],
+            otherWebsites: [],
+            commits: [{ sha: TEMPLATE_COMMIT, message: 'Initial template' }],
+        });
+
+        await expect(service.updateRepository(work as any, user)).rejects.toThrow(
+            'All update methods failed',
+        );
+        expect(gitFacade.cloneOrPull).toHaveBeenCalled();
     });
 
     it('stops when GitHub does not answer the check, and says to try again', async () => {

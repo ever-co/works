@@ -7,8 +7,10 @@ import {
     uniqueWebsiteRepositoryName,
     websiteRepositoryCheckFailedError,
     websiteRepositoryNotOwnedError,
+    websiteRepositorySharedError,
     websiteRepositoryTakenError,
     type ExistingWebsiteRepositoryReads,
+    type OtherWebsiteWork,
     type WebsiteRepositoryOwner,
     type WebsiteRepositoryOwnershipReads,
 } from '../website-repository-ownership';
@@ -29,6 +31,7 @@ function work(
     const repo = overrides.repo ?? 'tools-website';
     return {
         id: WORK_ID,
+        userId: 'user-mara',
         websiteRepositoryFullName: `${ORG}/tools-website`,
         websiteRepositoryId: '987654321',
         getRepoOwner: () => ORG,
@@ -195,12 +198,16 @@ describe('decideWebsiteRepositoryDeletion', () => {
 function foundReads(
     options: {
         others?: readonly string[] | Error;
+        websites?: readonly OtherWebsiteWork[] | Error;
+        shared?: boolean;
+        identity?: { id: string; fullName: string } | null;
         empty?: boolean | Error;
         sign?: string | null | Error;
         earlier?: string | null | Error;
     } = {},
 ): ExistingWebsiteRepositoryReads & {
     otherWorksNaming: jest.Mock;
+    otherWebsiteWorks: jest.Mock;
     identity: jest.Mock;
     isEmpty: jest.Mock;
     templateSign: jest.Mock;
@@ -212,7 +219,9 @@ function foundReads(
             return value;
         });
     return {
-        ...reads({ others: options.others }),
+        ...reads({ others: options.others, identity: options.identity }),
+        otherWebsiteWorks: answer(options.websites ?? []),
+        isSharedOrganization: () => options.shared ?? false,
         isEmpty: answer(options.empty ?? false),
         templateSign: answer(options.sign ?? null),
         earlierWebsite: answer(options.earlier ?? null),
@@ -261,20 +270,72 @@ describe('decideExistingWebsiteRepository (a create FOUND the repository)', () =
         expect(read.otherWorksNaming).not.toHaveBeenCalled();
     });
 
-    it('refuses a repository another Work names when this Work has no record', async () => {
+    it('refuses the website of another Work of this account when this Work has no record', async () => {
         const read = foundReads({
-            others: ['w-a', 'w-b'],
+            websites: [{ id: 'w-a', userId: 'user-mara', recordedId: null }],
             sign: 'it holds commit 1a2b3c4 of the template ever-works/directory-web-template',
         });
 
         const decision = await decideExistingWebsiteRepository(work(UNRECORDED), read);
 
-        expect(decision).toEqual({
-            action: 'refuse',
-            reason: 'it already exists and 2 other Work(s) name it',
-        });
+        expect(decision).toEqual({ action: 'shared' });
         // Two Works never share one website repository, whatever it holds.
         expect(read.templateSign).not.toHaveBeenCalled();
+    });
+
+    it('does not count a Work that only reads the repository or works on its code', async () => {
+        const read = foundReads({
+            others: ['w-reads-it'],
+            websites: [],
+            sign: 'it holds commit 1a2b3c4 of the template ever-works/directory-web-template',
+        });
+
+        const decision = await decideExistingWebsiteRepository(work(UNRECORDED), read);
+
+        expect(decision).toMatchObject({ action: 'reuse', proven: false });
+        expect(read.otherWorksNaming).not.toHaveBeenCalled();
+    });
+
+    it('does not count the website of a Work of another account that recorded nothing', async () => {
+        const read = foundReads({
+            websites: [{ id: 'w-b', userId: 'user-kenji', recordedId: null }],
+            sign: 'it holds commit 1a2b3c4 of the template ever-works/directory-web-template',
+        });
+
+        const decision = await decideExistingWebsiteRepository(work(UNRECORDED), read);
+
+        expect(decision).toMatchObject({ action: 'reuse', proven: false });
+        expect(read.identity).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['made it, with the id GitHub answers now', '555', { action: 'shared' }],
+        ['recorded another id under that name', '444', { action: 'reuse', proven: false }],
+    ])(
+        'judges the website of a Work of another account that %s',
+        async (_case, recordedId, expected) => {
+            const read = foundReads({
+                websites: [{ id: 'w-b', userId: 'user-kenji', recordedId }],
+                identity: { id: '555', fullName: `${ORG}/tools-website` },
+                sign: 'it holds commit 1a2b3c4 of the template ever-works/directory-web-template',
+            });
+
+            const decision = await decideExistingWebsiteRepository(work(UNRECORDED), read);
+
+            expect(decision).toMatchObject(expected);
+        },
+    );
+
+    it('counts the website of any account in the shared organization', async () => {
+        const read = foundReads({
+            websites: [{ id: 'w-b', userId: 'user-kenji', recordedId: null }],
+            shared: true,
+            sign: 'it holds commit 1a2b3c4 of the template ever-works/directory-web-template',
+        });
+
+        const decision = await decideExistingWebsiteRepository(work(UNRECORDED), read);
+
+        expect(decision).toEqual({ action: 'shared' });
     });
 
     it('takes an empty repository: nobody has anything in it to lose', async () => {
@@ -346,7 +407,7 @@ describe('decideExistingWebsiteRepository (a create FOUND the repository)', () =
     });
 
     it.each([
-        ['the other Works', { others: new Error('db down') }, 'db down'],
+        ['the other Works', { websites: new Error('db down') }, 'db down'],
         [
             'the emptiness',
             { empty: Object.assign(new Error('rate limited'), { status: 429 }) },
@@ -378,6 +439,15 @@ describe('the refusals a found repository answers', () => {
             code: 'website_repository_not_owned',
             message:
                 'Website repository mara/bakery-website already exists and holds nothing made for this Work, so nothing was written to it. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.',
+        });
+    });
+
+    it('names the repository and the ways out when it is the website of another Work too', () => {
+        expect(websiteRepositorySharedError('mara/bakery-website').getResponse()).toEqual({
+            status: 'error',
+            code: 'website_repository_not_owned',
+            message:
+                'Website repository mara/bakery-website is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.',
         });
     });
 

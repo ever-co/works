@@ -23,8 +23,8 @@ import type { GitRepositoryIdentity } from '@ever-works/plugin';
  *     never deleted by the Work delete.
  *   - **Reuse at creation** ({@link decideExistingWebsiteRepository}): a create that FOUND the
  *     repository instead of making it reuses it only when it is provably this Work's, when it is
- *     still empty, or, for a Work from before the columns, when no other Work names it and it
- *     shows it is this Work's website: a sign of the template in its own history, or an earlier
+ *     still empty, or, for a Work from before the columns, when it is no other Work's website
+ *     and it shows it is this Work's: a sign of the template in its own history, or an earlier
  *     website of this Work in this database. Anything else is somebody's own repository with
  *     the same name: an imported Work takes a unique name, a Work made in the app is refused.
  *     A reserved name (managed storage) is never reused: the caller takes a unique name.
@@ -41,6 +41,8 @@ const REPO_NAME_MAX_LENGTH = 100;
 /** The Work fields the decisions read. */
 export interface WebsiteRepositoryOwner {
     readonly id: string;
+    /** The account the Work belongs to. */
+    readonly userId?: string | null;
     readonly websiteRepositoryFullName?: string | null;
     readonly websiteRepositoryId?: string | null;
     /** Set for an imported Work, which can take a unique website name (`sourceRepository.relatedRepositories`). */
@@ -63,11 +65,26 @@ export interface WebsiteRepositoryOwnershipReads {
     identity(owner: string, repo: string): Promise<GitRepositoryIdentity | null>;
 }
 
+/** Another Work whose website a repository is (`WorkRepository.findOtherWebsiteWorks`). */
+export interface OtherWebsiteWork {
+    readonly id: string;
+    readonly userId: string;
+    /** The GitHub id that Work recorded when it made the repository under that name; null when none. */
+    readonly recordedId: string | null;
+}
+
 /**
- * What a create that FOUND a repository may also ask about it. Each read may throw: the
- * question could not be answered, and the create fails before anything is pushed.
+ * What a create that FOUND a repository, or a template update, may also ask about it. Each read
+ * may throw: the question could not be answered, and nothing is written.
  */
 export interface ExistingWebsiteRepositoryReads extends WebsiteRepositoryOwnershipReads {
+    /**
+     * Every OTHER Work of this database whose WEBSITE `owner/repo` is (recorded, or the name its
+     * website role resolves to). A Work that only reads it, or works on it as its code, is not one.
+     */
+    otherWebsiteWorks(owner: string, repo: string): Promise<readonly OtherWebsiteWork[]>;
+    /** The managed storage's own organization, where the repositories of every account share names. */
+    isSharedOrganization(owner: string): boolean;
     /** No commit yet, or only the first commit GitHub writes when it creates a repository. */
     isEmpty(owner: string, repo: string): Promise<boolean>;
     /** The first sign of the website template in the repository's own history, in words; null when none. */
@@ -128,6 +145,8 @@ export type ExistingWebsiteRepositoryDecision =
      * other name to take: nothing may be pushed to it ({@link websiteRepositoryTakenError}).
      */
     | { readonly action: 'taken' }
+    /** The website of another Work too: nothing may be pushed to it ({@link websiteRepositorySharedError}). */
+    | { readonly action: 'shared' }
     /** Not this Work's: nothing may be pushed to it. */
     | { readonly action: 'refuse'; readonly reason: string };
 
@@ -311,12 +330,9 @@ export async function decideExistingWebsiteRepository(
         return { action: 'rename' };
     }
 
-    const others = await reads.otherWorksNaming(target.owner, target.repo);
-    if (others.length > 0) {
-        return {
-            action: 'refuse',
-            reason: `it already exists and ${others.length} other Work(s) name it`,
-        };
+    const sharedWith = await otherWorksOwningWebsite(work, target, reads);
+    if (sharedWith > 0) {
+        return { action: 'shared' };
     }
 
     // Read first because it asks only this Work's own record, not GitHub. What this Work had
@@ -341,6 +357,37 @@ export async function decideExistingWebsiteRepository(
         return { action: 'rename' };
     }
     return { action: 'taken' };
+}
+
+/**
+ * How many other Works the repository is the website of. A Work of this account always counts;
+ * a Work of another account counts in the shared organization, or when it recorded making this
+ * very repository (its name and the id GitHub answers now).
+ */
+async function otherWorksOwningWebsite(
+    work: WebsiteRepositoryOwner,
+    target: WebsiteRepositoryTarget,
+    reads: ExistingWebsiteRepositoryReads,
+): Promise<number> {
+    const others = await reads.otherWebsiteWorks(target.owner, target.repo);
+    if (others.length === 0) {
+        return 0;
+    }
+    if (reads.isSharedOrganization(target.owner)) {
+        return others.length;
+    }
+    const ofThisAccount = others.filter((other) => other.userId === work.userId);
+    const recordedElsewhere = others.filter(
+        (other) => other.userId !== work.userId && other.recordedId !== null,
+    );
+    if (recordedElsewhere.length === 0) {
+        return ofThisAccount.length;
+    }
+    const identity = await reads.identity(target.owner, target.repo);
+    const madeElsewhere = recordedElsewhere.filter(
+        (other) => identity !== null && other.recordedId === identity.id,
+    );
+    return ofThisAccount.length + madeElsewhere.length;
 }
 
 function recordsAnyWebsiteRepository(work: WebsiteRepositoryOwner): boolean {
@@ -378,6 +425,15 @@ export function websiteRepositoryTakenError(fullName: string): ConflictException
         status: 'error',
         code: 'website_repository_not_owned',
         message: `Website repository ${fullName} already exists and holds nothing made for this Work, so nothing was written to it. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.`,
+    });
+}
+
+/** The 409 for the website of another Work too; nothing was pushed to the repository. */
+export function websiteRepositorySharedError(fullName: string): ConflictException {
+    return new ConflictException({
+        status: 'error',
+        code: 'website_repository_not_owned',
+        message: `Website repository ${fullName} is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.`,
     });
 }
 

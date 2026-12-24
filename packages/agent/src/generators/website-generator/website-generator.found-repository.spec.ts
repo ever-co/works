@@ -250,6 +250,7 @@ function providerError(status: number, message: string): Error {
 
             const works = {
                 findOtherWorksResolvingToRepository: jest.fn().mockResolvedValue([]),
+                findOtherWebsiteWorks: jest.fn().mockResolvedValue([]),
                 hasFinishedGeneration: jest.fn().mockResolvedValue(false),
                 findById: jest.fn().mockResolvedValue(null),
                 update: jest.fn().mockResolvedValue(null),

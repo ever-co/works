@@ -26,6 +26,7 @@ import {
     uniqueWebsiteRepositoryName,
     websiteRepositoryCheckFailedError,
     websiteRepositoryNotOwnedError,
+    websiteRepositorySharedError,
     websiteRepositoryTakenError,
     websiteRepositoryTarget,
 } from '../../works/website-repository-ownership';
@@ -395,6 +396,9 @@ export class WebsiteGeneratorService {
         }
         if (decision.action === 'refuse') {
             throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
+        }
+        if (decision.action === 'shared') {
+            throw websiteRepositorySharedError(target.fullName);
         }
         if (decision.action === 'taken') {
             throw websiteRepositoryTakenError(target.fullName);

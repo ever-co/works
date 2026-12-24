@@ -2,6 +2,7 @@ import type { GitRepository } from '@ever-works/plugin';
 import { GitFacadeService } from '../../facades/git.facade';
 import { WorkRepository } from '../../database/repositories/work.repository';
 import { Work } from '../../entities/work.entity';
+import { config } from '../../config';
 import {
     decideExistingWebsiteRepository,
     websiteRepositoryCheckFailedError,
@@ -102,6 +103,12 @@ export class WebsiteRepositoryReads {
         };
         return {
             ...this.ownership(work, workOwnerId),
+            otherWebsiteWorks: async (owner, repo) =>
+                this.workRepository
+                    ? this.workRepository.findOtherWebsiteWorks(owner, repo, work.id)
+                    : [],
+            isSharedOrganization: (owner) =>
+                owner.toLowerCase() === config.everWorks.git.getOrg().toLowerCase(),
             isEmpty: (owner, repo) => this.isEmptyRepository(owner, repo, found, providerOptions),
             templateSign: (owner, repo) =>
                 this.templateSignOf(owner, repo, template, providerOptions),
