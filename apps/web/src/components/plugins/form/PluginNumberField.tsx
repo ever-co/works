@@ -5,7 +5,7 @@ import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
 import { useNumberDraft } from '@/lib/hooks/use-number-draft';
 import { useOutsideValue } from '@/lib/hooks/use-outside-value';
 import { numberText, type TypedNumber } from '@/lib/utils/typed-number';
-import { UnreadableNumber } from './unreadable-number';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 import { isType } from './utils';
 
 interface PluginNumberFieldProps {
