@@ -15760,6 +15760,7 @@
             "serverError": "服务器错误：{message}",
             "unexpected": "发生了意外的服务器错误。",
             "noAnswer": "服务器没有响应。请稍后重试。",
+            "noAnswerToChange": "服务器没有响应。请先确认更改是否已生效，然后再重试。",
             "apiError": "API 错误：{status} {statusText}",
             "loginFailed": "登录失败",
             "registerFailed": "注册失败",

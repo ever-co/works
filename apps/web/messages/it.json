@@ -15760,6 +15760,7 @@
             "serverError": "Errore server: {message}",
             "unexpected": "Si è verificato un errore server imprevisto.",
             "noAnswer": "Il server non ha risposto. Riprova tra un momento.",
+            "noAnswerToChange": "Il server non ha risposto. Controlla se la tua modifica c'è prima di riprovare.",
             "apiError": "Errore API: {status} {statusText}",
             "loginFailed": "Accesso fallito",
             "registerFailed": "Registrazione fallita",

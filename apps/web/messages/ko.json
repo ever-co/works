@@ -15760,6 +15760,7 @@
             "serverError": "서버 오류: {message}",
             "unexpected": "예상치 못한 서버 오류가 발생했습니다.",
             "noAnswer": "서버가 응답하지 않았습니다. 잠시 후 다시 시도하세요.",
+            "noAnswerToChange": "서버가 응답하지 않았습니다. 다시 시도하기 전에 변경 사항이 반영되었는지 확인하세요.",
             "apiError": "API 오류: {status} {statusText}",
             "loginFailed": "로그인 실패",
             "registerFailed": "등록 실패",

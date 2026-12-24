@@ -15938,6 +15938,7 @@
             "serverError": "Server error: {message}",
             "unexpected": "Unexpected server error occurred.",
             "noAnswer": "The server did not answer. Try again in a moment.",
+            "noAnswerToChange": "The server did not answer. Check whether your change is there before you try again.",
             "apiError": "API Error: {status} {statusText}",
             "loginFailed": "Login failed",
             "registerFailed": "Failed to register",

@@ -15759,6 +15759,7 @@
             "serverError": "שגיאת שרת: {message}",
             "unexpected": "אירעה שגיאת שרת בלתי צפויה.",
             "noAnswer": "השרת לא הגיב. נסה שוב בעוד רגע.",
+            "noAnswerToChange": "השרת לא הגיב. בדוק אם השינוי שלך נשמר לפני שתנסה שוב.",
             "apiError": "שגיאת API: {status} {statusText}",
             "loginFailed": "התחברות נכשלה",
             "registerFailed": "נכשל ביצירת חשבון",

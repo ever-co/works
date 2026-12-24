@@ -15760,6 +15760,7 @@
             "serverError": "Erro do servidor: {message}",
             "unexpected": "Ocorreu um erro inesperado do servidor.",
             "noAnswer": "O servidor não respondeu. Tente novamente em instantes.",
+            "noAnswerToChange": "O servidor não respondeu. Verifique se a sua alteração está lá antes de tentar novamente.",
             "apiError": "Erro de API: {status} {statusText}",
             "loginFailed": "Falha no login",
             "registerFailed": "Falha ao registrar",

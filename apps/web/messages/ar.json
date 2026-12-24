@@ -15759,6 +15759,7 @@
             "serverError": "خطأ في الخادم: {message}",
             "unexpected": "حدث خطأ غير متوقع في الخادم.",
             "noAnswer": "لم يستجب الخادم. حاول مرة أخرى بعد قليل.",
+            "noAnswerToChange": "لم يستجب الخادم. تحقق مما إذا كان تغييرك قد حُفظ قبل أن تحاول مرة أخرى.",
             "apiError": "خطأ API: {status} {statusText}",
             "loginFailed": "فشل تسجيل الدخول",
             "registerFailed": "فشل في التسجيل",
