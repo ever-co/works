@@ -1,4 +1,6 @@
+import { isIP } from 'node:net';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { isPrivateIPv4, isPrivateIPv6 } from '@ever-works/agent/utils';
 
 /**
  * EW-617 G7 — Cloudflare Turnstile (or any compatible /siteverify
@@ -48,6 +50,20 @@ const DEFAULT_VERIFY_URLS: Record<string, string> = {
 };
 
 export const CAPTCHA_FETCH = Symbol('CAPTCHA_FETCH');
+
+/**
+ * The visitor's address for the provider's `remoteip`, or `null` when it is no
+ * public address. A pod's or proxy's address never solved the challenge, so
+ * naming it would make the provider compare the token with the wrong caller;
+ * the field is optional.
+ */
+function publicAddress(address: string | null | undefined): string | null {
+    const plain = address?.trim().replace(/^::ffff:(?=\d+\.)/i, '') ?? '';
+    const version = isIP(plain);
+    if (version === 0) return null;
+    const isPrivate = version === 4 ? isPrivateIPv4(plain) : isPrivateIPv6(plain);
+    return isPrivate ? null : plain;
+}
 
 @Injectable()
 export class CaptchaVerifierService {
@@ -103,8 +119,9 @@ export class CaptchaVerifierService {
             secret: config.secret!,
             response: input.token,
         });
-        if (input.remoteIp) {
-            body.set('remoteip', input.remoteIp);
+        const remoteIp = publicAddress(input.remoteIp);
+        if (remoteIp) {
+            body.set('remoteip', remoteIp);
         }
 
         try {
