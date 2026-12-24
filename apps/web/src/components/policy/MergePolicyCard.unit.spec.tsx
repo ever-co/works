@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { MergePolicyOverride, ResolvedMergePolicy } from '@ever-works/contracts';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
@@ -287,6 +287,7 @@ describe('MergePolicyCard', () => {
 describe('MergePolicyCard — branches that are typed and not saved', () => {
     const ORGANIZATIONS = { o1: null, o2: { protectedBranches: ['release'] } };
     let rows: Record<string, MergePolicyOverride | null>;
+    let sendAnswer: () => void;
 
     function OrganizationCard({ organizationId }: { organizationId: string }) {
         const save = (next: MergePolicyOverride | null) => {
@@ -310,9 +311,14 @@ describe('MergePolicyCard — branches that are typed and not saved', () => {
 
     const field = () => screen.getByTestId('mp-protected-branches');
 
+    /** Lets the server answer a load of the policy, and the card show it. */
     async function waitForPolicy(loads: number) {
         await waitFor(() => expect(fetch).toHaveBeenCalledTimes(loads));
-        await waitFor(() => expect(field()).toBeEnabled());
+        await act(async () => {
+            sendAnswer();
+            await new Promise((resolve) => setTimeout(resolve));
+        });
+        expect(field()).toBeEnabled();
     }
 
     async function openAndType(text: string) {
@@ -328,9 +334,12 @@ describe('MergePolicyCard — branches that are typed and not saved', () => {
             const organizationId = new URLSearchParams(url.split('?')[1]).get('organizationId');
             const override = rows[organizationId ?? ''];
             const policy = { ...RESOLUTION.policy, ...override };
-            return Promise.resolve({
+            const response = {
                 ok: true,
                 json: () => Promise.resolve({ ...RESOLUTION, policy }),
+            };
+            return new Promise((resolve) => {
+                sendAnswer = () => resolve(response);
             });
         };
         vi.stubGlobal('fetch', vi.fn(answer));
