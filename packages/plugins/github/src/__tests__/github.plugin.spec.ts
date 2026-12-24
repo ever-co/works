@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -176,6 +176,34 @@ describe('GitHubPlugin', () => {
 				await expect(plugin.hasCommit(dir, first)).resolves.toBe(true);
 				await expect(plugin.hasCommit(dir, 'f'.repeat(40))).resolves.toBe(false);
 				await expect(plugin.findMergeBase(dir, [first, second])).resolves.toBe(first);
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		});
+
+		it.skipIf(!hasGit)('puts a staged file back out of the index and leaves it on the disk', async () => {
+			const dir = mkdtempSync(join(tmpdir(), 'github-plugin-unstage-'));
+			try {
+				const git = (...args: string[]) =>
+					spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' }).stdout.trim();
+				git('init', '--quiet', '--initial-branch=main');
+				git(
+					'-c',
+					'user.name=Spec',
+					'-c',
+					'user.email=spec@example.invalid',
+					'commit',
+					'--allow-empty',
+					'-m',
+					'first'
+				);
+				writeFileSync(join(dir, 'notes.md'), 'draft\n');
+				git('add', 'notes.md');
+
+				await plugin.unstage(dir, ['notes.md']);
+
+				expect(git('status', '--porcelain')).toBe('?? notes.md');
+				expect(existsSync(join(dir, 'notes.md'))).toBe(true);
 			} finally {
 				rmSync(dir, { recursive: true, force: true });
 			}

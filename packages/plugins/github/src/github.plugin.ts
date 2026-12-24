@@ -803,6 +803,11 @@ export class GitHubPlugin implements IPlugin, IGitProviderPlugin, IOAuthPlugin, 
 		return this.gitOps!.resetBranchTo(dir, branch, sha, paths);
 	}
 
+	async unstage(dir: string, paths: readonly string[]): Promise<void> {
+		this.ensureGitOps();
+		return this.gitOps!.unstage(dir, paths);
+	}
+
 	async hasCommit(dir: string, oid: string): Promise<boolean> {
 		this.ensureGitOps();
 		return this.gitOps!.hasCommit(dir, oid);
