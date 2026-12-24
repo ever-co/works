@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 
 // Mock the server-only kbAPI helpers + the next/cache revalidator so
 // the server action runs as a pure unit. Mocks live in `vi.hoisted`
@@ -36,7 +36,7 @@ vi.mock('@/lib/api/server-api', () => ({
     },
 }));
 
-import { overrideInheritedKbDocumentAction } from './kb-document';
+import { createKbDocumentAction, overrideInheritedKbDocumentAction } from './kb-document';
 // The pure error mapper lives in its own module (a `'use server'` file may
 // only export async actions), so import it directly for unit testing.
 import { toSafeActionError } from './kb-document-error';
@@ -213,6 +213,60 @@ describe('overrideInheritedKbDocumentAction (row 38d)', () => {
         if (!result.success) {
             expect(result.error).toBe('Failed to override inherited document');
         }
+    });
+});
+
+describe('createKbDocumentAction', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2026-12-24T10:00:00Z'));
+        createDocumentMock.mockImplementation(async (_workId, input) => ({
+            id: 'doc-1',
+            path: input.path,
+        }));
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it('makes the path from the letters and digits of the title', async () => {
+        const result = await createKbDocumentAction({
+            workId: 'work-1',
+            class: 'brand',
+            title: 'Brand voice, part 2',
+        });
+
+        expect(result.data?.path).toBe('brand/brand-voice-part-2.md');
+    });
+
+    it.each(['Заметки', 'メモ', 'ملاحظات', 'บันทึก'])(
+        'creates a document with the title "%s"',
+        async (title) => {
+            const result = await createKbDocumentAction({
+                workId: 'work-1',
+                class: 'brand',
+                title,
+            });
+
+            expect(result.success).toBe(true);
+            expect(createDocumentMock).toHaveBeenCalledWith(
+                'work-1',
+                expect.objectContaining({ title, path: 'brand/document-2026-12-24.md' }),
+            );
+        },
+    );
+
+    it('still asks for a title', async () => {
+        const result = await createKbDocumentAction({
+            workId: 'work-1',
+            class: 'brand',
+            title: '   ',
+        });
+
+        expect(result.success).toBe(false);
+        expect(createDocumentMock).not.toHaveBeenCalled();
     });
 });
 

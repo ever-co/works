@@ -95,13 +95,11 @@ export async function createKbDocumentAction(args: {
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-+|-+$/g, '')
             .slice(0, 96);
-        if (slug.length === 0) {
-            return {
-                success: false,
-                error: 'Title must contain at least one alphanumeric character',
-            };
-        }
-        const path = `${docClass}/${slug}.md`;
+        // A title in another alphabet ("Заметки") leaves nothing for the path, which only links
+        // when it is ASCII. The day keeps the API from running out of numbers for one name.
+        const today = new Date().toISOString().slice(0, 10);
+        const fileName = slug || `document-${today}`;
+        const path = `${docClass}/${fileName}.md`;
 
         const created = await kbAPI.createDocument(workId, {
             path,
