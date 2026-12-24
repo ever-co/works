@@ -15,6 +15,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 
 type UpgradeChoice = 'upgrade' | 'empty';
 
@@ -54,6 +55,7 @@ export interface UpgradeOrCreateDialogProps {
  */
 export function UpgradeOrCreateDialog({ open, organization, onClose }: UpgradeOrCreateDialogProps) {
     const t = useTranslations('organizations.upgrade');
+    const failedAnswerText = useFailedAnswerText();
     const [choice, setChoice] = useState<UpgradeChoice>('upgrade');
     const [error, setError] = useState<string | null>(null);
     const [upgradeCompleted, setUpgradeCompleted] = useState(false);
@@ -107,26 +109,25 @@ export function UpgradeOrCreateDialog({ open, organization, onClose }: UpgradeOr
                         },
                     );
                     if (!res.ok) {
-                        const body = await res.json().catch(() => ({}));
-                        const code = (body as { code?: string; message?: string }).code;
+                        const body: unknown = await res.json().catch(() => null);
+                        const code = (body as { code?: string } | null)?.code;
                         if (
                             res.status === 409 ||
                             code === UPGRADE_NOT_AVAILABLE_AFTER_MULTIPLE_ORGS
                         ) {
                             setError(t('errors.notAvailable'));
                         } else {
-                            setError(
-                                (body as { message?: string; error?: string }).message ??
-                                    (body as { error?: string }).error ??
-                                    t('errors.generic'),
-                            );
+                            const fallback = t('errors.generic');
+                            setError(failedAnswerText({ status: res.status, body }, { fallback }));
                         }
                         return;
                     }
                     setUpgradeCompleted(true);
                 }
             } catch (err) {
-                setError(err instanceof Error ? err.message : t('errors.generic'));
+                console.error('Failed to move the existing items:', err);
+                const fallback = t('errors.generic');
+                setError(failedAnswerText(answerOfThrownError(err), { fallback }));
                 return;
             }
             await finish(true);

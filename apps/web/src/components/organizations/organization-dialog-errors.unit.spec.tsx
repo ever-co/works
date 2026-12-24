@@ -23,6 +23,7 @@ import {
 } from '@/lib/hooks/use-organizations';
 import { CreateOrganizationModal } from './CreateOrganizationModal';
 import { RegisterCompanyDialog } from './RegisterCompanyDialog';
+import { UpgradeOrCreateDialog } from './UpgradeOrCreateDialog';
 
 const ORGANIZATION: OrganizationResponse = {
     id: 'o-1',
@@ -64,6 +65,17 @@ function submitRegister() {
     fireEvent.click(screen.getByTestId('register-company-submit'));
 }
 
+function submitUpgrade() {
+    show(<UpgradeOrCreateDialog open organization={ORGANIZATION} onClose={vi.fn()} />);
+    fireEvent.click(screen.getByText(text('organizations.upgrade.confirm')));
+}
+
+const DIALOGS = [
+    ['create', '/api/organizations', submitCreate],
+    ['registerCompany', '/api/organizations/register-company', submitRegister],
+    ['upgrade', '/api/organizations/o-1/upgrade-from-account', submitUpgrade],
+] as const;
+
 const SCOPE_PATH = '/api/users/me/scope';
 
 function json(body: unknown, status: number): Response {
@@ -93,6 +105,42 @@ beforeEach(() => {
 
 afterEach(() => {
     vi.restoreAllMocks();
+});
+
+describe.each(DIALOGS)('the Organization dialog "%s"', (group, path, submit) => {
+    it('says in the page language that the server failed', async () => {
+        answerPosts({
+            [path]: () => json({ statusCode: 500, message: 'Internal server error' }, 500),
+        });
+        submit();
+        expect(
+            await screen.findByText(text('api.errors.serverFailedToChange')),
+        ).toBeInTheDocument();
+    });
+
+    it('says in the page language that no answer came', async () => {
+        answerPosts({
+            [path]: () => {
+                throw new TypeError('Failed to fetch');
+            },
+        });
+        submit();
+        expect(await screen.findByText(text('api.errors.noAnswerToChange'))).toBeInTheDocument();
+    });
+
+    it('uses its own text in place of the English one of the web server', async () => {
+        answerPosts({ [path]: () => json({ error: 'Invalid workspace scope' }, 400) });
+        submit();
+        expect(
+            await screen.findByText(text(`organizations.${group}.errors.generic`)),
+        ).toBeInTheDocument();
+    });
+
+    it('keeps the reason the API gives', async () => {
+        answerPosts({ [path]: () => json({ message: 'Dieser Name ist gesperrt.' }, 422) });
+        submit();
+        expect(await screen.findByText('Dieser Name ist gesperrt.')).toBeInTheDocument();
+    });
 });
 
 describe('an Organization that was created but could not be opened', () => {
