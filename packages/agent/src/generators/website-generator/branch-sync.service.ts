@@ -92,23 +92,7 @@ export class BranchSyncService {
         const websiteOwner = work.getRepoOwner('website');
         const websiteRepo = work.getWebsiteRepo();
         const template = await this.websiteTemplateResolver.resolveForWork(work);
-
-        // Security: validate the DB-sourced beta branch before it becomes a
-        // git ref / mapping key. An unsafe value is dropped (no beta mapping),
-        // matching the "no beta branch configured" path rather than feeding a
-        // malformed ref into cloneOrPull.
-        const useBetaBranch =
-            work.websiteTemplateUseBeta &&
-            template.betaBranch &&
-            isSafeGitBranchName(template.betaBranch);
-        if (work.websiteTemplateUseBeta && template.betaBranch && !useBetaBranch) {
-            this.logger.warn(
-                `Ignoring beta branch with unsafe name for ${websiteOwner}/${websiteRepo}`,
-            );
-        }
-        const branchMapping = useBetaBranch
-            ? { [template.betaBranch as string]: 'main' }
-            : undefined;
+        const branchMapping = this.betaBranchMapping(work, template);
 
         this.logger.log(
             `Syncing all branches from template to ${websiteOwner}/${websiteRepo}` +
@@ -138,6 +122,32 @@ export class BranchSyncService {
             this.logger.error(`Failed to sync branches from template: ${error.message}`);
             return null;
         }
+    }
+
+    /**
+     * `{ <beta branch>: 'main' }` when the Work follows the template's beta branch.
+     *
+     * Security: validate the DB-sourced beta branch before it becomes a git ref / mapping key.
+     * An unsafe value is dropped (no beta mapping), matching the "no beta branch configured"
+     * path rather than feeding a malformed ref into cloneOrPull.
+     */
+    private betaBranchMapping(
+        work: Work,
+        template: WebsiteTemplateConfig,
+    ): { [sourceBranch: string]: string } | undefined {
+        const useBetaBranch =
+            work.websiteTemplateUseBeta &&
+            template.betaBranch &&
+            isSafeGitBranchName(template.betaBranch);
+        if (work.websiteTemplateUseBeta && template.betaBranch && !useBetaBranch) {
+            this.logger.warn(
+                `Ignoring beta branch with unsafe name for ${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
+            );
+        }
+        if (!useBetaBranch) {
+            return undefined;
+        }
+        return { [template.betaBranch as string]: 'main' };
     }
 
     /**
@@ -231,7 +241,6 @@ export class BranchSyncService {
         // Security: seed with any ref-name rejections so they're counted in the
         // summary's `errors` total alongside genuine sync failures.
         const results: BranchSyncResult[] = [...rejectedResults];
-
         for (let i = 0; i < syncOperations.length; i += this.MAX_CONCURRENT_SYNCS) {
             const batch = syncOperations.slice(i, i + this.MAX_CONCURRENT_SYNCS);
 
