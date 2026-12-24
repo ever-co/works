@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readLocaleBundle } from './locale-messages';
-
-type Tree = { [key: string]: string | Tree };
+import { textsOf } from './locale-messages';
 
 /** Words for a provider that some languages used next to the one most of their texts use. */
 const OTHER_WORDS: Record<string, RegExp> = {
@@ -23,19 +21,9 @@ const APP_WORKS =
 /** What a page fills in is a name in the code: "{provider}", "<provider>", "providers.md". */
 const NAMES_IN_CODE = /\{\s*\w+\s*[,}]|<\/?\w+>|\bproviders\.md\b/g;
 
-function textsOf(node: Tree, prefix = ''): [path: string, text: string][] {
-    return Object.entries(node).flatMap(([key, value]) => {
-        const path = `${prefix}${key}`;
-        if (typeof value === 'string') {
-            return [[path, value] as [string, string]];
-        }
-        return textsOf(value, `${path}.`);
-    });
-}
-
 describe('the word for a provider', () => {
     it.each(Object.entries(OTHER_WORDS))('is the same in every text in %s', (locale, others) => {
-        const texts = textsOf(readLocaleBundle(locale) as Tree)
+        const texts = textsOf(locale)
             .filter(([path]) => !APP_WORKS.test(path))
             .filter(([, text]) => others.test(text.replace(NAMES_IN_CODE, '')));
 
