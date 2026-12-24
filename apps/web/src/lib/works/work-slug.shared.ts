@@ -154,17 +154,25 @@ export function truncateWorkSlug(slug: string, max = GENERATED_WORK_SLUG_MAX_LEN
 }
 
 /**
+ * The {@link slugifyForWork} form of any name, or `<prefix>-<hash>` when nothing of the name
+ * survives, so two names in Japanese or Arabic never share a slug. `''` only for a blank name.
+ */
+export function slugFromName(name: string, prefix: string, maxLength?: number): string {
+    const trimmed = name.trim();
+    if (!trimmed) {
+        return '';
+    }
+    const slug = truncateWorkSlug(slugifyForWork(trimmed), maxLength ?? Infinity);
+    return slug || `${prefix}-${stableHash(trimmed)}`;
+}
+
+/**
  * The slug a Work NAME gets: its {@link slugifyForWork} form, cut to
  * {@link GENERATED_WORK_SLUG_MAX_LENGTH}, or `work-<hash>` when nothing of the
  * name survives. `''` only for a blank name.
  */
 export function workSlugFromName(name: string): string {
-    const trimmed = name.trim();
-    if (!trimmed) {
-        return '';
-    }
-    const slug = truncateWorkSlug(slugifyForWork(trimmed));
-    return slug || `work-${stableHash(trimmed)}`;
+    return slugFromName(name, 'work', GENERATED_WORK_SLUG_MAX_LENGTH);
 }
 
 /**

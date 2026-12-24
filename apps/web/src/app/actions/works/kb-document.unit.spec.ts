@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
+import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 // Mock the server-only kbAPI helpers + the next/cache revalidator so
 // the server action runs as a pure unit. Mocks live in `vi.hoisted`
@@ -219,16 +219,10 @@ describe('overrideInheritedKbDocumentAction (row 38d)', () => {
 describe('createKbDocumentAction', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        vi.useFakeTimers();
-        vi.setSystemTime(new Date('2026-12-24T10:00:00Z'));
         createDocumentMock.mockImplementation(async (_workId, input) => ({
             id: 'doc-1',
             path: input.path,
         }));
-    });
-
-    afterEach(() => {
-        vi.useRealTimers();
     });
 
     it('makes the path from the letters and digits of the title', async () => {
@@ -241,7 +235,17 @@ describe('createKbDocumentAction', () => {
         expect(result.data?.path).toBe('brand/brand-voice-part-2.md');
     });
 
-    it.each(['Заметки', 'メモ', 'ملاحظات', 'บันทึก'])(
+    it('writes a Cyrillic title in Latin letters', async () => {
+        const result = await createKbDocumentAction({
+            workId: 'work-1',
+            class: 'brand',
+            title: 'Заметки',
+        });
+
+        expect(result.data?.path).toBe('brand/zametki.md');
+    });
+
+    it.each(['メモ', 'ملاحظات', 'บันทึก'])(
         'creates a document with the title "%s"',
         async (title) => {
             const result = await createKbDocumentAction({
@@ -253,7 +257,10 @@ describe('createKbDocumentAction', () => {
             expect(result.success).toBe(true);
             expect(createDocumentMock).toHaveBeenCalledWith(
                 'work-1',
-                expect.objectContaining({ title, path: 'brand/document-2026-12-24.md' }),
+                expect.objectContaining({
+                    title,
+                    path: expect.stringMatching(/^brand\/document-[a-z0-9]+\.md$/),
+                }),
             );
         },
     );
