@@ -1,0 +1,186 @@
+import * as fs from 'node:fs';
+import type { Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import { GitOperations } from '@ever-works/plugin/git';
+import type { MutableItemData } from '@ever-works/contracts';
+import { GitFacadeService } from '../facades/git.facade';
+import { DataRepository } from '../generators/data-generator/data-repository';
+import {
+    BareRemotes,
+    hasGit,
+    runGit,
+    serveGitHttpBackend,
+} from '../generators/website-generator/__tests__/website-update.git-backend.fixture';
+import { ItemSubmissionService } from './item-submission.service';
+
+/**
+ * A new item published straight to `main` while somebody else pushes to the data repository between
+ * the submission's pull and its push, so the push is refused. The refused item used to stay as a
+ * commit in the checkout, and the next push from it published that item with the next one.
+ *
+ * The real `GitFacadeService` and `GitOperations` run against a bare repository served by
+ * `git http-backend`. Skipped without `git`.
+ */
+
+jest.setTimeout(120_000);
+
+const DATA = { owner: 'acme', repo: 'field-notes-data' };
+const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
+
+type OtherItem = { name: string; slug: string; source_url: string };
+
+(hasGit ? describe : describe.skip)(
+    'ItemSubmissionService, a push refused because somebody pushed first',
+    () => {
+        const work = {
+            id: 'work-1',
+            slug: 'field-notes',
+            user: { id: 'owner-1' },
+            gitProvider: 'github',
+            getDataRepo: () => DATA.repo,
+            getRepoOwner: () => DATA.owner,
+            resolveCommitter: () => AUTHOR,
+        };
+
+        let root: string;
+        let server: Server;
+        let remotes: BareRemotes;
+        let somebodyElse: GitOperations;
+        let service: ItemSubmissionService;
+        /** What somebody else pushes right before each of the next pushes of the submission. */
+        let pushedFirst: OtherItem[];
+
+        async function pushElsewhere(other: OtherItem): Promise<void> {
+            const dir = await somebodyElse.cloneOrPull({ ...DATA, token: 'token' });
+            const data = await DataRepository.create(dir);
+            const item: MutableItemData = {
+                name: other.name,
+                description: `About ${other.name}`,
+                source_url: other.source_url,
+                category: 'notes',
+                tags: [],
+                featured: false,
+                slug: other.slug,
+                images: [],
+            };
+            await data.createItemDir(item);
+            await data.writeItem(item);
+            await somebodyElse.add(dir, '.');
+            await somebodyElse.commit(dir, `Add ${other.name}`, AUTHOR);
+            await somebodyElse.push({ dir, token: 'token' });
+        }
+
+        function submit(name: string, sourceUrl: string) {
+            const item = {
+                name,
+                description: `About ${name}`,
+                source_url: sourceUrl,
+                category: 'notes',
+                pay_and_publish_now: true,
+            };
+            return service.submitItem(work as never, { id: 'user-1' } as never, item as never);
+        }
+
+        /** The slugs of the items on the repository's `main`. */
+        function publishedSlugs(): string[] {
+            return runGit(['ls-tree', '-r', '--name-only', 'main'], remotes.dir(DATA))
+                .split('\n')
+                .filter((file) => /^data\/.+\.yml$/.test(file))
+                .map((file) => path.basename(file, '.yml'))
+                .sort();
+        }
+
+        beforeEach(async () => {
+            root = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'ew-item-refused-push-'));
+            remotes = new BareRemotes(root);
+            await remotes.create(DATA);
+            remotes.commitFiles(DATA, 'main', { 'README.md': 'field notes\n' });
+            pushedFirst = [];
+
+            server = await serveGitHttpBackend(remotes.gitRoot);
+            const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+            const makeOps = (name: string) =>
+                new GitOperations(
+                    () => ({ username: 'x-access-token', password: 'token' }),
+                    (owner, repo) => `${baseUrl}/${owner}/${repo}.git`,
+                    { baseDir: path.join(root, name) },
+                );
+            const ops = makeOps('api');
+            somebodyElse = makeOps('somebody-else');
+
+            const facade = new GitFacadeService(
+                {} as never,
+                {} as never,
+                {} as never,
+                {} as never,
+                {} as never,
+            );
+            const push = facade.push.bind(facade);
+            Object.assign(facade, {
+                resolvePluginAndToken: async () => ({ plugin: ops, token: 'token' }),
+                getPlugin: async () => ops,
+                push: async (...args: Parameters<GitFacadeService['push']>) => {
+                    const other = pushedFirst.shift();
+                    if (other) {
+                        await pushElsewhere(other);
+                    }
+                    return push(...args);
+                },
+            });
+
+            service = new ItemSubmissionService(facade, {
+                isAvailable: () => false,
+                capture: jest.fn(),
+            } as never);
+            jest.spyOn((service as any).logger, 'error').mockImplementation(() => undefined);
+            jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
+            jest.spyOn((service as any).logger, 'log').mockImplementation(() => undefined);
+        });
+
+        afterEach(async () => {
+            jest.restoreAllMocks();
+            await new Promise((resolve) => server.close(resolve));
+            await fs.promises.rm(root, { recursive: true, force: true });
+        });
+
+        it('publishes the item on top of the one pushed meanwhile', async () => {
+            pushedFirst = [
+                { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' },
+            ];
+
+            const result = await submit('Atlas', 'https://example.com/atlas');
+
+            expect(result.status).toBe('success');
+            expect(result.item_slug).toBe('atlas');
+            expect(publishedSlugs()).toEqual(['atlas', 'globe']);
+        });
+
+        it('takes the next free slug when the item pushed meanwhile took it', async () => {
+            pushedFirst = [
+                { name: 'Atlas', slug: 'atlas', source_url: 'https://example.com/other' },
+            ];
+
+            const result = await submit('Atlas', 'https://example.com/atlas');
+
+            expect(result.status).toBe('success');
+            expect(result.item_slug).toBe('atlas-2');
+            expect(publishedSlugs()).toEqual(['atlas', 'atlas-2']);
+        });
+
+        it('does not publish a refused item later with the next one', async () => {
+            pushedFirst = [
+                { name: 'Globe', slug: 'globe', source_url: 'https://example.com/globe' },
+                { name: 'Map', slug: 'map', source_url: 'https://example.com/map' },
+            ];
+
+            const refused = await submit('Atlas', 'https://example.com/atlas');
+            const next = await submit('Compass', 'https://example.com/compass');
+
+            expect(refused.status).toBe('error');
+            expect(next.status).toBe('success');
+            expect(publishedSlugs()).toEqual(['compass', 'globe', 'map']);
+        });
+    },
+);

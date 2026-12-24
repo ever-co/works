@@ -18,8 +18,13 @@ import {
 import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
+import { isNonFastForwardPushError } from '../utils/git-push.utils';
+import { getErrorMessage } from '../utils/error.util';
 
 const MAX_SLUG_VARIANTS = 100;
+
+/** Pushes of a new item in all, when the one before was refused because somebody pushed after the pull. */
+const PUSH_ATTEMPTS = 2;
 
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
@@ -137,6 +142,65 @@ export class ItemSubmissionService {
             candidate = `${slug}-${variant}`;
         }
         throw new Error(`Too many items share the slug "${slug}"`);
+    }
+
+    /**
+     * Commit the item on the default branch and push it. A push refused because somebody pushed
+     * after the pull gets their commits pulled in and is tried once more, with the slug chosen
+     * again, so an item that took the same slug meanwhile keeps it. A commit whose push fails for
+     * good is taken back: the next push from this checkout would otherwise publish an item the
+     * person was told had failed.
+     */
+    private async publishOnDefaultBranch(publication: ItemPublication): Promise<WrittenItem> {
+        for (let attempt = 1; ; attempt += 1) {
+            const anchor = await this.gitFacade.resolveRef(
+                publication.provider,
+                publication.dir,
+                'HEAD',
+            );
+            try {
+                return await this.commitAndPushItem(publication);
+            } catch (error) {
+                await this.takeBackCommit(publication, anchor);
+                const canTryAgain = attempt < PUSH_ATTEMPTS && isNonFastForwardPushError(error);
+                if (!canTryAgain) {
+                    throw error;
+                }
+                await this.gitFacade.pull(
+                    publication.dir,
+                    publication.committer,
+                    publication.gitOptions,
+                );
+            }
+        }
+    }
+
+    /** Point the checkout's branch back at `anchor`, the commit it was on before the item was written. */
+    private async takeBackCommit(
+        publication: ItemPublication,
+        anchor: string | null,
+    ): Promise<void> {
+        if (anchor === null) {
+            return;
+        }
+        try {
+            const branch = await this.gitFacade.getCurrentBranch(
+                publication.provider,
+                publication.dir,
+            );
+            if (branch) {
+                await this.gitFacade.resetBranchTo(
+                    publication.provider,
+                    publication.dir,
+                    branch,
+                    anchor,
+                );
+            }
+        } catch (error) {
+            this.logger.warn(
+                `Could not take back the unpublished commit in ${publication.dir}: ${getErrorMessage(error)}`,
+            );
+        }
     }
 
     /** Write the item to its own slug, with its markdown, then commit and push it. */
@@ -332,7 +396,7 @@ export class ItemSubmissionService {
 
             // TODO: Badge processing and markdown generation should use pipeline step executors
             // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
-            const { item: itemWithMarkdown, replaced } = await this.commitAndPushItem({
+            const publication: ItemPublication = {
                 provider,
                 dir: dest,
                 data,
@@ -344,7 +408,14 @@ export class ItemSubmissionService {
                     providerId: work.gitProvider,
                     workId: work.id,
                 },
-            });
+            };
+            let written: WrittenItem;
+            if (shouldCreatePR) {
+                written = await this.commitAndPushItem(publication);
+            } else {
+                written = await this.publishOnDefaultBranch(publication);
+            }
+            const { item: itemWithMarkdown, replaced } = written;
 
             // If direct commit, return success without PR
             if (!shouldCreatePR) {

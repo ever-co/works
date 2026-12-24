@@ -31,6 +31,8 @@ describe('ItemSubmissionService, in a real repository', () => {
         commit: (_provider: string, repoDir: string, message: string) =>
             git.commit({ fs, dir: repoDir, message, author: AUTHOR }),
         push: async () => undefined,
+        resolveRef: (_provider: string, repoDir: string, ref: string) =>
+            git.resolveRef({ fs, dir: repoDir, ref }).catch(() => null),
     };
 
     beforeEach(async () => {
