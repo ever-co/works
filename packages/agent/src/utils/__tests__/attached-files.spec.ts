@@ -32,10 +32,13 @@ describe('attachedFileLines', () => {
         expect(lines.at(-1)).toBe('- and 5 more');
     });
 
-    it.each([undefined, null, []])('is empty for %p', (files) => {
-        expect(attachedFileLines(files)).toEqual([]);
-        expect(attachedFilesBlock(files)).toBeNull();
-    });
+    it.each([{ files: undefined }, { files: null }, { files: [] }])(
+        'is empty for $files',
+        ({ files }) => {
+            expect(attachedFileLines(files)).toEqual([]);
+            expect(attachedFilesBlock(files)).toBeNull();
+        },
+    );
 });
 
 describe('attachedFilesBlock', () => {
