@@ -26,6 +26,7 @@ import { throwIfGenerationCancelled } from '../../utils/generation-cancellation.
 import { redactSecrets } from '../../utils/secret-scan';
 import { redactErrorText } from '../../utils/error-text-redaction';
 import { PullRequestGateService } from '../../policy/pull-request-gate.service';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 
 type InitializeOptions = {
     generation_method?: GenerationMethod;
@@ -67,6 +68,14 @@ type InitializeOptions = {
      * zero, negative or non-numeric value means the default.
      */
     readme_split_threshold_bytes?: number;
+};
+
+/** What rendering the README answers. */
+type InitializeResult = {
+    filesChanged: number;
+    skipped?: MarkdownRenderSkipReason;
+    /** Set when the markdown and data roles resolved to one checkout (single-repo storage). */
+    sharesOneRepo?: boolean;
 };
 
 /** Section for items whose `category` is missing or empty. */
@@ -182,16 +191,17 @@ export class MarkdownGeneratorService {
         @Optional() private readonly prGate?: PullRequestGateService,
     ) {}
 
+    /**
+     * Render the Work's README from its data repository. The copy of the data repository is the one
+     * the Work's item calls write in: the step takes its turn on it, so an item published straight
+     * away never lands on the branch of a pull request this step switched the copy to. Nothing that
+     * holds that turn may call it, or it waits for itself.
+     */
     async initialize(
         work: Work,
         user: User,
         options: InitializeOptions = {},
-    ): Promise<{
-        filesChanged: number;
-        skipped?: MarkdownRenderSkipReason;
-        /** Set when the markdown and data roles resolved to one checkout (single-repo storage). */
-        sharesOneRepo?: boolean;
-    }> {
+    ): Promise<InitializeResult> {
         throwIfGenerationCancelled(options.signal);
 
         // The single gate for the provider repository. `initialize` is called
@@ -205,6 +215,18 @@ export class MarkdownGeneratorService {
             );
             return { filesChanged: 0 };
         }
+
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.initializeInTurn(work, user, options),
+        );
+    }
+
+    private async initializeInTurn(
+        work: Work,
+        user: User,
+        options: InitializeOptions,
+    ): Promise<InitializeResult> {
+        throwIfGenerationCancelled(options.signal);
 
         if (
             options.skipWhenNoData &&

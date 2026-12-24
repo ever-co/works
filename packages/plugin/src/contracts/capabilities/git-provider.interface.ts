@@ -973,8 +973,11 @@ export interface IGitOperations {
 	 * discarding the working tree and index. Used to drop a commit this process just made when its push
 	 * failed, so the shared checkout is not left ahead of the remote (C-10). Optional, like
 	 * {@link readLocalCommit}.
+	 *
+	 * With `paths`, only those files and folders are put back as they are at `sha`: whatever else is
+	 * changed or staged in the working copy, by another caller of a shared checkout, stays as it is.
 	 */
-	resetBranchTo?(dir: string, branch: string, sha: string): Promise<void>;
+	resetBranchTo?(dir: string, branch: string, sha: string, paths?: readonly string[]): Promise<void>;
 	/**
 	 * Absolute path of the working copy for `owner/repo`.
 	 *
