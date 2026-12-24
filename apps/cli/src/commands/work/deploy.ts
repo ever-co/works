@@ -14,7 +14,7 @@ import { Work, WorkPromptService, GenerateStatusType, canEdit } from './work-pro
 import { handleCliError } from '../../utils/error';
 
 export const deployCommand = new Command('deploy')
-    .description('Deploy the website for a work')
+    .description('Deploy the website for a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nDeploy Website\n'));
@@ -37,7 +37,7 @@ export const deployCommand = new Command('deploy')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(selection.work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(selection.work, role, isShared)}`,
                 ),
             );
 
@@ -84,7 +84,7 @@ export const deployCommand = new Command('deploy')
             // STATE A — No deploy provider set
             if (!work.deployProvider) {
                 console.log(
-                    chalk.yellow('\n⚠ No deployment provider is configured for this work.'),
+                    chalk.yellow('\n⚠ No deployment provider is configured for this Work.'),
                 );
 
                 if (deployProviders.length === 0) {
@@ -148,7 +148,7 @@ export const deployCommand = new Command('deploy')
                 console.log(chalk.gray(`\nDeploy provider: ${chalk.white(providerName)}`));
                 console.log(
                     chalk.yellow(
-                        `\n⚠ The work owner needs to configure their ${providerName} token in Settings > Plugins.`,
+                        `\n⚠ The Work owner needs to configure their ${providerName} token in Settings > Plugins.`,
                     ),
                 );
                 return;
@@ -453,7 +453,7 @@ function showTokenMessage(
     if (deployCheck.isShared) {
         console.log(
             chalk.yellow(
-                `\n⚠ The work owner needs to configure their ${providerName} token in Settings > Plugins.`,
+                `\n⚠ The Work owner needs to configure their ${providerName} token in Settings > Plugins.`,
             ),
         );
     } else {

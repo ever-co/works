@@ -23,7 +23,7 @@ function printRepositories(heading: string, lines: string[]): void {
     }
 }
 
-export const deleteCommand = new Command('delete').description('Delete a work').action(async () => {
+export const deleteCommand = new Command('delete').description('Delete a Work').action(async () => {
     try {
         console.log(chalk.cyan.bold('\nDelete Work\n'));
 
@@ -46,12 +46,12 @@ export const deleteCommand = new Command('delete').description('Delete a work').
 
         console.log(
             chalk.green(
-                `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
             ),
         );
 
         if (!canDelete(role)) {
-            console.log(chalk.yellow('\n⚠ Only the work owner can delete a work.'));
+            console.log(chalk.yellow('\n⚠ Only the Work owner can delete a Work.'));
             console.log(chalk.gray(`  Your role: ${role}.`));
             return;
         }
@@ -59,7 +59,7 @@ export const deleteCommand = new Command('delete').description('Delete a work').
         // Show warning about what will be deleted
         console.log(chalk.red('\n⚠️  WARNING: This action cannot be undone!'));
         console.log(chalk.gray('This will delete:'));
-        console.log(chalk.gray('  • The work record from the database'));
+        console.log(chalk.gray('  • The Work record from the database'));
         console.log(chalk.gray('  • Associated data and configurations'));
         console.log(chalk.gray('  • Note: Git repositories will NOT be deleted automatically'));
 
@@ -137,7 +137,7 @@ export const deleteCommand = new Command('delete').description('Delete a work').
             {
                 type: 'confirm',
                 name: 'proceed',
-                message: chalk.red('Are you absolutely sure you want to delete this work?'),
+                message: chalk.red('Are you absolutely sure you want to delete this Work?'),
                 default: false,
             },
         ]);
@@ -148,7 +148,7 @@ export const deleteCommand = new Command('delete').description('Delete a work').
         }
 
         // Delete work
-        const spinner = ora('Deleting work...').start();
+        const spinner = ora('Deleting Work...').start();
 
         try {
             const deleteDto = {

@@ -15,7 +15,7 @@ import { handleCliError } from './error';
 
 @SubCommand({
     name: 'delete',
-    description: 'Delete a work and its repositories',
+    description: 'Delete a Work and its repositories',
 })
 export class DeleteSubCommand extends CommandRunner {
     constructor(
@@ -48,7 +48,7 @@ export class DeleteSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -100,7 +100,7 @@ export class DeleteSubCommand extends CommandRunner {
                 {
                     type: 'confirm',
                     name: 'proceed',
-                    message: 'Are you absolutely sure you want to delete this work?',
+                    message: 'Are you absolutely sure you want to delete this Work?',
                     default: false,
                 },
             ]);
@@ -131,7 +131,7 @@ export class DeleteSubCommand extends CommandRunner {
             }
 
             // Perform deletion
-            const spinner = ora('Deleting work and repositories...').start();
+            const spinner = ora('Deleting Work and repositories...').start();
 
             try {
                 const user = await this.userRepository.createOrGetLocalUser();
@@ -175,7 +175,7 @@ export class DeleteSubCommand extends CommandRunner {
                 throw error;
             }
         } catch (error) {
-            handleCliError(error, 'Failed to delete work');
+            handleCliError(error, 'Failed to delete Work');
             process.exit(1);
         }
     }

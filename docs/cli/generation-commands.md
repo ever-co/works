@@ -7,7 +7,7 @@ sidebar_position: 7
 
 # CLI Generation Commands
 
-The CLI provides four commands that cover the full content lifecycle: generating work content, regenerating markdown, syncing the website repository, and deploying to production. Each command is a subcommand of `work`, takes no options, and asks its questions interactively.
+The CLI provides four commands that cover the full content lifecycle: generating Work content, regenerating markdown, syncing the website repository, and deploying to production. Each command is a subcommand of `work`, takes no options, and asks its questions interactively.
 
 **Source:** `apps/cli/src/commands/work/`
 
@@ -39,7 +39,7 @@ The most complex CLI command. It guides the user through a multi-step configurat
 ### Prerequisites
 
 - User must be authenticated.
-- User must have the `editor`, `manager` or `owner` role on the selected work.
+- User must have the `editor`, `manager` or `owner` role on the selected Work.
 - At least one enabled git provider must report a connected account.
 - No generation may already be in progress.
 
@@ -54,7 +54,7 @@ sequenceDiagram
     User->>CLI: ever-works work generate
     CLI->>CLI: requireAuth() reads the stored credentials
     CLI->>API: getWorks({ limit: 50 })
-    CLI->>User: Select work
+    CLI->>User: Select Work
     CLI->>API: getGitProviders() + checkGitProviderConnection(id)
     CLI->>API: getWorkConfig() + getGeneratorFormSchema()
     CLI->>User: Select pipeline (when more than one)
@@ -63,7 +63,7 @@ sequenceDiagram
     CLI->>User: Enter prompt
     CLI->>User: Configure plugin fields
     CLI->>CLI: Check that the chosen providers are configured
-    CLI->>User: Choose generation options (works generated before)
+    CLI->>User: Choose generation options (Works generated before)
     CLI->>User: Review summary + confirm
     CLI->>API: generateContent(workId, dto)
     API-->>CLI: Generation started
@@ -72,7 +72,7 @@ sequenceDiagram
 
 ### Step 1: Work Selection
 
-Prompts the user to select from their works (the first 50 the API returns). Then it checks the role (see [Permission Check](#permission-check)) and that generation is not already running:
+Prompts the user to select from their Works (the first 50 the API returns). Then it checks the role (see [Permission Check](#permission-check)) and that generation is not already running:
 
 ```typescript
 if (work.generateStatus?.status === GenerateStatusType.GENERATING) {
@@ -108,7 +108,7 @@ Two fields are always collected:
 
 | Field    | Description                                                                                                                                   |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`   | The work name, printed as `Generation name:` and not editable                                                                                 |
+| `name`   | The Work name, printed as `Generation name:` and not editable                                                                                 |
 | `prompt` | `Generation prompt (describe what you want to generate):`, 10 to 1000 characters, pre-filled with the Work's `initial_prompt` when it has one |
 
 ### Step 6: Dynamic Plugin Fields
@@ -131,7 +131,7 @@ if (unconfigured.length > 0) {
 
 ### Step 8: Generation Options
 
-A work counts as generated before when its config carries metadata. For those works, the user answers two questions:
+A Work counts as generated before when its config carries metadata. For those Works, the user answers two questions:
 
 | Prompt                      | Choices                                                                                 | Default                       |
 | --------------------------- | --------------------------------------------------------------------------------------- | ----------------------------- |
@@ -142,7 +142,7 @@ A work counts as generated before when its config carries metadata. For those wo
 
 Selecting `RECREATE` triggers an extra confirmation, default No: `Recreate will delete existing items and regenerate from scratch. This cannot be undone. Continue?`
 
-New works always use `CREATE_UPDATE` without a pull request and without prompting.
+New Works always use `CREATE_UPDATE` without a pull request and without prompting.
 
 ### Step 9: Confirm and Start
 
@@ -167,7 +167,7 @@ Regenerates the README.md file in the data repository without re-running the ful
 
 ### Flow
 
-1. Authenticate and select work.
+1. Authenticate and select Work.
 2. Check edit permissions.
 3. Confirm the operation (`Proceed with markdown regeneration?`, default Yes).
 4. Call `apiService.regenerateMarkdown(workId)`.
@@ -177,7 +177,7 @@ Regenerates the README.md file in the data repository without re-running the ful
 
 The CLI describes the operation as follows before asking for confirmation:
 
-- Regenerates the `README.md` file for the work's data repository.
+- Regenerates the `README.md` file for the Work's data repository.
 - Preserves all existing item data.
 - Updates only the presentation layer (markdown formatting).
 
@@ -201,7 +201,7 @@ Syncs content from the data repository to the website repository. This prepares 
 
 ### Flow
 
-1. Authenticate and select work.
+1. Authenticate and select Work.
 2. Check edit permissions.
 3. Display the target repository: the full name of the website repository. Its account can be another one than the account of the data repository.
 4. Confirm the operation (`Proceed with website update?`, default Yes).
@@ -236,7 +236,7 @@ Deploys the website to the configured deployment provider (e.g. Vercel). Handles
 
 ### Prerequisites
 
-- User must have the `editor`, `manager` or `owner` role on the selected work.
+- User must have the `editor`, `manager` or `owner` role on the selected Work.
 - Work content must be generated (`generateStatus === GENERATED`).
 - A deployment provider must be configured or selected during the command.
 - The deployment provider's API token must be configured.
@@ -271,8 +271,8 @@ stateDiagram-v2
 | State | Condition                                    | Behavior                                                                                                                                                               |
 | ----- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A     | No `deployProvider` set                      | Prompt `Deploy provider:` (`None (skip)` stops the command). The choice is saved on the Work and the capability is checked again; if it can deploy, proceed to deploy. |
-| B     | Has provider, `canDeploy=false`, shared work | Tell user the owner must configure their token.                                                                                                                        |
-| C     | Has provider, `canDeploy=false`, owned work  | Tell user to configure their token, then ask `Would you like to switch deploy provider?` (default No) when the API lists deploy providers.                             |
+| B     | Has provider, `canDeploy=false`, shared Work | Tell user the owner must configure their token.                                                                                                                        |
+| C     | Has provider, `canDeploy=false`, owned Work  | Tell user to configure their token, then ask `Would you like to switch deploy provider?` (default No) when the API lists deploy providers.                             |
 | D     | Has provider, `canDeploy=true`               | Execute the deployment.                                                                                                                                                |
 
 In state A, when the API lists no deploy providers at all, the command prints `No deploy providers found. Configure one in Settings > Plugins.` and stops.
@@ -281,7 +281,7 @@ In state A, when the API lists no deploy providers at all, the command prints `N
 
 The `executeDeploy()` function handles the full deployment lifecycle:
 
-1. **Lookup existing deployment**: checks whether the work already has a deployment and prints `Existing deployment: <url>`. A failed lookup is ignored.
+1. **Lookup existing deployment**: checks whether the Work already has a deployment and prints `Existing deployment: <url>`. A failed lookup is ignored.
 2. **Team selection**: if the deployment account has teams, prompts `Select the team to deploy to:`.
 3. **Confirmation**: shows the source repository (the full name of the website repository) and asks `Proceed with deployment?`, default Yes.
 4. **Deploy**: calls `apiService.deployWebsite(workId, { teamScope })`. When the API answers with `status: "error"`, the CLI prints its message (with a hint when the message mentions a token) and stops. Otherwise it prints `Deployment request accepted!` with the deployment ID, repository and team.
@@ -334,7 +334,7 @@ const selection = await workPrompt.promptWorkSelection();
 if (selection.cancelled || !selection.work) return;
 ```
 
-Interactive work picker (`Select a work:`) over the first 50 Works, showing each Work's slug and your role, with a `Cancel` entry. With no Works, it suggests `work create`; when the list cannot be fetched, it prints `Could not fetch works from API.` and the command stops.
+Interactive Work picker (`Select a Work:`) over the first 50 Works, showing each Work's slug and your role, with a `Cancel` entry. With no Works, it suggests `work create`; when the list cannot be fetched, it prints `Could not fetch works from API.` and the command stops.
 
 ### Permission Check
 
@@ -360,7 +360,7 @@ A typical workflow using all four commands:
 ```bash
 # 1. Generate work content
 ever-works work generate
-# Select work, configure providers, set prompt, confirm
+# Select Work, configure providers, set prompt, confirm
 
 # 2. (Optional) Regenerate markdown if data format changes
 ever-works work regenerate-markdown
