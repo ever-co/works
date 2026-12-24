@@ -2,21 +2,21 @@
     "auth": {
         "error": {
             "title": "Authenticatiefout",
-            "subtitle": "Er is een probleem opgetreden met uw authenticatie",
+            "subtitle": "Er is een probleem opgetreden met je authenticatie",
             "errorOccurred": "Er is een fout opgetreden",
             "somethingWentWrong": "Er is iets misgegaan",
             "generic": "Er is een onverwachte fout opgetreden. Probeer het later opnieuw.",
-            "invalidCredentials": "Het e-mailadres of het wachtwoord dat u hebt ingevoerd, is onjuist.",
-            "emailNotVerified": "Controleer uw e-mailadres voordat u inlogt.",
-            "accountLocked": "Uw account is om beveiligingsredenen geblokkeerd.",
-            "sessionExpired": "Uw sessie is verlopen. Log opnieuw in.",
-            "networkError": "Kan geen verbinding maken. Controleer uw internetverbinding.",
+            "invalidCredentials": "Het e-mailadres of het wachtwoord dat je hebt ingevoerd, is onjuist.",
+            "emailNotVerified": "Controleer je e-mailadres voordat je inlogt.",
+            "accountLocked": "Je account is om beveiligingsredenen geblokkeerd.",
+            "sessionExpired": "Je sessie is verlopen. Log opnieuw in.",
+            "networkError": "Kan geen verbinding maken. Controleer je internetverbinding.",
             "oauth": {
                 "missingCode": "Autorisatiecode ontbreekt. Probeer opnieuw in te loggen.",
                 "invalidState": "Ongeldige autorisatiestatus. Probeer opnieuw in te loggen.",
                 "unsupportedProvider": "Deze authenticatieprovider wordt niet ondersteund.",
                 "providerConflict": "Dit provideraccount is al gekoppeld aan een andere gebruiker. Gebruik een ander account of neem contact op met de ondersteuning als dit onverwacht is.",
-                "existingAccountUnverified": "Er bestaat al een account met dit e-mailadres, maar het adres is nooit geverifieerd. Daarom kunnen we deze aanmelding er niet aan koppelen. Hebt u het account zelf aangemaakt, log dan in zoals u dat toen deed. Zo niet, neem dan contact op met de ondersteuning.",
+                "existingAccountUnverified": "Er bestaat al een account met dit e-mailadres, maar het adres is nooit geverifieerd. Daarom kunnen we deze aanmelding er niet aan koppelen. Heb je het account zelf aangemaakt, log dan in zoals je dat toen deed. Zo niet, neem dan contact op met de ondersteuning.",
                 "callbackFailed": "Kon authenticatie niet voltooien. Probeer het opnieuw."
             },
             "resetPassword": {
@@ -32,7 +32,7 @@
                 "failed": "Kon e-mail niet verifiëren. Probeer het opnieuw of vraag een nieuwe verificatielink aan."
             },
             "authorize": {
-                "invalidRedirectUrl": "De omleidings-URL is ongeldig of niet toegestaan. Neem contact op met de ondersteuning als u denkt dat dit een fout is."
+                "invalidRedirectUrl": "De omleidings-URL is ongeldig of niet toegestaan. Neem contact op met de ondersteuning als je denkt dat dit een fout is."
             },
             "actions": {
                 "backToLogin": "Terug naar Inloggen",
@@ -41,7 +41,7 @@
                 "contactSupport": "Neem Contact Op met Ondersteuning",
                 "requestNewReset": "Nieuwe Resetlink Aanvragen"
             },
-            "helpText": "Als u problemen blijft ondervinden, bekijk dan onze hulpbronnen hieronder.",
+            "helpText": "Als je problemen blijft ondervinden, bekijk dan onze hulpbronnen hieronder.",
             "links": {
                 "help": "Hulpcentrum",
                 "systemStatus": "Systeemstatus"
@@ -51,26 +51,26 @@
                 "providerUnavailable": "Ever ID reageert niet. Probeer het over een minuut opnieuw of log op een andere manier in.",
                 "transactionInvalid": "Die aanmelding is verlopen of al gebruikt. Begin opnieuw.",
                 "signInExpired": "Ever ID heeft deze aanmelding geweigerd omdat die te lang duurde of al is gebruikt. Begin opnieuw.",
-                "emailNotVerified": "Bevestig eerst uw e-mailadres bij Ever ID en probeer het daarna opnieuw.",
-                "emailInUse": "Een Ever Works-account gebruikt dit e-mailadres al. Log daar in zoals u gewend bent en koppel Ever ID daarna via Instellingen → Beveiliging.",
+                "emailNotVerified": "Bevestig eerst je e-mailadres bij Ever ID en probeer het daarna opnieuw.",
+                "emailInUse": "Een Ever Works-account gebruikt dit e-mailadres al. Log daar in zoals je gewend bent en koppel Ever ID daarna via Instellingen → Beveiliging.",
                 "signUpNotAllowed": "Hier kunnen geen nieuwe accounts met Ever ID worden aangemaakt. Vraag een beheerder om een uitnodiging.",
                 "subjectLinked": "Deze Ever ID is al gekoppeld aan een ander Ever Works-account. Ontkoppel hem daar eerst.",
                 "userHasIssuer": "Aan dit account is al een Ever ID gekoppeld. Ontkoppel die eerst.",
-                "reauthRequired": "Log voor uw veiligheid opnieuw in voordat u Ever ID koppelt.",
-                "sessionRequired": "Log in met uw wachtwoord om dat te doen.",
+                "reauthRequired": "Log voor je veiligheid opnieuw in voordat je Ever ID koppelt.",
+                "sessionRequired": "Log in met je wachtwoord om dat te doen.",
                 "lastSignInMethod": "Voeg eerst een andere manier van inloggen toe — Ever ID is de enige die dit account heeft.",
                 "notConnected": "Koppel eerst Ever ID via Instellingen → Beveiliging.",
                 "accountDisabled": "Dit account is uitgeschakeld. Neem contact op met een beheerder.",
-                "everIdSignedOut": "U bent afgemeld bij Ever ID.",
+                "everIdSignedOut": "Je bent afgemeld bij Ever ID.",
                 "tokenInQuery": "Die link is niet geldig. Begin opnieuw vanuit de app.",
                 "insufficientScope": "Die app heeft geen toestemming om dit te zien.",
-                "signedOutByProvider": "U bent afgemeld bij Ever ID.",
+                "signedOutByProvider": "Je bent afgemeld bij Ever ID.",
                 "rateLimited": "Te veel pogingen. Probeer het over {seconds} seconden opnieuw."
             }
         },
         "login": {
             "title": "Welkom terug",
-            "subtitle": "Log in op uw account om door te gaan",
+            "subtitle": "Log in op je account om door te gaan",
             "form": {
                 "email": {
                     "label": "E-mailadres",
@@ -78,7 +78,7 @@
                 },
                 "password": {
                     "label": "Wachtwoord",
-                    "placeholder": "Voer uw wachtwoord in"
+                    "placeholder": "Voer je wachtwoord in"
                 },
                 "forgotPassword": "Wachtwoord vergeten?",
                 "rememberMe": "Onthoud me 30 dagen",
@@ -91,7 +91,7 @@
                 "github": "GitHub"
             },
             "signUp": {
-                "text": "Hebt u geen account?",
+                "text": "Heb je geen account?",
                 "link": "Registreren"
             },
             "errors": {
@@ -99,21 +99,21 @@
             },
             "passwordReset": {
                 "success": "Wachtwoord succesvol gereset!",
-                "canLogin": "U kunt nu inloggen met uw nieuwe wachtwoord."
+                "canLogin": "Je kunt nu inloggen met je nieuwe wachtwoord."
             },
             "tabs": {
                 "password": "Wachtwoord",
                 "magicLink": "E-mail mij een link"
             },
             "magicLink": {
-                "subtitle": "We e-mailen u een eenmalige link om in te loggen. Geen wachtwoord nodig.",
-                "worksWhenUnverified": "Door de link te openen bewijst u dat het adres van u is. Dit werkt dus ook als u uw e-mailadres nog niet hebt bevestigd.",
+                "subtitle": "We e-mailen je een eenmalige link om in te loggen. Geen wachtwoord nodig.",
+                "worksWhenUnverified": "Door de link te openen bewijs je dat het adres van jou is. Dit werkt dus ook als je je e-mailadres nog niet hebt bevestigd.",
                 "form": {
                     "submit": "Inloglink versturen",
                     "submitting": "Bezig met verzenden..."
                 },
                 "success": {
-                    "title": "Controleer uw inbox",
+                    "title": "Controleer je inbox",
                     "message": "Als er een account bestaat voor {email}, hebben we zojuist een inloglink gestuurd. De link verloopt over 15 minuten.",
                     "resend": "Nog een link versturen"
                 },
@@ -121,30 +121,30 @@
                     "failed": "De inloglink kon niet worden verstuurd. Probeer het opnieuw."
                 },
                 "redeem": {
-                    "title": "U wordt ingelogd",
-                    "loading": "Uw inloglink wordt gecontroleerd...",
+                    "title": "Je wordt ingelogd",
+                    "loading": "Je inloglink wordt gecontroleerd...",
                     "errorTitle": "Deze link kan niet worden gebruikt",
-                    "errorSubtitle": "We konden u met deze link niet inloggen.",
-                    "errorBody": "Uw inloglink is ongeldig of verlopen. Inloglinks kunnen maar één keer worden gebruikt en blijven 15 minuten geldig.",
+                    "errorSubtitle": "We konden je met deze link niet inloggen.",
+                    "errorBody": "Je inloglink is ongeldig of verlopen. Inloglinks kunnen maar één keer worden gebruikt en blijven 15 minuten geldig.",
                     "requestNewLink": "Nieuwe link versturen",
                     "missingToken": "In deze inloglink ontbreekt het token. Vraag een nieuwe aan om door te gaan."
                 }
             },
-            "accountDeleted": "Uw account is verwijderd. We hebben een bevestiging naar uw e-mailadres gestuurd.",
+            "accountDeleted": "Je account is verwijderd. We hebben een bevestiging naar je e-mailadres gestuurd.",
             "deleteAccount": {
-                "text": "Wilt u uw account verwijderen?",
+                "text": "Wil je je account verwijderen?",
                 "link": "Verwijderlink aanvragen"
             }
         },
         "forgotPassword": {
             "title": "Wachtwoord vergeten?",
-            "subtitle": "Geen probleem, we sturen u resetinstructies",
-            "successTitle": "Controleer uw e-mail",
+            "subtitle": "Geen probleem, we sturen je resetinstructies",
+            "successTitle": "Controleer je e-mail",
             "successSubtitle": "Als er een account bestaat voor dat adres, zijn instructies voor het resetten van het wachtwoord onderweg",
             "form": {
                 "email": {
                     "label": "E-mailadres",
-                    "placeholder": "Voer uw e-mail in"
+                    "placeholder": "Voer je e-mail in"
                 },
                 "submit": "Resetlink Versturen",
                 "submitting": "Aan het versturen..."
@@ -152,26 +152,26 @@
             "success": {
                 "title": "Resetinstructies verstuurd, als het account bestaat",
                 "message": "Als er een account bestaat voor {email}, hebben we daar instructies voor het resetten van het wachtwoord naartoe gestuurd. Als het adres niet geregistreerd is, komt er niets aan. Controleer het daarom op typefouten.",
-                "checkSpam": "Als u de e-mail niet ziet, controleer dan uw spam-map."
+                "checkSpam": "Als je de e-mail niet ziet, controleer dan je spam-map."
             },
             "errors": {
                 "failed": "Kon reset-e-mail niet versturen. Probeer het opnieuw."
             },
             "backToLogin": "Terug naar inloggen",
             "noAccount": {
-                "text": "Hebt u geen account?",
+                "text": "Heb je geen account?",
                 "link": "Registreren"
             }
         },
         "resetPassword": {
-            "title": "Reset uw wachtwoord",
-            "subtitle": "Voer uw nieuwe wachtwoord hieronder in",
+            "title": "Reset je wachtwoord",
+            "subtitle": "Voer je nieuwe wachtwoord hieronder in",
             "successTitle": "Wachtwoord succesvol gereset",
-            "successSubtitle": "Uw wachtwoord is bijgewerkt",
+            "successSubtitle": "Je wachtwoord is bijgewerkt",
             "form": {
                 "password": {
                     "label": "Nieuw wachtwoord",
-                    "placeholder": "Voer uw nieuwe wachtwoord in",
+                    "placeholder": "Voer je nieuwe wachtwoord in",
                     "helperText": "Moet minimaal 8 tekens bevatten met kleine letter en cijfer/special teken",
                     "errors": {
                         "minLength": "Wachtwoord moet minimaal 8 tekens bevatten",
@@ -182,7 +182,7 @@
                 },
                 "confirmPassword": {
                     "label": "Bevestig nieuw wachtwoord",
-                    "placeholder": "Bevestig uw nieuwe wachtwoord",
+                    "placeholder": "Bevestig je nieuwe wachtwoord",
                     "errors": {
                         "noMatch": "Wachtwoorden komen niet overeen"
                     }
@@ -192,7 +192,7 @@
             },
             "success": {
                 "title": "Wachtwoord succesvol gereset",
-                "message": "Uw wachtwoord is succesvol bijgewerkt. U kunt nu inloggen met uw nieuwe wachtwoord.",
+                "message": "Je wachtwoord is succesvol bijgewerkt. Je kunt nu inloggen met je nieuwe wachtwoord.",
                 "loginButton": "Naar Inloggen"
             },
             "errors": {
@@ -203,13 +203,13 @@
                 "requestNewLink": "Nieuwe Resetlink Aanvragen",
                 "expiredToken": "Deze wachtwoordresetlink is verlopen. Resetlinks zijn één uur geldig. Vraag een nieuwe aan om door te gaan.",
                 "invalidToken": "Deze wachtwoordresetlink is niet meer geldig. Mogelijk is de link al gebruikt of vervangen door een nieuwere. Vraag een nieuwe aan om door te gaan.",
-                "rateLimited": "Te veel pogingen in korte tijd. Wacht ongeveer een minuut en probeer het opnieuw. Uw resetlink is niet verbruikt en werkt nog.",
-                "upstream": "Er ging iets mis aan onze kant, niet met uw link. Wacht even en probeer het opnieuw. Werkt uw nieuwe wachtwoord al, log dan daarmee in."
+                "rateLimited": "Te veel pogingen in korte tijd. Wacht ongeveer een minuut en probeer het opnieuw. Je resetlink is niet verbruikt en werkt nog.",
+                "upstream": "Er ging iets mis aan onze kant, niet met je link. Wacht even en probeer het opnieuw. Werkt je nieuwe wachtwoord al, log dan daarmee in."
             },
             "backToLogin": "Terug naar inloggen"
         },
         "register": {
-            "title": "Maak uw account aan",
+            "title": "Maak je account aan",
             "subtitle": "Begin vandaag met het bouwen van geweldige Works",
             "form": {
                 "name": {
@@ -228,7 +228,7 @@
                 },
                 "confirmPassword": {
                     "label": "Bevestig wachtwoord",
-                    "placeholder": "Bevestig uw wachtwoord"
+                    "placeholder": "Bevestig je wachtwoord"
                 },
                 "terms": {
                     "text": "Ik ga akkoord met de",
@@ -241,12 +241,12 @@
                 "submitting": "Aan het aanmaken van account..."
             },
             "socialSignUp": {
-                "divider": "Of meld u aan met",
+                "divider": "Of meld je aan met",
                 "google": "Google",
                 "github": "GitHub"
             },
             "signIn": {
-                "text": "Hebt u al een account?",
+                "text": "Heb je al een account?",
                 "link": "Inloggen"
             },
             "errors": {
@@ -256,28 +256,28 @@
                 "termsNotAccepted": "Accepteer de Gebruiksvoorwaarden en het Privacybeleid om door te gaan.",
                 "termsUnavailable": {
                     "title": "Voorwaarden konden niet worden geladen",
-                    "message": "We konden de Gebruiksvoorwaarden en het Privacybeleid die u moet accepteren niet laden. Daarom kunnen er tijdelijk geen accounts worden aangemaakt. Probeer het zo meteen opnieuw.",
+                    "message": "We konden de Gebruiksvoorwaarden en het Privacybeleid die je moet accepteren niet laden. Daarom kunnen er tijdelijk geen accounts worden aangemaakt. Probeer het zo meteen opnieuw.",
                     "retry": "Opnieuw proberen"
                 }
             }
         },
         "resendVerification": {
             "title": "Verificatie-e-mail opnieuw versturen",
-            "subtitle": "Voer uw e-mailadres in en we sturen u een nieuwe verificatielink",
+            "subtitle": "Voer je e-mailadres in en we sturen je een nieuwe verificatielink",
             "form": {
                 "email": {
                     "label": "E-mailadres",
-                    "placeholder": "Voer uw e-mail in"
+                    "placeholder": "Voer je e-mail in"
                 },
                 "submit": "Verificatie-e-mail versturen",
                 "submitting": "Bezig met verzenden..."
             },
-            "successTitle": "Controleer uw e-mail",
+            "successTitle": "Controleer je e-mail",
             "successSubtitle": "Als dat adres nog geverifieerd moet worden, is er een nieuwe link onderweg",
             "success": {
                 "title": "Verificatielink verstuurd, als het account er een nodig heeft",
                 "message": "Als er een account bestaat voor {email} dat nog niet is geverifieerd, hebben we daar een nieuwe verificatielink naartoe gestuurd. Als het adres niet geregistreerd of al geverifieerd is, komt er niets aan. Controleer het daarom op typefouten.",
-                "checkSpam": "Als u de e-mail niet ziet, controleer dan uw spam-map.",
+                "checkSpam": "Als je de e-mail niet ziet, controleer dan je spam-map.",
                 "linkExpiry": "Verificatielinks zijn 24 uur geldig."
             },
             "errors": {
@@ -286,7 +286,7 @@
             "alreadyVerified": "Al geverifieerd?",
             "backToLogin": "Terug naar inloggen",
             "noAccount": {
-                "text": "Hebt u geen account?",
+                "text": "Heb je geen account?",
                 "link": "Registreren"
             }
         },
@@ -298,7 +298,7 @@
             "signUpWith": "Registreren met <wordmark>Ever ID</wordmark>",
             "consentRequired": "Accepteer de voorwaarden hierboven om door te gaan.",
             "createAccount": {
-                "title": "Maak uw Ever Works-account aan",
+                "title": "Maak je Ever Works-account aan",
                 "signedInAs": "Ingelogd bij Ever ID als {name} · {email}",
                 "signedInAsEmail": "Ingelogd bij Ever ID als {email}",
                 "submit": "Account aanmaken",
@@ -306,19 +306,19 @@
                 "linkedTo": "Dit account wordt gekoppeld aan ever.co/{handle}"
             },
             "accountExists": {
-                "title": "U hebt al een Ever Works-account",
-                "body": "Een Ever Works-account gebruikt {email} al. Log daar in zoals u gewend bent en koppel Ever ID daarna via Instellingen → Beveiliging.",
+                "title": "Je hebt al een Ever Works-account",
+                "body": "Een Ever Works-account gebruikt {email} al. Log daar in zoals je gewend bent en koppel Ever ID daarna via Instellingen → Beveiliging.",
                 "forgotPassword": "Wachtwoord vergeten?",
                 "goToSignIn": "Naar inloggen"
             },
-            "signedOutByProvider": "U bent afgemeld bij Ever ID.",
-            "signedOutBoth": "U bent afgemeld bij Ever Works en Ever ID.",
+            "signedOutByProvider": "Je bent afgemeld bij Ever ID.",
+            "signedOutBoth": "Je bent afgemeld bij Ever Works en Ever ID.",
             "alsoSignOut": "Ook afmelden bij Ever ID",
             "termsCheckbox": "Ik ga akkoord met de <terms>Gebruiksvoorwaarden</terms> en het <privacy>Privacybeleid</privacy>",
             "termsChanged": "De voorwaarden zijn gewijzigd. Laad de pagina opnieuw en accepteer ze om door te gaan.",
             "termsUnavailable": {
                 "title": "De voorwaarden konden niet worden geladen",
-                "message": "We konden de Gebruiksvoorwaarden en het Privacybeleid die u moet accepteren niet laden, dus het aanmaken van uw account is gepauzeerd. Probeer het zo meteen opnieuw.",
+                "message": "We konden de Gebruiksvoorwaarden en het Privacybeleid die je moet accepteren niet laden, dus het aanmaken van je account is gepauzeerd. Probeer het zo meteen opnieuw.",
                 "retry": "Opnieuw proberen"
             },
             "pendingExpired": "Dat duurde te lang. Begin opnieuw."
@@ -3053,7 +3053,8 @@
                 "openAgent": "Deze Agent openen",
                 "extraRepos": "Ook in",
                 "extraReposUpdateError": "Bijwerken van de extra repositories mislukt",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Het bericht kon niet worden verzonden. Probeer het opnieuw."
             },
             "recurring": {
                 "section": "Terugkerend schema",
@@ -7645,13 +7646,22 @@
             "updated": "Bijgewerkt {date}",
             "viewAction": "Bekijken →",
             "openingTitle": "Work openen",
-            "openingMessage": "Uw Work wordt voorbereid. Details worden binnenkort geopend. Blijf op deze pagina.",
+            "openingMessage": "Je Work wordt voorbereid. Details worden binnenkort geopend. Blijf op deze pagina.",
             "statusPopup": {
                 "errorTitle": "Generatie mislukt",
                 "warningsTitle": "Voltooid met waarschuwingen",
                 "viewDetails": "Generatiedetails bekijken",
                 "syncErrorLabel": "Synchronisatiefout",
-                "syncErrorTitle": "Configuratiesynchronisatie mislukt"
+                "syncErrorTitle": "Configuratiesynchronisatie mislukt",
+                "actions": {
+                    "configureAi": "AI-provider instellen",
+                    "connectGithub": "GitHub verbinden",
+                    "updateGit": "Git-instellingen wijzigen",
+                    "viewBudgets": "Gebruik en budgetten bekijken",
+                    "openPlugins": "Naar plug-ins"
+                },
+                "copy": "Fout kopiëren",
+                "copied": "Gekopieerd!"
             }
         },
         "workList": {
@@ -7823,7 +7833,7 @@
                 "viewer": "Bekijker"
             },
             "shared": {
-                "tooltip": "Gedeeld met u als {role}"
+                "tooltip": "Gedeeld met jou als {role}"
             },
             "status": {
                 "notStarted": "Nog niet gestart",
@@ -7931,7 +7941,7 @@
                 },
                 "confirmRemove": {
                     "title": "Lid verwijderen",
-                    "description": "Weet u zeker dat u {username} uit dit Work wilt verwijderen? Ze verliezen alle toegang.",
+                    "description": "Weet je zeker dat je {username} uit dit Work wilt verwijderen? Ze verliezen alle toegang.",
                     "confirm": "Verwijderen",
                     "cancel": "Annuleren"
                 },
@@ -7989,7 +7999,7 @@
                         "createPullRequest": "Pull requests maken",
                         "createPullRequestHelp": "Wanneer ingeschakeld, maken geplande updates een pull request in plaats van direct te committen.",
                         "pipeline": "Pipeline",
-                        "pipelineHelp": "Overschrijf welke pipeline op schema draait. Laat als standaard staan om dezelfde pipeline te gebruiken als uw laatste handmatige generatie."
+                        "pipelineHelp": "Overschrijf welke pipeline op schema draait. Laat als standaard staan om dezelfde pipeline te gebruiken als je laatste handmatige generatie."
                     },
                     "pipeline": {
                         "inherit": "Gebruik instellingen van laatste uitvoering",
@@ -8019,7 +8029,7 @@
                         "unmetered": "Onbeperkt"
                     },
                     "usageRequired": "Schakel over naar betaling per gebruik om deze frequentie te gebruiken.",
-                    "cadenceAllowed": "Frequentie toegestaan op uw abonnement.",
+                    "cadenceAllowed": "Frequentie toegestaan op je abonnement.",
                     "actions": {
                         "save": "Wijzigingen opslaan",
                         "saving": "Opslaan...",
@@ -8047,10 +8057,10 @@
                     },
                     "empty": {
                         "title": "Voer eerst een handmatige generatie uit",
-                        "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra uw Work gegevens heeft, kunnen we het vers houden voor u.",
+                        "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra je Work gegevens heeft, kunnen we het voor je actueel houden.",
                         "refresh": "Status vernieuwen"
                     },
-                    "requiresGeneration": "Voer ten minste één itemgeneratie uit voordat u planningen inschakelt.",
+                    "requiresGeneration": "Voer ten minste één itemgeneratie uit voordat je planningen inschakelt.",
                     "blocked": {
                         "disabled": "Geplande updates zijn momenteel uitgeschakeld.",
                         "setupRequired": "Rond de eerste configuratie van het Work af voordat je geplande updates inschakelt.",
@@ -8070,12 +8080,12 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generatie nog niet gestart",
-                    "description": "Start met genereren van items voor uw Work om het met inhoud te vullen.",
+                    "description": "Start met genereren van items voor je Work om het met inhoud te vullen.",
                     "action": "Work starten"
                 },
                 "generating": {
                     "title": "Generatie bezig",
-                    "description": "Uw verzoek verwerken...",
+                    "description": "Je verzoek verwerken...",
                     "processing": "Verwerken...",
                     "stop": "Stoppen",
                     "stopping": "Stoppen...",
@@ -8084,7 +8094,7 @@
                 },
                 "generated": {
                     "title": "Generatie voltooid",
-                    "description": "Uw Work is succesvol gevuld met items.",
+                    "description": "Je Work is succesvol gevuld met items.",
                     "withWarnings": "Voltooid met waarschuwingen:",
                     "viewItems": "Items bekijken",
                     "regenerate": "Opnieuw genereren"
@@ -8187,11 +8197,11 @@
                 },
                 "deleteDialog": {
                     "title": "Vergelijking verwijderen",
-                    "confirmation": "Weet u zeker dat u \"{title}\" wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt."
+                    "confirmation": "Weet je zeker dat je \"{title}\" wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt."
                 },
                 "generateAllDialog": {
                     "title": "Alle vergelijkingen genereren",
-                    "confirmation": "Genereer {count} resterende {count, plural, one {vergelijking} other {vergelijkingen}}? Dit kan enkele minuten duren. U kunt op elk moment stoppen."
+                    "confirmation": "Genereer {count} resterende {count, plural, one {vergelijking} other {vergelijkingen}}? Dit kan enkele minuten duren. Je kunt op elk moment stoppen."
                 },
                 "toast": {
                     "selectTwo": "Selecteer twee items om te vergelijken",
@@ -8293,7 +8303,7 @@
             },
             "info": {
                 "title": "Work-informatie",
-                "yourRole": "Uw rol",
+                "yourRole": "Je rol",
                 "role": {
                     "owner": "Eigenaar",
                     "manager": "Beheerder",
@@ -8322,15 +8332,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Data-repository",
-                        "body": "De bron van waarheid voor uw Work. Hierin staan de metadata en content die het platform voor u bijhoudt — bij een Directory zijn dat alle items, categorieën en tags; bij andere Work-typen is het de gestructureerde content achter de pagina's. Agenten schrijven hier als eerste naartoe, en al het andere wordt hieruit gegenereerd. De inhoud verandert zelden en kan veilig met de hand worden bewerkt."
+                        "body": "De bron van waarheid voor je Work. Hierin staan de metadata en content die het platform voor je bijhoudt — bij een Directory zijn dat alle items, categorieën en tags; bij andere Work-typen is het de gestructureerde content achter de pagina's. Agenten schrijven hier als eerste naartoe, en al het andere wordt hieruit gegenereerd. De inhoud verandert zelden en kan veilig met de hand worden bewerkt."
                     },
                     "provider": {
                         "title": "{provider}-repository",
-                        "body": "Een leesbare, doorbladerbare versie van uw Work, door AI gegenereerd op basis van de Data-repository. Deze wordt gepubliceerd op {provider}, maar nergens gedeployd — mensen lezen hem rechtstreeks op {provider}. Bij een Awesome List is dat een samengestelde README; bij andere Work-typen is het de overeenkomstige Markdown-weergave van dezelfde content. U kunt het genereren ervan uitschakelen bij Instellingen."
+                        "body": "Een leesbare, doorbladerbare versie van je Work, door AI gegenereerd op basis van de Data-repository. Deze wordt gepubliceerd op {provider}, maar nergens gedeployd — mensen lezen hem rechtstreeks op {provider}. Bij een Awesome List is dat een samengestelde README; bij andere Work-typen is het de overeenkomstige Markdown-weergave van dezelfde content. Je kunt het genereren ervan uitschakelen bij Instellingen."
                     },
                     "work": {
                         "title": "Work-repository",
-                        "body": "De belangrijkste uitvoer van uw Work. Het platform neemt de Data-repository, past de door jou gekozen Work-sjabloon toe en produceert deze repository — meestal een website of web-app die gedeployd kan worden, maar afhankelijk van de sjabloon kan het ook een mobiele app, een documentatiesite of een ander soort project zijn. Dit is de repository die wordt gedeployd."
+                        "body": "De belangrijkste uitvoer van je Work. Het platform neemt de Data-repository, past de door jou gekozen Work-sjabloon toe en produceert deze repository — meestal een website of web-app die gedeployd kan worden, maar afhankelijk van de sjabloon kan het ook een mobiele app, een documentatiesite of een ander soort project zijn. Dit is de repository die wordt gedeployd."
                     },
                     "ariaLabel": "Wat is deze repository?"
                 }
@@ -8718,7 +8728,7 @@
                 "import": {
                     "button": "Importeren",
                     "title": "Items importeren",
-                    "description": "Upload een CSV- of Excel-bestand. Er wordt niets geschreven totdat u de import bevestigt.",
+                    "description": "Upload een CSV- of Excel-bestand. Er wordt niets geschreven totdat je de import bevestigt.",
                     "close": "Sluiten",
                     "dismiss": "Verbergen",
                     "steps": {
@@ -8754,7 +8764,7 @@
                         "downloadingExcel": "Excel wordt gedownload…"
                     },
                     "mapping": {
-                        "intro": "Wijs elke kolom in uw bestand toe aan een veld van het item. Verplicht: <code>name</code>, <code>description</code>, <code>source_url</code> en <code>category</code> (of <code>categories</code>).",
+                        "intro": "Wijs elke kolom in je bestand toe aan een veld van het item. Verplicht: <code>name</code>, <code>description</code>, <code>source_url</code> en <code>category</code> (of <code>categories</code>).",
                         "fileColumn": "Kolom in bestand",
                         "itemField": "Veld van item",
                         "skip": "(overslaan)",
@@ -8765,7 +8775,7 @@
                         "valid": "Geldig",
                         "invalid": "Ongeldig",
                         "duplicates": "Duplicaten",
-                        "note": "Er is nog niets geschreven. In de volgende stap bevestigt u de import.",
+                        "note": "Er is nog niets geschreven. In de volgende stap bevestig je de import.",
                         "row": "Rij",
                         "status": "Status",
                         "problems": "Fouten / waarschuwingen",
@@ -8805,6 +8815,14 @@
                         "rowErrors": "Fouten per rij",
                         "rowError": "<strong>Rij {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exporteren",
+                    "exporting": "Wordt geëxporteerd…",
+                    "downloadingCsv": "CSV wordt gedownload…",
+                    "downloadingExcel": "Excel wordt gedownload…",
+                    "failed": "Exporteren mislukt",
+                    "failedWith": "Exporteren mislukt: {reason}"
                 }
             },
             "generator": {
@@ -8820,7 +8838,7 @@
                 "requiredInfo": "Vereiste informatie",
                 "updateConfiguration": "Configuratie bijwerken",
                 "promptRequired": "Prompt is vereist",
-                "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plug-ins om in te stellen voordat u genereert.",
+                "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plug-ins om in te stellen voordat je genereert.",
                 "operationStartedSuccessfully": "Operatie succesvol gestart",
                 "failedToStartOperation": "Kon operatie niet starten",
                 "templateSwitched": "Sjabloon gewijzigd. Start de generatie opnieuw om verder te gaan met de nieuwe sjabloon.",
@@ -10007,45 +10025,79 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Deployment-status laden...",
-                    "openWebsite": "Website openen"
+                    "openWebsite": "Website openen",
+                    "states": {
+                        "initializing": {
+                            "title": "Deployment wordt voorbereid",
+                            "message": "De omgeving voor de deployment wordt klaargezet."
+                        },
+                        "queued": {
+                            "title": "In wachtrij",
+                            "message": "Er wordt gewacht tot de workflow voor de deployment start."
+                        },
+                        "building": {
+                            "title": "Wordt gebouwd",
+                            "message": "De containerimage wordt gebouwd en naar het register geüpload."
+                        },
+                        "ready": {
+                            "title": "Deployment geslaagd",
+                            "message": "Je website staat online."
+                        },
+                        "error": {
+                            "title": "Deployment mislukt",
+                            "message": "De workflow voor de deployment is met een fout geëindigd. Bekijk de details in de logs van GitHub Actions in de repository van de website."
+                        },
+                        "canceled": {
+                            "title": "Deployment geannuleerd",
+                            "message": "De deployment is geannuleerd."
+                        },
+                        "timeout": {
+                            "title": "Deployment duurde te lang",
+                            "message": "De deployment duurde te lang. Mogelijk is het cluster nog bezig met uitrollen."
+                        },
+                        "unknown": {
+                            "title": "Status onbekend",
+                            "message": "Nog geen recente deployments."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Geen deploy-provider",
-                    "description": "Selecteer een deploy-provider om uw Work te deployen.",
+                    "description": "Selecteer een deploy-provider om je Work te deployen.",
                     "selectButton": "Selecteren & Doorgaan",
                     "noProviders": "Geen deploy-providers beschikbaar. Installeer eerst een deploy-plug-in."
                 },
                 "noTokenAlert": {
                     "title": "{provider} Token vereist",
-                    "description": "Om uw Work te deployen, moet u uw {provider} API-token configureren in de plug-in-instellingen.",
+                    "description": "Configureer je {provider} API-token in de plug-in-instellingen om je Work te deployen.",
                     "unknownProvider": "Deploy-provider",
                     "configureButton": "Configureren in plug-in-instellingen",
                     "getTokenButton": "API-token ophalen",
                     "howTo": {
                         "title": "Deployment configureren:",
-                        "step1": "Klik op 'API-token ophalen' om het dashboard van uw provider te openen",
+                        "step1": "Klik op 'API-token ophalen' om het dashboard van je provider te openen",
                         "step2": "Maak een nieuw token aan met deployment-machtigingen",
-                        "step3": "Configureer uw {provider} API-token in Plug-ininstellingen > {provider}",
-                        "step4": "Keer hier terug om uw Work te deployen"
+                        "step3": "Configureer je {provider} API-token in Plug-ininstellingen > {provider}",
+                        "step4": "Keer hier terug om je Work te deployen"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Deployment niet beschikbaar",
                     "description": "De eigenaar van het Work heeft deployment niet geconfigureerd. Neem contact op met de eigenaar van het Work om deployment in te stellen.",
-                    "hint": "Als medewerker kunt u deployments starten zodra de eigenaar de deploy-provider heeft geconfigureerd."
+                    "hint": "Als medewerker kun je deployments starten zodra de eigenaar de deploy-provider heeft geconfigureerd."
                 },
                 "form": {
                     "deployment": {
                         "title": "Work deployen",
-                        "description": "Deploy uw Work-repository.",
+                        "description": "Deploy je Work-repository.",
                         "deployButton": "Deployen naar {provider}",
                         "unknownProvider": "Provider",
                         "deployingButton": "Deployen...",
                         "deployingStateButton": "Deployen ({state})...",
-                        "successMessage": "Uw website is succesvol gedeployd!",
+                        "successMessage": "Je website is succesvol gedeployd!",
                         "teamSelection": {
                             "title": "Team selecteren",
-                            "description": "Kies het team waarnaar u dit Work wilt deployen.",
+                            "description": "Kies het team waarnaar je dit Work wilt deployen.",
                             "label": "Team",
                             "placeholder": "Selecteer een team",
                             "confirmButton": "Deployen naar team",
@@ -10071,12 +10123,12 @@
                         "updateError": "Er is een fout opgetreden bij het bijwerken van de repository"
                     },
                     "info": {
-                        "deployInfo": "Een deployment duurt doorgaans 1-3 minuten. U ontvangt een URL zodra het voltooid is.",
-                        "updateInfo": "Updates synchroniseren de inhoud van uw Work naar de Work-repository voor de volgende deployment."
+                        "deployInfo": "Een deployment duurt doorgaans 1-3 minuten. Je ontvangt een URL zodra het voltooid is.",
+                        "updateInfo": "Updates synchroniseren de inhoud van je Work naar de Work-repository voor de volgende deployment."
                     },
                     "websiteTemplate": {
                         "title": "Automatische sjabloonupdates",
-                        "description": "Houd uw Work automatisch gesynchroniseerd met de nieuwste sjabloonwijzigingen.",
+                        "description": "Houd je Work automatisch gesynchroniseerd met de nieuwste sjabloonwijzigingen.",
                         "selectorLabel": "Work-sjabloon",
                         "currentTemplateLabel": "Huidige sjabloon",
                         "unknownTemplate": "Geërfde standaard",
@@ -10104,14 +10156,14 @@
                         "originCustomUrl": "Aangepaste URL",
                         "updateSuccess": "Instellingen succesvol bijgewerkt",
                         "updateFailed": "Instellingen bijwerken mislukt",
-                        "githubRequired": "GitHub-verbinding vereist. Verbind uw GitHub-account in Instellingen om automatische updates in te schakelen."
+                        "githubRequired": "GitHub-verbinding vereist. Verbind je GitHub-account in Instellingen om automatische updates in te schakelen."
                     },
                     "configDialog": {
                         "title": "Configureren vóór het deployen",
-                        "description": "Bekijk en pas uw website-instellingen aan vóór het deployen",
+                        "description": "Bekijk en pas je website-instellingen aan vóór het deployen",
                         "siteName": "Sitenaam",
                         "siteNamePlaceholder": "Mijn Work",
-                        "siteNameHelper": "De naam die op uw website wordt weergegeven (standaard: Acme)",
+                        "siteNameHelper": "De naam die op je website wordt weergegeven (standaard: Acme)",
                         "tabGeneral": "Algemeen",
                         "tabHeader": "Kop",
                         "tabHomepage": "Startpagina",
@@ -10129,7 +10181,7 @@
                 },
                 "domains": {
                     "title": "Aangepaste domeinen",
-                    "description": "Voeg aangepaste domeinen toe aan uw gedeployde website.",
+                    "description": "Voeg aangepaste domeinen toe aan je gedeployde website.",
                     "placeholder": "example.com",
                     "addButton": "Toevoegen",
                     "loading": "Domeinen laden...",
@@ -10141,7 +10193,7 @@
                     "removed": "Domein verwijderd",
                     "removeFailed": "Domein verwijderen mislukt",
                     "verified": "Domein succesvol geverifieerd!",
-                    "verifyPending": "DNS nog niet geverifieerd. Controleer uw DNS-instellingen en probeer later opnieuw.",
+                    "verifyPending": "DNS nog niet geverifieerd. Controleer je DNS-instellingen en probeer later opnieuw.",
                     "verifyFailed": "Domein verifiëren mislukt",
                     "copied": "Gekopieerd naar klembord",
                     "autoAssigned": "Automatisch toegewezen",
@@ -10203,11 +10255,11 @@
                     "testSucceeded": "Verbinding gelukt.",
                     "testFailed": "Verbinding mislukt.",
                     "sharedTitle": "Ever Works DB",
-                    "sharedSubtitle": "Beheerd voor u",
+                    "sharedSubtitle": "Beheerd voor jou",
                     "customTitle": "Eigen DB",
-                    "customSubtitle": "Gebruik uw eigen",
-                    "sharedActive": "U gebruikt Ever Works DB",
-                    "sharedNote": "Voor dit Work wordt automatisch een beheerde database aangemaakt, dus er zijn geen verbindingsgegevens nodig. Schakel hierboven over naar “{custom}” om uw eigen te gebruiken.",
+                    "customSubtitle": "Gebruik je eigen",
+                    "sharedActive": "Je gebruikt Ever Works DB",
+                    "sharedNote": "Voor dit Work wordt automatisch een beheerde database aangemaakt, dus er zijn geen verbindingsgegevens nodig. Schakel hierboven over naar “{custom}” om je eigen te gebruiken.",
                     "useShared": "Ever Works DB gebruiken",
                     "valueUnavailable": "Huidige waarde niet beschikbaar. Probeer het opnieuw om de waarde te bekijken of te wijzigen.",
                     "notConfigured": "Niet geconfigureerd. Functies die een database nodig hebben (inloggen, inzendingen, favorieten) zijn op deze site niet beschikbaar totdat deze is ingesteld.",
@@ -10227,7 +10279,7 @@
                         "empty": "De documentstructuur verschijnt hier zodra je een kennisbankdocument uploadt of maakt.",
                         "inheritedSection": {
                             "title": "Overgenomen van organisatie",
-                            "description": "Alleen-lezen documenten van uw organisatie. Open er een om hem te bekijken of lokaal te overschrijven.",
+                            "description": "Alleen-lezen documenten van je organisatie. Open er een om hem te bekijken of lokaal te overschrijven.",
                             "lockedLabel": "Overgenomen (alleen-lezen)"
                         }
                     },
@@ -10256,7 +10308,7 @@
                 "inherited": {
                     "bannerLabel": "Melding voor overgenomen document",
                     "bannerTitle": "Overgenomen van organisatie",
-                    "bannerDescription": "Dit document is eigendom van uw organisatie en is hier alleen-lezen. Overschrijf lokaal om een bewerkbare kopie in dit Work te forken.",
+                    "bannerDescription": "Dit document is eigendom van je organisatie en is hier alleen-lezen. Overschrijf lokaal om een bewerkbare kopie in dit Work te forken.",
                     "overrideCta": "Lokaal overschrijven",
                     "overrideCtaBusy": "Forken…",
                     "overrideCtaPendingTooltip": "Beschikbaar zodra de overschrijfactie wordt geleverd in rij 38d",
@@ -10623,7 +10675,9 @@
                         "deleteConfirmInstruction": "Typ \"{name}\" om te bevestigen. Dit kan niet ongedaan worden gemaakt.",
                         "deleteConfirmInput": "Documentnaam",
                         "deleteCancel": "Annuleren",
-                        "deleteConfirm": "Verwijderen"
+                        "deleteConfirm": "Verwijderen",
+                        "duplicateFailed": "Het document kon niet worden gedupliceerd. Probeer het opnieuw.",
+                        "copyFailed": "Kon niet naar klembord kopiëren"
                     },
                     "search": {
                         "placeholder": "Kennisbankdocumenten doorzoeken…",
@@ -10816,7 +10870,7 @@
                 "retryFailed": "Kon geen nieuwe poging starten. Probeer het opnieuw.",
                 "failedReasons": {
                     "works_yml_unparseable": ".works/works.yml op de standaardbranch is geen geldige YAML. Corrigeer of verwijder het bestand en probeer het opnieuw.",
-                    "works_yml_not_writable": "Ever Works kon .works/works.yml niet bijwerken zonder het hele bestand opnieuw te schrijven en heeft het daarom ongewijzigd gelaten. De Activiteit van dit Work noemt de wijziging die u zelf moet aanbrengen: breng die aan in het bestand en probeer het opnieuw.",
+                    "works_yml_not_writable": "Ever Works kon .works/works.yml niet bijwerken zonder het hele bestand opnieuw te schrijven en heeft het daarom ongewijzigd gelaten. De Activiteit van dit Work noemt de wijziging die je zelf moet aanbrengen: breng die aan in het bestand en probeer het opnieuw.",
                     "works_yml_other_kind": ".works/works.yml declareert al een ander soort Work. Stel kind: app in of verwijder het bestand en probeer het opnieuw.",
                     "push_rejected": "GitHub bleef de commit weigeren die .works/works.yml toevoegt.",
                     "provider_unsupported": "De Git-provider van deze repository kan niet automatisch worden ingesteld.",
@@ -12307,7 +12361,8 @@
                     "showingOrgRepos": "Repositories tonen voor {org}",
                     "errors": {
                         "fetchFailed": "Fout bij laden repositories"
-                    }
+                    },
+                    "noDescription": "Geen beschrijving"
                 },
                 "chooseMode": {
                     "title": "Importmethode kiezen",
@@ -13645,13 +13700,13 @@
         },
         "plugins": {
             "title": "Plug-ins",
-            "subtitle": "Beheer uw geïnstalleerde plug-ins en integraties",
+            "subtitle": "Beheer je geïnstalleerde plug-ins en integraties",
             "empty": "Geen plug-ins beschikbaar",
             "noDescription": "Geen beschrijving opgegeven",
             "enabled": "Ingeschakeld",
             "disabled": "Uitgeschakeld",
             "enable": "Inschakelen",
-            "enableDescription": "Configureer hoe deze plug-in wordt ingeschakeld in uw Works.",
+            "enableDescription": "Configureer hoe deze plug-in wordt ingeschakeld in je Works.",
             "disable": "Uitschakelen",
             "settings": "Instellingen",
             "saveSettings": "Instellingen opslaan",
@@ -13749,11 +13804,11 @@
                 "notificationChannelFor": "Meldingskanaal {service}"
             },
             "alwaysEnabled": "Altijd ingeschakeld",
-            "disableWarning": "Het uitschakelen van deze plug-in schakelt deze ook uit in al uw Works",
+            "disableWarning": "Het uitschakelen van deze plug-in schakelt deze ook uit in al je Works",
             "cannotDisableSystem": "Systeemplug-ins kunnen niet worden uitgeschakeld",
             "disableFailed": "Kon plug-in niet uitschakelen",
             "autoEnableForWorks": "Ook inschakelen voor alle Works",
-            "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw Works. U kunt deze nog steeds per Work uitschakelen.",
+            "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al je Works. Je kunt deze nog steeds per Work uitschakelen.",
             "confirmDisable": "Bevestig uitschakelen",
             "cancel": "Annuleren",
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",
@@ -13806,8 +13861,8 @@
                 "reconnect": "Opnieuw verbinden",
                 "connecting": "Verbinden...",
                 "reconnecting": "Opnieuw verbinden...",
-                "connectDescription": "Verbind uw {plugin}-account om volledige functionaliteit in te schakelen",
-                "confirmDisconnect": "Weet u zeker dat u {plugin} wilt ontkoppelen?",
+                "connectDescription": "Verbind je {plugin}-account om volledige functionaliteit in te schakelen",
+                "confirmDisconnect": "Weet je zeker dat je {plugin} wilt ontkoppelen?",
                 "disconnected": "{plugin} succesvol ontkoppeld",
                 "connectError": "Kon niet verbinden. Probeer het opnieuw.",
                 "reconnectError": "Kon niet opnieuw verbinden. Probeer het opnieuw.",
@@ -13819,7 +13874,7 @@
                 "pending": "In afwachting",
                 "notConnected": "Niet verbonden",
                 "description": "Verbind {plugin} voor deze Ever Works-gebruiker met een apparaatcode-flow.",
-                "backendHint": "Deze verificatie wordt opgeslagen in een beheerde backend-werkruimte voor uw gebruikersaccount en is alleen bruikbaar vanaf deze Ever Works-installatie.",
+                "backendHint": "Deze verificatie wordt opgeslagen in een beheerde backend-werkruimte voor je gebruikersaccount en is alleen bruikbaar vanaf deze Ever Works-installatie.",
                 "deviceCode": "Apparaatcode",
                 "verificationUrl": "Verificatie-URL",
                 "start": "Starten",
@@ -13832,9 +13887,9 @@
             },
             "githubOrganizations": {
                 "title": "GitHub-organisaties",
-                "description": "Bekijk de beschikbare organisaties via uw GitHub-verbinding en voeg extra organisaties toe die u wilt dat Ever Works richt.",
+                "description": "Bekijk de beschikbare organisaties via je GitHub-verbinding en voeg extra organisaties toe waarop Ever Works zich moet richten.",
                 "noOrganizations": "Geen organisaties beschikbaar via de huidige GitHub-verbinding.",
-                "connectToLoad": "Verbind GitHub om uw organisaties te laden.",
+                "connectToLoad": "Verbind GitHub om je organisaties te laden.",
                 "placeholder": "Organisatie toevoegen via login",
                 "addButton": "Organisatie toevoegen",
                 "saveButton": "Organisaties opslaan",
@@ -14141,7 +14196,7 @@
             "disable": "Uitschakelen",
             "enableForWork": "Inschakelen voor dit Work",
             "disableForWork": "Uitschakelen voor dit Work",
-            "enableAtUserLevelFirst": "Schakel deze plug-in eerst in uw instellingen in",
+            "enableAtUserLevelFirst": "Schakel deze plug-in eerst in je instellingen in",
             "disabledByUser": "Uitgeschakeld op gebruikersniveau",
             "systemAlwaysEnabled": "Systeemplug-in - altijd ingeschakeld",
             "showSettings": "Instellingen tonen",
@@ -14173,11 +14228,11 @@
                 "unableToSend": "Kan bericht niet verzenden."
             },
             "settingsModalTitle": "Work-instellingen",
-            "settingsModalDescription": "Overschrijf instellingen voor dit Work. Ongestelde velden erven van uw gebruikersinstellingen.",
+            "settingsModalDescription": "Overschrijf instellingen voor dit Work. Ongestelde velden erven van je gebruikersinstellingen.",
             "inheritedFrom": "Geërfd: {value}",
             "inheritedSecret": "Geërfd: ••••••••",
             "resetToDefaults": "Herstellen naar standaardwaarden",
-            "resetConfirm": "Dit wist alle Work-specifieke overschrijvingen. Instellingen vallen terug op uw gebruikersniveauwaarden.",
+            "resetConfirm": "Dit wist alle Work-specifieke overschrijvingen. Instellingen vallen terug op je gebruikersniveauwaarden.",
             "resetSuccess": "Instellingen hersteld naar standaardwaarden",
             "cancel": "Annuleren",
             "clickToConfigure": "Klik om te configureren",
@@ -15454,7 +15509,7 @@
             "lineNow": "De open markt voor tijd",
             "lineOps": "Controlecentrum voor AI-agenten en teams",
             "linePay": "Betalingen die per seconde stromen",
-            "lineFire": "Lokale AI, afgestemd op uw machine"
+            "lineFire": "Lokale AI, afgestemd op je machine"
         },
         "signOut": {
             "title": "Afmelden bij Ever Works?",
@@ -15916,7 +15971,7 @@
                 "required": "Token mag niet leeg zijn"
             },
             "terms": {
-                "required": "U moet akkoord gaan met de Gebruiksvoorwaarden en het Privacybeleid om een account aan te maken."
+                "required": "Je moet akkoord gaan met de Gebruiksvoorwaarden en het Privacybeleid om een account aan te maken."
             },
             "name": {
                 "minLength": "Volledige naam moet minstens {length} tekens bevatten"
@@ -15931,7 +15986,12 @@
             "increment": "Verhogen",
             "decrement": "Verlagen",
             "yes": "Ja",
-            "no": "Nee"
+            "no": "Nee",
+            "listLoadFailed": "Deze lijst kon niet worden geladen. Probeer het opnieuw.",
+            "noMatches": "Geen resultaten voor “{query}”",
+            "nothingToChoose": "Er is niets om uit te kiezen",
+            "customValue": "Eigen waarde invoeren…",
+            "setValue": "Toepassen"
         },
         "theme": {
             "toggle": "Thema wisselen",
@@ -16057,7 +16117,8 @@
                 "reading": "Bestand lezen…",
                 "truncated": "De eerste {size} van dit bestand worden getoond.",
                 "unreadable": "Dit bestand kan niet worden gelezen."
-            }
+            },
+            "dropHint": "Zet hier bestanden of een map neer om ze bij te voegen"
         },
         "uploadErrors": {
             "aborted": "Upload afgebroken",
@@ -20071,7 +20132,7 @@
         "page": {
             "unavailableTitle": "Uitnodiging niet beschikbaar",
             "ownerClaimTitle": "Eigendom van {workName} claimen",
-            "inviteTitle": "U bent uitgenodigd voor {workName}",
+            "inviteTitle": "Je bent uitgenodigd voor {workName}",
             "signInAs": "Log in met het account dat aan <account>@{username}</account> is gekoppeld om te accepteren.",
             "roleOnAccept": "Rol na acceptatie: <value>{role}</value>",
             "upstream": "Upstream: <link>{url}</link>",
@@ -20079,21 +20140,21 @@
         },
         "form": {
             "accepted": "Uitnodiging geaccepteerd",
-            "transferPending": "De overdracht van de repository staat nog open. Accepteer deze bij uw Git-provider om de overname af te ronden.",
+            "transferPending": "De overdracht van de repository staat nog open. Accepteer deze bij je Git-provider om de overname af te ronden.",
             "openTransferPage": "Overdrachtspagina openen →",
             "transferCompleted": "Overdracht van de repository voltooid.",
-            "transferFailed": "De poging om de repository over te dragen is mislukt. De uitnodiging is vastgelegd: neem contact op met degene die u heeft uitgenodigd om het opnieuw te proberen.",
-            "accessGranted": "U hebt nu toegang tot <link>{workName}</link>.",
+            "transferFailed": "De poging om de repository over te dragen is mislukt. De uitnodiging is vastgelegd: neem contact op met degene die je heeft uitgenodigd om het opnieuw te proberen.",
+            "accessGranted": "Je hebt nu toegang tot <link>{workName}</link>.",
             "keptRepositories": "{count, plural, one {Deze repository is niet overgedragen en blijft waar hij is:} other {Deze repositories zijn niet overgedragen en blijven waar ze zijn:}}",
             "noReason": "Er is geen reden opgegeven.",
             "goToWork": "Naar {workName} →",
             "accepting": "Bezig met accepteren…",
             "acceptAndTransfer": "Accepteren en overdracht starten",
             "accept": "Uitnodiging accepteren",
-            "transferNote": "Door te accepteren start de overdracht van de repository. Mogelijk moet u dit daarna bevestigen bij uw Git-provider."
+            "transferNote": "Door te accepteren start de overdracht van de repository. Mogelijk moet je dit daarna bevestigen bij je Git-provider."
         },
         "errors": {
-            "outsideOrganization": "Dit Work hoort bij een organisatie waar u geen deel van uitmaakt, dus het kan niet naar uw account worden verplaatst. Vraag de persoon die u heeft uitgenodigd om u in plaats daarvan als beheerder aan het Work toe te voegen.",
+            "outsideOrganization": "Dit Work hoort bij een organisatie waar je geen deel van uitmaakt, dus het kan niet naar je account worden verplaatst. Vraag de persoon die je heeft uitgenodigd om je in plaats daarvan als beheerder aan het Work toe te voegen.",
             "notFound": "Deze uitnodigingslink is ongeldig.",
             "revoked": "Deze uitnodiging is ingetrokken.",
             "alreadyAccepted": "Deze uitnodiging is al geaccepteerd.",
@@ -20108,26 +20169,26 @@
     "orgInvite": {
         "metaTitle": "Uitnodiging voor een organisatie",
         "page": {
-            "title": "U bent uitgenodigd voor {organizationName}",
+            "title": "Je bent uitgenodigd voor {organizationName}",
             "sentTo": "Deze uitnodiging is verstuurd naar <address>{email}</address>. Log in met dat adres om haar te accepteren.",
             "expires": "Verloopt op {date}"
         },
         "unavailable": {
             "expired": {
                 "title": "Deze uitnodiging is verlopen",
-                "body": "Uitnodigingen zijn beperkt geldig. Vraag degene die u uitnodigde om een nieuwe te sturen."
+                "body": "Uitnodigingen zijn beperkt geldig. Vraag degene die je uitnodigde om een nieuwe te sturen."
             },
             "revoked": {
                 "title": "Deze uitnodiging is geannuleerd",
-                "body": "De organisatie heeft deze uitnodiging ingetrokken. Denkt u dat dit een vergissing is, neem dan rechtstreeks contact met haar op."
+                "body": "De organisatie heeft deze uitnodiging ingetrokken. Denk je dat dit een vergissing is, neem dan rechtstreeks contact met haar op."
             },
             "alreadyAccepted": {
                 "title": "Deze uitnodiging is al gebruikt",
-                "body": "Elke uitnodiging kan één keer worden geaccepteerd. Bent u al lid, log dan gewoon in."
+                "body": "Elke uitnodiging kan één keer worden geaccepteerd. Ben je al lid, log dan gewoon in."
             },
             "notFound": {
                 "title": "We konden deze uitnodiging niet vinden",
-                "body": "De link is mogelijk onvolledig. Kopieer hem opnieuw uit uw e-mail en controleer of u het hele adres hebt."
+                "body": "De link is mogelijk onvolledig. Kopieer hem opnieuw uit je e-mail en controleer of je het hele adres hebt."
             },
             "other": {
                 "title": "Deze uitnodiging is niet beschikbaar",
@@ -20135,8 +20196,8 @@
             }
         },
         "form": {
-            "joined": "U bent nu lid van {organizationName}",
-            "alreadyMember": "U bent al lid van {organizationName}",
+            "joined": "Je bent nu lid van {organizationName}",
+            "alreadyMember": "Je bent al lid van {organizationName}",
             "goToDashboard": "Naar het dashboard",
             "accept": "Uitnodiging accepteren",
             "signIn": "Inloggen",
@@ -20144,20 +20205,20 @@
             "createAccount": "een account aanmaken"
         },
         "failures": {
-            "emailMismatch": "Deze uitnodiging is voor {email}. U bent ingelogd met een ander account. Log uit en log daarna in met dat adres.",
-            "otherOrganization": "Uw account hoort al bij een andere organisatie. Accounts kunnen niet tussen organisaties worden verplaatst; vraag de afzender om een adres uit te nodigen dat nog niet in gebruik is.",
-            "noEmail": "Uw account heeft geen e-mailadres, dus een uitnodiging die aan een e-mailadres is gekoppeld, kan er niet bij horen.",
-            "expired": "Deze uitnodiging is verlopen. Vraag degene die u uitnodigde om een nieuwe te sturen.",
+            "emailMismatch": "Deze uitnodiging is voor {email}. Je bent ingelogd met een ander account. Log uit en log daarna in met dat adres.",
+            "otherOrganization": "Je account hoort al bij een andere organisatie. Accounts kunnen niet tussen organisaties worden verplaatst; vraag de afzender om een adres uit te nodigen dat nog niet in gebruik is.",
+            "noEmail": "Je account heeft geen e-mailadres, dus een uitnodiging die aan een e-mailadres is gekoppeld, kan er niet bij horen.",
+            "expired": "Deze uitnodiging is verlopen. Vraag degene die je uitnodigde om een nieuwe te sturen.",
             "revoked": "Deze uitnodiging is door de organisatie geannuleerd.",
-            "alreadyAccepted": "Deze uitnodiging is al gebruikt. Was u dat zelf, log dan gewoon in.",
-            "notFound": "We konden deze uitnodiging niet vinden. Kopieer de link opnieuw uit uw e-mail.",
-            "other": "We konden deze uitnodiging niet accepteren. Bent u nog niet ingelogd, gebruik dan een van de opties hieronder."
+            "alreadyAccepted": "Deze uitnodiging is al gebruikt. Was jij dat zelf, log dan gewoon in.",
+            "notFound": "We konden deze uitnodiging niet vinden. Kopieer de link opnieuw uit je e-mail.",
+            "other": "We konden deze uitnodiging niet accepteren. Ben je nog niet ingelogd, gebruik dan een van de opties hieronder."
         }
     },
     "emailAddressVerify": {
         "metaTitle": "E-mailadres bevestigen",
         "title": "Bevestig dit e-mailadres",
-        "intro": "Dit adres is toegevoegd zodat AI-agenten er e-mail vanaf kunnen sturen. Bevestig het alleen als u dit verwachtte.",
+        "intro": "Dit adres is toegevoegd zodat AI-agenten er e-mail vanaf kunnen sturen. Bevestig het alleen als je dit verwachtte.",
         "confirm": "Dit adres bevestigen",
         "confirming": "Bevestigen…",
         "confirmed": "Adres bevestigd. Agenten kunnen er nu e-mail vanaf sturen.",

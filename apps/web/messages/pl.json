@@ -3053,7 +3053,8 @@
                 "openAgent": "Otwórz tego Agenta",
                 "extraRepos": "Także w",
                 "extraReposUpdateError": "Nie udało się zaktualizować dodatkowych repozytoriów",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
             },
             "recurring": {
                 "section": "Cykliczne harmonogramy",
@@ -7651,7 +7652,16 @@
                 "warningsTitle": "Zakończono z ostrzeżeniami",
                 "viewDetails": "Wyświetl szczegóły generowania",
                 "syncErrorLabel": "Błąd synchronizacji",
-                "syncErrorTitle": "Synchronizacja konfiguracji nie powiodła się"
+                "syncErrorTitle": "Synchronizacja konfiguracji nie powiodła się",
+                "actions": {
+                    "configureAi": "Skonfiguruj dostawcę AI",
+                    "connectGithub": "Połącz GitHub",
+                    "updateGit": "Zmień ustawienia Git",
+                    "viewBudgets": "Zobacz zużycie i budżety",
+                    "openPlugins": "Przejdź do wtyczek"
+                },
+                "copy": "Skopiuj błąd",
+                "copied": "Skopiowano!"
             }
         },
         "workList": {
@@ -8805,6 +8815,14 @@
                         "rowErrors": "Błędy w wierszach",
                         "rowError": "<strong>Wiersz {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Eksport",
+                    "exporting": "Eksportowanie…",
+                    "downloadingCsv": "Pobieranie CSV…",
+                    "downloadingExcel": "Pobieranie pliku Excel…",
+                    "failed": "Eksport nie powiódł się",
+                    "failedWith": "Eksport nie powiódł się: {reason}"
                 }
             },
             "generator": {
@@ -10007,7 +10025,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Wczytywanie statusu wdrożenia...",
-                    "openWebsite": "Otwórz stronę"
+                    "openWebsite": "Otwórz stronę",
+                    "states": {
+                        "initializing": {
+                            "title": "Przygotowywanie wdrożenia",
+                            "message": "Trwa przygotowywanie środowiska wdrożenia."
+                        },
+                        "queued": {
+                            "title": "W kolejce",
+                            "message": "Oczekiwanie na rozpoczęcie przepływu pracy wdrożenia."
+                        },
+                        "building": {
+                            "title": "Budowanie",
+                            "message": "Trwa budowanie obrazu kontenera i wysyłanie go do rejestru."
+                        },
+                        "ready": {
+                            "title": "Wdrożono pomyślnie",
+                            "message": "Twoja strona jest już dostępna."
+                        },
+                        "error": {
+                            "title": "Wdrożenie nie powiodło się",
+                            "message": "Przepływ pracy wdrożenia zakończył się błędem. Szczegóły znajdziesz w logach GitHub Actions w repozytorium strony."
+                        },
+                        "canceled": {
+                            "title": "Wdrożenie anulowane",
+                            "message": "Wdrożenie zostało anulowane."
+                        },
+                        "timeout": {
+                            "title": "Przekroczono czas wdrożenia",
+                            "message": "Wdrożenie trwało zbyt długo. Klaster może nadal wprowadzać zmiany."
+                        },
+                        "unknown": {
+                            "title": "Nieznany status",
+                            "message": "Brak ostatnich wdrożeń."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Brak dostawcy wdrożenia",
@@ -10623,7 +10675,9 @@
                         "deleteConfirmInstruction": "Wpisz „{name}”, aby potwierdzić. Tego nie można cofnąć.",
                         "deleteConfirmInput": "Nazwa dokumentu",
                         "deleteCancel": "Anuluj",
-                        "deleteConfirm": "Usuń"
+                        "deleteConfirm": "Usuń",
+                        "duplicateFailed": "Nie udało się zduplikować dokumentu. Spróbuj ponownie.",
+                        "copyFailed": "Nie udało się skopiować do schowka"
                     },
                     "search": {
                         "placeholder": "Szukaj dokumentów w bazie wiedzy…",
@@ -12307,7 +12361,8 @@
                     "showingOrgRepos": "Pokazuję repozytoria dla {org}",
                     "errors": {
                         "fetchFailed": "Nie udało się załadować repozytoriów"
-                    }
+                    },
+                    "noDescription": "Brak opisu"
                 },
                 "chooseMode": {
                     "title": "Wybierz metodę importu",
@@ -15931,7 +15986,12 @@
             "increment": "Zwiększ",
             "decrement": "Zmniejsz",
             "yes": "Tak",
-            "no": "Nie"
+            "no": "Nie",
+            "listLoadFailed": "Nie udało się wczytać tej listy. Spróbuj ponownie.",
+            "noMatches": "Brak wyników dla „{query}”",
+            "nothingToChoose": "Brak opcji do wyboru",
+            "customValue": "Wpisz własną wartość…",
+            "setValue": "Ustaw"
         },
         "theme": {
             "toggle": "Przełącz motyw",
@@ -16057,7 +16117,8 @@
                 "reading": "Odczytywanie pliku…",
                 "truncated": "Pokazano pierwsze {size} tego pliku.",
                 "unreadable": "Nie udało się odczytać tego pliku."
-            }
+            },
+            "dropHint": "Upuść pliki lub folder, aby je załączyć"
         },
         "uploadErrors": {
             "aborted": "Przesyłanie przerwane",

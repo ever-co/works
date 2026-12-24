@@ -327,6 +327,13 @@ function AddChannelWizard({
         return field.placeholder;
     }
 
+    /** Addresses, tokens and numbers read left to right in every language, a translated example does not. */
+    function fieldDirection(field: ProviderField): 'ltr' | undefined {
+        const showsTranslatedExample = Boolean(field.placeholderKey) && !values[field.key];
+        if (showsTranslatedExample) return undefined;
+        return 'ltr';
+    }
+
     function selectProvider(id: string) {
         const next = PROVIDERS.find((p) => p.id === id) ?? PROVIDERS[0];
         setProvider(next);
@@ -410,6 +417,7 @@ function AddChannelWizard({
                         <input
                             className="w-full rounded-md border bg-background px-3 py-2 text-sm"
                             type={field.type === 'url' ? 'text' : field.type}
+                            dir={fieldDirection(field)}
                             value={values[field.key] ?? ''}
                             onChange={(e) => setField(field.key, e.target.value)}
                             placeholder={fieldPlaceholder(field)}

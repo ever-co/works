@@ -3307,7 +3307,8 @@
                 "openAgent": "Open this Agent",
                 "extraRepos": "Also in",
                 "extraReposUpdateError": "Failed to update the extra repositories",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "The message could not be sent. Try again."
             },
             "recurring": {
                 "section": "Recurring schedule",
@@ -8245,7 +8246,16 @@
                 "warningsTitle": "Completed with Warnings",
                 "viewDetails": "View generation details",
                 "syncErrorLabel": "Sync error",
-                "syncErrorTitle": "Config Sync Failed"
+                "syncErrorTitle": "Config Sync Failed",
+                "actions": {
+                    "configureAi": "Configure AI provider",
+                    "connectGithub": "Connect GitHub",
+                    "updateGit": "Update Git settings",
+                    "viewBudgets": "View usage & budgets",
+                    "openPlugins": "Go to plugins"
+                },
+                "copy": "Copy error",
+                "copied": "Copied!"
             }
         },
         "workList": {
@@ -9303,6 +9313,14 @@
                         "rowErrors": "Per-row errors",
                         "rowError": "<strong>Row {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Export",
+                    "exporting": "Exporting…",
+                    "downloadingCsv": "Downloading CSV…",
+                    "downloadingExcel": "Downloading Excel…",
+                    "failed": "Export failed",
+                    "failedWith": "Export failed: {reason}"
                 }
             },
             "generator": {
@@ -10577,7 +10595,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "openWebsite": "Open website",
+                    "states": {
+                        "initializing": {
+                            "title": "Initializing deploy",
+                            "message": "Setting up your deploy environment."
+                        },
+                        "queued": {
+                            "title": "Queued",
+                            "message": "Waiting for the deploy workflow runner to pick up the job."
+                        },
+                        "building": {
+                            "title": "Building",
+                            "message": "Building your container image and pushing to the registry."
+                        },
+                        "ready": {
+                            "title": "Deployed successfully",
+                            "message": "Your website is live."
+                        },
+                        "error": {
+                            "title": "Deploy failed",
+                            "message": "The deploy workflow finished with an error. Check the GitHub Actions logs on the website repository for details."
+                        },
+                        "canceled": {
+                            "title": "Deploy canceled",
+                            "message": "The deploy was canceled."
+                        },
+                        "timeout": {
+                            "title": "Deploy timed out",
+                            "message": "The deploy took too long to finish. The cluster may still be rolling out."
+                        },
+                        "unknown": {
+                            "title": "Status unknown",
+                            "message": "No recent deploy activity yet."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "No Deployment Provider",
@@ -11193,7 +11245,9 @@
                         "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
                         "deleteConfirmInput": "Document name",
                         "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "deleteConfirm": "Delete",
+                        "duplicateFailed": "Couldn't duplicate the document. Try again.",
+                        "copyFailed": "Could not copy to clipboard"
                     },
                     "search": {
                         "placeholder": "Search Knowledge Base documents…",
@@ -12932,7 +12986,8 @@
                     "showingOrgRepos": "Showing repositories for {org}",
                     "errors": {
                         "fetchFailed": "Failed to load repositories"
-                    }
+                    },
+                    "noDescription": "No description"
                 },
                 "chooseMode": {
                     "title": "Choose Import Method",
@@ -16109,7 +16164,12 @@
             "increment": "Increment",
             "decrement": "Decrement",
             "yes": "Yes",
-            "no": "No"
+            "no": "No",
+            "listLoadFailed": "This list could not be loaded. Please try again.",
+            "noMatches": "No matches for “{query}”",
+            "nothingToChoose": "Nothing to choose from",
+            "customValue": "Enter a custom value…",
+            "setValue": "Set"
         },
         "theme": {
             "toggle": "Toggle theme",
@@ -16235,7 +16295,8 @@
                 "reading": "Reading file…",
                 "truncated": "Showing the first {size} of this file.",
                 "unreadable": "Could not read this file."
-            }
+            },
+            "dropHint": "Drop files or a folder to attach"
         },
         "uploadErrors": {
             "aborted": "Upload aborted",

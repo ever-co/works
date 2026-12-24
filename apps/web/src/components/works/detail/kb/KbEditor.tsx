@@ -175,7 +175,8 @@ export function KbEditor({
         const body = readMarkdown(editor);
         if (typeof body !== 'string') {
             setStatus('error');
-            setError('Could not serialize editor content as Markdown.');
+            console.error('Could not serialize the editor content as Markdown.');
+            setError(t('workbench.contextMenu.updateFailed'));
             return;
         }
         if (body === lastSavedBodyRef.current) {
@@ -201,10 +202,10 @@ export function KbEditor({
                 setStatus('saved');
             } else {
                 setStatus('error');
-                setError(result.error ?? 'Failed to save');
+                setError(result.error ?? t('workbench.contextMenu.updateFailed'));
             }
         });
-    }, [editor, doc.id, workId]);
+    }, [editor, doc.id, workId, t]);
 
     // Subscribe to editor updates → arm the autosave debounce.
     useEffect(() => {

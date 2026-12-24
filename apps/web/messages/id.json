@@ -428,7 +428,7 @@
                 },
                 "feature2": {
                     "title": "Penerbitan instan",
-                    "description": "Terapkan ke Vercel dengan satu klik — tidak perlu konfigurasi server."
+                    "description": "Sebarkan ke Vercel dengan satu klik — tidak perlu konfigurasi server."
                 },
                 "feature3": {
                     "title": "Didukung Git",
@@ -443,7 +443,7 @@
             },
             "publish": {
                 "title": "Hidupkan",
-                "description": "Hubungkan Vercel atau GitHub untuk menerapkan Work Anda sebagai situs web publik — tidak perlu konfigurasi hosting.",
+                "description": "Hubungkan Vercel atau GitHub untuk menyebarkan Work Anda sebagai situs web publik — tidak perlu konfigurasi hosting.",
                 "action": "Siapkan penerbitan"
             }
         },
@@ -505,7 +505,7 @@
                     "status": {
                         "title": "Status Autentikasi Perangkat",
                         "fallback": "Mulai atau segarkan autentikasi perangkat untuk plugin ini.",
-                        "backendHint": "Autentikasi perangkat disimpan di ruang kerja backend yang dikelola untuk akun pengguna Anda. Harus diselesaikan dan digunakan pada deployment Ever Works yang sama.",
+                        "backendHint": "Autentikasi perangkat disimpan di ruang kerja backend yang dikelola untuk akun pengguna Anda. Harus diselesaikan dan digunakan pada instalasi Ever Works yang sama.",
                         "deviceCode": "Kode Perangkat",
                         "verificationUrl": "URL Verifikasi"
                     },
@@ -851,8 +851,8 @@
                 "storage-choice": "Penyimpanan Git Anda",
                 "storage-config": "Konfigurasi penyimpanan",
                 "db-choice": "Basis data Anda",
-                "deploy-choice": "Penerapan Anda",
-                "deploy-config": "Konfigurasi penerapan",
+                "deploy-choice": "Penyebaran Anda",
+                "deploy-config": "Konfigurasi penyebaran",
                 "desktop-choice": "Tempat dijalankan",
                 "profile": "Apa pekerjaan Anda?",
                 "roster": "Agen Anda",
@@ -871,12 +871,12 @@
                     "configDescription": "Masuk dengan GitHub agar kami dapat membuat repositori Work Anda."
                 },
                 "db": {
-                    "description": "Di mana basis data Work Anda sebaiknya berada? Ever Works DB dikelola sepenuhnya. Jika memakai basis data Anda sendiri, detail koneksinya dimasukkan di halaman Penerapan setelah Work dibuat.",
+                    "description": "Di mana basis data Work Anda sebaiknya berada? Ever Works DB dikelola sepenuhnya. Jika memakai basis data Anda sendiri, detail koneksinya dimasukkan di halaman Penyebaran setelah Work dibuat.",
                     "configDescription": "Pilih tempat Works Anda menyimpan data: Ever Works DB yang terkelola (satu basis data disiapkan untuk setiap Work) atau server Postgres Anda sendiri."
                 },
                 "deploy": {
-                    "description": "Ke mana Works Anda akan diterapkan?",
-                    "configDescription": "Tambahkan kredensial penerapan. Anda dapat mengubahnya nanti."
+                    "description": "Ke mana Works Anda akan disebarkan?",
+                    "configDescription": "Tambahkan kredensial penyebaran. Anda dapat mengubahnya nanti."
                 },
                 "desktop": {
                     "title": "Tempat Ever Works berjalan",
@@ -941,14 +941,14 @@
                 },
                 "deploy": {
                     "ever-works": {
-                        "description": "Terapkan ke kluster pelanggan Ever Works (maksimal {limit, plural, other {# Work aktif}} per akun).",
-                        "planned": "Segera hadir: penerapan terkelola di kluster pelanggan Ever Works."
+                        "description": "Sebarkan ke kluster pelanggan Ever Works (maksimal {limit, plural, other {# Work aktif}} per akun).",
+                        "planned": "Segera hadir: penyebaran terkelola di kluster pelanggan Ever Works."
                     },
                     "vercel": {
-                        "description": "Terapkan ke tim Vercel Anda sendiri dengan token API Anda."
+                        "description": "Sebarkan ke tim Vercel Anda sendiri dengan token API Anda."
                     },
                     "k8s": {
-                        "description": "Terapkan ke kluster Kubernetes Anda sendiri: tempelkan kubeconfig."
+                        "description": "Sebarkan ke kluster Kubernetes Anda sendiri: tempelkan kubeconfig."
                     }
                 },
                 "desktop": {
@@ -968,12 +968,12 @@
             },
             "welcome": {
                 "title": "Selamat datang di Ever Works",
-                "description": "Ever Works adalah platform terbuka tempat agen AI membangun aplikasi web yang kaya konten dan repositori Git, lalu menerbitkannya sebagai situs online. Buat direktori, situs web, halaman landing, blog, dan daftar awesome, atau melangkah lebih jauh dengan Misi, Agen, Tugas, dan Perusahaan. Semuanya dibuat oleh AI, disimpan di Git, dan diterapkan dengan satu klik. Penyiapan singkat ini menentukan beberapa pilihan bawaan (AI, penyimpanan, penerapan); semuanya dapat Anda ubah nanti dari Pengaturan.",
+                "description": "Ever Works adalah platform terbuka tempat agen AI membangun aplikasi web yang kaya konten dan repositori Git, lalu menerbitkannya sebagai situs online. Buat direktori, situs web, halaman landing, blog, dan daftar awesome, atau melangkah lebih jauh dengan Misi, Agen, Tugas, dan Perusahaan. Semuanya dibuat oleh AI, disimpan di Git, dan disebarkan dengan satu klik. Penyiapan singkat ini menentukan beberapa pilihan bawaan (AI, penyimpanan, penyebaran); semuanya dapat Anda ubah nanti dari Pengaturan.",
                 "buildTitle": "Bangun hampir apa saja",
                 "buildDescription": "Direktori, situs web, halaman landing, blog, dan daftar awesome, ditambah Misi, Agen, Tugas, dan Perusahaan.",
                 "generatedTitle": "Dibuat oleh AI & disimpan di Git",
                 "generatedDescription": "Konten, item, tag, dan kategori dibuat untuk Anda dan disimpan beserta riwayat versinya di repositori Git sungguhan.",
-                "deployTitle": "Penerapan satu klik",
+                "deployTitle": "Penyebaran satu klik",
                 "deployDescription": "Terbitkan ke kluster yang dikelola Ever Works atau gunakan kluster Anda sendiri. Setiap proyek tayang sebagai situs online.",
                 "next": "Inilah langkah berikutnya"
             },
@@ -1029,7 +1029,7 @@
                     "lost": "Pembuatan konten tidak lagi dipantau"
                 },
                 "first": "Semua sudah siap. Tekan tombol di bawah untuk mulai membangun. Pilihan Anda di atas sudah disimpan dan akan dipakai oleh setiap Work baru.",
-                "review": "Pilihan Anda di wizard sudah kami simpan. Tinjau atau ubah sedikit prompt di bawah, lalu mulai buat kontennya: repositori, item, dan penerapan sekaligus.",
+                "review": "Pilihan Anda di wizard sudah kami simpan. Tinjau atau ubah sedikit prompt di bawah, lalu mulai buat kontennya: repositori, item, dan penyebaran sekaligus.",
                 "starting": "Work Anda dan repositorinya sedang dibuat, setelah itu pembuatan konten dimulai. Ikuti prosesnya di bawah.",
                 "generating": "Work Anda sudah ada dan kontennya sedang dibuat. Ikuti prosesnya di bawah, atau buka Work. Pembuatan konten tetap berjalan, apa pun yang Anda pilih.",
                 "generated": "Semua selesai. Membuka Work Anda…",
@@ -1962,7 +1962,7 @@
                     "turnItOff": "Matikan langkah ini",
                     "limitsTitle": "Batas pengiriman",
                     "limitsHint": "Kosongkan kolom untuk mewarisi nilainya. Setelah agen ini memiliki pengaturan sendiri, batas yang tidak ditetapkan di tempat lain memakai angka yang direkomendasikan. 0 berarti tanpa batas untuk agen ini.",
-                    "enforcedOff": "Batas pengiriman dimatikan untuk penerapan ini.",
+                    "enforcedOff": "Batas pengiriman dimatikan untuk instalasi ini.",
                     "pausedUntil": "Dijeda: batas harian tercapai. Pengiriman berlanjut dengan sendirinya pada pukul {time}.",
                     "usage": "{used} dari {cap}",
                     "usageUnlimited": "{used} · tanpa batas",
@@ -1975,7 +1975,7 @@
                         "unconfigured": "belum ada yang dikonfigurasi"
                     },
                     "noLimitsTitle": "Tidak ada batas pengiriman yang dikonfigurasi untuk agen ini",
-                    "noLimitsConfigured": "Tidak ada yang menetapkan batas untuk agen ini: tidak pengaturannya sendiri, organisasinya, maupun penerapan ini. Jadi, agen ini terus mengirim persis seperti sebelumnya, tanpa batas sendiri. Terapkan batas yang direkomendasikan untuk melindunginya: {daily} pengiriman per 24 jam, {perMinute} per menit, {recipients} penerima per 5 menit, dan {perMessage} penerima per pesan.",
+                    "noLimitsConfigured": "Tidak ada yang menetapkan batas untuk agen ini: tidak pengaturannya sendiri, organisasinya, maupun instalasi ini. Jadi, agen ini terus mengirim persis seperti sebelumnya, tanpa batas sendiri. Terapkan batas yang direkomendasikan untuk melindunginya: {daily} pengiriman per 24 jam, {perMinute} per menit, {recipients} penerima per 5 menit, dan {perMessage} penerima per pesan.",
                     "applyRecommended": "Terapkan batas yang direkomendasikan",
                     "recommendedApplied": "Batas yang direkomendasikan telah diterapkan",
                     "notConfigured": "Tanpa batas: belum dikonfigurasi",
@@ -3053,7 +3053,8 @@
                 "openAgent": "Buka Agen ini",
                 "extraRepos": "Juga di",
                 "extraReposUpdateError": "Gagal memperbarui repositori tambahan",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Pesan tidak dapat dikirim. Coba lagi."
             },
             "recurring": {
                 "section": "Jadwal berulang",
@@ -3370,32 +3371,32 @@
                 "build": "Build #{number} dari {shortSha}",
                 "buildUnnumbered": "Build dari {shortSha}",
                 "buildLogs": "Log build",
-                "deployment": "Penerapan #{number}",
-                "deploymentUnnumbered": "Penerapan",
+                "deployment": "Penyebaran #{number}",
+                "deploymentUnnumbered": "Penyebaran",
                 "openBuilds": "Build",
-                "openDeployments": "Penerapan",
+                "openDeployments": "Penyebaran",
                 "liveAt": "Aktif di {url}",
                 "chipMerged": "Digabungkan ✓ · Menunggu build",
                 "chipBuilding": "Build ⟳",
                 "chipBuildFailed": "Build gagal ✗",
-                "chipBuilt": "Build selesai ✓ · Menunggu penerapan",
-                "chipDeploying": "Menerapkan ⟳",
-                "chipDeployFailed": "Penerapan gagal ✗ ({outcome})",
-                "chipDeployFailedPlain": "Penerapan gagal ✗",
+                "chipBuilt": "Build selesai ✓ · Menunggu penyebaran",
+                "chipDeploying": "Menyebarkan ⟳",
+                "chipDeployFailed": "Penyebaran gagal ✗ ({outcome})",
+                "chipDeployFailedPlain": "Penyebaran gagal ✗",
                 "chipLive": "Aktif ✓",
                 "chipLiveWarnings": "Aktif ✓ (dengan peringatan)",
                 "chipCarried": "Aktif ✓ (dengan perubahan berikutnya)",
-                "chipClosed": "Ditutup tanpa penerapan",
+                "chipClosed": "Ditutup tanpa penyebaran",
                 "outcome": {
                     "failed": "gagal",
                     "rolledBack": "dikembalikan",
                     "rollbackFailed": "pengembalian gagal",
                     "liveWithWarnings": "aktif dengan peringatan"
                 },
-                "warnings": "Penerapan melaporkan peringatan. Periksa aplikasi yang aktif.",
-                "notDeployedBranch": "Digabungkan ke {branch}: aplikasi ini tidak menerapkan cabang ini",
-                "deployNow": "Terapkan sekarang",
-                "closeWithoutDeploying": "Tutup tanpa penerapan",
+                "warnings": "Penyebaran melaporkan peringatan. Periksa aplikasi yang aktif.",
+                "notDeployedBranch": "Digabungkan ke {branch}: aplikasi ini tidak menyebarkan cabang ini",
+                "deployNow": "Sebarkan sekarang",
+                "closeWithoutDeploying": "Tutup tanpa penyebaran",
                 "closeAnyway": "Tetap tutup",
                 "closeConfirm": "Tutup Tugas ini meskipun perubahannya belum aktif? Kegagalan ini tetap tercatat.",
                 "keepOpen": "Biarkan terbuka",
@@ -3403,21 +3404,21 @@
                 "createFixTask": "Buat Tugas perbaikan",
                 "followUp": "Tindak lanjut: {slug} {title} ({status})",
                 "followUpRow": "Tindak lanjut: {slug} ({status})",
-                "followUpCancelled": "Tidak diperlukan lagi: penerapan berikutnya yang memuat perubahan ini sudah aktif.",
+                "followUpCancelled": "Tidak diperlukan lagi: penyebaran berikutnya yang memuat perubahan ini sudah aktif.",
                 "tryOnceMore": "Coba sekali lagi",
                 "tryOnceMoreHint": "Tindak lanjut otomatis untuk perubahan ini sudah habis. Buka satu Tugas tindak lanjut lagi?",
                 "followUpOpened": "Tugas tindak lanjut telah dibuka.",
                 "pollingStopped": "Pemeriksaan pembaruan dihentikan. Muat ulang halaman untuk memeriksa lagi.",
                 "ariaBuildSucceeded": "Build berhasil",
-                "ariaDeployFailed": "Penerapan gagal, {outcome}",
+                "ariaDeployFailed": "Penyebaran gagal, {outcome}",
                 "filterLabel": "Pengiriman",
                 "filterAny": "Semua",
                 "filterWaiting": "Menunggu digabungkan",
                 "filterBuilding": "Sedang dibangun",
-                "filterDeploying": "Sedang diterapkan",
+                "filterDeploying": "Sedang disebarkan",
                 "filterLive": "Aktif",
                 "filterFailed": "Gagal",
-                "filterClosed": "Ditutup tanpa penerapan",
+                "filterClosed": "Ditutup tanpa penyebaran",
                 "filterApply": "Terapkan",
                 "errors": {
                     "notClosable": "Perubahan ini tidak dapat ditutup dalam kondisinya saat ini.",
@@ -3425,7 +3426,7 @@
                     "generic": "Tidak berhasil. Coba lagi.",
                     "fixTaskUnavailable": "Tugas perbaikan tidak dapat dibuat untuk perubahan ini saat ini."
                 },
-                "deployNowHint": "Penerapan otomatis nonaktif untuk aplikasi ini, jadi build ini menunggu Anda menerapkannya.",
+                "deployNowHint": "Penyebaran otomatis nonaktif untuk aplikasi ini, jadi build ini menunggu Anda menyebarkannya.",
                 "createFixTaskConfirm": "Buat Tugas untuk memperbaiki kegagalan ini? Jika perubahan ini memiliki Agen, Ever Works langsung mencoba menjalankannya untuk perbaikan (agen yang dijeda atau batas pengeluaran dapat menahannya); eksekusinya ditagihkan ke ruang kerja Anda.",
                 "cancel": "Batal",
                 "creatingFixTask": "Membuat…",
@@ -3522,12 +3523,12 @@
                 "buildFailedUnnumbered": "Build gagal: {reason}.",
                 "buildFailedNoReason": "Build #{number} gagal.",
                 "buildFailedUnnumberedNoReason": "Build gagal.",
-                "deploying": "Sedang diterapkan.",
+                "deploying": "Sedang disebarkan.",
                 "live": "Aktif di {url}.",
                 "liveNoUrl": "Aktif.",
-                "deployFailed": "Penerapan gagal: {outcome}.",
+                "deployFailed": "Penyebaran gagal: {outcome}.",
                 "followUpOpened": "Tugas tindak lanjut {taskSlug} dibuka.",
-                "closedWithoutDeploy": "Ditutup tanpa penerapan.",
+                "closedWithoutDeploy": "Ditutup tanpa penyebaran.",
                 "answerSent": "Dikirim ke @{slug} sebagai jawaban atas pertanyaannya.",
                 "answerSentUnnamed": "Dikirim ke agen sebagai jawaban atas pertanyaannya.",
                 "answerRecorded": "Dicatat sebagai jawaban Anda atas pertanyaan itu, tetapi tidak sampai ke eksekusi mana pun. Lanjutkan eksekusi untuk meneruskan.",
@@ -4594,7 +4595,7 @@
                     "title": "Tips Cepat",
                     "tip1": "Buat Work pertama Anda dengan mengklik tombol 'Buat Work' di dasbor.",
                     "tip2": "Gunakan generator AI untuk mengisi Work Anda secara otomatis dengan item relevan.",
-                    "tip3": "Hubungkan akun GitHub Anda untuk menyinkronkan dan menerapkan Works Anda sebagai repositori.",
+                    "tip3": "Hubungkan akun GitHub Anda untuk menyinkronkan dan menyebarkan Works Anda sebagai repositori.",
                     "tip4": "Tekan ? kapan saja untuk membuka kembali panel Bantuan & Sumber Daya ini."
                 },
                 "shortcuts": {
@@ -4630,10 +4631,10 @@
                     "a1s2": "AI meneliti sumber dan menyusun item, kategori, dan tag.",
                     "a1s3": "Tinjau, lalu edit atau buat ulang apa pun sebelum menerbitkan.",
                     "q2": "Bagaimana cara menghubungkan GitHub?",
-                    "a2": "Hubungkan untuk menyinkronkan dan men-deploy Works Anda sebagai repositori:",
+                    "a2": "Hubungkan untuk menyinkronkan dan menyebarkan Works Anda sebagai repositori:",
                     "a2s1": "Buka Pengaturan → Integrasi dan klik Hubungkan pada GitHub.",
                     "a2s2": "Otorisasi Ever Works dan pilih akun atau organisasi.",
-                    "a2s3": "Pilih repositori untuk disinkronkan atau di-deploy dari Work Anda.",
+                    "a2s3": "Pilih repositori untuk disinkronkan atau disebarkan dari Work Anda.",
                     "q3": "Bisakah saya mengedit item setelah dibuat?",
                     "a3": "Ya — setiap item tetap sepenuhnya dapat diedit:",
                     "a3s1": "Buka item untuk mengedit judul, konten, atau metadatanya.",
@@ -4730,7 +4731,7 @@
             },
             "notInBuild": {
                 "title": "Artikel itu tidak ada di build ini.",
-                "body": "Penerapan ini menjalankan versi {version}. Artikel yang tautannya Anda ikuti mungkin ditambahkan belakangan, atau sudah dihapus.",
+                "body": "Instalasi ini menjalankan versi {version}. Artikel yang tautannya Anda ikuti mungkin ditambahkan belakangan, atau sudah dihapus.",
                 "bodyUnknownVersion": "Artikel yang tautannya Anda ikuti mungkin ditambahkan belakangan, atau sudah dihapus.",
                 "suggestions": "Mungkin maksud Anda?",
                 "browseAll": "Jelajahi semua artikel"
@@ -4767,7 +4768,7 @@
                     "allTypes": "Semua Tipe",
                     "generation": "Generasi",
                     "comparison": "Perbandingan",
-                    "deployment": "Penerapan",
+                    "deployment": "Penyebaran",
                     "appLauncher": "Peluncur Aplikasi",
                     "appFork": "Fork",
                     "appActions": "Alur kerja warisan",
@@ -4980,7 +4981,7 @@
                     "workspaceBackupDeleted": "Cadangan Ruang Kerja Dihapus",
                     "appSpec": "Spesifikasi Aplikasi",
                     "appBuild": "Build Aplikasi",
-                    "appDeploy": "Penerapan Aplikasi",
+                    "appDeploy": "Penyebaran Aplikasi",
                     "appJob": "Job Aplikasi",
                     "appSmoke": "Smoke Test Aplikasi",
                     "appHealth": "Kesehatan Aplikasi",
@@ -5225,7 +5226,7 @@
                 "gitMerged": "<b>{actor}</b> menggabungkan sebuah pull request di {hasSubject, select, yes {{subject}} other {sebuah repositori}}",
                 "externalEventIngested": "<b>{actor}</b> mengirim {hasSubject, select, yes {peristiwa “{subject}”} other {sebuah peristiwa}}",
                 "scheduleExecuted": "<b>{actor}</b> menjalankan pembaruan terjadwal{hasWork, select, yes { untuk “{work}”} other {}}",
-                "deploymentCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan penerapan} in_progress {mulai menerapkan} failed {tidak dapat menerapkan} cancelled {menghentikan penerapan} other {menerapkan}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
+                "deploymentCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan penyebaran} in_progress {mulai menyebarkan} failed {tidak dapat menyebarkan} cancelled {menghentikan penyebaran} other {menyebarkan}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "generationCompleted": "<b>{actor}</b> {status, select, pending {mengantrekan pembuatan isi untuk} in_progress {mulai membuat isi untuk} failed {tidak dapat membuat isi untuk} cancelled {menghentikan pembuatan isi untuk} other {selesai membuat isi untuk}} {hasWork, select, yes {“{work}”} other {sebuah Work}}",
                 "memoryFolderSynced": "<b>{actor}</b> menyinkronkan {hasSubject, select, yes {folder Memory “{subject}”} other {sebuah folder Memory}}",
                 "appSpecNewerAccepted": "<b>{actor}</b> menerima {hasVersion, select, yes {berkas App spec versi {version}} other {berkas App spec yang lebih baru}} sebagaimana terbaca{hasWork, select, yes { untuk “{work}”} other {}}"
@@ -5582,7 +5583,7 @@
             },
             "pluginCategories": {
                 "ai-provider": "Penyedia AI",
-                "deployment": "Deployment",
+                "deployment": "Penyebaran",
                 "search": "Pencarian",
                 "screenshot": "Tangkapan Layar",
                 "content-extractor": "Ekstraktor Konten",
@@ -5941,7 +5942,7 @@
             "billing": {
                 "title": "Penagihan",
                 "subtitle": "Kelola paket, kredit, metode pembayaran, dan faktur Anda.",
-                "disabledNotice": "Penagihan tidak diaktifkan pada penerapan ini. Paket ditampilkan sebagai referensi; semua akun berjalan pada paket Free.",
+                "disabledNotice": "Penagihan tidak diaktifkan pada instalasi ini. Paket ditampilkan sebagai referensi; semua akun berjalan pada paket Free.",
                 "loadError": "Sebagian data penagihan tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
                 "currentPlan": {
                     "title": "Paket saat ini",
@@ -6006,7 +6007,7 @@
                     "presetCredits": "Anda akan menerima {credits} kredit",
                     "customAmount": "Jumlah lain ($)",
                     "comingSoon": "Pembayaran segera hadir",
-                    "comingSoonBody": "Isi ulang dengan kartu belum tersedia pada penerapan ini. Saldo Anda tetap mencatat pemberian kredit dan penggunaan.",
+                    "comingSoonBody": "Isi ulang dengan kartu belum tersedia pada instalasi ini. Saldo Anda tetap mencatat pemberian kredit dan penggunaan.",
                     "packPrice": "{price} sekali bayar",
                     "packBonus": "Bonus +{percent}%",
                     "redirecting": "Mengalihkan…",
@@ -6141,16 +6142,16 @@
                 "licence": {
                     "title": "Lisensi komersial (self-hosted)",
                     "subtitle": "Jalankan Ever Works di infrastruktur Anda sendiri dengan lisensi komersial.",
-                    "explainer": "Lisensi komersial permanen untuk penerapan yang Anda jalankan sendiri. Lisensi ini menghapus kewajiban AGPLv3 untuk instalasi Anda sendiri dan tidak mengubah paket Anda di layanan hosting ini.",
+                    "explainer": "Lisensi komersial permanen untuk instalasi yang Anda jalankan sendiri. Lisensi ini menghapus kewajiban AGPLv3 untuk instalasi tersebut dan tidak mengubah paket Anda di layanan hosting ini.",
                     "buyLifetime": "Beli lisensi seumur hidup: {price}",
-                    "confirmBody": "Anda membeli lisensi permanen sekali bayar untuk penerapan MILIK ANDA SENDIRI. Paket dan kredit Anda di layanan hosting ini tetap persis seperti sekarang.",
+                    "confirmBody": "Anda membeli lisensi permanen sekali bayar untuk instalasi MILIK ANDA SENDIRI. Paket dan kredit Anda di layanan hosting ini tetap persis seperti sekarang.",
                     "confirmCta": "Lanjutkan ke pembayaran",
                     "cancel": "Batal"
                 },
                 "checkoutReturn": {
                     "confirmed": "Pembayaran dikonfirmasi, terima kasih.",
                     "settling": "Pembayaran diterima. Pembayaran masih diproses; halaman ini akan segera menampilkannya.",
-                    "licenceBody": "Lisensi komersial {name} Anda tercatat pada pembayaran ini. Lisensi ini berlaku untuk penerapan yang Anda jalankan sendiri; paket dan kredit Anda di layanan hosting ini tidak berubah."
+                    "licenceBody": "Lisensi komersial {name} Anda tercatat pada pembayaran ini. Lisensi ini berlaku untuk instalasi yang Anda jalankan sendiri; paket dan kredit Anda di layanan hosting ini tidak berubah."
                 }
             },
             "usage": {
@@ -6233,7 +6234,7 @@
                 },
                 "cluster": {
                     "title": "Node kluster Anda",
-                    "description": "Inventaris node langsung dan hanya-baca dari kluster yang Anda konfigurasi sendiri di pengaturan penerapan. Kluster bersama yang dioperasikan platform tidak pernah ditampilkan di sini.",
+                    "description": "Inventaris node langsung dan hanya-baca dari kluster yang Anda konfigurasi sendiri di pengaturan instalasi. Kluster bersama yang dioperasikan platform tidak pernah ditampilkan di sini.",
                     "empty": "Tidak ada kluster yang Anda konfigurasi sendiri yang terhubung, atau node-nya tidak dapat dibaca saat ini.",
                     "roles": "Peran"
                 },
@@ -6431,13 +6432,13 @@
                     "effectiveLabel": "Batas atas yang berlaku",
                     "noCeiling": "Tidak ada",
                     "sourceOwner": "Ditetapkan oleh Anda",
-                    "sourceDefault": "Default penerapan",
+                    "sourceDefault": "Default instalasi",
                     "sourceNone": "Tidak ada batas atas yang dikonfigurasi",
                     "todaySpend": "Pengeluaran hari ini ({day} UTC)",
                     "trippedOn": "Terakhir terpicu",
                     "inputLabel": "Batas atas per hari untuk seluruh fleet (USD)",
                     "inputPlaceholder": "mis. 25.00, kosongkan jika tanpa batas atas",
-                    "hint": "Sen bulat, maksimal {max} per hari. Jika dikosongkan, nilai Anda dihapus dan default penerapan yang berlaku.",
+                    "hint": "Sen bulat, maksimal {max} per hari. Jika dikosongkan, nilai Anda dihapus dan default instalasi yang berlaku.",
                     "save": "Simpan",
                     "clear": "Hapus",
                     "saved": "Batas atas biaya fleet disimpan",
@@ -6445,8 +6446,8 @@
                     "invalid": "Masukkan jumlah dolar positif hingga 100000, atau kosongkan kolom ini",
                     "whichAmount": "Jumlah mana yang Anda maksud?",
                     "nodeTitle": "Batas atas biaya harian untuk node ini",
-                    "nodeHint": "Pengeluaran model yang boleh dilaporkan node ini per hari UTC, dalam USD. Jika terlampaui, node ini dikosongkan selama sisa hari itu; setelah tengah malam UTC node kembali beroperasi dengan sendirinya kecuali Anda menonaktifkannya sendiri. Jika dikosongkan, default penerapan yang diwarisi. Batas atas pada node yang CLI-nya tidak melaporkan harga (Codex) bersifat gagal-tertutup: penyelesaian pertama langsung mengosongkannya.",
-                    "nodeInherit": "Mewarisi default penerapan",
+                    "nodeHint": "Pengeluaran model yang boleh dilaporkan node ini per hari UTC, dalam USD. Jika terlampaui, node ini dikosongkan selama sisa hari itu; setelah tengah malam UTC node kembali beroperasi dengan sendirinya kecuali Anda menonaktifkannya sendiri. Jika dikosongkan, default instalasi yang diwarisi. Batas atas pada node yang CLI-nya tidak melaporkan harga (Codex) bersifat gagal-tertutup: penyelesaian pertama langsung mengosongkannya.",
+                    "nodeInherit": "Mewarisi default instalasi",
                     "nodeTripped": "Dikosongkan oleh batas atas pada {day}",
                     "nodeSaved": "Batas atas biaya node disimpan",
                     "nodeCleared": "Batas atas biaya node dihapus"
@@ -6984,7 +6985,7 @@
             "agentPlugins": {
                 "title": "Plugin agen",
                 "description": "Paket dalam format terbuka Agent Plugins menambahkan keterampilan dan server MCP ke ruang kerja ini. Paket bekerja di klien mana pun yang mendukung standar tersebut.",
-                "disabled": "Dukungan plugin agen dimatikan pada penerapan ini. Operator dapat mengaktifkannya dengan menyetel:",
+                "disabled": "Dukungan plugin agen dimatikan pada instalasi ini. Operator dapat mengaktifkannya dengan menyetel:",
                 "loadFailed": "Tidak dapat memuat paket yang terpasang. Ini masalah koneksi, bukan tanda bahwa tidak ada yang terpasang.",
                 "scanning": "Memindai {roots}",
                 "searchPlaceholder": "Cari paket dan keterampilan",
@@ -7246,7 +7247,7 @@
                 "title": "Ever Platform",
                 "statistics": {
                     "title": "Statistik penggunaan anonim",
-                    "description": "Sekali sehari, instalasi ini dapat mengirim satu laporan kecil bertanda tangan ke Ever Platform berisi hitungan (misalnya berapa banyak Works, agen, dan penerapan yang dimilikinya), fitur yang diaktifkan, versinya, dan cara instalasinya. Laporan ini tidak pernah berisi apa pun yang mengidentifikasi orang atau organisasi.",
+                    "description": "Sekali sehari, instalasi ini dapat mengirim satu laporan kecil bertanda tangan ke Ever Platform berisi hitungan (misalnya berapa banyak Works, agen, dan penyebaran yang dimilikinya), fitur yang diaktifkan, versinya, dan cara instalasinya. Laporan ini tidak pernah berisi apa pun yang mengidentifikasi orang atau organisasi.",
                     "unavailable": "Status statistik penggunaan anonim tidak dapat dibaca saat ini.",
                     "memberOn": "Statistik penggunaan anonim aktif untuk instalasi ini.",
                     "memberOff": "Statistik penggunaan anonim nonaktif untuk instalasi ini.",
@@ -7393,7 +7394,7 @@
                     },
                     "appSync": {
                         "title": "Aplikasi di Ever Platform",
-                        "description": "Untuk organisasi yang mengaktifkannya di app.ever.co, nama, jenis, dan status Works-nya serta tempat Works itu diterapkan ditampilkan di halaman Aplikasi di sana. Konten Work, repositori, agen, anggaran, dan rahasia tidak pernah dikirim.",
+                        "description": "Untuk organisasi yang mengaktifkannya di app.ever.co, nama, jenis, dan status Works-nya serta tempat Works itu disebarkan ditampilkan di halaman Aplikasi di sana. Konten Work, repositori, agen, anggaran, dan rahasia tidak pernah dikirim.",
                         "linksEnabled": "Organisasi yang mengaktifkannya",
                         "pending": "Works yang menunggu dikirim",
                         "failed": "Works yang ditolak",
@@ -7447,7 +7448,7 @@
                 "colEvents": "Peristiwa",
                 "colStatus": "Status",
                 "colActions": "Aksi",
-                "legacyEvents": "Work & penerapan (v1)",
+                "legacyEvents": "Work & penyebaran (v1)",
                 "failedInARow": "{count} kali gagal berturut-turut",
                 "lastDelivery": "Pengiriman terakhir: {when}",
                 "neverDelivered": "Belum pernah dikirim",
@@ -7651,7 +7652,16 @@
                 "warningsTitle": "Selesai dengan Peringatan",
                 "viewDetails": "Lihat detail pembuatan",
                 "syncErrorLabel": "Kesalahan sinkronisasi",
-                "syncErrorTitle": "Sinkronisasi Konfigurasi Gagal"
+                "syncErrorTitle": "Sinkronisasi Konfigurasi Gagal",
+                "actions": {
+                    "configureAi": "Konfigurasikan penyedia AI",
+                    "connectGithub": "Hubungkan GitHub",
+                    "updateGit": "Ubah pengaturan Git",
+                    "viewBudgets": "Lihat penggunaan dan anggaran",
+                    "openPlugins": "Buka plugin"
+                },
+                "copy": "Salin kesalahan",
+                "copied": "Disalin!"
             }
         },
         "workList": {
@@ -7715,7 +7725,7 @@
                     "autoCreate": "Dimulai saat App Work dibuat.",
                     "manual": "Dimulai oleh anggota.",
                     "smokeFailed": "Dimulai karena smoke test gagal setelah sinkronisasi repositori sumber.",
-                    "targetUpdated": "Dimulai karena target penerapan berubah.",
+                    "targetUpdated": "Dimulai karena target penyebaran berubah.",
                     "buildFailed": "Dimulai karena Spesifikasi App yang di-merge gagal di-build atau di-boot."
                 },
                 "status": {
@@ -7842,7 +7852,7 @@
                 "history": "Riwayat",
                 "comparisons": "Perbandingan",
                 "plugins": "Plugin",
-                "deploy": "Penerapan",
+                "deploy": "Penyebaran",
                 "members": "Anggota",
                 "settings": "Pengaturan",
                 "kb": "Memory",
@@ -8315,7 +8325,7 @@
                 "customOverwrite": "Kustom (Timpa)",
                 "yes": "Ya",
                 "no": "Tidak",
-                "deployProvider": "Penyedia Penerapan",
+                "deployProvider": "Penyedia Penyebaran",
                 "notConnected": "Tidak terhubung",
                 "notConfigured": "Tidak dikonfigurasi",
                 "viewSite": "Lihat situs",
@@ -8376,7 +8386,7 @@
                     "all": "Semua",
                     "generation": "Generasi",
                     "items": "Item",
-                    "deployment": "Penerapan",
+                    "deployment": "Penyebaran",
                     "settings": "Pengaturan",
                     "comparisons": "Perbandingan",
                     "communityPr": "PR Komunitas",
@@ -8387,24 +8397,24 @@
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Peristiwa situs yang di-deploy belum tersedia",
-                        "disabled": "Sinkronisasi situs yang di-deploy dinonaktifkan di Pengaturan",
-                        "timeout": "Peristiwa situs yang di-deploy sementara tidak tersedia",
-                        "unauthorized": "Situs yang di-deploy menolak permintaan",
-                        "upstream_5xx": "Situs yang di-deploy saat ini tidak dapat dijangkau",
-                        "network": "Kesalahan jaringan saat menjangkau situs yang di-deploy",
-                        "parse_error": "Respons tak terduga dari situs yang di-deploy"
+                        "not_provisioned": "Peristiwa situs yang disebarkan belum tersedia",
+                        "disabled": "Sinkronisasi situs yang disebarkan dinonaktifkan di Pengaturan",
+                        "timeout": "Peristiwa situs yang disebarkan sementara tidak tersedia",
+                        "unauthorized": "Situs yang disebarkan menolak permintaan",
+                        "upstream_5xx": "Situs yang disebarkan saat ini tidak dapat dijangkau",
+                        "network": "Kesalahan jaringan saat menjangkau situs yang disebarkan",
+                        "parse_error": "Respons tak terduga dari situs yang disebarkan"
                     },
                     "lastSuccess": "Sinkronisasi terakhir yang berhasil: {time}",
-                    "lastSuccessNever": "Belum pernah disinkronkan. Akan dicoba lagi pada deploy berikutnya.",
+                    "lastSuccessNever": "Belum pernah disinkronkan. Akan dicoba lagi pada penyebaran berikutnya.",
                     "action": {
-                        "not_provisioned": "Deploy ulang situs direktori dengan endpoint umpan aktivitas terbaru.",
+                        "not_provisioned": "Sebarkan ulang situs direktori dengan endpoint umpan aktivitas terbaru.",
                         "disabled": "Aktifkan sinkronisasi aktivitas di Pengaturan untuk mengumpulkan peristiwa situs web.",
-                        "timeout": "Coba segarkan lagi, atau periksa situs yang di-deploy jika ini terus terjadi.",
-                        "unauthorized": "Putar rahasia sinkronisasi aktivitas, lalu deploy ulang situs direktori.",
-                        "upstream_5xx": "Periksa log situs yang di-deploy dan coba lagi setelah situs pulih.",
-                        "network": "Periksa URL situs yang di-deploy dan keterjangkauan jaringannya.",
-                        "parse_error": "Deploy ulang situs direktori agar mengembalikan data aktivitas yang diharapkan."
+                        "timeout": "Coba segarkan lagi, atau periksa situs yang disebarkan jika ini terus terjadi.",
+                        "unauthorized": "Putar rahasia sinkronisasi aktivitas, lalu sebarkan ulang situs direktori.",
+                        "upstream_5xx": "Periksa log situs yang disebarkan dan coba lagi setelah situs pulih.",
+                        "network": "Periksa URL situs yang disebarkan dan keterjangkauan jaringannya.",
+                        "parse_error": "Sebarkan ulang situs direktori agar mengembalikan data aktivitas yang diharapkan."
                     }
                 },
                 "sync": {
@@ -8805,6 +8815,14 @@
                         "rowErrors": "Kesalahan per baris",
                         "rowError": "<strong>Baris {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Ekspor",
+                    "exporting": "Mengekspor…",
+                    "downloadingCsv": "Mengunduh CSV…",
+                    "downloadingExcel": "Mengunduh Excel…",
+                    "failed": "Ekspor gagal",
+                    "failedWith": "Ekspor gagal: {reason}"
                 }
             },
             "generator": {
@@ -9135,8 +9153,8 @@
                     "statusMeta": "Commit {sha} · Dicek {ago}",
                     "statusWarnings": "Spesifikasi App valid, dengan {count, plural, =1 {1 peringatan} other {# peringatan}}.",
                     "statusInvalid": "Spesifikasi App di {branch} memiliki {count, plural, =1 {1 kesalahan} other {# kesalahan}}.",
-                    "statusInvalidRunning": "Masih menjalankan spesifikasi valid terakhir dari commit {sha}. Tidak ada yang baru dibangun atau dideploy hingga kesalahan diperbaiki.",
-                    "statusInvalidNothing": "Tidak ada yang dapat dibangun atau dideploy hingga kesalahan diperbaiki.",
+                    "statusInvalidRunning": "Masih menjalankan spesifikasi valid terakhir dari commit {sha}. Tidak ada yang baru dibangun atau disebarkan hingga kesalahan diperbaiki.",
+                    "statusInvalidNothing": "Tidak ada yang dapat dibangun atau disebarkan hingga kesalahan diperbaiki.",
                     "statusMissing": "Belum ada Spesifikasi App.",
                     "statusMissingBody": "Terapkan Blueprint atau biarkan App Provisioner menulisnya.",
                     "statusUnreadable": "Kami tidak dapat membaca .works/works.yml dari {branch}.",
@@ -9455,7 +9473,7 @@
                 "deleteMarkdownRepository": "Hapus repositori markdown",
                 "deleteMarkdownRepositoryDescription": "Hapus repositori markdown yang berisi README",
                 "deleteWebsiteRepository": "Hapus repositori Work",
-                "deleteWebsiteRepositoryDescription": "Hapus repositori Work yang dideploy",
+                "deleteWebsiteRepositoryDescription": "Hapus repositori Work yang disebarkan",
                 "deleteAppWorkloadsNote": "Aplikasi dihentikan dan dihapus dari {target}. Data yang tersimpan tetap ada kecuali Anda memilih sebaliknya.",
                 "deleteAppStoredData": "Hapus juga data yang tersimpan",
                 "deleteAppStoredDataHelper": "Menghapus volume dan database aplikasi. Tindakan ini tidak dapat dibatalkan.",
@@ -9473,9 +9491,9 @@
                 "deleteAppPreviewTitle": "Apa yang terjadi pada aplikasi yang sedang berjalan",
                 "deleteAppPreviewLoading": "Memeriksa apa yang sedang berjalan…",
                 "deleteAppPreviewUnavailable": "Apa yang sedang berjalan tidak dapat diperiksa saat ini. Jika penghapusan aplikasi tidak dapat dimulai, tidak ada yang dihapus. Jika penghapusan dimulai tetapi gagal, Work tetap dihapus dan aplikasi mungkin tetap berjalan.",
-                "deleteAppPreviewNothingDeployed": "Tidak ada yang diterapkan, jadi tidak ada yang perlu dihapus dari kluster.",
+                "deleteAppPreviewNothingDeployed": "Tidak ada yang disebarkan, jadi tidak ada yang perlu dihapus dari kluster.",
                 "deleteAppPreviewDeleting": "Penghapusan sudah berlangsung. Menghapus lagi akan memeriksanya kembali.",
-                "deleteAppPreviewDeployInProgress": "Sebuah Penerapan sedang berjalan. Batalkan dari tab \"Penerapan\", atau tunggu hingga selesai, sebelum menghapus.",
+                "deleteAppPreviewDeployInProgress": "Sebuah Penyebaran sedang berjalan. Batalkan dari tab \"Penyebaran\", atau tunggu hingga selesai, sebelum menghapus.",
                 "deleteAppPreviewRemoves": "Dihapus dari {target}",
                 "deleteAppPreviewKeeps": "Tetap ada kecuali Anda juga menghapus data yang tersimpan",
                 "deleteAppPreviewDestroysWithData": "Ikut dihapus, beserta datanya",
@@ -9498,15 +9516,15 @@
                 "updateSuccess": "Pengaturan berhasil diperbarui",
                 "updateFailed": "Gagal memperbarui pengaturan",
                 "deployProvider": {
-                    "title": "Penyedia Deploy",
-                    "description": "Pilih tempat untuk deploy Work Anda",
+                    "title": "Penyedia Penyebaran",
+                    "description": "Pilih tempat untuk menyebarkan Work Anda",
                     "configure": "Konfigurasi",
-                    "ready": "Siap untuk deploy",
+                    "ready": "Siap disebarkan",
                     "notConfigured": "Belum dikonfigurasi",
-                    "deployed": "Telah Dideploy",
+                    "deployed": "Telah Disebarkan",
                     "viewSite": "Lihat situs",
-                    "updateSuccess": "Penyedia deploy berhasil diperbarui",
-                    "updateFailed": "Gagal memperbarui penyedia deploy"
+                    "updateSuccess": "Penyedia penyebaran berhasil diperbarui",
+                    "updateFailed": "Gagal memperbarui penyedia penyebaran"
                 },
                 "visibilityUpdateFailed": "Gagal memperbarui visibilitas repositori",
                 "visibilityUpdated": "{name} sekarang {visibility}",
@@ -9699,17 +9717,17 @@
                 },
                 "activitySync": {
                     "title": "Sinkronisasi Umpan Aktivitas",
-                    "subtitle": "Pilih cara platform mengetahui peristiwa pengguna dari situs direktori ini yang sudah di-deploy (pendaftaran, pengiriman item, laporan).",
+                    "subtitle": "Pilih cara platform mengetahui peristiwa pengguna dari situs direktori ini yang sudah disebarkan (pendaftaran, pengiriman item, laporan).",
                     "defaultBadge": "default",
                     "modeLegend": "Metode pengiriman sinkronisasi Umpan Aktivitas",
                     "modes": {
                         "pull": {
                             "label": "Tarik",
-                            "description": "Platform mengambil data dari situs yang di-deploy sesuai kebutuhan menggunakan rahasia HMAC per Work. Template harus menyediakan endpoint `/_platform/events`."
+                            "description": "Platform mengambil data dari situs yang disebarkan sesuai kebutuhan menggunakan rahasia HMAC per Work. Template harus menyediakan endpoint `/_platform/events`."
                         },
                         "push": {
                             "label": "Dorong",
-                            "description": "Situs yang di-deploy mengirim setiap peristiwa ke platform melalui POST dengan bearer token bersama. Keterikatan lebih longgar: template cukup menjalankan empat panggilan fetch."
+                            "description": "Situs yang disebarkan mengirim setiap peristiwa ke platform melalui POST dengan bearer token bersama. Keterikatan lebih longgar: template cukup menjalankan empat panggilan fetch."
                         },
                         "disabled": {
                             "label": "Nonaktif",
@@ -9720,11 +9738,11 @@
                     "modeUpdateFailed": "Gagal memperbarui mode sinkronisasi",
                     "rotate": {
                         "label": "Putar rahasia sinkronisasi",
-                        "description": "Membuat rahasia HMAC baru. Situs yang di-deploy baru memakai nilai baru setelah deploy berikutnya, jadi deploy ulang diperlukan.",
+                        "description": "Membuat rahasia HMAC baru. Situs yang disebarkan baru memakai nilai baru setelah penyebaran berikutnya, jadi perlu disebarkan ulang.",
                         "action": "Putar rahasia"
                     },
-                    "rotateConfirm": "Putar rahasia sinkronisasi Umpan Aktivitas? Situs yang di-deploy akan gagal sampai Anda memicu deploy ulang.",
-                    "rotateSuccess": "Rahasia diputar. Deploy ulang direktori ini untuk menerapkannya.",
+                    "rotateConfirm": "Putar rahasia sinkronisasi Umpan Aktivitas? Situs yang disebarkan akan gagal sampai Anda memicu penyebaran ulang.",
+                    "rotateSuccess": "Rahasia diputar. Sebarkan ulang direktori ini agar nilai baru berlaku.",
                     "rotateFailed": "Gagal memutar rahasia sinkronisasi",
                     "status": {
                         "lastSuccess": "Penarikan terakhir yang berhasil: {time}",
@@ -9916,7 +9934,7 @@
                     "unsupported": "Template situs web yang dipilih tidak mendukung chat direktori.",
                     "retry": "Coba lagi",
                     "save": "Simpan pengaturan chat",
-                    "saved": "Pengaturan chat disimpan. Perubahan muncul saat direktori diperbarui atau di-deploy ulang.",
+                    "saved": "Pengaturan chat disimpan. Perubahan muncul saat direktori diperbarui atau disebarkan ulang.",
                     "saveFailed": "Tidak dapat menyimpan pengaturan chat. Periksa koneksi lalu coba lagi."
                 },
                 "qualityGates": {
@@ -10007,7 +10025,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Memuat status penyebaran...",
-                    "openWebsite": "Buka situs web"
+                    "openWebsite": "Buka situs web",
+                    "states": {
+                        "initializing": {
+                            "title": "Menyiapkan penyebaran",
+                            "message": "Menyiapkan lingkungan penyebaran."
+                        },
+                        "queued": {
+                            "title": "Dalam antrean",
+                            "message": "Menunggu alur kerja penyebaran dimulai."
+                        },
+                        "building": {
+                            "title": "Sedang dibangun",
+                            "message": "Membangun image kontainer dan mengunggahnya ke registry."
+                        },
+                        "ready": {
+                            "title": "Berhasil disebarkan",
+                            "message": "Situs web Anda sudah aktif."
+                        },
+                        "error": {
+                            "title": "Penyebaran gagal",
+                            "message": "Alur kerja penyebaran berakhir dengan kesalahan. Lihat log GitHub Actions di repositori situs web untuk detailnya."
+                        },
+                        "canceled": {
+                            "title": "Penyebaran dibatalkan",
+                            "message": "Penyebaran dibatalkan."
+                        },
+                        "timeout": {
+                            "title": "Waktu penyebaran habis",
+                            "message": "Penyebaran memakan waktu terlalu lama. Klaster mungkin masih memprosesnya."
+                        },
+                        "unknown": {
+                            "title": "Status tidak diketahui",
+                            "message": "Belum ada penyebaran terbaru."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Tidak Ada Penyedia Penyebaran",
@@ -10040,15 +10092,15 @@
                         "description": "Sebarkan repositori Work Anda.",
                         "deployButton": "Sebarkan ke {provider}",
                         "unknownProvider": "Penyedia",
-                        "deployingButton": "Menyusun...",
-                        "deployingStateButton": "Menyusun ({state})...",
+                        "deployingButton": "Menyebarkan...",
+                        "deployingStateButton": "Menyebarkan ({state})...",
                         "successMessage": "Situs web Anda telah berhasil disebarkan!",
                         "teamSelection": {
                             "title": "Pilih Tim",
                             "description": "Pilih tim untuk menyebarkan Work ini.",
                             "label": "Tim",
                             "placeholder": "Pilih tim",
-                            "confirmButton": "Sebarkan ke tim",
+                            "confirmButton": "Sebarkan ke tim terpilih",
                             "cancelButton": "Batal"
                         }
                     },
@@ -10107,7 +10159,7 @@
                         "githubRequired": "Koneksi GitHub diperlukan. Harap hubungkan akun GitHub Anda di Pengaturan untuk mengaktifkan pembaruan otomatis"
                     },
                     "configDialog": {
-                        "title": "Konfigurasi Sebelum Sebarkan",
+                        "title": "Konfigurasikan Sebelum Menyebarkan",
                         "description": "Tinjau dan sesuaikan pengaturan situs web Anda sebelum penyebaran",
                         "siteName": "Nama Situs",
                         "siteNamePlaceholder": "Work Saya",
@@ -10129,7 +10181,7 @@
                 },
                 "domains": {
                     "title": "Domain Kustom",
-                    "description": "Tambahkan domain kustom ke situs web yang disebarkan Anda.",
+                    "description": "Tambahkan domain kustom ke situs web Anda yang telah disebarkan.",
                     "placeholder": "example.com",
                     "addButton": "Tambah",
                     "loading": "Memuat domain...",
@@ -10197,8 +10249,8 @@
                     "title": "Database & lingkungan",
                     "loading": "Memuat…",
                     "loadFailed": "Lingkungan runtime tidak dapat dimuat",
-                    "switchedToShared": "Beralih ke Ever Works DB. Deploy ulang untuk menerapkannya ke situs aktif.",
-                    "saved": "DATABASE_URL disimpan. Deploy ulang untuk menerapkannya ke situs aktif.",
+                    "switchedToShared": "Beralih ke Ever Works DB. Sebarkan ulang untuk menerapkannya ke situs aktif.",
+                    "saved": "DATABASE_URL disimpan. Sebarkan ulang untuk menerapkannya ke situs aktif.",
                     "saveFailed": "Pengaturan database tidak dapat disimpan",
                     "testSucceeded": "Koneksi berhasil.",
                     "testFailed": "Koneksi gagal.",
@@ -10213,7 +10265,7 @@
                     "notConfigured": "Belum dikonfigurasi. Fitur yang membutuhkan database (login, kiriman, favorit) tidak tersedia di situs ini sampai nilainya ditetapkan.",
                     "testButton": "Uji",
                     "saveButton": "Simpan",
-                    "hint": "Diterapkan pada deploy berikutnya. Disimpan terenkripsi, ditampilkan tersamar.",
+                    "hint": "Diterapkan pada penyebaran berikutnya. Disimpan terenkripsi, ditampilkan tersamar.",
                     "managedTitle": "Dikelola oleh Ever Works",
                     "managedNote": "Dibuat otomatis oleh platform dan tidak dapat diedit."
                 }
@@ -10623,7 +10675,9 @@
                         "deleteConfirmInstruction": "Ketik \"{name}\" untuk mengonfirmasi. Tindakan ini tidak dapat dibatalkan.",
                         "deleteConfirmInput": "Nama dokumen",
                         "deleteCancel": "Batal",
-                        "deleteConfirm": "Hapus"
+                        "deleteConfirm": "Hapus",
+                        "duplicateFailed": "Tidak dapat menduplikat dokumen. Coba lagi.",
+                        "copyFailed": "Tidak dapat menyalin ke papan klip"
                     },
                     "search": {
                         "placeholder": "Cari dokumen Basis Pengetahuan…",
@@ -10858,7 +10912,7 @@
                     "blueprint": "Blueprint: {id}",
                     "unavailable": "Detail App tidak dapat dimuat saat ini.",
                     "builds": "Build",
-                    "deploy": "Penerapan",
+                    "deploy": "Penyebaran",
                     "upstreamTab": "Repositori sumber",
                     "blueprintLabel": "Blueprint"
                 },
@@ -10904,8 +10958,8 @@
                 "cancel": "Batal",
                 "cancelling": "Membatalkan…",
                 "viewerDisabled": "Anda memerlukan akses edit untuk melakukan ini.",
-                "deployable": "Dapat diterapkan",
-                "notDeployableLine": "Tidak dapat diterapkan — {reason}",
+                "deployable": "Dapat disebarkan",
+                "notDeployableLine": "Tidak dapat disebarkan — {reason}",
                 "pagination": "Menampilkan {start}–{end} dari {total}",
                 "listLabel": "Build App Work ini",
                 "openDetails": "Buka build #{number}",
@@ -11003,7 +11057,7 @@
                     },
                     "digestMismatch": {
                         "title": "Image yang di-push tidak dapat dikonfirmasi",
-                        "suggestion": "Registri melaporkan image yang berbeda dari yang dilaporkan build. Build ulang; tidak ada yang belum dikonfirmasi yang akan diterapkan."
+                        "suggestion": "Registri melaporkan image yang berbeda dari yang dilaporkan build. Build ulang; tidak ada yang belum dikonfirmasi yang akan disebarkan."
                     },
                     "verificationFailed": {
                         "title": "Aplikasi tidak lolos smoke test",
@@ -11041,7 +11095,7 @@
                     "durationValue": "{duration} (dalam antrean {queued})",
                     "image": "Image",
                     "tags": "Tag",
-                    "deployable": "Dapat diterapkan",
+                    "deployable": "Dapat disebarkan",
                     "yes": "Ya",
                     "buildValues": "Nilai build",
                     "buildValuesValue": "{count, plural, =1 {1 disinkronkan} other {# disinkronkan}}: {names}",
@@ -11112,9 +11166,9 @@
                 "overview": {
                     "title": "Build terbaru",
                     "line": "{status} · {branch} · {sha} · {duration}",
-                    "deployableSame": "Build yang dapat diterapkan: commit ini",
-                    "deployableOther": "Build yang dapat diterapkan: {sha}",
-                    "noDeployable": "Belum ada build yang dapat diterapkan",
+                    "deployableSame": "Build yang dapat disebarkan: commit ini",
+                    "deployableOther": "Build yang dapat disebarkan: {sha}",
+                    "noDeployable": "Belum ada build yang dapat disebarkan",
                     "open": "Buka Build"
                 },
                 "settings": {
@@ -11819,7 +11873,7 @@
                     "deleteInProgress": "Data dependensi ini sedang dihapus.",
                     "notGenerated": "Nilai tersebut tidak dihasilkan secara otomatis, jadi tidak ada yang perlu dirotasi.",
                     "notAppWork": "Work ini bukan aplikasi.",
-                    "targetNone": "Aplikasi ini belum diatur untuk diterapkan di mana pun. Pilih target penerapan untuk menyediakan dependensinya.",
+                    "targetNone": "Aplikasi ini belum diatur untuk disebarkan di mana pun. Pilih target penyebaran untuk menyediakan dependensinya.",
                     "targetNotChecked": "Kluster Anda belum lolos pemeriksaan. Periksa koneksi, lalu coba lagi."
                 }
             },
@@ -11865,7 +11919,7 @@
                 "directory": "Situs direktori terkurasi dengan pencarian, filter, dan data item terstruktur.",
                 "awesome-repo": "Repositori awesome-list: indeks Markdown, tautan berkategori, dan metadata yang dapat diperbarui.",
                 "knowledge-base": "Pusat bantuan berisi panduan dan artikel referensi, dikelompokkan dalam beberapa bagian.",
-                "repo": "Repositori kode yang sudah ada sebagai Work: Tugas, Sasaran, dan eksekusi Fleet terhubung ke repositori ini. Tidak ada yang dibuat atau dideploy.",
+                "repo": "Repositori kode yang sudah ada sebagai Work: Tugas, Sasaran, dan eksekusi Fleet terhubung ke repositori ini. Tidak ada yang dibuat atau disebarkan.",
                 "company": "Daftarkan entitas baru. Entitas ini menjadi Organisasi di akun Anda.",
                 "app": "Jalankan dan kembangkan repositori GitHub apa pun — tautkan atau fork, lalu pilih tempat menjalankannya.",
                 "store": "Katalog produk: produk dengan harga, kategori, dan tag, masing-masing tertaut ke halamannya sendiri. Belum ada checkout."
@@ -11891,7 +11945,7 @@
                 },
                 "manual": {
                     "title": "Buat Work Secara Manual",
-                    "subtitle": "Konfigurasikan setiap langkah sendiri: penyedia, template, item, dan deploy.",
+                    "subtitle": "Konfigurasikan setiap langkah sendiri: penyedia, template, item, dan penyebaran.",
                     "cta": "Konfigurasi sekarang"
                 },
                 "import": {
@@ -12001,14 +12055,14 @@
             "backToOptions": "Kembali ke opsi",
             "sidebar": {
                 "selectedProvider": "Penyedia Git",
-                "selectedDeployProvider": "Penyedia Deploy"
+                "selectedDeployProvider": "Penyedia Penyebaran"
             },
             "deployProvider": {
-                "title": "Penyedia Deploy",
-                "description": "Pilih tempat untuk men-deploy Work Anda",
-                "noProviders": "Tidak ada penyedia deploy yang tersedia",
+                "title": "Penyedia Penyebaran",
+                "description": "Pilih tempat untuk menyebarkan Work Anda",
+                "noProviders": "Tidak ada penyedia penyebaran yang tersedia",
                 "notConfigured": "Belum dikonfigurasi",
-                "configured": "Siap untuk deploy",
+                "configured": "Siap disebarkan",
                 "configureLink": "Konfigurasi"
             },
             "organizationSelector": {
@@ -12115,7 +12169,7 @@
             },
             "repo": {
                 "formTitle": "Work Baru — Repositori",
-                "formSubtitle": "Daftarkan repositori kode yang sudah ada sebagai Work. Tidak ada yang dibuat atau dideploy: Tugas, Sasaran, dan eksekusi Fleet cukup berjalan di repositori tersebut.",
+                "formSubtitle": "Daftarkan repositori kode yang sudah ada sebagai Work. Tidak ada yang dibuat atau disebarkan: Tugas, Sasaran, dan eksekusi Fleet cukup berjalan di repositori tersebut.",
                 "urlLabel": "URL Repositori",
                 "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Repositori GitHub yang dapat Anda akses. Repositori ini menjadi repositori data Work apa adanya.",
@@ -12131,7 +12185,7 @@
                 "success": "Repositori terdaftar sebagai Work",
                 "createFailed": "Gagal mendaftarkan repositori",
                 "noteTitle": "Catatan:",
-                "noteText": "Tidak ada template situs, repositori penyedia, atau deployment yang dibuat untuk Work Repositori. Hubungkan penyedia Git yang menghosting repositori agar agen dapat mengkloningnya."
+                "noteText": "Tidak ada template situs, repositori penyedia, atau penyebaran yang dibuat untuk Work Repositori. Hubungkan penyedia Git yang menghosting repositori agar agen dapat mengkloningnya."
             },
             "manual": {
                 "title": "Buat Secara Manual",
@@ -12307,7 +12361,8 @@
                     "showingOrgRepos": "Menampilkan repositori untuk {org}",
                     "errors": {
                         "fetchFailed": "Gagal memuat repositori"
-                    }
+                    },
+                    "noDescription": "Tidak ada deskripsi"
                 },
                 "chooseMode": {
                     "title": "Pilih Metode Impor",
@@ -12388,7 +12443,7 @@
                 "directory": "Situs direktori terkurasi dengan pencarian, filter, dan data item terstruktur.",
                 "awesome-repo": "Repositori awesome-list: indeks Markdown, tautan berkategori, dan metadata yang dapat diperbarui.",
                 "knowledge-base": "Pusat bantuan berisi panduan dan artikel referensi, dikelompokkan dalam beberapa bagian.",
-                "repo": "Repositori kode yang sudah ada sebagai Work: Tugas, Sasaran, dan eksekusi Fleet terhubung ke repositori ini. Tidak ada yang dibuat atau dideploy.",
+                "repo": "Repositori kode yang sudah ada sebagai Work: Tugas, Sasaran, dan eksekusi Fleet terhubung ke repositori ini. Tidak ada yang dibuat atau disebarkan.",
                 "app": "Jalankan dan kembangkan repositori GitHub apa pun — tautkan atau fork, lalu pilih tempat menjalankannya.",
                 "store": "Katalog produk: produk dengan harga, kategori, dan tag, masing-masing tertaut ke halamannya sendiri. Belum ada checkout."
             },
@@ -12454,7 +12509,7 @@
                     "green": "Hosting diizinkan",
                     "amber": "Kluster Anda, setelah Anda menyatakan lisensinya",
                     "red": "Kluster Anda, setelah Anda menyatakan lisensinya",
-                    "unknown": "Lisensi tidak diketahui — Anda akan menyatakannya sebelum penerapan"
+                    "unknown": "Lisensi tidak diketahui — Anda akan menyatakannya sebelum penyebaran"
                 },
                 "blueprintBadge": {
                     "verified": "Blueprint terverifikasi",
@@ -12506,12 +12561,12 @@
                 "deployTargetTitle": "Di mana aplikasi ini harus berjalan?",
                 "deployTargets": {
                     "none": {
-                        "title": "Tidak ada — jangan terapkan dulu",
+                        "title": "Tidak ada — jangan sebarkan dulu",
                         "description": "Anda dapat memilih target nanti."
                     },
                     "your-cluster": {
                         "title": "Kluster Anda",
-                        "description": "Jalankan di kluster Kubernetes milik Anda sendiri. Anda akan menambahkan koneksinya di tab Penerapan."
+                        "description": "Jalankan di kluster Kubernetes milik Anda sendiri. Anda akan menambahkan koneksinya di tab Penyebaran."
                     },
                     "ever-works-apps": {
                         "title": "Ever Works Apps",
@@ -12558,7 +12613,7 @@
                     "create_in_progress": "App Work ini sudah dalam proses pembuatan.",
                     "rate_limited": "GitHub sedang membatasi laju akun Anda. Coba lagi pada {time}.",
                     "managed_hosting_unavailable": "Segera hadir — hosting terkelola untuk aplikasi belum dibuka.",
-                    "cluster_target_unavailable": "Belum ada opsi penerapan terpasang yang dapat menjalankan aplikasi.",
+                    "cluster_target_unavailable": "Belum ada opsi penyebaran terpasang yang dapat menjalankan aplikasi.",
                     "app_works_disabled": "App Works tidak tersedia di instans ini.",
                     "blueprint_mismatch": "Blueprint untuk repositori ini telah berubah. Periksa repositori lagi."
                 },
@@ -13407,7 +13462,7 @@
                 "stepRun": "Eksekusi",
                 "stepPullRequest": "Pull Request",
                 "stepBuild": "Build",
-                "stepDeployment": "Penerapan",
+                "stepDeployment": "Penyebaran",
                 "stepLive": "Aktif",
                 "stateDone": "{step}: selesai",
                 "stateActive": "{step}: berjalan",
@@ -13533,7 +13588,7 @@
                     "domains": "Domain kustom",
                     "catalogSkills": "Keterampilan di katalog",
                     "spend": "Pengeluaran",
-                    "deployments": "Penerapan"
+                    "deployments": "Penyebaran"
                 },
                 "labels": {
                     "totalSpend": "Total pengeluaran",
@@ -13583,7 +13638,7 @@
                     "received": "Diterima",
                     "scheduled": "Dijadwalkan",
                     "initializing": "Menyiapkan",
-                    "deploying": "Sedang diterapkan",
+                    "deploying": "Sedang disebarkan",
                     "verifying": "Memverifikasi",
                     "timeout": "Waktu habis",
                     "rolled_back": "Dikembalikan",
@@ -13592,7 +13647,7 @@
                     "registered": "Terdaftar",
                     "missing_requirements": "Persyaratan belum terpenuhi",
                     "system": "Sistem",
-                    "no_template": "Tanpa templat",
+                    "no_template": "Tanpa template",
                     "unknown": "Tidak diketahui"
                 },
                 "domainTypes": {
@@ -13624,7 +13679,7 @@
                     "byEnabled": "menurut status aktif",
                     "byRead": "menurut status baca",
                     "byDomainType": "menurut bidang",
-                    "byDeployProvider": "menurut penyedia penerapan",
+                    "byDeployProvider": "menurut penyedia penyebaran",
                     "byTemplate": "menurut template situs web",
                     "byTag": "menurut tag",
                     "byPlugin": "menurut plugin",
@@ -13697,7 +13752,7 @@
                 "data-source": "Sumber Data",
                 "pipeline": "Pipeline",
                 "code-edit": "Pengeditan Kode",
-                "deployment": "Deployment",
+                "deployment": "Penyebaran",
                 "git-provider": "Git",
                 "storage": "Penyimpanan",
                 "put-object": "Unggah Objek",
@@ -13789,7 +13844,7 @@
                 "clusterIngressClassEmpty": "Tidak ada ingress controller yang terdeteksi. Pasang ingress-nginx, Traefik, atau controller lain di kluster Anda, lalu simpan lagi untuk menyegarkan daftar ini.",
                 "githubPackagesOAuthConnect": "Beri otorisasi dengan GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "Gagal memulai otorisasi GitHub. Coba lagi atau tempelkan PAT secara manual.",
-                "githubPackagesTokenTooBroad": "Token ini juga memuat {scopes}, jadi penerapan tidak lagi menggunakannya. Beri otorisasi dengan GitHub lagi untuk menggantinya dengan token hanya-baca.",
+                "githubPackagesTokenTooBroad": "Token ini juga memuat {scopes}, jadi penyebaran tidak lagi menggunakannya. Beri otorisasi dengan GitHub lagi untuk menggantinya dengan token hanya-baca.",
                 "githubConnectHint": "Hubungkan akun GitHub dari dasbor sebelum mengonfigurasi plugin ini.",
                 "personalAccount": "(pribadi)",
                 "organizations": "Organisasi",
@@ -13819,7 +13874,7 @@
                 "pending": "Menunggu",
                 "notConnected": "Tidak terhubung",
                 "description": "Hubungkan {plugin} untuk pengguna Ever Works ini dengan alur kode perangkat.",
-                "backendHint": "Otentikasi ini disimpan di ruang kerja backend terkelola untuk akun pengguna Anda dan hanya dapat digunakan dari penyebaran Ever Works ini.",
+                "backendHint": "Otentikasi ini disimpan di ruang kerja backend terkelola untuk akun pengguna Anda dan hanya dapat digunakan dari instalasi Ever Works ini.",
                 "deviceCode": "Kode Perangkat",
                 "verificationUrl": "URL Verifikasi",
                 "start": "Mulai",
@@ -13968,7 +14023,7 @@
                 "branchHelp": "Biarkan kosong untuk menggunakan main sebagai default.",
                 "betaBranchLabel": "Cabang beta",
                 "betaBranchPlaceholder": "beta",
-                "betaBranchHelp": "Opsional. Cabang yang digunakan untuk deployment beta.",
+                "betaBranchHelp": "Opsional. Cabang yang digunakan untuk penyebaran beta.",
                 "cancel": "Batal",
                 "submit": "Simpan template",
                 "saveChanges": "Simpan perubahan"
@@ -14524,7 +14579,7 @@
             "createDescription": "Anda mendapat URL webhook bertanda tangan dan rahasia. Sistem eksternal mengirim POST untuk membuat Tugas.",
             "form": {
                 "name": "Nama",
-                "namePlaceholder": "Notifikasi deploy",
+                "namePlaceholder": "Notifikasi penyebaran",
                 "description": "Deskripsi",
                 "descriptionPlaceholder": "Apa yang memicu ini?",
                 "taskTitle": "Template judul tugas",
@@ -14598,7 +14653,7 @@
             },
             "form": {
                 "name": "Nama",
-                "namePlaceholder": "Notifikasi deploy",
+                "namePlaceholder": "Notifikasi penyebaran",
                 "description": "Deskripsi",
                 "descriptionPlaceholder": "Apa yang memicu ini?",
                 "source": "Sumber",
@@ -15728,7 +15783,7 @@
             "items": "Item",
             "generator": "Worker",
             "settings": "Pengaturan",
-            "deploy": "Penerapan",
+            "deploy": "Penyebaran",
             "members": "Anggota",
             "history": "Riwayat",
             "comparisons": "Perbandingan",
@@ -15857,11 +15912,11 @@
                 "notAuthenticated": "Belum terautentikasi",
                 "tokenRequired": "Token wajib diisi",
                 "invalidFormat": "Format token tidak valid",
-                "saveFailed": "Gagal menyimpan token penerapan",
-                "saveSuccess": "Token penerapan berhasil disimpan",
+                "saveFailed": "Gagal menyimpan token penyebaran",
+                "saveSuccess": "Token penyebaran berhasil disimpan",
                 "validationFailed": "Token yang diberikan tidak valid. Silakan periksa kembali dan coba lagi.",
-                "removeFailed": "Gagal menghapus token penerapan",
-                "removeSuccess": "Token penerapan berhasil dihapus"
+                "removeFailed": "Gagal menghapus token penyebaran",
+                "removeSuccess": "Token penyebaran berhasil dihapus"
             },
             "github": {
                 "notAuthenticated": "Belum terautentikasi",
@@ -15885,7 +15940,7 @@
             }
         },
         "deploy": {
-            "deployFailed": "Gagal menerapkan",
+            "deployFailed": "Gagal menyebarkan",
             "updateRepositoryFailed": "Gagal memperbarui repositori",
             "updateSettingsFailed": "Gagal memperbarui pengaturan template Work"
         }
@@ -15931,7 +15986,12 @@
             "increment": "Tambah",
             "decrement": "Kurang",
             "yes": "Ya",
-            "no": "Tidak"
+            "no": "Tidak",
+            "listLoadFailed": "Daftar ini tidak dapat dimuat. Coba lagi.",
+            "noMatches": "Tidak ada yang cocok dengan “{query}”",
+            "nothingToChoose": "Tidak ada pilihan",
+            "customValue": "Masukkan nilai khusus…",
+            "setValue": "Terapkan"
         },
         "theme": {
             "toggle": "Ubah tema",
@@ -16057,7 +16117,8 @@
                 "reading": "Membaca berkas…",
                 "truncated": "Menampilkan {size} pertama dari berkas ini.",
                 "unreadable": "Berkas ini tidak dapat dibaca."
-            }
+            },
+            "dropHint": "Lepaskan file atau folder untuk melampirkannya"
         },
         "uploadErrors": {
             "aborted": "Unggahan dibatalkan",
@@ -17226,22 +17287,22 @@
             "sessions": {
                 "title": "Sesi hadir bersama {epic}.",
                 "body": "Sesi di komputer Anda: mulai agen atau shell, lalu kembali ke sana dari mana saja.",
-                "switchedOff": "Sesi dinonaktifkan di penerapan ini."
+                "switchedOff": "Sesi dinonaktifkan di instalasi ini."
             },
             "checkouts": {
                 "title": "Checkout hadir bersama {epic}.",
                 "body": "Klon dan worktree di komputer Anda, apa yang berubah di masing-masing, dan yang dapat Anda rapikan.",
-                "switchedOff": "Checkout dinonaktifkan di penerapan ini."
+                "switchedOff": "Checkout dinonaktifkan di instalasi ini."
             },
             "commands": {
                 "title": "Perintah hadir bersama {epic}.",
                 "body": "Jalankan satu perintah di satu atau banyak komputer, dan baca keluaran setiap komputer secara berdampingan.",
-                "switchedOff": "Perintah dinonaktifkan di penerapan ini."
+                "switchedOff": "Perintah dinonaktifkan di instalasi ini."
             },
             "usage": {
                 "title": "Penggunaan hadir bersama {epic}.",
                 "body": "Apa yang dipakai komputer Anda (token dan biaya per sesi dan per komputer) akan ditampilkan di sini. Hub Fleet sendiri tidak memakai token atau kredit.",
-                "switchedOff": "Penggunaan dinonaktifkan di penerapan ini."
+                "switchedOff": "Penggunaan dinonaktifkan di instalasi ini."
             },
             "session": {
                 "title": "Halaman sesi hadir bersama {epic}.",
@@ -17391,7 +17452,7 @@
             "error": "Tidak dapat memuat kesehatan.",
             "tryAgain": "Coba lagi",
             "footprint": "Riwayat disimpan per menit selama 7 hari dan per jam selama 90 hari, sekitar 10.000 sampel seminggu per komputer.",
-            "historyOff": "Riwayat dinonaktifkan di penerapan ini.",
+            "historyOff": "Riwayat dinonaktifkan di instalasi ini.",
             "refreshNow": "Segarkan sekarang",
             "refreshUnavailable": "“Segarkan sekarang” akan tersedia bersama koneksi node. Pemeriksaan otomatis berikutnya berlangsung dalam satu menit.",
             "refreshOffline": "{name} terputus",
@@ -17422,7 +17483,7 @@
             "refreshNotConnected": "{name} sedang tidak terhubung · pemeriksaan otomatis berikutnya dalam {seconds} detik",
             "refreshNotConnectedSoon": "{name} sedang tidak terhubung · pemeriksaan otomatis berikutnya sebentar lagi",
             "refreshKillSwitch": "Tindakan langsung dijeda selama semua komputer dihentikan",
-            "refreshLinkDisabled": "Penerapan ini belum menerima koneksi node. Pemeriksaan otomatis berikutnya berlangsung dalam satu menit.",
+            "refreshLinkDisabled": "Instalasi ini belum menerima koneksi node. Pemeriksaan otomatis berikutnya berlangsung dalam satu menit.",
             "refreshCommand": "ever-works-node start --work"
         },
         "wake": {
@@ -17468,7 +17529,7 @@
                 "mem": "Memori",
                 "disk": "Disk"
             },
-            "off": "Riwayat dinonaktifkan di penerapan ini.",
+            "off": "Riwayat dinonaktifkan di instalasi ini.",
             "empty": "Belum ada sampel. Yang pertama masuk saat komputer melapor berikutnya.",
             "loading": "Memuat riwayat…",
             "error": "Tidak dapat memuat riwayat.",
@@ -17509,7 +17570,7 @@
                 "reconnectingSince": "menyambung ulang… (terakhir tersambung {time})",
                 "notOpen": "tidak tersambung",
                 "notOpenNoConsent": "tidak tersambung. Komputer ini hanya melaporkan kesehatan",
-                "refused": "tidak diterima oleh penerapan ini",
+                "refused": "tidak diterima oleh instalasi ini",
                 "unsupportedKind": "belum tersedia di jenis komputer ini"
             },
             "bytes": "{bytes} pada koneksi ini",
@@ -17545,9 +17606,9 @@
             "required": "Perlu pembaruan",
             "runs": "{name} menjalankan ever-works-node {version}.",
             "runsUnknown": "{name} belum melaporkan versi node-nya.",
-            "needs": "Penerapan ini memerlukan {floor} atau yang lebih baru.",
+            "needs": "Instalasi ini memerlukan {floor} atau yang lebih baru.",
             "body": "Node tetap melaporkan kesehatan tetapi tidak menerima pekerjaan sampai diperbarui.",
-            "current": "Node memenuhi versi minimum penerapan ini ({floor}).",
+            "current": "Node memenuhi versi minimum instalasi ini ({floor}).",
             "runThis": "Jalankan ini di {name}:",
             "thenRestart": "Lalu mulai ulang layanan node di {name}.",
             "copyLabel": "Salin perintah pembaruan",
@@ -17640,7 +17701,7 @@
             },
             "placeholder": {
                 "notShipped": "{tabId, select, desktop {{tab} akan tersedia} docker {{tab} akan tersedia} other {{tab} akan tersedia}} bersama {epic}.",
-                "switchedOff": "{tabId, select, desktop {{tab} dinonaktifkan} docker {{tab} dinonaktifkan} other {{tab} dinonaktifkan}} pada penerapan ini.",
+                "switchedOff": "{tabId, select, desktop {{tab} dinonaktifkan} docker {{tab} dinonaktifkan} other {{tab} dinonaktifkan}} pada instalasi ini.",
                 "consentMissing": "Mulai node dengan {flag} di {node} untuk menggunakan {tab}.",
                 "kindCannot": "Belum tersedia untuk jenis komputer ini.",
                 "copy": "Salin",

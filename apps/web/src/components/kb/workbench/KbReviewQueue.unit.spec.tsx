@@ -164,6 +164,25 @@ describe('KbReviewQueue', () => {
         await waitFor(() => expect(archiveMock).toHaveBeenCalled());
     });
 
+    it("shows the page's own text when the list fails to load without a reason", async () => {
+        listProposedMock.mockResolvedValue({ success: false });
+        render(<KbReviewQueue workId="work-1" />);
+        const error = await screen.findByTestId('kb-review-queue-error');
+        expect(error.textContent).toContain('listLoadFailed');
+        expect(listProposedMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("shows the page's own text when an action fails without a reason", async () => {
+        acceptMock.mockResolvedValue({ success: false });
+        render(<KbReviewQueue workId="work-1" initialDocuments={[doc()]} />);
+        fireEvent.click(screen.getByTestId('kb-review-row-doc-1-accept'));
+        await waitFor(() =>
+            expect(screen.getByTestId('kb-review-row-doc-1-error').textContent).toBe(
+                'workbench.contextMenu.updateFailed',
+            ),
+        );
+    });
+
     it('surfaces a per-row error and keeps the row when an action fails', async () => {
         acceptMock.mockResolvedValue({ success: false, error: 'nope' });
         render(<KbReviewQueue workId="work-1" initialDocuments={[doc()]} />);

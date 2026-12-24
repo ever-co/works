@@ -6,11 +6,13 @@ import { useTranslations } from 'next-intl';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 
+type SettingsAction = 'configureAi' | 'connectGithub' | 'updateGit' | 'viewBudgets' | 'openPlugins';
+
 /** Map a known error message to the most relevant settings page. */
 export function getSettingsLink(
     error: string,
     workId: string,
-): { label: string; href: string } | null {
+): { action: SettingsAction; href: string } | null {
     const m = error.toLowerCase();
     if (
         m.includes('ai provider') ||
@@ -20,7 +22,7 @@ export function getSettingsLink(
         m.includes('openai') ||
         m.includes('anthropic')
     ) {
-        return { label: 'Configure AI provider', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
+        return { action: 'configureAi', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
     }
     if (
         m.includes('no connected account') ||
@@ -28,7 +30,7 @@ export function getSettingsLink(
         m.includes('github app') ||
         m.includes('installation')
     ) {
-        return { label: 'Connect GitHub', href: ROUTES.DASHBOARD_SETTINGS_GITHUB_APP };
+        return { action: 'connectGithub', href: ROUTES.DASHBOARD_SETTINGS_GITHUB_APP };
     }
     if (
         m.includes('git provider') ||
@@ -36,11 +38,11 @@ export function getSettingsLink(
         m.includes('authentication') ||
         m.includes('unauthorized')
     ) {
-        return { label: 'Update Git settings', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
+        return { action: 'updateGit', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
     }
     if (m.includes('quota') || m.includes('budget') || m.includes('limit exceeded')) {
         return {
-            label: 'View usage & budgets',
+            action: 'viewBudgets',
             href: ROUTES.DASHBOARD_WORK_SETTINGS_BUDGETS(workId),
         };
     }
@@ -50,7 +52,7 @@ export function getSettingsLink(
         m.includes('plugin') ||
         m.includes('missing')
     ) {
-        return { label: 'Go to plugins', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
+        return { action: 'openPlugins', href: ROUTES.DASHBOARD_WORK_PLUGINS(workId) };
     }
     return null;
 }
@@ -153,7 +155,7 @@ export function WorkErrorPopup({
                 <button
                     type="button"
                     onClick={handleCopy}
-                    title={copied ? 'Copied!' : 'Copy error'}
+                    title={copied ? t('statusPopup.copied') : t('statusPopup.copy')}
                     className="absolute top-2 end-0 p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity text-text-muted dark:text-zinc-500 hover:text-text dark:hover:text-zinc-200"
                 >
                     {copied ? (
@@ -172,7 +174,7 @@ export function WorkErrorPopup({
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1 text-[11px] text-blue-600 dark:text-blue-400 hover:underline underline-offset-2"
                     >
-                        {settingsLink.label}
+                        {t(`statusPopup.actions.${settingsLink.action}`)}
                         <ArrowRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
                     </a>
                 )}

@@ -38,6 +38,7 @@ interface ItemsPageClientProps {
 
 export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageClientProps) {
     const t = useTranslations('dashboard.workDetail.items');
+    const tUi = useTranslations('common.ui');
     const permissions = useWorkPermissions();
     const { work } = useWorkDetail();
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -63,7 +64,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         categories: Category[];
         tags: Tag[];
         collections: Collection[];
-        error: string | null;
+        failed: boolean;
     };
     const [loaded, setLoaded] = useState<LoadedItems | null>(null);
 
@@ -72,7 +73,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         loadItemsForList(workId)
             .then((result) => {
                 if (cancelled) return;
-                setLoaded({ workId, ...result, error: null });
+                setLoaded({ workId, ...result, failed: false });
             })
             .catch((err) => {
                 if (cancelled) return;
@@ -86,7 +87,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                     categories: [],
                     tags: [],
                     collections: [],
-                    error: 'Failed to load items. Please try again.',
+                    failed: true,
                 });
             });
         return () => {
@@ -99,7 +100,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     const initialCategories: Category[] = isLoadingItems ? [] : loaded!.categories;
     const initialTags: Tag[] = isLoadingItems ? [] : loaded!.tags;
     const initialCollections: Collection[] = isLoadingItems ? [] : loaded!.collections;
-    const itemsLoadError: string | null = isLoadingItems ? null : loaded!.error;
+    const itemsFailed = !isLoadingItems && loaded!.failed;
 
     useLayoutEffect(() => {
         const nav = navRef.current;
@@ -253,16 +254,18 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             )}
             {activeTab === 'items' &&
                 !isLoadingItems &&
-                !itemsLoadError &&
+                !itemsFailed &&
                 (items!.length === 0 ? (
                     <ItemsEmptyState workId={workId} />
                 ) : (
                     <ItemsList items={items!} addItemRef={addItemRef} />
                 ))}
 
-            {activeTab === 'items' && itemsLoadError && (
+            {activeTab === 'items' && itemsFailed && (
                 <div className="mt-4 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-4">
-                    <p className="text-sm text-red-800 dark:text-red-200">{itemsLoadError}</p>
+                    <p className="text-sm text-red-800 dark:text-red-200">
+                        {tUi('listLoadFailed')}
+                    </p>
                 </div>
             )}
 

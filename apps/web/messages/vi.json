@@ -3053,7 +3053,8 @@
                 "openAgent": "Mở Agent này",
                 "extraRepos": "Kho lưu trữ bổ sung",
                 "extraReposUpdateError": "Không thể cập nhật các kho lưu trữ bổ sung",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Không thể gửi tin nhắn, hãy thử lại."
             },
             "recurring": {
                 "section": "Lên lịch định kỳ",
@@ -7651,7 +7652,16 @@
                 "warningsTitle": "Hoàn thành với cảnh báo",
                 "viewDetails": "Xem chi tiết tạo",
                 "syncErrorLabel": "Lỗi đồng bộ hóa",
-                "syncErrorTitle": "Đồng bộ hóa cấu hình thất bại"
+                "syncErrorTitle": "Đồng bộ hóa cấu hình thất bại",
+                "actions": {
+                    "configureAi": "Cấu hình nhà cung cấp AI",
+                    "connectGithub": "Kết nối GitHub",
+                    "updateGit": "Đổi cài đặt Git",
+                    "viewBudgets": "Xem mức sử dụng và ngân sách",
+                    "openPlugins": "Đến trang plugin"
+                },
+                "copy": "Sao chép lỗi",
+                "copied": "Đã sao chép!"
             }
         },
         "workList": {
@@ -8805,6 +8815,14 @@
                         "rowErrors": "Lỗi theo từng hàng",
                         "rowError": "<strong>Hàng {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Xuất",
+                    "exporting": "Đang xuất…",
+                    "downloadingCsv": "Đang tải CSV…",
+                    "downloadingExcel": "Đang tải Excel…",
+                    "failed": "Xuất thất bại",
+                    "failedWith": "Xuất thất bại: {reason}"
                 }
             },
             "generator": {
@@ -10007,7 +10025,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Đang tải trạng thái triển khai...",
-                    "openWebsite": "Mở trang web"
+                    "openWebsite": "Mở trang web",
+                    "states": {
+                        "initializing": {
+                            "title": "Đang chuẩn bị triển khai",
+                            "message": "Đang thiết lập môi trường triển khai."
+                        },
+                        "queued": {
+                            "title": "Đang chờ",
+                            "message": "Đang chờ quy trình triển khai bắt đầu."
+                        },
+                        "building": {
+                            "title": "Đang xây dựng",
+                            "message": "Đang tạo image container và đẩy lên registry."
+                        },
+                        "ready": {
+                            "title": "Triển khai thành công",
+                            "message": "Trang web của bạn đã hoạt động."
+                        },
+                        "error": {
+                            "title": "Triển khai thất bại",
+                            "message": "Quy trình triển khai kết thúc với một lỗi. Xem chi tiết trong nhật ký GitHub Actions ở kho lưu trữ của trang web."
+                        },
+                        "canceled": {
+                            "title": "Đã hủy triển khai",
+                            "message": "Việc triển khai đã bị hủy."
+                        },
+                        "timeout": {
+                            "title": "Triển khai quá thời gian",
+                            "message": "Việc triển khai mất quá nhiều thời gian. Cụm có thể vẫn đang cập nhật."
+                        },
+                        "unknown": {
+                            "title": "Không rõ trạng thái",
+                            "message": "Chưa có lần triển khai nào gần đây."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Không có Nhà cung cấp Triển khai",
@@ -10623,7 +10675,9 @@
                         "deleteConfirmInstruction": "Nhập \"{name}\" để xác nhận. Không thể hoàn tác.",
                         "deleteConfirmInput": "Tên tài liệu",
                         "deleteCancel": "Hủy",
-                        "deleteConfirm": "Xóa"
+                        "deleteConfirm": "Xóa",
+                        "duplicateFailed": "Không thể nhân bản tài liệu, hãy thử lại.",
+                        "copyFailed": "Không thể sao chép vào bảng nhớ tạm"
                     },
                     "search": {
                         "placeholder": "Tìm tài liệu trong Cơ sở tri thức…",
@@ -12307,7 +12361,8 @@
                     "showingOrgRepos": "Hiển thị kho cho {org}",
                     "errors": {
                         "fetchFailed": "Tải kho thất bại"
-                    }
+                    },
+                    "noDescription": "Không có mô tả"
                 },
                 "chooseMode": {
                     "title": "Chọn Phương Thức Nhập",
@@ -15931,7 +15986,12 @@
             "increment": "Tăng",
             "decrement": "Giảm",
             "yes": "Có",
-            "no": "Không"
+            "no": "Không",
+            "listLoadFailed": "Không thể tải danh sách này, hãy thử lại.",
+            "noMatches": "Không có kết quả nào cho “{query}”",
+            "nothingToChoose": "Không có gì để chọn",
+            "customValue": "Nhập giá trị tùy chỉnh…",
+            "setValue": "Đặt"
         },
         "theme": {
             "toggle": "Chuyển đổi chủ đề",
@@ -16057,7 +16117,8 @@
                 "reading": "Đang đọc tệp…",
                 "truncated": "Đang hiển thị {size} đầu tiên của tệp này.",
                 "unreadable": "Không thể đọc tệp này."
-            }
+            },
+            "dropHint": "Thả tệp hoặc thư mục vào đây để đính kèm"
         },
         "uploadErrors": {
             "aborted": "Đã hủy tải lên",

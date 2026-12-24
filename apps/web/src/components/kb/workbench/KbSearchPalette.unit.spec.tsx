@@ -106,6 +106,15 @@ describe('workbench KbSearchPalette', () => {
         });
     });
 
+    it("names its close button in the page's language", async () => {
+        render(<KbSearchPalette workId="work-1" />);
+        act(() => {
+            fireEvent.keyDown(window, { key: 'k', metaKey: true });
+        });
+        expect(await screen.findByRole('button', { name: 'close' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+    });
+
     it('also opens on Ctrl+K (Windows)', async () => {
         render(<KbSearchPalette workId="work-1" />);
         act(() => {
