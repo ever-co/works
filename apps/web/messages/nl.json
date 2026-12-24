@@ -659,6 +659,7 @@
             "noRolesNotice": "We hebben een startpunt gekozen. Pas aan wat je wilt.",
             "readOnlyNotice": "Dit moet worden gedaan door iemand die agenten mag toevoegen.",
             "provisionFailed": "We konden niet beginnen met het instellen van je agenten. Probeer het opnieuw.",
+            "alreadyRunning": "Je agenten worden al ingesteld. Wacht ongeveer een minuut en laad de pagina daarna opnieuw.",
             "lanes": {
                 "coordination": "Coördinatie",
                 "research": "Onderzoek",
