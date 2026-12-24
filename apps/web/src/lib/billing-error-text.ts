@@ -87,6 +87,7 @@ export async function billingErrorText(
 
     const t = await getTranslations('dashboard.settings.billing');
     if (!(error instanceof ApiResponseError)) return t(failure);
+    if (hasNoReason(error)) return error.message;
 
     if (error.code === PROVIDER_NO_ANSWER) {
         if (changesNothing) return t('noAnswer.nothingChanged');
@@ -95,6 +96,14 @@ export async function billingErrorText(
     const refusal = refusalOf(error, refusals);
     if (!refusal) return t(failure);
     return t(`refusals.${refusal}`);
+}
+
+/**
+ * The server or a gateway failed without a reason. The text of such an error is already in the page
+ * language, and asks to look first when the change may have been made.
+ */
+function hasNoReason(error: ApiResponseError): boolean {
+    return error.cause instanceof ApiResponseError;
 }
 
 function refusalOf(error: ApiResponseError, refusals: RefusalsByStatus): BillingRefusal | null {

@@ -40,8 +40,10 @@ vi.mock('@/lib/api/server-api', () => {
             message: string,
             readonly statusCode: number,
             readonly code?: string,
+            readonly details?: Record<string, unknown>,
+            options?: ErrorOptions,
         ) {
-            super(message);
+            super(message, options);
         }
     }
     return { ApiResponseError };
@@ -227,6 +229,19 @@ describe('a failed billing action', () => {
 
         expect((await actions.updateSeatsAction(2)).error).toBe(text);
     });
+
+    it.each(ACTIONS)(
+        '$name does not say that card payments are off when a gateway gave no reason',
+        async ({ api, run }) => {
+            const text = 'Der Server hat nicht geantwortet.';
+            const answer = new ApiResponseError('Service Unavailable', 503);
+            api.mockRejectedValue(
+                new ApiResponseError(text, 503, undefined, undefined, { cause: answer }),
+            );
+
+            expect((await run()).error).toBe(text);
+        },
+    );
 
     it('says in English what it said before', async () => {
         page.locale = 'en';
