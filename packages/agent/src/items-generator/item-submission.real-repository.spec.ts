@@ -232,6 +232,20 @@ describe('ItemSubmissionService, in a real repository', () => {
             expect(item?.featured).toBe(false);
         });
 
+        it('removes the value of a field that was sent as null', async () => {
+            await existingItem(
+                `${ATALS}\norder: 3\nbrand: Acme\nbrand_logo_url: https://example.com/logo.png`,
+            );
+
+            const sent = { ...REPLACE, order: null, brand: null, brand_logo_url: null };
+            await submit('Atlas', 'https://example.com/one', sent);
+
+            const item = await itemNow();
+            expect(item?.order ?? null).toBeNull();
+            expect(item?.brand ?? null).toBeNull();
+            expect(item?.brand_logo_url ?? null).toBeNull();
+        });
+
         it('checks a new source again', async () => {
             await existingItem(`${ATALS}\nsource_validation: { status: valid }`);
 
