@@ -568,7 +568,7 @@ export class NetlifyPlugin implements IPlugin, IDeploymentPlugin {
 		// - projectName: the site/project name
 		// - sourceDir: path to the built site files
 		// - buildCommand: optional build command
-		// - outputDir: build output work
+		// - outputDir: build output folder
 		// - env: environment variables for the build
 		// - domain: custom domain
 		// - options: provider-specific options

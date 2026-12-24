@@ -204,7 +204,7 @@ Discovers plugins on the filesystem and loads them into the registry.
 
 **Discovery flow**:
 
-1. Scans configured `pluginPaths` works
+1. Scans configured `pluginPaths` folders
 2. Reads `package.json` from each subwork
 3. Validates `everworks.plugin` manifest section
 4. Returns `DiscoveredPlugin[]`

@@ -222,7 +222,7 @@ data/
     ...
 ```
 
-The minimum requirement is a root `.works/works.yml` and a `data/` work with at least one item.
+The minimum requirement is a root `.works/works.yml` and a `data/` folder with at least one item.
 
 ### Awesome README Format
 

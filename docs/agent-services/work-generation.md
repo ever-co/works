@@ -120,7 +120,7 @@ Delegates to `ItemSubmissionService.submitItem()`, which creates a new item in t
 
 ### Remove Item
 
-Delegates to `ItemSubmissionService.removeItem()`, which removes an item work from the data repository and triggers markdown regeneration with `CREATE_UPDATE` method.
+Delegates to `ItemSubmissionService.removeItem()`, which removes an item folder from the data repository and triggers markdown regeneration with `CREATE_UPDATE` method.
 
 ### Update Item Metadata
 

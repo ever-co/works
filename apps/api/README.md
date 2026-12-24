@@ -33,7 +33,7 @@ Make sure you have [pnpm](https://pnpm.io/) installed, then clone the repository
 git clone https://github.com/ever-co/works.git
 ```
 
-Navigate to the `apps/api` work:
+Navigate to the `apps/api` folder:
 
 ```sh
 cd ever-works/apps/api
@@ -47,7 +47,7 @@ pnpm install
 
 ### 2. Create `.env` file
 
-Navigate to the `apps/api` work and create a `.env` file. You can use the example file as a starting point:
+Navigate to the `apps/api` folder and create a `.env` file. You can use the example file as a starting point:
 
 ```shell
 cp .env.example .env

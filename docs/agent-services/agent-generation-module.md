@@ -92,7 +92,7 @@ interface GenerationStats {
 
 ### `DataRepository`
 
-A file-system abstraction over a Git-cloned data repository. Provides methods to read/write items, categories, tags, collections, and configuration in the standard Ever Works data format (YAML config, item works with `data.json` and `content.md`).
+A file-system abstraction over a Git-cloned data repository. Provides methods to read/write items, categories, tags, collections, and configuration in the standard Ever Works data format (YAML config, item folders with `data.json` and `content.md`).
 
 ### `MarkdownGeneratorService`
 

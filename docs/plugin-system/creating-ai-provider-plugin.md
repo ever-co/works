@@ -1009,7 +1009,7 @@ pnpm build
 
 ### Registering the Plugin
 
-1. **Add to pnpm workspace.** The `pnpm-workspace.yaml` at the repo root already includes `packages/plugins/*`, so your new work is automatically discovered.
+1. **Add to pnpm workspace.** The `pnpm-workspace.yaml` at the repo root already includes `packages/plugins/*`, so your new folder is automatically discovered.
 
 2. **Install dependencies.** Run `pnpm install` from the repo root to link your new package.
 

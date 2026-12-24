@@ -88,7 +88,7 @@ packages:
     - packages/plugins/*
 ```
 
-This means pnpm treats every work matching these globs as a workspace package. Each has its own `package.json` and can depend on other workspace packages using the `workspace:*` protocol:
+This means pnpm treats every folder matching these globs as a workspace package. Each has its own `package.json` and can depend on other workspace packages using the `workspace:*` protocol:
 
 ```json
 {
@@ -320,7 +320,7 @@ Once linked, build artifacts are shared across team members and CI runners, sign
 
 ### Adding a New Shared Package
 
-1. Create the package work:
+1. Create the package folder:
 
     ```bash
     mkdir packages/my-new-package

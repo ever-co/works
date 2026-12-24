@@ -325,7 +325,7 @@ chore: bump turbo to 2.8.12
 
 ## Database Migrations
 
-When modifying TypeORM entities, generate and run migrations from the `apps/api/` work:
+When modifying TypeORM entities, generate and run migrations from the `apps/api/` folder:
 
 ```bash
 cd apps/api

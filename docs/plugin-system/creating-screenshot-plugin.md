@@ -37,7 +37,7 @@ sequenceDiagram
 
 ## 1. Project Scaffolding
 
-Create a new work under `packages/plugins/`:
+Create a new folder under `packages/plugins/`:
 
 ```
 packages/plugins/my-screenshot/
