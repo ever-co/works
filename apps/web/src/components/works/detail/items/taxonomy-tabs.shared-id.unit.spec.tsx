@@ -35,7 +35,10 @@ function modal({ isOpen, onSave, existingNames }: ModalProps) {
 
 vi.mock('@/app/actions/dashboard/taxonomy', () => mocks);
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
-vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+    useRouter: () => ({ refresh: vi.fn() }),
+}));
 vi.mock('./CategoryModal', () => ({ CategoryModal: (props: ModalProps) => modal(props) }));
 vi.mock('./TagModal', () => ({ TagModal: (props: ModalProps) => modal(props) }));
 vi.mock('./CollectionModal', () => ({ CollectionModal: (props: ModalProps) => modal(props) }));
