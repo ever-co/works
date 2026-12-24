@@ -1,0 +1,136 @@
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import messages from '../../../messages/en.json';
+import type { Work } from '@/lib/api/work';
+import { WorkSwitcher } from './WorkSwitcher';
+
+/**
+ * Inside an Organization the address starts with `/org/<slug>`. The switcher did not know the Work
+ * in it and was missing from the header. Its list holds the Works of every Organization of the
+ * person.
+ */
+
+const page = vi.hoisted(() => ({ pathname: '/', search: '' }));
+const { replace, openDocument } = vi.hoisted(() => ({
+    replace: vi.fn(),
+    openDocument: vi.fn(() => Promise.resolve(true)),
+}));
+
+const WORKS = [
+    { id: 'herbs', name: 'Herbs', slug: 'herbs', organizationId: 'org-balcony' },
+    { id: 'tomatoes', name: 'Tomatoes', slug: 'tomatoes', organizationId: 'org-balcony' },
+    { id: 'novels', name: 'Novels', slug: 'novels', organizationId: 'org-reading' },
+    { id: 'recipes', name: 'Recipes', slug: 'recipes', organizationId: null },
+    { id: 'shared', name: 'Shared', slug: 'shared', organizationId: 'org-of-someone-else' },
+] as Work[];
+
+vi.mock('@/i18n/navigation', () => ({
+    usePathname: () => page.pathname,
+    getPathname: ({ href }: { href: string }) => href,
+}));
+vi.mock('next/navigation', () => ({
+    usePathname: () => page.pathname,
+    useSearchParams: () => new URLSearchParams(page.search),
+}));
+vi.mock('nextjs-toploader/app', () => ({ useRouter: () => ({ replace }) }));
+vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
+vi.mock('@/lib/leave-page', () => ({ openDocument }));
+vi.mock('@/app/actions/dashboard/works', () => ({
+    getWorks: () => Promise.resolve({ success: true, works: WORKS }),
+    getWorkForStatusRefresh: () => Promise.resolve(null),
+}));
+vi.mock('@/lib/hooks/use-dashboard-current-work', () => ({ useDashboardCurrentWork: () => null }));
+vi.mock('@/lib/hooks/use-organizations', () => ({
+    useOrganizations: () => ({
+        organizations: [
+            { id: 'org-balcony', slug: 'balcony-club' },
+            { id: 'org-reading', slug: 'reading-club' },
+        ],
+    }),
+}));
+
+function renderSwitcher(pathname: string, search = '') {
+    page.pathname = pathname;
+    page.search = search;
+    return render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+            <WorkSwitcher />
+        </NextIntlClientProvider>,
+    );
+}
+
+async function choose(name: string) {
+    await waitFor(() => expect(screen.getByRole('combobox')).toHaveValue('Herbs'));
+    await userEvent.click(screen.getByRole('button'));
+    await userEvent.click(await screen.findByRole('option', { name: new RegExp(name) }));
+}
+
+describe('WorkSwitcher inside and outside an Organization', () => {
+    beforeEach(() => {
+        replace.mockClear();
+        openDocument.mockClear();
+    });
+    afterEach(cleanup);
+
+    it.each(['/works/herbs/items', '/org/balcony-club/works/herbs/items'])(
+        'shows the current Work on %s',
+        async (pathname) => {
+            renderSwitcher(pathname);
+
+            await waitFor(() => expect(screen.getByRole('combobox')).toHaveValue('Herbs'));
+        },
+    );
+
+    it.each([
+        '/works',
+        '/org/balcony-club/works',
+        '/org/balcony-club/works/new',
+        '/org/works/tasks',
+    ])('is absent on %s, which is no page of a Work', (pathname) => {
+        renderSwitcher(pathname);
+
+        expect(screen.queryByRole('combobox')).toBeNull();
+    });
+
+    it('stays inside the Organization, on the same page of the other Work', async () => {
+        renderSwitcher('/org/balcony-club/works/herbs/items', 'view=table');
+        await choose('Tomatoes');
+
+        const target = '/org/balcony-club/works/tomatoes/items?view=table';
+        expect(replace).toHaveBeenCalledExactlyOnceWith(target, { scroll: false });
+        expect(openDocument).not.toHaveBeenCalled();
+    });
+
+    it('opens a Work of another Organization in that Organization', async () => {
+        renderSwitcher('/org/balcony-club/works/herbs/items');
+        await choose('Novels');
+
+        expect(openDocument).toHaveBeenCalledExactlyOnceWith(
+            '/org/reading-club/works/novels/items',
+        );
+        expect(replace).not.toHaveBeenCalled();
+    });
+
+    it('opens the Work of an Organization there from the personal workspace too', async () => {
+        renderSwitcher('/works/herbs/items');
+        await choose('Tomatoes');
+
+        expect(openDocument).toHaveBeenCalledExactlyOnceWith(
+            '/org/balcony-club/works/tomatoes/items',
+        );
+    });
+
+    it.each(['Recipes', 'Shared'])(
+        'stays in the workspace for %s, a Work of no Organization of the person',
+        async (name) => {
+            renderSwitcher('/org/balcony-club/works/herbs');
+            await choose(name);
+
+            const target = `/org/balcony-club/works/${name.toLowerCase()}`;
+            expect(replace).toHaveBeenCalledExactlyOnceWith(target, { scroll: false });
+            expect(openDocument).not.toHaveBeenCalled();
+        },
+    );
+});
