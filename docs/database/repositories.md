@@ -105,6 +105,7 @@ This method builds a WHERE clause using `Brackets` to create an OR condition: ei
 | `recordGenerationFinishTime(id, date)` | Sets completion timestamp                                                 |
 | `getUnfinishedGenerations(olderThan)`  | Finds stalled generations for cleanup                                     |
 | `getLostGenerationStarts()`            | Finds starts whose server stopped before the run began                    |
+| `undoLostGenerationStart(work)`        | Puts the state from before such a start back                              |
 
 ### Feature-Specific Queries
 

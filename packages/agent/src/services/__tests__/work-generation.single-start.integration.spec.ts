@@ -325,13 +325,53 @@ describe.each(agentTestDatabaseEngines())(
                 expect(await storedRun()).toEqual(taken);
             });
 
-            it('is found by the clean-up once its server stopped', async () => {
+            it('leaves no trace of the lost start when the next one is refused', async () => {
                 const { arrived } = gate();
                 void generate();
                 await arrived;
                 await silentFor(LOST);
+                readPluginConfig.mockRejectedValueOnce(new Error('refused'));
 
-                expect(await lost()).toEqual([PLANTS]);
+                await expect(generate()).rejects.toThrow('refused');
+
+                expect(await storedRun()).toEqual(LAST_RUN);
+            });
+
+            describe('and the clean-up', () => {
+                beforeEach(async () => {
+                    const { arrived } = gate();
+                    void generate();
+                    await arrived;
+                    await silentFor(LOST);
+                });
+
+                it('puts back what the work said before', async () => {
+                    const [work] = await works.getLostGenerationStarts();
+
+                    await works.undoLostGenerationStart(work);
+
+                    expect(await storedRun()).toEqual(LAST_RUN);
+                    expect(await lost()).toEqual([]);
+                });
+
+                it('leaves a start alone that took over in the meantime', async () => {
+                    const [work] = await works.getLostGenerationStarts();
+                    await generate();
+                    const taken = await storedRun();
+
+                    await works.undoLostGenerationStart(work);
+
+                    expect(await storedRun()).toEqual(taken);
+                });
+
+                it('leaves a start alone that gave a sign of life in the meantime', async () => {
+                    const [work] = await works.getLostGenerationStarts();
+                    await silentFor(0);
+
+                    await works.undoLostGenerationStart(work);
+
+                    expect(await isRunning()).toBe(true);
+                });
             });
 
             it('can be freed at once with Cancel', async () => {

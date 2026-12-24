@@ -15,10 +15,18 @@ export type ClassToObject<T> = {
 // Re-import types for use in this file
 import type { GenerateStatusType, GenerationStepLog } from '@ever-works/contracts/api';
 
+/** What a work said about its last run when a start claimed it. Times in epoch milliseconds. */
+export type StateBeforeStart = {
+    generateStatus: GenerateStatus | null;
+    startedAt: number | null;
+    progressedAt: number | null;
+    finishedAt: number | null;
+};
+
 export type GenerateStatus = {
     status: GenerateStatusType;
-    /** The start still prepares the run (providers, a Git clone). No run exists yet. */
-    preparing?: boolean;
+    /** Set while a start still prepares its run (providers, a Git clone). No run exists yet. */
+    preparing?: StateBeforeStart;
     /** Current step ID (e.g., "prompt-processing") */
     step?: string;
     /** Human-readable step name (from pipeline plugin) */

@@ -36,6 +36,7 @@ describe('WorkCleanupService', () => {
     let workRepository: {
         getUnfinishedGenerations: jest.Mock;
         getLostGenerationStarts: jest.Mock;
+        undoLostGenerationStart: jest.Mock;
         recordGenerationFinishTime: jest.Mock;
         updateGenerateStatus: jest.Mock;
         findById: jest.Mock;
@@ -58,6 +59,7 @@ describe('WorkCleanupService', () => {
         workRepository = {
             getUnfinishedGenerations: jest.fn().mockResolvedValue([]),
             getLostGenerationStarts: jest.fn().mockResolvedValue([]),
+            undoLostGenerationStart: jest.fn().mockResolvedValue(undefined),
             recordGenerationFinishTime: jest.fn().mockResolvedValue(undefined),
             updateGenerateStatus: jest.fn().mockResolvedValue(undefined),
             findById: jest.fn().mockResolvedValue(null),
@@ -148,12 +150,11 @@ describe('WorkCleanupService', () => {
         expect(logSpy).not.toHaveBeenCalled();
     });
 
-    it('ends a start whose server stopped, once even when it is stalled as well', async () => {
+    it('undoes a start whose server stopped before it looks for stalled runs', async () => {
         const lostStart = {
             id: 'w-start',
-            generateStatus: { status: GenerateStatusType.GENERATING, preparing: true },
+            generateStatus: { status: GenerateStatusType.GENERATING, preparing: {} },
         };
-        workRepository.getUnfinishedGenerations.mockResolvedValue([lostStart]);
         workRepository.getLostGenerationStarts.mockResolvedValue([lostStart]);
         taskLockService.runExclusive.mockImplementation(async (_k, w) => {
             await w();
@@ -161,11 +162,12 @@ describe('WorkCleanupService', () => {
 
         await service.handleStalledGenerations();
 
-        expect(workRepository.recordGenerationFinishTime).toHaveBeenCalledTimes(1);
-        expect(workRepository.updateGenerateStatus).toHaveBeenCalledWith('w-start', {
-            status: GenerateStatusType.ERROR,
-            error: 'Generation stalled',
-        });
+        expect(workRepository.undoLostGenerationStart).toHaveBeenCalledWith(lostStart);
+        const [undone] = workRepository.undoLostGenerationStart.mock.invocationCallOrder;
+        const [searched] = workRepository.getUnfinishedGenerations.mock.invocationCallOrder;
+        expect(undone).toBeLessThan(searched);
+        expect(workRepository.updateGenerateStatus).not.toHaveBeenCalled();
+        expect(eventEmitter.emit).not.toHaveBeenCalled();
     });
 
     it('marks GENERATING stalled works as ERROR, finishes them, refetches, and emits event', async () => {

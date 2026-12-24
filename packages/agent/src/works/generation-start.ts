@@ -1,4 +1,4 @@
-import { GenerateStatusType } from '../entities/types';
+import { GenerateStatusType, type StateBeforeStart } from '../entities/types';
 import type { Work } from '../entities/work.entity';
 
 /** How often a start that still prepares its run says that it is alive. */
@@ -22,4 +22,19 @@ export function isGenerating(work: GenerationState): boolean {
         return false;
     }
     return !isStartLost(work);
+}
+
+type LastRun = GenerationState & Pick<Work, 'generationStartedAt' | 'generationFinishedAt'>;
+
+/** A start that takes over a lost one keeps what the work said before the lost one. */
+export function stateBeforeStart(work: LastRun): StateBeforeStart {
+    if (work.generateStatus?.preparing) {
+        return work.generateStatus.preparing;
+    }
+    return {
+        generateStatus: work.generateStatus ?? null,
+        startedAt: work.generationStartedAt?.getTime() ?? null,
+        progressedAt: work.generationProgressedAt?.getTime() ?? null,
+        finishedAt: work.generationFinishedAt?.getTime() ?? null,
+    };
 }

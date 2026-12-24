@@ -403,7 +403,7 @@ describe('WorksController.quickCreateWork — a retry reuses the Work instead of
                 slug: 'ai-coding-assistants-a1b2c3',
                 name: 'AI Coding Assistants',
                 userId: 'user-1',
-                generateStatus: { status: 'generating', preparing: true },
+                generateStatus: { status: 'generating', preparing: { generateStatus: null } },
             },
         });
 
