@@ -38,8 +38,40 @@ function hasArticle(text: string | undefined): text is string {
     return text.trim().length > 0;
 }
 
-/** A heading block, then anything, then a block of one link, and nothing else. */
-const DEFAULT_ARTICLE_FORM = /^# ([^\n]*)\n\n([\s\S]*)\n\n\[[^\n]*\]\([^\n]*\)$/;
+/**
+ * The heading and the middle of an article made of a heading block, anything, and a block of
+ * one link, or null for any other article. Plain string calls keep a long line cheap to read.
+ */
+function defaultArticleBlocks(text: string): { heading: string; middle: string } | null {
+    if (!text.startsWith('# ')) {
+        return null;
+    }
+    const headingEnd = text.indexOf('\n\n');
+    const linkStart = text.lastIndexOf('\n\n');
+    const hasMiddleBlock = headingEnd !== -1 && linkStart >= headingEnd + 2;
+    if (!hasMiddleBlock) {
+        return null;
+    }
+    const heading = text.slice(2, headingEnd);
+    if (heading.includes('\n')) {
+        return null;
+    }
+    if (!isOneLinkLine(text.slice(linkStart + 2))) {
+        return null;
+    }
+    return { heading, middle: text.slice(headingEnd + 2, linkStart) };
+}
+
+/** A single line `[text](target)`, where the text and the target may be empty. */
+function isOneLinkLine(block: string): boolean {
+    if (block.includes('\n')) {
+        return false;
+    }
+    const opensWithText = block.startsWith('[');
+    const closesWithTarget = block.endsWith(')');
+    const joinsTextAndTarget = block.includes('](');
+    return opensWithText && closesWithTarget && joinsTextAndTarget;
+}
 
 /**
  * Whether `article` holds only the lines the generator, a submission and a community item
@@ -53,15 +85,15 @@ function isDefaultItemArticle(
     article: string,
     item: Pick<ItemData, 'name' | 'description'>,
 ): boolean {
-    const form = DEFAULT_ARTICLE_FORM.exec(article.trim());
-    if (!form) {
+    const blocks = defaultArticleBlocks(article.trim());
+    if (!blocks) {
         return false;
     }
-    const heading = form[1].trim();
+    const heading = blocks.heading.trim();
     if (heading !== String(item.name ?? '').trim()) {
         return false;
     }
-    const middle = form[2].trim();
+    const middle = blocks.middle.trim();
     const isOneParagraph = !middle.includes('\n\n');
     if (isOneParagraph) {
         return true;

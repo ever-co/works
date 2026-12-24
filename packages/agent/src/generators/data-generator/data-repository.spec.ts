@@ -318,6 +318,18 @@ describe('DataRepository', () => {
             ]);
         });
 
+        it('reads an article with a long last line quickly', async () => {
+            const article = `# Atlas\n\nEvery country\n\n[${'a]('.repeat(50_000)}`;
+            await writeItemFiles('name: Atlas\ndescription: Every country\n', article);
+
+            const repository = await DataRepository.create(repoDir);
+            const started = Date.now();
+            const item = await repository.getItem('atlas');
+
+            expect(Date.now() - started).toBeLessThan(1000);
+            expect(item?.markdown).toBe(article);
+        });
+
         it('still reads a real article an earlier import left in the article file', async () => {
             const article =
                 '# Atlas\n\nEvery country.\n\n## Rivers\n\nThe long ones.\n\n[Maps](https://atlas.example.com)';
