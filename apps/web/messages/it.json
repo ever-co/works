@@ -13761,6 +13761,7 @@
             "settingsTitle": "Impostazioni plugin",
             "settingsSaved": "Impostazioni salvate con successo",
             "noSettings": "Questo plugin non ha impostazioni configurabili",
+            "couldNotLoad": "Impossibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "builtIn": "Integrato",
             "system": "Sistema",
             "docs": "Documenti",

@@ -14535,6 +14535,7 @@
             "settingsTitle": "Plugin Settings",
             "settingsSaved": "Settings saved successfully",
             "noSettings": "This plugin has no configurable settings",
+            "couldNotLoad": "This plugin could not be loaded on this server. Tell the person who runs this installation.",
             "builtIn": "Built-in",
             "system": "System",
             "docs": "Docs",
