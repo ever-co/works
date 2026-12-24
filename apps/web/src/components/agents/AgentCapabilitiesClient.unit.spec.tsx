@@ -605,6 +605,7 @@ describe('AgentCapabilitiesClient — skills section', () => {
 
         await waitFor(() => expect(toastError).toHaveBeenCalledWith('savedNotShown'));
         expect(toastError).toHaveBeenCalledTimes(1);
+        expect(listAgentSkillsAction).toHaveBeenCalledWith(AGENT_ID);
     });
 
     it('still says why a change was not saved', async () => {
@@ -707,6 +708,7 @@ describe('AgentCapabilitiesClient — MCP connections section', () => {
 
         await waitFor(() => expect(toastError).toHaveBeenCalledWith('savedNotShown'));
         expect(toastError).toHaveBeenCalledTimes(1);
+        expect(listAgentMcpServersAction).toHaveBeenCalledWith(AGENT_ID);
     });
 
     it('reverting clears the agent override so the tenant binding decides again', async () => {
