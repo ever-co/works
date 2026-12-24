@@ -280,7 +280,7 @@ export function IdeasPageClient({
                 {tab !== 'mine' ? (
                     <input type="hidden" name={RECORD_TAB_PARAM} value={tab} />
                 ) : null}
-                <label className="min-w-0 flex-1 @lg/main:min-w-48">
+                <label className="min-w-0 flex-1 @lg/main:min-w-32">
                     <span className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {t('filterBar.search')}
                     </span>

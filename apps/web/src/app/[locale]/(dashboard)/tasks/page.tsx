@@ -239,7 +239,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
                 {doneParam !== undefined && (
                     <input type="hidden" name="done" value={String(doneParam)} />
                 )}
-                <label className="min-w-0 flex-1 @lg/main:min-w-48">
+                <label className="min-w-0 flex-1 @lg/main:min-w-32">
                     <span className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {t('list.filter.search')}
                     </span>

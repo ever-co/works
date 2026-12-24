@@ -26,6 +26,6 @@ describe('the filters of a list on a narrow page', () => {
     it.each([TASKS, IDEAS, MISSIONS])('leave the search field its width in %s', (file) => {
         const label = read(file).match(/<label className="([^"]*flex-1[^"]*)"/)?.[1];
 
-        expect(label).toContain('@lg/main:min-w-48');
+        expect(label).toContain('@lg/main:min-w-32');
     });
 });
