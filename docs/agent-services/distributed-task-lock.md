@@ -62,7 +62,7 @@ Whatever string you pass as `key` is automatically prefixed with `task-lock:` be
 
 ```ts
 private async tryAcquire(key, ttlMs): Promise<string | null> {
-    const token = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const token = `${process.pid}-${Date.now()}-${randomBytes(16).toString('hex')}`;
 
     // 1. Sweep an expired row of this key
     await this.cacheEntryRepository
