@@ -69,6 +69,8 @@ The export produces a versioned JSON file (v1, or v2 when Agents, Skills or Task
 
 The last four are the boxes under **Also export**, and they start unticked. The file holds at most 1,000 Agents, 1,000 Skills and 1,000 Tasks, the most recently changed ones, and the newest 500 messages of each Task's chat. For a longer chat, the Task's `chatMessagesLeftOut` says how many older messages are not in the file.
 
+When a part of the account cannot be read, the export still finishes, and the file's `notRead` list names that part, as in `Task T-5: exported without its chat messages, which could not be read`. An empty part that is not in the list had nothing in it. The list is absent when every read worked.
+
 Knowledge Base documents are not part of the export. A [Workspace Backup](./workspace-backup.md) carries them.
 
 ### Secret Handling

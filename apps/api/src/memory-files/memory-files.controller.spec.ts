@@ -268,6 +268,26 @@ describe('MemoryFilesController', () => {
             expect(res.headers['Content-Disposition']).toBe('attachment; filename="evil_.txt"');
         });
 
+        it('sends a name beyond ASCII in full, cut to 200 characters', async () => {
+            userUploads.findByIdOwned.mockResolvedValue({
+                id: 'up-1',
+                storagePath: 'u-1/abc.txt',
+                originalFilename: 'я'.repeat(300),
+                workId: null,
+            });
+            uploads.readFile.mockResolvedValue({
+                buffer: Buffer.from('x'),
+                mimeType: 'text/plain',
+            });
+            const res = makeRes();
+
+            await controller.download(auth, 'up-1', { source: 'upload' }, res);
+
+            expect(res.headers['Content-Disposition']).toBe(
+                `attachment; filename="_"; filename*=UTF-8''${'%D1%8F'.repeat(200)}`,
+            );
+        });
+
         it('routes a per-Work KB original through the KB view gate', async () => {
             kbUploads.findForMemoryFiles.mockResolvedValue({ id: 'kb-1', workId: 'w-1' });
             kb.getUploadBytes.mockResolvedValue({

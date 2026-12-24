@@ -186,12 +186,12 @@ The API cannot tell an MCP caller holding the owner's key from the owner. A tool
 
 ### Items (4 tools)
 
-| Tool                   | Description                              |
-| ---------------------- | ---------------------------------------- |
-| `submit_item`          | Add a single item to a work              |
-| `remove_item`          | Remove an item from a work               |
-| `update_item`          | Update item metadata (featured, order)   |
-| `extract_item_details` | Extract item details from a URL using AI |
+| Tool                   | Description                                                         |
+| ---------------------- | ------------------------------------------------------------------- |
+| `submit_item`          | Add a single item to a work, or correct one with `replace_existing` |
+| `remove_item`          | Remove an item from a work                                          |
+| `update_item`          | Update item metadata (featured, order)                              |
+| `extract_item_details` | Extract item details from a URL using AI                            |
 
 ### Deployment (4 tools)
 

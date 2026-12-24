@@ -4,6 +4,7 @@ import { Server, Settings } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { fleetAPI, type FleetKillSwitchState } from '@/lib/api/fleet';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { PageHeader } from '@/components/common/PageHeader';
 import { FleetKillSwitchBanner } from '@/components/settings/FleetKillSwitchBanner';
 import { readFleetFeatureFlags } from '@/lib/fleet-flags';
@@ -39,7 +40,7 @@ export async function FleetHubFrame({
     try {
         killSwitch = await fleetAPI.killSwitchState();
     } catch (error) {
-        killSwitchError = error instanceof Error ? error.message : 'Failed to read the stop flag';
+        killSwitchError = await loadErrorText(error);
     }
 
     return (

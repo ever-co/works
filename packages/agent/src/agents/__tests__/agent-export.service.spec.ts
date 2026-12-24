@@ -762,6 +762,46 @@ describe('AgentExportService', () => {
                     svc.importOne('u1', baseEnvelope(), { onConflict: 'skip' }),
                 ).rejects.toThrow(ConflictException);
             });
+
+            it('is false for a Work Agent, which an account import refuses, without a lookup', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(makeAgent());
+                const envelope = baseEnvelope();
+                envelope.identity.scope = AgentScope.WORK;
+
+                await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(false);
+                expect(agents.findByUserIdAndSlug).not.toHaveBeenCalled();
+                await expect(svc.importOne('u1', envelope, { onConflict: 'skip' })).rejects.toThrow(
+                    BadRequestException,
+                );
+            });
+        });
+
+        describe('accountImportSlugOf', () => {
+            it('gives the slug the name gives', () => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'Harbor Writer (imported)';
+                envelope.identity.slug = 'harbor-writer-2';
+
+                expect(svc.accountImportSlugOf(envelope)).toBe('harbor-writer-imported');
+            });
+
+            it('gives none for an envelope that is not valid', () => {
+                const envelope = {
+                    ...baseEnvelope(),
+                    version: 2,
+                } as unknown as AgentExportEnvelope;
+
+                expect(svc.accountImportSlugOf(envelope)).toBeNull();
+            });
+
+            it('gives none for an Agent that belonged to a Mission, an Idea or a Work', () => {
+                for (const scope of [AgentScope.MISSION, AgentScope.IDEA, AgentScope.WORK]) {
+                    const envelope = baseEnvelope();
+                    envelope.identity.scope = scope;
+
+                    expect(svc.accountImportSlugOf(envelope)).toBeNull();
+                }
+            });
         });
     });
 });

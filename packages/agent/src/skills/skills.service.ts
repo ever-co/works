@@ -176,6 +176,11 @@ export class SkillsService {
         return conflict !== null;
     }
 
+    /** The slug a Skill created on the account from this input takes. */
+    accountSlugOf(input: { slug?: string; title: string }): string {
+        return skillSlugOf(input);
+    }
+
     async create(userId: string, input: CreateSkillInput): Promise<Skill> {
         const slug = skillSlugOf(input);
         if (!slug) {

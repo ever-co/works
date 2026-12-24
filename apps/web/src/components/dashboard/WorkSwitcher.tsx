@@ -37,6 +37,7 @@ import { Work } from '@/lib/api/work';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
 import { GenerateStatusType } from '@/lib/api/enums';
 import { getPathname, usePathname } from '@/i18n/navigation';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { getGenerationStatusConfig } from '@/lib/utils/generation-status';
 import { getWorkIdFromPath, isWorkDetailPath, replaceWorkIdInPath } from '@/lib/utils/work-route';
@@ -357,13 +358,16 @@ export function WorkSwitcher() {
         });
     };
 
+    const shownText = query || currentWork?.name || '';
+
     return (
         <div className="min-w-0 flex-1 max-w-xs sm:max-w-sm lg:max-w-md">
             <Combobox value={currentWork} onChange={handleWorkChange} disabled={isLoading}>
                 <div className="relative">
                     <div
                         className={cn(
-                            'flex min-h-10 items-center gap-2 rounded-lg border px-3 py-2',
+                            'flex min-h-10 items-center gap-1.5 rounded-lg border px-2 py-2',
+                            '@md/main:gap-2 @md/main:px-3',
                             'border-border dark:border-border-dark',
                             'bg-surface dark:bg-surface-dark',
                             'transition-colors',
@@ -380,9 +384,10 @@ export function WorkSwitcher() {
 
                         <ComboboxInput
                             ref={inputRef}
+                            dir={directionOfText(shownText)}
                             aria-label={t('search')}
                             className={cn(
-                                'min-w-0 flex-1 bg-transparent text-xs outline-none',
+                                'min-w-0 flex-1 truncate bg-transparent text-xs outline-none',
                                 'text-text dark:text-text-dark',
                                 'placeholder:text-text-muted dark:placeholder:text-text-muted-dark',
                             )}
@@ -408,7 +413,7 @@ export function WorkSwitcher() {
 
                         <ComboboxButton
                             className={cn(
-                                'flex h-6 w-6 shrink-0 items-center justify-center rounded-md',
+                                '-mx-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md @md/main:mx-0',
                                 'text-text-muted dark:text-text-muted-dark',
                                 'hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                             )}
@@ -420,6 +425,7 @@ export function WorkSwitcher() {
                     <ComboboxOptions
                         className={cn(
                             'absolute start-0 top-full z-50 mt-2 w-full overflow-hidden rounded-xl border shadow-xl',
+                            'min-w-[min(18rem,calc(100vw-5rem))]',
                             'border-border dark:border-border-dark',
                             'bg-white dark:bg-surface-dark',
                             'max-h-80 p-1',

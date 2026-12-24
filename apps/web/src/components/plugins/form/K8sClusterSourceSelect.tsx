@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Select } from '@/components/ui/select';
 import { fetchClusterSources } from '@/app/actions/plugins';
 import type { ClusterSourceOption } from '@/lib/api/plugins-capabilities/deploy';
@@ -21,9 +22,18 @@ import type { ClusterSourceOption } from '@/lib/api/plugins-capabilities/deploy'
 
 // Non-admin-safe fallback — deliberately omits the admin-only `k8s-works`.
 const FALLBACK_OPTIONS: readonly ClusterSourceOption[] = [
-    { value: 'k8s-works-shared', label: 'Ever Works shared customer cluster' },
-    { value: 'custom-kubeconfig', label: 'Custom — paste your own kubeconfig' },
+    { value: 'k8s-works-shared', label: 'k8s-works-shared' },
+    { value: 'custom-kubeconfig', label: 'custom-kubeconfig' },
 ];
+
+type ClusterText = 'shared' | 'internal' | 'internalHint' | 'own' | 'ownHint';
+
+/** The API names its sources in English. A source missing here keeps the name the API gave it. */
+const CLUSTER_TEXTS = new Map<string, { name: ClusterText; hint: ClusterText }>([
+    ['k8s-works-shared', { name: 'shared', hint: 'shared' }],
+    ['k8s-works', { name: 'internal', hint: 'internalHint' }],
+    ['custom-kubeconfig', { name: 'own', hint: 'ownHint' }],
+]);
 
 // The allowed list is PER-USER (a platform admin sees `k8s-works`; nobody else
 // does), so — unlike PluginModelSelect's provider-scoped model list — it must
@@ -54,6 +64,7 @@ export function K8sClusterSourceSelect({
     onChange,
     defaultValue,
 }: K8sClusterSourceSelectProps) {
+    const t = useTranslations('dashboard.plugins.clusterSource');
     // Start empty (null) so SSR and the first client render never seed from a
     // module-level value; the client-side effect fetches the per-user list.
     const [options, setOptions] = useState<ClusterSourceOption[] | null>(null);
@@ -78,6 +89,19 @@ export function K8sClusterSourceSelect({
     const hasCurrent = resolved.some((option) => option.value === current);
     const selected = resolved.find((option) => option.value === current);
 
+    const nameOf = (option: ClusterSourceOption) => {
+        const texts = CLUSTER_TEXTS.get(option.value);
+        if (!texts) return option.label;
+        return t(texts.name);
+    };
+    const hintOf = (option: ClusterSourceOption | undefined) => {
+        if (!option?.description) return null;
+        const texts = CLUSTER_TEXTS.get(option.value);
+        if (!texts) return option.description;
+        return t(texts.hint);
+    };
+    const hint = hintOf(selected);
+
     return (
         <div className="space-y-1.5">
             <Select
@@ -89,13 +113,13 @@ export function K8sClusterSourceSelect({
                 {!hasCurrent && current && <option value={current}>{current}</option>}
                 {resolved.map((option) => (
                     <option key={option.value} value={option.value}>
-                        {option.label}
+                        {nameOf(option)}
                     </option>
                 ))}
             </Select>
-            {selected?.description && (
+            {hint && (
                 <p dir="auto" className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {selected.description}
+                    {hint}
                 </p>
             )}
         </div>

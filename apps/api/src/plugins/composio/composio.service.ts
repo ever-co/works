@@ -29,7 +29,8 @@ const COMPOSIO_PLUGIN_ID = 'composio';
  */
 export interface ComposioSdkLike {
     toolkits: {
-        get(query?: { limit?: number }): Promise<{ items: ComposioToolkitDto[] }>;
+        /** `@composio/core` resolves the list to the toolkits themselves, not `{ items }`. */
+        get(query?: { limit?: number }): Promise<ComposioToolkitDto[]>;
     };
     connectedAccounts: {
         list(query?: { userIds?: string[]; toolkitSlugs?: string[]; limit?: number }): Promise<{
@@ -199,7 +200,7 @@ export class ComposioService {
         const sdk = await this.getSdk(userId);
         try {
             const response = await sdk.toolkits.get({ limit: Math.max(1, Math.min(limit, 200)) });
-            return response.items ?? [];
+            return Array.isArray(response) ? response : [];
         } catch (error) {
             throw this.wrapComposioError(error, 'list toolkits');
         }
