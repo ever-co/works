@@ -153,6 +153,110 @@ describe('ItemSubmissionService, in a real repository', () => {
         expect(sources.sort()).toEqual(['https://example.com/one', 'https://example.com/two']);
     });
 
+    describe('an item that is replaced', () => {
+        const REPLACE = { slug: 'atals', replace_existing: true };
+
+        async function existingItem(yaml: string, article?: string) {
+            const folder = path.join(dir, 'data', 'atals');
+            await fs.promises.mkdir(folder, { recursive: true });
+            await fs.promises.writeFile(path.join(folder, 'atals.yml'), yaml);
+            if (article !== undefined) {
+                await fs.promises.writeFile(path.join(folder, 'atals.md'), article);
+            }
+        }
+
+        const articleOf = async () => (await DataRepository.create(dir)).getMarkdown('atals');
+        const itemNow = async () => (await DataRepository.create(dir)).getItem('atals');
+
+        const ATALS = [
+            'name: Atals',
+            'description: About Atals',
+            'source_url: https://example.com/one',
+            'category: notes',
+            'tags: [maps]',
+            'collection: europe',
+            'price: "$10"',
+            'relations: [{ type: similar, slug: globe }]',
+            'badges: { license: MIT }',
+            'health: { status: healthy }',
+            'subtitle: A key of the template',
+        ].join('\n');
+
+        it('keeps what a submission cannot carry', async () => {
+            await existingItem(ATALS, '# Atlas\n\nA long article.\n');
+
+            const result = await submit('Atlas', 'https://example.com/one', REPLACE);
+
+            expect(result).toMatchObject({ status: 'success', item_slug: 'atals', replaced: true });
+            expect(await itemNow()).toMatchObject({
+                name: 'Atlas',
+                tags: [],
+                collection: 'europe',
+                price: '$10',
+                relations: [{ type: 'similar', slug: 'globe' }],
+                badges: { license: 'MIT' },
+                health: { status: 'healthy' },
+                subtitle: 'A key of the template',
+            });
+            expect(await articleOf()).toBe('# Atlas\n\nA long article.\n');
+        });
+
+        it('checks a new source again', async () => {
+            await existingItem(`${ATALS}\nsource_validation: { status: valid }`);
+
+            await submit('Atlas', 'https://example.com/two', REPLACE);
+
+            const item = await itemNow();
+            expect(item?.health).toEqual({ status: 'unchecked' });
+            expect(item?.source_validation).toBeUndefined();
+        });
+
+        it('keeps the article that is only in the .yml file', async () => {
+            await existingItem(`${ATALS}\nmarkdown: A long article.`);
+
+            await submit('Atlas', 'https://example.com/one', REPLACE);
+
+            expect((await itemNow())?.markdown).toBe('A long article.');
+            expect(await articleOf()).toBe('A long article.');
+        });
+
+        it('writes the article that was sent', async () => {
+            await existingItem(ATALS, 'A long article.');
+
+            await submit('Atlas', 'https://example.com/one', { ...REPLACE, markdown: 'New.' });
+
+            expect((await itemNow())?.markdown).toBe('New.');
+            expect(await articleOf()).toBe('New.');
+        });
+
+        it('makes the two default lines again from the new name', async () => {
+            await submit('Atals', 'https://example.com/one');
+
+            await submit('Atlas', 'https://example.com/one', REPLACE);
+
+            expect(await articleOf()).toMatch(/^# Atlas\n/);
+        });
+
+        it('knows the default lines of a generated item too', async () => {
+            const link = '[https://example.com/a\\_b](https://example.com/a_b)';
+            await existingItem(ATALS, `# Atals\n\nAbout Atals\n\n${link}`);
+
+            await submit('Atlas', 'https://example.com/one', REPLACE);
+
+            expect(await articleOf()).toMatch(/^# Atlas\n/);
+        });
+
+        it('keeps the same things when an item is only sent again', async () => {
+            await existingItem(ATALS.replaceAll('Atals', 'atals'), 'A long article.');
+
+            const again = await submit('atals', 'https://example.com/one');
+
+            expect(again).toMatchObject({ item_slug: 'atals', replaced: true });
+            expect((await itemNow())?.collection).toBe('europe');
+            expect(await articleOf()).toBe('A long article.');
+        });
+    });
+
     it('leaves an item alone whose file has the older .yaml ending', async () => {
         const folder = path.join(dir, 'data', 'atlas');
         await fs.promises.mkdir(folder, { recursive: true });

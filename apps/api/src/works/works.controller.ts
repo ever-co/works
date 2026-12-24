@@ -1653,7 +1653,7 @@ export class WorksController {
     @ApiOperation({
         summary: 'Submit item',
         description:
-            'Add a single item to a work. A new item never replaces another one: when its slug is taken it gets the next free one, for example `atlas-2`. The same name with the same `source_url` is the same item and is written again. To change the name or the `source_url` of an item, read it first and send all of its fields with its `slug` and `replace_existing: true`: every field you leave out (tags, brand, images, the article) is lost.',
+            'Add a single item to a work. A new item never replaces another one: when its slug is taken it gets the next free one, for example `atlas-2`. The same name with the same `source_url` is the same item and is written again. To change the name or the `source_url` of an item, read it first and send its fields with its `slug` and `replace_existing: true`: tags, brand, images, order and featured are lost when you leave them out. The article stays when `markdown` is left out, and so do the fields this route does not take, such as the price or the collection.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item submitted successfully' })

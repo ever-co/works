@@ -29,7 +29,7 @@ function comparableUrl(value: string | undefined): string {
     return trimEdgeChars(new URL(url).href, '', '/');
 }
 
-function contentOf(item: ItemData & { updated_at?: string }): unknown {
+function contentOf(item: ItemData & { updated_at?: string }): Record<string, unknown> {
     const { slug: _slug, updated_at: _updatedAt, ...content } = item;
     return JSON.parse(JSON.stringify(content));
 }
@@ -47,6 +47,36 @@ function isSameItem(existing: ItemData, sent: ItemData): boolean {
         return existingUrl === sentUrl;
     }
     return isDeepStrictEqual(contentOf(existing), contentOf(sent));
+}
+
+/** The article of an item that was sent without one. */
+function defaultArticle(item: Pick<ItemData, 'name' | 'description' | 'source_url'>): string {
+    return `# ${item.name}\n\n${item.description}\n\n[${item.source_url}](${item.source_url})`;
+}
+
+/**
+ * The item to write in the place of `existing`. What a submission cannot carry (the collection, the
+ * price, the relations, the badges and any key a template added) stays, and so does the article
+ * when none was sent. The health of a source that changed starts again, as in an update.
+ */
+function withFieldsOf(existing: ItemData, sent: MutableItemData): MutableItemData {
+    const kept: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(contentOf(existing))) {
+        if (!(key in sent)) {
+            kept[key] = value;
+        }
+    }
+    const merged: MutableItemData = { ...sent, ...kept };
+    if (sent.markdown === undefined) {
+        merged.markdown = existing.markdown;
+    }
+    if (existing.source_url !== sent.source_url && existing.health) {
+        merged.health = { status: 'unchecked' };
+    }
+    if (existing.source_url !== sent.source_url) {
+        delete merged.source_validation;
+    }
+    return merged;
 }
 
 @Injectable()
@@ -102,7 +132,7 @@ export class ItemSubmissionService {
         data: DataRepository,
         item: MutableItemData,
         replaceExisting: boolean,
-    ): Promise<{ slug: string; replaced: boolean }> {
+    ): Promise<{ slug: string; replaced: ItemData | null }> {
         const askedFor = slugifyText(item.slug ?? '');
         const isUsable = replaceExisting ? askedFor !== '' : /[a-z0-9]/.test(askedFor);
         const slug = isUsable ? askedFor : slugifyOrHash(item.name, 'item');
@@ -110,18 +140,36 @@ export class ItemSubmissionService {
         let candidate = slug;
         for (let variant = 2; variant <= MAX_SLUG_VARIANTS; variant += 1) {
             if (await data.writeNewItem({ ...item, slug: candidate })) {
-                return { slug: candidate, replaced: false };
-            }
-            if (replaceExisting) {
-                return { slug: candidate, replaced: true };
+                return { slug: candidate, replaced: null };
             }
             const existing = await data.getItem(candidate).catch(() => null);
+            if (replaceExisting) {
+                return { slug: candidate, replaced: existing ?? { ...item, slug: candidate } };
+            }
             if (existing && isSameItem(existing, item)) {
-                return { slug: candidate, replaced: true };
+                return { slug: candidate, replaced: existing };
             }
             candidate = `${slug}-${variant}`;
         }
         throw new Error(`Too many items share the slug "${slug}"`);
+    }
+
+    /** Whether the item's `.md` file holds more than the lines made from its name and source. */
+    private async hasOwnArticle(
+        data: DataRepository,
+        item: ItemData,
+        slug: string,
+    ): Promise<boolean> {
+        const article = (await data.getMarkdown(slug))?.trim();
+        if (!article) {
+            return false;
+        }
+        const defaultStart = `# ${item.name}\n\n${item.description}\n\n[`;
+        if (!article.startsWith(defaultStart)) {
+            return true;
+        }
+        const afterLink = article.slice(defaultStart.length);
+        return afterLink.includes('\n');
     }
 
     /**
@@ -283,24 +331,26 @@ export class ItemSubmissionService {
 
             // TODO: Badge processing and markdown generation should use pipeline step executors
             // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
-            const itemWithMarkdown = { ...itemData };
-
             const { slug: itemSlug, replaced } = await this.writeToOwnSlug(
                 data,
-                itemWithMarkdown,
+                itemData,
                 submitItemDto.replace_existing === true,
             );
+            const itemWithMarkdown = replaced ? withFieldsOf(replaced, itemData) : { ...itemData };
             itemWithMarkdown.slug = itemSlug;
 
             // Create item work and write files
             await data.createItemDir(itemWithMarkdown);
             await data.writeItem(itemWithMarkdown);
 
-            // Write item markdown
-            const markdown =
-                itemWithMarkdown.markdown ||
-                `# ${itemWithMarkdown.name}\n\n${itemWithMarkdown.description}\n\n[${itemWithMarkdown.source_url}](${itemWithMarkdown.source_url})`;
-            await data.writeItemMarkdown(itemWithMarkdown, markdown);
+            const keepsArticle =
+                replaced !== null &&
+                itemData.markdown === undefined &&
+                (await this.hasOwnArticle(data, replaced, itemSlug));
+            if (!keepsArticle) {
+                const markdown = itemWithMarkdown.markdown || defaultArticle(itemWithMarkdown);
+                await data.writeItemMarkdown(itemWithMarkdown, markdown);
+            }
 
             // Commit changes
             await this.gitFacade.add(provider, dest, '.');
@@ -331,7 +381,7 @@ export class ItemSubmissionService {
                     slug: work.slug,
                     item_name: itemWithMarkdown.name,
                     item_slug: itemWithMarkdown.slug,
-                    replaced,
+                    replaced: replaced !== null,
                     message: `Item "${itemWithMarkdown.name}" has been successfully added and published (committed directly to ${defaultBranch}).`,
                     direct_commit: true,
                     item: itemWithMarkdown,
@@ -402,7 +452,7 @@ export class ItemSubmissionService {
                 slug: work.slug,
                 item_name: itemWithMarkdown.name,
                 item_slug: itemWithMarkdown.slug,
-                replaced,
+                replaced: replaced !== null,
                 message: `Item "${itemWithMarkdown.name}" has been submitted for review. PR #${pr.number} created.`,
                 pr_number: pr.number,
                 pr_url: pr.url,
