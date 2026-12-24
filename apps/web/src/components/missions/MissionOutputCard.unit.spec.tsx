@@ -132,6 +132,31 @@ describe('MissionOutputCard (APW-08 T36)', () => {
         );
     });
 
+    it.each([
+        ['keeps the stored limit when its field is not shown', '1,5', 'ideas', 7],
+        ['saves the default for an emptied field', '', 'both', 3],
+    ])('%s', async (_case, typed, mode, openTasksCap) => {
+        const taskOutput = { tasksPerTick: 2, openTasksCap: 7 };
+        render(
+            <MissionOutputCard
+                mission={mission({ outputMode: 'tasks', taskOutput })}
+                hasTaskWork
+                onMissionChange={vi.fn()}
+            />,
+        );
+        fireEvent.change(screen.getByTestId('mission-output-open-cap'), {
+            target: { value: typed },
+        });
+        fireEvent.click(screen.getByTestId(`mission-output-${mode}`));
+        fireEvent.click(screen.getByTestId('mission-output-save'));
+        await waitFor(() =>
+            expect(updateMissionAction).toHaveBeenCalledWith('m1', {
+                outputMode: mode,
+                taskOutput: { tasksPerTick: 2, openTasksCap },
+            }),
+        );
+    });
+
     it('with no App or Repository Work attached, says what to attach — before saving, and after the API warns', async () => {
         const { unmount } = render(
             <MissionOutputCard
