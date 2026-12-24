@@ -1,6 +1,6 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ResolvedMergePolicy } from '@ever-works/contracts';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
 
@@ -147,6 +147,41 @@ describe('OrganizationSettings scoped BFF writes', () => {
         expect(JSON.parse(String(upstreamCalls[0].init.body))).toEqual({
             vision: 'Build humane autonomous companies.',
         });
+    });
+
+    it('takes no other text and no second press while the Vision is being saved', async () => {
+        installRealOrganizationPatchBoundary();
+        await renderLoadedSettings();
+        const answered = vi.mocked(fetch).getMockImplementation();
+        if (!answered) throw new Error('no answers are installed');
+        let letAnswer = () => {};
+        const held = new Promise<void>((resolve) => {
+            letAnswer = resolve;
+        });
+        const saves = vi.fn();
+        vi.mocked(fetch).mockImplementation(async (input, init) => {
+            const isSave = init?.method === 'PATCH' && String(input).startsWith('/api/');
+            if (isSave) {
+                saves();
+                await held;
+            }
+            return answered(input, init);
+        });
+        const field = screen.getByTestId('organization-settings-vision-input');
+        const save = screen.getByTestId('organization-settings-vision-save');
+
+        fireEvent.change(field, { target: { value: 'Build humane companies.' } });
+        fireEvent.click(save);
+        await waitFor(() => expect(saves).toHaveBeenCalledTimes(1));
+        await act(async () => {});
+
+        expect(field).toBeDisabled();
+        fireEvent.click(save);
+        expect(saves).toHaveBeenCalledTimes(1);
+
+        await act(async () => letAnswer());
+        await waitFor(() => expect(field).toBeEnabled());
+        expect(field).toHaveValue('Build humane companies.');
     });
 
     it('saves merge policy through the same real scoped BFF boundary', async () => {
