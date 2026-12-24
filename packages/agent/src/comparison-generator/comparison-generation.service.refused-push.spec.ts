@@ -206,6 +206,36 @@ describe('ComparisonGenerationService, a comparison saved or removed while someb
         expect(gitFacade.commit).toHaveBeenCalledTimes(1);
     });
 
+    it('answers a second comparison asked while the first is still being made that one is in progress', async () => {
+        await writeConfig(sharedDir, stateWith([]));
+        let finishFirst: () => void = () => undefined;
+        jest.mocked(generateComparison).mockImplementationOnce(
+            () =>
+                new Promise((resolve) => {
+                    finishFirst = () =>
+                        resolve({
+                            comparison: comparisonOf(ATLAS_VS_GLOBE),
+                            markdown: '# Atlas vs Globe',
+                        });
+                }),
+        );
+        const service = makeService(makeGitFacade());
+
+        const first = service.generateManualComparison('work-1', 'owner-1', 'atlas', 'globe');
+        await waitFor(() => jest.mocked(generateComparison).mock.calls.length === 1);
+        const second = await service.generateManualComparison(
+            'work-1',
+            'owner-1',
+            'atlas',
+            'globe',
+        );
+        finishFirst();
+
+        expect(second.status).toBe('skipped');
+        expect((await first).status).toBe('success');
+        expect(generateComparison).toHaveBeenCalledTimes(1);
+    });
+
     it('writes the comparison again onto the pulled copy when its push is refused', async () => {
         await writeConfig(sharedDir, stateWith([]));
         const gitFacade = makeGitFacade({

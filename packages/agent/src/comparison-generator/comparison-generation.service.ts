@@ -480,7 +480,7 @@ export class ComparisonGenerationService {
                 return { status: 'skipped', message: 'No more pairs available for comparison' };
             }
 
-            return this.generateComparisonForPair(pair, work, gitOptions);
+            return await this.generateComparisonForPair(pair, work, gitOptions);
         } finally {
             await this.releaseGenerationLock(workId, lockToken);
         }
@@ -586,7 +586,7 @@ export class ComparisonGenerationService {
                 }
             }
 
-            return this.generateComparisonForPair(pair, work, gitOptions);
+            return await this.generateComparisonForPair(pair, work, gitOptions);
         } finally {
             await this.releaseGenerationLock(workId, lockToken);
         }
