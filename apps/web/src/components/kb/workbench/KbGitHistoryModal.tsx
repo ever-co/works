@@ -296,18 +296,24 @@ function HistoryBody({
                             </div>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant={isAsking ? 'ghost' : 'secondary'}
                                 size="sm"
                                 data-testid="kb-workbench-history-modal-restore"
                                 data-commit-sha={commit.sha}
                                 disabled={isRestoring}
                                 aria-expanded={isAsking}
-                                onClick={() => setAsking(commit.sha)}
+                                onClick={() => setAsking(isAsking ? null : commit.sha)}
                             >
-                                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span className="ms-1">
-                                    {wasRestored ? labels.restored : labels.restore}
-                                </span>
+                                {isAsking ? (
+                                    labels.cancel
+                                ) : (
+                                    <>
+                                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <span className="ms-1">
+                                            {wasRestored ? labels.restored : labels.restore}
+                                        </span>
+                                    </>
+                                )}
                             </Button>
                         </div>
                         {isAsking ? (
@@ -321,28 +327,17 @@ function HistoryBody({
                                 >
                                     {labels.question}
                                 </p>
-                                <div className="flex shrink-0 items-center gap-2">
-                                    <Button
-                                        type="button"
-                                        variant="ghost"
-                                        size="sm"
-                                        data-testid="kb-workbench-history-modal-cancel"
-                                        onClick={() => setAsking(null)}
-                                    >
-                                        {labels.cancel}
-                                    </Button>
-                                    <Button
-                                        type="button"
-                                        size="sm"
-                                        data-testid="kb-workbench-history-modal-confirm"
-                                        onClick={() => {
-                                            setAsking(null);
-                                            onRestore(commit.sha);
-                                        }}
-                                    >
-                                        {labels.restore}
-                                    </Button>
-                                </div>
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    data-testid="kb-workbench-history-modal-confirm"
+                                    onClick={() => {
+                                        setAsking(null);
+                                        onRestore(commit.sha);
+                                    }}
+                                >
+                                    {labels.restore}
+                                </Button>
                             </div>
                         ) : null}
                         {wasRestored ? (

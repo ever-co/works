@@ -60,7 +60,9 @@ describe('KbGitHistoryModal: restoring a version', () => {
         const request = await askToRestore();
         expect(screen.getByRole('alert')).toHaveTextContent(text(`${HISTORY}.restoreQuestion`));
 
-        fireEvent.click(screen.getByTestId('kb-workbench-history-modal-cancel'));
+        fireEvent.click(
+            screen.getByRole('button', { name: text('dashboard.workDetail.kb.history.cancel') }),
+        );
 
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
         expect(request).toHaveBeenCalledTimes(1);
