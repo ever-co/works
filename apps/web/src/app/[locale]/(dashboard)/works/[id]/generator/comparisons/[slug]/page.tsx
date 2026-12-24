@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { workAPI } from '@/lib/api';
+import { decodeAddressPart } from '@/lib/utils/address-part';
 import { ComparisonDetailClient } from '@/components/works/detail/comparisons/ComparisonDetailClient';
 
 export async function generateMetadata({
@@ -13,7 +14,7 @@ export async function generateMetadata({
     const t = await getTranslations('metadata.pages');
 
     try {
-        const result = await workAPI.getComparison(id, slug);
+        const result = await workAPI.getComparison(id, decodeAddressPart(slug));
         return { title: result.comparison.title };
     } catch {
         return { title: t('comparisons') };
@@ -27,7 +28,7 @@ export default async function ComparisonDetailPage({ params }: Params) {
     let result;
 
     try {
-        result = await workAPI.getComparison(id, slug);
+        result = await workAPI.getComparison(id, decodeAddressPart(slug));
     } catch {
         notFound();
     }

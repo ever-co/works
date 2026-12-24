@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { WorkMemberRole, WorkScheduleStatus } from '@/lib/api/enums';
 import { Link as IconLink, Users, Cog, Github, Clock, AlertTriangle, Pause } from 'lucide-react';
 import { useWorkDetail, useWorkPermissions } from './WorkDetailContext';
+import { decodeAddressPart } from '@/lib/utils/address-part';
 import { buildPublicComparisonUrl } from '@/lib/utils/comparison';
 import { Link, usePathname } from '@/i18n/navigation';
 import { ShinyText } from '@/components/ui/ShinyText';
@@ -66,7 +67,7 @@ export function WorkHeader({
     const comparisonsIndex = pathSegments.indexOf('comparisons');
     const comparisonSlug =
         comparisonsIndex >= 0 && comparisonsIndex < pathSegments.length - 1
-            ? pathSegments[comparisonsIndex + 1]
+            ? decodeAddressPart(pathSegments[comparisonsIndex + 1])
             : null;
     // C-12: `work.website` is what a deployment plugin reported, so it is linked
     // only as an http(s) URL — on the comparison route and off it.
