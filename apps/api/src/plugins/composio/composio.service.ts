@@ -412,7 +412,7 @@ export class ComposioService {
         const safeContext = sanitizeContext(context);
         if (!(error instanceof Error)) return new Error(`Unexpected error during ${safeContext}.`);
         const status = readNumberProp(error, 'status') ?? readNumberProp(error, 'statusCode');
-        const message = error.message || String(error);
+        const message = upstreamErrorDetail(error);
         if (status === 401 || status === 403) {
             return new UnauthorizedException(
                 `Composio rejected the API key (HTTP ${status}) during ${safeContext}. Verify it under Settings → Plugins → Composio.`,
@@ -450,6 +450,24 @@ function readString(source: Record<string, unknown> | null, key: string): string
     if (typeof value !== 'string') return undefined;
     const trimmed = value.trim();
     return trimmed === '' ? undefined : trimmed;
+}
+
+/**
+ * The SDK's message, followed by the message of the error it wraps. `link()` replaces Composio's
+ * answer with a fixed text and keeps the answer itself in `cause`.
+ */
+function upstreamErrorDetail(error: Error): string {
+    const message = error.message || String(error);
+    const cause = error.cause;
+    if (!(cause instanceof Error)) {
+        return message;
+    }
+    const causeMessage = cause.message;
+    const causeAddsDetail = causeMessage !== '' && causeMessage !== message;
+    if (!causeAddsDetail) {
+        return message;
+    }
+    return `${message}: ${causeMessage}`;
 }
 
 function readNumberProp(target: object, prop: string): number | undefined {

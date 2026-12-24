@@ -15,6 +15,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import {
     BadGatewayException,
     BadRequestException,
+    Logger,
     NotFoundException,
     UnauthorizedException,
 } from '@nestjs/common';
@@ -365,6 +366,59 @@ describe('ComposioService', () => {
                     authConfigId: 'ac_xyz',
                 }),
             ).rejects.toBeInstanceOf(UnauthorizedException);
+        });
+
+        it("logs Composio's own reason when the connect link wraps it, and keeps it out of the answer", async () => {
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+            const sdk = buildSdkStub();
+            const composioAnswer = new Error(
+                '400 {"error":{"message":"Auth config ac_1 is disabled"}}',
+            );
+            const refused = new Error('Failed to create connected account link', {
+                cause: composioAnswer,
+            });
+            (refused as { statusCode?: number }).statusCode = 400;
+            (sdk.connectedAccounts.link as jest.Mock).mockRejectedValue(refused);
+            injectSdk(service, sdk);
+
+            const failure = service.initiateConnection('user-1', {
+                toolkitSlug: 'GMAIL',
+                authConfigId: 'ac_1',
+            });
+
+            const answer = await failure.catch((error: unknown) => error);
+
+            expect(answer).toBeInstanceOf(BadRequestException);
+            expect((answer as Error).message).not.toContain('Auth config ac_1 is disabled');
+            expect(warn).toHaveBeenCalledWith(
+                expect.stringContaining('Auth config ac_1 is disabled'),
+            );
+            warn.mockRestore();
+        });
+
+        it("logs Composio's own reason for a 5xx the connect link wraps", async () => {
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+            const sdk = buildSdkStub();
+            const composioAnswer = new Error(
+                '500 {"error":{"message":"Toolkit registry unavailable"}}',
+            );
+            const refused = new Error('Failed to create connected account link', {
+                cause: composioAnswer,
+            });
+            (refused as { statusCode?: number }).statusCode = 500;
+            (sdk.connectedAccounts.link as jest.Mock).mockRejectedValue(refused);
+            injectSdk(service, sdk);
+
+            const failure = service.initiateConnection('user-1', {
+                toolkitSlug: 'GMAIL',
+                authConfigId: 'ac_1',
+            });
+
+            await expect(failure).rejects.toBeInstanceOf(BadGatewayException);
+            expect(warn).toHaveBeenCalledWith(
+                expect.stringContaining('Toolkit registry unavailable'),
+            );
+            warn.mockRestore();
         });
 
         it('translates 404 errors into NotFoundException', async () => {
