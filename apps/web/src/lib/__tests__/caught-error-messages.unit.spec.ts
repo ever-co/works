@@ -22,23 +22,13 @@ import { describe, expect, it } from 'vitest';
 const SRC = join(__dirname, '..', '..');
 
 const KNOWN_PLACES: Record<string, number> = {
-    'app/[locale]/(dashboard)/admin/plugins/allowlist/allowlist-manager.client.tsx': 3,
-    'app/[locale]/(dashboard)/works/[id]/settings/budgets-usage/budgets-usage-client.tsx': 1,
     'components/goals/actions.ts': 1,
-    'components/kb/workbench/KbGitHistoryModal.tsx': 2,
-    'components/onboarding/steps/CreateWorkStep.tsx': 1,
     'components/organizations/CreateOrganizationModal.tsx': 1,
     'components/plugins/form/GithubRepoWidgets.tsx': 1,
     'components/settings/notifications/NotificationMatrix.tsx': 1,
-    'components/skills/NewSkillDialog.tsx': 1,
-    'components/skills/SkillDetailClient.tsx': 5,
-    'components/skills/SkillsPageClient.tsx': 1,
     'components/works/detail/kb/KbAddDocModal.tsx': 1,
-    'components/works/detail/kb/KbCitationHover.tsx': 1,
     'components/works/detail/kb/KbClassifyModal.tsx': 1,
     'components/works/detail/kb/KbSearchPalette.tsx': 1,
-    'components/works/detail/kb/viewers/KbDocxViewerCanvas.tsx': 1,
-    'components/works/detail/kb/viewers/KbXlsxViewerCanvas.tsx': 1,
     'components/works/detail/settings/actions.ts': 1,
 };
 

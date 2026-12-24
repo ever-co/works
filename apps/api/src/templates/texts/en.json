@@ -107,7 +107,7 @@
         "heading": "Your account was deleted",
         "intro": "Your {appName} account and the personal data tied to it were deleted on {deletedAt}.",
         "workspaceLabel": "Workspace:",
-        "workspaceDeleted": "deleted with its organizations and works.",
+        "workspaceDeleted": "deleted with its organizations and Works.",
         "workspaceTransferred": "handed over to another member, who keeps its content.",
         "worksDeletedLabel": "Works deleted:",
         "membershipsRemovedLabel": "Organization memberships removed:",

@@ -141,7 +141,7 @@ describe('KbCitationHover', () => {
             'The voice is friendly',
         );
         const link = screen.getByTestId('kb-citation-popover-link') as HTMLAnchorElement;
-        expect(link.getAttribute('href')).toBe('/works/work-1/kb/brand/voice');
+        expect(link.getAttribute('href')).toBe('/works/work-1/kb/brand/voice.md');
     });
 
     it('shows missing state when the proxy returns `{ document: null }`', async () => {
@@ -171,6 +171,16 @@ describe('KbCitationHover', () => {
             );
         });
         expect(screen.getByTestId('kb-citation-popover-error').textContent).toContain('HTTP 500');
+    });
+
+    it('shows no browser text when the connection was lost', async () => {
+        fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+
+        render(<KbCitationHover workId={WORK_ID} cls="brand" slug="voice" debounceMs={0} />);
+        fireEvent.pointerEnter(screen.getByTestId('kb-citation-hover'));
+
+        const shown = await screen.findByTestId('kb-citation-popover-error');
+        expect(shown.textContent).toBe('errorWithoutReason');
     });
 
     it('builds the proxy URL with multi-segment slug', async () => {

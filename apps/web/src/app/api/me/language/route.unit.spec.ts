@@ -1,9 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
-const rememberLanguageMock = vi.hoisted(() => vi.fn());
+const { rememberLanguageMock, rememberLanguagePatientlyMock } = vi.hoisted(() => ({
+    rememberLanguageMock: vi.fn(),
+    rememberLanguagePatientlyMock: vi.fn(),
+}));
 
-vi.mock('@/lib/account/remember-language', () => ({ rememberLanguage: rememberLanguageMock }));
+vi.mock('@/lib/account/remember-language', () => ({
+    rememberLanguage: rememberLanguageMock,
+    rememberLanguagePatiently: rememberLanguagePatientlyMock,
+}));
 
 import { POST } from './route';
 
@@ -20,7 +26,9 @@ beforeEach(() => {
     vi.stubEnv('NEXT_PUBLIC_WEB_URL', SITE);
     vi.stubEnv('WEB_URL', SITE);
     rememberLanguageMock.mockReset();
-    rememberLanguageMock.mockResolvedValue(undefined);
+    rememberLanguageMock.mockResolvedValue(false);
+    rememberLanguagePatientlyMock.mockReset();
+    rememberLanguagePatientlyMock.mockResolvedValue(false);
 });
 
 afterEach(() => {
@@ -32,6 +40,21 @@ describe('POST /api/me/language', () => {
         const response = await POST(request(FROM_THIS_SITE, JSON.stringify({ locale: 'de' })));
         expect(response.status).toBe(204);
         expect(rememberLanguageMock).toHaveBeenCalledWith('de');
+        expect(rememberLanguagePatientlyMock).not.toHaveBeenCalled();
+    });
+
+    it('answers 202 when the API was too slow, so the page can try again', async () => {
+        rememberLanguageMock.mockResolvedValueOnce(true);
+        const response = await POST(request(FROM_THIS_SITE, JSON.stringify({ locale: 'de' })));
+        expect(response.status).toBe(202);
+    });
+
+    it('gives a second try more time, until the page ends the request', async () => {
+        const second = request(FROM_THIS_SITE, JSON.stringify({ locale: 'de', waitLonger: true }));
+        const response = await POST(second);
+        expect(response.status).toBe(204);
+        expect(rememberLanguagePatientlyMock).toHaveBeenCalledWith('de', second.signal);
+        expect(rememberLanguageMock).not.toHaveBeenCalled();
     });
 
     it('refuses a page of another site, and a form that is not JSON', async () => {

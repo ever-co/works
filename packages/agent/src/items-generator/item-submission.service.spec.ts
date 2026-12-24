@@ -56,6 +56,36 @@ function makeUser(overrides: Partial<UserLike> = {}): UserLike {
     };
 }
 
+/** The push refusal of isomorphic-git when somebody pushed after the pull. */
+function refusedPush() {
+    return new Error(
+        'Push rejected because it was not a simple fast-forward. Use "force: true" to override.',
+    );
+}
+
+/** Git calls that move HEAD as git does: a commit, a pull and a reset each set it. */
+function headMovingGit(push: jest.Mock) {
+    let head = 'sha-before';
+    let commits = 0;
+    return {
+        push,
+        resolveRef: jest.fn(async () => head),
+        commit: jest.fn(async () => {
+            commits += 1;
+            head = `sha-item-${commits}`;
+            return head;
+        }),
+        pull: jest.fn(async () => {
+            head = 'sha-pulled';
+        }),
+        resetBranchTo: jest.fn(
+            async (_provider: string, _dir: string, _branch: string, sha: string) => {
+                head = sha;
+            },
+        ),
+    };
+}
+
 function makeGitFacade(overrides: Record<string, jest.Mock> = {}) {
     return {
         cloneOrPull: jest.fn().mockResolvedValue('/tmp/work-1/data'),
@@ -65,6 +95,12 @@ function makeGitFacade(overrides: Record<string, jest.Mock> = {}) {
         addAll: jest.fn().mockResolvedValue(undefined),
         commit: jest.fn().mockResolvedValue('sha-1'),
         push: jest.fn().mockResolvedValue(undefined),
+        pull: jest.fn().mockResolvedValue(undefined),
+        resolveRef: jest.fn().mockResolvedValue('sha-0'),
+        getCurrentBranch: jest.fn().mockResolvedValue('main'),
+        resetBranchTo: jest.fn().mockResolvedValue(undefined),
+        isInHistoryOf: jest.fn().mockResolvedValue(null),
+        removeLocalDir: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
             number: 7,
             url: 'https://github.com/acme/best-tools-data/pull/7',
@@ -102,6 +138,7 @@ function makeDataRepoMock(
         writeNewItem: jest.fn().mockResolvedValue(true),
         writeItem: jest.fn().mockResolvedValue(undefined),
         writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
+        getItemFolder: jest.fn((slug: string) => `data/${slug}`),
         itemExists: jest.fn().mockResolvedValue(true),
         getItem: jest.fn(),
         removeItem: jest.fn().mockResolvedValue(true),
@@ -223,6 +260,415 @@ describe('ItemSubmissionService', () => {
             expect(result.direct_commit).toBe(true);
             expect(result.message).toContain('committed directly to main');
             expect(result.pr_number).toBeUndefined();
+        });
+
+        describe('when the push to main is refused', () => {
+            const DIRECT_DTO = {
+                name: 'Tool A',
+                description: 'desc',
+                source_url: 'https://example.com',
+                category: 'AI',
+                pay_and_publish_now: true,
+            };
+            const refused = () =>
+                new Error(
+                    'Push rejected because it was not a simple fast-forward. Use "force: true" to override.',
+                );
+
+            it('takes the commit back, pulls and pushes once more', async () => {
+                const dataRepo = makeDataRepoMock();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledTimes(1);
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-before',
+                    ['data/tool-a'],
+                );
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(gitFacade.commit).toHaveBeenCalledTimes(2);
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(dataRepo.writeItem).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('success');
+                expect(result.direct_commit).toBe(true);
+            });
+
+            /** A data repository whose settings reading wrote the default file, which `isThere` tells. */
+            function dataRepoWritingSettings(isThere: boolean) {
+                return Object.assign(makeDataRepoMock(), {
+                    wroteDefaultConfig: true,
+                    getConfigFile: jest.fn(() => '.works/works.yml'),
+                    hasConfigFile: jest.fn().mockResolvedValue(isThere),
+                    ensureDefaultConfig: jest.fn().mockResolvedValue({ autoapproval: true }),
+                });
+            }
+
+            it('writes the default settings again on the second try when the take back removed them', async () => {
+                const dataRepo = dataRepoWritingSettings(false);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(result.status).toBe('success');
+                expect(dataRepo.ensureDefaultConfig).toHaveBeenCalledTimes(1);
+                expect(gitFacade.add).toHaveBeenLastCalledWith('github', '/tmp/work-1/data', [
+                    '.works/works.yml',
+                    'data/tool-a',
+                ]);
+            });
+
+            it('leaves settings somebody else wrote before the second try out of the item', async () => {
+                const dataRepo = dataRepoWritingSettings(true);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(jest.fn().mockRejectedValue(refused())),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(result.status).toBe('error');
+                expect(dataRepo.ensureDefaultConfig).not.toHaveBeenCalled();
+                expect(gitFacade.add).toHaveBeenLastCalledWith('github', '/tmp/work-1/data', [
+                    'data/tool-a',
+                ]);
+                expect(gitFacade.resetBranchTo).toHaveBeenLastCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-pulled',
+                    ['data/tool-a'],
+                );
+            });
+
+            it('leaves no commit behind when the second push is refused too', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade(
+                    headMovingGit(jest.fn().mockRejectedValue(refused())),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(gitFacade.resetBranchTo).toHaveBeenLastCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-pulled',
+                    ['data/tool-a'],
+                );
+                expect(result.status).toBe('error');
+            });
+
+            it('takes the commit back without trying again when the push fails for another reason', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValue(new Error('HTTP Error: 403 Forbidden')),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    DIRECT_DTO as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(gitFacade.pull).not.toHaveBeenCalled();
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-before',
+                    ['data/tool-a'],
+                );
+                expect(result.status).toBe('error');
+                expect(result.message).toBe('HTTP Error: 403 Forbidden');
+            });
+
+            it('keeps the pull request mode as it was', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(refused()),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { ...DIRECT_DTO, pay_and_publish_now: false } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(result.status).toBe('error');
+            });
+        });
+
+        describe('in the shared copy of the data repository, one item call of the Work at a time', () => {
+            const PUBLISHED_NOW = {
+                name: 'Tool A',
+                description: 'desc',
+                source_url: 'https://example.com',
+                category: 'AI',
+                pay_and_publish_now: true,
+            };
+            const refused = () =>
+                new Error(
+                    'Push rejected because it was not a simple fast-forward. Use "force: true" to override.',
+                );
+
+            it('publishes an item straight away from the shared copy, with no copy of its own', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const { service, gitFacade } = makeService();
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+                expect(clone.checkoutKey).toBeUndefined();
+                expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
+                expect(result.status).toBe('success');
+            });
+
+            it('opens a pull request from the shared copy, which the README step switches to its branch', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const { service, gitFacade } = makeService();
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { ...PUBLISHED_NOW, pay_and_publish_now: false } as any,
+                );
+
+                const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+                expect(clone.checkoutKey).toBeUndefined();
+                expect(result.pr_number).toBe(7);
+                expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
+            });
+
+            it('pulls for a second item of the Work only once the first one is pushed', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                let pushed: () => void = () => undefined;
+                const firstPush = new Promise<void>((resolve) => {
+                    pushed = resolve;
+                });
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockReturnValueOnce(firstPush).mockResolvedValue(undefined),
+                });
+                const { service } = makeService(gitFacade);
+
+                const first = service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+                const second = service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { ...PUBLISHED_NOW, name: 'Tool B' } as any,
+                );
+                await jest.advanceTimersByTimeAsync(20);
+
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+                pushed();
+                await expect(first).resolves.toMatchObject({ status: 'success' });
+                await expect(second).resolves.toMatchObject({ status: 'success' });
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(2);
+            });
+
+            it('leaves a commit made after the item where it is when it cannot tell what it holds', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(refused()),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-of-a-generation'),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(gitFacade.pull).not.toHaveBeenCalled();
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('error');
+            });
+
+            it('pushes the item again, as it is, when somebody committed on top of it in the copy', async () => {
+                const dataRepo = makeDataRepoMock();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-of-a-generation'),
+                    isInHistoryOf: jest.fn().mockResolvedValue(true),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.isInHistoryOf).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'sha-1',
+                    'sha-of-a-generation',
+                );
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(dataRepo.writeItem).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('success');
+            });
+
+            it('gives the error when a commit somebody built on is refused once more', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(refused()),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-of-a-generation'),
+                    isInHistoryOf: jest.fn().mockResolvedValue(true),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('error');
+            });
+
+            it('writes the item again when the copy no longer holds its refused commit', async () => {
+                const dataRepo = makeDataRepoMock();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce('sha-before')
+                        .mockResolvedValue('sha-of-a-new-clone'),
+                    isInHistoryOf: jest.fn().mockResolvedValue(false),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(dataRepo.writeItem).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('success');
+            });
+
+            it('clones a repository without a commit again when the first push to it is refused', async () => {
+                const created = [makeDataRepoMock(), makeDataRepoMock()];
+                dataRepoCreateMock
+                    .mockResolvedValueOnce(created[0])
+                    .mockResolvedValueOnce(created[0])
+                    .mockResolvedValue(created[1]);
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValueOnce(refused()).mockResolvedValue(undefined),
+                    resolveRef: jest
+                        .fn()
+                        .mockResolvedValueOnce(null)
+                        .mockResolvedValue('sha-pulled'),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.removeLocalDir).toHaveBeenCalledWith(
+                    'github',
+                    'acme',
+                    'best-tools-data',
+                );
+                expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(2);
+                expect(gitFacade.pull).not.toHaveBeenCalled();
+                expect(created[1].writeItem).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('success');
+            });
+
+            it('drops the copy of a repository without a commit when its first push fails for good', async () => {
+                dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+                const gitFacade = makeGitFacade({
+                    push: jest.fn().mockRejectedValue(new Error('HTTP Error: 403 Forbidden')),
+                    resolveRef: jest.fn().mockResolvedValue(null),
+                });
+                const { service } = makeService(gitFacade);
+
+                const result = await service.submitItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    PUBLISHED_NOW as any,
+                );
+
+                expect(gitFacade.removeLocalDir).toHaveBeenCalledTimes(1);
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(result.status).toBe('error');
+            });
         });
 
         it('commits directly to main when config.autoapproval is true', async () => {
@@ -687,6 +1133,33 @@ describe('ItemSubmissionService', () => {
             expect(dataRepo.getConfig).toHaveBeenCalled();
         });
 
+        it('stages the default settings written for a repository without them along with the item', async () => {
+            const dataRepo = Object.assign(makeDataRepoMock(), {
+                wroteDefaultConfig: true,
+                getConfigFile: jest.fn(() => '.works/works.yml'),
+                ensureDefaultConfig: jest.fn().mockResolvedValue({ autoapproval: false }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            await service.submitItem(
+                makeWork() as any,
+                makeUser() as any,
+                {
+                    name: 'Tool A',
+                    description: 'desc',
+                    source_url: 'https://example.com',
+                    category: 'AI',
+                } as any,
+            );
+
+            expect(dataRepo.ensureDefaultConfig).not.toHaveBeenCalled();
+            expect(gitFacade.add).toHaveBeenCalledWith('github', '/tmp/work-1/data', [
+                '.works/works.yml',
+                'data/tool-a',
+            ]);
+        });
+
         it('commits with `Add <name>` message and pushes with workOwner identity (PR path)', async () => {
             const dataRepo = makeDataRepoMock();
             dataRepoCreateMock.mockResolvedValue(dataRepo);
@@ -704,7 +1177,9 @@ describe('ItemSubmissionService', () => {
                 } as any,
             );
 
-            expect(gitFacade.add).toHaveBeenCalledWith('github', '/tmp/work-1/data', '.');
+            expect(gitFacade.add).toHaveBeenCalledWith('github', '/tmp/work-1/data', [
+                'data/tool-a',
+            ]);
             expect(gitFacade.commit).toHaveBeenCalledWith(
                 'github',
                 '/tmp/work-1/data',
@@ -1067,6 +1542,47 @@ describe('ItemSubmissionService', () => {
             expect(result.item_slug).toBe('missing');
         });
 
+        it('removes the item published straight away from the shared copy, with no copy of its own', async () => {
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue({ name: 'Tool A', slug: 'tool-a' }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            const result = await service.removeItem(
+                makeWork() as any,
+                makeUser() as any,
+                { item_slug: 'tool-a' } as any,
+            );
+
+            const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+            expect(result.status).toBe('success');
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            expect(clone.checkoutKey).toBeUndefined();
+            expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
+        });
+
+        it('removes the item as a pull request from the shared copy, which the README step switches to its branch', async () => {
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue({ name: 'Tool A', slug: 'tool-a' }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            const result = await service.removeItem(
+                makeWork() as any,
+                makeUser() as any,
+                { item_slug: 'tool-a', create_pull_request: true } as any,
+            );
+
+            const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+            expect(result.status).toBe('success');
+            expect(result.pr_branch_name).toBeTruthy();
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            expect(clone.checkoutKey).toBeUndefined();
+            expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
+        });
+
         it('returns error envelope when getItem returns null even after itemExists==true', async () => {
             const dataRepo = makeDataRepoMock({
                 itemExists: jest.fn().mockResolvedValue(true),
@@ -1138,6 +1654,107 @@ describe('ItemSubmissionService', () => {
             expect(result.status).toBe('success');
             expect(result.pr_number).toBeUndefined();
             expect(result.message).toContain('removed successfully');
+        });
+
+        describe('when the push to main is refused', () => {
+            const removableItem = () =>
+                makeDataRepoMock({
+                    itemExists: jest.fn().mockResolvedValue(true),
+                    getItem: jest.fn().mockResolvedValue({
+                        name: 'Tool A',
+                        source_url: 'https://example.com',
+                        category: 'AI',
+                    }),
+                    removeItem: jest.fn().mockResolvedValue(true),
+                });
+
+            it('takes the commit back, pulls, removes the item again and pushes once more', async () => {
+                const dataRepo = removableItem();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refusedPush()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.removeItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a' } as any,
+                );
+
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-before',
+                    ['data/tool-a'],
+                );
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(dataRepo.removeItem).toHaveBeenCalledTimes(2);
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('success');
+            });
+
+            it('leaves no commit behind when the second push is refused too', async () => {
+                dataRepoCreateMock.mockResolvedValue(removableItem());
+                const gitFacade = makeGitFacade(
+                    headMovingGit(jest.fn().mockRejectedValue(refusedPush())),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.removeItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a' } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('error');
+            });
+
+            it('answers that the item could not be removed when it was gone after the pull', async () => {
+                const dataRepo = removableItem();
+                dataRepo.removeItem.mockResolvedValueOnce(true).mockResolvedValue(false);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refusedPush()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.removeItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a' } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('error');
+                expect(result.item_name).toBe('Tool A');
+                expect(result.message).toContain("Failed to remove item 'tool-a'");
+            });
+
+            it('keeps the pull request mode as it was', async () => {
+                dataRepoCreateMock.mockResolvedValue(removableItem());
+                const gitFacade = makeGitFacade(
+                    headMovingGit(jest.fn().mockRejectedValue(refusedPush())),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.removeItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', create_pull_request: true } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(result.status).toBe('error');
+            });
         });
 
         it('creates a PR when create_pull_request is true, with `remove-<slug>-<ts>` branch', async () => {
@@ -1271,7 +1888,7 @@ describe('ItemSubmissionService', () => {
             expect(body).not.toContain('**Reason:**');
         });
 
-        it('uses addAll (NOT add) for staging changes', async () => {
+        it('uses addAll (NOT add) for staging the item folder', async () => {
             const dataRepo = makeDataRepoMock({
                 itemExists: jest.fn().mockResolvedValue(true),
                 getItem: jest.fn().mockResolvedValue({
@@ -1290,7 +1907,9 @@ describe('ItemSubmissionService', () => {
                 { item_slug: 'tool-a' } as any,
             );
 
-            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data');
+            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+                paths: ['data/tool-a'],
+            });
             expect(gitFacade.add).not.toHaveBeenCalled();
         });
 
@@ -1358,6 +1977,50 @@ describe('ItemSubmissionService', () => {
 
             expect(result.status).toBe('error');
             expect(result.message).toContain("'missing' not found");
+        });
+
+        it('updates the item published straight away from the shared copy, with no copy of its own', async () => {
+            const item = { name: 'Tool A', slug: 'tool-a', source_url: 'https://example.com' };
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue(item),
+                updateItemMetadata: jest.fn().mockResolvedValue({ ...item, featured: true }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            const result = await service.updateItem(
+                makeWork() as any,
+                makeUser() as any,
+                { item_slug: 'tool-a', featured: true } as any,
+            );
+
+            const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+            expect(result.status).toBe('success');
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            expect(clone.checkoutKey).toBeUndefined();
+            expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
+        });
+
+        it('updates the item as a pull request from the shared copy, as before', async () => {
+            const item = { name: 'Tool A', slug: 'tool-a', source_url: 'https://example.com' };
+            const dataRepo = makeDataRepoMock({
+                getItem: jest.fn().mockResolvedValue(item),
+                updateItemMetadata: jest.fn().mockResolvedValue({ ...item, featured: true }),
+            });
+            dataRepoCreateMock.mockResolvedValue(dataRepo);
+            const { service, gitFacade } = makeService();
+
+            const result = await service.updateItem(
+                makeWork() as any,
+                makeUser() as any,
+                { item_slug: 'tool-a', featured: true, create_pull_request: true } as any,
+            );
+
+            const [[clone]] = gitFacade.cloneOrPull.mock.calls;
+            expect(result.status).toBe('success');
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            expect(clone.checkoutKey).toBeUndefined();
+            expect(gitFacade.removeLocalDir).not.toHaveBeenCalled();
         });
 
         it('returns error envelope when getItem rejects (caught → null)', async () => {
@@ -1546,6 +2209,174 @@ describe('ItemSubmissionService', () => {
             expect(update.source_url).toBe('https://example.com');
             expect(update.health).toBeUndefined();
             expect(Object.prototype.hasOwnProperty.call(update, 'health')).toBe(false);
+        });
+
+        describe('when the push to main is refused', () => {
+            const updatableItem = () =>
+                makeDataRepoMock({
+                    getItem: jest.fn().mockResolvedValue({
+                        name: 'Tool A',
+                        source_url: 'https://example.com',
+                        featured: false,
+                    }),
+                    updateItemMetadata: jest.fn().mockResolvedValue({
+                        name: 'Tool A',
+                        source_url: 'https://example.com',
+                        featured: true,
+                    }),
+                });
+
+            it('takes the commit back, pulls, applies the fields again and pushes once more', async () => {
+                const dataRepo = updatableItem();
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refusedPush()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.updateItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', featured: true } as any,
+                );
+
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'main',
+                    'sha-before',
+                    ['data/tool-a'],
+                );
+                expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+                expect(dataRepo.updateItemMetadata).toHaveBeenCalledTimes(2);
+                expect(dataRepo.updateItemMetadata).toHaveBeenLastCalledWith('tool-a', {
+                    featured: true,
+                });
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('success');
+            });
+
+            it('leaves no commit behind when the second push is refused too', async () => {
+                dataRepoCreateMock.mockResolvedValue(updatableItem());
+                const gitFacade = makeGitFacade(
+                    headMovingGit(jest.fn().mockRejectedValue(refusedPush())),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.updateItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', featured: true } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(2);
+                expect(gitFacade.resetBranchTo).toHaveBeenCalledTimes(2);
+                expect(result.status).toBe('error');
+            });
+
+            it('answers that the item could not be updated when it was gone after the pull', async () => {
+                const dataRepo = updatableItem();
+                dataRepo.updateItemMetadata
+                    .mockResolvedValueOnce({ name: 'Tool A', featured: true })
+                    .mockResolvedValue(null);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refusedPush()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.updateItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', featured: true } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('error');
+                expect(result.message).toContain("Failed to update item 'tool-a'");
+            });
+
+            it('works the update out again against the item the pull brought', async () => {
+                const found = { name: 'Tool A', source_url: 'https://example.com' };
+                const pulled = { name: 'Tool A', source_url: 'https://example.com/new' };
+                const dataRepo = updatableItem();
+                dataRepo.getItem
+                    .mockResolvedValueOnce(found)
+                    .mockResolvedValueOnce(found)
+                    .mockResolvedValue(pulled);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refusedPush()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.updateItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', source_url: 'https://example.com/new' } as any,
+                );
+
+                expect(result.status).toBe('success');
+                expect(dataRepo.updateItemMetadata).toHaveBeenLastCalledWith('tool-a', {
+                    source_url: 'https://example.com/new',
+                });
+                expect(gitFacade.commit).toHaveBeenLastCalledWith(
+                    'github',
+                    '/tmp/work-1/data',
+                    'Update Tool A metadata',
+                    expect.any(Object),
+                );
+            });
+
+            it('answers that the item could not be updated when the pull removed it', async () => {
+                const dataRepo = updatableItem();
+                dataRepo.getItem
+                    .mockResolvedValueOnce({ name: 'Tool A', source_url: 'https://example.com' })
+                    .mockResolvedValueOnce({ name: 'Tool A', source_url: 'https://example.com' })
+                    .mockResolvedValue(null);
+                dataRepoCreateMock.mockResolvedValue(dataRepo);
+                const gitFacade = makeGitFacade(
+                    headMovingGit(
+                        jest.fn().mockRejectedValueOnce(refusedPush()).mockResolvedValue(undefined),
+                    ),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.updateItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', featured: true } as any,
+                );
+
+                expect(dataRepo.updateItemMetadata).toHaveBeenCalledTimes(1);
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(result.status).toBe('error');
+                expect(result.message).toContain("Failed to update item 'tool-a'");
+            });
+
+            it('keeps the pull request mode as it was', async () => {
+                dataRepoCreateMock.mockResolvedValue(updatableItem());
+                const gitFacade = makeGitFacade(
+                    headMovingGit(jest.fn().mockRejectedValue(refusedPush())),
+                );
+                const { service } = makeService(gitFacade);
+
+                const result = await service.updateItem(
+                    makeWork() as any,
+                    makeUser() as any,
+                    { item_slug: 'tool-a', featured: true, create_pull_request: true } as any,
+                );
+
+                expect(gitFacade.push).toHaveBeenCalledTimes(1);
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(result.status).toBe('error');
+            });
         });
 
         it('uses commit message "Update <name> source" when sourceUrlChanged', async () => {
@@ -1813,7 +2644,7 @@ describe('ItemSubmissionService', () => {
             expect(result.message).toContain('metadata updated');
         });
 
-        it('uses addAll for staging changes', async () => {
+        it('uses addAll for staging the item folder', async () => {
             const dataRepo = makeDataRepoMock({
                 getItem: jest.fn().mockResolvedValue({
                     name: 'Tool A',
@@ -1834,7 +2665,9 @@ describe('ItemSubmissionService', () => {
                 { item_slug: 'tool-a', featured: true } as any,
             );
 
-            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data');
+            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+                paths: ['data/tool-a'],
+            });
             expect(gitFacade.add).not.toHaveBeenCalled();
         });
 

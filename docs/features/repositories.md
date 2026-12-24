@@ -260,6 +260,8 @@ A Work linked through the GitHub App also follows the repository to another owne
 
 Only the moved repository changes. The Work's other repositories (its data, main or website repository, including one whose name comes from the Work's slug) keep the exact name they had. When the Work's owner changes with the move, each of them is pinned to its old owner, because GitHub did not report that it moved.
 
+The data and markdown repositories of a Work are not followed when you rename them on GitHub. For the data repository, the next generation asks GitHub for it before any AI work starts and stops there with its new name: _"The data repository is now called marie/my-data. Rename it back to bakery-data, then run it again."_ A run that updates the markdown repository says the same about that one, after the generated content is saved in the data repository.
+
 ## What lands in Activity
 
 Registry changes are recorded in the [Activity](./activity.md) log, so a repository appearing in a run is always traceable:
