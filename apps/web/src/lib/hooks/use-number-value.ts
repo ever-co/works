@@ -64,5 +64,11 @@ export function useNumberValue({
         else draft.changeDraft(text);
     });
 
-    return draft;
+    /** For the moment the person leaves the field: shows the thousand it took, or asks. */
+    const leave = () => {
+        if (isWhole) draft.settle();
+        else draft.readDraft();
+    };
+
+    return { ...draft, leave };
 }
