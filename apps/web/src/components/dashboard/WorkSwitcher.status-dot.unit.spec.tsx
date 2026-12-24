@@ -19,7 +19,14 @@ vi.mock('@/i18n/navigation', () => ({
     usePathname: () => '/works/work-1',
     getPathname: () => '/works/work-1',
 }));
-vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams() }));
+vi.mock('next/navigation', () => ({
+    usePathname: () => '/works/work-1',
+    useSearchParams: () => new URLSearchParams(),
+}));
+vi.mock('@/lib/hooks/use-organizations', () => ({
+    useOrganizations: () => ({ organizations: [] }),
+}));
+vi.mock('@/lib/leave-page', () => ({ openDocument: vi.fn() }));
 vi.mock('nextjs-toploader/app', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 vi.mock('@/app/actions/dashboard/works', () => ({

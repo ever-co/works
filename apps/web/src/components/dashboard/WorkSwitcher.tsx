@@ -24,16 +24,40 @@ import { useRouter as useTopLoaderRouter } from 'nextjs-toploader/app';
 import { toast } from 'sonner';
 import { getWorks, getWorkForStatusRefresh } from '@/app/actions/dashboard/works';
 import { Work } from '@/lib/api/work';
+import type { OrganizationResponse } from '@ever-works/contracts/api';
 import { GenerateStatusType } from '@/lib/api/enums';
 import { getPathname, usePathname } from '@/i18n/navigation';
 import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { getGenerationStatusConfig } from '@/lib/utils/generation-status';
 import { getWorkIdFromPath, isWorkDetailPath, replaceWorkIdInPath } from '@/lib/utils/work-route';
+import { openDocument } from '@/lib/leave-page';
+import {
+    buildWorkspaceHref,
+    serializeWorkspaceScope,
+    withoutWorkspacePrefix,
+    type WorkspaceScope,
+} from '@/lib/workspace-scope';
 import { ShinyText } from '@/components/ui/ShinyText';
 import { useDashboardCurrentWork } from '@/lib/hooks/use-dashboard-current-work';
+import { useOrganizations } from '@/lib/hooks/use-organizations';
+import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 
 const WORK_SWITCHER_LIMIT = 1000;
+const PERSONAL_SCOPE: WorkspaceScope = { kind: 'personal' };
+
+/** The workspace of a Work, when the person belongs to its Organization. */
+function scopeOfWork(
+    work: Work,
+    organizations: readonly OrganizationResponse[],
+): WorkspaceScope | null {
+    const organization = organizations.find(({ id }) => id === work.organizationId);
+    if (!organization?.slug) {
+        return null;
+    }
+
+    return { kind: 'organization', slug: organization.slug };
+}
 
 const matchesWorkQuery = (work: Work, query: string): boolean => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -81,8 +105,11 @@ export function WorkSwitcher() {
     const inputRef = useRef<HTMLInputElement | null>(null);
     const routedWork = useDashboardCurrentWork();
     const deferredQuery = useDeferredValue(query);
-    const isVisible = isWorkDetailPath(pathname);
-    const currentWorkId = getWorkIdFromPath(pathname);
+    const currentScope = useWorkspaceScope() ?? PERSONAL_SCOPE;
+    const { organizations } = useOrganizations();
+    const appPath = withoutWorkspacePrefix(pathname);
+    const isVisible = isWorkDetailPath(appPath);
+    const currentWorkId = getWorkIdFromPath(appPath);
 
     const currentWork = useMemo(() => {
         const listedWork = works.find((work) => work.id === currentWorkId) ?? null;
@@ -253,17 +280,32 @@ export function WorkSwitcher() {
             return;
         }
 
-        const nextPathname = replaceWorkIdInPath(pathname, work.id);
+        const nextPathname = replaceWorkIdInPath(appPath, work.id);
         if (!nextPathname) {
             return;
         }
 
         const currentSearch = searchParams.toString();
         const nextUrl = currentSearch ? `${nextPathname}?${currentSearch}` : nextPathname;
-        const localizedUrl = getPathname({ href: nextUrl, locale });
+        const nextScope = scopeOfWork(work, organizations) ?? currentScope;
+        const localizedUrl = getPathname({
+            href: buildWorkspaceHref(nextScope, nextUrl),
+            locale,
+        });
+        const isAnotherWorkspace =
+            serializeWorkspaceScope(nextScope) !== serializeWorkspaceScope(currentScope);
 
         setQuery('');
         inputRef.current?.blur();
+
+        if (isAnotherWorkspace) {
+            // Saves still waiting on this page belong to this workspace, so they finish first.
+            startNavigation(async () => {
+                await openDocument(localizedUrl);
+            });
+            return;
+        }
+
         startNavigation(() => {
             router.replace(localizedUrl, { scroll: false });
         });
@@ -287,7 +329,7 @@ export function WorkSwitcher() {
                             (isLoading || isNavigating) && 'opacity-80',
                         )}
                     >
-                        {isLoading ? (
+                        {isLoading || isNavigating ? (
                             <LoaderCircle className="h-4 w-4 shrink-0 animate-spin text-text-muted dark:text-text-muted-dark" />
                         ) : (
                             <Search className="h-4 w-4 shrink-0 text-text-muted dark:text-text-muted-dark" />
