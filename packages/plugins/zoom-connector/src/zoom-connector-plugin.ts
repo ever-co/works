@@ -81,7 +81,6 @@ function truncateTranscript(text: string): string {
 	return text.length > ZOOM_TRANSCRIPT_MAX_CHARS ? text.slice(0, ZOOM_TRANSCRIPT_MAX_CHARS) : text;
 }
 
-/** Date-only string (`yyyy-mm-dd`) the recordings list API expects. */
 /**
  * Why Zoom refused a call. A refused sign-in carries the reason only in the body of its answer
  * (`{ reason, error }`), which the client's own error message leaves out.
@@ -98,6 +97,7 @@ function zoomErrorMessage(err: unknown): string {
 	return String(err);
 }
 
+/** Date-only string (`yyyy-mm-dd`) the recordings list API expects. */
 function toDateOnly(iso: string): string {
 	return iso.slice(0, 10);
 }
