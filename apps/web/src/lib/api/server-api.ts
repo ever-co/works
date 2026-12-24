@@ -111,8 +111,9 @@ interface ServerFetchOptions extends RequestInit {
      */
     authToken?: string;
     /**
-     * This request changes nothing although its method says so (a sign-in, a search, a preview).
-     * When no answer comes, the person is then not asked to look for their change.
+     * This request leaves the person no change to look for although its method says so: a
+     * sign-in, a search, a preview, an e-mail or a test message sent to them. When no answer
+     * comes, they are only asked to try again. Leave it out when in doubt.
      */
     changesNothing?: boolean;
 }

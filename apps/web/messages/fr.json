@@ -8274,7 +8274,8 @@
                         "notConfigured": "non configuré"
                     },
                     "providers": {
-                        "title": "Fournisseurs actifs pour la prochaine exécution"
+                        "title": "Fournisseurs actifs pour la prochaine exécution",
+                        "sessionBudget": "Budget par session : {amount}"
                     },
                     "billing": {
                         "subscription": "Abonnement",
@@ -15898,6 +15899,9 @@
             "invalidId": "ID de Work invalide",
             "deleteSuccess": "Work supprimé avec succès",
             "deletePending": "Suppression en cours… L'App est en train d'être retirée de l'endroit où elle s'exécute. Le Work disparaîtra une fois cette opération terminée.",
+            "deleteKeptRepositories": "{count, plural, one {Nous ne pouvons pas confirmer que {names} appartienne uniquement à ce Work, le dépôt reste donc sur GitHub, où vous pouvez le supprimer vous-même.} other {Nous ne pouvons pas confirmer que {names} appartiennent uniquement à ce Work, les dépôts restent donc sur GitHub, où vous pouvez les supprimer vous-même.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {Nous avons conservé {names}, car un autre Work utilise ce dépôt.} other {Nous avons conservé {names}, car un autre Work utilise ces dépôts.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {Nous ne pouvons pas confirmer que {names} appartienne uniquement à ce Work, le dépôt reste donc dans l’organisation GitHub d’Ever Works. Contactez le support pour le faire supprimer.} other {Nous ne pouvons pas confirmer que {names} appartiennent uniquement à ce Work, les dépôts restent donc dans l’organisation GitHub d’Ever Works. Contactez le support pour les faire supprimer.}}",
             "deleteFailed": "Échec de la suppression du Work",
             "fetchFailed": "Échec de la récupération des Works",
             "organization": {

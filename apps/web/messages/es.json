@@ -8274,7 +8274,8 @@
                         "notConfigured": "no configurado"
                     },
                     "providers": {
-                        "title": "Proveedores activos para la próxima ejecución"
+                        "title": "Proveedores activos para la próxima ejecución",
+                        "sessionBudget": "Presupuesto por sesión: {amount}"
                     },
                     "billing": {
                         "subscription": "Suscripción",
@@ -15898,6 +15899,9 @@
             "invalidId": "ID de Work inválido",
             "deleteSuccess": "Work eliminado exitosamente",
             "deletePending": "Eliminando… La App se está quitando del lugar donde se ejecuta. El Work desaparecerá cuando termine.",
+            "deleteKeptRepositories": "{count, plural, one {No podemos confirmar que {names} pertenezca solo a este Work, así que el repositorio sigue en GitHub, donde puedes eliminarlo tú.} other {No podemos confirmar que {names} pertenezcan solo a este Work, así que los repositorios siguen en GitHub, donde puedes eliminarlos tú.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {Hemos conservado {names} porque otro Work usa el repositorio.} other {Hemos conservado {names} porque otro Work usa los repositorios.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {No podemos confirmar que {names} pertenezca solo a este Work, así que el repositorio sigue en la organización de GitHub de Ever Works. Contacta con soporte para que lo eliminen.} other {No podemos confirmar que {names} pertenezcan solo a este Work, así que los repositorios siguen en la organización de GitHub de Ever Works. Contacta con soporte para que los eliminen.}}",
             "deleteFailed": "Fallo al eliminar el Work",
             "fetchFailed": "Fallo al obtener Works",
             "organization": {

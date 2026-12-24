@@ -8531,7 +8531,8 @@
                         "notConfigured": "not configured"
                     },
                     "providers": {
-                        "title": "Active providers for next run"
+                        "title": "Active providers for next run",
+                        "sessionBudget": "Budget per session: {amount}"
                     },
                     "billing": {
                         "subscription": "Subscription",
@@ -16077,6 +16078,9 @@
             "invalidId": "Invalid Work ID",
             "deleteSuccess": "Work deleted successfully",
             "deletePending": "Deleting… the App is being removed from where it runs. The Work disappears once that is done.",
+            "deleteKeptRepositories": "{count, plural, one {We can't confirm that {names} belongs to this Work alone, so it stays on GitHub, where you can delete it yourself.} other {We can't confirm that {names} belong to this Work alone, so they stay on GitHub, where you can delete them yourself.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {We kept {names} because another Work uses it.} other {We kept {names} because another Work uses them.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {We can't confirm that {names} belongs to this Work alone, so it stays in the Ever Works GitHub organization. Contact support to have it removed.} other {We can't confirm that {names} belong to this Work alone, so they stay in the Ever Works GitHub organization. Contact support to have them removed.}}",
             "deleteFailed": "Failed to delete Work",
             "fetchFailed": "Failed to fetch Works",
             "organization": {

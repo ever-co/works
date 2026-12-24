@@ -5,6 +5,7 @@ import {
 } from '@/components/works/detail/schedule/WorkScheduleCard';
 import { WorkScheduleHeader } from '@/components/works/detail/schedule/WorkScheduleHeader';
 import { canManageSchedule } from '@/lib/permissions';
+import { getScheduledSessionBudget } from '@/lib/works/session-budget';
 import { isAppWorkKind, isRepositoryWorkKind } from '@ever-works/contracts';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -62,7 +63,6 @@ export default async function WorkSchedulePage({ params }: Params) {
     const t = await getTranslations('dashboard.workDetail.schedule.page');
 
     let work;
-    let formSchema;
     let scheduleRes = null;
     let scheduleErrorMessage: string | null = null;
 
@@ -98,9 +98,11 @@ export default async function WorkSchedulePage({ params }: Params) {
     }
 
     const schedule = scheduleRes?.schedule || null;
-    formSchema = await itemsGeneratorAPI
-        .getFormSchema(id, schedule?.providerOverrides?.pipeline)
-        .catch(() => null);
+    const overrides = schedule?.providerOverrides;
+    const [formSchema, sessionBudget] = await Promise.all([
+        itemsGeneratorAPI.getFormSchema(id, overrides?.pipeline).catch(() => null),
+        getScheduledSessionBudget(work, overrides),
+    ]);
 
     const pipelineProviders = formSchema?.providers?.pipeline ?? [];
 
@@ -112,11 +114,7 @@ export default async function WorkSchedulePage({ params }: Params) {
         contentExtractor: t('providerCategories.contentExtractor'),
     };
 
-    const activeProviders = resolveActiveProviders(
-        schedule?.providerOverrides,
-        formSchema,
-        providerLabels,
-    );
+    const activeProviders = resolveActiveProviders(overrides, formSchema, providerLabels);
 
     return (
         <div className="space-y-6">
@@ -127,6 +125,7 @@ export default async function WorkSchedulePage({ params }: Params) {
                 errorMessage={scheduleErrorMessage}
                 pipelineProviders={pipelineProviders}
                 activeProviders={activeProviders}
+                sessionBudget={sessionBudget}
             />
         </div>
     );

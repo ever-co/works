@@ -6162,7 +6162,7 @@
                     "licenceBody": "{name} ticari lisansınız bu ödemeyle kaydedildi. Lisans, kendi çalıştırdığınız dağıtım için geçerlidir; bu barındırılan hizmetteki planınız ve kredileriniz değişmedi."
                 },
                 "refusals": {
-                    "paidPlan": "Ücretli planlar faturalandırma üzerinden etkinleştirilir, bunları kendinize atayamazsınız.",
+                    "paidPlan": "Ücretli planlar faturalama üzerinden etkinleştirilir, bunları kendinize atayamazsınız.",
                     "changesOff": "Bu kurulumda plan değişikliği yapılamaz.",
                     "planNotFound": "Plan bulunamadı.",
                     "cardPaymentsOff": "Bu kurulumda kartla ödeme henüz etkin değil.",
@@ -6176,7 +6176,7 @@
                     "seatsNotSold": "Bu planda ek koltuk satılmaz.",
                     "nothingToCancel": "İptal edilecek etkin bir abonelik yok.",
                     "alreadyEnded": "Bu abonelik zaten sona erdi.",
-                    "noBillingAccount": "Henüz yönetilecek bir fatura hesabı yok.",
+                    "noBillingAccount": "Henüz yönetilecek bir faturalama hesabı yok.",
                     "methodGone": "Bu ödeme yöntemi artık kullanılamıyor.",
                     "lastMethod": "Ücretli bir planda son ödeme yöntemini kaldırmadan önce başka bir yöntem ekleyin."
                 }
@@ -8033,7 +8033,8 @@
                         "notConfigured": "yapılandırılmadı"
                     },
                     "providers": {
-                        "title": "Sonraki çalıştırma için aktif sağlayıcılar"
+                        "title": "Sonraki çalıştırma için aktif sağlayıcılar",
+                        "sessionBudget": "Oturum başına bütçe: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonelik",
@@ -15899,6 +15900,9 @@
             "invalidId": "Geçersiz Work kimliği",
             "deleteSuccess": "Work başarıyla silindi",
             "deletePending": "Siliniyor… Uygulama çalıştığı yerden kaldırılıyor. Bu tamamlandığında Work kaybolur.",
+            "deleteKeptRepositories": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo GitHub'da kalıyor ve oradan kendiniz silebilirsiniz.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar GitHub'da kalıyor ve oradan kendiniz silebilirsiniz.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {{names} deposunu koruduk, çünkü başka bir Work onu kullanıyor.} other {{names} depolarını koruduk, çünkü başka bir Work onları kullanıyor.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo Ever Works’ün GitHub kuruluşunda kalıyor. Silinmesi için destekle iletişime geçin.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar Ever Works’ün GitHub kuruluşunda kalıyor. Silinmeleri için destekle iletişime geçin.}}",
             "deleteFailed": "Work silinemedi",
             "fetchFailed": "Works getirilemedi",
             "organization": {

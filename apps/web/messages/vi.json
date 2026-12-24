@@ -8033,7 +8033,8 @@
                         "notConfigured": "chưa cấu hình"
                     },
                     "providers": {
-                        "title": "Nhà cung cấp đang hoạt động cho lần chạy tiếp theo"
+                        "title": "Nhà cung cấp đang hoạt động cho lần chạy tiếp theo",
+                        "sessionBudget": "Ngân sách mỗi phiên: {amount}"
                     },
                     "billing": {
                         "subscription": "Đăng ký",
@@ -15899,6 +15900,9 @@
             "invalidId": "ID Work không hợp lệ",
             "deleteSuccess": "Xóa Work thành công",
             "deletePending": "Đang xóa… Ứng dụng đang được gỡ khỏi nơi nó chạy. Work sẽ biến mất khi việc đó hoàn tất.",
+            "deleteKeptRepositories": "{count, plural, other {Chúng tôi không thể xác nhận {names} chỉ thuộc về Work này, nên kho lưu trữ vẫn còn trên GitHub và bạn có thể tự xóa ở đó.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, other {Chúng tôi giữ lại {names} vì một Work khác đang dùng kho lưu trữ này.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, other {Chúng tôi không thể xác nhận {names} chỉ thuộc về Work này, nên kho lưu trữ vẫn còn trong tổ chức GitHub của Ever Works. Hãy liên hệ hỗ trợ để xóa.}}",
             "deleteFailed": "Xóa Work thất bại",
             "fetchFailed": "Lấy danh sách Works thất bại",
             "organization": {
