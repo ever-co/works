@@ -2503,7 +2503,8 @@
                     "saved": "Toegangsniveau voor {provider} opgeslagen",
                     "appliesNext": "Wijzigingen gelden vanaf de volgende toolaanroep van deze agent. Er wordt niets opnieuw gestart.",
                     "blockedByExistingRule": "Geblokkeerd door een bestaande regel: {rules}. Toegangsniveaus verwijderen nooit een regel die voor deze agent is toegevoegd. Schakel de tool weer in om dit niveau te gebruiken."
-                }
+                },
+                "savedNotShown": "De wijziging is opgeslagen, maar de lijst kon niet worden geladen. Laad de pagina opnieuw om de wijziging te zien."
             },
             "messageAgent": "{agent} een bericht sturen",
             "subTabsLabel": "Onderdelen van Agenten",

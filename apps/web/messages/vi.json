@@ -2503,7 +2503,8 @@
                     "saved": "Đã lưu mức truy cập cho {provider}",
                     "appliesNext": "Thay đổi được áp dụng từ lần gọi công cụ tiếp theo của Agent này. Không có gì phải khởi động lại.",
                     "blockedByExistingRule": "Bị chặn bởi một quy tắc hiện có: {rules}. Mức truy cập không bao giờ xóa quy tắc đã thêm trên Agent này. Hãy bật lại công cụ để dùng mức này."
-                }
+                },
+                "savedNotShown": "Thay đổi đã được lưu, nhưng không thể tải danh sách. Hãy tải lại trang để xem."
             },
             "messageAgent": "Nhắn tin cho {agent}",
             "subTabsLabel": "Các mục của Agent",

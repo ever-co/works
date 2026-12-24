@@ -2534,7 +2534,8 @@
                     "saved": "Nivel de acceso para {provider} guardado",
                     "appliesNext": "Los cambios se aplican en la próxima llamada a herramienta de este agente. No se reinicia nada.",
                     "blockedByExistingRule": "Bloqueado por una regla existente: {rules}. Los niveles de acceso nunca eliminan una regla añadida a este agente. Vuelve a activar la herramienta para usar este nivel."
-                }
+                },
+                "savedNotShown": "El cambio está guardado, pero no se pudo cargar la lista. Recarga la página para verlo."
             },
             "messageAgent": "Escribir a {agent}",
             "subTabsLabel": "Secciones de Agentes",

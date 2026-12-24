@@ -2503,7 +2503,8 @@
                     "saved": "Zapisano poziom dostępu dla {provider}",
                     "appliesNext": "Zmiany obowiązują od następnego wywołania narzędzia przez tego agenta. Nic nie jest uruchamiane ponownie.",
                     "blockedByExistingRule": "Zablokowane przez istniejącą regułę: {rules}. Poziomy dostępu nigdy nie usuwają reguły dodanej dla tego agenta. Włącz narzędzie ponownie, aby używać tego poziomu."
-                }
+                },
+                "savedNotShown": "Zmiana została zapisana, ale nie udało się wczytać listy. Odśwież stronę, aby ją zobaczyć."
             },
             "messageAgent": "Napisz do {agent}",
             "subTabsLabel": "Sekcje agentów",
