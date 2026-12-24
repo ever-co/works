@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Select } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { cn } from '@/lib/utils/cn';
 import { WorkScheduleBillingMode, WorkScheduleCadence, WorkScheduleStatus } from '@/lib/api/enums';
 import { WorkScheduleDto } from '@/lib/api/types-only';
@@ -18,6 +18,8 @@ import { ShowDateTime } from '@/components/ui/show-datetime';
 import { useWorkDetail } from '../WorkDetailContext';
 import { ActiveProvidersBar, FieldCard, HelperPill, type ResolvedProvider } from '../shared';
 import { ROUTES } from '@/lib/constants';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import { useRouter } from '@/i18n/navigation';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
@@ -230,6 +232,15 @@ function ScheduleForm({
     );
 }
 
+interface ScheduleForm {
+    enable: boolean;
+    cadence: WorkScheduleCadence;
+    billingMode: WorkScheduleBillingMode;
+    maxFailureBeforePause: FieldNumber;
+    alwaysCreatePullRequest: boolean;
+    pipelineOverride?: string;
+}
+
 function ScheduleFormContent({
     workId,
     work,
@@ -255,19 +266,13 @@ function ScheduleFormContent({
     sessionBudget: number | null;
     showPipelineSelector: boolean;
     getCadenceLabel: (cadence: WorkScheduleCadence) => string;
-    initialForm: {
-        enable: boolean;
-        cadence: WorkScheduleCadence;
-        billingMode: WorkScheduleBillingMode;
-        maxFailureBeforePause: number;
-        alwaysCreatePullRequest: boolean;
-        pipelineOverride?: string;
-    };
+    initialForm: ScheduleForm & { maxFailureBeforePause: number };
     t: ReturnType<typeof useTranslations<'dashboard.workDetail.schedule.card'>>;
     router: ReturnType<typeof useRouter>;
 }) {
-    const [form, setForm] = useState(initialForm);
+    const [form, setForm] = useState<ScheduleForm>(initialForm);
     const [dirty, setDirty] = useState(false);
+    const numbersToSave = useNumbersToSave();
 
     const [isSaving, startSaving] = useTransition();
     const [isRunning, startRunning] = useTransition();
@@ -292,7 +297,18 @@ function ScheduleFormContent({
     const anyBusy = isSaving || isRunning;
     const controlsDisabled = anyBusy || readOnly;
 
+    const readNumbers = () =>
+        numbersToSave({
+            maxFailures: {
+                label: t('fields.maxFailures'),
+                value: form.maxFailureBeforePause,
+                isNeeded: true,
+            },
+        });
+
     const toggleAutomation = () => {
+        const numbers = readNumbers();
+        if (!numbers) return;
         updateForm({ enable: !form.enable });
         // Auto-save the toggle immediately
         startSaving(async () => {
@@ -304,7 +320,7 @@ function ScheduleFormContent({
                 runImmediately: !form.enable,
                 cadence: form.cadence,
                 billingMode: form.billingMode,
-                maxFailureBeforePause: form.maxFailureBeforePause,
+                maxFailureBeforePause: numbers.maxFailures,
                 alwaysCreatePullRequest: form.alwaysCreatePullRequest,
                 providerOverrides,
             });
@@ -330,6 +346,12 @@ function ScheduleFormContent({
         });
     };
 
+    const failureLimit = () => {
+        const typed = form.maxFailureBeforePause;
+        if (typeof typed === 'number') return typed;
+        return initialForm.maxFailureBeforePause;
+    };
+
     const summaryItems = [
         {
             label: t('summary.nextRun'),
@@ -341,7 +363,7 @@ function ScheduleFormContent({
         },
         {
             label: t('summary.failures'),
-            value: `${schedule.failureCount}/${form.maxFailureBeforePause}`,
+            value: `${schedule.failureCount}/${failureLimit()}`,
         },
     ];
 
@@ -351,6 +373,8 @@ function ScheduleFormContent({
     };
 
     const saveSchedule = () => {
+        const numbers = readNumbers();
+        if (!numbers) return;
         startSaving(async () => {
             if (
                 form.enable &&
@@ -368,7 +392,7 @@ function ScheduleFormContent({
                 enable: form.enable,
                 cadence: form.cadence,
                 billingMode: form.billingMode,
-                maxFailureBeforePause: form.maxFailureBeforePause,
+                maxFailureBeforePause: numbers.maxFailures,
                 alwaysCreatePullRequest: form.alwaysCreatePullRequest,
                 providerOverrides,
             });
@@ -543,19 +567,16 @@ function ScheduleFormContent({
                 </FieldCard>
 
                 <FieldCard label={t('fields.maxFailures')} helper={t('fields.maxFailuresHelp')}>
-                    <Input
-                        type="number"
+                    <NumberInput
                         min={1}
                         max={10}
+                        isWhole
+                        staysInside
                         disabled={readOnly}
                         value={form.maxFailureBeforePause}
-                        onChange={(event) => {
-                            const nextValue = Number(event.target.value);
-                            const normalized = Number.isFinite(nextValue) ? nextValue : 1;
-                            updateForm({
-                                maxFailureBeforePause: Math.min(10, Math.max(1, normalized)),
-                            });
-                        }}
+                        onChange={(maxFailures) =>
+                            updateForm({ maxFailureBeforePause: maxFailures })
+                        }
                     />
                 </FieldCard>
 
