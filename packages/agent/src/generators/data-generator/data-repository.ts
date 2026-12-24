@@ -106,6 +106,27 @@ function isDefaultItemArticle(
 }
 
 /**
+ * The names at the top of a data repository that hold a Work's data, as this class reads
+ * them. A checkout without any of them holds no Work data, whatever else it holds, such as the
+ * README a provider adds to a new repository.
+ */
+const WORK_DATA_NAMES: ReadonlySet<string> = new Set([
+    '.works',
+    'data',
+    'categories',
+    'categories.yml',
+    'tags',
+    'tags.yml',
+    'collections',
+    'collections.yml',
+    'references',
+    'references.yml',
+    'markdown',
+    'comparisons',
+    SITE_CONTENT_FILE,
+]);
+
+/**
  * The real, link-free form of `target`: the real path of its deepest existing
  * ancestor with the not-yet-existing tail appended. Answers `null` when a
  * dangling link sits on the way, because creating a file through it would
@@ -590,6 +611,23 @@ export class DataRepository {
             ),
             this.inRepo(this.dataDir).then((dir) => fs.mkdir(dir, { recursive: true })),
         ]);
+    }
+
+    /**
+     * Whether the checkout holds none of a Work's data: a repository made again on the
+     * provider, empty or with only a README or a licence, or a checkout another run removed.
+     */
+    async holdsNoWorkData(): Promise<boolean> {
+        let entries: string[];
+        try {
+            entries = await fs.readdir(this.dir);
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+                return true;
+            }
+            throw error;
+        }
+        return !entries.some((name) => WORK_DATA_NAMES.has(name));
     }
 
     async getConfig(): Promise<IDataConfig> {

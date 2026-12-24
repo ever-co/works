@@ -205,6 +205,67 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    describe('a checkout that holds no Work data', () => {
+        let repoDir: string;
+
+        beforeEach(async () => {
+            repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-nothing-'));
+            await fs.mkdir(path.join(repoDir, '.git'));
+        });
+
+        afterEach(async () => {
+            await fs.rm(repoDir, { recursive: true, force: true });
+        });
+
+        it('holds no Work data with only the git folder', async () => {
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.holdsNoWorkData()).resolves.toBe(true);
+        });
+
+        it.each([
+            ['a README', ['README.md']],
+            ['a README and a licence', ['README.md', 'LICENSE']],
+        ])('holds no Work data with only %s', async (_files, names) => {
+            for (const name of names) {
+                await fs.writeFile(path.join(repoDir, name), 'Atlas\n', 'utf-8');
+            }
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.holdsNoWorkData()).resolves.toBe(true);
+        });
+
+        it('holds Work data with its settings file', async () => {
+            await fs.mkdir(path.join(repoDir, '.works'));
+            await fs.writeFile(
+                path.join(repoDir, '.works', 'works.yml'),
+                'company_name: Atlas\n',
+                'utf-8',
+            );
+            await fs.writeFile(path.join(repoDir, 'README.md'), 'Atlas\n', 'utf-8');
+            const repository = await DataRepository.create(repoDir);
+
+            await expect(repository.holdsNoWorkData()).resolves.toBe(false);
+        });
+
+        it.each(['categories.yml', 'tags.yml', 'collections.yml'])(
+            'holds Work data with an empty list in %s',
+            async (name) => {
+                await fs.writeFile(path.join(repoDir, name), '[]\n', 'utf-8');
+                const repository = await DataRepository.create(repoDir);
+
+                await expect(repository.holdsNoWorkData()).resolves.toBe(false);
+            },
+        );
+
+        it('holds no Work data once the checkout is gone', async () => {
+            const repository = await DataRepository.create(repoDir);
+            await fs.rm(repoDir, { recursive: true, force: true });
+
+            await expect(repository.holdsNoWorkData()).resolves.toBe(true);
+        });
+    });
+
     describe("an item's article", () => {
         let repoDir: string;
 
