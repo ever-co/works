@@ -8,12 +8,14 @@ describe('website repository refusal codes', () => {
 			'website_repository_not_owned',
 			'website_repository_taken',
 			'website_repository_shared',
+			'website_repository_renamed',
 			'website_repository_check_failed'
 		]);
 	});
 
 	it('tells a refusal code from any other answer', () => {
 		expect(isWebsiteRepositoryRefusalCode('website_repository_shared')).toBe(true);
+		expect(isWebsiteRepositoryRefusalCode('website_repository_renamed')).toBe(true);
 		expect(isWebsiteRepositoryRefusalCode('website_repository_missing')).toBe(false);
 		expect(isWebsiteRepositoryRefusalCode(undefined)).toBe(false);
 		expect(isWebsiteRepositoryRefusalCode(409)).toBe(false);
