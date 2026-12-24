@@ -21,7 +21,6 @@ import {
     type SiteContentSkipReason,
 } from '../site-content/site-content-website-renderer.service';
 import {
-    decideForwardedWebsiteName,
     GITHUB_REPOSITORY_ID,
     provenRecordedId,
     recordedWebsiteRepositoryId,
@@ -541,11 +540,11 @@ export class WebsiteGeneratorService {
             return checkedAnswer(repository, owner, name);
         }
         const target = { owner, repo: name, fullName: `${owner}/${name}` };
-        const decision = await decideForwardedWebsiteName(
+        const decision = await this.repositoryReads.decideForwarded(
             work,
+            workOwnerId,
             target,
             repository.fullName,
-            this.repositoryReads.forwarded(work, workOwnerId),
         );
         if (decision.action === 'refuse') {
             throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
@@ -595,9 +594,10 @@ export class WebsiteGeneratorService {
         if (!recordedId) {
             return null;
         }
-        const identity = await this.repositoryReads
-            .ownership(work, workOwnerId)
-            .identity(target.owner, target.repo);
+        const reads = this.repositoryReads.ownership(work, workOwnerId);
+        const identity = await this.readOrStop(target, () =>
+            reads.identity(target.owner, target.repo),
+        );
         if (!identity) {
             return null;
         }
@@ -605,11 +605,13 @@ export class WebsiteGeneratorService {
             return null;
         }
         // Read through the same name and credential as the id, so it answers the same repository.
-        const repository = await this.gitFacade.getRepository(target.owner, target.repo, {
-            userId: workOwnerId,
-            providerId: work.gitProvider,
-            workId: work.id,
-        });
+        const repository = await this.readOrStop(target, () =>
+            this.gitFacade.getRepository(target.owner, target.repo, {
+                userId: workOwnerId,
+                providerId: work.gitProvider,
+                workId: work.id,
+            }),
+        );
         if (!repository) {
             return null;
         }
@@ -618,6 +620,18 @@ export class WebsiteGeneratorService {
             await this.followRenamedWebsite(work, repository, recordedId);
         }
         return repository;
+    }
+
+    /** A read about the website repository; one without an answer stops the run before any write. */
+    private async readOrStop<T>(
+        target: WebsiteRepositoryTarget,
+        read: () => Promise<T>,
+    ): Promise<T> {
+        try {
+            return await read();
+        } catch (error) {
+            throw websiteRepositoryCheckFailedError(target.fullName, error);
+        }
     }
 
     /**

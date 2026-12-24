@@ -745,6 +745,41 @@ describe('WebsiteGeneratorService — a website name GitHub forwards to a rename
         expect(gitFacade.push).not.toHaveBeenCalled();
     });
 
+    it('stops as a check without an answer when GitHub cannot be asked about the recorded website', async () => {
+        const { service, gitFacade, works } = harness({ created: [] });
+        gitFacade.getRepositoryIdentity.mockRejectedValue(
+            Object.assign(new Error('rate limited'), { status: 429 }),
+        );
+
+        await expect(
+            service.initialize(recordedWork(), user, WebsiteRepositoryCreationMethod.DUPLICATE),
+        ).rejects.toMatchObject({
+            response: expect.objectContaining({
+                code: 'website_repository_check_failed',
+                repository: `${ORG}/tools-website`,
+            }),
+        });
+        expect(gitFacade.createRepository).not.toHaveBeenCalled();
+        expect(works.update).not.toHaveBeenCalled();
+    });
+
+    it('stops as a check without an answer when the other Works of a forwarded name cannot be read', async () => {
+        const { service, gitFacade, works } = harness({ created: [forwarded('marie-own-site')] });
+        works.findOtherWebsiteWorks.mockRejectedValue(new Error('connection lost'));
+
+        await expect(
+            service.initialize(
+                managedWork({ imported: false }),
+                user,
+                WebsiteRepositoryCreationMethod.DUPLICATE,
+            ),
+        ).rejects.toMatchObject({
+            response: expect.objectContaining({ code: 'website_repository_check_failed' }),
+        });
+        expect(gitFacade.createRepository).toHaveBeenCalledTimes(1);
+        expect(works.update).not.toHaveBeenCalled();
+    });
+
     it('stops when a second create still answers a forwarded name', async () => {
         const { service, gitFacade, works } = harness({
             created: [forwarded('marie-own-site'), forwarded('marie-own-site')],

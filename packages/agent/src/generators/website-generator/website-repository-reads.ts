@@ -5,11 +5,14 @@ import { Work } from '../../entities/work.entity';
 import { config } from '../../config';
 import {
     decideExistingWebsiteRepository,
+    decideForwardedWebsiteName,
     websiteRepositoryCheckFailedError,
     websiteRepositoryTarget,
     type ExistingWebsiteRepositoryDecision,
     type ExistingWebsiteRepositoryReads,
+    type ForwardedWebsiteNameDecision,
     type ForwardedWebsiteNameReads,
+    type WebsiteRepositoryTarget,
     type WebsiteRepositoryOwnershipReads,
 } from '../../works/website-repository-ownership';
 
@@ -78,6 +81,24 @@ export class WebsiteRepositoryReads {
                     workId: work.id,
                 }),
         };
+    }
+
+    /**
+     * The decision on a website name GitHub answered under another one; a read without an
+     * answer stops it with `website_repository_check_failed`.
+     */
+    async decideForwarded(
+        work: Work,
+        workOwnerId: string,
+        target: WebsiteRepositoryTarget,
+        answered: string,
+    ): Promise<ForwardedWebsiteNameDecision> {
+        const reads = this.forwarded(work, workOwnerId);
+        try {
+            return await decideForwardedWebsiteName(work, target, answered, reads);
+        } catch (error) {
+            throw websiteRepositoryCheckFailedError(target.fullName, error);
+        }
     }
 
     /** The reads of the decision on a forwarded website name (`decideForwardedWebsiteName`). */
