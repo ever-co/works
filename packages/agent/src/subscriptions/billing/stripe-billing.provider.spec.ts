@@ -1,5 +1,7 @@
+import Stripe from 'stripe';
 import { BillingProviderError, BillingProviderNotConfiguredError } from './billing.provider';
 import {
+    billingProviderFailureOf,
     StripeBillingProvider,
     STRIPE_METADATA_KEYS,
     STRIPE_PERPETUAL_LICENCE,
@@ -555,6 +557,20 @@ describe('StripeBillingProvider — payment methods (billing PRD §3.3)', () => 
         const { provider } = build(client);
 
         await expect(provider.findPaymentMethod('cus_1', 'pm_zzz')).resolves.toBeNull();
+    });
+
+    it('does not call a card unknown when the provider did not answer', async () => {
+        const client = fakeClient();
+        const noAnswer = new Stripe.errors.StripeConnectionError({ message: 'socket hang up' });
+        client.paymentMethods.retrieve.mockRejectedValue(noAnswer);
+        const { provider } = build(client);
+
+        await expect(provider.detachPaymentMethod('cus_1', 'pm_1')).rejects.toMatchObject({
+            name: 'BillingProviderError',
+            message: 'Payment method not found',
+            code: 'no-answer',
+        });
+        expect(client.paymentMethods.detach).not.toHaveBeenCalled();
     });
 
     it('refuses to make a FOREIGN payment method the default', async () => {
@@ -2200,6 +2216,33 @@ describe('StripeBillingProvider — paid-plan checkout (audit B24)', () => {
             name: 'BillingProviderError',
             message: 'Checkout session could not be read',
         });
+    });
+});
+
+describe('billingProviderFailureOf', () => {
+    const { errors } = Stripe;
+
+    it.each([
+        ['a lost connection', new errors.StripeConnectionError({ message: 'reset' }), 'no-answer'],
+        [
+            'a fault on their side',
+            new errors.StripeAPIError({ statusCode: 502, message: 'down' }),
+            'no-answer',
+        ],
+        [
+            'a declined card',
+            new errors.StripeCardError({ statusCode: 402, message: 'declined' }),
+            'refused',
+        ],
+        [
+            'too many requests',
+            new errors.StripeRateLimitError({ statusCode: 429, message: 'slow down' }),
+            'refused',
+        ],
+        ['an error of our own', new TypeError('x is undefined'), null],
+        ['no error at all', undefined, null],
+    ])('%s', (_name, error, failure) => {
+        expect(billingProviderFailureOf(error)).toBe(failure);
     });
 });
 

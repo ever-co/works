@@ -16,6 +16,7 @@ import {
     type BillingInvoiceSnapshot,
     type BillingPortalRequest,
     type BillingPortalSession,
+    type BillingProviderFailure,
     type BillingSubscriptionSnapshot,
     type BillingWebhookEvent,
     type BillingWebhookEventKind,
@@ -652,7 +653,10 @@ export class StripeBillingProvider extends BillingProvider {
                     BILLING_PROVIDER_ERROR_CODES.CHECKOUT_SESSION_NOT_FOUND,
                 );
             }
-            throw new BillingProviderError('Checkout session could not be read');
+            throw new BillingProviderError(
+                'Checkout session could not be read',
+                billingProviderFailureOf(error) ?? undefined,
+            );
         }
 
         const meta = session.metadata ?? {};
@@ -1662,10 +1666,13 @@ export class StripeBillingProvider extends BillingProvider {
         let method: Stripe.PaymentMethod;
         try {
             method = await stripe.paymentMethods.retrieve(paymentMethodRef);
-        } catch {
-            // Unknown reference — never echo the provider message, it can
-            // quote the requested id back into our logs/response.
-            return null;
+        } catch (error) {
+            // Never echo the provider message, it can quote the requested id
+            // back into our logs/response.
+            const failure = billingProviderFailureOf(error);
+            const isUnknownReference = !failure || isStripeResourceMissing(error);
+            if (isUnknownReference) return null;
+            throw new BillingProviderError('Payment method not found', failure);
         }
         if (asId(method.customer) !== customerId) {
             return null;
@@ -1727,6 +1734,20 @@ function stripeErrorShape(error: unknown): { type?: string; code?: string } {
         type: typeof candidate?.type === 'string' ? candidate.type : undefined,
         code: typeof candidate?.code === 'string' ? candidate.code : undefined,
     };
+}
+
+/**
+ * Null when the error does not come from the provider's API. A lost connection carries no status,
+ * and a fault on the provider's side (5xx) says nothing about the change either.
+ */
+export function billingProviderFailureOf(error: unknown): BillingProviderFailure | null {
+    if (!error || typeof error !== 'object') return null;
+    const { type, statusCode } = error as { type?: unknown; statusCode?: unknown };
+    const isProviderError = typeof type === 'string' && type.startsWith('Stripe');
+    if (!isProviderError) return null;
+    const isRefusal = typeof statusCode === 'number' && statusCode < 500;
+    if (isRefusal) return BILLING_PROVIDER_ERROR_CODES.REFUSED;
+    return BILLING_PROVIDER_ERROR_CODES.NO_ANSWER;
 }
 
 /**
