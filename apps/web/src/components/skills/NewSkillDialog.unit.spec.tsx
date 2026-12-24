@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
@@ -115,5 +116,21 @@ describe('NewSkillDialog', () => {
             }),
         );
         await vi.waitFor(() => expect(routerPushMock).toHaveBeenCalledWith('/skills/skill-1'));
+    });
+
+    it.each([
+        ["shows the API's reason", new Error('This slug is taken'), 'This slug is taken'],
+        ['uses its own text when the reason is hidden', hiddenServerError(), `${T}.createFailed`],
+    ])('%s when the Skill was not created', async (_case, error, expected) => {
+        createSkill.mockRejectedValueOnce(error);
+        const { container } = render(<NewSkillDialog createSkill={createSkill} />);
+        fireEvent.click(nextButton(container));
+        fireEvent.change(container.querySelector('#new-skill-title')!, {
+            target: { value: 'Code review checklist' },
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: `${T}.create` }));
+
+        expect((await screen.findByRole('alert')).textContent).toBe(expected);
     });
 });

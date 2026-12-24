@@ -252,6 +252,6 @@ Work configuration:
 - Advanced prompts for 7 generation stages
 - Repository visibility toggles (public/private)
 - Community PR settings
-- Delete work (with confirmation)
+- Delete work (with confirmation). The dialog has a box for each repository of the Work, with its full name (`owner/name`). A repository that holds both the data and the README has one box
 
 **Server Actions Used**: `updateWork`, `deleteWork`, `getAdvancedPrompts`, `updateAdvancedPrompts`, `getWebsiteSettings`, `updateWebsiteSettings`, `updateCommunityPrSettings`, `getRepositoryVisibility`, `toggleRepositoryVisibility`

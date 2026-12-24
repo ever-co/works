@@ -59,7 +59,7 @@ describe('the choice cards of the setup wizard', () => {
             choice: 'ever-works',
             title: 'Ever Works',
             description:
-                'Deploy to the Ever Works tenant cluster (up to 7 active works per account).',
+                'Deploy to the Ever Works tenant cluster (up to 7 active Works per account).',
         });
         const [shown] = cardTexts('de')('deploy', [hosted]);
 

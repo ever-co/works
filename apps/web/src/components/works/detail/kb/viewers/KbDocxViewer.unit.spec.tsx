@@ -193,6 +193,22 @@ describe('KbDocxViewerCanvas', () => {
         expect(convertMock).not.toHaveBeenCalled();
     });
 
+    it('shows no browser text when the connection was lost', async () => {
+        const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+        const { KbDocxViewerCanvas } = await import('./KbDocxViewerCanvas');
+        render(
+            <KbDocxViewerCanvas
+                url="https://files.example/x.docx"
+                filename="x.docx"
+                fetchImpl={fetchMock as unknown as typeof fetch}
+            />,
+        );
+
+        const err = await screen.findByTestId('kb-docx-error');
+        expect(err.textContent).toContain('renderFailedWithoutReason');
+        expect(err.textContent).not.toContain('Failed to fetch');
+    });
+
     it('strips disallowed tags before rendering the HTML', async () => {
         const fetchMock = vi.fn().mockResolvedValue({
             ok: true,
