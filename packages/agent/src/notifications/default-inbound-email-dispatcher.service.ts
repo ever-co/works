@@ -30,9 +30,9 @@ import {
 
 /**
  * The sender's texts as PostgreSQL can store and query them: the subject and
- * bodies without the NUL character, the sender address and threading ids with
- * U+FFFD in its place. The checks, the thread lookup, the stored message and
- * the Task all read this copy.
+ * bodies without the NUL character, the sender address, the provider's message
+ * id and the threading ids with U+FFFD in its place. The checks, the lookups,
+ * the stored message and the Task all read this copy.
  */
 function withStorableTexts(
     payload: AgentInboundEmailDispatchPayload,
@@ -43,6 +43,7 @@ function withStorableTexts(
         subject: optionalTextWithoutNul(payload.subject),
         bodyText: optionalTextWithoutNul(payload.bodyText),
         bodyHtml: optionalTextWithoutNul(payload.bodyHtml),
+        providerMessageId: optionalTextWithNulMarked(payload.providerMessageId),
         messageIdHeader: optionalTextWithNulMarked(payload.messageIdHeader),
         inReplyTo: optionalTextWithNulMarked(payload.inReplyTo),
         references: withMarkedThreadIds(payload.references),

@@ -2607,6 +2607,15 @@ export class GitFacadeService implements IGitFacade {
         return plugin.getCurrentBranch(dir);
     }
 
+    /** The sha `ref` resolves to in `dir`, or `null` when it does not resolve or the provider cannot tell. */
+    async resolveRef(providerId: string, dir: string, ref: string): Promise<string | null> {
+        const plugin = await this.getPlugin(providerId);
+        if (!plugin.resolveRef) {
+            return null;
+        }
+        return plugin.resolveRef(dir, ref);
+    }
+
     async getMainBranch(providerId: string, dir: string): Promise<string | null> {
         const plugin = await this.getPlugin(providerId);
         return plugin.getMainBranch(dir);
