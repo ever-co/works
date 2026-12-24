@@ -17,6 +17,7 @@ import { assertNotAppWorkTemplateTarget } from '../../works/repository-work-guar
 import { SiteContentWebsiteRendererService } from '../site-content/site-content-website-renderer.service';
 import {
     GITHUB_REPOSITORY_ID,
+    provenRecordedId,
     uniqueWebsiteRepositoryName,
     websiteRepositoryCheckFailedError,
     websiteRepositoryNotOwnedError,
@@ -307,6 +308,14 @@ export class WebsiteGeneratorService {
             );
         }
         const made = await this.createAndCheckTarget(create, target.owner, fallback);
+        if (made && !made.id) {
+            const recordedId = await this.recordedIdOf(work, workOwnerId, made);
+            if (recordedId) {
+                // This Work made it on an earlier run and recorded it: point the role back at it.
+                await this.recordWebsiteRepository(work, { ...made, id: recordedId }, true);
+                return made;
+            }
+        }
         if (!made?.id) {
             throw websiteRepositoryNotOwnedError(
                 `${target.owner}/${fallback}`,
@@ -330,6 +339,31 @@ export class WebsiteGeneratorService {
         return repository
             ? assertCreatedRepositoryTarget(repository, owner, name, 'Website repository')
             : null;
+    }
+
+    /**
+     * The GitHub id this Work recorded for `repository` when GitHub still answers that id for
+     * that name; `null` otherwise. A read without an answer stops the run.
+     */
+    private async recordedIdOf(
+        work: Work,
+        workOwnerId: string,
+        repository: GitRepository,
+    ): Promise<string | null> {
+        const target = {
+            owner: repository.owner,
+            repo: repository.name,
+            fullName: `${repository.owner}/${repository.name}`,
+        };
+        try {
+            return await provenRecordedId(
+                work,
+                target,
+                this.repositoryReads.ownership(work, workOwnerId),
+            );
+        } catch (error) {
+            throw websiteRepositoryCheckFailedError(target.fullName, error);
+        }
     }
 
     /** Built on use: the Work store is optional in the constructor. */

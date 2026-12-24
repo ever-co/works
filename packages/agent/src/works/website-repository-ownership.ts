@@ -137,6 +137,30 @@ export function recordedWebsiteRepositoryId(work: WebsiteRepositoryOwner): strin
     return GITHUB_REPOSITORY_ID.test(id) ? id : null;
 }
 
+/**
+ * The GitHub id this Work recorded for `target` when GitHub still answers that id for that name;
+ * `null` otherwise (never recorded for it, or renamed, transferred or replaced since). A read
+ * without an answer throws.
+ */
+export async function provenRecordedId(
+    work: WebsiteRepositoryOwner,
+    target: WebsiteRepositoryTarget,
+    reads: Pick<WebsiteRepositoryOwnershipReads, 'identity'>,
+): Promise<string | null> {
+    if (!recordedForTarget(work, target)) {
+        return null;
+    }
+    const id = (work.websiteRepositoryId ?? '').trim();
+    if (!GITHUB_REPOSITORY_ID.test(id)) {
+        return null;
+    }
+    const identity = await reads.identity(target.owner, target.repo);
+    if (identity && sameIdentity(identity, id, target)) {
+        return id;
+    }
+    return null;
+}
+
 /** True when the Work reserved the name it resolves to now and has not created it yet. */
 export function hasWebsiteRepositoryReservation(work: WebsiteRepositoryOwner): boolean {
     return (

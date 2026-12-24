@@ -324,6 +324,65 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
         expect(works.update).not.toHaveBeenCalled();
     });
 
+    // Develop refused it: the plain name and the unique one were both found, and the record of
+    // the second one was not read, so the run said this Work created neither.
+    it('reuses the unique-name website this Work made and recorded when its target names the plain name', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [repository('tools-website'), repository('tools-website-0f1e2d3')],
+            identity: { id: '777', fullName: `${ORG}/tools-website-0f1e2d3` },
+            commits: [OWN_COMMIT],
+        });
+        const work = managedWork({
+            websiteRepositoryFullName: `${ORG}/tools-website-0f1e2d3`,
+            websiteRepositoryId: '777',
+        });
+
+        await service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE);
+
+        expect(gitFacade.getRepositoryIdentity).toHaveBeenCalledWith(
+            ORG,
+            'tools-website-0f1e2d3',
+            expect.objectContaining({ workId: WORK_ID }),
+        );
+        expect(works.update).toHaveBeenCalledWith(
+            WORK_ID,
+            expect.objectContaining({
+                websiteRepositoryFullName: `${ORG}/tools-website-0f1e2d3`,
+                websiteRepositoryId: '777',
+                sourceRepository: expect.objectContaining({
+                    relatedRepositories: expect.objectContaining({
+                        website: { owner: ORG, repo: 'tools-website-0f1e2d3' },
+                    }),
+                }),
+            }),
+        );
+        expect(gitFacade.replaceRemote).toHaveBeenCalledWith(
+            'github',
+            '/tmp/template',
+            'origin',
+            `https://github.com/${ORG}/tools-website-0f1e2d3.git`,
+        );
+        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+    });
+
+    it('still refuses when GitHub answers another id for the unique name than the one recorded', async () => {
+        const { service, gitFacade, works } = harness({
+            created: [repository('tools-website'), repository('tools-website-0f1e2d3')],
+            identity: { id: '888', fullName: `${ORG}/tools-website-0f1e2d3` },
+            commits: [OWN_COMMIT],
+        });
+        const work = managedWork({
+            websiteRepositoryFullName: `${ORG}/tools-website-0f1e2d3`,
+            websiteRepositoryId: '777',
+        });
+
+        await expect(
+            service.initialize(work, user, WebsiteRepositoryCreationMethod.DUPLICATE),
+        ).rejects.toBeInstanceOf(ConflictException);
+        expect(gitFacade.push).not.toHaveBeenCalled();
+        expect(works.update).not.toHaveBeenCalled();
+    });
+
     it('reuses the website of a Work from before the record when it holds a commit of the template', async () => {
         const { service, gitFacade, works } = harness({
             created: [repository('tools-website')],
