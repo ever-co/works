@@ -106,6 +106,27 @@ function isDefaultItemArticle(
 }
 
 /**
+ * The names at the top of a data repository that hold a Work's data, as this class reads
+ * them. A checkout without any of them holds no Work data, whatever else it holds, such as the
+ * README a provider adds to a new repository.
+ */
+const WORK_DATA_NAMES: ReadonlySet<string> = new Set([
+    '.works',
+    'data',
+    'categories',
+    'categories.yml',
+    'tags',
+    'tags.yml',
+    'collections',
+    'collections.yml',
+    'references',
+    'references.yml',
+    'markdown',
+    'comparisons',
+    SITE_CONTENT_FILE,
+]);
+
+/**
  * The real, link-free form of `target`: the real path of its deepest existing
  * ancestor with the not-yet-existing tail appended. Answers `null` when a
  * dangling link sits on the way, because creating a file through it would
@@ -403,6 +424,7 @@ export class DataRepository {
     private static readonly logger = new Logger(DataRepository.name);
     private static readonly CONFIG_FILEPATH = '.works/works.yml';
     private config?: IDataConfig;
+    private defaultConfigWritten = false;
     private categories?: Category[];
 
     private constructor(
@@ -539,6 +561,26 @@ export class DataRepository {
         return this.confineSlugPath(this.dataDir, slug);
     }
 
+    /** The folder of the item `slug`, from the root of the repository, as git names its paths. */
+    getItemFolder(slug: string): string {
+        return path.relative(this.dir, this.getItemPath(slug)).split(path.sep).join('/');
+    }
+
+    /** The settings file, from the root of the repository, as git names its paths. */
+    getConfigFile(): string {
+        return path.relative(this.dir, this.configPath).split(path.sep).join('/');
+    }
+
+    /** Whether {@link getConfig} wrote the default settings, the repository having none. */
+    get wroteDefaultConfig(): boolean {
+        return this.defaultConfigWritten;
+    }
+
+    /** Whether the settings file is in the checkout now. */
+    hasConfigFile(): Promise<boolean> {
+        return this.fileExists(this.configPath);
+    }
+
     async cleanup() {
         await fs.rm(this.dir, { recursive: true, force: true });
     }
@@ -571,6 +613,23 @@ export class DataRepository {
         ]);
     }
 
+    /**
+     * Whether the checkout holds none of a Work's data: a repository made again on the
+     * provider, empty or with only a README or a licence, or a checkout another run removed.
+     */
+    async holdsNoWorkData(): Promise<boolean> {
+        let entries: string[];
+        try {
+            entries = await fs.readdir(this.dir);
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+                return true;
+            }
+            throw error;
+        }
+        return !entries.some((name) => WORK_DATA_NAMES.has(name));
+    }
+
     async getConfig(): Promise<IDataConfig> {
         if (this.config) {
             return this.config;
@@ -583,6 +642,7 @@ export class DataRepository {
 
         const defaultConfig = createDefaultConfig(this.defaultConfigOverrides);
         await this.writeConfig(defaultConfig);
+        this.defaultConfigWritten = true;
         return defaultConfig;
     }
 

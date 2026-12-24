@@ -8,7 +8,7 @@ description: The Ever Works CLI at a glance, the six command groups (auth, work,
 
 # Ever Works CLI
 
-The **Ever Works CLI** (`ever-works-cli`) is a command-line interface that allows you to interact with the Ever Works Platform directly from your terminal. It provides commands for managing works, authentication, content generation, the Knowledge Base, and the computers you enrolled in Fleet.
+The **Ever Works CLI** (`ever-works-cli`) is a command-line interface that allows you to interact with the Ever Works Platform directly from your terminal. It provides commands for managing Works, authentication, content generation, the Knowledge Base, and the computers you enrolled in Fleet.
 
 It installs one program under two names, `works` and `ever-works`, and talks to the same REST API the dashboard uses, signed in as you. Six command groups are wired in `apps/cli/src/main.ts`: **`auth`**, **`work`**, **`plugins`**, **`fleet`**, **`completion`** and **`kb`**. Anything the CLI has not grown a command for is still reachable over the [API](../api/index.md), the [MCP server](../features/mcp-server.md), or the dashboard.
 

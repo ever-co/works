@@ -77,11 +77,11 @@ works auth status
 
 ## Work Management (`work`)
 
-Create, manage, and generate content for your works. Running `works work` without a subcommand prints the list of subcommands.
+Create, manage, and generate content for your Works. Running `works work` without a subcommand prints the list of subcommands.
 
 ### Create
 
-Create a new work project. This command is interactive.
+Create a new Work project. This command is interactive.
 
 ```bash
 works work create
@@ -92,11 +92,11 @@ works work create
 1. Loads the git and deploy providers and checks which git providers are connected.
 2. Asks for the git provider, then the deploy provider when the API lists one.
 3. Asks for the name, URL slug and description, then the owner: your personal account or an organization of the git provider.
-4. Creates the work (`POST /api/works`). When the slug is taken, it offers an incremented slug, a slug you type, or cancel.
+4. Creates the Work (`POST /api/works`). When the slug is taken, it offers an incremented slug, a slug you type, or cancel.
 
 ### List
 
-List the works you own or that are shared with you.
+List the Works you own or that are shared with you.
 
 ```bash
 works work list [--limit <limit>]
@@ -106,7 +106,7 @@ works work list [--limit <limit>]
 
 ### Generate
 
-Start the AI content generation pipeline for a work. This is the core command to populate your work with data.
+Start the AI content generation pipeline for a Work. This is the core command to populate your Work with data.
 
 ```bash
 works work generate
@@ -114,17 +114,17 @@ works work generate
 
 **Interactive Flow:**
 
-1. Select a work from the list; you need the `editor` role or higher, and no generation may be running.
+1. Select a Work from the list; you need the `editor` role or higher, and no generation may be running.
 2. Pick the pipeline (when there is more than one) and the providers for each category.
 3. Enter the generation prompt and any fields the pipeline defines.
-4. For a work generated before, choose the generation method and whether to update with a pull request.
+4. For a Work generated before, choose the generation method and whether to update with a pull request.
 5. Confirm the summary; the generation pipeline starts on the server.
 
 Use `work status` to track progress. See [CLI Generation Commands](./generation-commands.md#generate-content).
 
 ### Status
 
-Check the status of a work, including the current state of any running generation pipeline. It polls every 5 seconds for up to 30 minutes.
+Check the status of a Work, including the current state of any running generation pipeline. It polls every 5 seconds for up to 30 minutes.
 
 ```bash
 works work status
@@ -132,7 +132,7 @@ works work status
 
 ### Update
 
-Update a work with its saved settings and synchronize changes with its repository. It asks for the generation method and whether to use a pull request.
+Update a Work with its saved settings and synchronize changes with its repository. It asks for the generation method and whether to use a pull request.
 
 ```bash
 works work update
@@ -140,7 +140,7 @@ works work update
 
 ### Update Website
 
-Sync the data repository's content into the work's website repository, without deploying it.
+Sync the data repository's content into the Work's website repository, without deploying it.
 
 ```bash
 works work update-website
@@ -148,7 +148,7 @@ works work update-website
 
 ### Deploy
 
-Trigger a deployment of the work's website to its deploy provider, choosing one first when the work has none.
+Trigger a deployment of the Work's website to its deploy provider, choosing one first when the Work has none.
 
 ```bash
 works work deploy
@@ -156,7 +156,7 @@ works work deploy
 
 ### Submit Item
 
-Manually submit a single item to a work.
+Manually submit a single item to a Work.
 
 ```bash
 works work submit-item
@@ -164,7 +164,7 @@ works work submit-item
 
 ### Remove Item
 
-Remove an item from a work, by its slug.
+Remove an item from a Work, by its slug.
 
 ```bash
 works work remove-item
@@ -172,7 +172,7 @@ works work remove-item
 
 ### Regenerate Markdown
 
-Regenerate the `README.md` file for a work based on the latest data.
+Regenerate the `README.md` file for a Work based on the latest data.
 
 ```bash
 works work regenerate-markdown
@@ -180,15 +180,15 @@ works work regenerate-markdown
 
 ### Delete
 
-Delete a work. Only the work owner can do it. The command asks which of the data, markdown and website repositories to delete as well (none by default) and asks you to type the work's slug.
+Delete a Work. Only the Work owner can do it. The command asks which of the data, markdown and website repositories to delete as well (none by default) and asks you to type the Work's slug.
 
 ```bash
 works work delete
 ```
 
-### Plugins (per work)
+### Plugins (per Work)
 
-Manage which plugins a single work runs, and with which settings.
+Manage which plugins a single Work runs, and with which settings.
 
 ```bash
 works work plugins
@@ -196,26 +196,26 @@ works work plugins
 
 This is the terminal counterpart of the **Plugins** tab at `/works/:id/plugins`. The flow is fully interactive:
 
-1. Select a work from the prompt (works shared with you are included, with their role badge).
-2. If your role on the work is below **editor**, the command stops with `You do not have permission to perform this action.` followed by `Your role: <role>. Required: editor or higher.`
-3. The CLI prints **Active Providers**, the capability to plugin map currently resolved for that work (for example `search → brave-search`).
-4. Each plugin is listed with a filled dot when it is enabled for the work, a hollow dot when it is not, and its active capabilities in brackets.
+1. Select a Work from the prompt (Works shared with you are included, with their role badge).
+2. If your role on the Work is below **editor**, the command stops with `You do not have permission to perform this action.` followed by `Your role: <role>. Required: editor or higher.`
+3. The CLI prints **Active Providers**, the capability to plugin map currently resolved for that Work (for example `search → brave-search`).
+4. Each plugin is listed with a filled dot when it is enabled for the Work, a hollow dot when it is not, and its active capabilities in brackets.
 5. Select a plugin to act on it.
 
 **Actions:**
 
 | Action                    | Offered when                                                              | What it does                                                                                            |
 | ------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `Enable for work`         | The plugin is not a system plugin and is not yet enabled for the work     | Enables it; if the plugin declares more than one capability, first asks which capability becomes active |
-| `Disable for work`        | The plugin is not a system plugin and is enabled for the work             | Asks for confirmation, then disables it for this work only                                              |
-| `Set active capability`   | The plugin declares more than one capability                              | Switches which capability this plugin serves for the work; the current one is marked `(current)`        |
-| `Configure work settings` | The plugin is enabled for the work and has visible `global`/`work` fields | Prompts for work-level settings, showing the inherited user-level value of each field                   |
+| `Enable for Work`         | The plugin is not a system plugin and is not yet enabled for the Work     | Enables it; if the plugin declares more than one capability, first asks which capability becomes active |
+| `Disable for Work`        | The plugin is not a system plugin and is enabled for the Work             | Asks for confirmation, then disables it for this Work only                                              |
+| `Set active capability`   | The plugin declares more than one capability                              | Switches which capability this plugin serves for the Work; the current one is marked `(current)`        |
+| `Configure Work settings` | The plugin is enabled for the Work and has visible `global`/`work` fields | Prompts for Work-level settings, showing the inherited user-level value of each field                   |
 
-Each settings prompt offers the inherited value as its default, so pressing Enter saves it as a work value. To clear a field and inherit again, press Backspace on the empty line, then Enter. Secret fields are masked at the prompt and stored as secret settings. While a plugin is disabled for the work, the settings entry reads `Configure work settings (enable plugin first)` and does nothing. See [Settings Inheritance](./plugin-commands.md#settings-inheritance).
+Each settings prompt offers the inherited value as its default, so pressing Enter saves it as a Work value. To clear a field and inherit again, press Backspace on the empty line, then Enter. Secret fields are masked at the prompt and stored as secret settings. While a plugin is disabled for the Work, the settings entry reads `Configure Work settings (enable plugin first)` and does nothing. See [Settings Inheritance](./plugin-commands.md#settings-inheritance).
 
 ### Register
 
-Register a GitHub repository that carries a [`.works/works.yml`](../agent-services/works-yml-schema.md) manifest, creating an account if one does not exist yet, and queue the work. This is the CLI front door to [zero-friction onboarding](../agent-services/zero-friction-onboarding.md), and the only non-interactive way to go from a repository to a queued work in one call.
+Register a GitHub repository that carries a [`.works/works.yml`](../agent-services/works-yml-schema.md) manifest, creating an account if one does not exist yet, and queue the Work. This is the CLI front door to [zero-friction onboarding](../agent-services/zero-friction-onboarding.md), and the only non-interactive way to go from a repository to a queued Work in one call.
 
 ```bash
 works work register --repo <https-github-url> [options]
@@ -280,7 +280,7 @@ works plugins [options]
 
 1. Plugins are grouped by category in a type-ahead search list; a filled dot marks enabled, a hollow dot disabled.
 2. Selecting one prints its ID, version, category, status (`System`, `Enabled` or `Disabled`), description, capabilities and settings-field count.
-3. **Enable** prompts for any required settings you have not filled yet, then asks `Auto-enable for all works?`.
+3. **Enable** prompts for any required settings you have not filled yet, then asks `Auto-enable for all Works?`.
 4. **Disable** asks for confirmation. System plugins offer neither action.
 5. **Configure settings** is only offered while the plugin is enabled; otherwise the entry reads `Configure settings (enable plugin first)`.
 
@@ -335,7 +335,7 @@ Installs are rate-limited to **5 per minute per user**. On a bundled-mode deploy
 3. List what is installable: `GET /api/plugins/catalog`.
 4. Install it: `POST /api/plugins/notion-extractor/install`, optionally with a `{"version": "1.2.0", "integrity": "sha512-...", "source": "npm"}` body.
 5. Check the lifecycle row: `GET /api/plugins/notion-extractor/install-status`, and wait for `installState: "installed"`; read `installError` when it is `error`.
-6. Enable the plugin for your account at `/settings/plugins`, then for a work with `works work plugins` or the **Plugins** tab at `/works/:id/plugins`.
+6. Enable the plugin for your account at `/settings/plugins`, then for a Work with `works work plugins` or the **Plugins** tab at `/works/:id/plugins`.
 
 ### Agent Plugins subcommands
 
@@ -524,7 +524,7 @@ Prints a completion script for `bash`, `zsh` or `fish`, built from the commands,
 
 ## Knowledge Base (`kb`)
 
-Drive a work's [Knowledge Base](../features/knowledge-base.md), the curated, versioned corpus your agents read before they write, from the terminal. The group is mounted at the **top level** (`works kb ...`, not under `work`), and every subcommand takes the work's UUID as its first argument. Copy that UUID from the address bar on `/works/:id`; the browser equivalent of this group is the KB workbench at `/works/:id/kb`.
+Drive a Work's [Knowledge Base](../features/knowledge-base.md), the curated, versioned corpus your agents read before they write, from the terminal. The group is mounted at the **top level** (`works kb ...`, not under `work`), and every subcommand takes the Work's UUID as its first argument. Copy that UUID from the address bar on `/works/:id`; the browser equivalent of this group is the KB workbench at `/works/:id/kb`.
 
 | Command                         | Arguments                        | Options                                                       | Endpoint                                         |
 | ------------------------------- | -------------------------------- | ------------------------------------------------------------- | ------------------------------------------------ |
@@ -573,7 +573,7 @@ works kb unlock $WORK legal/disclaimer
 | `.xlsx`            | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`       |
 | anything else      | `application/octet-stream`                                                |
 
-`--title` overrides the resulting document's title and `--class` sets its target class (sent as `targetClass`). The server computes a SHA-256, deduplicates against existing uploads in the same work, stores the bytes through the configured storage plugin, and then runs its built-in buffer extractor **inside the same request**: there is no queue to wait on. Uploads are capped at 200 MB by default (`KB_UPLOAD_MAX_BYTES` on the API).
+`--title` overrides the resulting document's title and `--class` sets its target class (sent as `targetClass`). The server computes a SHA-256, deduplicates against existing uploads in the same Work, stores the bytes through the configured storage plugin, and then runs its built-in buffer extractor **inside the same request**: there is no queue to wait on. Uploads are capped at 200 MB by default (`KB_UPLOAD_MAX_BYTES` on the API).
 
 The extractor converts the uploaded bytes to Markdown in-process, so office and web formats become real KB documents on the first call, not just stored originals:
 
@@ -606,10 +606,10 @@ Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb un
 
 `--mode` takes the two modes the API accepts: `full` stops every write, and `additions-only` lets agent runs add to the document without changing what is there. Any other value is refused by the CLI before a request is sent. The workbench toggle at `/works/:id/kb` and the `kb.lock` MCP tool set the same two modes.
 
-### How to load a work's Knowledge Base from your machine
+### How to load a Work's Knowledge Base from your machine
 
 1. Sign in against the right platform: `works auth login --api-url https://api.ever.works`.
-2. Copy the work's UUID from the address bar on `/works/:id` and keep it in a shell variable.
+2. Copy the Work's UUID from the address bar on `/works/:id` and keep it in a shell variable.
 3. Upload your source material one file at a time: `works kb upload $WORK ./brand-guide.md --class brand`.
 4. Confirm what landed: `works kb list $WORK --class brand`. Markdown, plain text, `.html`, `.pdf`, `.docx` and `.xlsx` files all produce a document on the upload call itself. An upload with **no** document means the MIME the CLI guessed has no extractor route: a legacy `.doc`, a `.json`, or any extension outside the sniffing table, all of which arrive as `application/octet-stream` or `application/json`. Convert it to `.docx`, `.pdf` or markdown and upload it again.
 5. Read one back to check the agents will see what you intended: `works kb get $WORK brand/voice`.
@@ -627,7 +627,7 @@ Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb un
 
 Running `works` with no arguments prints the help on stdout and exits `0`, like `works --help`. A group such as `works auth`, `works kb` or `works fleet` run without a subcommand prints its help on stderr and exits `1`. `works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
 
-When the API answers `401`, the HTTP client prints `Authentication failed. Please login again with "works auth login".` and exits `1` at once. On a `404` the shared error handler adds a resource-not-found hint that names the work when the message mentions one. Argument validation failures (`--limit`, `--mode`) print their own message and exit `1`. Every interactive command routes its catch block through the same shared handler and then exits `1`, so a failure part-way through a prompt flow is reported the same way as a failed request.
+When the API answers `401`, the HTTP client prints `Authentication failed. Please login again with "works auth login".` and exits `1` at once. On a `404` the shared error handler adds a resource-not-found hint that names the Work when the message mentions one. Argument validation failures (`--limit`, `--mode`) print their own message and exit `1`. Every interactive command routes its catch block through the same shared handler and then exits `1`, so a failure part-way through a prompt flow is reported the same way as a failed request.
 
 ## Related
 
@@ -635,12 +635,12 @@ When the API answers `401`, the HTTP client prints `Authentication failed. Pleas
 - [CLI Quickstart](../guides/cli-quickstart.md): the same commands as a walkthrough, from install to deploy
 - [CLI Authentication Commands](./auth-commands.md): browser, manual and Ever ID login, credential storage
 - [CLI Work Commands](./work-commands.md): every `work` subcommand in depth
-- [CLI Plugin Commands](./plugin-commands.md): the interactive plugin and work-plugin flows
+- [CLI Plugin Commands](./plugin-commands.md): the interactive plugin and Work-plugin flows
 - [CLI Generation Commands](./generation-commands.md): the generation and status pipeline
 - [Fleet](../features/fleet.md): what the `fleet` group reaches, and the page of each family
 - [Fleet Agent Tools](../features/fleet-agent-tools.md): the tool catalogue `fleet tools` prints
 - [Knowledge Base](../features/knowledge-base.md): what the `kb` group writes into
-- [Plugins](../features/plugins.md): account-level and work-level plugin behaviour
+- [Plugins](../features/plugins.md): account-level and Work-level plugin behaviour
 - [Built-in Plugins](../plugin-system/built-in-plugins.md): which plugins are core and which are distributable
 - [Zero-Friction Onboarding](../agent-services/zero-friction-onboarding.md): what `work register` triggers
 - [Works Config Manifest](../features/works-config.md): the `.works/works.yml` file `work register` reads

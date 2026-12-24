@@ -7,7 +7,7 @@ import { Work, WorkMemberRole } from './work-prompt.service';
 import { handleCliError } from '../../utils/error';
 
 export const listCommand = new Command('list')
-    .description('List all works')
+    .description('List all Works')
     .option('--limit <limit>', 'Limit number of results', '20')
     .action(async (options) => {
         try {
@@ -28,7 +28,7 @@ export const listCommand = new Command('list')
             await requireAuth();
 
             const apiService = getApiService();
-            const spinner = ora('Loading works...').start();
+            const spinner = ora('Loading Works...').start();
 
             try {
                 const response = await apiService.getWorks({
@@ -36,11 +36,11 @@ export const listCommand = new Command('list')
                 });
                 const works: Work[] = response.works || [];
 
-                spinner.succeed(`Found ${works.length} works`);
+                spinner.succeed(`Found ${works.length} Works`);
 
                 if (works.length === 0) {
-                    console.log(chalk.yellow('\n⚠ No works found.'));
-                    console.log(chalk.gray('Create your first work with: works work create'));
+                    console.log(chalk.yellow('\n⚠ No Works found.'));
+                    console.log(chalk.gray('Create your first Work with: works work create'));
                     return;
                 }
 
@@ -75,11 +75,11 @@ export const listCommand = new Command('list')
 
                 console.log(chalk.gray('─'.repeat(50)));
                 console.log(
-                    chalk.cyan(`Total: ${works.length} works`) +
+                    chalk.cyan(`Total: ${works.length} Works`) +
                         chalk.gray(` (${ownedCount} owned, ${sharedCount} shared with you)`),
                 );
             } catch (error) {
-                spinner.fail('Failed to load works');
+                spinner.fail('Failed to load Works');
                 throw error;
             }
         } catch (error) {

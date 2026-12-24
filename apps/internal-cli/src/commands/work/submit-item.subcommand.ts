@@ -14,7 +14,7 @@ interface SubmitItemOptions {
 
 @SubCommand({
     name: 'submit-item',
-    description: 'Submit an item to a work',
+    description: 'Submit an item to a Work',
 })
 export class SubmitItemSubCommand extends CommandRunner {
     constructor(
@@ -56,7 +56,7 @@ export class SubmitItemSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 

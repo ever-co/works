@@ -9,7 +9,7 @@ import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { redactSecrets } from '../utils/secret-scan';
 import { ExportUnreadParts } from './export-unread-parts';
-import type { UnreadPlace } from './export-unread-parts';
+import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import type {
     SyncStatus,
     ConfigureSyncDto,
@@ -32,6 +32,8 @@ const SAFE_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
 
 const KEPT_PARTS_NOTE =
     'These parts could not be read; where the repository has a copy from an earlier sync, it keeps that copy:';
+
+const KEPT_COPIES_NOTE = 'Kept from an earlier sync:';
 
 @Injectable()
 export class GitHubSyncService {
@@ -217,7 +219,12 @@ export class GitHubSyncService {
             );
 
             // Write structured files
-            this.writeExportFiles(dir, payload, unread.places);
+            const keptCopies = this.writeExportFiles(
+                dir,
+                payload,
+                unread.places,
+                unread.worksWithEmptyRepository,
+            );
 
             // Stage, commit, push
             await this.gitFacade.addAll(PROVIDER_ID, dir);
@@ -230,7 +237,7 @@ export class GitHubSyncService {
             await this.gitFacade.commit(
                 PROVIDER_ID,
                 dir,
-                syncCommitMessage(payload.notRead),
+                syncCommitMessage(payload.notRead, keptCopies),
                 committer,
             );
             await this.gitFacade.push({ dir }, gitOptions);
@@ -414,13 +421,16 @@ export class GitHubSyncService {
 
     /**
      * `kept` are the places of the parts the export could not read: each keeps the copy an
-     * earlier sync wrote, so a failed read never replaces it with an empty part.
+     * earlier sync wrote, so a failed read never replaces it with an empty part. The Works of
+     * `emptyRepositories`, whose data repository holds no Work data, keep their content the
+     * same way. Answers a line for each of those Works that did keep a copy.
      */
     private writeExportFiles(
         dir: string,
         payload: AccountExportPayload,
         kept: readonly UnreadPlace[] = [],
-    ): void {
+        emptyRepositories: readonly string[] = [],
+    ): string[] {
         // Phase 19.5 — manifest carries the v2 tail counts when present
         // so a pull-side reader can decide which subdirs to walk
         // without crawling the whole tree first.
@@ -439,7 +449,6 @@ export class GitHubSyncService {
         if (payload.notRead) {
             manifest.notRead = payload.notRead;
         }
-        this.writeJsonFile(path.join(dir, 'manifest.json'), manifest);
 
         // Write profile
         this.writeJsonFile(path.join(dir, 'profile.json'), payload.data.profile);
@@ -452,6 +461,8 @@ export class GitHubSyncService {
         // Write works
         const worksDir = path.join(dir, 'works');
         fs.mkdirSync(worksDir, { recursive: true });
+        const sharedSlugs = repeatedSlugs(payload.data.works);
+        const keptCopies: string[] = [];
 
         for (const work of payload.data.works) {
             const dirPath = this.safeSlugDir(worksDir, work.slug);
@@ -480,42 +491,63 @@ export class GitHubSyncService {
             this.writeJsonFile(path.join(dirPath, 'members.json'), members);
             this.writeJsonFile(path.join(dirPath, 'domains.json'), customDomains);
             this.writeJsonFile(path.join(dirPath, 'plugins.json'), workPlugins);
-            if (advancedPrompts && Object.keys(advancedPrompts).length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'prompts.json'), advancedPrompts);
-            }
-            if (schedule) {
-                this.writeJsonFile(path.join(dirPath, 'schedule.json'), schedule);
-            }
-            if (siteConfig && Object.keys(siteConfig).length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'site-config.json'), siteConfig);
-            }
-            if (markdownTemplate && (markdownTemplate.header || markdownTemplate.footer)) {
-                this.writeJsonFile(path.join(dirPath, 'markdown-template.json'), markdownTemplate);
-            }
-            if (items && items.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'items.json'), items);
-            }
-            if (categories && categories.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'categories.json'), categories);
-            }
-            if (tags && tags.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'tags.json'), tags);
-            }
-            if (collections && collections.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'collections.json'), collections);
-            }
-            if (comparisons && comparisons.length > 0) {
-                const comparisonsPath = path.join(dirPath, 'comparisons.json');
-                this.writeJsonFile(
-                    comparisonsPath,
-                    this.withKeptComparisonTexts(
-                        comparisons,
-                        comparisonsPath,
-                        keptComparisonSlugs(kept, work.slug),
-                    ),
+
+            const unreadParts = keptWorkParts(kept, work.slug);
+            // Two Works of the account with one short name write into one folder: an empty part
+            // of one never removes the file the other wrote.
+            const sharesFolder = sharedSlugs.has(work.slug);
+            const hasEmptyRepository = emptyRepositories.includes(work.slug);
+            let keptForEmptyRepository = false;
+            const writePart = (
+                fileName: string,
+                content: unknown,
+                hasContent: boolean,
+                part?: WorkContentPart,
+            ) => {
+                const isContentPart = part !== undefined;
+                const keepsForEmptyRepository = hasEmptyRepository && isContentPart;
+                const keepsEarlier =
+                    sharesFolder || keepsForEmptyRepository || isUnreadWorkPart(unreadParts, part);
+                const keptEarlier = this.writeOrRemovePart(
+                    path.join(dirPath, fileName),
+                    content,
+                    hasContent,
+                    keepsEarlier,
+                );
+                if (keptEarlier && keepsForEmptyRepository) {
+                    keptForEmptyRepository = true;
+                }
+            };
+            writePart('prompts.json', advancedPrompts, hasEntries(advancedPrompts));
+            writePart('schedule.json', schedule, Boolean(schedule));
+            writePart('site-config.json', siteConfig, hasEntries(siteConfig), 'siteConfig');
+            writePart(
+                'markdown-template.json',
+                markdownTemplate,
+                hasTemplateText(markdownTemplate),
+                'markdownTemplate',
+            );
+            writePart('items.json', items, hasRows(items), 'items');
+            writePart('categories.json', categories, hasRows(categories), 'categories');
+            writePart('tags.json', tags, hasRows(tags), 'tags');
+            writePart('collections.json', collections, hasRows(collections), 'collections');
+            const comparisonsPath = path.join(dirPath, 'comparisons.json');
+            const comparisonRows = this.withKeptComparisonTexts(
+                comparisons ?? [],
+                comparisonsPath,
+                keptComparisonSlugs(kept, work.slug),
+            );
+            writePart('comparisons.json', comparisonRows, hasRows(comparisons), 'comparisons');
+            if (keptForEmptyRepository) {
+                keptCopies.push(
+                    `Work ${work.slug}: its data repository holds no Work data now, the last copy was kept`,
                 );
             }
         }
+        if (keptCopies.length > 0) {
+            manifest.keptCopies = keptCopies;
+        }
+        this.writeJsonFile(path.join(dir, 'manifest.json'), manifest);
 
         // Phase 19.5 — Agents/Skills/Tasks v2 tail. Each section
         // becomes its own subdir for cleaner diffs in the sync repo:
@@ -596,6 +628,7 @@ export class GitHubSyncService {
                 this.writeJsonFile(taskPath, safeTask);
             }
         }
+        return keptCopies;
     }
 
     /**
@@ -661,6 +694,45 @@ export class GitHubSyncService {
             }
             return { ...comparison, markdown: earlierText };
         });
+    }
+
+    /**
+     * A part with content is written. A part the export read and found empty loses its file,
+     * so the repository looks like that of a Work that never had it and a restore brings
+     * nothing back: every reader of this layout reads a missing file as an empty part, while
+     * an empty object in `schedule.json` would restore a schedule. With `keepsEarlier`, for a
+     * part the export could not read, the file an earlier sync wrote stays. Answers whether
+     * such a file was there and stayed.
+     */
+    private writeOrRemovePart(
+        filePath: string,
+        content: unknown,
+        hasContent: boolean,
+        keepsEarlier: boolean,
+    ): boolean {
+        if (hasContent) {
+            this.writeJsonFile(filePath, content);
+            return false;
+        }
+        if (keepsEarlier) {
+            return isPlainFile(filePath);
+        }
+        this.removeEarlierCopy(filePath);
+        return false;
+    }
+
+    /** Removes the file itself, never what a link in the repository points to. */
+    private removeEarlierCopy(filePath: string): void {
+        let entry: fs.Stats;
+        try {
+            entry = fs.lstatSync(filePath);
+        } catch {
+            return;
+        }
+        if (entry.isDirectory()) {
+            return;
+        }
+        fs.unlinkSync(filePath);
     }
 
     /**
@@ -856,13 +928,28 @@ export class GitHubSyncService {
 }
 
 /** The sync commit's message, with the parts the export could not read named in its body. */
-function syncCommitMessage(notRead: readonly string[] | undefined): string {
+function syncCommitMessage(
+    notRead: readonly string[] | undefined,
+    keptCopies: readonly string[] = [],
+): string {
     const subject = `sync: update account configuration (${new Date().toISOString()})`;
-    if (!notRead || notRead.length === 0) {
-        return subject;
+    const message = [subject];
+    if (notRead && notRead.length > 0) {
+        message.push('', KEPT_PARTS_NOTE, ...notRead.map((line) => `- ${line}`));
     }
-    const named = notRead.map((line) => `- ${line}`);
-    return [subject, '', KEPT_PARTS_NOTE, ...named].join('\n');
+    if (keptCopies.length > 0) {
+        message.push('', KEPT_COPIES_NOTE, ...keptCopies.map((line) => `- ${line}`));
+    }
+    return message.join('\n');
+}
+
+/** A file itself is at `filePath`, not a link or a folder. */
+function isPlainFile(filePath: string): boolean {
+    try {
+        return fs.lstatSync(filePath).isFile();
+    } catch {
+        return false;
+    }
 }
 
 /** The fields of the row `slug` of `section` that keep the copy of an earlier sync. */
@@ -914,6 +1001,63 @@ function hasKeptForm(key: string, earlier: unknown): boolean {
         return typeof earlier === 'number';
     }
     return Array.isArray(earlier) && earlier.every(isJsonObject);
+}
+
+/** The short names more than one Work of the export carries. */
+function repeatedSlugs(works: readonly { slug: string }[]): Set<string> {
+    const seen = new Set<string>();
+    const repeated = new Set<string>();
+    for (const work of works) {
+        if (seen.has(work.slug)) {
+            repeated.add(work.slug);
+        }
+        seen.add(work.slug);
+    }
+    return repeated;
+}
+
+/** The content parts of the Work `workSlug` that the export could not read. */
+function keptWorkParts(places: readonly UnreadPlace[], workSlug: string): Set<WorkContentPart> {
+    const parts = new Set<WorkContentPart>();
+    for (const place of places) {
+        if (place.section !== 'works' || place.slug !== workSlug) {
+            continue;
+        }
+        parts.add(place.field);
+    }
+    return parts;
+}
+
+/** A part kept in the Work's database, such as its schedule, is always read with the Work. */
+function isUnreadWorkPart(
+    unreadParts: ReadonlySet<WorkContentPart>,
+    part: WorkContentPart | undefined,
+): boolean {
+    if (!part) {
+        return false;
+    }
+    if (unreadParts.has('content')) {
+        return true;
+    }
+    return unreadParts.has(part);
+}
+
+function hasRows(value: readonly unknown[] | undefined): boolean {
+    return Array.isArray(value) && value.length > 0;
+}
+
+function hasEntries(value: object | null | undefined): boolean {
+    if (!value) {
+        return false;
+    }
+    return Object.keys(value).length > 0;
+}
+
+function hasTemplateText(template: { header?: string; footer?: string } | undefined): boolean {
+    if (!template) {
+        return false;
+    }
+    return Boolean(template.header || template.footer);
 }
 
 function isJsonObject(value: unknown): value is Record<string, unknown> {

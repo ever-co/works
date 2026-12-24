@@ -7,7 +7,7 @@ sidebar_position: 6
 
 # CLI Plugin Commands
 
-The CLI provides two levels of plugin management: global user-level plugin configuration (`plugins`) and work-scoped plugin overrides (`work plugins`). Both commands present interactive, searchable interfaces for browsing, enabling, and configuring plugins.
+The CLI provides two levels of plugin management: global user-level plugin configuration (`plugins`) and Work-scoped plugin overrides (`work plugins`). Both commands present interactive, searchable interfaces for browsing, enabling, and configuring plugins.
 
 Under `plugins` sit two more sets of non-interactive subcommands: the distribution subcommands (`catalog`, `install`, `uninstall`, `install-status`) and the `agent-plugins` group.
 
@@ -54,7 +54,7 @@ graph TD
     F -->|Enable| G[Prompt missing required settings]
     F -->|Disable| H[Confirm disable]
     F -->|Configure| I[Prompt all settings]
-    G --> J[Auto-enable for works?]
+    G --> J[Auto-enable for Works?]
     J --> K[Save and refresh]
     H --> K
     I --> K
@@ -84,7 +84,7 @@ Enabling a plugin follows this sequence:
 
 1. **Check required settings**: uses `getRequiredFields()` and `validateRequiredSettings()` from `@ever-works/plugin/api` to determine if mandatory fields are missing from the stored settings.
 2. **Prompt missing settings**: if required fields are missing, `PluginSettingsPromptService` collects them before enabling.
-3. **Auto-enable for works**: asks `Auto-enable for all works?` (default No) and sets `autoEnableForWorks: true` when the answer is yes.
+3. **Auto-enable for Works**: asks `Auto-enable for all Works?` (default No) and sets `autoEnableForWorks: true` when the answer is yes.
 4. **API call**: sends settings and secret settings to `apiService.enablePlugin()`.
 
 ```typescript
@@ -215,7 +215,7 @@ Declining the retry cancels the prompt, and nothing is saved. Settings are sanit
 works work plugins
 ```
 
-This command manages plugins at the work level. Work-scoped settings override user-level settings, and plugins can be individually enabled or disabled per work.
+This command manages plugins at the Work level. Work-scoped settings override user-level settings, and plugins can be individually enabled or disabled per Work.
 
 ### Interactive Flow
 
@@ -223,21 +223,21 @@ This command manages plugins at the work level. Work-scoped settings override us
 graph TD
     A[works work plugins] --> B[Select work]
     B --> C[Check edit permissions]
-    C --> D[Load work plugins]
+    C --> D[Load Work plugins]
     D --> E[Show active capability providers]
     E --> F[Select plugin]
     F --> G{Choose action}
     G -->|Enable| H[Select capability if multi-cap]
     G -->|Disable| I[Confirm disable]
     G -->|Set capability| J[Choose active capability]
-    G -->|Configure| K[Prompt work settings]
+    G -->|Configure| K[Prompt Work settings]
     H --> L[Save and refresh]
     I --> L
     J --> L
     K --> L
 ```
 
-The plugin list (`Select a plugin to manage:`) shows a filled dot for plugins enabled on the work, the active capabilities in brackets, and the category. The detail view shows the ID, the category, whether the plugin is enabled for you (`User`) and for the work (`Work`), and its active capabilities.
+The plugin list (`Select a plugin to manage:`) shows a filled dot for plugins enabled on the Work, the active capabilities in brackets, and the category. The detail view shows the ID, the category, whether the plugin is enabled for you (`User`) and for the Work (`Work`), and its active capabilities.
 
 ### Capability Providers Display
 
@@ -255,10 +255,10 @@ Before the plugin list, the command shows the current active provider for each c
 
 | Action                  | Description                                                                                                                                                     |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enable for work         | Enables the plugin at work scope. If the plugin has multiple capabilities, prompts for which one to activate. Not offered for system plugins.                   |
-| Disable for work        | Disables the plugin at work scope with confirmation. Not offered for system plugins.                                                                            |
+| Enable for Work         | Enables the plugin at Work scope. If the plugin has multiple capabilities, prompts for which one to activate. Not offered for system plugins.                   |
+| Disable for Work        | Disables the plugin at Work scope with confirmation. Not offered for system plugins.                                                                            |
 | Set active capability   | Shown when a plugin provides more than one capability. Switches which capability is active.                                                                     |
-| Configure work settings | Prompts for work-scoped settings. Shown when the plugin has fields visible at the `global` or `work` scope, and usable once the plugin is enabled for the work. |
+| Configure Work settings | Prompts for Work-scoped settings. Shown when the plugin has fields visible at the `global` or `work` scope, and usable once the plugin is enabled for the Work. |
 
 ### Settings Inheritance
 
@@ -283,13 +283,13 @@ When `scope` is `'work'` and an inherited value exists, the prompt displays it (
   Inherited: gpt-6-astra
 ```
 
-Each prompt offers the work value, else the inherited value, else the schema default, as its default answer. Pressing Enter on an empty line accepts that default, so an inherited value is then saved as a work value. To clear a text field and inherit again, press Backspace on the empty line to drop the default, then Enter: the empty answer is sent as `null`, the value that clears a work override. An empty secret keeps the stored work secret.
+Each prompt offers the Work value, else the inherited value, else the schema default, as its default answer. Pressing Enter on an empty line accepts that default, so an inherited value is then saved as a Work value. To clear a text field and inherit again, press Backspace on the empty line to drop the default, then Enter: the empty answer is sent as `null`, the value that clears a Work override. An empty secret keeps the stored Work secret.
 
-A required field counts as set when it has an inherited value. The command asks `Save work settings?` (default Yes) before saving.
+A required field counts as set when it has an inherited value. The command asks `Save Work settings?` (default Yes) before saving.
 
 ### Permission Check
 
-`work plugins` requires the `editor` role or higher on the selected work (`owner`, `manager` or `editor`). The `canEdit()` function validates the user's role:
+`work plugins` requires the `editor` role or higher on the selected Work (`owner`, `manager` or `editor`). The `canEdit()` function validates the user's role:
 
 ```typescript
 if (!canEdit(role)) {
@@ -327,7 +327,7 @@ The CLI plugin commands rely on shared utilities from `@ever-works/plugin/api`:
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `getVisibleProperties(schema, scopes)`                             | Returns schema properties visible at the given scopes: drops hidden fields and fields whose `scope` (default `global`) is not listed |
 | `getRequiredFields(schema, scopes)`                                | Returns field names that are required at the given scopes                                                                            |
-| `validateRequiredSettings(regular, secret, schema, scopes, scope)` | Returns the missing required fields and unmet required groups; at work scope an inherited value counts as set                        |
+| `validateRequiredSettings(regular, secret, schema, scopes, scope)` | Returns the missing required fields and unmet required groups; at Work scope an inherited value counts as set                        |
 | `splitSettingsBySecret(settings, schema, scopes)`                  | Splits a flat settings object into `{ regular, secret }` based on `x-secret` markers                                                 |
-| `sanitizeSettingsForSave(settings, scope)`                         | Drops masked `••••` placeholders, turns `undefined` into `null`, and at work scope turns an empty string into `null`                 |
+| `sanitizeSettingsForSave(settings, scope)`                         | Drops masked `••••` placeholders, turns `undefined` into `null`, and at Work scope turns an empty string into `null`                 |
 | `validateSettingsConstraints(merged, props)`                       | Checks `minimum` and `maximum` on numbers, and `minLength`, `maxLength` and `pattern` on strings                                     |

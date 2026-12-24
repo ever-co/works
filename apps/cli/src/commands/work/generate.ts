@@ -12,7 +12,7 @@ import { WEB_URL } from '../../utils/constants';
 import { buildSelectedProviders, findUnconfiguredProviders } from '@ever-works/plugin';
 
 export const generateCommand = new Command('generate')
-    .description('Generate data and create a repository for a work')
+    .description('Generate data and create a repository for a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nGenerate Work Content\n'));
@@ -37,7 +37,7 @@ export const generateCommand = new Command('generate')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
