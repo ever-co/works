@@ -30,6 +30,33 @@ describe('workRepositoryNames', () => {
 	});
 });
 
+describe('the names a newer API answers', () => {
+	const imported = { data: 'acme/recipes', markdown: 'marie/recipes', website: 'marie/recipes-website' };
+
+	it('come before the recorded and the made ones', () => {
+		const recorded = work({ data: { owner: 'acme', repo: 'recipes' } });
+		expect(workRepositoryNames({ ...recorded, owner: 'acme', repositoryNames: imported })).toEqual(imported);
+	});
+
+	it('are in the questions', () => {
+		const messages = deleteRepositoryQuestions(imported, false, true).map((question) => question.message);
+		expect(messages).toEqual([
+			'Delete data repository acme/recipes?',
+			'Delete markdown repository marie/recipes?',
+			'Delete website repository marie/recipes-website?'
+		]);
+	});
+
+	it('leave out what the kind of the Work does not have', () => {
+		const code = { data: 'marie/recipes', markdown: null, website: null };
+
+		const asked = deleteRepositoryQuestions(code, false, true).map((question) => question.name);
+
+		expect(asked).toEqual(['delete_data_repository']);
+		expect(repositoriesNotChosen(code, {}, [])).toEqual(['marie/recipes']);
+	});
+});
+
 describe('deleteRepositoryQuestions', () => {
 	it('asks one question about a repository that holds both, whatever the case of its name', () => {
 		const questions = deleteRepositoryQuestions(oneRepository, false);

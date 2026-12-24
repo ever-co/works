@@ -2,6 +2,7 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import inquirer from 'inquirer';
+import { workRepositoryNames } from '@ever-works/cli-shared';
 import { requireAuth } from '../auth';
 import {
     getApiService,
@@ -13,7 +14,7 @@ import { Work, WorkPromptService, GenerateStatusType, canEdit } from './work-pro
 import { handleCliError } from '../../utils/error';
 
 export const deployCommand = new Command('deploy')
-    .description('Deploy the website for a work')
+    .description('Deploy the website for a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nDeploy Website\n'));
@@ -36,7 +37,7 @@ export const deployCommand = new Command('deploy')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(selection.work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(selection.work, role, isShared)}`,
                 ),
             );
 
@@ -83,7 +84,7 @@ export const deployCommand = new Command('deploy')
             // STATE A — No deploy provider set
             if (!work.deployProvider) {
                 console.log(
-                    chalk.yellow('\n⚠ No deployment provider is configured for this work.'),
+                    chalk.yellow('\n⚠ No deployment provider is configured for this Work.'),
                 );
 
                 if (deployProviders.length === 0) {
@@ -114,7 +115,7 @@ export const deployCommand = new Command('deploy')
                     const patchResult = await apiService.patchWork(work.id, {
                         deployProvider: selectedProvider,
                     });
-                    work = patchResult.work;
+                    work = withAnsweredNames(patchResult.work, work);
                     patchSpinner.succeed(
                         `Deploy provider set to ${chalk.white(getProviderName(selectedProvider, deployProviders))}`,
                     );
@@ -147,7 +148,7 @@ export const deployCommand = new Command('deploy')
                 console.log(chalk.gray(`\nDeploy provider: ${chalk.white(providerName)}`));
                 console.log(
                     chalk.yellow(
-                        `\n⚠ The work owner needs to configure their ${providerName} token in Settings > Plugins.`,
+                        `\n⚠ The Work owner needs to configure their ${providerName} token in Settings > Plugins.`,
                     ),
                 );
                 return;
@@ -190,7 +191,7 @@ export const deployCommand = new Command('deploy')
                             const patchResult = await apiService.patchWork(work.id, {
                                 deployProvider: selectedProvider,
                             });
-                            work = patchResult.work;
+                            work = withAnsweredNames(patchResult.work, work);
                             patchSpinner.succeed(
                                 `Deploy provider set to ${chalk.white(getProviderName(selectedProvider, deployProviders))}`,
                             );
@@ -244,6 +245,11 @@ export const deployCommand = new Command('deploy')
             process.exit(1);
         }
     });
+
+/** The answer to a change of a Work carries no repository names. */
+function withAnsweredNames(changed: Work, before: Work): Work {
+    return { ...changed, repositoryNames: before.repositoryNames };
+}
 
 /**
  * Executes the deployment flow (State D):
@@ -310,8 +316,10 @@ async function executeDeploy(
     console.log(chalk.gray('  • Trigger the deployment workflow'));
     console.log(chalk.gray('  • Deploy the website'));
 
-    const websiteRepo = `${work.slug}-website`;
-    console.log(chalk.gray('\nSource repository:'), chalk.white(`${work.owner}/${websiteRepo}`));
+    const { website } = workRepositoryNames(work);
+    if (website) {
+        console.log(chalk.gray('\nSource repository:'), chalk.white(website));
+    }
 
     const confirmed = await inquirer.prompt([
         {
@@ -445,7 +453,7 @@ function showTokenMessage(
     if (deployCheck.isShared) {
         console.log(
             chalk.yellow(
-                `\n⚠ The work owner needs to configure their ${providerName} token in Settings > Plugins.`,
+                `\n⚠ The Work owner needs to configure their ${providerName} token in Settings > Plugins.`,
             ),
         );
     } else {

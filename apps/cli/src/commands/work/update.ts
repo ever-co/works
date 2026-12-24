@@ -9,7 +9,7 @@ import { WorkPromptService, canEdit } from './work-prompt.service';
 import { handleCliError } from '../../utils/error';
 
 export const updateCommand = new Command('update')
-    .description('Update a work and its repository')
+    .description('Update a Work and its repository')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nUpdate Work\n'));
@@ -33,7 +33,7 @@ export const updateCommand = new Command('update')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 

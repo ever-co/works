@@ -659,6 +659,7 @@
             "noRolesNotice": "Chúng tôi đã chọn sẵn một điểm khởi đầu. Bạn cứ thay đổi tùy ý.",
             "readOnlyNotice": "Việc này cần do người có quyền thêm Agent thực hiện.",
             "provisionFailed": "Không thể bắt đầu thiết lập các Agent của bạn. Hãy thử lại.",
+            "alreadyRunning": "Các Agent của bạn đang được thiết lập rồi. Hãy đợi khoảng một phút rồi tải lại trang.",
             "lanes": {
                 "coordination": "Điều phối",
                 "research": "Nghiên cứu",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Đang thiết lập các Agent của bạn…",
             "readyTitle": "Các Agent của bạn đã sẵn sàng",
+            "partialHeadline": "Một số Agent của bạn đã sẵn sàng",
             "progress": "{done}/{total}",
             "hint": "Quá trình này mất khoảng một phút. Bạn cứ tiếp tục, chúng tôi sẽ hoàn tất trong nền.",
             "meetThem": "Làm quen với các Agent",
             "renamed": "Đã đặt tên là {finalName} vì bạn đã có {requestedName}",
             "partialTitle": "Đã thiết lập {done}/{total} Agent",
-            "partialBody": "Gói của bạn còn chỗ cho {remaining} Agent nữa. Các Agent đã tạo đã sẵn sàng làm việc.",
+            "partialBody": "{count, plural, other {Chưa thiết lập được # Agent.}} Các Agent đã tạo đã sẵn sàng làm việc.",
+            "seePlans": "Xem các gói",
+            "noSeatsPartialBody": "Gói của bạn đã hết chỗ trống. Các Agent đã tạo đã sẵn sàng làm việc. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ.",
+            "noSeatsTitle": "Gói của bạn không còn chỗ trống",
+            "noSeatsBody": "Chưa có gì được tạo. Gói của bạn cần thêm chỗ. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ.",
+            "backToTeam": "Quay lại nhóm của tôi",
             "finishNow": "Hoàn tất thiết lập",
             "failedTitle": "Không thiết lập được các Agent của bạn",
             "failedBody": "Chưa có gì được tạo nên không có gì dang dở. Hãy thử lại, hoặc cứ tiếp tục và thiết lập sau trong mục Agent.",
@@ -2496,7 +2503,8 @@
                     "saved": "Đã lưu mức truy cập cho {provider}",
                     "appliesNext": "Thay đổi được áp dụng từ lần gọi công cụ tiếp theo của Agent này. Không có gì phải khởi động lại.",
                     "blockedByExistingRule": "Bị chặn bởi một quy tắc hiện có: {rules}. Mức truy cập không bao giờ xóa quy tắc đã thêm trên Agent này. Hãy bật lại công cụ để dùng mức này."
-                }
+                },
+                "savedNotShown": "Thay đổi đã được lưu, nhưng không thể tải danh sách. Hãy tải lại trang để xem."
             },
             "messageAgent": "Nhắn tin cho {agent}",
             "subTabsLabel": "Các mục của Agent",
@@ -10420,6 +10428,7 @@
                     "label": "Trình xem DOCX",
                     "loading": "Đang hiển thị tài liệu Word…",
                     "renderFailed": "Không thể hiển thị trực tiếp tệp DOCX này ({error}).",
+                    "renderFailedWithoutReason": "Không thể hiển thị trực tiếp tệp DOCX này.",
                     "tooLargeTitle": "DOCX quá lớn để xem trước trực tiếp",
                     "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và mở bằng Word.",
                     "download": "Tải xuống DOCX"
@@ -10428,6 +10437,7 @@
                     "label": "Trình xem bảng tính",
                     "loading": "Đang hiển thị bảng tính…",
                     "renderFailed": "Không thể hiển thị trực tiếp tệp XLSX này ({error}).",
+                    "renderFailedWithoutReason": "Không thể hiển thị trực tiếp tệp XLSX này.",
                     "tooLargeTitle": "Bảng tính quá lớn để xem trước trực tiếp",
                     "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và mở bằng Excel.",
                     "download": "Tải xuống XLSX",
@@ -10482,6 +10492,7 @@
                     "loading": "Đang tải trích dẫn…",
                     "missing": "Không tìm thấy trích dẫn \"{raw}\" trong cơ sở tri thức này.",
                     "error": "Không thể xác định trích dẫn ({error}).",
+                    "errorWithoutReason": "Không thể xác định trích dẫn.",
                     "open": "Mở tài liệu",
                     "citedLabel": "Trích dẫn:"
                 },
@@ -10741,8 +10752,11 @@
                         "placeholder": "Chưa có commit nào cho tài liệu này.",
                         "placeholderDescription": "Tác vụ nền đồng bộ Git sẽ điền danh sách này sau khi lần chỉnh sửa tiếp theo được ghi nhận. Nếu tình trạng này kéo dài, endpoint phía backend có thể vẫn đang được triển khai: theo dõi tiếp tại EW-732.",
                         "restore": "Khôi phục",
+                        "restoreQuestion": "Thay văn bản hiện tại bằng phiên bản này? Văn bản chưa có trong danh sách này sẽ bị mất.",
                         "restored": "Đã khôi phục",
+                        "restoredNote": "Tài liệu hiện có văn bản của phiên bản này.",
                         "failed": "Khôi phục thất bại",
+                        "loadFailed": "Không thể tải lịch sử. Hãy đóng cửa sổ này rồi mở lại để thử lại.",
                         "close": "Đóng"
                     }
                 },
@@ -14293,6 +14307,8 @@
             "resetToDefaults": "Đặt lại mặc định",
             "resetConfirm": "Thao tác này sẽ xóa tất cả các ghi đè dành riêng cho Work. Cài đặt sẽ quay về giá trị cấp người dùng của bạn.",
             "resetSuccess": "Đã đặt lại cài đặt về mặc định",
+            "resetError": "Không thể đặt lại cài đặt. Vui lòng thử lại.",
+            "resetCouldNotLoad": "Cài đặt chưa được đặt lại vì không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
             "cancel": "Hủy",
             "clickToConfigure": "Nhấp để cấu hình",
             "changeModels": "Thay đổi",
@@ -15765,7 +15781,8 @@
             "submit": "Thêm vào danh sách",
             "required": "Cần có tên gói và khoảng phiên bản.",
             "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
-            "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?"
+            "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?",
+            "changeFailed": "Không thể thay đổi danh sách plugin được phép. Vui lòng thử lại."
         }
     },
     "layout": {

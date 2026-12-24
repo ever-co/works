@@ -851,7 +851,10 @@ export class PluginOperationsService {
         }
         let cleanSecretSettings: Record<string, unknown> | undefined;
         if (secretSettings) {
-            cleanSecretSettings = this.stripMaskedValues(secretSettings);
+            const clean = this.stripMaskedValues(secretSettings);
+            cleanSecretSettings = clean;
+            // A cleared secret may also stand among the plain settings, where it was once stored
+            userPlugin.settings = pickBy(userPlugin.settings, (_value, key) => clean[key] !== null);
         }
         if (metadata) {
             userPlugin.metadata = { ...userPlugin.metadata, ...metadata };
@@ -868,7 +871,9 @@ export class PluginOperationsService {
         // Previously this method wrote `secretSettings` DIRECTLY onto the
         // user-plugin entity, bypassing C-08 envelope encryption entirely.
         if (cleanSecretSettings && Object.keys(cleanSecretSettings).length > 0) {
-            await this.settingsService.updateUserSettings(pluginId, userId, cleanSecretSettings);
+            await this.settingsService.updateUserSettings(pluginId, userId, cleanSecretSettings, {
+                isChecked: true,
+            });
             // Reflect the just-written secrets in the in-memory entity used to
             // build the response. The response masks x-secret fields, so the
             // plaintext view here is only used to produce the masked output;
@@ -1535,7 +1540,9 @@ export class PluginOperationsService {
         // Previously this method wrote `secretSettings` DIRECTLY onto the
         // work-plugin entity, bypassing C-08 envelope encryption entirely.
         if (cleanSecretSettings && Object.keys(cleanSecretSettings).length > 0) {
-            await this.settingsService.updateWorkSettings(pluginId, workId, cleanSecretSettings);
+            await this.settingsService.updateWorkSettings(pluginId, workId, cleanSecretSettings, {
+                isChecked: true,
+            });
             // Reflect the just-written secrets in the in-memory entity used to
             // build the response. The response masks x-secret fields, so the
             // plaintext view here is only used to produce the masked output;
