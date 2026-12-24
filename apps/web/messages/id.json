@@ -3054,6 +3054,8 @@
                 "extraRepos": "Juga di",
                 "extraReposUpdateError": "Gagal memperbarui repositori tambahan",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Akun yang dihapus",
+                "deletedAgentAuthor": "Agen yang dihapus",
                 "postFailed": "Pesan tidak dapat dikirim. Coba lagi."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agen",
                 "skill": "Keterampilan",
                 "task": "Tugas"
-            }
+            },
+            "notAvailable": "Anda belum dapat memulai dari templat ini."
         },
         "catalogPage": {
             "title": "Yang bisa Anda lakukan",
@@ -8228,7 +8231,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Analisis Lanjutan",
                     "sources": "Sumber"
-                }
+                },
+                "notAWebAddress": "Ini bukan alamat web, jadi tidak dapat dibuka."
             },
             "history": {
                 "title": "Riwayat Generasi",
@@ -11940,7 +11944,8 @@
                 "ideaCreated": "Ide ditambahkan",
                 "submitError": "Tidak dapat membuat. Silakan coba lagi.",
                 "agentDraft": "Membuka penyiapan Agen. Selesaikan untuk membuatnya.",
-                "taskDraft": "Membuka penyiapan Tugas. Selesaikan untuk membuatnya."
+                "taskDraft": "Membuka penyiapan Tugas. Selesaikan untuk membuatnya.",
+                "attachmentsNotLinked": "{count, plural, other {# lampiran tidak dapat ditautkan ke Misi. Lampiran tetap tersimpan di unggahan Anda.}}"
             },
             "cards": {
                 "ai": {
@@ -13935,6 +13940,13 @@
                     "lastFired": "terakhir dipicu: {date}",
                     "delete": "Hapus pemicu {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Kluster pelanggan bersama Ever Works",
+                "internal": "Kluster internal Ever Works (khusus admin)",
+                "internalHint": "Repositori situs web harus berada di organisasi ever-works di GitHub.",
+                "own": "Kustom: tempelkan kubeconfig Anda sendiri",
+                "ownHint": "Tempelkan kubeconfig Anda sendiri di bawah."
             }
         },
         "templates": {
@@ -15821,6 +15833,8 @@
             "forbidden": "Dilarang: Anda tidak memiliki izin untuk melakukan tindakan ini.",
             "serverError": "Kesalahan server: {message}",
             "unexpected": "Terjadi kesalahan server tak terduga.",
+            "noAnswer": "Server tidak merespons. Coba lagi sebentar lagi.",
+            "noAnswerToChange": "Server tidak merespons. Periksa apakah perubahan Anda sudah tersimpan sebelum mencoba lagi.",
             "apiError": "Kesalahan API: {status} {statusText}",
             "loginFailed": "Gagal masuk",
             "registerFailed": "Gagal mendaftar",

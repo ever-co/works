@@ -87,6 +87,7 @@ function makeDataRepoMock(
     overrides: Partial<{
         getConfig: jest.Mock;
         createItemDir: jest.Mock;
+        writeNewItem: jest.Mock;
         writeItem: jest.Mock;
         writeItemMarkdown: jest.Mock;
         itemExists: jest.Mock;
@@ -98,6 +99,7 @@ function makeDataRepoMock(
     return {
         getConfig: jest.fn().mockResolvedValue({ autoapproval: false }),
         createItemDir: jest.fn().mockResolvedValue(undefined),
+        writeNewItem: jest.fn().mockResolvedValue(true),
         writeItem: jest.fn().mockResolvedValue(undefined),
         writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
         itemExists: jest.fn().mockResolvedValue(true),

@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { pullRequestsAPI, type WorkRepoPullRequestsView } from '@/lib/api/pull-requests';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { WorkPullRequestsClient } from '@/components/works/detail/pull-requests/WorkPullRequestsClient';
 
 /**
@@ -36,7 +37,7 @@ export default async function WorkPullRequestsPage({ params }: Params) {
         const data = await pullRequestsAPI.list(id);
         repos = data.repos ?? [];
     } catch (error) {
-        initialError = error instanceof Error ? error.message : String(error);
+        initialError = await loadErrorText(error);
     }
 
     return <WorkPullRequestsClient workId={id} initialRepos={repos} initialError={initialError} />;

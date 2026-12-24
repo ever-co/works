@@ -12,12 +12,24 @@ Capabilities: `connector`, `connector-notion`, `event-source`.
   Integration tokens without comment capabilities fail with a clear,
   actionable error (grant "Insert comments" and share the page).
 - **Event source** — `pullEvents()` sweeps pages created/edited since the
-  platform watermark — per configured database (`databases.query` with a
-  server-side `last_edited_time` filter) or workspace-wide (`search`,
+  platform watermark — per configured database, source by source (Notion
+  API 2025-09-03: `databases.retrieve` lists its data sources, then
+  `dataSources.query` with a server-side `last_edited_time` filter) or
+  workspace-wide (`search`,
   newest-first with client-side windowing) — normalized into
   `IngestedEventEnvelope`s (`notion.page`) for the event-ingest spine. Each
   envelope carries the page URL as `sourceUrl` so Memory/Activity rows link
   back to the origin.
+  A configured database or data source Notion refuses (not shared with the
+  integration, or gone) is left out with one warning in the log per sweep, as
+  long as the sweep reads at least one configured database. Edits made in a
+  database that was left out are not read later, once the window has moved on:
+  share every configured database with the integration before adding it.
+  When none of the configured databases can be read, the pull fails and the
+  same window is read again on the next pull, so nothing is lost while the
+  databases are not shared yet. Any other failure (a refused token, a rate
+  limit, an outage) also fails the pull, which is tried again over the same
+  window.
 - **Opt-in historical backfill** — `backfillDays` (default `0` = off, max 90)
   widens the FIRST pull's window only, bounded to
   `NOTION_BACKFILL_MAX_PAGES` result pages per phase.

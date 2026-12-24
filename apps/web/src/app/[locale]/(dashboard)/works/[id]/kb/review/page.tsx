@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
 import { KbSearchPalette } from '@/components/kb/workbench/KbSearchPalette';
@@ -48,7 +49,7 @@ export default async function WorkKnowledgeBaseReviewPage({ params }: Params) {
         documents = result.items ?? [];
     } catch (err) {
         console.error('[kb-review] failed to pre-fetch proposed KB documents:', err);
-        error = err instanceof Error ? err.message : 'Failed to load the review queue';
+        error = await loadErrorText(err);
     }
 
     return (

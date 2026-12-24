@@ -3054,6 +3054,8 @@
                 "extraRepos": "Também em",
                 "extraReposUpdateError": "Falha ao atualizar os repositórios adicionais",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Conta excluída",
+                "deletedAgentAuthor": "Agente excluído",
                 "postFailed": "Não foi possível enviar a mensagem. Tente novamente."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agente",
                 "skill": "Habilidade",
                 "task": "Tarefa"
-            }
+            },
+            "notAvailable": "Você ainda não pode começar por este modelo."
         },
         "catalogPage": {
             "title": "O que você pode fazer",
@@ -8228,7 +8231,8 @@
                     "article": "Artigo",
                     "extendedAnalysis": "Análise Estendida",
                     "sources": "Fontes"
-                }
+                },
+                "notAWebAddress": "Este não é um endereço da web, por isso não abre."
             },
             "history": {
                 "title": "Histórico de Geração",
@@ -11940,7 +11944,8 @@
                 "ideaCreated": "Ideia adicionada",
                 "submitError": "Não foi possível criar. Tente novamente.",
                 "agentDraft": "Abrindo a configuração do Agente: conclua para criar.",
-                "taskDraft": "Abrindo a configuração da Tarefa: conclua para criar."
+                "taskDraft": "Abrindo a configuração da Tarefa: conclua para criar.",
+                "attachmentsNotLinked": "{count, plural, one {Não foi possível vincular # anexo à missão. Ele continua salvo nos seus envios.} many {Não foi possível vincular # de anexos à missão. Eles continuam salvos nos seus envios.} other {Não foi possível vincular # anexos à missão. Eles continuam salvos nos seus envios.}}"
             },
             "cards": {
                 "ai": {
@@ -13935,6 +13940,13 @@
                     "lastFired": "último disparo: {date}",
                     "delete": "Excluir o gatilho {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cluster compartilhado da Ever Works para clientes",
+                "internal": "Cluster interno da Ever Works (somente administradores)",
+                "internalHint": "O repositório do site precisa estar na organização ever-works no GitHub.",
+                "own": "Próprio: cole o seu kubeconfig",
+                "ownHint": "Cole o seu kubeconfig abaixo."
             }
         },
         "templates": {
@@ -15821,6 +15833,8 @@
             "forbidden": "Proibido: Você não tem permissão para realizar esta ação.",
             "serverError": "Erro do servidor: {message}",
             "unexpected": "Ocorreu um erro inesperado do servidor.",
+            "noAnswer": "O servidor não respondeu. Tente novamente em instantes.",
+            "noAnswerToChange": "O servidor não respondeu. Verifique se a sua alteração está lá antes de tentar novamente.",
             "apiError": "Erro de API: {status} {statusText}",
             "loginFailed": "Falha no login",
             "registerFailed": "Falha ao registrar",

@@ -3054,6 +3054,8 @@
                 "extraRepos": "Kho lưu trữ bổ sung",
                 "extraReposUpdateError": "Không thể cập nhật các kho lưu trữ bổ sung",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Tài khoản đã bị xóa",
+                "deletedAgentAuthor": "Agent đã bị xóa",
                 "postFailed": "Không thể gửi tin nhắn, hãy thử lại."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agent",
                 "skill": "Skill",
                 "task": "Task"
-            }
+            },
+            "notAvailable": "Bạn chưa thể bắt đầu từ mẫu này."
         },
         "catalogPage": {
             "title": "Những gì bạn có thể làm",
@@ -8228,7 +8231,8 @@
                     "article": "Bài viết",
                     "extendedAnalysis": "Phân tích mở rộng",
                     "sources": "Nguồn"
-                }
+                },
+                "notAWebAddress": "Đây không phải là địa chỉ web nên không mở được."
             },
             "history": {
                 "title": "Lịch sử tạo",
@@ -11940,7 +11944,8 @@
                 "ideaCreated": "Đã thêm Ý tưởng",
                 "submitError": "Không thể tạo. Vui lòng thử lại.",
                 "agentDraft": "Đang mở phần thiết lập Agent, hãy hoàn tất để tạo.",
-                "taskDraft": "Đang mở phần thiết lập Task, hãy hoàn tất để tạo."
+                "taskDraft": "Đang mở phần thiết lập Task, hãy hoàn tất để tạo.",
+                "attachmentsNotLinked": "{count, plural, other {Không thể liên kết # tệp đính kèm với Sứ mệnh. Tệp vẫn được lưu trong mục tải lên của bạn.}}"
             },
             "cards": {
                 "ai": {
@@ -13935,6 +13940,13 @@
                     "lastFired": "lần kích hoạt gần nhất: {date}",
                     "delete": "Xóa trình kích hoạt {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cụm dùng chung của Ever Works cho khách hàng",
+                "internal": "Cụm nội bộ của Ever Works (chỉ quản trị viên)",
+                "internalHint": "Kho mã của trang web phải nằm trong tổ chức ever-works trên GitHub.",
+                "own": "Tùy chỉnh: dán kubeconfig của riêng bạn",
+                "ownHint": "Dán kubeconfig của riêng bạn vào bên dưới."
             }
         },
         "templates": {
@@ -15821,6 +15833,8 @@
             "forbidden": "Bị cấm: Bạn không có quyền thực hiện hành động này.",
             "serverError": "Lỗi máy chủ: {message}",
             "unexpected": "Đã xảy ra lỗi máy chủ không mong muốn.",
+            "noAnswer": "Máy chủ không phản hồi. Hãy thử lại sau giây lát.",
+            "noAnswerToChange": "Máy chủ không phản hồi. Hãy kiểm tra xem thay đổi của bạn đã được lưu chưa trước khi thử lại.",
             "apiError": "Lỗi API: {status} {statusText}",
             "loginFailed": "Đăng nhập thất bại",
             "registerFailed": "Đăng ký thất bại",

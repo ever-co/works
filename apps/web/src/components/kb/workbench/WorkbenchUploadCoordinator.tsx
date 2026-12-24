@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { KbTreePanel, type KbTreePanelProps } from '@/components/kb/workbench/KbTreePanel';
 import { UploadDropZone } from '@/components/kb/workbench/UploadDropZone';
@@ -47,6 +48,7 @@ export function WorkbenchUploadCoordinator({
     workId,
     currentDocPath,
 }: WorkbenchUploadCoordinatorProps) {
+    const tUpload = useTranslations('common.promptComposer');
     const router = useRouter();
     const [pending, setPending] = useState<PendingDrop | null>(null);
     const [uploads, setUploads] = useState<UploadEntry[]>([]);
@@ -119,7 +121,7 @@ export function WorkbenchUploadCoordinator({
                                 ? err.message
                                 : err instanceof Error
                                   ? err.message
-                                  : 'Upload failed';
+                                  : tUpload('uploadFailed');
                         setUploads((prev) =>
                             prev.map((e) =>
                                 e.id === entryId ? { ...e, status: 'failed', error: message } : e,
@@ -140,7 +142,7 @@ export function WorkbenchUploadCoordinator({
                 /* in tests `useRouter` is a no-op stub */
             }
         },
-        [pending, workId, router],
+        [pending, workId, router, tUpload],
     );
 
     const cancelModal = useCallback(() => {

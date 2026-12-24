@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AlertTriangle } from 'lucide-react';
 import { fleetAPI, type FleetNeedsALookResult, type FleetNodeView } from '@/lib/api/fleet';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { readFleetFeatureFlags } from '@/lib/fleet-flags';
 import { FLEET_FEATURE_FLAGS } from '@/components/fleet/registry';
 import { FleetHubFrame } from '@/components/fleet/hub/FleetHubFrame';
@@ -36,17 +37,13 @@ export default async function FleetOverviewPage() {
     const nodes: FleetNodeView[] = nodesResult.status === 'fulfilled' ? nodesResult.value : [];
     const nodesError =
         nodesResult.status === 'rejected'
-            ? nodesResult.reason instanceof Error
-                ? nodesResult.reason.message
-                : t('overview.computers.loadFailed')
+            ? readableErrorMessage(nodesResult.reason, t('overview.computers.loadFailed'))
             : null;
     const look: FleetNeedsALookResult | null =
         lookResult.status === 'fulfilled' ? lookResult.value : null;
     const lookError =
         lookResult.status === 'rejected'
-            ? lookResult.reason instanceof Error
-                ? lookResult.reason.message
-                : t('overview.needsALook.failed')
+            ? readableErrorMessage(lookResult.reason, t('overview.needsALook.failed'))
             : null;
     const flags = readFleetFeatureFlags(FLEET_FEATURE_FLAGS);
     const persisted = nodes.filter((node) => node.persisted);

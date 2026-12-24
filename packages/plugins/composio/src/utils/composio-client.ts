@@ -37,7 +37,8 @@ interface ExecuteToolOptions {
  */
 export interface ComposioSdkLike {
 	toolkits: {
-		get(query?: { limit?: number }): Promise<{ items: ComposioToolkitEntry[] }>;
+		/** `@composio/core` resolves the list to the toolkits themselves, not `{ items }` (0.10 did too). */
+		get(query?: { limit?: number }): Promise<ComposioToolkitEntry[]>;
 	};
 	connectedAccounts: {
 		list(query?: {
@@ -49,7 +50,7 @@ export interface ComposioSdkLike {
 	tools: {
 		execute(
 			slug: string,
-			body: { userId: string; arguments?: Record<string, unknown> }
+			body: { userId: string; arguments?: Record<string, unknown>; dangerouslySkipVersionCheck?: boolean }
 		): Promise<{
 			successful?: boolean;
 			data?: unknown;
@@ -137,7 +138,7 @@ export class ComposioClient {
 	async listToolkits(limit = 50): Promise<ComposioToolkitEntry[]> {
 		try {
 			const response = await this.sdk.toolkits.get({ limit: Math.max(1, Math.min(limit, 200)) });
-			return response.items ?? [];
+			return Array.isArray(response) ? response : [];
 		} catch (error) {
 			throw this.wrapError(error, 'list toolkits');
 		}
@@ -184,7 +185,12 @@ export class ComposioClient {
 		const execPromise = this.sdk.tools
 			.execute(ref.toolSlug, {
 				userId: ref.userId,
-				arguments: args
+				arguments: args,
+				// `@composio/core` refuses a run whose toolkit version resolves to
+				// "latest" unless this is set (0.10 did too). A version pinned through
+				// COMPOSIO_TOOLKIT_VERSION_<TOOLKIT> is still sent as is; without a
+				// pin the tool runs at its latest version.
+				dangerouslySkipVersionCheck: true
 			})
 			.catch((error: unknown) => {
 				throw this.wrapError(error, `execute tool ${ref.toolSlug}`);

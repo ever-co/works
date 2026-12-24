@@ -3308,6 +3308,8 @@
                 "extraRepos": "Also in",
                 "extraReposUpdateError": "Failed to update the extra repositories",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Deleted account",
+                "deletedAgentAuthor": "Deleted Agent",
                 "postFailed": "The message could not be sent. Try again."
             },
             "recurring": {
@@ -4138,7 +4140,8 @@
                 "agent": "Agent",
                 "skill": "Skill",
                 "task": "Task"
-            }
+            },
+            "notAvailable": "You cannot start from this template yet."
         },
         "catalogPage": {
             "title": "What you can do",
@@ -8726,7 +8729,8 @@
                     "article": "Article",
                     "extendedAnalysis": "Extended Analysis",
                     "sources": "Sources"
-                }
+                },
+                "notAWebAddress": "This is not a web address, so it does not open."
             },
             "history": {
                 "title": "Generation History",
@@ -12534,7 +12538,8 @@
                 "ideaCreated": "Idea added",
                 "agentDraft": "Opening Agent setup — finish to create.",
                 "taskDraft": "Opening Task setup — finish to create.",
-                "submitError": "Couldn't create. Please try again."
+                "submitError": "Couldn't create. Please try again.",
+                "attachmentsNotLinked": "{count, plural, one {# attachment could not be linked to the Mission. It is still saved in your uploads.} other {# attachments could not be linked to the Mission. They are still saved in your uploads.}}"
             },
             "cards": {
                 "ai": {
@@ -14709,6 +14714,13 @@
                     "lastFired": "last fired {date}",
                     "delete": "Delete trigger {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works shared customer cluster",
+                "internal": "Ever Works internal cluster (admin only)",
+                "internalHint": "The website repository must live in the ever-works organization on GitHub.",
+                "own": "Custom: paste your own kubeconfig",
+                "ownHint": "Paste your own kubeconfig below."
             }
         },
         "templates": {
@@ -15999,6 +16011,8 @@
             "forbidden": "Forbidden: You do not have permission to perform this action.",
             "serverError": "Server error: {message}",
             "unexpected": "Unexpected server error occurred.",
+            "noAnswer": "The server did not answer. Try again in a moment.",
+            "noAnswerToChange": "The server did not answer. Check whether your change is there before you try again.",
             "apiError": "API Error: {status} {statusText}",
             "loginFailed": "Login failed",
             "registerFailed": "Failed to register",
