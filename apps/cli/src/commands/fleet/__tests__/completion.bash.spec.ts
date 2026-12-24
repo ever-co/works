@@ -39,6 +39,13 @@ function pressTab(typed: string[]) {
     return { offered: stdout.trim().split(' '), errors: stderr };
 }
 
+it('writes no row with an empty key, which bash refuses', () => {
+    const script = completionScript('bash', completionTree(program()));
+
+    expect(script).toContain("_words['/']='work fleet --help'");
+    expect(script).not.toContain("_words['']");
+});
+
 const isBashUsable = hasUsableBash();
 const title = isBashUsable
     ? 'completion loaded in bash'
