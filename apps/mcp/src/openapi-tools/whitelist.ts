@@ -146,7 +146,13 @@ export const WHITELIST: WhitelistEntry[] = [
 	},
 
 	// Items (4)
-	{ method: 'POST', path: '/api/works/{id}/submit-item', toolName: 'submit_item' },
+	{
+		method: 'POST',
+		path: '/api/works/{id}/submit-item',
+		toolName: 'submit_item',
+		description:
+			'Add a single item to a work. To correct an item you added before (a typo in its name, another source URL), send it again with its item_slug as slug and replace_existing: true; without that a changed name or source URL adds a second item with a slug such as atlas-2.'
+	},
 	{ method: 'POST', path: '/api/works/{id}/remove-item', toolName: 'remove_item' },
 	{ method: 'POST', path: '/api/works/{id}/update-item', toolName: 'update_item' },
 	{ method: 'POST', path: '/api/extract-item-details', toolName: 'extract_item_details' },
