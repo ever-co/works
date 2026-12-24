@@ -458,6 +458,20 @@ export class WebsiteGeneratorService {
         }
 
         // `rename`: the reserved name is taken by a repository this Work did not make.
+        return this.createUnderUniqueName(work, workOwnerId, create, target);
+    }
+
+    /**
+     * Create the website under this Work's `-<shortId>` name, as a data repository does on a
+     * name collision; only an imported Work can carry it. A unique name this Work already made
+     * and recorded is pointed back at instead.
+     */
+    private async createUnderUniqueName(
+        work: Work,
+        workOwnerId: string,
+        create: WebsiteCreate,
+        target: WebsiteRepositoryTarget,
+    ): Promise<OwnWebsiteRepository> {
         const fallback = uniqueWebsiteRepositoryName(target.repo, work.id);
         if (!work.sourceRepository || target.repo.toLowerCase().endsWith(fallback.slice(-8))) {
             throw websiteRepositoryNotOwnedError(
