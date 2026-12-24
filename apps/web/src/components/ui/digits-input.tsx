@@ -6,6 +6,9 @@ import { directionOfKey } from '@/lib/hooks/use-typed-draft';
 import { cn } from '@/lib/utils/cn';
 import { steppedDigits } from '@/lib/utils/stepped-digits';
 
+/** The step buttons stand on the right, or on the left of an Arabic or Hebrew page. */
+const ROOM_FOR_STEPS = 'pe-8 rtl:pr-2 rtl:pl-8 rtl:text-right';
+
 interface DigitsInputProps extends Omit<InputProps, 'type' | 'value' | 'onChange' | 'onStep'> {
     value: string;
     min: number;
@@ -39,7 +42,7 @@ export function DigitsInput({ value, min, max, onChange, className, ...input }: 
             onChange={(event) => onChange(event.target.value)}
             onKeyDown={stepWithArrowKeys}
             onStep={step}
-            className={cn(className, 'pr-8 rtl:pr-2 rtl:pl-8 rtl:text-right')}
+            className={cn(className, ROOM_FOR_STEPS)}
         />
     );
 }
