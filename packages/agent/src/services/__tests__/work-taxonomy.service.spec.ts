@@ -1054,6 +1054,44 @@ describe('WorkTaxonomyService', () => {
         });
     });
 
+    describe('a collection change on the list the data repository holds when it is saved', () => {
+        const coasts = buildCollection({ id: 'coasts', name: 'Coasts' });
+
+        it('adds the collection next to one somebody else added meanwhile', async () => {
+            const written = holdInCheckout(dataGenerator.changeCollections, [coasts]);
+
+            await service.createCollection('w-1', { name: 'Maps' } as any, 'u-1');
+
+            expect(written()).toEqual([
+                coasts,
+                expect.objectContaining({ id: 'maps', name: 'Maps' }),
+            ]);
+            expect(dataGenerator.getCategoriesTags).not.toHaveBeenCalled();
+        });
+
+        it('renames the collection in that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeCollections, [
+                buildCollection(),
+                coasts,
+            ]);
+
+            await service.updateCollection('w-1', 'col-1', { name: 'Renamed' } as any, 'u-1');
+
+            expect(written()).toEqual([buildCollection({ name: 'Renamed' }), coasts]);
+        });
+
+        it('removes the collection from that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeCollections, [
+                buildCollection(),
+                coasts,
+            ]);
+
+            await service.deleteCollection('w-1', 'col-1', 'u-1');
+
+            expect(written()).toEqual([coasts]);
+        });
+    });
+
     describe('createCollection', () => {
         it('rejects on duplicate name', async () => {
             dataGenerator.getCategoriesTags.mockResolvedValue({

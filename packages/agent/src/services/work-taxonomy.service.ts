@@ -464,28 +464,30 @@ export class WorkTaxonomyService {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
 
-        // Get existing collections
-        const { collections } = await this.dataGenerator.getCategoriesTags(work, user);
+        // Save to data repository, checking the name against the list it holds then
+        const newCollection = await this.dataGenerator.changeCollections(
+            work,
+            user,
+            (collections) => {
+                // Check for duplicate name
+                const normalizedName = dto.name.toLowerCase().trim();
+                if (collections.some((c) => c.name.toLowerCase() === normalizedName)) {
+                    throw new BadRequestException('A collection with this name already exists');
+                }
 
-        // Check for duplicate name
-        const normalizedName = dto.name.toLowerCase().trim();
-        if (collections.some((c) => c.name.toLowerCase() === normalizedName)) {
-            throw new BadRequestException('A collection with this name already exists');
-        }
+                // Create new collection with slugified ID
+                const created: Collection = {
+                    id: slugifyText(dto.name.trim()),
+                    name: dto.name.trim(),
+                    description: dto.description?.trim(),
+                    icon_url: dto.icon_url?.trim(),
+                    icon_svg: this.sanitizeIconSvgInput(dto.icon_svg),
+                    priority: dto.priority,
+                };
 
-        // Create new collection with slugified ID
-        const newCollection: Collection = {
-            id: slugifyText(dto.name.trim()),
-            name: dto.name.trim(),
-            description: dto.description?.trim(),
-            icon_url: dto.icon_url?.trim(),
-            icon_svg: this.sanitizeIconSvgInput(dto.icon_svg),
-            priority: dto.priority,
-        };
-
-        // Save to data repository
-        const updatedCollections = [...collections, newCollection];
-        await this.dataGenerator.saveCollections(work, user, updatedCollections);
+                return { entries: [...collections, created], result: created };
+            },
+        );
 
         await this.recordTaxonomyHistory({
             workId,
@@ -518,38 +520,41 @@ export class WorkTaxonomyService {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
 
-        // Get existing collections
-        const { collections } = await this.dataGenerator.getCategoriesTags(work, user);
+        // Save to data repository, changing the entry in the list it holds then
+        const updatedCollection = await this.dataGenerator.changeCollections(
+            work,
+            user,
+            (collections) => {
+                // Find the collection to update
+                const collectionIndex = findTaxonomyEntry(
+                    collections,
+                    collectionId,
+                    currentName,
+                    'collection',
+                );
 
-        // Find the collection to update
-        const collectionIndex = findTaxonomyEntry(
-            collections,
-            collectionId,
-            currentName,
-            'collection',
+                // Check for duplicate name if name is being changed
+                if (dto.name && isNameTaken(collections, collectionIndex, dto.name)) {
+                    throw new BadRequestException('A collection with this name already exists');
+                }
+
+                // Update collection
+                const updated: Collection = {
+                    ...collections[collectionIndex],
+                    ...(dto.name && { name: dto.name.trim() }),
+                    ...(dto.description !== undefined && { description: dto.description?.trim() }),
+                    ...(dto.icon_url !== undefined && { icon_url: dto.icon_url?.trim() }),
+                    ...(dto.icon_svg !== undefined && {
+                        icon_svg: this.sanitizeIconSvgInput(dto.icon_svg),
+                    }),
+                    ...(dto.priority !== undefined && { priority: dto.priority }),
+                };
+
+                collections[collectionIndex] = updated;
+
+                return { entries: collections, result: updated };
+            },
         );
-
-        // Check for duplicate name if name is being changed
-        if (dto.name && isNameTaken(collections, collectionIndex, dto.name)) {
-            throw new BadRequestException('A collection with this name already exists');
-        }
-
-        // Update collection
-        const updatedCollection: Collection = {
-            ...collections[collectionIndex],
-            ...(dto.name && { name: dto.name.trim() }),
-            ...(dto.description !== undefined && { description: dto.description?.trim() }),
-            ...(dto.icon_url !== undefined && { icon_url: dto.icon_url?.trim() }),
-            ...(dto.icon_svg !== undefined && {
-                icon_svg: this.sanitizeIconSvgInput(dto.icon_svg),
-            }),
-            ...(dto.priority !== undefined && { priority: dto.priority }),
-        };
-
-        collections[collectionIndex] = updatedCollection;
-
-        // Save to data repository
-        await this.dataGenerator.saveCollections(work, user, collections);
 
         await this.recordTaxonomyHistory({
             workId,
@@ -588,23 +593,26 @@ export class WorkTaxonomyService {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
 
-        // Get existing collections
-        const { collections } = await this.dataGenerator.getCategoriesTags(work, user);
+        // Save to data repository, removing the entry from the list it holds then
+        const removedCollection = await this.dataGenerator.changeCollections(
+            work,
+            user,
+            (collections) => {
+                // Find the collection
+                const collectionIndex = findTaxonomyEntry(
+                    collections,
+                    collectionId,
+                    currentName,
+                    'collection',
+                );
 
-        // Find the collection
-        const collectionIndex = findTaxonomyEntry(
-            collections,
-            collectionId,
-            currentName,
-            'collection',
+                const removed = collections[collectionIndex];
+                // Remove collection
+                collections.splice(collectionIndex, 1);
+
+                return { entries: collections, result: removed };
+            },
         );
-
-        const removedCollection = collections[collectionIndex];
-        // Remove collection
-        collections.splice(collectionIndex, 1);
-
-        // Save to data repository
-        await this.dataGenerator.saveCollections(work, user, collections);
 
         await this.recordTaxonomyHistory({
             workId,
