@@ -207,7 +207,7 @@ describe('NewTaskForm: a double click', () => {
             }),
         );
         createWithChecks([row(1)]);
-        const button = await screen.findByRole('button', { name: 'creating' });
+        const button = await screen.findByRole('button', { name: '…' });
         expect(button).toBeDisabled();
 
         fireEvent.click(button);
