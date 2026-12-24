@@ -26,7 +26,8 @@ const schema: PluginSettingsSchema = {
         },
         format: { type: 'string', title: 'Format', enum: ['png', 'jpg'] },
         budget: { type: 'number', title: 'Budget' },
-        retries: { type: 'integer', title: 'Retries' },
+        retries: { type: 'integer', title: 'Retries', minimum: 0, maximum: 10 },
+        scale: { type: 'number', title: 'Scale', minimum: 0.5, maximum: 3 },
         sizes: {
             type: 'object',
             title: 'Sizes',
@@ -107,5 +108,36 @@ describe('usePluginSettings numbers', () => {
             settings: { budget: 12.5 },
             secretSettings: undefined,
         });
+    });
+
+    it.each([
+        ['scale', 15, 'Scale must be at most 3'],
+        ['retries', 50, 'Retries must be at most 10'],
+        ['retries', -1, 'Retries must be at least 0'],
+    ])('does not save %s of %s', async (key, value, message) => {
+        const { result, onSave } = renderSettings({});
+
+        act(() => result.current.handleFieldChange(key, value, false));
+        await act(async () => {
+            await result.current.handleSave();
+        });
+
+        expect(result.current.validationError).toBe(message);
+        expect(onSave).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['scale', 15, 'Scale must be at most 3'],
+        ['retries', 50, 'Retries must be at most 10'],
+    ])('names a stored %s of %s, which the API would refuse', async (key, value, message) => {
+        const { result, onSave } = renderSettings({ [key]: value });
+
+        act(() => result.current.handleFieldChange('format', 'png', false));
+        await act(async () => {
+            await result.current.handleSave();
+        });
+
+        expect(result.current.validationError).toBe(message);
+        expect(onSave).not.toHaveBeenCalled();
     });
 });
