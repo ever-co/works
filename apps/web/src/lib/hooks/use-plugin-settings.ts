@@ -16,7 +16,7 @@ import {
     sanitizeSettingsForSave,
 } from '@ever-works/plugin/api';
 import { holdsUnreadableNumber } from '@/components/plugins/form/unreadable-number';
-import { choiceLabel } from '@/components/plugins/form/utils';
+import { choiceLabel, isType } from '@/components/plugins/form/utils';
 
 interface UsePluginSettingsOptions {
     schema: PluginSettingsSchema | undefined;
@@ -154,13 +154,27 @@ export function usePluginSettings({
         setSaveMessage(null);
     }, []);
 
-    const validateConstraints = useCallback((): string[] => {
+    /**
+     * What the schema refuses, in words. A stored number outside its limits is kept apart: nobody
+     * touched it, so it does not keep the other settings from being saved.
+     */
+    const constraintProblems = useCallback((): { typed: string[]; stored: string[] } => {
         const allValues = { ...settings, ...secretSettings };
         const errors = validateSettingsConstraints(allValues, visibleProperties, {
             nameChoice: choiceLabel,
         });
-        return errors.map((e) => e.message);
-    }, [settings, secretSettings, visibleProperties]);
+        const isStoredNumber = (key: string) => {
+            const { type } = visibleProperties[key];
+            const isNumber = isType(type, 'number') || isType(type, 'integer');
+            return isNumber && !modifiedFields.has(key);
+        };
+        const typed = errors.filter((error) => !isStoredNumber(error.field));
+        const stored = errors.filter((error) => isStoredNumber(error.field));
+        return {
+            typed: typed.map((error) => error.message),
+            stored: stored.map((error) => error.message),
+        };
+    }, [settings, secretSettings, visibleProperties, modifiedFields]);
 
     /** The fields that hold a number nobody can read yet, such as an unanswered `1.234`. */
     const unreadableNumbers = useCallback((): string[] => {
@@ -183,9 +197,9 @@ export function usePluginSettings({
             return;
         }
 
-        const constraintErrors = validateConstraints();
-        if (constraintErrors.length > 0) {
-            setValidationError(constraintErrors.join('. '));
+        const problems = constraintProblems();
+        if (problems.typed.length > 0) {
+            setValidationError(problems.typed.join('. '));
             return;
         }
 
@@ -274,14 +288,15 @@ export function usePluginSettings({
             // Security: log full error server-side only; never expose raw exception messages
             // (which may contain internal hostnames, DB URLs, stack traces) to the client.
             console.error('Failed to save settings:', error);
-            setValidationError(t('saveError'));
+            const storedProblems = problems.stored.join('. ');
+            setValidationError(storedProblems || t('saveError'));
         } finally {
             setIsSaving(false);
         }
     }, [
         validateRequiredFields,
         unreadableNumbers,
-        validateConstraints,
+        constraintProblems,
         settings,
         secretSettings,
         modifiedFields,

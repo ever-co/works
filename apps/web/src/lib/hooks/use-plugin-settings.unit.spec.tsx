@@ -27,6 +27,7 @@ const schema: PluginSettingsSchema = {
         format: { type: 'string', title: 'Format', enum: ['png', 'jpg'] },
         budget: { type: 'number', title: 'Budget' },
         retries: { type: 'integer', title: 'Retries' },
+        scale: { type: 'number', title: 'Scale', minimum: 0.5, maximum: 3 },
         sizes: {
             type: 'object',
             title: 'Sizes',
@@ -108,4 +109,45 @@ describe('usePluginSettings numbers', () => {
             secretSettings: undefined,
         });
     });
+
+    it.each([['scale', 15, 'Scale must be at most 3']])(
+        'does not save %s of %s',
+        async (key, value, message) => {
+            const { result, onSave } = renderSettings({});
+
+            act(() => result.current.handleFieldChange(key, value, false));
+            await act(async () => {
+                await result.current.handleSave();
+            });
+
+            expect(result.current.validationError).toBe(message);
+            expect(onSave).not.toHaveBeenCalled();
+        },
+    );
+
+    it.each([['scale', 15, 'Scale must be at most 3']])(
+        'saves another setting next to a stored %s of %s',
+        async (key, value, message) => {
+            const { result, onSave } = renderSettings({ [key]: value });
+
+            act(() => result.current.handleFieldChange('format', 'png', false));
+            await act(async () => {
+                await result.current.handleSave();
+            });
+
+            expect(onSave).toHaveBeenCalledExactlyOnceWith({
+                settings: { format: 'png' },
+                secretSettings: undefined,
+            });
+            expect(result.current.validationError).toBeNull();
+
+            vi.spyOn(console, 'error').mockImplementation(() => undefined);
+            onSave.mockRejectedValueOnce(new Error('refused'));
+            act(() => result.current.handleFieldChange('format', 'jpg', false));
+            await act(async () => {
+                await result.current.handleSave();
+            });
+            expect(result.current.validationError).toBe(message);
+        },
+    );
 });
