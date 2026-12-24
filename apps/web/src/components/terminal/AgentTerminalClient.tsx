@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { useRunTriggerLabel } from '@/components/runs/RunOutcomeBadge';
 import type { AgentRunSessionStatus } from '@/lib/api/agents.shared';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { TerminalPane } from './TerminalPane';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 
@@ -35,6 +36,7 @@ export function AgentTerminalClient({
     const tStatus = useTranslations('dashboard.agentsPage.sessions.status');
     const triggerLabel = useRunTriggerLabel();
     const dateTimeText = useDateTimeText();
+    const failedAnswerText = useFailedAnswerText();
     const defaultRun = useMemo(() => {
         if (initialRunId && runs.some((r) => r.id === initialRunId)) return initialRunId;
         return runs[0]?.id ?? null;
@@ -61,8 +63,13 @@ export function AgentTerminalClient({
             if (!res.ok) {
                 // The API's 409 messages ("already live", "run has finished")
                 // are the useful ones — surface them verbatim when present.
-                const body = (await res.json().catch(() => null)) as { message?: string } | null;
-                setStartError(body?.message ?? t('startFailed'));
+                const body: unknown = await res.json().catch(() => null);
+                const text = failedAnswerText(
+                    { status: res.status, body },
+                    // Starting again is safe: the API refuses a second session for the run.
+                    { fallback: t('startFailed'), changesNothing: true },
+                );
+                setStartError(text);
                 return;
             }
             setPaneKey((k) => k + 1);
@@ -71,7 +78,7 @@ export function AgentTerminalClient({
         } finally {
             setStarting(false);
         }
-    }, [agentId, selected, starting, t]);
+    }, [agentId, selected, starting, t, failedAnswerText]);
 
     if (runs.length === 0) {
         return (

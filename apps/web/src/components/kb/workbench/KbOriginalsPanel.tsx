@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { AlertTriangle, Download, FileText, RefreshCw, UploadCloud } from 'lucide-react';
 import type { KbUploadDto } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { KbUploadError, listKbUploads, retryKbUploadExtraction } from '@/lib/kb/kb-uploads';
 
 /**
@@ -36,10 +37,20 @@ type Status = KbUploadDto['extractionStatus'];
 
 export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.originals');
+    const failedAnswerText = useFailedAnswerText();
     const [items, setItems] = useState<KbUploadDto[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [retryingId, setRetryingId] = useState<string | null>(null);
+
+    const errorText = useCallback(
+        (err: unknown, changesNothing: boolean) => {
+            const fallback = t('error');
+            if (!(err instanceof KbUploadError)) return fallback;
+            return failedAnswerText(err, { fallback, changesNothing });
+        },
+        [t, failedAnswerText],
+    );
 
     useEffect(() => {
         const controller = new AbortController();
@@ -53,7 +64,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
             })
             .catch((err: unknown) => {
                 if (!alive || controller.signal.aborted) return;
-                setError(err instanceof KbUploadError ? err.message : t('error'));
+                setError(errorText(err, true));
             })
             .finally(() => {
                 if (alive) setLoading(false);
@@ -62,7 +73,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
             alive = false;
             controller.abort();
         };
-    }, [workId, refreshToken, t]);
+    }, [workId, refreshToken, errorText]);
 
     const onRetry = useCallback(
         async (uploadId: string) => {
@@ -73,12 +84,12 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                 // response already carries the authoritative post-retry row.
                 setItems((prev) => prev.map((u) => (u.id === uploadId ? res.upload : u)));
             } catch (err: unknown) {
-                setError(err instanceof KbUploadError ? err.message : t('error'));
+                setError(errorText(err, false));
             } finally {
                 setRetryingId(null);
             }
         },
-        [workId, t],
+        [workId, errorText],
     );
 
     if (loading) {
