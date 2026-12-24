@@ -1,4 +1,5 @@
 import {
+	createMemoryCache,
 	createZapierSdk,
 	ZapierError,
 	ZapierAppNotFoundError,
@@ -57,6 +58,9 @@ export class ZapierClient {
 		// uncaught-error listeners: an uncaught error no longer stops the server, and a stop
 		// exits it 300 ms later, before its own shutdown is done.
 		const sdkOptions: Parameters<typeof createZapierSdk>[0] = { eventEmission: { enabled: false } };
+		// Each client remembers only its own token: with the SDK's shared one, "Test connection"
+		// still said OK for a replaced secret while the token of the earlier one was valid.
+		sdkOptions.cache = createMemoryCache();
 		if (options.credentials) {
 			sdkOptions.credentials = {
 				clientId: options.credentials.clientId,
