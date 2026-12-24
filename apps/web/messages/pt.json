@@ -13755,6 +13755,7 @@
             "settingsTitle": "Definições do Plugin",
             "settingsSaved": "Definições guardadas com sucesso",
             "noSettings": "Este plugin não tem definições configuráveis",
+            "couldNotLoad": "Não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",

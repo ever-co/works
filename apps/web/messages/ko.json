@@ -13755,6 +13755,7 @@
             "settingsTitle": "플러그인 설정",
             "settingsSaved": "설정이 성공적으로 저장되었습니다",
             "noSettings": "이 플러그인은 구성할 수 있는 설정이 없습니다",
+            "couldNotLoad": "이 서버에서 이 플러그인을 불러오지 못했습니다. 이 설치의 운영자에게 알려 주세요.",
             "builtIn": "내장",
             "system": "시스템",
             "docs": "문서",

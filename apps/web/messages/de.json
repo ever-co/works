@@ -13995,6 +13995,7 @@
             "settingsTitle": "Plugin-Einstellungen",
             "settingsSaved": "Einstellungen erfolgreich gespeichert",
             "noSettings": "Dieses Plugin hat keine konfigurierbaren Einstellungen",
+            "couldNotLoad": "Dieses Plugin konnte auf diesem Server nicht geladen werden. Bitte informieren Sie den Betreiber dieser Installation.",
             "builtIn": "Eingebaut",
             "system": "System",
             "docs": "Dokumentation",

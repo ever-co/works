@@ -13755,6 +13755,7 @@
             "settingsTitle": "Cài đặt plugin",
             "settingsSaved": "Đã lưu cài đặt thành công",
             "noSettings": "Plugin này không có cài đặt có thể cấu hình",
+            "couldNotLoad": "Không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
             "builtIn": "Tích hợp sẵn",
             "system": "Hệ thống",
             "docs": "Tài liệu",

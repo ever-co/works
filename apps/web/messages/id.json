@@ -13755,6 +13755,7 @@
             "settingsTitle": "Pengaturan Plugin",
             "settingsSaved": "Pengaturan disimpan dengan sukses",
             "noSettings": "Plugin ini tidak memiliki pengaturan yang dapat dikonfigurasi",
+            "couldNotLoad": "Plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "builtIn": "Bawaan",
             "system": "Sistem",
             "docs": "Dokumen",

@@ -10,6 +10,7 @@ import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/devi
 import { updatePluginSettings } from '@/app/actions/plugins';
 import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnection';
 import { PluginOnboardingWizard } from '@/components/settings/PluginOnboardingWizard';
+import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { PluginReadme } from '@/components/plugins/PluginReadme';
 import { PluginSettingsFormFields } from '@/components/plugins/PluginSettingsFormFields';
 import { Button } from '@/components/ui/button';
@@ -121,6 +122,10 @@ function FieldBasedPluginStep({
         setupLink &&
         Boolean(safeSetupUrl) &&
         (!setupLink.showWhenEmpty || setupLink.showWhenEmpty.every((f) => !displaySettings[f]));
+
+    if (!hasSettings && plugin.state === 'error') {
+        return <PluginLoadFailure />;
+    }
 
     if (!hasSettings) {
         return (
