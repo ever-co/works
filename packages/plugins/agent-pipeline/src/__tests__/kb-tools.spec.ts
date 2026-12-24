@@ -162,6 +162,66 @@ describe('kb-tools (row 36b)', () => {
 		});
 	});
 
+	describe('a document that waits for review', () => {
+		const written = { id: 'doc-1', path: 'research/prices.md', body: 'Bread costs 4 euros.' };
+		const refusal = 'The document "research/prices.md" waits for review by a person, so it was not read.';
+		const input = { path: 'research/prices', title: 'Prices', class: 'research' as const, body: written.body };
+
+		const facadeWithReview = () =>
+			createMockFacade({
+				kbWrite: vi.fn().mockResolvedValue({ ok: true, data: { document: written, action: 'created' } }),
+				kbRead: vi.fn().mockResolvedValue({ ok: false, error: refusal, withheldPath: written.path })
+			});
+
+		it('is read back by the run that wrote it, by path or by id', async () => {
+			const tools = createKbTools(createCtx({ facade: facadeWithReview() }));
+			await tools.kb_write.execute!(input, toolCallCtx);
+
+			for (const idOrPath of ['research/prices', 'doc-1']) {
+				const result = await tools.kb_read.execute!({ idOrPath }, toolCallCtx);
+
+				expect(result).toEqual({
+					ok: true,
+					data: written,
+					note: 'This is the text as this run wrote it. Other runs do not get it before a person accepts it.'
+				});
+			}
+		});
+
+		it('is not read by another run, which gets the reason', async () => {
+			const facade = facadeWithReview();
+			await createKbTools(createCtx({ facade })).kb_write.execute!(input, toolCallCtx);
+			const otherRun = createKbTools(createCtx({ facade }));
+
+			const result = await otherRun.kb_read.execute!({ idOrPath: 'research/prices' }, toolCallCtx);
+
+			expect(result).toEqual({ ok: false, error: refusal });
+		});
+
+		it('gives the document as it stands once a person has accepted it', async () => {
+			const accepted = { ...written, body: 'Bread costs 5 euros.' };
+			const facade = facadeWithReview();
+			const tools = createKbTools(createCtx({ facade }));
+			await tools.kb_write.execute!(input, toolCallCtx);
+			vi.mocked(facade.kbRead).mockResolvedValue({ ok: true, data: accepted });
+
+			const result = await tools.kb_read.execute!({ idOrPath: 'research/prices' }, toolCallCtx);
+
+			expect(result).toEqual({ ok: true, data: accepted });
+		});
+
+		it('stays out when the write failed', async () => {
+			const facade = facadeWithReview();
+			vi.mocked(facade.kbWrite).mockResolvedValue({ ok: false, error: 'locked' });
+			const tools = createKbTools(createCtx({ facade }));
+			await tools.kb_write.execute!(input, toolCallCtx);
+
+			const result = await tools.kb_read.execute!({ idOrPath: 'research/prices' }, toolCallCtx);
+
+			expect(result).toEqual({ ok: false, error: refusal });
+		});
+	});
+
 	describe('createKbTools aggregator', () => {
 		it('returns all five tools keyed by canonical kb_* names', () => {
 			const tools = createKbTools(createCtx());

@@ -120,6 +120,17 @@ const kbUnlockInputSchema = z.object({
 	docId: z.string().describe('Document id (UUID).')
 });
 
+const OWN_TEXT_NOTE = 'This is the text as this run wrote it. Other runs do not get it before a person accepts it.';
+
+/** The documents one run wrote, by path, so that it can read them back while they wait for review. */
+type OwnDocuments = Map<string, unknown>;
+
+function rememberOwnDocument(ownDocuments: OwnDocuments, document: unknown): void {
+	if (typeof document !== 'object' || document === null) return;
+	if (!('path' in document) || typeof document.path !== 'string') return;
+	ownDocuments.set(document.path, document);
+}
+
 // ─── Tool factories ────────────────────────────────────────────────────
 
 export function createKbSearchTool(ctx: KbToolBuilderContext) {
@@ -139,14 +150,18 @@ export function createKbSearchTool(ctx: KbToolBuilderContext) {
 	});
 }
 
-export function createKbReadTool(ctx: KbToolBuilderContext) {
+export function createKbReadTool(ctx: KbToolBuilderContext, ownDocuments: OwnDocuments = new Map()) {
 	return tool({
 		description:
-			'Fetch a single Knowledge Base document by id or `<class>/<slug>` path. Returns the full body for citing. A document that is not accepted or not active is not read, and the answer says why.',
+			'Fetch a single Knowledge Base document by id or `<class>/<slug>` path. Returns the full body for citing. A document that is not accepted or not active is not read, and the answer says why. What you wrote yourself in this run you can read back.',
 		inputSchema: kbReadInputSchema,
 		execute: async ({ idOrPath }) => {
 			try {
-				return await ctx.facade.kbRead(ctx.workId, ctx.userId, idOrPath);
+				const result = await ctx.facade.kbRead(ctx.workId, ctx.userId, idOrPath);
+				if (result.ok) return result;
+				const ownDocument = ownDocuments.get(result.withheldPath ?? '');
+				if (ownDocument) return { ok: true, data: ownDocument, note: OWN_TEXT_NOTE };
+				return { ok: false, error: result.error };
 			} catch (err) {
 				const error = err instanceof Error ? err.message : String(err);
 				ctx.logger.warn(`kb_read tool error: ${error}`);
@@ -156,17 +171,23 @@ export function createKbReadTool(ctx: KbToolBuilderContext) {
 	});
 }
 
-export function createKbWriteTool(ctx: KbToolBuilderContext, generatedByAgentRunId?: string) {
+export function createKbWriteTool(
+	ctx: KbToolBuilderContext,
+	generatedByAgentRunId?: string,
+	ownDocuments: OwnDocuments = new Map()
+) {
 	return tool({
 		description:
 			'Create or update a Knowledge Base document by path. Upserts: if a doc with the same path exists, it is updated; otherwise a new one is created with source="agent".',
 		inputSchema: kbWriteInputSchema,
 		execute: async (input) => {
 			try {
-				return await ctx.facade.kbWrite(ctx.workId, ctx.userId, {
+				const result = await ctx.facade.kbWrite(ctx.workId, ctx.userId, {
 					...input,
 					generatedByAgentRunId
 				});
+				if (result.ok) rememberOwnDocument(ownDocuments, result.data.document);
+				return result;
 			} catch (err) {
 				const error = err instanceof Error ? err.message : String(err);
 				ctx.logger.warn(`kb_write tool error: ${error}`);
@@ -216,10 +237,11 @@ export function createKbUnlockTool(ctx: KbToolBuilderContext) {
  * returned tools map.
  */
 export function createKbTools(ctx: KbToolBuilderContext, generatedByAgentRunId?: string) {
+	const ownDocuments: OwnDocuments = new Map();
 	return {
 		kb_search: createKbSearchTool(ctx),
-		kb_read: createKbReadTool(ctx),
-		kb_write: createKbWriteTool(ctx, generatedByAgentRunId),
+		kb_read: createKbReadTool(ctx, ownDocuments),
+		kb_write: createKbWriteTool(ctx, generatedByAgentRunId, ownDocuments),
 		kb_lock: createKbLockTool(ctx),
 		kb_unlock: createKbUnlockTool(ctx)
 	};

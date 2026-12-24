@@ -27,7 +27,13 @@
 
 /** Shared result envelope — uniform across all KB tool calls. */
 export type KbToolFacadeResult<T> =
-	{ readonly ok: true; readonly data: T } | { readonly ok: false; readonly error: string };
+	| { readonly ok: true; readonly data: T }
+	| {
+			readonly ok: false;
+			readonly error: string;
+			/** Path of a document that exists and is kept from models. */
+			readonly withheldPath?: string;
+	  };
 
 /** Input to `kbSearch` — same shape as `KbSearchToolInput` on the
  *  agent side. */

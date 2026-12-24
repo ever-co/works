@@ -207,6 +207,7 @@ describe('KbAgentToolsService', () => {
             expect(await service.kbRead(WORK_ID, USER_ID, 'brand/voice.md')).toEqual({
                 ok: false,
                 error: 'The document "brand/voice.md" waits for review by a person, so it was not read.',
+                withheldPath: 'brand/voice.md',
             });
         });
     });

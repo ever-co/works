@@ -80,7 +80,14 @@ export interface KbWriteToolInput {
 }
 
 /** Discriminated tool result so the pipeline doesn't have to catch. */
-export type KbToolResult<T> = { ok: true; data: T } | { ok: false; error: string };
+export type KbToolResult<T> =
+    | { ok: true; data: T }
+    | {
+          ok: false;
+          error: string;
+          /** Path of a document that exists and is kept from models. */
+          withheldPath?: string;
+      };
 
 export interface KbSearchToolResult {
     readonly items: ReadonlyArray<KbDocumentDto>;
@@ -148,7 +155,11 @@ export class KbAgentToolsService {
                 userId,
             );
             if ('withheld' in found) {
-                return { ok: false, error: describeWithheld(found.path, found.withheld) };
+                return {
+                    ok: false,
+                    error: describeWithheld(found.path, found.withheld),
+                    withheldPath: found.path,
+                };
             }
             return { ok: true, data: found.document };
         } catch (err) {
