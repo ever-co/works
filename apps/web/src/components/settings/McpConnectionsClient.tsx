@@ -87,6 +87,15 @@ export function McpConnectionsClient({ initial }: Props) {
         setRows(next.data);
     };
 
+    /** The connection exists by now, so a list that can't be read again must not look like a failed add. */
+    const showAdded = async (added: McpConnection) => {
+        try {
+            await refresh();
+        } catch {
+            setRows((current) => [...current, added]);
+        }
+    };
+
     const clearForm = () => {
         setShowForm(false);
         setFormError(null);
@@ -109,7 +118,7 @@ export function McpConnectionsClient({ initial }: Props) {
                         : headerName.trim() && headerValue
                           ? { [headerName.trim()]: headerValue }
                           : undefined;
-                await createMcpConnectionAction({
+                const added = await createMcpConnectionAction({
                     name: name.trim(),
                     url: url.trim(),
                     transport,
@@ -117,7 +126,7 @@ export function McpConnectionsClient({ initial }: Props) {
                     researchProvider: provider,
                 });
                 clearForm();
-                await refresh();
+                await showAdded(added);
             } catch (err) {
                 setFormError(readableErrorMessage(err, t('addFailed')));
             }
