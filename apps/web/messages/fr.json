@@ -13989,6 +13989,7 @@
             "settingsTitle": "Paramètres du plugin",
             "settingsSaved": "Paramètres enregistrés avec succès",
             "noSettings": "Ce plugin n'a pas de paramètres configurables",
+            "couldNotLoad": "Impossible de charger ce plugin sur ce serveur. Prévenez l’opérateur de cette installation.",
             "builtIn": "Intégré",
             "system": "Système",
             "docs": "Docs",

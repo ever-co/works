@@ -13749,6 +13749,7 @@
             "settingsTitle": "Ustawienia wtyczki",
             "settingsSaved": "Ustawienia zapisane pomyślnie",
             "noSettings": "Ta wtyczka nie ma konfigurowalnych ustawień",
+            "couldNotLoad": "Nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
             "builtIn": "Wbudowane",
             "system": "System",
             "docs": "Dokumentacja",

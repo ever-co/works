@@ -13749,6 +13749,7 @@
             "settingsTitle": "Plug-ininstellingen",
             "settingsSaved": "Instellingen succesvol opgeslagen",
             "noSettings": "Deze plug-in heeft geen configureerbare instellingen",
+            "couldNotLoad": "Deze plug-in kon op deze server niet worden geladen. Meld het aan de operator van deze installatie.",
             "builtIn": "Ingebouwd",
             "system": "Systeem",
             "docs": "Documentatie",
