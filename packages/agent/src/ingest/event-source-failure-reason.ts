@@ -50,6 +50,8 @@ const WORDS: ReadonlyArray<readonly [EventSourceFailureReason, ReadonlySet<strin
         new Set([
             'missing_scope',
             'not_in_channel',
+            'team_access_not_granted',
+            'restricted_action',
             'no_permission',
             'access_denied',
             'restricted_resource',
@@ -75,6 +77,9 @@ const WORDS: ReadonlyArray<readonly [EventSourceFailureReason, ReadonlySet<strin
             'und_err_body_timeout',
             'und_err_socket',
             'slack_webapi_request_error',
+            'internal_error',
+            'fatal_error',
+            'service_unavailable',
             'notionhq_client_request_timeout',
             'networkerror',
             'mastotimeouterror',

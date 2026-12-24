@@ -38,6 +38,8 @@ describe('eventSourceFailureReason', () => {
     it.each([
         ['a 403', errorWith({ status: 403 })],
         ['a Slack channel without the bot', errorWith({ data: { error: 'not_in_channel' } })],
+        ['a workspace not opened to it', errorWith({ data: { error: 'team_access_not_granted' } })],
+        ['a rule of the workspace', errorWith({ data: { error: 'restricted_action' } })],
         ['a missing scope of Slack', errorWith({ data: { error: 'missing_scope' } })],
         ['a missing scope of Zoom', errorWith({}, '[400/4711]: "Does not contain scopes."')],
         ['a page Notion does not share', errorWith({ code: 'restricted_resource', status: 403 })],
@@ -82,6 +84,9 @@ describe('eventSourceFailureReason', () => {
             }),
         ],
         ['a timeout', errorWith({ name: 'TimeoutError' })],
+        ['trouble at Slack', errorWith({ data: { error: 'internal_error' } })],
+        ['worse trouble at Slack', errorWith({ data: { error: 'fatal_error' } })],
+        ['a pause at Slack', errorWith({ data: { error: 'service_unavailable' } })],
     ])('reads a service that is not reachable from %s', (_name, error) => {
         expect(eventSourceFailureReason(error)).toBe('unreachable');
     });
