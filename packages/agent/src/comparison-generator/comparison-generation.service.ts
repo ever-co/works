@@ -62,7 +62,15 @@ export interface ComparisonResult {
     status: 'success' | 'skipped' | 'error';
     slug?: string;
     message: string;
+    /** Lets a client say this in the reader's language and tell it apart from "nothing left to do". */
+    reason?: 'already_running';
 }
+
+const ALREADY_RUNNING_RESULT: Readonly<ComparisonResult> = {
+    status: 'skipped',
+    message: 'Comparison generation is already in progress for this work',
+    reason: 'already_running',
+};
 
 @Injectable()
 export class ComparisonGenerationService {
@@ -412,10 +420,7 @@ export class ComparisonGenerationService {
         const lockToken = await this.tryAcquireGenerationLock(workId);
 
         if (!lockToken) {
-            return {
-                status: 'skipped',
-                message: 'Comparison generation is already in progress for this work',
-            };
+            return { ...ALREADY_RUNNING_RESULT };
         }
 
         try {
@@ -534,10 +539,7 @@ export class ComparisonGenerationService {
         const lockToken = await this.tryAcquireGenerationLock(workId);
 
         if (!lockToken) {
-            return {
-                status: 'skipped',
-                message: 'Comparison generation is already in progress for this work',
-            };
+            return { ...ALREADY_RUNNING_RESULT };
         }
 
         try {
