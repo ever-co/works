@@ -9,6 +9,7 @@ import { addItem } from '@/app/actions/dashboard/items';
 import { Loader2, Plus } from 'lucide-react';
 import { AddItemForm, ItemFormData } from './AddItemForm';
 import { ItemData } from '@/lib/api/types-only';
+import { filledList } from '@/lib/utils/filled-list';
 import { slugFromName } from '@/lib/works/work-slug.shared';
 
 interface AddItemModalProps {
@@ -70,15 +71,14 @@ export const AddItemModal = memo(function AddItemModal({
                         source_url: formData.source_url,
                         category: formData.categories[0] ?? '',
                         categories: formData.categories,
-                        // Left out, an item that is there already keeps its own
-                        tags: formData.tags.length > 0 ? formData.tags : undefined,
+                        tags: filledList(formData.tags),
                         featured: formData.featured || undefined,
                         // If user wants to create PR, disable pay_and_publish_now to avoid auto-merge
                         pay_and_publish_now: updateWithPR ? false : formData.pay_and_publish_now,
                         slug: formData.slug || slugFromName(formData.name, 'item'),
                         brand: formData.brand || undefined,
                         brand_logo_url: formData.brand_logo_url || undefined,
-                        images: formData.images.length > 0 ? formData.images : undefined,
+                        images: filledList(formData.images),
                         markdown: formData.markdown.trim() ? formData.markdown : undefined,
                         // Pass the create_pull_request flag to the backend
                         create_pull_request: updateWithPR,

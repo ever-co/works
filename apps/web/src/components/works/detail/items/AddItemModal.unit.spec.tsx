@@ -40,6 +40,12 @@ vi.mock('./AddItemForm', () => ({
             >
                 pick a category
             </button>
+            <button
+                type="button"
+                onClick={() => setFormData({ ...formData, tags: ['maps'], featured: true })}
+            >
+                add a tag and the mark
+            </button>
             <input
                 aria-label="name"
                 value={formData.name}
@@ -89,12 +95,15 @@ describe('AddItemModal', () => {
         expect(mocks.addItem).not.toHaveBeenCalled();
     });
 
-    async function itemSentFor(name: string): Promise<SubmitItemDto> {
+    async function itemSentFor(name: string, extraClick?: string): Promise<SubmitItemDto> {
         mocks.addItem.mockResolvedValue({ status: 'success' });
         renderModal('de');
         fireEvent.click(screen.getByRole('button', { name: 'fill text fields' }));
         fireEvent.click(screen.getByRole('button', { name: 'pick a category' }));
         fireEvent.change(screen.getByLabelText('name'), { target: { value: name } });
+        if (extraClick) {
+            fireEvent.click(screen.getByRole('button', { name: extraClick }));
+        }
         submit('de');
         await waitFor(() => expect(mocks.addItem).toHaveBeenCalled());
         const [, item] = mocks.addItem.mock.calls.at(-1) ?? [];
@@ -112,6 +121,13 @@ describe('AddItemModal', () => {
 
         expect(item.tags).toBeUndefined();
         expect(item.featured).toBeUndefined();
+    });
+
+    it('sends the tags and the mark that somebody set', async () => {
+        const item = await itemSentFor('Example tool', 'add a tag and the mark');
+
+        expect(item.tags).toEqual(['maps']);
+        expect(item.featured).toBe(true);
     });
 
     it('makes the slug from the name', async () => {
