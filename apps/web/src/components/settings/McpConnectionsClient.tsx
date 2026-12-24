@@ -347,7 +347,7 @@ export function McpConnectionsClient({ initial }: Props) {
                                             {row.transport}
                                         </span>{' '}
                                         <span
-                                            className={`ml-1 inline-flex items-center rounded-full border px-1.5 py-px text-[10px] ${HEALTH_TONE_CLASS[healthTone(health)]}`}
+                                            className={`ms-1 inline-flex items-center rounded-full border px-1.5 py-px text-[10px] ${HEALTH_TONE_CLASS[healthTone(health)]}`}
                                             data-testid={`mcp-connection-health-${row.name}`}
                                             data-health={health}
                                         >

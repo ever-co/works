@@ -6,6 +6,7 @@ import { Plus } from 'lucide-react';
 import type { ConversationSummaryView } from '@ever-works/contracts';
 import { listNamedConversations } from '@/app/actions/dashboard/conversations';
 import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
+import { isOnlyStorageNames } from '@/lib/ai/attachments';
 import { cn } from '@/lib/utils/cn';
 import { useChatContext } from '../ChatProvider';
 
@@ -32,10 +33,12 @@ export function useActivityTimeText() {
  */
 export function conversationRowText(
     conversation: Pick<ConversationSummaryView, 'title' | 'preview'>,
+    fileWord: string,
 ): { name: string | null; preview: string | null } {
     const name = conversation.title?.trim() || null;
     const preview = conversation.preview?.trim() || null;
-    return { name, preview };
+    const isOnlyFiles = preview !== null && isOnlyStorageNames(preview);
+    return { name, preview: isOnlyFiles ? fileWord : preview };
 }
 
 /**
@@ -139,7 +142,10 @@ export function ConversationListPanel() {
                 ) : (
                     <ul>
                         {rows.map((conversation) => {
-                            const { name, preview } = conversationRowText(conversation);
+                            const { name, preview } = conversationRowText(
+                                conversation,
+                                t('attachmentFallbackName'),
+                            );
                             const active = panel.conversation.id === conversation.id;
                             return (
                                 <li key={conversation.id}>

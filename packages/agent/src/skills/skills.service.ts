@@ -91,6 +91,11 @@ export interface CreateBindingInput {
 
 const MAX_BODY_BYTES = 64 * 1024;
 
+/** The slug a new Skill takes: the one it asks for, else the one its title gives. */
+function skillSlugOf(input: { slug?: string; title: string }): string {
+    return input.slug ?? slugifyText(input.title);
+}
+
 /** Skills shelf — the result of the on/off switch. */
 export interface SkillSwitchResult {
     id: string;
@@ -154,8 +159,25 @@ export class SkillsService {
         return skill;
     }
 
+    /**
+     * Whether creating this Skill on the account would be refused because the account already
+     * has a Skill with the slug it takes, which an account import counts as skipped. The preview
+     * of an account import counts these.
+     */
+    async isAccountSlugTaken(
+        userId: string,
+        input: { slug?: string; title: string },
+    ): Promise<boolean> {
+        const slug = skillSlugOf(input);
+        if (!slug) {
+            return false;
+        }
+        const conflict = await this.skills.findByOwnerSlug('tenant', userId, slug);
+        return conflict !== null;
+    }
+
     async create(userId: string, input: CreateSkillInput): Promise<Skill> {
-        const slug = input.slug ?? slugifyText(input.title);
+        const slug = skillSlugOf(input);
         if (!slug) {
             throw new BadRequestException(
                 'Skill title must contain at least one alphanumeric character.',

@@ -170,7 +170,7 @@ export function TaskDiffSheet({
                 aria-label={t('label')}
                 data-testid="task-diff-sheet"
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-2xl h-full overflow-y-auto bg-card dark:bg-card-primary-dark border-l border-border/60 dark:border-border-dark/60 p-4"
+                className="w-full max-w-2xl h-full overflow-y-auto bg-card dark:bg-card-primary-dark border-s border-border/60 dark:border-border-dark/60 p-4"
             >
                 <header className="flex items-center gap-2 mb-3">
                     <FileDiff className="w-4 h-4 text-text-muted shrink-0" />

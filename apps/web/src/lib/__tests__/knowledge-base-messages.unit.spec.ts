@@ -60,7 +60,7 @@ describeAreaStrings({
         'workbench.upload.modal.description': ['fr'],
         'workbench.upload.modal.tags': ['de', 'nl'],
     },
-    leafCount: 374,
+    leafCount: 376,
     /** Placeholders that select a plural form. */
     numericValues: { count: 3 },
 });

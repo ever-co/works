@@ -257,4 +257,32 @@ describe('Task Activity rows take the Task workspace (C-2)', () => {
             [ActivityActionType.TASK_DELETED]: 'Resolve the conflict again',
         });
     });
+
+    it('lists the labels on an update row only when they changed', async () => {
+        const work = await seedWork(ORG_SCOPE);
+        const task = await tasks.create(
+            OWNER,
+            {
+                title: 'Answer the refund request',
+                workId: work.id,
+                labels: ['billing'],
+                createdByType: 'user',
+                createdById: OWNER,
+            },
+            ORG_SCOPE,
+        );
+
+        await tasks.update(OWNER, task.id, { title: 'Answer the refund request today' });
+        await tasks.update(OWNER, task.id, { labels: ['billing', 'urgent'] });
+
+        const rows = await dataSource
+            .getRepository(ActivityLog)
+            .findBy({ actionType: ActivityActionType.TASK_UPDATED });
+        const details = rows.map((row) => row.details as Record<string, unknown>);
+        const rename = details.find((row) => typeof row.title === 'object');
+        const relabel = details.find((row) => typeof row.title === 'string');
+        expect(rows).toHaveLength(2);
+        expect(rename).not.toHaveProperty('labels');
+        expect(relabel?.labels).toEqual({ before: ['billing'], after: ['billing', 'urgent'] });
+    });
 });

@@ -135,7 +135,7 @@ export function UploadClassificationModal({
                                 <span className="text-text-muted dark:text-text-muted-dark/70">
                                     {file.type || 'application/octet-stream'}
                                 </span>
-                                <span className="ml-auto text-text-muted dark:text-text-muted-dark/70">
+                                <span className="ms-auto text-text-muted dark:text-text-muted-dark/70">
                                     {formatBytes(file.size, locale)}
                                 </span>
                             </li>

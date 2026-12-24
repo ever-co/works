@@ -64,7 +64,7 @@ export function CostsByModelList({
                             </span>
                             <span className="shrink-0 text-sm font-medium text-text dark:text-text-dark tabular-nums">
                                 {formatCents(row.costCents, 'usd', locale)}
-                                <span className="ml-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
+                                <span className="ms-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
                                     {formatSharePercent(row.sharePercent, locale)}
                                 </span>
                             </span>

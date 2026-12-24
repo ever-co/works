@@ -334,6 +334,15 @@ describe('PromptComposer attachments', () => {
         expect(await screen.findByLabelText('Preview pasted.png')).toBeInTheDocument();
     });
 
+    it('shows the drop hint in German', async () => {
+        render(<Harness locale="de" />);
+        const card = screen.getByTestId(TEST_ID).parentElement as HTMLElement;
+        fireEvent.dragEnter(card, { dataTransfer: { types: ['Files'], items: [], files: [] } });
+        expect(await screen.findByTestId(`${TEST_ID}-dropzone`)).toHaveTextContent(
+            'Dateien oder einen Ordner hier ablegen, um sie anzuhängen',
+        );
+    });
+
     it('attaches dropped files and shows the drop hint while dragging', async () => {
         render(<Harness />);
         const card = screen.getByTestId(TEST_ID).parentElement as HTMLElement;

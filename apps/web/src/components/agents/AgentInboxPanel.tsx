@@ -132,7 +132,7 @@ export function AgentInboxPanel({ agentId, initialMessages }: Props) {
                                         {m.deliveryStatus ?? '—'}
                                         {m.status ? (
                                             <span
-                                                className="ml-2 rounded bg-muted px-1.5 py-0.5 text-xs"
+                                                className="ms-2 rounded bg-muted px-1.5 py-0.5 text-xs"
                                                 data-testid={`agent-inbox-status-${m.id}`}
                                             >
                                                 {t(`drafts.status.${m.status}`)}

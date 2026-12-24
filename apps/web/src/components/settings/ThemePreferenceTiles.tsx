@@ -78,7 +78,10 @@ function WindowSketch({ palette, x }: { palette: Palette; x: number }) {
     );
 }
 
-/** A small sketch of the app in each theme; System is split, light over dark. */
+/**
+ * A small sketch of the app in each theme; System is split, light over dark. It is turned in
+ * Arabic and Hebrew, where the sidebar is on the right.
+ */
 export function ThemePreview({
     preference,
     className,
@@ -92,7 +95,7 @@ export function ThemePreview({
             aria-hidden="true"
             focusable="false"
             viewBox="0 0 120 72"
-            className={className}
+            className={cn('rtl:-scale-x-100', className)}
             data-testid={`theme-preview-${preference}`}
         >
             {preference === 'system' ? (
@@ -154,7 +157,7 @@ export function ThemePreferenceTiles() {
                             {isPicked && (
                                 <span
                                     aria-hidden="true"
-                                    className="absolute bottom-1.5 left-1.5 inline-flex size-4 items-center justify-center rounded-full bg-primary text-white"
+                                    className="absolute bottom-1.5 start-1.5 inline-flex size-4 items-center justify-center rounded-full bg-primary text-white"
                                 >
                                     <Check className="size-3" strokeWidth={2.5} />
                                 </span>

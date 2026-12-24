@@ -208,7 +208,7 @@ export function TaskRunControls({
                     {run.taskId && (
                         <Link
                             href={buildDecisionsHref({ tab: 'open', taskId: run.taskId })}
-                            className="mt-2 ml-4 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                            className="mt-2 ms-4 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                             data-testid="task-run-all-decisions-link"
                         >
                             {t('allDecisions')}

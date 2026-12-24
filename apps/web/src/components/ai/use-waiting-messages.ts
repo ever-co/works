@@ -2,7 +2,11 @@
 
 import { useCallback, useRef, useState } from 'react';
 import type { UIMessage } from '@ai-sdk/react';
-import { formatAttachmentsBlock, type ChatAttachmentRef } from '@/lib/ai/attachments';
+import {
+    formatAttachmentsBlock,
+    splitAttachmentsBlock,
+    type ChatAttachmentRef,
+} from '@/lib/ai/attachments';
 
 export interface UnsentMessage {
     readonly text: string;
@@ -17,6 +21,12 @@ export interface OutgoingMessage extends UnsentMessage {
 export function toUserMessage({ id, text, attachments }: OutgoingMessage): UIMessage {
     const body = text + formatAttachmentsBlock(attachments);
     return { id, role: 'user', parts: [{ type: 'text', text: body }] };
+}
+
+/** What the person wrote. A prompt from another page brings its files inside the text. */
+export function writtenMessage(message: OutgoingMessage): UnsentMessage {
+    const { text, attachments } = splitAttachmentsBlock(message.text);
+    return { text, attachments: [...attachments, ...message.attachments] };
 }
 
 function together(earlier: UnsentMessage | null, later: UnsentMessage): UnsentMessage {
@@ -61,7 +71,7 @@ export function useWaitingMessages() {
     const giveBack = useCallback(
         (message: OutgoingMessage): boolean => {
             const wasWaiting = release(message);
-            if (wasWaiting) setUnsent((earlier) => together(earlier, message));
+            if (wasWaiting) setUnsent((earlier) => together(earlier, writtenMessage(message)));
             return wasWaiting;
         },
         [release],
