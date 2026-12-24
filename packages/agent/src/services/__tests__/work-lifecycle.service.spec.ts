@@ -1104,7 +1104,7 @@ describe('WorkLifecycleService', () => {
 
             await expect(
                 service.switchWebsiteTemplate(work.id, 'minimal', user),
-            ).rejects.toMatchObject({ response: { code: 'website_repository_not_owned' } });
+            ).rejects.toMatchObject({ response: { code: 'website_repository_taken' } });
 
             expect(gitFacade.repositoryExists).not.toHaveBeenCalled();
             expect(websiteGenerator.initialize).not.toHaveBeenCalled();
@@ -1128,6 +1128,7 @@ describe('WorkLifecycleService', () => {
             ).rejects.toMatchObject({
                 response: {
                     code: 'website_repository_check_failed',
+                    repository: 'ever-works/test-work-website',
                     message:
                         'Whether website repository ever-works/test-work-website still exists could not be checked (HTTP 503), so the template was not switched. Try it again in a few minutes.',
                 },

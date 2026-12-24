@@ -130,6 +130,7 @@ import {
     decideWebsiteRepositoryDeletion,
     failureCode,
     hasWebsiteRepositoryReservation,
+    websiteRepositoryRefusal,
     type WebsiteRepositoryDeletionDecision,
     type WebsiteRepositoryOwnershipReads,
 } from '@src/works/website-repository-ownership';
@@ -640,11 +641,13 @@ export class WorkLifecycleService {
             });
             return !exists;
         } catch (checkError) {
-            throw new ServiceUnavailableException({
-                status: 'error',
-                code: 'website_repository_check_failed',
-                message: `Whether website repository ${owner}/${repo} still exists could not be checked (${failureCode(checkError)}), so the template was not switched. Try it again in a few minutes.`,
-            });
+            throw new ServiceUnavailableException(
+                websiteRepositoryRefusal(
+                    'website_repository_check_failed',
+                    `${owner}/${repo}`,
+                    `Whether website repository ${owner}/${repo} still exists could not be checked (${failureCode(checkError)}), so the template was not switched. Try it again in a few minutes.`,
+                ),
+            );
         }
     }
 

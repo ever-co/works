@@ -307,7 +307,7 @@ function providerError(status: number, message: string): Error {
                 ),
             ).rejects.toMatchObject({
                 response: {
-                    code: 'website_repository_not_owned',
+                    code: 'website_repository_taken',
                     message: expect.stringContaining(
                         'Rename or move that repository on GitHub, or create this Work again under another name',
                     ),

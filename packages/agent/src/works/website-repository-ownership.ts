@@ -1,5 +1,6 @@
 import { ConflictException, ServiceUnavailableException } from '@nestjs/common';
 import type { GitRepositoryIdentity } from '@ever-works/plugin';
+import type { WebsiteRepositoryRefusalCode } from '@ever-works/contracts/api';
 
 /**
  * Website repository ownership — may this Work delete, or reuse, the website repository its
@@ -404,16 +405,27 @@ function unprovenReuse(
     };
 }
 
+/** The answer of every refusal to write to a website repository: code, full name, sentence. */
+export function websiteRepositoryRefusal(
+    code: WebsiteRepositoryRefusalCode,
+    fullName: string,
+    message: string,
+) {
+    return { status: 'error', code, repository: fullName, message };
+}
+
 /** The 409 a refused reuse answers; nothing was pushed to the repository. */
 export function websiteRepositoryNotOwnedError(
     fullName: string,
     reason: string,
 ): ConflictException {
-    return new ConflictException({
-        status: 'error',
-        code: 'website_repository_not_owned',
-        message: `Website repository ${fullName} is not this Work's, so nothing was written to it: ${reason}.`,
-    });
+    return new ConflictException(
+        websiteRepositoryRefusal(
+            'website_repository_not_owned',
+            fullName,
+            `Website repository ${fullName} is not this Work's, so nothing was written to it: ${reason}.`,
+        ),
+    );
 }
 
 /**
@@ -421,20 +433,24 @@ export function websiteRepositoryNotOwnedError(
  * the two ways out, since the person can act on neither from the run itself.
  */
 export function websiteRepositoryTakenError(fullName: string): ConflictException {
-    return new ConflictException({
-        status: 'error',
-        code: 'website_repository_not_owned',
-        message: `Website repository ${fullName} already exists and holds nothing made for this Work, so nothing was written to it. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.`,
-    });
+    return new ConflictException(
+        websiteRepositoryRefusal(
+            'website_repository_taken',
+            fullName,
+            `Website repository ${fullName} already exists and holds nothing made for this Work, so nothing was written to it. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.`,
+        ),
+    );
 }
 
 /** The 409 for the website of another Work too; nothing was pushed to the repository. */
 export function websiteRepositorySharedError(fullName: string): ConflictException {
-    return new ConflictException({
-        status: 'error',
-        code: 'website_repository_not_owned',
-        message: `Website repository ${fullName} is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.`,
-    });
+    return new ConflictException(
+        websiteRepositoryRefusal(
+            'website_repository_shared',
+            fullName,
+            `Website repository ${fullName} is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.`,
+        ),
+    );
 }
 
 /**
@@ -445,11 +461,13 @@ export function websiteRepositoryCheckFailedError(
     fullName: string,
     error: unknown,
 ): ServiceUnavailableException {
-    return new ServiceUnavailableException({
-        status: 'error',
-        code: 'website_repository_check_failed',
-        message: `Whether website repository ${fullName} belongs to this Work could not be checked (${failureCode(error)}), so nothing was written to it. Run it again in a few minutes.`,
-    });
+    return new ServiceUnavailableException(
+        websiteRepositoryRefusal(
+            'website_repository_check_failed',
+            fullName,
+            `Whether website repository ${fullName} belongs to this Work could not be checked (${failureCode(error)}), so nothing was written to it. Run it again in a few minutes.`,
+        ),
+    );
 }
 
 function sameIdentity(

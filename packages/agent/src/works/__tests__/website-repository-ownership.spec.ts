@@ -436,7 +436,8 @@ describe('the refusals a found repository answers', () => {
         expect(error).toBeInstanceOf(ConflictException);
         expect(error.getResponse()).toEqual({
             status: 'error',
-            code: 'website_repository_not_owned',
+            code: 'website_repository_taken',
+            repository: 'mara/bakery-website',
             message:
                 'Website repository mara/bakery-website already exists and holds nothing made for this Work, so nothing was written to it. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.',
         });
@@ -445,7 +446,8 @@ describe('the refusals a found repository answers', () => {
     it('names the repository and the ways out when it is the website of another Work too', () => {
         expect(websiteRepositorySharedError('mara/bakery-website').getResponse()).toEqual({
             status: 'error',
-            code: 'website_repository_not_owned',
+            code: 'website_repository_shared',
+            repository: 'mara/bakery-website',
             message:
                 'Website repository mara/bakery-website is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.',
         });
@@ -459,6 +461,10 @@ describe('the refusals a found repository answers', () => {
         const error = websiteRepositoryCheckFailedError('mara/bakery-website', failure);
 
         expect(error.getStatus()).toBe(503);
+        expect(error.getResponse()).toMatchObject({
+            code: 'website_repository_check_failed',
+            repository: 'mara/bakery-website',
+        });
         const message = (error.getResponse() as { message: string }).message;
         expect(message).toBe(
             'Whether website repository mara/bakery-website belongs to this Work could not be checked (HTTP 429), so nothing was written to it. Run it again in a few minutes.',
@@ -497,6 +503,7 @@ describe('record helpers', () => {
         expect(error).toBeInstanceOf(ConflictException);
         expect(error.getResponse()).toMatchObject({
             code: 'website_repository_not_owned',
+            repository: `${ORG}/tools-website`,
             message: expect.stringContaining(`${ORG}/tools-website is not this Work's`),
         });
     });

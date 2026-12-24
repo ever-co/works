@@ -120,7 +120,8 @@ describe("WebsiteUpdateService.updateRepository, the Work's own website reposito
 
         await expect(service.updateRepository(work as any, user)).rejects.toMatchObject({
             response: {
-                code: 'website_repository_not_owned',
+                code: 'website_repository_taken',
+                repository: `${ORG}/bakery-website`,
                 message: `Website repository ${ORG}/bakery-website already exists and holds nothing made for this Work, so nothing was written to it. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.`,
             },
         });
@@ -139,7 +140,8 @@ describe("WebsiteUpdateService.updateRepository, the Work's own website reposito
 
         await expect(service.updateRepository(work as any, user)).rejects.toMatchObject({
             response: {
-                code: 'website_repository_not_owned',
+                code: 'website_repository_shared',
+                repository: `${ORG}/bakery-website`,
                 message: `Website repository ${ORG}/bakery-website is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.`,
             },
         });
@@ -255,7 +257,7 @@ describe("WebsiteUpdateService.updateRepository, the Work's own website reposito
 
             await expect(
                 service.updateRepository(work as any, user, switchedFrom('retired-template')),
-            ).rejects.toMatchObject({ response: { code: 'website_repository_not_owned' } });
+            ).rejects.toMatchObject({ response: { code: 'website_repository_taken' } });
             expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
         });
 
@@ -265,7 +267,7 @@ describe("WebsiteUpdateService.updateRepository, the Work's own website reposito
             });
 
             await expect(service.updateRepository(work as any, user)).rejects.toMatchObject({
-                response: { code: 'website_repository_not_owned' },
+                response: { code: 'website_repository_taken' },
             });
             expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
         });

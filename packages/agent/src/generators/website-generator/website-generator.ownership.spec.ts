@@ -240,7 +240,7 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
                 WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE,
             ),
         ).rejects.toMatchObject({
-            response: expect.objectContaining({ code: 'website_repository_not_owned' }),
+            response: expect.objectContaining({ code: 'website_repository_shared' }),
         });
         expect(gitFacade.push).not.toHaveBeenCalled();
         expect(branchSync.syncFromTemplate).not.toHaveBeenCalled();
@@ -515,7 +515,7 @@ describe('WebsiteGeneratorService — website repository ownership at creation',
             ),
         ).rejects.toMatchObject({
             response: {
-                code: 'website_repository_not_owned',
+                code: 'website_repository_taken',
                 message: expect.stringContaining(
                     `Website repository ${ORG}/tools-website already exists and holds nothing made for this Work`,
                 ),
