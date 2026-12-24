@@ -307,8 +307,9 @@ function ScheduleFormContent({
         });
 
     const toggleAutomation = () => {
-        const numbers = readNumbers();
-        if (!numbers) return;
+        const isStarting = !form.enable;
+        // Stopping ends paid runs, so it does not wait for a readable limit
+        if (isStarting && !readNumbers()) return;
         updateForm({ enable: !form.enable });
         // Auto-save the toggle immediately
         startSaving(async () => {
@@ -320,7 +321,7 @@ function ScheduleFormContent({
                 runImmediately: !form.enable,
                 cadence: form.cadence,
                 billingMode: form.billingMode,
-                maxFailureBeforePause: numbers.maxFailures,
+                maxFailureBeforePause: failureLimit(),
                 alwaysCreatePullRequest: form.alwaysCreatePullRequest,
                 providerOverrides,
             });

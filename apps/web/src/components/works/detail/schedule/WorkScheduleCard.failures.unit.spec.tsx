@@ -37,10 +37,10 @@ const SCHEDULE = {
 const text = (key: string) => rawText('de', `dashboard.workDetail.schedule.card.${key}`);
 const button = (key: string) => screen.getByRole('button', { name: text(`actions.${key}`) });
 
-function typeFailures(typed: string) {
+function typeFailures(typed: string, schedule = SCHEDULE) {
     render(
         <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
-            <WorkScheduleCard schedule={SCHEDULE} />
+            <WorkScheduleCard schedule={schedule} />
         </NextIntlClientProvider>,
     );
     const field = screen.getByDisplayValue('3');
@@ -72,13 +72,33 @@ describe('WorkScheduleCard, the failures before a pause', () => {
         );
     });
 
-    it.each(['1,5', ''])('changes nothing while the field holds "%s"', (typed) => {
+    it.each(['1,5', ''])('saves nothing while the field holds "%s"', (typed) => {
         expect(typeFailures(typed)).toHaveDisplayValue(typed);
         expect(screen.getByText('0/3')).toBeInTheDocument();
         fireEvent.click(button('save'));
+
+        expect(toast.error).toHaveBeenCalledTimes(1);
+        expect(updateWorkSchedule).not.toHaveBeenCalled();
+    });
+
+    it.each(['1,5', ''])('stops with the saved limit while the field holds "%s"', async (typed) => {
+        typeFailures(typed);
         fireEvent.click(screen.getByTitle(text('actions.stopAutomation')));
 
-        expect(toast.error).toHaveBeenCalledTimes(2);
+        await waitFor(() =>
+            expect(updateWorkSchedule).toHaveBeenCalledWith(
+                'work-1',
+                expect.objectContaining({ enable: false, maxFailureBeforePause: 3 }),
+            ),
+        );
+        expect(toast.error).not.toHaveBeenCalled();
+    });
+
+    it('does not start while the field holds no whole number', () => {
+        typeFailures('1,5', { ...SCHEDULE, status: WorkScheduleStatus.DISABLED });
+        fireEvent.click(screen.getByTitle(text('actions.startAutomation')));
+
+        expect(toast.error).toHaveBeenCalledTimes(1);
         expect(updateWorkSchedule).not.toHaveBeenCalled();
     });
 });
