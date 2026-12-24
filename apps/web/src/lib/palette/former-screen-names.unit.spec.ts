@@ -1,4 +1,4 @@
-import { createTranslator, type AbstractIntlMessages } from 'next-intl';
+import { createTranslator } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import { localeMessages, localeNames } from '@/lib/__tests__/locale-messages';
 import { screensFor } from '@/components/command-palette/registry/screens';
@@ -42,13 +42,16 @@ function screenTitle(locale: string, screenId: string): string {
     return screen?.title(translator as unknown as PaletteTranslator) ?? '';
 }
 
-function textsOf(messages: AbstractIntlMessages, prefix = ''): [string, string][] {
+function textsOf(messages: object, prefix = ''): [string, string][] {
     return Object.entries(messages).flatMap(([key, value]) => {
         const path = `${prefix}${key}`;
         if (typeof value === 'string') {
             return [[path, value] as [string, string]];
         }
-        return textsOf(value as AbstractIntlMessages, `${path}.`);
+        if (typeof value !== 'object' || value === null) {
+            return [];
+        }
+        return textsOf(value, `${path}.`);
     });
 }
 
