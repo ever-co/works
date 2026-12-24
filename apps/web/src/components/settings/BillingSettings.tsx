@@ -113,6 +113,9 @@ const LEDGER_PAGE_SIZE = 10;
 /** The API's seat cap (`SetSeatsDto`, `@Max(10_000)` in apps/api/src/billing/dto/seats.dto.ts). */
 const MAX_SEATS = 10_000;
 
+/** The API's limit (`UpdateAutoRechargeDto`, `@Max(1_000_000)` in apps/api/src/billing/dto/billing.dto.ts). */
+const MAX_AUTO_RECHARGE_THRESHOLD = 1_000_000;
+
 const FIELD_STYLE =
     'rounded-md border-border dark:border-border-dark bg-transparent dark:bg-transparent px-3 py-1.5 pe-8 rtl:pr-3 text-xs';
 
@@ -1268,11 +1271,12 @@ export function BillingSettings({
                                 {t('autoRecharge.description')}
                             </label>
                             <div className="flex flex-wrap items-center gap-2">
-                                <div className="w-32">
+                                <div className="w-48">
                                     <NumberInput
                                         value={autoRechargeThreshold}
                                         onChange={setAutoRechargeThreshold}
                                         min={0}
+                                        max={MAX_AUTO_RECHARGE_THRESHOLD}
                                         isWhole
                                         staysInside
                                         placeholder={t('autoRecharge.thresholdPlaceholder')}
@@ -1281,6 +1285,12 @@ export function BillingSettings({
                                         className={cn(FIELD_STYLE, 'disabled:opacity-50')}
                                     />
                                 </div>
+                                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                    {t('payg.capRange', {
+                                        min: countText(0),
+                                        max: countText(MAX_AUTO_RECHARGE_THRESHOLD),
+                                    })}
+                                </p>
                                 <Select
                                     value={autoRechargePackId}
                                     onValueChange={(value: string) => setAutoRechargePackId(value)}
