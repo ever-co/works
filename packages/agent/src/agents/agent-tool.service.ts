@@ -21,6 +21,11 @@ import {
     SKILL_FILE_CONTENT_READER,
     type SkillFileContentReader,
 } from './agent-tools-skill-file';
+import {
+    createGetKbDocumentTool,
+    KB_DOCUMENT_READER,
+    type KbDocumentReader,
+} from './agent-tools-kb-document';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import {
     AGENT_GIT_FACADE,
@@ -226,7 +231,7 @@ export interface AgentToolDescriptor<TArgs = unknown, TResult = unknown> {
  *   - createSubAgent        (Phase 16.8 — sub-Agents always in DRAFT,
  *                            permissions all false)
  *   - getActivity           (Phase 16.9 — placeholder hook)
- *   - getKbDocument         (Phase 16.9 — placeholder hook)
+ *   - getKbDocument         (documents of the Agent's own Work)
  *
  * createTask / commentOnTask / transitionTask / commitToRepo /
  * openPullRequest + the plugin pass-throughs (searchWeb /
@@ -323,6 +328,10 @@ export class AgentToolService {
         @Optional()
         @Inject(SKILL_FILE_CONTENT_READER)
         private readonly skillFileReader?: SkillFileContentReader,
+        // Bound API-side. Unbound: getKbDocument says that nothing was read.
+        @Optional()
+        @Inject(KB_DOCUMENT_READER)
+        private readonly kbDocumentReader?: KbDocumentReader,
     ) {}
 
     /**
@@ -513,11 +522,15 @@ export class AgentToolService {
             tools.push(this.buildNotifyChannelTool(agent));
         }
 
-        // getActivity + getKbDocument — placeholders that document the
-        // surface; real implementations land alongside the activity
-        // log + KB document read surfaces wiring into this package.
+        // getActivity — a placeholder that documents the surface; the real
+        // implementation lands alongside the activity log read surface.
         tools.push(this.buildGetActivityTool(agent));
-        tools.push(this.buildGetKbDocumentTool(agent));
+        tools.push(
+            createGetKbDocumentTool(this.kbDocumentReader, {
+                workId: agent.workId,
+                userId: agent.userId,
+            }) as AgentToolDescriptor,
+        );
 
         // Domain chat tools — the per-entity surfaces the program's DoD
         // requires every new entity to ship with. Appended LAST so the
@@ -2387,36 +2400,6 @@ export class AgentToolService {
                 // package can call without a circular import.
                 void agent;
                 return { entries: [] };
-            },
-        };
-    }
-
-    private buildGetKbDocumentTool(
-        agent: Agent,
-    ): AgentToolDescriptor<{ slug: string }, { slug: string; body: string }> {
-        return {
-            name: 'getKbDocument',
-            description:
-                'Fetch the full body of a KB document by slug from a Mission/Work/Idea you have access to. Errors when the slug is not reachable from this Agent.',
-            parameters: {
-                type: 'object',
-                properties: {
-                    slug: {
-                        type: 'string',
-                        description: 'KB document slug (lowercase-with-hyphens).',
-                    },
-                },
-                required: ['slug'],
-            },
-            invoke: async (args) => {
-                void agent;
-                if (!args?.slug) return { error: 'slug is required' };
-                // Phase 16 v1 — placeholder. Wires once KB read surface
-                // is reachable from this package (mirror approach for the
-                // scope filter is the same as getActivity).
-                return {
-                    error: `getKbDocument: not yet available in v1 — slug ${args.slug} unreachable.`,
-                };
             },
         };
     }
