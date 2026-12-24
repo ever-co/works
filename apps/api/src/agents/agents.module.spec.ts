@@ -43,6 +43,7 @@ jest.mock('@ever-works/agent/agents', () => ({
     SKILL_FILE_CONTENT_READER: 'SKILL_FILE_CONTENT_READER',
     KB_DOCUMENT_READER: 'KB_DOCUMENT_READER',
     RUN_TASK_READER: 'RUN_TASK_READER',
+    WORK_ACTIVITY_READER: 'WORK_ACTIVITY_READER',
     // Panic controls (EW-778) — the global stop flag seam.
     RUN_KILL_SWITCH: 'RUN_KILL_SWITCH',
 }));
@@ -212,6 +213,7 @@ import 'reflect-metadata';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AgentsModule } from './agents.module';
+import { WorkActivityReaderService } from './work-activity-reader.service';
 import { EventIngestModule, IngestedEventRepository } from '@ever-works/agent/ingest';
 import { DigestModule, DigestService } from '@ever-works/agent/digest';
 import { MeetingsModule, MeetingRepository } from '@ever-works/agent/meetings';
@@ -518,6 +520,15 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
             useExisting: TaskRepository,
         });
         expect(meta('exports')).toContain('RUN_TASK_READER');
+    });
+
+    it('binds + exports WORK_ACTIVITY_READER, without which getActivity reads nothing', () => {
+        expect(meta('providers')).toContain(WorkActivityReaderService);
+        expect(meta('providers')).toContainEqual({
+            provide: 'WORK_ACTIVITY_READER',
+            useExisting: WorkActivityReaderService,
+        });
+        expect(meta('exports')).toContain('WORK_ACTIVITY_READER');
     });
 
     /**
