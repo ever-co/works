@@ -1,4 +1,4 @@
-import { syncWorkFolders } from '../sync-work-folders';
+import { ownerFolderName, syncWorkFolders } from '../sync-work-folders';
 
 describe('syncWorkFolders', () => {
     const personal = { slug: 'garden-tools', owner: 'octocat' };
@@ -73,6 +73,64 @@ describe('syncWorkFolders', () => {
 
         expect(syncWorkFolders([ownerless, club], () => 'garden-club')).toEqual([
             ['works-by-owner', '_', 'garden-tools'],
+            ['works', 'garden-tools'],
+        ]);
+    });
+});
+
+describe('ownerFolderName', () => {
+    it('keeps an owner of small letters, digits and dashes as it is', () => {
+        expect(ownerFolderName('garden-club-2')).toBe('garden-club-2');
+    });
+
+    it('gives each owner its own folder, also on a disk that does not tell capitals apart', () => {
+        const names = ['nadia.k', 'nadia k', 'Nadia.K', 'nadia_k', 'nadia-k', 'Nadia-K'].map(
+            ownerFolderName,
+        );
+
+        expect(names).toEqual([
+            'nadia__2e_k',
+            'nadia__20_k',
+            '_nadia__2e__k',
+            'nadia__5f_k',
+            'nadia-k',
+            '_nadia-_k',
+        ]);
+        expect(new Set(names.map((name) => name.toLowerCase())).size).toBe(names.length);
+        for (const name of names) {
+            expect(name).toMatch(/^[a-z0-9_-]+$/);
+        }
+    });
+
+    it('answers a short digest of the same form for a very long owner', () => {
+        const long = 'Ä'.repeat(60);
+
+        expect(ownerFolderName(long)).toMatch(/^__-[0-9a-f]{64}$/);
+        expect(ownerFolderName(long)).toBe(ownerFolderName(long));
+        expect(ownerFolderName(long)).not.toBe(ownerFolderName(`${long}b`));
+    });
+});
+
+describe('syncWorkFolders, owners written with other capitals', () => {
+    const lower = { slug: 'garden-tools', owner: 'nadia.k' };
+    const capitals = { slug: 'garden-tools', owner: 'Nadia.K' };
+
+    it('chooses the same Work whatever the order of the export', () => {
+        const noEarlierFolder = () => null;
+
+        expect(syncWorkFolders([lower, capitals], noEarlierFolder)).toEqual([
+            ['works-by-owner', 'nadia__2e_k', 'garden-tools'],
+            ['works', 'garden-tools'],
+        ]);
+        expect(syncWorkFolders([capitals, lower], noEarlierFolder)).toEqual([
+            ['works', 'garden-tools'],
+            ['works-by-owner', 'nadia__2e_k', 'garden-tools'],
+        ]);
+    });
+
+    it('leaves the folder of the name to the owner written as the earlier sync wrote it', () => {
+        expect(syncWorkFolders([capitals, lower], () => 'nadia.k')).toEqual([
+            ['works-by-owner', '_nadia__2e__k', 'garden-tools'],
             ['works', 'garden-tools'],
         ]);
     });

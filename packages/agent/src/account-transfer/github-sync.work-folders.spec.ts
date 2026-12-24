@@ -219,4 +219,29 @@ describe('GitHubSyncService, two Works with one short name', () => {
         expect(club?.name).toBe('Club garden tools');
         expect(club?.tags).toEqual([{ id: 'shade', name: 'Shade' }]);
     });
+
+    it('gives every owner its own folder, the same on every sync', async () => {
+        const owners = ['nadia.k', 'nadia k', 'Nadia.K'];
+        const works = owners.map((owner) =>
+            work(owner, { items: [{ slug: `item-of-${owner}`, name: owner }] }),
+        );
+        const { push, pull } = makeFolderSync(repoDir);
+
+        await push({ works });
+        await push({ works: [...works].reverse() });
+
+        const restored = (await pull()).data.works;
+        expect(restoredOwners(restored)).toEqual([...owners].sort());
+        for (const owner of owners) {
+            const own = restored.find((candidate) => candidate.owner === owner);
+            expect(own?.items).toEqual([{ slug: `item-of-${owner}`, name: owner }]);
+        }
+        expect(readRepoFile('works', 'garden-tools', 'config.json').owner).toBe('nadia k');
+        expect(hasFolder('works-by-owner', 'nadia__2e_k', 'garden-tools', 'config.json')).toBe(
+            true,
+        );
+        expect(hasFolder('works-by-owner', '_nadia__2e__k', 'garden-tools', 'config.json')).toBe(
+            true,
+        );
+    });
 });
