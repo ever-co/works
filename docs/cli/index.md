@@ -43,7 +43,7 @@ Or run it directly via npx:
 npx ever-works-cli <command>
 ```
 
-With pnpm, name the command as well: `pnpm --package=ever-works-cli dlx works <command>`.
+With pnpm: `pnpm dlx ever-works-cli <command>`.
 
 Confirm the install with `works --version`, which prints the version of the installed package.
 
@@ -75,7 +75,7 @@ Commands:
   kb                  Knowledge Base commands (list, get, upload, lock, unlock)
   help [command]      display help for command
 
-`ever-works ...` does the same, and so does `ever works ...` with the Ever CLI installed.
+`ever-works ...` does the same.
 ```
 
 Running `works` with no arguments prints the same help on stdout and exits `0`, like `works --help`. Running `works work` with no subcommand prints that group's own menu of thirteen commands and exits `0`; the other groups (`auth`, `plugins agent-plugins`, `fleet` and its families, `kb`) print their help and exit `1`. Every group accepts `--help`, and so does every subcommand: `works kb upload --help`.
