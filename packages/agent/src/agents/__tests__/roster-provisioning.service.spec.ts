@@ -48,11 +48,24 @@ function seatError(): Error {
     return error;
 }
 
+interface LaneHolderRow {
+    id: string;
+    name: string;
+    lane: string;
+    status: AgentStatus;
+    organizationId: string | null;
+}
+
+/** The refusal the agents service gives for a taken name and for a filled lane alike. */
+function takenName(name: string): ConflictException {
+    return new ConflictException(`An Agent named "${name}" already exists in this scope.`);
+}
+
 interface Harness {
     service: RosterProvisioningService;
     templates: { createFromTemplate: jest.Mock };
     agents: { update: jest.Mock; resume: jest.Mock };
-    agentRepository: { findByUserAndLanes: jest.Mock };
+    agentRepository: { findByUserAndLanes: jest.Mock; findLaneHolder: jest.Mock };
     collaborators: { upsert: jest.Mock };
     checklists: { patch: jest.Mock; findStoredProvisioning: jest.Mock };
     skillBinder: { attach: jest.Mock };
@@ -62,6 +75,8 @@ function harness(
     options: {
         created?: (slug: string, name: string) => Promise<{ id: string; name: string }>;
         held?: Array<{ id: string; lane: string; status?: AgentStatus }>;
+        /** What holds each lane in any workspace, as the unique index sees it. */
+        laneHolders?: Record<string, LaneHolderRow>;
         withSkillBinder?: boolean;
     } = {},
 ): Harness {
@@ -86,6 +101,9 @@ function harness(
                 lane: row.lane,
                 status: row.status ?? AgentStatus.ACTIVE,
             })),
+        ),
+        findLaneHolder: jest.fn(
+            async (_userId: string, lane: string) => options.laneHolders?.[lane] ?? null,
         ),
     };
     const collaborators = { upsert: jest.fn(async () => ({})) };
@@ -253,6 +271,95 @@ describe('RosterProvisioningService.execute', () => {
         expect(research?.failureReason).toBe('nameUnavailable');
         // The rest of the roster is unaffected.
         expect(record.lanes.find((lane) => lane.laneKey === 'content')?.outcome).toBe('created');
+    });
+
+    it('names the Agent of another workspace that fills the lane instead of trying other names', async () => {
+        const h = harness({
+            created: async (_slug, name) => {
+                if (name.startsWith('Research')) throw takenName(name);
+                return { id: `agent-${name}`, name };
+            },
+            laneHolders: {
+                research: {
+                    id: 'agent-personal-research',
+                    name: 'Research',
+                    lane: 'research',
+                    status: AgentStatus.ACTIVE,
+                    organizationId: null,
+                },
+            },
+        });
+
+        const record = await h.service.execute(input({ organizationId: 'org-garden-club' }));
+
+        const research = record.lanes.find((lane) => lane.laneKey === 'research');
+        expect(research?.outcome).toBe('failed');
+        expect(research?.failureReason).toBe('filledInOtherWorkspace');
+        expect(research?.filledBy).toEqual({
+            agentId: 'agent-personal-research',
+            name: 'Research',
+            organizationId: null,
+        });
+        const researchAttempts = h.templates.createFromTemplate.mock.calls.filter(
+            (call) => call[1] === 'lead-researcher',
+        );
+        expect(researchAttempts).toHaveLength(1);
+        expect(record.state).toBe('partial');
+    });
+
+    it('names the archived Agent that fills the lane', async () => {
+        const h = harness({
+            created: async (_slug, name) => {
+                if (name.startsWith('Content')) throw takenName(name);
+                return { id: `agent-${name}`, name };
+            },
+            laneHolders: {
+                content: {
+                    id: 'agent-archived-content',
+                    name: 'Content',
+                    lane: 'content',
+                    status: AgentStatus.ARCHIVED,
+                    organizationId: null,
+                },
+            },
+        });
+
+        const record = await h.service.execute(input());
+
+        const content = record.lanes.find((lane) => lane.laneKey === 'content');
+        expect(content?.outcome).toBe('failed');
+        expect(content?.failureReason).toBe('filledByArchivedAgent');
+        expect(content?.filledBy).toEqual({
+            agentId: 'agent-archived-content',
+            name: 'Content',
+            organizationId: null,
+        });
+    });
+
+    it('counts the lane as done when a run beside this one filled it in the same workspace', async () => {
+        const h = harness({
+            created: async (_slug, name) => {
+                if (name.startsWith('Research')) throw takenName(name);
+                return { id: `agent-${name}`, name };
+            },
+            laneHolders: {
+                research: {
+                    id: 'agent-research-from-other-run',
+                    name: 'Research',
+                    lane: 'research',
+                    status: AgentStatus.ACTIVE,
+                    organizationId: 'org-garden-club',
+                },
+            },
+        });
+
+        const record = await h.service.execute(input({ organizationId: 'org-garden-club' }));
+
+        const research = record.lanes.find((lane) => lane.laneKey === 'research');
+        expect(research?.outcome).toBe('reused');
+        expect(research?.agentId).toBe('agent-research-from-other-run');
+        expect(research?.filledBy ?? null).toBeNull();
+        expect(record.state).toBe('ready');
     });
 
     it('skips the current and every remaining lane when the plan runs out of seats', async () => {
