@@ -1717,7 +1717,7 @@ export class WorksController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
         summary: 'Update item',
-        description: 'Update item metadata (featured status, display order)',
+        description: 'Update item metadata (featured status, display order, tags)',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item updated successfully' })
