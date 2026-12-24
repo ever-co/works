@@ -13,6 +13,7 @@ import { assertCreatedRepositoryTarget } from '../../utils/git-repository.utils'
 import { withOwnCheckouts } from '../../utils/own-checkout.utils';
 import { throwIfGenerationCancelled } from '../../utils/generation-cancellation.utils';
 import { WebsiteTemplateResolverService } from './website-template-resolver.service';
+import { WebsiteUpdateService } from './website-update.service';
 import { assertNotAppWorkTemplateTarget } from '../../works/repository-work-guard';
 import {
     SiteContentWebsiteRendererService,
@@ -76,6 +77,10 @@ export class WebsiteGeneratorService {
         // last for the same positional constructions; unbound, nothing is recorded and no other
         // Work is seen (a found repository is then reused as before).
         @Optional() private readonly workRepository?: WorkRepository,
+        // The documented update path a later run takes when "Update automatically" is on.
+        // @Optional() and appended last for the same positional constructions; unbound, a later
+        // run leaves the website repository as it is.
+        @Optional() private readonly websiteUpdate?: WebsiteUpdateService,
     ) {}
 
     private async waitForTargetRepository(
@@ -533,9 +538,11 @@ export class WebsiteGeneratorService {
     /**
      * A later run on a website repository that already holds branches. The full setup would
      * force-push the template over `main`, `stage` and `develop` and delete every other branch,
-     * so it never runs here: nothing is pushed over the repository, only a template branch it
-     * lacks is added (a first run that stopped half way). A content kind's posts are still
-     * rendered, on top of what the repository holds.
+     * so it never runs here. With "Update automatically" on, the run takes the update path the
+     * person asked for (the template on those three branches, no other branch deleted); with it
+     * off, nothing is pushed over the repository: only a template branch it lacks is added (a
+     * first run that stopped half way). A content kind's posts are still rendered, on top of what
+     * the repository holds.
      */
     private async keepExistingWebsite(
         work: Work,
@@ -543,6 +550,17 @@ export class WebsiteGeneratorService {
         siteContent: PreparedSiteContent,
         options: WebsiteGenerationOptions,
     ): Promise<void> {
+        const updatesWanted = work.websiteTemplateAutoUpdate === true;
+        if (updatesWanted && this.websiteUpdate) {
+            // The update renders a content kind's posts itself, after the template.
+            await this.websiteUpdate.updateRepository(work, user);
+            return;
+        }
+        if (updatesWanted) {
+            this.logger.warn(
+                `Work ${work.id}: no website update path bound; the website repository is left as it is`,
+            );
+        }
         const added = await this.branchSyncService.addMissingFromTemplate(work, user);
         if (added.errors > 0) {
             this.logger.warn(

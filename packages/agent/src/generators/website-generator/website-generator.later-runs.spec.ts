@@ -12,6 +12,7 @@ import type { Work } from '../../entities/work.entity';
 import { BranchSyncService } from './branch-sync.service';
 import { WebsiteGeneratorService } from './website-generator.service';
 import type { WebsiteTemplateResolverService } from './website-template-resolver.service';
+import { WebsiteUpdateService } from './website-update.service';
 import {
     BareRemotes,
     hasGit,
@@ -200,7 +201,15 @@ function providerError(status: number, message: string): Error {
             resolveForWork: async () => TEMPLATE_CONFIG,
         } as unknown as WebsiteTemplateResolverService;
         const branchSync = new BranchSyncService(facade, resolver);
-        service = new WebsiteGeneratorService(facade, branchSync, resolver);
+        const update = new WebsiteUpdateService(facade, branchSync, resolver);
+        service = new WebsiteGeneratorService(
+            facade,
+            branchSync,
+            resolver,
+            undefined,
+            undefined,
+            update,
+        );
         jest.spyOn(Logger.prototype, 'log').mockImplementation(() => undefined);
         jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
         jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
@@ -245,6 +254,17 @@ function providerError(status: number, message: string): Error {
         expect(remotes.tip(WEBSITE, 'main')).toBe(before.main);
         expect(remotes.tip(WEBSITE, 'my-design')).toBe(before.myDesign);
         expect(heads(remotes, WEBSITE)).toEqual(branchesBefore);
+    });
+
+    it('updates the three branches from the template and keeps Mara’s own branch when it is on', async () => {
+        const before = await marasWebsite();
+
+        await service.initialize(bakeryWork(true), user);
+
+        expect(remotes.tip(WEBSITE, 'main')).toBe(template.main);
+        expect(remotes.tip(WEBSITE, 'stage')).toBe(template.stage);
+        expect(remotes.tip(WEBSITE, 'develop')).toBe(template.develop);
+        expect(remotes.tip(WEBSITE, 'my-design')).toBe(before.myDesign);
     });
 
     it('sets up a website the run created: the template on all three branches', async () => {
