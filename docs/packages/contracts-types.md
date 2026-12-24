@@ -286,6 +286,7 @@ interface FormFieldValidation {
 	maxLength?: number;
 	min?: number;
 	max?: number;
+	decimals?: boolean; // A number field takes decimals as well
 	pattern?: string;
 	patternMessage?: string;
 	custom?: (value: unknown) => string | undefined;

@@ -19,10 +19,11 @@ export interface MessageWithAttachments {
  * Conversation can show and reopen: the file's name, its type and the
  * owner-gated URL that opens it.
  *
- * A message stores only `{ uploadId }` — names and URLs are resolved from the
- * upload each time the message is read, never copied onto the message, so a
- * file that is no longer readable in the workspace reads back with `null`
- * details instead of a stale link. Uploads are looked up for the person who
+ * A message stores the upload id and the name the file was sent under. The type
+ * and the URL are resolved from the upload each time the message is read, never
+ * copied onto the message, so a file that is no longer readable in the workspace
+ * reads back with `null` details instead of a stale link. An older message has no
+ * name of its own and shows the upload's. Uploads are looked up for the person who
  * attached them (the message's author) inside the request's scope, one query
  * per author.
  */
@@ -95,9 +96,10 @@ function describeAttachment(
     upload: UserUpload | undefined,
 ): ConversationAttachmentView {
     if (!upload) return { uploadId: ref.uploadId, filename: null, mimeType: null, url: null };
+    const sentName = ref.filename?.trim();
     return {
         uploadId: ref.uploadId,
-        filename: upload.originalFilename ?? null,
+        filename: sentName || (upload.originalFilename ?? null),
         mimeType: upload.mimeType ?? null,
         url: uploadServeUrl(author, upload),
     };

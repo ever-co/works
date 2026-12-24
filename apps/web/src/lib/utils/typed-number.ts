@@ -146,11 +146,12 @@ function withSign(written: WrittenNumber, isNegative: boolean): WrittenNumber {
     return { kind: 'unclear', choices: [-asThousands, -asDecimals] };
 }
 
-/**
- * Reads a number that is not an amount of money: it can be negative and have any decimals. The unit
- * may stand next to it, as in `1000 users`.
- */
-export function readTypedNumber(value: string, locale: string, unit = ''): TypedNumber {
+function readSignedNumber(
+    value: string,
+    locale: string,
+    unit: string,
+    readSize: (size: string) => WrittenNumber,
+): TypedNumber {
     const isEmpty = value.trim() === '';
     if (isEmpty) return { kind: 'empty' };
 
@@ -158,22 +159,43 @@ export function readTypedNumber(value: string, locale: string, unit = ''): Typed
     const typed = withoutSigns(copied, signsOfUnit(unit, locale)).replace(UNIT_AROUND, '');
     const isNegative = MINUS_IN_FRONT.test(typed);
     const size = typed.replace(SIGN_IN_FRONT, '').replace(UNIT_AROUND, '');
-    return withSign(readWrittenNumber(size, locale, readPlainNumber, Infinity), isNegative);
+    return withSign(readSize(size), isNegative);
 }
 
 /**
- * An unclear number is clear when the field can take one of its readings only. When it can take
- * neither, the thousand is meant, which the limits of the field then refuse.
+ * Reads a number that is not an amount of money: it can be negative and have any decimals. The unit
+ * may stand next to it, as in `1000 users`.
+ */
+export function readTypedNumber(value: string, locale: string, unit = ''): TypedNumber {
+    return readSignedNumber(value, locale, unit, (size) =>
+        readWrittenNumber(size, locale, readPlainNumber, Infinity),
+    );
+}
+
+/** Reads a number without decimals: `1.000` is a thousand in every language, `1,5` is no number. */
+export function readWholeNumber(value: string, locale: string, unit = ''): TypedNumber {
+    return readSignedNumber(value, locale, unit, (size) => {
+        const withoutGrouping = size.replace(ONE_SIGN_THREE_DIGITS, '$1$2');
+        const written = readWrittenNumber(withoutGrouping, locale, readPlainNumber, Infinity);
+        const isWhole = written.kind === 'number' && Number.isInteger(written.value);
+        if (!isWhole) return { kind: 'invalid' };
+        return written;
+    });
+}
+
+/**
+ * An unclear number is the thousand when the field cannot take the small reading. When it cannot
+ * take the thousand either, its limits refuse it. A small number is never assumed: `1.000` is the
+ * usual way to write a thousand on such a page.
  */
 export function withPossibleReading(
     typed: TypedNumber,
     isPossible: (value: number) => boolean,
 ): TypedNumber {
     if (typed.kind !== 'unclear') return typed;
-    const possible = typed.choices.filter(isPossible);
-    if (possible.length === typed.choices.length) return typed;
-    const [value = typed.choices[0]] = possible;
-    return { kind: 'number', value };
+    const [asThousands, asDecimals] = typed.choices;
+    if (isPossible(asDecimals)) return typed;
+    return { kind: 'number', value: asThousands };
 }
 
 /** A number with the decimal sign of the page and without grouping: `1234`, `1,234`. */
