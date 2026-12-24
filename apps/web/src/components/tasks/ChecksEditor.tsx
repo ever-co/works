@@ -157,8 +157,8 @@ export function ChecksEditor({
                             data-testid={`${testIdPrefix}-command`}
                         />
                     </div>
-                    <div className="flex items-end justify-between gap-3">
-                        <div className="w-32">
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+                        <div className="min-w-20 max-w-32 flex-1">
                             <label className="block text-[10px] uppercase tracking-wide text-text-muted mb-1">
                                 {t('timeout')}
                             </label>

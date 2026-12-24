@@ -284,7 +284,7 @@ export function TaskChecksSection({
                         disabled={pending}
                         testIdPrefix="task-checks-editor"
                     />
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
                         <label className="flex items-center gap-2 text-xs text-text-secondary dark:text-text-secondary-dark">
                             {t('maxAttempts')}
                             <Select
