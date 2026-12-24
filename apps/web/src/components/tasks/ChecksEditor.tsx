@@ -2,11 +2,13 @@
 
 import { useTranslations } from 'next-intl';
 import { Plus, Trash2 } from 'lucide-react';
-import type { TaskAcceptanceCheck, TaskAcceptanceCheckKind } from '@ever-works/contracts';
+import type { TaskAcceptanceCheckKind } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import type { EditedAcceptanceCheck } from '@/lib/tasks/acceptance-checks-for-save.shared';
 import { slugifyCheckId } from '@/lib/works/acceptance-checks.shared';
 
 /**
@@ -22,7 +24,7 @@ import { slugifyCheckId } from '@/lib/works/acceptance-checks.shared';
 
 const CHECK_KINDS: TaskAcceptanceCheckKind[] = ['build', 'test', 'lint', 'typecheck', 'custom'];
 
-function nextCheckId(existing: TaskAcceptanceCheck[]): string {
+function nextCheckId(existing: EditedAcceptanceCheck[]): string {
     const taken = new Set(existing.map((c) => c.id));
     let n = existing.length + 1;
     while (taken.has(`check-${n}`)) n += 1;
@@ -35,15 +37,15 @@ export function ChecksEditor({
     disabled = false,
     testIdPrefix = 'checks-editor',
 }: {
-    value: TaskAcceptanceCheck[];
-    onChange: (next: TaskAcceptanceCheck[]) => void;
+    value: EditedAcceptanceCheck[];
+    onChange: (next: EditedAcceptanceCheck[]) => void;
     disabled?: boolean;
     /** Distinguishes surfaces in tests (task form vs Work settings). */
     testIdPrefix?: string;
 }) {
     const t = useTranslations('dashboard.tasksPage.checksEditor');
 
-    const patchRow = (index: number, patch: Partial<TaskAcceptanceCheck>) => {
+    const patchRow = (index: number, patch: Partial<EditedAcceptanceCheck>) => {
         onChange(value.map((row, i) => (i === index ? { ...row, ...patch } : row)));
     };
 
@@ -160,17 +162,14 @@ export function ChecksEditor({
                             <label className="block text-[10px] uppercase tracking-wide text-text-muted mb-1">
                                 {t('timeout')}
                             </label>
-                            <Input
-                                type="number"
+                            <NumberInput
                                 min={1}
                                 max={1800}
-                                value={check.timeoutSec ?? ''}
-                                onChange={(e) => {
-                                    const parsed = parseInt(e.target.value, 10);
-                                    patchRow(index, {
-                                        timeoutSec: Number.isFinite(parsed) ? parsed : undefined,
-                                    });
-                                }}
+                                isWhole
+                                value={check.timeoutSec}
+                                onChange={(timeoutSec) =>
+                                    patchRow(index, { timeoutSec: timeoutSec ?? undefined })
+                                }
                                 placeholder="600"
                                 disabled={disabled}
                                 variant="form"

@@ -20,6 +20,8 @@ import { ChecksEditor } from './ChecksEditor';
 import {
     acceptanceChecksForSave,
     acceptanceChecksSaveProblem,
+    readableChecks,
+    type EditedAcceptanceCheck,
 } from '@/lib/tasks/acceptance-checks-for-save.shared';
 import { WorkSelect } from './WorkSelect';
 import { TaskExtraReposPicker } from './TaskExtraReposPicker';
@@ -152,6 +154,7 @@ export function planningPayload(
 export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     const t = useTranslations('dashboard.tasksPage.newDialog');
     const tChecks = useTranslations('dashboard.tasksPage.checksEditor');
+    const tNumbers = useTranslations('dashboard.plugins');
     const router = useRouter();
     const searchParams = useSearchParams();
     // Tasks upgrades — workflow templates expand into a parent Task plus
@@ -181,7 +184,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
     const [preFillSource, setPreFillSource] = useState<'prompt' | 'template' | null>(null);
     // Quality gates (Wave 3 M6) — optional acceptance-checks declaration.
     const [checksOpen, setChecksOpen] = useState(false);
-    const [checks, setChecks] = useState<TaskAcceptanceCheck[]>([]);
+    const [checks, setChecks] = useState<EditedAcceptanceCheck[]>([]);
     // Multi-repo: repositories the Task spans besides its Work's (slice C, PR C2).
     const [extraRepos, setExtraRepos] = useState<TaskExtraRepo[]>([]);
     const [maxGateAttempts, setMaxGateAttempts] = useState<string>('inherit');
@@ -369,7 +372,12 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                     // count; empty declaration = inherit Work defaults. Too
                     // many checks or a too-long command: say which, instead
                     // of the API's generic 400.
-                    const checkRows = acceptanceChecksForSave(checks);
+                    const readChecks = readableChecks(checks);
+                    if (!readChecks) {
+                        setError(tNumbers('wholeNumbersNeeded', { fields: tChecks('timeout') }));
+                        return;
+                    }
+                    const checkRows = acceptanceChecksForSave(readChecks);
                     const checksProblem = acceptanceChecksSaveProblem(checkRows);
                     if (checksProblem) {
                         setError(tChecks(checksProblem.reason, { ...checksProblem }));
