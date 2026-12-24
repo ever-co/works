@@ -10,6 +10,7 @@ import {
     Res,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { shownShareOfCap } from '@ever-works/contracts';
 
 /**
  * Minimal Response surface for CSV streaming. Mirrors the convention
@@ -86,10 +87,7 @@ export class UsageController {
                       monthlyCapCents: globalBudget.monthlyCapCents,
                       allowOverage: globalBudget.allowOverage,
                       currency: globalBudget.currency,
-                      percentUsed:
-                          globalBudget.monthlyCapCents > 0
-                              ? Math.round((totalSpendCents / globalBudget.monthlyCapCents) * 100)
-                              : 0,
+                      percentUsed: shownShareOfCap(totalSpendCents, globalBudget.monthlyCapCents),
                   }
                 : null,
         };

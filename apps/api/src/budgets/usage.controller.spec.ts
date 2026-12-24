@@ -174,6 +174,26 @@ describe('UsageController.getSummary', () => {
         expect(result.globalBudget).toBeNull();
     });
 
+    it.each([
+        [9_960, 99],
+        [10_000, 100],
+        [12_550, 126],
+    ])('never answers the whole cap below it: %i cents of 10000 is %i', async (spent, shown) => {
+        const { controller } = makeDeps({
+            usageRepository: { getTotalSpendCents: jest.fn().mockResolvedValue(spent) },
+            budgetRepository: {
+                findGlobal: jest.fn().mockResolvedValue({
+                    id: 'b1',
+                    monthlyCapCents: 10_000,
+                    allowOverage: true,
+                    currency: 'usd',
+                }),
+            },
+        });
+        const result = await controller.getSummary(makeAuth(), 'work-1', 'current');
+        expect(result.globalBudget?.percentUsed).toBe(shown);
+    });
+
     it('returns percentUsed = 0 when monthlyCapCents is 0 (no division by zero)', async () => {
         const { controller } = makeDeps({
             usageRepository: { getTotalSpendCents: jest.fn().mockResolvedValue(500) },
