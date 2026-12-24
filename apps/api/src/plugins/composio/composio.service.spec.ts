@@ -35,6 +35,7 @@ jest.mock('@composio/core', () => ({
     })),
 }));
 
+import { Composio } from '@composio/core';
 import { PluginSettingsService } from '@ever-works/agent/plugins';
 import { ComposioService, type ComposioSdkLike } from './composio.service';
 
@@ -80,6 +81,23 @@ describe('ComposioService', () => {
             ],
         }).compile();
         service = module.get(ComposioService);
+    });
+
+    describe('SDK client', () => {
+        it('turns off the SDK usage reporting and its version check', async () => {
+            settingsService.getResolvedSettings.mockResolvedValue(buildResolvedSettings());
+            const sdkOwner = service as unknown as { getSdk(userId: string): Promise<unknown> };
+
+            await sdkOwner.getSdk('user-1');
+
+            expect(Composio).toHaveBeenLastCalledWith(
+                expect.objectContaining({
+                    apiKey: 'test-key',
+                    allowTracking: false,
+                    disableVersionCheck: true,
+                }),
+            );
+        });
     });
 
     describe('listToolkits — settings gating', () => {

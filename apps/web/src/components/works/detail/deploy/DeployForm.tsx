@@ -20,6 +20,7 @@ import { useWorkDetail } from '../WorkDetailContext';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { pageIntervalRefresh } from '@/lib/utils';
+import { refreshWhenServerAnswers } from '@/lib/utils/refresh-when-server-answers';
 import { TeamSelectionDialog, type DeployTeam } from './TeamSelectionDialog';
 import { DeployConfigDialog, type DeployConfigData } from './DeployConfigDialog';
 import { updateWebsiteSettings } from '@/app/actions/dashboard/works';
@@ -85,7 +86,7 @@ export function DeployForm({
 
     useEffect(() => {
         if (isDeploying) {
-            const cleanup = pageIntervalRefresh(router);
+            const cleanup = pageIntervalRefresh(router, undefined, refreshWhenServerAnswers);
             return cleanup;
         }
     }, [isDeploying, router]);

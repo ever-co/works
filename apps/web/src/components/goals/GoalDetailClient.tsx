@@ -37,6 +37,7 @@ import {
     type GoalOutcome,
     type GoalSession,
 } from '@/lib/api/goals';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { COMPARATOR_GLYPH, GoalKindBadge, OutcomeBadge, formatMetricValue } from './goal-ui';
 import { DodProgressBar, DodRollup, LoopStatusBadge, formatCents } from './goal-loop-ui';
 import { Sparkline } from './Sparkline';
@@ -203,7 +204,7 @@ export function GoalDetailClient({
                 setGoal(updated);
                 toast.success(t(`toasts.${verb}`));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.lifecycleError'));
+                toast.error(readableErrorMessage(err, t('toasts.lifecycleError')));
             }
         });
     };
@@ -224,7 +225,7 @@ export function GoalDetailClient({
                 toast.success(t(toastKey));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.loopError'));
+                toast.error(readableErrorMessage(err, t('toasts.loopError')));
             }
         });
     };
@@ -237,7 +238,7 @@ export function GoalDetailClient({
                 toast.success(t('toasts.evaluated'));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.evaluateError'));
+                toast.error(readableErrorMessage(err, t('toasts.evaluateError')));
             }
         });
     };
@@ -250,7 +251,7 @@ export function GoalDetailClient({
                 setGoal(updated);
                 toast.success(t('toasts.outcomeSaved'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.outcomeError'));
+                toast.error(readableErrorMessage(err, t('toasts.outcomeError')));
             }
         });
     };
@@ -263,7 +264,7 @@ export function GoalDetailClient({
                 toast.success(t('toasts.deleted'));
                 router.push('/goals');
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.deleteError'));
+                toast.error(readableErrorMessage(err, t('toasts.deleteError')));
             }
         });
     };
@@ -280,7 +281,7 @@ export function GoalDetailClient({
                 toast.success(t('toasts.nudged'));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.loopError'));
+                toast.error(readableErrorMessage(err, t('toasts.loopError')));
             }
         });
     };

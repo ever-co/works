@@ -36,6 +36,7 @@ function makeRepo<T extends object>(overrides: Partial<T> = {}): jest.Mocked<T> 
         findByIdAndUser: jest.fn(),
         findByUserIdScoped: jest.fn(),
         findByUserIdAndSlug: jest.fn(),
+        findNamesInScope: jest.fn(async () => []),
         findDueForHeartbeat: jest.fn(),
         create: jest.fn(),
         save: jest.fn(),
@@ -187,6 +188,21 @@ describe('AgentsService', () => {
             ).rejects.toThrow(ConflictException);
         });
 
+        it('takes another name that gives the same slug', async () => {
+            const holder = makeAgent({ id: 'a2', name: 'Отчёт 2026', slug: '-2026' });
+            agents.findByUserIdAndSlug.mockImplementation(async (_user, _scope, slug) =>
+                slug === '-2026' ? holder : null,
+            );
+            agents.create.mockImplementation(async (a: Partial<Agent>) => makeAgent(a));
+
+            await svc.create('u1', { scope: AgentScope.TENANT, name: 'План 2026' });
+
+            expect(agents.create.mock.calls[0][0].slug).toMatch(HASH_SLUG);
+            await expect(
+                svc.create('u1', { scope: AgentScope.TENANT, name: 'Отчёт 2026' }),
+            ).rejects.toThrow(ConflictException);
+        });
+
         it('creates row with default permissions all false', async () => {
             agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
             agents.create.mockImplementation(async (a: Partial<Agent>) => makeAgent(a));
@@ -280,6 +296,23 @@ describe('AgentsService', () => {
                 'a1',
                 expect.objectContaining({ name: 'メモ', slug: expect.stringMatching(HASH_SLUG) }),
             );
+        });
+
+        it('takes a new name that gives the slug of another Agent', async () => {
+            const holder = makeAgent({ id: 'a2', name: 'Отчёт 2026', slug: '-2026' });
+            agents.findByIdAndUser.mockResolvedValueOnce(makeAgent());
+            agents.findByUserIdAndSlug.mockImplementation(async (_user, _scope, slug) =>
+                slug === '-2026' ? holder : null,
+            );
+            agents.findById.mockResolvedValueOnce(makeAgent({ name: 'План 2026' }));
+
+            await svc.update('u1', 'a1', { name: 'План 2026' });
+
+            const [, patch] = agents.updateById.mock.calls[0];
+            expect(patch).toMatchObject({
+                name: 'План 2026',
+                slug: expect.stringMatching(HASH_SLUG),
+            });
         });
 
         it('keeps the slug of an imported Agent when its settings are saved', async () => {
@@ -741,8 +774,8 @@ describe('AgentsService', () => {
                 expect.objectContaining({ agentId: 'a1', uploadId: canonicalSha256 }),
             ]);
             expect(first).toBe(duplicate);
-            expect(agentAttachments.add).toHaveBeenNthCalledWith(1, 'a1', canonicalSha256);
-            expect(agentAttachments.add).toHaveBeenNthCalledWith(2, 'a1', canonicalSha256);
+            expect(agentAttachments.add).toHaveBeenNthCalledWith(1, 'a1', canonicalSha256, null);
+            expect(agentAttachments.add).toHaveBeenNthCalledWith(2, 'a1', canonicalSha256, null);
             expect(agentAttachments.findByAgentId).toHaveBeenCalledWith('a1');
             expect(uploadsRepo.findOne).toHaveBeenCalledTimes(2);
             for (const [options] of uploadsRepo.findOne.mock.calls) {

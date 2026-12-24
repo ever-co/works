@@ -1,4 +1,5 @@
 import { normalizeUrl } from '@ever-works/plugin/pipeline';
+import { comparableText, plainName } from '../../utils/same-name';
 import { slugifyOrHash, slugifyText } from '../../utils/text.utils';
 
 export interface SluggedItem {
@@ -17,30 +18,10 @@ export interface ItemSlugOptions {
 
 type ItemMatch = (existing: SluggedItem, item: SluggedItem) => boolean;
 
-function comparableText(value: string | undefined): string {
-    return String(value ?? '')
-        .trim()
-        .replace(/\s+/g, ' ')
-        .toLowerCase();
-}
-
 const isSameName: ItemMatch = (one, other) => {
     const name = comparableText(one.name);
     return name !== '' && name === comparableText(other.name);
 };
-
-/**
- * A name without what is often written in two ways: "Next.js" and "NextJS", "Acme, Inc." and
- * "Acme Inc", "Café" and "Cafe". `+` and `#` stay, because "C", "C++" and "C#" are different.
- */
-function plainName(name: string | undefined): string {
-    return comparableText(name)
-        .normalize('NFD')
-        .replace(/(\p{Script=Latin})\p{M}+/gu, '$1')
-        .normalize('NFC')
-        .replace(/(?<!\d)\.|\.(?!\d)/g, '')
-        .replace(/[^\p{L}\p{M}\p{N}+#.]/gu, '');
-}
 
 const isSimilarName: ItemMatch = (one, other) => {
     const name = plainName(one.name);

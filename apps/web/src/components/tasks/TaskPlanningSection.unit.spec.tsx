@@ -7,7 +7,10 @@ vi.mock('@/app/actions/tasks', () => ({
     updateTaskPlanningAction: (...args: unknown[]) => updateTaskPlanningAction(...args),
 }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({
+    useLocale: () => 'de',
+    useTranslations: () => (key: string) => key,
+}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/i18n/navigation', () => ({
     usePathname: () => '/tasks/t-1',
@@ -35,6 +38,42 @@ describe('TaskPlanningSection', () => {
         });
         expect(updateTaskPlanningAction).toHaveBeenCalledWith('t-1', { estimateMinutes: 30 });
         expect(screen.getByText('Task t-1 not found.')).toBeTruthy();
+    });
+
+    function saveEstimate(typed: string) {
+        updateTaskPlanningAction.mockReset();
+        updateTaskPlanningAction.mockResolvedValue({ ok: true });
+        render(
+            <TaskPlanningSection
+                task={{ id: 't-1', dueAt: null, startAt: null, estimateMinutes: 90 } as Task}
+            />,
+        );
+        const field = screen.getByTestId('task-planning-estimate');
+        fireEvent.change(field, { target: { value: typed } });
+        fireEvent.blur(field);
+        return act(async () => {
+            fireEvent.click(screen.getByTestId('task-planning-save'));
+        });
+    }
+
+    it.each([
+        ['1.000', 1000],
+        ['0', 0],
+        ['525.600', 525600],
+        ['', null],
+    ])('saves "%s" on a German page as %s', async (typed, estimateMinutes) => {
+        await saveEstimate(typed);
+
+        expect(updateTaskPlanningAction).toHaveBeenCalledWith('t-1', { estimateMinutes });
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it.each(['1,5', '-1', '525.601'])('refuses "%s" and leaves it in the field', async (typed) => {
+        await saveEstimate(typed);
+
+        expect(updateTaskPlanningAction).not.toHaveBeenCalled();
+        expect(screen.getByRole('alert')).toHaveTextContent('errorEstimate');
+        expect(screen.getByTestId('task-planning-estimate')).not.toHaveDisplayValue('90');
     });
 
     it('gives each field the width a date needs, and wraps when there is no room', () => {

@@ -254,6 +254,22 @@ describe('items-generator/dto', () => {
             expect(errors).toEqual([]);
         });
 
+        it('accepts tags, also an empty list that takes them all away', async () => {
+            for (const tags of [['Maps', 'Travel'], []]) {
+                const { errors } = await validateDto(UpdateItemDto, { item_slug: 'foo', tags });
+                expect(errors).toHaveLength(0);
+            }
+        });
+
+        it.each([
+            ['more than 50 tags', Array.from({ length: 51 }, (_, i) => `tag ${i}`)],
+            ['a tag longer than 50 characters', ['a'.repeat(51)]],
+            ['a tag that is no text', [{ name: 'Maps' }]],
+        ])('rejects %s', async (_case, tags) => {
+            const { errors } = await validateDto(UpdateItemDto, { item_slug: 'foo', tags });
+            expect(errors.map((error) => error.property)).toEqual(['tags']);
+        });
+
         it('rejects negative order values', async () => {
             const { errors } = await validateDto(UpdateItemDto, {
                 item_slug: 'foo',

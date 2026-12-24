@@ -35,8 +35,8 @@ import { sizeText } from '@/lib/utils/size-text';
  *      returns `{ id: <sha256>, url, filename, size, mimeType, hash }`.
  *      Callers whose bytes belong elsewhere (Tasks upload through the
  *      Work KB proxy) pass their own `uploader` instead.
- *   3. Caller-supplied `onAttach(uploadId)` wires the upload to the
- *      entity (calls one of the new
+ *   3. Caller-supplied `onAttach(uploadId, filename)` wires the upload to
+ *      the entity (calls one of the new
  *      `attachUploadTo{Mission,Idea,Agent}Action` server actions).
  *   4. The returned row is prepended to the local list with the
  *      client-known filename + size in `meta` so the user sees
@@ -165,7 +165,7 @@ export interface EntityAttachmentsSectionProps<TRow extends EntityAttachmentRow>
      * `attachUploadTo{Mission,Idea,Agent}Action` server action and
      * return the new attachment row.
      */
-    readonly onAttach: (uploadId: string) => Promise<TRow>;
+    readonly onAttach: (uploadId: string, filename: string) => Promise<TRow>;
     /**
      * Called when the user clicks the trash icon. Implementations
      * should call the matching `detach{...}Action`.
@@ -235,7 +235,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                 for (const file of files) {
                     try {
                         const res = uploader ? await uploader(file) : await uploadFile(file);
-                        const row = await onAttach(res.id);
+                        const row = await onAttach(res.id, file.name);
                         setRows((prev) => [row, ...prev]);
                         setMeta((prev) => ({
                             ...prev,

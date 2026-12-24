@@ -25,6 +25,7 @@ import { type Goal, type GoalExecutionTarget, type UpdateGoalLimitsInput } from 
 import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { updateGoalLimitsAction } from './actions';
 
 /**
@@ -150,7 +151,7 @@ export function GoalLimitsDialog({
                 toast.success(t('toasts.saved'));
                 onOpenChange(false);
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.error'));
+                toast.error(readableErrorMessage(err, t('toasts.error')));
             }
         });
     };
@@ -247,7 +248,7 @@ export function GoalLimitsDialog({
                     />
                     {/* Concurrent iterations (slice AH). Empty = one at a
                         time, which is what every Goal did before and what
-                        `toNullableInt` sends as `null`. */}
+                        `null` means to the API. */}
                     <NumberInput
                         label={t('fields.maxConcurrentIterations')}
                         helperText={t('fields.maxConcurrentIterationsHelp')}

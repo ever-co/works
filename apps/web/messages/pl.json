@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Własna baza danych",
-                        "description": "Użyj własnej bazy danych: podaj ciąg połączenia podczas konfiguracji (używany dla wszystkich Twoich Works, a dla każdego Work tworzona jest osobna baza danych)."
+                        "description": "Użyj własnej bazy danych. Dane połączenia podasz na stronie wdrożenia każdego Work."
                     }
                 },
                 "deploy": {
@@ -2318,6 +2318,7 @@
                     "steerNewRun": "To uruchomienie już się zakończyło: rozpocznij nowe, aby kontynuować.",
                     "interrupt": "Przerwij",
                     "cancel": "Anuluj",
+                    "controlFailed": "To się nie udało. Sprawdź, czy to uruchomienie nadal trwa, i spróbuj ponownie.",
                     "runBy": "Uruchomienie agenta {agent}",
                     "receiptHeading": "Potwierdzenie"
                 },
@@ -3200,7 +3201,7 @@
                 "none": "Brak kontroli"
             },
             "decisionConflicts": {
-                "title": "To może ponownie otworzyć podjęte już decyzje: {count}",
+                "title": "To może ponownie otworzyć {count, plural, one {# podjętą już decyzję} few {# podjęte już decyzje} many {# podjętych już decyzji} other {# podjętej już decyzji}}",
                 "subtitle": "Twoja organizacja zapisała już decyzję w tej sprawie.",
                 "overlap": "Wspólne pojęcia: {terms}",
                 "advisory": "To tylko informacja, nic nie jest zablokowane. Otwórz decyzję, aby przeczytać uzasadnienie, albo zastąp ją nową, jeśli stanowisko się zmieniło.",
@@ -4246,7 +4247,7 @@
                 "deleted": "Misja usunięta",
                 "deleteError": "Nie udało się usunąć",
                 "runNowError": "Nie udało się uruchomić teraz",
-                "cloned": "Sklonowano: przeniesione pomysły: {ideasCloned}, pominięte odrzucone: {ideasSkipped}.",
+                "cloned": "Sklonowano: przeniesiono {ideasCloned, plural, one {# pomysł} few {# pomysły} many {# pomysłów} other {# pomysłu}}, pominięto {ideasSkipped, plural, one {# odrzucony} few {# odrzucone} many {# odrzuconych} other {# odrzuconego}}.",
                 "cloneError": "Nie udało się sklonować Misji",
                 "runNow": {
                     "noop-placeholder": "„Uruchom teraz” w kolejce (wersja tymczasowa)",
@@ -4541,8 +4542,8 @@
                     "deleting": "Usuwanie…",
                     "error": "Nie udało się usunąć Pomysłu",
                     "blocked": {
-                        "linked-works": "Nie można usunąć: ten Pomysł jest powiązany z {count} Work(s). Najpierw usuń lub odłącz je.",
-                        "idea-agents": "Nie można usunąć: {count} Agent(ów) jest przypisanych do tego Pomysłu. Usuń ich lub zmień zakres.",
+                        "linked-works": "Nie można usunąć: ten Pomysł jest powiązany z {count, plural, one {# Work. Najpierw go usuń lub odłącz.} few {# Works. Najpierw je usuń lub odłącz.} many {# Works. Najpierw je usuń lub odłącz.} other {# Works. Najpierw je usuń lub odłącz.}}",
+                        "idea-agents": "Nie można usunąć: {count, plural, one {# Agent jest przypisany do tego Pomysłu. Najpierw go usuń lub zmień jego zakres.} few {# Agentów jest przypisanych do tego Pomysłu. Najpierw ich usuń lub zmień ich zakres.} many {# Agentów jest przypisanych do tego Pomysłu. Najpierw ich usuń lub zmień ich zakres.} other {# Agenta jest przypisane do tego Pomysłu. Najpierw ich usuń lub zmień ich zakres.}}",
                         "build-in-flight": "Nie można usunąć podczas budowy. Poczekaj na jej zakończenie.",
                         "unknown": "Nie można teraz usunąć tego Pomysłu."
                     },
@@ -5627,7 +5628,7 @@
                 "backToCategory": "Powrót do {category}",
                 "pipelineDefault": {
                     "title": "Domyślny potok",
-                    "description": "Wybierz domyślny potok używany podczas generowania elementów pracy.",
+                    "description": "Wybierz domyślny potok używany podczas generowania elementów.",
                     "autoLabel": "Automatycznie",
                     "autoDescription": "Użyj potoku rozwiązywanego przez system dla każdego Work",
                     "enforceLabel": "Wymuś ten domyślny",
@@ -6569,7 +6570,7 @@
                 "limits": {
                     "title": "Limity zasobów",
                     "hint": "Od następnego pulsu węzeł stosuje niższą z wartości: własne flagi startowe (--concurrency, --max-cpu, --max-memory) albo ten pułap. Pułap może jedynie ograniczyć to, co robi maszyna, a ponowna instalacja na tej maszynie go nie cofnie. Zostaw pole puste, aby nie ustawiać dla niego pułapu.",
-                    "enforcing": "Obowiązuje: maks. zleceń naraz {jobs} · CPU {cpu} · pamięć {memory}",
+                    "enforcing": "Obowiązuje: maks. {jobs, plural, one {# zlecenie} few {# zlecenia} many {# zleceń} other {# zlecenia}} naraz · CPU {cpu} · pamięć {memory}",
                     "notReported": "Ten węzeł nie zgłasza limitów (starszy demon albo uruchomiony bez --work).",
                     "noCeilingValue": "bez pułapu",
                     "ceilingSummary": "Pułap platformy: zleceń {jobs} · CPU {cpu} · pamięć {memory}",
@@ -6842,6 +6843,7 @@
                 "test": "Testuj",
                 "testOk": "OK, liczba narzędzi: {count} ({tools})",
                 "testFailed": "Test połączenia nie powiódł się.",
+                "addFailed": "Nie udało się dodać połączenia. Sprawdź adres i dane dostępu, a potem spróbuj ponownie.",
                 "delete": "Usuń",
                 "form": {
                     "provider": "Typ połączenia",
@@ -6936,7 +6938,7 @@
                 "imported": "Zaimportowano repozytorium",
                 "importError": "Nie udało się zaimportować repozytorium",
                 "envFiles": {
-                    "masked": "Zapisane pliki env: {count}. Zawartość pozostaje ukryta, dopóki jej nie odsłonisz.",
+                    "masked": "Zapisano {count, plural, one {# plik env} few {# pliki env} many {# plików env} other {# pliku env}}. Zawartość pozostaje ukryta, dopóki jej nie odsłonisz.",
                     "reveal": "Pokaż",
                     "revealError": "Nie udało się wczytać plików env",
                     "add": "Dodaj plik .env",
@@ -8401,6 +8403,7 @@
                 "title": "Kanał aktywności",
                 "subtitle": "Wszystko, co dzieje się w tym Work",
                 "noActivity": "Brak aktywności",
+                "loadFailed": "Nie udało się wczytać aktywności. Spróbuj ponownie za chwilę.",
                 "created": "Work utworzony",
                 "workCreated": "Work został pomyślnie utworzony",
                 "justNow": "Przed chwilą",
@@ -8517,6 +8520,7 @@
                     "categoriesRequired": "Wybierz co najmniej jedną kategorię",
                     "tags": "Tagi",
                     "tagPlaceholder": "Dodaj tag i naciśnij Enter",
+                    "removeTag": "Usuń tag {tag}",
                     "slug": "Slug (opcjonalnie)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Przyjazny dla URL identyfikator. Zostanie automatycznie wygenerowany, jeśli pozostawisz puste",
@@ -8555,6 +8559,8 @@
                 },
                 "editDisplay": "Edytuj wyświetlanie",
                 "editDisplayDescription": "Przełącz status polecanego i ustaw kolejność wyświetlania.",
+                "editTags": "Edytuj tagi",
+                "editTagsDescription": "Dodaj lub usuń tagi. Element może też pozostać bez tagów.",
                 "editContent": "Edytuj treść",
                 "editContentDescription": "Edytuj szczegółową treść markdown tego elementu. Jest zapisywana w pliku '<slug>'.md w repozytorium danych.",
                 "editContentSuccess": "Zaktualizowano treść elementu.",
@@ -10225,6 +10231,7 @@
                     "added": "Domena dodana. Skonfiguruj DNS, aby ją zweryfikować.",
                     "addedAndVerified": "Domena dodana i zweryfikowana!",
                     "addFailed": "Nie udało się dodać domeny",
+                    "invalidFormat": "Wpisz domenę, na przykład example.com.",
                     "removed": "Domena usunięta",
                     "removeFailed": "Nie udało się usunąć domeny",
                     "verified": "Domena zweryfikowana pomyślnie!",
@@ -10287,6 +10294,7 @@
                     "switchedToShared": "Przełączono na Ever Works DB. Wdróż ponownie, aby zastosować zmianę w działającej witrynie.",
                     "saved": "Zapisano DATABASE_URL. Wdróż ponownie, aby zastosować zmianę w działającej witrynie.",
                     "saveFailed": "Nie udało się zapisać ustawień bazy danych",
+                    "invalidDatabaseUrl": "Adres bazy danych musi zaczynać się od postgres:// lub postgresql://.",
                     "testSucceeded": "Połączenie udane.",
                     "testFailed": "Połączenie nie powiodło się.",
                     "sharedTitle": "Ever Works DB",
@@ -12678,6 +12686,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Ten dostawca Git jest niedostępny. Włącz jego wtyczkę w Ustawienia → Wtyczki i spróbuj ponownie."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} nie jest podłączony",
@@ -12697,7 +12708,7 @@
                 "connectError": "Nie udało się podłączyć",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Twoje repozytoria są tworzone w zarządzanej organizacji Ever Works na GitHub: nie trzeba niczego łączyć. Zmienisz to we wprowadzeniu, w kroku dotyczącym przechowywania."
+                    "description": "Twoje repozytoria są tworzone w zarządzanej organizacji Ever Works na GitHub: nie trzeba niczego łączyć. Zmienisz to we wprowadzeniu, w kroku „Twój magazyn Git”."
                 }
             },
             "settings": {
@@ -13755,6 +13766,8 @@
             "settingsTitle": "Ustawienia wtyczki",
             "settingsSaved": "Ustawienia zapisane pomyślnie",
             "noSettings": "Ta wtyczka nie ma konfigurowalnych ustawień",
+            "couldNotLoad": "Nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
+            "notSavedCouldNotLoad": "Ustawienia nie zostały zapisane, ponieważ nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
             "builtIn": "Wbudowane",
             "system": "System",
             "docs": "Dokumentacja",
@@ -13850,6 +13863,7 @@
             "cancel": "Anuluj",
             "missingRequiredFields": "Brakujące wymagane pola: {fields}",
             "invalidNumbers": "Wpisz prawidłową liczbę: {fields}",
+            "wholeNumbersNeeded": "Wpisz liczbę całkowitą: {fields}",
             "saveError": "Nie udało się zapisać ustawień. Spróbuj ponownie.",
             "enableFirstToSave": "Najpierw włącz tę wtyczkę, a następnie zapisz jej ustawienia.",
             "goToPluginSettings": "Przejdź do ustawień wtyczki",
@@ -14794,7 +14808,7 @@
                 "copyCurl": "Kopiuj przykład",
                 "curlHint": "Podpisany znacznik czasu może różnić się od bieżącego czasu najwyżej o {window} s.",
                 "rotate": "Zmień sekret",
-                "rotateHint": "Obecny sekret przestanie działać po 24-godzinnym okresie przejściowym.",
+                "rotateHint": "Po zmianie stary sekret działa jeszcze przez 24 godziny, a potem przestaje.",
                 "rotateConfirm": "Zmienić sekret podpisu? Stary będzie działać jeszcze przez 24 godziny, a potem przestanie.",
                 "secretWarning": "Skopiuj nowy sekret teraz: nie zobaczysz go ponownie.",
                 "recentFires": "Ostatnie uruchomienia",
@@ -15807,7 +15821,8 @@
             "title": "Coś poszło nie tak",
             "description": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie lub skontaktuj się z pomocą, jeśli problem będzie się powtarzał.",
             "errorId": "ID błędu",
-            "tryAgain": "Spróbuj ponownie"
+            "tryAgain": "Spróbuj ponownie",
+            "tryingAgain": "Próbujemy ponownie…"
         }
     },
     "metadata": {
@@ -19740,7 +19755,7 @@
                 "topModel": "główny model: {model}",
                 "tokensOnly": "tylko tokeny",
                 "unknownModels": "bez żądań do nieznanych modeli: {count} ({models}), tylko tokeny",
-                "excludedNodes": "Nie pokazano komputerów, do których nie masz wglądu: {count}",
+                "excludedNodes": "Nie pokazano {count, plural, one {# komputera, do którego nie masz wglądu} few {# komputerów, do których nie masz wglądu} many {# komputerów, do których nie masz wglądu} other {# komputera, do którego nie masz wglądu}}",
                 "otherHidden": "Nie pokazano: sesje nieuruchomione z Ever Works na komputerach, które nie należą do Ciebie",
                 "priceList": "Wyceniono według cennika modeli v{version}.",
                 "priceListMixed": "Wyceniono według cennika modeli {versions}; v{version} obowiązuje od {since}.",
@@ -20212,7 +20227,7 @@
         "reminder": {
             "ready": "Twój Work jest gotowy",
             "kept": "Ten Work jest na koncie tymczasowym",
-            "description": "Zapisz swoje konto, aby ją zachować. Konta tymczasowe są usuwane po kilku dniach.",
+            "description": "Zapisz swoje konto, aby zachować ten Work. Konta tymczasowe są usuwane po kilku dniach.",
             "action": "Zapisz moje konto"
         },
         "login": {

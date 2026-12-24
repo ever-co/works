@@ -232,10 +232,11 @@ export async function setWorkRuntimeEnvVars(workId: string, env: Record<string, 
 
     const keys = Object.keys(env);
     if (keys.length === 0) {
+        const t = await getTranslations('dashboard.workDetail.deploy.runtimeEnvVars');
         return {
             success: false,
             env: [] as RuntimeEnvVarState[],
-            error: 'No environment variable provided',
+            error: t('saveFailed'),
         };
     }
 
@@ -272,10 +273,11 @@ export async function setWorkRuntimeEnv(
     } else {
         const trimmed = (input.databaseUrl ?? '').trim();
         if (!/^postgres(ql)?:\/\/.+/i.test(trimmed)) {
+            const t = await getTranslations('dashboard.workDetail.deploy.runtimeEnv');
             return {
                 success: false,
                 databaseUrl: { configured: false, masked: null as string | null },
-                error: 'DATABASE_URL must be a postgres:// or postgresql:// connection string',
+                error: t('invalidDatabaseUrl'),
             };
         }
         body = { mode: 'custom', databaseUrl: trimmed };
@@ -311,10 +313,11 @@ export async function testWorkDbConnection(workId: string, databaseUrl: string) 
     }
     const trimmed = databaseUrl.trim();
     if (!/^postgres(ql)?:\/\/.+/i.test(trimmed)) {
+        const t = await getTranslations('dashboard.workDetail.deploy.runtimeEnv');
         return {
             success: false,
             ok: false,
-            error: 'DATABASE_URL must be a postgres:// or postgresql:// connection string',
+            error: t('invalidDatabaseUrl'),
         };
     }
     try {
@@ -391,6 +394,7 @@ export async function setWorkSubdomain(workId: string, subdomain: string) {
     const trimmed = subdomain.trim().toLowerCase();
     const SUBDOMAIN_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
     if (trimmed.length < 3 || trimmed.length > 63 || !SUBDOMAIN_RE.test(trimmed)) {
+        const t = await getTranslations('dashboard.workDetail.deploy.subdomain');
         return {
             success: false,
             subdomain: {
@@ -400,7 +404,7 @@ export async function setWorkSubdomain(workId: string, subdomain: string) {
                 recordOk: false,
                 editable: true,
             },
-            error: 'Subdomain must be 3-63 characters of lowercase letters, digits, or hyphens, and cannot start or end with a hyphen.',
+            error: t('invalidFormat'),
         };
     }
 
@@ -447,11 +451,12 @@ export async function addDomain(workId: string, domain: string) {
     const trimmedDomain = domain.trim();
     const hostnameRegex = /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
     if (!hostnameRegex.test(trimmedDomain)) {
+        const t = await getTranslations('dashboard.workDetail.deploy.domains');
         return {
             success: false,
             domain: undefined,
             verified: false,
-            error: 'Invalid domain name format',
+            error: t('invalidFormat'),
         };
     }
 

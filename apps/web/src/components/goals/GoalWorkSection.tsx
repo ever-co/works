@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { WorkSelect } from '@/components/tasks/WorkSelect';
 import type { Goal } from '@/lib/api/goals';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { updateGoalAction } from './actions';
 
 const sectionCard =
@@ -43,7 +44,7 @@ export function GoalWorkSection({
                 toast.success(t('work.saved'));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('work.saveError'));
+                toast.error(readableErrorMessage(err, t('work.saveError')));
             }
         });
     };

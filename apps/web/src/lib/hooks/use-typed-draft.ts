@@ -31,7 +31,8 @@ function clearValue(typed: TypedMoney | TypedNumber): number | null {
 
 const NO_LIMIT = (value: number) => value;
 
-function directionOfKey(key: string): StepDirection | null {
+/** The way an arrow key steps in a number field. */
+export function directionOfKey(key: string): StepDirection | null {
     if (key === 'ArrowUp') return 'up';
     if (key === 'ArrowDown') return 'down';
     return null;

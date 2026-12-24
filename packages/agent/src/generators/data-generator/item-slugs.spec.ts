@@ -115,6 +115,7 @@ describe('assignItemSlugs', () => {
         ['Next.js', 'NextJS'],
         ["Joe's Diner", 'Joe’s Diner'],
         ['Café Milano', 'Cafe\u0301 Milano'],
+        ["Rock 'n' Roll", 'Rock ´n´ Roll'],
     ])('takes "%s" and "%s" for one item, at two addresses too', (one, other) => {
         const [slug] = assignItemSlugs([itemOf(one, 'one')], { existing: [] });
         const existing = [itemOf(one, 'one', { slug })];
@@ -122,6 +123,14 @@ describe('assignItemSlugs', () => {
         expect(assignItemSlugs([itemOf(other, 'two')], { existing })).toEqual([slug]);
         const run = [itemOf(one, 'one'), itemOf(other, 'two')];
         expect(assignItemSlugs(run, { existing: [] })).toEqual([slug, slug]);
+    });
+
+    it('does not take "10² Rooms" for "102 Rooms"', () => {
+        const existing = [itemOf('10² Rooms', 'one', { slug: '102-rooms' })];
+
+        expect(assignItemSlugs([itemOf('102 Rooms', 'two')], { existing })).toEqual([
+            '102-rooms-2',
+        ]);
     });
 
     it('does not take "Python 3.1" for "Python 31"', () => {

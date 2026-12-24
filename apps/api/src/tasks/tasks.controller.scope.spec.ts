@@ -213,6 +213,7 @@ describe('TasksController — board-run active scope', () => {
         await controller.addAttachment(auth, taskId, {
             uploadId: attachmentId,
             role: 'initial',
+            filename: 'notes.txt',
         } as never);
         await controller.removeAttachment(auth, taskId, attachmentId);
         await controller.addRelation(auth, taskId, {
@@ -243,7 +244,6 @@ describe('TasksController — board-run active scope', () => {
             'addBlocker',
             'removeBlocker',
             'listAttachments',
-            'addAttachment',
             'removeAttachment',
             'addRelation',
         ] as const;
@@ -254,6 +254,14 @@ describe('TasksController — board-run active scope', () => {
                 ),
             ).toBe(true);
         }
+        expect(service.addAttachment).toHaveBeenCalledWith(
+            userId,
+            taskId,
+            attachmentId,
+            'initial',
+            everScope,
+            'notes.txt',
+        );
         expect(chat.list).toHaveBeenCalledWith(userId, taskId, expect.any(Object), everScope);
         expect(chat.post).toHaveBeenCalledWith(
             userId,

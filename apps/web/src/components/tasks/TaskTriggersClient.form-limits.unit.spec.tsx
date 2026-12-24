@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'de',
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
@@ -92,6 +93,34 @@ describe('TaskTriggersClient — the form checks what the API refuses', () => {
         expect(submit().disabled).toBe(true);
         fireEvent.click(submit());
         expect(createInboundTriggerAction).not.toHaveBeenCalled();
+    });
+
+    it.each(['', '1,5'])(
+        'leaves a replay window of "%s" in the field, and sends nothing',
+        (typed) => {
+            openCreateForm();
+            const field = screen.getByTestId('task-trigger-form-replay-window');
+            fireEvent.change(field, { target: { value: typed } });
+            fireEvent.blur(field);
+
+            expect(field).toHaveDisplayValue(typed);
+            expect(screen.getByTestId('task-trigger-form-replay-window-error')).toBeInTheDocument();
+            expect(submit()).toBeDisabled();
+        },
+    );
+
+    it('sends a replay window of 1.200 seconds as 1200', async () => {
+        openCreateForm();
+        fireEvent.change(screen.getByTestId('task-trigger-form-replay-window'), {
+            target: { value: '1.200' },
+        });
+        fireEvent.click(submit());
+
+        await waitFor(() =>
+            expect(createInboundTriggerAction).toHaveBeenCalledWith(
+                expect.objectContaining({ replayWindowSec: 1200 }),
+            ),
+        );
     });
 });
 

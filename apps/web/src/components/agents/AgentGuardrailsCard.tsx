@@ -14,6 +14,7 @@ import {
     type AgentGuardrails,
     type AgentGuardrailsMode,
 } from '@/lib/api/agents.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 interface AgentGuardrailsCardProps {
     agentId: string;
@@ -91,7 +92,7 @@ export function AgentGuardrailsCard({ agentId, initial }: AgentGuardrailsCardPro
             toast.success(t('saveSuccess'));
             router.refresh();
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('saveError'));
+            toast.error(readableErrorMessage(error, t('saveError')));
         } finally {
             setIsSubmitting(false);
         }
@@ -107,7 +108,7 @@ export function AgentGuardrailsCard({ agentId, initial }: AgentGuardrailsCardPro
             toast.success(t('resetSuccess'));
             router.refresh();
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('saveError'));
+            toast.error(readableErrorMessage(error, t('saveError')));
         } finally {
             setIsSubmitting(false);
         }

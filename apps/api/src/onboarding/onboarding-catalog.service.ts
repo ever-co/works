@@ -109,8 +109,8 @@ export class OnboardingCatalogService {
                 choice: 'ever-works-git',
                 title: 'Ever Works Git',
                 description: everWorksGitEnabled
-                    ? 'Push your work repos to a managed Ever Works GitHub org.'
-                    : 'Coming soon — a managed Ever Works GitHub org for your work repos.',
+                    ? 'Push your Work repos to a managed Ever Works GitHub org.'
+                    : 'Coming soon — a managed Ever Works GitHub org for your Work repos.',
                 default: true,
                 available: everWorksGitEnabled,
                 badges: everWorksGitEnabled ? ['default'] : ['default', 'planned'],
@@ -118,7 +118,7 @@ export class OnboardingCatalogService {
             {
                 choice: 'user-github',
                 title: 'Your GitHub',
-                description: 'Push work repos to your own GitHub account or org.',
+                description: 'Push Work repos to your own GitHub account or org.',
                 default: false,
                 available: true,
                 badges: [],
@@ -162,7 +162,7 @@ export class OnboardingCatalogService {
                 choice: 'custom',
                 title: 'Custom DB',
                 description:
-                    'Bring your own database — enter the connection string during setup (used for all your Works; a database is created per Work).',
+                    'Bring your own database. You enter its connection details on the Deploy page of each Work.',
                 default: false,
                 available: true,
                 badges: ['byok'],
