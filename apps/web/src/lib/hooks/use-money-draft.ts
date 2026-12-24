@@ -15,31 +15,43 @@ interface MoneyDraftOptions {
     initialCents?: number | null;
     /** The smallest amount the arrow keys reach. */
     minCents?: number;
+    /** A larger amount becomes this one while it is typed. */
+    maxCents?: number;
+    /** What one step of the arrow keys adds. */
+    stepCents?: number;
     /** `0` shows 50 dollars as `50`. */
     minimumDecimals?: number;
+    /** How the field writes an amount, in place of `minimumDecimals`. */
+    textOf?: (cents: number, locale: string) => string;
 }
 
-const CENTS_OF_A_STEP = { up: 1, down: -1 } as const;
+const SIGN_OF_A_STEP = { up: 1, down: -1 } as const;
 
-/** The typed amount of a money field. One step is one cent. */
+/** The typed amount of a money field. */
 export function useMoneyDraft(
     readPlain: PlainNumberReader,
     {
         currency = 'usd',
         initialCents = null,
         minCents = 1,
+        maxCents = Infinity,
+        stepCents = 1,
         minimumDecimals = 2,
+        textOf = (cents, page) => moneyDraftText(cents, page, minimumDecimals),
     }: MoneyDraftOptions = {},
 ) {
     const locale = useLocale();
     const { changeValue, ...typedDraft } = useTypedDraft<TypedMoney>(
         {
             read: (draft) => readTypedMoney(draft, locale, readPlain, currency),
-            textOf: (cents) => moneyDraftText(cents, locale, minimumDecimals),
+            textOf: (cents) => textOf(cents, locale),
             stepFrom: (typed, direction) =>
-                steppedCents(typed, CENTS_OF_A_STEP[direction], minCents),
+                steppedCents(typed, SIGN_OF_A_STEP[direction] * stepCents, minCents),
+            limit: (cents) => Math.min(maxCents, cents),
         },
         { initial: initialCents, inputMode: 'decimal' },
     );
     return { ...typedDraft, changeCents: changeValue };
 }
+
+export type MoneyDraft = ReturnType<typeof useMoneyDraft>;
