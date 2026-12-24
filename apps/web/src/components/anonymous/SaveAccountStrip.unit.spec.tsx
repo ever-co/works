@@ -98,4 +98,12 @@ describe('SaveAccountStrip', () => {
         expect(screen.getByRole('status')).toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Save my account' })).toBeNull();
     });
+
+    it('drops it on the save page of an Organization too', () => {
+        nav.pathname = '/org/balcony-club/save-account';
+        renderStrip(new Date(NOW + 50 * HOUR).toISOString());
+
+        expect(screen.getByRole('status')).toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Save my account' })).toBeNull();
+    });
 });

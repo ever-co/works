@@ -87,6 +87,50 @@ describe('getAuthFromCookie', () => {
     });
 });
 
+describe('getAuthFromCookie while the API is down', () => {
+    const lostConnection = () => new TypeError('fetch failed');
+    const jwtSession = {
+        isAuthenticated: true,
+        isExpired: false,
+        isOpaqueToken: false,
+        token: 'jwt-session-token',
+        user: { sub: 'user-1', email: 'marie@example.com', isActive: true },
+    };
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.spyOn(console, 'warn').mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('keeps a person signed in with the data of their session', async () => {
+        const { getAuthFromCookie } = await importAuthModule();
+        const { NoAnswerError } = await import('../no-answer-error');
+        getAuthFromRequestMock.mockResolvedValue(jwtSession);
+        getProfileMock.mockRejectedValue(new NoAnswerError('Brak odpowiedzi', lostConnection()));
+
+        await expect(getAuthFromCookie()).resolves.toMatchObject({ email: 'marie@example.com' });
+        expect(removeAuthAccessCookiesMock).not.toHaveBeenCalled();
+    });
+
+    it('reports no session when the token holds no data of the person', async () => {
+        const { getAuthFromCookie } = await importAuthModule();
+        const { NoAnswerError } = await import('../no-answer-error');
+        getAuthFromRequestMock.mockResolvedValue({
+            ...jwtSession,
+            isOpaqueToken: true,
+            user: undefined,
+        });
+        getProfileMock.mockRejectedValue(new NoAnswerError('Brak odpowiedzi', lostConnection()));
+
+        await expect(getAuthFromCookie()).resolves.toBeNull();
+        expect(removeAuthAccessCookiesMock).not.toHaveBeenCalled();
+    });
+});
+
 describe('getAuthFromAPI', () => {
     beforeEach(() => {
         vi.clearAllMocks();

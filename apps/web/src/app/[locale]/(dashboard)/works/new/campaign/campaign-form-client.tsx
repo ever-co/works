@@ -11,6 +11,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { PageHeader } from '@/components/common/PageHeader';
 import { useRouter } from '@/i18n/navigation';
 import { createCampaignWork } from '@/app/actions/dashboard/works';
+import { useNumberDraft } from '@/lib/hooks/use-number-draft';
+import type { TypedNumber } from '@/lib/utils/typed-number';
+
+const TARGET_FIELD = 'campaign-target';
+const TARGET_PROBLEM = 'campaign-target-problem';
 
 /** Split a comma-separated channel list into trimmed, deduped entries. */
 export function parseChannels(raw: string): string[] {
@@ -28,6 +33,23 @@ export function parseChannels(raw: string): string[] {
     return out;
 }
 
+/** The field takes whole numbers from 1 up, so an unclear `1.234` can only be the thousand. */
+function wholeTarget(typed: TypedNumber): number | null {
+    let value = 0;
+    if (typed.kind === 'number') value = typed.value;
+    if (typed.kind === 'unclear') value = typed.choices[0];
+    const isAllowed = Number.isInteger(value) && value >= 1;
+    if (!isAllowed) return null;
+    return value;
+}
+
+function campaignTarget(value: number | null, unit: string) {
+    if (value === null) return undefined;
+    const label = unit.trim();
+    if (!label) return { value };
+    return { value, unit: label };
+}
+
 /**
  * Campaign brief form — name + objective (+ optional target and channels).
  *
@@ -41,31 +63,35 @@ export default function CampaignFormClient() {
 
     const [name, setName] = useState('');
     const [objective, setObjective] = useState('');
-    const [targetValue, setTargetValue] = useState('');
+    const [refusedTarget, setRefusedTarget] = useState<string | null>(null);
     const [targetUnit, setTargetUnit] = useState('');
+    const target = useNumberDraft({ unit: targetUnit, min: 1 });
     const [channels, setChannels] = useState('');
     const [pending, startTransition] = useTransition();
 
     const canSubmit = name.trim().length > 0 && objective.trim().length > 0 && !pending;
 
-    const handleSubmit = (event: React.FormEvent) => {
+    const isTargetRefused = refusedTarget === target.draft;
+
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (!canSubmit) return;
 
-        const parsedTarget = Number(targetValue);
-        const target =
-            targetValue.trim() && Number.isFinite(parsedTarget) && parsedTarget > 0
-                ? {
-                      value: parsedTarget,
-                      ...(targetUnit.trim() ? { unit: targetUnit.trim() } : {}),
-                  }
-                : undefined;
+        const typedTarget = target.readDraft();
+        const targetValue = wholeTarget(typedTarget);
+        const isRefused = typedTarget.kind !== 'empty' && targetValue === null;
+        if (isRefused) {
+            setRefusedTarget(target.draft);
+            const field = event.currentTarget.elements.namedItem(TARGET_FIELD);
+            if (field instanceof HTMLElement) field.focus();
+            return;
+        }
 
         startTransition(async () => {
             const result = await createCampaignWork({
                 name: name.trim(),
                 objective: objective.trim(),
-                target,
+                target: campaignTarget(targetValue, targetUnit),
                 channels: parseChannels(channels),
             });
 
@@ -140,10 +166,12 @@ export default function CampaignFormClient() {
                         <div className="flex items-center gap-2">
                             <Input
                                 aria-label={t('targetLabel')}
-                                type="number"
-                                min={1}
-                                value={targetValue}
-                                onChange={(event) => setTargetValue(event.target.value)}
+                                {...target.field}
+                                id={TARGET_FIELD}
+                                onStep={target.step}
+                                aria-invalid={isTargetRefused}
+                                aria-describedby={isTargetRefused ? TARGET_PROBLEM : undefined}
+                                className="rtl:pr-4 rtl:pl-8 rtl:text-right"
                                 placeholder={t('targetValuePlaceholder')}
                                 disabled={pending}
                             />
@@ -156,6 +184,11 @@ export default function CampaignFormClient() {
                                 disabled={pending}
                             />
                         </div>
+                        {isTargetRefused && (
+                            <p id={TARGET_PROBLEM} role="alert" className="text-xs text-danger">
+                                {t('targetInvalid')}
+                            </p>
+                        )}
                     </div>
 
                     <div className="space-y-1.5">

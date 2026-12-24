@@ -6,10 +6,9 @@ import { subscriptionsAPI } from '@/lib/api/credits';
 import { billingAPI, type PlanCheckoutOptions } from '@/lib/api/billing';
 import { getAuthFromCookie } from '@/lib/auth';
 import { ROUTES } from '@/lib/constants';
-// Security: map ApiResponseError HTTP status codes to generic client-safe
-// messages instead of forwarding raw backend strings.
-import { ApiResponseError } from '@/lib/api/server-api';
-import { accountRequiredMessageOf } from '@/lib/anonymous/account-required';
+// Security: HTTP status codes become generic client-safe messages; raw backend
+// strings are never forwarded.
+import { billingErrorText } from '@/lib/billing-error-text';
 
 /**
  * Wave 13 — server action for the Billing page's plan switcher.
@@ -33,20 +32,15 @@ export async function changePlanAction(planCode: string) {
     } catch (error) {
         // Security: log full error server-side; return a generic client-safe message.
         console.error('[changePlanAction]', error);
-        let message = 'Failed to change plan';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 403) {
-                message = 'Paid plans are activated through billing and cannot be self-assigned.';
-            } else if (error.statusCode === 400) {
-                message = 'Plan changes are not available on this deployment.';
-            } else if (error.statusCode === 404) {
-                message = 'Plan not found.';
-            }
-        }
+        const message = await billingErrorText(error, 'plans.changeError', {
+            400: 'changesOff',
+            403: 'paidPlan',
+            404: 'planNotFound',
+        });
         return {
             success: false as const,
             plan: null,
-            error: accountRequiredMessageOf(error) ?? message,
+            error: message,
         };
     }
 }
@@ -73,18 +67,14 @@ export async function startCreditCheckoutAction(packId: string) {
     } catch (error) {
         // Security: log full error server-side; return a generic client-safe message.
         console.error('[startCreditCheckoutAction]', error);
-        let message = 'Could not start checkout';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            } else if (error.statusCode === 400) {
-                message = 'That credit pack is no longer available.';
-            }
-        }
+        const message = await billingErrorText(error, 'credits.checkoutError', {
+            400: 'packGone',
+            503: 'cardPaymentsOff',
+        });
         return {
             success: false as const,
             url: null,
-            error: accountRequiredMessageOf(error) ?? message,
+            error: message,
         };
     }
 }
@@ -114,20 +104,15 @@ export async function startPlanCheckoutAction(planCode: string, options: PlanChe
     } catch (error) {
         // Security: log full error server-side; return a generic client-safe message.
         console.error('[startPlanCheckoutAction]', error);
-        let message = 'Could not start checkout';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            } else if (error.statusCode === 400) {
-                message = 'That plan is not available for purchase.';
-            } else if (error.statusCode === 404) {
-                message = 'Plan not found.';
-            }
-        }
+        const message = await billingErrorText(error, 'credits.checkoutError', {
+            400: 'planNotForSale',
+            404: 'planNotFound',
+            503: 'cardPaymentsOff',
+        });
         return {
             success: false as const,
             url: null,
-            error: accountRequiredMessageOf(error) ?? message,
+            error: message,
         };
     }
 }
@@ -149,20 +134,15 @@ export async function updateAutoRechargeAction(settings: {
         return { success: true as const, enabled: result.enabled, error: null };
     } catch (error) {
         console.error('[updateAutoRechargeAction]', error);
-        let message = 'Failed to update auto-recharge';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 409) {
-                message = 'Add a payment method before enabling auto-recharge.';
-            } else if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            } else if (error.statusCode === 400) {
-                message = 'Those auto-recharge settings are not valid.';
-            }
-        }
+        const message = await billingErrorText(error, 'autoRecharge.saveError', {
+            400: 'rechargeInvalid',
+            409: 'rechargeNeedsCard',
+            503: 'cardPaymentsOff',
+        });
         return {
             success: false as const,
             enabled: null,
-            error: accountRequiredMessageOf(error) ?? message,
+            error: message,
         };
     }
 }
@@ -188,20 +168,15 @@ export async function updatePaygAction(settings: {
         return { success: true as const, payg, error: null };
     } catch (error) {
         console.error('[updatePaygAction]', error);
-        let message = 'Failed to update pay-as-you-go';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 409) {
-                message = 'Add a payment method before enabling pay-as-you-go.';
-            } else if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            } else if (error.statusCode === 400) {
-                message = 'That monthly cap is outside the allowed range.';
-            }
-        }
+        const message = await billingErrorText(error, 'payg.saveError', {
+            400: 'capOutOfRange',
+            409: 'paygNeedsCard',
+            503: 'cardPaymentsOff',
+        });
         return {
             success: false as const,
             payg: null,
-            error: accountRequiredMessageOf(error) ?? message,
+            error: message,
         };
     }
 }
@@ -220,20 +195,15 @@ export async function updateSeatsAction(seats: number) {
         return { success: true as const, seats: seatsState, error: null };
     } catch (error) {
         console.error('[updateSeatsAction]', error);
-        let message = 'Failed to update seats';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 400) {
-                message = 'That is fewer seats than you are already using.';
-            } else if (error.statusCode === 409) {
-                message = 'This plan does not sell additional seats.';
-            } else if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            }
-        }
+        const message = await billingErrorText(error, 'seats.saveError', {
+            400: 'seatsInUse',
+            409: 'seatsNotSold',
+            503: 'cardPaymentsOff',
+        });
         return {
             success: false as const,
             seats: null,
-            error: accountRequiredMessageOf(error) ?? message,
+            error: message,
         };
     }
 }
@@ -258,14 +228,10 @@ export async function cancelSubscriptionAction() {
         return { success: true as const, subscription: result.subscription, error: null };
     } catch (error) {
         console.error('[cancelSubscriptionAction]', error);
-        let message = 'Failed to cancel the subscription';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 409) {
-                message = 'There is no active subscription to cancel.';
-            } else if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            }
-        }
+        const message = await billingErrorText(error, 'currentPlan.cancelError', {
+            409: 'nothingToCancel',
+            503: 'cardPaymentsOff',
+        });
         return { success: false as const, subscription: null, error: message };
     }
 }
@@ -283,18 +249,14 @@ export async function resumeSubscriptionAction() {
         return { success: true as const, subscription: result.subscription, error: null };
     } catch (error) {
         console.error('[resumeSubscriptionAction]', error);
-        let message = 'Failed to resume the subscription';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 409) {
-                message = 'This subscription has already ended.';
-            } else if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            }
-        }
+        const message = await billingErrorText(error, 'currentPlan.resumeError', {
+            409: 'alreadyEnded',
+            503: 'cardPaymentsOff',
+        });
         return {
             success: false as const,
             subscription: null,
-            error: accountRequiredMessageOf(error) ?? message,
+            error: message,
         };
     }
 }
@@ -315,14 +277,10 @@ export async function openBillingPortalAction() {
         return { success: true as const, url: result.url, error: null };
     } catch (error) {
         console.error('[openBillingPortalAction]', error);
-        let message = 'Could not open the billing portal';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 409) {
-                message = 'There is no billing account to manage yet.';
-            } else if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            }
-        }
+        const message = await billingErrorText(error, 'pastDue.error', {
+            409: 'noBillingAccount',
+            503: 'cardPaymentsOff',
+        });
         return { success: false as const, url: null, error: message };
     }
 }
@@ -348,14 +306,13 @@ export async function startPaymentMethodSetupAction() {
     } catch (error) {
         // Security: log full error server-side; return a generic client-safe message.
         console.error('[startPaymentMethodSetupAction]', error);
-        let message = 'Could not start card setup';
-        if (error instanceof ApiResponseError && error.statusCode === 503) {
-            message = 'Card payments are not enabled on this deployment yet.';
-        }
+        const message = await billingErrorText(error, 'paymentMethod.addError', {
+            503: 'cardPaymentsOff',
+        });
         return {
             success: false as const,
             url: null,
-            error: accountRequiredMessageOf(error) ?? message,
+            error: message,
         };
     }
 }
@@ -374,14 +331,10 @@ export async function setDefaultPaymentMethodAction(id: string) {
         return { success: true as const, error: null };
     } catch (error) {
         console.error('[setDefaultPaymentMethodAction]', error);
-        let message = 'Could not update the default payment method';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 404) {
-                message = 'That payment method is no longer available.';
-            } else if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            }
-        }
+        const message = await billingErrorText(error, 'paymentMethod.defaultError', {
+            404: 'methodGone',
+            503: 'cardPaymentsOff',
+        });
         return { success: false as const, error: message };
     }
 }
@@ -406,16 +359,11 @@ export async function removePaymentMethodAction(id: string) {
         return { success: true as const, error: null };
     } catch (error) {
         console.error('[removePaymentMethodAction]', error);
-        let message = 'Could not remove the payment method';
-        if (error instanceof ApiResponseError) {
-            if (error.statusCode === 409) {
-                message = 'Add another payment method before removing the last one on a paid plan.';
-            } else if (error.statusCode === 404) {
-                message = 'That payment method is no longer available.';
-            } else if (error.statusCode === 503) {
-                message = 'Card payments are not enabled on this deployment yet.';
-            }
-        }
+        const message = await billingErrorText(error, 'paymentMethod.removeError', {
+            404: 'methodGone',
+            409: 'lastMethod',
+            503: 'cardPaymentsOff',
+        });
         return { success: false as const, error: message };
     }
 }

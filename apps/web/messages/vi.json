@@ -3054,6 +3054,8 @@
                 "extraRepos": "Kho lưu trữ bổ sung",
                 "extraReposUpdateError": "Không thể cập nhật các kho lưu trữ bổ sung",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Tài khoản đã bị xóa",
+                "deletedAgentAuthor": "Agent đã bị xóa",
                 "postFailed": "Không thể gửi tin nhắn, hãy thử lại."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agent",
                 "skill": "Skill",
                 "task": "Task"
-            }
+            },
+            "notAvailable": "Bạn chưa thể bắt đầu từ mẫu này."
         },
         "catalogPage": {
             "title": "Những gì bạn có thể làm",
@@ -5431,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Giới hạn Ý tưởng chờ xử lý mặc định cho mỗi Sứ mệnh (-1 = không giới hạn)",
                     "maxAutoRetries": "Số lần thử lại tối đa (0–5)",
                     "backoffSeconds": "Thời gian chờ ban đầu (giây, 10–3600)",
-                    "exponentialBackoffFactor": "Hệ số thời gian chờ (1.0–4.0)",
+                    "exponentialBackoffFactor": "Hệ số thời gian chờ (1,0–4,0)",
                     "accountWideCapEnabled": "Đặt hạn mức hằng tháng",
                     "accountWideMonthlyCap": "Hạn mức chi tiêu hằng tháng (USD)",
                     "accountWideAllowOverage": "Cho phép vượt hạn mức (kèm cảnh báo)"
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Đã chuẩn bị kế hoạch của Work Agent",
                     "goalError": "Không thể đưa yêu cầu dựng vào hàng đợi",
                     "goalCanceled": "Đã hủy yêu cầu dựng của Work Agent",
-                    "cancelError": "Không thể hủy yêu cầu dựng"
+                    "cancelError": "Không thể hủy yêu cầu dựng",
+                    "numberNeeded": "{field}: nhập giá trị từ {min} đến {max}"
                 },
                 "statuses": {
                     "pending": "Đang chờ",
@@ -6156,6 +6160,25 @@
                     "confirmed": "Đã xác nhận thanh toán, cảm ơn bạn.",
                     "settling": "Đã nhận thanh toán. Giao dịch vẫn đang được xử lý; trang này sẽ sớm cập nhật.",
                     "licenceBody": "Giấy phép thương mại {name} của bạn đã được ghi nhận cho khoản thanh toán này. Giấy phép áp dụng cho bản triển khai do bạn tự vận hành; gói và tín dụng của bạn trên dịch vụ được lưu trữ này không thay đổi."
+                },
+                "refusals": {
+                    "paidPlan": "Các gói trả phí được kích hoạt qua thanh toán và bạn không thể tự gán cho mình.",
+                    "changesOff": "Bản cài đặt này không hỗ trợ đổi gói.",
+                    "planNotFound": "Không tìm thấy gói.",
+                    "cardPaymentsOff": "Bản cài đặt này chưa bật thanh toán bằng thẻ.",
+                    "packGone": "Gói tín dụng đó không còn nữa.",
+                    "planNotForSale": "Gói đó không được bán.",
+                    "rechargeNeedsCard": "Hãy thêm phương thức thanh toán trước khi bật tự động nạp.",
+                    "rechargeInvalid": "Cài đặt tự động nạp đó không hợp lệ.",
+                    "paygNeedsCard": "Hãy thêm phương thức thanh toán trước khi bật trả theo mức dùng.",
+                    "capOutOfRange": "Hạn mức hằng tháng đó nằm ngoài phạm vi cho phép.",
+                    "seatsInUse": "Số đó ít hơn số chỗ bạn đang dùng.",
+                    "seatsNotSold": "Gói này không bán thêm chỗ.",
+                    "nothingToCancel": "Không có gói đăng ký nào đang hoạt động để hủy.",
+                    "alreadyEnded": "Gói đăng ký này đã kết thúc.",
+                    "noBillingAccount": "Chưa có tài khoản thanh toán nào để quản lý.",
+                    "methodGone": "Phương thức thanh toán đó không còn dùng được.",
+                    "lastMethod": "Hãy thêm phương thức thanh toán khác trước khi xóa phương thức cuối cùng của gói trả phí."
                 }
             },
             "usage": {
@@ -6441,7 +6464,7 @@
                     "todaySpend": "Chi tiêu hôm nay ({day} UTC)",
                     "trippedOn": "Lần kích hoạt gần nhất",
                     "inputLabel": "Mức trần mỗi ngày cho toàn Fleet (USD)",
-                    "inputPlaceholder": "vd. 25.00, để trống nếu không đặt mức trần",
+                    "inputPlaceholder": "vd. 25,00, để trống nếu không đặt mức trần",
                     "hint": "Tính đến từng cent, tối đa {max} mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
                     "save": "Lưu",
                     "clear": "Xóa",
@@ -8227,7 +8250,8 @@
                     "article": "Bài viết",
                     "extendedAnalysis": "Phân tích mở rộng",
                     "sources": "Nguồn"
-                }
+                },
+                "notAWebAddress": "Đây không phải là địa chỉ web nên không mở được."
             },
             "history": {
                 "title": "Lịch sử tạo",
@@ -11939,7 +11963,8 @@
                 "ideaCreated": "Đã thêm Ý tưởng",
                 "submitError": "Không thể tạo. Vui lòng thử lại.",
                 "agentDraft": "Đang mở phần thiết lập Agent, hãy hoàn tất để tạo.",
-                "taskDraft": "Đang mở phần thiết lập Task, hãy hoàn tất để tạo."
+                "taskDraft": "Đang mở phần thiết lập Task, hãy hoàn tất để tạo.",
+                "attachmentsNotLinked": "{count, plural, other {Không thể liên kết # tệp đính kèm với Sứ mệnh. Tệp vẫn được lưu trong mục tải lên của bạn.}}"
             },
             "cards": {
                 "ai": {
@@ -12468,6 +12493,7 @@
                 "objectiveLabel": "Mục đích",
                 "objectivePlaceholder": "Đặt 25 buổi demo chất lượng với các đội kỹ thuật nền tảng",
                 "targetLabel": "Chỉ tiêu (không bắt buộc)",
+                "targetInvalid": "Nhập một số nguyên từ 1 trở lên, hoặc để trống.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "buổi demo",
                 "channelsLabel": "Kênh (không bắt buộc)",
@@ -13816,6 +13842,7 @@
             "confirmDisable": "Xác nhận tắt",
             "cancel": "Hủy",
             "missingRequiredFields": "Thiếu các trường bắt buộc: {fields}",
+            "invalidNumbers": "Nhập một số hợp lệ: {fields}",
             "saveError": "Không thể lưu cài đặt. Vui lòng thử lại.",
             "enableFirstToSave": "Hãy bật plugin này trước, sau đó lưu cài đặt của nó.",
             "goToPluginSettings": "Đi đến cài đặt plugin",
@@ -13932,6 +13959,13 @@
                     "lastFired": "lần kích hoạt gần nhất: {date}",
                     "delete": "Xóa trình kích hoạt {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cụm dùng chung của Ever Works cho khách hàng",
+                "internal": "Cụm nội bộ của Ever Works (chỉ quản trị viên)",
+                "internalHint": "Kho mã của trang web phải nằm trong tổ chức ever-works trên GitHub.",
+                "own": "Tùy chỉnh: dán kubeconfig của riêng bạn",
+                "ownHint": "Dán kubeconfig của riêng bạn vào bên dưới."
             }
         },
         "templates": {
@@ -15818,6 +15852,8 @@
             "forbidden": "Bị cấm: Bạn không có quyền thực hiện hành động này.",
             "serverError": "Lỗi máy chủ: {message}",
             "unexpected": "Đã xảy ra lỗi máy chủ không mong muốn.",
+            "noAnswer": "Máy chủ không phản hồi. Hãy thử lại sau giây lát.",
+            "noAnswerToChange": "Máy chủ không phản hồi. Hãy kiểm tra xem thay đổi của bạn đã được lưu chưa trước khi thử lại.",
             "apiError": "Lỗi API: {status} {statusText}",
             "loginFailed": "Đăng nhập thất bại",
             "registerFailed": "Đăng ký thất bại",
@@ -15995,7 +16031,8 @@
             "noMatches": "Không có kết quả nào cho “{query}”",
             "nothingToChoose": "Không có gì để chọn",
             "customValue": "Nhập giá trị tùy chỉnh…",
-            "setValue": "Đặt"
+            "setValue": "Đặt",
+            "whichNumber": "Ý bạn là số nào?"
         },
         "theme": {
             "toggle": "Chuyển đổi chủ đề",
