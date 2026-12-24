@@ -15,6 +15,7 @@ import type {
     ConfigureSyncDto,
     SyncPushOptions,
     AccountExportPayload,
+    ExportedWork,
     ImportPreview,
     ConflictResolution,
     ImportResult,
@@ -750,6 +751,42 @@ export class GitHubSyncService {
         }
     }
 
+    /** The Work a synced folder holds; `slug` is the folder's name. */
+    private readWorkFolder(dirPath: string, slug: string): ExportedWork {
+        const config = this.readJsonFile(path.join(dirPath, 'config.json')) || {};
+        const members = this.readJsonFile(path.join(dirPath, 'members.json')) || [];
+        const customDomains = this.readJsonFile(path.join(dirPath, 'domains.json')) || [];
+        const workPlugins = this.readJsonFile(path.join(dirPath, 'plugins.json')) || [];
+
+        const advancedPrompts = this.readJsonFile(path.join(dirPath, 'prompts.json')) || undefined;
+        const schedule = this.readJsonFile(path.join(dirPath, 'schedule.json')) || undefined;
+        const siteConfig = this.readJsonFile(path.join(dirPath, 'site-config.json')) || undefined;
+        const markdownTemplate =
+            this.readJsonFile(path.join(dirPath, 'markdown-template.json')) || undefined;
+        const items = this.readJsonFile(path.join(dirPath, 'items.json')) || [];
+        const categories = this.readJsonFile(path.join(dirPath, 'categories.json')) || [];
+        const tags = this.readJsonFile(path.join(dirPath, 'tags.json')) || [];
+        const collections = this.readJsonFile(path.join(dirPath, 'collections.json')) || [];
+        const comparisons = this.readJsonFile(path.join(dirPath, 'comparisons.json')) || [];
+
+        return {
+            ...config,
+            slug,
+            members,
+            customDomains,
+            workPlugins,
+            advancedPrompts,
+            schedule,
+            siteConfig,
+            markdownTemplate,
+            items,
+            categories,
+            tags,
+            collections,
+            comparisons,
+        };
+    }
+
     private readExportFiles(dir: string): AccountExportPayload | null {
         const manifestPath = path.join(dir, 'manifest.json');
         if (!fs.existsSync(manifestPath)) {
@@ -774,47 +811,7 @@ export class GitHubSyncService {
                 for (const slug of slugs) {
                     const safeName = path.basename(slug);
                     if (safeName !== slug) continue;
-                    const dirPath = path.join(worksDir, safeName);
-                    const config = this.readJsonFile(path.join(dirPath, 'config.json')) || {};
-                    const members = this.readJsonFile(path.join(dirPath, 'members.json')) || [];
-                    const customDomains =
-                        this.readJsonFile(path.join(dirPath, 'domains.json')) || [];
-                    const workPlugins = this.readJsonFile(path.join(dirPath, 'plugins.json')) || [];
-
-                    const advancedPrompts =
-                        this.readJsonFile(path.join(dirPath, 'prompts.json')) || undefined;
-                    const schedule =
-                        this.readJsonFile(path.join(dirPath, 'schedule.json')) || undefined;
-                    const siteConfig =
-                        this.readJsonFile(path.join(dirPath, 'site-config.json')) || undefined;
-                    const markdownTemplate =
-                        this.readJsonFile(path.join(dirPath, 'markdown-template.json')) ||
-                        undefined;
-                    const items = this.readJsonFile(path.join(dirPath, 'items.json')) || [];
-                    const categories =
-                        this.readJsonFile(path.join(dirPath, 'categories.json')) || [];
-                    const tags = this.readJsonFile(path.join(dirPath, 'tags.json')) || [];
-                    const collections =
-                        this.readJsonFile(path.join(dirPath, 'collections.json')) || [];
-                    const comparisons =
-                        this.readJsonFile(path.join(dirPath, 'comparisons.json')) || [];
-
-                    works.push({
-                        ...config,
-                        slug,
-                        members,
-                        customDomains,
-                        workPlugins,
-                        advancedPrompts,
-                        schedule,
-                        siteConfig,
-                        markdownTemplate,
-                        items,
-                        categories,
-                        tags,
-                        collections,
-                        comparisons,
-                    });
+                    works.push(this.readWorkFolder(path.join(worksDir, safeName), slug));
                 }
             }
 
