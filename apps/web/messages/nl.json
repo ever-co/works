@@ -16335,6 +16335,7 @@
             "addNew": "Organisatie toevoegen",
             "loading": "Laden…",
             "switchFailed": "Kon niet van organisatie wisselen. Probeer het opnieuw.",
+            "createdNotOpened": "De organisatie is gemaakt, maar kon niet worden geopend. Sluit dit venster en wissel daarna naar de nieuwe organisatie.",
             "personal": "Persoonlijk",
             "switching": "Wisselen naar {name}…",
             "lostAccess": "Je hebt geen toegang meer tot die organisatie."
@@ -16381,7 +16382,8 @@
             "cancel": "Annuleren",
             "errors": {
                 "notAvailable": "Verplaatsen is niet beschikbaar voor deze organisatie. Je bestaande items blijven in je persoonlijke account.",
-                "generic": "Je bestaande items konden niet worden verplaatst"
+                "generic": "Je bestaande items konden niet worden verplaatst",
+                "notOpened": "De organisatie is gemaakt, maar kon niet worden geopend. Probeer het opnieuw."
             }
         },
         "registerCompany": {

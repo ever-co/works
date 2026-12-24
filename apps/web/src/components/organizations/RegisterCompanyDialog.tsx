@@ -168,7 +168,13 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
                 setCreatedOrg(org);
                 setShowUpgradeDialog(true);
             } else {
-                await persistActiveOrganization(org.slug);
+                try {
+                    await persistActiveOrganization(org.slug);
+                } catch (err) {
+                    console.error('Failed to open the new Organization:', err);
+                    setSubmitError(tSwitcher('createdNotOpened'));
+                    return;
+                }
                 onOpenChange(false);
                 showWorkspaceSwitch(tSwitcher('switching', { name: org.displayName ?? org.slug }));
                 navigateToWorkspaceDashboard({ kind: 'organization', slug: org.slug });
@@ -188,6 +194,7 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
         mutate,
         onOpenChange,
         t,
+        tSwitcher,
     ]);
 
     const handleUpgradeDialogClose = useCallback(

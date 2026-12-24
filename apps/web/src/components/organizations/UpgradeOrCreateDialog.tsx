@@ -75,18 +75,22 @@ export function UpgradeOrCreateDialog({ open, organization, onClose }: UpgradeOr
         }
     }, [open]);
 
+    /** The parent opens the Organization before this dialog closes, so a failed try can be repeated here. */
+    const finish = async (didUpgrade: boolean) => {
+        try {
+            await onClose(didUpgrade);
+        } catch (err) {
+            console.error('Failed to open the Organization:', err);
+            setError(t('errors.notOpened'));
+        }
+    };
+
     const handleConfirm = () => {
         setError(null);
         if (choice === 'empty' && !upgradeCompleted) {
             // No upgrade API call — the parent still persists active scope
             // before it closes and navigates.
-            startTransition(async () => {
-                try {
-                    await onClose(false);
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : t('errors.generic'));
-                }
-            });
+            startTransition(() => finish(false));
             return;
         }
 
@@ -121,23 +125,18 @@ export function UpgradeOrCreateDialog({ open, organization, onClose }: UpgradeOr
                     }
                     setUpgradeCompleted(true);
                 }
-                await onClose(true);
             } catch (err) {
                 setError(err instanceof Error ? err.message : t('errors.generic'));
+                return;
             }
+            await finish(true);
         });
     };
 
     const handleCancel = () => {
         if (pending) return;
         setError(null);
-        startTransition(async () => {
-            try {
-                await onClose(upgradeCompleted);
-            } catch (err) {
-                setError(err instanceof Error ? err.message : t('errors.generic'));
-            }
-        });
+        startTransition(() => finish(upgradeCompleted));
     };
 
     return (

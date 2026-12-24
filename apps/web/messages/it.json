@@ -16335,6 +16335,7 @@
             "addNew": "Aggiungi organizzazione",
             "loading": "Caricamento…",
             "switchFailed": "Impossibile cambiare organizzazione. Riprova.",
+            "createdNotOpened": "L'organizzazione è stata creata, ma non è stato possibile aprirla. Chiudi questa finestra, poi passa alla nuova organizzazione.",
             "personal": "Personale",
             "switching": "Passaggio a {name}…",
             "lostAccess": "Non hai più accesso a quella organizzazione."
@@ -16381,7 +16382,8 @@
             "cancel": "Annulla",
             "errors": {
                 "notAvailable": "Lo spostamento non è disponibile per questa organizzazione. I tuoi elementi esistenti resteranno nel tuo account personale.",
-                "generic": "Spostamento dei tuoi elementi esistenti non riuscito"
+                "generic": "Spostamento dei tuoi elementi esistenti non riuscito",
+                "notOpened": "L'organizzazione è stata creata, ma non è stato possibile aprirla. Riprova."
             }
         },
         "registerCompany": {

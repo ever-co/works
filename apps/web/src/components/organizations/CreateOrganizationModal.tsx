@@ -321,7 +321,13 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                         // pattern before interpolating into the router path to prevent
                         // an open redirect if the API ever returns a malformed slug.
                         if (/^[a-z0-9-]+$/.test(org.slug)) {
-                            await persistActiveOrganization(org.slug);
+                            try {
+                                await persistActiveOrganization(org.slug);
+                            } catch (err) {
+                                console.error('Failed to open the new Organization:', err);
+                                setSubmitError(tSwitcher('createdNotOpened'));
+                                return;
+                            }
                             onOpenChange(false);
                             showWorkspaceSwitch(
                                 tSwitcher('switching', { name: org.displayName ?? org.slug }),
@@ -337,7 +343,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                 }
             })();
         });
-    }, [name, vision, selectedTemplate, organizations.length, mutate, onOpenChange, t]);
+    }, [name, vision, selectedTemplate, organizations.length, mutate, onOpenChange, t, tSwitcher]);
 
     const handlePickTemplate = useCallback(
         (slug: string | null) => {

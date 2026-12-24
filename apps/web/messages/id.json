@@ -16335,6 +16335,7 @@
             "addNew": "Tambah organisasi",
             "loading": "Memuat…",
             "switchFailed": "Tidak dapat beralih organisasi. Coba lagi.",
+            "createdNotOpened": "Organisasi sudah dibuat, tetapi tidak dapat dibuka. Tutup jendela ini, lalu beralih ke organisasi tersebut.",
             "personal": "Pribadi",
             "switching": "Beralih ke {name}…",
             "lostAccess": "Anda tidak lagi memiliki akses ke organisasi tersebut."
@@ -16381,7 +16382,8 @@
             "cancel": "Batal",
             "errors": {
                 "notAvailable": "Pemindahan tidak tersedia untuk Organisasi ini. Item Anda yang sudah ada akan tetap di akun pribadi Anda.",
-                "generic": "Gagal memindahkan item Anda yang sudah ada"
+                "generic": "Gagal memindahkan item Anda yang sudah ada",
+                "notOpened": "Organisasi sudah dibuat, tetapi tidak dapat dibuka. Coba lagi."
             }
         },
         "registerCompany": {

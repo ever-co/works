@@ -16334,6 +16334,7 @@
             "addNew": "Organisation hinzufügen",
             "loading": "Wird geladen…",
             "switchFailed": "Die Organisation konnte nicht gewechselt werden. Versuchen Sie es erneut.",
+            "createdNotOpened": "Die Organisation wurde erstellt, konnte aber nicht geöffnet werden. Schließen Sie dieses Fenster und wechseln Sie zu ihr.",
             "personal": "Persönlich",
             "switching": "Wechsel zu {name}…",
             "lostAccess": "Sie haben keinen Zugriff mehr auf diese Organisation."
@@ -16380,7 +16381,8 @@
             "cancel": "Abbrechen",
             "errors": {
                 "notAvailable": "Das Verschieben ist für diese Organisation nicht verfügbar. Ihre vorhandenen Elemente bleiben in Ihrem persönlichen Konto.",
-                "generic": "Ihre vorhandenen Elemente konnten nicht verschoben werden"
+                "generic": "Ihre vorhandenen Elemente konnten nicht verschoben werden",
+                "notOpened": "Die Organisation wurde erstellt, konnte aber nicht geöffnet werden. Versuchen Sie es erneut."
             }
         },
         "registerCompany": {
