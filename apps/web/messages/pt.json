@@ -6027,7 +6027,7 @@
                     "comingSoon": "O gerenciamento de formas de pagamento chega com o lançamento dos pagamentos.",
                     "empty": "Nenhuma forma de pagamento cadastrada.",
                     "expires": "Expira em {expiry}",
-                    "managedAtCheckout": "Os dados do cartão ficam com o provedor de pagamento: armazenamos apenas a bandeira, os quatro últimos dígitos e a validade.",
+                    "managedAtCheckout": "Os dados do cartão ficam com o provedor de pagamentos: armazenamos apenas a bandeira, os quatro últimos dígitos e a validade.",
                     "addAtCheckout": "Um cartão é salvo automaticamente na primeira vez que você compra créditos.",
                     "manage": "Gerenciar formas de pagamento",
                     "addCta": "Adicionar forma de pagamento",
@@ -6048,7 +6048,7 @@
                     "addError": "Não foi possível iniciar o cadastro do cartão.",
                     "loadError": "Não foi possível carregar suas formas de pagamento. Atualize a página para tentar novamente.",
                     "lastOnPaidPlan": "Adicione outro cartão antes de remover o último enquanto um plano pago estiver ativo.",
-                    "hostedNotice": "Os dados do cartão são inseridos na página segura do provedor de pagamento e nunca chegam aos nossos servidores. Armazenamos apenas a bandeira, os quatro últimos dígitos e a validade."
+                    "hostedNotice": "Os dados do cartão são inseridos na página segura do provedor de pagamentos e nunca chegam aos nossos servidores. Armazenamos apenas a bandeira, os quatro últimos dígitos e a validade."
                 },
                 "autoRecharge": {
                     "title": "Recarga automática",
@@ -6104,7 +6104,7 @@
                 },
                 "pastDue": {
                     "title": "Não conseguimos cobrar seu último pagamento",
-                    "body": "Atualize sua forma de pagamento para manter seu plano ativo. Os dados do seu cartão são tratados pelo provedor de pagamento.",
+                    "body": "Atualize sua forma de pagamento para manter seu plano ativo. Os dados do seu cartão são tratados pelo provedor de pagamentos.",
                     "action": "Atualizar forma de pagamento",
                     "error": "Não foi possível abrir o portal de cobrança."
                 },

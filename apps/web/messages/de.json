@@ -6268,7 +6268,7 @@
                     "comingSoon": "Die Verwaltung der Zahlungsmethoden kommt mit dem Start der Zahlungen.",
                     "empty": "Keine Zahlungsmethode hinterlegt.",
                     "expires": "Gültig bis {expiry}",
-                    "managedAtCheckout": "Die Kartendaten liegen beim Zahlungsanbieter. Wir speichern nur die Kartenmarke, die letzten vier Ziffern und das Ablaufdatum.",
+                    "managedAtCheckout": "Die Kartendaten liegen beim Zahlungsdienstleister. Wir speichern nur die Kartenmarke, die letzten vier Ziffern und das Ablaufdatum.",
                     "addAtCheckout": "Beim ersten Kauf von Credits wird automatisch eine Karte gespeichert.",
                     "manage": "Zahlungsmethoden verwalten",
                     "addCta": "Zahlungsmethode hinzufügen",
@@ -6289,7 +6289,7 @@
                     "addError": "Die Einrichtung der Karte konnte nicht gestartet werden.",
                     "loadError": "Ihre Zahlungsmethoden konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
                     "lastOnPaidPlan": "Fügen Sie eine weitere Karte hinzu, bevor Sie die letzte entfernen, solange ein kostenpflichtiger Plan aktiv ist.",
-                    "hostedNotice": "Kartendaten werden auf der sicheren Seite des Zahlungsanbieters eingegeben und erreichen nie unsere Server. Wir speichern nur die Kartenmarke, die letzten vier Ziffern und das Ablaufdatum."
+                    "hostedNotice": "Kartendaten werden auf der sicheren Seite des Zahlungsdienstleisters eingegeben und erreichen nie unsere Server. Wir speichern nur die Kartenmarke, die letzten vier Ziffern und das Ablaufdatum."
                 },
                 "autoRecharge": {
                     "title": "Automatische Aufladung",
@@ -6345,7 +6345,7 @@
                 },
                 "pastDue": {
                     "title": "Wir konnten Ihre letzte Zahlung nicht einziehen",
-                    "body": "Aktualisieren Sie Ihre Zahlungsmethode, damit Ihr Plan aktiv bleibt. Ihre Kartendaten werden vom Zahlungsanbieter verwaltet.",
+                    "body": "Aktualisieren Sie Ihre Zahlungsmethode, damit Ihr Plan aktiv bleibt. Ihre Kartendaten werden vom Zahlungsdienstleister verwaltet.",
                     "action": "Zahlungsmethode aktualisieren",
                     "error": "Das Abrechnungsportal konnte nicht geöffnet werden."
                 },

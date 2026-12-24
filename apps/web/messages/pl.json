@@ -6027,7 +6027,7 @@
                     "comingSoon": "Zarządzanie metodami płatności pojawi się wraz z uruchomieniem płatności.",
                     "empty": "Brak zapisanej metody płatności.",
                     "expires": "Ważna do {expiry}",
-                    "managedAtCheckout": "Dane karty przechowuje operator płatności: zapisujemy tylko markę karty, cztery ostatnie cyfry i datę ważności.",
+                    "managedAtCheckout": "Dane karty przechowuje dostawca płatności: zapisujemy tylko markę karty, cztery ostatnie cyfry i datę ważności.",
                     "addAtCheckout": "Karta zostanie zapisana automatycznie przy pierwszym zakupie kredytów.",
                     "manage": "Zarządzaj metodami płatności",
                     "addCta": "Dodaj metodę płatności",
@@ -6048,7 +6048,7 @@
                     "addError": "Nie udało się rozpocząć dodawania karty.",
                     "loadError": "Nie udało się wczytać Twoich metod płatności. Odśwież stronę, aby spróbować ponownie.",
                     "lastOnPaidPlan": "Gdy aktywny jest płatny plan, dodaj kolejną kartę, zanim usuniesz ostatnią.",
-                    "hostedNotice": "Dane karty wpisujesz na bezpiecznej stronie operatora płatności i nigdy nie trafiają one na nasze serwery. Przechowujemy wyłącznie markę karty, cztery ostatnie cyfry i datę ważności."
+                    "hostedNotice": "Dane karty wpisujesz na bezpiecznej stronie dostawcy płatności i nigdy nie trafiają one na nasze serwery. Przechowujemy wyłącznie markę karty, cztery ostatnie cyfry i datę ważności."
                 },
                 "autoRecharge": {
                     "title": "Automatyczne doładowanie",
@@ -6104,7 +6104,7 @@
                 },
                 "pastDue": {
                     "title": "Nie udało się pobrać Twojej ostatniej płatności",
-                    "body": "Zaktualizuj metodę płatności, aby Twój plan pozostał aktywny. Danymi Twojej karty zarządza operator płatności.",
+                    "body": "Zaktualizuj metodę płatności, aby Twój plan pozostał aktywny. Danymi Twojej karty zarządza dostawca płatności.",
                     "action": "Zaktualizuj metodę płatności",
                     "error": "Nie udało się otworzyć portalu rozliczeń."
                 },

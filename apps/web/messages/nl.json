@@ -6027,7 +6027,7 @@
                     "comingSoon": "Betaalmethoden beheren komt beschikbaar zodra betalingen live gaan.",
                     "empty": "Geen betaalmethode opgeslagen.",
                     "expires": "Verloopt op {expiry}",
-                    "managedAtCheckout": "Kaartgegevens worden bewaard door de betalingsprovider: wij slaan alleen het merk, de laatste vier cijfers en de vervaldatum op.",
+                    "managedAtCheckout": "Kaartgegevens worden bewaard door de betaalprovider: wij slaan alleen het merk, de laatste vier cijfers en de vervaldatum op.",
                     "addAtCheckout": "Een kaart wordt automatisch opgeslagen wanneer je voor het eerst credits koopt.",
                     "manage": "Betaalmethoden beheren",
                     "addCta": "Betaalmethode toevoegen",
@@ -6048,7 +6048,7 @@
                     "addError": "Kon het toevoegen van de kaart niet starten.",
                     "loadError": "Je betaalmethoden konden niet worden geladen. Vernieuw de pagina om het opnieuw te proberen.",
                     "lastOnPaidPlan": "Voeg een andere kaart toe voordat je de laatste verwijdert, zolang er een betaald abonnement actief is.",
-                    "hostedNotice": "Kaartgegevens voer je in op de beveiligde pagina van de betalingsprovider en ze komen nooit op onze servers. Wij slaan alleen het merk, de laatste vier cijfers en de vervaldatum op."
+                    "hostedNotice": "Kaartgegevens voer je in op de beveiligde pagina van de betaalprovider en ze komen nooit op onze servers. Wij slaan alleen het merk, de laatste vier cijfers en de vervaldatum op."
                 },
                 "autoRecharge": {
                     "title": "Automatisch opwaarderen",
@@ -6104,7 +6104,7 @@
                 },
                 "pastDue": {
                     "title": "We konden je laatste betaling niet innen",
-                    "body": "Werk je betaalmethode bij om je abonnement actief te houden. Je kaartgegevens worden verwerkt door de betalingsprovider.",
+                    "body": "Werk je betaalmethode bij om je abonnement actief te houden. Je kaartgegevens worden verwerkt door de betaalprovider.",
                     "action": "Betaalmethode bijwerken",
                     "error": "Kon het factureringsportaal niet openen."
                 },

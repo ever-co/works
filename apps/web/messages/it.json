@@ -6027,7 +6027,7 @@
                     "comingSoon": "La gestione dei metodi di pagamento arriverà con il lancio dei pagamenti.",
                     "empty": "Nessun metodo di pagamento registrato.",
                     "expires": "Scadenza {expiry}",
-                    "managedAtCheckout": "I dati della carta sono conservati dal provider di pagamento. Memorizziamo solo il circuito, le ultime quattro cifre e la scadenza.",
+                    "managedAtCheckout": "I dati della carta sono conservati dal fornitore di servizi di pagamento. Memorizziamo solo il circuito, le ultime quattro cifre e la scadenza.",
                     "addAtCheckout": "Una carta viene salvata automaticamente la prima volta che acquisti crediti.",
                     "manage": "Gestisci metodi di pagamento",
                     "addCta": "Aggiungi un metodo di pagamento",
@@ -6048,7 +6048,7 @@
                     "addError": "Impossibile avviare la configurazione della carta.",
                     "loadError": "Non è stato possibile caricare i tuoi metodi di pagamento. Ricarica la pagina per riprovare.",
                     "lastOnPaidPlan": "Aggiungi un'altra carta prima di rimuovere l'ultima mentre è attivo un piano a pagamento.",
-                    "hostedNotice": "I dati della carta vengono inseriti nella pagina sicura del provider di pagamento e non raggiungono mai i nostri server. Memorizziamo solo il circuito, le ultime quattro cifre e la scadenza."
+                    "hostedNotice": "I dati della carta vengono inseriti nella pagina sicura del fornitore di servizi di pagamento e non raggiungono mai i nostri server. Memorizziamo solo il circuito, le ultime quattro cifre e la scadenza."
                 },
                 "autoRecharge": {
                     "title": "Ricarica automatica",
@@ -6104,7 +6104,7 @@
                 },
                 "pastDue": {
                     "title": "Non siamo riusciti a riscuotere il tuo ultimo pagamento",
-                    "body": "Aggiorna il metodo di pagamento per mantenere attivo il tuo piano. I dati della carta sono gestiti dal provider di pagamento.",
+                    "body": "Aggiorna il metodo di pagamento per mantenere attivo il tuo piano. I dati della carta sono gestiti dal fornitore di servizi di pagamento.",
                     "action": "Aggiorna metodo di pagamento",
                     "error": "Impossibile aprire il portale di fatturazione."
                 },
