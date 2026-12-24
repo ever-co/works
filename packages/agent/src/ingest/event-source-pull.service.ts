@@ -2,11 +2,14 @@ import { isDeepStrictEqual } from 'node:util';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import {
     EVENT_SOURCE_FAILURE_METADATA_KEY,
+    EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY,
     readEventSourceFailure,
+    readEventSourceUnreadParts,
     type EventSourceFailure,
     type EventSourceFailureReason,
 } from '@ever-works/contracts';
 import type {
+    EventSourceFailedPart,
     EventSourcePullInput,
     EventSourcePullResult,
     IEventSourcePlugin,
@@ -97,6 +100,9 @@ const EPOCH_ISO = new Date(0).toISOString();
 
 /** One odd answer is no proof: a long first read would lose its place. */
 const REFUSALS_BEFORE_RESTART = 3;
+
+/** These stop one part of a source; anything else that goes wrong stops the whole source. */
+const REASONS_OF_ONE_PART: readonly EventSourceFailureReason[] = ['permission_missing', 'failed'];
 
 type PullOutcome = 'skipped' | 'stopped-midway' | 'complete';
 
@@ -392,6 +398,54 @@ export class EventSourcePullService {
     }
 
     /**
+     * Keeps the parts that could not be read, each with the time from which it is still to be read. A
+     * part is forgotten at the end of the first sweep in which it did not fail.
+     */
+    private async keepUnreadParts(
+        userId: string,
+        pluginId: string,
+        failedParts: EventSourceFailedPart[],
+        isSweepComplete: boolean,
+    ): Promise<void> {
+        const now = new Date().toISOString();
+        for (const { part, error } of failedParts) {
+            this.logger.warn(
+                `Event-source part "${part}" of ${pluginId} / user ${userId} failed: ${textOf(error)}`,
+            );
+        }
+
+        await this.userPluginRepository!.changeMetadata(userId, pluginId, (metadata) => {
+            const parts = new Map(
+                readEventSourceUnreadParts(metadata).map((unread) => [unread.part, unread]),
+            );
+            for (const { part, start, error } of failedParts) {
+                const before = parts.get(part);
+                parts.set(part, {
+                    part,
+                    reason: eventSourceFailureReason(error),
+                    count: (before?.count ?? 0) + 1,
+                    firstFailedAt: before?.firstFailedAt ?? now,
+                    lastFailedAt: now,
+                    start: before?.start ?? { since: start.since, backfill: start.backfill },
+                    failedInThisSweep: true,
+                });
+            }
+
+            let unread = [...parts.values()];
+            if (isSweepComplete) {
+                unread = unread
+                    .filter((entry) => entry.failedInThisSweep)
+                    .map((entry) => ({ ...entry, failedInThisSweep: false }));
+            }
+
+            const changed = { ...metadata };
+            delete changed[EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY];
+            if (unread.length > 0) changed[EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY] = unread;
+            return changed;
+        });
+    }
+
+    /**
      * Services let the position of a stopped read expire. One that stays refused is forgotten, and the
      * next pull reads from the last complete read, as it does after a pause of the same length.
      *
@@ -451,11 +505,23 @@ export class EventSourcePullService {
         // sweep starts when its first page is asked for — the watermark
         // advances to this on completion.
         let sweepStartedAt = cursor ? row?.sweepStartedAt : null;
+        // Only what the connector needs: counts and dates change from tick to tick, and the late
+        // answer of an earlier tick is taken over when its input is the same.
+        const missedParts = readEventSourceUnreadParts(metadata).map(({ part, start }) => ({
+            part,
+            start,
+        }));
+        const failedParts: EventSourceFailedPart[] = [];
 
         const source = `${pluginId}/${userId}`;
         const startedAt = Date.now();
         for (let page = 0; page < pageBudget; page += 1) {
-            const input = { since, ...(cursor ? { cursor } : {}), settings };
+            const input = {
+                since,
+                ...(cursor ? { cursor } : {}),
+                settings,
+                ...(missedParts.length > 0 ? { missedParts } : {}),
+            };
             const timeLeft = startedAt + SOURCE_TIME_LIMIT_MS - Date.now();
             let answer: { pull: EventSourcePullResult; askedAt: Date };
             try {
@@ -473,6 +539,14 @@ export class EventSourcePullService {
             sweepStartedAt ??= askedAt;
             result.pages += 1;
 
+            for (const failedPart of pull.failedParts ?? []) {
+                const reason = eventSourceFailureReason(failedPart.error);
+                if (!REASONS_OF_ONE_PART.includes(reason)) {
+                    throw new EventSourceCallError(failedPart.error);
+                }
+                failedParts.push(failedPart);
+            }
+
             if (pull.events.length > 0) {
                 const ingest = await this.eventIngestService.ingest(userId, pull.events);
                 result.inserted += ingest.inserted;
@@ -484,6 +558,12 @@ export class EventSourcePullService {
             cursor = pull.nextCursor;
             if (!cursor) break;
             if (Date.now() - startedAt >= NEW_PAGES_FOR_MS) break;
+        }
+
+        // Before the cursor moves on: what a failed part has missed is known only here.
+        if (missedParts.length > 0 || failedParts.length > 0) {
+            const isSweepComplete = !cursor;
+            await this.keepUnreadParts(userId, pluginId, failedParts, isSweepComplete);
         }
 
         if (cursor) {
