@@ -1,8 +1,8 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import pMap from 'p-map';
 import { format } from 'date-fns';
-import type { ItemRelation, MutableItemData } from '@ever-works/contracts';
-import { GitFacadeService } from '../facades/git.facade';
+import type { ItemData, ItemRelation, MutableItemData } from '@ever-works/contracts';
+import { GitFacadeService, type GitFacadeOptions } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository } from '../generators/data-generator/data-repository';
@@ -10,6 +10,9 @@ import { config as appConfig } from '../config';
 import { ItemImportService } from './item-import.service';
 import { ImportIdentities } from './item-import-identity';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
+import { commitAndPushChange } from '../utils/git-push.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
+import type { GitCommitter } from '@ever-works/plugin';
 import type {
     ImportDuplicateStrategy,
     ImportResult,
@@ -61,6 +64,25 @@ export interface ExecuteImportResult extends ImportResult {
     pr_withheld_reason?: string;
 }
 
+/** What writing the rows of an import into a checkout did. */
+type ImportWrite = {
+    createdCount: number;
+    updatedCount: number;
+    skippedCount: number;
+    errors: { rowIndex: number; message: string }[];
+};
+
+/** No row of the import was written, so there is nothing to commit. */
+class NothingWrittenError extends Error {
+    constructor(readonly written: ImportWrite) {
+        super('No item of the import was written');
+    }
+}
+
+function wroteNothing(written: ImportWrite): boolean {
+    return written.createdCount + written.updatedCount === 0;
+}
+
 /**
  * Bulk-write side of EW-533 Phase 3. Reuses the same git primitives as
  * `ItemSubmissionService.submitItem` — clone/pull → switch branch → write
@@ -88,16 +110,24 @@ export class ItemImportExecutorService {
         user: User,
         input: ExecuteImportInput,
     ): Promise<ExecuteImportResult> {
+        // The import switches the branch of the shared copy and writes in it: it waits for the
+        // Work's other calls on that copy, and they wait for it.
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.importInSharedCheckout(work, user, input),
+        );
+    }
+
+    private async importInSharedCheckout(
+        work: Work,
+        user: User,
+        input: ExecuteImportInput,
+    ): Promise<ExecuteImportResult> {
         const workOwner = work.user as User;
         const committer = work.resolveCommitter(user);
-        const repo = work.getDataRepo();
-        const owner = work.getRepoOwner();
-        const provider = work.gitProvider;
+        const clone = { owner: work.getRepoOwner(), repo: work.getDataRepo(), committer };
+        const gitOptions = { userId: workOwner.id, providerId: work.gitProvider, workId: work.id };
 
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner, repo, committer },
-            { userId: workOwner.id, providerId: work.gitProvider, workId: work.id },
-        );
+        const dest = await this.gitFacade.cloneOrPull(clone, gitOptions);
 
         const data = await DataRepository.create(dest);
         const config = await data.getConfig().catch((error) => {
@@ -105,11 +135,184 @@ export class ItemImportExecutorService {
             return null;
         });
         const autoApproval = config?.autoapproval === true;
+        if (!autoApproval) {
+            return this.importAsPullRequest(work, input, dest, data, committer, gitOptions);
+        }
+        return this.importDirectly(work, input, dest, committer, gitOptions);
+    }
+
+    /**
+     * Write the rows on the default branch and push them. A push refused because somebody pushed
+     * first is taken back for the folders of the rows, and the rows are planned and written again
+     * against the items the pull brought, so an item pushed meanwhile counts as there.
+     */
+    private async importDirectly(
+        work: Work,
+        input: ExecuteImportInput,
+        dir: string,
+        committer: GitCommitter,
+        gitOptions: GitFacadeOptions,
+    ): Promise<ExecuteImportResult> {
+        const provider = work.gitProvider;
+        const defaultBranch = await this.gitFacade.getMainBranch(provider, dir);
+        if (defaultBranch) {
+            await this.gitFacade.switchBranch(provider, dir, defaultBranch);
+        }
+
+        try {
+            const written = await commitAndPushChange(this.gitFacade, {
+                provider,
+                owner: work.getRepoOwner(),
+                repo: work.getDataRepo(),
+                dir,
+                committer,
+                gitOptions,
+                writeAndStage: (touched) => this.writeAndStageRows(provider, dir, input, touched),
+                commitMessage: (rows) => buildCommitTitle(rows.createdCount, rows.updatedCount),
+            });
+            return { ...resultOf(input, written), direct_commit: true };
+        } catch (error) {
+            if (error instanceof NothingWrittenError) {
+                this.logNothingWritten(error.written);
+                return resultOf(input, error.written);
+            }
+            throw error;
+        }
+    }
+
+    private async writeAndStageRows(
+        provider: string,
+        dir: string,
+        input: ExecuteImportInput,
+        touched: string[],
+    ): Promise<ImportWrite> {
+        const data = await DataRepository.create(dir);
+        const existingItems = await this.readExistingItems(data);
+        const written = await this.writeRows(data, input, existingItems, touched);
+        if (wroteNothing(written)) {
+            throw new NothingWrittenError(written);
+        }
+        await this.gitFacade.addAll(provider, dir, { paths: touched });
+        return written;
+    }
+
+    /** Write the rows on a new branch of the shared copy and open a pull request for them. */
+    private async importAsPullRequest(
+        work: Work,
+        input: ExecuteImportInput,
+        dest: string,
+        data: DataRepository,
+        committer: GitCommitter,
+        gitOptions: GitFacadeOptions,
+    ): Promise<ExecuteImportResult> {
+        const provider = work.gitProvider;
+
+        // The default settings that reading them wrote go out with the rows, as when the whole
+        // checkout was staged.
+        const touched: string[] = [];
+        if (data.wroteDefaultConfig) {
+            touched.push(data.getConfigFile());
+        }
 
         // Snapshot existing items for duplicate detection at execute time.
-        const existingItems = (await data.getItems()).filter(
+        const existingItems = await this.readExistingItems(data);
+
+        const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
+        const branchName = await this.gitFacade.switchBranch(
+            provider,
+            dest,
+            `items-import-${Date.now()}`,
+            true,
+        );
+
+        const written = await this.writeRows(data, input, existingItems, touched);
+        const { createdCount, updatedCount, skippedCount, errors } = written;
+        if (wroteNothing(written)) {
+            this.logNothingWritten(written);
+            return resultOf(input, written);
+        }
+
+        await this.gitFacade.addAll(provider, dest, { paths: touched });
+        const commitTitle = buildCommitTitle(createdCount, updatedCount);
+        await this.gitFacade.commit(provider, dest, commitTitle, committer);
+        await this.gitFacade.push({ dir: dest }, gitOptions);
+
+        if (!branchName || !defaultBranch) {
+            return { ...resultOf(input, written), direct_commit: true };
+        }
+
+        // Quality gates (audit W3 M3) — the rows are committed and pushed on
+        // the import branch; the PR is what the gate can withhold.
+        if (this.prGate) {
+            const decision = await this.prGate.evaluate({
+                work,
+                cwd: dest,
+                context: `item-import work=${work.id}`,
+            });
+            if (!decision.allowed) {
+                return {
+                    ...resultOf(input, written),
+                    pr_withheld_reason:
+                        `No pull request was opened: the Work's quality gate is ` +
+                        `'${decision.gateStatus}'. ${decision.reason ?? ''} The imported rows are ` +
+                        `committed on branch \`${branchName}\`.`,
+                };
+            }
+        }
+
+        const prTitle = `${commitTitle} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
+        const prBody =
+            `Bulk CSV/Excel item import.\n\n` +
+            `- Created: ${createdCount}\n` +
+            `- Updated: ${updatedCount}\n` +
+            `- Skipped (duplicates): ${skippedCount}\n` +
+            `- Errors: ${errors.length}\n\n` +
+            `Generated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
+
+        const pr = await this.gitFacade.createPullRequest(
+            {
+                owner: work.getRepoOwner(),
+                repo: work.getDataRepo(),
+                head: branchName,
+                base: defaultBranch,
+                title: prTitle,
+                body: prBody,
+            },
+            gitOptions,
+        );
+        this.logger.log(`Bulk-import PR #${pr.number} created for work ${work.slug}`);
+
+        return {
+            ...resultOf(input, written),
+            pr_url: pr.url,
+            pr_number: pr.number,
+        };
+    }
+
+    private logNothingWritten(written: ImportWrite): void {
+        this.logger.log(
+            `Bulk import: no items written (skipped=${written.skippedCount}, errors=${written.errors.length}) — skipping commit/push`,
+        );
+    }
+
+    private async readExistingItems(data: DataRepository): Promise<ItemData[]> {
+        return (await data.getItems()).filter(
             (entry): entry is NonNullable<typeof entry> => entry !== null,
         );
+    }
+
+    /**
+     * Write the valid rows of an import into the checkout. Pass 1 is serial and CPU-only: it
+     * revalidates each row, decides which item it is and claims the slug, so two rows of the file
+     * never get one place without either of them knowing. Pass 2 (the `pMap`) only writes what the
+     * plan says, and puts the folder of each item in `touched` before it writes it.
+     */
+    private async writeRows(
+        data: DataRepository,
+        input: ExecuteImportInput,
+        existingItems: readonly ItemData[],
+        touched: string[],
+    ): Promise<ImportWrite> {
         // An import file has no relations column, so an item it updates keeps
         // the relations its YAML has.
         const relationsBySlug = new Map<string, ItemRelation[]>();
@@ -117,20 +320,6 @@ export class ItemImportExecutorService {
             if (item.slug && Array.isArray(item.relations)) {
                 relationsBySlug.set(item.slug, [...item.relations]);
             }
-        }
-
-        const defaultBranch = await this.gitFacade.getMainBranch(provider, dest);
-        const shouldCreatePR = !autoApproval;
-        let branchName: string | null = null;
-        if (shouldCreatePR) {
-            branchName = await this.gitFacade.switchBranch(
-                provider,
-                dest,
-                `items-import-${Date.now()}`,
-                true,
-            );
-        } else if (defaultBranch) {
-            await this.gitFacade.switchBranch(provider, dest, defaultBranch);
         }
 
         const validRows = input.rows.filter(
@@ -143,10 +332,6 @@ export class ItemImportExecutorService {
         let skippedCount = 0;
         const errors: { rowIndex: number; message: string }[] = [];
 
-        // Pass 1 (this loop) is serial and CPU-only: it revalidates each row,
-        // decides which item it is and claims the slug, so two rows of the
-        // file never get one place without either of them knowing.
-        // Pass 2 (the `pMap` below) only writes what the plan says.
         type PlanEntry =
             | { kind: 'create'; rowIndex: number; itemData: MutableItemData }
             | { kind: 'update'; rowIndex: number; itemData: MutableItemData };
@@ -197,6 +382,7 @@ export class ItemImportExecutorService {
 
         const writeEntry = async (entry: PlanEntry): Promise<void> => {
             try {
+                touched.push(data.getItemFolder(entry.itemData.slug));
                 if (entry.kind === 'update') {
                     await data.writeItem(entry.itemData);
                     updatedCount += 1;
@@ -218,97 +404,7 @@ export class ItemImportExecutorService {
         };
         await pMap(plan, writeEntry, { concurrency: WRITE_CONCURRENCY });
 
-        const wrote = createdCount + updatedCount;
-        if (wrote === 0) {
-            this.logger.log(
-                `Bulk import: no items written (skipped=${skippedCount}, errors=${errors.length}) — skipping commit/push`,
-            );
-            return {
-                total: input.rows.length,
-                created: createdCount,
-                updated: updatedCount,
-                skipped: skippedCount,
-                errors,
-            };
-        }
-
-        await this.gitFacade.add(provider, dest, '.');
-        const commitTitle = buildCommitTitle(createdCount, updatedCount);
-        await this.gitFacade.commit(provider, dest, commitTitle, committer);
-        await this.gitFacade.push(
-            { dir: dest },
-            { userId: workOwner.id, providerId: work.gitProvider, workId: work.id },
-        );
-
-        if (!shouldCreatePR || !branchName || !defaultBranch) {
-            return {
-                total: input.rows.length,
-                created: createdCount,
-                updated: updatedCount,
-                skipped: skippedCount,
-                errors,
-                direct_commit: true,
-            };
-        }
-
-        // Quality gates (audit W3 M3) — the rows are committed and pushed on
-        // the import branch; the PR is what the gate can withhold.
-        if (this.prGate) {
-            const decision = await this.prGate.evaluate({
-                work,
-                cwd: dest,
-                context: `item-import work=${work.id}`,
-            });
-            if (!decision.allowed) {
-                return {
-                    total: input.rows.length,
-                    created: createdCount,
-                    updated: updatedCount,
-                    skipped: skippedCount,
-                    errors,
-                    pr_withheld_reason:
-                        `No pull request was opened: the Work's quality gate is ` +
-                        `'${decision.gateStatus}'. ${decision.reason ?? ''} The imported rows are ` +
-                        `committed on branch \`${branchName}\`.`,
-                };
-            }
-        }
-
-        const prTitle = `${commitTitle} - ${format(new Date(), 'MM/dd/yyyy HH:mm')}`;
-        const prBody =
-            `Bulk CSV/Excel item import.\n\n` +
-            `- Created: ${createdCount}\n` +
-            `- Updated: ${updatedCount}\n` +
-            `- Skipped (duplicates): ${skippedCount}\n` +
-            `- Errors: ${errors.length}\n\n` +
-            `Generated by [${appConfig.branding.getAppName()}](${appConfig.branding.getPlatformWebsite()})`;
-
-        const pr = await this.gitFacade.createPullRequest(
-            {
-                owner,
-                repo,
-                head: branchName,
-                base: defaultBranch,
-                title: prTitle,
-                body: prBody,
-            },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
-        this.logger.log(`Bulk-import PR #${pr.number} created for work ${work.slug}`);
-
-        return {
-            total: input.rows.length,
-            created: createdCount,
-            updated: updatedCount,
-            skipped: skippedCount,
-            errors,
-            pr_url: pr.url,
-            pr_number: pr.number,
-        };
+        return { createdCount, updatedCount, skippedCount, errors };
     }
 
     private buildItemData(row: ImportRowData, slug: string): MutableItemData {
@@ -334,6 +430,16 @@ export class ItemImportExecutorService {
             images: row.images ?? [],
         };
     }
+}
+
+function resultOf(input: ExecuteImportInput, written: ImportWrite): ImportResult {
+    return {
+        total: input.rows.length,
+        created: written.createdCount,
+        updated: written.updatedCount,
+        skipped: written.skippedCount,
+        errors: written.errors,
+    };
 }
 
 function buildCommitTitle(created: number, updated: number): string {
