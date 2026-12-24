@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { Readable } from 'node:stream';
 import JSZip from 'jszip';
 import type { DataSource } from 'typeorm';
@@ -1085,6 +1086,76 @@ describe('WorkspaceBackupRunner', () => {
             const { files, sizeOf } = await open();
             expect(files.omitted[0].reason).toBe('unreadable');
             expect(await sizeOf('files/up1/1.pdf')).toBe(PART.length);
+        });
+
+        it('fails with a reason when every file breaks, and stops asking for more', async () => {
+            const { h, result } = await backUp(25, () => breakingAfter(0));
+
+            expect(result).toEqual({
+                status: 'failed',
+                reason: 'storage_unavailable',
+                backupId: 'b1',
+            });
+            expect(h.terminal()).toMatchObject({
+                failureReason: 'storage_unavailable',
+                failureDetail: 'storage went away',
+            });
+            expect(h.storage.readObject).toHaveBeenCalledTimes(10);
+        });
+
+        it('goes on when a whole file comes in between', async () => {
+            const { result, open } = await backUp(19, (file) =>
+                file === 10 ? whole() : breakingAfter(0),
+            );
+
+            expect(result.status).toBe('ready_with_gaps');
+            expect((await open()).files.omitted).toHaveLength(18);
+        });
+
+        it.each([
+            ['are gone', { status: 404 }],
+            ['may not be read', { status: 403 }],
+        ])(
+            'goes on when many files in a row %s, because the storage answers',
+            async (_why, answer) => {
+                const { result, open } = await backUp(25, () => {
+                    throw Object.assign(new Error('refused'), answer);
+                });
+
+                expect(result.status).toBe('ready_with_gaps');
+                expect((await open()).files.omitted).toHaveLength(25);
+            },
+        );
+
+        it('fails at once when the storage refuses the archive half way', async () => {
+            const h = harness({
+                rows: uploads(25),
+                putArchive: jest.fn().mockImplementation(async (source: Readable) => {
+                    let taken = 0;
+                    for await (const chunk of source) {
+                        taken += (chunk as Buffer).length;
+                        if (taken > 200_000) throw new Error('no space left');
+                    }
+                }) as unknown as BackupStorage['putArchive'],
+            });
+            (h.storage.readObject as jest.Mock).mockImplementation(async () =>
+                served(Readable.from([randomBytes(60_000)])),
+            );
+
+            const outcome = await Promise.race([
+                h.runner.run('b1', { ...OPTIONS, deadline: new Date(Date.now() + 10_000) }),
+                new Promise((resolve) =>
+                    setTimeout(() => resolve('still running'), 12_000).unref(),
+                ),
+            ]);
+
+            expect(outcome).toEqual({
+                status: 'failed',
+                reason: 'storage_unavailable',
+                backupId: 'b1',
+            });
+            expect(h.terminal()?.failureDetail).toBe('no space left');
+            expect((h.storage.readObject as jest.Mock).mock.calls.length).toBeLessThan(25);
         });
     });
 

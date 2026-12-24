@@ -57,7 +57,9 @@ import type {
  *   S-13). This is only cheap because the domains do not share a
  *   transaction.
  * - **A file that breaks costs that file.** It is listed in the manifest with
- *   its name, size and reason, and the copy goes on.
+ *   its name, size and reason, and the copy goes on. Only a storage that
+ *   breaks for good ends the run, as `storage_unavailable`: it refuses the
+ *   archive, or {@link BROKEN_FILES_IN_A_ROW} files in a row.
  * - **It reports for itself.** A heartbeat after every domain and every page
  *   means a worker that dies is noticed in ten minutes by the sweeper rather
  *   than leaving a backup at "running" forever (spec FR-5, S-14). On top of
@@ -171,6 +173,26 @@ class WorkspaceBackupTimeoutError extends Error {
     constructor(readonly minutes: number) {
         super(`The backup did not finish within ${minutes} minutes and was stopped`);
         this.name = 'WorkspaceBackupTimeoutError';
+    }
+}
+
+/**
+ * How many files in a row may break before it is the storage that is broken.
+ *
+ * A few damaged files next to each other must not cost the whole backup, so
+ * this is well above that. A storage that is down altogether is noticed
+ * earlier, because it refuses the archive as well.
+ */
+const BROKEN_FILES_IN_A_ROW = 10;
+
+/**
+ * The storage no longer takes the archive, or no longer hands out files.
+ * Raised into the writer so the run stops at once; never escapes the runner.
+ */
+class BackupStorageUnavailableError extends Error {
+    constructor(cause: unknown) {
+        super(cause instanceof Error ? cause.message : String(cause));
+        this.name = 'BackupStorageUnavailableError';
     }
 }
 
@@ -458,6 +480,10 @@ export class WorkspaceBackupRunner {
                 await this.fail(backupId, 'too_large', error.message);
                 return { status: 'failed', reason: 'too_large', backupId };
             }
+            if (error instanceof BackupStorageUnavailableError) {
+                await this.fail(backupId, 'storage_unavailable', error.message);
+                return { status: 'failed', reason: 'storage_unavailable', backupId };
+            }
             const detail = error instanceof Error ? error.message : String(error);
             this.logger.error(`Workspace backup ${backupId} failed: ${detail}`);
             await this.fail(backupId, 'internal', detail);
@@ -634,7 +660,12 @@ export class WorkspaceBackupRunner {
         // collectors produce them.
         const upload = storage
             .putArchive(writer.stream, { filename, ownerId: row.userId })
-            .catch((error: unknown) => ({ error }) as const);
+            .catch((error: unknown) => {
+                // Nobody takes the archive any more, so whatever still writes
+                // to it would wait until the ceiling.
+                writer.abort(new BackupStorageUnavailableError(error));
+                return { error } as const;
+            });
 
         const cancelled = { value: false };
         const queuedFiles: QueuedBackupFile[] = [];
@@ -1276,6 +1307,10 @@ export class WorkspaceBackupRunner {
      * manifest with its id, name, size and reason, so the owner can fetch
      * those individually (spec FR-15, S-11). The structured data is complete
      * either way.
+     *
+     * A file that breaks is one of those. When many break in a row it is the
+     * storage and not the files, and the run ends instead of handing over an
+     * archive with nothing in `files/`.
      */
     private async copyFiles(
         queued: readonly QueuedBackupFile[],
@@ -1286,6 +1321,7 @@ export class WorkspaceBackupRunner {
     ): Promise<{ omissions: BackupOmission[]; includedBytes: number }> {
         const omissions: BackupOmission[] = [];
         let includedBytes = 0;
+        let brokenInARow = 0;
 
         for (const file of queued) {
             // One report per file. With a 2 GiB attachment budget over a
@@ -1311,7 +1347,7 @@ export class WorkspaceBackupRunner {
                 continue;
             }
 
-            let reason: BackupOmissionReason;
+            let failure: FileReadFailure;
             try {
                 const object = await storage.readObject(file.storageKey);
                 const entry = await writer.addFileEntry(
@@ -1321,17 +1357,33 @@ export class WorkspaceBackupRunner {
                 );
                 if (entry.error === undefined) {
                     includedBytes += entry.bytes;
+                    brokenInARow = 0;
                     continue;
                 }
                 // Its beginning is in the archive, whatever the storage says.
-                reason = 'unreadable';
+                failure = { error: entry.error, reason: 'unreadable', storageAnswered: false };
             } catch (error) {
-                reason = omissionReasonFor(error);
+                failure = readFailure(error);
+            }
+
+            // The archive itself has ended, so no other file can go in. The
+            // caller settles why.
+            if (writer.abortReason) {
+                break;
             }
 
             // The metadata row is already written; the bytes simply are not
             // all there. Say so rather than failing the archive.
-            omissions.push(omissionOf(file, reason));
+            omissions.push(omissionOf(file, failure.reason));
+            if (failure.storageAnswered) {
+                brokenInARow = 0;
+                continue;
+            }
+            brokenInARow += 1;
+            if (brokenInARow === BROKEN_FILES_IN_A_ROW) {
+                writer.abort(new BackupStorageUnavailableError(failure.error));
+                break;
+            }
         }
 
         return { omissions, includedBytes };
@@ -1372,12 +1424,20 @@ function omissionOf(file: QueuedBackupFile, reason: BackupOmissionReason): Backu
     return { id: file.id, name: file.filename, sizeBytes: file.sizeBytes, reason };
 }
 
+/** Why a file is not whole in the archive. */
+interface FileReadFailure {
+    readonly error: unknown;
+    readonly reason: BackupOmissionReason;
+    /** The storage works and spoke about this one file. */
+    readonly storageAnswered: boolean;
+}
+
 /**
- * Is the file gone, or can it not be read? Each backend reports a file it
- * does not have in its own way: an error code on disk, an HTTP status
- * elsewhere, sometimes only the message.
+ * What a refused read says about the file and the storage. Each backend
+ * reports a file it does not have in its own way: an error code on disk, an
+ * HTTP status elsewhere, sometimes only the message.
  */
-function omissionReasonFor(error: unknown): BackupOmissionReason {
+function readFailure(error: unknown): FileReadFailure {
     const failure = (error ?? {}) as {
         code?: unknown;
         status?: unknown;
@@ -1389,7 +1449,12 @@ function omissionReasonFor(error: unknown): BackupOmissionReason {
         status === 404 ||
         failure.code === 'ENOENT' ||
         /not found|HTTP 404/i.test(String(failure.message));
-    return isGone ? 'file_missing' : 'unreadable';
+    if (isGone) {
+        return { error, reason: 'file_missing', storageAnswered: true };
+    }
+    // Object storage also says 403 for a file it does not have when the key
+    // may not list the bucket, so this is no sign of a broken storage.
+    return { error, reason: 'unreadable', storageAnswered: status === 403 };
 }
 
 /**
