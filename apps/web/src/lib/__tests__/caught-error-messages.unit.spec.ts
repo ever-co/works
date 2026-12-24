@@ -24,7 +24,6 @@ const SRC = join(__dirname, '..', '..');
 const KNOWN_PLACES: Record<string, number> = {
     'app/[locale]/(dashboard)/admin/plugins/allowlist/allowlist-manager.client.tsx': 3,
     'components/goals/actions.ts': 1,
-    'components/onboarding/steps/CreateWorkStep.tsx': 1,
     'components/organizations/CreateOrganizationModal.tsx': 1,
     'components/plugins/form/GithubRepoWidgets.tsx': 1,
     'components/settings/notifications/NotificationMatrix.tsx': 1,
