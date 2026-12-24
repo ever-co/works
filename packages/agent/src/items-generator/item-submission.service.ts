@@ -19,6 +19,7 @@ import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
 import { isNonFastForwardPushError } from '../utils/git-push.utils';
+import { withOwnCheckouts } from '../utils/own-checkout.utils';
 import { getErrorMessage } from '../utils/error.util';
 
 const MAX_SLUG_VARIANTS = 100;
@@ -273,21 +274,20 @@ export class ItemSubmissionService {
             const repo = work.getDataRepo();
             const owner = work.getRepoOwner();
 
-            // Clone or pull the data repository
-            const dest = await this.gitFacade.cloneOrPull(
-                {
-                    owner,
-                    repo,
-                    committer,
-                },
+            // A copy of the data repository for this submission alone: a refused commit is taken
+            // back with a forced checkout, which in a copy shared by the Work's submissions would
+            // also remove what another submission has written and not committed yet.
+            return await withOwnCheckouts(
+                this.gitFacade,
+                `work:${work.id}:item-submission`,
+                [{ owner, repo, committer }],
                 {
                     userId: workOwner.id,
                     providerId: work.gitProvider,
                     workId: work.id,
                 },
+                ([dest]) => this.submitInCheckout(work, user, submitItemDto, dest),
             );
-
-            return await this.submitInCheckout(work, user, submitItemDto, dest);
         } catch (error) {
             this.logger.error('Failed to submit item', error);
             return {

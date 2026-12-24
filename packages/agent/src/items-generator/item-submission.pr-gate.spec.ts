@@ -54,6 +54,7 @@ function makeGitFacade() {
         resolveRef: jest.fn().mockResolvedValue('sha-0'),
         getCurrentBranch: jest.fn().mockResolvedValue('main'),
         resetBranchTo: jest.fn().mockResolvedValue(undefined),
+        removeLocalDir: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
             number: 7,
             url: 'https://github.com/acme/best-tools-data/pull/7',
