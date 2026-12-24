@@ -3,6 +3,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { Logger } from '@nestjs/common';
 import * as yaml from 'yaml';
+import type { ReferenceEntry } from '@ever-works/plugin';
 import { DataGeneratorService } from './data-generator.service';
 import { DataRepository, type IDataConfig } from './data-repository';
 
@@ -11,6 +12,15 @@ const REFUSED =
     'Push rejected because it was not a simple fast-forward. Use "force: true" to override.';
 
 const AUTHOR = { name: 'Paula', email: 'paula@example.com' };
+
+function referenceTo(url: string): ReferenceEntry {
+    return {
+        url,
+        normalized_url: url,
+        last_attempted_at: '2026-12-24T10:00:00.000Z',
+        status: 'success',
+    };
+}
 
 type ListWriter = 'saveCategories' | 'saveTags' | 'saveCollections';
 
@@ -76,6 +86,27 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
 
     function readList(file: string): unknown {
         return yaml.parse(fs.readFileSync(path.join(dir, file), 'utf-8'));
+    }
+
+    async function writeReferences(references: ReferenceEntry[]): Promise<void> {
+        const repository = await DataRepository.create(dir);
+        await repository.writeReferences(references);
+    }
+
+    async function readReferences(): Promise<ReferenceEntry[]> {
+        const repository = await DataRepository.create(dir);
+        return repository.getReferences();
+    }
+
+    async function keepReferences(
+        gitFacade: ReturnType<typeof makeGitFacade>,
+        references: ReferenceEntry[],
+    ): Promise<void> {
+        await makeService(gitFacade)['persistReferencesToExistingDataRepository'](
+            work as never,
+            user as never,
+            references,
+        );
     }
 
     async function writeWorksConfig(config: IDataConfig): Promise<void> {
@@ -306,5 +337,52 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
         expect(gitFacade.commit).not.toHaveBeenCalled();
         expect(gitFacade.push).not.toHaveBeenCalled();
         expect(result).toMatchObject({ updated: false, reason: 'no_changes' });
+    });
+
+    it('keeps a reference somebody kept meanwhile when the processed references are written again', async () => {
+        const atlas = referenceTo('https://example.com/atlas');
+        const globe = referenceTo('https://example.com/globe');
+        const maps = referenceTo('https://example.com/maps');
+        await writeReferences([atlas]);
+        const gitFacade = makeGitFacade({
+            getStatus: jest.fn().mockResolvedValue([{ path: 'references.yml' }]),
+            push: jest.fn().mockRejectedValueOnce(new Error(REFUSED)).mockResolvedValue(undefined),
+            pull: jest.fn(async () => {
+                await writeReferences([atlas, globe]);
+            }),
+        });
+
+        await keepReferences(gitFacade, [maps]);
+
+        expect(gitFacade.resetBranchTo).toHaveBeenCalledWith('github', dir, 'main', 'sha-0', [
+            'references.yml',
+        ]);
+        expect(gitFacade.push).toHaveBeenCalledTimes(2);
+        expect(await readReferences()).toEqual([atlas, globe, maps]);
+        expect(gitFacade.addAll).toHaveBeenCalledWith('github', dir, { paths: ['references.yml'] });
+    });
+
+    it('commits no processed references the repository already holds', async () => {
+        const atlas = referenceTo('https://example.com/atlas');
+        await writeReferences([atlas]);
+        const gitFacade = makeGitFacade({ getStatus: jest.fn().mockResolvedValue([]) });
+
+        await keepReferences(gitFacade, [atlas]);
+
+        expect(gitFacade.commit).not.toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+    });
+
+    it('commits no processed references when only files of another writer changed', async () => {
+        const atlas = referenceTo('https://example.com/atlas');
+        await writeReferences([atlas]);
+        const gitFacade = makeGitFacade({
+            getStatus: jest.fn().mockResolvedValue([{ path: 'data/dune/dune.yml' }]),
+        });
+
+        await keepReferences(gitFacade, [atlas]);
+
+        expect(gitFacade.commit).not.toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
     });
 });

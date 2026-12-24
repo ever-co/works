@@ -528,7 +528,6 @@ export class DataGeneratorService {
                     work,
                     user,
                     generatedReferences,
-                    existingData.existingReferences,
                 );
             }
 
@@ -2017,11 +2016,15 @@ export class DataGeneratorService {
         return Array.isArray(references) ? (references as ReferenceEntry[]) : [];
     }
 
+    /**
+     * Keep the references a generation without new items processed, in the Work's turn on the shared
+     * copy of its data repository. They are merged into the references the copy holds when they are
+     * written, again after a refused push, so a reference somebody kept meanwhile stays.
+     */
     private async persistReferencesToExistingDataRepository(
         work: Work,
         user: User,
         references: ReferenceEntry[],
-        existingReferences: ReferenceEntry[],
     ): Promise<void> {
         const workOwner = this.getWorkOwner(work);
         const owner = work.getRepoOwner();
@@ -2039,42 +2042,31 @@ export class DataGeneratorService {
             return;
         }
 
-        const dest = await this.gitFacade.cloneOrPull(
-            {
-                owner,
-                repo,
-                committer: work.resolveCommitter(user),
-            },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+        try {
+            await this.commitDataChange(
+                work,
+                user,
+                'update processed references',
+                async (data, touched) => {
+                    const referencesFile = data.getListFile('references');
+                    touched.push(referencesFile);
+                    const existingReferences = await data.getReferences();
+                    await data.writeReferences(mergeReferences(existingReferences, references));
 
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-        await data.writeReferences(mergeReferences(existingReferences, references));
-
-        const changes = await this.gitFacade.getStatus(work.gitProvider, data.dir);
-        if (changes.length === 0) {
-            return;
+                    const changes = await this.gitFacade.getStatus(work.gitProvider, data.dir);
+                    const referencesChanged = changes.some(
+                        (change) => change.path === referencesFile,
+                    );
+                    if (!referencesChanged) {
+                        throw new NothingToCommitError();
+                    }
+                },
+            );
+        } catch (error) {
+            if (!(error instanceof NothingToCommitError)) {
+                throw error;
+            }
         }
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(
-            work.gitProvider,
-            data.dir,
-            'update processed references',
-            work.resolveCommitter(user),
-        );
-        await this.gitFacade.push(
-            { dir: data.dir },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
     }
 
     private async writeItemToDisk(data: DataRepository, item: ItemData) {
