@@ -200,7 +200,7 @@ output: {
 };
 ```
 
-The entries are the sentences of the Work's Activity tab, newest first: generations, deployments, changes of the Work and its items, settings, schedules, data syncs and documents of the Knowledge base. The details behind an entry are not returned.
+The entries are the sentences of the Work's Activity tab, newest first: generations, imports, exports, deployments, changes of the Work and its items, settings, schedules, data syncs and documents of the Knowledge base. The details behind an entry are not returned.
 
 Entries that tell something about a person are left out, since an email address or a name may stand in them: invitations, registrations, sign-ins, conversations, the inbox, memories and accounts. Entries of Tasks are left out too, because a member may not see the Tasks of another member.
 
