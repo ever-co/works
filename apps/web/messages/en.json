@@ -922,12 +922,12 @@
                 },
                 "storage": {
                     "ever-works-git": {
-                        "description": "Push your work repos to a managed Ever Works GitHub org.",
-                        "planned": "Coming soon — a managed Ever Works GitHub org for your work repos."
+                        "description": "Push your Work repos to a managed Ever Works GitHub org.",
+                        "planned": "Coming soon — a managed Ever Works GitHub org for your Work repos."
                     },
                     "user-github": {
                         "title": "Your GitHub",
-                        "description": "Push work repos to your own GitHub account or org."
+                        "description": "Push Work repos to your own GitHub account or org."
                     },
                     "user-gitlab": {
                         "title": "Your GitLab",
@@ -950,7 +950,7 @@
                 },
                 "deploy": {
                     "ever-works": {
-                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active work} other {up to # active works}} per account).",
+                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active Work} other {up to # active Works}} per account).",
                         "planned": "Coming soon — managed deploys on the Ever Works tenant cluster."
                     },
                     "vercel": {
