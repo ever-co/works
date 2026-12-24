@@ -3954,7 +3954,9 @@
                     "save": "Save",
                     "saving": "Saving…",
                     "savedNote": "Saved",
-                    "saveFailed": "Save failed"
+                    "saveFailed": "Save failed",
+                    "commandInvalid": "This command can only have the letters a to z, digits and hyphens. It starts with a letter or a digit.",
+                    "commandTaken": "Another of your Skills already uses {command}. Choose a different command."
                 },
                 "files": {
                     "title": "Files",

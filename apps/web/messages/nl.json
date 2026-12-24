@@ -3662,7 +3662,9 @@
                     "save": "Opslaan",
                     "saving": "Opslaan…",
                     "savedNote": "Opgeslagen",
-                    "saveFailed": "Opslaan mislukt"
+                    "saveFailed": "Opslaan mislukt",
+                    "commandInvalid": "Deze opdracht kan alleen de letters a tot en met z, cijfers en koppeltekens bevatten. De opdracht begint met een letter of een cijfer.",
+                    "commandTaken": "Een andere vaardigheid van je gebruikt {command} al. Kies een andere opdracht."
                 },
                 "files": {
                     "title": "Bestanden",

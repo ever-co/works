@@ -3740,7 +3740,9 @@
                     "save": "Guardar",
                     "saving": "Guardando…",
                     "savedNote": "Guardado",
-                    "saveFailed": "No se pudo guardar"
+                    "saveFailed": "No se pudo guardar",
+                    "commandInvalid": "Este comando solo puede tener las letras de la a a la z, números y guiones. Empieza por una letra o un número.",
+                    "commandTaken": "Otra de tus habilidades ya usa {command}. Elige otro comando."
                 },
                 "files": {
                     "title": "Archivos",

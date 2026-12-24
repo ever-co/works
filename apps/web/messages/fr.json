@@ -3740,7 +3740,9 @@
                     "save": "Enregistrer",
                     "saving": "Enregistrement…",
                     "savedNote": "Enregistré",
-                    "saveFailed": "Échec de l'enregistrement"
+                    "saveFailed": "Échec de l'enregistrement",
+                    "commandInvalid": "Cette commande ne peut contenir que les lettres de a à z, des chiffres et des traits d'union. Elle commence par une lettre ou un chiffre.",
+                    "commandTaken": "Une autre de vos compétences utilise déjà {command}. Choisissez une autre commande."
                 },
                 "files": {
                     "title": "Fichiers",

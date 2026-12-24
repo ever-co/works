@@ -3662,7 +3662,9 @@
                     "save": "Zapisz",
                     "saving": "Zapisywanie…",
                     "savedNote": "Zapisano",
-                    "saveFailed": "Zapis nie powiódł się"
+                    "saveFailed": "Zapis nie powiódł się",
+                    "commandInvalid": "To polecenie może zawierać tylko litery od a do z, cyfry i łączniki. Zaczyna się od litery lub cyfry.",
+                    "commandTaken": "Inna z Twoich umiejętności używa już {command}. Wybierz inne polecenie."
                 },
                 "files": {
                     "title": "Pliki",

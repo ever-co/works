@@ -3662,7 +3662,9 @@
                     "save": "Kaydet",
                     "saving": "Kaydediliyor…",
                     "savedNote": "Kaydedildi",
-                    "saveFailed": "Kaydedilemedi"
+                    "saveFailed": "Kaydedilemedi",
+                    "commandInvalid": "Bu komutta yalnızca a ile z arasındaki harfler, rakamlar ve kısa çizgiler olabilir. Komut bir harf veya rakamla başlar.",
+                    "commandTaken": "Başka bir Yeteneğiniz zaten {command} komutunu kullanıyor. Farklı bir komut seçin."
                 },
                 "files": {
                     "title": "Dosyalar",

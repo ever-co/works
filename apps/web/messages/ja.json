@@ -3662,7 +3662,9 @@
                     "save": "保存",
                     "saving": "保存中…",
                     "savedNote": "保存しました",
-                    "saveFailed": "保存に失敗しました"
+                    "saveFailed": "保存に失敗しました",
+                    "commandInvalid": "このコマンドに使えるのは、aからzまでの文字、数字、ハイフンだけです。先頭は文字か数字にします。",
+                    "commandTaken": "{command}は別のスキルですでに使われています。別のコマンドを選んでください。"
                 },
                 "files": {
                     "title": "ファイル",

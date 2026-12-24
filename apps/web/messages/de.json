@@ -3740,7 +3740,9 @@
                     "save": "Speichern",
                     "saving": "Wird gespeichert…",
                     "savedNote": "Gespeichert",
-                    "saveFailed": "Speichern fehlgeschlagen"
+                    "saveFailed": "Speichern fehlgeschlagen",
+                    "commandInvalid": "Dieser Befehl kann nur die Buchstaben a bis z, Ziffern und Bindestriche enthalten. Er beginnt mit einem Buchstaben oder einer Ziffer.",
+                    "commandTaken": "Eine andere Ihrer Fähigkeiten verwendet {command} bereits. Wählen Sie einen anderen Befehl."
                 },
                 "files": {
                     "title": "Dateien",
