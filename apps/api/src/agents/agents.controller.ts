@@ -2196,6 +2196,7 @@ export class AgentsController {
             id,
             body?.uploadId,
             this.scopeContext?.getScope(),
+            body?.filename,
         );
     }
 

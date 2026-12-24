@@ -20,7 +20,29 @@ function german(path: string): string | Tree | undefined {
     return node;
 }
 
+/** Here "item" is not an entry of a Work: files, things to move, a parent, a card of the catalog. */
+const OTHER_ITEMS =
+    /^(fleet|organizations\.upgrade|dashboard\.skillsPage\.newPage|dashboard\.templates\.card)\./;
+
+function textsOf(node: Tree, prefix = ''): [path: string, text: string][] {
+    return Object.entries(node).flatMap(([key, value]) => {
+        const path = `${prefix}${key}`;
+        if (typeof value === 'string') {
+            return [[path, value] as [string, string]];
+        }
+        return textsOf(value, `${path}.`);
+    });
+}
+
 describe('German wording', () => {
+    it('calls an item of a Work "Eintrag" everywhere', () => {
+        const otherWords = textsOf(readLocaleBundle('de') as Tree)
+            .filter(([path]) => !OTHER_ITEMS.test(path))
+            .filter(([, text]) => /\bElement|Werkeintr|Artikeldaten/.test(text));
+
+        expect(otherWords).toEqual([]);
+    });
+
     it('names the build in the footer version line with the noun German pages use for a build', () => {
         const buildNoun = german('dashboard.workDetail.appDeploy.history.build');
 
@@ -37,5 +59,18 @@ describe('German wording', () => {
         expect(typeof message, `${path} is missing from de.json`).toBe('string');
         expect(message).toMatch(/wird verarbeitet…$/i);
         expect(message).not.toMatch(/^Bearbeite\b/);
+    });
+
+    it.each([
+        ['promoteToRecurring', 'In eine wiederkehrende Aufgabe umwandeln'],
+        ['demote', 'In eine einmalige Aufgabe umwandeln'],
+    ])('says what the %s button of a Task makes of it', (button, text) => {
+        expect(german(`dashboard.tasksPage.recurring.${button}`)).toBe(text);
+    });
+
+    it('names the button to repeat a Task in the hint above it', () => {
+        const hint = german('dashboard.tasksPage.recurring.inactiveHint');
+
+        expect(hint).toContain('Wandeln Sie sie in eine wiederkehrende Aufgabe um');
     });
 });

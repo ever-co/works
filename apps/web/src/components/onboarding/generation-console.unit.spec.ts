@@ -12,6 +12,7 @@ import {
     workLandingHref,
     type ConsoleState,
 } from './generation-console';
+import { GIT_PROVIDER_CODE, REQUEST_LIMIT_CODE } from '@/lib/works/start-refusal';
 
 const t = englishTexts('onboarding.setup.console');
 const consoleReducer = createConsoleReducer(t);
@@ -503,6 +504,28 @@ describe('nextStepsFor — what to do after an error', () => {
         expect(
             nextStepsFor('ThrottlerException: Too Many Requests', 'start-failed', t).hint,
         ).toMatch(/wait/i);
+    });
+
+    it('knows a rate limit by its code when the text is in another language', () => {
+        const next = nextStepsFor(
+            'Zu viele Versuche.',
+            'start-failed',
+            t,
+            undefined,
+            REQUEST_LIMIT_CODE,
+        );
+        expect(next).toEqual({ hint: t('hints.throttled'), actions: ['retry'] });
+    });
+
+    it('sends the visitor to the plugins when the Git provider is off, in any language', () => {
+        const next = nextStepsFor(
+            'Dieser Git-Provider ist nicht verfügbar.',
+            'start-failed',
+            t,
+            undefined,
+            GIT_PROVIDER_CODE,
+        );
+        expect(next).toEqual({ hint: t('hints.providers'), actions: ['plugins', 'retry'] });
     });
 
     it('sends a failed generation to the Work, where it can be started again', () => {

@@ -288,6 +288,8 @@ Exports all account data, writes the structured files to the repository, commits
 
 Under **Also sync**, four boxes add **Agents**, **Skills and their bindings**, **Tasks** and **Task chat threads** to the push. They start unticked, an unticked part is left out, and Task chat threads needs Tasks. The limits are those of an export. A script that calls `POST /api/account/sync/push` can send `includeSecrets`, `includeAgents`, `includeSkills`, `includeTasks` and `includeTaskChat`. Without these fields the API pushes Agents and Skills and leaves Tasks out.
 
+When the export behind a push cannot read a part, such as a Task's chat messages, the repository keeps the copy of that part from the last push instead of an empty one. The manifest's `notRead` and the commit message name each such part, and the next push that can read it writes it again. A part you emptied yourself arrives empty.
+
 ### Pull
 
 Reads the structured files from the repository, reconstructs an export payload, and presents it as an import preview. The same conflict resolution flow applies.

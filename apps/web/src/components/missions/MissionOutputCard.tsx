@@ -4,11 +4,13 @@ import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Mission, MissionOutputMode } from '@/lib/api/missions';
 import { updateMissionAction } from '@/app/actions/dashboard/missions';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import type { MissionIsolationOffWork } from './mission-task-output-works';
 
 const sectionCard =
@@ -20,9 +22,10 @@ const MODES: MissionOutputMode[] = ['ideas', 'tasks', 'both'];
 export const TASKS_PER_TICK = { min: 1, max: 3 } as const;
 export const OPEN_TASKS_CAP = { min: 1, max: 10 } as const;
 
-function clamp(raw: string, bounds: { min: number; max: number }, fallback: number): number {
-    const value = Number.parseInt(raw, 10);
-    if (!Number.isFinite(value)) return fallback;
+/** What an empty limit means. */
+const DEFAULT_LIMITS = { tasksPerTick: 1, openTasksCap: 3 };
+
+function clamp(value: number, bounds: { min: number; max: number }): number {
     return Math.min(bounds.max, Math.max(bounds.min, value));
 }
 
@@ -59,8 +62,10 @@ export function MissionOutputCard({
     const t = useTranslations('dashboard.missionDetail.output');
     const [pending, startSave] = useTransition();
     const [mode, setMode] = useState<MissionOutputMode>(mission.outputMode ?? 'ideas');
-    const [perTick, setPerTick] = useState(String(mission.taskOutput?.tasksPerTick ?? 1));
-    const [openCap, setOpenCap] = useState(String(mission.taskOutput?.openTasksCap ?? 3));
+    const storedLimits = { ...DEFAULT_LIMITS, ...mission.taskOutput };
+    const [perTick, setPerTick] = useState<FieldNumber>(storedLimits.tasksPerTick);
+    const [openCap, setOpenCap] = useState<FieldNumber>(storedLimits.openTasksCap);
+    const numbersToSave = useNumbersToSave();
     const [warned, setWarned] = useState(false);
     const [warnedIsolationOff, setWarnedIsolationOff] = useState(false);
     // Only the API can tell these two (they depend on the Agent and the merge policy), so they
@@ -69,10 +74,21 @@ export function MissionOutputCard({
     const [warnedAgentMerge, setWarnedAgentMerge] = useState(false);
     const filesTasks = mode === 'tasks' || mode === 'both';
 
+    const limitsWithoutNumber = () => {
+        if (filesTasks) return DEFAULT_LIMITS;
+        return storedLimits;
+    };
+
     const save = () => {
+        const numbers = numbersToSave({
+            perTick: { label: t('tasksPerTick'), value: perTick, isHidden: !filesTasks },
+            openCap: { label: t('openCap'), value: openCap, isHidden: !filesTasks },
+        });
+        if (!numbers) return;
+        const fallback = limitsWithoutNumber();
         const taskOutput = {
-            tasksPerTick: clamp(perTick, TASKS_PER_TICK, 1),
-            openTasksCap: clamp(openCap, OPEN_TASKS_CAP, 3),
+            tasksPerTick: clamp(numbers.perTick ?? fallback.tasksPerTick, TASKS_PER_TICK),
+            openTasksCap: clamp(numbers.openCap ?? fallback.openTasksCap, OPEN_TASKS_CAP),
         };
         startSave(async () => {
             try {
@@ -81,8 +97,8 @@ export function MissionOutputCard({
                     taskOutput,
                 });
                 onMissionChange(updated);
-                setPerTick(String(updated.taskOutput?.tasksPerTick ?? taskOutput.tasksPerTick));
-                setOpenCap(String(updated.taskOutput?.openTasksCap ?? taskOutput.openTasksCap));
+                setPerTick(updated.taskOutput?.tasksPerTick ?? taskOutput.tasksPerTick);
+                setOpenCap(updated.taskOutput?.openTasksCap ?? taskOutput.openTasksCap);
                 const warnings = updated.warnings ?? [];
                 setWarned(warnings.includes('noAppWorkRelation'));
                 setWarnedIsolationOff(warnings.includes('repoWorkTaskIsolationOff'));
@@ -123,23 +139,25 @@ export function MissionOutputCard({
             {filesTasks ? (
                 <div className="mt-4 space-y-3" data-testid="mission-output-limits">
                     <div className="grid grid-cols-2 gap-3">
-                        <Input
+                        <NumberInput
                             label={t('tasksPerTick')}
-                            type="number"
                             min={TASKS_PER_TICK.min}
                             max={TASKS_PER_TICK.max}
+                            isWhole
+                            staysInside
                             value={perTick}
-                            onChange={(e) => setPerTick(e.target.value)}
+                            onChange={setPerTick}
                             disabled={pending}
                             data-testid="mission-output-per-tick"
                         />
-                        <Input
+                        <NumberInput
                             label={t('openCap')}
-                            type="number"
                             min={OPEN_TASKS_CAP.min}
                             max={OPEN_TASKS_CAP.max}
+                            isWhole
+                            staysInside
                             value={openCap}
-                            onChange={(e) => setOpenCap(e.target.value)}
+                            onChange={setOpenCap}
                             disabled={pending}
                             data-testid="mission-output-open-cap"
                         />

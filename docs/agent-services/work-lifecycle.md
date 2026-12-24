@@ -128,10 +128,10 @@ The `deleteWork` method requires **Owner** role and accepts a `DeleteWorkDto` th
 The deletion flow:
 
 1. Validates ownership via `ownershipService.ensureIsOwner()`.
-2. Deletes each repository based on the flags, collecting deleted repository names.
+2. Deletes each repository the flags ask for, as long as it is provably this Work's (see below), collecting deleted repository names.
 3. Removes the work record from the database.
 4. Runs cleanup operations for all three generators in parallel (`dataGenerator.cleanup()`, `markdownGenerator.cleanup()`, `websiteGenerator.cleanup()`).
-5. Returns a `DeleteWorkResponseDto` with the list of deleted repositories.
+5. Returns a `DeleteWorkResponseDto` with the list of deleted repositories and, when a repository was kept, the list of those (`kept_repositories`).
 
 ```typescript
 const result = await lifecycleService.deleteWork(
@@ -146,7 +146,28 @@ const result = await lifecycleService.deleteWork(
 // result.deleted_repositories: ['owner/my-tools-data', 'owner/my-tools']
 ```
 
-Repository deletion errors for individual repositories are caught and logged but do not prevent the overall deletion from proceeding. Only `HttpException` errors are re-thrown.
+### Which Repositories Are Deleted
+
+Repositories are found by name (`<slug>-data`, `<slug>`, `<slug>-website`, or the name of a linked repository), and a person can own a repository of that name the Work never made. So a repository is deleted only when all of these hold:
+
+- The Work recorded creating it: the full name and GitHub's id are stored on the Work when the create call makes the repository. A linked repository, and one that already existed under the name, is never recorded.
+- No other Work uses that repository.
+- GitHub still answers that name with the recorded id.
+
+Otherwise the repository stays on GitHub, it is listed in `kept_repositories` and in `message`, and the Work itself is still deleted. That is also the case for Works that generated their repositories before the record existed.
+
+Ever Works Git storage has one exception. Only the platform can delete a repository there, and Works from before December 2026 have the name of their repository but not GitHub's id. For such a Work the repository is still deleted when it is the one recorded for the Work, it lives in the organization configured with `EVER_WORKS_CUSTOMERS_GITHUB_ORG`, and no other Work of any account names it as its data, main or website repository. An id that is recorded and does not match always keeps the repository.
+
+Each entry of `kept_repositories` has the `repository` (`owner/name`) and a `reason`:
+
+| Reason                 | Meaning                                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `not_proven`           | Nothing proves that this Work created it. The person can delete it on GitHub.                      |
+| `used_by_another_work` | Another Work uses it.                                                                              |
+| `platform_storage`     | Not proven either, and it is in the platform's own organization, so only support can remove it.    |
+| `not_confirmed`        | GitHub does not answer for it, could not be asked, or did not delete it, so it may still be there. |
+
+Repository deletion errors for individual repositories are caught, logged and answered in `kept_repositories` as `not_confirmed`, but do not prevent the overall deletion from proceeding. Only `HttpException` errors are re-thrown.
 
 ## Error Handling
 

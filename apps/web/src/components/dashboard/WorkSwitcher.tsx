@@ -15,7 +15,17 @@ import {
     ComboboxOption,
     ComboboxOptions,
 } from '@headlessui/react';
-import { AlertTriangle, Check, ChevronDown, FolderOpen, LoaderCircle, Search } from 'lucide-react';
+import {
+    AlertTriangle,
+    Building2,
+    Check,
+    ChevronDown,
+    FolderOpen,
+    LoaderCircle,
+    Search,
+    User,
+    type LucideIcon,
+} from 'lucide-react';
 import { HoverPopup } from '@/components/works/detail/items/HoverPopup';
 import { WorkErrorPopup } from '@/components/works/WorkErrorPopup';
 import { useSearchParams } from 'next/navigation';
@@ -46,17 +56,52 @@ import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 const WORK_SWITCHER_LIMIT = 1000;
 const PERSONAL_SCOPE: WorkspaceScope = { kind: 'personal' };
 
+function organizationOfWork(
+    work: Work,
+    organizations: readonly OrganizationResponse[],
+): OrganizationResponse | null {
+    return organizations.find(({ id }) => id === work.organizationId) ?? null;
+}
+
 /** The workspace of a Work, when the person belongs to its Organization. */
 function scopeOfWork(
     work: Work,
     organizations: readonly OrganizationResponse[],
 ): WorkspaceScope | null {
-    const organization = organizations.find(({ id }) => id === work.organizationId);
+    const organization = organizationOfWork(work, organizations);
     if (!organization?.slug) {
         return null;
     }
 
     return { kind: 'organization', slug: organization.slug };
+}
+
+interface WorkspaceLabel {
+    name: string;
+    icon: LucideIcon;
+}
+
+/** `null` for an Organization the person does not belong to: its name is not known here. */
+function workspaceLabelOfWork(
+    work: Work,
+    organizations: readonly OrganizationResponse[],
+    personalName: string,
+): WorkspaceLabel | null {
+    if (!work.organizationId) {
+        return { name: personalName, icon: User };
+    }
+
+    const organization = organizationOfWork(work, organizations);
+    if (!organization) {
+        return null;
+    }
+
+    return { name: organization.displayName ?? organization.slug, icon: Building2 };
+}
+
+function lieInSeveralWorkspaces(works: readonly Work[]): boolean {
+    const workspaceIds = new Set(works.map((work) => work.organizationId ?? null));
+    return workspaceIds.size > 1;
 }
 
 const matchesWorkQuery = (work: Work, query: string): boolean => {
@@ -97,6 +142,7 @@ export function WorkSwitcher() {
     const locale = useLocale();
     const t = useTranslations('dashboard.works');
     const tStatus = useTranslations('dashboard.workDetail.status');
+    const personalName = useTranslations('organizations.switcher')('personal');
     const [isNavigating, startNavigation] = useTransition();
     const [works, setWorks] = useState<Work[]>([]);
     const [query, setQuery] = useState('');
@@ -124,6 +170,7 @@ export function WorkSwitcher() {
         () => works.filter((work) => matchesWorkQuery(work, deferredQuery)),
         [deferredQuery, works],
     );
+    const showsWorkspaces = useMemo(() => lieInSeveralWorkspaces(works), [works]);
     const currentWorkStatus = useMemo(() => {
         if (!currentWork) {
             return null;
@@ -320,7 +367,7 @@ export function WorkSwitcher() {
                     <div
                         className={cn(
                             'flex min-h-10 items-center gap-1.5 rounded-lg border px-2 py-2',
-                            '@md/main:gap-2 @md/main:px-3',
+                            '@lg/main:gap-2 @lg/main:px-3',
                             'border-border dark:border-border-dark',
                             'bg-surface dark:bg-surface-dark',
                             'transition-colors',
@@ -366,7 +413,7 @@ export function WorkSwitcher() {
 
                         <ComboboxButton
                             className={cn(
-                                '-mx-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md @md/main:mx-0',
+                                '-mx-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md @lg/main:mx-0',
                                 'text-text-muted dark:text-text-muted-dark',
                                 'hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                             )}
@@ -398,6 +445,9 @@ export function WorkSwitcher() {
                             ) : (
                                 filteredWorks.map((work) => {
                                     const isCurrentWork = work.id === currentWorkId;
+                                    const workspace = showsWorkspaces
+                                        ? workspaceLabelOfWork(work, organizations, personalName)
+                                        : null;
                                     const hasWarnings = !!work.generateStatus?.warnings?.length;
                                     const statusStyle = getGenerationStatusConfig(
                                         work.generateStatus?.status,
@@ -438,10 +488,24 @@ export function WorkSwitcher() {
                                                             {work.name}
                                                         </span>
                                                     </div>
-                                                    <div className="ps-6 text-xs text-text-muted dark:text-text-muted-dark">
-                                                        <div dir="auto" className="truncate">
+                                                    <div className="flex flex-wrap gap-x-2 ps-6 text-xs text-text-muted dark:text-text-muted-dark">
+                                                        <div
+                                                            dir="auto"
+                                                            className="max-w-full truncate"
+                                                        >
                                                             {work.slug}
                                                         </div>
+                                                        {workspace && (
+                                                            <div className="flex max-w-full min-w-0 items-center gap-1">
+                                                                <workspace.icon className="h-3 w-3 shrink-0" />
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="truncate"
+                                                                >
+                                                                    {workspace.name}
+                                                                </span>
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 </div>
 

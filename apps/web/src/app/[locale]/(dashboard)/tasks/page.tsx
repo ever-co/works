@@ -231,7 +231,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
             <Suspense fallback={null}>
                 <RecordViewTabs />
             </Suspense>
-            <form className="mb-4 flex flex-col gap-2 @lg/main:flex-row @lg/main:items-end">
+            <form className="mb-4 flex flex-col gap-2 @lg/main:flex-row @lg/main:flex-wrap @lg/main:items-end">
                 {/* Applying a filter keeps the view the user is looking at. */}
                 <input type="hidden" name="view" value={view} />
                 {tab !== 'mine' && <input type="hidden" name={RECORD_TAB_PARAM} value={tab} />}
@@ -239,7 +239,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
                 {doneParam !== undefined && (
                     <input type="hidden" name="done" value={String(doneParam)} />
                 )}
-                <label className="flex-1 min-w-0">
+                <label className="min-w-0 flex-1 @lg/main:min-w-32">
                     <span className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1">
                         {t('list.filter.search')}
                     </span>
@@ -249,7 +249,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
                             name="search"
                             defaultValue={query.search ?? ''}
                             placeholder={t('list.filter.searchPlaceholder')}
-                            className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark ps-9 pe-4 py-2 h-9 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
+                            className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark ps-9 pe-4 py-1.5 h-8 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
                         />
                     </div>
                 </label>
@@ -266,7 +266,7 @@ export default async function TasksPage({ searchParams }: { searchParams: TasksS
                         name="label"
                         defaultValue={query.label ?? ''}
                         placeholder={t('list.filter.labelPlaceholder')}
-                        className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark px-4 py-2 h-9 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
+                        className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark px-4 py-1.5 h-8 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
                     />
                 </label>
                 <div className="flex items-center gap-2">

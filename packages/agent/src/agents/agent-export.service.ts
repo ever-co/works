@@ -106,9 +106,17 @@ function scheduleRefusal(cadence: string | null): ScheduleRefusal | null {
     return null;
 }
 
-/** The slug an imported Agent takes: the one its name gives, else the one it was exported with. */
+/**
+ * The slug an imported Agent takes: the one its name gives, else the one it was exported with. A
+ * name without a Latin letter or digit gives none, or only a dash.
+ */
 function importSlugOf(envelope: AgentExportEnvelope): string {
-    return slugifyText(envelope.identity.name) || envelope.identity.slug;
+    const { name, slug: exportedSlug } = envelope.identity;
+    const slug = slugifyText(name);
+    if (/[a-z0-9]/.test(slug)) {
+        return slug;
+    }
+    return exportedSlug || slug;
 }
 
 /** When an Agent on `cadence` runs next, counted from now, as a save sets it. */

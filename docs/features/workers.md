@@ -72,7 +72,7 @@ These jobs are cron-driven: nothing enqueues them, they simply fire. Times are U
 | `fleet-checkout-bin-purge`       | Daily, 03:23                      | Drops checkout records left in the bin for more than 30 days. It never deletes a folder.                                                       |
 | `kb-reconcile`                   | Daily, 03:42                      | Reconciles [Knowledge Base](./knowledge-base.md) documents against their mirrored files.                                                       |
 | `memory-fact-gc`                 | Daily, 04:13                      | Purges [memory facts](./memory.md) forgotten over 30 days ago, and embeds facts saved while no provider was available.                         |
-| `task-branch-gc`                 | Daily, 04:41                      | Deletes remote `task/*` branches for finished or abandoned Tasks, per the Work's branch-cleanup policy. See [Repositories](./repositories.md). |
+| `task-branch-gc`                 | Daily, 04:41                      | Deletes remote `task/*` branches of finished or abandoned Tasks with nothing left to merge. See [Task isolation](./task-isolation.md#cleanup). |
 | `digest-dispatcher`              | Daily, 07:15                      | Sends the daily [digests](./digests.md); on Mondays the weekly ones ride the same run.                                                         |
 | `memory-consolidation-tick`      | Daily, 08:37                      | Consolidates [Memory](./memory.md) across the workspace.                                                                                       |
 

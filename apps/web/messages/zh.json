@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "自定义数据库",
-                        "description": "使用您自己的数据库：在初始设置过程中输入连接字符串（用于您的所有 Work，并为每个 Work 创建一个数据库）。"
+                        "description": "使用您自己的数据库。连接信息在每个 Work 的“部署”页面输入。"
                     }
                 },
                 "deploy": {
@@ -3200,7 +3200,7 @@
                 "none": "无检查"
             },
             "decisionConflicts": {
-                "title": "这可能会让 {count} 项已确定的决策被重新讨论",
+                "title": "这可能会让 {count, plural, other {# 项已确定的决策}}被重新讨论",
                 "subtitle": "您的组织已就此主题记录过决策。",
                 "overlap": "共同术语：{terms}",
                 "advisory": "仅供参考，不会阻止任何操作。打开决策可查看理由；如果结论已改变，请用新决策替换它。",
@@ -4246,7 +4246,7 @@
                 "deleted": "使命已删除",
                 "deleteError": "无法删除",
                 "runNowError": "无法立即运行",
-                "cloned": "已复制：带入 {ideasCloned} 个想法，跳过 {ideasSkipped} 个已忽略的想法。",
+                "cloned": "已复制：带入 {ideasCloned, plural, other {# 个想法}}，跳过 {ideasSkipped, plural, other {# 个已忽略的想法}}。",
                 "cloneError": "无法复制使命",
                 "runNow": {
                     "noop-placeholder": "立即运行已加入队列（占位）",
@@ -4541,8 +4541,8 @@
                     "deleting": "正在删除…",
                     "error": "删除想法失败",
                     "blocked": {
-                        "linked-works": "无法删除：该想法关联了 {count} 个 Work。请先删除或取消关联。",
-                        "idea-agents": "无法删除：有 {count} 个智能体属于该想法。请先删除或更改其范围。",
+                        "linked-works": "无法删除：该想法关联了 {count, plural, other {# 个 Work}}。请先删除或取消关联。",
+                        "idea-agents": "无法删除：有 {count, plural, other {# 个智能体}}属于该想法。请先删除或更改其范围。",
                         "build-in-flight": "构建进行中无法删除，请等待完成。",
                         "unknown": "当前无法删除该想法。"
                     },
@@ -5627,7 +5627,7 @@
                 "backToCategory": "返回 {category}",
                 "pipelineDefault": {
                     "title": "默认管道",
-                    "description": "选择生成作品项目时默认使用的管道。",
+                    "description": "选择生成项目时默认使用的管道。",
                     "autoLabel": "自动",
                     "autoDescription": "为每个 Work 使用系统解析的管道",
                     "enforceLabel": "强制使用此默认值",
@@ -6162,7 +6162,7 @@
                     "licenceBody": "您的 {name} 商业许可证已关联此笔付款记录。它适用于您自行运行的部署，您在此托管服务上的套餐和积分不受影响。"
                 },
                 "refusals": {
-                    "paidPlan": "付费套餐通过结算开通，无法自行分配。",
+                    "paidPlan": "付费套餐通过账单页面开通，无法自行分配。",
                     "changesOff": "此安装不支持更改套餐。",
                     "planNotFound": "未找到该套餐。",
                     "cardPaymentsOff": "此安装尚未启用银行卡支付。",
@@ -6176,9 +6176,13 @@
                     "seatsNotSold": "此套餐不提供额外席位。",
                     "nothingToCancel": "没有可取消的有效订阅。",
                     "alreadyEnded": "此订阅已结束。",
-                    "noBillingAccount": "目前还没有可管理的结算账户。",
+                    "noBillingAccount": "目前还没有可管理的账单账户。",
                     "methodGone": "该支付方式已不可用。",
                     "lastMethod": "对于付费套餐，请先添加其他支付方式，再移除最后一个。"
+                },
+                "noAnswer": {
+                    "nothingChanged": "账单服务目前无法访问。未做任何更改。请几分钟后重试。",
+                    "mayHaveChanged": "账单服务未及时响应。更改可能已经生效，因此请先查看您的账单页面，然后再重试。"
                 }
             },
             "usage": {
@@ -6565,7 +6569,7 @@
                 "limits": {
                     "title": "资源限制",
                     "hint": "从下一次心跳起，节点会在其自身启动参数（--concurrency、--max-cpu、--max-memory）与此上限之间取较低者执行。上限只能降低机器的处理量，在该机器上重新安装也无法撤销。字段留空表示不对该项设上限。",
-                    "enforcing": "当前执行：同时 {jobs} 个作业 · CPU {cpu} · 内存 {memory}",
+                    "enforcing": "当前执行：同时 {jobs, plural, other {# 个作业}} · CPU {cpu} · 内存 {memory}",
                     "notReported": "此节点未上报限制（旧版守护进程，或未使用 --work 启动）。",
                     "noCeilingValue": "无上限",
                     "ceilingSummary": "平台上限：{jobs} 个作业 · CPU {cpu} · 内存 {memory}",
@@ -6932,7 +6936,7 @@
                 "imported": "仓库已导入",
                 "importError": "导入仓库失败",
                 "envFiles": {
-                    "masked": "已存储 {count} 个 env 文件。内容在显示之前处于隐藏状态。",
+                    "masked": "已存储 {count, plural, other {# 个 env 文件}}。内容在显示之前处于隐藏状态。",
                     "reveal": "显示",
                     "revealError": "加载 env 文件失败",
                     "add": "添加 .env 文件",
@@ -7882,7 +7886,7 @@
                 "deploy": "部署",
                 "members": "成员",
                 "settings": "设置",
-                "kb": "记忆",
+                "kb": "Memory",
                 "tooltips": {
                     "activity": "活动动态",
                     "kb": "知识库",
@@ -8033,7 +8037,8 @@
                         "notConfigured": "未配置"
                     },
                     "providers": {
-                        "title": "下次运行的活动提供程序"
+                        "title": "下次运行的活动提供程序",
+                        "sessionBudget": "每个会话的预算：{amount}"
                     },
                     "billing": {
                         "subscription": "订阅",
@@ -8396,6 +8401,7 @@
                 "title": "活动动态",
                 "subtitle": "此 Work 中发生的一切",
                 "noActivity": "尚未有活动",
+                "loadFailed": "无法加载活动。请稍后重试。",
                 "created": "Work 已创建",
                 "workCreated": "Work 创建成功",
                 "justNow": "刚刚",
@@ -9500,6 +9506,8 @@
                 "deleteDataRepositoryDescription": "从 GitHub 删除 JSON 数据仓库",
                 "deleteMarkdownRepository": "删除 Markdown 仓库",
                 "deleteMarkdownRepositoryDescription": "删除包含 README 的 Markdown 仓库",
+                "deleteDataAndMarkdownRepository": "删除数据和 Markdown 仓库",
+                "deleteDataAndMarkdownRepositoryDescription": "从 GitHub 删除同时包含 JSON 数据和 README 的仓库",
                 "deleteWebsiteRepository": "删除 Work 仓库",
                 "deleteWebsiteRepositoryDescription": "移除已部署的 Work 仓库",
                 "deleteAppWorkloadsNote": "应用将被停止并从 {target} 移除。除非您另行选择，否则已存储的数据会保留。",
@@ -10218,6 +10226,7 @@
                     "added": "域名已添加。配置 DNS 以验证它。",
                     "addedAndVerified": "域名已添加并验证！",
                     "addFailed": "添加域名失败",
+                    "invalidFormat": "请输入域名，例如 example.com。",
                     "removed": "域名已移除",
                     "removeFailed": "移除域名失败",
                     "verified": "域名验证成功！",
@@ -10280,6 +10289,7 @@
                     "switchedToShared": "已切换到 Ever Works DB。请重新部署以应用到线上网站。",
                     "saved": "DATABASE_URL 已保存。请重新部署以应用到线上网站。",
                     "saveFailed": "无法保存数据库设置",
+                    "invalidDatabaseUrl": "数据库地址必须以 postgres:// 或 postgresql:// 开头。",
                     "testSucceeded": "连接成功。",
                     "testFailed": "连接失败。",
                     "sharedTitle": "Ever Works DB",
@@ -12671,6 +12681,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "此 Git 提供商不可用。请在 设置 → 插件 中启用其插件，然后重试。"
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} 未连接",
@@ -12690,7 +12703,7 @@
                 "connectError": "连接失败",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "您的仓库会创建在由 Ever Works 管理的 GitHub 组织中，无需连接任何内容。可在引导流程的“存储”中更改。"
+                    "description": "您的仓库会创建在由 Ever Works 管理的 GitHub 组织中，无需连接任何内容。可在引导流程的“Git 存储”中更改。"
                 }
             },
             "settings": {
@@ -13748,6 +13761,7 @@
             "settingsTitle": "插件设置",
             "settingsSaved": "设置保存成功",
             "noSettings": "此插件没有可配置的设置",
+            "couldNotLoad": "无法在此服务器上加载此插件。请告知此安装的运维人员。",
             "builtIn": "内置",
             "system": "系统",
             "docs": "文档",
@@ -13843,6 +13857,7 @@
             "cancel": "取消",
             "missingRequiredFields": "缺少必需字段：{fields}",
             "invalidNumbers": "请输入有效的数字：{fields}",
+            "wholeNumbersNeeded": "请输入整数：{fields}",
             "saveError": "保存设置失败。请重试。",
             "enableFirstToSave": "先启用此插件，然后保存其设置。",
             "goToPluginSettings": "转到插件设置",
@@ -14787,7 +14802,7 @@
                 "copyCurl": "复制示例",
                 "curlHint": "已签名的时间戳必须在 {window} 秒以内。",
                 "rotate": "轮换密钥",
-                "rotateHint": "当前密钥将在 24 小时宽限期结束后失效。",
+                "rotateHint": "轮换后，旧密钥在 24 小时内仍可使用，之后将失效。",
                 "rotateConfirm": "轮换签名密钥？旧密钥在 24 小时内仍可使用，之后将失效。",
                 "secretWarning": "请立即复制新密钥，之后将无法再次查看。",
                 "recentFires": "近期触发记录",
@@ -15854,6 +15869,8 @@
             "unexpected": "发生了意外的服务器错误。",
             "noAnswer": "服务器没有响应。请稍后重试。",
             "noAnswerToChange": "服务器没有响应。请先确认更改是否已生效，然后再重试。",
+            "serverFailed": "服务器出了点问题。请稍后重试。",
+            "serverFailedToChange": "服务器出了点问题。请先确认更改是否已生效，然后再重试。",
             "apiError": "API 错误：{status} {statusText}",
             "loginFailed": "登录失败",
             "registerFailed": "注册失败",
@@ -15897,6 +15914,10 @@
             "invalidId": "无效的 Work ID",
             "deleteSuccess": "Work 删除成功",
             "deletePending": "正在删除… 应用正从其运行位置移除。完成后，该 Work 将会消失。",
+            "deleteKeptRepositories": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此它仍保留在 GitHub 上，您可以在那里自行删除。}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, other {我们保留了 {names}，因为另一个 Work 正在使用。}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此仍保留在 Ever Works 的 GitHub 组织中。如需删除，请联系支持。}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {我们无法确认 {names} 已从 GitHub 删除，因此可能仍然存在。}}",
             "deleteFailed": "删除 Work 失败",
             "fetchFailed": "获取 Works 失败",
             "organization": {
@@ -19725,7 +19746,7 @@
                 "topModel": "使用最多的模型 {model}",
                 "tokensOnly": "仅 token",
                 "unknownModels": "不含未知模型（{models}）的 {count} 次请求：仅 token",
-                "excludedNodes": "未显示：您无权查看的 {count} 台计算机",
+                "excludedNodes": "未显示：您无权查看的 {count, plural, other {# 台计算机}}",
                 "otherHidden": "未显示：在不属于您的计算机上、并非从 Ever Works 启动的会话",
                 "priceList": "按模型标价 v{version} 计价。",
                 "priceListMixed": "按模型标价 {versions} 计价；v{version} 自 {since} 起生效。",
@@ -20197,7 +20218,7 @@
         "reminder": {
             "ready": "您的 Work 已就绪",
             "kept": "此 Work 位于临时账户中",
-            "description": "保存您的账户即可保留此作品。临时账户会在几天后删除。",
+            "description": "保存您的账户即可保留此 Work。临时账户会在几天后删除。",
             "action": "保存我的账户"
         },
         "login": {

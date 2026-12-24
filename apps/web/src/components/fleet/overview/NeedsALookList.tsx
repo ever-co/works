@@ -124,6 +124,7 @@ export function NeedsALookList({
 
     const headingId = `fleet-needs-a-look-${scope}`;
     const failed = error !== null && result === null;
+    const reason = error === t('failed') ? null : error;
 
     return (
         <section
@@ -156,13 +157,20 @@ export function NeedsALookList({
                     className="flex items-center justify-between gap-3 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2"
                     data-testid="fleet-needs-a-look-failed"
                 >
-                    <span className="flex items-center gap-2 text-sm text-text dark:text-text-dark">
+                    <div className="flex min-w-0 items-start gap-2 text-sm text-text dark:text-text-dark">
                         <AlertTriangle
-                            className="w-4 h-4 text-warning shrink-0"
+                            className="w-4 h-4 text-warning shrink-0 mt-0.5"
                             aria-hidden="true"
                         />
-                        {t('failed')}
-                    </span>
+                        <div className="min-w-0">
+                            <p>{t('failed')}</p>
+                            {reason && (
+                                <p className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark">
+                                    {reason}
+                                </p>
+                            )}
+                        </div>
+                    </div>
                     <button
                         type="button"
                         className={ACTION}

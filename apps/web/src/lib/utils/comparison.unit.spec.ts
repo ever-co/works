@@ -1,6 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { WorkMemberRole } from '@/lib/api/enums';
-import { formatComparisonDate, scheduledComparisonsSwitch } from './comparison';
+import {
+    buildPublicComparisonUrl,
+    formatComparisonDate,
+    scheduledComparisonsSwitch,
+} from './comparison';
+
+describe('buildPublicComparisonUrl', () => {
+    it.each(['atlas-vs-globe', 'c#-vs-c++', 'a/b', '100%?'])('leads to "%s"', (slug) => {
+        const address = new URL(buildPublicComparisonUrl('https://maps.example.com/', slug));
+
+        const parts = address.pathname.split('/');
+        expect(parts.slice(0, 2)).toEqual(['', 'comparisons']);
+        expect(decodeURIComponent(parts[2])).toBe(slug);
+        expect(parts).toHaveLength(3);
+    });
+});
 
 describe('scheduledComparisonsSwitch', () => {
     const directory = { kind: 'directory', userRole: WorkMemberRole.EDITOR };

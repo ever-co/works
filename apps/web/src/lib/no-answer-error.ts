@@ -28,6 +28,12 @@ export function gotNoAnswer(error: unknown): boolean {
 }
 
 /**
+ * An error page only gets the digest of a server error, never its message. This one tells it that
+ * there was no answer.
+ */
+export const NO_ANSWER_DIGEST = 'NO_ANSWER';
+
+/**
  * A request to the API that got no answer. Its message is for the person, in the page language;
  * `cause` is the original error.
  *
@@ -35,6 +41,8 @@ export function gotNoAnswer(error: unknown): boolean {
  * from one that refused.
  */
 export class NoAnswerError extends TypeError {
+    readonly digest = NO_ANSWER_DIGEST;
+
     constructor(message: string, cause: unknown) {
         super(message, { cause });
         this.name = 'NoAnswerError';

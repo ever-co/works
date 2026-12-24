@@ -74,6 +74,7 @@ export const fleetCheckoutsAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

@@ -125,6 +125,7 @@ export class AgentsSkillsTasksExportService {
                 [],
                 owner,
                 'its bindings',
+                { section: 'skills', slug: skill.slug, field: 'bindings' },
             );
             const bindings: ExportedSkillBinding[] = skillBindings.map((b) => ({
                 targetType: b.targetType,
@@ -147,6 +148,7 @@ export class AgentsSkillsTasksExportService {
                           [],
                           owner,
                           'its files',
+                          { section: 'skills', slug: skill.slug, field: 'files' },
                       )
                   ).map((f) => ({
                       uploadId: f.uploadId,
@@ -200,11 +202,23 @@ export class AgentsSkillsTasksExportService {
         for (const task of rows) {
             const owner = `Task ${task.slug}`;
             const [a, r, ap] = await Promise.all([
-                unread.readOr(this.assignees.findByTaskId(task.id), [], owner, 'its assignees'),
-                unread.readOr(this.reviewers.findByTaskId(task.id), [], owner, 'its reviewers'),
-                unread.readOr(this.approvers.findByTaskId(task.id), [], owner, 'its approvers'),
+                unread.readOr(this.assignees.findByTaskId(task.id), [], owner, 'its assignees', {
+                    section: 'tasks',
+                    slug: task.slug,
+                    field: 'assignees',
+                }),
+                unread.readOr(this.reviewers.findByTaskId(task.id), [], owner, 'its reviewers', {
+                    section: 'tasks',
+                    slug: task.slug,
+                    field: 'reviewers',
+                }),
+                unread.readOr(this.approvers.findByTaskId(task.id), [], owner, 'its approvers', {
+                    section: 'tasks',
+                    slug: task.slug,
+                    field: 'approvers',
+                }),
             ]);
-            const chat = await this.exportChat(task.id, includeChat, owner, unread);
+            const chat = await this.exportChat(task, includeChat, owner, unread);
 
             out.push({
                 __kind: 'task',
@@ -268,7 +282,7 @@ export class AgentsSkillsTasksExportService {
      * many older ones were left out. `undefined` when the caller did not ask for chat.
      */
     private async exportChat(
-        taskId: string,
+        task: { id: string; slug: string },
         includeChat: boolean,
         owner: string,
         unread: ExportUnreadParts,
@@ -277,19 +291,21 @@ export class AgentsSkillsTasksExportService {
             return undefined;
         }
         const messages = await unread.readOr(
-            this.chat.findNewestByTaskId(taskId, CHAT_MESSAGES_PER_TASK),
+            this.chat.findNewestByTaskId(task.id, CHAT_MESSAGES_PER_TASK),
             [],
             owner,
             'its chat messages',
+            { section: 'tasks', slug: task.slug, field: 'chat' },
         );
         if (messages.length < CHAT_MESSAGES_PER_TASK) {
             return { messages, leftOut: 0 };
         }
         const total = await unread.readOr(
-            this.chat.countByTaskId(taskId),
+            this.chat.countByTaskId(task.id),
             messages.length,
             owner,
             'the number of older chat messages it left out',
+            { section: 'tasks', slug: task.slug, field: 'chatMessagesLeftOut' },
         );
         return { messages, leftOut: Math.max(0, total - messages.length) };
     }
