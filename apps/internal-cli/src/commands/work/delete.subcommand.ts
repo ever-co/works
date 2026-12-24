@@ -2,6 +2,11 @@ import { SubCommand, CommandRunner } from 'nest-commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import inquirer from 'inquirer';
+import {
+    deleteRepositoryQuestions,
+    describeKeptRepositories,
+    type WorkRepositoryNames,
+} from '@ever-works/cli-shared';
 import { WorkRepository, UserRepository } from '@ever-works/agent/database';
 import { WorkLifecycleService } from '@ever-works/agent/services';
 import { WorkPromptService } from './work-prompt.service';
@@ -47,8 +52,14 @@ export class DeleteSubCommand extends CommandRunner {
                 ),
             );
 
+            const repositoryNames: WorkRepositoryNames = {
+                data: `${work.getRepoOwner()}/${work.getDataRepo()}`,
+                markdown: `${work.getRepoOwner('work')}/${work.getMainRepo()}`,
+                website: `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
+            };
+
             // Prompt for deletion options
-            const deleteOptions = await this.promptDeleteOptions();
+            const deleteOptions = await this.promptDeleteOptions(repositoryNames);
 
             // Show what will be deleted
             console.log(chalk.cyan('\n--- Deletion Summary ---'));
@@ -57,15 +68,13 @@ export class DeleteSubCommand extends CommandRunner {
 
             const repositoriesToDelete: string[] = [];
             if (deleteOptions.delete_data_repository) {
-                repositoriesToDelete.push(`${work.getRepoOwner()}/${work.getDataRepo()}`);
+                repositoriesToDelete.push(repositoryNames.data);
             }
             if (deleteOptions.delete_markdown_repository) {
-                repositoriesToDelete.push(`${work.getRepoOwner('work')}/${work.getMainRepo()}`);
+                repositoriesToDelete.push(repositoryNames.markdown);
             }
             if (deleteOptions.delete_website_repository) {
-                repositoriesToDelete.push(
-                    `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
-                );
+                repositoriesToDelete.push(repositoryNames.website);
             }
 
             if (repositoriesToDelete.length > 0) {
@@ -153,6 +162,14 @@ export class DeleteSubCommand extends CommandRunner {
                         console.log(chalk.gray(`  • ${repo}`));
                     });
                 }
+
+                const keptRepositories = describeKeptRepositories(result.kept_repositories);
+                if (keptRepositories.length > 0) {
+                    console.log(chalk.gray('\nKept repositories:'));
+                    keptRepositories.forEach((line) => {
+                        console.log(chalk.gray(`  • ${line}`));
+                    });
+                }
             } catch (error) {
                 spinner.stop();
                 throw error;
@@ -163,28 +180,11 @@ export class DeleteSubCommand extends CommandRunner {
         }
     }
 
-    private async promptDeleteOptions() {
+    private async promptDeleteOptions(repositoryNames: WorkRepositoryNames) {
         console.log(chalk.cyan('\n--- Deletion Options ---'));
 
         const answers = await inquirer.prompt([
-            {
-                type: 'confirm',
-                name: 'delete_data_repository',
-                message: 'Delete data repository?',
-                default: true,
-            },
-            {
-                type: 'confirm',
-                name: 'delete_markdown_repository',
-                message: 'Delete markdown repository?',
-                default: true,
-            },
-            {
-                type: 'confirm',
-                name: 'delete_website_repository',
-                message: 'Delete website repository?',
-                default: true,
-            },
+            ...deleteRepositoryQuestions(repositoryNames, true),
             {
                 type: 'input',
                 name: 'reason',
@@ -200,7 +200,7 @@ export class DeleteSubCommand extends CommandRunner {
 
         return {
             delete_data_repository: answers.delete_data_repository,
-            delete_markdown_repository: answers.delete_markdown_repository,
+            delete_markdown_repository: answers.delete_markdown_repository ?? false,
             delete_website_repository: answers.delete_website_repository,
             reason: answers.reason.trim() || undefined,
         };
