@@ -76,7 +76,7 @@ Requires editor access.
 async updateCategory(workId: string, categoryId: string, dto: UpdateCategoryDto, userId: string, currentName?: string)
 ```
 
-Updates name, description, icon URL, inline SVG icon, or priority. Validates uniqueness if the name is being changed. Requires editor access.
+Updates name, description, icon URL, inline SVG icon, or priority. A field that is left out keeps its value, and a `priority` of `null` removes the priority. Validates uniqueness if the name is being changed. Requires editor access.
 
 #### Delete Category
 

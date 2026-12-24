@@ -37,8 +37,8 @@ describe('the decimal sign of the page', () => {
     it.each([
         ['en', 825, '82.5%'],
         ['de', 825, '82,5\u00a0%'],
-        ['en', 83.5, '8.3%'],
-        ['de', 83.5, '8,3\u00a0%'],
+        ['en', 83.5, '8.4%'],
+        ['de', 83.5, '8,4\u00a0%'],
     ])('is used for the share of a budget in %s: %s cents of 1,000', (locale, spent, percent) => {
         const card = (
             <BudgetSummaryCard

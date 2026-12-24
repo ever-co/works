@@ -169,4 +169,12 @@ describe('PipedriveConnectorPlugin through the installed Pipedrive SDK', () => {
 			limit: String(PIPEDRIVE_PULL_PAGE_SIZE)
 		});
 	});
+
+	it('says why Pipedrive refused the pull when the token was revoked', async () => {
+		await serve(() => ({ status: 401, body: { success: false, error: 'unauthorized access', errorCode: 401 } }));
+
+		const pulling = new PipedriveConnectorPlugin().pullEvents({ since: SINCE, settings: SETTINGS });
+
+		await expect(pulling).rejects.toThrow('Pipedrive getRecents failed: unauthorized access');
+	});
 });

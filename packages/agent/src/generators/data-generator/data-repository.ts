@@ -144,10 +144,14 @@ async function realPathOf(target: string): Promise<string | null> {
                 throw err;
             }
         }
-        // ENOENT: either nothing is there, or a link whose target is missing.
+        // ENOENT: nothing is there, or a link whose target is missing, or a file that somebody
+        // else wrote since the line above. That one is looked up again.
         try {
-            await fs.lstat(probe);
-            return null;
+            const entry = await fs.lstat(probe);
+            if (entry.isSymbolicLink()) {
+                return null;
+            }
+            continue;
         } catch (err) {
             if ((err as NodeJS.ErrnoException | undefined)?.code !== 'ENOENT') {
                 throw err;

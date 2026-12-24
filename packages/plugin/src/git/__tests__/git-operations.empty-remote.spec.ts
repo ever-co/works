@@ -202,6 +202,19 @@ describe.skipIf(!hasGit)('GitOperations — a repository with no commit yet', ()
 		expect(await git.currentBranch({ fs, dir })).toBe('main');
 	});
 
+	it('clones again the folder a read left before the repository existed, so its first commit is pushed', async () => {
+		const ops = makeOps('created-later');
+		await expect(ops.cloneOrPull({ owner: 'o', repo: 'created-later', token: 't' })).rejects.toThrow();
+		const bare = makeEmptyRemote('created-later');
+
+		const dir = await ops.cloneOrPull({ owner: 'o', repo: 'created-later', token: 't' });
+		const commit = await commitWorksConfig(dir);
+		await ops.push({ dir, token: 't' });
+
+		const branch = await ops.getCurrentBranch(dir);
+		expect(runGit(['rev-parse', `refs/heads/${branch}`], bare)).toBe(commit);
+	});
+
 	it('still refuses a pull from a repository that has commits but not the branch', async () => {
 		const bare = makeEmptyRemote('renamed');
 		const ops = makeOps('renamed');

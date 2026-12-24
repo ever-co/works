@@ -699,6 +699,30 @@ describe('DataRepository', () => {
             await fs.rm(root, { recursive: true, force: true });
         });
 
+        it('reads a file that appears while its path is looked up', async () => {
+            const realFs = jest.requireActual('node:fs/promises');
+            const { realpath } = realFs;
+            const file = path.join(repoDir, 'data', 'x', 'x.yml');
+            const repository = await DataRepository.create(repoDir);
+            let isFirstLook = true;
+            const spy = jest.spyOn(realFs, 'realpath').mockImplementation(async (target) => {
+                if (isFirstLook && target === file) {
+                    isFirstLook = false;
+                    await fs.mkdir(path.dirname(file), { recursive: true });
+                    await fs.writeFile(file, 'name: X\n', 'utf-8');
+                    throw Object.assign(new Error('not there yet'), { code: 'ENOENT' });
+                }
+                return realpath(target);
+            });
+
+            try {
+                await expect(repository.getItem('x')).resolves.toMatchObject({ name: 'X' });
+                expect(isFirstLook).toBe(false);
+            } finally {
+                spy.mockRestore();
+            }
+        });
+
         it('refuses a comparison file that links out of the repository', async () => {
             const compDir = path.join(repoDir, 'comparisons', 'x');
             await fs.mkdir(compDir, { recursive: true });
