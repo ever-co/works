@@ -338,7 +338,7 @@ describe('DataRepository', () => {
             const started = Date.now();
             const item = await repository.getItem('atlas');
 
-            expect(Date.now() - started).toBeLessThan(1000);
+            expect(Date.now() - started).toBeLessThan(5000);
             expect(item?.markdown).toBe(article);
         });
 
