@@ -93,7 +93,7 @@ describe('ConversationAttachmentResolver', () => {
             // Not readable here any more, so its name is not shown either.
             null,
         ]);
-        expect(described.attachments[0].url).toBe(`/api/uploads/u1/${PDF}.pdf`);
+        expect(described.attachments[0]).toMatchObject({ url: `/api/uploads/u1/${PDF}.pdf` });
     });
 
     it.each([undefined, null, ''])(
