@@ -15816,7 +15816,8 @@
             "title": "Coś poszło nie tak",
             "description": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie lub skontaktuj się z pomocą, jeśli problem będzie się powtarzał.",
             "errorId": "ID błędu",
-            "tryAgain": "Spróbuj ponownie"
+            "tryAgain": "Spróbuj ponownie",
+            "tryingAgain": "Próbujemy ponownie…"
         }
     },
     "metadata": {

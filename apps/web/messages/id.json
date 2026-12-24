@@ -15816,7 +15816,8 @@
             "title": "Terjadi kesalahan",
             "description": "Terjadi kesalahan tak terduga. Silakan coba lagi atau hubungi dukungan jika masalah berlanjut.",
             "errorId": "ID Kesalahan",
-            "tryAgain": "Coba lagi"
+            "tryAgain": "Coba lagi",
+            "tryingAgain": "Mencoba lagi…"
         }
     },
     "metadata": {

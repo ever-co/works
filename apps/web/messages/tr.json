@@ -15816,7 +15816,8 @@
             "title": "Bir şeyler ters gitti",
             "description": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin veya sorun devam ederse destekle iletişime geçin.",
             "errorId": "Hata Kimliği",
-            "tryAgain": "Tekrar dene"
+            "tryAgain": "Tekrar dene",
+            "tryingAgain": "Tekrar deneniyor…"
         }
     },
     "metadata": {

@@ -15816,7 +15816,8 @@
             "title": "Qualcosa è andato storto",
             "description": "Si è verificato un errore imprevisto. Riprova o contatta l'assistenza se il problema persiste.",
             "errorId": "ID errore",
-            "tryAgain": "Riprova"
+            "tryAgain": "Riprova",
+            "tryingAgain": "Nuovo tentativo…"
         }
     },
     "metadata": {

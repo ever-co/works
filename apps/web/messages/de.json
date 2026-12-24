@@ -15815,7 +15815,8 @@
             "title": "Etwas ist schiefgelaufen",
             "description": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie den Support, wenn das Problem besteht.",
             "errorId": "Fehler-ID",
-            "tryAgain": "Erneut versuchen"
+            "tryAgain": "Erneut versuchen",
+            "tryingAgain": "Neuer Versuch…"
         }
     },
     "metadata": {

@@ -15816,7 +15816,8 @@
             "title": "Er is iets misgegaan",
             "description": "Er is een onverwachte fout opgetreden. Probeer het opnieuw of neem contact op met de ondersteuning als het probleem aanhoudt.",
             "errorId": "Fout-ID",
-            "tryAgain": "Probeer opnieuw"
+            "tryAgain": "Probeer opnieuw",
+            "tryingAgain": "Nieuwe poging…"
         }
     },
     "metadata": {

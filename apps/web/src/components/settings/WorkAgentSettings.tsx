@@ -54,6 +54,7 @@ import { useNumberDraft } from '@/lib/hooks/use-number-draft';
 import { useOutsideValue } from '@/lib/hooks/use-outside-value';
 import { useStoredState } from '@/lib/hooks/use-stored-state';
 import { formatMoneyCents, WITHOUT_EMPTY_CENTS } from '@/lib/utils/money';
+import { refreshWhenServerAnswers } from '@/lib/utils/refresh-when-server-answers';
 import { shortMoneyText } from '@/lib/utils/typed-money';
 
 /** The three budgets go from $0 to $10,000 in steps of a dollar. */
@@ -169,7 +170,11 @@ export function WorkAgentSettings({
 
     useEffect(() => {
         const intervalMs = activeRun ? 5_000 : 15_000;
-        const interval = window.setInterval(() => router.refresh(), intervalMs);
+        const refresh = () => router.refresh();
+        const interval = window.setInterval(
+            () => void refreshWhenServerAnswers(refresh),
+            intervalMs,
+        );
         return () => window.clearInterval(interval);
     }, [activeRun, router]);
 

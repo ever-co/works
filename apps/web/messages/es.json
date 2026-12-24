@@ -15815,7 +15815,8 @@
             "title": "Algo salió mal",
             "description": "Ocurrió un error inesperado. Por favor, intenta de nuevo o contacta con soporte si el problema persiste.",
             "errorId": "ID de error",
-            "tryAgain": "Intentar de nuevo"
+            "tryAgain": "Intentar de nuevo",
+            "tryingAgain": "Intentándolo de nuevo…"
         }
     },
     "metadata": {
