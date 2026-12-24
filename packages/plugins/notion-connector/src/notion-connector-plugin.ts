@@ -230,8 +230,8 @@ export function extractPageTitle(page: NotionPageObject): string | undefined {
  * without comment capabilities fail with a clear, actionable error.
  *
  * Event source: `pullEvents` sweeps pages created/edited since the
- * watermark — per configured database (`databases.query`, server-side
- * `last_edited_time` filter) or workspace-wide (`search`, sorted by
+ * watermark — per configured database (`dataSources.query` on each of its
+ * data sources, server-side `last_edited_time` filter) or workspace-wide (`search`, sorted by
  * `last_edited_time` descending with client-side windowing, since the
  * search API cannot filter by time) — normalized into
  * `IngestedEventEnvelope`s (`notion.page`, page url as `sourceUrl`)
