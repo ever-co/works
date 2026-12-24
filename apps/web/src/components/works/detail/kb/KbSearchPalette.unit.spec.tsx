@@ -204,6 +204,22 @@ describe('KbSearchPalette', () => {
         expect(screen.queryByTestId('kb-search-result')).toBeNull();
     });
 
+    it.each([
+        ['the server refuses', () => Promise.resolve(new Response('{}', { status: 502 }))],
+        ['the connection is lost', () => Promise.reject(new TypeError('Failed to fetch'))],
+    ])('says only that the search failed when %s', async (_name, answer) => {
+        fetchSpy.mockImplementationOnce(answer);
+        render(<KbSearchPalette workId="work-1" debounceMs={50} />);
+        fireEvent.click(screen.getByTestId('kb-search-trigger'));
+        fireEvent.change(screen.getByTestId('kb-search-input'), { target: { value: 'tea' } });
+        await act(async () => {
+            vi.advanceTimersByTime(100);
+            await Promise.resolve();
+            await Promise.resolve();
+        });
+        expect(screen.getByTestId('kb-search-error').textContent).toBe('error');
+    });
+
     it('navigates to the doc on row click and closes the palette', async () => {
         fetchSpy.mockResolvedValueOnce(
             jsonResponse([

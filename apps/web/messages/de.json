@@ -10714,7 +10714,7 @@
                     "hint": "Geben Sie mindestens {min} Zeichen ein, um zu suchen.",
                     "loading": "Wird gesucht…",
                     "empty": "Keine Dokumente entsprechen „{query}“.",
-                    "error": "Suche fehlgeschlagen ({error})."
+                    "error": "Suche fehlgeschlagen."
                 },
                 "wikilink": {
                     "hint": "Tippen, um ein Dokument der Wissensdatenbank zu suchen…",

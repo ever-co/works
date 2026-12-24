@@ -10473,7 +10473,7 @@
                     "hint": "Digita almeno {min} caratteri per cercare.",
                     "loading": "Ricerca in corso…",
                     "empty": "Nessun documento corrisponde a «{query}».",
-                    "error": "Ricerca non riuscita ({error})."
+                    "error": "Ricerca non riuscita."
                 },
                 "wikilink": {
                     "hint": "Digita per cercare un documento della base di conoscenza…",

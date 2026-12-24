@@ -25,7 +25,7 @@ type FetchState =
     | { status: 'idle' }
     | { status: 'loading' }
     | { status: 'ready'; items: KbDocumentDto[]; total: number }
-    | { status: 'error'; error: string };
+    | { status: 'error' };
 
 const DEFAULT_DEBOUNCE_MS = 250;
 const MIN_QUERY_LENGTH = 2;
@@ -124,7 +124,7 @@ export function KbSearchPalette({
                         { signal: controller.signal, cache: 'no-store' },
                     );
                     if (!response.ok) {
-                        setState({ status: 'error', error: `HTTP ${response.status}` });
+                        setState({ status: 'error' });
                         return;
                     }
                     const json = (await response.json()) as SearchResponse;
@@ -136,10 +136,7 @@ export function KbSearchPalette({
                     setActiveIndex(0);
                 } catch (error) {
                     if ((error as Error).name === 'AbortError') return;
-                    setState({
-                        status: 'error',
-                        error: error instanceof Error ? error.message : 'Search failed',
-                    });
+                    setState({ status: 'error' });
                 }
             })();
         }, debounceMs);
@@ -263,7 +260,7 @@ export function KbSearchPalette({
                                     data-testid="kb-search-error"
                                     className="px-3 py-4 text-center text-xs text-red-600 dark:text-red-400"
                                 >
-                                    {t('error', { error: state.error })}
+                                    {t('error')}
                                 </p>
                             ) : null}
                             {state.status === 'idle' && query.trim().length < MIN_QUERY_LENGTH ? (

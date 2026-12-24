@@ -10473,7 +10473,7 @@
                     "hint": "Aramak için en az {min} karakter yazın.",
                     "loading": "Aranıyor…",
                     "empty": "\"{query}\" ile eşleşen belge yok.",
-                    "error": "Arama başarısız oldu ({error})."
+                    "error": "Arama başarısız oldu."
                 },
                 "wikilink": {
                     "hint": "Bir Bilgi Tabanı belgesi aramak için yazın…",

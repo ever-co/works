@@ -10714,7 +10714,7 @@
                     "hint": "Saisissez au moins {min} caractères pour lancer la recherche.",
                     "loading": "Recherche…",
                     "empty": "Aucun document ne correspond à « {query} ».",
-                    "error": "La recherche a échoué ({error})."
+                    "error": "La recherche a échoué."
                 },
                 "wikilink": {
                     "hint": "Tapez pour rechercher un document de la base de connaissances…",

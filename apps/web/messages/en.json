@@ -11042,7 +11042,7 @@
                     "hint": "Type at least {min} characters to search.",
                     "loading": "Searching…",
                     "empty": "No documents match \"{query}\".",
-                    "error": "Search failed ({error})."
+                    "error": "Search failed."
                 },
                 "wikilink": {
                     "hint": "Type to search for a KB document…",

@@ -10714,7 +10714,7 @@
                     "hint": "Escribe al menos {min} caracteres para buscar.",
                     "loading": "Buscando…",
                     "empty": "Ningún documento coincide con «{query}».",
-                    "error": "La búsqueda falló ({error})."
+                    "error": "La búsqueda falló."
                 },
                 "wikilink": {
                     "hint": "Escribe para buscar un documento de la base de conocimiento…",

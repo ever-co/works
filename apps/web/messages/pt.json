@@ -10473,7 +10473,7 @@
                     "hint": "Digite pelo menos {min} caracteres para pesquisar.",
                     "loading": "Pesquisando…",
                     "empty": "Nenhum documento corresponde a \"{query}\".",
-                    "error": "Falha na pesquisa ({error})."
+                    "error": "Falha na pesquisa."
                 },
                 "wikilink": {
                     "hint": "Digite para pesquisar um documento da base de conhecimento…",

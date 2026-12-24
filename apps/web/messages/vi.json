@@ -10473,7 +10473,7 @@
                     "hint": "Nhập ít nhất {min} ký tự để tìm kiếm.",
                     "loading": "Đang tìm kiếm…",
                     "empty": "Không có tài liệu nào khớp với \"{query}\".",
-                    "error": "Tìm kiếm thất bại ({error})."
+                    "error": "Tìm kiếm thất bại."
                 },
                 "wikilink": {
                     "hint": "Nhập để tìm tài liệu trong cơ sở tri thức…",

@@ -10473,7 +10473,7 @@
                     "hint": "Typ minstens {min} tekens om te zoeken.",
                     "loading": "Zoeken…",
                     "empty": "Geen documenten gevonden voor \"{query}\".",
-                    "error": "Zoeken mislukt ({error})."
+                    "error": "Zoeken mislukt."
                 },
                 "wikilink": {
                     "hint": "Typ om een kennisbankdocument te zoeken…",

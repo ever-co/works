@@ -10473,7 +10473,7 @@
                     "hint": "Ketik minimal {min} karakter untuk mencari.",
                     "loading": "Mencari…",
                     "empty": "Tidak ada dokumen yang cocok dengan \"{query}\".",
-                    "error": "Pencarian gagal ({error})."
+                    "error": "Pencarian gagal."
                 },
                 "wikilink": {
                     "hint": "Ketik untuk mencari dokumen Basis Pengetahuan…",
