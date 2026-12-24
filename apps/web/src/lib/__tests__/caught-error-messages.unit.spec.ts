@@ -40,8 +40,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/goals/actions.ts': 1,
     'components/inbox/InboxReplyComposer.tsx': 1,
     'components/kb/workbench/KbGitHistoryModal.tsx': 2,
-    'components/meetings/MeetingDetailClient.tsx': 4,
-    'components/meetings/MeetingForm.tsx': 1,
     'components/new/use-new-prompt.ts': 1,
     'components/onboarding/steps/CreateWorkStep.tsx': 1,
     'components/organizations/CreateOrganizationModal.tsx': 2,
