@@ -82,6 +82,7 @@ export function PluginNumberField({ schema, value, required, onChange }: PluginN
                 required={required}
                 variant="form"
                 placeholder={placeholder}
+                className="rtl:pr-4 rtl:pl-8 rtl:text-right"
             />
             <NumberChoice choices={draft.choices} disabled={false} onChoose={draft.choose} />
         </div>
