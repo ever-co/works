@@ -4,6 +4,10 @@ jest.mock('../generators/data-generator/data-repository', () => ({
     DataRepository: { create: jest.fn() },
 }));
 
+const { DataRepository: RealDataRepository } = jest.requireActual<
+    typeof import('../generators/data-generator/data-repository')
+>('../generators/data-generator/data-repository');
+
 import { DataSource } from 'typeorm';
 import type { AccountImportSkipCounter } from './account-import-skips';
 import { AccountImportService } from './account-import.service';
@@ -52,6 +56,7 @@ describe('AccountImportService', () => {
             createItemDir: jest.fn().mockResolvedValue(undefined),
             writeItem: jest.fn().mockResolvedValue(undefined),
             writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
+            writeItemWithArticle: jest.fn(RealDataRepository.prototype.writeItemWithArticle),
             writeComparison: jest.fn().mockResolvedValue(undefined),
             writeComparisonMarkdown: jest.fn().mockResolvedValue(undefined),
             ...overrides,
