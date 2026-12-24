@@ -136,17 +136,20 @@ export class CaptchaVerifierService {
                 hostname?: string;
             };
             const success = response.ok && json.success === true;
+            // A provider that fails (5xx) sends no codes; name it as the provider does.
+            const providerFailed = response.status >= 500 && !json['error-codes']?.length;
+            const errorCodes = providerFailed ? ['internal-error'] : json['error-codes'];
             if (!success) {
                 this.logger.warn(
                     `captcha verify failed status=${response.status} codes=${(
-                        json['error-codes'] ?? []
+                        errorCodes ?? []
                     ).join(',')}`,
                 );
             }
             return {
                 success,
                 skipped: false,
-                errorCodes: json['error-codes'],
+                errorCodes,
                 hostname: json.hostname,
             };
         } catch (cause) {

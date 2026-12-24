@@ -11,7 +11,12 @@ jest.mock('@ever-works/agent/services', () => ({
 }));
 
 import 'reflect-metadata';
-import { BadRequestException, ServiceUnavailableException } from '@nestjs/common';
+import {
+    BadRequestException,
+    HttpException,
+    Logger,
+    ServiceUnavailableException,
+} from '@nestjs/common';
 import { THROTTLER_LIMIT, THROTTLER_TTL } from '@nestjs/throttler/dist/throttler.constants';
 import { AuthController } from './auth.controller';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
@@ -550,6 +555,46 @@ describe('AuthController', () => {
             await expect((controller as any).anonymous(req)).rejects.toThrow(/captcha/i);
             expect(anonymousAuth.createAnonymousUser).not.toHaveBeenCalled();
             expect(captchaVerifier.verify).not.toHaveBeenCalled();
+        });
+
+        it('says in the body that the captcha is not set up on this server', async () => {
+            captchaVerifier.isRequired.mockReturnValue(true);
+            captchaVerifier.isEnabled.mockReturnValue(false);
+
+            const refusal = await (controller as any)
+                .anonymous({ ip: '1.2.3.4', headers: {} })
+                .catch((error: HttpException) => error);
+
+            expect(refusal.getResponse()).toMatchObject({
+                statusCode: 400,
+                code: 'captcha_not_configured',
+            });
+        });
+
+        it('says why the captcha was refused, in the body and in the log, without the token', async () => {
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+            captchaVerifier.isEnabled.mockReturnValue(true);
+            captchaVerifier.verify.mockResolvedValue({
+                success: false,
+                skipped: false,
+                errorCodes: ['timeout-or-duplicate'],
+            });
+
+            const refusal = await (controller as any)
+                .anonymous({ ip: '1.2.3.4', headers: {} }, { captchaToken: 'secret-token' })
+                .catch((error: HttpException) => error);
+
+            expect(refusal.getResponse()).toEqual({
+                statusCode: 400,
+                message: 'captcha verification failed',
+                error: 'Bad Request',
+                code: 'captcha_expired',
+            });
+            const logged = warn.mock.calls.map(([line]) => String(line)).join('\n');
+            expect(logged).toBe(
+                'guest start refused: code=captcha_expired provider=timeout-or-duplicate from=1.2.3.0/24',
+            );
+            warn.mockRestore();
         });
 
         // H-05 part 2: when captcha IS enabled in production and a token is
