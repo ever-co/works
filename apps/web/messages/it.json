@@ -15866,6 +15866,7 @@
             "deleteKeptRepositories": "{count, plural, one {Non possiamo confermare che {names} appartenga solo a questo Work, quindi il repository resta su GitHub, dove puoi eliminarlo tu.} other {Non possiamo confermare che {names} appartengano solo a questo Work, quindi i repository restano su GitHub, dove puoi eliminarli tu.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {Abbiamo conservato {names} perché un altro Work usa il repository.} other {Abbiamo conservato {names} perché un altro Work usa i repository.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {Non possiamo confermare che {names} appartenga solo a questo Work, quindi il repository resta nell’organizzazione GitHub di Ever Works. Contatta il supporto per farlo eliminare.} other {Non possiamo confermare che {names} appartengano solo a questo Work, quindi i repository restano nell’organizzazione GitHub di Ever Works. Contatta il supporto per farli eliminare.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {Non abbiamo potuto confermare che {names} sia stato eliminato da GitHub, quindi il repository potrebbe essere ancora lì.} other {Non abbiamo potuto confermare che {names} siano stati eliminati da GitHub, quindi i repository potrebbero essere ancora lì.}}",
             "deleteFailed": "Impossibile eliminare il Work",
             "fetchFailed": "Impossibile recuperare Works",
             "organization": {

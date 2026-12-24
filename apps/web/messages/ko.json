@@ -15866,6 +15866,7 @@
             "deleteKeptRepositories": "{count, plural, other {{names}이(가) 이 Work에만 속하는지 확인할 수 없어 GitHub에 그대로 두었습니다. GitHub에서 직접 삭제할 수 있습니다.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, other {다른 Work에서 사용 중이므로 {names}을(를) 그대로 두었습니다.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {{names}이(가) 이 Work에만 속하는지 확인할 수 없어 Ever Works의 GitHub 조직에 그대로 두었습니다. 삭제하려면 지원팀에 문의하세요.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {{names}이(가) GitHub에서 삭제되었는지 확인할 수 없어 아직 남아 있을 수 있습니다.}}",
             "deleteFailed": "Work 삭제 실패",
             "fetchFailed": "Works 가져오기 실패",
             "organization": {

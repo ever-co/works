@@ -520,8 +520,9 @@ export interface WorkStatsResponse {
     totalIdeas: number;
 }
 
-/** Why a repository the person asked to delete is still there. */
-export type KeptRepositoryReason = 'not_proven' | 'used_by_another_work' | 'platform_storage';
+/** Why a repository the person asked to delete is, or may be, still there. */
+export type KeptRepositoryReason =
+    'not_proven' | 'used_by_another_work' | 'platform_storage' | 'not_confirmed';
 
 export interface KeptRepository {
     /** `owner/name`. */
@@ -534,7 +535,7 @@ export interface DeleteWorkResponse {
     slug: string;
     message: string;
     deleted_repositories?: string[];
-    /** Each repository the person asked to delete that is still there. */
+    /** Each repository the person asked to delete that is or may be still there. */
     kept_repositories?: KeptRepository[];
     /**
      * APW-01 T39 (FR-40a, ACC-NEG-07) — `true` when the App runtime took the removal

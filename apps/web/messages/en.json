@@ -16044,6 +16044,7 @@
             "deleteKeptRepositories": "{count, plural, one {We can't confirm that {names} belongs to this Work alone, so it stays on GitHub, where you can delete it yourself.} other {We can't confirm that {names} belong to this Work alone, so they stay on GitHub, where you can delete them yourself.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {We kept {names} because another Work uses it.} other {We kept {names} because another Work uses them.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {We can't confirm that {names} belongs to this Work alone, so it stays in the Ever Works GitHub organization. Contact support to have it removed.} other {We can't confirm that {names} belong to this Work alone, so they stay in the Ever Works GitHub organization. Contact support to have them removed.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {We couldn't confirm that {names} was deleted from GitHub, so it may still be there.} other {We couldn't confirm that {names} were deleted from GitHub, so they may still be there.}}",
             "deleteFailed": "Failed to delete Work",
             "fetchFailed": "Failed to fetch Works",
             "organization": {

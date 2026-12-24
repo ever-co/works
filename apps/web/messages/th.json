@@ -15866,6 +15866,7 @@
             "deleteKeptRepositories": "{count, plural, other {เราไม่สามารถยืนยันได้ว่า {names} เป็นของ Work นี้เท่านั้น คลังจึงยังอยู่บน GitHub และคุณลบเองได้ที่นั่น}}",
             "deleteKeptRepositoriesUsed": "{count, plural, other {เราเก็บ {names} ไว้ เพราะ Work อื่นใช้คลังนี้อยู่}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {เราไม่สามารถยืนยันได้ว่า {names} เป็นของ Work นี้เท่านั้น คลังจึงยังอยู่ในองค์กร GitHub ของ Ever Works หากต้องการให้ลบ กรุณาติดต่อฝ่ายสนับสนุน}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {เราไม่สามารถยืนยันได้ว่า {names} ถูกลบออกจาก GitHub แล้ว คลังจึงอาจยังอยู่ที่นั่น}}",
             "deleteFailed": "ลบ Work ล้มเหลว",
             "fetchFailed": "ดึงข้อมูล Works ล้มเหลว",
             "organization": {
