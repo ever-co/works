@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { expect, it, vi } from 'vitest';
+import type { Task } from '@/lib/api/tasks';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 vi.mock('@/app/actions/tasks', () => ({ updateTaskAction: vi.fn() }));
@@ -22,7 +23,10 @@ it.each(['task-checks-editor-remove', 'task-checks-save'])(
     (button) => {
         render(
             <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
-                <TaskChecksSection task={{ id: 'task-1', acceptanceChecks: [CHECK] } as never} />
+                <TaskChecksSection
+                    task={{ id: 'task-1', acceptanceChecks: [CHECK] } as Task}
+                    initialGateRun={null}
+                />
             </NextIntlClientProvider>,
         );
         fireEvent.click(screen.getByTestId('task-checks-edit'));
