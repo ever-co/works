@@ -10751,7 +10751,9 @@
                         "placeholder": "Ancora nessun commit per questo documento.",
                         "placeholderDescription": "Il processo in background di replica su Git popolerà questo elenco dopo la prossima modifica. Se il problema persiste, l'endpoint del backend potrebbe essere ancora in fase di rilascio: il seguito è tracciato in EW-732.",
                         "restore": "Ripristina",
+                        "restoreQuestion": "Sostituire il testo attuale con questa versione? Il testo che non è ancora in questo elenco andrà perso.",
                         "restored": "Ripristinato",
+                        "restoredNote": "Il documento contiene ora il testo di questa versione.",
                         "failed": "Ripristino non riuscito",
                         "loadFailed": "Impossibile caricare la cronologia. Chiudi questa finestra e riaprila per riprovare.",
                         "close": "Chiudi"

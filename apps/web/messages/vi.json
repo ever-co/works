@@ -10751,7 +10751,9 @@
                         "placeholder": "Chưa có commit nào cho tài liệu này.",
                         "placeholderDescription": "Tác vụ nền đồng bộ Git sẽ điền danh sách này sau khi lần chỉnh sửa tiếp theo được ghi nhận. Nếu tình trạng này kéo dài, endpoint phía backend có thể vẫn đang được triển khai: theo dõi tiếp tại EW-732.",
                         "restore": "Khôi phục",
+                        "restoreQuestion": "Thay văn bản hiện tại bằng phiên bản này? Văn bản chưa có trong danh sách này sẽ bị mất.",
                         "restored": "Đã khôi phục",
+                        "restoredNote": "Tài liệu hiện có văn bản của phiên bản này.",
                         "failed": "Khôi phục thất bại",
                         "loadFailed": "Không thể tải lịch sử. Hãy đóng cửa sổ này rồi mở lại để thử lại.",
                         "close": "Đóng"

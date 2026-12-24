@@ -10751,7 +10751,9 @@
                         "placeholder": "Bu belge için henüz commit yok.",
                         "placeholderDescription": "Git yansıtma arka plan işi, bir sonraki düzenleme kaydedildikten sonra bu listeyi dolduracak. Bu durum sürerse arka uç uç noktası hâlâ devreye alınıyor olabilir: takip için EW-732’ye bakın.",
                         "restore": "Geri yükle",
+                        "restoreQuestion": "Geçerli metin bu sürümle değiştirilsin mi? Henüz bu listede olmayan metin kaybolur.",
                         "restored": "Geri yüklendi",
+                        "restoredNote": "Belgede artık bu sürümün metni var.",
                         "failed": "Geri yükleme başarısız",
                         "loadFailed": "Geçmiş yüklenemedi. Yeniden denemek için bu pencereyi kapatıp tekrar açın.",
                         "close": "Kapat"

@@ -10751,7 +10751,9 @@
                         "placeholder": "Ainda não há commits para este documento.",
                         "placeholderDescription": "O processo em segundo plano de espelhamento no Git preencherá esta lista após a próxima edição. Se isso persistir, o endpoint do backend talvez ainda esteja sendo implantado: acompanhe em EW-732.",
                         "restore": "Restaurar",
+                        "restoreQuestion": "Substituir o texto atual por esta versão? O texto que ainda não está nesta lista será perdido.",
                         "restored": "Restaurado",
+                        "restoredNote": "O documento agora tem o texto desta versão.",
                         "failed": "Falha ao restaurar",
                         "loadFailed": "Não foi possível carregar o histórico. Feche esta janela e abra-a novamente para tentar de novo.",
                         "close": "Fechar"

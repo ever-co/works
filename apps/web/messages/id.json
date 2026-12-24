@@ -10751,7 +10751,9 @@
                         "placeholder": "Belum ada commit untuk dokumen ini.",
                         "placeholderDescription": "Tugas latar belakang pencerminan Git akan mengisi daftar ini setelah edit berikutnya masuk. Jika ini terus terjadi, endpoint backend mungkin masih diluncurkan: pantau tindak lanjutnya di EW-732.",
                         "restore": "Pulihkan",
+                        "restoreQuestion": "Ganti teks saat ini dengan versi ini? Teks yang belum ada di daftar ini akan hilang.",
                         "restored": "Dipulihkan",
+                        "restoredNote": "Dokumen kini berisi teks dari versi ini.",
                         "failed": "Gagal memulihkan",
                         "loadFailed": "Riwayat tidak dapat dimuat. Tutup jendela ini lalu buka kembali untuk mencoba lagi.",
                         "close": "Tutup"

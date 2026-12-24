@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { useDateTimeText } from '@/components/ui/show-datetime';
+import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { History, RotateCcw, X } from 'lucide-react';
@@ -45,6 +47,8 @@ export function KbGitHistoryModal({
     backendAvailable = true,
 }: KbGitHistoryModalProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.history');
+    const tCommon = useTranslations('dashboard.workDetail.kb.history');
+    const router = useRouter();
     const failedAnswerText = useFailedAnswerText();
 
     const [commits, setCommits] = useState<KbDocumentCommitDto[]>([]);
@@ -123,13 +127,15 @@ export function KbGitHistoryModal({
                     return;
                 }
                 setRestoredSha(sha);
+                // The editor behind this window takes over the restored text from the refreshed page.
+                router.refresh();
             } catch (err) {
                 showRowError(failedAnswerText(answerOfThrownError(err), restoreFailure));
             } finally {
                 setRestoring(null);
             }
         },
-        [workId, document.id, t, failedAnswerText],
+        [workId, document.id, t, router, failedAnswerText],
     );
 
     return (
@@ -166,6 +172,9 @@ export function KbGitHistoryModal({
                             labels={{
                                 restore: t('restore'),
                                 restored: t('restored'),
+                                question: t('restoreQuestion'),
+                                restoredNote: t('restoredNote'),
+                                cancel: tCommon('cancel'),
                                 empty: t('placeholder'),
                             }}
                         />
@@ -192,6 +201,9 @@ interface HistoryBodyProps {
     labels: {
         restore: string;
         restored: string;
+        question: string;
+        restoredNote: string;
+        cancel: string;
         empty: string;
     };
 }
@@ -206,6 +218,9 @@ function HistoryBody({
     onRestore,
     labels,
 }: HistoryBodyProps) {
+    const dateTimeText = useDateTimeText();
+    const [asking, setAsking] = useState<string | null>(null);
+
     if (loading) {
         return (
             <div
@@ -254,6 +269,7 @@ function HistoryBody({
             {commits.map((commit) => {
                 const isRestoring = restoring === commit.sha;
                 const wasRestored = restoredSha === commit.sha;
+                const isAsking = asking === commit.sha;
                 const rowError = rowErrors[commit.sha];
                 return (
                     <li
@@ -274,25 +290,66 @@ function HistoryBody({
                                     {commit.message}
                                 </span>
                                 <span className="text-[11px] text-text-muted">
-                                    {commit.authorName} · {commit.authoredAt} ·{' '}
+                                    <bdi>{commit.authorName}</bdi> ·{' '}
+                                    <bdi>{dateTimeText(commit.authoredAt)}</bdi> ·{' '}
                                     <code className="font-mono">{commit.sha.slice(0, 7)}</code>
                                 </span>
                             </div>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant={isAsking ? 'ghost' : 'secondary'}
                                 size="sm"
                                 data-testid="kb-workbench-history-modal-restore"
                                 data-commit-sha={commit.sha}
                                 disabled={isRestoring}
-                                onClick={() => onRestore(commit.sha)}
+                                aria-expanded={isAsking}
+                                onClick={() => setAsking(isAsking ? null : commit.sha)}
                             >
-                                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span className="ms-1">
-                                    {wasRestored ? labels.restored : labels.restore}
-                                </span>
+                                {isAsking ? (
+                                    labels.cancel
+                                ) : (
+                                    <>
+                                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <span className="ms-1">
+                                            {wasRestored ? labels.restored : labels.restore}
+                                        </span>
+                                    </>
+                                )}
                             </Button>
                         </div>
+                        {isAsking ? (
+                            <div
+                                data-testid="kb-workbench-history-modal-question"
+                                className="flex flex-wrap items-center justify-between gap-2 pt-1"
+                            >
+                                <p
+                                    role="alert"
+                                    className="min-w-0 flex-1 basis-60 text-xs text-text dark:text-text-dark"
+                                >
+                                    {labels.question}
+                                </p>
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    data-testid="kb-workbench-history-modal-confirm"
+                                    onClick={() => {
+                                        setAsking(null);
+                                        onRestore(commit.sha);
+                                    }}
+                                >
+                                    {labels.restore}
+                                </Button>
+                            </div>
+                        ) : null}
+                        {wasRestored ? (
+                            <span
+                                data-testid="kb-workbench-history-modal-restored-note"
+                                role="status"
+                                className="text-xs text-text dark:text-text-dark"
+                            >
+                                {labels.restoredNote}
+                            </span>
+                        ) : null}
                         {rowError ? (
                             <span
                                 data-testid="kb-workbench-history-modal-row-error"

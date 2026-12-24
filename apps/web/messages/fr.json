@@ -10992,7 +10992,9 @@
                         "placeholder": "Aucun commit pour ce document pour l'instant.",
                         "placeholderDescription": "Le traitement de réplication Git en arrière-plan remplira cette liste après la prochaine modification. Si cela persiste, le point de terminaison du backend est peut-être encore en cours de déploiement : suivi sous EW-732.",
                         "restore": "Restaurer",
+                        "restoreQuestion": "Remplacer le texte actuel par cette version ? Le texte qui ne figure pas encore dans cette liste sera perdu.",
                         "restored": "Restauré",
+                        "restoredNote": "Le document contient maintenant le texte de cette version.",
                         "failed": "Échec de la restauration",
                         "loadFailed": "L'historique n'a pas pu être chargé. Fermez cette fenêtre et rouvrez-la pour réessayer.",
                         "close": "Fermer"

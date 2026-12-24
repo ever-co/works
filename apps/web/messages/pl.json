@@ -10751,7 +10751,9 @@
                         "placeholder": "Ten dokument nie ma jeszcze żadnych zatwierdzeń.",
                         "placeholderDescription": "Proces w tle, który odzwierciedla dokumenty w Git, wypełni tę listę po kolejnej edycji. Jeśli ten stan się utrzymuje, endpoint backendu może być jeszcze wdrażany: śledź postępy w EW-732.",
                         "restore": "Przywróć",
+                        "restoreQuestion": "Zastąpić obecny tekst tą wersją? Tekst, którego nie ma jeszcze na tej liście, przepadnie.",
                         "restored": "Przywrócono",
+                        "restoredNote": "Dokument zawiera teraz tekst tej wersji.",
                         "failed": "Przywracanie nie powiodło się",
                         "loadFailed": "Nie udało się wczytać historii. Zamknij to okno i otwórz je ponownie, aby spróbować jeszcze raz.",
                         "close": "Zamknij"
