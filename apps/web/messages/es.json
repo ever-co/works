@@ -6475,7 +6475,7 @@
                 },
                 "cluster": {
                     "title": "Tus nodos de clúster",
-                    "description": "Inventario en vivo y de solo lectura de los nodos de los clústeres que configuraste tú mismo en la configuración de la instalación. Los clústeres compartidos operados por la plataforma nunca aparecen aquí.",
+                    "description": "Inventario en vivo y de solo lectura de los nodos de los clústeres que configuraste tú mismo en la configuración de despliegue. Los clústeres compartidos operados por la plataforma nunca aparecen aquí.",
                     "empty": "No hay ningún clúster configurado por ti conectado, o no se pudieron leer sus nodos en este momento.",
                     "roles": "Roles"
                 },
