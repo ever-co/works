@@ -443,6 +443,17 @@ class Provider {
             await expect(sweepCall(1)).resolves.toMatchObject({ looked: 1 });
         });
 
+        it('stops at once when the provider limits requests, and goes on the next night', async () => {
+            await saveTasks(3);
+            provider.outage = Object.assign(new Error('API rate limit exceeded'), { status: 429 });
+
+            await expect(sweepCall()).resolves.toMatchObject({ looked: 1, isFinished: true });
+            expect(provider.calls).toBe(1);
+
+            provider.outage = null;
+            await expect(sweepCall(1)).resolves.toMatchObject({ cleaned: 3, looked: 3 });
+        });
+
     });
 
     it('never touches the branches of a Work that deletes them by hand', async () => {

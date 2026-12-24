@@ -69,6 +69,7 @@ import {
     type TaskBranchSweepOptions,
     type TaskBranchSweepSummary,
 } from './task-branch-cleanup';
+import { prReadRateLimitedUntil } from './task-pr-read-retry';
 import {
     mapAttachmentEdgesToRepos,
     resolveAttachedReposForAgent,
@@ -3233,6 +3234,11 @@ export class TaskWorkspaceService {
                     }`,
                 );
                 await this.recordBranchesKept(task, { hasFailed: true }).catch(() => undefined);
+                // The rest of the platform reads with the same quota.
+                if (prReadRateLimitedUntil(error, new Date())) {
+                    this.logger.warn('branch GC stops for tonight: the provider limits requests');
+                    break;
+                }
             }
         }
         if (cleaned > 0) this.logger.log(`branch GC cleaned ${cleaned} task branches`);
@@ -3310,7 +3316,7 @@ export class TaskWorkspaceService {
             this.logger.warn(
                 `Task ${task.id}: branch GC could not delete ${branch} in ${owner}/${repo}, trying again later: ${message}`,
             );
-            failures.push(error);
+            collectSweepFailure(failures, error);
             return false;
         }
     }
@@ -3330,7 +3336,7 @@ export class TaskWorkspaceService {
                     error instanceof Error ? error.message : String(error)
                 }`,
             );
-            failures.push(error);
+            collectSweepFailure(failures, error);
             return 'unfinished';
         }
     }
@@ -3465,7 +3471,7 @@ export class TaskWorkspaceService {
                 this.logger.warn(
                     `Task ${task.id}: mount ${repositoryId} branch ${branch} delete failed (continuing): ${message}`,
                 );
-                if (onlyFinished) failures.push(error);
+                if (onlyFinished) collectSweepFailure(failures, error);
                 survivors.push(this.mountBranchSurvived(entry, message));
             }
         }
@@ -4441,6 +4447,12 @@ export class TaskWorkspaceService {
             );
         }
     }
+}
+
+/** A rate limit ends the whole sweep, so it goes on up. Any other failure is the Task's own. */
+function collectSweepFailure(failures: unknown[], error: unknown): void {
+    if (prReadRateLimitedUntil(error, new Date())) throw error;
+    failures.push(error);
 }
 
 /** The very same entry objects, in the same order. */
