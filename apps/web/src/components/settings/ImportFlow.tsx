@@ -5,12 +5,13 @@ import { TextArrow } from '@/components/ui/text-arrow';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
-import { Upload, AlertTriangle, Check, X, FileJson } from 'lucide-react';
+import { Upload, AlertTriangle, Check, X, FileJson, FolderGit2 } from 'lucide-react';
 import { applyPull } from '@/app/actions/account-transfer';
 // Route handlers, not server actions: Next caps a server action body at 1 MB,
 // so an export over 1 MB could not be imported back.
 import { applyAccountImport, previewAccountImport } from '@/lib/account/account-import.client';
 import { anyImportSkipped, importPreviewCounts } from '@/lib/account/import-preview-counts';
+import { importRepositoryForecast } from '@/lib/account/import-repository-forecast';
 import { importResultCounts } from '@/lib/account/import-result-counts';
 import { importOutcome, type ImportOutcome } from '@/lib/account/import-result-outcome';
 import type {
@@ -223,6 +224,8 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
     if (step === 'preview' && preview) {
         const fileCounts = importPreviewCounts(preview);
         const someSkipped = anyImportSkipped(fileCounts);
+        const forecast = importRepositoryForecast(preview, resolutions);
+        const contentWaitsForAccount = forecast.worksWithoutGitAccount > 0;
         return (
             <div className="space-y-5">
                 {!preview.valid ? (
@@ -386,6 +389,29 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                             <div className="p-3.5 rounded-xl bg-warning/10 border border-warning/20 text-sm flex items-start gap-2">
                                 <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
                                 <span className="leading-relaxed">{t('secretsIncluded')}</span>
+                            </div>
+                        )}
+
+                        {forecast.repositories.map(({ account, count }) => (
+                            <div
+                                key={account}
+                                className="p-3.5 rounded-xl bg-surface-secondary dark:bg-surface-secondary-dark border border-border dark:border-border-dark text-sm flex items-start gap-2"
+                            >
+                                <FolderGit2 className="w-4 h-4 mt-0.5 shrink-0 text-text-muted dark:text-text-muted-dark" />
+                                <span className="leading-relaxed">
+                                    {t('repositoriesWillBeCreated', { count, account })}
+                                </span>
+                            </div>
+                        ))}
+
+                        {contentWaitsForAccount && (
+                            <div className="p-3.5 rounded-xl bg-warning/10 border border-warning/20 text-sm flex items-start gap-2">
+                                <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
+                                <span className="leading-relaxed">
+                                    {t('contentWaitsForGitAccount', {
+                                        count: forecast.worksWithoutGitAccount,
+                                    })}
+                                </span>
                             </div>
                         )}
                     </>
