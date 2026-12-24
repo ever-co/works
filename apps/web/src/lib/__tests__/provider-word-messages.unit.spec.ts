@@ -3,7 +3,7 @@ import { textsOf } from './locale-messages';
 
 /** Words for a provider that some languages used next to the one most of their texts use. */
 const OTHER_WORDS: Record<string, RegExp> = {
-    ar: /مزوّد|موفّ?ر الهوية/,
+    ar: /مزوّد|الموفّ?ر|موفّ?ر الهوية/,
     de: /provider/i,
     it: /fornitor[ei](?! di servizi di pagamento)/i,
     ja: /プロバイダ(?!ー)/,
@@ -15,8 +15,7 @@ const OTHER_WORDS: Record<string, RegExp> = {
 };
 
 /** Texts of App Works that change on their own, all in one go. */
-const APP_WORKS =
-    /^dashboard\.workDetail\.(appDeploy|appLauncher|settings\.appSpec|qualityGates\.appChecks)\./;
+const APP_WORKS = /\.(appChecks|appDeploy|appLauncher|appSpec)\./;
 
 /** What a page fills in is a name in the code: "{provider}", "<provider>", "providers.md". */
 const NAMES_IN_CODE = /\{\s*\w+\s*[,}]|<\/?\w+>|\bproviders\.md\b/g;
