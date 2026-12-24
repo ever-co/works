@@ -1,5 +1,7 @@
-import { createHash } from 'node:crypto';
-import { Readable } from 'node:stream';
+import { createHash, randomBytes } from 'node:crypto';
+import { Readable, Transform } from 'node:stream';
+import type archiver from 'archiver';
+import JSZip from 'jszip';
 import {
     BACKUP_CHECKSUMS_ENTRY,
     BackupArchiveTooLargeError,
@@ -282,5 +284,210 @@ describe('BackupArchiveWriter', () => {
 
         // Same rows, keys given in a different order the second time round.
         expect(await digestsOf()).toBe(await digestsOf());
+    });
+});
+
+describe('BackupArchiveWriter: rows travel to the compressor in blocks', () => {
+    const BLOCK_BYTES = 64 * 1024;
+    const FILE = 'data/works/works.jsonl';
+
+    /** Every chunk the writer hands to the compressor, in order. */
+    function watchBlocks(writer: BackupArchiveWriter): Buffer[] {
+        const { archive } = writer as unknown as { archive: archiver.Archiver };
+        const append = archive.append.bind(archive);
+        const blocks: Buffer[] = [];
+        jest.spyOn(archive, 'append').mockImplementation((source, data) => {
+            const watched = new Transform({
+                transform(chunk: Buffer, _encoding, done) {
+                    blocks.push(chunk);
+                    done(null, chunk);
+                },
+            });
+            return append((source as Readable).pipe(watched), data);
+        });
+        return blocks;
+    }
+
+    async function textInArchive(zip: Buffer): Promise<string> {
+        const archive = await JSZip.loadAsync(zip);
+        return archive.file(FILE)!.async('string');
+    }
+
+    function sha256(text: string): string {
+        return createHash('sha256').update(text, 'utf8').digest('hex');
+    }
+
+    /** A promise somebody else settles. */
+    function gate() {
+        let open: () => void = () => undefined;
+        const opened = new Promise<void>((resolve) => {
+            open = resolve;
+        });
+        return { open, opened };
+    }
+
+    async function until(condition: () => boolean): Promise<void> {
+        while (!condition()) {
+            await new Promise((resolve) => setTimeout(resolve, 5));
+        }
+    }
+
+    it('hands thousands of short rows over in a few blocks, not one by one', async () => {
+        const rows = Array.from({ length: 5_000 }, (_, i) => ({ n: i, slug: `item-${i}` }));
+        const text = rows.map((row) => `${stableStringify(row)}\n`).join('');
+        const writer = newWriter();
+        const blocks = watchBlocks(writer);
+        const bytes = drain(writer.stream);
+
+        const entry = await writer.addJsonlEntry(FILE, rowsOf(...rows));
+        await writer.close();
+
+        // Each row on its own would cost a switch between two threads, and
+        // that wait is what made a backup slow on a busy machine.
+        expect(blocks.length).toBeLessThanOrEqual(Math.ceil(text.length / BLOCK_BYTES) + 1);
+        expect(entry.records).toBe(rows.length);
+        expect(entry.bytes).toBe(text.length);
+        expect(entry.sha256).toBe(sha256(text));
+        expect(await textInArchive(await bytes)).toBe(text);
+    });
+
+    it('measures a block in bytes and never cuts a row in two', async () => {
+        // Up to four bytes a character, and signs a reader could take for a line end.
+        const rows = Array.from({ length: 1_500 }, (_, i) => ({
+            n: i,
+            name: `${'Сад на балконе 庭 🌿'.repeat(1 + (i % 7))}\n\u2028`,
+        }));
+        const text = rows.map((row) => `${stableStringify(row)}\n`).join('');
+        const writer = newWriter();
+        const blocks = watchBlocks(writer);
+        const bytes = drain(writer.stream);
+
+        const entry = await writer.addJsonlEntry(FILE, rowsOf(...rows));
+        await writer.close();
+
+        expect(blocks.length).toBeLessThan(20);
+        expect(Math.max(...blocks.map((block) => block.length))).toBeLessThanOrEqual(BLOCK_BYTES);
+        for (const block of blocks) {
+            const lines = block.toString('utf8').split('\n');
+            // The block ends with a line end, so nothing follows the last one.
+            expect(lines.pop()).toBe('');
+            expect(() => lines.forEach((line) => JSON.parse(line))).not.toThrow();
+        }
+        expect(entry.sha256).toBe(sha256(text));
+        expect(await textInArchive(await bytes)).toBe(text);
+    });
+
+    it('passes a row larger than a block on by itself, before it asks for the next one', async () => {
+        const small = { id: 'a' };
+        const large = { id: 'b', body: 'x'.repeat(BLOCK_BYTES + 1) };
+        const { open, opened } = gate();
+        async function* rows(): AsyncIterable<Record<string, unknown>> {
+            yield small;
+            yield large;
+            await opened;
+            yield small;
+        }
+        const writer = newWriter();
+        const blocks = watchBlocks(writer);
+        const bytes = drain(writer.stream);
+
+        const adding = writer.addJsonlEntry(FILE, rows());
+        // The source stands still here, and the large row is already gone.
+        await until(() => blocks.length === 2);
+        open();
+        const entry = await adding;
+        await writer.close();
+
+        const lines = [small, large, small].map((row) => `${stableStringify(row)}\n`);
+        expect(blocks.map((block) => block.toString('utf8'))).toEqual(lines);
+        expect(entry.records).toBe(3);
+        expect(await textInArchive(await bytes)).toBe(lines.join(''));
+    });
+
+    it('stops reading rows while nobody takes the archive, whatever the size of the file', async () => {
+        const ROWS = 4_000;
+        // About 8 KB a row that deflate cannot shrink much: 32 MB in all.
+        const body = Array.from({ length: 16 }, () => randomBytes(6_144).toString('base64'));
+        let read = 0;
+        let last = ROWS;
+        async function* rows(): AsyncIterable<Record<string, unknown>> {
+            for (; read < last; read += 1) {
+                yield { n: read, body: body[read % body.length] };
+            }
+        }
+        const writer = newWriter({ maxArchiveBytes: 100 * 1024 * 1024 });
+        writer.stream.on('error', () => undefined);
+
+        // Nothing reads `writer.stream`, so every buffer on the way fills up.
+        const adding = writer.addJsonlEntry(FILE, rows());
+        const rejected = expect(adding).rejects.toThrow('cancelled by the owner');
+        let before = -1;
+        while (read !== before) {
+            before = read;
+            await new Promise((resolve) => setTimeout(resolve, 200));
+        }
+        expect(read).toBeGreaterThan(0);
+        expect(read).toBeLessThan(ROWS / 2);
+
+        last = read;
+        writer.abort('cancelled by the owner');
+        await rejected;
+    });
+
+    it('answers an abort at once while a block is only partly filled', async () => {
+        const { open, opened } = gate();
+        let waiting = false;
+        async function* rows(): AsyncIterable<Record<string, unknown>> {
+            yield { id: 'r1' };
+            yield { id: 'r2' };
+            waiting = true;
+            await opened;
+            yield { id: 'r3' };
+        }
+        const writer = newWriter();
+        drain(writer.stream).catch(() => undefined);
+
+        const adding = writer.addJsonlEntry(FILE, rows());
+        const rejected = expect(adding).rejects.toThrow('cancelled by the owner');
+        await until(() => waiting);
+        writer.abort('cancelled by the owner');
+
+        // The source is still waiting, and nobody waits for it.
+        await rejected;
+        expect(writer.entries).toEqual([]);
+        open();
+    });
+
+    it('keeps the rows that arrived when one fails in the middle of a block', async () => {
+        const arrived = Array.from({ length: 1_500 }, (_, i) => ({ n: i, slug: `item-${i}` }));
+        const text = arrived.map((row) => `${stableStringify(row)}\n`).join('');
+        async function* fails(): AsyncIterable<Record<string, unknown>> {
+            yield* arrived;
+            throw new Error('the database went away');
+        }
+        const writer = newWriter();
+        const bytes = drain(writer.stream);
+
+        const entry = await writer.addJsonlEntry(FILE, fails());
+        await writer.close();
+
+        expect((entry.error as Error).message).toBe('the database went away');
+        expect(entry.records).toBe(arrived.length);
+        expect(entry.bytes).toBe(text.length);
+        expect(entry.sha256).toBe(sha256(text));
+        expect(await textInArchive(await bytes)).toBe(text);
+    });
+
+    it('writes an empty file for no rows', async () => {
+        const writer = newWriter();
+        const blocks = watchBlocks(writer);
+        const bytes = drain(writer.stream);
+
+        const entry = await writer.addJsonlEntry(FILE, rowsOf());
+        await writer.close();
+
+        expect(blocks).toEqual([]);
+        expect(entry).toEqual({ name: FILE, records: 0, bytes: 0, sha256: sha256('') });
+        expect(await textInArchive(await bytes)).toBe('');
     });
 });
