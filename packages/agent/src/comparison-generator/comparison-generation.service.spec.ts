@@ -3,7 +3,7 @@ jest.mock('../generators/data-generator/data-repository', () => ({
 }));
 
 import 'reflect-metadata';
-import { DataSource } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { DistributedTaskLockService } from '../cache';
 import { CacheEntry } from '../entities/cache.entity';
 import { DataRepository } from '../generators/data-generator/data-repository';
@@ -17,6 +17,7 @@ const ALREADY_RUNNING = expect.objectContaining({ status: 'skipped', reason: 'al
 
 describe('ComparisonGenerationService: one comparison per Work at a time', () => {
     let dataSource: DataSource;
+    let locks: Repository<CacheEntry>;
     let service: ComparisonGenerationService;
     let search: jest.Mock;
     let stopSearching: () => void;
@@ -29,6 +30,7 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
             synchronize: true,
         });
         await dataSource.initialize();
+        locks = dataSource.getRepository(CacheEntry);
 
         jest.mocked(DataRepository.create).mockResolvedValue({
             getConfig: jest.fn().mockResolvedValue({}),
@@ -66,18 +68,19 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
                     .mockResolvedValue({ settings: { min_items_for_comparison: 2 } }),
             } as any,
             { ensureCanEdit: jest.fn().mockResolvedValue({}) } as any,
-            new DistributedTaskLockService(dataSource.getRepository(CacheEntry)),
+            new DistributedTaskLockService(locks),
         );
     });
 
     afterEach(async () => {
+        jest.useRealTimers();
         stopSearching();
         await dataSource.destroy();
     });
 
     const untilSearching = async () => {
         while (search.mock.calls.length === 0) {
-            await new Promise((resolve) => setTimeout(resolve, 5));
+            await new Promise((resolve) => setImmediate(resolve));
         }
     };
 
@@ -100,7 +103,7 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
         await endOf(first);
     });
 
-    it('takes the next one as soon as the first has ended', async () => {
+    it('frees the Work when the comparison ends with an error', async () => {
         const first = service.generateManualComparison(
             'work-1',
             'user-1',
@@ -108,22 +111,58 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
             'garden-hose',
         );
         await untilSearching();
+        await expect(locks.count()).resolves.toBe(1);
+
         await endOf(first);
 
-        await expect(service.generateNextComparison('work-1', 'user-1')).rejects.toThrow(
-            'stopped by the test',
-        );
+        await expect(locks.count()).resolves.toBe(0);
     });
 
     it('keeps a Work for a few minutes only, so a crash does not block it for long', async () => {
         const first = service.generateNextComparison('work-1', 'user-1');
         await untilSearching();
 
-        const [lock] = await dataSource.getRepository(CacheEntry).find();
+        const [lock] = await locks.find();
         const minutesLeft = (Number(lock.expiresAt) - Date.now()) / 60_000;
         expect(minutesLeft).toBeGreaterThan(4);
         expect(minutesLeft).toBeLessThanOrEqual(5);
 
         await endOf(first);
+    });
+
+    describe('a comparison that takes longer than the lock lasts', () => {
+        const MINUTE = 60_000;
+
+        beforeEach(() => {
+            jest.useFakeTimers({ doNotFake: ['setImmediate', 'nextTick', 'queueMicrotask'] });
+        });
+
+        it('keeps its lock, because the lock is renewed', async () => {
+            const first = service.generateNextComparison('work-1', 'user-1');
+            await untilSearching();
+
+            await jest.advanceTimersByTimeAsync(45 * MINUTE);
+
+            await expect(service.generateNextComparison('work-1', 'user-1')).resolves.toEqual(
+                ALREADY_RUNNING,
+            );
+            await endOf(first);
+        });
+
+        it('keeps its lock when the database is away for one renewal', async () => {
+            const first = service.generateNextComparison('work-1', 'user-1');
+            await untilSearching();
+            const renewal = jest.spyOn(locks, 'createQueryBuilder').mockImplementationOnce(() => {
+                throw new Error('the database is away');
+            });
+
+            await jest.advanceTimersByTimeAsync(6 * MINUTE);
+
+            expect(renewal.mock.results[0].type).toBe('throw');
+            await expect(service.generateNextComparison('work-1', 'user-1')).resolves.toEqual(
+                ALREADY_RUNNING,
+            );
+            await endOf(first);
+        });
     });
 });
