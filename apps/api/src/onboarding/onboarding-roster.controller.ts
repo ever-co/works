@@ -19,6 +19,7 @@ import { Throttle } from '@nestjs/throttler';
 import {
     AgentRepository,
     LANE_CATALOG,
+    ROSTER_IN_FLIGHT_STATES,
     getAgentTemplate,
     getLaneSpec,
     laneCapForTeamSize,
@@ -51,9 +52,6 @@ import {
     RosterStateResponseDto,
     type RosterAgentDto,
 } from './dto/onboarding-roster.dto';
-
-/** Provisioning states that mean "a run is going right now". */
-const IN_FLIGHT_STATES = new Set(['queued', 'creating', 'binding']);
 
 /**
  * AW-20 P1 — the roster endpoints behind the setup wizard's
@@ -167,7 +165,7 @@ export class OnboardingRosterController {
         await this.checklists.ensure(auth.userId, organizationId);
         const stored = await this.checklists.findStoredProvisioning(auth.userId, organizationId);
         const current = stored?.record ?? null;
-        if (current && IN_FLIGHT_STATES.has(current.state)) {
+        if (current && ROSTER_IN_FLIGHT_STATES.has(current.state)) {
             throw new ConflictException({
                 message: 'A roster is already being set up.',
                 error: 'roster_provision_in_flight',
