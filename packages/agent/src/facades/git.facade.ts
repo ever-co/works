@@ -2672,6 +2672,31 @@ export class GitFacadeService implements IGitFacade {
         return impl.call(plugin, dir, branch, sha, paths);
     }
 
+    /**
+     * Whether the local commit `sha` is in the history of the commit `head` in `dir`: `false` when
+     * the checkout does not have it, `null` when the provider cannot tell.
+     */
+    async isInHistoryOf(
+        providerId: string,
+        dir: string,
+        sha: string,
+        head: string,
+    ): Promise<boolean | null> {
+        const plugin = await this.getPlugin(providerId);
+        const hasCommit = plugin.hasCommit;
+        const findMergeBase = plugin.findMergeBase;
+        const canTell = typeof hasCommit === 'function' && typeof findMergeBase === 'function';
+        if (!canTell) {
+            return null;
+        }
+        const isInCheckout = await hasCommit.call(plugin, dir, sha);
+        if (!isInCheckout) {
+            return false;
+        }
+        const base = await findMergeBase.call(plugin, dir, [sha, head]);
+        return base === sha;
+    }
+
     async getStatus(providerId: string, dir: string): Promise<GitFileChange[]> {
         const plugin = await this.getPlugin(providerId);
         return plugin.getStatus(dir);
