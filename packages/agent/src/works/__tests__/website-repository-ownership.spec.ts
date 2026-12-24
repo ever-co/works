@@ -230,6 +230,15 @@ describe('decideExistingWebsiteRepository (a create FOUND the repository)', () =
         });
     });
 
+    it('reuses the website the person renamed on GitHub: the recorded id still answers', async () => {
+        const decision = await decideExistingWebsiteRepository(work(), {
+            ...foundReads(),
+            ...reads({ identity: { id: '987654321', fullName: `${ORG}/bakery` } }),
+        });
+
+        expect(decision).toEqual({ action: 'reuse', proven: true });
+    });
+
     it('refuses it when GitHub answers another id under the recorded name', async () => {
         const decision = await decideExistingWebsiteRepository(work(), {
             ...foundReads(),

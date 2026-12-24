@@ -147,6 +147,13 @@ describe("WebsiteUpdateService.updateRepository, the Work's own website reposito
             { commits: [{ sha: OWN_COMMIT, message: 'Update website from template (main)' }] },
         ],
         ['the website of a Work whose earlier run finished', { finishedRun: true }],
+        [
+            'the website this Work created that the person renamed on GitHub',
+            {
+                record: { fullName: `${ORG}/bakery-website`, id: '987654321' },
+                identity: { id: '987654321', fullName: `${ORG}/bakery` },
+            },
+        ],
     ])('goes on to the update for %s', async (_case, setup: Setup) => {
         const { service, gitFacade, work } = harness(setup);
 

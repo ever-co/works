@@ -293,8 +293,10 @@ export async function decideExistingWebsiteRepository(
 
     const recordedId = recordedWebsiteRepositoryId(work);
     if (recordedId) {
+        // The id alone: a website the person renamed on GitHub is still the one this Work
+        // created, and GitHub sends a write to the old name on to it. The delete wants the name too.
         const identity = await reads.identity(target.owner, target.repo);
-        if (identity && sameIdentity(identity, recordedId, target)) {
+        if (identity && identity.id === recordedId) {
             return { action: 'reuse', proven: true };
         }
         return {
