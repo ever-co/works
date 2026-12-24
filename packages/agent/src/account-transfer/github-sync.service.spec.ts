@@ -17,6 +17,7 @@ jest.mock('fs', () => {
 
 import * as fs from 'fs';
 import { GitHubSyncService } from './github-sync.service';
+import { ExportUnreadParts } from './export-unread-parts';
 
 const fsMocks = {
     writeFileSync: fs.writeFileSync as jest.Mock,
@@ -368,6 +369,7 @@ describe('GitHubSyncService', () => {
             expect(mocks.exportService.exportAccountData).toHaveBeenCalledWith(
                 'user-1',
                 expect.objectContaining({ includeSecrets: true }),
+                expect.any(ExportUnreadParts),
             );
         });
 

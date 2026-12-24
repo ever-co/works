@@ -9,6 +9,7 @@ import * as path from 'node:path';
 import { withOwnCheckouts } from '../../utils/own-checkout.utils';
 import { getWorkOwner } from '../../utils/work.utils';
 import { WebsiteTemplateResolverService } from './website-template-resolver.service';
+import { templateCheckoutHasFiles } from './template-checkout.utils';
 import {
     assertNotAppWorkTemplateTarget,
     assertRepositoryRole,
@@ -471,8 +472,7 @@ export class WebsiteUpdateService {
         template: TemplateRef,
         branch: string,
     ): Promise<void> {
-        const entries = await fs.readdir(templateDir, { withFileTypes: true });
-        const hasFiles = entries.some((entry) => entry.name !== '.git');
+        const hasFiles = await templateCheckoutHasFiles(templateDir);
         if (!hasFiles) {
             throw new Error(
                 `The branch '${branch}' of the template ${template.owner}/${template.repo} has no files, so the website was not changed.`,

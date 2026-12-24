@@ -125,4 +125,29 @@ describe('TriggerGenerationOrchestrator: the website step', () => {
 
         expect(websiteGenerator.initialize).not.toHaveBeenCalled();
     });
+
+    it('keeps in the run’s warnings what the website step says it left as it is', async () => {
+        const left = 'apps/web/lib/site.config.ts was changed in the website repository';
+        const { orchestrator, websiteGenerator, workOperations } = build(
+            ok({ siteContentWritten: true, warnings: ['one item had no image'] }),
+        );
+        websiteGenerator.initialize.mockImplementation(
+            async (
+                _work: unknown,
+                _user: unknown,
+                _method: unknown,
+                options: { onWarning: (warning: string) => void },
+            ) => {
+                options.onWarning(left);
+            },
+        );
+
+        await orchestrator.run({ work, user, dto: {} as never, historyId: 'history-1' });
+
+        expect(workOperations.updateGenerationHistory).toHaveBeenCalledWith(
+            'work-1',
+            'history-1',
+            expect.objectContaining({ warnings: ['one item had no image', left] }),
+        );
+    });
 });

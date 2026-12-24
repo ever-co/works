@@ -262,6 +262,13 @@ function providerError(status: number, message: string): Error {
                     errors: 0,
                     results: [],
                 }),
+                addMissingFromTemplate: jest.fn().mockResolvedValue({
+                    totalBranches: 1,
+                    synced: 0,
+                    skipped: 1,
+                    errors: 0,
+                    results: [],
+                }),
             };
             const resolver = {
                 resolve: jest.fn().mockResolvedValue(TEMPLATE_CONFIG),

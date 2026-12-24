@@ -46,6 +46,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { RepositoryOwnerCard } from './RepositoryOwnerCard';
 import { DynamicPluginFields } from './detail/generator/DynamicPluginFields';
+import { sentPluginConfig, unreadableFields } from './detail/generator/plugin-config';
 import { ProviderSelectionSection } from './shared/ProviderSelectionSection';
 import { WorkTemplatePicker } from './shared/WorkTemplatePicker';
 import { CollapsibleSection } from './detail/shared';
@@ -168,6 +169,7 @@ export function WorkAICreator({
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const t = useTranslations('dashboard.workCreation.ai');
+    const pluginT = useTranslations('dashboard.plugins');
 
     useEffect(() => {
         onDraftChange?.({
@@ -332,6 +334,12 @@ export function WorkAICreator({
             return;
         }
 
+        const unreadable = unreadableFields(formSchema?.pluginFields ?? [], pluginConfig);
+        if (unreadable.length > 0) {
+            toast.error(pluginT('invalidNumbers', { fields: unreadable.join(', ') }));
+            return;
+        }
+
         startTransition(async () => {
             const result = await createWorkWithAI({
                 name: workName,
@@ -347,7 +355,7 @@ export function WorkAICreator({
                 gitProvider,
                 deployProvider,
                 providers: buildSelectedProviders(formSchema),
-                pluginConfig: Object.keys(pluginConfig).length > 0 ? pluginConfig : undefined,
+                pluginConfig: sentPluginConfig(pluginConfig),
                 websiteTemplateId: websiteTemplateId || undefined,
                 proposalId: proposal?.id,
                 workKind: aiCreatableKind(initialKind),
