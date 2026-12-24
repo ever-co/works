@@ -1,5 +1,6 @@
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
+import { inCurrentWorkspace } from '@/lib/current-workspace';
 import { buildSkillsHref, parseSkillsSearchParams } from '@/lib/skills-page-data';
 import { ROUTES } from '@/lib/constants';
 
@@ -27,5 +28,6 @@ export default async function SkillsIndexRedirect({
 }) {
     const filters = parseSkillsSearchParams((await searchParams) ?? {});
     const locale = await getLocale();
-    redirect({ href: buildSkillsHref(ROUTES.DASHBOARD_AGENTS_SKILLS, filters), locale });
+    const href = buildSkillsHref(ROUTES.DASHBOARD_AGENTS_SKILLS, filters);
+    redirect({ href: await inCurrentWorkspace(href), locale });
 }

@@ -659,6 +659,7 @@
             "noRolesNotice": "Kami telah memilih titik awal. Ubah apa pun sesuka Anda.",
             "readOnlyNotice": "Ini harus dilakukan oleh seseorang yang memiliki izin menambahkan agen.",
             "provisionFailed": "Kami tidak dapat mulai menyiapkan agen Anda. Coba lagi.",
+            "alreadyRunning": "Agen Anda sudah sedang disiapkan. Tunggu sekitar satu menit, lalu muat ulang halaman.",
             "lanes": {
                 "coordination": "Koordinasi",
                 "research": "Riset",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Menyiapkan agen Anda…",
             "readyTitle": "Agen Anda sudah siap",
+            "partialHeadline": "Sebagian agen Anda sudah siap",
             "progress": "{done} dari {total}",
             "hint": "Ini memakan waktu sekitar satu menit. Anda bisa melanjutkan, kami akan menyelesaikannya di latar belakang.",
             "meetThem": "Kenali agen Anda",
             "renamed": "Diberi nama {finalName}: Anda sudah punya {requestedName}",
             "partialTitle": "{done} dari {total} agen telah disiapkan",
-            "partialBody": "Paket Anda masih punya tempat untuk {remaining} agen lagi. Agen yang sudah kami buat siap bekerja.",
+            "partialBody": "{count, plural, other {# agen tidak berhasil disiapkan.}} Agen yang sudah kami buat siap bekerja.",
+            "seePlans": "Lihat paket",
+            "noSeatsPartialBody": "Paket Anda tidak punya kursi kosong lagi. Agen yang sudah kami buat siap bekerja. Jika orang lain yang membayar paket ini, minta mereka menambahkan kursi.",
+            "noSeatsTitle": "Paket Anda tidak punya kursi kosong",
+            "noSeatsBody": "Tidak ada yang dibuat. Paket Anda memerlukan lebih banyak kursi. Jika orang lain yang membayarnya, minta mereka menambahkan kursi.",
+            "backToTeam": "Kembali ke tim saya",
             "finishNow": "Selesaikan penyiapan",
             "failedTitle": "Kami tidak dapat menyiapkan agen Anda",
             "failedBody": "Tidak ada yang dibuat, jadi tidak ada yang setengah jadi. Coba lagi, atau lanjutkan dan siapkan nanti dari halaman Agen.",
@@ -936,7 +943,7 @@
                     },
                     "custom": {
                         "title": "Basis data Anda sendiri",
-                        "description": "Gunakan basis data Anda sendiri: masukkan string koneksi saat penyiapan (dipakai untuk semua Works Anda; satu basis data dibuat untuk setiap Work)."
+                        "description": "Gunakan basis data Anda sendiri. Detail koneksinya dimasukkan di halaman Penyebaran setiap Work."
                     }
                 },
                 "deploy": {
@@ -2318,6 +2325,7 @@
                     "steerNewRun": "Eksekusi ini sudah selesai. Mulai eksekusi baru untuk melanjutkan.",
                     "interrupt": "Interupsi",
                     "cancel": "Batalkan",
+                    "controlFailed": "Itu tidak berhasil. Periksa apakah eksekusi ini masih berjalan, lalu coba lagi.",
                     "runBy": "Dijalankan oleh {agent}",
                     "receiptHeading": "Tanda terima"
                 },
@@ -2495,7 +2503,8 @@
                     "saved": "Tingkat akses untuk {provider} disimpan",
                     "appliesNext": "Perubahan berlaku pada panggilan alat berikutnya oleh agen ini. Tidak ada yang dimulai ulang.",
                     "blockedByExistingRule": "Diblokir oleh aturan yang sudah ada: {rules}. Tingkat akses tidak pernah menghapus aturan yang ditambahkan pada agen ini. Hidupkan kembali alat tersebut untuk memakai tingkat ini."
-                }
+                },
+                "savedNotShown": "Perubahan sudah disimpan, tetapi daftar tidak dapat dimuat. Muat ulang halaman untuk melihatnya."
             },
             "messageAgent": "Kirim pesan ke {agent}",
             "subTabsLabel": "Bagian Agen",
@@ -3200,7 +3209,7 @@
                 "none": "Tidak ada pemeriksaan"
             },
             "decisionConflicts": {
-                "title": "Ini dapat membuka kembali {count} keputusan yang sudah ditetapkan",
+                "title": "Ini dapat membuka kembali {count, plural, other {# keputusan yang sudah ditetapkan}}",
                 "subtitle": "Organisasi Anda sudah mencatat keputusan tentang hal ini.",
                 "overlap": "Istilah yang sama: {terms}",
                 "advisory": "Hanya sebagai informasi: tidak ada yang diblokir. Buka keputusan untuk membaca alasannya, atau ganti dengan keputusan baru jika pandangannya sudah berubah.",
@@ -4246,7 +4255,7 @@
                 "deleted": "Misi dihapus",
                 "deleteError": "Tidak dapat menghapus",
                 "runNowError": "Tidak dapat menjalankan sekarang",
-                "cloned": "Dikloning: {ideasCloned} Ide dibawa, {ideasSkipped} Ide yang ditolak dilewati.",
+                "cloned": "Dikloning: {ideasCloned, plural, other {# Ide dibawa}}, {ideasSkipped, plural, other {# Ide yang ditolak dilewati}}.",
                 "cloneError": "Tidak dapat mengkloning Misi",
                 "runNow": {
                     "noop-placeholder": "Jalankan sekarang dimasukkan ke antrean (placeholder)",
@@ -4541,8 +4550,8 @@
                     "deleting": "Menghapus…",
                     "error": "Gagal menghapus Ide",
                     "blocked": {
-                        "linked-works": "Tidak bisa dihapus: Ide ini terhubung ke {count} Work. Hapus atau putuskan tautannya dulu.",
-                        "idea-agents": "Tidak bisa dihapus: {count} Agen terikat pada Ide ini. Hapus atau ubah cakupannya dulu.",
+                        "linked-works": "Tidak bisa dihapus: Ide ini terhubung ke {count, plural, other {# Work}}. Hapus atau putuskan tautannya dulu.",
+                        "idea-agents": "Tidak bisa dihapus: {count, plural, other {# Agen terikat}} pada Ide ini. Hapus atau ubah cakupannya dulu.",
                         "build-in-flight": "Tidak bisa dihapus saat build berjalan. Tunggu hingga selesai.",
                         "unknown": "Ide ini tidak bisa dihapus sekarang."
                     },
@@ -5627,7 +5636,7 @@
                 "backToCategory": "Kembali ke {category}",
                 "pipelineDefault": {
                     "title": "Pipeline Default",
-                    "description": "Pilih pipeline mana yang digunakan secara default saat menghasilkan item karya.",
+                    "description": "Pilih pipeline mana yang digunakan secara default saat menghasilkan item.",
                     "autoLabel": "Otomatis",
                     "autoDescription": "Gunakan pipeline yang diselesaikan sistem untuk setiap Work",
                     "enforceLabel": "Terapkan default ini",
@@ -5679,10 +5688,10 @@
                     "sendFailed": "Gagal mengirim email verifikasi. Coba lagi."
                 },
                 "committer": {
-                    "title": "Kommitter Git",
+                    "title": "Committer Git",
                     "description": "Timpa nama dan email yang digunakan dalam commit git. Kosongkan untuk menggunakan nama akun ({defaultName}) dan email ({defaultEmail}) Anda.",
-                    "nameLabel": "Nama Kommitter",
-                    "emailLabel": "Email Kommitter"
+                    "nameLabel": "Nama Committer",
+                    "emailLabel": "Email Committer"
                 },
                 "timeZone": {
                     "title": "Zona waktu",
@@ -5872,9 +5881,9 @@
                         "done": "Selesai"
                     },
                     "rotate": {
-                        "action": "Putar",
-                        "actionFor": "Putar {name}",
-                        "title": "Putar kunci integrasi",
+                        "action": "Rotasi",
+                        "actionFor": "Rotasi {name}",
+                        "title": "Rotasi kunci integrasi",
                         "description": "Rahasia baru menggantikan rahasia saat ini untuk \"{name}\". Rahasia saat ini tetap berfungsi selama masa tenggang, sehingga Anda dapat memperbarui sistem lain tanpa waktu henti.",
                         "graceLabel": "Masa tenggang",
                         "grace": {
@@ -5884,7 +5893,7 @@
                             "72": "3 hari",
                             "168": "7 hari"
                         },
-                        "confirm": "Putar",
+                        "confirm": "Rotasi",
                         "cancel": "Batal",
                         "rotated": "Rahasia baru dibuat",
                         "warning": "Salin rahasia baru sekarang. Anda tidak akan bisa melihatnya lagi."
@@ -5902,8 +5911,8 @@
                         "scopesRequired": "Pilih setidaknya satu cakupan",
                         "createSuccess": "Kunci integrasi dibuat",
                         "createError": "Gagal membuat kunci integrasi",
-                        "rotateSuccess": "Kunci diputar",
-                        "rotateError": "Gagal memutar kunci",
+                        "rotateSuccess": "Kunci dirotasi",
+                        "rotateError": "Gagal merotasi kunci",
                         "revokeSuccess": "Kunci integrasi dicabut",
                         "revokeError": "Gagal mencabut kunci integrasi",
                         "copyError": "Gagal menyalin ke clipboard"
@@ -6179,6 +6188,10 @@
                     "noBillingAccount": "Belum ada akun penagihan untuk dikelola.",
                     "methodGone": "Metode pembayaran itu tidak tersedia lagi.",
                     "lastMethod": "Tambahkan metode pembayaran lain sebelum menghapus yang terakhir pada paket berbayar."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Penagihan sedang tidak dapat dijangkau. Tidak ada yang diubah. Coba lagi dalam beberapa menit.",
+                    "mayHaveChanged": "Penagihan tidak merespons tepat waktu. Perubahannya mungkin tetap berhasil, jadi periksa halaman penagihan Anda sebelum mencoba lagi."
                 }
             },
             "usage": {
@@ -6565,7 +6578,7 @@
                 "limits": {
                     "title": "Batas sumber daya",
                     "hint": "Node menerapkan nilai yang lebih rendah antara flag mulainya sendiri (--concurrency, --max-cpu, --max-memory) dan batas atas ini, mulai detak jantung berikutnya. Batas atas hanya dapat menurunkan apa yang dilakukan mesin, dan pemasangan ulang di mesin itu tidak dapat membatalkannya. Kosongkan kolom agar tidak ada batas atas untuknya.",
-                    "enforcing": "Menerapkan {jobs} job sekaligus · CPU {cpu} · memori {memory}",
+                    "enforcing": "Menerapkan {jobs, plural, other {# job}} sekaligus · CPU {cpu} · memori {memory}",
                     "notReported": "Batas tidak dilaporkan oleh node ini (daemon lama, atau tidak dijalankan dengan --work).",
                     "noCeilingValue": "tanpa batas atas",
                     "ceilingSummary": "Batas atas platform: {jobs} job · CPU {cpu} · memori {memory}",
@@ -6696,7 +6709,7 @@
                 },
                 "actions": {
                     "save": "Simpan",
-                    "rotate": "Putar kredensial",
+                    "rotate": "Rotasi kredensial",
                     "forceInvalidate": "Paksa invalidasi",
                     "revert": "Kembali ke Warisi"
                 },
@@ -6715,8 +6728,8 @@
                 "messages": {
                     "saveSuccess": "Konfigurasi runtime job disimpan",
                     "saveError": "Gagal menyimpan konfigurasi runtime job",
-                    "rotateSuccess": "Kredensial diputar (sekarang v{version})",
-                    "rotateError": "Gagal memutar kredensial",
+                    "rotateSuccess": "Kredensial dirotasi (sekarang v{version})",
+                    "rotateError": "Gagal merotasi kredensial",
                     "invalidateSuccess": "Kredensial diinvalidasi (sekarang v{version})",
                     "invalidateError": "Gagal memaksa invalidasi kredensial",
                     "revertSuccess": "Dikembalikan ke Warisi",
@@ -6838,6 +6851,7 @@
                 "test": "Uji",
                 "testOk": "Berhasil: {count} alat ({tools})",
                 "testFailed": "Uji koneksi gagal.",
+                "addFailed": "Koneksi tidak dapat ditambahkan. Periksa alamat dan detail aksesnya, lalu coba lagi.",
                 "delete": "Hapus",
                 "form": {
                     "provider": "Jenis koneksi",
@@ -6932,7 +6946,7 @@
                 "imported": "Repositori diimpor",
                 "importError": "Gagal mengimpor repositori",
                 "envFiles": {
-                    "masked": "{count} berkas env tersimpan. Isinya disembunyikan sampai ditampilkan.",
+                    "masked": "{count, plural, other {# berkas env tersimpan}}. Isinya disembunyikan sampai ditampilkan.",
                     "reveal": "Tampilkan",
                     "revealError": "Gagal memuat berkas env",
                     "add": "Tambah berkas .env",
@@ -7466,7 +7480,7 @@
                 "intro": "Callback HTTPS bertanda tangan. Webhook peristiwa domain (v2) membawa amplop peristiwa dan ditandatangani dengan header X-Ever-Works-Signature (t=…,v1=…).",
                 "newWebhook": "Webhook baru",
                 "secretTitle": "Rahasia penandatanganan: hanya ditampilkan sekali",
-                "secretHint": "Simpan sekarang; rahasia ini tidak dapat dibaca lagi. Putar rahasia untuk mendapatkan yang baru.",
+                "secretHint": "Simpan sekarang; rahasia ini tidak dapat dibaca lagi. Rotasi rahasia untuk mendapatkan yang baru.",
                 "copy": "Salin",
                 "done": "Selesai",
                 "loadFailed": "Tidak dapat memuat webhook Anda. Muat ulang halaman untuk mencoba lagi.",
@@ -7488,7 +7502,7 @@
                 "pause": "Jeda",
                 "resume": "Lanjutkan",
                 "test": "Uji",
-                "rotate": "Putar rahasia",
+                "rotate": "Rotasi rahasia",
                 "deliveries": "Pengiriman",
                 "hideDeliveries": "Sembunyikan pengiriman",
                 "delete": "Hapus",
@@ -7499,8 +7513,8 @@
                 "testFailedOutcome": "Gagal: {outcome}",
                 "httpStatus": "(HTTP {status})",
                 "testFailed": "Uji gagal",
-                "rotatedV2": "Rahasia diputar; rahasia sebelumnya tetap menandatangani selama masa tenggang rotasi",
-                "rotated": "Rahasia diputar",
+                "rotatedV2": "Rahasia dirotasi; rahasia sebelumnya tetap menandatangani selama masa tenggang rotasi",
+                "rotated": "Rahasia dirotasi",
                 "rotateFailed": "Rotasi gagal",
                 "deleteFailed": "Penghapusan gagal",
                 "deliveriesLoadFailed": "Gagal memuat pengiriman",
@@ -7530,7 +7544,7 @@
                 "creating": "Membuat…",
                 "create": "Buat",
                 "cancel": "Batal",
-                "confirmRotate": "Putar rahasia penandatanganan untuk {url}?",
+                "confirmRotate": "Rotasi rahasia penandatanganan untuk {url}?",
                 "confirmRotateV1": "Ini langganan v1: rahasia sebelumnya langsung berhenti berfungsi, jadi segera perbarui penerima.",
                 "confirmDelete": "Hapus webhook ke {url}? Tindakan ini tidak dapat dibatalkan.",
                 "confirmIntegrationOwned": "Sebuah integrasi (seperti Ever Gauzy) membuat langganan ini: integrasi tersebut akan berhenti menerima peristiwa ini.",
@@ -8397,6 +8411,7 @@
                 "title": "Umpan Aktivitas",
                 "subtitle": "Semua yang terjadi pada Work ini",
                 "noActivity": "Belum ada aktivitas",
+                "loadFailed": "Aktivitas tidak dapat dimuat. Coba lagi sebentar lagi.",
                 "created": "Work Dibuat",
                 "workCreated": "Work berhasil dibuat",
                 "justNow": "Baru saja",
@@ -8440,7 +8455,7 @@
                         "not_provisioned": "Sebarkan ulang situs direktori dengan endpoint umpan aktivitas terbaru.",
                         "disabled": "Aktifkan sinkronisasi aktivitas di Pengaturan untuk mengumpulkan peristiwa situs web.",
                         "timeout": "Coba segarkan lagi, atau periksa situs yang disebarkan jika ini terus terjadi.",
-                        "unauthorized": "Putar rahasia sinkronisasi aktivitas, lalu sebarkan ulang situs direktori.",
+                        "unauthorized": "Rotasi rahasia sinkronisasi aktivitas, lalu sebarkan ulang situs direktori.",
                         "upstream_5xx": "Periksa log situs yang disebarkan dan coba lagi setelah situs pulih.",
                         "network": "Periksa URL situs yang disebarkan dan keterjangkauan jaringannya.",
                         "parse_error": "Sebarkan ulang situs direktori agar mengembalikan data aktivitas yang diharapkan."
@@ -8513,6 +8528,7 @@
                     "categoriesRequired": "Pilih setidaknya satu kategori",
                     "tags": "Tag",
                     "tagPlaceholder": "Tambah tag dan tekan Enter",
+                    "removeTag": "Hapus tag {tag}",
                     "slug": "Slug (Opsional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Pengidentifikasi ramah URL. Akan dihasilkan otomatis jika dibiarkan kosong",
@@ -8551,6 +8567,8 @@
                 },
                 "editDisplay": "Edit Tampilan",
                 "editDisplayDescription": "Toggle status unggulan dan atur urutan tampilan.",
+                "editTags": "Edit tag",
+                "editTagsDescription": "Tambahkan atau hapus tag. Item juga boleh tidak memiliki tag.",
                 "editContent": "Edit konten",
                 "editContentDescription": "Edit isi Markdown panjang untuk item ini. Ditulis ke '<slug>'.md di repositori data.",
                 "editContentSuccess": "Konten item diperbarui.",
@@ -9501,6 +9519,8 @@
                 "deleteDataRepositoryDescription": "Hapus repositori data JSON dari GitHub",
                 "deleteMarkdownRepository": "Hapus repositori markdown",
                 "deleteMarkdownRepositoryDescription": "Hapus repositori markdown yang berisi README",
+                "deleteDataAndMarkdownRepository": "Hapus repositori data dan markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Hapus dari GitHub satu repositori yang berisi data JSON dan README",
                 "deleteWebsiteRepository": "Hapus repositori Work",
                 "deleteWebsiteRepositoryDescription": "Hapus repositori Work yang disebarkan",
                 "deleteAppWorkloadsNote": "Aplikasi dihentikan dan dihapus dari {target}. Data yang tersimpan tetap ada kecuali Anda memilih sebaliknya.",
@@ -9737,7 +9757,7 @@
                 },
                 "committer": {
                     "title": "Committer Git",
-                    "description": "Timpa nama dan email kommitter untuk commit git di Work ini. Biarkan kosong untuk menggunakan pengaturan level pengguna atau default akun.",
+                    "description": "Timpa nama dan email committer untuk commit git di Work ini. Biarkan kosong untuk menggunakan pengaturan level pengguna atau default akun.",
                     "nameLabel": "Nama Committer",
                     "emailLabel": "Email Committer",
                     "save": "Simpan Committer",
@@ -9766,13 +9786,13 @@
                     "modeUpdated": "Beralih ke mode {mode}",
                     "modeUpdateFailed": "Gagal memperbarui mode sinkronisasi",
                     "rotate": {
-                        "label": "Putar rahasia sinkronisasi",
+                        "label": "Rotasi rahasia sinkronisasi",
                         "description": "Membuat rahasia HMAC baru. Situs yang disebarkan baru memakai nilai baru setelah penyebaran berikutnya, jadi perlu disebarkan ulang.",
-                        "action": "Putar rahasia"
+                        "action": "Rotasi rahasia"
                     },
-                    "rotateConfirm": "Putar rahasia sinkronisasi Umpan Aktivitas? Situs yang disebarkan akan gagal sampai Anda memicu penyebaran ulang.",
-                    "rotateSuccess": "Rahasia diputar. Sebarkan ulang direktori ini agar nilai baru berlaku.",
-                    "rotateFailed": "Gagal memutar rahasia sinkronisasi",
+                    "rotateConfirm": "Rotasi rahasia sinkronisasi Umpan Aktivitas? Situs yang disebarkan akan gagal sampai Anda memicu penyebaran ulang.",
+                    "rotateSuccess": "Rahasia dirotasi. Sebarkan ulang direktori ini agar nilai baru berlaku.",
+                    "rotateFailed": "Gagal merotasi rahasia sinkronisasi",
                     "status": {
                         "lastSuccess": "Penarikan terakhir yang berhasil: {time}",
                         "lastError": "Kesalahan terakhir: {error}"
@@ -10219,6 +10239,7 @@
                     "added": "Domain ditambahkan. Konfigurasi DNS untuk memverifikasinya.",
                     "addedAndVerified": "Domain ditambahkan dan diverifikasi!",
                     "addFailed": "Gagal menambahkan domain",
+                    "invalidFormat": "Masukkan domain seperti example.com.",
                     "removed": "Domain dihapus",
                     "removeFailed": "Gagal menghapus domain",
                     "verified": "Domain berhasil diverifikasi!",
@@ -10281,6 +10302,7 @@
                     "switchedToShared": "Beralih ke Ever Works DB. Sebarkan ulang untuk menerapkannya ke situs aktif.",
                     "saved": "DATABASE_URL disimpan. Sebarkan ulang untuk menerapkannya ke situs aktif.",
                     "saveFailed": "Pengaturan database tidak dapat disimpan",
+                    "invalidDatabaseUrl": "Alamat database harus diawali dengan postgres:// atau postgresql://.",
                     "testSucceeded": "Koneksi berhasil.",
                     "testFailed": "Koneksi gagal.",
                     "sharedTitle": "Ever Works DB",
@@ -10406,6 +10428,7 @@
                     "label": "Penampil DOCX",
                     "loading": "Merender dokumen Word…",
                     "renderFailed": "Tidak dapat merender DOCX ini secara langsung ({error}).",
+                    "renderFailedWithoutReason": "Tidak dapat merender DOCX ini secara langsung.",
                     "tooLargeTitle": "DOCX terlalu besar untuk dipratinjau langsung",
                     "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Word.",
                     "download": "Unduh DOCX"
@@ -10414,6 +10437,7 @@
                     "label": "Penampil spreadsheet",
                     "loading": "Merender spreadsheet…",
                     "renderFailed": "Tidak dapat merender XLSX ini secara langsung ({error}).",
+                    "renderFailedWithoutReason": "Tidak dapat merender XLSX ini secara langsung.",
                     "tooLargeTitle": "Spreadsheet terlalu besar untuk dipratinjau langsung",
                     "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Excel.",
                     "download": "Unduh XLSX",
@@ -10468,6 +10492,7 @@
                     "loading": "Memuat kutipan…",
                     "missing": "Kutipan \"{raw}\" tidak ditemukan di basis pengetahuan ini.",
                     "error": "Gagal menemukan sumber kutipan ({error}).",
+                    "errorWithoutReason": "Gagal menemukan sumber kutipan.",
                     "open": "Buka dokumen",
                     "citedLabel": "Dikutip:"
                 },
@@ -10727,8 +10752,11 @@
                         "placeholder": "Belum ada commit untuk dokumen ini.",
                         "placeholderDescription": "Tugas latar belakang pencerminan Git akan mengisi daftar ini setelah edit berikutnya masuk. Jika ini terus terjadi, endpoint backend mungkin masih diluncurkan: pantau tindak lanjutnya di EW-732.",
                         "restore": "Pulihkan",
+                        "restoreQuestion": "Ganti teks saat ini dengan versi ini? Teks yang belum ada di daftar ini akan hilang.",
                         "restored": "Dipulihkan",
+                        "restoredNote": "Dokumen kini berisi teks dari versi ini.",
                         "failed": "Gagal memulihkan",
+                        "loadFailed": "Riwayat tidak dapat dimuat. Tutup jendela ini lalu buka kembali untuk mencoba lagi.",
                         "close": "Tutup"
                     }
                 },
@@ -12672,6 +12700,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Penyedia Git ini tidak tersedia. Aktifkan pluginnya di Pengaturan → Plugin, lalu coba lagi."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} belum terhubung",
@@ -12691,7 +12722,7 @@
                 "connectError": "Gagal menghubungkan",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Repositori Anda dibuat di organisasi GitHub yang dikelola Ever Works, tidak ada yang perlu dihubungkan. Ubah ini di orientasi awal pada bagian “Penyimpanan”."
+                    "description": "Repositori Anda dibuat di organisasi GitHub yang dikelola Ever Works, tidak ada yang perlu dihubungkan. Ubah ini di orientasi awal pada bagian “Penyimpanan Git Anda”."
                 }
             },
             "settings": {
@@ -13749,6 +13780,8 @@
             "settingsTitle": "Pengaturan Plugin",
             "settingsSaved": "Pengaturan disimpan dengan sukses",
             "noSettings": "Plugin ini tidak memiliki pengaturan yang dapat dikonfigurasi",
+            "couldNotLoad": "Plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
+            "notSavedCouldNotLoad": "Pengaturan Anda tidak disimpan karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "builtIn": "Bawaan",
             "system": "Sistem",
             "docs": "Dokumen",
@@ -13844,6 +13877,7 @@
             "cancel": "Batal",
             "missingRequiredFields": "Field yang diperlukan hilang: {fields}",
             "invalidNumbers": "Masukkan angka yang valid: {fields}",
+            "wholeNumbersNeeded": "Masukkan bilangan bulat: {fields}",
             "saveError": "Gagal menyimpan pengaturan. Silakan coba lagi.",
             "enableFirstToSave": "Aktifkan plugin ini terlebih dahulu, lalu simpan pengaturannya.",
             "goToPluginSettings": "Pergi ke pengaturan plugin",
@@ -14273,6 +14307,8 @@
             "resetToDefaults": "Atur ulang ke Default",
             "resetConfirm": "Ini akan menghapus semua timpaan khusus Work. Pengaturan akan kembali ke nilai tingkat pengguna Anda.",
             "resetSuccess": "Pengaturan diatur ulang ke default",
+            "resetError": "Pengaturan tidak dapat diatur ulang. Silakan coba lagi.",
+            "resetCouldNotLoad": "Pengaturan tidak diatur ulang karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "cancel": "Batal",
             "clickToConfigure": "Klik untuk mengonfigurasi",
             "changeModels": "Ubah",
@@ -14628,7 +14664,7 @@
             "actions": {
                 "pause": "Jeda",
                 "resume": "Lanjutkan",
-                "rotate": "Putar rahasia",
+                "rotate": "Rotasi rahasia",
                 "delete": "Hapus",
                 "cancel": "Batal",
                 "create": "Buat"
@@ -14645,8 +14681,8 @@
             "toast": {
                 "created": "Pemicu dibuat",
                 "createFailed": "Tidak dapat membuat pemicu",
-                "rotated": "Rahasia diputar",
-                "rotateFailed": "Tidak dapat memutar rahasia",
+                "rotated": "Rahasia dirotasi",
+                "rotateFailed": "Tidak dapat merotasi rahasia",
                 "toggleFailed": "Tidak dapat memperbarui pemicu",
                 "deleted": "Pemicu dihapus",
                 "deleteFailed": "Tidak dapat menghapus pemicu",
@@ -14739,7 +14775,7 @@
                 "menu": "Tindakan pemicu",
                 "testFire": "Picu untuk uji coba",
                 "edit": "Ubah",
-                "rotate": "Putar rahasia",
+                "rotate": "Rotasi rahasia",
                 "delete": "Hapus",
                 "cancel": "Batal",
                 "create": "Buat",
@@ -14763,8 +14799,8 @@
                 "toggleFailed": "Tidak dapat memperbarui pemicu",
                 "deleted": "Pemicu dihapus",
                 "deleteFailed": "Tidak dapat menghapus pemicu",
-                "rotated": "Rahasia diputar",
-                "rotateFailed": "Tidak dapat memutar rahasia",
+                "rotated": "Rahasia dirotasi",
+                "rotateFailed": "Tidak dapat merotasi rahasia",
                 "testFired": "Tugas uji coba dibuat: {title}",
                 "testFireFailed": "Uji coba pemicu tidak dapat dilakukan",
                 "fired": "Pemicu berhasil dipicu: {title}",
@@ -14787,9 +14823,9 @@
                 "curlTitle": "Contoh curl bertanda tangan",
                 "copyCurl": "Salin contoh",
                 "curlHint": "Selisih antara stempel waktu bertanda tangan dan waktu saat ini maksimal {window} detik.",
-                "rotate": "Putar rahasia",
-                "rotateHint": "Rahasia saat ini berhenti berfungsi setelah masa tenggang 24 jam.",
-                "rotateConfirm": "Putar rahasia penandatanganan? Rahasia yang lama tetap berfungsi selama 24 jam, lalu berhenti.",
+                "rotate": "Rotasi rahasia",
+                "rotateHint": "Setelah dirotasi, rahasia yang lama tetap berfungsi selama 24 jam, lalu berhenti.",
+                "rotateConfirm": "Rotasi rahasia penandatanganan? Rahasia yang lama tetap berfungsi selama 24 jam, lalu berhenti.",
                 "secretWarning": "Salin rahasia baru sekarang, Anda tidak akan bisa melihatnya lagi.",
                 "recentFires": "Pemicuan terakhir",
                 "noFires": "Pemicu ini belum pernah dipicu.",
@@ -15745,7 +15781,8 @@
             "submit": "Tambahkan ke daftar",
             "required": "Nama paket dan rentang versi wajib diisi.",
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
-            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?"
+            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?",
+            "changeFailed": "Daftar plugin yang diizinkan tidak dapat diubah. Silakan coba lagi."
         }
     },
     "layout": {
@@ -15801,7 +15838,8 @@
             "title": "Terjadi kesalahan",
             "description": "Terjadi kesalahan tak terduga. Silakan coba lagi atau hubungi dukungan jika masalah berlanjut.",
             "errorId": "ID Kesalahan",
-            "tryAgain": "Coba lagi"
+            "tryAgain": "Coba lagi",
+            "tryingAgain": "Mencoba lagi…"
         }
     },
     "metadata": {
@@ -15818,7 +15856,7 @@
             "works": "Works",
             "newWork": "Work Baru",
             "work": "Work",
-            "overview": "Ikhtisar",
+            "overview": "Ringkasan",
             "items": "Item",
             "generator": "Worker",
             "settings": "Pengaturan",
@@ -15903,6 +15941,7 @@
             "deleteKeptRepositories": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} hanya milik Work ini, jadi repositori itu tetap ada di GitHub dan dapat Anda hapus sendiri di sana.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, other {Kami mempertahankan {names} karena Work lain menggunakan repositori itu.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} hanya milik Work ini, jadi repositori itu tetap ada di organisasi GitHub Ever Works. Hubungi dukungan untuk menghapusnya.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} telah dihapus dari GitHub, jadi repositori itu mungkin masih ada di sana.}}",
             "deleteFailed": "Gagal menghapus Work",
             "fetchFailed": "Gagal mengambil Works",
             "organization": {
@@ -16328,6 +16367,7 @@
             "addNew": "Tambah organisasi",
             "loading": "Memuat…",
             "switchFailed": "Tidak dapat beralih organisasi. Coba lagi.",
+            "createdNotOpened": "Organisasi sudah dibuat, tetapi tidak dapat dibuka. Tutup jendela ini, lalu beralih ke organisasi tersebut.",
             "personal": "Pribadi",
             "switching": "Beralih ke {name}…",
             "lostAccess": "Anda tidak lagi memiliki akses ke organisasi tersebut."
@@ -16374,7 +16414,8 @@
             "cancel": "Batal",
             "errors": {
                 "notAvailable": "Pemindahan tidak tersedia untuk Organisasi ini. Item Anda yang sudah ada akan tetap di akun pribadi Anda.",
-                "generic": "Gagal memindahkan item Anda yang sudah ada"
+                "generic": "Gagal memindahkan item Anda yang sudah ada",
+                "notOpened": "Organisasi sudah dibuat, tetapi tidak dapat dibuka. Coba lagi."
             }
         },
         "registerCompany": {
@@ -19731,7 +19772,7 @@
                 "topModel": "model teratas {model}",
                 "tokensOnly": "hanya token",
                 "unknownModels": "tidak termasuk {count} permintaan pada model yang tidak diketahui ({models}): hanya token",
-                "excludedNodes": "Tidak ditampilkan: {count} komputer yang tidak boleh Anda lihat",
+                "excludedNodes": "Tidak ditampilkan: {count, plural, other {# komputer yang tidak boleh Anda lihat}}",
                 "otherHidden": "Tidak ditampilkan: sesi yang tidak dimulai dari Ever Works di komputer yang bukan milik Anda",
                 "priceList": "Dihitung dengan harga resmi model v{version}.",
                 "priceListMixed": "Dihitung dengan harga resmi model {versions}; v{version} berlaku sejak {since}.",
@@ -20203,7 +20244,7 @@
         "reminder": {
             "ready": "Work Anda sudah siap",
             "kept": "Work ini ada di akun sementara",
-            "description": "Simpan akun Anda agar karya ini tidak hilang. Akun sementara dihapus setelah beberapa hari.",
+            "description": "Simpan akun Anda agar Work ini tidak hilang. Akun sementara dihapus setelah beberapa hari.",
             "action": "Simpan akun saya"
         },
         "login": {

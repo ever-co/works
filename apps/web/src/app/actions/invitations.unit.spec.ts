@@ -3,6 +3,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { createMock } = vi.hoisted(() => ({ createMock: vi.fn() }));
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
+vi.mock('next-intl/server', async () => {
+    const { createTranslator } = await import('next-intl');
+    const { localeMessages } = await import('@/lib/__tests__/locale-messages');
+    return {
+        getTranslations: async (namespace: string) =>
+            createTranslator({
+                locale: 'en',
+                messages: localeMessages('en'),
+                namespace: namespace as 'api.errors',
+            }),
+    };
+});
 vi.mock('@/lib/api/invitations', () => ({
     invitationsAPI: { create: createMock, list: vi.fn(), revoke: vi.fn() },
 }));
@@ -73,7 +85,7 @@ describe('createInvitation', () => {
             createInvitation('w-1', { email: 'a@example.test', role: 'editor' } as never),
         ).resolves.toEqual({
             ok: false,
-            error: 'Failed to send invitation. Please try again.',
+            error: 'Failed to invite member. Please try again.',
             code: 'forbidden',
         });
     });
@@ -101,7 +113,7 @@ describe('createInvitation', () => {
             createInvitation('w-1', { email: 'a@example.test', role: 'editor' } as never),
         ).resolves.toEqual({
             ok: false,
-            error: 'Failed to send invitation. Please try again.',
+            error: 'Failed to invite member. Please try again.',
         });
     });
 });

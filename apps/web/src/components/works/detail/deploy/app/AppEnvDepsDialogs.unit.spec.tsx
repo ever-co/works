@@ -257,7 +257,7 @@ describe('AppDependencyConfigureDialog', () => {
         await waitFor(() => expect(onConfigured).toHaveBeenCalled());
     });
 
-    it('refuses a smaller volume before anything is sent', () => {
+    function typeSize(size: string) {
         wrap(
             <AppDependencyConfigureDialog
                 workId={WORK_ID}
@@ -268,8 +268,22 @@ describe('AppDependencyConfigureDialog', () => {
             />,
         );
         fireEvent.change(screen.getByTestId('app-dependency-configure-size'), {
-            target: { value: '5' },
+            target: { value: size },
         });
+    }
+
+    it('reads a size the way the page writes it', async () => {
+        configureMock.mockResolvedValueOnce({ success: true, data: { dependency: null } });
+        typeSize('1,000');
+        fireEvent.click(screen.getByTestId('app-dependency-configure-save'));
+
+        await waitFor(() =>
+            expect(configureMock).toHaveBeenCalledWith(WORK_ID, 'smtp', { sizeGiB: 1000 }),
+        );
+    });
+
+    it.each(['5', '12.5', '12,5'])('refuses a size of "%s" before anything is sent', (size) => {
+        typeSize(size);
         expect(screen.getByTestId('app-dependency-configure-save')).toBeDisabled();
         expect(screen.getByText(/at least 10 GiB/)).toBeInTheDocument();
         expect(configureMock).not.toHaveBeenCalled();

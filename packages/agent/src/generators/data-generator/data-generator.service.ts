@@ -37,7 +37,10 @@ import { config } from '../../config';
 import { PipelineOrchestratorService } from '../../pipeline';
 import { buildWorkChangelog } from '../../utils/work-changelog.utils';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
-import { assertCreatedRepositoryTarget } from '../../utils/git-repository.utils';
+import {
+    assertContentRepositoryTarget,
+    movedRepositoryMessage,
+} from '../../utils/git-repository.utils';
 import { extractPipelineUsageMetrics } from '../../utils/metrics.util';
 import type {
     WorkReference,
@@ -64,6 +67,7 @@ import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/
 import { readEntriesPerRun, type EntriesPerRunSource } from '../site-content/entries-per-run';
 import { SITE_CONTENT_OUTPUT_KEY, type SiteContent } from '../site-content/site-content.types';
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
+import { assignItemSlugs, slugOfItem } from './item-slugs';
 import { indexRelationTargets, mergeItemRelations, withItemRelations } from './item-relations';
 
 const PARALLEL_WRITE_CONCURRENCY = 10;
@@ -97,6 +101,8 @@ const sanitizeMarkdownUrl = (value: string): string => {
     }
     return raw.replace(/[()<>\s]/g, encodeURIComponent);
 };
+
+const DATA_REPOSITORY_LABEL = 'Data repository';
 
 const DEFAULT_ITEM_MARKDOWN = (item: ItemData) => {
     const linkText = escapeMarkdownInline(item.source_url);
@@ -251,6 +257,39 @@ export class DataGeneratorService {
         return getWorkOwner(work);
     }
 
+    /**
+     * The sentence that stops a run whose data repository was renamed or moved, or null when the
+     * run may go on: the name is right, the repository is yet to be made, or nobody could tell.
+     */
+    private async findMovedDataRepository(work: Work): Promise<string | null> {
+        const expected = { owner: work.getRepoOwner(), name: work.getDataRepo() };
+
+        try {
+            const identity = await this.gitFacade.getRepositoryIdentity(
+                expected.owner,
+                expected.name,
+                {
+                    userId: this.getWorkOwner(work).id,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                },
+            );
+            const expectedFullName = `${expected.owner}/${expected.name}`;
+            if (!identity || identity.fullName === expectedFullName) {
+                return null;
+            }
+
+            const [owner, name] = identity.fullName.split('/');
+            return movedRepositoryMessage({ owner, name }, expected, DATA_REPOSITORY_LABEL);
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `Could not ask for the data repository of ${work.slug} before the run: ${reason}`,
+            );
+            return null;
+        }
+    }
+
     private runtimeCertificationFailure(error: unknown): InitializeError {
         const cause = error instanceof Error ? error : new Error(String(error));
 
@@ -348,6 +387,22 @@ export class DataGeneratorService {
                 worksConfigSpecSource(storedWorksConfig, options?.worksConfig, work.kind),
             );
         }
+
+        // The pipeline below is the paid part, and what it writes cannot be saved in a
+        // repository that answers under another name.
+        const movedMessage = await this.findMovedDataRepository(work);
+        if (movedMessage) {
+            return {
+                success: false,
+                error: {
+                    code: 'DATA_REPO_FAILED' as const,
+                    message: movedMessage,
+                    cause: new Error(movedMessage),
+                },
+                warnings: [],
+            };
+        }
+        throwIfCancelled();
 
         // Execute pipeline to generate items
         const pipelineResult = await this.executePipeline(
@@ -454,7 +509,7 @@ export class DataGeneratorService {
         throwIfCancelled();
 
         // Creating repository
-        const createdRepository = assertCreatedRepositoryTarget(
+        const createdRepository = assertContentRepositoryTarget(
             await this.gitFacade.createRepository(
                 {
                     name: repo,
@@ -470,7 +525,7 @@ export class DataGeneratorService {
             ),
             owner,
             repo,
-            'Data repository',
+            DATA_REPOSITORY_LABEL,
         );
 
         this.logger.log(`Successfully created repository: ${createdRepository.fullName}`);
@@ -514,7 +569,7 @@ export class DataGeneratorService {
                 success: false,
                 error: {
                     code: 'DATA_REPO_FAILED' as const,
-                    message: 'Failed to create data repository from cloned work',
+                    message: 'Failed to create data repository from the cloned folder',
                     cause: err instanceof Error ? err : new Error(String(err)),
                 },
                 warnings,
@@ -695,17 +750,13 @@ export class DataGeneratorService {
             // Items already have markdown from pipeline - write to disk
             this.logger.debug(`Writing ${newItems.length} items to disk...`);
 
-            const existingSlugSet = new Set(
-                (existingData.existingItems || []).map((item) =>
-                    slugifyText(item.slug || item.name),
-                ),
-            );
             const existingItemsBySlug = new Map(
-                (existingData.existingItems || []).map((item) => [
-                    slugifyText(item.slug || item.name),
-                    item,
-                ]),
+                (existingData.existingItems || []).map((item) => [slugOfItem(item), item] as const),
             );
+            const itemSlugs = assignItemSlugs(newItems, {
+                existing: existingItemsBeforeGeneration ?? [],
+                isRecreate,
+            });
 
             // A `price` is written for a store's products only (`withStorePrices`
             // set it); any other kind's items never carry one, even when a
@@ -716,12 +767,14 @@ export class DataGeneratorService {
             // run: the existing ones (none on a recreate) and the generated ones.
             const relationTargets = indexRelationTargets([
                 ...(existingData.existingItems || []),
-                ...newItems,
+                ...newItems.map((item, index) => ({ name: item.name, slug: itemSlugs[index] })),
             ]);
 
             // Prepare items with slugs and count new vs updated
             // Create mutable copies since pipeline returns readonly items
-            const itemsWithSlugs: ItemData[] = newItems.map((item) => {
+            const itemsWithSlugs: ItemData[] = newItems.map((item, index) => {
+                const slug = itemSlugs[index];
+                const existingItem = existingItemsBySlug.get(slug);
                 // Create mutable copies of arrays from readonly source
                 const category: string | string[] = Array.isArray(item.category)
                     ? [...(item.category as readonly string[])]
@@ -737,7 +790,7 @@ export class DataGeneratorService {
                     name: item.name,
                     description: item.description,
                     source_url: item.source_url,
-                    slug: slugifyText(item.slug || item.name),
+                    slug,
                     category,
                     tags,
                     collection: item.collection,
@@ -748,31 +801,28 @@ export class DataGeneratorService {
                     brand: item.brand,
                     brand_logo_url: item.brand_logo_url,
                     images: item.images ? [...item.images] : undefined,
-                    health: existingItemsBySlug.get(slugifyText(item.slug || item.name))?.health,
-                    source_validation: existingItemsBySlug.get(slugifyText(item.slug || item.name))
-                        ?.source_validation,
+                    health: existingItem?.health,
+                    source_validation: existingItem?.source_validation,
                     // A store product's price (`withStorePrices`); no key for an item without one.
                     ...(writesPrice && typeof item.price === 'string' && item.price.trim()
                         ? { price: item.price }
                         : {}),
                 };
-                const slug = slugifyText(item.slug || item.name);
-                const relations = mergeItemRelations(
-                    existingItemsBySlug.get(slug)?.relations,
-                    item.relations,
-                    { selfSlug: slug, targets: relationTargets },
-                );
+                const relations = mergeItemRelations(existingItem?.relations, item.relations, {
+                    selfSlug: slug,
+                    targets: relationTargets,
+                });
                 return withItemRelations(mutableItem, relations);
             });
 
             const newItemsCount = itemsWithSlugs.filter(
-                (item) => !existingSlugSet.has(item.slug!),
+                (item) => !existingItemsBySlug.has(item.slug!),
             ).length;
 
             const updatedItemsCount = itemsWithSlugs.length - newItemsCount;
             const changelogEntries: WorkHistoryChangeEntry[] = itemsWithSlugs.map((item) => ({
                 entityType: 'item',
-                action: existingSlugSet.has(item.slug!) ? 'updated' : 'added',
+                action: existingItemsBySlug.has(item.slug!) ? 'updated' : 'added',
                 name: item.name,
                 slug: item.slug,
             }));
@@ -780,15 +830,12 @@ export class DataGeneratorService {
             if (isRecreate && existingItemsBeforeGeneration.length > 0) {
                 const generatedSlugSet = new Set(itemsWithSlugs.map((item) => item.slug!));
                 const removedEntries = existingItemsBeforeGeneration
-                    .filter((item) => {
-                        const slug = slugifyText(item.slug || item.name);
-                        return !generatedSlugSet.has(slug);
-                    })
+                    .filter((item) => !generatedSlugSet.has(slugOfItem(item)))
                     .map((item): WorkHistoryChangeEntry => ({
                         entityType: 'item',
                         action: 'removed',
                         name: item.name,
-                        slug: slugifyText(item.slug || item.name),
+                        slug: slugOfItem(item),
                     }));
 
                 changelogEntries.push(...removedEntries);
@@ -2209,7 +2256,7 @@ export class DataGeneratorService {
 
             this.logger.log(`Creating data repo: ${repoOwner}/${repoName}`);
 
-            const createdRepository = assertCreatedRepositoryTarget(
+            const createdRepository = assertContentRepositoryTarget(
                 await this.gitFacade.createRepository(
                     {
                         name: repoName,
@@ -2225,7 +2272,7 @@ export class DataGeneratorService {
                 ),
                 repoOwner,
                 repoName,
-                'Data repository',
+                DATA_REPOSITORY_LABEL,
             );
             await this.recordDataRepository(work, createdRepository);
 

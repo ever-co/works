@@ -519,9 +519,10 @@ export class TaskAttachmentRepository {
         uploadId: string,
         role: 'initial' | 'result' = 'initial',
         manager?: EntityManager,
+        filename: string | null = null,
     ): Promise<TaskAttachment> {
         const repo = manager ? manager.getRepository(TaskAttachment) : this.repo;
-        const entity = repo.create({ taskId, uploadId, role });
+        const entity = repo.create({ taskId, uploadId, role, filename });
         return repo.save(entity);
     }
     // Security (IDOR): optional `taskId` scopes the delete (see

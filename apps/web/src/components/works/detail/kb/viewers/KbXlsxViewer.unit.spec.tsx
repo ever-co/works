@@ -2,16 +2,17 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
-vi.mock('next-intl', () => ({
-    useLocale: () => 'en',
-    useTranslations: () => (key: string, args?: Record<string, string | number>) => {
+// One translator for every render, like the real one: the preview reads the file again when it changes.
+vi.mock('next-intl', () => {
+    const translate = (key: string, args?: Record<string, string | number>) => {
         if (!args) return key;
         const interpolated = Object.entries(args)
             .map(([k, v]) => `${k}=${v}`)
             .join(' ');
         return `${key} ${interpolated}`;
-    },
-}));
+    };
+    return { useLocale: () => 'en', useTranslations: () => translate };
+});
 
 vi.mock('@/components/ui/button', () => ({
     Button: ({
@@ -131,5 +132,22 @@ describe('KbXlsxViewer', () => {
         expect(fallback.getAttribute('data-cap-label')).toBe('1 MB');
         expect(fallback.textContent).toContain('size=2 MB');
         expect(fallback.textContent).toContain('cap=1 MB');
+    });
+});
+
+describe('KbXlsxViewerCanvas: a file that could not be read', () => {
+    it('shows no browser text when the connection was lost', async () => {
+        const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+        const { KbXlsxViewerCanvas } = await import('./KbXlsxViewerCanvas');
+        render(
+            <KbXlsxViewerCanvas
+                url="https://files.example/x.xlsx"
+                filename="x.xlsx"
+                fetchImpl={fetchMock as unknown as typeof fetch}
+            />,
+        );
+
+        const shown = await screen.findByText(/renderFailedWithoutReason/);
+        expect(shown.textContent).not.toContain('Failed to fetch');
     });
 });

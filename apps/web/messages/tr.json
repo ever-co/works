@@ -659,6 +659,7 @@
             "noRolesNotice": "Bir başlangıç noktası seçtik. Dilediğinizi değiştirin.",
             "readOnlyNotice": "Bunu ajan ekleme izni olan birinin yapması gerekiyor.",
             "provisionFailed": "Ajanlarınızı kurmaya başlayamadık. Tekrar deneyin.",
+            "alreadyRunning": "Ajanlarınız zaten kuruluyor. Yaklaşık bir dakika bekleyin, ardından sayfayı yeniden yükleyin.",
             "lanes": {
                 "coordination": "Koordinasyon",
                 "research": "Araştırma",
@@ -681,12 +682,18 @@
         "provisioning": {
             "working": "Ajanlarınız kuruluyor…",
             "readyTitle": "Ajanlarınız hazır",
+            "partialHeadline": "Ajanlarınızın bir kısmı hazır",
             "progress": "{done} / {total}",
             "hint": "Bu yaklaşık bir dakika sürer. Siz devam edebilirsiniz, biz arka planda tamamlarız.",
             "meetThem": "Ajanlarınızla tanışın",
             "renamed": "{finalName} adı verildi: zaten {requestedName} adlı bir ajanınız vardı",
             "partialTitle": "{total} ajandan {done} tanesi kuruldu",
-            "partialBody": "Planınızda {remaining} ajan daha için yer var. Oluşturduklarımız çalışmaya hazır.",
+            "partialBody": "{count, plural, one {# ajan kurulamadı.} other {# ajan kurulamadı.}} Oluşturduklarımız çalışmaya hazır.",
+            "seePlans": "Planları gör",
+            "noSeatsPartialBody": "Planınızda boş koltuk kalmadı. Oluşturduğumuz ajanlar çalışmaya hazır. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
+            "noSeatsTitle": "Planınızda boş koltuk yok",
+            "noSeatsBody": "Hiçbir şey oluşturulmadı. Planınızın daha fazla koltuğa ihtiyacı var. Ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
+            "backToTeam": "Ekibime dön",
             "finishNow": "Kurulumu tamamla",
             "failedTitle": "Ajanlarınızı kuramadık",
             "failedBody": "Hiçbir şey oluşturulmadı, yani yarım kalan bir şey de yok. Tekrar deneyin ya da devam edip onları daha sonra Ajanlar sayfasından kurun.",
@@ -936,7 +943,7 @@
                     },
                     "custom": {
                         "title": "Kendi veritabanınız",
-                        "description": "Kendi veritabanınızı kullanın: bağlantı dizesini kurulum sırasında girin (tüm Work’leriniz için kullanılır; her Work için bir veritabanı oluşturulur)."
+                        "description": "Kendi veritabanınızı kullanın. Bağlantı bilgilerini her Work’ün Dağıtım sayfasında girersiniz."
                     }
                 },
                 "deploy": {
@@ -2318,6 +2325,7 @@
                     "steerNewRun": "Bu çalıştırma zaten tamamlandı. Devam etmek için yeni bir çalıştırma başlatın.",
                     "interrupt": "Mevcut işlemi durdur",
                     "cancel": "İptal et",
+                    "controlFailed": "İşlem tamamlanamadı. Bu çalıştırmanın hâlâ sürüp sürmediğini kontrol edip yeniden deneyin.",
                     "runBy": "Çalıştıran: {agent}",
                     "receiptHeading": "Fiş"
                 },
@@ -2495,7 +2503,8 @@
                     "saved": "{provider} için erişim düzeyi kaydedildi",
                     "appliesNext": "Değişiklikler bu ajanın bir sonraki araç çağrısında geçerli olur. Hiçbir şey yeniden başlatılmaz.",
                     "blockedByExistingRule": "Mevcut bir kural tarafından engellendi: {rules}. Erişim düzeyleri bu ajana eklenmiş bir kuralı asla kaldırmaz. Bu düzeyi kullanmak için aracı yeniden açın."
-                }
+                },
+                "savedNotShown": "Değişiklik kaydedildi, ancak liste yüklenemedi. Görmek için sayfayı yeniden yükleyin."
             },
             "messageAgent": "Mesaj gönder: {agent}",
             "subTabsLabel": "Ajan bölümleri",
@@ -3200,7 +3209,7 @@
                 "none": "Kontrol yok"
             },
             "decisionConflicts": {
-                "title": "Bu, kesinleşmiş {count} kararı yeniden açabilir",
+                "title": "Bu, kesinleşmiş {count, plural, one {# kararı} other {# kararı}} yeniden açabilir",
                 "subtitle": "Kuruluşunuz bu konuda daha önce bir karar kaydetmiş.",
                 "overlap": "Ortak terimler: {terms}",
                 "advisory": "Yalnızca bilgi amaçlıdır, hiçbir şey engellenmez. Gerekçesini okumak için bir kararı açın veya görüş değiştiyse yerine yeni bir karar koyun.",
@@ -4246,7 +4255,7 @@
                 "deleted": "Misyon silindi",
                 "deleteError": "Silinemedi",
                 "runNowError": "Şimdi çalıştırılamadı",
-                "cloned": "Klonlandı: {ideasCloned} Fikir aktarıldı, reddedilen {ideasSkipped} Fikir atlandı.",
+                "cloned": "Klonlandı: {ideasCloned, plural, one {# Fikir} other {# Fikir}} aktarıldı, reddedilen {ideasSkipped, plural, one {# Fikir} other {# Fikir}} atlandı.",
                 "cloneError": "Misyon klonlanamadı",
                 "runNow": {
                     "noop-placeholder": "Şimdi çalıştırma sıraya alındı (yer tutucu)",
@@ -4541,8 +4550,8 @@
                     "deleting": "Siliniyor…",
                     "error": "Fikir silinemedi",
                     "blocked": {
-                        "linked-works": "Silinemiyor: bu Fikir {count} Work ile bağlantılı. Önce onları silin veya bağlantıyı kaldırın.",
-                        "idea-agents": "Silinemiyor: {count} Ajan bu Fikre atanmış. Önce onları silin veya kapsamını değiştirin.",
+                        "linked-works": "Silinemiyor: bu Fikir {count, plural, one {# Work ile bağlantılı. Önce onu silin veya bağlantıyı kaldırın.} other {# Work ile bağlantılı. Önce onları silin veya bağlantıyı kaldırın.}}",
+                        "idea-agents": "Silinemiyor: {count, plural, one {# Ajan bu Fikre atanmış. Önce onu silin veya kapsamını değiştirin.} other {# Ajan bu Fikre atanmış. Önce onları silin veya kapsamlarını değiştirin.}}",
                         "build-in-flight": "Yapım sürerken silinemez. Bitmesini bekleyin.",
                         "unknown": "Bu Fikir şu anda silinemiyor."
                     },
@@ -5627,7 +5636,7 @@
                 "backToCategory": "{category} 'e Geri",
                 "pipelineDefault": {
                     "title": "Varsayılan İş Akışı",
-                    "description": "İş öğeleri oluşturulurken varsayılan olarak kullanılan iş akışını seçin.",
+                    "description": "Öğeler oluşturulurken varsayılan olarak kullanılan iş akışını seçin.",
                     "autoLabel": "Otomatik",
                     "autoDescription": "Her Work için sistem tarafından çözümlenen iş akışını kullan",
                     "enforceLabel": "Bu varsayılanı zorunlu kıl",
@@ -5679,10 +5688,10 @@
                     "sendFailed": "Doğrulama e-postası gönderilemedi. Lütfen tekrar deneyin."
                 },
                 "committer": {
-                    "title": "Git İşleyen",
+                    "title": "Git Commit Yapan Kişi",
                     "description": "Git commit'lerinde kullanılan adı ve e-postayı geçersiz kılın. Hesap adınızı ({defaultName}) ve e-postanızı ({defaultEmail}) kullanmak için boş bırakın.",
-                    "nameLabel": "İşleyen Adı",
-                    "emailLabel": "İşleyen E-postası"
+                    "nameLabel": "Commit Yapanın Adı",
+                    "emailLabel": "Commit Yapanın E-postası"
                 },
                 "timeZone": {
                     "title": "Saat dilimi",
@@ -6179,6 +6188,10 @@
                     "noBillingAccount": "Henüz yönetilecek bir faturalama hesabı yok.",
                     "methodGone": "Bu ödeme yöntemi artık kullanılamıyor.",
                     "lastMethod": "Ücretli bir planda son ödeme yöntemini kaldırmadan önce başka bir yöntem ekleyin."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Faturalamaya şu anda ulaşılamıyor. Hiçbir şey değiştirilmedi. Birkaç dakika sonra tekrar deneyin.",
+                    "mayHaveChanged": "Faturalama zamanında yanıt vermedi. Değişiklik yine de yapılmış olabilir, bu yüzden tekrar denemeden önce faturalama sayfanızı kontrol edin."
                 }
             },
             "usage": {
@@ -6565,7 +6578,7 @@
                 "limits": {
                     "title": "Kaynak sınırları",
                     "hint": "Düğüm, bir sonraki kalp atışından itibaren kendi başlatma bayraklarından (--concurrency, --max-cpu, --max-memory) ve bu tavandan düşük olanı uygular. Tavan yalnızca makinenin yaptığını azaltabilir ve o makinede yeniden kurulum bunu geri alamaz. Tavan istemediğiniz alanı boş bırakın.",
-                    "enforcing": "Uygulanan: aynı anda {jobs} iş · CPU {cpu} · bellek {memory}",
+                    "enforcing": "Uygulanan: aynı anda {jobs, plural, one {# iş} other {# iş}} · CPU {cpu} · bellek {memory}",
                     "notReported": "Sınırlar bu düğüm tarafından bildirilmedi (eski bir arka plan hizmeti veya --work ile başlatılmamış).",
                     "noCeilingValue": "tavan yok",
                     "ceilingSummary": "Platform tavanı: {jobs} iş · CPU {cpu} · bellek {memory}",
@@ -6838,6 +6851,7 @@
                 "test": "Test et",
                 "testOk": "Tamam: {count} araç ({tools})",
                 "testFailed": "Bağlantı testi başarısız oldu.",
+                "addFailed": "Bağlantı eklenemedi. Adresi ve erişim bilgilerini kontrol edip yeniden deneyin.",
                 "delete": "Sil",
                 "form": {
                     "provider": "Bağlantı türü",
@@ -6932,7 +6946,7 @@
                 "imported": "Depo içe aktarıldı",
                 "importError": "Depo içe aktarılamadı",
                 "envFiles": {
-                    "masked": "{count} env dosyası kayıtlı. İçerikler gösterilene kadar gizlidir.",
+                    "masked": "{count, plural, one {# env dosyası} other {# env dosyası}} kayıtlı. İçerikler gösterilene kadar gizlidir.",
                     "reveal": "Göster",
                     "revealError": "Env dosyaları yüklenemedi",
                     "add": ".env dosyası ekle",
@@ -8397,6 +8411,7 @@
                 "title": "Etkinlik Akışı",
                 "subtitle": "Bu Work'te olan her şey",
                 "noActivity": "Henüz etkinlik yok",
+                "loadFailed": "Etkinlik yüklenemedi. Birazdan tekrar deneyin.",
                 "created": "Work Oluşturuldu",
                 "workCreated": "Work başarıyla oluşturuldu",
                 "justNow": "Az önce",
@@ -8513,6 +8528,7 @@
                     "categoriesRequired": "En az bir kategori seçin",
                     "tags": "Etiketler",
                     "tagPlaceholder": "Etiket ekleyin ve Enter'a basın",
+                    "removeTag": "{tag} etiketini kaldır",
                     "slug": "Slug (İsteğe Bağlı)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL dostu tanımlayıcı. Boş bırakılırsa otomatik oluşturulur",
@@ -8551,6 +8567,8 @@
                 },
                 "editDisplay": "Görüntülemeyi Düzenle",
                 "editDisplayDescription": "Öne çıkan durumunu değiştirin ve görüntüleme sırasını ayarlayın.",
+                "editTags": "Etiketleri düzenle",
+                "editTagsDescription": "Etiket ekleyin veya kaldırın. Bir öğe etiketsiz de kalabilir.",
                 "editContent": "İçeriği düzenle",
                 "editContentDescription": "Bu öğenin uzun Markdown metnini düzenleyin. Veri deposunda '<slug>'.md dosyasına yazılır.",
                 "editContentSuccess": "Öğe içeriği güncellendi.",
@@ -9501,6 +9519,8 @@
                 "deleteDataRepositoryDescription": "GitHub'dan JSON veri deposunu kaldırın",
                 "deleteMarkdownRepository": "Markdown deposunu sil",
                 "deleteMarkdownRepositoryDescription": "README içeren markdown deposunu kaldırın",
+                "deleteDataAndMarkdownRepository": "Veri ve markdown deposunu sil",
+                "deleteDataAndMarkdownRepositoryDescription": "Hem JSON verilerini hem README'yi içeren tek depoyu GitHub'dan kaldırın",
                 "deleteWebsiteRepository": "Work deposunu sil",
                 "deleteWebsiteRepositoryDescription": "Dağıtılmış Work deposunu kaldırın",
                 "deleteAppWorkloadsNote": "Uygulama durdurulur ve {target} üzerinden kaldırılır. Aksini seçmediğiniz sürece saklanan veriler korunur.",
@@ -9736,13 +9756,13 @@
                     }
                 },
                 "committer": {
-                    "title": "Git Committer",
+                    "title": "Git Commit Yapan Kişi",
                     "description": "Bu Work'teki git commit'leri için commit yapan adı ve e-postasını geçersiz kılın. Kullanıcı düzeyindeki ayarlarınızı veya hesap varsayılanlarınızı kullanmak için boş bırakın.",
-                    "nameLabel": "Commit Yapan Adı",
-                    "emailLabel": "Commit Yapan E-posta",
-                    "save": "Committer'ı Kaydet",
-                    "saved": "Committer ayarları kaydedildi",
-                    "saveFailed": "Committer ayarları kaydedilemedi"
+                    "nameLabel": "Commit Yapanın Adı",
+                    "emailLabel": "Commit Yapanın E-postası",
+                    "save": "Commit Yapanı Kaydet",
+                    "saved": "Commit yapan ayarları kaydedildi",
+                    "saveFailed": "Commit yapan ayarları kaydedilemedi"
                 },
                 "activitySync": {
                     "title": "Etkinlik Akışı senkronizasyonu",
@@ -10219,6 +10239,7 @@
                     "added": "Alan adı eklendi. Doğrulamak için DNS'yi yapılandırın.",
                     "addedAndVerified": "Alan adı eklendi ve doğrulandı!",
                     "addFailed": "Alan adı eklenemedi",
+                    "invalidFormat": "example.com gibi bir alan adı girin.",
                     "removed": "Alan adı kaldırıldı",
                     "removeFailed": "Alan adı kaldırılamadı",
                     "verified": "Alan adı başarıyla doğrulandı!",
@@ -10281,6 +10302,7 @@
                     "switchedToShared": "Ever Works DB kullanımına geçildi. Canlı siteye uygulamak için yeniden dağıtın.",
                     "saved": "DATABASE_URL kaydedildi. Canlı siteye uygulamak için yeniden dağıtın.",
                     "saveFailed": "Veritabanı ayarları kaydedilemedi",
+                    "invalidDatabaseUrl": "Veritabanı adresi postgres:// veya postgresql:// ile başlamalıdır.",
                     "testSucceeded": "Bağlantı başarılı.",
                     "testFailed": "Bağlantı başarısız.",
                     "sharedTitle": "Ever Works DB",
@@ -10406,6 +10428,7 @@
                     "label": "DOCX görüntüleyici",
                     "loading": "Word belgesi işleniyor…",
                     "renderFailed": "Bu DOCX sayfa içinde görüntülenemedi ({error}).",
+                    "renderFailedWithoutReason": "Bu DOCX sayfa içinde görüntülenemedi.",
                     "tooLargeTitle": "DOCX, sayfada önizlenemeyecek kadar büyük",
                     "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Word’de açmak için tıklayın.",
                     "download": "DOCX’i indir"
@@ -10414,6 +10437,7 @@
                     "label": "Elektronik tablo görüntüleyici",
                     "loading": "Elektronik tablo işleniyor…",
                     "renderFailed": "Bu XLSX sayfa içinde görüntülenemedi ({error}).",
+                    "renderFailedWithoutReason": "Bu XLSX sayfa içinde görüntülenemedi.",
                     "tooLargeTitle": "Elektronik tablo, sayfada önizlenemeyecek kadar büyük",
                     "tooLargeBody": "Bu dosya {size}; sayfa içi önizleme sınırı olan {cap} değerini aşıyor. İndirip Excel’de açmak için tıklayın.",
                     "download": "XLSX’i indir",
@@ -10468,6 +10492,7 @@
                     "loading": "Atıf yükleniyor…",
                     "missing": "\"{raw}\" atfı bu bilgi tabanında bulunamadı.",
                     "error": "Atıf çözümlenemedi ({error}).",
+                    "errorWithoutReason": "Atıf çözümlenemedi.",
                     "open": "Belgeyi aç",
                     "citedLabel": "Atıf yapılanlar:"
                 },
@@ -10727,8 +10752,11 @@
                         "placeholder": "Bu belge için henüz commit yok.",
                         "placeholderDescription": "Git yansıtma arka plan işi, bir sonraki düzenleme kaydedildikten sonra bu listeyi dolduracak. Bu durum sürerse arka uç uç noktası hâlâ devreye alınıyor olabilir: takip için EW-732’ye bakın.",
                         "restore": "Geri yükle",
+                        "restoreQuestion": "Geçerli metin bu sürümle değiştirilsin mi? Henüz bu listede olmayan metin kaybolur.",
                         "restored": "Geri yüklendi",
+                        "restoredNote": "Belgede artık bu sürümün metni var.",
                         "failed": "Geri yükleme başarısız",
+                        "loadFailed": "Geçmiş yüklenemedi. Yeniden denemek için bu pencereyi kapatıp tekrar açın.",
                         "close": "Kapat"
                     }
                 },
@@ -12672,6 +12700,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Bu Git sağlayıcısı kullanılamıyor. Ayarlar → Eklentiler bölümünden eklentisini açın ve tekrar deneyin."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} bağlı değil",
@@ -12691,7 +12722,7 @@
                 "connectError": "Bağlanmada hata oluştu",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Depolarınız Ever Works tarafından yönetilen GitHub kuruluşunda oluşturulur, hiçbir şey bağlamanız gerekmez. Bunu ilk kurulumda “Depolama” altından değiştirebilirsiniz."
+                    "description": "Depolarınız Ever Works tarafından yönetilen GitHub kuruluşunda oluşturulur, hiçbir şey bağlamanız gerekmez. Bunu ilk kurulumda “Git depolama alanınız” altından değiştirebilirsiniz."
                 }
             },
             "settings": {
@@ -13749,6 +13780,8 @@
             "settingsTitle": "Eklenti Ayarları",
             "settingsSaved": "Ayarlar başarıyla kaydedildi",
             "noSettings": "Bu eklentinin yapılandırılabilir ayarı yok",
+            "couldNotLoad": "Bu eklenti bu sunucuda yüklenemedi. Bu kurulumun operatörüne haber verin.",
+            "notSavedCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlarınız kaydedilmedi. Bu kurulumun operatörüne haber verin.",
             "builtIn": "Dahili",
             "system": "Sistem",
             "docs": "Belgeler",
@@ -13844,6 +13877,7 @@
             "cancel": "İptal",
             "missingRequiredFields": "Eksik zorunlu alanlar: {fields}",
             "invalidNumbers": "Geçerli bir sayı girin: {fields}",
+            "wholeNumbersNeeded": "Bir tam sayı girin: {fields}",
             "saveError": "Ayarlar kaydedilemedi. Lütfen tekrar deneyin.",
             "enableFirstToSave": "Önce bu eklentiyi etkinleştirin, ardından ayarlarını kaydedin.",
             "goToPluginSettings": "Eklenti ayarlarına git",
@@ -14273,6 +14307,8 @@
             "resetToDefaults": "Varsayılana Sıfırla",
             "resetConfirm": "Bu, Work'e özel tüm geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
             "resetSuccess": "Ayarlar varsayılana sıfırlandı",
+            "resetError": "Ayarlar sıfırlanamadı. Lütfen tekrar deneyin.",
+            "resetCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlar sıfırlanmadı. Bu kurulumun operatörüne haber verin.",
             "cancel": "İptal",
             "clickToConfigure": "Yapılandırmak için tıklayın",
             "changeModels": "Değiştir",
@@ -14788,7 +14824,7 @@
                 "copyCurl": "Örneği kopyala",
                 "curlHint": "İmzalı zaman damgası ile şu anki saat arasında en fazla {window} saniye fark olabilir.",
                 "rotate": "Gizli anahtarı değiştir",
-                "rotateHint": "Mevcut gizli anahtar, 24 saatlik ek sürenin ardından çalışmayı durdurur.",
+                "rotateHint": "Değiştirdikten sonra eski gizli anahtar 24 saat daha çalışır, sonra durur.",
                 "rotateConfirm": "İmzalama gizli anahtarı değiştirilsin mi? Eskisi 24 saat daha çalışır, sonra durur.",
                 "secretWarning": "Yeni gizli anahtarı şimdi kopyalayın, bir daha göremezsiniz.",
                 "recentFires": "Son tetiklemeler",
@@ -15745,7 +15781,8 @@
             "submit": "Listeye ekle",
             "required": "Paket adı ve sürüm aralığı zorunludur.",
             "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
-            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?"
+            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?",
+            "changeFailed": "İzin verilen eklentiler listesi değiştirilemedi. Lütfen yeniden deneyin."
         }
     },
     "layout": {
@@ -15801,7 +15838,8 @@
             "title": "Bir şeyler ters gitti",
             "description": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin veya sorun devam ederse destekle iletişime geçin.",
             "errorId": "Hata Kimliği",
-            "tryAgain": "Tekrar dene"
+            "tryAgain": "Tekrar dene",
+            "tryingAgain": "Tekrar deneniyor…"
         }
     },
     "metadata": {
@@ -15903,6 +15941,7 @@
             "deleteKeptRepositories": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo GitHub'da kalıyor ve oradan kendiniz silebilirsiniz.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar GitHub'da kalıyor ve oradan kendiniz silebilirsiniz.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {{names} deposunu koruduk, çünkü başka bir Work onu kullanıyor.} other {{names} depolarını koruduk, çünkü başka bir Work onları kullanıyor.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo Ever Works’ün GitHub kuruluşunda kalıyor. Silinmesi için destekle iletişime geçin.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar Ever Works’ün GitHub kuruluşunda kalıyor. Silinmeleri için destekle iletişime geçin.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {{names} deposunun GitHub'dan silindiğini doğrulayamadık, bu yüzden hâlâ orada olabilir.} other {{names} depolarının GitHub'dan silindiğini doğrulayamadık, bu yüzden hâlâ orada olabilirler.}}",
             "deleteFailed": "Work silinemedi",
             "fetchFailed": "Works getirilemedi",
             "organization": {
@@ -16328,6 +16367,7 @@
             "addNew": "Kuruluş ekle",
             "loading": "Yükleniyor…",
             "switchFailed": "Kuruluş değiştirilemedi. Yeniden deneyin.",
+            "createdNotOpened": "Kuruluş oluşturuldu ancak açılamadı. Bu pencereyi kapatın, ardından yeni kuruluşa geçin.",
             "personal": "Kişisel",
             "switching": "{name} kuruluşuna geçiliyor…",
             "lostAccess": "Artık o kuruluşa erişiminiz yok."
@@ -16374,7 +16414,8 @@
             "cancel": "İptal",
             "errors": {
                 "notAvailable": "Taşıma bu kuruluş için kullanılamıyor. Mevcut öğeleriniz kişisel hesabınızda kalacak.",
-                "generic": "Mevcut öğeleriniz taşınamadı"
+                "generic": "Mevcut öğeleriniz taşınamadı",
+                "notOpened": "Kuruluş oluşturuldu ancak açılamadı. Yeniden deneyin."
             }
         },
         "registerCompany": {
@@ -19731,7 +19772,7 @@
                 "topModel": "ana model: {model}",
                 "tokensOnly": "yalnızca jeton",
                 "unknownModels": "bilinmeyen modellerdeki {count} istek hariç ({models}): yalnızca jeton",
-                "excludedNodes": "Gösterilmiyor: görme izniniz olmayan {count} bilgisayar",
+                "excludedNodes": "Gösterilmiyor: görme izniniz olmayan {count, plural, one {# bilgisayar} other {# bilgisayar}}",
                 "otherHidden": "Gösterilmiyor: size ait olmayan bilgisayarlarda Ever Works’ten başlatılmamış oturumlar",
                 "priceList": "Model liste fiyatlarıyla hesaplandı: v{version}.",
                 "priceListMixed": "Model liste fiyatlarıyla hesaplandı: {versions}; v{version} şu tarihten beri geçerli: {since}.",
@@ -20203,7 +20244,7 @@
         "reminder": {
             "ready": "Work'ünüz hazır",
             "kept": "Bu Work geçici bir hesapta",
-            "description": "Bu işi korumak için hesabınızı kaydedin. Geçici hesaplar birkaç gün sonra silinir.",
+            "description": "Bu Work'ü korumak için hesabınızı kaydedin. Geçici hesaplar birkaç gün sonra silinir.",
             "action": "Hesabımı kaydet"
         },
         "login": {

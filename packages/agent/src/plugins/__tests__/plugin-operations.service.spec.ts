@@ -1166,9 +1166,12 @@ describe('PluginOperationsService', () => {
             // LEGIT path: the secret is persisted, but ONLY through the
             // PluginSettingsService.updateUserSettings encrypting path
             // (which runs encryptSecrets() at rest).
-            expect(updateUserSettingsSpy).toHaveBeenCalledWith('test-plugin', 'user-1', {
-                secretField: 'new-actual-secret',
-            });
+            expect(updateUserSettingsSpy).toHaveBeenCalledWith(
+                'test-plugin',
+                'user-1',
+                { secretField: 'new-actual-secret' },
+                { isChecked: true },
+            );
 
             // BLOCKED path: the raw plaintext secret must NEVER be written
             // directly onto the user-plugin entity that is saved to the DB —
@@ -1313,9 +1316,12 @@ describe('PluginOperationsService', () => {
             // PluginSettingsService.updateWorkSettings encrypting path
             // (which runs encryptSecrets() at rest). Note the (pluginId, workId)
             // argument order matches the real method signature.
-            expect(updateWorkSettingsSpy).toHaveBeenCalledWith('test-plugin', 'dir-1', {
-                secretField: 'new-secret',
-            });
+            expect(updateWorkSettingsSpy).toHaveBeenCalledWith(
+                'test-plugin',
+                'dir-1',
+                { secretField: 'new-secret' },
+                { isChecked: true },
+            );
 
             // BLOCKED path: the raw plaintext secret must NEVER be written
             // directly onto the work-plugin entity that is saved to the DB —
@@ -2052,6 +2058,7 @@ describe('PluginOperationsService', () => {
                 }),
                 schemaWithRequired,
                 'user',
+                { storedSettings: {} },
             );
         });
 

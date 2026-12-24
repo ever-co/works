@@ -5,6 +5,7 @@ import {
     uploadServeUrl,
 } from '../database/repositories/user-upload.repository';
 import type { UserUpload } from '../entities/user-upload.entity';
+import { attachmentName } from '../utils/attachment-name';
 import type { ConversationAttachmentRef, ConversationAttachmentView } from './conversation.types';
 
 /** The fields of a message this resolver reads and fills in. */
@@ -95,12 +96,21 @@ function describeAttachment(
     ref: ConversationAttachmentRef,
     upload: UserUpload | undefined,
 ): ConversationAttachmentView {
-    if (!upload) return { uploadId: ref.uploadId, filename: null, mimeType: null, url: null };
-    const sentName = ref.filename?.trim();
+    if (!upload) {
+        return {
+            uploadId: ref.uploadId,
+            filename: null,
+            mimeType: null,
+            sizeBytes: null,
+            url: null,
+        };
+    }
     return {
         uploadId: ref.uploadId,
-        filename: sentName || (upload.originalFilename ?? null),
+        filename: attachmentName(ref.filename, upload.originalFilename),
         mimeType: upload.mimeType ?? null,
+        // PostgreSQL answers a `bigint` as text.
+        sizeBytes: upload.fileSize == null ? null : Number(upload.fileSize),
         url: uploadServeUrl(author, upload),
     };
 }

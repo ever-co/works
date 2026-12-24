@@ -150,6 +150,36 @@ describe('GitHubPlugin', () => {
 				rmSync(dir, { recursive: true, force: true });
 			}
 		});
+
+		it.skipIf(!hasGit)('tells which commits the checkout has and where two of them meet', async () => {
+			const dir = mkdtempSync(join(tmpdir(), 'github-plugin-history-'));
+			try {
+				const git = (...args: string[]) =>
+					spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' }).stdout.trim();
+				const commit = (message: string) =>
+					git(
+						'-c',
+						'user.name=Spec',
+						'-c',
+						'user.email=spec@example.invalid',
+						'commit',
+						'--allow-empty',
+						'-m',
+						message
+					);
+				git('init', '--quiet', '--initial-branch=main');
+				commit('first');
+				const first = git('rev-parse', 'HEAD');
+				commit('second');
+				const second = git('rev-parse', 'HEAD');
+
+				await expect(plugin.hasCommit(dir, first)).resolves.toBe(true);
+				await expect(plugin.hasCommit(dir, 'f'.repeat(40))).resolves.toBe(false);
+				await expect(plugin.findMergeBase(dir, [first, second])).resolves.toBe(first);
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
+		});
 	});
 
 	describe('IOAuthPlugin — getAuthorizationUrl', () => {

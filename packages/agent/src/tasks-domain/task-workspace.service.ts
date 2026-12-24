@@ -72,7 +72,7 @@ import {
     type TaskBranchSweepOptions,
     type TaskBranchSweepSummary,
 } from './task-branch-cleanup';
-import { prReadRateLimitedUntil } from './task-pr-read-retry';
+import { currentPrReadCredentialKey, prReadRateLimitedUntil } from './task-pr-read-retry';
 import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import {
     mapAttachmentEdgesToRepos,
@@ -3234,35 +3234,69 @@ export class TaskWorkspaceService {
             startedAt: new Date(startedAt),
             limit,
         });
+        const limitedAccounts = new Set<string>();
         let cleaned = 0;
         let looked = 0;
+        let postponed = 0;
         let isFinished = true;
         for (const task of candidates) {
-            const isOutOfTime = looked > 0 && Date.now() >= endsAt;
+            const hasBegun = looked + postponed > 0;
+            const isOutOfTime = hasBegun && Date.now() >= endsAt;
             if (isOutOfTime) {
                 isFinished = false;
                 break;
             }
-            looked += 1;
-            try {
-                const allBranchesGone = await this.discardFinishedBranches(task);
-                if (allBranchesGone) cleaned += 1;
-            } catch (error) {
-                this.logger.warn(
-                    `branch GC failed for task ${task.id}: ${
-                        error instanceof Error ? error.message : String(error)
-                    }`,
-                );
-                await this.recordBranchesKept(task, { hasFailed: true }).catch(() => undefined);
-                // The rest of the platform reads with the same quota.
-                if (prReadRateLimitedUntil(error, new Date())) {
-                    this.logger.warn('branch GC stops for tonight: the provider limits requests');
-                    break;
-                }
+            const outcome = await this.sweepTask(task, limitedAccounts);
+            if (outcome === 'postponed') {
+                postponed += 1;
+                continue;
             }
+            looked += 1;
+            if (outcome === 'cleaned') cleaned += 1;
         }
+        // A postponed Task took none of the night's share, so there may be others in its place.
+        if (postponed > 0) isFinished = false;
         if (cleaned > 0) this.logger.log(`branch GC cleaned ${cleaned} task branches`);
         return { cleaned, looked, startedAt, isFinished };
+    }
+
+    /**
+     * `limitedAccounts` = the accounts (`currentPrReadCredentialKey`) that
+     * reached the provider's request limit during this call. The rest of the
+     * platform reads with the same quota, so nothing more is asked through
+     * them: their Tasks are postponed to the next night.
+     */
+    private async sweepTask(
+        task: Task,
+        limitedAccounts: Set<string>,
+    ): Promise<'cleaned' | 'kept' | 'postponed'> {
+        let account: string | null = null;
+        try {
+            const work = task.workId ? await this.works.findById(task.workId) : null;
+            if (work) account = currentPrReadCredentialKey(work, task.userId);
+            const isLimited = account !== null && limitedAccounts.has(account);
+            if (isLimited) {
+                await this.recordBranchesKept(task, { hasFailed: true });
+                return 'postponed';
+            }
+            const allBranchesGone = await this.discardFinishedBranches(task, work);
+            return allBranchesGone ? 'cleaned' : 'kept';
+        } catch (error) {
+            this.logger.warn(
+                `branch GC failed for task ${task.id}: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+            await this.recordBranchesKept(task, { hasFailed: true }).catch(() => undefined);
+            const isAtLimit = prReadRateLimitedUntil(error, new Date()) !== null;
+            if (account && isAtLimit) {
+                limitedAccounts.add(account);
+                this.logger.warn(
+                    `branch GC leaves the other Tasks of the account of task ${task.id} for the next night: the provider limits its requests`,
+                );
+            }
+            return 'kept';
+        }
     }
 
     /**
@@ -3270,8 +3304,7 @@ export class TaskWorkspaceService {
      * spans. True when none is left; otherwise the Task keeps its
      * `branchState`, so a later sweep looks at the rest again.
      */
-    private async discardFinishedBranches(task: Task): Promise<boolean> {
-        const work = task.workId ? await this.works.findById(task.workId) : null;
+    private async discardFinishedBranches(task: Task, work: Work | null): Promise<boolean> {
         if (!work || work.taskBranchCleanup === 'manual') {
             await this.recordBranchesKept(task, { hasFailed: false });
             return false;
@@ -3291,7 +3324,12 @@ export class TaskWorkspaceService {
                 branch: task.branchRef,
                 baseRef: work.taskIsolationBaseBranch?.trim() || null,
                 prNumber: task.prNumber ?? null,
-                gitOptions: { userId: task.userId, providerId: work.gitProvider, workId: work.id },
+                gitOptions: {
+                    userId: task.userId,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                    failFast: true,
+                },
             },
             failures,
         );
@@ -3449,12 +3487,15 @@ export class TaskWorkspaceService {
                 continue;
             }
             try {
-                const gitOptions = await this.resolveMountGitOptions(
+                const mountOptions = await this.resolveMountGitOptions(
                     task,
                     repositoryId,
                     userId,
                     task.agentId,
                 );
+                const gitOptions = onlyFinished
+                    ? { ...mountOptions, failFast: true }
+                    : mountOptions;
                 if (onlyFinished) {
                     const target = {
                         owner,
@@ -4469,7 +4510,10 @@ export class TaskWorkspaceService {
     }
 }
 
-/** A rate limit ends the whole sweep, so it goes on up. Any other failure is the Task's own. */
+/**
+ * A rate limit concerns every Task of the account, so it goes on up. Any
+ * other failure is the Task's own.
+ */
 function collectSweepFailure(failures: unknown[], error: unknown): void {
     if (prReadRateLimitedUntil(error, new Date())) throw error;
     failures.push(error);

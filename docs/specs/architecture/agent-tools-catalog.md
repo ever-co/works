@@ -22,7 +22,7 @@
 | `openPullRequest` | Open a PR against the scope's repo (escalation over commit)    | `permissions.canCommitToRepo` AND `canOpenPullRequests`      | 1 PR + 1 activity row                                        |
 | `createSubAgent`  | Create a new Agent within the parent's scope                   | `permissions.canCreateAgents` AND scope cascade rules        | 1 DB write + 1 Git commit (if Git-mode) + 1 activity row     |
 | `delegateToAgent` | Hand an objective to an ENABLED collaborator and await result  | `permissions.canAssignTasks` AND collaborator allow-list     | 1 child Task + 1 child AgentRun (child cost is the child's)  |
-| `getActivity`     | Read recent activity log rows for this Agent's scope           | (none — always allowed)                                      | 1 DB read; capped output                                     |
+| `getActivity`     | Read the last activity entries of the Agent's own Work         | (none — the person of the run must be able to view the Work) | 1 DB read; capped output                                     |
 | `getMissionState` | Read state summary of a Mission the Agent has access to        | (none — must be in Agent's scope)                            | 1 DB read                                                    |
 | `getKbDocument`   | Read a document of the Agent's own Work, or list them          | (none — the person of the run must be able to view the Work) | a few DB reads                                               |
 | `getSkillBody`    | Fetch the full body of a Skill (progressive disclosure)        | (none — must be in active set for this Agent)                | 1 DB or Git read                                             |
@@ -200,7 +200,7 @@ output: {
 };
 ```
 
-The entries are the sentences of the Work's Activity tab, newest first: generations, deployments, changes of the Work and its items, settings, schedules, data syncs and documents of the Knowledge base. The details behind an entry are not returned.
+The entries are the sentences of the Work's Activity tab, newest first: generations, imports, exports, deployments, changes of the Work and its items, settings, schedules, data syncs and documents of the Knowledge base. The details behind an entry are not returned.
 
 Entries that tell something about a person are left out, since an email address or a name may stand in them: invitations, registrations, sign-ins, conversations, the inbox, memories and accounts. Entries of Tasks are left out too, because a member may not see the Tasks of another member.
 

@@ -1,4 +1,4 @@
-import { Work } from '@ever-works/cli-shared';
+import { type KeptRepository, Work } from '@ever-works/cli-shared';
 import { getHttpClient } from './http-client';
 import type {
     CreateItemsGeneratorDto,
@@ -157,6 +157,7 @@ export interface DeleteWorkResponse {
     slug: string;
     message: string;
     deleted_repositories?: string[];
+    kept_repositories?: KeptRepository[];
 }
 
 export interface DeployWebsiteResponse {

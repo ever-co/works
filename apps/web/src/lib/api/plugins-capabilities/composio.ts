@@ -19,6 +19,8 @@ export interface InitiateConnectionRequest {
     toolkitSlug: string;
     authConfigId: string;
     callbackUrl?: string;
+    /** Reconnect: add a connection next to the user's ACTIVE one on this auth config. */
+    allowMultiple?: boolean;
 }
 
 export interface InitiateConnectionResponse {

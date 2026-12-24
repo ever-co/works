@@ -240,7 +240,7 @@ export class PluginLoaderService {
     }
 
     /**
-     * Try to load a plugin manifest from a package work
+     * Try to load a plugin manifest from a package folder
      */
     private async tryLoadPluginManifest(packagePath: string): Promise<DiscoveredPlugin | null> {
         const packageJsonPath = path.join(packagePath, 'package.json');
