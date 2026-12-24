@@ -128,6 +128,7 @@ export interface ConversationAttachmentView extends ConversationAttachmentRef {
 	/** The name the file was sent under, or the name of the upload when the message has none. */
 	filename?: string | null;
 	mimeType?: string | null;
+	sizeBytes?: number | null;
 	/** Same-origin, owner-gated URL that opens the file (`/api/uploads/…`). */
 	url?: string | null;
 }

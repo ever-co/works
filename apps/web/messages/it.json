@@ -8520,6 +8520,7 @@
                     "categoriesRequired": "Seleziona almeno una categoria",
                     "tags": "Tag",
                     "tagPlaceholder": "Aggiungi un tag e premi Invio",
+                    "removeTag": "Rimuovi il tag {tag}",
                     "slug": "Slug (Opzionale)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificatore ottimizzato per URL. Verrà generato automaticamente se lasciato vuoto",
@@ -8558,6 +8559,8 @@
                 },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",
+                "editTags": "Modifica tag",
+                "editTagsDescription": "Aggiungi o rimuovi tag. Un elemento può anche restare senza tag.",
                 "editContent": "Modifica contenuto",
                 "editContentDescription": "Modifica il testo Markdown esteso di questo elemento. Viene scritto in '<slug>'.md nel repository dati.",
                 "editContentSuccess": "Contenuto dell'elemento aggiornato.",
@@ -13768,6 +13771,7 @@
             "settingsSaved": "Impostazioni salvate con successo",
             "noSettings": "Questo plugin non ha impostazioni configurabili",
             "couldNotLoad": "Impossibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
+            "notSavedCouldNotLoad": "Le impostazioni non sono state salvate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "builtIn": "Integrato",
             "system": "Sistema",
             "docs": "Documenti",
@@ -15821,7 +15825,8 @@
             "title": "Qualcosa è andato storto",
             "description": "Si è verificato un errore imprevisto. Riprova o contatta l'assistenza se il problema persiste.",
             "errorId": "ID errore",
-            "tryAgain": "Riprova"
+            "tryAgain": "Riprova",
+            "tryingAgain": "Nuovo tentativo…"
         }
     },
     "metadata": {

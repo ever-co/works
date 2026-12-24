@@ -31,7 +31,10 @@ const KEPT_REPOSITORIES_TOAST_MS = 12_000;
 
 type GeneratedRepositoryRole = 'data' | 'work' | 'website';
 
-/** `owner/name` as the API resolves it: the recorded repository, else the name after the slug. */
+/**
+ * `owner/name` made on this side, for an API that does not send `repositoryNames`: the recorded
+ * repository, else the name after the slug.
+ */
 function generatedRepositoryFullName(
     work: Work,
     role: GeneratedRepositoryRole,
@@ -104,8 +107,14 @@ export function DeleteComponent({ work }: { work: Work }) {
     const canDeleteDataRepository = provisioned.data && !isRepositoryWorkKind(work.kind);
     const offersRepositoryOptions =
         canDeleteDataRepository || provisioned.work || provisioned.website;
-    const dataRepository = generatedRepositoryFullName(work, 'data', `${work.slug}-data`);
-    const mainRepository = generatedRepositoryFullName(work, 'work', work.slug);
+    const { repositoryNames } = work;
+    const dataRepository =
+        repositoryNames?.data ?? generatedRepositoryFullName(work, 'data', `${work.slug}-data`);
+    const mainRepository =
+        repositoryNames?.markdown ?? generatedRepositoryFullName(work, 'work', work.slug);
+    const websiteRepository =
+        repositoryNames?.website ??
+        generatedRepositoryFullName(work, 'website', `${work.slug}-website`);
     // Ever Works Git storage keeps the data and the README in one repository. The API deletes it
     // for either flag, so it gets one box.
     const sameRepository = dataRepository.toLowerCase() === mainRepository.toLowerCase();
@@ -585,11 +594,7 @@ export function DeleteComponent({ work }: { work: Work }) {
                                             description={
                                                 <RepositoryBoxDescription
                                                     text={t('deleteWebsiteRepositoryDescription')}
-                                                    fullName={generatedRepositoryFullName(
-                                                        work,
-                                                        'website',
-                                                        `${work.slug}-website`,
-                                                    )}
+                                                    fullName={websiteRepository}
                                                 />
                                             }
                                             variant="form"

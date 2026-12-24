@@ -8761,6 +8761,7 @@
                     "categoriesRequired": "Mindestens eine Kategorie auswählen",
                     "tags": "Tags",
                     "tagPlaceholder": "Tag hinzufügen und Enter drücken",
+                    "removeTag": "Tag {tag} entfernen",
                     "slug": "Slug (Optional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL-freundlicher Bezeichner. Wird automatisch generiert, wenn leer gelassen",
@@ -8799,6 +8800,8 @@
                 },
                 "editDisplay": "Anzeige bearbeiten",
                 "editDisplayDescription": "Empfohlener Status umschalten und Anzeigereihenfolge festlegen.",
+                "editTags": "Tags bearbeiten",
+                "editTagsDescription": "Fügen Sie Tags hinzu oder entfernen Sie sie. Ein Eintrag kann auch ohne Tags bleiben.",
                 "editContent": "Inhalt bearbeiten",
                 "editContentDescription": "Bearbeiten Sie den ausführlichen Markdown-Hauptinhalt für diesen Eintrag. Wird in '<slug>'.md im Daten-Repository geschrieben.",
                 "editContentSuccess": "Inhalt des Eintrags aktualisiert.",
@@ -14008,6 +14011,7 @@
             "settingsSaved": "Einstellungen erfolgreich gespeichert",
             "noSettings": "Dieses Plugin hat keine konfigurierbaren Einstellungen",
             "couldNotLoad": "Dieses Plugin konnte auf diesem Server nicht geladen werden. Bitte informieren Sie den Betreiber dieser Installation.",
+            "notSavedCouldNotLoad": "Ihre Einstellungen wurden nicht gespeichert, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
             "builtIn": "Eingebaut",
             "system": "System",
             "docs": "Dokumentation",
@@ -15820,7 +15824,8 @@
             "title": "Etwas ist schiefgelaufen",
             "description": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie den Support, wenn das Problem besteht.",
             "errorId": "Fehler-ID",
-            "tryAgain": "Erneut versuchen"
+            "tryAgain": "Erneut versuchen",
+            "tryingAgain": "Neuer Versuch…"
         }
     },
     "metadata": {

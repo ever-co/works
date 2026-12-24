@@ -8520,6 +8520,7 @@
                     "categoriesRequired": "少なくとも 1 つのカテゴリを選択してください",
                     "tags": "タグ",
                     "tagPlaceholder": "タグを追加して Enter を押す",
+                    "removeTag": "タグ {tag} を削除",
                     "slug": "スラッグ (オプション)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL フレンドリーな識別子。空の場合自動生成されます",
@@ -8558,6 +8559,8 @@
                 },
                 "editDisplay": "表示を編集",
                 "editDisplayDescription": "注目ステータスを切り替え、表示順序を設定。",
+                "editTags": "タグを編集",
+                "editTagsDescription": "タグを追加または削除します。タグのない項目にすることもできます。",
                 "editContent": "コンテンツを編集",
                 "editContentDescription": "この項目の長い本文を Markdown で編集します。データリポジトリの '<slug>'.md に書き込まれます。",
                 "editContentSuccess": "項目のコンテンツを更新しました。",
@@ -13768,6 +13771,7 @@
             "settingsSaved": "設定が正常に保存されました",
             "noSettings": "このプラグインには構成可能な設定がありません",
             "couldNotLoad": "このサーバーでこのプラグインを読み込めませんでした。このインストールの運用者にお知らせください。",
+            "notSavedCouldNotLoad": "このサーバーでこのプラグインを読み込めなかったため、設定は保存されませんでした。このインストールの運用者にお知らせください。",
             "builtIn": "ビルトイン",
             "system": "システム",
             "docs": "ドキュメント",
@@ -15821,7 +15825,8 @@
             "title": "予期せぬエラーが発生しました",
             "description": "予期しないエラーが発生しました。もう一度お試しください。問題が続く場合はサポートにご連絡ください。",
             "errorId": "エラー ID",
-            "tryAgain": "もう一度試す"
+            "tryAgain": "もう一度試す",
+            "tryingAgain": "再試行しています…"
         }
     },
     "metadata": {

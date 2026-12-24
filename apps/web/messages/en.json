@@ -9018,6 +9018,7 @@
                     "categoriesRequired": "Select at least one category",
                     "tags": "Tags",
                     "tagPlaceholder": "Add a tag and press Enter",
+                    "removeTag": "Remove tag {tag}",
                     "slug": "Slug (Optional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL-friendly identifier. Will be auto-generated if left empty",
@@ -9056,6 +9057,8 @@
                 },
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",
+                "editTags": "Edit tags",
+                "editTagsDescription": "Add tags or take them away. An item can also have no tags.",
                 "editContent": "Edit content",
                 "editContentDescription": "Edit the long-form markdown body for this item. Written to '<slug>'.md in the data repository.",
                 "editContentSuccess": "Item content updated.",
@@ -14542,6 +14545,7 @@
             "settingsSaved": "Settings saved successfully",
             "noSettings": "This plugin has no configurable settings",
             "couldNotLoad": "This plugin could not be loaded on this server. Tell the person who runs this installation.",
+            "notSavedCouldNotLoad": "Your settings were not saved, because this plugin could not be loaded on this server. Tell the person who runs this installation.",
             "builtIn": "Built-in",
             "system": "System",
             "docs": "Docs",
@@ -15997,7 +16001,8 @@
             "title": "Something went wrong",
             "description": "An unexpected error occurred. Please try again or contact support if the problem persists.",
             "errorId": "Error ID",
-            "tryAgain": "Try again"
+            "tryAgain": "Try again",
+            "tryingAgain": "Trying again…"
         }
     },
     "metadata": {

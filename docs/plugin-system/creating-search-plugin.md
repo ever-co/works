@@ -41,7 +41,7 @@ Some search plugins also implement `IContentExtractorPlugin` to provide URL cont
 
 ## Project Scaffolding
 
-Create a new work under `packages/plugins/`:
+Create a new folder under `packages/plugins/`:
 
 ```
 packages/plugins/my-search/

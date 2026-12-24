@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { ItemData } from '@/lib/api/types-only';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'de',
     useTranslations: () => (key: string) => key,
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
@@ -53,7 +54,7 @@ function openDisplayDialog() {
     return screen.getByRole('dialog');
 }
 
-const orderField = () => screen.getByRole('spinbutton') as HTMLInputElement;
+const orderField = () => screen.getByRole('textbox') as HTMLInputElement;
 const updateButton = () => screen.getByRole('button', { name: 'updateItem' });
 
 /**
@@ -66,7 +67,7 @@ describe('ItemActions — Edit display: the display order the API accepts', () =
         updateItem.mockResolvedValue({ status: 'success' });
     });
 
-    it.each(['-1', '1.5'])('refuses %s with the reason, and sends nothing', (raw) => {
+    it.each(['-1', '1.5', '1,5'])('refuses %s with the reason, and sends nothing', (raw) => {
         openDisplayDialog();
         fireEvent.change(orderField(), { target: { value: raw } });
 
@@ -87,6 +88,15 @@ describe('ItemActions — Edit display: the display order the API accepts', () =
 
         await waitFor(() => expect(updateItem).toHaveBeenCalledTimes(1));
         expect(updateItem.mock.calls[0]![1]).toMatchObject({ item_slug: 'acme', order: 0 });
+    });
+
+    it('sends "1.200" on a German page as 1200', async () => {
+        openDisplayDialog();
+        fireEvent.change(orderField(), { target: { value: '1.200' } });
+        fireEvent.click(updateButton());
+
+        await waitFor(() => expect(updateItem).toHaveBeenCalledTimes(1));
+        expect(updateItem.mock.calls[0]![1].order).toBe(1200);
     });
 
     it('leaves the order alone when the field is empty', async () => {

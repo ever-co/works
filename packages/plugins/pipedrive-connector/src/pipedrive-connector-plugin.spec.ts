@@ -129,6 +129,14 @@ describe('PipedriveConnectorPlugin', () => {
 			expect(res.valid).toBe(false);
 			expect(res.message).toMatch(/invalid api token/);
 		});
+
+		it('surfaces the reason when the SDK rejects with the answer body itself', async () => {
+			// What the installed SDK's error interceptor rejects with for a 401.
+			getCurrentUserMock.mockRejectedValueOnce({ success: false, error: 'unauthorized access', errorCode: 401 });
+			const res = await plugin.verifyConnection({ apiToken: 'pd-x' }, {});
+			expect(res.valid).toBe(false);
+			expect(res.message).toBe('Pipedrive getCurrentUser failed: unauthorized access');
+		});
 	});
 
 	describe('send', () => {
