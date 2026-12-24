@@ -136,7 +136,7 @@ const result = await submissionService.removeItem(work, user, {
 2. Verify the item exists via `data.itemExists()`.
 3. Read item details for the response.
 4. Create a branch (if PR requested) or switch to main.
-5. Remove the item work via `data.removeItem()`.
+5. Remove the item folder via `data.removeItem()`.
 6. Commit with an optional reason in the message.
 7. Push and optionally create a PR.
 

@@ -101,7 +101,7 @@ If zero items are extracted, the system posts a comment and skips.
 
 For each extracted item:
 
-1. Create the item work in the data repo.
+1. Create the item folder in the data repo.
 2. Write the `item.yml` metadata file.
 3. Write a markdown description file.
 
