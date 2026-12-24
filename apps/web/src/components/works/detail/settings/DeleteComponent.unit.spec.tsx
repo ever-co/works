@@ -165,6 +165,42 @@ describe('DeleteComponent — repository options per Work kind', () => {
     });
 });
 
+describe('DeleteComponent — the name of each repository a box deletes', () => {
+    /** Marie linked their own `recipes-data`; the other two are named after the slug. */
+    const RECIPES = {
+        id: 'w-recipes',
+        name: 'Recipes',
+        slug: 'recipes',
+        kind: 'directory',
+        owner: 'marie',
+        sourceRepository: {
+            type: 'link_existing',
+            relatedRepositories: { data: { owner: 'marie-kitchen', repo: 'recipes-data' } },
+        },
+    } as unknown as Work;
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
+    it('shows owner/name in each box, the recorded name before the one after the slug', async () => {
+        render(<DeleteComponent work={RECIPES} />);
+        await openDeleteDialog();
+
+        const boxes = screen.getAllByRole('checkbox');
+        const names = [
+            /deleteDataRepository.*marie-kitchen\/recipes-data$/,
+            /deleteMarkdownRepository.*marie\/recipes$/,
+            /deleteWebsiteRepository.*marie\/recipes-website$/,
+        ];
+        expect(boxes).toHaveLength(names.length);
+        names.forEach((name, index) => {
+            expect(boxes[index]).toHaveAccessibleName(name);
+        });
+    });
+
+});
+
 /**
  * APW-01 T39 — the App Work dialog (plan §5.2 `:747-750`, ACC-NEG-07).
  *
