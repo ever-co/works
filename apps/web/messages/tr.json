@@ -1046,6 +1046,7 @@
                 "starting": "Work’ünüz ve deposu oluşturuluyor, ardından içerik üretimi başlayacak. Aşağıdan izleyebilirsiniz.",
                 "generating": "Work’ünüz oluşturuldu ve içeriği üretiliyor. Aşağıdan izleyin veya Work’ü açın. Üretim her iki durumda da devam eder.",
                 "generated": "Her şey tamam. Work’ünüz açılıyor…",
+                "ready": "Her şey tamam. Work’ünüzü aşağıdan açabilirsiniz.",
                 "failed": "Work’ünüz oluşturuldu, ancak içerik üretimi durdu. Nerede durduğu aşağıdaki günlükte yazıyor.",
                 "cancelled": "İçerik üretimi iptal edildi.",
                 "lost": "Bu sayfa içerik üretimini izlemeyi bıraktı. Nedeni ve ne yapmanız gerektiği aşağıdaki notta yazıyor.",
@@ -1096,6 +1097,7 @@
                     "waiting": "Oluşturucunun işi alması bekleniyor…",
                     "unreachable": "Şu anda sunucuya ulaşılamıyor, denemeye devam ediyoruz. Work’ünüzün içeriği her durumda üretilmeye devam eder.",
                     "done": "Tamamlandı: Work’ünüzün içeriği üretildi. Şimdi açılıyor…",
+                    "ready": "Tamamlandı: Work’ünüzün içeriği üretildi.",
                     "failed": "İçerik üretimi başarısız: {error}",
                     "cancelled": "İçerik üretimi iptal edildi."
                 },

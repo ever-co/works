@@ -29,6 +29,8 @@ interface Props {
     saveAccountStrip?: SaveAccountStripProps | null;
     /** A self-hosted installation's optional "Connect to Ever Platform" card (null: no card). */
     connectSuggestion?: ConnectSuggestion | null;
+    /** The signed-in or temporary account, whose prompt and Work a reload brings back. */
+    accountId?: string;
 }
 
 type Leaving = { readonly to: 'dashboard' } | { readonly to: 'work'; readonly name: string };
@@ -89,6 +91,7 @@ export function OnboardingPageClient(props: Props) {
                     initialConnections={props.initialConnections}
                     initialDeviceAuthStatuses={props.initialDeviceAuthStatuses}
                     connectSuggestion={props.connectSuggestion ?? null}
+                    accountId={props.accountId}
                     onClose={handleClose}
                     onOpenWork={handleOpenWork}
                 />

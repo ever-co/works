@@ -1046,6 +1046,7 @@
                 "starting": "Stiamo creando il tuo Work e il suo repository, poi partirà la generazione. Segui l’avanzamento qui sotto.",
                 "generating": "Il tuo Work esiste e i suoi contenuti sono in fase di generazione. Segui l’avanzamento qui sotto o apri il Work: la generazione continua in entrambi i casi.",
                 "generated": "Tutto fatto. Apertura del tuo Work…",
+                "ready": "Tutto fatto. Apri il tuo Work qui sotto.",
                 "failed": "Il tuo Work esiste, ma la sua generazione si è interrotta. Il log qui sotto indica in quale punto.",
                 "cancelled": "La generazione è stata annullata.",
                 "lost": "Questa pagina non segue più la generazione. La nota qui sotto spiega perché e che cosa puoi fare.",
@@ -1096,6 +1097,7 @@
                     "waiting": "In attesa che il generatore prenda in carico il job…",
                     "unreachable": "Al momento il server non è raggiungibile, continuiamo a provare. La generazione del tuo Work prosegue in ogni caso.",
                     "done": "Fatto: il tuo Work è stato generato. Apertura in corso…",
+                    "ready": "Fatto: il tuo Work è stato generato.",
                     "failed": "Generazione non riuscita: {error}",
                     "cancelled": "La generazione è stata annullata."
                 },

@@ -39,9 +39,16 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import { quickCreateSlugFromPrompt } from '@/lib/works/work-slug.shared';
+import {
+    forgetFirstRun,
+    readFirstRun,
+    saveFirstRun,
+    updateFirstRun,
+    type FirstRun,
+} from './first-run-memory';
 import { readPromptHandoff } from './prompt-handoff';
 import { useCatalogCardTexts } from './use-catalog-card-texts';
-import type { StartedWork } from './generation-console';
+import type { ResumedRun, StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { useAnonymousAccount } from '@/lib/anonymous/anonymous-account-context';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
@@ -62,6 +69,11 @@ export interface EverWorksOnboardingWizardProps {
      * for everyone else. Never a step of its own, and nothing waits for it.
      */
     readonly connectSuggestion?: ConnectSuggestion | null;
+    /**
+     * Set only on the standalone /onboarding page: after a reload or Back, the prompt and the
+     * Work of this account are there again. The dashboard's copy of the wizard keeps nothing.
+     */
+    readonly accountId?: string;
     readonly onClose: () => void;
     /**
      * "Open your Work" from the generation console. `href` is where to land
@@ -84,6 +96,7 @@ export function EverWorksOnboardingWizard({
     initialConnections,
     initialDeviceAuthStatuses,
     connectSuggestion = null,
+    accountId,
     onClose,
     onOpenWork,
 }: EverWorksOnboardingWizardProps) {
@@ -113,6 +126,8 @@ export function EverWorksOnboardingWizard({
     // server's CAPTCHA_PROVIDER is unset.
     const turnstile = useTurnstile();
 
+    const [resumed] = useState(() => runToResume(accountId));
+
     // EW-617 G8 — correlation UUID minted on wizard mount, threaded
     // into telemetry events server-side so ops can trace the full
     // funnel (landing → wizard → work created → deploy ready). If the
@@ -124,13 +139,14 @@ export function EverWorksOnboardingWizard({
             const fromHash = readHashParam(window.location.hash, 'corrId');
             if (fromHash && /^[A-Za-z0-9_-]{8,64}$/.test(fromHash)) return fromHash;
         }
+        if (resumed) return resumed.correlationId;
         if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
             return crypto.randomUUID();
         }
         // Fallback for environments without crypto.randomUUID — only
         // used in legacy browsers / older Node test envs.
         return `corr-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    }, []);
+    }, [resumed]);
 
     const flow = useOnboardingFlow({
         initial: initialState,
@@ -161,7 +177,8 @@ export function EverWorksOnboardingWizard({
     // generation starts by itself (`autoStart` below: they pressed Start on the
     // home page already). Until it starts, "Customize setup" opens the full
     // wizard. Removing the hand-off from the URL below is also what keeps a
-    // reload or Back from starting a second Work. This used to jump straight to
+    // reload or Back from starting a second Work; the tab's first run (`resumed`)
+    // is what brings the prompt back then. This used to jump straight to
     // step 11 of 11 with every earlier step shown as done, which read as the
     // wizard skipping itself. Once per mount, and only while open: the
     // dashboard mounts this wizard closed on every page, and pages such as
@@ -178,25 +195,30 @@ export function EverWorksOnboardingWizard({
         if (typeof window === 'undefined') return;
         promptHydratedRef.current = true;
         const handoff = readPromptHandoff(window.location.href);
-        if (!handoff) return;
+        const opening = resumed ?? handoff;
+        if (!opening) return;
 
-        startQuickStart(handoff.prompt, handoff.kind);
+        const { prompt, kind } = opening;
+        startQuickStart(prompt, kind);
+        if (accountId && !resumed) saveFirstRun({ accountId, prompt, kind, correlationId });
+        if (!handoff) return;
 
         // Strip what the hand-off consumed (prompt, corrId, type) so a reload
         // doesn't re-trigger it and the prompt doesn't leak to analytics
         // referers. corrId was already read into `correlationId` above.
         window.history.replaceState({}, '', handoff.cleanedHref);
-    }, [mounted, open, startQuickStart]);
+    }, [accountId, correlationId, mounted, open, resumed, startQuickStart]);
 
     // A started generation pins the wizard to its console: leaving the step
     // would drop the live view, and the Work exists now.
     const [runBusy, setRunBusy] = useState(false);
-    const [startedWork, setStartedWork] = useState<StartedWork | null>(null);
+    const [startedWork, setStartedWork] = useState<StartedWork | null>(resumed?.work ?? null);
     const runLocked = runBusy || startedWork !== null;
     const finishFlow = flow.finish;
 
     const openWork = useCallback(
         (work: StartedWork, href: string) => {
+            updateFirstRun({ opened: true });
             if (onOpenWork) {
                 onOpenWork(work, href);
                 return;
@@ -217,15 +239,18 @@ export function EverWorksOnboardingWizard({
             );
             return;
         }
+        // Closed before the generation was asked for: Back must not start it by itself.
+        updateFirstRun({ tried: true });
         onClose();
     }, [onClose, openWork, startedWork]);
 
     // A "Try again" after a failed run starts another generation; onboarding is
     // completed (and `onboarding_completed` sent) for the first one only.
-    const onboardingCompletedRef = useRef(false);
+    const onboardingCompletedRef = useRef(Boolean(resumed?.work));
     const handleGenerationStarted = useCallback(
         (work: StartedWork) => {
             setStartedWork(work);
+            updateFirstRun({ work, startedAt: new Date().toISOString() });
             if (onboardingCompletedRef.current) return;
             onboardingCompletedRef.current = true;
             // Onboarding is done; the wizard stays open on the console.
@@ -277,6 +302,7 @@ export function EverWorksOnboardingWizard({
                 },
             }),
         );
+        updateFirstRun({ prompt, tried: true });
         const { quickCreateWorkAction } = await import('@/app/actions/works/quick-create');
         const result = await quickCreateWorkAction({
             slug: slugifyPrompt(prompt),
@@ -306,6 +332,7 @@ export function EverWorksOnboardingWizard({
     const runHandlers: RunHandlers = {
         onBusyChange: setRunBusy,
         onGenerationStarted: handleGenerationStarted,
+        onWorkMissing: forgetStartedWork,
         onOpenWork: openWork,
     };
 
@@ -355,7 +382,10 @@ export function EverWorksOnboardingWizard({
                             stage={startedWork ? 'open' : runBusy ? 'generating' : 'generate'}
                             fullStepCount={flow.steps.length}
                             canCustomize={!runLocked}
-                            onCustomize={flow.customizeSetup}
+                            onCustomize={() => {
+                                forgetFirstRun();
+                                flow.customizeSetup();
+                            }}
                             onClose={handleDismiss}
                         />
                     ) : (
@@ -374,7 +404,10 @@ export function EverWorksOnboardingWizard({
                                 <CreateWorkStep
                                     onLeave={() => flow.finish()}
                                     prompt={flow.state.prompt}
-                                    onPromptChange={flow.setPrompt}
+                                    onPromptChange={(prompt) => {
+                                        flow.setPrompt(prompt);
+                                        updateFirstRun({ prompt });
+                                    }}
                                     intro={t('quickStart.intro')}
                                     kindLabel={kindLabel}
                                     onQuickCreate={flow.state.prompt ? quickCreate : undefined}
@@ -382,8 +415,10 @@ export function EverWorksOnboardingWizard({
                                     // this visitor already pressed Start: generate without
                                     // a second click, once the captcha widget can produce a
                                     // token. Where Turnstile never loads, "Generate now"
-                                    // stays as before.
-                                    autoStart={turnstile.ready}
+                                    // stays as before. After a reload it never starts what
+                                    // was already asked for.
+                                    autoStart={turnstile.ready && !resumed?.tried}
+                                    resumed={resumedRunOf(resumed)}
                                     {...runHandlers}
                                 />
                             ) : (
@@ -448,7 +483,30 @@ export function EverWorksOnboardingWizard({
 interface RunHandlers {
     readonly onBusyChange: (busy: boolean) => void;
     readonly onGenerationStarted: (work: StartedWork) => void;
+    readonly onWorkMissing: () => void;
     readonly onOpenWork: (work: StartedWork, href: string) => void;
+}
+
+/** The run this tab was busy with, unless the address brings a new prompt. */
+function runToResume(accountId: string | undefined): FirstRun | null {
+    if (typeof window === 'undefined' || !accountId) return null;
+    const run = readFirstRun(accountId);
+    if (!run) return null;
+
+    const { hash, href } = window.location;
+    const isAnotherPrompt = readHashParam(hash, 'corrId') !== run.correlationId;
+    if (readPromptHandoff(href) && isAnotherPrompt) return null;
+    return run;
+}
+
+/** The prompt stays: a reload shows it again, ready to be generated anew. */
+function forgetStartedWork(): void {
+    updateFirstRun({ work: undefined, startedAt: undefined, opened: undefined });
+}
+
+function resumedRunOf(run: FirstRun | null): ResumedRun | undefined {
+    if (!run?.work) return undefined;
+    return { work: run.work, startedAt: run.startedAt, opened: run.opened };
 }
 
 // ─── Subcomponents ─────────────────────────────────────────────────────────
