@@ -259,49 +259,46 @@ export function NewAgentDialog({
             return;
         }
         setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const created = await createAgent({
-                        scope,
-                        name: name.trim(),
-                        title: title.trim() || null,
-                        // FU-3 — when the dialog is pinned to a parent
-                        // entity, forward the matching id to the API.
-                        missionId:
-                            pinned?.missionId ?? (scope === 'mission' ? parentId : undefined),
-                        workId: pinned?.workId ?? (scope === 'work' ? parentId : undefined),
-                        ideaId: pinned?.ideaId ?? (scope === 'idea' ? parentId : undefined),
-                    });
-                    // Teams & Companies spec §4.3 — best-effort org
-                    // placement AFTER the Agent exists. Each wiring
-                    // failure toasts but never blocks the navigation:
-                    // the Agent was created and stays editable from
-                    // its Settings page.
-                    if (reportsToId) {
-                        try {
-                            await updateAgentAction(created.id, {
-                                reportsToAgentId: reportsToId,
-                            });
-                        } catch {
-                            toast.error(tCreate('managerFailed'));
-                        }
+        startTransition(async () => {
+            try {
+                const created = await createAgent({
+                    scope,
+                    name: name.trim(),
+                    title: title.trim() || null,
+                    // FU-3 — when the dialog is pinned to a parent
+                    // entity, forward the matching id to the API.
+                    missionId: pinned?.missionId ?? (scope === 'mission' ? parentId : undefined),
+                    workId: pinned?.workId ?? (scope === 'work' ? parentId : undefined),
+                    ideaId: pinned?.ideaId ?? (scope === 'idea' ? parentId : undefined),
+                });
+                // Teams & Companies spec §4.3 — best-effort org
+                // placement AFTER the Agent exists. Each wiring
+                // failure toasts but never blocks the navigation:
+                // the Agent was created and stays editable from
+                // its Settings page.
+                if (reportsToId) {
+                    try {
+                        await updateAgentAction(created.id, {
+                            reportsToAgentId: reportsToId,
+                        });
+                    } catch {
+                        toast.error(tCreate('managerFailed'));
                     }
-                    if (activeOrgId && teamId) {
-                        try {
-                            await addTeamMemberAction(activeOrgId, teamId, {
-                                memberType: 'agent',
-                                memberId: created.id,
-                            });
-                        } catch {
-                            toast.error(tCreate('teamFailed'));
-                        }
-                    }
-                    router.push(ROUTES.DASHBOARD_AGENT(created.id));
-                } catch (err) {
-                    setError(readableErrorMessage(err, tCreate('failed')));
                 }
-            })();
+                if (activeOrgId && teamId) {
+                    try {
+                        await addTeamMemberAction(activeOrgId, teamId, {
+                            memberType: 'agent',
+                            memberId: created.id,
+                        });
+                    } catch {
+                        toast.error(tCreate('teamFailed'));
+                    }
+                }
+                startTransition(() => router.push(ROUTES.DASHBOARD_AGENT(created.id)));
+            } catch (err) {
+                setError(readableErrorMessage(err, tCreate('failed')));
+            }
         });
     };
 

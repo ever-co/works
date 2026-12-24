@@ -166,3 +166,29 @@ describe('NewAgentDialog — Team / Reports-to selects (Teams & Companies §4.3)
         });
     });
 });
+
+describe('NewAgentDialog: a double click', () => {
+    it('creates one Agent', async () => {
+        let finish = (_created: { id: string }) => {};
+        const create = vi.fn(
+            () =>
+                new Promise<{ id: string }>((resolve) => {
+                    finish = resolve;
+                }),
+        );
+        const { container } = render(<NewAgentDialog createAgent={create} />);
+        fireEvent.click(nextButton(container)); // tenant → details
+        const name = container.querySelector('input[type="text"]') as HTMLInputElement;
+        fireEvent.change(name, { target: { value: 'Coder' } });
+        const button = screen.getByRole('button', { name: `${T}.create` });
+
+        fireEvent.click(button);
+        await waitFor(() => expect(button).toBeDisabled());
+        fireEvent.click(button);
+        expect(create).toHaveBeenCalledTimes(1);
+
+        routerPushMock.mockClear();
+        finish({ id: 'agent-9' });
+        await waitFor(() => expect(routerPushMock).toHaveBeenCalledTimes(1));
+    });
+});
