@@ -213,6 +213,33 @@ type WebsiteSettingsChange = {
 /** The change was already in the data repository: there is nothing to commit. */
 class NothingToCommitError extends Error {}
 
+/** The data a Work import brings from its source, to sync into the Work's data repository. */
+type ImportedData = {
+    items: ItemData[];
+    categories: Identifiable[];
+    tags: Identifiable[];
+    collections?: Identifiable[];
+    config?: Record<string, any>;
+    worksConfig?: ResolvedWorksConfig | null;
+    /** The source's `site.yml` rebuilt for the Work (a content kind only; `readImportedDataRepositoryContent`). */
+    siteContent?: SiteContent | null;
+};
+
+/** What a sync of imported data wrote, against the items the checkout held before it. */
+type ImportedDataWrite = {
+    newItemsCount: number;
+    updatedItemsCount: number;
+    siteContentWritten: boolean;
+};
+
+function syncCommitMessage(written: ImportedDataWrite): string {
+    const message = `sync: ${written.newItemsCount} new, ${written.updatedItemsCount} updated items`;
+    if (!written.siteContentWritten) {
+        return message;
+    }
+    return `${message}, ${SITE_CONTENT_FILE}`;
+}
+
 /**
  * EW-P2-4 floor: a Work with no repository (a Project Work) must never
  * clone the derived `<slug>-data` name — it does not exist, or is an
@@ -2405,16 +2432,7 @@ export class DataGeneratorService {
     async updateWithImportedData(
         work: Work,
         user: User,
-        importedData: {
-            items: ItemData[];
-            categories: Identifiable[];
-            tags: Identifiable[];
-            collections?: Identifiable[];
-            config?: Record<string, any>;
-            worksConfig?: ResolvedWorksConfig | null;
-            /** The source's `site.yml` rebuilt for the Work (a content kind only; `readImportedDataRepositoryContent`). */
-            siteContent?: SiteContent | null;
-        },
+        importedData: ImportedData,
         options: {
             updateWithPullRequest: boolean;
             commitMessage?: string;
@@ -2442,9 +2460,6 @@ export class DataGeneratorService {
 
             // Get existing data to compare
             const existingItems = await data.getItems().catch(() => []);
-            const existingSlugSet = new Set(
-                existingItems.map((item) => slugifyText(item.slug || item.name)),
-            );
 
             // Handle branching
             const provider = work.gitProvider;
@@ -2466,108 +2481,18 @@ export class DataGeneratorService {
                 await this.gitFacade.switchBranch(provider, dest, defaultBranch).catch(() => {});
             }
 
-            // Write categories, tags, and collections (merge)
-            if (importedData.categories.length > 0) {
-                const existingCategories = await data.getCategories().catch(() => []);
-                await data.writeCategories(this.merge(existingCategories, importedData.categories));
-            }
-            if (importedData.tags.length > 0) {
-                const existingTags = await data.getTags().catch(() => []);
-                await data.writeTags(this.merge(existingTags, importedData.tags));
-            }
-            if (importedData.collections && importedData.collections.length > 0) {
-                const existingCollections = await data.getCollections().catch(() => []);
-                await data.writeCollections(
-                    this.merge(existingCollections, importedData.collections),
-                );
-            }
-
-            if (importedData.config) {
-                const currentConfig = (await data.getConfig().catch(() => ({}))) as Record<
-                    string,
-                    any
-                >;
-                await data.mergeConfig({
-                    ...currentConfig,
-                    ...importedData.config,
-                    version: await data.getNextVersion(),
-                    metadata: {
-                        ...(currentConfig.metadata || {}),
-                        ...(importedData.config.metadata || {}),
-                    },
-                });
-            }
-
-            // Prepare items
-            const existingItemsBySlug = new Map<string, ItemData>(
-                existingItems.map((item) => [slugifyText(item.slug || item.name), item] as const),
-            );
-            const itemsWithSlugs = importedData.items.map((item) => {
-                const slug = item.slug || slugifyText(item.name);
-                const existingItem = existingItemsBySlug.get(slug);
-
-                return {
-                    ...item,
-                    slug,
-                    health: existingItem?.health,
-                    source_validation: existingItem?.source_validation,
-                };
-            });
-
-            // Calculate candidate stats. The final no-op decision is based on git status after
-            // writing, because existing imported items may serialize to identical files.
-            const newItemsCount = itemsWithSlugs.filter(
-                (item) => !existingSlugSet.has(item.slug),
-            ).length;
-            const updatedItemsCount = itemsWithSlugs.length - newItemsCount;
-
-            // Write items
-            await pMap(itemsWithSlugs, (item) => this.writeItemToDisk(data, item), {
-                concurrency: PARALLEL_WRITE_CONCURRENCY,
-            });
-            // The source's copy replaces the stored one, as its items do (the
-            // sync's pull request shows the change); none in the source keeps it.
-            const siteContentWritten = await this.writeImportedSiteContent(
-                work,
-                data,
-                importedData.siteContent,
-            );
-            await this.worksConfigWriter.writeToDataRepository({
-                work,
-                dataRepository: data,
-                request: importedData.config?.metadata?.last_request_data,
-                importedWorksConfig: importedData.worksConfig,
-                initialPrompt: importedData.config?.metadata?.initial_prompt,
-            });
+            const written = await this.writeImportedData(work, data, importedData, existingItems);
+            const { newItemsCount, updatedItemsCount, siteContentWritten } = written;
 
             const changes = await this.gitFacade.getStatus(provider, data.dir);
 
             if (changes.length === 0) {
-                this.logger.log('No repository changes found during source sync.');
-                // Nothing to commit, but the stored count may still be stale
-                // (written by an older run): store the checkout's.
-                const itemsCount = await this.countDataRepositoryItems(data, work);
-                if (itemsCount !== null && itemsCount !== work.itemsCount) {
-                    await this.workOperations.updateWork(work.id, { itemsCount });
-                }
-                return {
-                    success: true,
-                    prUpdate: null,
-                    hasExistingItems: existingItems.length > 0,
-                    stats: {
-                        newItemsCount: 0,
-                        updatedItemsCount: 0,
-                        totalItemsCount: itemsCount ?? existingItems.length,
-                    },
-                };
+                return await this.answerUnchangedSync(work, data, existingItems.length);
             }
 
             // Commit
             await this.gitFacade.addAll(provider, data.dir);
-            const commitMsg =
-                options.commitMessage ||
-                `sync: ${newItemsCount} new, ${updatedItemsCount} updated items` +
-                    (siteContentWritten ? `, ${SITE_CONTENT_FILE}` : '');
+            const commitMsg = options.commitMessage || syncCommitMessage(written);
 
             await this.gitFacade.commit(provider, data.dir, commitMsg, committer);
 
@@ -2660,5 +2585,114 @@ export class DataGeneratorService {
                       },
             };
         }
+    }
+
+    /** Write the lists, the settings, the items and the site copy a sync brings. */
+    private async writeImportedData(
+        work: Work,
+        data: DataRepository,
+        importedData: ImportedData,
+        existingItems: ItemData[],
+    ): Promise<ImportedDataWrite> {
+        const existingSlugSet = new Set(
+            existingItems.map((item) => slugifyText(item.slug || item.name)),
+        );
+
+        // Write categories, tags, and collections (merge)
+        if (importedData.categories.length > 0) {
+            const existingCategories = await data.getCategories().catch(() => []);
+            await data.writeCategories(this.merge(existingCategories, importedData.categories));
+        }
+        if (importedData.tags.length > 0) {
+            const existingTags = await data.getTags().catch(() => []);
+            await data.writeTags(this.merge(existingTags, importedData.tags));
+        }
+        if (importedData.collections && importedData.collections.length > 0) {
+            const existingCollections = await data.getCollections().catch(() => []);
+            await data.writeCollections(this.merge(existingCollections, importedData.collections));
+        }
+
+        if (importedData.config) {
+            const currentConfig = (await data.getConfig().catch(() => ({}))) as Record<string, any>;
+            await data.mergeConfig({
+                ...currentConfig,
+                ...importedData.config,
+                version: await data.getNextVersion(),
+                metadata: {
+                    ...(currentConfig.metadata || {}),
+                    ...(importedData.config.metadata || {}),
+                },
+            });
+        }
+
+        // Prepare items
+        const existingItemsBySlug = new Map<string, ItemData>(
+            existingItems.map((item) => [slugifyText(item.slug || item.name), item] as const),
+        );
+        const itemsWithSlugs = importedData.items.map((item) => {
+            const slug = item.slug || slugifyText(item.name);
+            const existingItem = existingItemsBySlug.get(slug);
+
+            return {
+                ...item,
+                slug,
+                health: existingItem?.health,
+                source_validation: existingItem?.source_validation,
+            };
+        });
+
+        // Calculate candidate stats. The final no-op decision is based on git status after
+        // writing, because existing imported items may serialize to identical files.
+        const newItemsCount = itemsWithSlugs.filter(
+            (item) => !existingSlugSet.has(item.slug),
+        ).length;
+        const updatedItemsCount = itemsWithSlugs.length - newItemsCount;
+
+        // Write items
+        await pMap(itemsWithSlugs, (item) => this.writeItemToDisk(data, item), {
+            concurrency: PARALLEL_WRITE_CONCURRENCY,
+        });
+        // The source's copy replaces the stored one, as its items do (the
+        // sync's pull request shows the change); none in the source keeps it.
+        const siteContentWritten = await this.writeImportedSiteContent(
+            work,
+            data,
+            importedData.siteContent,
+        );
+        await this.worksConfigWriter.writeToDataRepository({
+            work,
+            dataRepository: data,
+            request: importedData.config?.metadata?.last_request_data,
+            importedWorksConfig: importedData.worksConfig,
+            initialPrompt: importedData.config?.metadata?.initial_prompt,
+        });
+
+        return { newItemsCount, updatedItemsCount, siteContentWritten };
+    }
+
+    /**
+     * A sync with nothing to commit: the stored count may still be stale (written by an older
+     * run), so the checkout's is stored.
+     */
+    private async answerUnchangedSync(
+        work: Work,
+        data: DataRepository,
+        existingItemsCount: number,
+    ): Promise<InitializeResult> {
+        this.logger.log('No repository changes found during source sync.');
+        const itemsCount = await this.countDataRepositoryItems(data, work);
+        if (itemsCount !== null && itemsCount !== work.itemsCount) {
+            await this.workOperations.updateWork(work.id, { itemsCount });
+        }
+        return {
+            success: true,
+            prUpdate: null,
+            hasExistingItems: existingItemsCount > 0,
+            stats: {
+                newItemsCount: 0,
+                updatedItemsCount: 0,
+                totalItemsCount: itemsCount ?? existingItemsCount,
+            },
+        };
     }
 }
