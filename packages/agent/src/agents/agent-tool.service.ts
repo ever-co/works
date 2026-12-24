@@ -382,6 +382,13 @@ export class AgentToolService {
              * fetch, MCP, sub-agent or App Works mutation tool reaches the run.
              */
             appWorkTask?: boolean;
+            /** Set by `resolveGrantedTools`, which applies the App Work policy itself. */
+            appWorkRun?: boolean;
+            /**
+             * The Works of the run's Task and of the Tasks above it, `null` for a Task without
+             * a Work. Missing with a `taskId`: they could not be read.
+             */
+            taskWorkIds?: Array<string | null>;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -529,6 +536,9 @@ export class AgentToolService {
             createGetKbDocumentTool(this.kbDocumentReader, {
                 workId: agent.workId,
                 userId: agent.userId,
+                taskId: runContext.taskId,
+                taskWorkIds: runContext.taskWorkIds,
+                isAppWorkRun: runContext.appWorkTask === true || runContext.appWorkRun === true,
             }) as AgentToolDescriptor,
         );
 
@@ -1104,6 +1114,8 @@ export class AgentToolService {
             ownerChatTurn?: boolean;
             /** See {@link resolveAllowedTools}. */
             appWorkTask?: boolean;
+            /** See {@link resolveAllowedTools}. */
+            taskWorkIds?: Array<string | null>;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -1121,7 +1133,11 @@ export class AgentToolService {
         // APW-08 T47 — resolved WITHOUT the policy first, so the withheld names can be
         // reported, then split here by the same function `resolveAllowedTools` applies.
         const appWorkTask = runContext.appWorkTask === true;
-        let tools = this.resolveAllowedTools(agent, { ...runContext, appWorkTask: false });
+        let tools = this.resolveAllowedTools(agent, {
+            ...runContext,
+            appWorkTask: false,
+            appWorkRun: appWorkTask,
+        });
         let appWorkPolicy:
             { denied: AppWorkTaskToolDenial[]; counts: AppWorkTaskToolPolicyCounts } | undefined;
         if (appWorkTask) {
