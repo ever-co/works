@@ -1,7 +1,19 @@
+/** A part of a Work's content, or `content` for all of it when its repository could not be read. */
+export type WorkContentPart =
+    | 'items'
+    | 'categories'
+    | 'tags'
+    | 'collections'
+    | 'siteConfig'
+    | 'comparisons'
+    | 'markdownTemplate'
+    | 'content';
+
 /**
  * Where a part that could not be read sits in the export's rows: a field of one Task or
- * Skill, or the text of one comparison of a Work. A copy written before, such as the
- * GitHub sync's repository, keeps its own value there instead of the empty one.
+ * Skill, a part of a Work's content, or the text of one comparison of a Work. A copy
+ * written before, such as the GitHub sync's repository, keeps its own value there instead
+ * of the empty one.
  */
 export type UnreadPlace =
     | {
@@ -10,6 +22,7 @@ export type UnreadPlace =
           field: 'assignees' | 'reviewers' | 'approvers' | 'chat' | 'chatMessagesLeftOut';
       }
     | { section: 'skills'; slug: string; field: 'bindings' | 'files' }
+    | { section: 'works'; slug: string; field: WorkContentPart }
     | { section: 'comparisons'; workSlug: string; slug: string };
 
 /**

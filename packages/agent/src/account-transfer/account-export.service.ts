@@ -30,7 +30,7 @@ import { maskSecretSettings } from './types';
 import { getActiveCapabilities } from '../plugins/utils/active-capabilities.util';
 import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.service';
 import { ExportUnreadParts } from './export-unread-parts';
-import type { UnreadPlace } from './export-unread-parts';
+import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import { hasRepositoryRole } from '../works/repository-work-guard';
 
 /**
@@ -586,13 +586,38 @@ export class AccountExportService {
 
             const [items, categories, tags, collections, siteConfig, comparisons, mdTemplate] =
                 await Promise.all([
-                    readPart(data.getItems(), [], 'its items'),
-                    readPart(data.getCategories(), [], 'its categories'),
-                    readPart(data.getTags(), [], 'its tags'),
-                    readPart(data.getCollections(), [], 'its collections'),
-                    readPart(data.getConfig(), null, 'its settings'),
-                    readPart(data.getComparisons(), [], 'its comparisons'),
-                    readPart(data.readMarkdownTemplate(), null, 'its Markdown template'),
+                    readPart(data.getItems(), [], 'its items', workPart(dir.slug, 'items')),
+                    readPart(
+                        data.getCategories(),
+                        [],
+                        'its categories',
+                        workPart(dir.slug, 'categories'),
+                    ),
+                    readPart(data.getTags(), [], 'its tags', workPart(dir.slug, 'tags')),
+                    readPart(
+                        data.getCollections(),
+                        [],
+                        'its collections',
+                        workPart(dir.slug, 'collections'),
+                    ),
+                    readPart(
+                        data.getConfig(),
+                        null,
+                        'its settings',
+                        workPart(dir.slug, 'siteConfig'),
+                    ),
+                    readPart(
+                        data.getComparisons(),
+                        [],
+                        'its comparisons',
+                        workPart(dir.slug, 'comparisons'),
+                    ),
+                    readPart(
+                        data.readMarkdownTemplate(),
+                        null,
+                        'its Markdown template',
+                        workPart(dir.slug, 'markdownTemplate'),
+                    ),
                 ]);
 
             // Build comparisons with markdown
@@ -622,11 +647,20 @@ export class AccountExportService {
                 `Failed to fetch repo data for work "${dir.slug}": ${error instanceof Error ? error.message : String(error)}`,
             );
             if (hasRepositoryRole(dir, 'data')) {
-                unread.exportedWithout(`Work ${dir.slug}`, 'its content');
+                unread.exportedWithout(
+                    `Work ${dir.slug}`,
+                    'its content',
+                    workPart(dir.slug, 'content'),
+                );
             }
             return empty;
         }
     }
+}
+
+/** Where one part of a Work's content sits, for a copy made before to keep its own. */
+function workPart(slug: string, field: WorkContentPart): UnreadPlace {
+    return { section: 'works', slug, field };
 }
 
 /** A missing file is a part the Work does not have, not one that could not be read. */

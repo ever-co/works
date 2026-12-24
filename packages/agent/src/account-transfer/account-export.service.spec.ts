@@ -819,6 +819,31 @@ describe('AccountExportService', () => {
             expect(result.notRead).toEqual(unread.lines);
         });
 
+        it("gives a Work part it could not read its place in the caller's list", async () => {
+            const { service } = setupOneWork({
+                getTags: jest.fn().mockRejectedValue(new Error('connection lost')),
+            });
+            const unread = new ExportUnreadParts();
+
+            await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'works', slug: 'best-tools', field: 'tags' },
+            ]);
+        });
+
+        it('gives the whole content of a Work whose repository could not be read one place', async () => {
+            const { service, mocks } = setupOneWork();
+            mocks.gitFacade.cloneOrPull.mockRejectedValue(new Error('clone failed'));
+            const unread = new ExportUnreadParts();
+
+            await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'works', slug: 'best-tools', field: 'content' },
+            ]);
+        });
+
         it('emits markdownTemplate ONLY when at least one of header/footer is truthy', async () => {
             // All-empty → omitted
             const empty = setupOneWork({
