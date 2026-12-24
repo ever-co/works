@@ -127,6 +127,14 @@ const FIELDS = [
         refused: [...NO_WHOLE_NUMBER, ''],
     },
     {
+        name: 'the monthly cap',
+        input: 'billing-payg-cap',
+        save: 'billing-payg-save',
+        action: actions.updatePaygAction,
+        sent: (number: number) => [{ enabled: true, monthlyCapCredits: number }],
+        refused: [...NO_WHOLE_NUMBER, ''],
+    },
+    {
         name: 'the seats of a new plan',
         input: 'billing-plan-seats-input-pro',
         save: 'billing-plan-upgrade-pro',
@@ -196,5 +204,15 @@ describe('a field that is switched off', () => {
         press('billing-auto-recharge-save');
         await waitFor(() => expect(actions.updateAutoRechargeAction).toHaveBeenCalled());
         expect(actions.updateAutoRechargeAction.mock.calls[0][0].enabled).toBe(false);
+    });
+
+    it('does not keep pay-as-you-go from being turned off', async () => {
+        renderPage();
+        type('billing-payg-cap', '1,5');
+        press('billing-payg-toggle');
+        press('billing-payg-save');
+        await waitFor(() =>
+            expect(actions.updatePaygAction).toHaveBeenCalledWith({ enabled: false }),
+        );
     });
 });
