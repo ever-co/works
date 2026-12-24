@@ -1,6 +1,7 @@
 import type { ItemData, Tag } from '@ever-works/contracts';
 import { slugifyOrHash } from '../utils/text.utils';
 
+/** An item file edited by hand can hold both forms in one list. */
 type StoredTag = string | Tag;
 
 function isTagEntry(tag: StoredTag): tag is Tag {
@@ -12,7 +13,7 @@ function isTagEntry(tag: StoredTag): tag is Tag {
  * that form, and every tag that stays keeps its id.
  */
 export function tagsAfterEdit(
-    existing: ItemData['tags'] | undefined,
+    existing: readonly StoredTag[] | undefined,
     sent: string[],
 ): ItemData['tags'] {
     const names = [...new Set(sent.map((name) => name.trim()))].filter((name) => name !== '');
