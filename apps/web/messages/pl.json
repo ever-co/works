@@ -5521,6 +5521,8 @@
                     "agents": "Agenci",
                     "skills": "Umiejętności",
                     "tasks": "Zadania",
+                    "willBeSkipped": "Do pominięcia: {count}",
+                    "skippedReason": "Pomijamy Agenta lub Umiejętność, gdy Twoje konto używa już tej krótkiej nazwy. Pomijamy też Umiejętność, która należała tylko do części konta, na przykład do jednego Work.",
                     "version": "Wersja formatu",
                     "missingPlugins": "Te wtyczki nie są zainstalowane i zostaną pominięte",
                     "conflicts": "Konflikty identyfikatorów",

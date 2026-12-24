@@ -6093,6 +6093,8 @@
                     "agents": "Agents",
                     "skills": "Skills",
                     "tasks": "Tasks",
+                    "willBeSkipped": "{count, plural, one {# will be skipped} other {# will be skipped}}",
+                    "skippedReason": "An Agent or Skill is skipped when your account already uses its short name. A Skill that belonged to only part of the account, such as one Work, is skipped too.",
                     "version": "Format Version",
                     "missingPlugins": "These plugins are not installed and will be skipped",
                     "conflicts": "Slug Conflicts",

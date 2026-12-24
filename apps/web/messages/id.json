@@ -5521,6 +5521,8 @@
                     "agents": "Agen",
                     "skills": "Keterampilan",
                     "tasks": "Tugas",
+                    "willBeSkipped": "{count} akan dilewati",
+                    "skippedReason": "Agen atau Keterampilan dilewati jika akun Anda sudah memakai nama pendeknya. Keterampilan yang hanya milik sebagian akun, misalnya satu Work, juga dilewati.",
                     "version": "Versi Format",
                     "missingPlugins": "Plugin ini tidak terinstal dan akan dilewati",
                     "conflicts": "Konflik Slug",

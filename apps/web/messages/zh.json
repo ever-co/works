@@ -5521,6 +5521,8 @@
                     "agents": "智能体",
                     "skills": "技能",
                     "tasks": "任务",
+                    "willBeSkipped": "将跳过 {count} 个",
+                    "skippedReason": "如果您的帐户已在使用某个智能体或技能的简称，它将被跳过。只属于帐户某一部分（例如某个 Work）的技能也会被跳过。",
                     "version": "格式版本",
                     "missingPlugins": "这些插件未安装，将被跳过",
                     "conflicts": "Slug 冲突",

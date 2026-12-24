@@ -38,6 +38,8 @@ const PATHS = [
     'dashboard.settings.data.import.skillsSkipped',
     'dashboard.settings.data.import.tasksImported',
     'dashboard.settings.data.import.tasksSkipped',
+    'dashboard.settings.data.import.willBeSkipped',
+    'dashboard.settings.data.import.skippedReason',
     'dashboard.settings.apiKeys.integration.ownerOnly',
     'dashboard.agentsPage.settings.identity.runRefused',
 ] as const;

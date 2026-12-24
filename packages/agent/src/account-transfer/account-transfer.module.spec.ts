@@ -3,6 +3,7 @@ import { AccountTransferModule } from './account-transfer.module';
 import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
+import { AccountImportSkipCounter } from './account-import-skips';
 import { GitHubSyncService } from './github-sync.service';
 import { UserSyncConfig } from './entities/user-sync-config.entity';
 import { UserSyncConfigRepository } from './repositories/user-sync-config.repository';
@@ -152,6 +153,14 @@ describe('AccountTransferModule + barrel re-exports', () => {
                 []) as unknown[];
             expect(params).toContain(AgentsSkillsTasksImportService);
             expect(getMeta('providers')).toContain(AgentsSkillsTasksImportService);
+        });
+
+        it('hands AccountImportService the counter of what an import skips', () => {
+            // Without it the preview counts an Agent or Skill the import will skip as new.
+            const params = (Reflect.getMetadata('design:paramtypes', AccountImportService) ??
+                []) as unknown[];
+            expect(params).toContain(AccountImportSkipCounter);
+            expect(getMeta('providers')).toContain(AccountImportSkipCounter);
         });
 
         it('declares UserSyncConfigRepository as a provider', () => {

@@ -5521,6 +5521,8 @@
                     "agents": "Agenten",
                     "skills": "Vaardigheden",
                     "tasks": "Taken",
+                    "willBeSkipped": "{count, plural, one {# wordt overgeslagen} other {# worden overgeslagen}}",
+                    "skippedReason": "Een Agent of Vaardigheid wordt overgeslagen als je account de korte naam al gebruikt. Een Vaardigheid die maar bij een deel van het account hoorde, zoals één Work, wordt ook overgeslagen.",
                     "version": "Formaatversie",
                     "missingPlugins": "Deze plug-ins zijn niet geïnstalleerd en worden overgeslagen",
                     "conflicts": "Slug-conflicten",

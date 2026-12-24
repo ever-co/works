@@ -5762,6 +5762,8 @@
                     "agents": "Agentes",
                     "skills": "Habilidades",
                     "tasks": "Tareas",
+                    "willBeSkipped": "{count, plural, one {Se omitirá #} other {Se omitirán #}}",
+                    "skippedReason": "Un Agente o una Habilidad se omite cuando tu cuenta ya usa su nombre corto. También se omite una Habilidad que pertenecía solo a una parte de la cuenta, como un Work.",
                     "version": "Versión del formato",
                     "missingPlugins": "Estos complementos no están instalados y serán omitidos",
                     "conflicts": "Conflictos de slug",
