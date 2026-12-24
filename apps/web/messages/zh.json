@@ -15767,7 +15767,8 @@
             "submit": "添加到允许列表",
             "required": "软件包名称和版本范围为必填项。",
             "empty": "允许列表目前为空。请在上方添加软件包。",
-            "confirmRemove": "要从允许列表中移除“{name}”吗？"
+            "confirmRemove": "要从允许列表中移除“{name}”吗？",
+            "changeFailed": "无法更改允许列表。请重试。"
         }
     },
     "layout": {

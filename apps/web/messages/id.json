@@ -15767,7 +15767,8 @@
             "submit": "Tambahkan ke daftar",
             "required": "Nama paket dan rentang versi wajib diisi.",
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
-            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?"
+            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?",
+            "changeFailed": "Daftar plugin yang diizinkan tidak dapat diubah. Silakan coba lagi."
         }
     },
     "layout": {

@@ -15767,7 +15767,8 @@
             "submit": "Thêm vào danh sách",
             "required": "Cần có tên gói và khoảng phiên bản.",
             "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
-            "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?"
+            "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?",
+            "changeFailed": "Không thể thay đổi danh sách plugin được phép. Vui lòng thử lại."
         }
     },
     "layout": {

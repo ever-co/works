@@ -24,6 +24,7 @@
 
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
+import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 
 interface AllowlistEntry {
     id: string;
@@ -39,29 +40,13 @@ interface Props {
     readonly initial: ReadonlyArray<AllowlistEntry>;
 }
 
-async function postJson<T>(
-    method: 'POST' | 'PATCH' | 'DELETE',
-    url: string,
-    body?: unknown,
-): Promise<T> {
-    const res = await fetch(url, {
+function send(method: 'POST' | 'PATCH' | 'DELETE', url: string, body?: unknown): Promise<Response> {
+    return fetch(url, {
         method,
         headers: body ? { 'content-type': 'application/json' } : undefined,
         body: body ? JSON.stringify(body) : undefined,
         credentials: 'include',
     });
-    if (!res.ok) {
-        let message = `${method} ${url} failed with ${res.status}`;
-        try {
-            const j = (await res.json()) as { message?: string };
-            if (j?.message) message = j.message;
-        } catch {
-            /* body not JSON */
-        }
-        throw new Error(message);
-    }
-    if (res.status === 204) return undefined as never;
-    return (await res.json()) as T;
 }
 
 export function AllowlistManager({ initial }: Props) {
@@ -72,6 +57,26 @@ export function AllowlistManager({ initial }: Props) {
     const [source, setSource] = useState<'npm' | 'github-packages'>('npm');
     const [error, setError] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
+    const failedAnswerText = useFailedAnswerText();
+
+    /** Sends one change, then shows it in the list, or says why it was refused. */
+    function change(request: () => Promise<Response>, show: (answer: Response) => Promise<void>) {
+        const texts = { fallback: t('changeFailed') };
+        setError(null);
+        startTransition(async () => {
+            try {
+                const answer = await request();
+                if (answer.ok) {
+                    await show(answer);
+                    return;
+                }
+                const body: unknown = await answer.json().catch(() => null);
+                setError(failedAnswerText({ status: answer.status, body }, texts));
+            } catch (err) {
+                setError(failedAnswerText(answerOfThrownError(err), texts));
+            }
+        });
+    }
 
     function addEntry(e: React.FormEvent) {
         e.preventDefault();
@@ -80,60 +85,35 @@ export function AllowlistManager({ initial }: Props) {
             setError(t('required'));
             return;
         }
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const created = await postJson<AllowlistEntry>(
-                        'POST',
-                        '/api/admin/plugins/allowlist',
-                        {
-                            packageName,
-                            versionRange,
-                            source,
-                            enabled: true,
-                        },
-                    );
-                    setEntries((rows) => [created, ...rows]);
-                    setPackageName('');
-                    setVersionRange('');
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : String(err));
-                }
-            })();
-        });
+        const entry = { packageName, versionRange, source, enabled: true };
+        change(
+            () => send('POST', '/api/admin/plugins/allowlist', entry),
+            async (answer) => {
+                const created = (await answer.json()) as AllowlistEntry;
+                setEntries((rows) => [created, ...rows]);
+                setPackageName('');
+                setVersionRange('');
+            },
+        );
     }
 
     function toggleEnabled(row: AllowlistEntry) {
-        setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const next = await postJson<AllowlistEntry>(
-                        'PATCH',
-                        `/api/admin/plugins/allowlist/${row.id}`,
-                        { enabled: !row.enabled },
-                    );
-                    setEntries((rows) => rows.map((r) => (r.id === row.id ? next : r)));
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : String(err));
-                }
-            })();
-        });
+        change(
+            () =>
+                send('PATCH', `/api/admin/plugins/allowlist/${row.id}`, { enabled: !row.enabled }),
+            async (answer) => {
+                const next = (await answer.json()) as AllowlistEntry;
+                setEntries((rows) => rows.map((r) => (r.id === row.id ? next : r)));
+            },
+        );
     }
 
     function remove(row: AllowlistEntry) {
         if (!confirm(t('confirmRemove', { name: row.packageName }))) return;
-        setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    await postJson<void>('DELETE', `/api/admin/plugins/allowlist/${row.id}`);
-                    setEntries((rows) => rows.filter((r) => r.id !== row.id));
-                } catch (err) {
-                    setError(err instanceof Error ? err.message : String(err));
-                }
-            })();
-        });
+        change(
+            () => send('DELETE', `/api/admin/plugins/allowlist/${row.id}`),
+            async () => setEntries((rows) => rows.filter((r) => r.id !== row.id)),
+        );
     }
 
     return (
@@ -186,7 +166,10 @@ export function AllowlistManager({ initial }: Props) {
             </form>
 
             {error ? (
-                <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-700 dark:bg-red-900/30 dark:text-red-200">
+                <div
+                    role="alert"
+                    className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-700 dark:bg-red-900/30 dark:text-red-200"
+                >
                     {error}
                 </div>
             ) : null}

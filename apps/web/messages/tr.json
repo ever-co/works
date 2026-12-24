@@ -15767,7 +15767,8 @@
             "submit": "Listeye ekle",
             "required": "Paket adı ve sürüm aralığı zorunludur.",
             "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
-            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?"
+            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?",
+            "changeFailed": "İzin verilen eklentiler listesi değiştirilemedi. Lütfen yeniden deneyin."
         }
     },
     "layout": {

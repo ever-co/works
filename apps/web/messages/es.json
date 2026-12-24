@@ -15766,7 +15766,8 @@
             "submit": "Añadir a la lista",
             "required": "El nombre del paquete y el rango de versiones son obligatorios.",
             "empty": "La lista aún está vacía. Añade un paquete arriba.",
-            "confirmRemove": "¿Quitar «{name}» de la lista de complementos permitidos?"
+            "confirmRemove": "¿Quitar «{name}» de la lista de complementos permitidos?",
+            "changeFailed": "No se pudo cambiar la lista de complementos permitidos. Vuelve a intentarlo."
         }
     },
     "layout": {
