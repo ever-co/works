@@ -158,6 +158,25 @@ describe('an Organization that was created but could not be opened', () => {
         ).toBeInTheDocument();
         expect(openDashboard).not.toHaveBeenCalled();
     });
+
+    it.each([
+        ['org-create-submit', '/api/organizations', submitCreate],
+        ['register-company-submit', '/api/organizations/register-company', submitRegister],
+    ] as const)('is not created again under the same name (%s)', async (button, path, submit) => {
+        answerPosts({
+            [path]: () => json(ORGANIZATION, 201),
+            [SCOPE_PATH]: () => json({}, 503),
+        });
+        submit();
+        await screen.findByText(text('organizations.switcher.createdNotOpened'));
+        await waitFor(() => expect(screen.getByTestId(button)).toBeDisabled());
+
+        fireEvent.change(screen.getByDisplayValue('Nordlicht'), {
+            target: { value: 'Nordlicht Süd' },
+        });
+
+        await waitFor(() => expect(screen.getByTestId(button)).toBeEnabled());
+    });
 });
 
 describe('the button that creates an Organization', () => {

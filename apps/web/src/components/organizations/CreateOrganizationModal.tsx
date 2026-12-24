@@ -123,6 +123,8 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
     const [vision, setVision] = useState('');
     const [showVision, setShowVision] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
+    /** The name of an Organization that was created but not opened: it must not be created twice. */
+    const [createdName, setCreatedName] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
     const [slugStatus, setSlugStatus] = useState<SlugStatus>({ kind: 'idle' });
     const [createdOrg, setCreatedOrg] = useState<OrganizationResponse | null>(null);
@@ -139,6 +141,8 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
      */
     const wasFirstOrgRef = useRef(false);
 
+    const isCreated = createdName !== null && createdName === name.trim();
+    const canSubmit = name.trim().length > 0 && !isCreated;
     const slugPreview = useMemo(() => normalizeSlugPreview(name.trim()), [name]);
 
     // Reset state whenever the modal is closed so reopening starts fresh.
@@ -148,6 +152,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
             setVision('');
             setShowVision(false);
             setSubmitError(null);
+            setCreatedName(null);
             setSlugStatus({ kind: 'idle' });
             setCreatedOrg(null);
             setShowUpgradeDialog(false);
@@ -324,6 +329,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                         } catch (err) {
                             console.error('Failed to open the new Organization:', err);
                             setSubmitError(tSwitcher('createdNotOpened'));
+                            setCreatedName(trimmed);
                             return;
                         }
                         onOpenChange(false);
@@ -508,7 +514,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                             <Button
                                 onClick={handleSubmit}
                                 loading={pending}
-                                disabled={pending || name.trim().length === 0}
+                                disabled={pending || !canSubmit}
                                 data-testid="org-create-submit"
                             >
                                 {selectedTemplate ? t('templates.submitImport') : t('submit')}
