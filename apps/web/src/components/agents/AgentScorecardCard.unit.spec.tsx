@@ -57,6 +57,14 @@ describe('AgentScorecardCard: its numbers', () => {
     });
 
     it.each([
+        ['de', '1,234 / 4,5'],
+        ['en', '1.234 / 4.5'],
+    ])('shows them the way a %s page writes them', (locale, text) => {
+        openCard(locale);
+        expect(screen.getByTestId('scorecard-metric-rating')).toHaveTextContent(text);
+    });
+
+    it.each([
         ['de', '12,50', 12.5],
         ['de', '12.50', 12.5],
         ['de', '-2,5', -2.5],
