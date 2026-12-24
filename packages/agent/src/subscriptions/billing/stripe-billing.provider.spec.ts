@@ -2703,6 +2703,18 @@ describe('StripeBillingProvider — pay-as-you-go (billing spec §3.5)', () => {
         expect(client.subscriptions.create).not.toHaveBeenCalled();
     });
 
+    it('does not call the catalog price missing when the provider did not answer', async () => {
+        const noAnswer = new Stripe.errors.StripeConnectionError({ message: 'socket hang up' });
+        const { provider, client } = withPayg({
+            prices: { list: jest.fn().mockRejectedValue(noAnswer) },
+        });
+        await expect(provider.createMeteredSubscription(request)).rejects.toMatchObject({
+            name: 'BillingProviderError',
+            code: 'no-answer',
+        });
+        expect(client.subscriptions.create).not.toHaveBeenCalled();
+    });
+
     it('cancels the usage subscription IMMEDIATELY and invoices accrued usage now', async () => {
         const { provider, client } = withPayg();
         const snapshot = await provider.cancelMeteredSubscriptionNow({
@@ -3045,18 +3057,27 @@ describe('StripeBillingProvider — seats (billing spec §3.6)', () => {
 
     it('refuses rather than inventing a seat price the account does not have', async () => {
         const { provider, client } = withSeatPrice(null);
+        const change = {
+            subscriptionId: 'sub_plan',
+            seatLookupKeys: {
+                monthly: 'ever_works_cloud_pro_seat_monthly',
+                annual: 'ever_works_cloud_pro_seat_annual',
+            },
+            seatItemId: null,
+            quantity: 3,
+        };
         client.prices.list.mockResolvedValue({ data: [] });
-        await expect(
-            provider.updateSeatQuantity({
-                subscriptionId: 'sub_plan',
-                seatLookupKeys: {
-                    monthly: 'ever_works_cloud_pro_seat_monthly',
-                    annual: 'ever_works_cloud_pro_seat_annual',
-                },
-                seatItemId: null,
-                quantity: 3,
-            }),
-        ).rejects.toMatchObject({ name: 'BillingProviderError', code: 'seat-price-missing' });
+        await expect(provider.updateSeatQuantity(change)).rejects.toMatchObject({
+            name: 'BillingProviderError',
+            code: 'seat-price-missing',
+        });
+
+        const noAnswer = new Stripe.errors.StripeConnectionError({ message: 'socket hang up' });
+        client.prices.list.mockRejectedValue(noAnswer);
+        await expect(provider.updateSeatQuantity(change)).rejects.toMatchObject({
+            name: 'BillingProviderError',
+            code: 'no-answer',
+        });
         expect(client.subscriptionItems.create).not.toHaveBeenCalled();
     });
 

@@ -512,10 +512,16 @@ export class StripeBillingProvider extends BillingProvider {
      * changes, the sync script moves the lookup_key onto a NEW price
      * (`transfer_lookup_key`), so a long-lived process could hold a stale id — which is exactly the
      * behaviour we want for in-flight checkouts, and is corrected on the next deploy.
+     *
+     * A lookup that failed answers `null` too. `failures` collects the error, for a caller without
+     * an inline price that has to say why it stops.
      */
     private readonly priceIdByLookupKey = new Map<string, string | null>();
 
-    private async resolvePriceId(lookupKey: string | null | undefined): Promise<string | null> {
+    private async resolvePriceId(
+        lookupKey: string | null | undefined,
+        failures: unknown[] = [],
+    ): Promise<string | null> {
         if (!nonEmpty(lookupKey)) return null;
         const key = lookupKey as string;
 
@@ -528,6 +534,7 @@ export class StripeBillingProvider extends BillingProvider {
             const found = await stripe.prices.list({ lookup_keys: [key], active: true, limit: 1 });
             resolved = found.data[0]?.id ?? null;
         } catch (error) {
+            failures.push(error);
             // A lookup failure must not take a purchase down — fall back to the inline price.
             this.logger.warn(
                 `Could not resolve Stripe price for lookup_key "${key}"; falling back to an inline price`,
@@ -1003,12 +1010,13 @@ export class StripeBillingProvider extends BillingProvider {
         request: MeteredSubscriptionRequest,
     ): Promise<BillingSubscriptionSnapshot> {
         const stripe = this.requireClient();
-        const priceId = await this.resolvePriceId(request.lookupKey);
+        const failures: unknown[] = [];
+        const priceId = await this.resolvePriceId(request.lookupKey, failures);
         if (!priceId) {
             throw new BillingProviderError(
                 `Pay-as-you-go price "${request.lookupKey}" is not available in this Stripe account. ` +
                     'Run scripts/stripe-sync-catalog.mjs to publish the catalog (meter + metered price).',
-                'payg-price-missing',
+                billingProviderFailureOf(failures[0]) ?? 'payg-price-missing',
             );
         }
         const subscription = await stripe.subscriptions.create(
@@ -1104,12 +1112,13 @@ export class StripeBillingProvider extends BillingProvider {
             );
         }
         const seatLookupKey = request.seatLookupKeys[interval];
-        const seatPriceId = await this.resolvePriceId(seatLookupKey);
+        const failures: unknown[] = [];
+        const seatPriceId = await this.resolvePriceId(seatLookupKey, failures);
         if (!seatPriceId) {
             throw new BillingProviderError(
                 `Seat price "${seatLookupKey}" is not available in this Stripe account. ` +
                     'Run scripts/stripe-sync-catalog.mjs to publish the catalog.',
-                'seat-price-missing',
+                billingProviderFailureOf(failures[0]) ?? 'seat-price-missing',
             );
         }
         await stripe.subscriptionItems.create({
@@ -1727,15 +1736,6 @@ function isStripeResourceMissing(error: unknown): boolean {
     );
 }
 
-/** The two fields we log from a Stripe error. Never the error object: it can echo request params. */
-function stripeErrorShape(error: unknown): { type?: string; code?: string } {
-    const candidate = error as { type?: unknown; code?: unknown } | null | undefined;
-    return {
-        type: typeof candidate?.type === 'string' ? candidate.type : undefined,
-        code: typeof candidate?.code === 'string' ? candidate.code : undefined,
-    };
-}
-
 /**
  * Null when the error does not come from the provider's API. A lost connection carries no status,
  * and a fault on the provider's side (5xx) says nothing about the change either.
@@ -1748,6 +1748,15 @@ export function billingProviderFailureOf(error: unknown): BillingProviderFailure
     const isRefusal = typeof statusCode === 'number' && statusCode < 500;
     if (isRefusal) return BILLING_PROVIDER_ERROR_CODES.REFUSED;
     return BILLING_PROVIDER_ERROR_CODES.NO_ANSWER;
+}
+
+/** The two fields we log from a Stripe error. Never the error object: it can echo request params. */
+function stripeErrorShape(error: unknown): { type?: string; code?: string } {
+    const candidate = error as { type?: unknown; code?: unknown } | null | undefined;
+    return {
+        type: typeof candidate?.type === 'string' ? candidate.type : undefined,
+        code: typeof candidate?.code === 'string' ? candidate.code : undefined,
+    };
 }
 
 /**
