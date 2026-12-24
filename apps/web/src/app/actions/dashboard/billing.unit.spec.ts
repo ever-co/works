@@ -207,6 +207,19 @@ describe('a failed billing action', () => {
         },
     );
 
+    it.each(ACTIONS)(
+        '$name says so too when the lost connection comes as an unexpected error of the API',
+        async ({ name, api, run }) => {
+            const code = 'billing_provider_no_answer';
+            const cause = new ApiResponseError('Internal server error', 500, code);
+            const text500 = 'Auf dem Server ist ein Fehler aufgetreten.';
+            api.mockRejectedValue(new ApiResponseError(text500, 500, code, undefined, { cause }));
+
+            const text = OPENS_A_PAGE.has(name) ? 'nothingChanged' : 'mayHaveChanged';
+            expect((await run()).error).toBe(rawText('de', `${BILLING}.noAnswer.${text}`));
+        },
+    );
+
     it.each([
         ['billing_provider_refused', 409, 'currentPlan.cancelError'],
         ['billing_provider_error', 409, 'currentPlan.cancelError'],

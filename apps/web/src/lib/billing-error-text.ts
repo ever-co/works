@@ -87,12 +87,13 @@ export async function billingErrorText(
 
     const t = await getTranslations('dashboard.settings.billing');
     if (!(error instanceof ApiResponseError)) return t(failure);
-    if (hasNoReason(error)) return error.message;
 
     if (error.code === PROVIDER_NO_ANSWER) {
         if (changesNothing) return t('noAnswer.nothingChanged');
         return t('noAnswer.mayHaveChanged');
     }
+    if (hasNoReason(error)) return error.message;
+
     const refusal = refusalOf(error, refusals);
     if (!refusal) return t(failure);
     return t(`refusals.${refusal}`);
