@@ -31,12 +31,6 @@ const SAFE_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
 /** Where a content-kind Work keeps its site copy (see `generators/site-content`). */
 export const SITE_CONTENT_FILE = 'site.yml';
 
-/**
- * The real, link-free form of `target`: the real path of its deepest existing
- * ancestor with the not-yet-existing tail appended. Answers `null` when a
- * dangling link sits on the way, because creating a file through it would
- * land wherever the link points.
- */
 function hasArticle(text: string | undefined): text is string {
     if (typeof text !== 'string') {
         return false;
@@ -44,6 +38,12 @@ function hasArticle(text: string | undefined): text is string {
     return text.trim().length > 0;
 }
 
+/**
+ * The real, link-free form of `target`: the real path of its deepest existing
+ * ancestor with the not-yet-existing tail appended. Answers `null` when a
+ * dangling link sits on the way, because creating a file through it would
+ * land wherever the link points.
+ */
 async function realPathOf(target: string): Promise<string | null> {
     let probe = path.resolve(target);
     const tail: string[] = [];
