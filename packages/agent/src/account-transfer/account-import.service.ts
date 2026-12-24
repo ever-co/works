@@ -20,6 +20,10 @@ import {
     isRepositoryNotFoundError,
 } from '../utils/git-repository.utils';
 import { cloneFreshRepository } from '../utils/fresh-repository-clone.utils';
+import {
+    recordCreatedContentRepository,
+    recordsCreatedContentRepository,
+} from '../works/content-repository-ownership';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { UserPluginEntity } from '../plugins/entities/user-plugin.entity';
 import type {
@@ -1413,7 +1417,9 @@ export class AccountImportService {
 
     /**
      * Creates the Work's data repository under the person's Git account, points the Work at it
-     * and clones it. A repository of that name that already exists there is never written into.
+     * and clones it. A repository of that name that already exists there is never written into,
+     * unless the Work records that an earlier import of its own made it: that import broke off
+     * before the content arrived, and this one goes on in it.
      */
     private async createDataRepository(
         work: any,
@@ -1449,7 +1455,22 @@ export class AccountImportService {
             );
             return null;
         }
-        if (!wasCreatedNow(answered)) {
+        await recordCreatedContentRepository({
+            work,
+            role: 'data',
+            repository: answered,
+            store: async (record) => {
+                await this.workRepository.update(work.id, record);
+            },
+            warn: (message) => this.logger.warn(message),
+        });
+        const isCreatedNow = wasCreatedNow(answered);
+        const isOwnEarlierRepository = recordsCreatedContentRepository(
+            work,
+            'data',
+            answered.fullName,
+        );
+        if (!isCreatedNow && !isOwnEarlierRepository) {
             leaveContentOut(
                 result,
                 slug,
@@ -1467,8 +1488,12 @@ export class AccountImportService {
             repo,
             'Data repository',
         );
-        this.logger.log(`Created data repository ${created.fullName} for imported work "${slug}"`);
-        (result.createdRepositories ??= []).push(created.fullName);
+        if (isCreatedNow) {
+            this.logger.log(
+                `Created data repository ${created.fullName} for imported work "${slug}"`,
+            );
+            (result.createdRepositories ??= []).push(created.fullName);
+        }
         await this.pointWorkAtOwner(work, created.owner);
         return cloneFreshRepository(
             this.gitFacade,
