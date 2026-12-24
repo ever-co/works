@@ -1,15 +1,7 @@
 /**
- * Dollars ⇄ cents for the Agent spending cap input. Pure, so they are
+ * Dollars → cents for the Agent spending cap input. Pure, so it is
  * unit-tested without React.
  */
-
-/** Cents → `"50.00"`; no cap → an empty field. */
-export function capCentsToInput(cents: number | null): string {
-    if (cents === null || !Number.isFinite(cents)) {
-        return '';
-    }
-    return (cents / 100).toFixed(2);
-}
 
 /**
  * `"50.00"` → 5000 cents. `null` for a value the form must not send: empty,

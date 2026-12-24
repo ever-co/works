@@ -28,6 +28,7 @@ import { useTranslations } from 'next-intl';
 import { Select } from '@/components/ui/select';
 import { getGitProviderOrganizations } from '@/app/actions/dashboard/organizations';
 import { getUserRepositories } from '@/app/actions/dashboard/works';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 const PROVIDER_ID = 'github';
 
@@ -142,12 +143,14 @@ export function GithubOwnerWidget({ value, onChange }: BaseWidgetProps) {
  */
 export function GithubRepoWidget({ value, onChange, siblings }: BaseWidgetProps) {
     const t = useTranslations('dashboard.plugins.settingsField');
+    const tUi = useTranslations('common.ui');
     const owner = useMemo(() => {
         const v = siblings?.get('owner');
         return typeof v === 'string' && v.length > 0 ? v : null;
     }, [siblings]);
     const [repos, setRepos] = useState<Repo[]>([]);
     const [loading, setLoading] = useState(false);
+    /** Empty when the failure came without a text of its own. */
     const [error, setError] = useState<string | null>(null);
     const cache = useRef<Map<string, Repo[]>>(new Map());
     const lastOwnerRef = useRef<string | null>(null);
@@ -168,7 +171,7 @@ export function GithubRepoWidget({ value, onChange, siblings }: BaseWidgetProps)
                 perPage: 50,
             });
             if (!result.success || !result.data) {
-                setError(result.error ?? 'Failed to load repos');
+                setError(result.error ?? '');
                 setRepos([]);
                 return;
             }
@@ -176,7 +179,7 @@ export function GithubRepoWidget({ value, onChange, siblings }: BaseWidgetProps)
             cache.current.set(forOwner, list);
             setRepos(list);
         } catch (err) {
-            setError(err instanceof Error ? err.message : String(err));
+            setError(readableErrorMessage(err, ''));
         } finally {
             setLoading(false);
         }
@@ -207,8 +210,8 @@ export function GithubRepoWidget({ value, onChange, siblings }: BaseWidgetProps)
         );
     }
 
-    if (error) {
-        return <div className="text-xs text-warning">{error}</div>;
+    if (error !== null) {
+        return <div className="text-xs text-warning">{error || tUi('listLoadFailed')}</div>;
     }
 
     return (

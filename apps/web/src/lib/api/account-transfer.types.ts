@@ -58,6 +58,12 @@ export interface ImportPreview {
     agentCount?: number;
     skillCount?: number;
     taskCount?: number;
+    /**
+     * How many of those Agents and Skills applying the file will skip. Present only when the
+     * API could count them.
+     */
+    agentsSkipped?: number;
+    skillsSkipped?: number;
 }
 
 export interface ConflictResolution {

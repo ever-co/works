@@ -40,6 +40,8 @@ describeAreaStrings({
         'checkouts.gitLine.behind',
         'nav.label',
         'overview.computers.noValue',
+        'overview.needsALook.messages.waitingAsks',
+        'overview.needsALook.messages.agentCauses.together',
         'history.metrics.cpu',
         'commands.composer.placeholder',
         'commands.card.done',

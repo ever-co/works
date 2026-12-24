@@ -106,6 +106,11 @@ function scheduleRefusal(cadence: string | null): ScheduleRefusal | null {
     return null;
 }
 
+/** The slug an imported Agent takes: the one its name gives, else the one it was exported with. */
+function importSlugOf(envelope: AgentExportEnvelope): string {
+    return slugifyText(envelope.identity.name) || envelope.identity.slug;
+}
+
 /** When an Agent on `cadence` runs next, counted from now, as a save sets it. */
 function nextRunOf(cadence: string | null): Date | null {
     if (!isScheduledCadence(cadence)) {
@@ -384,6 +389,25 @@ export class AgentExportService {
         return envelope;
     }
 
+    /**
+     * Whether importing the envelope in skip mode would be skipped: this account already has an
+     * Agent with the slug it takes, in the scope it carries. The preview of an account import
+     * counts these. An envelope the import refuses is not counted: it ends as an error instead.
+     */
+    async isImportSlugTaken(userId: string, envelope: AgentExportEnvelope): Promise<boolean> {
+        try {
+            this.assertValidEnvelope(envelope);
+        } catch {
+            return false;
+        }
+        const conflict = await this.agents.findByUserIdAndSlug(
+            userId,
+            envelope.identity.scope,
+            importSlugOf(envelope),
+        );
+        return conflict !== null;
+    }
+
     async importOne(
         userId: string,
         envelope: AgentExportEnvelope,
@@ -458,7 +482,7 @@ export class AgentExportService {
             }
         }
 
-        const originalSlug = slugifyText(envelope.identity.name) || envelope.identity.slug;
+        const originalSlug = importSlugOf(envelope);
         const mode = options.onConflict ?? 'rename';
 
         const conflict = await this.agents.findByUserIdAndSlug(

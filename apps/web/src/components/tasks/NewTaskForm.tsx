@@ -518,7 +518,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                                 <p className="text-[11px] font-medium text-text-secondary dark:text-text-secondary-dark mb-1">
                                     {t('willCreate', { steps: selectedTemplate.steps.length })}
                                 </p>
-                                <ol className="list-decimal pl-4 space-y-0.5">
+                                <ol className="list-decimal ps-4 space-y-0.5">
                                     {selectedTemplate.steps.map((step) => (
                                         <li
                                             key={step.id}
@@ -526,7 +526,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                                         >
                                             {step.title}
                                             {step.requiresApproval && (
-                                                <span className="ml-1.5 text-[10px] uppercase tracking-wide text-warning">
+                                                <span className="ms-1.5 text-[10px] uppercase tracking-wide text-warning">
                                                     {t('stepApproval')}
                                                 </span>
                                             )}

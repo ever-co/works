@@ -15,6 +15,7 @@ import { UserSyncConfig } from './entities/user-sync-config.entity';
 import { UserSyncConfigRepository } from './repositories/user-sync-config.repository';
 import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.service';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
+import { AccountImportSkipCounter } from './account-import-skips';
 import { AgentsModule } from '../agents/agents.module';
 import { SkillsModule } from '../skills/skills.module';
 import { TasksDomainModule } from '../tasks-domain/tasks.module';
@@ -48,6 +49,7 @@ import { WorkspaceBackupService } from './backup/workspace-backup.service';
         WorkPluginRepository,
         AgentsSkillsTasksExportService,
         AgentsSkillsTasksImportService,
+        AccountImportSkipCounter,
         // AW-22 Workspace backup — the complete, dated archive that sits
         // ALONGSIDE the export/import/config-repo-sync path above, which is
         // untouched. Both surfaces stay: the JSON export is a small,

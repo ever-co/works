@@ -22,5 +22,5 @@ describeAreaStrings({
         scopeMission: ['de', 'fr'],
         status: ['de', 'id', 'nl', 'pl', 'pt'],
     },
-    leafCount: 87,
+    leafCount: 88,
 });

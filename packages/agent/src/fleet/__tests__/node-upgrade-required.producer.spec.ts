@@ -49,6 +49,15 @@ describe('node-upgrade-required producer', () => {
                 kind: 'node-upgrade-required',
                 title: 'build-02 runs ever-works-node 0.2.1; this deployment needs 0.3.0 or newer. It takes no work until it is upgraded.',
                 detail: `On build-02, run: ${FLEET_NODE_UPGRADE_COMMAND} — then restart the node service.`,
+                message: {
+                    code: 'upgrade-required',
+                    facts: {
+                        name: 'build-02',
+                        version: '0.2.1',
+                        minVersion: '0.3.0',
+                        command: FLEET_NODE_UPGRADE_COMMAND,
+                    },
+                },
                 action: { label: 'Show command', route: computerSettingsRoute('n2') },
                 since: RECENT_BEAT,
             },

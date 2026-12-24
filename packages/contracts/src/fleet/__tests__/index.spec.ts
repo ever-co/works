@@ -443,7 +443,14 @@ const NEEDS_A_LOOK_EXPORTS = [
 	'NEEDS_A_LOOK_PARTIAL_HEADER',
 	'isNeedsALookRoute',
 	'normalizeNeedsALookItem',
-	'sortNeedsALook'
+	'sortNeedsALook',
+	'NEEDS_A_LOOK_MAX_FACT_LENGTH',
+	'NEEDS_A_LOOK_MAX_FACT_NAMES',
+	'RUN_FAILED_CAUSES',
+	'AGENT_NOT_READY_NEXT',
+	'JOB_WITHOUT_RUNNER_REASONS',
+	'isNeedsALookMessageCode',
+	'normalizeNeedsALookMessage'
 ] as const;
 
 // Fleet node link (FL-02) — `fleet-link.types.ts` and `fleet-link.codec.ts`,
@@ -1949,6 +1956,8 @@ const FUNCTION_EXPORTS = [
 	'isNeedsALookRoute',
 	'normalizeNeedsALookItem',
 	'sortNeedsALook',
+	'isNeedsALookMessageCode',
+	'normalizeNeedsALookMessage',
 	'fleetLinkVerbConsent',
 	'fleetLinkChannelOpenConsent',
 	'isFleetLinkFrameKind',
@@ -2419,7 +2428,7 @@ describe('fleet barrel', () => {
 		expect(typeof bag[name]).toBe('function');
 	});
 
-	it('exposes exactly these 1470 runtime symbols', () => {
+	it('exposes exactly these 1477 runtime symbols', () => {
 		// Regression guard in BOTH directions: an `export *` line deleted from
 		// index.ts fails here, and a NEW runtime export added without a spec
 		// also fails here — which forces the author back to cover it.
@@ -2536,8 +2545,10 @@ describe('fleet barrel', () => {
 		// `local-ai-completions` tag in `fleet-jobs.types.ts` (existing module).
 		// → +5 with the shell-commands tag (control 18): `fleet-shell-commands.types.ts`,
 		// a NEW module, one row below.
+		// → +7 with the facts of a "Needs a look" sentence:
+		// `fleet-needs-a-look-message.types.ts`, a NEW module, one row below.
 		expect(Object.keys(fleet)).toHaveLength(
-			1175 + 37 + 5 + 1 + 2 + 52 + 11 + 4 + 70 + 5 + 23 + 16 + 26 + 8 + 30 + 5
+			1175 + 37 + 5 + 1 + 2 + 52 + 11 + 4 + 70 + 5 + 23 + 16 + 26 + 8 + 30 + 5 + 7
 		);
 	});
 
@@ -2559,6 +2570,7 @@ describe('fleet barrel', () => {
 		['fleet-node-health.types.js', 'COMPUTER_STATES'],
 		['fleet-access.types.js', 'FLEET_ACTION_FAMILIES'],
 		['fleet-needs-a-look.types.js', 'NEEDS_A_LOOK_KINDS'],
+		['fleet-needs-a-look-message.types.js', 'normalizeNeedsALookMessage'],
 		['fleet-link.types.js', 'FLEET_LINK_FAMILIES'],
 		['fleet-link.codec.js', 'encodeFleetLinkFrame'],
 		['fleet-operations.types.js', 'FLEET_OPERATION_STATES'],

@@ -6,6 +6,7 @@ import { SkillRepository } from '../database/repositories/skill.repository';
 import { SkillBindingRepository } from '../database/repositories/skill-binding.repository';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import { TaskRepository } from '../database/repositories/task.repository';
+import { UserRepository } from '../database/repositories/user.repository';
 import type { TaskChatMessage } from '../entities/task-chat-message.entity';
 import {
     TaskAssigneeRepository,
@@ -13,6 +14,7 @@ import {
     TaskApproverRepository,
     TaskChatMessageRepository,
 } from '../database/repositories/task-side.repositories';
+import { ChatAuthorNames } from '../tasks-domain/task-chat-author-names';
 import {
     type AccountExportV2Tail,
     type AgentsSkillsTasksExportOptions,
@@ -20,6 +22,7 @@ import {
     type ExportedSkill,
     type ExportedSkillBinding,
     type ExportedTask,
+    type ExportedTaskChatMessage,
 } from './agents-skills-tasks-types';
 
 /**
@@ -53,6 +56,9 @@ export class AgentsSkillsTasksExportService {
         // positional constructor calls (unit tests) keep working; unbound
         // → skills export exactly as before, without `files`.
         @Optional() private readonly skillFiles?: SkillFileRepository,
+        // Names the authors of exported chat messages. Trailing + @Optional() for the same
+        // reason; unbound, the messages of people go without a name.
+        @Optional() private readonly users?: UserRepository,
     ) {}
 
     async exportTail(
@@ -154,6 +160,7 @@ export class AgentsSkillsTasksExportService {
         const idToSlug = new Map<string, string>();
         for (const t of rows) idToSlug.set(t.id, t.slug);
 
+        const authorNames = this.chatAuthorNames();
         const out: ExportedTask[] = [];
         for (const task of rows) {
             const [a, r, ap] = await Promise.all([
@@ -213,12 +220,7 @@ export class AgentsSkillsTasksExportService {
                 createdAt: task.createdAt.toISOString(),
                 startedAt: task.startedAt?.toISOString() ?? null,
                 completedAt: task.completedAt?.toISOString() ?? null,
-                chat: chat?.messages.map((m) => ({
-                    authorType: m.authorType,
-                    authorIdentifier: m.authorId,
-                    body: m.body,
-                    createdAt: m.createdAt.toISOString(),
-                })),
+                chat: await exportedMessages(chat, authorNames),
                 ...leftOutField(chat),
             });
         }
@@ -245,6 +247,48 @@ export class AgentsSkillsTasksExportService {
         const total = await this.chat.countByTaskId(taskId).catch(() => messages.length);
         return { messages, leftOut: Math.max(0, total - messages.length) };
     }
+
+    /** The names of chat authors for one export, each author read once. */
+    private chatAuthorNames(): ChatAuthorNames {
+        const users = this.users;
+        return new ChatAuthorNames({
+            findUser: async (id) => {
+                if (!users) {
+                    return null;
+                }
+                return users.findById(id);
+            },
+            findAgent: (id) => this.agents.findById(id),
+        });
+    }
+}
+
+/**
+ * A Task's chat messages as the file holds them, each with its author's name when the app
+ * has one to show: the exporting person reads all of them on the Task page already.
+ */
+async function exportedMessages(
+    chat: ExportedChat | undefined,
+    authorNames: ChatAuthorNames,
+): Promise<ExportedTaskChatMessage[] | undefined> {
+    if (!chat) {
+        return undefined;
+    }
+    const messages: ExportedTaskChatMessage[] = [];
+    for (const m of chat.messages) {
+        const message: ExportedTaskChatMessage = {
+            authorType: m.authorType,
+            authorIdentifier: m.authorId,
+            body: m.body,
+            createdAt: m.createdAt.toISOString(),
+        };
+        const authorName = await authorNames.nameOf(m.authorType, m.authorId);
+        if (authorName) {
+            message.authorName = authorName;
+        }
+        messages.push(message);
+    }
+    return messages;
 }
 
 /** How many chat messages of one Task an export writes: the newest ones. */

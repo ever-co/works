@@ -980,6 +980,10 @@ select:-webkit-autofill:focus {
     color: var(--color-text-muted);
 }
 
+[dir='rtl'] .ew-markdown-field-rich .tiptap p.is-editor-empty:first-child::before {
+    float: right;
+}
+
 /* Its tables (`markdown-table.ts`): a wide one scrolls inside the field, and a
    selection of cells shows. */
 .ew-markdown-field-rich .tiptap .tableWrapper {

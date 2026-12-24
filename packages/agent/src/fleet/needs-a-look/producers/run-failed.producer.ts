@@ -1,5 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import type { FleetNodeView, NeedsALookItem } from '@ever-works/contracts';
+import {
+    RUN_FAILED_CAUSES,
+    type FleetNodeView,
+    type NeedsALookItem,
+    type RunFailedCause,
+} from '@ever-works/contracts';
 import { FleetJobRepository, type FleetJobOutcome } from '../../fleet-job.repository';
 import type { NeedsALookContext, NeedsALookProducer } from '../needs-a-look.producer';
 import { computerRoute, reportingNodes } from './health-producer.shared';
@@ -25,7 +30,7 @@ export const RUN_FAILED_WINDOW_MS = 24 * 60 * 60 * 1000;
  * item. A value this list does not know (an older or newer node, `unknown`,
  * `cancelled`) gives the generic sentence.
  */
-const PROVISION_CAUSE_PHRASES: Readonly<Record<string, string>> = {
+const PROVISION_CAUSE_PHRASES: Readonly<Record<RunFailedCause, string>> = {
     'disk-full': "the computer's disk is full",
     network: 'the network failed while fetching the repository',
     'auth-refused': 'the repository refused the credential',
@@ -40,12 +45,14 @@ const CAUSE_SUFFIX = /\(cause: ([a-z-]{1,40})\)\s*$/;
 
 /** The plain-language cause of a failed run's message, when the node classified one. */
 export function runFailureCausePhrase(error: string | null | undefined): string | null {
-    if (typeof error !== 'string') return null;
+    const cause = runFailureCause(error);
+    return cause ? PROVISION_CAUSE_PHRASES[cause] : null;
+}
+
+function runFailureCause(error: string | null | undefined): RunFailedCause | undefined {
+    if (typeof error !== 'string') return undefined;
     const match = CAUSE_SUFFIX.exec(error);
-    if (!match) return null;
-    return Object.prototype.hasOwnProperty.call(PROVISION_CAUSE_PHRASES, match[1])
-        ? PROVISION_CAUSE_PHRASES[match[1]]
-        : null;
+    return RUN_FAILED_CAUSES.find((cause) => cause === match?.[1]);
 }
 
 function toIso(value: Date | string | null | undefined): string | null {
@@ -117,6 +124,15 @@ export function runFailedItems(
             detail: cause
                 ? `The latest could not start: ${cause}. The computer's job history has the full message.`
                 : "The computer could not carry it out. The computer's job history has the message.",
+            message: {
+                code: 'runs-failed',
+                facts: {
+                    name,
+                    count: streak,
+                    more: streak >= RUN_FAILED_RECENT_RUNS,
+                    cause: runFailureCause(counted[0].error),
+                },
+            },
             action: { label: 'Open', route: jobHistoryRoute(node) },
             // The first failure of the streak: stable from one read to the next.
             since: toIso(counted[streak - 1].completedAt)!,

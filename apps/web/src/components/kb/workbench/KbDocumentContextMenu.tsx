@@ -394,7 +394,8 @@ export function KbDocumentContextMenu({
             );
             setPending(false);
             if (!res.ok) {
-                setError(`HTTP ${res.status}`);
+                console.error(`Failed to duplicate the document: HTTP ${res.status}`);
+                setError(tMenu('duplicateFailed'));
                 return;
             }
             const data = (await res.json()) as { id: string; path: string };
@@ -402,10 +403,11 @@ export function KbDocumentContextMenu({
             router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${data.path}`);
             closeMenu();
         } catch (err) {
+            console.error('Failed to duplicate the document:', err);
             setPending(false);
-            setError(err instanceof Error ? err.message : 'Duplicate failed');
+            setError(tMenu('duplicateFailed'));
         }
-    }, [workId, document.id, document.path, router, closeMenu]);
+    }, [workId, document.id, document.path, router, closeMenu, tMenu]);
 
     const onDelete = useCallback(async () => {
         setPending(true);
@@ -489,11 +491,11 @@ export function KbDocumentContextMenu({
                     await navigator.clipboard.writeText(text);
                 }
                 closeMenu();
-            } catch (err) {
-                setError(err instanceof Error ? err.message : 'Clipboard failed');
+            } catch {
+                setError(tMenu('copyFailed'));
             }
         },
-        [clipboardWrite, closeMenu],
+        [clipboardWrite, closeMenu, tMenu],
     );
 
     const onCopyPath = useCallback(() => {

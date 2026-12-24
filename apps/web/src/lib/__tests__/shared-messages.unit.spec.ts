@@ -11,7 +11,7 @@ describeAreaStrings({
     sameAsEnglishIn: {
         'ui.no': ['es', 'it'],
         'visibility.public': ['fr'],
-        'footer.build': ['de', 'id', 'it', 'nl'],
+        'footer.build': ['de', 'fr', 'id', 'it', 'nl'],
         'footer.web': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
         'markdown.modeLabel': ['es', 'id', 'it', 'nl', 'pt'],
         'markdown.toolbar.link': ['de', 'it', 'nl', 'pl', 'pt'],

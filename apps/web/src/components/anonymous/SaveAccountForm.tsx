@@ -215,7 +215,7 @@ export function SaveAccountForm({
                         ))}
                     </ul>
                     {moreWorks > 0 && (
-                        <p className="mt-1 pl-6 text-xs text-text-muted dark:text-text-muted-dark">
+                        <p className="mt-1 ps-6 text-xs text-text-muted dark:text-text-muted-dark">
                             {t('worksMore', { count: moreWorks })}
                         </p>
                     )}

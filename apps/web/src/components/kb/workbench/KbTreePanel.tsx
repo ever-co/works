@@ -98,7 +98,8 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
     const [tab, setTab] = useState<Tab>('kb');
     const [documents, setDocuments] = useState<KbDocumentDto[]>([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const tUi = useTranslations('common.ui');
+    const [loadFailed, setLoadFailed] = useState(false);
     // Memory facets — filter state. Every one of these is applied
     // SERVER-side (they become query params below), not by filtering the
     // already-fetched array: the tree is paginated upstream, so a
@@ -135,7 +136,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
     useEffect(() => {
         let cancelled = false;
         setLoading(true);
-        setError(null);
+        setLoadFailed(false);
         // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
         fetch(`/api/works/${encodeURIComponent(workId)}/kb/documents${filterQuery}`, {
             cache: 'no-store',
@@ -150,7 +151,8 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
             })
             .catch((err: unknown) => {
                 if (cancelled) return;
-                setError(err instanceof Error ? err.message : 'Failed to load');
+                console.error('Failed to load the Knowledge Base documents:', err);
+                setLoadFailed(true);
             })
             .finally(() => {
                 if (cancelled) return;
@@ -234,7 +236,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                     data-testid="kb-workbench-review-link"
                     aria-label={t('review.navAria', { count: proposedCount })}
                     className={cn(
-                        'ml-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors',
+                        'ms-auto inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors',
                         proposedCount > 0
                             ? 'text-amber-700 hover:bg-amber-500/10 dark:text-amber-300'
                             : 'text-text-muted hover:bg-card-hover hover:text-text dark:text-text-muted-dark/70 dark:hover:bg-card-primary-dark/40',
@@ -301,13 +303,15 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                     <KbTab
                         workId={workId}
                         loading={loading}
-                        error={error}
+                        failed={loadFailed}
                         grouped={grouped}
                         emptyLabel={filtersActive ? t('facets.noMatches') : t('panes.tree.empty')}
                         currentDocPath={currentDocPath ?? null}
                         activeClass={activeClass}
                         onDocumentRenamed={onDocumentRenamed}
                         labels={{
+                            list: t('title'),
+                            failed: tUi('listLoadFailed'),
                             empty: t('panes.tree.empty'),
                             classLabel: (cls: KbDocumentClass) => t(`classes.${cls}`),
                             statusLabel: (status: KbDocumentStatus) => t(`status.${status}`),
@@ -327,7 +331,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
 interface KbTabProps {
     workId: string;
     loading: boolean;
-    error: string | null;
+    failed: boolean;
     grouped: Map<KbDocumentClass, KbDocumentDto[]>;
     /**
      * Memory facets — "nothing here" and "nothing MATCHES" are different
@@ -340,6 +344,8 @@ interface KbTabProps {
     /** A document of the tree was renamed (moved to `next.path`). */
     onDocumentRenamed: (previousPath: string, next: KbDocumentDto) => void;
     labels: {
+        list: string;
+        failed: string;
         empty: string;
         classLabel: (cls: KbDocumentClass) => string;
         statusLabel: (status: KbDocumentStatus) => string;
@@ -350,7 +356,7 @@ interface KbTabProps {
 function KbTab({
     workId,
     loading,
-    error,
+    failed,
     grouped,
     emptyLabel,
     currentDocPath,
@@ -368,13 +374,13 @@ function KbTab({
             </p>
         );
     }
-    if (error) {
+    if (failed) {
         return (
             <p
                 data-testid="kb-workbench-tree-error"
                 className="px-2 py-1 text-xs text-red-600 dark:text-red-400"
             >
-                {error}
+                {labels.failed}
             </p>
         );
     }
@@ -390,7 +396,7 @@ function KbTab({
     }
 
     return (
-        <nav aria-label="Knowledge Base" className="flex flex-col gap-1">
+        <nav aria-label={labels.list} className="flex flex-col gap-1">
             {KB_DOCUMENT_CLASSES.map((cls) => {
                 const docs = grouped.get(cls);
                 if (!docs || docs.length === 0) return null;
@@ -463,7 +469,7 @@ function KbTreeGroup({
                 <span className="ms-auto text-text-muted/60">({docs.length})</span>
             </button>
             {open ? (
-                <ul className="ml-2 flex flex-col gap-0.5 border-l border-border/60 pl-2 dark:border-border-dark/60">
+                <ul className="ms-2 flex flex-col gap-0.5 border-s border-border/60 ps-2 dark:border-border-dark/60">
                     {docs.map((doc) => {
                         const isActive = currentDocPath === doc.path;
                         return (
@@ -689,7 +695,7 @@ function KbFacetBar({
                         type="button"
                         onClick={onClear}
                         data-testid="kb-workbench-facet-clear"
-                        className="ml-auto text-[11px] font-medium text-primary hover:underline"
+                        className="ms-auto text-[11px] font-medium text-primary hover:underline"
                     >
                         {labels.clear}
                     </button>

@@ -2190,7 +2190,7 @@
                 "capHint": "Bu ajanın harcaması limite ulaştıktan sonra başlayan çalıştırmalar bir sonraki dönem başlayana kadar durdurulur.",
                 "saveCap": "Limiti kaydet",
                 "removeCap": "Limiti kaldır",
-                "capInvalid": "0 veya daha büyük bir tutar girin, örneğin 50.00.",
+                "capInvalid": "0 veya daha büyük bir tutar girin, örneğin 50,00.",
                 "capSaved": "Harcama limiti kaydedildi",
                 "capRemoved": "Harcama limiti kaldırıldı",
                 "capSaveFailed": "Harcama limiti kaydedilemedi. Tekrar deneyin.",
@@ -3053,7 +3053,8 @@
                 "openAgent": "Bu Ajanı aç",
                 "extraRepos": "Ayrıca şurada",
                 "extraReposUpdateError": "Ek depolar güncellenemedi",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Mesaj gönderilemedi. Tekrar deneyin."
             },
             "recurring": {
                 "section": "Tekrarlayan zamanlama",
@@ -5495,7 +5496,8 @@
                     "tasks": "Görevler",
                     "taskChat": "Görev sohbet dizileri",
                     "taskChatNote": "Sohbet dizileri boyutu çok büyütebilir. Yalnızca gerektiğinde açın.",
-                    "knowledgeBaseNote": "Bilgi Tabanı belgeleri dışa aktarmaya dahil değildir."
+                    "knowledgeBaseNote": "Bilgi Tabanı belgeleri dışa aktarmaya dahil değildir.",
+                    "knowledgeBaseSyncNote": "Bilgi Tabanı belgeleri eşitlemeye dahil değildir."
                 },
                 "exportButton": "Veriyi Dışa Aktar",
                 "exporting": "Dışa aktarılıyor...",
@@ -5520,6 +5522,8 @@
                     "agents": "Ajanlar",
                     "skills": "Yetenekler",
                     "tasks": "Görevler",
+                    "willBeSkipped": "{count} tanesi atlanacak",
+                    "skippedReason": "Hesabınız kısa adını zaten kullanıyorsa Ajan veya Yetenek atlanır. Hesabın yalnızca bir bölümüne, örneğin tek bir Work’e ait olan Yetenek de atlanır.",
                     "version": "Biçim Sürümü",
                     "missingPlugins": "Bu eklentiler yüklü değil ve atlanacak",
                     "conflicts": "Slug Çakışmaları",
@@ -5535,6 +5539,7 @@
                     "importSuccess": "Veri başarıyla içe aktarıldı",
                     "importFailed": "İçe aktarma hatalarla tamamlandı",
                     "importError": "Veri içe aktarılamadı",
+                    "applyUnanswered": "Sunucudan yanıt gelmedi. İçe aktarma hâlâ sürüyor olabilir: Bu dosyayı yeniden içe aktarmadan önce Works ve görevlerinizi kontrol edin.",
                     "cancel": "İptal",
                     "done": "Tamam",
                     "validationErrors": "Doğrulama Hataları",
@@ -7651,7 +7656,16 @@
                 "warningsTitle": "Uyarılarla Tamamlandı",
                 "viewDetails": "Oluşturma ayrıntılarını görüntüle",
                 "syncErrorLabel": "Senkronizasyon hatası",
-                "syncErrorTitle": "Yapılandırma Senkronizasyonu Başarısız"
+                "syncErrorTitle": "Yapılandırma Senkronizasyonu Başarısız",
+                "actions": {
+                    "configureAi": "AI sağlayıcısını yapılandır",
+                    "connectGithub": "GitHub'ı Bağla",
+                    "updateGit": "Git ayarlarını değiştir",
+                    "viewBudgets": "Kullanımı ve bütçeleri gör",
+                    "openPlugins": "Eklentilere git"
+                },
+                "copy": "Hatayı kopyala",
+                "copied": "Kopyalandı!"
             }
         },
         "workList": {
@@ -8805,6 +8819,14 @@
                         "rowErrors": "Satır bazında hatalar",
                         "rowError": "<strong>Satır {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Dışa aktar",
+                    "exporting": "Dışa aktarılıyor…",
+                    "downloadingCsv": "CSV indiriliyor…",
+                    "downloadingExcel": "Excel indiriliyor…",
+                    "failed": "Dışa aktarma başarısız",
+                    "failedWith": "Dışa aktarma başarısız: {reason}"
                 }
             },
             "generator": {
@@ -9340,7 +9362,7 @@
                         "removeButton": "Kaldır",
                         "rowSpend": "Harcanan: {spent} / {cap} (%{percent})",
                         "overageSuffix": " · limit aşımına izin verildi",
-                        "errorPositive": "Pozitif bir limit değeri girin (örn. 50.00).",
+                        "errorPositive": "Pozitif bir limit değeri girin (örn. 50,00).",
                         "createSuccess": "Genel bütçe oluşturuldu",
                         "createError": "Genel bütçe oluşturulamadı",
                         "updateSuccess": "Genel bütçe güncellendi",
@@ -10007,7 +10029,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Dağıtım durumu yükleniyor...",
-                    "openWebsite": "Web sitesini aç"
+                    "openWebsite": "Web sitesini aç",
+                    "states": {
+                        "initializing": {
+                            "title": "Dağıtım hazırlanıyor",
+                            "message": "Dağıtım ortamı hazırlanıyor."
+                        },
+                        "queued": {
+                            "title": "Sırada",
+                            "message": "Dağıtım iş akışının başlaması bekleniyor."
+                        },
+                        "building": {
+                            "title": "Derleniyor",
+                            "message": "Kapsayıcı imajı oluşturuluyor ve kayıt defterine gönderiliyor."
+                        },
+                        "ready": {
+                            "title": "Başarıyla dağıtıldı",
+                            "message": "Web siteniz yayında."
+                        },
+                        "error": {
+                            "title": "Dağıtım başarısız oldu",
+                            "message": "Dağıtım iş akışı bir hatayla sona erdi. Ayrıntılar için web sitesi deposundaki GitHub Actions günlüklerine bakın."
+                        },
+                        "canceled": {
+                            "title": "Dağıtım iptal edildi",
+                            "message": "Dağıtım iptal edildi."
+                        },
+                        "timeout": {
+                            "title": "Dağıtım zaman aşımına uğradı",
+                            "message": "Dağıtımın tamamlanması çok uzun sürdü. Küme değişiklikleri hâlâ uyguluyor olabilir."
+                        },
+                        "unknown": {
+                            "title": "Durum bilinmiyor",
+                            "message": "Henüz yakın zamanda yapılmış bir dağıtım yok."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Dağıtım Sağlayıcısı Yok",
@@ -10623,7 +10679,9 @@
                         "deleteConfirmInstruction": "Onaylamak için \"{name}\" yazın. Bu işlem geri alınamaz.",
                         "deleteConfirmInput": "Belge adı",
                         "deleteCancel": "İptal",
-                        "deleteConfirm": "Sil"
+                        "deleteConfirm": "Sil",
+                        "duplicateFailed": "Belge çoğaltılamadı. Tekrar deneyin.",
+                        "copyFailed": "Panoya kopyalanamadı"
                     },
                     "search": {
                         "placeholder": "Bilgi Tabanı belgelerinde ara…",
@@ -12307,7 +12365,8 @@
                     "showingOrgRepos": "{org} için depolar gösteriliyor",
                     "errors": {
                         "fetchFailed": "Depolar yüklenemedi"
-                    }
+                    },
+                    "noDescription": "Açıklama yok"
                 },
                 "chooseMode": {
                     "title": "İçe Aktarma Yöntemi Seç",
@@ -15933,7 +15992,12 @@
             "increment": "Artır",
             "decrement": "Azalt",
             "yes": "Evet",
-            "no": "Hayır"
+            "no": "Hayır",
+            "listLoadFailed": "Bu liste yüklenemedi. Tekrar deneyin.",
+            "noMatches": "“{query}” için eşleşme yok",
+            "nothingToChoose": "Seçilecek bir şey yok",
+            "customValue": "Özel bir değer girin…",
+            "setValue": "Ayarla"
         },
         "theme": {
             "toggle": "Tema değiştir",
@@ -16059,7 +16123,8 @@
                 "reading": "Dosya okunuyor…",
                 "truncated": "Bu dosyanın ilk {size} kısmı gösteriliyor.",
                 "unreadable": "Bu dosya okunamadı."
-            }
+            },
+            "dropHint": "Eklemek için dosyaları veya bir klasörü bırakın"
         },
         "uploadErrors": {
             "aborted": "Yükleme iptal edildi",
@@ -16586,6 +16651,7 @@
             "organizationHint": "Kuruluştaki herkes.",
             "saving": "Kaydediliyor…",
             "error": "Görünürlük değiştirilemedi.",
+            "loading": "Görünürlük yükleniyor…",
             "loadError": "Görünürlük yüklenemedi."
         },
         "teams": {
@@ -17280,6 +17346,88 @@
                     "powerOff": "Gücü kapat…",
                     "destroy": "Yok et…",
                     "remove": "Kaldır…"
+                },
+                "messages": {
+                    "diskFull": "Disk {percent} dolu · {free} boş",
+                    "diskFullStops": "Disk {percent} dolu · {free} boş, düğüm {floor} sınırında durur",
+                    "diskLeft": "Diskte {free} kaldı",
+                    "diskLeftStops": "Diskte {free} kaldı, düğüm {floor} sınırında durur",
+                    "diskCriticalNext": "Düğüm, alt sınırının altında yeni iş kabul etmez. Çalışma alanlarının bulunduğu birimde yer açın.",
+                    "diskLowNext": "Çalışma alanlarının bulunduğu birimin onda birinden azı boş.",
+                    "quarantinedNext": "{name} bilgisayarında önceki bir işin hâlâ çalışmadığını kontrol ettikten sonra şunu çalıştırın: {command}",
+                    "upgradeRequired": "ever-works-node {version} kullanıyor; bu dağıtım için {minVersion} veya daha yeni bir sürüm gerekiyor. Güncellenene kadar iş almaz.",
+                    "upgradeRequiredUnknown": "Bu dağıtımın gerektirdiğinden daha eski bir ever-works-node kullanıyor. Güncellenene kadar iş almaz.",
+                    "upgradeNext": "{name} bilgisayarında {command} komutunu çalıştırın, ardından düğüm hizmetini yeniden başlatın.",
+                    "healthOnly": "Yalnızca durumunu bildiriyor. Daha fazlasını yapması için {flags} ile başlatın.",
+                    "healthOnlyNext": "Örneğin {name} bilgisayarında şunu çalıştırın: {command}",
+                    "helperChanged": "Ekran yardımcısı onaylandıktan sonra değişti",
+                    "helperChangedNext": "Yeniden onaylanana kadar hiçbir şey başlamaz. {name} bilgisayarında şunu çalıştırın: {command}",
+                    "helperReducedTrust": "Ekran yardımcısı azaltılmış güvenle çalışıyor",
+                    "helperReducedTrustNext": "İmzasıyla değil, karma değeriyle kabul edildi.",
+                    "runsFailed": "{count, plural, one {Son ajan çalıştırması başarısız oldu} other {Son # ajan çalıştırması başarısız oldu}}",
+                    "runsFailedAtLeast": "{count, plural, one {En az son ajan çalıştırması başarısız oldu} other {En az son # ajan çalıştırması başarısız oldu}}",
+                    "runsFailedNext": "Bilgisayar sonuncusunu tamamlayamadı. İleti, bilgisayarın iş geçmişinde.",
+                    "runsFailedCause": "Sonuncusu başlayamadı: {cause}. İletinin tamamı bilgisayarın iş geçmişinde.",
+                    "runCauses": {
+                        "diskFull": "bilgisayarın diski dolu",
+                        "network": "depo alınırken ağ bağlantısı kesildi",
+                        "authRefused": "depo kimlik bilgilerini reddetti",
+                        "refNotFound": "alınacak dal veya başvuru yok",
+                        "timeout": "deponun alınması çok uzun sürdü",
+                        "repositoryCacheCorrupt": "bilgisayarın depo önbelleği bozuk veya kilitli",
+                        "permissionDenied": "bilgisayar çalışma klasörüne yazmaya izin vermedi"
+                    },
+                    "agentNotReady": "Ajan çalıştıramıyor: {causes}",
+                    "agentCauses": {
+                        "notInstalled": "{count, plural, one {{names} kurulu değil} other {{names} kurulu değil}}",
+                        "sessionExpired": "{count, plural, one {{names} oturumu kapalı (oturumun süresi doldu)} other {{names} oturumları kapalı (oturumların süresi doldu)}}",
+                        "signedOut": "{count, plural, one {{names} oturumu kapalı} other {{names} oturumları kapalı}}",
+                        "accessDenied": "{count, plural, one {{names} erişemiyor (erişim reddedildi)} other {{names} erişemiyor (erişim reddedildi)}}",
+                        "limitReached": "{count, plural, one {{names} kullanım sınırına ulaştı} other {{names} kullanım sınırlarına ulaştı}}",
+                        "tooOld": "{count, plural, one {{names} bu düğüm için çok eski} other {{names} bu düğüm için çok eski}}",
+                        "unsupported": "{count, plural, one {{names} bu düğüm sürümünde desteklenmiyor} other {{names} bu düğüm sürümünde desteklenmiyor}}",
+                        "none": "kurulu bir ajan CLI’si yok",
+                        "together": "{first}; {next}"
+                    },
+                    "agentNext": {
+                        "install": "Bu bilgisayara bir ajan CLI’si kurun; o zamana kadar ajan görevi almaz.",
+                        "signIn": "Bu bilgisayarda bir ajan CLI’sinde yeniden oturum açın veya bir tane kurun; o zamana kadar ajan görevi almaz.",
+                        "open": "Her ajan CLI’sinin neye ihtiyacı olduğunu görmek için bu bilgisayarı açın; o zamana kadar ajan görevi almaz."
+                    },
+                    "waitingAgent": "{agent} ajanı sizi bekliyor",
+                    "waitingProvider": "{provider} sizi bekliyor",
+                    "waitingSession": "Bir oturum sizi bekliyor",
+                    "waitingAsks": "{waiting} · “{prompt}”",
+                    "sessionsEnded": "{count, plural, one {Yeniden başlatıldı, # oturum sonuçsuz sona erdi} other {Yeniden başlatıldı, # oturum sonuçsuz sona erdi}}",
+                    "sessionsEndedNext": "Son ekranları bilgisayarın “{tab}” sekmesinde saklanır.",
+                    "scheduleMissed": "“{schedule}” zamanlaması çalışmadı: bilgisayar ek süreden daha uzun uyku modunda kaldı",
+                    "scheduleMissedUnnamed": "Bir zamanlama çalışmadı: bilgisayar ek süreden daha uzun uyku modunda kaldı",
+                    "scheduleFailed": "{count, plural, one {“{schedule}” zamanlaması # kez başarısız oldu} other {“{schedule}” zamanlaması art arda # kez başarısız oldu}}",
+                    "scheduleFailedUnnamed": "{count, plural, one {Bir zamanlama # kez başarısız oldu} other {Bir zamanlama art arda # kez başarısız oldu}}",
+                    "schedulePausedNext": "{count, plural, one {# başarısızlıktan sonra duraklatıldı. Sorunu giderin, ardından sürdürün.} other {Art arda # başarısızlıktan sonra duraklatıldı. Sorunu giderin, ardından sürdürün.}}",
+                    "scheduleAsleepNext": "Kapak kapalıyken de çalışması için düğümü hizmet olarak kurun.",
+                    "schedulePausesNext": "{count, plural, one {# başarısızlıktan sonra kendini duraklatır.} other {Art arda # başarısızlıktan sonra kendini duraklatır.}}",
+                    "machineUnclaimed": "{provider} üzerinde ever-works etiketli sahipsiz makine",
+                    "machineUnclaimedNext": "Bu Ever Works kurulumunun etiketlerini taşıyor, ancak buradaki hiçbir bilgisayar onu oluşturmadı. Yok edin veya {provider} üzerinde kontrol edin.",
+                    "machineUnclaimedBills": "Bu Ever Works kurulumunun etiketlerini taşıyor, ancak buradaki hiçbir bilgisayar onu oluşturmadı ve saatte yaklaşık {rate} ücret alınıyor. Faturayı durdurmak için yok edin veya {provider} üzerinde kontrol edin.",
+                    "machineGone": "{provider} üzerinde artık yok",
+                    "machineGoneNext": "Artık ücret alınmıyor. Geçmişine ihtiyacınız kalmadığında Fleet’ten kaldırın.",
+                    "machineNotCreated": "Oluşturulamadı",
+                    "machineRefusedNext": "{provider} oluşturmayı reddetti. Ücret alınmıyor; kaldırıp yeniden deneyin.",
+                    "machinePoweredOff": "{duration} boşta kaldıktan sonra kapatıldı",
+                    "machinePoweredOffBills": "{duration} boşta kaldıktan sonra kapatıldı, kapalıyken de ücret alınıyor",
+                    "machinePoweredOffNext": "Yeniden ihtiyacınız olduğunda açın.",
+                    "machinePoweredOffBillsNext": "{provider} bu boyut için kapalıyken de ücret alır (saatte {rate}). Faturayı durdurmak için yok edin veya ihtiyacınız olduğunda açın.",
+                    "machineIdle": "{duration} süredir boşta",
+                    "machineIdleCost": "{duration} süredir boşta · bu sürede {cost}",
+                    "machineIdleNext": "O zamandan beri çalışan oturum veya iş yok ve CPU kullanımı {percent} altında; saatte {rate} ücret alınıyor. Kapatın veya sayfasından açık tutun.",
+                    "machineNotEnrolled": "Hiç çevrimiçi olmadı ve saatte {rate} ücret alınıyor",
+                    "machineNotEnrolledNext": "{duration} önce {provider} üzerinde oluşturuldu. Faturayı durdurmak için yok edin, ardından yeniden oluşturun.",
+                    "jobWithoutRunner": "{repository}: hiçbir çalıştırıcı “{job}” işini alamıyor",
+                    "jobWithoutRunnerRun": "{repository}, iş akışı çalıştırması {run}: hiçbir çalıştırıcı “{job}” işini alamıyor",
+                    "jobNotTaken": "hiçbir çalıştırıcı onu almadı",
+                    "runnerStopped": "{runner} çalıştırıcısı durdu",
+                    "runnerStoppedNext": "{target} için olan çalıştırıcı {duration} süredir çevrimdışı"
                 }
             },
             "computers": {

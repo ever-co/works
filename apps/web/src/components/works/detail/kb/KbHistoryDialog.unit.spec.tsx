@@ -181,6 +181,20 @@ describe('KbHistoryDialog', () => {
         });
     });
 
+    it("shows the page's own text when the history fails to load without a reason", async () => {
+        getActionMock.mockResolvedValueOnce({ success: false });
+        render(
+            <KbHistoryDialog
+                workId="work-1"
+                docId="doc-1"
+                path="brand/voice.md"
+                open
+                onClose={() => undefined}
+            />,
+        );
+        expect((await screen.findByTestId('kb-history-error')).textContent).toBe('listLoadFailed');
+    });
+
     it('clicking a row highlights it + enables the confirm button', async () => {
         getActionMock.mockResolvedValueOnce({ success: true, data: { items: sampleCommits } });
         render(
