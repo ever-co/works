@@ -33,7 +33,8 @@ import {
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskChatMessageText } from './TaskChatMessageText';
-import { taskChatAuthorLabel, type TaskChatAuthorWords } from './task-chat-author';
+import type { TaskChatAuthorWords } from './task-chat-author';
+import { TaskChatAuthorName } from './TaskChatAuthorName';
 import { TaskPlanningSection } from './TaskPlanningSection';
 import { TaskSubtasksSection } from './TaskSubtasksSection';
 import { TaskActivitySection } from './TaskActivitySection';
@@ -664,9 +665,10 @@ export function TaskDetailClient({
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <div className="flex items-center justify-between gap-2 text-[11px] text-text-muted">
-                                                <span className="font-mono">
-                                                    {taskChatAuthorLabel(m, authorWords)}
-                                                </span>
+                                                <TaskChatAuthorName
+                                                    message={m}
+                                                    words={authorWords}
+                                                />
                                                 <span>
                                                     {dateTimeText(m.createdAt)}
                                                     {m.editedAt && ` · ${t('edited')}`}
