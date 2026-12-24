@@ -146,19 +146,57 @@ export function renderSiteConfigSource(
     const features = detectWebTemplateFeatures(source.slice(0, match.index));
     const literal = renderSiteConfigLiteral(site, features, options);
     const after = afterLiteral(source, close);
+    if (after === null) {
+        throw new Error(
+            `${WEB_TEMPLATE_SITE_CONFIG_PATH} continues its siteConfig literal with more code (such as "satisfies SiteConfig")`,
+        );
+    }
     if (after.trim() === '') {
         return `${source.slice(0, match.index)}${literal}\n`;
     }
     return `${source.slice(0, match.index)}${literal}${after}`;
 }
 
-/** What follows the literal closing at `close`, its own `;` left out. */
-function afterLiteral(source: string, close: number): string {
+/**
+ * `satisfies SiteConfig` or `as const` at the start of the next line still belongs to a literal
+ * that no `;` closed.
+ */
+const CONTINUES_EXPRESSION = /^\s*(satisfies|as)\b/;
+
+/**
+ * What follows the literal closing at `close`, its own `;` left out, or null when more code
+ * continues the literal (`} satisfies SiteConfig;`, `} as const;`): writing a new literal in
+ * front of that code would break the file.
+ */
+function afterLiteral(source: string, close: number): string | null {
     const rest = source.slice(close + 1);
-    if (rest.startsWith(';')) {
-        return rest.slice(1);
+    const closedBySemicolon = rest.startsWith(';');
+    let after = rest;
+    if (closedBySemicolon) {
+        after = rest.slice(1);
     }
-    return rest;
+    if (!endsItsLine(after)) {
+        return null;
+    }
+    const continued = CONTINUES_EXPRESSION.test(after);
+    if (continued && !closedBySemicolon) {
+        return null;
+    }
+    return after;
+}
+
+/** Whether `text` holds nothing but blanks or a comment up to its first line end. */
+function endsItsLine(text: string): boolean {
+    const lineEnd = text.indexOf('\n');
+    let line = text;
+    if (lineEnd >= 0) {
+        line = text.slice(0, lineEnd);
+    }
+    const rest = line.trim();
+    if (rest === '') {
+        return true;
+    }
+    return rest.startsWith('//') || rest.startsWith('/*');
 }
 
 /**

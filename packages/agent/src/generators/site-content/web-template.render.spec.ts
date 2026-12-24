@@ -146,6 +146,30 @@ describe('web template rendering', () => {
             );
         });
 
+        it.each([
+            ['satisfies on its line', '} satisfies SiteConfig;\n'],
+            ['as const on its line', '} as const;\n'],
+            ['satisfies on the next line', '}\n  satisfies SiteConfig;\n'],
+        ])('refuses a literal that more code continues (%s)', (_label, end) => {
+            const source = `export const siteConfig: SiteConfig = {\n  name: "Rooted",\n${end}`;
+
+            expect(() => renderSiteConfigSource(source, site)).toThrow(
+                /continues its siteConfig literal/,
+            );
+        });
+
+        it.each([
+            ['a comment after the brace', '}; // brand settings\n'],
+            ['no semicolon, then another statement', '}\nexport const extra = 1;\n'],
+        ])('keeps a literal closed by %s', (_label, end) => {
+            const source = `export const siteConfig: SiteConfig = {\n  name: "Old",\n${end}`;
+
+            const out = renderSiteConfigSource(source, site);
+
+            expect(out).toContain('"name": "Rooted"');
+            expect(out).not.toContain('"Old"');
+        });
+
         it('is idempotent: rendering a rendered file gives the same file', () => {
             expect(renderSiteConfigSource(rendered, site)).toBe(rendered);
         });
