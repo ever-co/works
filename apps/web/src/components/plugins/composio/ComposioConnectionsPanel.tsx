@@ -13,6 +13,7 @@ import {
 import type {
     ComposioConnectedAccount,
     ComposioToolkit,
+    InitiateConnectionRequest,
 } from '@/lib/api/plugins-capabilities/composio';
 import { isValidRedirectUrl } from '@/lib/utils';
 
@@ -109,7 +110,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
     );
 
     const handleConnect = useCallback(
-        async (toolkit: ComposioToolkit) => {
+        async (toolkit: ComposioToolkit, reconnect: boolean) => {
             const authConfigId = (authConfigBySlug[toolkit.slug] ?? '').trim();
             if (!authConfigId) {
                 setError(t('authConfigMissing', { toolkit: toolkit.slug }));
@@ -117,12 +118,15 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
             }
             setError(null);
             setConnectingSlug(toolkit.slug);
+            const request: InitiateConnectionRequest = { toolkitSlug: toolkit.slug, authConfigId };
+            if (callbackUrl) {
+                request.callbackUrl = callbackUrl;
+            }
+            if (reconnect) {
+                request.allowMultiple = true;
+            }
             try {
-                const result = await initiateComposioConnection({
-                    toolkitSlug: toolkit.slug,
-                    authConfigId,
-                    ...(callbackUrl ? { callbackUrl } : {}),
-                });
+                const result = await initiateComposioConnection(request);
                 if (!result.success || !result.data) {
                     setError(result.error ?? t('connectFailed'));
                     return;
@@ -242,7 +246,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                     <Button
                                         variant="primary"
                                         size="sm"
-                                        onClick={() => void handleConnect(toolkit)}
+                                        onClick={() => void handleConnect(toolkit, isActive)}
                                         disabled={isConnecting || isPolling}
                                         loading={isConnecting || isPolling}
                                     >
