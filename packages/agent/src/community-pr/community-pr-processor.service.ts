@@ -300,6 +300,24 @@ export class CommunityPrProcessorService {
         }
     }
 
+    /**
+     * The pull requests of a state without `repository` were looked up in the account of the DATA
+     * repository. When the README is in another account they belong to somebody else's repository,
+     * and their numbers say nothing about the ones here. A state with `repository` is kept whatever
+     * name it holds: a renamed or transferred repository keeps its numbers.
+     */
+    private withoutForeignPullRequests(
+        state: CommunityPrState,
+        mainRepoOwner: string,
+        dataRepoOwner: string,
+    ): CommunityPrState {
+        const isSameAccount = mainRepoOwner.toLowerCase() === dataRepoOwner.toLowerCase();
+        if (state.repository || isSameAccount) {
+            return state;
+        }
+        return { ...state, processedPrNumbers: [], processedPrs: [] };
+    }
+
     async processAllWorks(
         triggeredBy: CommunityPrTriggerSource = 'schedule',
     ): Promise<CommunityPrProcessingResult> {
@@ -358,7 +376,7 @@ export class CommunityPrProcessorService {
         const lockResult = await this.taskLockService.runExclusive(
             this.workLockKey(work.id),
             async () => {
-                const owner = work.getRepoOwner();
+                const mainRepoOwner = work.getRepoOwner('work');
                 const mainRepo = work.getMainRepo();
                 const gitOptions: GitFacadeOptions = {
                     userId: work.userId,
@@ -367,7 +385,7 @@ export class CommunityPrProcessorService {
                 };
 
                 const openPRs = await this.gitFacade.listPullRequests(
-                    owner,
+                    mainRepoOwner,
                     mainRepo,
                     { state: 'open', perPage: 100 },
                     gitOptions,
@@ -377,11 +395,16 @@ export class CommunityPrProcessorService {
                     return 0;
                 }
 
-                const currentState: CommunityPrState = state ||
+                const storedState: CommunityPrState = state ||
                     work.communityPrState || {
                         processedPrNumbers: [],
                         totalItemsAdded: 0,
                     };
+                const currentState = this.withoutForeignPullRequests(
+                    storedState,
+                    mainRepoOwner,
+                    work.getRepoOwner('data'),
+                );
 
                 const shouldAutoClose =
                     autoClose === undefined ? work.communityPrAutoClose : autoClose;
@@ -417,6 +440,7 @@ export class CommunityPrProcessorService {
                     }
                 }
 
+                currentState.repository = `${mainRepoOwner}/${mainRepo}`;
                 currentState.lastProcessedAt = new Date().toISOString();
                 currentState.lastError = lastError;
                 currentState.totalItemsAdded =
@@ -482,13 +506,14 @@ export class CommunityPrProcessorService {
             return { outcome: 'ignored', itemsAdded: 0 };
         }
 
-        const owner = work.getRepoOwner();
+        const mainRepoOwner = work.getRepoOwner('work');
         const mainRepo = work.getMainRepo();
+        const dataRepoOwner = work.getRepoOwner('data');
         const dataRepo = work.getDataRepo();
 
         // Get PR file changes
         const files = await this.gitFacade.getPullRequestFiles(
-            owner,
+            mainRepoOwner,
             mainRepo,
             pr.number,
             gitOptions,
@@ -510,7 +535,10 @@ export class CommunityPrProcessorService {
         }
 
         // Clone/pull data repo
-        const dest = await this.gitFacade.cloneOrPull({ owner, repo: dataRepo }, gitOptions);
+        const dest = await this.gitFacade.cloneOrPull(
+            { owner: dataRepoOwner, repo: dataRepo },
+            gitOptions,
+        );
 
         const data = await DataRepository.create(dest);
         const categories = await data.getCategories().catch((): Category[] => []);
@@ -639,7 +667,7 @@ export class CommunityPrProcessorService {
         const itemNames = addedEntries.map((entry) => `- ${entry.name}`).join('\n');
         try {
             await this.gitFacade.createPullRequestComment(
-                owner,
+                mainRepoOwner,
                 mainRepo,
                 pr.number,
                 `Thank you for your contribution! The following items have been added to the work:\n\n${itemNames}\n\nThe data repository has been updated automatically.`,
@@ -655,7 +683,12 @@ export class CommunityPrProcessorService {
         // Optionally close the PR
         if (autoClose) {
             try {
-                await this.gitFacade.closePullRequest(owner, mainRepo, pr.number, gitOptions);
+                await this.gitFacade.closePullRequest(
+                    mainRepoOwner,
+                    mainRepo,
+                    pr.number,
+                    gitOptions,
+                );
             } catch (error) {
                 const message = error instanceof Error ? error.message : String(error);
                 this.logger.warn(

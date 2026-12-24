@@ -272,6 +272,7 @@ The `communityPrState` JSON field on the Work entity tracks processing progress:
 
 ```typescript
 interface CommunityPrState {
+	repository?: string; // 'owner/name' the numbers are from; absent in older states
 	processedPrNumbers: number[]; // Capped at 500
 	totalItemsAdded: number;
 	lastProcessedAt?: string; // ISO timestamp

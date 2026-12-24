@@ -210,6 +210,8 @@ export enum DomainEnvironment {
 }
 
 export interface CommunityPrState {
+    /** `owner/name` of the repository the numbers below are from. Absent in older states. */
+    repository?: string;
     processedPrNumbers: number[];
     processedPrs?: Array<{
         number: number;

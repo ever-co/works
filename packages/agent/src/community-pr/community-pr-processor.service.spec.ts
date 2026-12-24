@@ -1868,6 +1868,122 @@ describe('CommunityPrProcessorService', () => {
         });
     });
 
+    describe('a README in another account than the data', () => {
+        /** The data comes from `acme/recipes`; people contribute to the README in `marie/recipes`. */
+        function makeImportedWork(overrides: Partial<WorkLike> = {}): WorkLike {
+            const accounts: Record<string, string> = { data: 'acme', work: 'marie' };
+            return makeWork({
+                getRepoOwner: jest.fn((role: unknown = 'data') => accounts[String(role)]),
+                getMainRepo: jest.fn().mockReturnValue('recipes'),
+                getDataRepo: jest.fn().mockReturnValue('recipes'),
+                ...overrides,
+            });
+        }
+
+        function makeServiceWith(pr: ReturnType<typeof makePr>) {
+            dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+            const made = makeService({
+                aiFacade: {
+                    askJson: jest.fn().mockResolvedValue({
+                        result: {
+                            items: [
+                                {
+                                    name: 'Lemon Cake',
+                                    description: 'A cake',
+                                    source_url: 'https://cakes.example.com/lemon',
+                                    category: 'Cakes',
+                                    tags: [],
+                                },
+                            ],
+                        },
+                    }),
+                },
+            });
+            made.gitFacade.listPullRequests.mockResolvedValue([pr]);
+            made.gitFacade.getPullRequestFiles.mockResolvedValue([
+                { filename: 'README.md', status: 'modified', patch: '+ Lemon Cake' },
+            ]);
+            return made;
+        }
+
+        function savedState(workRepository: { update: jest.Mock }): CommunityPrState {
+            return workRepository.update.mock.calls[0][1].communityPrState;
+        }
+
+        it('reads, answers and closes the pull request in the README repository only', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+
+            await service.processWork(makeImportedWork() as any, undefined, true);
+
+            const calls = [
+                gitFacade.listPullRequests,
+                gitFacade.getPullRequestFiles,
+                gitFacade.createPullRequestComment,
+                gitFacade.closePullRequest,
+            ].map((call: jest.Mock) => call.mock.calls.map((args) => args.slice(0, 2)));
+            expect(calls).toEqual(Array(4).fill([['marie', 'recipes']]));
+        });
+
+        it('writes the new item to the data repository', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+
+            await service.processWork(makeImportedWork() as any);
+
+            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
+            expect(gitFacade.cloneOrPull.mock.calls[0][0]).toEqual({
+                owner: 'acme',
+                repo: 'recipes',
+            });
+        });
+
+        it('does not take a number stored from the other repository for one of its own', async () => {
+            const pr = makePr({ number: 12 });
+            const { service, gitFacade, workRepository } = makeServiceWith(pr);
+            const work = makeImportedWork({
+                communityPrState: {
+                    processedPrNumbers: [12, 13],
+                    processedPrs: [{ number: 12, updatedAt: pr.updatedAt, outcome: 'ignored' }],
+                    totalItemsAdded: 3,
+                },
+            });
+
+            const added = await service.processWork(work as any);
+
+            expect(added).toBe(1);
+            expect(gitFacade.getPullRequestFiles).toHaveBeenCalledTimes(1);
+            expect(savedState(workRepository)).toMatchObject({
+                repository: 'marie/recipes',
+                processedPrNumbers: [12],
+                processedPrs: [{ number: 12, updatedAt: pr.updatedAt, outcome: 'applied' }],
+                totalItemsAdded: 4,
+            });
+        });
+
+        it('handles the same pull request once when the numbers are from the README repository', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+            const work = makeImportedWork({
+                communityPrState: { repository: 'marie/recipes', processedPrNumbers: [12] },
+            });
+
+            await service.processWork(work as any);
+
+            expect(gitFacade.getPullRequestFiles).not.toHaveBeenCalled();
+        });
+
+        it('keeps the numbers of an older state when both repositories are in one account', async () => {
+            const { service, gitFacade } = makeServiceWith(makePr({ number: 12 }));
+            const accounts: Record<string, string> = { data: 'marie', work: 'Marie' };
+            const work = makeImportedWork({
+                getRepoOwner: jest.fn((role: unknown = 'data') => accounts[String(role)]),
+                communityPrState: { processedPrNumbers: [12] },
+            });
+
+            await service.processWork(work as any);
+
+            expect(gitFacade.getPullRequestFiles).not.toHaveBeenCalled();
+        });
+    });
+
     describe('MAX_PROCESSED_PR_NUMBERS FIFO eviction', () => {
         it('keeps processedPrNumbers capped at 500 entries (FIFO eviction)', async () => {
             // Pre-fill the state with 500 entries; processing 1 new PR should keep length at 500
