@@ -283,6 +283,12 @@ export interface CreateRepoOptions {
 	readonly description?: string;
 	readonly isPrivate?: boolean;
 	readonly organization?: string;
+	/**
+	 * Make the repository even when the name only leads on to one that was renamed or moved
+	 * away from it (GitHub forwards an old name: {@link GitRepository.movedFrom}). Without it a
+	 * create answers that repository, as it always has.
+	 */
+	readonly createOverForwardedName?: boolean;
 }
 
 export interface UpdateRepoOptions {
