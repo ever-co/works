@@ -37,7 +37,7 @@ import { config } from '../../config';
 import { PipelineOrchestratorService } from '../../pipeline';
 import { buildWorkChangelog } from '../../utils/work-changelog.utils';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
-import { assertCreatedRepositoryTarget } from '../../utils/git-repository.utils';
+import { assertContentRepositoryTarget } from '../../utils/git-repository.utils';
 import { extractPipelineUsageMetrics } from '../../utils/metrics.util';
 import type {
     WorkReference,
@@ -98,6 +98,8 @@ const sanitizeMarkdownUrl = (value: string): string => {
     }
     return raw.replace(/[()<>\s]/g, encodeURIComponent);
 };
+
+const DATA_REPOSITORY_LABEL = 'Data repository';
 
 const DEFAULT_ITEM_MARKDOWN = (item: ItemData) => {
     const linkText = escapeMarkdownInline(item.source_url);
@@ -455,7 +457,7 @@ export class DataGeneratorService {
         throwIfCancelled();
 
         // Creating repository
-        const createdRepository = assertCreatedRepositoryTarget(
+        const createdRepository = assertContentRepositoryTarget(
             await this.gitFacade.createRepository(
                 {
                     name: repo,
@@ -471,7 +473,7 @@ export class DataGeneratorService {
             ),
             owner,
             repo,
-            'Data repository',
+            DATA_REPOSITORY_LABEL,
         );
 
         this.logger.log(`Successfully created repository: ${createdRepository.fullName}`);
@@ -2202,7 +2204,7 @@ export class DataGeneratorService {
 
             this.logger.log(`Creating data repo: ${repoOwner}/${repoName}`);
 
-            const createdRepository = assertCreatedRepositoryTarget(
+            const createdRepository = assertContentRepositoryTarget(
                 await this.gitFacade.createRepository(
                     {
                         name: repoName,
@@ -2218,7 +2220,7 @@ export class DataGeneratorService {
                 ),
                 repoOwner,
                 repoName,
-                'Data repository',
+                DATA_REPOSITORY_LABEL,
             );
             await this.recordDataRepository(work, createdRepository);
 

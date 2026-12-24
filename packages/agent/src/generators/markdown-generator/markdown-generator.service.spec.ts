@@ -262,6 +262,23 @@ describe('MarkdownGeneratorService', () => {
             );
         });
 
+        it('names the new name of a repository that was renamed', async () => {
+            const gitFacade = createGitFacadeMock();
+            gitFacade.createRepository.mockResolvedValueOnce({
+                owner: 'acme',
+                name: 'handbook',
+                fullName: 'acme/handbook',
+                movedFrom: 'acme/test-work',
+            } as any);
+            const workOps = createWorkOpsMock();
+            mountDataRepoMock();
+
+            const service = new MarkdownGeneratorService(gitFacade, workOps);
+            await expect(service.initialize(createWork(), createUser())).rejects.toThrow(
+                'The markdown repository is now called acme/handbook. Rename it back to test-work, then run it again.',
+            );
+        });
+
         it('clones markdown repo via cloneFreshRepository (NOT cloneOrPull) — retry-safe path', async () => {
             const gitFacade = createGitFacadeMock();
             const workOps = createWorkOpsMock();
