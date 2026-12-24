@@ -5434,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Misyon başına varsayılan açık Fikir limiti (-1 = sınırsız)",
                     "maxAutoRetries": "En fazla yeniden deneme (0–5)",
                     "backoffSeconds": "İlk geri çekilme süresi (saniye, 10–3600)",
-                    "exponentialBackoffFactor": "Geri çekilme çarpanı (1.0–4.0)",
+                    "exponentialBackoffFactor": "Geri çekilme çarpanı (1,0–4,0)",
                     "accountWideCapEnabled": "Aylık limit belirle",
                     "accountWideMonthlyCap": "Aylık harcama limiti (USD)",
                     "accountWideAllowOverage": "Limitin aşılmasına izin ver (uyarıyla)"
@@ -5469,7 +5469,8 @@
                     "goalQueued": "Work ajanı planı hazırlandı",
                     "goalError": "Oluşturma isteği sıraya alınamadı",
                     "goalCanceled": "Work ajanı oluşturma isteği iptal edildi",
-                    "cancelError": "Oluşturma isteği iptal edilemedi"
+                    "cancelError": "Oluşturma isteği iptal edilemedi",
+                    "numberNeeded": "{field}: {min} ile {max} arasında bir değer girin"
                 },
                 "statuses": {
                     "pending": "Beklemede",
@@ -6159,6 +6160,25 @@
                     "confirmed": "Ödeme onaylandı, teşekkürler.",
                     "settling": "Ödeme alındı. İşlem hâlâ tamamlanıyor; bu sayfa kısa süre içinde bunu yansıtacak.",
                     "licenceBody": "{name} ticari lisansınız bu ödemeyle kaydedildi. Lisans, kendi çalıştırdığınız dağıtım için geçerlidir; bu barındırılan hizmetteki planınız ve kredileriniz değişmedi."
+                },
+                "refusals": {
+                    "paidPlan": "Ücretli planlar faturalandırma üzerinden etkinleştirilir, bunları kendinize atayamazsınız.",
+                    "changesOff": "Bu kurulumda plan değişikliği yapılamaz.",
+                    "planNotFound": "Plan bulunamadı.",
+                    "cardPaymentsOff": "Bu kurulumda kartla ödeme henüz etkin değil.",
+                    "packGone": "Bu kredi paketi artık sunulmuyor.",
+                    "planNotForSale": "Bu plan satın alınamaz.",
+                    "rechargeNeedsCard": "Otomatik yüklemeyi etkinleştirmeden önce bir ödeme yöntemi ekleyin.",
+                    "rechargeInvalid": "Bu otomatik yükleme ayarları geçerli değil.",
+                    "paygNeedsCard": "Kullandıkça öde seçeneğini etkinleştirmeden önce bir ödeme yöntemi ekleyin.",
+                    "capOutOfRange": "Bu aylık üst sınır izin verilen aralığın dışında.",
+                    "seatsInUse": "Bu sayı, kullanmakta olduğunuz koltuklardan az.",
+                    "seatsNotSold": "Bu planda ek koltuk satılmaz.",
+                    "nothingToCancel": "İptal edilecek etkin bir abonelik yok.",
+                    "alreadyEnded": "Bu abonelik zaten sona erdi.",
+                    "noBillingAccount": "Henüz yönetilecek bir fatura hesabı yok.",
+                    "methodGone": "Bu ödeme yöntemi artık kullanılamıyor.",
+                    "lastMethod": "Ücretli bir planda son ödeme yöntemini kaldırmadan önce başka bir yöntem ekleyin."
                 }
             },
             "usage": {
@@ -6444,7 +6464,7 @@
                     "todaySpend": "Bugünkü harcama ({day} UTC)",
                     "trippedOn": "Son tetiklenme",
                     "inputLabel": "Filo genelinde günlük tavan (USD)",
-                    "inputPlaceholder": "örn. 25.00; tavan istemiyorsanız boş bırakın",
+                    "inputPlaceholder": "örn. 25,00; tavan istemiyorsanız boş bırakın",
                     "hint": "Tam sent, günde en fazla {max}. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
                     "save": "Kaydet",
                     "clear": "Temizle",
@@ -13822,6 +13842,7 @@
             "confirmDisable": "Devre Dışı Bırakmayı Onayla",
             "cancel": "İptal",
             "missingRequiredFields": "Eksik zorunlu alanlar: {fields}",
+            "invalidNumbers": "Geçerli bir sayı girin: {fields}",
             "saveError": "Ayarlar kaydedilemedi. Lütfen tekrar deneyin.",
             "enableFirstToSave": "Önce bu eklentiyi etkinleştirin, ardından ayarlarını kaydedin.",
             "goToPluginSettings": "Eklenti ayarlarına git",

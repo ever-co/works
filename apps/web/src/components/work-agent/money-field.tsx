@@ -1,28 +1,17 @@
-import { NumberField } from './number-field';
+import { AmountChoice } from '@/components/ui/amount-choice';
+import type { MoneyDraft } from '@/lib/hooks/use-money-draft';
+import { DraftField } from './draft-field';
 
-/**
- * Phase 4 PR K — extracted from WorkAgentSettings.tsx. Wraps
- * NumberField with cents↔dollars conversion (display is whole
- * dollars; storage is cents). PR EE's account-budget section
- * reuses this for the monthly cap input. Byte-identical to the
- * inline definition.
- */
-export function MoneyField({
-    label,
-    cents,
-    onChange,
-}: {
-    label: string;
-    cents: number;
-    onChange: (value: number) => void;
-}) {
+/** An amount in US dollars. A whole amount shows no cents. */
+export function MoneyField({ label, draft }: { label: string; draft: MoneyDraft }) {
     return (
-        <NumberField
-            label={label}
-            value={Math.round(cents / 100)}
-            min={0}
-            max={10_000}
-            onChange={(value) => onChange(Math.max(0, Math.round(value * 100)))}
-        />
+        <DraftField label={label} field={draft.field} onLeave={draft.settle}>
+            <AmountChoice
+                choices={draft.choices}
+                currency="usd"
+                disabled={false}
+                onChoose={draft.choose}
+            />
+        </DraftField>
     );
 }

@@ -5469,7 +5469,8 @@
                     "goalQueued": "Work 智能体计划已准备好",
                     "goalError": "将构建请求加入队列失败",
                     "goalCanceled": "Work 智能体构建请求已取消",
-                    "cancelError": "取消构建请求失败"
+                    "cancelError": "取消构建请求失败",
+                    "numberNeeded": "{field}：请输入 {min} 到 {max} 之间的值"
                 },
                 "statuses": {
                     "pending": "待处理",
@@ -6159,6 +6160,25 @@
                     "confirmed": "付款已确认，谢谢。",
                     "settling": "已收到付款，正在处理中，此页面稍后会更新。",
                     "licenceBody": "您的 {name} 商业许可证已关联此笔付款记录。它适用于您自行运行的部署，您在此托管服务上的套餐和积分不受影响。"
+                },
+                "refusals": {
+                    "paidPlan": "付费套餐通过结算开通，无法自行分配。",
+                    "changesOff": "此安装不支持更改套餐。",
+                    "planNotFound": "未找到该套餐。",
+                    "cardPaymentsOff": "此安装尚未启用银行卡支付。",
+                    "packGone": "该积分包已不再提供。",
+                    "planNotForSale": "该套餐无法购买。",
+                    "rechargeNeedsCard": "请先添加支付方式，再启用自动充值。",
+                    "rechargeInvalid": "这些自动充值设置无效。",
+                    "paygNeedsCard": "请先添加支付方式，再启用按量付费。",
+                    "capOutOfRange": "该月度上限超出允许范围。",
+                    "seatsInUse": "该席位数少于您当前使用的数量。",
+                    "seatsNotSold": "此套餐不提供额外席位。",
+                    "nothingToCancel": "没有可取消的有效订阅。",
+                    "alreadyEnded": "此订阅已结束。",
+                    "noBillingAccount": "目前还没有可管理的结算账户。",
+                    "methodGone": "该支付方式已不可用。",
+                    "lastMethod": "对于付费套餐，请先添加其他支付方式，再移除最后一个。"
                 }
             },
             "usage": {
@@ -13822,6 +13842,7 @@
             "confirmDisable": "确认禁用",
             "cancel": "取消",
             "missingRequiredFields": "缺少必需字段：{fields}",
+            "invalidNumbers": "请输入有效的数字：{fields}",
             "saveError": "保存设置失败。请重试。",
             "enableFirstToSave": "先启用此插件，然后保存其设置。",
             "goToPluginSettings": "转到插件设置",

@@ -52,11 +52,18 @@ export function moneyDraftText(cents: number, locale: string, minimumDecimals = 
     }).format(cents / 100);
 }
 
+/** The amount without its decimals when it has no cents: `25`, but `12.50`. */
+export function shortMoneyText(cents: number, locale: string): string {
+    const hasNoCents = cents % 100 === 0;
+    if (hasNoCents) return moneyDraftText(cents, locale, 0);
+    return moneyDraftText(cents, locale);
+}
+
 /**
  * The amount one step up or down from the typed one, the way a number field counts: an empty
  * field starts at zero and nothing goes below the smallest amount. No answer means no step.
  */
-export function steppedCents(typed: TypedMoney, step: 1 | -1, minCents: number): number | null {
+export function steppedCents(typed: TypedMoney, step: number, minCents: number): number | null {
     if (typed.kind === 'invalid' || typed.kind === 'unclear') return null;
     let from = 0;
     if (typed.kind === 'amount') from = typed.cents;

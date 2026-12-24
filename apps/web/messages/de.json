@@ -5675,7 +5675,7 @@
                     "missionDefaultOutstandingCap": "Standard-Obergrenze offener Ideen pro Mission (-1 = unbegrenzt)",
                     "maxAutoRetries": "Max. Wiederholungen (0–5)",
                     "backoffSeconds": "Anfängliche Wartezeit (Sekunden, 10–3600)",
-                    "exponentialBackoffFactor": "Wartezeit-Faktor (1.0–4.0)",
+                    "exponentialBackoffFactor": "Wartezeit-Faktor (1,0–4,0)",
                     "accountWideCapEnabled": "Monatliche Obergrenze festlegen",
                     "accountWideMonthlyCap": "Monatliche Ausgabenobergrenze (USD)",
                     "accountWideAllowOverage": "Überziehung über die Obergrenze hinaus erlauben (mit Warnung)"
@@ -5710,7 +5710,8 @@
                     "goalQueued": "Plan des Work-Agenten vorbereitet",
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
                     "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
-                    "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
+                    "cancelError": "Build-Anfrage konnte nicht abgebrochen werden",
+                    "numberNeeded": "{field}: Geben Sie einen Wert von {min} bis {max} ein"
                 },
                 "statuses": {
                     "pending": "Ausstehend",
@@ -6400,6 +6401,25 @@
                     "confirmed": "Zahlung bestätigt. Vielen Dank.",
                     "settling": "Zahlung eingegangen. Sie wird noch verbucht; diese Seite zeigt sie in Kürze an.",
                     "licenceBody": "Ihre kommerzielle Lizenz {name} ist mit dieser Zahlung erfasst. Sie gilt für die Installation, die Sie selbst betreiben. Ihr Plan und Ihre Credits in diesem gehosteten Dienst bleiben unverändert."
+                },
+                "refusals": {
+                    "paidPlan": "Kostenpflichtige Pläne werden über die Abrechnung aktiviert und können nicht selbst zugewiesen werden.",
+                    "changesOff": "Planwechsel sind auf dieser Installation nicht verfügbar.",
+                    "planNotFound": "Plan nicht gefunden.",
+                    "cardPaymentsOff": "Kartenzahlungen sind auf dieser Installation noch nicht aktiviert.",
+                    "packGone": "Dieses Guthabenpaket ist nicht mehr verfügbar.",
+                    "planNotForSale": "Dieser Plan kann nicht gekauft werden.",
+                    "rechargeNeedsCard": "Fügen Sie eine Zahlungsmethode hinzu, bevor Sie die automatische Aufladung aktivieren.",
+                    "rechargeInvalid": "Diese Einstellungen für die automatische Aufladung sind ungültig.",
+                    "paygNeedsCard": "Fügen Sie eine Zahlungsmethode hinzu, bevor Sie die nutzungsabhängige Abrechnung aktivieren.",
+                    "capOutOfRange": "Diese monatliche Obergrenze liegt außerhalb des zulässigen Bereichs.",
+                    "seatsInUse": "Das sind weniger Plätze, als Sie bereits nutzen.",
+                    "seatsNotSold": "Dieser Plan bietet keine zusätzlichen Plätze an.",
+                    "nothingToCancel": "Es gibt kein aktives Abonnement, das gekündigt werden kann.",
+                    "alreadyEnded": "Dieses Abonnement ist bereits beendet.",
+                    "noBillingAccount": "Es gibt noch kein Abrechnungskonto, das Sie verwalten können.",
+                    "methodGone": "Diese Zahlungsmethode ist nicht mehr verfügbar.",
+                    "lastMethod": "Fügen Sie eine andere Zahlungsmethode hinzu, bevor Sie bei einem kostenpflichtigen Plan die letzte entfernen."
                 }
             },
             "usage": {
@@ -6685,7 +6705,7 @@
                     "todaySpend": "Ausgaben heute ({day} UTC)",
                     "trippedOn": "Zuletzt ausgelöst",
                     "inputLabel": "Fleet-weite Obergrenze pro Tag (USD)",
-                    "inputPlaceholder": "z. B. 25.00, leer lassen für keine Obergrenze",
+                    "inputPlaceholder": "z. B. 25,00, leer lassen für keine Obergrenze",
                     "hint": "Ganze Cent, höchstens {max} pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Installation zurück.",
                     "save": "Speichern",
                     "clear": "Löschen",
@@ -14062,6 +14082,7 @@
             "confirmDisable": "Deaktivierung bestätigen",
             "cancel": "Abbrechen",
             "missingRequiredFields": "Fehlende Pflichtfelder: {fields}",
+            "invalidNumbers": "Geben Sie eine gültige Zahl ein: {fields}",
             "saveError": "Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.",
             "enableFirstToSave": "Aktivieren Sie dieses Plugin zuerst, dann speichern Sie seine Einstellungen.",
             "goToPluginSettings": "Zu Plugin-Einstellungen",

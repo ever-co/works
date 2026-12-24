@@ -5675,7 +5675,7 @@
                     "missionDefaultOutstandingCap": "Plafond par défaut d’Idées en attente par Mission (-1 = illimité)",
                     "maxAutoRetries": "Nombre max. de nouvelles tentatives (0–5)",
                     "backoffSeconds": "Délai d’attente initial (secondes, 10–3600)",
-                    "exponentialBackoffFactor": "Facteur du délai d’attente (1.0–4.0)",
+                    "exponentialBackoffFactor": "Facteur du délai d’attente (1,0–4,0)",
                     "accountWideCapEnabled": "Définir un plafond mensuel",
                     "accountWideMonthlyCap": "Plafond de dépenses mensuel (USD)",
                     "accountWideAllowOverage": "Autoriser le dépassement du plafond (avec avertissement)"
@@ -5710,7 +5710,8 @@
                     "goalQueued": "Plan de l'agent Work préparé",
                     "goalError": "Échec de la mise en file d'attente de la demande de build",
                     "goalCanceled": "Demande de build de l'agent Work annulée",
-                    "cancelError": "Échec de l'annulation de la demande de build"
+                    "cancelError": "Échec de l'annulation de la demande de build",
+                    "numberNeeded": "{field} : saisissez une valeur entre {min} et {max}"
                 },
                 "statuses": {
                     "pending": "En attente",
@@ -6400,6 +6401,25 @@
                     "confirmed": "Paiement confirmé. Merci.",
                     "settling": "Paiement reçu. Il est encore en cours de traitement ; cette page l'affichera sous peu.",
                     "licenceBody": "Votre licence commerciale {name} est enregistrée pour ce paiement. Elle s'applique au déploiement que vous gérez vous-même ; votre forfait et vos crédits sur ce service hébergé restent inchangés."
+                },
+                "refusals": {
+                    "paidPlan": "Les forfaits payants s'activent via la facturation et vous ne pouvez pas vous les attribuer.",
+                    "changesOff": "Le changement de forfait n'est pas disponible sur cette installation.",
+                    "planNotFound": "Forfait introuvable.",
+                    "cardPaymentsOff": "Les paiements par carte ne sont pas encore activés sur cette installation.",
+                    "packGone": "Ce pack de crédits n'est plus disponible.",
+                    "planNotForSale": "Ce forfait n'est pas disponible à l'achat.",
+                    "rechargeNeedsCard": "Ajoutez un moyen de paiement avant d'activer la recharge automatique.",
+                    "rechargeInvalid": "Ces réglages de recharge automatique ne sont pas valides.",
+                    "paygNeedsCard": "Ajoutez un moyen de paiement avant d'activer la facturation à l'usage.",
+                    "capOutOfRange": "Ce plafond mensuel est en dehors de la plage autorisée.",
+                    "seatsInUse": "Ce nombre de sièges est inférieur à celui que vous utilisez déjà.",
+                    "seatsNotSold": "Ce forfait ne propose pas de sièges supplémentaires.",
+                    "nothingToCancel": "Aucun abonnement actif à résilier.",
+                    "alreadyEnded": "Cet abonnement est déjà terminé.",
+                    "noBillingAccount": "Il n'y a pas encore de compte de facturation à gérer.",
+                    "methodGone": "Ce moyen de paiement n'est plus disponible.",
+                    "lastMethod": "Ajoutez un autre moyen de paiement avant de retirer le dernier d'un forfait payant."
                 }
             },
             "usage": {
@@ -6685,7 +6705,7 @@
                     "todaySpend": "Dépenses du jour ({day} UTC)",
                     "trippedOn": "Dernier déclenchement",
                     "inputLabel": "Plafond quotidien pour toute la Fleet (USD)",
-                    "inputPlaceholder": "ex. 25.00, laisser vide pour aucun plafond",
+                    "inputPlaceholder": "ex. 25,00, laisser vide pour aucun plafond",
                     "hint": "Centimes entiers, {max} par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
                     "save": "Enregistrer",
                     "clear": "Effacer",
@@ -14062,6 +14082,7 @@
             "confirmDisable": "Confirmer la désactivation",
             "cancel": "Annuler",
             "missingRequiredFields": "Champs obligatoires manquants : {fields}",
+            "invalidNumbers": "Saisissez un nombre valide : {fields}",
             "saveError": "Échec de l'enregistrement des paramètres. Veuillez réessayer.",
             "enableFirstToSave": "Activez d'abord ce plugin, puis enregistrez ses paramètres.",
             "goToPluginSettings": "Aller aux paramètres du plugin",

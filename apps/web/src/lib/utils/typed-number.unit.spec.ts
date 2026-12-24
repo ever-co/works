@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { localeNames } from '@/lib/__tests__/locale-messages';
-import { numberDraftText, readTypedNumber, readWrittenNumber, steppedNumber } from './typed-number';
+import {
+    numberDraftText,
+    readTypedNumber,
+    readWrittenNumber,
+    steppedNumber,
+    withPossibleReading,
+} from './typed-number';
 
 const anyNumber = (plain: string) => {
     const value = Number(plain);
@@ -171,5 +177,24 @@ describe('steppedNumber', () => {
     it('does not guess where the number is not clear', () => {
         expect(steppedNumber({ kind: 'invalid' }, 1)).toBeNull();
         expect(steppedNumber({ kind: 'unclear', choices: [1234, 1.234] }, 1)).toBeNull();
+    });
+});
+
+describe('withPossibleReading', () => {
+    const unclear = readTypedNumber('1.234', 'de');
+    const upTo = (max: number) => (value: number) => value <= max;
+
+    it.each([
+        ['both readings', upTo(5000), { kind: 'unclear', choices: [1234, 1.234] }],
+        ['the smaller one', upTo(100), { kind: 'number', value: 1.234 }],
+        ['whole numbers', Number.isInteger, { kind: 'number', value: 1234 }],
+        ['neither', upTo(1), { kind: 'number', value: 1234 }],
+    ])('reads 1.234 where a field can take %s', (_, isPossible, expected) => {
+        expect(withPossibleReading(unclear, isPossible)).toEqual(expected);
+    });
+
+    it('leaves a clear number alone, also outside the limits', () => {
+        const clear = readTypedNumber('12,5', 'de');
+        expect(withPossibleReading(clear, upTo(1))).toEqual({ kind: 'number', value: 12.5 });
     });
 });

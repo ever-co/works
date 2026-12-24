@@ -5675,7 +5675,7 @@
                     "missionDefaultOutstandingCap": "Límite predeterminado de Ideas pendientes por Misión (-1 = ilimitado)",
                     "maxAutoRetries": "Máximo de reintentos (0–5)",
                     "backoffSeconds": "Espera inicial (segundos, 10–3600)",
-                    "exponentialBackoffFactor": "Factor de espera (1.0–4.0)",
+                    "exponentialBackoffFactor": "Factor de espera (1,0–4,0)",
                     "accountWideCapEnabled": "Establecer un límite mensual",
                     "accountWideMonthlyCap": "Límite de gasto mensual (USD)",
                     "accountWideAllowOverage": "Permitir superar el límite (con aviso)"
@@ -5710,7 +5710,8 @@
                     "goalQueued": "Plan del agente de Work preparado",
                     "goalError": "Error al encolar la solicitud de build",
                     "goalCanceled": "Solicitud de build del agente de Work cancelada",
-                    "cancelError": "Error al cancelar la solicitud de build"
+                    "cancelError": "Error al cancelar la solicitud de build",
+                    "numberNeeded": "{field}: introduce un valor entre {min} y {max}"
                 },
                 "statuses": {
                     "pending": "Pendiente",
@@ -6400,6 +6401,25 @@
                     "confirmed": "Pago confirmado. Gracias.",
                     "settling": "Pago recibido. Aún se está procesando; esta página lo reflejará en breve.",
                     "licenceBody": "Tu licencia comercial {name} quedó registrada con este pago. Se aplica a la instalación que gestionas tú; tu plan y tus créditos en este servicio alojado no cambian."
+                },
+                "refusals": {
+                    "paidPlan": "Los planes de pago se activan mediante la facturación y no puedes asignártelos.",
+                    "changesOff": "Los cambios de plan no están disponibles en esta instalación.",
+                    "planNotFound": "No se encontró el plan.",
+                    "cardPaymentsOff": "Los pagos con tarjeta aún no están habilitados en esta instalación.",
+                    "packGone": "Ese paquete de créditos ya no está disponible.",
+                    "planNotForSale": "Ese plan no está disponible para la compra.",
+                    "rechargeNeedsCard": "Añade un método de pago antes de activar la recarga automática.",
+                    "rechargeInvalid": "Esa configuración de recarga automática no es válida.",
+                    "paygNeedsCard": "Añade un método de pago antes de activar el pago por uso.",
+                    "capOutOfRange": "Ese límite mensual está fuera del rango permitido.",
+                    "seatsInUse": "Son menos asientos de los que ya usas.",
+                    "seatsNotSold": "Este plan no ofrece asientos adicionales.",
+                    "nothingToCancel": "No hay ninguna suscripción activa que cancelar.",
+                    "alreadyEnded": "Esta suscripción ya ha finalizado.",
+                    "noBillingAccount": "Todavía no hay ninguna cuenta de facturación que gestionar.",
+                    "methodGone": "Ese método de pago ya no está disponible.",
+                    "lastMethod": "Añade otro método de pago antes de quitar el último en un plan de pago."
                 }
             },
             "usage": {
@@ -6685,7 +6705,7 @@
                     "todaySpend": "Gasto de hoy ({day} UTC)",
                     "trippedOn": "Última activación",
                     "inputLabel": "Límite diario para toda la Fleet (USD)",
-                    "inputPlaceholder": "p. ej. 25.00; déjalo vacío para no tener límite",
+                    "inputPlaceholder": "p. ej. 25,00; déjalo vacío para no tener límite",
                     "hint": "Centavos enteros, como máximo {max} al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado de la instalación.",
                     "save": "Guardar",
                     "clear": "Borrar",
@@ -14062,6 +14082,7 @@
             "confirmDisable": "Confirmar deshabilitación",
             "cancel": "Cancelar",
             "missingRequiredFields": "Faltan campos obligatorios: {fields}",
+            "invalidNumbers": "Introduce un número válido: {fields}",
             "saveError": "Error al guardar la configuración. Inténtalo de nuevo.",
             "enableFirstToSave": "Habilita primero este complemento, luego guarda su configuración.",
             "goToPluginSettings": "Ir a la configuración del complemento",

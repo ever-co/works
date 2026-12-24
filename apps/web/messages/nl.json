@@ -5434,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Standaardlimiet voor openstaande Ideeën per Missie (-1 = onbeperkt)",
                     "maxAutoRetries": "Max. aantal nieuwe pogingen (0–5)",
                     "backoffSeconds": "Eerste wachttijd (seconden, 10–3600)",
-                    "exponentialBackoffFactor": "Wachttijdfactor (1.0–4.0)",
+                    "exponentialBackoffFactor": "Wachttijdfactor (1,0–4,0)",
                     "accountWideCapEnabled": "Een maandlimiet instellen",
                     "accountWideMonthlyCap": "Maandelijkse uitgavenlimiet (USD)",
                     "accountWideAllowOverage": "Overschrijding van de limiet toestaan (met waarschuwing)"
@@ -5469,7 +5469,8 @@
                     "goalQueued": "Plan van Work Agent opgesteld",
                     "goalError": "Kon bouwverzoek niet in de wachtrij zetten",
                     "goalCanceled": "Bouwverzoek van Work Agent geannuleerd",
-                    "cancelError": "Kon bouwverzoek niet annuleren"
+                    "cancelError": "Kon bouwverzoek niet annuleren",
+                    "numberNeeded": "{field}: voer een waarde in van {min} tot en met {max}"
                 },
                 "statuses": {
                     "pending": "In afwachting",
@@ -6159,6 +6160,25 @@
                     "confirmed": "Betaling bevestigd. Bedankt.",
                     "settling": "Betaling ontvangen. Deze wordt nog verwerkt; deze pagina toont dat binnenkort.",
                     "licenceBody": "Je commerciële licentie {name} is aan deze betaling gekoppeld. Ze geldt voor de installatie die je zelf draait; je abonnement en credits op deze gehoste dienst blijven ongewijzigd."
+                },
+                "refusals": {
+                    "paidPlan": "Betaalde abonnementen worden via de facturering geactiveerd; je kunt ze niet zelf toewijzen.",
+                    "changesOff": "Abonnementswijzigingen zijn op deze installatie niet beschikbaar.",
+                    "planNotFound": "Abonnement niet gevonden.",
+                    "cardPaymentsOff": "Kaartbetalingen zijn op deze installatie nog niet ingeschakeld.",
+                    "packGone": "Dat tegoedpakket is niet meer beschikbaar.",
+                    "planNotForSale": "Dat abonnement is niet te koop.",
+                    "rechargeNeedsCard": "Voeg een betaalmethode toe voordat je automatisch opwaarderen inschakelt.",
+                    "rechargeInvalid": "Die instellingen voor automatisch opwaarderen zijn ongeldig.",
+                    "paygNeedsCard": "Voeg een betaalmethode toe voordat je betalen naar gebruik inschakelt.",
+                    "capOutOfRange": "Die maandlimiet valt buiten het toegestane bereik.",
+                    "seatsInUse": "Dat zijn minder plaatsen dan je al gebruikt.",
+                    "seatsNotSold": "Bij dit abonnement kun je geen extra plaatsen kopen.",
+                    "nothingToCancel": "Er is geen actief abonnement om op te zeggen.",
+                    "alreadyEnded": "Dit abonnement is al beëindigd.",
+                    "noBillingAccount": "Er is nog geen factureringsaccount om te beheren.",
+                    "methodGone": "Die betaalmethode is niet meer beschikbaar.",
+                    "lastMethod": "Voeg een andere betaalmethode toe voordat je de laatste verwijdert bij een betaald abonnement."
                 }
             },
             "usage": {
@@ -6444,7 +6464,7 @@
                     "todaySpend": "Uitgaven vandaag ({day} UTC)",
                     "trippedOn": "Laatst overschreden",
                     "inputLabel": "Plafond per dag voor de hele Fleet (USD)",
-                    "inputPlaceholder": "bijv. 25.00, laat leeg voor geen plafond",
+                    "inputPlaceholder": "bijv. 25,00, laat leeg voor geen plafond",
                     "hint": "Hele centen, maximaal {max} per dag. Leeg wist je waarde en valt terug op de standaard van de installatie.",
                     "save": "Opslaan",
                     "clear": "Wissen",
@@ -13822,6 +13842,7 @@
             "confirmDisable": "Bevestig uitschakelen",
             "cancel": "Annuleren",
             "missingRequiredFields": "Ontbrekende vereiste velden: {fields}",
+            "invalidNumbers": "Voer een geldig getal in: {fields}",
             "saveError": "Kon instellingen niet opslaan. Probeer het opnieuw.",
             "enableFirstToSave": "Schakel deze plug-in eerst in, sla vervolgens de instellingen op.",
             "goToPluginSettings": "Ga naar plug-in-instellingen",

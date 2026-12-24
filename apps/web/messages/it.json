@@ -5434,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Limite predefinito di Idee in sospeso per Missione (-1 = illimitato)",
                     "maxAutoRetries": "Numero massimo di nuovi tentativi (0–5)",
                     "backoffSeconds": "Attesa iniziale (secondi, 10–3600)",
-                    "exponentialBackoffFactor": "Fattore di attesa (1.0–4.0)",
+                    "exponentialBackoffFactor": "Fattore di attesa (1,0–4,0)",
                     "accountWideCapEnabled": "Imposta un limite mensile",
                     "accountWideMonthlyCap": "Limite di spesa mensile (USD)",
                     "accountWideAllowOverage": "Consenti l’eccedenza oltre il limite (con avviso)"
@@ -5469,7 +5469,8 @@
                     "goalQueued": "Piano dell’Agente Work preparato",
                     "goalError": "Impossibile mettere in coda la richiesta di build",
                     "goalCanceled": "Richiesta di build dell’Agente Work annullata",
-                    "cancelError": "Impossibile annullare la richiesta di build"
+                    "cancelError": "Impossibile annullare la richiesta di build",
+                    "numberNeeded": "{field}: inserisci un valore compreso tra {min} e {max}"
                 },
                 "statuses": {
                     "pending": "In attesa",
@@ -6159,6 +6160,25 @@
                     "confirmed": "Pagamento confermato. Grazie.",
                     "settling": "Pagamento ricevuto. È ancora in fase di elaborazione; questa pagina lo mostrerà a breve.",
                     "licenceBody": "La tua licenza commerciale {name} è registrata su questo pagamento. Si applica all’installazione che gestisci tu; il tuo piano e i tuoi crediti su questo servizio in hosting restano invariati."
+                },
+                "refusals": {
+                    "paidPlan": "I piani a pagamento si attivano tramite la fatturazione e non puoi assegnarteli autonomamente.",
+                    "changesOff": "Il cambio di piano non è disponibile su questa installazione.",
+                    "planNotFound": "Piano non trovato.",
+                    "cardPaymentsOff": "I pagamenti con carta non sono ancora attivi su questa installazione.",
+                    "packGone": "Quel pacchetto di crediti non è più disponibile.",
+                    "planNotForSale": "Quel piano non è disponibile per l'acquisto.",
+                    "rechargeNeedsCard": "Aggiungi un metodo di pagamento prima di attivare la ricarica automatica.",
+                    "rechargeInvalid": "Queste impostazioni della ricarica automatica non sono valide.",
+                    "paygNeedsCard": "Aggiungi un metodo di pagamento prima di attivare il pagamento a consumo.",
+                    "capOutOfRange": "Quel limite mensile non rientra nell'intervallo consentito.",
+                    "seatsInUse": "Sono meno posti di quelli che usi già.",
+                    "seatsNotSold": "Questo piano non offre posti aggiuntivi.",
+                    "nothingToCancel": "Non c'è alcun abbonamento attivo da annullare.",
+                    "alreadyEnded": "Questo abbonamento è già terminato.",
+                    "noBillingAccount": "Non c'è ancora un account di fatturazione da gestire.",
+                    "methodGone": "Quel metodo di pagamento non è più disponibile.",
+                    "lastMethod": "Aggiungi un altro metodo di pagamento prima di rimuovere l'ultimo in un piano a pagamento."
                 }
             },
             "usage": {
@@ -6444,7 +6464,7 @@
                     "todaySpend": "Spesa di oggi ({day} UTC)",
                     "trippedOn": "Ultimo superamento",
                     "inputLabel": "Tetto giornaliero per tutta la Fleet (USD)",
-                    "inputPlaceholder": "es. 25.00, lascia vuoto per nessun tetto",
+                    "inputPlaceholder": "es. 25,00, lascia vuoto per nessun tetto",
                     "hint": "Centesimi interi, al massimo {max} al giorno. Se lasci il campo vuoto, il tuo valore viene cancellato e si torna al predefinito dell’installazione.",
                     "save": "Salva",
                     "clear": "Cancella",
@@ -13822,6 +13842,7 @@
             "confirmDisable": "Conferma disabilitazione",
             "cancel": "Annulla",
             "missingRequiredFields": "Campi obbligatori mancanti: {fields}",
+            "invalidNumbers": "Inserisci un numero valido: {fields}",
             "saveError": "Impossibile salvare le impostazioni. Riprova.",
             "enableFirstToSave": "Abilita prima questo plugin, poi salva le sue impostazioni.",
             "goToPluginSettings": "Vai alle impostazioni del plugin",
