@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Otwieramy Twój pulpit…",
                 "dashboardDescription": "Wczytujemy Twoje konto. Pierwsze wczytanie może potrwać kilka sekund."
             },
+            "captcha": {
+                "ask": "Potwierdź, że jesteś człowiekiem. Zaraz potem przejdziemy dalej."
+            },
             "guest": {
                 "starting": "Przygotowujemy Twój obszar roboczy…",
                 "title": "Zaczynajmy",

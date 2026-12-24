@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Membuka dasbor Anda…",
                 "dashboardDescription": "Memuat akun Anda. Pemuatan pertama bisa memakan waktu beberapa detik."
             },
+            "captcha": {
+                "ask": "Harap konfirmasi bahwa Anda manusia. Kami melanjutkan segera setelahnya."
+            },
             "guest": {
                 "starting": "Menyiapkan ruang kerja Anda…",
                 "title": "Mari kita mulai",

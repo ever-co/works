@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "正在打开您的仪表板…",
                 "dashboardDescription": "正在加载您的账户。首次加载可能需要几秒钟。"
             },
+            "captcha": {
+                "ask": "请确认您是真人。确认后我们会立即继续。"
+            },
             "guest": {
                 "starting": "正在准备您的工作区…",
                 "title": "让我们开始吧",

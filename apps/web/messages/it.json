@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Apertura della tua dashboard…",
                 "dashboardDescription": "Caricamento del tuo account. Il primo caricamento può richiedere alcuni secondi."
             },
+            "captcha": {
+                "ask": "Conferma di essere una persona. Proseguiamo appena lo hai fatto."
+            },
             "guest": {
                 "starting": "Preparazione del tuo spazio di lavoro…",
                 "title": "Iniziamo",

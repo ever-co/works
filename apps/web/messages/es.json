@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Abriendo tu panel…",
                 "dashboardDescription": "Cargando tu cuenta. La primera carga puede tardar unos segundos."
             },
+            "captcha": {
+                "ask": "Confirma que eres una persona. Seguiremos en cuanto lo hagas."
+            },
             "guest": {
                 "starting": "Preparando tu espacio de trabajo…",
                 "title": "Empecemos",

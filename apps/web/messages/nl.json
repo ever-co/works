@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Je dashboard wordt geopend…",
                 "dashboardDescription": "Je account wordt geladen. De eerste keer laden kan een paar seconden duren."
             },
+            "captcha": {
+                "ask": "Bevestig dat je een mens bent. Daarna gaan we meteen verder."
+            },
             "guest": {
                 "starting": "Je werkruimte wordt ingesteld…",
                 "title": "Laten we beginnen",

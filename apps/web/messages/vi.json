@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Đang mở bảng điều khiển của bạn…",
                 "dashboardDescription": "Đang tải tài khoản của bạn. Lần tải đầu tiên có thể mất vài giây."
             },
+            "captcha": {
+                "ask": "Vui lòng xác nhận bạn là con người. Chúng tôi sẽ tiếp tục ngay sau đó."
+            },
             "guest": {
                 "starting": "Đang chuẩn bị không gian làm việc của bạn…",
                 "title": "Cùng bắt đầu nào",

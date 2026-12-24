@@ -1145,6 +1145,9 @@
                 "dashboardTitle": "Opening your dashboard…",
                 "dashboardDescription": "Loading your account. The first load can take a few seconds."
             },
+            "captcha": {
+                "ask": "Please confirm that you are human. We continue as soon as you have."
+            },
             "guest": {
                 "starting": "Setting up your workspace…",
                 "title": "Let’s get you started",

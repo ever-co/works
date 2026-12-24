@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Panonuz açılıyor…",
                 "dashboardDescription": "Hesabınız yükleniyor. İlk yükleme birkaç saniye sürebilir."
             },
+            "captcha": {
+                "ask": "Lütfen insan olduğunuzu doğrulayın. Hemen ardından devam edeceğiz."
+            },
             "guest": {
                 "starting": "Çalışma alanınız hazırlanıyor…",
                 "title": "Hadi başlayalım",

@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Ouverture de votre tableau de bord…",
                 "dashboardDescription": "Chargement de votre compte. Le premier chargement peut prendre quelques secondes."
             },
+            "captcha": {
+                "ask": "Veuillez confirmer que vous êtes humain. Nous continuons dès que c’est fait."
+            },
             "guest": {
                 "starting": "Préparation de votre espace de travail…",
                 "title": "C’est parti",

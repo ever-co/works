@@ -1137,6 +1137,9 @@
                 "dashboardTitle": "Ihr Dashboard wird geöffnet…",
                 "dashboardDescription": "Ihr Konto wird geladen. Das erste Laden kann einige Sekunden dauern."
             },
+            "captcha": {
+                "ask": "Bitte bestätigen Sie, dass Sie ein Mensch sind. Danach geht es sofort weiter."
+            },
             "guest": {
                 "starting": "Ihr Arbeitsbereich wird eingerichtet…",
                 "title": "Los geht’s",
