@@ -1,4 +1,5 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
+import { DistributedTaskLockService } from '@src/cache/distributed-task-lock.service';
 import { AgentRepository } from '@src/database/repositories/agent.repository';
 import { OrganizationMemberRepository } from '@src/database/repositories/organization-member.repository';
 import { SubscriptionPlanRepository } from '@src/database/repositories/subscription-plan.repository';
@@ -8,8 +9,17 @@ import { UserSubscriptionRepository } from '@src/database/repositories/user-subs
 import { SubscriptionStatus } from '@src/entities/user-subscription.entity';
 import type { SubscriptionPlanCode } from '@src/entities/types';
 import { config } from '@src/config';
-import { BillingProvider, BillingProviderNotConfiguredError } from './billing.provider';
+import {
+    BillingProvider,
+    BillingProviderError,
+    BillingProviderNotConfiguredError,
+} from './billing.provider';
 import { billableSeats, resolveSkuForPlanRow } from './stripe-catalog';
+
+/** Longer than one change takes, so that only a server that stopped leaves it behind. */
+const SEAT_CHANGE_LOCK_MS = 2 * 60_000;
+const SEAT_CHANGE_WAIT_MS = 20_000;
+const SEAT_CHANGE_RETRY_MS = 250;
 
 /**
  * A seat-consuming write was refused because the owner's plan has no seat
@@ -89,6 +99,7 @@ export class SeatsService {
         private readonly agentRepository: AgentRepository,
         private readonly userRepository: UserRepository,
         private readonly tenantRepository: TenantRepository,
+        @Optional() private readonly locks?: DistributedTaskLockService,
     ) {}
 
     /** Everything the Billing page renders about seats, for one owner. */
@@ -183,6 +194,10 @@ export class SeatsService {
      * in use — that would leave the account instantly over its limit.
      */
     async setSeats(userId: string, totalSeats: number): Promise<SeatsView> {
+        return this.oneChangeAtATime(userId, () => this.changeSeats(userId, totalSeats));
+    }
+
+    private async changeSeats(userId: string, totalSeats: number): Promise<SeatsView> {
         if (!this.billingProvider.isConfigured()) {
             throw new BillingProviderNotConfiguredError();
         }
@@ -270,6 +285,27 @@ export class SeatsService {
     }
 
     // ── internals ─────────────────────────────────────────────────────
+
+    /**
+     * Two changes at once would both find no seat item on the subscription and add one each. The
+     * second one waits for the first and then changes its item.
+     */
+    private async oneChangeAtATime<T>(userId: string, change: () => Promise<T>): Promise<T> {
+        if (!this.locks) return change();
+
+        const giveUpAt = Date.now() + SEAT_CHANGE_WAIT_MS;
+        while (Date.now() < giveUpAt) {
+            const outcome = await this.locks.runExclusive(`billing-seats:${userId}`, change, {
+                ttlMs: SEAT_CHANGE_LOCK_MS,
+            });
+            if (outcome.acquired) return outcome.result as T;
+            await new Promise((resolve) => setTimeout(resolve, SEAT_CHANGE_RETRY_MS));
+        }
+        throw new BillingProviderError(
+            'Another seat change is still running. Check your seats, then try again.',
+            'no-answer',
+        );
+    }
 
     private seatsIncludedOf(plan: { seatsIncluded?: number | null }): number | null {
         const value = plan.seatsIncluded;
