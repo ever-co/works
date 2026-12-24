@@ -370,6 +370,14 @@ describe('items-generator/dto', () => {
             expect(constraintNames(errors)).toContain('isNotEmpty');
         });
 
+        it('takes only true or false for replace_existing', async () => {
+            const on = await validateDto(SubmitItemDto, { ...valid, replace_existing: true });
+            expect(on.errors).toEqual([]);
+
+            const text = await validateDto(SubmitItemDto, { ...valid, replace_existing: 'yes' });
+            expect(constraintNames(text.errors)).toContain('isBoolean');
+        });
+
         it('requires either category OR a non-empty categories array (single-category branch)', async () => {
             // Single category provided → categories[] not required
             const { errors } = await validateDto(SubmitItemDto, valid);

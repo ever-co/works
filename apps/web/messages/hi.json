@@ -3054,6 +3054,8 @@
                 "extraRepos": "इनमें भी",
                 "extraReposUpdateError": "अतिरिक्त रिपॉज़िटरी अपडेट करने में विफल",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "हटाया गया खाता",
+                "deletedAgentAuthor": "हटाया गया एजेंट",
                 "postFailed": "संदेश नहीं भेजा जा सका। पुनः प्रयास करें।"
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "एजेंट",
                 "skill": "कौशल",
                 "task": "टास्क"
-            }
+            },
+            "notAvailable": "अभी इस टेम्पलेट से शुरू नहीं किया जा सकता।"
         },
         "catalogPage": {
             "title": "आप क्या कर सकते हैं",
@@ -8246,7 +8249,8 @@
                     "article": "लेख",
                     "extendedAnalysis": "विस्तारित विश्लेषण",
                     "sources": "स्रोत"
-                }
+                },
+                "notAWebAddress": "यह वेब पता नहीं है, इसलिए यह नहीं खुलता।"
             },
             "history": {
                 "title": "जनरेशन इतिहास",
@@ -11958,7 +11962,8 @@
                 "ideaCreated": "आइडिया जोड़ा गया",
                 "submitError": "बनाया नहीं जा सका। कृपया फिर से प्रयास करें।",
                 "agentDraft": "एजेंट सेटअप खुल रहा है। बनाने के लिए सेटअप पूरा करें।",
-                "taskDraft": "टास्क सेटअप खुल रहा है। बनाने के लिए सेटअप पूरा करें।"
+                "taskDraft": "टास्क सेटअप खुल रहा है। बनाने के लिए सेटअप पूरा करें।",
+                "attachmentsNotLinked": "{count, plural, one {# अनुलग्नक मिशन से लिंक नहीं हो सका। वह आपके अपलोड में अब भी सहेजा हुआ है।} other {# अनुलग्नक मिशन से लिंक नहीं हो सके। वे आपके अपलोड में अब भी सहेजे हुए हैं।}}"
             },
             "cards": {
                 "ai": {
@@ -12487,6 +12492,7 @@
                 "objectiveLabel": "उद्देश्य",
                 "objectivePlaceholder": "प्लेटफ़ॉर्म इंजीनियरिंग टीमों के साथ 25 योग्य डेमो बुक करना",
                 "targetLabel": "लक्ष्य मान (वैकल्पिक)",
+                "targetInvalid": "1 या उससे अधिक की पूर्ण संख्या दर्ज करें, या खाली छोड़ें।",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "डेमो",
                 "channelsLabel": "चैनल (वैकल्पिक)",
@@ -13951,6 +13957,13 @@
                     "lastFired": "पिछली बार चला: {date}",
                     "delete": "ट्रिगर {name} हटाएँ"
                 }
+            },
+            "clusterSource": {
+                "shared": "ग्राहकों के लिए Ever Works का साझा क्लस्टर",
+                "internal": "Ever Works का आंतरिक क्लस्टर (केवल एडमिन)",
+                "internalHint": "वेबसाइट की रिपॉज़िटरी GitHub पर ever-works संगठन में होनी चाहिए।",
+                "own": "अपना क्लस्टर: अपना kubeconfig पेस्ट करें",
+                "ownHint": "नीचे अपना kubeconfig पेस्ट करें।"
             }
         },
         "templates": {
@@ -15837,6 +15850,8 @@
             "forbidden": "निषिद्ध: आपको इस क्रिया को करने की अनुमति नहीं है।",
             "serverError": "सर्वर त्रुटि: {message}",
             "unexpected": "अप्रत्याशित सर्वर त्रुटि हुई।",
+            "noAnswer": "सर्वर ने जवाब नहीं दिया। थोड़ी देर में फिर से कोशिश करें।",
+            "noAnswerToChange": "सर्वर ने जवाब नहीं दिया। फिर से कोशिश करने से पहले देखें कि आपका बदलाव सहेजा गया है या नहीं।",
             "apiError": "API त्रुटि: {status} {statusText}",
             "loginFailed": "लॉगिन विफल",
             "registerFailed": "पंजीकरण विफल",
@@ -16014,7 +16029,8 @@
             "noMatches": "“{query}” से कुछ भी मेल नहीं खाता",
             "nothingToChoose": "चुनने के लिए कुछ नहीं है",
             "customValue": "कस्टम मान दर्ज करें…",
-            "setValue": "सेट करें"
+            "setValue": "सेट करें",
+            "whichNumber": "आपका मतलब किस संख्या से है?"
         },
         "theme": {
             "toggle": "थीम टॉगल करें",

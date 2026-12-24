@@ -14,6 +14,7 @@ import type { ActiveScopeResponse } from '@ever-works/contracts/api';
 import { demoErrorKey, demoErrorValues } from '../demo/demo-errors';
 import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
+import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
 
 export class ApiResponseError extends Error {
@@ -107,11 +108,55 @@ interface ServerFetchOptions extends RequestInit {
      * `lib/ai/tools/generated/relay-token.ts`); everything else leaves it unset and is unchanged.
      */
     authToken?: string;
+    /**
+     * This request changes nothing although its method says so (a sign-in, a search, a preview).
+     * When no answer comes, the person is then not asked to look for their change.
+     */
+    changesNothing?: boolean;
 }
 
+const READING_METHODS = ['GET', 'HEAD'];
+
+/**
+ * A request that got no answer, as an error with a text for the person. A change may have been
+ * made although its answer was lost, so that text asks to look first. Any other error stays as
+ * it is.
+ */
+async function withNoAnswerText(
+    error: unknown,
+    method: string,
+    changesNothing: boolean,
+): Promise<unknown> {
+    if (!gotNoAnswer(error)) return error;
+
+    console.error(`The API did not answer (${method}):`, error);
+
+    const t = await getTranslations('api.errors');
+    if (changesNothing) return new NoAnswerError(t('noAnswer'), error);
+    return new NoAnswerError(t('noAnswerToChange'), error);
+}
+
+/**
+ * Calls the API for the person of this request.
+ *
+ * @throws ApiResponseError when the API refuses, NoAnswerError when it does not answer.
+ */
 export async function serverFetch<T>(
     endpoint: string,
-    options: ServerFetchOptions = {},
+    { changesNothing, ...options }: ServerFetchOptions = {},
+): Promise<T> {
+    try {
+        return await callApi<T>(endpoint, options);
+    } catch (error) {
+        const method = (options.method ?? 'GET').toUpperCase();
+        const isReading = READING_METHODS.includes(method);
+        throw await withNoAnswerText(error, method, isReading || changesNothing === true);
+    }
+}
+
+async function callApi<T>(
+    endpoint: string,
+    options: Omit<ServerFetchOptions, 'changesNothing'>,
 ): Promise<T> {
     const requestHeaders = await headers();
     const {
@@ -284,6 +329,7 @@ export async function serverMutation<T>({
     headers,
     publicRouteScope,
     authToken,
+    changesNothing,
 }: {
     endpoint: string;
     data: any;
@@ -293,6 +339,8 @@ export async function serverMutation<T>({
     publicRouteScope?: 'personal';
     /** See {@link ServerFetchOptions.authToken}. */
     authToken?: string;
+    /** See {@link ServerFetchOptions.changesNothing}. */
+    changesNothing?: boolean;
 }): Promise<T> {
     return serverFetch<T>(endpoint, {
         method,
@@ -301,5 +349,6 @@ export async function serverMutation<T>({
         publicRouteScope,
         // Spread only when set, so every other caller's options object is exactly what it was.
         ...(authToken ? { authToken } : {}),
+        ...(changesNothing ? { changesNothing } : {}),
     });
 }

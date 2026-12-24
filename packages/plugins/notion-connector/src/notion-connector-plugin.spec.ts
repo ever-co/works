@@ -9,7 +9,8 @@ import { supportsEventSourceBackfill } from '@ever-works/plugin';
 
 const usersMeMock = vi.fn();
 const searchMock = vi.fn();
-const databasesQueryMock = vi.fn();
+const databasesRetrieveMock = vi.fn();
+const dataSourcesQueryMock = vi.fn();
 const commentsCreateMock = vi.fn();
 const clientFactoryMock = vi.fn();
 
@@ -20,7 +21,8 @@ class TestNotionConnectorPlugin extends NotionConnectorPlugin {
 		return {
 			users: { me: usersMeMock },
 			search: searchMock,
-			databases: { query: databasesQueryMock },
+			databases: { retrieve: databasesRetrieveMock },
+			dataSources: { query: dataSourcesQueryMock },
 			comments: { create: commentsCreateMock }
 		};
 	}
@@ -46,7 +48,11 @@ describe('NotionConnectorPlugin', () => {
 		plugin = new TestNotionConnectorPlugin();
 		usersMeMock.mockReset();
 		searchMock.mockReset();
-		databasesQueryMock.mockReset();
+		databasesRetrieveMock.mockReset();
+		databasesRetrieveMock.mockImplementation(async (args: { database_id: string }) => ({
+			data_sources: [{ id: `${args.database_id}-source` }]
+		}));
+		dataSourcesQueryMock.mockReset();
 		commentsCreateMock.mockReset();
 		clientFactoryMock.mockReset();
 	});
@@ -225,7 +231,7 @@ describe('NotionConnectorPlugin', () => {
 		});
 
 		it('queries configured databases with a server-side last_edited_time filter', async () => {
-			databasesQueryMock.mockResolvedValueOnce({
+			dataSourcesQueryMock.mockResolvedValueOnce({
 				results: [makePage('row-1', '2026-07-24T10:00:00.000Z')],
 				has_more: false,
 				next_cursor: null
@@ -235,8 +241,8 @@ describe('NotionConnectorPlugin', () => {
 				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
 			});
 			expect(searchMock).not.toHaveBeenCalled();
-			const args = databasesQueryMock.mock.calls[0][0];
-			expect(args.database_id).toBe('db-a');
+			const args = dataSourcesQueryMock.mock.calls[0][0];
+			expect(args.data_source_id).toBe('db-a-source');
 			expect(args.filter).toEqual({
 				timestamp: 'last_edited_time',
 				last_edited_time: { on_or_after: '2026-07-20T00:00:00.000Z' }
@@ -249,7 +255,7 @@ describe('NotionConnectorPlugin', () => {
 		});
 
 		it('pages a database via Notion cursors, keeping the SAME window across pages', async () => {
-			databasesQueryMock.mockResolvedValueOnce({
+			dataSourcesQueryMock.mockResolvedValueOnce({
 				results: [],
 				has_more: true,
 				next_cursor: 'db-page-2'
@@ -259,22 +265,28 @@ describe('NotionConnectorPlugin', () => {
 				settings: { ...SETTINGS, databaseIds: 'db-a' }
 			});
 			const parsed = JSON.parse(first.nextCursor as string);
-			expect(parsed).toMatchObject({ m: 'db', d: 'db-a', n: 'db-page-2', s: '2026-07-20T00:00:00.000Z' });
+			expect(parsed).toMatchObject({
+				m: 'db',
+				d: 'db-a',
+				ds: 'db-a-source',
+				n: 'db-page-2',
+				s: '2026-07-20T00:00:00.000Z'
+			});
 
-			databasesQueryMock.mockResolvedValueOnce({ results: [], has_more: false, next_cursor: null });
+			dataSourcesQueryMock.mockResolvedValueOnce({ results: [], has_more: false, next_cursor: null });
 			const second = await plugin.pullEvents({
 				since: '2026-07-24T00:00:00.000Z', // a moved watermark must NOT shift the running sweep
 				cursor: first.nextCursor,
 				settings: { ...SETTINGS, databaseIds: 'db-a' }
 			});
-			const args = databasesQueryMock.mock.calls[1][0];
+			const args = dataSourcesQueryMock.mock.calls[1][0];
 			expect(args.start_cursor).toBe('db-page-2');
 			expect(args.filter.last_edited_time.on_or_after).toBe('2026-07-20T00:00:00.000Z');
 			expect(second.nextCursor).toBeUndefined();
 		});
 
 		it('bounds backfill sweeps to the per-phase page budget', async () => {
-			databasesQueryMock.mockResolvedValueOnce({
+			dataSourcesQueryMock.mockResolvedValueOnce({
 				results: [],
 				has_more: true,
 				next_cursor: 'even-more'
@@ -284,6 +296,7 @@ describe('NotionConnectorPlugin', () => {
 				cursor: JSON.stringify({
 					m: 'db',
 					d: 'db-a',
+					ds: 'db-a-source',
 					n: 'page-n',
 					s: '2026-05-01T00:00:00.000Z',
 					f: 1,
@@ -297,6 +310,209 @@ describe('NotionConnectorPlugin', () => {
 			expect(parsed.n).toBeUndefined();
 		});
 
+		it('reads every data source of a database before the next database', async () => {
+			databasesRetrieveMock.mockResolvedValue({ data_sources: [{ id: 'orders' }, { id: 'returns' }] });
+			dataSourcesQueryMock.mockResolvedValue({ results: [], has_more: false, next_cursor: null });
+			const settings = { ...SETTINGS, databaseIds: 'db-a, db-b' };
+
+			const first = await plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings });
+			expect(databasesRetrieveMock.mock.calls[0][0]).toEqual({ database_id: 'db-a' });
+			expect(dataSourcesQueryMock.mock.calls[0][0].data_source_id).toBe('orders');
+			expect(JSON.parse(first.nextCursor as string)).toMatchObject({ m: 'db', d: 'db-a', ds: 'returns', b: 0 });
+
+			const second = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: first.nextCursor,
+				settings
+			});
+			expect(dataSourcesQueryMock.mock.calls[1][0].data_source_id).toBe('returns');
+			const parsed = JSON.parse(second.nextCursor as string);
+			expect(parsed).toMatchObject({ m: 'db', d: 'db-b', b: 0 });
+			expect(parsed.ds).toBeUndefined();
+		});
+
+		it('reads a database again from its first source when the saved sweep names no data source', async () => {
+			dataSourcesQueryMock.mockResolvedValueOnce({ results: [], has_more: false, next_cursor: null });
+			await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: JSON.stringify({ m: 'db', d: 'db-a', n: 'database-page-2', s: '2026-07-20T00:00:00.000Z' }),
+				settings: { ...SETTINGS, databaseIds: 'db-a' }
+			});
+			const args = dataSourcesQueryMock.mock.calls[0][0];
+			expect(args.data_source_id).toBe('db-a-source');
+			expect(args.start_cursor).toBeUndefined();
+		});
+
+		it('reads the next database in the same pull when a database has no data source to read', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
+			databasesRetrieveMock.mockResolvedValueOnce({ object: 'database', id: 'db-a' });
+			dataSourcesQueryMock.mockResolvedValueOnce({
+				results: [makePage('row-b', '2026-07-24T10:00:00.000Z')],
+				has_more: false,
+				next_cursor: null
+			});
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(dataSourcesQueryMock.mock.calls[0][0].data_source_id).toBe('db-b-source');
+			expect(res.events.map((event) => event.payload.databaseId)).toEqual(['db-b']);
+			expect(res.nextCursor).toBeUndefined();
+			expect(warn).toHaveBeenCalledTimes(1);
+			expect(warn).toHaveBeenCalledWith(
+				'notion-connector: skipped database db-a, this connection cannot read it (no data source to read)'
+			);
+		});
+
+		it('leaves out a database Notion refuses and reads the next one in the same pull', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
+			databasesRetrieveMock.mockRejectedValueOnce({
+				code: 'object_not_found',
+				message: 'Could not find database'
+			});
+			dataSourcesQueryMock.mockResolvedValueOnce({
+				results: [makePage('row-b', '2026-07-24T10:00:00.000Z')],
+				has_more: false,
+				next_cursor: null
+			});
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(res.events.map((event) => event.subject.externalId)).toEqual(['row-b']);
+			expect(res.nextCursor).toBeUndefined();
+			expect(warn).toHaveBeenCalledTimes(1);
+			expect(warn).toHaveBeenCalledWith(
+				'notion-connector: skipped database db-a, this connection cannot read it (Could not find database)'
+			);
+		});
+
+		it('names a skipped database once per sweep, not on every page of the next one', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
+			databasesRetrieveMock.mockRejectedValueOnce({ code: 'restricted_resource', message: 'No access' });
+			dataSourcesQueryMock
+				.mockResolvedValueOnce({ results: [], has_more: true, next_cursor: 'db-b-page-2' })
+				.mockResolvedValueOnce({ results: [], has_more: false, next_cursor: null });
+			const settings = { ...SETTINGS, databaseIds: 'db-a, db-b' };
+
+			const first = await plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings });
+			expect(JSON.parse(first.nextCursor as string)).toMatchObject({ d: 'db-b', n: 'db-b-page-2' });
+			const second = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: first.nextCursor,
+				settings
+			});
+
+			expect(second.nextCursor).toBeUndefined();
+			expect(databasesRetrieveMock.mock.calls.map((call) => call[0].database_id)).toEqual([
+				'db-a',
+				'db-b',
+				'db-b'
+			]);
+			expect(warn).toHaveBeenCalledTimes(1);
+		});
+
+		it('goes on with the next data source of a database when Notion refuses one', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
+			databasesRetrieveMock.mockResolvedValue({ data_sources: [{ id: 'orders' }, { id: 'returns' }] });
+			dataSourcesQueryMock.mockRejectedValueOnce({ code: 'restricted_resource', message: 'No access' });
+			dataSourcesQueryMock.mockResolvedValueOnce({
+				results: [makePage('return-1', '2026-07-24T10:00:00.000Z')],
+				has_more: false,
+				next_cursor: null
+			});
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(dataSourcesQueryMock.mock.calls.map((call) => call[0].data_source_id)).toEqual([
+				'orders',
+				'returns'
+			]);
+			expect(res.events.map((event) => event.subject.externalId)).toEqual(['return-1']);
+			expect(JSON.parse(res.nextCursor as string)).toMatchObject({ m: 'db', d: 'db-b', b: 0 });
+			expect(warn).toHaveBeenCalledWith(
+				'notion-connector: skipped data source orders of database db-a, this connection cannot read it (No access)'
+			);
+		});
+
+		it('fails the pull when no configured database can be read, and reads the window once one is shared', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
+			const settings = { ...SETTINGS, databaseIds: 'db-a, db-b' };
+			databasesRetrieveMock.mockRejectedValueOnce({
+				code: 'object_not_found',
+				message: 'Could not find database'
+			});
+			dataSourcesQueryMock.mockRejectedValueOnce({ code: 'restricted_resource', message: 'No access' });
+
+			await expect(plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings })).rejects.toThrow(
+				'notion-connector: this connection cannot read any of the configured databases: ' +
+					'database db-a (Could not find database), data source db-b-source of database db-b (No access). ' +
+					'Share them with the integration in Notion.'
+			);
+			expect(warn).not.toHaveBeenCalled();
+
+			// The failed pull kept its window, so the next one asks for the same edits.
+			dataSourcesQueryMock.mockResolvedValueOnce({
+				results: [makePage('row-a', '2026-07-21T10:00:00.000Z')],
+				has_more: false,
+				next_cursor: null
+			});
+			const shared = await plugin.pullEvents({ since: '2026-07-20T00:00:00.000Z', settings });
+			expect(shared.events.map((event) => event.subject.externalId)).toEqual(['row-a']);
+			expect(dataSourcesQueryMock.mock.calls[1][0].filter.last_edited_time.on_or_after).toBe(
+				'2026-07-20T00:00:00.000Z'
+			);
+		});
+
+		it('fails a backfill that cannot read any configured database', async () => {
+			databasesRetrieveMock.mockRejectedValue({ code: 'object_not_found', message: 'Could not find database' });
+			await expect(
+				plugin.backfill({ since: '2026-06-01T00:00:00.000Z', settings: { ...SETTINGS, databaseIds: 'db-a' } })
+			).rejects.toThrow('cannot read any of the configured databases: database db-a (Could not find database)');
+		});
+
+		it('leaves out the databases left at the end of a sweep that already read one', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
+			databasesRetrieveMock.mockRejectedValueOnce({
+				code: 'object_not_found',
+				message: 'Could not find database'
+			});
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: JSON.stringify({ m: 'db', d: 'db-b', s: '2026-07-20T00:00:00.000Z', b: 0 }),
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(res).toEqual({ events: [] });
+			expect(warn).toHaveBeenCalledWith(
+				'notion-connector: skipped database db-b, this connection cannot read it (Could not find database)'
+			);
+		});
+
+		it('lets the pull fail, to be tried again, when Notion refuses the token or is unavailable', async () => {
+			dataSourcesQueryMock.mockRejectedValueOnce({ code: 'rate_limited', message: 'Slow down' });
+			await expect(
+				plugin.pullEvents({
+					since: '2026-07-20T00:00:00.000Z',
+					settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+				})
+			).rejects.toMatchObject({ code: 'rate_limited' });
+
+			databasesRetrieveMock.mockRejectedValueOnce({ code: 'unauthorized', message: 'API token is invalid' });
+			await expect(
+				plugin.pullEvents({
+					since: '2026-07-20T00:00:00.000Z',
+					settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+				})
+			).rejects.toMatchObject({ code: 'unauthorized' });
+		});
+
 		it('returns no events for a db sweep with no configured databases left', async () => {
 			const res = await plugin.pullEvents({
 				since: '2026-07-20T00:00:00.000Z',
@@ -305,7 +521,7 @@ describe('NotionConnectorPlugin', () => {
 			});
 			expect(res.events).toEqual([]);
 			expect(res.nextCursor).toBeUndefined();
-			expect(databasesQueryMock).not.toHaveBeenCalled();
+			expect(dataSourcesQueryMock).not.toHaveBeenCalled();
 		});
 
 		it('treats a malformed cursor as a fresh sweep instead of crashing', async () => {
@@ -340,12 +556,12 @@ describe('NotionConnectorPlugin', () => {
 		});
 
 		it('opens on the configured databases when there are any, else workspace search', async () => {
-			databasesQueryMock.mockResolvedValue({ results: [], has_more: false, next_cursor: null });
+			dataSourcesQueryMock.mockResolvedValue({ results: [], has_more: false, next_cursor: null });
 			await plugin.backfill({
 				since: '2026-05-01T00:00:00.000Z',
 				settings: { ...SETTINGS, databaseIds: 'db-1' }
 			});
-			expect(databasesQueryMock.mock.calls[0][0].database_id).toBe('db-1');
+			expect(dataSourcesQueryMock.mock.calls[0][0].data_source_id).toBe('db-1-source');
 			expect(searchMock).not.toHaveBeenCalled();
 		});
 

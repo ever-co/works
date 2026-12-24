@@ -3054,6 +3054,8 @@
                 "extraRepos": "Ayrıca şurada",
                 "extraReposUpdateError": "Ek depolar güncellenemedi",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Silinmiş hesap",
+                "deletedAgentAuthor": "Silinmiş ajan",
                 "postFailed": "Mesaj gönderilemedi. Tekrar deneyin."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Ajan",
                 "skill": "Yetenek",
                 "task": "Görev"
-            }
+            },
+            "notAvailable": "Bu şablonla henüz başlayamazsınız."
         },
         "catalogPage": {
             "title": "Neler yapabilirsiniz",
@@ -8246,7 +8249,8 @@
                     "article": "Makale",
                     "extendedAnalysis": "Genişletilmiş Analiz",
                     "sources": "Kaynaklar"
-                }
+                },
+                "notAWebAddress": "Bu bir web adresi değil, bu yüzden açılmaz."
             },
             "history": {
                 "title": "Oluşturma Geçmişi",
@@ -11958,7 +11962,8 @@
                 "ideaCreated": "Fikir eklendi",
                 "submitError": "Oluşturulamadı. Lütfen yeniden deneyin.",
                 "agentDraft": "Ajan kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
-                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın."
+                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
+                "attachmentsNotLinked": "{count, plural, one {# ek Misyona bağlanamadı. Yüklemelerinizde kayıtlı kalır.} other {# ek Misyona bağlanamadı. Yüklemelerinizde kayıtlı kalırlar.}}"
             },
             "cards": {
                 "ai": {
@@ -12487,6 +12492,7 @@
                 "objectiveLabel": "Amaç",
                 "objectivePlaceholder": "Platform mühendisliği ekipleriyle 25 nitelikli demo ayarlamak",
                 "targetLabel": "Hedef değer (isteğe bağlı)",
+                "targetInvalid": "1 veya daha büyük bir tam sayı girin ya da boş bırakın.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo",
                 "channelsLabel": "Kanallar (isteğe bağlı)",
@@ -13951,6 +13957,13 @@
                     "lastFired": "son tetiklenme: {date}",
                     "delete": "{name} tetikleyicisini sil"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works'ün paylaşılan müşteri kümesi",
+                "internal": "Ever Works'ün iç kümesi (yalnızca yöneticiler)",
+                "internalHint": "Web sitesinin deposu, GitHub'daki ever-works organizasyonunda olmalıdır.",
+                "own": "Özel: kendi kubeconfig dosyanızı yapıştırın",
+                "ownHint": "Kendi kubeconfig dosyanızı aşağıya yapıştırın."
             }
         },
         "templates": {
@@ -15837,6 +15850,8 @@
             "forbidden": "Yasak: Bu eylemi gerçekleştirmek için izniniz yok.",
             "serverError": "Sunucu hatası: {message}",
             "unexpected": "Beklenmeyen sunucu hatası oluştu.",
+            "noAnswer": "Sunucu yanıt vermedi. Biraz sonra tekrar deneyin.",
+            "noAnswerToChange": "Sunucu yanıt vermedi. Tekrar denemeden önce değişikliğinizin kaydedilip kaydedilmediğini kontrol edin.",
             "apiError": "API Hatası: {status} {statusText}",
             "loginFailed": "Oturum açma başarısız",
             "registerFailed": "Kayıt başarısız",
@@ -16014,7 +16029,8 @@
             "noMatches": "“{query}” için eşleşme yok",
             "nothingToChoose": "Seçilecek bir şey yok",
             "customValue": "Özel bir değer girin…",
-            "setValue": "Ayarla"
+            "setValue": "Ayarla",
+            "whichNumber": "Hangi sayıyı kastediyorsunuz?"
         },
         "theme": {
             "toggle": "Tema değiştir",

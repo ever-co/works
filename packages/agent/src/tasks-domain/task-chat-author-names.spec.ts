@@ -1,5 +1,6 @@
 import {
     ChatAuthorNames,
+    chatAuthorNamesFrom,
     looksLikeEmailAddress,
     personDisplayName,
 } from './task-chat-author-names';
@@ -63,5 +64,46 @@ describe('ChatAuthorNames', () => {
         expect(await names.nameOf('integration', 'i-1')).toBeUndefined();
         expect(await names.nameOf('user', 'u-gone')).toBeUndefined();
         expect(await names.nameOf('agent', 'a-broken')).toBeUndefined();
+    });
+
+    it('tells an author the account no longer has from one it cannot name', async () => {
+        const { names, sources } = makeNames();
+        sources.findUser.mockImplementation(async (id: string) => {
+            if (id === 'u-mail') return { displayName: null, username: 'lena@example.com' };
+            return null;
+        });
+
+        expect(await names.isGone('user', 'u-gone')).toBe(true);
+        expect(await names.isGone('agent', 'a-gone')).toBe(true);
+        expect(await names.isGone('user', 'u-mail')).toBe(false);
+        expect(await names.isGone('agent', 'a-scout')).toBe(false);
+        expect(await names.isGone('agent', 'a-broken')).toBe(false);
+        expect(await names.isGone('integration', 'i-1')).toBe(false);
+        expect(await names.isGone('system', null)).toBe(false);
+    });
+});
+
+describe('chatAuthorNamesFrom', () => {
+    it('reads people and Agents from the repositories given', async () => {
+        const names = chatAuthorNamesFrom(
+            { findById: async () => ({ displayName: 'Lena Hart', username: 'lena.hart' }) },
+            { findById: async () => ({ name: 'Scout' }) },
+        );
+
+        expect(await names.nameOf('user', 'u-lena')).toBe('Lena Hart');
+        expect(await names.nameOf('agent', 'a-scout')).toBe('Scout');
+    });
+
+    it('names only Agents without a people repository, and nobody without either', async () => {
+        const agentsOnly = chatAuthorNamesFrom(undefined, {
+            findById: async () => ({ name: 'Scout' }),
+        });
+        const neither = chatAuthorNamesFrom(undefined, undefined);
+
+        expect(await agentsOnly.nameOf('user', 'u-lena')).toBeUndefined();
+        expect(await agentsOnly.nameOf('agent', 'a-scout')).toBe('Scout');
+        expect(await neither.nameOf('agent', 'a-scout')).toBeUndefined();
+        expect(await neither.isGone('user', 'u-lena')).toBe(false);
+        expect(await neither.isGone('agent', 'a-scout')).toBe(false);
     });
 });

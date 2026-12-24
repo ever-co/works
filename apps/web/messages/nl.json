@@ -3054,6 +3054,8 @@
                 "extraRepos": "Ook in",
                 "extraReposUpdateError": "Bijwerken van de extra repositories mislukt",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Verwijderd account",
+                "deletedAgentAuthor": "Verwijderde agent",
                 "postFailed": "Het bericht kon niet worden verzonden. Probeer het opnieuw."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agent",
                 "skill": "Vaardigheid",
                 "task": "Taak"
-            }
+            },
+            "notAvailable": "Je kunt nog niet met deze template beginnen."
         },
         "catalogPage": {
             "title": "Wat je kunt doen",
@@ -8246,7 +8249,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Uitgebreide analyse",
                     "sources": "Bronnen"
-                }
+                },
+                "notAWebAddress": "Dit is geen webadres en opent daarom niet."
             },
             "history": {
                 "title": "Generatiegeschiedenis",
@@ -11958,7 +11962,8 @@
                 "ideaCreated": "Idee toegevoegd",
                 "submitError": "Aanmaken is niet gelukt. Probeer het opnieuw.",
                 "agentDraft": "Agentinstellingen worden geopend: rond ze af om de agent aan te maken.",
-                "taskDraft": "Taakinstellingen worden geopend: rond ze af om de taak aan te maken."
+                "taskDraft": "Taakinstellingen worden geopend: rond ze af om de taak aan te maken.",
+                "attachmentsNotLinked": "{count, plural, one {# bijlage kon niet aan de missie worden gekoppeld. De bijlage blijft bewaard bij je uploads.} other {# bijlagen konden niet aan de missie worden gekoppeld. Ze blijven bewaard bij je uploads.}}"
             },
             "cards": {
                 "ai": {
@@ -12487,6 +12492,7 @@
                 "objectiveLabel": "Doelstelling",
                 "objectivePlaceholder": "25 gekwalificeerde demo’s boeken met platformengineeringteams",
                 "targetLabel": "Streefwaarde (optioneel)",
+                "targetInvalid": "Voer een geheel getal van 1 of meer in, of laat het veld leeg.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo’s",
                 "channelsLabel": "Kanalen (optioneel)",
@@ -13951,6 +13957,13 @@
                     "lastFired": "laatst geactiveerd: {date}",
                     "delete": "Trigger {name} verwijderen"
                 }
+            },
+            "clusterSource": {
+                "shared": "Gedeelde klantcluster van Ever Works",
+                "internal": "Interne cluster van Ever Works (alleen beheerders)",
+                "internalHint": "De repository van de website moet in de GitHub-organisatie ever-works staan.",
+                "own": "Eigen cluster: plak je eigen kubeconfig",
+                "ownHint": "Plak hieronder je eigen kubeconfig."
             }
         },
         "templates": {
@@ -15837,6 +15850,8 @@
             "forbidden": "Verboden: je hebt geen toestemming om deze actie uit te voeren.",
             "serverError": "Serverfout: {message}",
             "unexpected": "Onverwachte serverfout opgetreden.",
+            "noAnswer": "De server reageerde niet. Probeer het over een ogenblik opnieuw.",
+            "noAnswerToChange": "De server reageerde niet. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
             "apiError": "API-fout: {status} {statusText}",
             "loginFailed": "Inloggen mislukt",
             "registerFailed": "Registreren mislukt",
@@ -16014,7 +16029,8 @@
             "noMatches": "Geen resultaten voor “{query}”",
             "nothingToChoose": "Er is niets om uit te kiezen",
             "customValue": "Eigen waarde invoeren…",
-            "setValue": "Toepassen"
+            "setValue": "Toepassen",
+            "whichNumber": "Welk getal bedoel je?"
         },
         "theme": {
             "toggle": "Thema wisselen",

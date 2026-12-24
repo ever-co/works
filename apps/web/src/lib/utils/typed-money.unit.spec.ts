@@ -73,6 +73,16 @@ describe('readTypedMoney', () => {
         });
     });
 
+    it('takes cents without a zero where the comma is the decimal sign', () => {
+        for (const value of [',5', ',50']) {
+            expect(readTypedMoney(value, 'de', usdInputToCents)).toEqual({
+                kind: 'amount',
+                cents: 50,
+            });
+            expect(readTypedMoney(value, 'en', usdInputToCents)).toEqual({ kind: 'invalid' });
+        }
+    });
+
     it.each([
         'abc',
         '$',

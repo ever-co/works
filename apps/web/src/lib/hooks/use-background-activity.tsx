@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { usePathname } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 
 interface BackgroundActivityState {
     /** Show the sidebar indicator? */
@@ -16,7 +17,7 @@ interface BackgroundActivityState {
 const BackgroundActivityContext = createContext<BackgroundActivityState | null>(null);
 
 export function BackgroundActivityProvider({ children }: { children: React.ReactNode }) {
-    const pathname = usePathname();
+    const pathname = withoutWorkspacePrefix(usePathname());
     const [isGeneratingWork, setIsGeneratingWork] = useState(false);
     const isOnWorksPage =
         pathname === ROUTES.DASHBOARD_WORKS || pathname?.startsWith(ROUTES.DASHBOARD_WORKS + '/');

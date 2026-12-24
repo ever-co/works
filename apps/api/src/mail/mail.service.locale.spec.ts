@@ -315,7 +315,7 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(sent().context?.capLabel).toBe('\u200f100.00\u00a0US$\u200e');
         expect(render(sent())).toMatch(/<strong>Work:<\/strong>\s*<bdi>Harbor Notes<\/bdi><br/);
         expect(sent().context?.thresholdSubtitle).toBe(
-            'تم استخدام 90\u200e%\u200e من حد هذه الفترة.',
+            'تم استخدام 91\u200e%\u200e من حد هذه الفترة.',
         );
 
         sendMail.mockClear();
@@ -324,6 +324,35 @@ describe('MailService: the account e-mails in the language of the person', () =>
             locale: 'de',
         });
         expect(sent().context?.spentLabel).toBe('90,50\u00a0$');
+    });
+
+    it('says in the budget sentence the share of the cap the bar shows', async () => {
+        const budget = {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Work',
+            capability: 'ai-provider',
+            threshold: '90' as const,
+            currentSpendCents: 9050,
+            capCents: 10000,
+            currency: 'usd',
+            periodLabel: '2026',
+            settingsUrl: LINK,
+        };
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', budget);
+        expect(sent().context?.percentLabel).toBe('91%');
+        expect(sent().context?.thresholdSubtitle).toBe('91% of this period’s cap is now used.');
+
+        sendMail.mockClear();
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            ...budget,
+            threshold: '75',
+            currentSpendCents: 8040,
+            locale: 'tr',
+        });
+        expect(sent().context?.percentLabel).toBe('%80');
+        expect(sent().context?.thresholdSubtitle).toBe(
+            'Bu dönemin limitinin %80 kadarı kullanıldı.',
+        );
     });
 
     it('keeps the provider login whole in a right-to-left ownership offer', async () => {
