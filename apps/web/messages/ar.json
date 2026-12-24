@@ -17290,7 +17290,7 @@
                     "upgradeRequiredUnknown": "يستخدم إصدارًا من ever-works-node أقدم مما يتطلبه هذا النشر. لا يستقبل أي عمل قبل تحديثه.",
                     "upgradeNext": "على ⁨{name}⁩، شغّل ‎{command}‎، ثم أعد تشغيل خدمة العقدة.",
                     "healthOnly": "يبلّغ عن حالته فقط. ابدأه باستخدام ‎{flags}‎ ليفعل المزيد.",
-                    "healthOnlyNext": "على سبيل المثال، شغّل على ⁨{name}⁩: ‎{command}‎",
+                    "healthOnlyNext": "على سبيل المثال، شغّل على ⁨{name}⁩‏: ‎{command}‎",
                     "helperChanged": "تغيّر مساعد الشاشة لديه منذ الموافقة عليه",
                     "helperChangedNext": "لن يبدأ شيء حتى تتم الموافقة عليه من جديد. على ⁨{name}⁩، شغّل: ‎{command}‎",
                     "helperReducedTrust": "يعمل مساعد الشاشة لديه بثقة منخفضة",
