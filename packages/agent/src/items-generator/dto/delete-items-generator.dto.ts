@@ -66,6 +66,12 @@ export interface DeleteWorkResponseDto {
     message: string;
     deleted_repositories?: string[];
     /**
+     * `owner/name` of each repository the caller asked to delete that is still there, because
+     * nothing proves that this Work created it and that no other Work uses it. Absent when
+     * there is none.
+     */
+    kept_repositories?: string[];
+    /**
      * APW-01 T39 (FR-40a, ACC-NEG-07) — `true` when the App runtime took over the
      * removal: the workloads are being torn down and the Work row stays (it reads
      * **Deleting…**) until `WorkLifecycleService.completeAppWorkDeletion(workId)` is

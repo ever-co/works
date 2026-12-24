@@ -147,7 +147,11 @@ function directoryWork(kind = 'directory'): Record<string, unknown> {
         userId: user.id,
         gitProvider: 'github',
         deployProvider: 'vercel',
-        // It recorded making its website repository (GitHub id 4242).
+        // It recorded making its three repositories (GitHub answers 4242 for each).
+        dataRepositoryFullName: 'acme/best-tools-data',
+        dataRepositoryId: '4242',
+        mainRepositoryFullName: 'acme/best-tools',
+        mainRepositoryId: '4242',
         websiteRepositoryFullName: 'acme/best-tools-website',
         websiteRepositoryId: '4242',
         getRepoOwner: () => 'acme',
@@ -264,6 +268,186 @@ describe('WorkLifecycleService.deleteWork — other kinds keep their behaviour',
         expect(mocks.markdownGenerator.removeRepository).toHaveBeenCalledTimes(1);
         expect(mocks.websiteGenerator.removeRepository).not.toHaveBeenCalled();
         expect(result.deleted_repositories).toEqual(['acme/best-tools-data', 'acme/best-tools']);
+    });
+});
+
+/**
+ * The data and the main repository are resolved by name, linked or derived from the slug, and a
+ * person can own a repository of that name the Work never made. The delete removes one only
+ * with the proof the website repository needs; otherwise it stays, the answer names it, and the
+ * Work itself is still deleted.
+ */
+describe('WorkLifecycleService.deleteWork — the data and main repositories go only when this Work made them', () => {
+    const CONTENT_ONLY: DeleteWorkDto = {
+        delete_data_repository: true,
+        delete_markdown_repository: true,
+        delete_website_repository: false,
+    };
+    const NO_RECORD = {
+        dataRepositoryFullName: null,
+        dataRepositoryId: null,
+        mainRepositoryFullName: null,
+        mainRepositoryId: null,
+    };
+
+    /** Only these names exist on GitHub, each with the id 4242. */
+    function onlyOnGitHub(mocks: Mocks, ...fullNames: string[]): void {
+        mocks.gitFacade.getRepositoryIdentity.mockImplementation(
+            async (owner: string, repo: string) => {
+                const fullName = `${owner}/${repo}`;
+                return fullNames.includes(fullName) ? { id: '4242', fullName } : null;
+            },
+        );
+    }
+
+    it('keeps the repository Marie linked as their data repository, and still deletes the Work', async () => {
+        const { service, mocks } = makeService({
+            ...directoryWork(),
+            ...NO_RECORD,
+            slug: 'recipes',
+            owner: 'marie',
+            // "Use your existing repository directly": its id was read, not made here.
+            sourceRepository: {
+                type: 'link_existing',
+                owner: 'marie',
+                repo: 'recipes-data',
+                repositoryId: '4242',
+                relatedRepositories: { data: { owner: 'marie', repo: 'recipes-data' } },
+            },
+            getRepoOwner: () => 'marie',
+            getDataRepo: () => 'recipes-data',
+            getMainRepo: () => 'recipes',
+        });
+        onlyOnGitHub(mocks, 'marie/recipes-data');
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(mocks.dataGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
+        expect(result.status).toBe('success');
+        expect(result.deleted_repositories).toEqual([]);
+        expect(result.kept_repositories).toEqual(['marie/recipes-data']);
+        expect(result.message).toContain(
+            'Kept: marie/recipes-data (kept: nothing records that this Work created it, you can delete it on GitHub yourself).',
+        );
+    });
+
+    it('keeps Marie’s own project that has the name of a main repository never made', async () => {
+        const { service, mocks } = makeService({
+            ...directoryWork(),
+            mainRepositoryFullName: null,
+            mainRepositoryId: null,
+            slug: 'bakery',
+            owner: 'marie',
+            dataRepositoryFullName: 'marie/bakery-data',
+            getRepoOwner: () => 'marie',
+            getDataRepo: () => 'bakery-data',
+            getMainRepo: () => 'bakery',
+        });
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(mocks.markdownGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.dataGenerator.removeRepository).toHaveBeenCalledTimes(1);
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
+        expect(result.deleted_repositories).toEqual(['marie/bakery-data']);
+        expect(result.kept_repositories).toEqual(['marie/bakery']);
+    });
+
+    it('keeps both when another Work names them', async () => {
+        const { service, mocks } = makeService(directoryWork());
+        mocks.workRepository.findOtherWorksResolvingToRepository.mockResolvedValue(['w-other']);
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(mocks.dataGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.markdownGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.workRepository.findOtherWorksResolvingToRepository).toHaveBeenCalledWith(
+            'acme',
+            'best-tools',
+            'w-dir',
+        );
+        expect(result.kept_repositories).toEqual(['acme/best-tools-data', 'acme/best-tools']);
+    });
+
+    it('keeps both when GitHub answers another repository under the name', async () => {
+        const { service, mocks } = makeService(directoryWork());
+        mocks.gitFacade.getRepositoryIdentity.mockImplementation(
+            async (owner: string, repo: string) => ({ id: '9999', fullName: `${owner}/${repo}` }),
+        );
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(mocks.dataGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.markdownGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(result.message).toContain('id 9999');
+    });
+
+    it('keeps both, and still deletes the Work, when GitHub cannot be asked', async () => {
+        const { service, mocks } = makeService(directoryWork());
+        mocks.gitFacade.getRepositoryIdentity.mockRejectedValue(
+            Object.assign(new Error('boom'), { status: 502 }),
+        );
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(mocks.dataGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.markdownGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
+        expect(result.message).toContain('GitHub could not be asked about it (HTTP 502)');
+    });
+
+    it('names no repository for a Work that never made one', async () => {
+        const { service, mocks } = makeService({ ...directoryWork(), ...NO_RECORD });
+        onlyOnGitHub(mocks);
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(mocks.workRepository.delete).toHaveBeenCalledWith('w-dir');
+        expect(result.message).not.toContain('Kept:');
+        expect(result).not.toHaveProperty('kept_repositories');
+    });
+
+    it('deletes the one repository of Ever Works Git storage once, by the id its creation recorded', async () => {
+        const repository = { owner: 'ever-works-cloud', repo: 'marie-tools' };
+        const { service, mocks } = makeService({
+            ...directoryWork(),
+            ...NO_RECORD,
+            storageProvider: 'ever-works-git',
+            sourceRepository: {
+                type: 'data_repo',
+                ...repository,
+                repositoryId: '4242',
+                relatedRepositories: { data: repository, work: repository },
+            },
+            getRepoOwner: () => repository.owner,
+            getDataRepo: () => repository.repo,
+            getMainRepo: () => repository.repo,
+        });
+
+        const result = await service.deleteWork('w-dir', CONTENT_ONLY, user);
+
+        expect(mocks.dataGenerator.removeRepository).toHaveBeenCalledTimes(1);
+        expect(mocks.markdownGenerator.removeRepository).not.toHaveBeenCalled();
+        expect(result.deleted_repositories).toEqual(['ever-works-cloud/marie-tools']);
+        expect(result.message).not.toContain('Kept:');
+    });
+
+    it('asks nothing when the person keeps both anyway', async () => {
+        const { service, mocks } = makeService({ ...directoryWork(), ...NO_RECORD });
+
+        const result = await service.deleteWork(
+            'w-dir',
+            {
+                delete_data_repository: false,
+                delete_markdown_repository: false,
+                delete_website_repository: false,
+            },
+            user,
+        );
+
+        expect(mocks.gitFacade.getRepositoryIdentity).not.toHaveBeenCalled();
+        expect(result.message).not.toContain('Kept:');
     });
 });
 

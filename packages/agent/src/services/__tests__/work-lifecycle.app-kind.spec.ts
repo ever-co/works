@@ -179,9 +179,13 @@ function controlWork(kind: string): Work {
     });
 }
 
-/** A control Work that recorded making its website repository (GitHub id 4242). */
+/** A control Work that recorded making its repositories (GitHub answers 4242 for each). */
 function recordedControlWork(kind: string): Work {
     return Object.assign(controlWork(kind), {
+        dataRepositoryFullName: 'acme/best-tools-data',
+        dataRepositoryId: '4242',
+        mainRepositoryFullName: 'acme/best-tools',
+        mainRepositoryId: '4242',
         websiteRepositoryFullName: 'acme/best-tools-website',
         websiteRepositoryId: '4242',
     });
@@ -797,7 +801,7 @@ describe('deleteWork — every other kind keeps the behaviour it had', () => {
         expect(result.message).not.toContain('Kept:');
     });
 
-    it('a directory Work from before the website record keeps its website repository and says why', async () => {
+    it('a directory Work from before the records keeps its repositories and says why', async () => {
         const stack = makeStack(controlWork('directory'));
 
         const result = await stack.service.deleteWork(
@@ -810,16 +814,19 @@ describe('deleteWork — every other kind keeps the behaviour it had', () => {
             user,
         );
 
-        expect(callNames(stack.calls)).toEqual(['acme/best-tools-data', 'acme/best-tools']);
+        expect(callNames(stack.calls)).toEqual([]);
         expect(result.status).toBe('success');
-        expect(result.deleted_repositories).not.toContain('acme/best-tools-website');
-        expect(result.message).toContain(
-            'Kept: acme/best-tools-website (kept: this Work has no record',
-        );
+        expect(result.deleted_repositories).toEqual([]);
+        expect(result.kept_repositories).toEqual([
+            'acme/best-tools-data',
+            'acme/best-tools',
+            'acme/best-tools-website',
+        ]);
+        expect(result.message).toContain('acme/best-tools-website (kept: this Work has no record');
     });
 
     it('a company Work still skips the website role it never provisions', async () => {
-        const stack = makeStack(controlWork('company'));
+        const stack = makeStack(recordedControlWork('company'));
 
         const result = await stack.service.deleteWork(
             'w-control',
