@@ -1143,16 +1143,24 @@
                 "dashboardTitle": "Abrindo seu painel…",
                 "dashboardDescription": "Carregando sua conta. O primeiro carregamento pode levar alguns segundos."
             },
+            "captcha": {
+                "ask": "Confirme que você é uma pessoa. Continuaremos assim que terminar."
+            },
             "guest": {
                 "starting": "Preparando seu espaço de trabalho…",
                 "title": "Vamos começar",
                 "retry": "Tentar novamente",
                 "signUp": "Cadastrar",
                 "errors": {
-                    "attempted": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar.",
-                    "throttled": "Muitas tentativas. Tente novamente em breve.",
-                    "captcha": "Não foi possível verificar seu navegador. Cadastre-se para continuar.",
-                    "error": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar."
+                    "throttled": "Foram iniciadas sessões de convidado demais a partir da sua conexão. Tente novamente mais tarde ou cadastre-se para continuar agora.",
+                    "captcha": "Não foi possível confirmar que você é uma pessoa. Tente novamente ou cadastre-se para continuar.",
+                    "error": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar.",
+                    "unreachable": "Não conseguimos acessar nosso servidor agora. Tente novamente em instantes.",
+                    "blocked": "Não foi possível carregar a verificação que distingue pessoas de bots. Talvez um bloqueador de anúncios ou sua rede a esteja impedindo. Desative o bloqueador nesta página e tente novamente, ou cadastre-se.",
+                    "unsupported": "Este navegador não consegue executar a verificação que distingue pessoas de bots. Atualize-o, use outro ou cadastre-se.",
+                    "cookies": "Permita cookies neste site e tente novamente.",
+                    "session": "Sua sessão de convidado foi iniciada, mas seu navegador não a guardou. Permita cookies neste site e tente novamente.",
+                    "throttledFor": "Foram iniciadas sessões de convidado demais a partir da sua conexão. Tente novamente em {minutes, plural, one {# minuto} other {# minutos}} ou cadastre-se para continuar agora."
                 }
             }
         }

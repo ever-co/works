@@ -1,4 +1,5 @@
 import 'server-only';
+import { clientIpHeaders } from './client-ip';
 import { serverMutation } from './server-api';
 
 /**
@@ -40,12 +41,14 @@ export interface QuickCreateWorkResponse {
 }
 
 export const worksAPI = {
-    quickCreate(body: QuickCreateWorkRequest) {
+    // The visitor's address is passed on, so the API's limit and captcha check are the visitor's.
+    async quickCreate(body: QuickCreateWorkRequest) {
         return serverMutation<QuickCreateWorkResponse>({
             endpoint: '/works/quick-create',
             data: body,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
 };

@@ -21,7 +21,11 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() } }));
 vi.mock('./use-turnstile', () => ({
-    useTurnstile: () => ({ getToken: async () => '', ready: true }),
+    useTurnstile: () => ({
+        getToken: async () => '',
+        ready: true,
+        box: { hostRef: { current: null }, asking: false },
+    }),
 }));
 vi.mock('@/app/actions/onboarding/track', () => ({
     trackOnboardingEvent: vi.fn().mockResolvedValue(undefined),

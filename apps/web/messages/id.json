@@ -1143,16 +1143,24 @@
                 "dashboardTitle": "Membuka dasbor Anda…",
                 "dashboardDescription": "Memuat akun Anda. Pemuatan pertama bisa memakan waktu beberapa detik."
             },
+            "captcha": {
+                "ask": "Harap konfirmasi bahwa Anda manusia. Kami melanjutkan segera setelahnya."
+            },
             "guest": {
                 "starting": "Menyiapkan ruang kerja Anda…",
                 "title": "Mari kita mulai",
                 "retry": "Coba lagi",
                 "signUp": "Daftar",
                 "errors": {
-                    "attempted": "Kami tidak dapat memulai sesi tamu. Harap daftar untuk melanjutkan.",
-                    "throttled": "Terlalu banyak percobaan. Harap coba lagi sebentar lagi.",
-                    "captcha": "Kami tidak dapat memverifikasi browser Anda. Harap daftar untuk melanjutkan.",
-                    "error": "Sesi tamu tidak dapat dimulai. Harap daftar untuk melanjutkan."
+                    "throttled": "Terlalu banyak sesi tamu dimulai dari koneksi Anda. Harap coba lagi nanti, atau daftar untuk melanjutkan sekarang.",
+                    "captcha": "Kami tidak dapat memastikan bahwa Anda manusia. Harap coba lagi, atau daftar untuk melanjutkan.",
+                    "error": "Sesi tamu tidak dapat dimulai. Harap daftar untuk melanjutkan.",
+                    "unreachable": "Kami tidak dapat menghubungi server kami saat ini. Harap coba lagi sebentar lagi.",
+                    "blocked": "Pemeriksaan yang membedakan manusia dari bot tidak dapat dimuat. Mungkin pemblokir iklan atau jaringan Anda menghentikannya. Matikan pemblokir untuk halaman ini lalu coba lagi, atau daftar.",
+                    "unsupported": "Browser ini tidak dapat menjalankan pemeriksaan yang membedakan manusia dari bot. Perbarui, gunakan browser lain, atau daftar.",
+                    "cookies": "Izinkan cookie untuk situs ini, lalu coba lagi.",
+                    "session": "Sesi tamu Anda sudah dimulai, tetapi browser Anda tidak menyimpannya. Izinkan cookie untuk situs ini, lalu coba lagi.",
+                    "throttledFor": "Terlalu banyak sesi tamu dimulai dari koneksi Anda. Harap coba lagi dalam {minutes, plural, other {# menit}}, atau daftar untuk melanjutkan sekarang."
                 }
             }
         }

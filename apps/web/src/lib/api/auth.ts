@@ -492,12 +492,14 @@ export const authAPI = {
     },
     // EW-617 G2 — mint a temporary anonymous session. API_URL already ends in
     // `/api`, so this resolves to POST https://api.ever.works/api/auth/anonymous.
+    // The visitor's address is passed on, as `startDemo` below explains.
     createAnonymous: async (data: CreateAnonymousDto) => {
         return serverMutation<AuthResponse>({
             endpoint: '/auth/anonymous',
             data,
             method: 'POST',
             wrapInData: false,
+            headers: await clientIpHeaders(),
         });
     },
     // Demo mode — mint a private sandbox account. 404 when the instance is not a demo. A server
