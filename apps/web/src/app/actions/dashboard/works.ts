@@ -1063,6 +1063,7 @@ const KEPT_REPOSITORIES_SENTENCES = [
     { reason: 'not_proven', key: 'deleteKeptRepositories' },
     { reason: 'used_by_another_work', key: 'deleteKeptRepositoriesUsed' },
     { reason: 'platform_storage', key: 'deleteKeptRepositoriesSupport' },
+    { reason: 'not_confirmed', key: 'deleteKeptRepositoriesUnconfirmed' },
 ] as const;
 
 /** One sentence for each reason a repository the person asked to delete is still there. */

@@ -8,18 +8,27 @@ import { cleanup, render, screen } from '@testing-library/react';
  * hand-off is as it was. What the address may carry is pinned by
  * `blueprint-handoff.shared.unit.spec.ts`; here it is the page's own decisions.
  */
-const { redirect, workspace, signedIn, disabledKinds, resolve, workspaceOf, clientProps } =
-    vi.hoisted(() => ({
-        redirect: vi.fn((href: string) => {
-            throw new Error(`NEXT_REDIRECT ${href}`);
-        }),
-        workspace: { current: 'personal' as string | null },
-        signedIn: { current: true },
-        disabledKinds: { current: [] as string[] },
-        resolve: vi.fn(),
-        workspaceOf: vi.fn(),
-        clientProps: { current: null as Record<string, unknown> | null },
-    }));
+const {
+    redirect,
+    workspace,
+    signedIn,
+    disabledKinds,
+    getProposal,
+    resolve,
+    workspaceOf,
+    clientProps,
+} = vi.hoisted(() => ({
+    redirect: vi.fn((href: string) => {
+        throw new Error(`NEXT_REDIRECT ${href}`);
+    }),
+    workspace: { current: 'personal' as string | null },
+    signedIn: { current: true },
+    disabledKinds: { current: [] as string[] },
+    getProposal: vi.fn(),
+    resolve: vi.fn(),
+    workspaceOf: vi.fn(),
+    clientProps: { current: null as Record<string, unknown> | null },
+}));
 
 vi.mock('next/navigation', () => ({ redirect: (href: string) => redirect(href) }));
 vi.mock('next/headers', () => ({
@@ -39,7 +48,7 @@ vi.mock('@/lib/api', () => ({
     workAPI: { getWebsiteTemplates: async () => ({ templates: [] }) },
 }));
 vi.mock('@/lib/api/work-templates.server', () => ({ fetchWorkTemplateCatalog: async () => [] }));
-vi.mock('@/lib/api/work-proposals', () => ({ workProposalsAPI: { get: async () => null } }));
+vi.mock('@/lib/api/work-proposals', () => ({ workProposalsAPI: { get: getProposal } }));
 vi.mock('@/lib/feature-flags/work-kinds', () => ({
     getDisabledWorkKinds: async () => new Set(disabledKinds.current),
 }));
@@ -96,6 +105,7 @@ beforeEach(() => {
     workspaceOf.mockReset();
     resolve.mockResolvedValue(RESOLVED);
     workspaceOf.mockResolvedValue(null);
+    getProposal.mockResolvedValue(null);
     workspace.current = 'personal';
     signedIn.current = true;
     disabledKinds.current = [];
@@ -249,5 +259,24 @@ describe('/works/new — a Blueprint hand-off from the marketplace', () => {
     it('without a mode and without a hand-off the page still sends the visitor to /new', async () => {
         expect(await visit({ kind: 'app' })).toBe('/new');
         expect(await visit({ kind: 'app', blueprint: 'calcom/cal.diy' })).toBe('/new');
+    });
+});
+
+describe('/works/new — sends the visitor on in the workspace they are in', () => {
+    it.each([
+        ['org:acme', '/org/acme/new'],
+        ['personal', '/new'],
+    ])('without a way to create, from %s to %s', async (selected, target) => {
+        workspace.current = selected;
+        expect(await visit({})).toBe(target);
+    });
+
+    it.each([
+        ['org:acme', '/org/acme/works/w1'],
+        ['personal', '/works/w1'],
+    ])('for an idea that is a Work already, from %s to %s', async (selected, target) => {
+        workspace.current = selected;
+        getProposal.mockResolvedValue({ status: 'accepted', acceptedWorkId: 'w1' });
+        expect(await visit({ proposal: 'p1' })).toBe(target);
     });
 });

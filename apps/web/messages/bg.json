@@ -6420,6 +6420,10 @@
                     "noBillingAccount": "Все още няма акаунт за плащания, който да управлявате.",
                     "methodGone": "Този начин на плащане вече не е наличен.",
                     "lastMethod": "Добавете друг начин на плащане, преди да премахнете последния при платен план."
+                },
+                "noAnswer": {
+                    "nothingChanged": "Фактурирането не е достъпно в момента. Нищо не е променено. Опитайте отново след няколко минути.",
+                    "mayHaveChanged": "Фактурирането не отговори навреме. Промяната може все пак да е извършена, затова проверете страницата за фактуриране, преди да опитате отново."
                 }
             },
             "usage": {
@@ -8115,7 +8119,7 @@
                 "overview": "Преглед",
                 "activity": "Активност",
                 "items": "Елементи",
-                "generator": "Изпълнител",
+                "generator": "Worker",
                 "schedule": "График",
                 "history": "История",
                 "comparisons": "Сравнения",
@@ -9742,6 +9746,8 @@
                 "deleteDataRepositoryDescription": "Премахни хранилището с JSON данни от GitHub",
                 "deleteMarkdownRepository": "Изтрий хранилището с markdown",
                 "deleteMarkdownRepositoryDescription": "Премахни хранилището с markdown, съдържащ README",
+                "deleteDataAndMarkdownRepository": "Изтрий хранилището с данни и markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Премахни от GitHub общото хранилище с JSON данните и README",
                 "deleteWebsiteRepository": "Изтрий хранилището на Work",
                 "deleteWebsiteRepositoryDescription": "Премахни разположеното хранилище на Work",
                 "deleteAppWorkloadsNote": "Приложението се спира и се премахва от {target}. Съхранените данни се запазват, освен ако не изберете друго.",
@@ -15821,7 +15827,7 @@
             "items": "Елементи",
             "generator": "Worker",
             "settings": "Настройки",
-            "deploy": "Разположи",
+            "deploy": "Разполагане",
             "members": "Членове",
             "history": "История",
             "comparisons": "Сравнения",
@@ -15902,6 +15908,7 @@
             "deleteKeptRepositories": "{count, plural, one {Не можем да потвърдим, че {names} принадлежи само на този Work, затова хранилището остава в GitHub, където можете да го изтриете сами.} other {Не можем да потвърдим, че {names} принадлежат само на този Work, затова хранилищата остават в GitHub, където можете да ги изтриете сами.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {Запазихме {names}, защото друг Work използва това хранилище.} other {Запазихме {names}, защото друг Work използва тези хранилища.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {Не можем да потвърдим, че {names} принадлежи само на този Work, затова хранилището остава в GitHub организацията на Ever Works. Свържете се с поддръжката, за да бъде премахнато.} other {Не можем да потвърдим, че {names} принадлежат само на този Work, затова хранилищата остават в GitHub организацията на Ever Works. Свържете се с поддръжката, за да бъдат премахнати.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {Не можем да потвърдим, че {names} е изтрито от GitHub, затова хранилището може все още да е там.} other {Не можем да потвърдим, че {names} са изтрити от GitHub, затова хранилищата може все още да са там.}}",
             "deleteFailed": "Неуспешно изтриване на Work",
             "fetchFailed": "Неуспешно зареждане на Works",
             "organization": {
