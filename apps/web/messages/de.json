@@ -8498,7 +8498,7 @@
             "history": {
                 "title": "Generierungsverlauf",
                 "subtitle": "Verfolgen Sie vergangene Generierungsläufe, erstellte Einträge und Ausführungsdetails.",
-                "error": "Fehler beim Laden weiterer Einträge",
+                "error": "Der weitere Verlauf konnte nicht geladen werden.",
                 "empty": {
                     "title": "Noch kein Verlauf",
                     "description": "Fordern Sie eine Generierung an, um Fortschritt und Ergebnisse hier zu sehen."
@@ -13513,7 +13513,7 @@
                 "confirmItems": [
                     "Ihr Konto und Profil",
                     "Alle Ihre Works",
-                    "Alle Work-Elemente und Daten",
+                    "Alle Einträge und Daten Ihrer Works",
                     "API-Schlüssel und Integrationen",
                     "Alle zugehörigen Websites"
                 ],
