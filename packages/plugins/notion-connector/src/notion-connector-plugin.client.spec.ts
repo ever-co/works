@@ -23,7 +23,25 @@ const PAGE = {
 	properties: { Name: { type: 'title', title: [{ plain_text: 'Seed order' }] } }
 };
 
+const HIDDEN_DATABASE_ERROR = {
+	object: 'error',
+	status: 404,
+	code: 'object_not_found',
+	message:
+		'Could not find database with ID: db-hidden. Make sure the relevant pages and databases are shared with your integration.'
+};
+
+function statusFor(request: SeenRequest): number {
+	if (request.path === '/v1/databases/db-hidden') {
+		return 404;
+	}
+	return 200;
+}
+
 function answerFor(request: SeenRequest): unknown {
+	if (request.path === '/v1/databases/db-hidden') {
+		return HIDDEN_DATABASE_ERROR;
+	}
 	if (request.path === '/v1/users/me') {
 		return { object: 'user', id: 'bot-1', type: 'bot', name: 'Garden bot' };
 	}
@@ -61,7 +79,7 @@ describe('NotionConnectorPlugin through the installed Notion client', () => {
 		const [path] = (request.url ?? '/').split('?');
 		const seenRequest = { method: request.method ?? '', path, body: await readBody(request) };
 		seen.push(seenRequest);
-		response.writeHead(200, { 'content-type': 'application/json' });
+		response.writeHead(statusFor(seenRequest), { 'content-type': 'application/json' });
 		response.end(JSON.stringify(answerFor(seenRequest)));
 	}
 
@@ -103,6 +121,26 @@ describe('NotionConnectorPlugin through the installed Notion client', () => {
 		expect(result.events.map((event) => event.subject.externalId)).toEqual(['page-1']);
 		expect(result.events[0].payload.databaseId).toBe('db-1');
 		expect(result.nextCursor).toBeUndefined();
+	});
+
+	it('leaves out a database Notion does not share with the connection and reads the next one', async () => {
+		const result = await plugin.pullEvents({
+			since: SINCE,
+			settings: { apiKey: 'test-key', databaseIds: 'db-hidden, db-1' }
+		});
+
+		expect(calls()).toEqual([
+			'GET /v1/databases/db-hidden',
+			'GET /v1/databases/db-1',
+			'POST /v1/data_sources/ds-1/query'
+		]);
+		expect(result.events.map((event) => event.subject.externalId)).toEqual(['page-1']);
+	});
+
+	it('fails the pull when Notion shares none of the configured databases with the connection', async () => {
+		await expect(
+			plugin.pullEvents({ since: SINCE, settings: { apiKey: 'test-key', databaseIds: 'db-hidden' } })
+		).rejects.toThrow('cannot read any of the configured databases: database db-hidden (Could not find database');
 	});
 
 	it('verifies the token, comments on a page and searches the workspace', async () => {
