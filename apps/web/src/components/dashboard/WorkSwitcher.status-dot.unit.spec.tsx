@@ -1,4 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Work } from '@/lib/api/work';
@@ -111,5 +112,15 @@ describe('WorkSwitcher: the current Work status in the header', () => {
         renderSwitcher({ ...exampleWork(), name: 'כלים לדוגמה' });
 
         expect(screen.getByRole('combobox')).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('opens a list wide enough for the names, wider than the switcher on a phone', async () => {
+        renderSwitcher(exampleWork());
+
+        await userEvent.click(screen.getByRole('button'));
+
+        const list = await screen.findByRole('listbox');
+        expect(list).toHaveClass('w-full', 'min-w-[min(18rem,calc(100vw-5rem))]');
+        expect(await within(list).findByText('Example tools')).toBeInTheDocument();
     });
 });
