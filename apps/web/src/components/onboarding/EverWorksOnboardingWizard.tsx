@@ -859,8 +859,9 @@ function StepBody({
             // AW-20 — the one step that hands the user a team rather than
             // more plumbing. It owns its own primary action ("Create my
             // agents") the same way ProfileStep owns its seeding block;
-            // the footer's Skip is what makes it skippable.
-            return <RosterStep />;
+            // the footer's Skip is what makes it skippable. Its "See plans"
+            // leaves for the billing page, which this dialog would cover.
+            return <RosterStep onLeave={() => flow.finish({ dismissed: true })} />;
         case 'communication':
             // Audit item (b) — connect in place. The connector plugin is
             // passed in so the card can render its settings panel + enable

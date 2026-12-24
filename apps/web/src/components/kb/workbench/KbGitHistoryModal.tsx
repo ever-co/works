@@ -4,7 +4,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { useDateTimeText } from '@/components/ui/show-datetime';
+import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
+import { answerOfThrownError, useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { History, RotateCcw, X } from 'lucide-react';
 import type { KbDocumentCommitDto, KbDocumentDto } from '@ever-works/contracts';
 
@@ -44,6 +47,9 @@ export function KbGitHistoryModal({
     backendAvailable = true,
 }: KbGitHistoryModalProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.history');
+    const tCommon = useTranslations('dashboard.workDetail.kb.history');
+    const router = useRouter();
+    const failedAnswerText = useFailedAnswerText();
 
     const [commits, setCommits] = useState<KbDocumentCommitDto[]>([]);
     const [loading, setLoading] = useState(false);
@@ -55,6 +61,7 @@ export function KbGitHistoryModal({
     useEffect(() => {
         if (!open || !backendAvailable) return;
         let cancelled = false;
+        const loadFailure = { fallback: t('loadFailed'), changesNothing: true };
         setLoading(true);
         setError(null);
         setRowErrors({});
@@ -67,16 +74,19 @@ export function KbGitHistoryModal({
             { cache: 'no-store' },
         )
             .then(async (res) => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return (await res.json()) as HistoryResponse;
-            })
-            .then((data) => {
+                if (!res.ok) {
+                    const body: unknown = await res.json().catch(() => null);
+                    if (cancelled) return;
+                    setError(failedAnswerText({ status: res.status, body }, loadFailure));
+                    return;
+                }
+                const data = (await res.json()) as HistoryResponse;
                 if (cancelled) return;
                 setCommits(data.items ?? []);
             })
             .catch((err: unknown) => {
                 if (cancelled) return;
-                setError(err instanceof Error ? err.message : t('failed'));
+                setError(failedAnswerText(answerOfThrownError(err), loadFailure));
             })
             .finally(() => {
                 if (cancelled) return;
@@ -85,10 +95,14 @@ export function KbGitHistoryModal({
         return () => {
             cancelled = true;
         };
-    }, [open, backendAvailable, workId, document.id, limit, t]);
+    }, [open, backendAvailable, workId, document.id, limit, t, failedAnswerText]);
 
     const onRestore = useCallback(
         async (sha: string) => {
+            const restoreFailure = { fallback: t('failed') };
+            const showRowError = (text: string) => {
+                setRowErrors((prev) => ({ ...prev, [sha]: text }));
+            };
             setRestoring(sha);
             setRowErrors((prev) => {
                 const next = { ...prev };
@@ -107,18 +121,21 @@ export function KbGitHistoryModal({
                         body: JSON.stringify({ commitSha: sha }),
                     },
                 );
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                if (!res.ok) {
+                    const body: unknown = await res.json().catch(() => null);
+                    showRowError(failedAnswerText({ status: res.status, body }, restoreFailure));
+                    return;
+                }
                 setRestoredSha(sha);
+                // The editor behind this window takes over the restored text from the refreshed page.
+                router.refresh();
             } catch (err) {
-                setRowErrors((prev) => ({
-                    ...prev,
-                    [sha]: err instanceof Error ? err.message : t('failed'),
-                }));
+                showRowError(failedAnswerText(answerOfThrownError(err), restoreFailure));
             } finally {
                 setRestoring(null);
             }
         },
-        [workId, document.id, t],
+        [workId, document.id, t, router, failedAnswerText],
     );
 
     return (
@@ -155,7 +172,9 @@ export function KbGitHistoryModal({
                             labels={{
                                 restore: t('restore'),
                                 restored: t('restored'),
-                                failed: t('failed'),
+                                question: t('restoreQuestion'),
+                                restoredNote: t('restoredNote'),
+                                cancel: tCommon('cancel'),
                                 empty: t('placeholder'),
                             }}
                         />
@@ -182,7 +201,9 @@ interface HistoryBodyProps {
     labels: {
         restore: string;
         restored: string;
-        failed: string;
+        question: string;
+        restoredNote: string;
+        cancel: string;
         empty: string;
     };
 }
@@ -197,6 +218,9 @@ function HistoryBody({
     onRestore,
     labels,
 }: HistoryBodyProps) {
+    const dateTimeText = useDateTimeText();
+    const [asking, setAsking] = useState<string | null>(null);
+
     if (loading) {
         return (
             <div
@@ -221,7 +245,7 @@ function HistoryBody({
                 role="alert"
                 className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-800 dark:text-red-300"
             >
-                {labels.failed}: {error}
+                {error}
             </div>
         );
     }
@@ -245,6 +269,7 @@ function HistoryBody({
             {commits.map((commit) => {
                 const isRestoring = restoring === commit.sha;
                 const wasRestored = restoredSha === commit.sha;
+                const isAsking = asking === commit.sha;
                 const rowError = rowErrors[commit.sha];
                 return (
                     <li
@@ -265,25 +290,66 @@ function HistoryBody({
                                     {commit.message}
                                 </span>
                                 <span className="text-[11px] text-text-muted">
-                                    {commit.authorName} · {commit.authoredAt} ·{' '}
+                                    <bdi>{commit.authorName}</bdi> ·{' '}
+                                    <bdi>{dateTimeText(commit.authoredAt)}</bdi> ·{' '}
                                     <code className="font-mono">{commit.sha.slice(0, 7)}</code>
                                 </span>
                             </div>
                             <Button
                                 type="button"
-                                variant="secondary"
+                                variant={isAsking ? 'ghost' : 'secondary'}
                                 size="sm"
                                 data-testid="kb-workbench-history-modal-restore"
                                 data-commit-sha={commit.sha}
                                 disabled={isRestoring}
-                                onClick={() => onRestore(commit.sha)}
+                                aria-expanded={isAsking}
+                                onClick={() => setAsking(isAsking ? null : commit.sha)}
                             >
-                                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span className="ms-1">
-                                    {wasRestored ? labels.restored : labels.restore}
-                                </span>
+                                {isAsking ? (
+                                    labels.cancel
+                                ) : (
+                                    <>
+                                        <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <span className="ms-1">
+                                            {wasRestored ? labels.restored : labels.restore}
+                                        </span>
+                                    </>
+                                )}
                             </Button>
                         </div>
+                        {isAsking ? (
+                            <div
+                                data-testid="kb-workbench-history-modal-question"
+                                className="flex flex-wrap items-center justify-between gap-2 pt-1"
+                            >
+                                <p
+                                    role="alert"
+                                    className="min-w-0 flex-1 basis-60 text-xs text-text dark:text-text-dark"
+                                >
+                                    {labels.question}
+                                </p>
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    data-testid="kb-workbench-history-modal-confirm"
+                                    onClick={() => {
+                                        setAsking(null);
+                                        onRestore(commit.sha);
+                                    }}
+                                >
+                                    {labels.restore}
+                                </Button>
+                            </div>
+                        ) : null}
+                        {wasRestored ? (
+                            <span
+                                data-testid="kb-workbench-history-modal-restored-note"
+                                role="status"
+                                className="text-xs text-text dark:text-text-dark"
+                            >
+                                {labels.restoredNote}
+                            </span>
+                        ) : null}
                         {rowError ? (
                             <span
                                 data-testid="kb-workbench-history-modal-row-error"

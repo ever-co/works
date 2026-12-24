@@ -8,7 +8,7 @@ import { WorkPromptService, canEdit } from './work-prompt.service';
 import { handleCliError } from '../../utils/error';
 
 export const removeItemCommand = new Command('remove-item')
-    .description('Remove an item from a work')
+    .description('Remove an item from a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nRemove Item from Work\n'));
@@ -32,7 +32,7 @@ export const removeItemCommand = new Command('remove-item')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 

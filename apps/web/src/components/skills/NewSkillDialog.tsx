@@ -22,6 +22,7 @@ import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Skill, SkillFrontmatter, SkillOwnerType } from '@/lib/api/skills';
 import { listAstTemplates, type AstTemplateEntry } from '@/lib/api/agent-templates';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 type CreateSkillFn = (input: {
     ownerType: SkillOwnerType;
@@ -231,7 +232,7 @@ export function NewSkillDialog({
                     });
                     router.push(ROUTES.DASHBOARD_SKILL(created.id));
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('createFailed'));
+                    setError(readableErrorMessage(err, t('createFailed')));
                 }
             })();
         });

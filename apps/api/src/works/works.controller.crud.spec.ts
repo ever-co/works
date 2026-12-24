@@ -1098,7 +1098,7 @@ describe('WorksController — core CRUD endpoints', () => {
                 actionType: 'work_deleted',
                 action: 'work.deleted',
                 status: 'completed',
-                summary: 'Deleted work',
+                summary: 'Deleted Work',
                 details: {
                     workId: 'w-1',
                     slug: 'my-work',
@@ -1139,7 +1139,7 @@ describe('WorksController — core CRUD endpoints', () => {
                 actionType: 'work_deleted',
                 action: 'work.deleted',
                 status: 'completed',
-                summary: 'Deleting work',
+                summary: 'Deleting Work',
                 details: {
                     workId: 'w-1',
                     slug: 'my-app',
@@ -1289,7 +1289,7 @@ describe('WorksController — core CRUD endpoints', () => {
                 const activities = dataSource.getRepository(activitySchema);
                 const logged = await activities.findOneByOrFail({ action: 'work.deleted' });
                 expect(logged.workId).toBe('w-1');
-                expect(logged.summary).toBe('Deleting work');
+                expect(logged.summary).toBe('Deleting Work');
 
                 // `completeAppWorkDeletion` removes the row later (APW-06); the record
                 // stays, and still names the Work in `details`.

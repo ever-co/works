@@ -17,7 +17,7 @@ import type { DeleteWorkResponseDto } from '../items-generator/dto/delete-items-
  * `completeAppWorkDeletion` runs. The Work's identity and the outcome — including the `Kept: …` notes
  * the service writes into `message` — travel in `details` either way.
  *
- * A pending delete's row keeps its **Deleting work** summary: it records the member's request, and
+ * A pending delete's row keeps its **Deleting Work** summary: it records the member's request, and
  * nothing rewrites it. The END of that removal is a different record (APW-06's
  * `AppRuntimeDeletionService` writes `app.deploy.removed`).
  */
@@ -33,7 +33,7 @@ export function workDeletedActivity(
         actionType: ActivityActionType.WORK_DELETED,
         action: 'work.deleted',
         status: ActivityStatus.COMPLETED,
-        summary: rowRemains ? 'Deleting work' : 'Deleted work',
+        summary: rowRemains ? 'Deleting Work' : 'Deleted Work',
         details: {
             workId,
             slug: result.slug,

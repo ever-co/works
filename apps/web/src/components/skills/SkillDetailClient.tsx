@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
     ArrowLeft,
@@ -167,7 +167,8 @@ function BodyEditor({ skill }: { skill: Skill }) {
             await updateSkillAction(skill.id, { instructionsMd: next });
             setStatus('saved');
         } catch (err) {
-            setError(err instanceof Error ? err.message : t('saveFailed'));
+            // The heading already says that the save failed, so this line is only for a reason.
+            setError(readableErrorMessage(err, ''));
             setStatus('error');
         }
     }
@@ -248,7 +249,7 @@ function InvocationSlugSection({ skill }: { skill: Skill }) {
                     setValue(next);
                     setStatus('saved');
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('saveFailed'));
+                    setError(readableErrorMessage(err, t('saveFailed')));
                     setStatus('error');
                 }
             })();
@@ -398,7 +399,7 @@ function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles
                 await deleteSkillFileAction(skillId, fileId);
             } catch (err) {
                 setFiles(before);
-                setError(err instanceof Error ? err.message : t('deleteFailed'));
+                setError(readableErrorMessage(err, t('deleteFailed')));
             }
         })();
     };
@@ -547,6 +548,17 @@ const TARGET_TYPE_ICONS: Record<SkillBindingTargetType, LucideIcon> = {
     idea: Lightbulb,
 };
 
+/** The same icons for the "Bind to" field, which draws the one of the chosen type itself. */
+const BIND_TO_ICONS: Record<string, ReactNode> = Object.fromEntries(
+    Object.entries(TARGET_TYPE_ICONS).map(([targetType, TypeIcon]) => [
+        targetType,
+        <TypeIcon
+            key={targetType}
+            className="w-3.5 h-3.5 text-text-muted dark:text-text-muted-dark"
+        />,
+    ]),
+);
+
 function BindingsPanel({
     skillId,
     initialBindings,
@@ -599,16 +611,13 @@ function BindingsPanel({
                 await deleteBindingAction(bindingId);
             } catch (err) {
                 setBindings(before);
-                setError(err instanceof Error ? err.message : t('unbindFailed'));
+                setError(readableErrorMessage(err, t('unbindFailed')));
             }
         })();
     };
 
     const sorted = useMemo(() => [...bindings].sort((a, b) => a.priority - b.priority), [bindings]);
     const targetNames = useBindingTargetNames(bindings);
-
-    // Prefix icon inside the "Bind to" trigger — tracks the selected type.
-    const TargetTypeIcon = TARGET_TYPE_ICONS[targetType];
 
     return (
         // `id` is the Skills shelf's "Attach it" anchor (additive).
@@ -694,22 +703,30 @@ function BindingsPanel({
                         >
                             {t('targetType')}
                         </label>
-                        <div className="relative w-32">
-                            <TargetTypeIcon className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
-                            <Select
-                                id="skill-binding-target-type"
-                                size="xs"
-                                value={targetType}
-                                onValueChange={(v) => setTargetType(v as SkillBindingTargetType)}
-                                className="w-32 [&>button]:ps-7"
-                            >
-                                <option value="tenant">{t('tenant')}</option>
-                                <option value="agent">{t('agent')}</option>
-                                <option value="work">{t('work')}</option>
-                                <option value="mission">{t('mission')}</option>
-                                <option value="idea">{t('idea')}</option>
-                            </Select>
-                        </div>
+                        <Select
+                            id="skill-binding-target-type"
+                            size="xs"
+                            value={targetType}
+                            onValueChange={(v) => setTargetType(v as SkillBindingTargetType)}
+                            iconMap={BIND_TO_ICONS}
+                            className="w-40"
+                        >
+                            <option value="tenant" data-icon="tenant">
+                                {t('tenant')}
+                            </option>
+                            <option value="agent" data-icon="agent">
+                                {t('agent')}
+                            </option>
+                            <option value="work" data-icon="work">
+                                {t('work')}
+                            </option>
+                            <option value="mission" data-icon="mission">
+                                {t('mission')}
+                            </option>
+                            <option value="idea" data-icon="idea">
+                                {t('idea')}
+                            </option>
+                        </Select>
                     </div>
                     <div>
                         {/* Tenant scope renders a static readout (no input), so only
@@ -1015,7 +1032,7 @@ function DangerZone({ skillId }: { skillId: string }) {
                     // now the Skills block on the Agents tab.
                     router.push(ROUTES.DASHBOARD_AGENTS_SKILLS);
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('failed'));
+                    setError(readableErrorMessage(err, t('failed')));
                     setConfirming(false);
                 }
             })();
