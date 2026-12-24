@@ -12,23 +12,23 @@
 
 ## 1. Tool surface
 
-| Tool name         | Purpose                                                        | Permission gate                                          | Cost                                                         |
-| ----------------- | -------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| `createTask`      | Create a task scoped to the Agent's scope                      | `permissions.canAssignTasks`                             | 1 DB write + 1 activity row                                  |
-| `commentOnTask`   | Append a chat message on a Task the Agent participates in      | (none — Agent must be assignee/reviewer/approver)        | 1 DB write + 1 activity row + maybe AI dispatch (if mention) |
-| `transitionTask`  | Move a Task's status                                           | `permissions.canAssignTasks`                             | 1 DB write + 1 activity row                                  |
-| `editAgentFile`   | Edit one of the Agent's own MD files                           | `permissions.canEditAgentFiles`                          | 1 Git commit OR 1 DB row + 1 activity row                    |
-| `commitToRepo`    | Write arbitrary file(s) to the scope's repo                    | `permissions.canCommitToRepo`                            | N Git commits + N activity rows                              |
-| `openPullRequest` | Open a PR against the scope's repo (escalation over commit)    | `permissions.canCommitToRepo` AND `canOpenPullRequests`  | 1 PR + 1 activity row                                        |
-| `createSubAgent`  | Create a new Agent within the parent's scope                   | `permissions.canCreateAgents` AND scope cascade rules    | 1 DB write + 1 Git commit (if Git-mode) + 1 activity row     |
-| `delegateToAgent` | Hand an objective to an ENABLED collaborator and await result  | `permissions.canAssignTasks` AND collaborator allow-list | 1 child Task + 1 child AgentRun (child cost is the child's)  |
-| `getActivity`     | Read recent activity log rows for this Agent's scope           | (none — always allowed)                                  | 1 DB read; capped output                                     |
-| `getMissionState` | Read state summary of a Mission the Agent has access to        | (none — must be in Agent's scope)                        | 1 DB read                                                    |
-| `getKbDocument`   | Read a KB document body by slug                                | (none — must be in Agent's scope)                        | 1 DB read                                                    |
-| `getSkillBody`    | Fetch the full body of a Skill (progressive disclosure)        | (none — must be in active set for this Agent)            | 1 DB or Git read                                             |
-| `searchWeb`       | Web search via the active search plugin                        | `permissions.canCallExternalTools` AND plugin enabled    | 1 plugin call + 1 PluginUsageEvent                           |
-| `screenshot`      | Capture a screenshot of a URL via the active screenshot plugin | same                                                     | same                                                         |
-| `extractContent`  | Extract content from a URL via the content-extractor plugin    | same                                                     | same                                                         |
+| Tool name         | Purpose                                                        | Permission gate                                              | Cost                                                         |
+| ----------------- | -------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `createTask`      | Create a task scoped to the Agent's scope                      | `permissions.canAssignTasks`                                 | 1 DB write + 1 activity row                                  |
+| `commentOnTask`   | Append a chat message on a Task the Agent participates in      | (none — Agent must be assignee/reviewer/approver)            | 1 DB write + 1 activity row + maybe AI dispatch (if mention) |
+| `transitionTask`  | Move a Task's status                                           | `permissions.canAssignTasks`                                 | 1 DB write + 1 activity row                                  |
+| `editAgentFile`   | Edit one of the Agent's own MD files                           | `permissions.canEditAgentFiles`                              | 1 Git commit OR 1 DB row + 1 activity row                    |
+| `commitToRepo`    | Write arbitrary file(s) to the scope's repo                    | `permissions.canCommitToRepo`                                | N Git commits + N activity rows                              |
+| `openPullRequest` | Open a PR against the scope's repo (escalation over commit)    | `permissions.canCommitToRepo` AND `canOpenPullRequests`      | 1 PR + 1 activity row                                        |
+| `createSubAgent`  | Create a new Agent within the parent's scope                   | `permissions.canCreateAgents` AND scope cascade rules        | 1 DB write + 1 Git commit (if Git-mode) + 1 activity row     |
+| `delegateToAgent` | Hand an objective to an ENABLED collaborator and await result  | `permissions.canAssignTasks` AND collaborator allow-list     | 1 child Task + 1 child AgentRun (child cost is the child's)  |
+| `getActivity`     | Read recent activity log rows for this Agent's scope           | (none — always allowed)                                      | 1 DB read; capped output                                     |
+| `getMissionState` | Read state summary of a Mission the Agent has access to        | (none — must be in Agent's scope)                            | 1 DB read                                                    |
+| `getKbDocument`   | Read a document of the Agent's own Work, or list them          | (none — the person of the run must be able to view the Work) | a few DB reads                                               |
+| `getSkillBody`    | Fetch the full body of a Skill (progressive disclosure)        | (none — must be in active set for this Agent)                | 1 DB or Git read                                             |
+| `searchWeb`       | Web search via the active search plugin                        | `permissions.canCallExternalTools` AND plugin enabled        | 1 plugin call + 1 PluginUsageEvent                           |
+| `screenshot`      | Capture a screenshot of a URL via the active screenshot plugin | same                                                         | same                                                         |
+| `extractContent`  | Extract content from a URL via the content-extractor plugin    | same                                                         | same                                                         |
 
 Everything above `searchWeb` is a **platform tool** — implemented in `AgentToolService` and doesn't go through the plugin facade. The last three are **plugin tools** — proxied to existing facade services (Search, Screenshot, Content-Extractor) and inherit those plugins' rate limits and errors.
 
@@ -240,15 +240,20 @@ output: {
 
 ```typescript
 input: {
-    slug: string;                            // KB document slug
-    workId?: string;                         // ambiguous slug across Works requires this
+    slug?: string;                           // path ("brand/voice.md") or id; left out: the list
 }
-output: { id: string; title: string; body: string; updatedAt: string };
+output:
+    | { slug: string; title: string; status: string; body: string; note?: string }
+    | { message: string; documents: { title: string; path: string }[] };
 ```
+
+Without a path, or with one that does not exist, the answer names the active and draft documents of the Work: title and path, at most 50, the last changed first. The message says how many there are. A body is cut at 20,000 characters, and `note` then says so and gives the full length.
 
 **Side-effects**: none.
 
-**Permission gate**: caller must be in scope of the KB's owning Work/Mission. KB documents may be poisoned with prompt injection — see [`security-agents-skills-tasks.md` §3](./security-agents-skills-tasks.md) for sandboxing.
+**Permission gate**: only documents of the Work the Agent belongs to, and only while the person the run belongs to may view that Work. This is checked on every call, by the service the Knowledge base page uses. An Agent without a Work keeps the tool and is told that there are no documents to read. Documents a Work inherits from its organization are not included.
+
+A document is text written by people. Like every tool result, it reaches the model inside a fenced block that is marked as data, see [`security-agents-skills-tasks.md` §3](./security-agents-skills-tasks.md).
 
 ### 3.11 `getSkillBody`
 
