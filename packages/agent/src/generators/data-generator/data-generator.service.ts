@@ -1462,35 +1462,25 @@ export class DataGeneratorService {
         companyWebsite?: string,
         aiChat?: DirectoryChatConfig,
     ): Promise<void> {
-        const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
-
-        const data = await this.repositoryData(work, user);
-        const currentConfig = await data.getConfig();
-
-        const newConfig = withWebsiteSettings(currentConfig, {
+        assertWorkHasRepository(work);
+        const change: WebsiteSettingsChange = {
             settings,
             customMenu,
             companyName,
             companyWebsite,
             aiChat,
-        });
+        };
 
-        await data.writeConfig(newConfig);
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(
-            work.gitProvider,
-            data.dir,
+        // Each try merges the change into the config as the checkout holds it, so after a
+        // refused push the settings somebody else saved meanwhile are kept.
+        await this.commitDataChange(
+            work,
+            user,
             'update website settings',
-            committer,
-        );
-        await this.gitFacade.push(
-            { dir: data.dir },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
+            async (data, touched) => {
+                touched.push(data.getConfigFile());
+                const currentConfig = await data.getConfig();
+                await data.writeConfig(withWebsiteSettings(currentConfig, change));
             },
         );
 

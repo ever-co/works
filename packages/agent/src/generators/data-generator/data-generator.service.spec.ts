@@ -68,7 +68,12 @@ describe('DataGeneratorService runtime YAML certification', () => {
         };
         const dir = await mkdtemp(join(tmpdir(), 'work-website-chat-'));
         gitFacade.cloneOrPull.mockResolvedValue(dir);
-        Object.assign(gitFacade, { addAll: jest.fn(), commit: jest.fn(), push: jest.fn() });
+        Object.assign(gitFacade, {
+            addAll: jest.fn(),
+            commit: jest.fn(),
+            push: jest.fn(),
+            resolveRef: jest.fn().mockResolvedValue('sha-0'),
+        });
         jest.spyOn(service, 'refreshDataCache').mockResolvedValue(null);
         await (await DataRepository.create(dir)).writeConfig(current);
 

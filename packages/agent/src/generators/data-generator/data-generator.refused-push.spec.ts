@@ -4,6 +4,7 @@ import * as path from 'node:path';
 import { Logger } from '@nestjs/common';
 import * as yaml from 'yaml';
 import { DataGeneratorService } from './data-generator.service';
+import { DataRepository, type IDataConfig } from './data-repository';
 
 /** The push refusal of isomorphic-git when somebody pushed after the pull. */
 const REFUSED =
@@ -19,7 +20,7 @@ const WRITERS: Array<{ writer: ListWriter; file: string }> = [
     { writer: 'saveCollections', file: 'collections.yml' },
 ];
 
-describe('DataGeneratorService, a list save whose push is refused', () => {
+describe('DataGeneratorService, a data save whose push is refused', () => {
     const work = {
         id: 'work-1',
         slug: 'field-notes',
@@ -75,6 +76,11 @@ describe('DataGeneratorService, a list save whose push is refused', () => {
         return yaml.parse(fs.readFileSync(path.join(dir, file), 'utf-8'));
     }
 
+    async function writeWorksConfig(config: IDataConfig): Promise<void> {
+        const repository = await DataRepository.create(dir);
+        await repository.writeConfig(config);
+    }
+
     beforeEach(async () => {
         dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'ew-data-refused-push-'));
         jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
@@ -116,4 +122,30 @@ describe('DataGeneratorService, a list save whose push is refused', () => {
             expect(gitFacade.pull).not.toHaveBeenCalled();
         },
     );
+
+    it('keeps the website settings somebody else saved meanwhile', async () => {
+        await writeWorksConfig({ settings: { header: { submit_enabled: true } } });
+        const gitFacade = makeGitFacade({
+            push: jest.fn().mockRejectedValueOnce(new Error(REFUSED)).mockResolvedValue(undefined),
+            pull: jest.fn(() =>
+                writeWorksConfig({
+                    settings: { header: { submit_enabled: true }, tags_enabled: true },
+                }),
+            ),
+        });
+        const service = makeService(gitFacade);
+        jest.spyOn(service, 'refreshDataCache').mockResolvedValue(null);
+
+        await service.updateWebsiteSettings(work as never, user as never, {
+            header: { pricing_enabled: false },
+        });
+
+        const repository = await DataRepository.create(dir);
+        const saved = await repository.getConfig();
+        expect(gitFacade.push).toHaveBeenCalledTimes(2);
+        expect(saved.settings).toMatchObject({
+            tags_enabled: true,
+            header: { submit_enabled: true, pricing_enabled: false },
+        });
+    });
 });
