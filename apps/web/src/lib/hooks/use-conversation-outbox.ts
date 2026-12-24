@@ -44,7 +44,7 @@ export interface OutboxEntry {
     /**
      * The files sent with it, with the name and URL the composer already had,
      * so a message still on its way (or refused) shows what it carries. Only
-     * the upload ids are sent.
+     * the upload ids and the names are sent.
      */
     attachments: ConversationAttachmentView[];
     status: 'sending' | 'failed';
