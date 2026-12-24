@@ -46,6 +46,8 @@ import { addInsertionOrderTieBreak } from '../database/insertion-order';
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { config } from '../config';
+import { findFreeSlug } from '../utils/free-slug';
+import { AGENT_SLUG_PREFIX } from './agent-slug';
 import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { toAgentDto, type AgentDto } from './types';
@@ -90,7 +92,7 @@ function agentSlugOf(name: string): string {
             'Agent name must contain at least one alphanumeric character.',
         );
     }
-    return slugifyOrHash(name, 'agent');
+    return slugifyOrHash(name, AGENT_SLUG_PREFIX);
 }
 
 function alreadyPausedResult(agent: Agent): AgentPauseResult {
@@ -575,20 +577,25 @@ export class AgentsService {
             await this.seatGuard.assertSeatAvailable(owner);
         }
 
-        const slug = agentSlugOf(input.name);
-
-        const conflict = await this.agents.findByUserIdAndSlug(
-            userId,
-            input.scope,
-            slug,
-            {
-                missionId: input.scope === AgentScope.MISSION ? (input.missionId ?? null) : null,
-                ideaId: input.scope === AgentScope.IDEA ? (input.ideaId ?? null) : null,
-                workId: input.scope === AgentScope.WORK ? (input.workId ?? null) : null,
-            },
-            ownershipScope,
-        );
-        if (conflict) {
+        const target = {
+            missionId: input.scope === AgentScope.MISSION ? (input.missionId ?? null) : null,
+            ideaId: input.scope === AgentScope.IDEA ? (input.ideaId ?? null) : null,
+            workId: input.scope === AgentScope.WORK ? (input.workId ?? null) : null,
+        };
+        const slug = await findFreeSlug({
+            name: input.name,
+            slug: agentSlugOf(input.name),
+            prefix: AGENT_SLUG_PREFIX,
+            findHolder: (candidate) =>
+                this.agents.findByUserIdAndSlug(
+                    userId,
+                    input.scope,
+                    candidate,
+                    target,
+                    ownershipScope,
+                ),
+        });
+        if (slug === null) {
             throw new ConflictException(
                 `An Agent named "${input.name}" already exists in this scope.`,
             );
@@ -706,20 +713,28 @@ export class AgentsService {
         // The settings page sends the name with every save. An imported Agent can have a slug that its
         // name does not give, so only a new name may change it.
         if (input.name !== undefined && input.name !== agent.name) {
-            const slug = agentSlugOf(input.name);
-            if (slug !== agent.slug) {
-                const conflict = await this.agents.findByUserIdAndSlug(
-                    userId,
-                    agent.scope,
-                    slug,
-                    {
-                        missionId: agent.missionId ?? null,
-                        ideaId: agent.ideaId ?? null,
-                        workId: agent.workId ?? null,
-                    },
-                    ownershipScope,
-                );
-                if (conflict && conflict.id !== agent.id) {
+            const wantedSlug = agentSlugOf(input.name);
+            if (wantedSlug !== agent.slug) {
+                const target = {
+                    missionId: agent.missionId ?? null,
+                    ideaId: agent.ideaId ?? null,
+                    workId: agent.workId ?? null,
+                };
+                const slug = await findFreeSlug({
+                    name: input.name,
+                    slug: wantedSlug,
+                    prefix: AGENT_SLUG_PREFIX,
+                    ownId: agent.id,
+                    findHolder: (candidate) =>
+                        this.agents.findByUserIdAndSlug(
+                            userId,
+                            agent.scope,
+                            candidate,
+                            target,
+                            ownershipScope,
+                        ),
+                });
+                if (slug === null) {
                     throw new ConflictException(
                         `An Agent named "${input.name}" already exists in this scope.`,
                     );
