@@ -5,6 +5,7 @@ import {
     ForbiddenException,
     Logger,
     Optional,
+    ServiceUnavailableException,
     UnprocessableEntityException,
 } from '@nestjs/common';
 import { withoutBlankOptionalValues } from './settings-blank-values';
@@ -2231,7 +2232,8 @@ export class PluginOperationsService {
     /**
      * Validate settings against a plugin's JSON schema,
      * then run the plugin's custom validateSettings hook if defined.
-     * Throws BadRequestException if validation fails.
+     * Throws BadRequestException if validation fails, and
+     * ServiceUnavailableException if the plugin cannot be loaded.
      */
     private async validateSettingsOrThrow(
         settings: Record<string, unknown>,
@@ -2253,6 +2255,8 @@ export class PluginOperationsService {
             });
         }
 
+        // Loaded first: until then a plugin seems to have every optional method.
+        if (plugin) await this.loadPluginOrThrow(plugin);
         if (plugin?.validateSettings) {
             const pluginResult = await plugin.validateSettings(settings);
             // Under lazy plugin loading the proxy exposes optional lifecycle
@@ -2269,6 +2273,29 @@ export class PluginOperationsService {
                     ],
                 });
             }
+        }
+    }
+
+    /**
+     * A plugin is imported on first use, and that can fail, for example when its
+     * build is missing on this server. A plugin whose `onLoad` failed passes: it
+     * may need the very settings that are being saved.
+     */
+    private async loadPluginOrThrow(plugin: IPlugin): Promise<void> {
+        try {
+            await materializePlugin(plugin);
+        } catch (error) {
+            throw new ServiceUnavailableException(
+                {
+                    status: 'error',
+                    code: 'PLUGIN_LOAD_FAILED',
+                    message:
+                        `${plugin.name} could not be loaded on this server, so your settings were ` +
+                        'not saved. Please try again later. If it keeps happening, tell the person ' +
+                        'who runs this installation.',
+                },
+                { cause: error },
+            );
         }
     }
 

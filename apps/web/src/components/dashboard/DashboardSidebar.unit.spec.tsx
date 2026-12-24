@@ -150,6 +150,23 @@ describe('DashboardSidebar — navigation consolidation', () => {
         expect(isActive(linkFor(container, 'navigation.works'))).toBe(true);
     });
 
+    it('marks the same entry inside an Organization', () => {
+        const entries = [
+            { path: '/org/balcony-club', label: 'navigation.dashboard' },
+            { path: '/org/balcony-club/dashboard', label: 'navigation.dashboard' },
+            { path: '/org/balcony-club/works/abc/items', label: 'navigation.works' },
+            { path: '/org/balcony-club/skills', label: 'navigation.teams' },
+        ];
+        for (const { path, label } of entries) {
+            nav.pathname = path;
+            const { container, unmount } = renderSidebar();
+            const active = navLinks(container).filter(isActive);
+            expect(active, `one entry should be active on ${path}`).toHaveLength(1);
+            expect(active[0]).toBe(linkFor(container, label));
+            unmount();
+        }
+    });
+
     it('places Teams between Tasks and Memory — the slot Agents used to hold', () => {
         const { container } = renderSidebar();
         const labels = navLinks(container).map((a) => a.textContent?.trim());

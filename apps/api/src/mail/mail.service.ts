@@ -51,8 +51,8 @@ const BUDGET_HEADINGS: Record<BudgetThreshold, string> = {
 const NOTIFICATION_TEXT: EmailTextOptions = { strong: ['eventTitle'] };
 
 const BUDGET_SUBTITLES: Record<BudgetThreshold, string> = {
-    '75': 'subtitle75',
-    '90': 'subtitle90',
+    '75': 'subtitleUsed',
+    '90': 'subtitleUsed',
     '100': 'subtitle100',
     overage: 'subtitleOverage',
 };
@@ -602,6 +602,7 @@ export class MailService {
 
             const heading = BUDGET_HEADINGS[context.threshold];
             const subtitle = BUDGET_SUBTITLES[context.threshold];
+            const percentLabel = formatPercent(locale, percent);
             const written = this.writtenIn(
                 'budget-alert',
                 locale,
@@ -614,10 +615,12 @@ export class MailService {
                     capability: context.capability,
                     thresholdIcon,
                     thresholdTitle: emailPhrase('budget-alert-states', heading, locale),
-                    thresholdSubtitle: emailPhrase('budget-alert-states', subtitle, locale),
+                    thresholdSubtitle: emailPhrase('budget-alert-states', subtitle, locale, {
+                        percent: percentLabel,
+                    }),
                     spentLabel: formatCents(context.currentSpendCents),
                     capLabel: formatCents(context.capCents),
-                    percentLabel: formatPercent(locale, percent),
+                    percentLabel,
                     progressWidth: `${Math.min(100, percent)}%`,
                     progressColor,
                     periodLabel: context.periodLabel,

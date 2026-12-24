@@ -126,6 +126,7 @@ export const mcpConnectionsAPI = {
             data: {},
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

@@ -146,9 +146,7 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
                 }),
             });
             if (!res.ok) {
-                const body = await res
-                    .json()
-                    .catch(() => ({ error: 'Failed to register company' }));
+                const body = await res.json().catch(() => ({}));
                 setSubmitError(
                     (body as { message?: string; error?: string }).message ??
                         (body as { error?: string }).error ??

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { usePathname } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { timeLeft } from '@/lib/anonymous/time-left';
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 
@@ -19,7 +20,7 @@ import type { SaveAccountStripProps } from '@/lib/anonymous/types';
  */
 export function SaveAccountStrip({ expiresAt }: SaveAccountStripProps) {
     const t = useTranslations('anonymousAccount.strip');
-    const pathname = usePathname();
+    const pathname = withoutWorkspacePrefix(usePathname());
     const onSavePage = pathname === ROUTES.SAVE_ACCOUNT;
     const left = timeLeft(expiresAt);
 
