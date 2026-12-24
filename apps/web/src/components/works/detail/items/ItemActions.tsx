@@ -470,9 +470,20 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
     );
 };
 
+function tagNameOf(tag: unknown): string {
+    if (typeof tag !== 'object' || tag === null) {
+        return String(tag ?? '').trim();
+    }
+    const { id, name } = tag as Partial<Tag>;
+    return String(name || id || '').trim();
+}
+
+/** Somebody can also write the tags of an item by hand, so they come in any form YAML allows. */
 function tagNamesOf(item: ItemData): string[] {
-    const tags: ReadonlyArray<string | Tag> = item.tags ?? [];
-    return tags.map((tag) => (typeof tag === 'string' ? tag : tag.name));
+    const stored: unknown = item.tags ?? [];
+    const tags: unknown[] = Array.isArray(stored) ? stored : [stored];
+    const names = tags.map(tagNameOf).filter((name) => name !== '');
+    return [...new Set(names)];
 }
 
 type TagsDialogProps = {

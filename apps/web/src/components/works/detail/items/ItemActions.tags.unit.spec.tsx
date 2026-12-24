@@ -109,6 +109,20 @@ describe('the tags of an item that is there already', () => {
         expect(await sentTags()).toEqual(['Old maps', 'europe']);
     });
 
+    it.each([
+        ['one word that is no list', 'maps', ['maps']],
+        ['an empty line in the list', ['maps', null, ''], ['maps']],
+        ['a number', ['maps', 2024], ['maps', '2024']],
+        ['an id without a name', [{ id: 'maps' }], ['maps']],
+        ['the same tag twice', ['maps', 'maps'], ['maps']],
+    ])('opens for tags written by hand as %s', async (_form, tags, names) => {
+        const dialog = openTags({ ...atlas, tags } as unknown as ItemData);
+        typeTag(dialog, 'europe');
+        save(dialog);
+
+        expect(await sentTags()).toEqual([...names, 'europe']);
+    });
+
     it('takes a tag that was typed and not added yet', async () => {
         const dialog = openTags();
         typeTag(dialog, 'europe');
