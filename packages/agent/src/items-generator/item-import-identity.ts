@@ -122,7 +122,7 @@ export class ImportIdentities {
         if (withUrlOnly.includes(wantedSlug)) {
             found.push(wantedSlug);
         }
-        found.push(...withUrlOnly.toReversed());
+        found.push(...[...withUrlOnly].reverse());
         return found;
     }
 
