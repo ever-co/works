@@ -102,6 +102,32 @@ describe('the report tools', () => {
         ]);
     });
 
+    it('never write the whole account cap while the spend is below it', async () => {
+        answerWith({
+            currentSpendCents: 9960,
+            capCents: 10000,
+            currency: 'usd',
+            percentUsed: 99.6,
+        });
+        const below = await run(buildReportTools('en'), 'account_spend_overview');
+        expect(below.artifact).toMatchObject({ stats: [{}, {}, {}, { value: 99 }] });
+
+        answerWith({
+            currentSpendCents: 12550,
+            capCents: 10000,
+            currency: 'usd',
+            percentUsed: 125.5,
+        });
+        const past = await run(buildReportTools('en'), 'account_spend_overview');
+        expect(past.artifact).toMatchObject({ stats: [{}, {}, {}, { value: 126 }] });
+    });
+
+    it('keep the share of an answer that gives no amounts, rounded', async () => {
+        answerWith({ currency: 'usd', percentUsed: 41.6 });
+        const { artifact } = await run(buildReportTools('en'), 'account_spend_overview');
+        expect(artifact).toMatchObject({ stats: [{}, { value: 42 }] });
+    });
+
     it.each([
         ['en', '$1,250.50', '42%'],
         ['de', '1.250,50\u00a0$', '42\u00a0%'],

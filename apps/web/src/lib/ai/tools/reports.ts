@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { tool } from 'ai';
 import { hasLocale, type Locale } from 'next-intl';
 import { getMessages } from 'next-intl/server';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { LOCALES } from '@/lib/constants';
 import { callApi } from './generated/api-call';
 import {
@@ -97,9 +98,27 @@ const FIGURE_LABELS: Record<string, ReportLabel> = {
 // Pure aggregation helpers live in ./reports-aggregate (unit-tested).
 // fetchArray is the one helper that does I/O, so it stays here.
 
+/** The account-wide spend answer, read field by field. */
+type SpendAnswer = Record<string, unknown> & { currency?: string };
+
 function figureLabel(texts: ReportTexts, key: string): string {
     if (Object.hasOwn(FIGURE_LABELS, key)) return texts.label(FIGURE_LABELS[key]);
     return labelize(key.replace(/cents/i, ''));
+}
+
+/**
+ * The share of the account cap a tile writes: $99.60 of $100 reads 99, never the whole cap below
+ * it. An answer without both amounts keeps its own share, rounded.
+ */
+function accountCapShare(account: SpendAnswer, percentUsed: number): number {
+    const spent = account.currentSpendCents;
+    const cap = account.capCents;
+    const hasSpend = typeof spent === 'number';
+    const hasCap = typeof cap === 'number' && cap > 0;
+    if (!hasSpend || !hasCap) {
+        return Math.round(percentUsed);
+    }
+    return shownShareOfCap(spent, cap);
 }
 
 /** What a tile of the spend card shows, or null for a field that is no figure, such as `userId`. */
@@ -107,11 +126,11 @@ function spendFigure(
     texts: ReportTexts,
     key: string,
     value: unknown,
-    currency: string | undefined,
+    account: SpendAnswer,
 ): string | number | null {
     if (typeof value === 'number') {
-        if (/cents/i.test(key)) return texts.amount(value, currency);
-        if (key === 'percentUsed') return Math.round(value);
+        if (/cents/i.test(key)) return texts.amount(value, account.currency);
+        if (key === 'percentUsed') return accountCapShare(account, value);
         return value;
     }
     const isShortText = typeof value === 'string' && value.length < 40;
@@ -293,10 +312,10 @@ const REPORTS: ReportDef[] = [
         run: async ({ texts }) => {
             const res = await callApi({ method: 'GET', path: '/api/me/usage/account-wide' });
             if (!res.success) return { error: res.error ?? texts.problem('failed') };
-            const obj = (res.data ?? {}) as Record<string, unknown> & { currency?: string };
+            const obj = (res.data ?? {}) as SpendAnswer;
             const stats: Array<{ label: string; value: string | number; hint?: string }> = [];
             for (const [key, value] of Object.entries(obj)) {
-                const figure = spendFigure(texts, key, value, obj.currency);
+                const figure = spendFigure(texts, key, value, obj);
                 if (figure !== null) stats.push({ label: figureLabel(texts, key), value: figure });
             }
             if (!stats.length) return { error: texts.problem('noData') };
