@@ -279,6 +279,7 @@ interface FormFieldValidation {
 	readonly required?: boolean;
 	readonly min?: number;
 	readonly max?: number;
+	readonly decimals?: boolean;
 	readonly pattern?: string;
 	readonly message?: string;
 }

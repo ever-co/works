@@ -42,6 +42,7 @@ export async function askCompanySi(orgId: string, question: string) {
         method: 'POST',
         data: { question },
         wrapInData: false,
+        changesNothing: true,
     });
     return { ...reply, handling: DISPLAY_ONLY_CONTEXT };
 }
@@ -64,6 +65,7 @@ export async function checkCompanyReply(orgId: string, receipt: Reply['receipt']
         method: 'POST',
         data: receipt,
         wrapInData: false,
+        changesNothing: true,
     });
 }
 

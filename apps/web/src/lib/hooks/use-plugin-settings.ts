@@ -15,7 +15,7 @@ import {
     validateRequiredSettings,
     sanitizeSettingsForSave,
 } from '@ever-works/plugin/api';
-import { holdsUnreadableNumber } from '@/components/plugins/form/unreadable-number';
+import { holdsUnreadableNumber } from '@/lib/utils/unreadable-number';
 import { choiceLabel } from '@/components/plugins/form/utils';
 
 interface UsePluginSettingsOptions {
