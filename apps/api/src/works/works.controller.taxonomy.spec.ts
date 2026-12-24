@@ -233,6 +233,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 'c-1',
                 dto,
                 'auth-1',
+                undefined,
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
@@ -284,6 +285,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 'w-1',
                 'c-1',
                 'auth-1',
+                undefined,
             );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
@@ -361,6 +363,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 't-1',
                 dto,
                 'auth-1',
+                undefined,
             );
             expect(s.activityLogService.log).toHaveBeenCalledWith({
                 userId: 'auth-1',
@@ -392,7 +395,12 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
 
             const result = await controller.deleteTag(auth, 'w-1', 't-1');
 
-            expect(s.workTaxonomyService.deleteTag).toHaveBeenCalledWith('w-1', 't-1', 'auth-1');
+            expect(s.workTaxonomyService.deleteTag).toHaveBeenCalledWith(
+                'w-1',
+                't-1',
+                'auth-1',
+                undefined,
+            );
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).toHaveBeenCalledWith('w-1');
@@ -451,6 +459,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 'col-1',
                 dto,
                 'auth-1',
+                undefined,
             );
             expect(s.activityLogService.log).toHaveBeenCalledWith({
                 userId: 'auth-1',
@@ -486,6 +495,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 'w-1',
                 'col-1',
                 'auth-1',
+                undefined,
             );
             expect(s.activityLogService.log).toHaveBeenCalledWith({
                 userId: 'auth-1',
@@ -539,6 +549,34 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
             await expect(
                 controller.updateCollection(auth, 'w-1', 'col-1', { name: 'Z' } as any),
             ).resolves.toEqual({ id: 'col-1' });
+        });
+    });
+
+    describe('currentName', () => {
+        it.each([
+            ['updateCategory', 'deleteCategory'],
+            ['updateTag', 'deleteTag'],
+            ['updateCollection', 'deleteCollection'],
+        ] as const)('passes the name of the entry on to %s and %s', async (update, remove) => {
+            s.workTaxonomyService[update].mockResolvedValue({});
+            s.workTaxonomyService[remove].mockResolvedValue({});
+
+            await controller[update](auth, 'w-1', '-', { name: 'Архив' } as any, 'Старые заметки');
+            await controller[remove](auth, 'w-1', '-', 'Старые заметки');
+
+            expect(s.workTaxonomyService[update]).toHaveBeenCalledWith(
+                'w-1',
+                '-',
+                { name: 'Архив' },
+                'auth-1',
+                'Старые заметки',
+            );
+            expect(s.workTaxonomyService[remove]).toHaveBeenCalledWith(
+                'w-1',
+                '-',
+                'auth-1',
+                'Старые заметки',
+            );
         });
     });
 });

@@ -8,6 +8,8 @@ import { UserSyncConfigRepository } from './repositories/user-sync-config.reposi
 import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { redactSecrets } from '../utils/secret-scan';
+import { ExportUnreadParts } from './export-unread-parts';
+import type { UnreadPlace } from './export-unread-parts';
 import type {
     SyncStatus,
     ConfigureSyncDto,
@@ -27,6 +29,9 @@ const PROVIDER_ID = 'github';
 // names like `.`/`..`, so we additionally require a strict allowlist matching
 // the `slugifyText` output charset ([A-Za-z0-9_-]) before any path is built.
 const SAFE_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
+
+const KEPT_PARTS_NOTE =
+    'These parts could not be read; where the repository has a copy from an earlier sync, it keeps that copy:';
 
 @Injectable()
 export class GitHubSyncService {
@@ -188,13 +193,18 @@ export class GitHubSyncService {
             // GitHub sync push actually picks up Agents/Skills/Tasks.
             // Defaults: Agents + Skills auto-mirror (small footprint),
             // Tasks opt-in (volume), Task chat double-opt-in (bloat).
-            const payload = await this.exportService.exportAccountData(userId, {
-                includeSecrets: options.includeSecrets || config.includeSecrets,
-                includeAgents: options.includeAgents ?? true,
-                includeSkills: options.includeSkills ?? true,
-                includeTasks: options.includeTasks ?? false,
-                includeTaskChat: options.includeTaskChat ?? false,
-            });
+            const unread = new ExportUnreadParts();
+            const payload = await this.exportService.exportAccountData(
+                userId,
+                {
+                    includeSecrets: options.includeSecrets || config.includeSecrets,
+                    includeAgents: options.includeAgents ?? true,
+                    includeSkills: options.includeSkills ?? true,
+                    includeTasks: options.includeTasks ?? false,
+                    includeTaskChat: options.includeTaskChat ?? false,
+                },
+                unread,
+            );
 
             const user = await this.userRepository.findById(userId);
             const committer =
@@ -207,7 +217,7 @@ export class GitHubSyncService {
             );
 
             // Write structured files
-            this.writeExportFiles(dir, payload);
+            this.writeExportFiles(dir, payload, unread.places);
 
             // Stage, commit, push
             await this.gitFacade.addAll(PROVIDER_ID, dir);
@@ -220,7 +230,7 @@ export class GitHubSyncService {
             await this.gitFacade.commit(
                 PROVIDER_ID,
                 dir,
-                `sync: update account configuration (${new Date().toISOString()})`,
+                syncCommitMessage(payload.notRead),
                 committer,
             );
             await this.gitFacade.push({ dir }, gitOptions);
@@ -402,14 +412,22 @@ export class GitHubSyncService {
         return row;
     }
 
-    private writeExportFiles(dir: string, payload: AccountExportPayload): void {
+    /**
+     * `kept` are the places of the parts the export could not read: each keeps the copy an
+     * earlier sync wrote, so a failed read never replaces it with an empty part.
+     */
+    private writeExportFiles(
+        dir: string,
+        payload: AccountExportPayload,
+        kept: readonly UnreadPlace[] = [],
+    ): void {
         // Phase 19.5 — manifest carries the v2 tail counts when present
         // so a pull-side reader can decide which subdirs to walk
         // without crawling the whole tree first.
         const agents = payload.data.agents ?? [];
         const skills = payload.data.skills ?? [];
         const tasks = payload.data.tasks ?? [];
-        const manifest = {
+        const manifest: Record<string, unknown> = {
             version: payload.version,
             syncedAt: new Date().toISOString(),
             workCount: payload.data.works.length,
@@ -418,6 +436,9 @@ export class GitHubSyncService {
             skillCount: skills.length,
             taskCount: tasks.length,
         };
+        if (payload.notRead) {
+            manifest.notRead = payload.notRead;
+        }
         this.writeJsonFile(path.join(dir, 'manifest.json'), manifest);
 
         // Write profile
@@ -484,7 +505,15 @@ export class GitHubSyncService {
                 this.writeJsonFile(path.join(dirPath, 'collections.json'), collections);
             }
             if (comparisons && comparisons.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'comparisons.json'), comparisons);
+                const comparisonsPath = path.join(dirPath, 'comparisons.json');
+                this.writeJsonFile(
+                    comparisonsPath,
+                    this.withKeptComparisonTexts(
+                        comparisons,
+                        comparisonsPath,
+                        keptComparisonSlugs(kept, work.slug),
+                    ),
+                );
             }
         }
 
@@ -519,8 +548,17 @@ export class GitHubSyncService {
                 // Security: scrub secrets from the skill body before it lands
                 // in the remote repo (the skill-write path scans on save, but
                 // this sync serializer otherwise bypasses that hygiene).
-                const safeSkill = this.redactBodyForRepo(skill, ['instructionsMd', 'description']);
-                this.writeJsonFile(`${safeDir}.json`, safeSkill);
+                const skillPath = `${safeDir}.json`;
+                const keptSkill = this.withKeptParts(
+                    skill,
+                    skillPath,
+                    keptKeysOf(kept, 'skills', skill.slug),
+                );
+                const safeSkill = this.redactBodyForRepo(keptSkill, [
+                    'instructionsMd',
+                    'description',
+                ]);
+                this.writeJsonFile(skillPath, safeSkill);
             }
         }
         if (tasks.length > 0) {
@@ -537,7 +575,13 @@ export class GitHubSyncService {
                 // descriptions/chat are redact-on-save (not hard-reject), so a
                 // body could legitimately have carried a secret pre-scan; this
                 // mirrors that posture on the sync-out path.
-                let safeTask = this.redactBodyForRepo(task, ['description']);
+                const taskPath = `${safeDir}.json`;
+                const keptTask = this.withKeptParts(
+                    task,
+                    taskPath,
+                    keptKeysOf(kept, 'tasks', task.slug),
+                );
+                let safeTask = this.redactBodyForRepo(keptTask, ['description']);
                 if (Array.isArray(safeTask.chat) && safeTask.chat.length > 0) {
                     let chatChanged = false;
                     const safeChat = safeTask.chat.map((m) => {
@@ -549,8 +593,88 @@ export class GitHubSyncService {
                         safeTask = { ...safeTask, chat: safeChat };
                     }
                 }
-                this.writeJsonFile(`${safeDir}.json`, safeTask);
+                this.writeJsonFile(taskPath, safeTask);
             }
+        }
+    }
+
+    /**
+     * `row` with the fields in `keys` taken from the copy an earlier sync wrote at
+     * `filePath`, or left out when that copy has none. Without an earlier copy, `row` is
+     * written as the export gave it.
+     */
+    private withKeptParts<T extends Record<string, any>>(
+        row: T,
+        filePath: string,
+        keys: readonly string[],
+    ): T {
+        if (keys.length === 0) {
+            return row;
+        }
+        const earlier = this.readEarlierCopy(filePath);
+        if (!isJsonObject(earlier)) {
+            return row;
+        }
+        const kept: Record<string, unknown> = { ...row };
+        for (const key of keys) {
+            if (!Object.prototype.hasOwnProperty.call(earlier, key)) {
+                delete kept[key];
+                continue;
+            }
+            if (hasKeptForm(key, earlier[key])) {
+                kept[key] = earlier[key];
+            }
+        }
+        return kept as T;
+    }
+
+    /** `comparisons` with the text of each one in `slugs` taken from the earlier copy. */
+    private withKeptComparisonTexts<T extends { slug: string; markdown?: string }>(
+        comparisons: T[],
+        filePath: string,
+        slugs: ReadonlySet<string>,
+    ): T[] {
+        if (slugs.size === 0) {
+            return comparisons;
+        }
+        const earlier = this.readEarlierCopy(filePath);
+        if (!Array.isArray(earlier)) {
+            return comparisons;
+        }
+        const earlierTexts = new Map<string, string>();
+        for (const entry of earlier) {
+            if (!isJsonObject(entry)) {
+                continue;
+            }
+            if (typeof entry.slug !== 'string') {
+                continue;
+            }
+            if (typeof entry.markdown !== 'string') {
+                continue;
+            }
+            earlierTexts.set(entry.slug, entry.markdown);
+        }
+        return comparisons.map((comparison) => {
+            const earlierText = earlierTexts.get(comparison.slug);
+            if (!slugs.has(comparison.slug) || earlierText === undefined) {
+                return comparison;
+            }
+            return { ...comparison, markdown: earlierText };
+        });
+    }
+
+    /**
+     * What an earlier sync wrote at `filePath`, or `null` when there is no plain file there to
+     * trust. A link is refused for the same reason {@link readJsonDir} refuses one.
+     */
+    private readEarlierCopy(filePath: string): unknown {
+        try {
+            if (!fs.lstatSync(filePath).isFile()) {
+                return null;
+            }
+            return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        } catch {
+            return null;
         }
     }
 
@@ -729,4 +853,72 @@ export class GitHubSyncService {
             );
         }
     }
+}
+
+/** The sync commit's message, with the parts the export could not read named in its body. */
+function syncCommitMessage(notRead: readonly string[] | undefined): string {
+    const subject = `sync: update account configuration (${new Date().toISOString()})`;
+    if (!notRead || notRead.length === 0) {
+        return subject;
+    }
+    const named = notRead.map((line) => `- ${line}`);
+    return [subject, '', KEPT_PARTS_NOTE, ...named].join('\n');
+}
+
+/** The fields of the row `slug` of `section` that keep the copy of an earlier sync. */
+function keptKeysOf(
+    places: readonly UnreadPlace[],
+    section: 'tasks' | 'skills',
+    slug: string,
+): string[] {
+    const keys: string[] = [];
+    for (const place of places) {
+        if (place.section === 'comparisons') {
+            continue;
+        }
+        if (place.section !== section || place.slug !== slug) {
+            continue;
+        }
+        keys.push(...keptKeysOfField(place.field));
+    }
+    return keys;
+}
+
+/** A Task's chat keeps its count of older messages with it, from the same copy. */
+function keptKeysOfField(field: string): string[] {
+    if (field === 'chat') {
+        return ['chat', 'chatMessagesLeftOut'];
+    }
+    return [field];
+}
+
+/** The comparisons of the Work `workSlug` whose text keeps the copy of an earlier sync. */
+function keptComparisonSlugs(places: readonly UnreadPlace[], workSlug: string): Set<string> {
+    const slugs = new Set<string>();
+    for (const place of places) {
+        if (place.section !== 'comparisons' || place.workSlug !== workSlug) {
+            continue;
+        }
+        slugs.add(place.slug);
+    }
+    return slugs;
+}
+
+/**
+ * An earlier value is kept only in the form its field has, so a file edited by hand cannot
+ * stop every later push: a count of older chat messages is a number, every other kept field
+ * a list of objects.
+ */
+function hasKeptForm(key: string, earlier: unknown): boolean {
+    if (key === 'chatMessagesLeftOut') {
+        return typeof earlier === 'number';
+    }
+    return Array.isArray(earlier) && earlier.every(isJsonObject);
+}
+
+function isJsonObject(value: unknown): value is Record<string, unknown> {
+    if (typeof value !== 'object' || value === null) {
+        return false;
+    }
+    return !Array.isArray(value);
 }

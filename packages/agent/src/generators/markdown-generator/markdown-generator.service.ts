@@ -19,6 +19,7 @@ import { TaxonomyResolver } from './taxonomy-resolver';
 import { GenerationMethod } from '../../items-generator/dto';
 import { WorkOperationsService } from '@src/work-operations';
 import { getWorkOwner } from '../../utils/work.utils';
+import { recordCreatedContentRepository } from '../../works/content-repository-ownership';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
 import { assertCreatedRepositoryTarget } from '../../utils/git-repository.utils';
 import { throwIfGenerationCancelled } from '../../utils/generation-cancellation.utils';
@@ -242,6 +243,14 @@ export class MarkdownGeneratorService {
             mainRepo,
             'Markdown repository',
         );
+        // The Work delete needs this record: it never deletes a repository by name alone.
+        await recordCreatedContentRepository({
+            work,
+            role: 'work',
+            repository: markdownRepository,
+            store: (record) => this.workOperations.updateWork(work.id, record),
+            warn: (message) => this.logger.warn(message),
+        });
         throwIfGenerationCancelled(options.signal);
 
         // Clone markdown repo

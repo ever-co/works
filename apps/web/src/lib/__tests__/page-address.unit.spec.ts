@@ -16,7 +16,8 @@ const COMPARES_START = new RegExp(
         String.raw`${NAME}\??\.(?:startsWith|match)\(`,
         String.raw`${NAME}\s*[!=]==\s*(?:['"\x60]/|ROUTES\.)`,
         String.raw`\.(?:test|exec)\(\s*${NAME}`,
-        String.raw`\b(?:getWorkIdFromPath|isWorkDetailPath|replaceWorkIdInPath)\(\s*${NAME}`,
+        String.raw`${NAME}\??\.includes\(\s*['"\x60]/[\w-]+['"\x60]`,
+        String.raw`\b(?:getWorkIdFromPath|getWorkPart|isWorkDetailPath|replaceWorkIdInPath)\(\s*${NAME}`,
     ].join('|'),
 );
 const KNOWS_ORGANIZATIONS = /\b(?:withoutWorkspacePrefix|parseWorkspacePath)\b/;
@@ -48,6 +49,7 @@ describe('the address of a page inside an Organization', () => {
         "const isHome = pathname !== '/';",
         'const currentWorkId = getWorkIdFromPath(pathname);',
         'const match = WORK_PAGE.exec(pathname);',
+        "isActive: pathname.includes('/deploy'),",
     ])('finds a comparison that forgets it: %s', (line) => {
         expect(missesOrganizations(line)).toBe(true);
         expect(missesOrganizations(`withoutWorkspacePrefix(usePathname()); ${line}`)).toBe(false);

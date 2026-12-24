@@ -8033,7 +8033,8 @@
                         "notConfigured": "tidak dikonfigurasi"
                     },
                     "providers": {
-                        "title": "Penyedia aktif untuk pelaksanaan berikutnya"
+                        "title": "Penyedia aktif untuk pelaksanaan berikutnya",
+                        "sessionBudget": "Anggaran per sesi: {amount}"
                     },
                     "billing": {
                         "subscription": "Langganan",
@@ -15854,6 +15855,8 @@
             "unexpected": "Terjadi kesalahan server tak terduga.",
             "noAnswer": "Server tidak merespons. Coba lagi sebentar lagi.",
             "noAnswerToChange": "Server tidak merespons. Periksa apakah perubahan Anda sudah tersimpan sebelum mencoba lagi.",
+            "serverFailed": "Terjadi kesalahan di server. Coba lagi sebentar lagi.",
+            "serverFailedToChange": "Terjadi kesalahan di server. Periksa apakah perubahan Anda sudah tersimpan sebelum mencoba lagi.",
             "apiError": "Kesalahan API: {status} {statusText}",
             "loginFailed": "Gagal masuk",
             "registerFailed": "Gagal mendaftar",
@@ -15897,6 +15900,9 @@
             "invalidId": "ID Work tidak valid",
             "deleteSuccess": "Work berhasil dihapus",
             "deletePending": "Menghapus… Aplikasi sedang dihapus dari tempatnya berjalan. Work akan hilang setelah proses itu selesai.",
+            "deleteKeptRepositories": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} hanya milik Work ini, jadi repositori itu tetap ada di GitHub dan dapat Anda hapus sendiri di sana.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, other {Kami mempertahankan {names} karena Work lain menggunakan repositori itu.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} hanya milik Work ini, jadi repositori itu tetap ada di organisasi GitHub Ever Works. Hubungi dukungan untuk menghapusnya.}}",
             "deleteFailed": "Gagal menghapus Work",
             "fetchFailed": "Gagal mengambil Works",
             "organization": {

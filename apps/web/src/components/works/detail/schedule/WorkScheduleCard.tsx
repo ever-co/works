@@ -50,6 +50,8 @@ type WorkScheduleCardProps = {
     errorMessage?: string | null;
     pipelineProviders?: ProviderOption[];
     activeProviders?: ResolvedProvider[];
+    /** The most that one session of the next run may cost, in US dollars. */
+    sessionBudget?: number | null;
 };
 
 const cadenceOrder = [
@@ -72,6 +74,7 @@ export function WorkScheduleCard({
     errorMessage,
     pipelineProviders = [],
     activeProviders = [],
+    sessionBudget = null,
 }: WorkScheduleCardProps) {
     const { work } = useWorkDetail();
     const t = useTranslations('dashboard.workDetail.schedule.card');
@@ -136,6 +139,7 @@ export function WorkScheduleCard({
             readOnly={!schedule.featureEnabled}
             pipelineProviders={pipelineProviders}
             activeProviders={activeProviders}
+            sessionBudget={sessionBudget}
         />
     );
 }
@@ -146,12 +150,14 @@ function ScheduleForm({
     readOnly,
     pipelineProviders,
     activeProviders,
+    sessionBudget,
 }: {
     workId: string;
     schedule: WorkScheduleDto;
     readOnly: boolean;
     pipelineProviders: ProviderOption[];
     activeProviders: ResolvedProvider[];
+    sessionBudget: number | null;
 }) {
     const { work } = useWorkDetail();
     const t = useTranslations('dashboard.workDetail.schedule.card');
@@ -214,6 +220,7 @@ function ScheduleForm({
             allowances={allowances}
             pipelineProviders={pipelineProviders}
             activeProviders={activeProviders}
+            sessionBudget={sessionBudget}
             showPipelineSelector={showPipelineSelector}
             getCadenceLabel={getCadenceLabel}
             initialForm={initialForm}
@@ -231,6 +238,7 @@ function ScheduleFormContent({
     allowances,
     pipelineProviders,
     activeProviders,
+    sessionBudget,
     showPipelineSelector,
     getCadenceLabel,
     initialForm,
@@ -244,6 +252,7 @@ function ScheduleFormContent({
     allowances: { cadence: WorkScheduleCadence; allowed: boolean }[];
     pipelineProviders: ProviderOption[];
     activeProviders: ResolvedProvider[];
+    sessionBudget: number | null;
     showPipelineSelector: boolean;
     getCadenceLabel: (cadence: WorkScheduleCadence) => string;
     initialForm: {
@@ -464,9 +473,11 @@ function ScheduleFormContent({
                 ))}
             </div>
 
-            {activeProviders.length > 0 && <ActiveProvidersBar providers={activeProviders} />}
+            {activeProviders.length > 0 && (
+                <ActiveProvidersBar providers={activeProviders} sessionBudget={sessionBudget} />
+            )}
 
-            <div className="grid gap-4 @lg/main:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 @lg/main:grid-cols-2">
                 <FieldCard
                     label={t('fields.cadence')}
                     helper={

@@ -3789,6 +3789,33 @@ describe('WorkGenerationService', () => {
             expect(warnSpy).toHaveBeenCalled();
         });
 
+        it('keeps in the run’s warnings what the website step says it left as it is', async () => {
+            dataGenerator.initialize.mockResolvedValue({
+                success: true,
+                stats: { newItemsCount: 1, updatedItemsCount: 0, totalItemsCount: 1 },
+                hasExistingItems: false,
+                prUpdate: null,
+            });
+            const left = 'apps/web/lib/site.config.ts was changed in the website repository';
+            websiteGenerator.initialize.mockImplementation(
+                async (_work: unknown, _user: unknown, _method: unknown, options: any) => {
+                    options.onWarning(left);
+                },
+            );
+
+            const acc = buildAcc();
+            const service = buildService() as any;
+            await service.executeGenerationPipeline(
+                buildWork(),
+                buildUser(),
+                {} as any,
+                { triggeredBy: 'user' },
+                acc,
+            );
+
+            expect(acc.warnings).toEqual(expect.arrayContaining([left]));
+        });
+
         it('rethrows non-recoverable website failures', async () => {
             dataGenerator.initialize.mockResolvedValue({
                 success: true,

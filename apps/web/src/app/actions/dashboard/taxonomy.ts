@@ -39,14 +39,19 @@ export async function createCategory(workId: string, data: Partial<Category>) {
     }
 }
 
-export async function updateCategory(workId: string, categoryId: string, data: Partial<Category>) {
+export async function updateCategory(
+    workId: string,
+    categoryId: string,
+    data: Partial<Category>,
+    currentName?: string,
+) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
     try {
-        const response = await workAPI.updateCategory(workId, categoryId, data);
+        const response = await workAPI.updateCategory(workId, categoryId, data, currentName);
 
         if (response.status === 'success' && response.category) {
             revalidatePath(`/works/${workId}/items`);
@@ -70,14 +75,14 @@ export async function updateCategory(workId: string, categoryId: string, data: P
     }
 }
 
-export async function deleteCategory(workId: string, categoryId: string) {
+export async function deleteCategory(workId: string, categoryId: string, currentName?: string) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
     try {
-        const response = await workAPI.deleteCategory(workId, categoryId);
+        const response = await workAPI.deleteCategory(workId, categoryId, currentName);
 
         if (response.status === 'success') {
             revalidatePath(`/works/${workId}/items`);
@@ -133,14 +138,19 @@ export async function createTag(workId: string, data: Partial<Tag>) {
     }
 }
 
-export async function updateTag(workId: string, tagId: string, data: Partial<Tag>) {
+export async function updateTag(
+    workId: string,
+    tagId: string,
+    data: Partial<Tag>,
+    currentName?: string,
+) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
     try {
-        const response = await workAPI.updateTag(workId, tagId, data);
+        const response = await workAPI.updateTag(workId, tagId, data, currentName);
 
         if (response.status === 'success' && response.tag) {
             revalidatePath(`/works/${workId}/items`);
@@ -164,14 +174,14 @@ export async function updateTag(workId: string, tagId: string, data: Partial<Tag
     }
 }
 
-export async function deleteTag(workId: string, tagId: string) {
+export async function deleteTag(workId: string, tagId: string, currentName?: string) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
     try {
-        const response = await workAPI.deleteTag(workId, tagId);
+        const response = await workAPI.deleteTag(workId, tagId, currentName);
 
         if (response.status === 'success') {
             revalidatePath(`/works/${workId}/items`);
@@ -231,6 +241,7 @@ export async function updateCollection(
     workId: string,
     collectionId: string,
     data: Partial<Collection>,
+    currentName?: string,
 ) {
     const user = await getAuthFromCookie();
     if (!user) {
@@ -238,7 +249,7 @@ export async function updateCollection(
     }
 
     try {
-        const response = await workAPI.updateCollection(workId, collectionId, data);
+        const response = await workAPI.updateCollection(workId, collectionId, data, currentName);
 
         if (response.status === 'success' && response.collection) {
             revalidatePath(`/works/${workId}/items`);
@@ -262,14 +273,14 @@ export async function updateCollection(
     }
 }
 
-export async function deleteCollection(workId: string, collectionId: string) {
+export async function deleteCollection(workId: string, collectionId: string, currentName?: string) {
     const user = await getAuthFromCookie();
     if (!user) {
         redirect(ROUTES.AUTH_LOGIN);
     }
 
     try {
-        const response = await workAPI.deleteCollection(workId, collectionId);
+        const response = await workAPI.deleteCollection(workId, collectionId, currentName);
 
         if (response.status === 'success') {
             revalidatePath(`/works/${workId}/items`);
