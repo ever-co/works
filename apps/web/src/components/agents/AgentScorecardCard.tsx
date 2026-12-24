@@ -8,6 +8,9 @@ import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import { updateAgentAction } from '@/app/actions/agents';
 import type { Agent, AgentScorecardMetric, AgentScorecardPeriod } from '@/lib/api/agents';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
+import { ScorecardNumberField } from './ScorecardNumberField';
 
 /**
  * Agent Scorecards increment 1 — display + manual editing of the
@@ -64,15 +67,14 @@ function progressPercent(metric: AgentScorecardMetric): number {
     return metric.current > metric.target ? 100 : 0;
 }
 
-/** Editable row — numbers kept as strings so partial input doesn't fight the user. */
 interface DraftMetric {
     /** Existing kebab key; null for freshly-added rows (derived from label on save). */
     key: string | null;
     label: string;
-    target: string;
-    current: string;
-    floor: string;
-    stretch: string;
+    target: FieldNumber;
+    current: FieldNumber;
+    floor: FieldNumber;
+    stretch: FieldNumber;
     /** Preserved from the stored metric (no unit editor in this increment). */
     unit: string | null;
     period: AgentScorecardPeriod;
@@ -82,10 +84,10 @@ function toDraft(metric: AgentScorecardMetric): DraftMetric {
     return {
         key: metric.key,
         label: metric.label,
-        target: String(metric.target),
-        current: String(metric.current),
-        floor: metric.floor != null ? String(metric.floor) : '',
-        stretch: metric.stretch != null ? String(metric.stretch) : '',
+        target: metric.target,
+        current: metric.current,
+        floor: metric.floor ?? null,
+        stretch: metric.stretch ?? null,
         unit: metric.unit ?? null,
         period: metric.period,
     };
@@ -95,10 +97,10 @@ function emptyDraft(): DraftMetric {
     return {
         key: null,
         label: '',
-        target: '',
-        current: '0',
-        floor: '',
-        stretch: '',
+        target: null,
+        current: 0,
+        floor: null,
+        stretch: null,
         unit: null,
         period: 'weekly',
     };
@@ -122,14 +124,10 @@ function draftsToMetrics(
     for (const draft of drafts) {
         const label = draft.label.trim();
         if (!label) return { error: 'label' };
-        const target = Number(draft.target);
-        const current = Number(draft.current);
-        if (draft.target.trim() === '' || !Number.isFinite(target)) return { error: 'number' };
-        if (draft.current.trim() === '' || !Number.isFinite(current)) return { error: 'number' };
-        const floor = draft.floor.trim() === '' ? null : Number(draft.floor);
-        const stretch = draft.stretch.trim() === '' ? null : Number(draft.stretch);
-        if (floor != null && !Number.isFinite(floor)) return { error: 'number' };
-        if (stretch != null && !Number.isFinite(stretch)) return { error: 'number' };
+        const { target, current, floor, stretch } = draft;
+        if (typeof target !== 'number' || typeof current !== 'number') return { error: 'number' };
+        if (floor instanceof UnreadableNumber) return { error: 'number' };
+        if (stretch instanceof UnreadableNumber) return { error: 'number' };
         // Keep the stored key stable for existing rows; derive (and
         // de-duplicate) a kebab key for new ones.
         let key = draft.key ?? kebabify(label);
@@ -325,58 +323,30 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                                 </Button>
                             </div>
                             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                                <div>
-                                    <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
-                                        {t('fields.target')}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        className={editInputClasses}
-                                        value={draft.target}
-                                        onChange={(event) =>
-                                            updateDraft(index, { target: event.target.value })
-                                        }
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
-                                        {t('fields.current')}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        className={editInputClasses}
-                                        value={draft.current}
-                                        onChange={(event) =>
-                                            updateDraft(index, { current: event.target.value })
-                                        }
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
-                                        {t('fields.floor')}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        className={editInputClasses}
-                                        value={draft.floor}
-                                        onChange={(event) =>
-                                            updateDraft(index, { floor: event.target.value })
-                                        }
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-xs font-medium text-text dark:text-text-dark mb-1.5">
-                                        {t('fields.stretch')}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        className={editInputClasses}
-                                        value={draft.stretch}
-                                        onChange={(event) =>
-                                            updateDraft(index, { stretch: event.target.value })
-                                        }
-                                    />
-                                </div>
+                                <ScorecardNumberField
+                                    label={t('fields.target')}
+                                    value={draft.target}
+                                    className={editInputClasses}
+                                    onChange={(target) => updateDraft(index, { target })}
+                                />
+                                <ScorecardNumberField
+                                    label={t('fields.current')}
+                                    value={draft.current}
+                                    className={editInputClasses}
+                                    onChange={(current) => updateDraft(index, { current })}
+                                />
+                                <ScorecardNumberField
+                                    label={t('fields.floor')}
+                                    value={draft.floor}
+                                    className={editInputClasses}
+                                    onChange={(floor) => updateDraft(index, { floor })}
+                                />
+                                <ScorecardNumberField
+                                    label={t('fields.stretch')}
+                                    value={draft.stretch}
+                                    className={editInputClasses}
+                                    onChange={(stretch) => updateDraft(index, { stretch })}
+                                />
                             </div>
                         </div>
                     ))}
