@@ -4,9 +4,12 @@ import { useState } from 'react';
 import { Collection } from '@/lib/api/types-only';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { cn } from '@/lib/utils/cn';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 interface CollectionModalProps {
     isOpen: boolean;
@@ -43,10 +46,11 @@ function CollectionModalContent({
     existingNames,
 }: Omit<CollectionModalProps, 'isOpen'>) {
     const t = useTranslations('dashboard.workDetail.items.taxonomy.collections.modal');
+    const tNumbers = useTranslations('dashboard.plugins');
     const [name, setName] = useState(() => collection?.name ?? '');
     const [description, setDescription] = useState(() => collection?.description ?? '');
     const [iconUrl, setIconUrl] = useState(() => collection?.icon_url ?? '');
-    const [priority, setPriority] = useState(() => collection?.priority?.toString() ?? '');
+    const [priority, setPriority] = useState<FieldNumber>(() => collection?.priority ?? null);
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -70,6 +74,10 @@ function CollectionModalContent({
             setError(nameError);
             return;
         }
+        if (priority instanceof UnreadableNumber) {
+            setError(tNumbers('wholeNumbersNeeded', { fields: t('priority') }));
+            return;
+        }
 
         setIsSaving(true);
         setError(null);
@@ -81,7 +89,7 @@ function CollectionModalContent({
             // modal report success while the old value came back on reload.
             description: description.trim() || (isEditing ? '' : undefined),
             icon_url: iconUrl.trim() || (isEditing ? '' : undefined),
-            priority: priority ? parseInt(priority, 10) : undefined,
+            priority: priority ?? undefined,
         };
 
         const success = await onSave(data);
@@ -195,14 +203,15 @@ function CollectionModalContent({
                         >
                             {t('priority')}
                         </label>
-                        <Input
+                        <NumberInput
                             id="collection-priority"
-                            type="number"
                             value={priority}
-                            onChange={(e) => setPriority(e.target.value)}
+                            onChange={setPriority}
                             placeholder={t('priorityPlaceholder')}
                             variant="form"
                             min={0}
+                            isWhole
+                            staysInside
                         />
                         <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark">
                             {t('priorityHelp')}

@@ -2318,6 +2318,7 @@
                     "steerNewRun": "이 실행은 이미 끝났습니다. 계속하려면 새 실행을 시작하세요.",
                     "interrupt": "중단",
                     "cancel": "취소",
+                    "controlFailed": "처리하지 못했습니다. 이 실행이 아직 진행 중인지 확인한 다음 다시 시도하세요.",
                     "runBy": "실행한 에이전트: {agent}",
                     "receiptHeading": "영수증"
                 },
@@ -6842,6 +6843,7 @@
                 "test": "테스트",
                 "testOk": "OK: 도구 {count}개({tools})",
                 "testFailed": "연결 테스트에 실패했습니다.",
+                "addFailed": "연결을 추가하지 못했습니다. 주소와 접근 정보를 확인한 다음 다시 시도하세요.",
                 "delete": "삭제",
                 "form": {
                     "provider": "연결 유형",
@@ -8518,6 +8520,7 @@
                     "categoriesRequired": "최소 하나의 카테고리를 선택하세요",
                     "tags": "태그",
                     "tagPlaceholder": "태그 추가 후 Enter 키 누르기",
+                    "removeTag": "{tag} 태그 제거",
                     "slug": "슬러그 (선택)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL 친화적 식별자. 비워두면 자동 생성됩니다",
@@ -8556,6 +8559,8 @@
                 },
                 "editDisplay": "표시 편집",
                 "editDisplayDescription": "추천 상태를 토글하고 표시 순서를 설정하세요.",
+                "editTags": "태그 편집",
+                "editTagsDescription": "태그를 추가하거나 제거하세요. 태그가 없는 항목으로 둘 수도 있습니다.",
                 "editContent": "콘텐츠 편집",
                 "editContentDescription": "이 항목의 긴 본문을 Markdown으로 편집합니다. 데이터 리포지토리의 '<slug>'.md에 기록됩니다.",
                 "editContentSuccess": "항목 콘텐츠가 업데이트되었습니다.",
@@ -13762,6 +13767,7 @@
             "settingsSaved": "설정이 성공적으로 저장되었습니다",
             "noSettings": "이 플러그인은 구성할 수 있는 설정이 없습니다",
             "couldNotLoad": "이 서버에서 이 플러그인을 불러오지 못했습니다. 이 설치의 운영자에게 알려 주세요.",
+            "notSavedCouldNotLoad": "이 서버에서 이 플러그인을 불러오지 못해 설정이 저장되지 않았습니다. 이 설치의 운영자에게 알려 주세요.",
             "builtIn": "내장",
             "system": "시스템",
             "docs": "문서",
@@ -13857,6 +13863,7 @@
             "cancel": "취소",
             "missingRequiredFields": "누락된 필수 필드: {fields}",
             "invalidNumbers": "올바른 숫자를 입력하세요: {fields}",
+            "wholeNumbersNeeded": "정수를 입력하세요: {fields}",
             "saveError": "설정 저장 실패. 다시 시도해 주세요.",
             "enableFirstToSave": "먼저 이 플러그인을 활성화한 후 설정을 저장하세요.",
             "goToPluginSettings": "플러그인 설정으로 이동",
@@ -15814,7 +15821,8 @@
             "title": "오류가 발생했습니다",
             "description": "예상치 못한 오류가 발생했습니다. 다시 시도하거나 문제가 지속되면 지원팀에 문의하세요.",
             "errorId": "오류 ID",
-            "tryAgain": "다시 시도"
+            "tryAgain": "다시 시도",
+            "tryingAgain": "다시 시도하는 중…"
         }
     },
     "metadata": {
@@ -16342,6 +16350,7 @@
             "addNew": "조직 추가",
             "loading": "불러오는 중…",
             "switchFailed": "조직을 전환할 수 없습니다. 다시 시도하세요.",
+            "createdNotOpened": "조직은 만들었지만 열지 못했습니다. 이 창을 닫은 다음 새 조직으로 전환하세요.",
             "personal": "개인",
             "switching": "{name}(으)로 전환하는 중…",
             "lostAccess": "더 이상 해당 조직에 액세스할 수 없습니다."
@@ -16388,7 +16397,8 @@
             "cancel": "취소",
             "errors": {
                 "notAvailable": "이 조직에서는 이동을 사용할 수 없습니다. 기존 항목은 개인 계정에 그대로 남습니다.",
-                "generic": "기존 항목을 이동하지 못했습니다"
+                "generic": "기존 항목을 이동하지 못했습니다",
+                "notOpened": "조직은 만들었지만 열지 못했습니다. 다시 시도하세요."
             }
         },
         "registerCompany": {

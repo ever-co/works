@@ -515,7 +515,7 @@ export class DataGeneratorService {
                 success: false,
                 error: {
                     code: 'DATA_REPO_FAILED' as const,
-                    message: 'Failed to create data repository from cloned work',
+                    message: 'Failed to create data repository from the cloned folder',
                     cause: err instanceof Error ? err : new Error(String(err)),
                 },
                 warnings,

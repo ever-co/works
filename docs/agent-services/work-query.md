@@ -48,10 +48,11 @@ const result = await queryService.getWorks({ limit: 20, offset: 0, search: 'tool
 ```typescript
 type WorkWithRole = Omit<Work, WorkMethods> & {
 	userRole: WorkMemberRole;
+	repositoryNames: WorkRepositoryNames; // { data, markdown, website }, each 'owner/name' or null
 };
 ```
 
-The `WorkMethods` type excludes class methods (like `getDataRepo()`, `getRepoOwner()`) from the serialized response, keeping only data properties plus the computed `userRole`.
+The `WorkMethods` type excludes class methods (like `getDataRepo()`, `getRepoOwner()`) from the serialized response, keeping only data properties plus the computed fields. `repositoryNames` is made before `owner` is replaced by the account of the data repository, so it is right for a work whose data was imported from another account.
 
 ### Response Shape
 
@@ -69,7 +70,7 @@ The `WorkMethods` type excludes class methods (like `getDataRepo()`, `getRepoOwn
 
 ```typescript
 const result = await queryService.getWork(workId, user);
-// result.work includes userRole
+// result.work includes userRole and repositoryNames
 ```
 
 Uses `ownershipService.ensureAccess()` which returns the user's role, then attaches it to the work response.

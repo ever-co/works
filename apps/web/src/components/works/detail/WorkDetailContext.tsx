@@ -2,6 +2,7 @@
 
 import { GitProviderConnectionInfo, Work, WorkConfig } from '@/lib/api/types-only';
 import { WorkPermissions, getPermissions } from '@/lib/permissions';
+import { workAccount } from '@/lib/works/work-account.shared';
 import { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 
 type WorkDetailContextType = {
@@ -92,7 +93,7 @@ export function repoLink(work: Work, oauthConnection: GitProviderConnectionInfo 
 
     // Never fall back to the connected personal username for organization-owned works.
     // That produces incorrect repo links like user/repo when the work actually belongs to an org.
-    const owner = work.owner || (!work.organization ? oauthConnection.username : undefined);
+    const owner = workAccount(work) || (!work.organization ? oauthConnection.username : undefined);
     if (!owner) {
         return null;
     }

@@ -1,6 +1,8 @@
 /**
  * Shared utilities for the agent package.
  */
+export * from './free-slug';
+export * from './same-name';
 export * from './text.utils';
 export * from './metrics.util';
 export * from './error.util';

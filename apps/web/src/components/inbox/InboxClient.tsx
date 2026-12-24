@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { refreshWhenServerAnswers } from '@/lib/utils/refresh-when-server-answers';
 import {
     INBOX_POLL_INTERVAL_MS,
     buildDecisionsHref,
@@ -158,8 +159,10 @@ export function InboxClient({
 
     useEffect(() => {
         const timer = setInterval(() => {
-            if (sendingRef.current) return;
-            router.refresh();
+            void refreshWhenServerAnswers(() => {
+                if (sendingRef.current) return;
+                router.refresh();
+            });
         }, INBOX_POLL_INTERVAL_MS);
         return () => clearInterval(timer);
     }, [router]);

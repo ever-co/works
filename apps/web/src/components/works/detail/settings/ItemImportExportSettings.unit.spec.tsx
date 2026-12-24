@@ -41,6 +41,38 @@ describe('ItemImportExportSettings', () => {
         expect(document.body).not.toHaveTextContent(/\b(Enable|Max rows|Default|Save|Bulk)\b/);
     });
 
+    async function saveWithRows(typed: string) {
+        open();
+        const field = await screen.findByLabelText(/Zeilen/);
+        fireEvent.change(field, { target: { value: '' } });
+        expect(field).toHaveDisplayValue('');
+        fireEvent.change(field, { target: { value: typed } });
+        fireEvent.blur(field);
+        fireEvent.click(screen.getByRole('button', { name: 'Einstellungen speichern' }));
+        return field;
+    }
+
+    it.each([
+        ['1200', '1200', 1200],
+        ['1.200', '1200', 1200],
+        ['5000', '2000', 2000],
+        ['', '', 500],
+    ])('takes "%s" rows as "%s"', async (typed, shown, rows) => {
+        expect(await saveWithRows(typed)).toHaveDisplayValue(shown);
+
+        expect(updateWebsiteSettings).toHaveBeenCalledWith(
+            'work-1',
+            expect.objectContaining({ import_max_rows: rows }),
+        );
+    });
+
+    it('asks for a whole number of rows instead of taking "1,5"', async () => {
+        await saveWithRows('1,5');
+
+        expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/ganze Zahl/));
+        expect(updateWebsiteSettings).not.toHaveBeenCalled();
+    });
+
     it('confirms in German that the settings are saved', async () => {
         open();
 

@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Repeat, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { Select } from '@/components/ui/select';
 import type { Task } from '@/lib/api/tasks';
 import { clearTaskRecurringAction, setTaskRecurringAction } from '@/app/actions/tasks';
@@ -14,7 +15,9 @@ import { parseMaxOpenInstances } from './recurring-overlap';
 import { recurrenceEndsAtFor, validZone } from '@/lib/tasks/recurrence-ends-at.shared';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 17.8 UI.
@@ -53,6 +56,8 @@ const HEADING_CLASS =
 const FIELD_LABEL_CLASS = 'block text-[10px] uppercase tracking-wide text-text-muted mb-1';
 /** Pulls the shared `Input` down to the height/type scale of `Select size="xs"`. */
 const FIELD_CLASS = 'h-8 px-2 py-0 text-xs';
+/** Keeps the room of the two step buttons. */
+const NUMBER_FIELD_CLASS = `${FIELD_CLASS} pe-8 rtl:pr-2`;
 
 type Frequency = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'CUSTOM' | 'CRON';
 
@@ -216,6 +221,13 @@ type DayOfWeek = (typeof DAYS_OF_WEEK)[number];
 const DAY_MS = 24 * 60 * 60 * 1000;
 const A_MONDAY = Date.UTC(2026, 0, 5);
 
+const LAST_DAY_OF_MONTH = 31;
+const MAX_OCCURRENCES = 9999;
+
+function atMost(max: number, value: number): number {
+    return Math.min(max, Math.max(1, value));
+}
+
 /** The short names of the week's days in the page language, Monday first like DAYS_OF_WEEK. */
 function weekdayNames(locale: string): string[] {
     const name = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
@@ -232,6 +244,7 @@ function detectBrowserTimezone(): string {
 
 function InactivePanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.recurring');
+    const tNumbers = useTranslations('dashboard.plugins');
     const dayNames = weekdayNames(useLocale());
     const router = useRouter();
     const [open, setOpen] = useState(false);
@@ -241,7 +254,7 @@ function InactivePanel({ task }: { task: Task }) {
     // RRULE server-side; this picker only ever sends one of the two).
     const [cronExpr, setCronExpr] = useState('0 9 * * 1');
     const [endsAt, setEndsAt] = useState('');
-    const [maxOccurrences, setMaxOccurrences] = useState('');
+    const [maxOccurrences, setMaxOccurrences] = useState<FieldNumber>(null);
     // Overlap limit — blank = no limit (the template starts without one).
     const [maxOpenInstances, setMaxOpenInstances] = useState('');
     // FU-7 — friendly RRULE controls. Defaults match the original
@@ -249,7 +262,7 @@ function InactivePanel({ task }: { task: Task }) {
     // 1st-of-month for Monthly, browser timezone if available.
     const [timeOfDay, setTimeOfDay] = useState('09:00');
     const [daysOfWeek, setDaysOfWeek] = useState<DayOfWeek[]>(['MO']);
-    const [dayOfMonth, setDayOfMonth] = useState('1');
+    const [dayOfMonth, setDayOfMonth] = useState<FieldNumber>(1);
     const [timezone, setTimezone] = useState<string>(() => detectBrowserTimezone());
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
@@ -271,9 +284,8 @@ function InactivePanel({ task }: { task: Task }) {
         if (frequency === 'WEEKLY' && daysOfWeek.length > 0) {
             parts.push(`BYDAY=${daysOfWeek.join(',')}`);
         }
-        if (frequency === 'MONTHLY' && dayOfMonth.trim().length > 0) {
-            const d = Math.min(31, Math.max(1, parseInt(dayOfMonth, 10) || 1));
-            parts.push(`BYMONTHDAY=${d}`);
+        if (frequency === 'MONTHLY' && typeof dayOfMonth === 'number') {
+            parts.push(`BYMONTHDAY=${atMost(LAST_DAY_OF_MONTH, dayOfMonth)}`);
         }
         return parts.join(';');
     }, [frequency, customRule, cronExpr, timeOfDay, daysOfWeek, dayOfMonth]);
@@ -303,8 +315,22 @@ function InactivePanel({ task }: { task: Task }) {
 
     const maxOpen = parseMaxOpenInstances(maxOpenInstances);
 
+    const unreadableFields = () => {
+        const labels: string[] = [];
+        if (frequency === 'MONTHLY' && dayOfMonth instanceof UnreadableNumber) {
+            labels.push(t('dayOfMonth'));
+        }
+        if (maxOccurrences instanceof UnreadableNumber) labels.push(t('maxOccurrences'));
+        return labels;
+    };
+
     const handleSave = () => {
         if (!maxOpen.ok) return;
+        const unreadable = unreadableFields();
+        if (unreadable.length > 0) {
+            setError(tNumbers('wholeNumbersNeeded', { fields: unreadable.join(', ') }));
+            return;
+        }
         if (!isValidRule) {
             setError(
                 frequency === 'WEEKLY' && daysOfWeek.length === 0
@@ -338,8 +364,8 @@ function InactivePanel({ task }: { task: Task }) {
                             ? recurrenceEndsAtFor(endsAt, frequency === 'CRON' ? 'UTC' : timezone)
                             : undefined,
                         recurrenceMaxOccurrences:
-                            maxOccurrences.trim().length > 0
-                                ? Math.max(1, Math.min(9999, parseInt(maxOccurrences, 10) || 1))
+                            typeof maxOccurrences === 'number'
+                                ? atMost(MAX_OCCURRENCES, maxOccurrences)
                                 : undefined,
                         // Only sent when set: a new template has no limit to keep or clear.
                         ...(maxOpen.ok && maxOpen.value !== null
@@ -505,16 +531,17 @@ function InactivePanel({ task }: { task: Task }) {
                 )}
                 {frequency === 'MONTHLY' && (
                     <Field htmlFor="task-recurring-day-of-month" label={t('dayOfMonth')}>
-                        <Input
+                        <NumberInput
                             id="task-recurring-day-of-month"
-                            type="number"
                             value={dayOfMonth}
-                            onChange={(e) => setDayOfMonth(e.target.value)}
+                            onChange={setDayOfMonth}
                             min={1}
-                            max={31}
+                            max={LAST_DAY_OF_MONTH}
+                            isWhole
+                            staysInside
                             disabled={pending}
                             variant="form"
-                            className={FIELD_CLASS}
+                            className={NUMBER_FIELD_CLASS}
                         />
                     </Field>
                 )}
@@ -555,17 +582,18 @@ function InactivePanel({ task }: { task: Task }) {
                     />
                 </Field>
                 <Field htmlFor="task-recurring-max" label={t('maxOccurrences')}>
-                    <Input
+                    <NumberInput
                         id="task-recurring-max"
-                        type="number"
                         value={maxOccurrences}
-                        onChange={(e) => setMaxOccurrences(e.target.value)}
+                        onChange={setMaxOccurrences}
                         min={1}
-                        max={9999}
+                        max={MAX_OCCURRENCES}
+                        isWhole
+                        staysInside
                         placeholder="∞"
                         disabled={pending}
                         variant="form"
-                        className={FIELD_CLASS}
+                        className={NUMBER_FIELD_CLASS}
                     />
                 </Field>
                 <div className="@md/main:col-span-2">

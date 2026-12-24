@@ -61,6 +61,8 @@ export interface KbDocumentListOptions {
      * never backfilled pre-existing rows).
      */
     reviewState?: KbReviewState;
+    /** Leaves out the documents that a merged one replaced. */
+    excludeSuperseded?: boolean;
     q?: string;
     /**
      * Memory facets — widen the `q` predicate to the document BODY.
@@ -369,6 +371,14 @@ export class WorkKnowledgeDocumentRepository {
             qb.andWhere('(doc.reviewState = :reviewState OR doc.reviewState IS NULL)', {
                 reviewState: KbReviewState.ACCEPTED,
             });
+        }
+
+        if (opts.excludeSuperseded) {
+            // `consolidation` is `simple-json`: compact JSON in a TEXT column on every driver.
+            qb.andWhere(
+                '(doc.consolidation IS NULL OR doc.consolidation NOT LIKE :supersededMark)',
+                { supersededMark: '%"state":"superseded"%' },
+            );
         }
 
         if (opts.q) {
