@@ -38,8 +38,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/common/RecordEditDialog.tsx': 2,
     'components/fleet/computer/tabs/OverviewTab.tsx': 1,
     'components/goals/actions.ts': 1,
-    'components/ideas/AssignIdeaAgentDialog.tsx': 2,
-    'components/ideas/IdeaDetailClient.tsx': 3,
     'components/inbox/InboxReplyComposer.tsx': 1,
     'components/kb/workbench/KbGitHistoryModal.tsx': 2,
     'components/meetings/MeetingDetailClient.tsx': 4,
