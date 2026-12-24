@@ -467,7 +467,10 @@ describe('TaskPrStatusService', () => {
 
         await service.getForTask(USER, 'task-1', { refresh: true });
 
-        expect(tasks.updateById).toHaveBeenCalledWith('task-1', { branchState: 'merged' });
+        expect(tasks.updateById).toHaveBeenCalledWith('task-1', {
+            branchState: 'merged',
+            mergedBranchPendingSince: expect.any(Date),
+        });
     });
 
     // ── Owner scope ──────────────────────────────────────────────────

@@ -341,6 +341,91 @@ class Provider {
         });
     });
 
+    describe('the branch of a Task that already says "merged"', () => {
+        const link: TaskLinkedPullRequest = {
+            repositoryId: MOUNT,
+            branch: BRANCH,
+            baseRef: 'main',
+            headSha: null,
+            prNumber: 3,
+            prUrl: 'https://github.com/acme/site/pull/3',
+            state: 'pr-open',
+            error: null,
+            updatedAt: '2026-09-01T00:00:00.000Z',
+        };
+
+        beforeEach(() => {
+            const mount = new RemoteRepository(root, 'site');
+            provider.repositories.set(MOUNT, mount);
+            primary.commitTo(BRANCH);
+            openPullRequest(7, 'merged');
+            primary.squashMerge(BRANCH);
+        });
+
+        const saveMergedTask = (over: Partial<Task> = {}, lastChanged?: Date) =>
+            saveTask(
+                {
+                    status: TaskStatus.DONE,
+                    branchState: 'merged',
+                    prNumber: 7,
+                    mergedBranchPendingSince: new Date(),
+                    ...over,
+                },
+                lastChanged,
+            );
+
+        it('goes, and the Task still says "merged" and links its pull requests', async () => {
+            const lastChanged = new Date(Date.now() - DAY);
+            const task = await saveMergedTask({ linkedPullRequests: [link] }, lastChanged);
+
+            await expect(sweep()).resolves.toEqual({ cleaned: 1 });
+
+            expect(primary.has(BRANCH)).toBe(false);
+            const after = await readTask(task);
+            expect(after.branchState).toBe('merged');
+            expect(after.linkedPullRequests).toEqual([link]);
+            expect(after.updatedAt.getTime()).toBe(lastChanged.getTime());
+            await expect(sweep()).resolves.toEqual({ cleaned: 0 });
+        });
+
+        it('stays when it was merged before the clean-up deleted merged branches', async () => {
+            await saveMergedTask({ mergedBranchPendingSince: null });
+
+            await expect(sweep()).resolves.toEqual({ cleaned: 0 });
+
+            expect(primary.has(BRANCH)).toBe(true);
+        });
+
+        it('stays while the Task is still being worked on', async () => {
+            await saveMergedTask({ status: TaskStatus.IN_PROGRESS });
+
+            await expect(sweep()).resolves.toEqual({ cleaned: 0 });
+
+            expect(primary.has(BRANCH)).toBe(true);
+        });
+
+        it('stays when commits were pushed after the merge', async () => {
+            primary.commitTo(BRANCH);
+            const task = await saveMergedTask();
+
+            await expect(sweep()).resolves.toEqual({ cleaned: 0 });
+
+            expect(primary.has(BRANCH)).toBe(true);
+            expect((await readTask(task)).mergedBranchPendingSince).toBeTruthy();
+        });
+
+        it('is tried again the next night when the provider refuses the delete', async () => {
+            await saveMergedTask();
+            provider.deleteRefusal = new Error('Resource not accessible by integration');
+            await expect(sweep()).resolves.toEqual({ cleaned: 0 });
+
+            provider.deleteRefusal = null;
+            await expect(sweep()).resolves.toEqual({ cleaned: 1 });
+
+            expect(primary.has(BRANCH)).toBe(false);
+        });
+    });
+
     describe('when the provider does not help', () => {
         it('keeps the branch through an outage and cleans it up the next night', async () => {
             const task = await saveTask();

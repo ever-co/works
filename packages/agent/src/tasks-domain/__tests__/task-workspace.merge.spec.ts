@@ -273,7 +273,10 @@ describe('TaskWorkspaceService — agent merge path (Wave 3 D4)', () => {
         );
         expect(tasks.updateById).toHaveBeenCalledWith(
             '123e4567-e89b-12d3-a456-426614174000',
-            expect.objectContaining({ branchState: 'merged' }),
+            expect.objectContaining({
+                branchState: 'merged',
+                mergedBranchPendingSince: expect.any(Date),
+            }),
         );
         expect(activityLog.log).toHaveBeenCalledWith(
             expect.objectContaining({
