@@ -5,11 +5,11 @@ import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PluginSettingsSchemaProperty } from '@/lib/api/plugins';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
 vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 
 import { PluginSettingsField } from './PluginSettingsField';
-import { UnreadableNumber } from './unreadable-number';
 
 const BUDGET = { type: 'number', title: 'Budget' };
 const SCALE = { type: 'number', title: 'Scale', default: 1, minimum: 0.5, maximum: 3 };
