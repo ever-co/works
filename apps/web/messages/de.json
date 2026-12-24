@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Eigene Datenbank",
-                        "description": "Nutzen Sie Ihre eigene Datenbank: Geben Sie bei der Einrichtung die Verbindungszeichenfolge ein (sie gilt für alle Ihre Works, und für jedes Work wird eine Datenbank angelegt)."
+                        "description": "Nutzen Sie Ihre eigene Datenbank. Die Verbindungsdaten geben Sie bei jedem Work auf der Seite „Bereitstellung“ ein."
                     }
                 },
                 "deploy": {
@@ -12931,7 +12931,7 @@
                 "connectError": "Verbindung fehlgeschlagen",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Ihre Repositories werden in der von Ever Works verwalteten GitHub-Organisation erstellt. Sie müssen nichts verbinden. Ändern können Sie das beim Onboarding unter Speicher."
+                    "description": "Ihre Repositories werden in der von Ever Works verwalteten GitHub-Organisation erstellt. Sie müssen nichts verbinden. Ändern können Sie das beim Onboarding im Schritt „Ihr Git-Speicher“."
                 }
             },
             "settings": {

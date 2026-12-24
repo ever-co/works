@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Eigen database",
-                        "description": "Gebruik je eigen database: vul tijdens de installatie de verbindingsreeks in (die geldt voor al je Works, en voor elk Work wordt een database aangemaakt)."
+                        "description": "Gebruik je eigen database. De verbindingsgegevens vul je bij elk Work in op de pagina “Deployen”."
                     }
                 },
                 "deploy": {
@@ -12691,7 +12691,7 @@
                 "connectError": "Verbinding mislukt",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Je repository’s worden aangemaakt in de GitHub-organisatie die Ever Works beheert. Je hoeft niets te koppelen. Je kunt dit wijzigen in de onboarding onder Opslag."
+                    "description": "Je repository’s worden aangemaakt in de GitHub-organisatie die Ever Works beheert. Je hoeft niets te koppelen. Je kunt dit wijzigen in de onboarding onder “Je Git-opslag”."
                 }
             },
             "settings": {

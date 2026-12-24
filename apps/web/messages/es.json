@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Tu propia base de datos",
-                        "description": "Usa tu propia base de datos: introduce la cadena de conexión durante la configuración (sirve para todos tus Works, y se crea una base de datos para cada Work)."
+                        "description": "Usa tu propia base de datos. Introduces los datos de conexión en la página «Despliegue» de cada Work."
                     }
                 },
                 "deploy": {
@@ -12931,7 +12931,7 @@
                 "connectError": "Error al conectar",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Tus repositorios se crean en la organización de GitHub gestionada por Ever Works: no tienes que conectar nada. Puedes cambiarlo en la configuración inicial, en Almacenamiento."
+                    "description": "Tus repositorios se crean en la organización de GitHub gestionada por Ever Works: no tienes que conectar nada. Puedes cambiarlo en la configuración inicial, en «Tu almacenamiento Git»."
                 }
             },
             "settings": {

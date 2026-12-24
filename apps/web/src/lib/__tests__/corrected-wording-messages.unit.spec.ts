@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { localeNames, rawText } from './locale-messages';
+
+/** Texts that named a page, a step or a thing by another word than the page itself does. */
+
+function lowerCase(locale: string, key: string): string {
+    return rawText(locale, key).toLocaleLowerCase(locale);
+}
+
+describe('the note on managed Git storage', () => {
+    it.each(localeNames())('names the setup step as the setup does in %s', (locale) => {
+        const step = rawText(locale, 'onboarding.setup.steps.storage-choice');
+
+        expect(rawText(locale, 'dashboard.gitProvider.selector.managed.description')).toContain(
+            step,
+        );
+    });
+});
+
+describe('the choice of your own database', () => {
+    /** The other languages put the name of the page in the case their sentence asks for. */
+    const NAME_UNCHANGED = ['de', 'en', 'es', 'fr', 'he', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'th', 'vi', 'zh'];
+
+    it.each(NAME_UNCHANGED)('sends to the Deploy page by its name in %s', (locale) => {
+        const page = lowerCase(locale, 'dashboard.workDetail.tabs.deploy');
+
+        expect(lowerCase(locale, 'onboarding.setup.choices.db.description')).toContain(page);
+        expect(lowerCase(locale, 'onboarding.setup.cards.db.custom.description')).toContain(page);
+    });
+});

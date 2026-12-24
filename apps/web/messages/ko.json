@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "사용자 지정 DB",
-                        "description": "직접 운영하는 데이터베이스를 사용합니다. 초기 설정 중에 연결 문자열을 입력하세요(모든 Work에 사용되며, Work마다 데이터베이스가 만들어집니다)."
+                        "description": "직접 운영하는 데이터베이스를 사용합니다. 연결 정보는 각 Work의 배포 페이지에서 입력합니다."
                     }
                 },
                 "deploy": {
@@ -12691,7 +12691,7 @@
                 "connectError": "연결 실패",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "저장소는 Ever Works가 관리하는 GitHub 조직에 생성되므로 연결할 것이 없습니다. 온보딩의 스토리지에서 변경할 수 있습니다."
+                    "description": "저장소는 Ever Works가 관리하는 GitHub 조직에 생성되므로 연결할 것이 없습니다. 온보딩의 “Git 스토리지”에서 변경할 수 있습니다."
                 }
             },
             "settings": {

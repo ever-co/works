@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Własna baza danych",
-                        "description": "Użyj własnej bazy danych: podaj ciąg połączenia podczas konfiguracji (używany dla wszystkich Twoich Works, a dla każdego Work tworzona jest osobna baza danych)."
+                        "description": "Użyj własnej bazy danych. Dane połączenia podasz na stronie wdrożenia każdego Work."
                     }
                 },
                 "deploy": {
@@ -12691,7 +12691,7 @@
                 "connectError": "Nie udało się podłączyć",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Twoje repozytoria są tworzone w zarządzanej organizacji Ever Works na GitHub: nie trzeba niczego łączyć. Zmienisz to we wprowadzeniu, w kroku dotyczącym przechowywania."
+                    "description": "Twoje repozytoria są tworzone w zarządzanej organizacji Ever Works na GitHub: nie trzeba niczego łączyć. Zmienisz to we wprowadzeniu, w kroku „Twój magazyn Git”."
                 }
             },
             "settings": {

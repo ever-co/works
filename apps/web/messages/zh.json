@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "自定义数据库",
-                        "description": "使用您自己的数据库：在初始设置过程中输入连接字符串（用于您的所有 Work，并为每个 Work 创建一个数据库）。"
+                        "description": "使用您自己的数据库。连接信息在每个 Work 的“部署”页面输入。"
                     }
                 },
                 "deploy": {
@@ -12691,7 +12691,7 @@
                 "connectError": "连接失败",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "您的仓库会创建在由 Ever Works 管理的 GitHub 组织中，无需连接任何内容。可在引导流程的“存储”中更改。"
+                    "description": "您的仓库会创建在由 Ever Works 管理的 GitHub 组织中，无需连接任何内容。可在引导流程的“Git 存储”中更改。"
                 }
             },
             "settings": {

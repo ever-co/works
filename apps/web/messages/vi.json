@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Cơ sở dữ liệu tùy chỉnh",
-                        "description": "Dùng cơ sở dữ liệu của riêng bạn: nhập chuỗi kết nối trong lúc thiết lập (dùng cho tất cả Work của bạn, mỗi Work có một cơ sở dữ liệu được tạo riêng)."
+                        "description": "Dùng cơ sở dữ liệu của riêng bạn. Bạn nhập thông tin kết nối trên trang Triển khai của từng Work."
                     }
                 },
                 "deploy": {
@@ -12691,7 +12691,7 @@
                 "connectError": "Kết nối thất bại",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Kho mã của bạn được tạo trong tổ chức GitHub do Ever Works quản lý, không cần kết nối gì. Bạn có thể thay đổi trong phần thiết lập ban đầu, mục Lưu trữ."
+                    "description": "Kho mã của bạn được tạo trong tổ chức GitHub do Ever Works quản lý, không cần kết nối gì. Bạn có thể thay đổi trong phần thiết lập ban đầu, mục “Lưu trữ Git”."
                 }
             },
             "settings": {

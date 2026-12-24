@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "カスタム DB",
-                        "description": "ご自身のデータベースを使います。接続文字列はセットアップ中に入力します（すべての Work で使用され、Work ごとにデータベースが作成されます）。"
+                        "description": "ご自身のデータベースを使います。接続情報は、各 Work の「デプロイ」ページで入力します。"
                     }
                 },
                 "deploy": {
@@ -12691,7 +12691,7 @@
                 "connectError": "接続に失敗しました",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "リポジトリは Ever Works が管理する GitHub 組織に作成されるため、接続は不要です。変更するには、オンボーディングの「ストレージ」を開いてください。"
+                    "description": "リポジトリは Ever Works が管理する GitHub 組織に作成されるため、接続は不要です。変更するには、オンボーディングの「Git ストレージ」を開いてください。"
                 }
             },
             "settings": {

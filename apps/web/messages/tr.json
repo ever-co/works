@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Kendi veritabanınız",
-                        "description": "Kendi veritabanınızı kullanın: bağlantı dizesini kurulum sırasında girin (tüm Work’leriniz için kullanılır; her Work için bir veritabanı oluşturulur)."
+                        "description": "Kendi veritabanınızı kullanın. Bağlantı bilgilerini her Work’ün Dağıtım sayfasında girersiniz."
                     }
                 },
                 "deploy": {
@@ -12691,7 +12691,7 @@
                 "connectError": "Bağlanmada hata oluştu",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Depolarınız Ever Works tarafından yönetilen GitHub kuruluşunda oluşturulur, hiçbir şey bağlamanız gerekmez. Bunu ilk kurulumda “Depolama” altından değiştirebilirsiniz."
+                    "description": "Depolarınız Ever Works tarafından yönetilen GitHub kuruluşunda oluşturulur, hiçbir şey bağlamanız gerekmez. Bunu ilk kurulumda “Git depolama alanınız” altından değiştirebilirsiniz."
                 }
             },
             "settings": {

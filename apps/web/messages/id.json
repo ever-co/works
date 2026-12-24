@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Basis data Anda sendiri",
-                        "description": "Gunakan basis data Anda sendiri: masukkan string koneksi saat penyiapan (dipakai untuk semua Works Anda; satu basis data dibuat untuk setiap Work)."
+                        "description": "Gunakan basis data Anda sendiri. Detail koneksinya dimasukkan di halaman Penyebaran setiap Work."
                     }
                 },
                 "deploy": {
@@ -12691,7 +12691,7 @@
                 "connectError": "Gagal menghubungkan",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Repositori Anda dibuat di organisasi GitHub yang dikelola Ever Works, tidak ada yang perlu dihubungkan. Ubah ini di orientasi awal pada bagian “Penyimpanan”."
+                    "description": "Repositori Anda dibuat di organisasi GitHub yang dikelola Ever Works, tidak ada yang perlu dihubungkan. Ubah ini di orientasi awal pada bagian “Penyimpanan Git Anda”."
                 }
             },
             "settings": {
