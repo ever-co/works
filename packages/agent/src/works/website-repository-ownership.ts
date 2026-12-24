@@ -286,12 +286,18 @@ export type ForwardedWebsiteNameDecision =
     | { readonly action: 'follow'; readonly id: string }
     /** Another repository left the name: the name is free, so the website is made there. */
     | { readonly action: 'create' }
+    /**
+     * The Work reserved the name and made nothing yet: the website takes its unique name, as
+     * for a taken name, and the name keeps leading where it leads.
+     */
+    | { readonly action: 'rename' }
     | { readonly action: 'refuse'; readonly reason: string };
 
 /**
  * A create for `target` answered `answered` instead: GitHub forwards the old name of a
- * repository renamed or moved away from it, so the name now leads there. Only the id this Work
- * recorded for `target` says whose that repository is; without a record nothing does.
+ * repository renamed or moved away from it, so the name now leads there. The id this Work
+ * recorded for `target` says whose that repository is; a name it reserved and has not made yet
+ * goes the way of a taken name; without either, nothing does.
  *
  * Reads fail loudly (the caller's create fails before anything is made or pushed).
  */
@@ -302,6 +308,9 @@ export async function decideForwardedWebsiteName(
     reads: WebsiteRepositoryOwnershipReads,
 ): Promise<ForwardedWebsiteNameDecision> {
     const recordedId = recordedIdFor(work, target);
+    if (!recordedId && recordedForTarget(work, target)) {
+        return { action: 'rename' };
+    }
     if (!recordedId) {
         return {
             action: 'refuse',

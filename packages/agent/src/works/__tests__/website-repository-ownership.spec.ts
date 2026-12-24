@@ -279,10 +279,23 @@ describe('decideForwardedWebsiteName (GitHub answers the name under another one)
         expect(decision).toEqual({ action: 'create' });
     });
 
-    it('refuses for a Work with no record, which says nothing about that repository', async () => {
+    it('gives a name the Work reserved and has not made yet its unique name, as for a taken name', async () => {
         const identity = reads();
         const decision = await decideForwardedWebsiteName(
             work({ websiteRepositoryId: null }),
+            TARGET,
+            MOVED,
+            identity,
+        );
+
+        expect(decision).toEqual({ action: 'rename' });
+        expect(identity.identity).not.toHaveBeenCalled();
+    });
+
+    it('refuses for a Work with no record at all, which says nothing about that repository', async () => {
+        const identity = reads();
+        const decision = await decideForwardedWebsiteName(
+            work({ websiteRepositoryFullName: null, websiteRepositoryId: null }),
             TARGET,
             MOVED,
             identity,

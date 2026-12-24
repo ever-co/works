@@ -465,7 +465,8 @@ export class WebsiteGeneratorService {
      * One create call, its answer checked against the name asked for. GitHub forwards the old
      * name of a repository renamed or moved away from it, so a create can answer that repository
      * instead (`decideForwardedWebsiteName`): this Work's recorded website is followed to its new
-     * name, and any other repository leaves the name free, so it is made there. Any other answer
+     * name, a name this Work reserved and has not made yet takes its unique name as a taken one
+     * does, and any other repository leaves the name free, so it is made there. Any other answer
      * under another name throws as before (a wrong account).
      */
     private async createAndCheckTarget(
@@ -495,6 +496,10 @@ export class WebsiteGeneratorService {
         if (decision.action === 'follow') {
             await this.followRenamedWebsite(work, repository, decision.id);
             return { repository, followed: true };
+        }
+        if (decision.action === 'rename') {
+            // Answered as found: the found-repository rule gives the reserved name its unique one.
+            return { repository, followed: false };
         }
         this.logger.warn(
             `Work ${work.id}: GitHub leads ${target.fullName} on to ${repository.fullName}, which is not this Work's website; making ${target.fullName}`,
