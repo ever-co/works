@@ -66,7 +66,7 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/settings/WorkAgentSettings.tsx': 7,
     'components/settings/notifications/NotificationMatrix.tsx': 1,
     'components/skills/NewSkillDialog.tsx': 1,
-    'components/skills/SkillDetailClient.tsx': 7,
+    'components/skills/SkillDetailClient.tsx': 6,
     'components/skills/SkillsPageClient.tsx': 1,
     'components/works/detail/AssignWorkAgentDialog.tsx': 2,
     'components/works/detail/deploy/RuntimeEnvManagement.tsx': 1,

@@ -46,6 +46,8 @@ import {
     loadBindingTargetOptionsAction,
     updateSkillAction,
 } from '@/app/actions/skills';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { sizeText } from '@/lib/utils/size-text';
 
 const AUTOSAVE_DELAY_MS = 800;
@@ -333,6 +335,7 @@ const KIND_BADGE_CLASS: Record<SkillFileKind, string> = {
 function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles: SkillFile[] }) {
     const t = useTranslations('dashboard.skillsPage.detail.files');
     const locale = useLocale();
+    const failedAnswerText = useFailedAnswerText();
     const [files, setFiles] = useState(initialFiles);
     const [kindOverride, setKindOverride] = useState<'' | SkillFileKind>('');
     const [uploading, setUploading] = useState(false);
@@ -356,17 +359,16 @@ function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles
                     `/api/skills/${encodeURIComponent(skillId)}/files`,
                     { method: 'POST', body: form },
                 );
-                const body = (await res.json().catch(() => null)) as
-                    (SkillFile & { message?: string }) | { message?: string } | null;
+                const body: unknown = await res.json().catch(() => null);
                 if (!res.ok) {
-                    const message =
-                        body && typeof body.message === 'string' ? body.message : t('uploadFailed');
-                    throw new Error(message);
+                    const answer = { status: res.status, body };
+                    setError(failedAnswerText(answer, { fallback: t('uploadFailed') }));
+                    return;
                 }
                 setFiles((prev) => [...prev, body as SkillFile]);
                 setKindOverride('');
             } catch (err) {
-                setError(err instanceof Error ? err.message : t('uploadFailed'));
+                setError(readableErrorMessage(err, t('uploadFailed')));
             } finally {
                 setUploading(false);
                 if (inputRef.current) inputRef.current.value = '';
