@@ -621,7 +621,7 @@ export class GitHubSyncService {
                 delete kept[key];
                 continue;
             }
-            if (hasSameForm(earlier[key], row[key])) {
+            if (hasKeptForm(key, earlier[key])) {
                 kept[key] = earlier[key];
             }
         }
@@ -905,14 +905,15 @@ function keptComparisonSlugs(places: readonly UnreadPlace[], workSlug: string): 
 }
 
 /**
- * An earlier value takes the place of the export's only in the same form, a list of objects
- * for a list, so a file edited by hand cannot stop every later push.
+ * An earlier value is kept only in the form its field has, so a file edited by hand cannot
+ * stop every later push: a count of older chat messages is a number, every other kept field
+ * a list of objects.
  */
-function hasSameForm(earlier: unknown, given: unknown): boolean {
-    if (Array.isArray(given)) {
-        return Array.isArray(earlier) && earlier.every(isJsonObject);
+function hasKeptForm(key: string, earlier: unknown): boolean {
+    if (key === 'chatMessagesLeftOut') {
+        return typeof earlier === 'number';
     }
-    return typeof earlier === typeof given;
+    return Array.isArray(earlier) && earlier.every(isJsonObject);
 }
 
 function isJsonObject(value: unknown): value is Record<string, unknown> {
