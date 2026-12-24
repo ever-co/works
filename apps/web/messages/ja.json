@@ -687,7 +687,7 @@
             "meetThem": "エージェントを見てみる",
             "renamed": "{finalName} という名前にしました。{requestedName} はすでに存在します",
             "partialTitle": "エージェント {total} 件中 {done} 件をセットアップしました",
-            "partialBody": "ご利用のプランでは、あと {remaining} 件のエージェントを追加できます。作成済みのエージェントはすぐに働けます。",
+            "partialBody": "{count, plural, other {# 件のエージェントをセットアップできませんでした。}}作成済みのエージェントはすぐに働けます。",
             "seePlans": "プランを見る",
             "noSeatsPartialBody": "ご利用のプランに空きシートがなくなりました。作成済みのエージェントはすぐに働けます。プランの支払いを別の方が行っている場合は、その方にシートの追加を依頼してください。",
             "noSeatsTitle": "プランに空きシートがありません",

@@ -687,7 +687,7 @@
             "meetThem": "Conhecer seus agentes",
             "renamed": "Recebeu o nome {finalName}: você já tinha {requestedName}",
             "partialTitle": "Agentes configurados: {done} de {total}",
-            "partialBody": "Vagas para mais agentes no seu plano: {remaining}. Os que criamos estão prontos para trabalhar.",
+            "partialBody": "{count, plural, one {# agente não foi configurado.} other {# agentes não foram configurados.}} Os que criamos estão prontos para trabalhar.",
             "seePlans": "Ver planos",
             "noSeatsPartialBody": "Seu plano não tem mais assentos livres. Os agentes que criamos estão prontos para trabalhar. Se outra pessoa paga pelo plano, peça a ela para adicionar assentos.",
             "noSeatsTitle": "Seu plano não tem assentos livres",

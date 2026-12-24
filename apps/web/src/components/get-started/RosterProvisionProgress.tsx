@@ -112,10 +112,14 @@ export function RosterProvisionProgress({
         return t('working');
     };
 
-    /** Why a partial run stopped short: the plan's seats, or lanes that can be tried again. */
+    /**
+     * Why a partial run stopped short: the plan's seats, or how many agents
+     * were not set up. Nothing checked the seats in the second case, so the
+     * text says nothing about them.
+     */
     const partialBody = (): string => {
         if (outOfSeats) return t('noSeatsPartialBody');
-        return t('partialBody', { remaining: Math.max(0, total - done) });
+        return t('partialBody', { count: Math.max(0, total - done) });
     };
 
     /**

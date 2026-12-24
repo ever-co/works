@@ -687,7 +687,7 @@
             "meetThem": "Làm quen với các Agent",
             "renamed": "Đã đặt tên là {finalName} vì bạn đã có {requestedName}",
             "partialTitle": "Đã thiết lập {done}/{total} Agent",
-            "partialBody": "Gói của bạn còn chỗ cho {remaining} Agent nữa. Các Agent đã tạo đã sẵn sàng làm việc.",
+            "partialBody": "{count, plural, other {Chưa thiết lập được # Agent.}} Các Agent đã tạo đã sẵn sàng làm việc.",
             "seePlans": "Xem các gói",
             "noSeatsPartialBody": "Gói của bạn đã hết chỗ trống. Các Agent đã tạo đã sẵn sàng làm việc. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ.",
             "noSeatsTitle": "Gói của bạn không còn chỗ trống",

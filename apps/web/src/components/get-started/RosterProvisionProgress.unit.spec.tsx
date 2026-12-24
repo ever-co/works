@@ -215,7 +215,7 @@ describe('RosterProvisionProgress', () => {
         );
 
         expect(screen.getByTestId('roster-provision-partial')).toHaveTextContent(
-            'onboarding.provisioning.partialBody',
+            'onboarding.provisioning.partialBody:{"count":1}',
         );
         expect(screen.queryByTestId('roster-provision-see-plans')).toBeNull();
     });

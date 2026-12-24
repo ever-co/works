@@ -687,7 +687,7 @@
             "meetThem": "Kenali agen Anda",
             "renamed": "Diberi nama {finalName}: Anda sudah punya {requestedName}",
             "partialTitle": "{done} dari {total} agen telah disiapkan",
-            "partialBody": "Paket Anda masih punya tempat untuk {remaining} agen lagi. Agen yang sudah kami buat siap bekerja.",
+            "partialBody": "{count, plural, other {# agen tidak berhasil disiapkan.}} Agen yang sudah kami buat siap bekerja.",
             "seePlans": "Lihat paket",
             "noSeatsPartialBody": "Paket Anda tidak punya kursi kosong lagi. Agen yang sudah kami buat siap bekerja. Jika orang lain yang membayar paket ini, minta mereka menambahkan kursi.",
             "noSeatsTitle": "Paket Anda tidak punya kursi kosong",

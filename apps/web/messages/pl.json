@@ -687,7 +687,7 @@
             "meetThem": "Poznaj swoich agentów",
             "renamed": "Nazwa: {finalName}, bo masz już agenta {requestedName}",
             "partialTitle": "Skonfigurowani agenci: {done} z {total}",
-            "partialBody": "Miejsca na kolejnych agentów w Twoim planie: {remaining}. Ci, których utworzyliśmy, są gotowi do pracy.",
+            "partialBody": "{count, plural, one {# agent nie został skonfigurowany.} few {# agentów nie zostało skonfigurowanych.} many {# agentów nie zostało skonfigurowanych.} other {# agenta nie zostało skonfigurowanych.}} Ci, których utworzyliśmy, są gotowi do pracy.",
             "seePlans": "Zobacz plany",
             "noSeatsPartialBody": "W Twoim planie nie ma już wolnych miejsc. Utworzeni agenci są gotowi do pracy. Jeśli za plan płaci ktoś inny, poproś tę osobę o dodanie miejsc.",
             "noSeatsTitle": "W Twoim planie nie ma wolnych miejsc",

@@ -687,7 +687,7 @@
             "meetThem": "Ajanlarınızla tanışın",
             "renamed": "{finalName} adı verildi: zaten {requestedName} adlı bir ajanınız vardı",
             "partialTitle": "{total} ajandan {done} tanesi kuruldu",
-            "partialBody": "Planınızda {remaining} ajan daha için yer var. Oluşturduklarımız çalışmaya hazır.",
+            "partialBody": "{count, plural, one {# ajan kurulamadı.} other {# ajan kurulamadı.}} Oluşturduklarımız çalışmaya hazır.",
             "seePlans": "Planları gör",
             "noSeatsPartialBody": "Planınızda boş koltuk kalmadı. Oluşturduğumuz ajanlar çalışmaya hazır. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
             "noSeatsTitle": "Planınızda boş koltuk yok",

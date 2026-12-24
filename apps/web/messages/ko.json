@@ -687,7 +687,7 @@
             "meetThem": "에이전트 만나 보기",
             "renamed": "{finalName}(으)로 이름을 지정했습니다. {requestedName}은(는) 이미 있습니다",
             "partialTitle": "에이전트 {total}개 중 {done}개를 설정했습니다",
-            "partialBody": "현재 요금제로 에이전트를 {remaining}개 더 추가할 수 있습니다. 만들어진 에이전트는 바로 일할 준비가 되어 있습니다.",
+            "partialBody": "{count, plural, other {에이전트 #개를 설정하지 못했습니다.}} 만들어진 에이전트는 바로 일할 준비가 되어 있습니다.",
             "seePlans": "요금제 보기",
             "noSeatsPartialBody": "요금제에 남은 좌석이 없습니다. 만들어진 에이전트는 바로 일할 준비가 되어 있습니다. 요금제 비용을 다른 사람이 내고 있다면 그 사람에게 좌석 추가를 요청하세요.",
             "noSeatsTitle": "요금제에 남은 좌석이 없습니다",
