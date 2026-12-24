@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Ihr Plan hat keine freien Plätze mehr. Die bereits erstellten Agenten sind einsatzbereit. Wenn jemand anderes den Plan bezahlt, bitten Sie diese Person, Plätze hinzuzufügen.",
             "noSeatsTitle": "Ihr Plan hat keine freien Plätze",
             "noSeatsBody": "Es wurde nichts erstellt. Ihr Plan braucht mehr Plätze. Wenn jemand anderes ihn bezahlt, bitten Sie diese Person, Plätze hinzuzufügen.",
+            "heldElsewhereTitle": "Alle diese Rollen sind bereits besetzt",
+            "heldElsewhereBody": "Es wurden keine Agenten erstellt. Jede Zeile oben nennt den Agenten, der die Aufgabe bereits übernimmt.",
             "backToTeam": "Zurück zu meinem Team",
             "finishNow": "Einrichtung abschließen",
             "failedTitle": "Ihre Agenten konnten nicht eingerichtet werden",
@@ -714,7 +716,11 @@
                 "noSeat": "Nicht genügend Plätze in Ihrem Plan",
                 "permissionDenied": "Sie sind nicht berechtigt, Agenten hinzuzufügen",
                 "timedOut": "Hat zu lange gedauert. Versuchen Sie es erneut",
-                "unknown": "Auf unserer Seite ist etwas schiefgelaufen"
+                "unknown": "Auf unserer Seite ist etwas schiefgelaufen",
+                "filledInPersonal": "Bereits übernommen von <agent>{name}</agent> in Ihrem persönlichen Arbeitsbereich",
+                "filledInOrganization": "Bereits übernommen von <agent>{name}</agent> in {organization}",
+                "filledInOtherOrganization": "Bereits übernommen von {name} in einer anderen Organisation",
+                "filledByArchivedAgent": "Bereits übernommen von <agent>{name}</agent> (archiviert)"
             }
         },
         "introduction": {

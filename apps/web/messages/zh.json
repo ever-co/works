@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "您的套餐已没有空余席位。已创建的智能体可以开始工作了。如果套餐由其他人付费，请让对方添加席位。",
             "noSeatsTitle": "您的套餐没有空余席位",
             "noSeatsBody": "没有创建任何内容。您的套餐需要更多席位。如果套餐由其他人付费，请让对方添加席位。",
+            "heldElsewhereTitle": "这些角色都已有人负责",
+            "heldElsewhereBody": "没有创建任何智能体。上方每一行都写明了已在负责这项工作的智能体。",
             "backToTeam": "返回我的团队",
             "finishNow": "完成设置",
             "failedTitle": "无法设置您的智能体",
@@ -714,7 +716,11 @@
                 "noSeat": "您的套餐席位不足",
                 "permissionDenied": "您没有添加智能体的权限",
                 "timedOut": "耗时过长，请重试",
-                "unknown": "我们这边出了问题"
+                "unknown": "我们这边出了问题",
+                "filledInPersonal": "已由你个人工作区中的<agent>{name}</agent>负责",
+                "filledInOrganization": "已由{organization}中的<agent>{name}</agent>负责",
+                "filledInOtherOrganization": "已由其他组织中的{name}负责",
+                "filledByArchivedAgent": "已由已归档的<agent>{name}</agent>负责"
             }
         },
         "introduction": {
