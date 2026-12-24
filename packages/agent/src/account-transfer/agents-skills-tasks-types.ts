@@ -80,6 +80,12 @@ export interface ExportedTaskChatMessage {
     /** The message's author type as stored: system and integration lines are exported too. */
     authorType: TaskChatAuthorType;
     authorIdentifier: string;
+    /**
+     * The author's name as the app shows it: a person's display name or username, never
+     * an e-mail address, or an Agent's name. Absent when there is none, and in exports
+     * written before it existed.
+     */
+    authorName?: string;
     body: string;
     createdAt: string;
 }

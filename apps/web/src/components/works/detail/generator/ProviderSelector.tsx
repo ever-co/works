@@ -158,7 +158,7 @@ export function PipelineModeSelector({
                                 >
                                     {provider.name}
                                     {!provider.configured && (
-                                        <span className="ml-2 text-xs font-normal text-warning">
+                                        <span className="ms-2 text-xs font-normal text-warning">
                                             ({t('notConfigured')})
                                         </span>
                                     )}

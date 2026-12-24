@@ -124,15 +124,15 @@ The `HistoryTable` displays work generation run history as an HTML table with st
 
 ### Columns
 
-| Column    | Field                       | Description                            |
-| --------- | --------------------------- | -------------------------------------- |
-| Run       | `status`                    | Status badge with color coding         |
-| Started   | `startedAt` / `createdAt`   | Timestamp rendered by `ShowDateTime`   |
-| Duration  | `durationInSeconds`         | Formatted as `Xh Ym`, `Xm Ys`, or `Xs` |
-| New Items | `newItemsCount`             | Items created in this run              |
-| Updated   | `updatedItemsCount`         | Items updated in this run              |
-| Total     | `totalItemsCount`           | Total items after this run             |
-| Tokens    | `metrics.total_tokens_used` | Formatted as `X.XK` or `X.XM`          |
+| Column    | Field                       | Description                                     |
+| --------- | --------------------------- | ----------------------------------------------- |
+| Run       | `status`                    | Status badge with color coding                  |
+| Started   | `startedAt` / `createdAt`   | Timestamp rendered by `ShowDateTime`            |
+| Duration  | `durationInSeconds`         | `Xh Ym`, `Xm Ys`, or `Xs`, in the page language |
+| New Items | `newItemsCount`             | Items created in this run                       |
+| Updated   | `updatedItemsCount`         | Items updated in this run                       |
+| Total     | `totalItemsCount`           | Total items after this run                      |
+| Tokens    | `metrics.total_tokens_used` | `X.XK` or `X.XM`, in the page language          |
 
 ### Status Color Coding
 

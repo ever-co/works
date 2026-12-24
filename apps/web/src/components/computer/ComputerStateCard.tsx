@@ -100,7 +100,7 @@ export function ComputerOfflineState({
                       })
                     : t('lastSeenNever')}
                 {node.lastHeartbeatAt ? (
-                    <span className="ml-1">
+                    <span className="ms-1">
                         (<ShowDateTime value={node.lastHeartbeatAt} />)
                     </span>
                 ) : null}
