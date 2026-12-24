@@ -23,7 +23,6 @@ const SRC = join(__dirname, '..', '..');
 
 const KNOWN_PLACES: Record<string, number> = {
     'app/[locale]/(dashboard)/admin/plugins/allowlist/allowlist-manager.client.tsx': 3,
-    'app/[locale]/(dashboard)/works/[id]/settings/budgets-usage/budgets-usage-client.tsx': 1,
     'components/agents/AgentAccessLevelsSection.tsx': 1,
     'components/agents/AgentCapabilitiesClient.tsx': 6,
     'components/agents/AgentFleetSection.tsx': 1,

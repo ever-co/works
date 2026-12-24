@@ -20,6 +20,8 @@ import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboar
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import type { UsageSummary, WorkBudget, PerPluginSpend } from '@/lib/api/types-only';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 export interface BudgetEligiblePlugin {
     pluginId: string;
@@ -52,6 +54,7 @@ export function BudgetsUsageClient({
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const tBreakdown = useTranslations('dashboard.workDetail.settings.budgets.spendByPlugin');
     const tExport = useTranslations('dashboard.workDetail.settings.budgets.export');
+    const failedAnswerText = useFailedAnswerText();
     const { usageName } = usePluginNames();
     const locale = useLocale();
     const [isPending, startTransition] = useTransition();
@@ -113,7 +116,14 @@ export function BudgetsUsageClient({
                 cache: 'no-store',
             });
             if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
+                const body: unknown = await response.json().catch(() => null);
+                toast.error(
+                    failedAnswerText(
+                        { status: response.status, body },
+                        { fallback: tExport('csvFailed'), changesNothing: true },
+                    ),
+                );
+                return;
             }
             const blob = await response.blob();
             const filename = (() => {
@@ -130,7 +140,7 @@ export function BudgetsUsageClient({
             link.remove();
             URL.revokeObjectURL(url);
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : tExport('csvFailed'));
+            toast.error(readableErrorMessage(error, tExport('csvFailed')));
         } finally {
             setIsExporting(false);
         }
