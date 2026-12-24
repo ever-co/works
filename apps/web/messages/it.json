@@ -2078,7 +2078,7 @@
                 "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Spazio di lavoro.",
                 "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare.",
                 "freeSeats": "{count, plural, one {# posto libero} other {# posti liberi}} nel tuo piano. Questo Agente ne occuperà uno.",
-                "noFreeSeats": "Tutti i posti del tuo piano sono occupati. Aggiungi posti in <billing>Fatturazione</billing>, oppure liberane uno rimuovendo un membro o archiviando un Agente. Se è un'altra persona a pagare il piano, chiedile di aggiungere posti."
+                "noFreeSeats": "Tutti i posti del tuo piano sono occupati. Ottieni altri posti in <billing>Fatturazione</billing>, oppure liberane uno rimuovendo un membro o archiviando un Agente. Se è un'altra persona a pagare il piano, chiedile di aggiungere posti."
             },
             "settings": {
                 "identity": {
@@ -16353,7 +16353,7 @@
                     "user_already_a_member": "Questa persona è già membro di questa organizzazione.",
                     "invalid_email": "Non sembra un indirizzo email valido.",
                     "organization_has_no_tenant": "Questa organizzazione non è ancora configurata del tutto, quindi non può accettare membri.",
-                    "seat_limit_reached": "Tutti i posti del tuo piano sono occupati. Aggiungi posti in Fatturazione, oppure liberane uno rimuovendo un membro o archiviando un agente, poi invia di nuovo l'invito.",
+                    "seat_limit_reached": "Tutti i posti del tuo piano sono occupati. Ottieni altri posti in Fatturazione, oppure liberane uno rimuovendo un membro o archiviando un agente, poi invia di nuovo l'invito.",
                     "forbidden": "Solo un amministratore di questa organizzazione può invitare persone. Chiedi a un amministratore di inviare l'invito.",
                     "unknown": "Impossibile inviare l'invito. Riprova.",
                     "removeFailed": "Impossibile rimuovere il membro. Riprova.",

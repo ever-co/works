@@ -2109,7 +2109,7 @@
                 "reportsToLabel": "Rattaché à",
                 "reportsToNone": "Aucun manager",
                 "freeSeats": "{count, plural, one {# siège libre} other {# sièges libres}} dans votre plan. Cet Agent en occupera un.",
-                "noFreeSeats": "Tous les sièges de votre plan sont utilisés. Ajoutez des sièges dans <billing>Facturation</billing>, ou libérez-en un en retirant un membre ou en archivant un Agent. Si quelqu'un d'autre paie le plan, demandez-lui d'en ajouter."
+                "noFreeSeats": "Tous les sièges de votre plan sont utilisés. Obtenez plus de sièges dans <billing>Facturation</billing>, ou libérez-en un en retirant un membre ou en archivant un Agent. Si quelqu'un d'autre paie le plan, demandez-lui d'en ajouter."
             },
             "orDivider": "Ou",
             "createManually": "Créer un Agent manuellement",
@@ -16352,7 +16352,7 @@
                     "user_already_a_member": "Cette personne est déjà membre de cette organisation.",
                     "invalid_email": "Cette adresse e-mail ne semble pas valide.",
                     "organization_has_no_tenant": "Cette organisation n'est pas encore entièrement configurée ; elle ne peut donc pas accueillir de membres.",
-                    "seat_limit_reached": "Tous les sièges de votre plan sont utilisés. Ajoutez des sièges dans Facturation, ou libérez-en un en retirant un membre ou en archivant un agent, puis renvoyez l'invitation.",
+                    "seat_limit_reached": "Tous les sièges de votre plan sont utilisés. Obtenez plus de sièges dans Facturation, ou libérez-en un en retirant un membre ou en archivant un agent, puis renvoyez l'invitation.",
                     "forbidden": "Seul un administrateur de cette organisation peut inviter des personnes. Demandez à un administrateur d'envoyer l'invitation.",
                     "unknown": "Impossible d'envoyer l'invitation. Veuillez réessayer.",
                     "removeFailed": "Impossible de retirer ce membre. Veuillez réessayer.",

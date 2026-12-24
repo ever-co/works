@@ -2078,7 +2078,7 @@
                 "pickParentHint": "Untuk melanjutkan, pilih di atas: {scope}. Atau pilih cakupan “Ruang kerja”.",
                 "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”.",
                 "freeSeats": "{count, plural, other {# kursi kosong}} di paket Anda. Agen ini akan memakai satu.",
-                "noFreeSeats": "Semua kursi di paket Anda sedang dipakai. Tambahkan kursi di <billing>Penagihan</billing>, atau kosongkan satu dengan mengeluarkan anggota atau mengarsipkan Agen. Jika orang lain yang membayar paket ini, minta mereka menambahkan kursi."
+                "noFreeSeats": "Semua kursi di paket Anda sedang dipakai. Dapatkan lebih banyak kursi di <billing>Penagihan</billing>, atau kosongkan satu dengan mengeluarkan anggota atau mengarsipkan Agen. Jika orang lain yang membayar paket ini, minta mereka menambahkan kursi."
             },
             "settings": {
                 "identity": {
@@ -16353,7 +16353,7 @@
                     "user_already_a_member": "Orang tersebut sudah menjadi anggota organisasi ini.",
                     "invalid_email": "Sepertinya itu bukan alamat email yang valid.",
                     "organization_has_no_tenant": "Organisasi ini belum sepenuhnya disiapkan, jadi belum dapat menerima anggota.",
-                    "seat_limit_reached": "Semua kursi di paket Anda sedang dipakai. Tambahkan kursi di Penagihan, atau kosongkan satu dengan mengeluarkan anggota atau mengarsipkan agen, lalu kirim undangan lagi.",
+                    "seat_limit_reached": "Semua kursi di paket Anda sedang dipakai. Dapatkan lebih banyak kursi di Penagihan, atau kosongkan satu dengan mengeluarkan anggota atau mengarsipkan agen, lalu kirim undangan lagi.",
                     "forbidden": "Hanya admin organisasi ini yang dapat mengundang orang. Minta admin untuk mengirim undangan.",
                     "unknown": "Undangan tidak dapat dikirim. Harap coba lagi.",
                     "removeFailed": "Anggota tersebut tidak dapat dikeluarkan. Harap coba lagi.",

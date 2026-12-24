@@ -2078,7 +2078,7 @@
                 "pickParentHint": "Devam etmek için yukarıdan şunu seçin: {scope}. Ya da “Çalışma alanı” kapsamını seçin.",
                 "nextDisabledReason": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri ya da “Çalışma alanı” kapsamını seçin.",
                 "freeSeats": "Planınızda {count, plural, one {# boş koltuk} other {# boş koltuk}} var. Bu Ajan bir koltuk kullanacak.",
-                "noFreeSeats": "Planınızdaki tüm koltuklar kullanımda. <billing>Faturalama</billing> bölümünden koltuk ekleyin ya da bir üyeyi kaldırarak veya bir Ajanı arşivleyerek bir koltuk boşaltın. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin."
+                "noFreeSeats": "Planınızdaki tüm koltuklar kullanımda. <billing>Faturalama</billing> bölümünden daha fazla koltuk alın ya da bir üyeyi kaldırarak veya bir Ajanı arşivleyerek bir koltuk boşaltın. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin."
             },
             "settings": {
                 "identity": {
@@ -16353,7 +16353,7 @@
                     "user_already_a_member": "Bu kişi zaten bu kuruluşun üyesi.",
                     "invalid_email": "Bu, geçerli bir e-posta adresine benzemiyor.",
                     "organization_has_no_tenant": "Bu kuruluşun kurulumu henüz tamamlanmadı, bu nedenle üye kabul edemez.",
-                    "seat_limit_reached": "Planınızdaki tüm koltuklar kullanımda. Faturalama bölümünden koltuk ekleyin ya da bir üyeyi kaldırarak veya bir ajanı arşivleyerek bir koltuk boşaltın, sonra daveti yeniden gönderin.",
+                    "seat_limit_reached": "Planınızdaki tüm koltuklar kullanımda. Faturalama bölümünden daha fazla koltuk alın ya da bir üyeyi kaldırarak veya bir ajanı arşivleyerek bir koltuk boşaltın, sonra daveti yeniden gönderin.",
                     "forbidden": "Bu kuruluşa yalnızca bir yönetici kişi davet edebilir. Daveti göndermesi için bir yöneticiden rica edin.",
                     "unknown": "Davet gönderilemedi. Lütfen tekrar deneyin.",
                     "removeFailed": "Bu üye kaldırılamadı. Lütfen tekrar deneyin.",

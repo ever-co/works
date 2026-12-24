@@ -2078,7 +2078,7 @@
                 "pickParentHint": "Aby kontynuować, wybierz powyżej obiekt typu {scope} albo zasięg „Obszar roboczy”.",
                 "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Obszar roboczy”.",
                 "freeSeats": "{count, plural, one {# wolne miejsce} few {# wolne miejsca} many {# wolnych miejsc} other {# wolnego miejsca}} w Twoim planie. Ten Agent zajmie jedno.",
-                "noFreeSeats": "Wszystkie miejsca w Twoim planie są zajęte. Dodaj miejsca w <billing>Rozliczeniach</billing> albo zwolnij jedno, usuwając członka lub archiwizując Agenta. Jeśli za plan płaci ktoś inny, poproś tę osobę o dodanie miejsc."
+                "noFreeSeats": "Wszystkie miejsca w Twoim planie są zajęte. Uzyskaj więcej miejsc w <billing>Rozliczeniach</billing> albo zwolnij jedno, usuwając członka lub archiwizując Agenta. Jeśli za plan płaci ktoś inny, poproś tę osobę o dodanie miejsc."
             },
             "settings": {
                 "identity": {
@@ -16353,7 +16353,7 @@
                     "user_already_a_member": "Ta osoba już należy do tej organizacji.",
                     "invalid_email": "To nie wygląda na prawidłowy adres e-mail.",
                     "organization_has_no_tenant": "Ta organizacja nie jest jeszcze w pełni skonfigurowana, więc nie może przyjmować członków.",
-                    "seat_limit_reached": "Wszystkie miejsca w Twoim planie są zajęte. Dodaj miejsca w Rozliczeniach albo zwolnij jedno, usuwając członka lub archiwizując agenta, a potem wyślij zaproszenie ponownie.",
+                    "seat_limit_reached": "Wszystkie miejsca w Twoim planie są zajęte. Uzyskaj więcej miejsc w Rozliczeniach albo zwolnij jedno, usuwając członka lub archiwizując agenta, a potem wyślij zaproszenie ponownie.",
                     "forbidden": "Tylko administrator tej organizacji może zapraszać osoby. Poproś administratora o wysłanie zaproszenia.",
                     "unknown": "Nie udało się wysłać zaproszenia. Spróbuj ponownie.",
                     "removeFailed": "Nie udało się usunąć tego członka. Spróbuj ponownie.",

@@ -2360,7 +2360,7 @@
                 "reportsToLabel": "Reports to",
                 "reportsToNone": "No manager",
                 "freeSeats": "{count, plural, one {# free seat} other {# free seats}} on your plan. This Agent will take one.",
-                "noFreeSeats": "Every seat on your plan is in use. Add seats in <billing>Billing</billing>, or free one by removing a member or archiving an Agent. If someone else pays for the plan, ask them to add some."
+                "noFreeSeats": "Every seat on your plan is in use. Get more seats in <billing>Billing</billing>, or free one by removing a member or archiving an Agent. If someone else pays for the plan, ask them to add some."
             },
             "orDivider": "Or",
             "createManually": "Create Agent Manually",
@@ -16530,7 +16530,7 @@
                     "user_already_a_member": "That person is already a member of this organization.",
                     "invalid_email": "That does not look like a valid email address.",
                     "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
-                    "seat_limit_reached": "Every seat on your plan is in use. Add seats in Billing, or free one by removing a member or archiving an agent, then send the invitation again.",
+                    "seat_limit_reached": "Every seat on your plan is in use. Get more seats in Billing, or free one by removing a member or archiving an agent, then send the invitation again.",
                     "forbidden": "Only an admin of this organization can invite people. Ask an admin to send the invitation.",
                     "unknown": "Could not send the invitation. Please try again.",
                     "removeFailed": "Could not remove that member. Please try again.",

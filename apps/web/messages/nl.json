@@ -2078,7 +2078,7 @@
                 "pickParentHint": "Maak hierboven een keuze om door te gaan ({scope}), of kies de scope Werkruimte.",
                 "nextDisabledReason": "Kies waar de agent bij hoort of kies de scope Werkruimte om door te gaan.",
                 "freeSeats": "{count, plural, one {# vrije plaats} other {# vrije plaatsen}} in je abonnement. Deze Agent neemt er één in.",
-                "noFreeSeats": "Alle plaatsen in je abonnement zijn in gebruik. Voeg plaatsen toe onder <billing>Facturering</billing>, of maak er een vrij door een lid te verwijderen of een Agent te archiveren. Betaalt iemand anders voor het abonnement? Vraag die persoon dan om plaatsen toe te voegen."
+                "noFreeSeats": "Alle plaatsen in je abonnement zijn in gebruik. Regel meer plaatsen onder <billing>Facturering</billing>, of maak er een vrij door een lid te verwijderen of een Agent te archiveren. Betaalt iemand anders voor het abonnement? Vraag die persoon dan om plaatsen toe te voegen."
             },
             "settings": {
                 "identity": {
@@ -16353,7 +16353,7 @@
                     "user_already_a_member": "Die persoon is al lid van deze organisatie.",
                     "invalid_email": "Dat lijkt geen geldig e-mailadres te zijn.",
                     "organization_has_no_tenant": "Deze organisatie is nog niet volledig ingesteld en kan daarom nog geen leden opnemen.",
-                    "seat_limit_reached": "Alle plaatsen in je abonnement zijn in gebruik. Voeg plaatsen toe onder Facturering, of maak er een vrij door een lid te verwijderen of een agent te archiveren, en verstuur de uitnodiging dan opnieuw.",
+                    "seat_limit_reached": "Alle plaatsen in je abonnement zijn in gebruik. Regel meer plaatsen onder Facturering, of maak er een vrij door een lid te verwijderen of een agent te archiveren, en verstuur de uitnodiging dan opnieuw.",
                     "forbidden": "Alleen een beheerder van deze organisatie kan mensen uitnodigen. Vraag een beheerder om de uitnodiging te versturen.",
                     "unknown": "De uitnodiging kon niet worden verstuurd. Probeer het opnieuw.",
                     "removeFailed": "Het lid kon niet worden verwijderd. Probeer het opnieuw.",

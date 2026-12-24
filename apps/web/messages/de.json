@@ -2109,7 +2109,7 @@
                 "reportsToLabel": "Berichtet an",
                 "reportsToNone": "Kein Manager",
                 "freeSeats": "{count, plural, one {# freier Platz} other {# freie Plätze}} in Ihrem Plan. Dieser Agent belegt einen Platz.",
-                "noFreeSeats": "Alle Plätze Ihres Plans sind belegt. Fügen Sie unter <billing>Abrechnung</billing> Plätze hinzu oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren. Wenn jemand anderes den Plan bezahlt, bitten Sie diese Person, Plätze hinzuzufügen."
+                "noFreeSeats": "Alle Plätze Ihres Plans sind belegt. Holen Sie sich unter <billing>Abrechnung</billing> mehr Plätze oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren. Wenn jemand anderes den Plan bezahlt, bitten Sie diese Person, Plätze hinzuzufügen."
             },
             "orDivider": "Oder",
             "createManually": "Agent manuell erstellen",
@@ -16352,7 +16352,7 @@
                     "user_already_a_member": "Diese Person ist bereits Mitglied dieser Organisation.",
                     "invalid_email": "Das sieht nicht nach einer gültigen E-Mail-Adresse aus.",
                     "organization_has_no_tenant": "Diese Organisation ist noch nicht vollständig eingerichtet und kann daher keine Mitglieder aufnehmen.",
-                    "seat_limit_reached": "Alle Plätze Ihres Plans sind belegt. Fügen Sie unter Abrechnung Plätze hinzu oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren, und senden Sie die Einladung dann erneut.",
+                    "seat_limit_reached": "Alle Plätze Ihres Plans sind belegt. Holen Sie sich unter Abrechnung mehr Plätze oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren, und senden Sie die Einladung dann erneut.",
                     "forbidden": "Nur ein Admin dieser Organisation kann Personen einladen. Bitten Sie einen Admin, die Einladung zu senden.",
                     "unknown": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
                     "removeFailed": "Das Mitglied konnte nicht entfernt werden. Bitte versuchen Sie es erneut.",
