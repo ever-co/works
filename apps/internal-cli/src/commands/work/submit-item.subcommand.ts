@@ -30,7 +30,7 @@ export class SubmitItemSubCommand extends CommandRunner {
     @Option({
         flags: '--replace-existing',
         description:
-            'Write over the whole item that already has this slug, instead of adding a second one',
+            'Write over the whole item that already has this slug, instead of adding a second one; fields you leave out are lost',
     })
     parseReplaceExisting(): boolean {
         return true;
