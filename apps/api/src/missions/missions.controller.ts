@@ -486,6 +486,7 @@ export class MissionsController {
             id,
             body?.uploadId,
             this.scopeContext?.getScope(),
+            body?.filename,
         );
     }
 

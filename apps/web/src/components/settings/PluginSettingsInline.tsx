@@ -10,6 +10,7 @@ import { CollapsibleCard } from '@/components/ui/collapsible-card';
 import { Save, Check, AlertCircle, Server } from 'lucide-react';
 import { updatePluginSettings } from '@/app/actions/plugins';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
+import { PluginLoadFailure } from '@/components/plugins/PluginLoadFailure';
 import { PluginSettingsField } from '@/components/plugins/form/PluginSettingsField';
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
@@ -317,15 +318,40 @@ export function PluginSettingsInline({
                             )}
                         </div>
                     </div>
-                ) : !hasOAuth && !hasDeviceAuth ? (
-                    <div className="py-4 text-center">
-                        <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {t('noSettings')}
-                        </p>
-                    </div>
-                ) : null}
+                ) : (
+                    <NoFieldsNote
+                        couldNotLoad={plugin.state === 'error'}
+                        hasConnection={hasOAuth || hasDeviceAuth}
+                    />
+                )}
             </div>
         </CollapsibleCard>
+    );
+}
+
+/** Stands in place of the fields when a plugin has none. */
+function NoFieldsNote({
+    couldNotLoad,
+    hasConnection,
+}: {
+    couldNotLoad: boolean;
+    hasConnection: boolean;
+}) {
+    const t = useTranslations('dashboard.plugins');
+
+    if (couldNotLoad) {
+        return (
+            <div className="py-4 text-center">
+                <PluginLoadFailure />
+            </div>
+        );
+    }
+    if (hasConnection) return null;
+
+    return (
+        <div className="py-4 text-center">
+            <p className="text-sm text-text-muted dark:text-text-muted-dark">{t('noSettings')}</p>
+        </div>
     );
 }
 

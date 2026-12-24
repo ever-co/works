@@ -28,7 +28,7 @@ function savedNumber({ value }: NumberToSave): number | null {
 }
 
 /**
- * Hands over the numbers of a form for saving. When a text in them is not one number, it names the
+ * Hands over the whole numbers of a form for saving. When a text in them is none, it names the
  * fields in a message and hands over nothing.
  */
 export function useNumbersToSave() {
@@ -39,7 +39,7 @@ export function useNumbersToSave() {
         const refused = Object.values(fields).filter(asksForCorrection);
         if (refused.length > 0) {
             const labels = refused.map((field) => field.label).join(', ');
-            toast.error(t('invalidNumbers', { fields: labels }));
+            toast.error(t('wholeNumbersNeeded', { fields: labels }));
             return null;
         }
         const saved = Object.entries(fields).map(([key, field]) => [key, savedNumber(field)]);

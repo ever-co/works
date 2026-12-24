@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * The bug: `createWork` / `createWorkWithAI` gated on a *personal* connected
  * git provider before ever calling the API. A freshly registered user who
  * took the onboarding wizard's DEFAULT storage option ("Ever Works Git —
- * push your work repos to a managed Ever Works GitHub org") therefore could
+ * push your Work repos to a managed Ever Works GitHub org") therefore could
  * not create a Work at all: the form showed "Git Provider — Not connected"
  * and Generate returned `requiresGitProvider` without creating anything.
  *
@@ -125,7 +125,7 @@ function catalogWithEverWorksGit(available: boolean) {
             {
                 choice: 'ever-works-git',
                 title: 'Ever Works Git',
-                description: 'Push your work repos to a managed Ever Works GitHub org.',
+                description: 'Push your Work repos to a managed Ever Works GitHub org.',
                 default: true,
                 available,
                 badges: available ? ['default'] : ['default', 'planned'],
@@ -133,7 +133,7 @@ function catalogWithEverWorksGit(available: boolean) {
             {
                 choice: 'user-github',
                 title: 'Your GitHub',
-                description: 'Push work repos to your own GitHub account or org.',
+                description: 'Push Work repos to your own GitHub account or org.',
                 default: false,
                 available: true,
                 badges: [],
