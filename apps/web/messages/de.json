@@ -1401,7 +1401,7 @@
                 "defaultProvider": "Git-Anbieter"
             },
             "oauthConflict": {
-                "title": "Provider-Konto bereits verknüpft",
+                "title": "Anbieterkonto bereits verknüpft",
                 "description": "Dieses {provider}-Konto ist bereits mit einem anderen Ever Works-Benutzer verknüpft."
             },
             "oauthConnectFailed": {
@@ -9241,21 +9241,21 @@
                 "generateBrandsDescription": "Markenentitäten aus Einträgen extrahieren und erstellen",
                 "pipelineMode": "Pipeline-Modus",
                 "standardPipeline": "Standard-Pipeline",
-                "standardPipelineDescription": "Schritt-für-Schritt-Pipeline mit individueller Provider-Auswahl verwenden",
-                "providerSelection": "Provider-Auswahl",
-                "providerSelectionDescription": "Wählen Sie Provider für jede Funktion aus",
-                "searchProvider": "Such-Provider",
-                "searchProviderDescription": "Provider für Web-Suche und Inhaltsfindung",
-                "screenshotProvider": "Screenshot-Provider",
-                "screenshotProviderDescription": "Provider zum Aufnehmen von Screenshots von Einträgen",
-                "aiProvider": "AI-Provider",
-                "aiProviderDescription": "AI-Modell-Provider für Inhaltsgenerierung und -extraktion",
+                "standardPipelineDescription": "Schritt-für-Schritt-Pipeline mit individueller Anbieterauswahl verwenden",
+                "providerSelection": "Anbieterauswahl",
+                "providerSelectionDescription": "Wählen Sie Anbieter für jede Funktion aus",
+                "searchProvider": "Suchanbieter",
+                "searchProviderDescription": "Anbieter für Web-Suche und Inhaltsfindung",
+                "screenshotProvider": "Screenshot-Anbieter",
+                "screenshotProviderDescription": "Anbieter zum Aufnehmen von Screenshots von Einträgen",
+                "aiProvider": "KI-Anbieter",
+                "aiProviderDescription": "Anbieter des KI-Modells für Inhaltsgenerierung und -extraktion",
                 "contentExtractorProvider": "Inhalts-Extraktor",
-                "contentExtractorProviderDescription": "Provider zum Extrahieren von Inhalt aus Webseiten",
+                "contentExtractorProviderDescription": "Anbieter zum Extrahieren von Inhalt aus Webseiten",
                 "useWorkDefault": "Work-Standard verwenden",
                 "default": "Standard",
                 "notConfigured": "Nicht konfiguriert",
-                "notConfiguredTooltip": "Dieser Provider erfordert Konfiguration. Besuchen Sie Einstellungen → Plugins, um ihn einzurichten.",
+                "notConfiguredTooltip": "Dieser Anbieter erfordert Konfiguration. Besuchen Sie Einstellungen → Plugins, um ihn einzurichten.",
                 "changeModels": "Ändern",
                 "jsonObjectError": "Wert muss ein JSON-Objekt sein",
                 "invalidJsonError": "Ungültiges JSON-Format"
@@ -9812,15 +9812,15 @@
                 "updateSuccess": "Einstellungen erfolgreich aktualisiert",
                 "updateFailed": "Fehler beim Aktualisieren der Einstellungen",
                 "deployProvider": {
-                    "title": "Bereitsteller",
+                    "title": "Bereitstellungsanbieter",
                     "description": "Wählen Sie aus, wo Ihr Work bereitgestellt werden soll",
                     "configure": "Konfigurieren",
                     "ready": "Bereit zur Bereitstellung",
                     "notConfigured": "Nicht konfiguriert",
                     "deployed": "Bereitgestellt",
                     "viewSite": "Website anzeigen",
-                    "updateSuccess": "Bereitsteller erfolgreich aktualisiert",
-                    "updateFailed": "Fehler beim Aktualisieren des Bereitstellers"
+                    "updateSuccess": "Bereitstellungsanbieter erfolgreich aktualisiert",
+                    "updateFailed": "Fehler beim Aktualisieren des Bereitstellungsanbieters"
                 },
                 "visibilityUpdateFailed": "Fehler beim Aktualisieren der Repository-Sichtbarkeit",
                 "visibilityUpdated": "{name} ist jetzt {visibility}",
@@ -10371,7 +10371,7 @@
                     "getTokenButton": "API-Token abrufen",
                     "howTo": {
                         "title": "So konfigurieren Sie die Bereitstellung:",
-                        "step1": "Klicken Sie auf 'API-Token abrufen', um Ihr Provider-Dashboard zu öffnen",
+                        "step1": "Klicken Sie auf 'API-Token abrufen', um Ihr Anbieter-Dashboard zu öffnen",
                         "step2": "Erstellen Sie ein neues Token mit Bereitstellungs-Berechtigungen",
                         "step3": "Konfigurieren Sie Ihr {provider}-API-Token in Plugin-Einstellungen > {provider}",
                         "step4": "Kehren Sie hierher zurück, um Ihr Work bereitzustellen"
@@ -12521,7 +12521,7 @@
                 "success": "Repository als Work registriert",
                 "createFailed": "Repository konnte nicht registriert werden",
                 "noteTitle": "Hinweis:",
-                "noteText": "Für ein Repository-Work werden weder Website-Vorlage noch Provider-Repository noch Bereitstellung angelegt. Verbinden Sie GitHub als Git-Provider, damit Agenten es klonen können."
+                "noteText": "Für ein Repository-Work werden weder Website-Vorlage noch Anbieter-Repository noch Bereitstellung angelegt. Verbinden Sie den Git-Anbieter, bei dem das Repository liegt, damit Agenten es klonen können."
             },
             "manual": {
                 "title": "Manuell erstellen",
@@ -12744,7 +12744,7 @@
                     "nameRequired": "Work-Name ist erforderlich",
                     "noAnalysis": "Bitte analysieren Sie zuerst ein Repository",
                     "githubRequired": "Bitte verbinden Sie zuerst Ihr GitHub-Konto",
-                    "providerRequired": "Bitte wählen Sie zuerst einen Git-Provider aus",
+                    "providerRequired": "Bitte wählen Sie zuerst einen Git-Anbieter aus",
                     "importFailed": "Fehler beim Importieren des Works",
                     "linkFailed": "Fehler beim Verknüpfen des Works",
                     "providerNotConfigured": "{provider} ist nicht konfiguriert. Besuchen Sie Einstellungen → Plugins, um es vor dem Import einzurichten."
@@ -12947,7 +12947,7 @@
         },
         "gitProvider": {
             "errors": {
-                "notAvailable": "Dieser Git-Provider ist nicht verfügbar. Aktivieren Sie sein Plugin unter Einstellungen → Plugins und versuchen Sie es noch einmal."
+                "notAvailable": "Dieser Git-Anbieter ist nicht verfügbar. Aktivieren Sie sein Plugin unter Einstellungen → Plugins und versuchen Sie es noch einmal."
             },
             "connection": {
                 "alert": {
@@ -12958,8 +12958,8 @@
                 }
             },
             "selector": {
-                "title": "Git-Provider auswählen",
-                "noProviders": "Keine Git-Provider verfügbar",
+                "title": "Git-Anbieter auswählen",
+                "noProviders": "Keine Git-Anbieter verfügbar",
                 "notConnected": "Nicht verbunden",
                 "connected": "Verbunden",
                 "connecting": "Verbinde...",
@@ -12972,14 +12972,14 @@
                 }
             },
             "settings": {
-                "title": "Git-Provider-Verbindungen",
-                "subtitle": "Verbinden Sie Ihre Git-Provider-Konten, um Repositories zu importieren, Works zu erstellen und Ihre Projekte zu verwalten.",
-                "connectedCount": "{count, plural, =0 {Keine Provider verbunden} =1 {1 Provider verbunden} other {# Provider verbunden}}",
-                "noProvidersConnected": "Keine Provider verbunden",
+                "title": "Git-Anbieter-Verbindungen",
+                "subtitle": "Verbinden Sie Ihre Git-Anbieter-Konten, um Repositories zu importieren, Works zu erstellen und Ihre Projekte zu verwalten.",
+                "connectedCount": "{count, plural, =0 {Keine Anbieter verbunden} =1 {1 Anbieter verbunden} other {# Anbieter verbunden}}",
+                "noProvidersConnected": "Keine Anbieter verbunden",
                 "canImport": "Sie können Repositories importieren und verwalten",
-                "connectToStart": "Verbinden Sie einen Provider, um zu beginnen",
-                "noProvidersTitle": "Keine Git-Provider verfügbar",
-                "noProvidersSubtitle": "Derzeit sind keine Git-Provider-Plugins aktiviert. Kontaktieren Sie Ihren Administrator, um Git-Provider-Plugins zu aktivieren.",
+                "connectToStart": "Verbinden Sie einen Anbieter, um zu beginnen",
+                "noProvidersTitle": "Keine Git-Anbieter verfügbar",
+                "noProvidersSubtitle": "Derzeit sind keine Git-Anbieter-Plugins aktiviert. Kontaktieren Sie Ihren Administrator, um Git-Anbieter-Plugins zu aktivieren.",
                 "reconnect": "Erneut verbinden",
                 "reconnecting": "Erneute Verbindung...",
                 "disconnect": "Trennen",
@@ -12988,7 +12988,7 @@
                 "organizations": "Organisationen ({count})",
                 "organizationsNote": "Es werden nur Organisationen angezeigt, für die Sie Zugriff gewährt haben.",
                 "connectDescription": "Verbinden Sie Ihr {provider}-Konto, um Repositories zu importieren und Ihre Projekte zu verwalten.",
-                "selectedProvider": "Ausgewählter Provider",
+                "selectedProvider": "Ausgewählter Anbieter",
                 "confirmDisconnect": "Sind Sie sicher, dass Sie {provider} trennen möchten?",
                 "disconnected": "{provider} getrennt",
                 "connectError": "Verbindung fehlgeschlagen",
@@ -13011,8 +13011,8 @@
                 "placeholder": "Geben Sie Ihren API-Token ein",
                 "showToken": "Anzeigen",
                 "hideToken": "Ausblenden",
-                "getTokenHelp": "Sie können Ihren API-Token aus dem Provider-Dashboard abrufen",
-                "providerDashboard": "Provider-Dashboard",
+                "getTokenHelp": "Sie können Ihren API-Token aus dem Anbieter-Dashboard abrufen",
+                "providerDashboard": "Anbieter-Dashboard",
                 "save": "Token speichern",
                 "saving": "Speichere...",
                 "messages": {
@@ -13607,17 +13607,17 @@
             "dockChat": "Ever SI neben der Seite anzeigen",
             "openPanel": "Ever SI öffnen",
             "providersError": "Die KI-Anbieter konnten nicht geladen werden. Ever SI antwortet möglicherweise nicht richtig.",
-            "providerNotConfigured": "Dieser Provider ist nicht konfiguriert. Richten Sie ihn in Plugins ein.",
+            "providerNotConfigured": "Dieser Anbieter ist nicht konfiguriert. Richten Sie ihn in Plugins ein.",
             "editMessage": "Nachricht bearbeiten",
             "saveEdit": "Speichern & Absenden",
             "cancelEdit": "Abbrechen",
             "edited": "(bearbeitet)",
             "thinking": "Denke...",
             "toolCompleted": "abgeschlossen",
-            "selectProvider": "Provider",
+            "selectProvider": "Anbieter",
             "notConfigured": "Nicht konfiguriert",
-            "gitNotConnected": "Git-Provider nicht verbunden",
-            "gitNotConnectedDesc": "Verbinden Sie Ihren Git-Provider, um Works zu erstellen und zu verwalten.",
+            "gitNotConnected": "Git-Anbieter nicht verbunden",
+            "gitNotConnectedDesc": "Verbinden Sie Ihren Git-Anbieter, um Works zu erstellen und zu verwalten.",
             "connectGithub": "GitHub verbinden",
             "gitConnectedAs": "Verbunden als {username} über {provider}",
             "deployNotConfigured": "Bereitstellungsanbieter nicht konfiguriert",

@@ -1689,7 +1689,7 @@
                 "open": "열림",
                 "subtitle": "에이전트가 실행에서 기억한 내용 — 업로드된 문서와는 별개입니다.",
                 "title": "에이전트 메모리",
-                "unavailable": "활성화된 에이전트 메모리 공급자가 없습니다.",
+                "unavailable": "활성화된 에이전트 메모리 제공자가 없습니다.",
                 "unavailableHint": "사용하려면 {plugins} 페이지에서 에이전트 메모리 플러그인을 활성화하세요."
             },
             "review": {
@@ -1743,7 +1743,7 @@
                 "noResultsTitle": "“{query}”에 일치하는 사실이 없습니다",
                 "clearSearch": "검색 지우기",
                 "addQueryAsFact": "“{query}”을(를) 사실로 추가",
-                "degradedSearchNote": "정확히 일치하는 단어로 검색하고 있습니다. 의미 기반 검색에는 AI 공급자가 필요합니다.",
+                "degradedSearchNote": "정확히 일치하는 단어로 검색하고 있습니다. 의미 기반 검색에는 AI 제공자가 필요합니다.",
                 "degradedSearchCta": "설정하기",
                 "loadMore": "더 불러오기",
                 "showingCount": "{total}개 중 {shown}개 표시",
@@ -3559,11 +3559,11 @@
                 "loading": "차이점을 불러오는 중…",
                 "patchOmitted": "패치가 생략되었습니다. 응답이 최대 크기에 도달했습니다.",
                 "cappedLink": "이 미리보기는 일부만 보여 줍니다. <link>풀 리퀘스트에서 전체 차이점 열기</link>",
-                "capped": "이 미리보기는 일부만 보여 줍니다. 전체 차이점을 보려면 Git 제공업체에서 브랜치를 여세요.",
+                "capped": "이 미리보기는 일부만 보여 줍니다. 전체 차이점을 보려면 Git 제공자 사이트에서 브랜치를 여세요.",
                 "empty": "이 브랜치에는 아직 변경된 파일이 없습니다.",
                 "errors": {
                     "notFound": "이 작업에는 아직 비교할 브랜치나 풀 리퀘스트가 없습니다.",
-                    "providerUnavailable": "연결된 Git 제공업체는 차이점을 제공할 수 없습니다. 이를 지원하는 제공업체를 연결하거나 풀 리퀘스트를 직접 여세요.",
+                    "providerUnavailable": "연결된 Git 제공자는 차이점을 제공할 수 없습니다. 이를 지원하는 제공자를 연결하거나 풀 리퀘스트를 직접 여세요.",
                     "failed": "차이점을 불러오지 못했습니다. 잠시 후 다시 시도하세요."
                 }
             },
@@ -3575,7 +3575,7 @@
             },
             "prPill": {
                 "title": "풀 리퀘스트 #{number}: {state}",
-                "notFoundLong": "Git 제공업체에서 찾을 수 없음(삭제되었거나 이 연결에서 더 이상 보이지 않음)",
+                "notFoundLong": "Git 제공자에서 찾을 수 없음(삭제되었거나 이 연결에서 더 이상 보이지 않음)",
                 "blocked": "App Work의 변경 보호로 차단됨, 이 상태로 병합하지 마세요",
                 "states": {
                     "open": "열림",
@@ -4811,7 +4811,7 @@
                     "identityUnlinked": "ID 연결 해제됨",
                     "logout": "로그아웃",
                     "delegatedAccess": "위임된 액세스",
-                    "identityProviderConfigChanged": "ID 공급자 설정됨",
+                    "identityProviderConfigChanged": "ID 제공자 설정됨",
                     "appChange": "앱 변경",
                     "agentCreated": "에이전트 생성됨",
                     "agentArchived": "에이전트 보관됨",
@@ -4838,7 +4838,7 @@
                     "websiteSettingsUpdated": "웹사이트 설정 업데이트됨",
                     "promptsUpdated": "프롬프트 업데이트됨",
                     "worksConfigSync": "Works 구성 동기화됨",
-                    "providerConnected": "공급자 연결됨",
+                    "providerConnected": "제공자 연결됨",
                     "relayTokenIssued": "릴레이 토큰 발급됨",
                     "chatConversation": "채팅 대화",
                     "communityPrMerged": "커뮤니티 풀 리퀘스트 병합됨",
@@ -5319,7 +5319,7 @@
                 "data": "데이터",
                 "githubApp": "GitHub 앱",
                 "workAgent": "Work 에이전트",
-                "gitProviders": "Git 공급자",
+                "gitProviders": "Git 제공자",
                 "dangerZone": "위험 영역",
                 "billing": "결제",
                 "usageCredits": "사용량 및 크레딧",
@@ -5580,7 +5580,7 @@
                 "sync": {
                     "loading": "동기화 상태 로딩 중...",
                     "connectGitHub": "GitHub 연결",
-                    "connectGitHubDescription": "동기화를 활성화하려면 Git 공급자 설정에서 GitHub 계정을 연결하세요.",
+                    "connectGitHubDescription": "동기화를 활성화하려면 Git 제공자 설정에서 GitHub 계정을 연결하세요.",
                     "setupSync": "GitHub 동기화 설정",
                     "createNewRepo": "새 개인 저장소 생성(ever-works-config)",
                     "or": "또는",
@@ -5605,13 +5605,13 @@
                 }
             },
             "pluginCategories": {
-                "ai-provider": "AI 공급자",
+                "ai-provider": "AI 제공자",
                 "deployment": "배포",
                 "search": "검색",
                 "screenshot": "스크린샷",
                 "content-extractor": "콘텐츠 추출기",
                 "data-source": "데이터 소스",
-                "git-provider": "Git 공급자",
+                "git-provider": "Git 제공자",
                 "pipeline": "파이프라인",
                 "form": "양식",
                 "integration": "통합",
@@ -5619,11 +5619,11 @@
                 "theme": "테마",
                 "storage": "스토리지",
                 "database": "데이터베이스",
-                "email-provider": "이메일 공급자",
+                "email-provider": "이메일 제공자",
                 "notification-channel": "알림 채널",
                 "connector": "커넥터",
                 "vector-store": "벡터 저장소",
-                "dns": "DNS 공급자",
+                "dns": "DNS 제공자",
                 "secret-store-resolver": "시크릿 저장소",
                 "job-runtime": "작업 런타임",
                 "memory": "메모리 프레임워크",
@@ -5631,8 +5631,8 @@
                 "metrics": "지표",
                 "app-dependency": "앱 종속성",
                 "build": "빌드",
-                "identity": "ID 공급자",
-                "machine-provider": "머신 공급자"
+                "identity": "ID 제공자",
+                "machine-provider": "머신 제공자"
             },
             "plugins": {
                 "configure": "설정",
@@ -5650,13 +5650,13 @@
                     "saveFailed": "기본 파이프라인 저장에 실패했습니다"
                 },
                 "voiceDefault": {
-                    "title": "음성 공급자",
-                    "description": "채팅 마이크의 음성 받아쓰기를 텍스트로 변환할 공급자입니다.",
+                    "title": "음성 제공자",
+                    "description": "채팅 마이크의 음성 받아쓰기를 텍스트로 변환할 제공자입니다.",
                     "autoLabel": "자동",
-                    "autoDescription": "계정에서 활성화된 공급자를 사용합니다",
+                    "autoDescription": "계정에서 활성화된 제공자를 사용합니다",
                     "currentlyActive": "현재 사용 중",
-                    "noProviders": "구성된 AI 공급자 중 음성 변환을 지원하는 것이 없습니다.",
-                    "saveFailed": "음성 공급자를 저장하지 못했습니다"
+                    "noProviders": "구성된 AI 제공자 중 음성 변환을 지원하는 것이 없습니다.",
+                    "saveFailed": "음성 제공자를 저장하지 못했습니다"
                 }
             },
             "profile": {
@@ -7206,9 +7206,9 @@
                     "everAiCredits": "플랜에 포함된 월 {credits, number} 크레딧",
                     "everAiCreditsUnknown": "플랜에 포함됨 (이 설치가 플랜을 읽으면 월간 크레딧이 표시됩니다)",
                     "everAiBalance": "{balance, number} 크레딧 남음",
-                    "everAiAvailable": "사용 가능합니다. 이 설치의 관리자가 AI 공급자 중에서 Ever AI 공급자를 활성화하면 사용할 수 있습니다. Ever AI가 처리할 수 없는 요청은 다른 AI 공급자가 활성화되어 있으면 자체 AI 키로 전송됩니다.",
+                    "everAiAvailable": "사용 가능합니다. 이 설치의 관리자가 AI 제공자 중에서 Ever AI 제공자를 활성화하면 사용할 수 있습니다. Ever AI가 처리할 수 없는 요청은 다른 AI 제공자가 활성화되어 있으면 자체 AI 키로 전송됩니다.",
                     "everAiOwnKeys": "대신 자체 AI 키가 사용됩니다.",
-                    "everAiLastOwnKeys": "Ever AI가 응답하지 않은 마지막 요청: {at} UTC. Ever Platform은 이 요청에 대해 아무것도 차감하지 않았습니다. 다른 AI 공급자가 처리할 수 있었다면 자체 AI 키가 응답했고, 그렇지 않으면 실패했습니다.",
+                    "everAiLastOwnKeys": "Ever AI가 응답하지 않은 마지막 요청: {at} UTC. Ever Platform은 이 요청에 대해 아무것도 차감하지 않았습니다. 다른 AI 제공자가 처리할 수 있었다면 자체 AI 키가 응답했고, 그렇지 않으면 실패했습니다.",
                     "everAiLastFailed": "Ever AI가 완료하지 못한 마지막 요청: {at} UTC. Ever Platform은 호출에 사용된 만큼 요금을 부과하므로, 이 요청은 자체 AI 키로 추가 전송되지 않았습니다.",
                     "everAiLastFailedCredits": "Ever AI가 완료하지 못한 마지막 요청: {at} UTC. Ever Platform이 이 요청에 대해 {credits, number} 크레딧을 차감했으므로, 자체 AI 키로 추가 전송되지 않았습니다.",
                     "everAiLastCreditsHeld": "Ever AI가 받을 수 없었던 마지막 요청: {at} UTC. 조직에서 진행 중인 Ever AI 호출이 필요한 크레딧을 확보하고 있어서, 몇 차례 다시 전송된 후 자체 AI 키로는 전송되지 않았습니다. 차감된 것은 없으며 크레딧을 추가할 필요도 없습니다. 다시 시도하세요.",
@@ -9965,11 +9965,11 @@
                     "connection": "채팅 서비스",
                     "work-si": "이 Work의 Work SI",
                     "custom": "자체 호스팅 Work SI 또는 사용자 지정 엔드포인트",
-                    "template": "Classic 템플릿 공급자",
+                    "template": "Classic 템플릿의 자체 제공자",
                     "available": "이 Work에는 공개 Work SI 엔드포인트가 있습니다.",
                     "unavailable": "이 Work에 할당된 공개 Work SI 엔드포인트가 없습니다. 관리자에게 할당을 요청하거나 자체 호스팅 서비스를 선택하세요.",
                     "changed": "할당된 Work SI 엔드포인트가 변경되었습니다. 디렉터리를 업데이트하려면 저장하세요.",
-                    "nativeHelp": "Classic 템플릿에는 웹사이트 서버에 자체 AI 공급자 키가 필요합니다.",
+                    "nativeHelp": "Classic 템플릿에는 웹사이트 서버에 자체 AI 제공자 키가 필요합니다.",
                     "endpoint": "공개 채팅 엔드포인트",
                     "required": "채팅을 사용하려면 공개 채팅 엔드포인트를 입력하세요. 키나 토큰은 절대 포함하지 마세요.",
                     "endpointHelp": "방문자는 이 주소로 질문을 직접 보냅니다. HTTPS 또는 이 사이트의 경로를 사용하세요. 키나 토큰은 절대 포함하지 마세요.",
@@ -12249,7 +12249,7 @@
                 "success": "리포지토리가 Work로 등록되었습니다",
                 "createFailed": "리포지토리 등록에 실패했습니다",
                 "noteTitle": "참고:",
-                "noteText": "리포지토리 Work에는 웹사이트 템플릿, 프로바이더 리포지토리, 배포가 생성되지 않습니다. 에이전트가 클론할 수 있도록 리포지토리를 호스팅하는 Git 프로바이더를 연결하세요."
+                "noteText": "리포지토리 Work에는 웹사이트 템플릿, 제공자 리포지토리, 배포가 생성되지 않습니다. 에이전트가 클론할 수 있도록 리포지토리를 호스팅하는 Git 제공자를 연결하세요."
             },
             "manual": {
                 "title": "수동 생성",
@@ -13470,7 +13470,7 @@
                 "failed": "업로드 실패"
             },
             "dictation": {
-                "provider": "음성 공급자",
+                "provider": "음성 제공자",
                 "providerAuto": "자동",
                 "start": "받아쓰기",
                 "stop": "녹음 중지",
@@ -13478,8 +13478,8 @@
             },
             "model": {
                 "label": "모델",
-                "auto": "공급자 기본값",
-                "autoHint": "이 공급자에 설정된 모델을 사용합니다",
+                "auto": "제공자 기본값",
+                "autoHint": "이 제공자에 설정된 모델을 사용합니다",
                 "configured": "구성됨",
                 "all": "모든 모델",
                 "searchPlaceholder": "모델 검색...",
@@ -13540,7 +13540,7 @@
             },
             "sendFailure": {
                 "rateLimited": "전송되지 않음: 속도 제한보다 빠르게 보내고 있습니다. 잃어버린 것은 없습니다.",
-                "providerUnavailable": "전송되지 않음: 지금은 모델 제공업체를 사용할 수 없습니다.",
+                "providerUnavailable": "전송되지 않음: 지금은 모델 제공자를 사용할 수 없습니다.",
                 "offline": "전송되지 않음: 오프라인 상태입니다.",
                 "network": "전송되지 않음: 메시지가 도착하기 전에 연결이 끊겼습니다.",
                 "secretDetected": "전송되지 않음: 이 메시지에 자격 증명이 포함된 것 같습니다. 연결 설정에 저장하세요.",
@@ -13814,7 +13814,7 @@
                 "pipeline": "파이프라인"
             },
             "capabilities": {
-                "ai-provider": "AI 공급자",
+                "ai-provider": "AI 제공자",
                 "search": "검색",
                 "search-research": "심층 검색",
                 "screenshot": "스크린샷",
@@ -13851,22 +13851,22 @@
                 "job-runtime-status": "백그라운드 작업: 상태",
                 "job-runtime-worker-host": "백그라운드 작업: 워커 호스트",
                 "secret-store-resolve": "시크릿 읽기",
-                "skills-provider": "스킬 공급자",
-                "prompt-provider": "프롬프트 공급자",
+                "skills-provider": "스킬 제공자",
+                "prompt-provider": "프롬프트 제공자",
                 "task-tracker": "작업 추적기",
                 "agent-memory": "에이전트 메모리",
-                "metrics-provider": "지표 공급자",
+                "metrics-provider": "지표 제공자",
                 "stats-sink": "통계 수신처",
                 "terminal-stream": "터미널 스트림",
                 "workspace": "워크스페이스",
                 "browser-automation": "브라우저 자동화",
-                "playbook-provider": "플레이북 공급자",
+                "playbook-provider": "플레이북 제공자",
                 "connection-scopes": "연결 권한",
                 "app-dependency": "앱 종속성",
                 "apps-tier": "앱 호스팅 계층",
                 "build": "빌드",
-                "identity-provider": "ID 공급자",
-                "machine-provider": "머신 공급자",
+                "identity-provider": "ID 제공자",
+                "machine-provider": "머신 제공자",
                 "actions-runners": "Actions 러너",
                 "domain-event-subscriber": "도메인 이벤트 구독자",
                 "upstream-contribution": "업스트림에 기여",
@@ -15904,8 +15904,8 @@
             "apiError": "API 오류: {status} {statusText}",
             "loginFailed": "로그인 실패",
             "registerFailed": "등록 실패",
-            "unsupportedProvider": "지원되지 않는 공급자",
-            "providerConnectFailed": "공급자 연결 실패",
+            "unsupportedProvider": "지원되지 않는 제공자",
+            "providerConnectFailed": "제공자 연결 실패",
             "forgotPasswordFailed": "비밀번호 재설정 이메일 발송 실패",
             "resetPasswordFailed": "비밀번호 재설정 실패",
             "magicLinkFailed": "로그인 링크를 보내지 못했습니다",
@@ -16503,10 +16503,10 @@
                         "hint": "하나의 메일함으로 둘 다 처리합니다."
                     }
                 },
-                "providerQuestion": "어떤 제공업체가 처리하나요?",
+                "providerQuestion": "어떤 제공자가 처리하나요?",
                 "receivingNote": {
-                    "inbound": "메일을 받을 수 있는 것은 {providers}뿐입니다. 선택한 제공업체의 플러그인을 설정 → 플러그인에서 활성화하고 구성해야 합니다.",
-                    "both": "메일을 보내고 받을 수 있는 것은 {providers}뿐입니다. 선택한 제공업체의 플러그인을 설정 → 플러그인에서 활성화하고 구성해야 합니다."
+                    "inbound": "메일을 받을 수 있는 것은 {providers}뿐입니다. 선택한 제공자의 플러그인을 설정 → 플러그인에서 활성화하고 구성해야 합니다.",
+                    "both": "메일을 보내고 받을 수 있는 것은 {providers}뿐입니다. 선택한 제공자의 플러그인을 설정 → 플러그인에서 활성화하고 구성해야 합니다."
                 },
                 "address": "이메일 주소",
                 "addressPlaceholder": "agents@your-domain.com",
