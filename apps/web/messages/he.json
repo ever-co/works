@@ -6420,6 +6420,10 @@
                     "noBillingAccount": "עדיין אין חשבון חיוב לניהול.",
                     "methodGone": "אמצעי התשלום הזה כבר לא זמין.",
                     "lastMethod": "יש להוסיף אמצעי תשלום אחר לפני הסרת האחרון בתוכנית בתשלום."
+                },
+                "noAnswer": {
+                    "nothingChanged": "מערכת החיוב אינה זמינה כרגע. שום דבר לא השתנה. נסה שוב בעוד כמה דקות.",
+                    "mayHaveChanged": "מערכת החיוב לא הגיבה בזמן. ייתכן שהשינוי בוצע בכל זאת, לכן בדוק את דף החיוב לפני שתנסה שוב."
                 }
             },
             "usage": {
@@ -9742,6 +9746,8 @@
                 "deleteDataRepositoryDescription": "הסר את מאגר נתוני ה-JSON מ-GitHub",
                 "deleteMarkdownRepository": "מחק מאגר Markdown",
                 "deleteMarkdownRepositoryDescription": "הסר את מאגר ה-Markdown המכיל את ה-README",
+                "deleteDataAndMarkdownRepository": "מחק מאגר נתונים ו-Markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "הסר מ-GitHub את המאגר האחד שמכיל גם את נתוני ה-JSON וגם את ה-README",
                 "deleteWebsiteRepository": "מחק את מאגר ה-Work",
                 "deleteWebsiteRepositoryDescription": "הסר את מאגר ה-Work שנפרס",
                 "deleteAppWorkloadsNote": "האפליקציה נעצרת ומוסרת מתוך {target}. הנתונים השמורים נשארים, אלא אם תבחר אחרת.",
@@ -15902,6 +15908,7 @@
             "deleteKeptRepositories": "{count, plural, one {אי אפשר לאשר שהמאגר {names} שייך רק ל-Work הזה, ולכן הוא נשאר ב-GitHub, ושם אפשר למחוק אותו.} two {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים ב-GitHub, ושם אפשר למחוק אותם.} other {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים ב-GitHub, ושם אפשר למחוק אותם.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {שמרנו את המאגר {names} כי Work אחר משתמש בו.} two {שמרנו את המאגרים {names} כי Work אחר משתמש בהם.} other {שמרנו את המאגרים {names} כי Work אחר משתמש בהם.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {אי אפשר לאשר שהמאגר {names} שייך רק ל-Work הזה, ולכן הוא נשאר בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותו.} two {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותם.} other {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותם.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {לא הצלחנו לאשר שהמאגר {names} נמחק מ-GitHub, ולכן ייתכן שהוא עדיין שם.} two {לא הצלחנו לאשר שהמאגרים {names} נמחקו מ-GitHub, ולכן ייתכן שהם עדיין שם.} other {לא הצלחנו לאשר שהמאגרים {names} נמחקו מ-GitHub, ולכן ייתכן שהם עדיין שם.}}",
             "deleteFailed": "נכשל במחיקת ה-Work",
             "fetchFailed": "נכשל בקבלת Works",
             "organization": {

@@ -1,10 +1,12 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+
+const page = vi.hoisted(() => ({ locale: 'en' }));
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: { title?: string }) =>
         key === 'clone.copyOf' ? `Copy of ${values?.title}` : key,
-    useLocale: () => 'en',
+    useLocale: () => page.locale,
 }));
 
 const routerPushMock = vi.fn();
@@ -228,6 +230,44 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
                 outstandingIdeasCap: 20,
             }),
         );
+    });
+
+    describe('the cap for open Ideas on a German page', () => {
+        beforeEach(() => {
+            page.locale = 'de';
+            updateMock.mockReset();
+            updateMock.mockResolvedValue(mkMission());
+        });
+        afterEach(() => {
+            page.locale = 'en';
+        });
+
+        const typeCapAndSave = (value: string) => {
+            render(
+                <MissionDetailClient mission={mkMission({ outstandingIdeasCap: 5 })} ideas={[]} />,
+            );
+            const cap = screen.getByLabelText('fields.outstandingCap');
+            fireEvent.change(cap, { target: { value } });
+            fireEvent.click(screen.getByText('actions.saveSettings'));
+            return cap;
+        };
+
+        it.each([
+            ['1.000', 1000],
+            ['250', 250],
+            ['0', 0],
+            ['-1', -1],
+        ])('saves %s as %s', (typed, cap) => {
+            typeCapAndSave(typed);
+            const saved = expect.objectContaining({ outstandingIdeasCap: cap });
+            expect(updateMock).toHaveBeenCalledWith('m1', saved);
+        });
+
+        it.each(['1,5', ''])('saves nothing for "%s" and leaves it in the field', (typed) => {
+            const cap = typeCapAndSave(typed);
+            expect(updateMock).not.toHaveBeenCalled();
+            expect(cap).toHaveDisplayValue(typed);
+        });
     });
 
     it('Ideas list renders one IdeaCard per child Idea + the per-section count', () => {

@@ -23,7 +23,7 @@ import {
 } from '../entities/environment.entity';
 import { Agent } from '../entities/agent.entity';
 import { EnvironmentRepository } from './environment.repository';
-import { slugifyText } from '../utils/text.utils';
+import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 
 /**
@@ -324,7 +324,7 @@ export class EnvironmentsService {
     /**
      * `name` → `slug`, capped at the column width. `environments.slug`
      * is `varchar(80)` while `name` accepts 120 characters, and
-     * `slugifyText` does not truncate — an over-long slug would reach
+     * `slugifyOrHash` does not truncate — an over-long slug would reach
      * Postgres as an unmapped 22001 (500) instead of a clean conflict
      * check, so the cap happens BEFORE any uniqueness lookup.
      */
@@ -343,8 +343,10 @@ export class EnvironmentsService {
     }
 
     private deriveSlug(name: string): string {
-        const slug = slugifyText(name).slice(0, ENVIRONMENT_SLUG_MAX_LENGTH).replace(/-+$/, '');
-        if (!slug || !/[a-z0-9]/i.test(slug)) {
+        const slug = slugifyOrHash(name, 'environment')
+            .slice(0, ENVIRONMENT_SLUG_MAX_LENGTH)
+            .replace(/-+$/, '');
+        if (!hasLetterOrDigit(name) || !/[a-z0-9]/.test(slug)) {
             throw new BadRequestException(
                 'Environment name must contain at least one alphanumeric character.',
             );

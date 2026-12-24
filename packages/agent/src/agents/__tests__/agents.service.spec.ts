@@ -21,6 +21,8 @@ import {
  *
  * NOT run by /loop — operator runs full suite later.
  */
+const HASH_SLUG = /^agent-[0-9a-f]{10}$/;
+
 /**
  * Stand-in for the tx-scoped EntityManager `AgentRepository.withTransaction`
  * hands its callback. Assertions match on it to prove the targets write and
@@ -162,6 +164,22 @@ describe('AgentsService', () => {
             ).rejects.toThrow(BadRequestException);
         });
 
+        it.each(['メモ', 'Мой помощник', 'مساعد', '新しい メモ'])(
+            'gives "%s" a slug of its own',
+            async (name) => {
+                agents.findByUserIdAndSlug.mockResolvedValue(null);
+                agents.create.mockImplementation(async (a: Partial<Agent>) => makeAgent(a));
+
+                await svc.create('u1', { scope: AgentScope.TENANT, name });
+                await svc.create('u1', { scope: AgentScope.TENANT, name: `${name}ー` });
+
+                const [first, second] = agents.create.mock.calls.map(([agent]) => agent);
+                expect(first).toMatchObject({ name, slug: expect.stringMatching(HASH_SLUG) });
+                expect(second.slug).toMatch(HASH_SLUG);
+                expect(second.slug).not.toBe(first.slug);
+            },
+        );
+
         it('rejects duplicate slug in same scope', async () => {
             agents.findByUserIdAndSlug.mockResolvedValueOnce(makeAgent());
             await expect(
@@ -249,6 +267,32 @@ describe('AgentsService', () => {
                 }),
             ).rejects.toThrow(BadRequestException);
             expect(agents.create).not.toHaveBeenCalled();
+        });
+
+        it('takes a new name in another alphabet', async () => {
+            agents.findByIdAndUser.mockResolvedValueOnce(makeAgent());
+            agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
+            agents.findById.mockResolvedValueOnce(makeAgent({ name: 'メモ' }));
+
+            await svc.update('u1', 'a1', { name: 'メモ' });
+
+            expect(agents.updateById).toHaveBeenCalledWith(
+                'a1',
+                expect.objectContaining({ name: 'メモ', slug: expect.stringMatching(HASH_SLUG) }),
+            );
+        });
+
+        it('keeps the slug of an imported Agent when its settings are saved', async () => {
+            const imported = makeAgent({ name: 'メモ', slug: 'memo' });
+            agents.findByIdAndUser.mockResolvedValueOnce(imported);
+            agents.findByUserIdAndSlug.mockResolvedValue(makeAgent({ id: 'another' }));
+            agents.findById.mockResolvedValueOnce(imported);
+
+            await svc.update('u1', 'a1', { name: 'メモ', title: 'Notes' });
+
+            const [, patch] = agents.updateById.mock.calls[0];
+            expect(patch).toMatchObject({ title: 'Notes' });
+            expect(patch).not.toHaveProperty('slug');
         });
 
         it('rejects invalid cadence on update', async () => {

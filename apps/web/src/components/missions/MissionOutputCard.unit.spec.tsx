@@ -9,7 +9,10 @@ import type { Mission } from '@/lib/api/missions';
  * isolation is off.
  */
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
+    useLocale: () => page.locale,
     useTranslations: () => (key: string) => key,
 }));
 
@@ -47,6 +50,7 @@ function mission(overrides: Partial<Mission> = {}): Mission {
 }
 
 beforeEach(() => {
+    page.locale = 'en';
     vi.clearAllMocks();
     // `clearAllMocks` keeps queued `mockResolvedValueOnce` answers: one a test left unused would
     // answer the next test's save instead of that test's own. Drop them here.
@@ -84,6 +88,48 @@ describe('MissionOutputCard (APW-08 T36)', () => {
             expect.objectContaining({ outputMode: 'tasks' }),
         );
         expect(toastSuccess).toHaveBeenCalledWith('saved');
+    });
+
+    it('shows a number outside the limits as the nearest one inside before it is saved', () => {
+        render(
+            <MissionOutputCard
+                mission={mission({ outputMode: 'tasks' })}
+                hasTaskWork
+                onMissionChange={vi.fn()}
+            />,
+        );
+        const openCap = screen.getByTestId('mission-output-open-cap');
+        fireEvent.change(openCap, { target: { value: '25' } });
+        expect(openCap).toHaveDisplayValue('25');
+        fireEvent.blur(openCap);
+        expect(openCap).toHaveDisplayValue('10');
+        expect(updateMissionAction).not.toHaveBeenCalled();
+    });
+
+    it('saves nothing while a limit is 1,5, unless its field is not shown', async () => {
+        page.locale = 'de';
+        render(
+            <MissionOutputCard
+                mission={mission({ outputMode: 'tasks' })}
+                hasTaskWork
+                onMissionChange={vi.fn()}
+            />,
+        );
+        fireEvent.change(screen.getByTestId('mission-output-open-cap'), {
+            target: { value: '1,5' },
+        });
+        fireEvent.click(screen.getByTestId('mission-output-save'));
+        expect(updateMissionAction).not.toHaveBeenCalled();
+        expect(toastError).toHaveBeenCalledWith('invalidNumbers');
+
+        fireEvent.click(screen.getByTestId('mission-output-ideas'));
+        fireEvent.click(screen.getByTestId('mission-output-save'));
+        await waitFor(() =>
+            expect(updateMissionAction).toHaveBeenCalledWith('m1', {
+                outputMode: 'ideas',
+                taskOutput: { tasksPerTick: 1, openTasksCap: 3 },
+            }),
+        );
     });
 
     it('with no App or Repository Work attached, says what to attach — before saving, and after the API warns', async () => {

@@ -6420,6 +6420,10 @@
                     "noBillingAccount": "لا يوجد حساب فوترة لإدارته بعد.",
                     "methodGone": "لم تعد طريقة الدفع هذه متاحة.",
                     "lastMethod": "أضف طريقة دفع أخرى قبل إزالة الطريقة الأخيرة في خطة مدفوعة."
+                },
+                "noAnswer": {
+                    "nothingChanged": "الفوترة غير متاحة حاليًا. لم يتغير أي شيء. حاول مرة أخرى بعد بضع دقائق.",
+                    "mayHaveChanged": "لم تستجب خدمة الفوترة في الوقت المحدد. ربما تم تنفيذ التغيير رغم ذلك، لذا تحقق من صفحة الفوترة قبل أن تحاول مرة أخرى."
                 }
             },
             "usage": {
@@ -8116,11 +8120,11 @@
                 "activity": "النشاط",
                 "items": "العناصر",
                 "generator": "Worker",
-                "schedule": "جدولة",
-                "history": "سجل",
-                "comparisons": "مقارنات",
-                "plugins": "إضافات",
-                "deploy": "نشر",
+                "schedule": "الجدولة",
+                "history": "السجل",
+                "comparisons": "المقارنات",
+                "plugins": "الإضافات",
+                "deploy": "النشر",
                 "members": "الأعضاء",
                 "settings": "الإعدادات",
                 "kb": "Memory",
@@ -9742,6 +9746,8 @@
                 "deleteDataRepositoryDescription": "إزالة مستودع بيانات JSON من GitHub",
                 "deleteMarkdownRepository": "حذف مستودع Markdown",
                 "deleteMarkdownRepositoryDescription": "إزالة مستودع Markdown الذي يحتوي على README",
+                "deleteDataAndMarkdownRepository": "حذف مستودع البيانات وMarkdown",
+                "deleteDataAndMarkdownRepositoryDescription": "إزالة مستودع GitHub الواحد الذي يحتوي على بيانات JSON وREADME",
                 "deleteWebsiteRepository": "حذف مستودع الـ Work",
                 "deleteWebsiteRepositoryDescription": "إزالة مستودع الـ Work المنشور",
                 "deleteAppWorkloadsNote": "يتم إيقاف التطبيق وإزالته من {target}. تبقى البيانات المخزّنة ما لم تختر غير ذلك.",
@@ -9763,7 +9769,7 @@
                 "deleteAppPreviewUnavailable": "تعذّر التحقق الآن مما يعمل حاليًا. إذا تعذّر بدء إزالة التطبيق، فلن يُحذف أي شيء. وإذا بدأت الإزالة لكنها فشلت، فسيُحذف الـ Work رغم ذلك وقد يستمر التطبيق في العمل.",
                 "deleteAppPreviewNothingDeployed": "لم يُنشر أي شيء، لذا لا يوجد ما يُزال من أي مجموعة.",
                 "deleteAppPreviewDeleting": "هناك عملية حذف جارية بالفعل. يؤدي الحذف مرة أخرى إلى إعادة التحقق منها.",
-                "deleteAppPreviewDeployInProgress": "توجد عملية نشر جارية. ألغِها من تبويب «نشر» أو انتظر حتى تنتهي قبل الحذف.",
+                "deleteAppPreviewDeployInProgress": "توجد عملية نشر جارية. ألغِها من تبويب «النشر» أو انتظر حتى تنتهي قبل الحذف.",
                 "deleteAppPreviewRemoves": "يُزال من {target}",
                 "deleteAppPreviewKeeps": "يبقى ما لم تحذف البيانات المخزّنة أيضًا",
                 "deleteAppPreviewDestroysWithData": "يُحذف أيضًا مع بياناته",
@@ -12837,7 +12843,7 @@
                     },
                     "your-cluster": {
                         "title": "مجموعتك (cluster)",
-                        "description": "شغّله على مجموعة Kubernetes الخاصة بك. ستضيف الاتصال في علامة تبويب «نشر»."
+                        "description": "شغّله على مجموعة Kubernetes الخاصة بك. ستضيف الاتصال في علامة تبويب «النشر»."
                     },
                     "ever-works-apps": {
                         "title": "Ever Works Apps",
@@ -15823,7 +15829,7 @@
             "settings": "الإعدادات",
             "deploy": "النشر",
             "members": "الأعضاء",
-            "history": "التاريخ",
+            "history": "السجل",
             "comparisons": "المقارنات",
             "plugins": "الإضافات",
             "templates": "القوالب",
@@ -15902,6 +15908,7 @@
             "deleteKeptRepositories": "{count, plural, zero {لا يمكننا تأكيد أن المستودعات {names} تخص هذا الـ Work وحده، لذا تبقى على GitHub حيث يمكنك حذفها بنفسك.} one {لا يمكننا تأكيد أن المستودع {names} يخص هذا الـ Work وحده، لذا يبقى على GitHub حيث يمكنك حذفه بنفسك.} two {لا يمكننا تأكيد أن المستودعين {names} يخصان هذا الـ Work وحده، لذا يبقيان على GitHub حيث يمكنك حذفهما بنفسك.} few {لا يمكننا تأكيد أن المستودعات {names} تخص هذا الـ Work وحده، لذا تبقى على GitHub حيث يمكنك حذفها بنفسك.} many {لا يمكننا تأكيد أن المستودعات {names} تخص هذا الـ Work وحده، لذا تبقى على GitHub حيث يمكنك حذفها بنفسك.} other {لا يمكننا تأكيد أن المستودعات {names} تخص هذا الـ Work وحده، لذا تبقى على GitHub حيث يمكنك حذفها بنفسك.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, zero {احتفظنا بالمستودعات {names} لأن Work آخر يستخدمها.} one {احتفظنا بالمستودع {names} لأن Work آخر يستخدمه.} two {احتفظنا بالمستودعين {names} لأن Work آخر يستخدمهما.} few {احتفظنا بالمستودعات {names} لأن Work آخر يستخدمها.} many {احتفظنا بالمستودعات {names} لأن Work آخر يستخدمها.} other {احتفظنا بالمستودعات {names} لأن Work آخر يستخدمها.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, zero {لا يمكننا تأكيد أن المستودعات {names} تخص هذا الـ Work وحده، لذا تبقى في مؤسسة Ever Works على GitHub. اتصل بالدعم لإزالتها.} one {لا يمكننا تأكيد أن المستودع {names} يخص هذا الـ Work وحده، لذا يبقى في مؤسسة Ever Works على GitHub. اتصل بالدعم لإزالته.} two {لا يمكننا تأكيد أن المستودعين {names} يخصان هذا الـ Work وحده، لذا يبقيان في مؤسسة Ever Works على GitHub. اتصل بالدعم لإزالتهما.} few {لا يمكننا تأكيد أن المستودعات {names} تخص هذا الـ Work وحده، لذا تبقى في مؤسسة Ever Works على GitHub. اتصل بالدعم لإزالتها.} many {لا يمكننا تأكيد أن المستودعات {names} تخص هذا الـ Work وحده، لذا تبقى في مؤسسة Ever Works على GitHub. اتصل بالدعم لإزالتها.} other {لا يمكننا تأكيد أن المستودعات {names} تخص هذا الـ Work وحده، لذا تبقى في مؤسسة Ever Works على GitHub. اتصل بالدعم لإزالتها.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, zero {لا يمكننا تأكيد حذف المستودعات {names} من GitHub، لذا قد تكون لا تزال موجودة.} one {لا يمكننا تأكيد حذف المستودع {names} من GitHub، لذا قد يكون لا يزال موجودًا.} two {لا يمكننا تأكيد حذف المستودعين {names} من GitHub، لذا قد يكونان لا يزالان موجودين.} few {لا يمكننا تأكيد حذف المستودعات {names} من GitHub، لذا قد تكون لا تزال موجودة.} many {لا يمكننا تأكيد حذف المستودعات {names} من GitHub، لذا قد تكون لا تزال موجودة.} other {لا يمكننا تأكيد حذف المستودعات {names} من GitHub، لذا قد تكون لا تزال موجودة.}}",
             "deleteFailed": "فشل في حذف الـ Work",
             "fetchFailed": "فشل في جلب الـ Works",
             "organization": {

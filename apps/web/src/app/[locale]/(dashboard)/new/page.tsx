@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { NewPageClient } from '@/components/new';
@@ -16,12 +15,8 @@ import {
     blueprintHandoffFormHref,
     readEnabledBlueprintHandoff,
 } from '@/lib/works/blueprint-handoff.shared';
-import {
-    BROWSER_WORKSPACE_SCOPE_HEADER,
-    buildWorkspaceHref,
-    parseWorkspaceSelector,
-    type WorkspaceScope,
-} from '@/lib/workspace-scope';
+import { currentWorkspace } from '@/lib/current-workspace';
+import { buildWorkspaceHref } from '@/lib/workspace-scope';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.newPage');
@@ -85,15 +80,6 @@ type SearchParams = Promise<{
     install?: string | string[];
     ever_org?: string | string[];
 }>;
-
-/** The workspace the visitor is in, as the proxy read it from the address. */
-async function currentWorkspace(): Promise<WorkspaceScope> {
-    try {
-        return parseWorkspaceSelector((await headers()).get(BROWSER_WORKSPACE_SCOPE_HEADER));
-    } catch {
-        return { kind: 'personal' };
-    }
-}
 
 export default async function NewPage({ searchParams }: { searchParams: SearchParams }) {
     const params = await searchParams;

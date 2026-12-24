@@ -39,8 +39,11 @@ vi.mock('@/lib/api/server-api', () => {
         constructor(
             message: string,
             readonly statusCode: number,
+            readonly code?: string,
+            readonly details?: Record<string, unknown>,
+            options?: ErrorOptions,
         ) {
-            super(message);
+            super(message, options);
         }
     }
     return { ApiResponseError };
@@ -49,6 +52,7 @@ vi.mock('@/lib/api/credits', () => ({ subscriptionsAPI: { changePlan } }));
 vi.mock('@/lib/api/billing', () => ({ billingAPI: billing }));
 
 import { ApiResponseError } from '@/lib/api/server-api';
+import { NoAnswerError } from '@/lib/no-answer-error';
 import * as actions from './billing';
 
 const BILLING = 'dashboard.settings.billing';
@@ -141,6 +145,14 @@ const ACTIONS = [
     },
 ];
 
+/** Actions that only open a page of the payment provider. */
+const OPENS_A_PAGE = new Set([
+    'startCreditCheckoutAction',
+    'startPlanCheckoutAction',
+    'openBillingPortalAction',
+    'startPaymentMethodSetupAction',
+]);
+
 const REFUSALS = ACTIONS.flatMap(({ name, api, run, reasons }) =>
     Object.entries(reasons).map(([status, reason]) => ({
         name,
@@ -179,6 +191,67 @@ describe('a failed billing action', () => {
             expect((await run()).error).toBe(text);
 
             api.mockRejectedValue(new TypeError('fetch failed'));
+            expect((await run()).error).toBe(text);
+        },
+    );
+
+    it.each(ACTIONS)(
+        '$name does not blame the account when the payment provider did not answer',
+        async ({ name, api, run }) => {
+            api.mockRejectedValue(
+                new ApiResponseError('Payment method not found', 409, 'billing_provider_no_answer'),
+            );
+
+            const text = OPENS_A_PAGE.has(name) ? 'nothingChanged' : 'mayHaveChanged';
+            expect((await run()).error).toBe(rawText('de', `${BILLING}.noAnswer.${text}`));
+        },
+    );
+
+    it.each(ACTIONS)(
+        '$name says so too when the lost connection comes as an unexpected error of the API',
+        async ({ name, api, run }) => {
+            const code = 'billing_provider_no_answer';
+            const cause = new ApiResponseError('Internal server error', 500, code);
+            const text500 = 'Auf dem Server ist ein Fehler aufgetreten.';
+            api.mockRejectedValue(new ApiResponseError(text500, 500, code, undefined, { cause }));
+
+            const text = OPENS_A_PAGE.has(name) ? 'nothingChanged' : 'mayHaveChanged';
+            expect((await run()).error).toBe(rawText('de', `${BILLING}.noAnswer.${text}`));
+        },
+    );
+
+    it.each([
+        ['billing_provider_refused', 409, 'currentPlan.cancelError'],
+        ['billing_provider_error', 409, 'currentPlan.cancelError'],
+        ['billing_not_configured', 503, 'refusals.cardPaymentsOff'],
+        ['subscription_ended', 409, 'refusals.alreadyEnded'],
+        ['no_active_subscription', 409, 'refusals.nothingToCancel'],
+    ])('reads the reason from the code %s first', async (code, status, text) => {
+        billing.cancelSubscription.mockRejectedValue(
+            new ApiResponseError('internal detail', status, code),
+        );
+
+        const result = await actions.cancelSubscriptionAction();
+
+        expect(result.error).toBe(rawText('de', `${BILLING}.${text}`));
+    });
+
+    it('says that the change may be there when the API itself did not answer', async () => {
+        const text = 'Der Server hat nicht geantwortet.';
+        billing.setSeats.mockRejectedValue(new NoAnswerError(text, new TypeError('fetch failed')));
+
+        expect((await actions.updateSeatsAction(2)).error).toBe(text);
+    });
+
+    it.each(ACTIONS)(
+        '$name does not say that card payments are off when a gateway gave no reason',
+        async ({ api, run }) => {
+            const text = 'Der Server hat nicht geantwortet.';
+            const answer = new ApiResponseError('Service Unavailable', 503);
+            api.mockRejectedValue(
+                new ApiResponseError(text, 503, undefined, undefined, { cause: answer }),
+            );
+
             expect((await run()).error).toBe(text);
         },
     );
