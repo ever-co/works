@@ -118,6 +118,14 @@ const FIELDS = [
         sent: (number: number) => [number],
         refused: [...NO_WHOLE_NUMBER, ''],
     },
+    {
+        name: 'the seats of a new plan',
+        input: 'billing-plan-seats-input-pro',
+        save: 'billing-plan-upgrade-pro',
+        action: actions.startPlanCheckoutAction,
+        sent: (number: number) => ['pro', { seats: number }],
+        refused: NO_WHOLE_NUMBER,
+    },
 ];
 
 describe.each(FIELDS)('$name', ({ input, save, action, sent, refused }) => {
@@ -148,5 +156,19 @@ describe.each(FIELDS)('$name', ({ input, save, action, sent, refused }) => {
         await waitFor(() => expect(toastError).toHaveBeenCalled());
         expect(field(input)).toHaveValue(text);
         expect(action).not.toHaveBeenCalled();
+    });
+});
+
+describe('an empty field for the seats of a new plan', () => {
+    it('buys the seats the plan includes', async () => {
+        vi.clearAllMocks();
+        actions.startPlanCheckoutAction.mockResolvedValue({ success: false, error: 'demo' });
+        renderPage();
+        type('billing-plan-seats-input-pro', '20');
+        type('billing-plan-seats-input-pro', '');
+        press('billing-plan-upgrade-pro');
+        await waitFor(() =>
+            expect(actions.startPlanCheckoutAction).toHaveBeenCalledWith('pro', {}),
+        );
     });
 });
