@@ -5430,7 +5430,7 @@
                     "missionDefaultOutstandingCap": "Domyślny limit oczekujących Pomysłów na Misję (-1 = bez limitu)",
                     "maxAutoRetries": "Maks. liczba ponowień (0–5)",
                     "backoffSeconds": "Początkowe opóźnienie (sekundy, 10–3600)",
-                    "exponentialBackoffFactor": "Mnożnik opóźnienia (1.0–4.0)",
+                    "exponentialBackoffFactor": "Mnożnik opóźnienia (1,0–4,0)",
                     "accountWideCapEnabled": "Ustaw miesięczny limit",
                     "accountWideMonthlyCap": "Miesięczny limit wydatków (USD)",
                     "accountWideAllowOverage": "Zezwalaj na przekroczenie limitu (z ostrzeżeniem)"
@@ -6437,7 +6437,7 @@
                     "todaySpend": "Wydatki dzisiaj ({day} UTC)",
                     "trippedOn": "Ostatnio przekroczony",
                     "inputLabel": "Dzienny pułap dla całego Fleet (USD)",
-                    "inputPlaceholder": "np. 25.00, zostaw puste, aby nie ustawiać pułapu",
+                    "inputPlaceholder": "np. 25,00, zostaw puste, aby nie ustawiać pułapu",
                     "hint": "Pełne centy, maksymalnie {max} dziennie. Puste pole usuwa Twoją wartość i przywraca wartość domyślną wdrożenia.",
                     "save": "Zapisz",
                     "clear": "Wyczyść",

@@ -5430,7 +5430,7 @@
                     "missionDefaultOutstandingCap": "Standaardlimiet voor openstaande Ideeën per Missie (-1 = onbeperkt)",
                     "maxAutoRetries": "Max. aantal nieuwe pogingen (0–5)",
                     "backoffSeconds": "Eerste wachttijd (seconden, 10–3600)",
-                    "exponentialBackoffFactor": "Wachttijdfactor (1.0–4.0)",
+                    "exponentialBackoffFactor": "Wachttijdfactor (1,0–4,0)",
                     "accountWideCapEnabled": "Een maandlimiet instellen",
                     "accountWideMonthlyCap": "Maandelijkse uitgavenlimiet (USD)",
                     "accountWideAllowOverage": "Overschrijding van de limiet toestaan (met waarschuwing)"
@@ -6437,7 +6437,7 @@
                     "todaySpend": "Uitgaven vandaag ({day} UTC)",
                     "trippedOn": "Laatst overschreden",
                     "inputLabel": "Plafond per dag voor de hele Fleet (USD)",
-                    "inputPlaceholder": "bijv. 25.00, laat leeg voor geen plafond",
+                    "inputPlaceholder": "bijv. 25,00, laat leeg voor geen plafond",
                     "hint": "Hele centen, maximaal {max} per dag. Leeg wist je waarde en valt terug op de standaard van de installatie.",
                     "save": "Opslaan",
                     "clear": "Wissen",

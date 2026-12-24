@@ -5430,7 +5430,7 @@
                     "missionDefaultOutstandingCap": "Giới hạn Ý tưởng chờ xử lý mặc định cho mỗi Sứ mệnh (-1 = không giới hạn)",
                     "maxAutoRetries": "Số lần thử lại tối đa (0–5)",
                     "backoffSeconds": "Thời gian chờ ban đầu (giây, 10–3600)",
-                    "exponentialBackoffFactor": "Hệ số thời gian chờ (1.0–4.0)",
+                    "exponentialBackoffFactor": "Hệ số thời gian chờ (1,0–4,0)",
                     "accountWideCapEnabled": "Đặt hạn mức hằng tháng",
                     "accountWideMonthlyCap": "Hạn mức chi tiêu hằng tháng (USD)",
                     "accountWideAllowOverage": "Cho phép vượt hạn mức (kèm cảnh báo)"
@@ -6437,7 +6437,7 @@
                     "todaySpend": "Chi tiêu hôm nay ({day} UTC)",
                     "trippedOn": "Lần kích hoạt gần nhất",
                     "inputLabel": "Mức trần mỗi ngày cho toàn Fleet (USD)",
-                    "inputPlaceholder": "vd. 25.00, để trống nếu không đặt mức trần",
+                    "inputPlaceholder": "vd. 25,00, để trống nếu không đặt mức trần",
                     "hint": "Tính đến từng cent, tối đa {max} mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
                     "save": "Lưu",
                     "clear": "Xóa",

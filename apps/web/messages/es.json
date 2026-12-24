@@ -5671,7 +5671,7 @@
                     "missionDefaultOutstandingCap": "Límite predeterminado de Ideas pendientes por Misión (-1 = ilimitado)",
                     "maxAutoRetries": "Máximo de reintentos (0–5)",
                     "backoffSeconds": "Espera inicial (segundos, 10–3600)",
-                    "exponentialBackoffFactor": "Factor de espera (1.0–4.0)",
+                    "exponentialBackoffFactor": "Factor de espera (1,0–4,0)",
                     "accountWideCapEnabled": "Establecer un límite mensual",
                     "accountWideMonthlyCap": "Límite de gasto mensual (USD)",
                     "accountWideAllowOverage": "Permitir superar el límite (con aviso)"
@@ -6678,7 +6678,7 @@
                     "todaySpend": "Gasto de hoy ({day} UTC)",
                     "trippedOn": "Última activación",
                     "inputLabel": "Límite diario para toda la Fleet (USD)",
-                    "inputPlaceholder": "p. ej. 25.00; déjalo vacío para no tener límite",
+                    "inputPlaceholder": "p. ej. 25,00; déjalo vacío para no tener límite",
                     "hint": "Centavos enteros, como máximo {max} al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado del despliegue.",
                     "save": "Guardar",
                     "clear": "Borrar",

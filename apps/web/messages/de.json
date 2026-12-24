@@ -5671,7 +5671,7 @@
                     "missionDefaultOutstandingCap": "Standard-Obergrenze offener Ideen pro Mission (-1 = unbegrenzt)",
                     "maxAutoRetries": "Max. Wiederholungen (0–5)",
                     "backoffSeconds": "Anfängliche Wartezeit (Sekunden, 10–3600)",
-                    "exponentialBackoffFactor": "Wartezeit-Faktor (1.0–4.0)",
+                    "exponentialBackoffFactor": "Wartezeit-Faktor (1,0–4,0)",
                     "accountWideCapEnabled": "Monatliche Obergrenze festlegen",
                     "accountWideMonthlyCap": "Monatliche Ausgabenobergrenze (USD)",
                     "accountWideAllowOverage": "Überziehung über die Obergrenze hinaus erlauben (mit Warnung)"
@@ -6678,7 +6678,7 @@
                     "todaySpend": "Ausgaben heute ({day} UTC)",
                     "trippedOn": "Zuletzt ausgelöst",
                     "inputLabel": "Fleet-weite Obergrenze pro Tag (USD)",
-                    "inputPlaceholder": "z. B. 25.00, leer lassen für keine Obergrenze",
+                    "inputPlaceholder": "z. B. 25,00, leer lassen für keine Obergrenze",
                     "hint": "Ganze Cent, höchstens {max} pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Bereitstellung zurück.",
                     "save": "Speichern",
                     "clear": "Löschen",

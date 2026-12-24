@@ -5430,7 +5430,7 @@
                     "missionDefaultOutstandingCap": "Misyon başına varsayılan açık Fikir limiti (-1 = sınırsız)",
                     "maxAutoRetries": "En fazla yeniden deneme (0–5)",
                     "backoffSeconds": "İlk geri çekilme süresi (saniye, 10–3600)",
-                    "exponentialBackoffFactor": "Geri çekilme çarpanı (1.0–4.0)",
+                    "exponentialBackoffFactor": "Geri çekilme çarpanı (1,0–4,0)",
                     "accountWideCapEnabled": "Aylık limit belirle",
                     "accountWideMonthlyCap": "Aylık harcama limiti (USD)",
                     "accountWideAllowOverage": "Limitin aşılmasına izin ver (uyarıyla)"
@@ -6437,7 +6437,7 @@
                     "todaySpend": "Bugünkü harcama ({day} UTC)",
                     "trippedOn": "Son tetiklenme",
                     "inputLabel": "Filo genelinde günlük tavan (USD)",
-                    "inputPlaceholder": "örn. 25.00; tavan istemiyorsanız boş bırakın",
+                    "inputPlaceholder": "örn. 25,00; tavan istemiyorsanız boş bırakın",
                     "hint": "Tam sent, günde en fazla {max}. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
                     "save": "Kaydet",
                     "clear": "Temizle",

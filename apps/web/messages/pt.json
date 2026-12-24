@@ -5430,7 +5430,7 @@
                     "missionDefaultOutstandingCap": "Limite padrão de Ideias pendentes por Missão (-1 = ilimitado)",
                     "maxAutoRetries": "Máximo de novas tentativas (0–5)",
                     "backoffSeconds": "Espera inicial (segundos, 10–3600)",
-                    "exponentialBackoffFactor": "Fator de espera (1.0–4.0)",
+                    "exponentialBackoffFactor": "Fator de espera (1,0–4,0)",
                     "accountWideCapEnabled": "Definir um limite mensal",
                     "accountWideMonthlyCap": "Limite de gasto mensal (USD)",
                     "accountWideAllowOverage": "Permitir excedente além do limite (com aviso)"
@@ -6437,7 +6437,7 @@
                     "todaySpend": "Gasto hoje ({day} UTC)",
                     "trippedOn": "Último acionamento",
                     "inputLabel": "Teto diário para todo o Fleet (USD)",
-                    "inputPlaceholder": "ex.: 25.00 (deixe vazio para não ter teto)",
+                    "inputPlaceholder": "ex.: 25,00 (deixe vazio para não ter teto)",
                     "hint": "Centavos inteiros, no máximo {max} por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
                     "save": "Salvar",
                     "clear": "Limpar",
