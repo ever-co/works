@@ -149,6 +149,9 @@ const TERMINAL_TASK_STATUSES: TaskStatus[] = [TaskStatus.DONE, TaskStatus.CANCEL
 /** Run statuses after which nothing is running for a Task (stall ordering). */
 const FINISHED_RUN_STATUSES = ['completed', 'failed', 'cancelled'];
 
+/** How long a kept branch waits for its next look. An hour under a week, so a cron a little early still counts. */
+const BRANCH_CLEANUP_RECHECK_MS = (7 * 24 - 1) * 60 * 60 * 1000;
+
 /** A Task's title and description as PostgreSQL stores them: without the NUL character. */
 function withStorableTexts(data: Partial<Task>): Partial<Task> {
     const storable = { ...data };
@@ -689,14 +692,19 @@ export class TaskRepository {
      *
      * Ordered by the clean-up's own last look, never looked at first: it
      * keeps every branch that holds unmerged commits, and without an order
-     * the same kept ones could take all the places every night. `startedAt`
-     * is when tonight's clean-up began, so none comes back the same night.
+     * the same kept ones could take all the places every night.
+     *
+     * A Task it has looked at comes back the next night only when it was
+     * changed since, or when that look failed. Otherwise a week is soon
+     * enough: every look costs several provider calls. `startedAt` is when
+     * tonight's clean-up began, so none comes back within the same night.
      */
     async findBranchCleanupCandidates(
         staleDays: number,
         { startedAt = new Date(), limit = 200 }: { startedAt?: Date; limit?: number } = {},
     ): Promise<Task[]> {
         const cutoff = new Date(Date.now() - staleDays * 24 * 60 * 60 * 1000);
+        const recheckBefore = new Date(startedAt.getTime() - BRANCH_CLEANUP_RECHECK_MS);
         return this.repository
             .createQueryBuilder('task')
             .where('task.branchRef IS NOT NULL')
@@ -715,8 +723,11 @@ export class TaskRepository {
                 },
             )
             .andWhere(
-                '(task.branchCleanupCheckedAt IS NULL OR task.branchCleanupCheckedAt < :startedAt)',
-                { startedAt },
+                '(task.branchCleanupCheckedAt IS NULL OR (task.branchCleanupCheckedAt < :startedAt' +
+                    ' AND (task.branchCleanupCheckedAt < :recheckBefore' +
+                    ' OR task.branchCleanupFailedAt IS NOT NULL' +
+                    ' OR task.updatedAt > task.branchCleanupCheckedAt)))',
+                { startedAt, recheckBefore },
             )
             .orderBy('CASE WHEN task.branchCleanupCheckedAt IS NULL THEN 0 ELSE 1 END', 'ASC')
             .addOrderBy('task.branchCleanupCheckedAt', 'ASC')
@@ -733,7 +744,8 @@ export class TaskRepository {
      */
     async recordBranchCleanupCheck(
         taskId: string,
-        patch: Pick<Task, 'branchCleanupCheckedAt'> & Partial<Pick<Task, 'linkedPullRequests'>>,
+        patch: Pick<Task, 'branchCleanupCheckedAt' | 'branchCleanupFailedAt'> &
+            Partial<Pick<Task, 'linkedPullRequests'>>,
     ): Promise<void> {
         const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
         await this.repository

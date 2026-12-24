@@ -356,6 +356,13 @@ export class Task {
     @Column({ type: Date, nullable: true, select: false })
     branchCleanupCheckedAt?: Date | null;
 
+    /**
+     * When that look failed: the provider did not answer, or refused to delete a branch. The
+     * clean-up then comes back the next night instead of a week later. NULL = it did not fail.
+     */
+    @Column({ type: Date, nullable: true, select: false })
+    branchCleanupFailedAt?: Date | null;
+
     /** Bounded check summary for the pill tooltip (plain text names only). */
     @Column({ type: 'simple-json', nullable: true })
     prChecks?: Array<{

@@ -1012,6 +1012,7 @@ describe('TaskWorkspaceService discard reaches every repository the Task pushed'
         expect(d.tasks.updateById).not.toHaveBeenCalled();
         expect(d.tasks.recordBranchCleanupCheck).toHaveBeenCalledWith('task-1', {
             branchCleanupCheckedAt: expect.any(Date),
+            branchCleanupFailedAt: expect.any(Date),
             linkedPullRequests: [
                 expect.objectContaining({
                     repositoryId: 'ever-works/workspace',

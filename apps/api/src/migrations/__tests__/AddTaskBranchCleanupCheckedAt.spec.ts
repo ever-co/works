@@ -8,6 +8,7 @@ describe('AddTaskBranchCleanupCheckedAt1798550000000', () => {
     const down = () => migration.down(dataSource.createQueryRunner());
     const rows = () => dataSource.query(`SELECT * FROM "tasks" ORDER BY "id"`);
     const task = { id: 't1', title: 'Add prices', branchRef: 'task/t-1-add-prices' };
+    const migrated = { ...task, branchCleanupCheckedAt: null, branchCleanupFailedAt: null };
 
     beforeEach(async () => {
         dataSource = new DataSource({ type: 'better-sqlite3', database: ':memory:', entities: [] });
@@ -25,12 +26,12 @@ describe('AddTaskBranchCleanupCheckedAt1798550000000', () => {
     it('runs up, down and up again, and twice in a row, keeping the rows', async () => {
         await up();
         await up();
-        expect(await rows()).toEqual([{ ...task, branchCleanupCheckedAt: null }]);
+        expect(await rows()).toEqual([migrated]);
         await down();
         await down();
         expect(await rows()).toEqual([task]);
         await up();
-        expect(await rows()).toEqual([{ ...task, branchCleanupCheckedAt: null }]);
+        expect(await rows()).toEqual([migrated]);
     });
 
     it('keeps every row that points at a Task when the runner reverts it inside a transaction', async () => {

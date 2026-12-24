@@ -308,7 +308,7 @@ class Provider {
             expect(primary.has(BRANCH)).toBe(true);
         });
 
-        it('stays when nobody touched the Task for 14 days, and is looked at again the next night', async () => {
+        it('stays when nobody touched the Task for 14 days, and is looked at again a week later', async () => {
             const lastChanged = new Date(Date.now() - 30 * DAY);
             primary.commitTo(BRANCH);
             const task = await saveTask({ status: TaskStatus.IN_PROGRESS }, lastChanged);
@@ -318,7 +318,7 @@ class Provider {
             expect((await readTask(task)).updatedAt.getTime()).toBe(lastChanged.getTime());
 
             primary.merge(BRANCH);
-            await expect(sweep(1)).resolves.toEqual({ cleaned: 1 });
+            await expect(sweep(7)).resolves.toEqual({ cleaned: 1 });
             expect(primary.has(BRANCH)).toBe(false);
         });
     });
@@ -430,6 +430,19 @@ class Provider {
             await expect(sweepCall(0, { limit: 2 })).resolves.toMatchObject({ looked: 2 });
         });
 
+        it('leaves a kept branch alone for a week, unless its Task changes', async () => {
+            keepBranch();
+            const task = await saveTask({}, new Date(Date.now() - DAY));
+            await expect(sweepCall()).resolves.toMatchObject({ looked: 1 });
+
+            const callsOfOneLook = provider.calls;
+            await expect(sweepCall(1)).resolves.toMatchObject({ looked: 0 });
+            expect(provider.calls).toBe(callsOfOneLook);
+
+            await setLastChange(task, new Date(Date.now() + 60_000));
+            await expect(sweepCall(1)).resolves.toMatchObject({ looked: 1 });
+        });
+
     });
 
     it('never touches the branches of a Work that deletes them by hand', async () => {
@@ -476,7 +489,7 @@ class Provider {
         expect(afterFirstNight.linkedPullRequests).toEqual([entry]);
 
         mount.merge(BRANCH);
-        await expect(sweep(1)).resolves.toEqual({ cleaned: 1 });
+        await expect(sweep(7)).resolves.toEqual({ cleaned: 1 });
 
         expect(mount.has(BRANCH)).toBe(false);
         const afterSecondNight = await readTask(task);

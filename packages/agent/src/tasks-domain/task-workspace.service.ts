@@ -3232,7 +3232,7 @@ export class TaskWorkspaceService {
                         error instanceof Error ? error.message : String(error)
                     }`,
                 );
-                await this.recordBranchesKept(task).catch(() => undefined);
+                await this.recordBranchesKept(task, { hasFailed: true }).catch(() => undefined);
             }
         }
         if (cleaned > 0) this.logger.log(`branch GC cleaned ${cleaned} task branches`);
@@ -3247,29 +3247,35 @@ export class TaskWorkspaceService {
     private async discardFinishedBranches(task: Task): Promise<boolean> {
         const work = task.workId ? await this.works.findById(task.workId) : null;
         if (!work || work.taskBranchCleanup === 'manual') {
-            await this.recordBranchesKept(task);
+            await this.recordBranchesKept(task, { hasFailed: false });
             return false;
         }
         // EW-P2-4 — a repo-less (Project) Work has no branch to delete.
         const branchTarget = resolveTaskRepository(work);
         if (!branchTarget || !task.branchRef) {
-            await this.recordBranchesKept(task);
+            await this.recordBranchesKept(task, { hasFailed: false });
             return false;
         }
-        const isPrimaryGone = await this.discardFinishedBranch(task, {
-            owner: branchTarget.owner,
-            repo: branchTarget.repo,
-            branch: task.branchRef,
-            baseRef: work.taskIsolationBaseBranch?.trim() || null,
-            prNumber: task.prNumber ?? null,
-            gitOptions: { userId: task.userId, providerId: work.gitProvider, workId: work.id },
-        });
+        const failures: unknown[] = [];
+        const isPrimaryGone = await this.discardFinishedBranch(
+            task,
+            {
+                owner: branchTarget.owner,
+                repo: branchTarget.repo,
+                branch: task.branchRef,
+                baseRef: work.taskIsolationBaseBranch?.trim() || null,
+                prNumber: task.prNumber ?? null,
+                gitOptions: { userId: task.userId, providerId: work.gitProvider, workId: work.id },
+            },
+            failures,
+        );
         // Same reach as the interactive discard: without this, every
         // multi-repo Task leaks one branch per extra repository on
         // every remote, forever — the GC only ever saw the primary.
         const mounts = Array.isArray(task.linkedPullRequests) ? task.linkedPullRequests : [];
         const survivingMounts = await this.discardMountBranches(task, task.userId, mounts, {
             onlyFinished: true,
+            failures,
         });
         if (isPrimaryGone && survivingMounts.length === 0) {
             await this.tasks.updateById(task.id, {
@@ -3278,16 +3284,20 @@ export class TaskWorkspaceService {
             });
             return true;
         }
-        await this.recordBranchesKept(task, survivingMounts);
+        await this.recordBranchesKept(task, {
+            hasFailed: failures.length > 0,
+            mounts: survivingMounts,
+        });
         return false;
     }
 
-    /** True when the branch is no longer on its remote. */
+    /** True when the branch is no longer on its remote. Failures are added to `failures`. */
     private async discardFinishedBranch(
         task: Task,
         target: TaskBranchCleanupTarget,
+        failures: unknown[],
     ): Promise<boolean> {
-        const state = await this.readBranchCleanupState(task, target);
+        const state = await this.readBranchCleanupState(task, target, failures);
         if (state === 'gone') return true;
         if (state === 'unfinished' || !this.gitFacade) return false;
         const { owner, repo, branch, gitOptions } = target;
@@ -3300,6 +3310,7 @@ export class TaskWorkspaceService {
             this.logger.warn(
                 `Task ${task.id}: branch GC could not delete ${branch} in ${owner}/${repo}, trying again later: ${message}`,
             );
+            failures.push(error);
             return false;
         }
     }
@@ -3308,6 +3319,7 @@ export class TaskWorkspaceService {
     private async readBranchCleanupState(
         task: Task,
         target: TaskBranchCleanupTarget,
+        failures: unknown[],
     ): Promise<TaskBranchCleanupState> {
         if (!this.gitFacade) return 'unfinished';
         try {
@@ -3318,6 +3330,7 @@ export class TaskWorkspaceService {
                     error instanceof Error ? error.message : String(error)
                 }`,
             );
+            failures.push(error);
             return 'unfinished';
         }
     }
@@ -3329,19 +3342,20 @@ export class TaskWorkspaceService {
      */
     private async recordBranchesKept(
         task: Task,
-        mounts?: readonly TaskLinkedPullRequest[],
+        { hasFailed, mounts }: { hasFailed: boolean; mounts?: readonly TaskLinkedPullRequest[] },
     ): Promise<void> {
-        const branchCleanupCheckedAt = new Date();
+        const checkedAt = new Date();
+        const look = {
+            branchCleanupCheckedAt: checkedAt,
+            branchCleanupFailedAt: hasFailed ? checkedAt : null,
+        };
         const isUnchanged = !mounts || haveSameEntries(mounts, task.linkedPullRequests ?? []);
         if (isUnchanged) {
-            await this.tasks.recordBranchCleanupCheck(task.id, { branchCleanupCheckedAt });
+            await this.tasks.recordBranchCleanupCheck(task.id, look);
             return;
         }
         const linkedPullRequests = mounts.length > 0 ? [...mounts] : null;
-        await this.tasks.recordBranchCleanupCheck(task.id, {
-            branchCleanupCheckedAt,
-            linkedPullRequests,
-        });
+        await this.tasks.recordBranchCleanupCheck(task.id, { ...look, linkedPullRequests });
     }
 
     /**
@@ -3369,13 +3383,17 @@ export class TaskWorkspaceService {
      * pointing at it and at the pull request it left open.
      *
      * `onlyFinished` (the nightly sweep, which nobody confirmed) leaves a
-     * branch that holds unmerged commits, and its entry, exactly as they are.
+     * branch that holds unmerged commits, and its entry, exactly as they are,
+     * and adds what went wrong to `failures`.
      */
     private async discardMountBranches(
         task: Task,
         userId: string,
         entries: readonly TaskLinkedPullRequest[],
-        { onlyFinished = false }: { onlyFinished?: boolean } = {},
+        {
+            onlyFinished = false,
+            failures = [],
+        }: { onlyFinished?: boolean; failures?: unknown[] } = {},
     ): Promise<TaskLinkedPullRequest[]> {
         if (entries.length === 0) return [];
         if (!this.gitFacade) {
@@ -3412,14 +3430,15 @@ export class TaskWorkspaceService {
                     task.agentId,
                 );
                 if (onlyFinished) {
-                    const state = await this.readBranchCleanupState(task, {
+                    const target = {
                         owner,
                         repo,
                         branch,
                         baseRef: entry.baseRef,
                         prNumber: entry.prNumber,
                         gitOptions,
-                    });
+                    };
+                    const state = await this.readBranchCleanupState(task, target, failures);
                     if (state === 'unfinished') {
                         survivors.push(entry);
                         continue;
@@ -3446,6 +3465,7 @@ export class TaskWorkspaceService {
                 this.logger.warn(
                     `Task ${task.id}: mount ${repositoryId} branch ${branch} delete failed (continuing): ${message}`,
                 );
+                if (onlyFinished) failures.push(error);
                 survivors.push(this.mountBranchSurvived(entry, message));
             }
         }
