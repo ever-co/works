@@ -222,8 +222,7 @@ function BodyEditor({ skill }: { skill: Skill }) {
 /**
  * Skill files feature — "Invocation Slug" section. One input with a
  * literal `/` prefix chip; saving with an empty value clears the
- * command. Per-account uniqueness conflicts surface the API's 409
- * message (it names the conflicting skill).
+ * command. The page says in its own words why a command was refused.
  */
 function InvocationSlugSection({ skill }: { skill: Skill }) {
     const t = useTranslations('dashboard.skillsPage.detail.invocation');
