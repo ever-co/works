@@ -98,8 +98,13 @@ This method builds a WHERE clause using `Brackets` to create an OR condition: ei
 | -------------------------------------- | ------------------------------------------------------------------------- |
 | `updateGenerateStatus(id, status)`     | Updates status JSON, deduplicates warnings, sets `generationProgressedAt` |
 | `recordGenerationStartTime(id, date)`  | Sets start time, clears finish time                                       |
+| `claimGenerationStart(work)`           | Marks the Work as generating for one caller, null when another start won  |
+| `renewGenerationStart(id, date)`       | Says that a claimed start still prepares its run                          |
+| `confirmGenerationStart(id, date)`     | Turns a claimed start into a run, false when it was cancelled             |
+| `releaseGenerationStart(work, date)`   | Puts the state from before a refused start back                           |
 | `recordGenerationFinishTime(id, date)` | Sets completion timestamp                                                 |
 | `getUnfinishedGenerations(olderThan)`  | Finds stalled generations for cleanup                                     |
+| `getLostGenerationStarts()`            | Finds starts whose server stopped before the run began                    |
 
 ### Feature-Specific Queries
 

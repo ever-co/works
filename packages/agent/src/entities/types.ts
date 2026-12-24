@@ -17,6 +17,8 @@ import type { GenerateStatusType, GenerationStepLog } from '@ever-works/contract
 
 export type GenerateStatus = {
     status: GenerateStatusType;
+    /** The start still prepares the run (providers, a Git clone). No run exists yet. */
+    preparing?: boolean;
     /** Current step ID (e.g., "prompt-processing") */
     step?: string;
     /** Human-readable step name (from pipeline plugin) */
