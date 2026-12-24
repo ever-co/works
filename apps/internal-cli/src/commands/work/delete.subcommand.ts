@@ -52,11 +52,11 @@ export class DeleteSubCommand extends CommandRunner {
                 ),
             );
 
-            const repositoryNames: WorkRepositoryNames = {
+            const repositoryNames = {
                 data: `${work.getRepoOwner()}/${work.getDataRepo()}`,
                 markdown: `${work.getRepoOwner('work')}/${work.getMainRepo()}`,
                 website: `${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
-            };
+            } satisfies WorkRepositoryNames;
 
             // Prompt for deletion options
             const deleteOptions = await this.promptDeleteOptions(repositoryNames);
