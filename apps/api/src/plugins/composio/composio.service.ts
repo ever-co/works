@@ -42,7 +42,11 @@ export interface ComposioSdkLike {
                 userId?: string;
             }>;
         }>;
-        initiate(
+        /**
+         * `@composio/core` sends this to `POST /api/v3/connected_accounts/link`. Composio stops
+         * the older `initiate()` endpoint for its own OAuth apps from 2026-07-03.
+         */
+        link(
             userId: string,
             authConfigId: string,
             options?: { callbackUrl?: string },
@@ -268,7 +272,7 @@ export class ComposioService {
         const safeCallbackUrl = this.validateCallbackUrl(body.callbackUrl);
         const sdk = await this.getSdk(userId);
         try {
-            const result = await sdk.connectedAccounts.initiate(userId, body.authConfigId, {
+            const result = await sdk.connectedAccounts.link(userId, body.authConfigId, {
                 ...(safeCallbackUrl ? { callbackUrl: safeCallbackUrl } : {}),
             });
             const redirectUrl = result.connectionRequest?.redirectUrl ?? result.redirectUrl;

@@ -72,7 +72,7 @@ export class InitiateConnectionResponseDto {
 
     @ApiPropertyOptional({
         description:
-            'Composio connected-account id created by `initiate`. Stays INITIATED until the user completes OAuth, then transitions to ACTIVE. Poll `/connected-accounts` to detect the transition.',
+            'Composio connected-account id created by `link`. Stays INITIATED until the user completes OAuth, then transitions to ACTIVE. Poll `/connected-accounts` to detect the transition.',
     })
     connectedAccountId?: string;
 }
