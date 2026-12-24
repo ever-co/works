@@ -1,10 +1,14 @@
 import { createTranslator, type AbstractIntlMessages } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import { localeMessages, localeNames } from '@/lib/__tests__/locale-messages';
+import { screensFor } from '@/components/command-palette/registry/screens';
+import { buildPaletteSections } from '@/components/command-palette/registry/sections';
+import type {
+    PaletteCommandContext,
+    PaletteTranslator,
+} from '@/components/command-palette/registry/types';
+import { ENGLISH_SCREEN_NAMES } from './english-screen-names';
 import { FORMER_SCREEN_NAMES } from './former-screen-names';
-import { screensFor } from './screens';
-import { buildPaletteSections } from './sections';
-import type { PaletteCommandContext, PaletteTranslator } from './types';
 
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ push: vi.fn() }),
@@ -12,7 +16,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 const WORK_PAGE = '/works/11111111-1111-4111-8111-111111111111';
-const screens = screensFor(WORK_PAGE);
+const screens = screensFor(WORK_PAGE, { fleetHubEnabled: true });
 
 function foundScreens(locale: string, query: string): string[] {
     const translator = createTranslator({ locale, messages: localeMessages(locale) });
@@ -20,7 +24,7 @@ function foundScreens(locale: string, query: string): string[] {
         t: translator as unknown as PaletteTranslator,
         locale,
         query,
-        filter: null,
+        filter: 'screen',
         commandContext: {} as PaletteCommandContext,
         commands: [],
         screens,
@@ -88,6 +92,17 @@ describe('former names of the palette screens', () => {
             .filter((path) => translated.get(path) === former.name);
 
         expect(oldLabels).toEqual([]);
+    });
+
+    it('has the English name every screen has today', () => {
+        const names = screens.map(({ id }) => [id, screenTitle('en', id)]);
+        expect(ENGLISH_SCREEN_NAMES).toEqual(Object.fromEntries(names));
+    });
+
+    it.each(localeNames())('%s: the English name finds every screen', (locale) => {
+        for (const { id } of screens) {
+            expect(foundScreens(locale, ENGLISH_SCREEN_NAMES[id])).toContain(id);
+        }
     });
 
     it('does not offer a former name of another language', () => {

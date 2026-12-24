@@ -14,8 +14,8 @@ import type {
     WorkspaceSearchKind,
     WorkspaceSearchResponse,
 } from '@ever-works/contracts/api';
+import { otherScreenNames } from '@/lib/palette/former-screen-names';
 import type { PaletteRecentEntry } from '../hooks/use-palette-recents';
-import { formerScreenNames } from './former-screen-names';
 import { localMatchScore } from './local-match';
 import { isRecordKind, PALETTE_KINDS, statusBadge } from './kinds';
 import type {
@@ -310,7 +310,7 @@ function screenCandidate(
         localMatchScore(
             query,
             screen.title(t),
-            formerScreenNames(locale, screen.id),
+            otherScreenNames(locale, screen.id),
             screen.breadcrumb?.(t) ?? [],
         ),
     );

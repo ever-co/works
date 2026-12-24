@@ -1,3 +1,5 @@
+import { ENGLISH_SCREEN_NAMES } from './english-screen-names';
+
 type NamesByScreen = Readonly<Record<string, readonly string[]>>;
 
 /**
@@ -88,9 +90,6 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
     },
     vi: {
         works: ['Công việc'],
-        agents: ['Agents'],
-        skills: ['Skills'],
-        tasks: ['Tasks'],
         'settings.agentPlugins': ['Plugin tác nhân'],
         'work.kb': ['Bộ nhớ'],
         'work.tasks': ['Nhiệm vụ'],
@@ -103,8 +102,13 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
     },
 };
 
-/** The former names of a screen in `locale`, as the comma-separated list the matcher reads. */
-export function formerScreenNames(locale: string, screenId: string): string {
-    const names = FORMER_SCREEN_NAMES[locale]?.[screenId] ?? [];
+/**
+ * What a person may type for a screen besides its name in `locale`: its former names there and its
+ * English one, as the comma-separated list the matcher reads.
+ */
+export function otherScreenNames(locale: string, screenId: string): string {
+    const former = FORMER_SCREEN_NAMES[locale]?.[screenId] ?? [];
+    const english = ENGLISH_SCREEN_NAMES[screenId];
+    const names = english ? [...former, english] : former;
     return names.join(',');
 }
