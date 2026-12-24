@@ -1257,7 +1257,7 @@ pnpm type-check --filter=@ever-works/my-screenshot-plugin
 
 Plugins in `packages/plugins/` are automatically discovered when the API starts. The platform reads the `everworks.plugin` field from each plugin's `package.json` to find screenshot-category plugins.
 
-No manual registration is needed. Simply place your plugin work under `packages/plugins/` and restart the API:
+No manual registration is needed. Simply place your plugin folder under `packages/plugins/` and restart the API:
 
 ```bash
 pnpm dev:api

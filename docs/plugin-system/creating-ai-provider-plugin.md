@@ -63,7 +63,7 @@ When the platform needs AI -- generating a work listing, running the conversatio
 
 ## Project Scaffolding
 
-Every AI provider plugin lives in its own work under `packages/plugins/`. The structure is identical across all providers.
+Every AI provider plugin lives in its own folder under `packages/plugins/`. The structure is identical across all providers.
 
 ### Folder Layout
 

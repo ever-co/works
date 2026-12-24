@@ -361,7 +361,7 @@ Once linked, build artifacts are shared across team members and CI runners, sign
 
 ### Adding a New Plugin
 
-1. Create the plugin work under `packages/plugins/`:
+1. Create the plugin folder under `packages/plugins/`:
 
     ```bash
     mkdir packages/plugins/my-plugin
