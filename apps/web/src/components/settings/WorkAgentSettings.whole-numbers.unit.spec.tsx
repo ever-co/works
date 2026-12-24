@@ -47,7 +47,8 @@ const PREFERENCES: WorkAgentPreferences = {
     accountWideAllowOverage: false,
 };
 
-const texts = (localeMessages('de') as any).dashboard.settings.workAgent;
+const { common, dashboard } = localeMessages('de') as any;
+const texts = dashboard.settings.workAgent;
 const fieldOf = (key: string) => screen.getByLabelText(texts.fields[key]);
 
 function typeInto(key: string, text: string) {
@@ -64,6 +65,12 @@ function press(key: string, action: 'save' | 'useDefault') {
         .getAllByRole('button')
         .find((candidate) => names.includes(candidate.textContent ?? ''));
     fireEvent.click(button!);
+}
+
+/** Clicks the step button of a field with the mouse. */
+function clickStep(key: string, direction: 'increment' | 'decrement') {
+    const field = within(fieldOf(key).parentElement as HTMLElement);
+    fireEvent.mouseDown(field.getByRole('button', { name: common.ui[direction] }));
 }
 
 /** Each field with the setting it is saved as, and its smallest and largest number. */
@@ -125,6 +132,25 @@ describe('WorkAgentSettings, the whole numbers on a German page', () => {
         expect(savePreferences).not.toHaveBeenCalled();
         const message = `Geben Sie eine ganze Zahl ein: ${texts.fields[key]}`;
         expect(toastError.mock.calls).toEqual([[message], [message]]);
+    });
+
+    it.each([
+        ['maxWorksPerRun', '6', '5'],
+        ['maxItemsPerWork', '11', '10'],
+        ['maxBudgetPerRun', '26', '25'],
+        ['approvalThreshold', '11', '10'],
+        ['autoGenerateCadenceMinutes', '61', '60'],
+        ['autoGenerateBatchSize', '4', '3'],
+        ['autoBuildThrottlePerDay', '51', '50'],
+        ['missionDefaultOutstandingCap', '21', '20'],
+        ['maxAutoRetries', '2', '1'],
+        ['backoffSeconds', '61', '60'],
+        ['exponentialBackoffFactor', '2,1', '2'],
+    ])('steps %s with the mouse', (key, more, less) => {
+        clickStep(key, 'increment');
+        expect(fieldOf(key)).toHaveDisplayValue(more);
+        clickStep(key, 'decrement');
+        expect(fieldOf(key)).toHaveDisplayValue(less);
     });
 
     it('goes back to the default while a field holds no number', async () => {

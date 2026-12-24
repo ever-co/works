@@ -15,5 +15,7 @@ interface NumberFieldProps {
  */
 export function NumberField({ label, value, min, max, onChange }: NumberFieldProps) {
     const draft = useNumberValue({ value, min, max, isWhole: true, staysInside: true, onChange });
-    return <DraftField label={label} field={draft.field} onLeave={draft.leave} />;
+    return (
+        <DraftField label={label} field={draft.field} onLeave={draft.leave} onStep={draft.step} />
+    );
 }

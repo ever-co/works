@@ -1,25 +1,33 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { useId, type ComponentProps, type ReactNode } from 'react';
+import { Input, type StepDirection } from '@/components/ui/input';
 
 interface DraftFieldProps {
     label: string;
-    field: ComponentProps<'input'>;
+    field: Omit<ComponentProps<'input'>, 'onBlur'>;
     onLeave: () => void;
+    onStep: (direction: StepDirection) => void;
     /** The question about an unclear number. */
     children?: ReactNode;
 }
 
 /** A field of the Work Agent settings for a number the way the page writes it. */
-export function DraftField({ label, field, onLeave, children }: DraftFieldProps) {
+export function DraftField({ label, field, onLeave, onStep, children }: DraftFieldProps) {
+    const id = useId();
     return (
         <div className="space-y-2">
-            <label className="block space-y-1.5">
-                <span className="text-xs text-text-muted dark:text-text-muted-dark">{label}</span>
-                <input
+            <div className="space-y-1.5">
+                <label htmlFor={id} className="text-xs text-text-muted dark:text-text-muted-dark">
+                    {label}
+                </label>
+                <Input
                     {...field}
+                    id={id}
+                    variant="form"
                     onBlur={onLeave}
-                    className="w-full h-9 rounded-lg border border-border dark:border-border-dark bg-background dark:bg-background-dark px-3 text-sm text-text dark:text-text-dark outline-none focus:ring-2 focus:ring-primary/25 rtl:text-right"
+                    onStep={onStep}
+                    className="h-9 border-border dark:border-border-dark focus:border-border dark:focus:border-border-dark bg-background dark:bg-background-dark px-3 py-0 pe-8 focus:ring-2 focus:ring-primary/25 rtl:pr-3 rtl:pl-8 rtl:text-right"
                 />
-            </label>
+            </div>
             {children}
         </div>
     );
