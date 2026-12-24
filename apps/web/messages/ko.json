@@ -2419,14 +2419,14 @@
                     "empty": "구성된 MCP 연결이 없습니다. 설정 → 연결에서 추가하세요."
                 },
                 "repositories": {
-                    "title": "리포지토리",
-                    "description": "등록된 리포지토리 중 이 에이전트가 작업할 수 있는 리포지토리입니다. Work에서 가져온 리포지토리는 해당 Work에서 관리되며 여기서는 읽기 전용으로 표시됩니다.",
+                    "title": "저장소",
+                    "description": "등록된 저장소 중 이 에이전트가 작업할 수 있는 저장소입니다. Work에서 가져온 저장소는 해당 Work에서 관리되며 여기서는 읽기 전용으로 표시됩니다.",
                     "source": "출처: {source}",
                     "attached": "연결됨",
                     "notAttached": "연결 안 됨",
-                    "manage": "리포지토리 관리",
-                    "empty": "아직 등록된 리포지토리가 없습니다.",
-                    "toggleError": "리포지토리 연결 상태를 업데이트하지 못했습니다"
+                    "manage": "저장소 관리",
+                    "empty": "아직 등록된 저장소가 없습니다.",
+                    "toggleError": "저장소 연결 상태를 업데이트하지 못했습니다"
                 },
                 "environment": {
                     "title": "환경",
@@ -5225,9 +5225,9 @@
                 "kbDocumentCreated": "<b>{actor}</b> · 지식 베이스에 {hasSubject, select, yes {“{subject}”} other {문서}} 추가함",
                 "kbDocumentUpdated": "<b>{actor}</b> · 지식 베이스의 {hasSubject, select, yes {“{subject}”} other {문서}} 업데이트함",
                 "kbReembedCompleted": "<b>{actor}</b> · 지식 베이스 검색 인덱스 새로 고침함",
-                "gitPushed": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}에 푸시함",
-                "gitCommitted": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}에 커밋함",
-                "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {리포지토리}}의 풀 리퀘스트 병합함",
+                "gitPushed": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {저장소}}에 푸시함",
+                "gitCommitted": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {저장소}}에 커밋함",
+                "gitMerged": "<b>{actor}</b> · {hasSubject, select, yes {{subject}} other {저장소}}의 풀 리퀘스트 병합함",
                 "externalEventIngested": "<b>{actor}</b> · {hasSubject, select, yes {“{subject}” 이벤트} other {이벤트}} 보냄",
                 "scheduleExecuted": "<b>{actor}</b> · 예약된 업데이트 실행함{hasWork, select, yes { (“{work}”)} other {}}",
                 "deploymentCompleted": "<b>{actor}</b> · {hasWork, select, yes {“{work}”} other {Work}} {status, select, pending {배포를 대기열에 추가함} in_progress {배포 시작함} failed {배포하지 못함} cancelled {배포 중지함} other {배포함}}",
@@ -7743,7 +7743,7 @@
             "appProvisioning": {
                 "title": "프로비저닝",
                 "headline": {
-                    "notStarted": "아직 프로비저닝되지 않았습니다. 프로비저닝은 리포지토리를 검사하고 풀 리퀘스트를 통해 앱 스펙(.works/works.yml)을 작성합니다.",
+                    "notStarted": "아직 프로비저닝되지 않았습니다. 프로비저닝은 저장소를 검사하고 풀 리퀘스트를 통해 앱 스펙(.works/works.yml)을 작성합니다.",
                     "blueprintSpec": "필요 없음: 이 앱의 스펙은 Blueprint에서 가져옵니다.",
                     "autoProvisionOff": "시작되지 않음: 이 App Work를 만들 때 자동 프로비저닝이 꺼졌습니다.",
                     "awaitingOwner": "Work 소유자가 시작하기를 기다리는 중입니다.",
@@ -7787,7 +7787,7 @@
                     "back": "뒤로",
                     "start": {
                         "title": "이 App Work를 프로비저닝할까요?",
-                        "description": "에이전트가 리포지토리를 검사하고 .works/works.yml과 .works/overlay/만 작성하는 풀 리퀘스트를 엽니다. 리포지토리의 다른 부분은 변경되지 않으며, 사용자 없이는 아무것도 병합되지 않습니다.",
+                        "description": "에이전트가 저장소를 검사하고 .works/works.yml과 .works/overlay/만 작성하는 풀 리퀘스트를 엽니다. 저장소의 다른 부분은 변경되지 않으며, 사용자 없이는 아무것도 병합되지 않습니다.",
                         "confirm": "프로비저닝"
                     },
                     "restart": {
@@ -7896,7 +7896,7 @@
                     "deploy": "Work 배포",
                     "tasks": "이 Work의 작업",
                     "pullRequests": "이 Work의 저장소에 열려 있는 풀 리퀘스트와 에이전트의 리뷰",
-                    "builds": "리포지토리에서 빌드된 컨테이너 이미지"
+                    "builds": "저장소에서 빌드된 컨테이너 이미지"
                 },
                 "tasks": "작업",
                 "posts": "게시물",
@@ -8346,10 +8346,10 @@
                     "viewer": "뷰어"
                 },
                 "slug": "슬러그",
-                "repositories": "리포지토리",
-                "dataRepo": "데이터 리포지토리",
-                "websiteRepo": "Work 리포지토리",
-                "mainRepo": "{provider} 리포지토리",
+                "repositories": "저장소",
+                "dataRepo": "데이터 저장소",
+                "websiteRepo": "Work 저장소",
+                "mainRepo": "{provider} 저장소",
                 "gitProvider": "Git 제공자",
                 "organization": "조직",
                 "created": "생성일",
@@ -8366,18 +8366,18 @@
                 "viewSite": "사이트 보기",
                 "repoHelp": {
                     "data": {
-                        "title": "데이터 리포지토리",
+                        "title": "데이터 저장소",
                         "body": "Work의 원본 데이터가 보관되는 곳입니다. 플랫폼이 대신 관리하는 메타데이터와 콘텐츠가 여기에 저장되며, 디렉터리라면 모든 항목과 카테고리, 태그가 이에 해당하고 다른 유형의 Work에서는 페이지 뒤에 있는 구조화된 콘텐츠가 됩니다. 에이전트는 언제나 이곳에 먼저 기록하고, 나머지는 모두 여기에서 생성됩니다. 자주 바뀌지 않으며 직접 편집해도 안전합니다."
                     },
                     "provider": {
-                        "title": "{provider} 리포지토리",
-                        "body": "데이터 리포지토리를 바탕으로 AI가 생성한, 읽고 둘러보기 좋은 형태의 Work입니다. {provider}에 게시되지만 어디에도 배포되지 않으며, 사람들은 {provider}에서 바로 읽게 됩니다. Awesome 리스트라면 잘 정리된 README가 되고, 다른 유형의 Work에서는 같은 콘텐츠를 Markdown으로 표현한 버전이 됩니다. 설정에서 생성 기능을 끌 수 있습니다."
+                        "title": "{provider} 저장소",
+                        "body": "데이터 저장소를 바탕으로 AI가 생성한, 읽고 둘러보기 좋은 형태의 Work입니다. {provider}에 게시되지만 어디에도 배포되지 않으며, 사람들은 {provider}에서 바로 읽게 됩니다. Awesome 리스트라면 잘 정리된 README가 되고, 다른 유형의 Work에서는 같은 콘텐츠를 Markdown으로 표현한 버전이 됩니다. 설정에서 생성 기능을 끌 수 있습니다."
                     },
                     "work": {
-                        "title": "Work 리포지토리",
-                        "body": "Work의 주요 결과물입니다. 플랫폼이 데이터 리포지토리에 선택한 Work 템플릿을 적용해 이 리포지토리를 만들어 냅니다. 대개는 배포 가능한 웹사이트나 웹 앱이지만, 템플릿에 따라 모바일 앱이나 문서 사이트 등 다른 종류의 프로젝트가 될 수도 있습니다. 실제로 배포되는 것은 바로 이 리포지토리입니다."
+                        "title": "Work 저장소",
+                        "body": "Work의 주요 결과물입니다. 플랫폼이 데이터 저장소에 선택한 Work 템플릿을 적용해 이 저장소를 만들어 냅니다. 대개는 배포 가능한 웹사이트나 웹 앱이지만, 템플릿에 따라 모바일 앱이나 문서 사이트 등 다른 종류의 프로젝트가 될 수도 있습니다. 실제로 배포되는 것은 바로 이 저장소입니다."
                     },
-                    "ariaLabel": "이 리포지토리는 무엇인가요?"
+                    "ariaLabel": "이 저장소는 무엇인가요?"
                 }
             },
             "config": {
@@ -8396,8 +8396,8 @@
                 "pullRequestUpdate": "풀 리퀘스트 세부 정보",
                 "branch": "브랜치",
                 "prTitle": "PR 제목",
-                "mainRepository": "{provider} 리포지토리",
-                "dataRepository": "데이터 리포지토리"
+                "mainRepository": "{provider} 저장소",
+                "dataRepository": "데이터 저장소"
             },
             "activity": {
                 "title": "활동 피드",
@@ -8478,7 +8478,7 @@
                 "searchPlaceholder": "항목 검색...",
                 "allCategories": "모든 카테고리",
                 "showing": "{total}개 항목 중 {current}개 표시 중",
-                "loadingFromRepo": "잠시만 기다려 주세요. 이 Work의 데이터 리포지토리에서 항목을 불러오는 중입니다…",
+                "loadingFromRepo": "잠시만 기다려 주세요. 이 Work의 데이터 저장소에서 항목을 불러오는 중입니다…",
                 "noMatch": "검색 조건에 맞는 항목이 없습니다",
                 "source": "소스",
                 "viewOnWebsite": "웹사이트에서 보기",
@@ -8562,7 +8562,7 @@
                 "editTags": "태그 편집",
                 "editTagsDescription": "태그를 추가하거나 제거하세요. 태그가 없는 항목으로 둘 수도 있습니다.",
                 "editContent": "콘텐츠 편집",
-                "editContentDescription": "이 항목의 긴 본문을 Markdown으로 편집합니다. 데이터 리포지토리의 '<slug>'.md에 기록됩니다.",
+                "editContentDescription": "이 항목의 긴 본문을 Markdown으로 편집합니다. 데이터 저장소의 '<slug>'.md에 기록됩니다.",
                 "editContentSuccess": "항목 콘텐츠가 업데이트되었습니다.",
                 "editContentFailed": "항목 콘텐츠를 업데이트하지 못했습니다.",
                 "editContentError": "항목 콘텐츠를 업데이트하는 중 오류가 발생했습니다.",
@@ -8840,7 +8840,7 @@
                         "createOrUpdate": "생성하거나 업데이트할 항목: <value>{count}</value>",
                         "invalidRows": "건너뛸 유효하지 않은 행: <value>{count}</value>",
                         "duplicateRows": "건너뛸 중복 행: <value>{count}</value>",
-                        "commitNote": "데이터 리포지토리에 커밋 하나가 추가됩니다. 자동 승인이 꺼져 있으면 대신 풀 리퀘스트가 열립니다."
+                        "commitNote": "데이터 저장소에 커밋 하나가 추가됩니다. 자동 승인이 꺼져 있으면 대신 풀 리퀘스트가 열립니다."
                     },
                     "results": {
                         "completed": "가져오기가 완료되었습니다.",
@@ -8895,8 +8895,8 @@
                 "recommended": "권장",
                 "promptPlaceholder": "이 Work에 생성할 항목을 설명하세요...",
                 "promptHelperText": "생성하려는 콘텐츠 유형에 대해 구체적으로 설명하세요",
-                "repositoryDescription": "리포지토리 설명",
-                "repositoryPlaceholder": "리포지토리의 간단한 설명 (선택)",
+                "repositoryDescription": "저장소 설명",
+                "repositoryPlaceholder": "저장소의 간단한 설명 (선택)",
                 "startGeneration": "Work 시작",
                 "regenerateItems": "항목 재생성",
                 "updateItems": "생성 실행",
@@ -8939,7 +8939,7 @@
                 "enableBadgeEvaluationDescription": "항목에 품질 배지 평가 및 추가",
                 "captureScreenshots": "항목 스크린샷 캡처",
                 "captureScreenshotsDescription": "생성 중 각 항목에 대한 스크린샷 또는 제품 이미지 자동 캡처",
-                "websiteRepositoryCreationMethod": "Work 리포지토리 생성 방법",
+                "websiteRepositoryCreationMethod": "Work 저장소 생성 방법",
                 "methodDuplicate": "복제",
                 "methodFork": "포크",
                 "workNamePlaceholder": "Work 이름 입력",
@@ -8965,7 +8965,7 @@
                 "targetKeywordsDescription": "AI 검색과 콘텐츠 생성을 안내하는 키워드. 더 구체적인 키워드가 더 나은 결과를 제공합니다.",
                 "sourceUrlsFieldDescription": "콘텐츠를 추출할 특정 URL. 비어 있으면 생성기가 웹을 자동 검색합니다.",
                 "generationMethodDescription": "기존 항목을 업데이트할지 모든 것을 처음부터 재생성할지 선택하세요.",
-                "websiteRepositoryCreationMethodDescription": "Work 리포지토리가 생성되는 방법. 대부분의 경우 템플릿을 권장합니다.",
+                "websiteRepositoryCreationMethodDescription": "Work 저장소가 생성되는 방법. 대부분의 경우 템플릿을 권장합니다.",
                 "maxSearchQueriesDescription": "관련 콘텐츠를 찾기 위해 AI가 생성할 검색 쿼리 수 (1-50).",
                 "resultsPerQueryDescription": "검색 쿼리당 검색할 최대 결과 수 (1-20).",
                 "maxPagesToProcessDescription": "콘텐츠 추출을 위해 처리할 최대 웹페이지 수 (1-100).",
@@ -9165,10 +9165,10 @@
                 "workflowHold": {
                     "title": "업스트림 저장소에서 {count, plural, =1 {워크플로 파일 1개} other {워크플로 파일 #개}}를 변경했습니다. 아무것도 동기화되지 않았습니다.",
                     "incomplete": "업스트림 저장소의 변경 사항이 너무 커서 모든 파일에 워크플로 변경이 있는지 확인할 수 없습니다. 아무것도 동기화되지 않았습니다.",
-                    "explain": "동기화하면 이 워크플로가 이 리포지토리에서 리포지토리의 시크릿을 사용해 실행될 수 있습니다. 먼저 변경 사항을 검토하세요.",
+                    "explain": "동기화하면 이 워크플로가 이 저장소에서 저장소의 시크릿을 사용해 실행될 수 있습니다. 먼저 변경 사항을 검토하세요.",
                     "review": "변경 사항 검토",
                     "syncAnyway": "그래도 동기화",
-                    "confirm": "그래도 동기화할까요? 이 워크플로는 이 리포지토리의 시크릿을 사용해 실행될 수 있습니다.",
+                    "confirm": "그래도 동기화할까요? 이 워크플로는 이 저장소의 시크릿을 사용해 실행될 수 있습니다.",
                     "confirmYes": "예, 그래도 동기화",
                     "cancel": "취소",
                     "ownerOnly": "Work 소유자 또는 해당 조직의 소유자만 업스트림 워크플로 변경을 수락할 수 있습니다.",
@@ -9790,13 +9790,13 @@
                         "lastError": "마지막 오류: {error}"
                     }
                 },
-                "providerRepoTitle": "{provider} 리포지토리",
-                "providerRepoEnableLabel": "{provider} 리포지토리 생성",
+                "providerRepoTitle": "{provider} 저장소",
+                "providerRepoEnableLabel": "{provider} 저장소 생성",
                 "providerRepoEnableDescription": "이 Work를 AI가 생성한 열람용 버전으로 {provider}에 게시됩니다. 배포되지 않으며 {provider}에서 바로 읽습니다.",
-                "providerRepoEnabled": "{provider} 리포지토리 생성을 켰습니다",
-                "providerRepoDisabled": "{provider} 리포지토리 생성을 껐습니다",
-                "providerRepoUpdateFailed": "리포지토리 설정을 업데이트하지 못했습니다",
-                "providerRepoDisabledNote": "생성이 꺼져 있습니다. 기존 리포지토리는 그대로 남고 업데이트만 중단됩니다.",
+                "providerRepoEnabled": "{provider} 저장소 생성을 켰습니다",
+                "providerRepoDisabled": "{provider} 저장소 생성을 껐습니다",
+                "providerRepoUpdateFailed": "저장소 설정을 업데이트하지 못했습니다",
+                "providerRepoDisabledNote": "생성이 꺼져 있습니다. 기존 저장소는 그대로 남고 업데이트만 중단됩니다.",
                 "taskIsolation": {
                     "title": "작업 격리",
                     "subtitle": "격리된 각 작업을 Work의 메인 라인 대신 자체 브랜치에서 실행합니다.",
@@ -10827,19 +10827,19 @@
             },
             "pullRequests": {
                 "title": "풀 리퀘스트",
-                "subtitle": "이 Work의 리포지토리 전체에서 {count}개 열려 있음",
+                "subtitle": "이 Work의 저장소 전체에서 {count}개 열려 있음",
                 "loading": "풀 리퀘스트를 불러오는 중…",
-                "noOpen": "이 리포지토리에 열려 있는 풀 리퀘스트가 없습니다.",
+                "noOpen": "이 저장소에 열려 있는 풀 리퀘스트가 없습니다.",
                 "repoError": "풀 리퀘스트 목록을 가져올 수 없습니다: {message}",
                 "openExternal": "Git 제공자에서 풀 리퀘스트 #{number} 열기",
                 "empty": {
                     "title": "열려 있는 풀 리퀘스트 없음",
-                    "body": "이 Work의 리포지토리에 열린 풀 리퀘스트가 에이전트의 리뷰와 함께 여기에 표시됩니다."
+                    "body": "이 Work의 저장소에 열린 풀 리퀘스트가 에이전트의 리뷰와 함께 여기에 표시됩니다."
                 },
                 "roles": {
-                    "work": "기본 리포지토리",
-                    "website": "웹사이트 리포지토리",
-                    "data": "데이터 리포지토리"
+                    "work": "기본 저장소",
+                    "website": "웹사이트 저장소",
+                    "data": "데이터 저장소"
                 },
                 "states": {
                     "open": "열림",
@@ -10871,9 +10871,9 @@
             },
             "externalEvents": {
                 "title": "외부 활동",
-                "subtitle": "이 Work의 커넥터에서 수집된 이벤트입니다(리포지토리, 트래커, 문서, 채팅, 회의).",
+                "subtitle": "이 Work의 커넥터에서 수집된 이벤트입니다(저장소, 트래커, 문서, 채팅, 회의).",
                 "loading": "외부 활동을 불러오는 중…",
-                "empty": "이 Work에 대한 외부 이벤트가 아직 없습니다. 커넥터를 연결하고 이 Work에 커넥터의 채널, 리포지토리 또는 프로젝트를 지정하세요.",
+                "empty": "이 Work에 대한 외부 이벤트가 아직 없습니다. 커넥터를 연결하고 이 Work에 커넥터의 채널, 저장소 또는 프로젝트를 지정하세요.",
                 "emptyFiltered": "이 Work에 대한 {source}의 외부 이벤트가 없습니다.",
                 "error": "외부 이벤트를 불러오지 못했습니다",
                 "untitled": "제목 없는 이벤트",
@@ -10891,9 +10891,9 @@
                 },
                 "preparing": {
                     "forkTitle": "포크 준비 중",
-                    "forkBody": "GitHub에서 {fullName}을(를) 만들고 있습니다. 보통 1분 이내에 완료되지만, 대용량 리포지토리는 더 오래 걸릴 수 있습니다.",
+                    "forkBody": "GitHub에서 {fullName}을(를) 만들고 있습니다. 보통 1분 이내에 완료되지만, 대용량 저장소는 더 오래 걸릴 수 있습니다.",
                     "copyTitle": "비공개 복사본 준비 중",
-                    "copyBody": "{upstream}을(를) {fullName}(으)로 복사하고 있습니다. 리포지토리가 클수록 더 오래 걸립니다.",
+                    "copyBody": "{upstream}을(를) {fullName}(으)로 복사하고 있습니다. 저장소가 클수록 더 오래 걸립니다.",
                     "linkTitle": "설정 마무리 중",
                     "linkBody": "{fullName}에 .works/works.yml을 추가하는 풀 리퀘스트를 여는 중입니다.",
                     "blueprintTitle": "{name} Blueprint 적용 중",
@@ -10916,15 +10916,15 @@
                     "works_yml_not_writable": "Ever Works가 파일 전체를 다시 쓰지 않고는 .works/works.yml을 업데이트할 수 없어 파일을 그대로 두었습니다. 직접 해야 할 변경 사항은 이 Work의 활동에 나와 있습니다. 파일에서 변경한 다음 다시 시도하세요.",
                     "works_yml_other_kind": ".works/works.yml에 이미 다른 종류의 Work가 선언되어 있습니다. kind: app으로 설정하거나 파일을 제거한 다음 다시 시도하세요.",
                     "push_rejected": "GitHub가 .works/works.yml을 추가하는 커밋을 계속 거부했습니다.",
-                    "provider_unsupported": "이 리포지토리의 Git 제공자는 자동으로 설정할 수 없습니다.",
-                    "too_large_for_private_copy": "리포지토리가 비공개 복사본으로 만들기에는 너무 큽니다. 대신 포크를 만드세요.",
-                    "uses_lfs": "리포지토리가 Git LFS를 사용하므로 비공개 복사본으로 옮길 수 없습니다. 대신 포크를 만드세요.",
-                    "other": "리포지토리를 설정하는 중에 문제가 발생했습니다."
+                    "provider_unsupported": "이 저장소의 Git 제공자는 자동으로 설정할 수 없습니다.",
+                    "too_large_for_private_copy": "저장소가 비공개 복사본으로 만들기에는 너무 큽니다. 대신 포크를 만드세요.",
+                    "uses_lfs": "저장소가 Git LFS를 사용하므로 비공개 복사본으로 옮길 수 없습니다. 대신 포크를 만드세요.",
+                    "other": "저장소를 설정하는 중에 문제가 발생했습니다."
                 },
                 "overview": {
                     "changesPaused": "운영자가 앱 변경을 일시 중지했습니다.",
                     "title": "앱",
-                    "repository": "Work 리포지토리",
+                    "repository": "Work 저장소",
                     "upstream": "업스트림",
                     "relationLabel": "관계",
                     "readinessLabel": "준비 상태",
@@ -10961,7 +10961,7 @@
                 },
                 "chat": {
                     "title": "에이전트와 함께 발전시키기",
-                    "body": "Work의 에이전트에게 앱 변경을 요청하세요 — 기능 추가, 버그 수정, 종속성 업그레이드 등. 에이전트는 Work 리포지토리에서 작업하고 풀 리퀘스트를 엽니다.",
+                    "body": "Work의 에이전트에게 앱 변경을 요청하세요 — 기능 추가, 버그 수정, 종속성 업그레이드 등. 에이전트는 Work 저장소에서 작업하고 풀 리퀘스트를 엽니다.",
                     "button": "이 App에 대해 채팅"
                 },
                 "editAccessRequired": "다시 시도하려면 이 App Work에 대한 편집 권한이 필요합니다."
@@ -10994,7 +10994,7 @@
                 "title": "빌드",
                 "subtitle": "{repository}의 GitHub 호스팅 러너에서 빌드 · 이미지 {imageRepository}",
                 "subtitleNoImage": "{repository}의 GitHub 호스팅 러너에서 빌드",
-                "subtitleGeneric": "이 App Work의 리포지토리에서 빌드된 컨테이너 이미지입니다.",
+                "subtitleGeneric": "이 App Work의 저장소에서 빌드된 컨테이너 이미지입니다.",
                 "startBuild": "빌드 시작",
                 "starting": "시작 중…",
                 "refresh": "새로 고침",
@@ -11034,16 +11034,16 @@
                 "blocked": {
                     "workflowPending": "빌드 워크플로가 병합되기를 기다리는 중입니다.",
                     "workflowEditedByHand": "빌드 워크플로가 수동으로 편집되었습니다.",
-                    "workflowWriteFailed": "Ever Works가 리포지토리에 빌드 워크플로를 쓸 수 없습니다. 이 리포지토리의 규칙이 변경을 거부합니다.",
-                    "actionsDisabled": "이 리포지토리에서 GitHub Actions가 꺼져 있습니다.",
+                    "workflowWriteFailed": "Ever Works가 저장소에 빌드 워크플로를 쓸 수 없습니다. 이 저장소의 규칙이 변경을 거부합니다.",
+                    "actionsDisabled": "이 저장소에서 GitHub Actions가 꺼져 있습니다.",
                     "missingBuildValues": "{count, plural, =1 {빌드 값 1개} other {빌드 값 #개}}를 기다리는 중: {names}",
-                    "runnerTooSmall": "이 빌드에는 {needed}이(가) 필요하지만 {visibility} 리포지토리용 러너는 {max}까지만 허용합니다.",
+                    "runnerTooSmall": "이 빌드에는 {needed}이(가) 필요하지만 {visibility} 저장소용 러너는 {max}까지만 허용합니다.",
                     "tooManyBuildValues": "이 빌드는 빌드 값 {count}개를 사용합니다. 최대 50개까지 허용됩니다.",
                     "buildValueTooLarge": "{name}이(가) 너무 커서 빌드에 전달할 수 없습니다(최대 48 KB).",
-                    "secretLimitReached": "리포지토리에 시크릿을 더 추가할 공간이 없습니다.",
+                    "secretLimitReached": "저장소에 시크릿을 더 추가할 공간이 없습니다.",
                     "strategyNotSupported": "GitHub 호스팅 러너는 \"{strategy}\" 전략으로 빌드할 수 없습니다. Dockerfile을 추가하고 build.strategy를 dockerfile로 설정하세요.",
                     "specInvalid": "이 커밋의 앱 스펙에 오류가 있습니다.",
-                    "gitConnectionMissing": "Ever Works가 GitHub 연결로 이 리포지토리에 접근할 수 없습니다.",
+                    "gitConnectionMissing": "Ever Works가 GitHub 연결로 이 저장소에 접근할 수 없습니다.",
                     "repositoryUnavailable": "{repository}이(가) 보관 또는 삭제되었거나 더 이상 GitHub 연결에서 사용할 수 없습니다.",
                     "managedConcurrencyLimit": "다른 빌드를 기다리는 중: 동시에 앱당 최대 {perWork}개, 계정당 최대 {perAccount}개가 실행됩니다.",
                     "buildValueNameReserved": "{name}은(는) Ever Works에서 예약한 이름이므로 빌드에 전달할 수 없습니다. 환경 항목의 이름을 바꾸세요.",
@@ -11056,7 +11056,7 @@
                     "turnOnActions": "켜기",
                     "setValue": "설정하기",
                     "useLargerRunner": "더 큰 러너 사용",
-                    "openRepositorySettings": "리포지토리 설정 열기",
+                    "openRepositorySettings": "저장소 설정 열기",
                     "reconnectGithub": "GitHub 다시 연결",
                     "rebuild": "다시 빌드",
                     "openEnvironment": "환경 열기"
@@ -11080,7 +11080,7 @@
                     },
                     "registryPushDenied": {
                         "title": "이미지를 푸시할 수 없습니다",
-                        "suggestion": "이 리포지토리의 워크플로가 패키지를 쓸 수 있도록 허용한 다음(Settings ▸ Actions ▸ General ▸ Workflow permissions) 다시 빌드하세요."
+                        "suggestion": "이 저장소의 워크플로가 패키지를 쓸 수 있도록 허용한 다음(Settings ▸ Actions ▸ General ▸ Workflow permissions) 다시 빌드하세요."
                     },
                     "missingBuildValue": {
                         "title": "빌드 값이 누락되었습니다: {names}",
@@ -11108,7 +11108,7 @@
                     },
                     "egressBlocked": {
                         "title": "네트워크 액세스가 차단되었습니다",
-                        "suggestion": "빌드가 {hosts}에 접근하려고 했지만 빌더의 허용 목록에 없습니다. 필요한 것은 소스 리포지토리나 허용된 레지스트리에서 가져온 다음 다시 빌드하세요."
+                        "suggestion": "빌드가 {hosts}에 접근하려고 했지만 빌더의 허용 목록에 없습니다. 필요한 것은 소스 저장소나 허용된 레지스트리에서 가져온 다음 다시 빌드하세요."
                     },
                     "lost": {
                         "title": "이 빌드를 추적할 수 없게 되었습니다",
@@ -11167,7 +11167,7 @@
                     "smokeFailed": "실패: {name} — 예상 {expected}, 실제 {observed}"
                 },
                 "empty": {
-                    "noBuilds": "아직 빌드가 없습니다. 빌드 워크플로가 리포지토리에 추가되면 첫 빌드가 시작됩니다.",
+                    "noBuilds": "아직 빌드가 없습니다. 빌드 워크플로가 저장소에 추가되면 첫 빌드가 시작됩니다.",
                     "unavailable": "이 인스턴스에서는 아직 빌드를 사용할 수 없습니다."
                 },
                 "errors": {
@@ -11222,7 +11222,7 @@
                     "loadFailed": "빌드 설정을 불러올 수 없습니다. 이 대화 상자를 닫고 다시 시도하세요.",
                     "largerRunner": {
                         "title": "더 큰 러너",
-                        "help": "비공개 리포지토리 전용입니다. 빌드에 표준 러너보다 많은 메모리가 필요하면 더 큰 러너를 사용하세요. 표준 러너를 사용하려면 레이블을 비워 두세요.",
+                        "help": "비공개 저장소 전용입니다. 빌드에 표준 러너보다 많은 메모리가 필요하면 더 큰 러너를 사용하세요. 표준 러너를 사용하려면 레이블을 비워 두세요.",
                         "label": "러너 레이블",
                         "memory": "메모리(GiB)",
                         "vcpu": "vCPU (선택 사항)"
@@ -11230,9 +11230,9 @@
                     "reclaimDisk": "빌드 전에 러너 디스크 회수",
                     "reclaimDiskHelp": "빌드에 필요하지 않은 사전 설치된 도구를 제거하여 큰 이미지가 러너에 들어갈 수 있게 합니다.",
                     "attestations": "빌드 출처 증명(attestation) 게시",
-                    "attestationsHelp": "공개 리포지토리 전용입니다. 누구나 이미지가 어디에서 빌드되었는지 확인할 수 있습니다.",
+                    "attestationsHelp": "공개 저장소 전용입니다. 누구나 이미지가 어디에서 빌드되었는지 확인할 수 있습니다.",
                     "allowBuildValuesOnPullRequests": "저장된 빌드 값을 풀 리퀘스트에 전송",
-                    "allowBuildValuesOnPullRequestsHelp": "기본적으로 꺼져 있습니다. 꺼져 있으면 이 리포지토리의 풀 리퀘스트는 저장된 값 없이 빌드됩니다.",
+                    "allowBuildValuesOnPullRequestsHelp": "기본적으로 꺼져 있습니다. 꺼져 있으면 이 저장소의 풀 리퀘스트는 저장된 값 없이 빌드됩니다.",
                     "allowBuildValuesOnPullRequestsWarning": "풀 리퀘스트에 있는 모든 코드는 빌드되는 동안 이 값을 읽을 수 있습니다. 저장된 값 없이는 풀 리퀘스트 빌드가 작동할 수 없는 경우에만 켜세요.",
                     "verificationPromptedValuesRequireApproval": "검증에서 사용자가 입력한 값을 사용하기 전에 승인 필요",
                     "verificationPromptedValuesRequireApprovalHelp": "변경이 빌드 파일을 전혀 건드리지 않거나 사용자가 승인한 후에만 검증에 사용자가 입력한 값이 전달됩니다.",
@@ -11942,9 +11942,9 @@
                 "landing-page": "랜딩 페이지",
                 "blog": "블로그",
                 "directory": "디렉터리",
-                "awesome-repo": "Awesome 리포지토리",
+                "awesome-repo": "Awesome 저장소",
                 "knowledge-base": "지식 베이스",
-                "repo": "리포지토리",
+                "repo": "저장소",
                 "company": "회사",
                 "agent": "에이전트",
                 "task": "작업",
@@ -11960,11 +11960,11 @@
                 "landing-page": "목적이 분명한 한 페이지 사이트입니다. 대기자 명단, 제품 출시, 웨비나 등록, 리드 확보에 적합합니다.",
                 "blog": "카테고리, RSS, 코드 강조 표시, SEO에 최적화된 콘텐츠를 갖춘 블로그입니다.",
                 "directory": "검색, 필터, 구조화된 항목 데이터를 갖춘 엄선된 디렉터리 사이트입니다.",
-                "awesome-repo": "awesome 목록 리포지토리입니다. 마크다운 색인, 카테고리별 링크, 새로 고칠 수 있는 메타데이터를 갖추고 있습니다.",
+                "awesome-repo": "awesome 목록 저장소입니다. 마크다운 색인, 카테고리별 링크, 새로 고칠 수 있는 메타데이터를 갖추고 있습니다.",
                 "knowledge-base": "사용 방법 가이드와 참고 문서를 섹션별로 모아 놓은 도움말 센터입니다.",
-                "repo": "기존 코드 리포지토리를 Work로 등록합니다. 작업, 목표, 플릿 실행이 여기에 연결됩니다. 아무것도 생성되거나 배포되지 않습니다.",
+                "repo": "기존 코드 저장소를 Work로 등록합니다. 작업, 목표, 플릿 실행이 여기에 연결됩니다. 아무것도 생성되거나 배포되지 않습니다.",
                 "company": "새 법인을 등록합니다. 계정의 조직이 됩니다.",
-                "app": "모든 GitHub 리포지토리를 실행하고 발전시키세요. 연결하거나 포크한 다음 실행할 위치를 선택합니다.",
+                "app": "모든 GitHub 저장소를 실행하고 발전시키세요. 연결하거나 포크한 다음 실행할 위치를 선택합니다.",
                 "store": "제품 카탈로그입니다. 제품마다 가격, 카테고리, 태그가 있고 각각 자체 페이지로 연결됩니다. 결제 기능은 아직 없습니다."
             },
             "submit": "만들기",
@@ -11994,7 +11994,7 @@
                 },
                 "import": {
                     "title": "기존 Work 가져오기",
-                    "subtitle": "이미 있는 Work를 리포지토리, 항목, 제공자 설정과 함께 가져옵니다.",
+                    "subtitle": "이미 있는 Work를 저장소, 항목, 제공자 설정과 함께 가져옵니다.",
                     "cta": "지금 가져오기"
                 }
             },
@@ -12095,7 +12095,7 @@
         },
         "workCreation": {
             "title": "새 Work",
-            "subtitle": "만들고 싶은 것을 설명하거나, 바로 직접 설정하거나, 기존 리포지토리를 가져오세요.",
+            "subtitle": "만들고 싶은 것을 설명하거나, 바로 직접 설정하거나, 기존 저장소를 가져오세요.",
             "backToOptions": "옵션으로 돌아가기",
             "sidebar": {
                 "selectedProvider": "Git 제공자",
@@ -12212,24 +12212,24 @@
                 "slugHelp": "URL에 적합한 식별자입니다. 이름에서 자동으로 생성되며, 바꾸려면 편집하세요."
             },
             "repo": {
-                "formTitle": "새 Work — 리포지토리",
-                "formSubtitle": "기존 코드 리포지토리를 Work로 등록합니다. 아무것도 생성되거나 배포되지 않습니다. 작업, 목표, 플릿 실행은 해당 리포지토리에서 진행될 뿐입니다.",
-                "urlLabel": "리포지토리 URL",
+                "formTitle": "새 Work — 저장소",
+                "formSubtitle": "기존 코드 저장소를 Work로 등록합니다. 아무것도 생성되거나 배포되지 않습니다. 작업, 목표, 플릿 실행은 해당 저장소에서 진행될 뿐입니다.",
+                "urlLabel": "저장소 URL",
                 "urlPlaceholder": "https://github.com/ever-co/works",
-                "urlHelp": "접근 가능한 GitHub 리포지토리. 그대로 Work의 데이터 리포지토리가 됩니다.",
+                "urlHelp": "접근 가능한 GitHub 저장소. 그대로 Work의 데이터 저장소가 됩니다.",
                 "nameLabel": "Work 이름",
                 "slugLabel": "Work 슬러그",
-                "slugHelp": "URL 친화적 식별자. 리포지토리 이름에서 파생됩니다 — 변경하려면 편집하세요.",
+                "slugHelp": "URL 친화적 식별자. 저장소 이름에서 파생됩니다 — 변경하려면 편집하세요.",
                 "descriptionLabel": "설명",
-                "submitButton": "리포지토리 등록",
+                "submitButton": "저장소 등록",
                 "creatingButton": "등록 중…",
                 "cancelButton": "취소",
-                "invalidUrl": "https://github.com/owner/repo 같은 리포지토리 URL을 입력하세요",
+                "invalidUrl": "https://github.com/owner/repo 같은 저장소 URL을 입력하세요",
                 "invalidSlug": "소문자, 숫자, 하이픈만 사용하세요. 예: my-repo",
-                "success": "리포지토리가 Work로 등록되었습니다",
-                "createFailed": "리포지토리 등록에 실패했습니다",
+                "success": "저장소가 Work로 등록되었습니다",
+                "createFailed": "저장소 등록에 실패했습니다",
                 "noteTitle": "참고:",
-                "noteText": "리포지토리 Work에는 웹사이트 템플릿, 제공자 리포지토리, 배포가 생성되지 않습니다. 에이전트가 클론할 수 있도록 리포지토리를 호스팅하는 Git 제공자를 연결하세요."
+                "noteText": "저장소 Work에는 웹사이트 템플릿, 제공자 저장소, 배포가 생성되지 않습니다. 에이전트가 클론할 수 있도록 저장소를 호스팅하는 Git 제공자를 연결하세요."
             },
             "manual": {
                 "title": "수동 생성",
@@ -12474,9 +12474,9 @@
                 "landing-page": "랜딩 페이지",
                 "blog": "블로그",
                 "directory": "디렉터리",
-                "awesome-repo": "Awesome 리포지토리",
+                "awesome-repo": "Awesome 저장소",
                 "knowledge-base": "지식 베이스",
-                "repo": "리포지토리",
+                "repo": "저장소",
                 "app": "앱",
                 "store": "스토어"
             },
@@ -12485,10 +12485,10 @@
                 "landing-page": "목적이 분명한 한 페이지 사이트입니다. 대기자 명단, 제품 출시, 웨비나 등록, 리드 확보에 적합합니다.",
                 "blog": "카테고리, RSS, 코드 강조 표시, SEO에 최적화된 콘텐츠를 갖춘 블로그입니다.",
                 "directory": "검색, 필터, 구조화된 항목 데이터를 갖춘 엄선된 디렉터리 사이트입니다.",
-                "awesome-repo": "awesome 목록 리포지토리입니다. 마크다운 색인, 카테고리별 링크, 새로 고칠 수 있는 메타데이터를 갖추고 있습니다.",
+                "awesome-repo": "awesome 목록 저장소입니다. 마크다운 색인, 카테고리별 링크, 새로 고칠 수 있는 메타데이터를 갖추고 있습니다.",
                 "knowledge-base": "사용 방법 가이드와 참고 문서를 섹션별로 모아 놓은 도움말 센터입니다.",
-                "repo": "기존 코드 리포지토리를 Work로 등록합니다. 작업, 목표, 플릿 실행이 여기에 연결됩니다. 아무것도 생성되거나 배포되지 않습니다.",
-                "app": "모든 GitHub 리포지토리를 실행하고 발전시키세요. 연결하거나 포크한 다음 실행할 위치를 선택합니다.",
+                "repo": "기존 코드 저장소를 Work로 등록합니다. 작업, 목표, 플릿 실행이 여기에 연결됩니다. 아무것도 생성되거나 배포되지 않습니다.",
+                "app": "모든 GitHub 저장소를 실행하고 발전시키세요. 연결하거나 포크한 다음 실행할 위치를 선택합니다.",
                 "store": "제품 카탈로그입니다. 제품마다 가격, 카테고리, 태그가 있고 각각 자체 페이지로 연결됩니다. 결제 기능은 아직 없습니다."
             },
             "promptHints": {
@@ -12531,23 +12531,23 @@
             "app": {
                 "composerPlaceholder": "예: \"https://github.com/owner/repo — 내 복사본을 갖고 싶은 오픈 소스 앱\"",
                 "formTitle": "새 App Work",
-                "formSubtitle": "모든 GitHub 리포지토리에서 시작하세요. Ever Works가 리포지토리를 연결하거나 내 복사본을 만든 다음, 실행하고 계속 변경할 수 있도록 도와줍니다.",
-                "urlLabel": "리포지토리 URL",
+                "formSubtitle": "모든 GitHub 저장소에서 시작하세요. Ever Works가 저장소를 연결하거나 내 복사본을 만든 다음, 실행하고 계속 변경할 수 있도록 도와줍니다.",
+                "urlLabel": "저장소 URL",
                 "urlPlaceholder": "https://github.com/owner/repo",
-                "urlHelp": "연결된 계정이 읽을 수 있는 모든 GitHub 리포지토리.",
-                "checkButton": "리포지토리 확인",
+                "urlHelp": "연결된 계정이 읽을 수 있는 모든 GitHub 저장소.",
+                "checkButton": "저장소 확인",
                 "checking": "확인 중…",
                 "tabPaste": "URL 붙여넣기",
                 "tabCatalog": "App 카탈로그 둘러보기",
-                "catalogComingSoon": "App 카탈로그가 곧 여기에서 열립니다. 지금은 리포지토리 URL을 붙여넣으세요.",
+                "catalogComingSoon": "App 카탈로그가 곧 여기에서 열립니다. 지금은 저장소 URL을 붙여넣으세요.",
                 "stars": "{count, plural, =1 {스타 1개} other {스타 #개}}",
                 "defaultBranch": "기본 브랜치: {branch}",
-                "largeRepository": "대용량 리포지토리 ({size})",
+                "largeRepository": "대용량 저장소 ({size})",
                 "moved": "{fullName}(으)로 이동됨",
-                "isFork": "이 리포지토리는 {parent}의 포크입니다.",
-                "ownFork": "이 리포지토리는 {parent}의 내 포크입니다. Ever Works는 {parent}을(를) 업스트림으로 추적합니다.",
-                "publicForkNote": "공개 리포지토리의 포크는 공개됩니다.",
-                "archivedNote": "이 리포지토리는 보관되었습니다. 업스트림 동기화는 꺼진 상태로 유지됩니다.",
+                "isFork": "이 저장소는 {parent}의 포크입니다.",
+                "ownFork": "이 저장소는 {parent}의 내 포크입니다. Ever Works는 {parent}을(를) 업스트림으로 추적합니다.",
+                "publicForkNote": "공개 저장소의 포크는 공개됩니다.",
+                "archivedNote": "이 저장소는 보관되었습니다. 업스트림 동기화는 꺼진 상태로 유지됩니다.",
                 "licenseChip": "라이선스: {spdx}",
                 "licenseNotDetected": "라이선스: 감지되지 않음",
                 "licenseClass": {
@@ -12562,15 +12562,15 @@
                     "none": "Blueprint 없음 — 에이전트가 실행 방법을 알아냅니다",
                     "unavailable": "Blueprint 확인을 사용할 수 없음"
                 },
-                "existingAppWork": "이 리포지토리에 대한 App Work가 이미 있습니다: {name}.",
+                "existingAppWork": "이 저장소에 대한 App Work가 이미 있습니다: {name}.",
                 "openExistingAppWork": "열기",
                 "scanIncomplete": "일부 계정은 기존 포크가 있는지 확인되지 않았습니다.",
-                "modesTitle": "Ever Works가 이 리포지토리를 어떻게 사용할까요?",
+                "modesTitle": "Ever Works가 이 저장소를 어떻게 사용할까요?",
                 "modes": {
                     "link": {
                         "title": "연결",
                         "titleOwnFork": "연결 — 업스트림 추적 안 함",
-                        "description": "이 리포지토리를 그대로 사용합니다. 푸시할 수 있으므로 변경 사항이 여기에 바로 반영됩니다."
+                        "description": "이 저장소를 그대로 사용합니다. 푸시할 수 있으므로 변경 사항이 여기에 바로 반영됩니다."
                     },
                     "fork": {
                         "title": "포크",
@@ -12578,7 +12578,7 @@
                     },
                     "private-copy": {
                         "title": "비공개 복사본",
-                        "description": "같은 코드로 비공개 리포지토리를 만듭니다."
+                        "description": "같은 코드로 비공개 저장소를 만듭니다."
                     }
                 },
                 "unavailable": "사용할 수 없음: {reason}",
@@ -12602,7 +12602,7 @@
                     "forInstall": "Ever Platform에서 이 앱을 설치했습니다. 여기서 만드는 앱이 해당 설치의 대상이 됩니다."
                 },
                 "autoProvision": "에이전트가 실행 방법을 알아내도록 하기",
-                "autoProvisionHelp": "리포지토리가 준비되면 시작됩니다. 프로비저닝 한도 내에서 AI 토큰과 빌드 러너 시간(분)을 사용합니다. 취소하거나, 이 항목을 선택 해제하고 나중에 개요에서 Provision으로 시작할 수 있습니다.",
+                "autoProvisionHelp": "저장소가 준비되면 시작됩니다. 프로비저닝 한도 내에서 AI 토큰과 빌드 러너 시간(분)을 사용합니다. 취소하거나, 이 항목을 선택 해제하고 나중에 개요에서 Provision으로 시작할 수 있습니다.",
                 "deployTargetTitle": "어디에서 실행할까요?",
                 "deployTargets": {
                     "none": {
@@ -12627,7 +12627,7 @@
                 "nameLabel": "이름",
                 "slugLabel": "슬러그",
                 "descriptionLabel": "설명",
-                "slugHelp": "URL에 사용할 수 있는 식별자입니다. 리포지토리 이름에서 생성되며, 수정하여 재정의할 수 있습니다.",
+                "slugHelp": "URL에 사용할 수 있는 식별자입니다. 저장소 이름에서 생성되며, 수정하여 재정의할 수 있습니다.",
                 "invalidSlug": "소문자, 숫자, 하이픈만 사용하세요(예: tasks-app)",
                 "cancel": "취소",
                 "createFailed": "App Work를 만들 수 없습니다. 다시 시도해 주세요.",
@@ -12637,40 +12637,40 @@
                     "private-copy": "복사를 시작했습니다. 준비되면 알려 드리겠습니다."
                 },
                 "reasons": {
-                    "invalid_url": "https://github.com/owner/repo 같은 GitHub 리포지토리 URL을 입력하세요",
+                    "invalid_url": "https://github.com/owner/repo 같은 GitHub 저장소 URL을 입력하세요",
                     "provider_not_connected": "App Work를 만들려면 GitHub를 연결하세요.",
-                    "insufficient_scope": "리포지토리 액세스 권한을 부여하려면 GitHub를 다시 연결하세요.",
-                    "not_found": "이 리포지토리를 찾을 수 없거나 GitHub 계정이 이 리포지토리를 읽을 수 없습니다.",
+                    "insufficient_scope": "저장소 액세스 권한을 부여하려면 GitHub를 다시 연결하세요.",
+                    "not_found": "이 저장소를 찾을 수 없거나 GitHub 계정이 이 저장소를 읽을 수 없습니다.",
                     "sso_authorization_required": "{owner}에서는 GitHub에서 해당 조직에 대해 Ever Works를 승인해야 합니다.",
                     "oauth_app_restricted": "{owner}은(는) 서드파티 액세스를 제한합니다. {owner}의 소유자에게 Ever Works 승인을 요청하거나 다른 계정을 선택하세요.",
-                    "empty_repository": "이 리포지토리에는 아직 커밋이 없습니다.",
-                    "no_push_access": "이 리포지토리에 푸시할 수 없습니다.",
-                    "archived": "보관된 리포지토리는 읽기 전용입니다.",
-                    "forking_disabled": "이 리포지토리의 소유자가 포크나 복사를 허용하지 않습니다.",
-                    "own_repository": "내가 소유한 리포지토리입니다. 대신 연결하세요.",
+                    "empty_repository": "이 저장소에는 아직 커밋이 없습니다.",
+                    "no_push_access": "이 저장소에 푸시할 수 없습니다.",
+                    "archived": "보관된 저장소는 읽기 전용입니다.",
+                    "forking_disabled": "이 저장소의 소유자가 포크나 복사를 허용하지 않습니다.",
+                    "own_repository": "내가 소유한 저장소입니다. 대신 연결하세요.",
                     "target_owner_unavailable": "이 계정은 GitHub 연결에서 사용할 수 없습니다.",
-                    "target_owner_forbidden": "{owner}에 리포지토리를 만들 수 없습니다.",
+                    "target_owner_forbidden": "{owner}에 저장소를 만들 수 없습니다.",
                     "too_large_for_private_copy": "비공개 복사본으로 만들기에는 너무 큽니다({size}). 대신 포크하세요.",
                     "uses_lfs": "Git LFS를 사용하므로 비공개 복사본으로 옮길 수 없습니다. 대신 포크하세요.",
-                    "copy_name_unavailable": "{owner}에 이미 {name}부터 {name}-copy-5까지의 이름을 가진 리포지토리가 있습니다.",
-                    "in_use_by_another_account": "다른 계정이 이미 Ever Works에서 이 리포지토리를 사용하고 있습니다. 해당 소유자에게 나를 멤버로 추가해 달라고 요청하세요.",
+                    "copy_name_unavailable": "{owner}에 이미 {name}부터 {name}-copy-5까지의 이름을 가진 저장소가 있습니다.",
+                    "in_use_by_another_account": "다른 계정이 이미 Ever Works에서 이 저장소를 사용하고 있습니다. 해당 소유자에게 나를 멤버로 추가해 달라고 요청하세요.",
                     "app_work_exists": "{fullName}에 대한 App Work가 이미 있습니다: {workName}.",
                     "create_in_progress": "이 App Work는 이미 생성 중입니다.",
                     "rate_limited": "GitHub에서 계정의 요청 속도를 제한하고 있습니다. {time}에 다시 시도해 주세요.",
                     "managed_hosting_unavailable": "출시 예정 — 앱용 관리형 호스팅은 아직 열리지 않았습니다.",
                     "cluster_target_unavailable": "앱을 실행할 수 있는 배포 옵션이 설치되어 있지 않습니다.",
                     "app_works_disabled": "이 인스턴스에서는 App Work를 사용할 수 없습니다.",
-                    "blueprint_mismatch": "이 리포지토리의 Blueprint가 변경되었습니다. 리포지토리를 다시 확인하세요."
+                    "blueprint_mismatch": "이 저장소의 Blueprint가 변경되었습니다. 저장소를 다시 확인하세요."
                 },
                 "catalog": {
                     "searchLabel": "App 카탈로그 검색",
                     "searchPlaceholder": "앱 검색 — 예: umami, calendar",
                     "listLabel": "App Blueprint",
                     "loading": "App 카탈로그를 불러오는 중…",
-                    "unavailable": "지금은 App 카탈로그를 사용할 수 없습니다. 대신 리포지토리 URL을 붙여넣으세요.",
+                    "unavailable": "지금은 App 카탈로그를 사용할 수 없습니다. 대신 저장소 URL을 붙여넣으세요.",
                     "disabled": "이 인스턴스에서는 App Work를 사용할 수 없습니다.",
-                    "error": "App 카탈로그를 불러올 수 없습니다. 다시 시도하거나 리포지토리 URL을 붙여넣으세요.",
-                    "empty": "아직 게시된 App Blueprint가 없습니다. 대신 리포지토리 URL을 붙여넣으세요.",
+                    "error": "App 카탈로그를 불러올 수 없습니다. 다시 시도하거나 저장소 URL을 붙여넣으세요.",
+                    "empty": "아직 게시된 App Blueprint가 없습니다. 대신 저장소 URL을 붙여넣으세요.",
                     "noMatches": "검색과 일치하는 앱이 없습니다.",
                     "pick": "{name}에서 시작",
                     "statusBeta": "베타",
@@ -14834,8 +14834,8 @@
             "landing-page": "랜딩 페이지",
             "blog": "블로그",
             "directory": "디렉터리",
-            "awesome-repo": "Awesome 리포지토리",
-            "repo": "리포지토리",
+            "awesome-repo": "Awesome 저장소",
+            "repo": "저장소",
             "app": "앱",
             "knowledge-base": "지식 베이스",
             "store": "스토어",
@@ -15622,7 +15622,7 @@
             "github": {
                 "title": "GitHub에서 보기",
                 "description": "Ever Works는 공개적으로 개발됩니다. 릴리스를 팔로우하거나, 이슈를 보고하거나, 기여할 수 있습니다.",
-                "repository": "리포지토리",
+                "repository": "저장소",
                 "releases": "릴리스",
                 "issues": "이슈",
                 "pullRequests": "풀 리퀘스트",
@@ -15932,17 +15932,17 @@
             },
             "import": {
                 "invalidUrl": "유효한 URL을 입력하세요",
-                "analyzeFailed": "리포지토리 분석 실패",
+                "analyzeFailed": "저장소 분석 실패",
                 "started": "가져오기가 성공적으로 시작되었습니다",
                 "failed": "Work 가져오기 실패",
-                "fetchReposFailed": "리포지토리 가져오기 실패"
+                "fetchReposFailed": "저장소 가져오기 실패"
             },
             "app": {
-                "repositoryUrlRequired": "https://github.com/owner/repo 같은 GitHub 리포지토리 URL을 입력하세요",
-                "repositoryModeRequired": "이 리포지토리를 사용할 방법을 선택하세요: 연결, 포크 또는 비공개 복사본.",
-                "targetOwnerRequired": "리포지토리를 만들 계정을 선택하세요.",
-                "invalidUrl": "https://github.com/owner/repo 같은 GitHub 리포지토리 URL을 입력하세요",
-                "inspectFailed": "이 리포지토리를 확인할 수 없습니다. 다시 시도해 주세요."
+                "repositoryUrlRequired": "https://github.com/owner/repo 같은 GitHub 저장소 URL을 입력하세요",
+                "repositoryModeRequired": "이 저장소를 사용할 방법을 선택하세요: 연결, 포크 또는 비공개 복사본.",
+                "targetOwnerRequired": "저장소를 만들 계정을 선택하세요.",
+                "invalidUrl": "https://github.com/owner/repo 같은 GitHub 저장소 URL을 입력하세요",
+                "inspectFailed": "이 저장소를 확인할 수 없습니다. 다시 시도해 주세요."
             },
             "kindUnavailable": "이 유형의 Work는 아직 사용할 수 없습니다."
         },
@@ -16009,7 +16009,7 @@
         },
         "deploy": {
             "deployFailed": "배포 실패",
-            "updateRepositoryFailed": "리포지토리 업데이트 실패",
+            "updateRepositoryFailed": "저장소 업데이트 실패",
             "updateSettingsFailed": "Work 템플릿 설정 업데이트 실패"
         }
     },
@@ -16928,7 +16928,7 @@
                 "existing": "{path} 그대로 사용",
                 "clone": "{repository}의 새 클론",
                 "noMatching": "{node}에 아직 {repository}의 체크아웃이 없습니다. 새 클론을 선택하면 만들어집니다.",
-                "noRepository": "이 작업의 Work에는 리포지토리가 없습니다. 컴퓨터의 체크아웃이나 홈 폴더에서 시작하세요.",
+                "noRepository": "이 작업의 Work에는 저장소가 없습니다. 컴퓨터의 체크아웃이나 홈 폴더에서 시작하세요.",
                 "none": "없음(홈 폴더)"
             },
             "cost": "{node}에서 {agent}의 모델({model})로 세션을 시작합니다. 비용은 세션과 {slug}에 표시됩니다.",
@@ -17043,7 +17043,7 @@
                 "existingNote": "세션이 이 체크아웃에서 그대로 작업합니다.",
                 "existingAgentNote": "에이전트가 이 체크아웃에서 그대로 작업합니다. 다른 에이전트가 여기에서 작업하면 변경 사항을 덮어쓰게 됩니다.",
                 "worktreeNote": "이 체크아웃의 새 워크트리를 자체 브랜치에 만듭니다. 몇 초면 준비되며 기록을 공유합니다.",
-                "cloneNote": "같은 리포지토리의 새 클론을 자체 브랜치와 자체 폴더에 만듭니다."
+                "cloneNote": "같은 저장소의 새 클론을 자체 브랜치와 자체 폴더에 만듭니다."
             },
             "branch": {
                 "label": "브랜치",
@@ -17200,7 +17200,7 @@
                 "loading": "불러오는 중…"
             },
             "group": {
-                "unlinked": "리포지토리 없음",
+                "unlinked": "저장소 없음",
                 "work": "Work \"{name}\"",
                 "noWork": "연결된 Work 없음",
                 "count": "컴퓨터 {computers, plural, other {#대}}에 체크아웃 {count, plural, other {#개}}"
@@ -17285,15 +17285,15 @@
                 "how": "방식",
                 "clone": "새 클론",
                 "worktree": "여기 있는 체크아웃의 워크트리",
-                "repoUrl": "리포지토리 URL",
-                "credentialNote": "내 GitHub 앱 설치에 포함된 리포지토리는 이 작업에만 쓰이는 단기 자격 증명으로 클론되고, 공개 리포지토리는 자격 증명 없이 클론됩니다.",
+                "repoUrl": "저장소 URL",
+                "credentialNote": "내 GitHub 앱 설치에 포함된 저장소는 이 작업에만 쓰이는 단기 자격 증명으로 클론되고, 공개 저장소는 자격 증명 없이 클론됩니다.",
                 "parent": "워크트리의 원본",
                 "chooseParent": "체크아웃 선택…",
                 "branch": "브랜치",
                 "branchPlaceholder": "자동으로 제안됨",
                 "branchNote": "원격이나 다른 체크아웃에 이미 있는 이름에는 -2, -3, …이 붙습니다",
-                "branchPlaceholderClone": "리포지토리의 기본 브랜치",
-                "branchNoteClone": "비워 두면 리포지토리의 기본 브랜치를 그대로 사용합니다.",
+                "branchPlaceholderClone": "저장소의 기본 브랜치",
+                "branchNoteClone": "비워 두면 저장소의 기본 브랜치를 그대로 사용합니다.",
                 "container": "컨테이너에서 세션 실행(폴더는 /workspace에 마운트됨)",
                 "containerWindows": "Windows 컴퓨터에서는 사용할 수 없습니다",
                 "containerNoDocker": "{name}에 Docker가 필요합니다",
@@ -19833,7 +19833,7 @@
                 "killSwitch": "모든 컴퓨터가 중지되었습니다. 러너는 계속 실행되지만 설치와 제어는 일시 중지되었습니다.",
                 "cannotInstall": "지금은 {name}에 러너를 설치할 수 없습니다.",
                 "empty": "{name}에 Actions 러너가 없습니다",
-                "emptyHint": "러너를 설치하면 GitHub 앱이 적용되는 리포지토리 또는 조직의 GitHub Actions 작업을 {name}에서 실행할 수 있습니다. Ever Works에서 러너는 비용이 들지 않습니다."
+                "emptyHint": "러너를 설치하면 GitHub 앱이 적용되는 저장소 또는 조직의 GitHub Actions 작업을 {name}에서 실행할 수 있습니다. Ever Works에서 러너는 비용이 들지 않습니다."
             },
             "row": {
                 "states": {
@@ -19898,16 +19898,16 @@
             "install": {
                 "button": "러너 설치",
                 "title": "{name}에 Actions 러너 설치",
-                "description": "이 컴퓨터가 선택한 리포지토리 또는 조직의 GitHub Actions 작업을 실행합니다.",
-                "loading": "리포지토리와 조직을 불러오는 중…",
+                "description": "이 컴퓨터가 선택한 저장소 또는 조직의 GitHub Actions 작업을 실행합니다.",
+                "loading": "저장소와 조직을 불러오는 중…",
                 "loadFailed": "설치 옵션을 읽을 수 없습니다.",
                 "cannotHost": "지금은 {name}에 러너를 설치할 수 없습니다.",
-                "noApp": "먼저 리포지토리 또는 조직에 Ever Works GitHub 앱을 설치하세요.",
-                "noTargets": "아직 GitHub 앱이 적용되는 리포지토리나 조직이 없습니다.",
+                "noApp": "먼저 저장소 또는 조직에 Ever Works GitHub 앱을 설치하세요.",
+                "noTargets": "아직 GitHub 앱이 적용되는 저장소나 조직이 없습니다.",
                 "openAppSettings": "GitHub 앱 설정 열기",
                 "target": "등록 대상",
-                "targetHint": "GitHub 앱이 적용되는 리포지토리와 조직",
-                "repositories": "리포지토리",
+                "targetHint": "GitHub 앱이 적용되는 저장소와 조직",
+                "repositories": "저장소",
                 "organisations": "조직",
                 "count": "개수",
                 "countHint": "최대 {max}",
@@ -19935,9 +19935,9 @@
                 "submit": "{count, plural, other {러너 #개 설치}}",
                 "started": "{count, plural, other {러너 #개 설치 중…}}",
                 "failed": "러너를 설치할 수 없습니다.",
-                "choose": "리포지토리 또는 조직 선택",
+                "choose": "저장소 또는 조직 선택",
                 "checkingPermission": "{target}에 대한 GitHub 앱의 권한을 확인하는 중…",
-                "repoPermissionHint": "리포지토리 러너를 사용하려면 Ever Works GitHub 앱에 해당 리포지토리에 대한 “Administration: Read and write” 권한이 있어야 합니다. 앱이 이 권한이 생기기 전에 설치되었다면 먼저 GitHub에서 앱의 업데이트된 권한을 수락하세요: 설치 설정 → “Review request” → “Accept new permissions”.",
+                "repoPermissionHint": "저장소 러너를 사용하려면 Ever Works GitHub 앱에 해당 저장소에 대한 “Administration: Read and write” 권한이 있어야 합니다. 앱이 이 권한이 생기기 전에 설치되었다면 먼저 GitHub에서 앱의 업데이트된 권한을 수락하세요: 설치 설정 → “Review request” → “Accept new permissions”.",
                 "shareWarning": "선택하면 이 러너들이 {name}의 모든 컨테이너를 제어하고 그곳에서 무엇이든 root로 실행할 수 있습니다. 작업에 필요한 경우가 아니면 선택하지 마세요."
             },
             "palette": {
@@ -19959,8 +19959,8 @@
                 "killSwitch": "모든 컴퓨터가 중지되었습니다. 러너는 계속 실행되지만 설치와 취소는 일시 중지되었습니다.",
                 "empty": "내 러너에 대기 중이거나 실행 중인 작업이 없습니다",
                 "watching": "{targets} 감시 중",
-                "watchingNone": "아직 감시 중인 리포지토리나 조직이 없음",
-                "watchingDefault": "(기본값: 러너가 등록된 모든 리포지토리와 조직)",
+                "watchingNone": "아직 감시 중인 저장소나 조직이 없음",
+                "watchingDefault": "(기본값: 러너가 등록된 모든 저장소와 조직)",
                 "change": "변경",
                 "unreadable": "{target}을(를) 읽을 수 없습니다: {reason}",
                 "grantAccess": "액세스 권한 부여",
@@ -19979,18 +19979,18 @@
                 "cancellingNoNumber": "{repository}의 워크플로 실행 취소 중…",
                 "cancelFailed": "워크플로 실행을 취소할 수 없습니다.",
                 "watched": {
-                    "title": "감시 중인 리포지토리와 조직",
-                    "description": "Actions 작업 패널에는 이 리포지토리와 조직의 대기 중이거나 실행 중인 작업 중에서 내 자체 호스팅 러너를 대상으로 하는 작업이 표시됩니다.",
-                    "defaultNote": "아직 저장된 항목이 없습니다. 패널은 러너가 등록된 모든 리포지토리와 조직을 감시합니다.",
+                    "title": "감시 중인 저장소와 조직",
+                    "description": "Actions 작업 패널에는 이 저장소와 조직의 대기 중이거나 실행 중인 작업 중에서 내 자체 호스팅 러너를 대상으로 하는 작업이 표시됩니다.",
+                    "defaultNote": "아직 저장된 항목이 없습니다. 패널은 러너가 등록된 모든 저장소와 조직을 감시합니다.",
                     "empty": "목록에 항목이 없습니다.",
                     "add": "추가",
-                    "addLabel": "리포지토리 또는 조직 추가",
+                    "addLabel": "저장소 또는 조직 추가",
                     "choose": "선택…",
-                    "repository": "리포지토리",
+                    "repository": "저장소",
                     "organisation": "조직",
                     "remove": "{target} 감시 중단",
-                    "limit": "리포지토리와 조직은 최대 {max}개입니다.",
-                    "noneAvailable": "아직 GitHub 앱이 적용되는 리포지토리나 조직이 없습니다.",
+                    "limit": "저장소와 조직은 최대 {max}개입니다.",
+                    "noneAvailable": "아직 GitHub 앱이 적용되는 저장소나 조직이 없습니다.",
                     "openAppSettings": "GitHub 앱 설정 열기",
                     "save": "저장",
                     "useDefault": "기본값 사용",
@@ -20014,7 +20014,7 @@
                 "grant": "액세스 권한 부여",
                 "checkAgain": "다시 확인",
                 "checking": "확인 중…",
-                "useRepository": "대신 리포지토리 사용",
+                "useRepository": "대신 저장소 사용",
                 "accept": "수락할 내용: GitHub에 있는 Ever Works GitHub 앱의 설치 설정에서 “Review request”를 누르고 “{permission}”이(가) 목록에 있는지 확인한 다음 “Accept new permissions”를 누르세요. 요청이 없나요? 앱이 아직 해당 권한을 요청하지 않는 것입니다. 앱을 관리하는 사람이 먼저 “Permissions & events”에서 권한을 추가해야 합니다.",
                 "acceptUnnamed": "수락할 내용: GitHub에 있는 Ever Works GitHub 앱의 설치 설정에서 “Review request”를 누른 다음 “Accept new permissions”를 누르세요. 요청이 없나요? 앱이 아직 해당 권한을 요청하지 않는 것입니다. 앱을 관리하는 사람이 먼저 “Permissions & events”에서 권한을 추가해야 합니다."
             },
