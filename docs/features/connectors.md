@@ -126,6 +126,8 @@ flowchart TD
 
 **A slow service.** The pairs are pulled one after another, so each one has a time limit. After one minute no further page is begun, and the next tick goes on from the saved cursor. After two minutes the next pair is pulled. The pages read until then are kept and the next tick goes on after them; a pair that has not read a page by then counts as failed. If the late answer arrives within ten minutes, the next tick uses it instead of asking again, so a page that needs longer than two minutes gets through too. A connector whose client repeats failed calls for a long time should give up early in `pullEvents`, as the Slack connector does, and let an outage in the middle of a page fail the pull: an event is stored once, so what is missing in it stays missing.
 
+**A cursor the service refuses.** Services let a cursor expire. One that is refused three times in a row is dropped, and the next sweep starts again at the watermark, as it does after a pause of the same length. Events already ingested are dropped as duplicates. A very first sweep has no watermark yet: it starts again from `backfillDays` ago when that is set, and otherwise from the moment the stopped sweep began, never from the epoch. A refused key, a missing permission, a rate limit or a service that is down keeps the cursor.
+
 **Push.** `POST /api/ingest/events` takes a batch of envelopes for the authenticated caller. It is the same road: pushed and pulled events are indistinguishable downstream.
 
 | Guarantee             | Detail                                                                                                                                                                      |
