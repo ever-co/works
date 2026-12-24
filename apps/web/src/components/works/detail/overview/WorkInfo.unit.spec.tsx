@@ -29,3 +29,25 @@ describe('WorkInfo: a long label', () => {
         expect(label.parentElement).toHaveClass('[&>svg]:shrink-0');
     });
 });
+
+describe('WorkInfo: the organization', () => {
+    it('names the account of the Work when its data was imported from another one', () => {
+        const imported = {
+            ...WORK,
+            organization: true,
+            owner: 'acme',
+            sourceRepository: {
+                relatedRepositories: { data: { owner: 'acme', repo: 'gardens' } },
+            },
+            repositoryNames: {
+                data: 'acme/gardens',
+                markdown: 'balcony-club/balcony-gardens',
+                website: 'balcony-club/balcony-gardens-website',
+            },
+        } as unknown as Work;
+        render(<WorkInfo work={imported} config={null} />);
+
+        expect(screen.getByText('balcony-club')).toBeInTheDocument();
+        expect(screen.queryByText('acme')).not.toBeInTheDocument();
+    });
+});
