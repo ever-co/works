@@ -10,7 +10,7 @@ describeAreaStrings({
     sameAsEnglishIn: {
         'steps.communication': ['fr'],
         'connect.optional': ['de'],
-        'quickStart.ai': ['bg', 'hi', 'id', 'ja', 'ko', 'nl', 'pl', 'th', 'vi', 'zh'],
+        'quickStart.ai': ['bg', 'he', 'hi', 'id', 'ja', 'ko', 'nl', 'pl', 'th', 'vi', 'zh'],
         'quickStart.hosting': ['de', 'id', 'it', 'nl', 'pl'],
         'kinds.website': ['de', 'nl'],
         'kinds.landing-page': ['it'],

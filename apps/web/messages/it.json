@@ -1093,7 +1093,7 @@
                 },
                 "providers": {
                     "pipeline": "Pipeline",
-                    "ai": "Provider AI",
+                    "ai": "Provider IA",
                     "search": "Ricerca",
                     "contentExtractor": "Estrattore di contenuto",
                     "screenshot": "Screenshot",
@@ -1524,7 +1524,7 @@
                 "uploadFailed": "Rimuovi gli allegati non caricati prima di avviare la chat.",
                 "startInChat": "Avvia nella chat",
                 "examples": {
-                    "aiCodingAssistants": "es. \"Selezionare i migliori assistenti di programmazione con IA e aggiornare l'elenco ogni settimana\"",
+                    "aiCodingAssistants": "es. \"Selezionare i migliori assistenti di programmazione con l'IA e aggiornare l'elenco ogni settimana\"",
                     "climateTech": "es. \"Curare una directory di aziende climate tech che offrono lavoro da remoto\"",
                     "mcpServers": "es. \"Seguire i nuovi server MCP rilasciati ogni settimana e segnalare i più interessanti\"",
                     "observability": "es. \"Pubblicare ogni mese un confronto aggiornato degli strumenti di osservabilità open source pensato per gli investitori\"",
@@ -4344,14 +4344,14 @@
             "subtitle": "Tutto ciò che la piattaforma ha preparato per te, più quello che hai scritto tu. Costruisci quelle che ne valgono la pena.",
             "quickAdd": {
                 "label": "Aggiungi una nuova Idea",
-                "placeholder": "Descrivi un’Idea, ad es. «Una selezione dei migliori agenti di programmazione con IA usciti quest’anno»",
+                "placeholder": "Descrivi un’Idea, ad es. «Una selezione dei migliori agenti di programmazione con l’IA usciti quest’anno»",
                 "submit": "Aggiungi",
                 "minLength": "La descrizione deve contenere almeno 10 caratteri.",
                 "uploading": "Attendi il termine del caricamento degli allegati prima di avviare la chat.",
                 "uploadFailed": "Rimuovi gli allegati non caricati prima di avviare la chat.",
                 "startInChat": "Avvia nella chat",
                 "examples": {
-                    "aiCodingAgents": "es. \"Un elenco selezionato dei migliori agenti di programmazione con IA usciti quest'anno\"",
+                    "aiCodingAgents": "es. \"Un elenco selezionato dei migliori agenti di programmazione con l'IA usciti quest'anno\"",
                     "fintechLanding": "es. \"Landing page per la mia startup fintech con hero, prezzi e call to action\"",
                     "reactState": "es. \"Awesome list: le migliori librerie di gestione dello stato per React, con benchmark\"",
                     "mcpDirectory": "es. \"Directory di server MCP: funzionalità, linguaggio, comando di installazione, repository sorgente\"",
@@ -4563,7 +4563,7 @@
         },
         "header": {
             "welcome": "Bentornato, {username}!",
-            "subtitle": "Gestisci i tuoi Works con IA e monitora le loro performance",
+            "subtitle": "Gestisci i tuoi Works con l'IA e monitora le loro performance",
             "onboarding": {
                 "badge": "Procedura guidata {currentStep}/{totalSteps}",
                 "dismiss": "Nascondi collegamento procedura guidata"
@@ -5238,7 +5238,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Gestisci e organizza i tuoi Works con IA",
+            "subtitle": "Gestisci e organizza i tuoi Works con l'IA",
             "summary": {
                 "totalWorks": "Totale Works",
                 "generating": "In Generazione",
@@ -5256,12 +5256,12 @@
             },
             "empty": {
                 "title": "Nessun Work ancora",
-                "description": "Crea il tuo primo Work con IA per iniziare a organizzare e mostrare i tuoi contenuti.",
+                "description": "Crea il tuo primo Work con l'IA per iniziare a organizzare e mostrare i tuoi contenuti.",
                 "action": "Crea il Tuo Primo Work",
                 "notFound": {
                     "title": "Nessun Work trovato",
                     "withSearch": "Prova a modificare i termini di ricerca",
-                    "withoutSearch": "Crea il tuo primo Work con IA per iniziare"
+                    "withoutSearch": "Crea il tuo primo Work con l'IA per iniziare"
                 }
             },
             "viewMode": {
@@ -5591,7 +5591,7 @@
                 }
             },
             "pluginCategories": {
-                "ai-provider": "Provider AI",
+                "ai-provider": "Provider IA",
                 "deployment": "Distribuzione",
                 "search": "Ricerca",
                 "screenshot": "Screenshot",
@@ -6754,7 +6754,7 @@
                     "orgEnabledHelper": "Un riepilogo condiviso che copre l’intera organizzazione, inviato al proprietario dell’organizzazione. I membri continuano a ricevere i propri riepiloghi personali.",
                     "cadenceLabel": "Cadenza",
                     "cadenceHelper": "Quotidiano copre le ultime 24 ore; settimanale copre gli ultimi 7 giorni.",
-                    "narrativeLabel": "Includi una sintesi con IA",
+                    "narrativeLabel": "Includi una sintesi con l'IA",
                     "narrativeHelper": "Aggiunge una breve sintesi scritta sopra i conteggi. I conteggi sono sempre calcolati con esattezza; se non è disponibile alcun provider IA, la sintesi viene omessa e il riepilogo lo segnala.",
                     "lastRunAt": "Ultimo invio il {when}"
                 },
@@ -7993,7 +7993,7 @@
                     "loadFailed": "Impossibile caricare le impostazioni di programmazione.",
                     "providerCategories": {
                         "pipeline": "Pipeline",
-                        "ai": "AI",
+                        "ai": "IA",
                         "search": "Ricerca",
                         "screenshot": "Screenshot",
                         "contentExtractor": "Estrattore"
@@ -8188,7 +8188,7 @@
                     "delete": "Elimina"
                 },
                 "aiModel": {
-                    "title": "Modello AI",
+                    "title": "Modello IA",
                     "provider": "Provider",
                     "model": "Modello",
                     "default": "Predefinito",
@@ -8246,8 +8246,8 @@
                     "scheduleOn": "Confronti pianificati attivati",
                     "scheduleOff": "Confronti pianificati disattivati",
                     "scheduleFailed": "Impossibile salvare la pianificazione. Riprova.",
-                    "aiConfigSaved": "Impostazioni modello AI salvate",
-                    "aiConfigFailed": "Impossibile salvare configurazione AI"
+                    "aiConfigSaved": "Impostazioni modello IA salvate",
+                    "aiConfigFailed": "Impossibile salvare configurazione IA"
                 },
                 "detail": {
                     "backToComparisons": "Torna ai confronti",
@@ -8371,7 +8371,7 @@
                     },
                     "provider": {
                         "title": "Repository {provider}",
-                        "body": "Una versione leggibile e navigabile del tuo Work, generata dall'AI a partire dal Repository dati. Viene pubblicata su {provider} ma non viene mai distribuita da nessuna parte: le persone la leggono direttamente su {provider}. Per una awesome list si tratta di un README curato; per gli altri tipi di Work è la vista Markdown equivalente degli stessi contenuti. Puoi disattivarne la generazione in Impostazioni."
+                        "body": "Una versione leggibile e navigabile del tuo Work, generata dall'IA a partire dal Repository dati. Viene pubblicata su {provider} ma non viene mai distribuita da nessuna parte: le persone la leggono direttamente su {provider}. Per una awesome list si tratta di un README curato; per gli altri tipi di Work è la vista Markdown equivalente degli stessi contenuti. Puoi disattivarne la generazione in Impostazioni."
                     },
                     "work": {
                         "title": "Repository del Work",
@@ -8886,10 +8886,10 @@
                 "selectOption": "Seleziona un'opzione",
                 "workName": "Nome del Work",
                 "generationPrompt": "Prompt del Worker",
-                "modelOverride": "Sovrascrittura modello AI",
+                "modelOverride": "Sovrascrittura modello IA",
                 "modelOverridePlaceholder": "es. openai/gpt-6.1-sol o openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Opzionale. Usa il modello importato o precedente per impostazione predefinita a meno che non lo sovrascriva qui.",
-                "modelOverrideUnavailable": "Seleziona prima un provider AI configurato per scegliere un modello dall'elenco disponibile.",
+                "modelOverrideUnavailable": "Seleziona prima un provider IA configurato per scegliere un modello dall'elenco disponibile.",
                 "websiteTemplateHelperText": "Scegli il modello di Work che verrà utilizzato quando il repository del Work viene creato per la prima volta.",
                 "websiteTemplateLockedHelperText": "La selezione del modello è bloccata dopo la prima generazione del sito web.",
                 "recommended": "Consigliato",
@@ -8944,13 +8944,13 @@
                 "methodFork": "Fork",
                 "workNamePlaceholder": "Inserisci il nome del Work",
                 "methodCreateFromTemplate": "Crea da modello",
-                "aiProcessingConfiguration": "Configurazione Elaborazione AI",
+                "aiProcessingConfiguration": "Configurazione Elaborazione IA",
                 "maxSearchQueries": "Max Ricerche",
                 "resultsPerQuery": "Risultati per Query",
                 "maxPagesToProcess": "Max Pagine da Elaborare",
                 "relevanceThreshold": "Soglia Rilevanza",
-                "aiFirstGeneration": "Generazione AI-First",
-                "aiFirstGenerationDescription": "Abilita generazione AI di elementi iniziali prima della ricerca web.",
+                "aiFirstGeneration": "Generazione iniziale con l'IA",
+                "aiFirstGenerationDescription": "Genera i primi elementi con l'IA prima della ricerca web.",
                 "contentFiltering": "Filtro Contenuti",
                 "contentFilteringDescription": "Abilita filtro qualità contenuti",
                 "recreateConfirmTitle": "Ricreare i dati del Work?",
@@ -8959,14 +8959,14 @@
                 "recreateInlineTitle": "Ricaricare rimuoverà gli elementi esistenti",
                 "recreateInlineDescription": "Questa modalità elimina gli elementi correnti e li ricostruisce da zero. Procedi solo se vuoi sostituire tutto.",
                 "companyNameDescription": "Utilizzato per personalizzare il contenuto generato con la tua identità di brand.",
-                "companyWebsiteDescription": "L'AI analizzerà il tuo sito web per comprendere meglio il contesto del tuo brand.",
-                "initialCategoriesDescription": "Categorie seed per organizzare gli elementi. L'AI le userà come punto di partenza.",
+                "companyWebsiteDescription": "L'IA analizzerà il tuo sito web per comprendere meglio il contesto del tuo brand.",
+                "initialCategoriesDescription": "Categorie seed per organizzare gli elementi. L'IA le userà come punto di partenza.",
                 "priorityCategoriesDescription": "Categorie che appariranno per prime nell'output generato. Utili per evidenziare sezioni importanti.",
-                "targetKeywordsDescription": "Parole chiave per guidare la ricerca AI e la generazione contenuti. Parole chiave più specifiche danno migliori risultati.",
+                "targetKeywordsDescription": "Parole chiave per guidare la ricerca IA e la generazione contenuti. Parole chiave più specifiche danno migliori risultati.",
                 "sourceUrlsFieldDescription": "URL specifici da cui estrarre contenuto. Se vuoti, il generatore cercherà sul web automaticamente.",
                 "generationMethodDescription": "Scegli se aggiornare gli elementi esistenti o ricreare tutto da zero.",
                 "websiteRepositoryCreationMethodDescription": "Come viene creato il repository del Work. Per la maggior parte dei casi è consigliato il modello.",
-                "maxSearchQueriesDescription": "Numero di query di ricerca che l'AI genererà per trovare contenuto rilevante (1-50).",
+                "maxSearchQueriesDescription": "Numero di query di ricerca che l'IA genererà per trovare contenuto rilevante (1-50).",
                 "resultsPerQueryDescription": "Numero massimo di risultati da recuperare per query di ricerca (1-20).",
                 "maxPagesToProcessDescription": "Numero massimo di pagine web da elaborare per estrazione contenuto (1-100).",
                 "relevanceThresholdDescription": "Punteggio minimo di rilevanza (0-1) per includere il contenuto. Valori più alti significano filtro più stretto.",
@@ -8993,8 +8993,8 @@
                 "searchProviderDescription": "Provider per ricerca web e scoperta contenuti",
                 "screenshotProvider": "Provider Screenshot",
                 "screenshotProviderDescription": "Provider per cattura screenshot degli elementi",
-                "aiProvider": "Provider AI",
-                "aiProviderDescription": "Provider modello AI per generazione ed estrazione contenuti",
+                "aiProvider": "Provider IA",
+                "aiProviderDescription": "Provider modello IA per generazione ed estrazione contenuti",
                 "contentExtractorProvider": "Estrai Contenuti",
                 "contentExtractorProviderDescription": "Provider per estrazione contenuti dalle pagine web",
                 "useWorkDefault": "Usa Predefinito del Work",
@@ -9012,7 +9012,7 @@
                     "promptComparison": "Confronto prompt",
                     "promptProcessing": "Elaborazione prompt",
                     "domainDetection": "Rilevamento tipo dominio",
-                    "aiFirstItemsGeneration": "Generazione elementi AI iniziali",
+                    "aiFirstItemsGeneration": "Generazione dei primi elementi con l'IA",
                     "searchQueriesGeneration": "Creazione query di ricerca",
                     "webSearch": "Ricerca sul web",
                     "contentRetrieval": "Recupero contenuti",
@@ -9050,7 +9050,7 @@
                     "collaboratorsOnly": "Al momento questo progetto accetta pull request solo dai collaboratori: {upstream}.",
                     "blocked": "GitHub ha rifiutato: il tuo account non può aprire pull request su questo progetto ({upstream}).",
                     "networkMismatch": "Questo fork non è più collegato al suo originale su GitHub: {upstream}.",
-                    "aiNotAccepted": "Questo progetto chiede a chi contribuisce di non inviare modifiche generate dall'AI: {upstream}.",
+                    "aiNotAccepted": "Questo progetto chiede a chi contribuisce di non inviare modifiche generate dall'IA: {upstream}.",
                     "dcoRequired": "Questo progetto ({upstream}) richiede che tu firmi personalmente ogni commit con una riga Signed-off-by. Ever Works non aggiunge mai quella riga al posto tuo.",
                     "tooLarge": "Questa modifica è troppo grande per essere proposta al progetto di origine ({lines} righe modificate; limite: {limit}). Prima dividila in task più piccoli.",
                     "rateLimited": "Su questo progetto ({upstream}) puoi aprire {count, plural, one {# pull request} other {# pull request}} al giorno. Prossima disponibile: {time}.",
@@ -11933,7 +11933,7 @@
             "title": "Inizia qualcosa di nuovo",
             "subtitle": "Dicci che cosa vuoi costruire. Scegli un tipo qui sotto per orientare il risultato.",
             "promptLabel": "Che cosa vuoi costruire?",
-            "promptPlaceholder": "Descrivi che cosa vuoi, ad esempio «Una lista settimanale curata di nuovi agenti AI per il coding» oppure «Landing page per il lancio del mio SaaS».",
+            "promptPlaceholder": "Descrivi che cosa vuoi, ad esempio «Una lista settimanale curata di nuovi agenti IA per il coding» oppure «Landing page per il lancio del mio SaaS».",
             "chipLabel": "Scegli un tipo",
             "chips": {
                 "mission": "Missione",
@@ -11954,7 +11954,7 @@
             "chipDescriptions": {
                 "mission": "Un obiettivo continuo su cui l’agente continua a lavorare. Genera idee secondo una programmazione o una sola volta.",
                 "idea": "Un brief una tantum che l’agente trasforma in un piano di Work che puoi costruire.",
-                "agent": "Un membro AI del team che agisce nelle missioni, nei Works o in tutto il tuo spazio di lavoro.",
+                "agent": "Un membro IA del team che agisce nelle missioni, nei Works o in tutto il tuo spazio di lavoro.",
                 "task": "Un elemento tracciabile assegnato a una persona o a un agente.",
                 "website": "Un sito con più pagine per un’attività, un servizio o un marchio: contenuti generati + codice.",
                 "landing-page": "Una pagina unica e mirata: liste d’attesa, lanci di prodotti, iscrizioni a webinar, raccolta di contatti.",
@@ -11983,7 +11983,7 @@
             },
             "cards": {
                 "ai": {
-                    "title": "Crea Work con AI",
+                    "title": "Crea Work con l'IA",
                     "subtitle": "Descrivi che cosa vuoi e lascia che l’agente prepari un piano pronto da approvare.",
                     "cta": "Inizia"
                 },
@@ -12002,14 +12002,14 @@
             "exampleHint": "es. \"{example}\"",
             "examples": {
                 "mission": {
-                    "aiCodingAssistants": "Selezionare i migliori assistenti di programmazione con IA e aggiornare l'elenco ogni settimana",
+                    "aiCodingAssistants": "Selezionare i migliori assistenti di programmazione con l'IA e aggiornare l'elenco ogni settimana",
                     "climateTech": "Curare una directory di aziende climate tech che offrono lavoro da remoto",
                     "mcpServers": "Seguire i nuovi server MCP rilasciati ogni settimana e segnalare i più interessanti",
                     "observability": "Pubblicare ogni mese un confronto aggiornato degli strumenti di osservabilità open source pensato per gli investitori",
                     "eslintRules": "Tenere una awesome list di regole ESLint per TypeScript allineata alle ultime release"
                 },
                 "idea": {
-                    "aiCodingAgents": "Un elenco selezionato dei migliori agenti di programmazione con IA usciti quest'anno",
+                    "aiCodingAgents": "Un elenco selezionato dei migliori agenti di programmazione con l'IA usciti quest'anno",
                     "reactState": "Awesome list: le migliori librerie di gestione dello stato per React, con benchmark",
                     "mcpDirectory": "Directory di server MCP: funzionalità, linguaggio, comando di installazione, repository sorgente",
                     "sdkKnowledgeBase": "Knowledge base per il nostro SDK open source con ricerca e versioni",
@@ -12121,14 +12121,14 @@
                 "managedByEverWorks": "Il repository verrà creato nell’organizzazione GitHub gestita da Ever Works."
             },
             "ai": {
-                "title": "Crea con AI",
-                "subtitle": "Descrivi il tuo Work in linguaggio naturale e lascia che l’AI gestisca la configurazione",
+                "title": "Crea con l'IA",
+                "subtitle": "Descrivi il tuo Work in linguaggio naturale e lascia che l’IA gestisca la configurazione",
                 "getStarted": "Inizia",
-                "formTitle": "Nuovo Work: con l’AI",
-                "formSubtitle": "Descrivi il tuo Work e lascia che l’AI gestisca la configurazione e la generazione dei contenuti iniziali",
+                "formTitle": "Nuovo Work: con l’IA",
+                "formSubtitle": "Descrivi il tuo Work e lascia che l’IA gestisca la configurazione e la generazione dei contenuti iniziali",
                 "workNameLabel": "Nome del Work",
                 "workNamePlaceholder": "es., Awesome AI Tools",
-                "workNameHelp": "L'AI suggerirà un nome se lasci questo campo vuoto",
+                "workNameHelp": "L'IA suggerirà un nome se lasci questo campo vuoto",
                 "promptLabel": "Descrivi il tuo Work",
                 "slugChecking": "Verifica disponibilità…",
                 "slugAvailable": "{slug} è disponibile",
@@ -12140,8 +12140,8 @@
                 "inspirationText": "Hai bisogno di ispirazione? Prova uno di questi:",
                 "examplePrompts": {
                     "0": {
-                        "name": "Strumenti AI per Sviluppatori",
-                        "prompt": "Crea un Work che cataloga i migliori strumenti AI per sviluppatori"
+                        "name": "Strumenti IA per Sviluppatori",
+                        "prompt": "Crea un Work che cataloga i migliori strumenti IA per sviluppatori"
                     },
                     "1": {
                         "name": "Hub Componenti React",
@@ -12160,8 +12160,8 @@
                         "prompt": "Crea una directory di alternative open-source self-hostabili agli strumenti SaaS popolari"
                     },
                     "5": {
-                        "name": "Agenti AI di Coding",
-                        "prompt": "Crea una directory curata di agenti e assistenti AI di coding con prezzi e supporto IDE"
+                        "name": "Agenti IA di Coding",
+                        "prompt": "Crea una directory curata di agenti e assistenti IA di coding con prezzi e supporto IDE"
                     },
                     "6": {
                         "name": "Strumenti per Indie Maker",
@@ -12172,18 +12172,18 @@
                         "prompt": "Crea una collezione di siti di ispirazione di design per landing page e portfolio"
                     }
                 },
-                "featuresTitle": "Cosa farà l'AI per te:",
+                "featuresTitle": "Cosa farà l'IA per te:",
                 "features": {
                     "0": "Genera un nome e una descrizione appropriati",
                     "1": "Crea categorie iniziali e struttura",
                     "2": "Trova e aggiungi elementi rilevanti automaticamente",
                     "3": "Configura il repository GitHub con documentazione adeguata"
                 },
-                "generateButton": "Genera con AI",
+                "generateButton": "Genera con l'IA",
                 "generatingButton": "Generazione del Work…",
                 "cancelButton": "Annulla",
                 "noteTitle": "Nota:",
-                "noteText": "La generazione AI richiede tipicamente 2-5 minuti a seconda della complessità della tua richiesta. Verrai notificato quando il tuo Work sarà pronto.",
+                "noteText": "La generazione IA richiede tipicamente 2-5 minuti a seconda della complessità della tua richiesta. Verrai notificato quando il tuo Work sarà pronto.",
                 "errors": {
                     "promptRequired": "Descrivi che tipo di Work vuoi creare",
                     "unconfiguredProviders": "{providers} non configurato. Vai su Impostazioni → Plugin per configurarlo prima di generare.",
@@ -12197,7 +12197,7 @@
                 },
                 "success": {
                     "started": "Work creato, generazione dei contenuti…",
-                    "generating": "L'AI sta generando il contenuto. Potrebbero volerci alcuni minuti...",
+                    "generating": "L'IA sta generando il contenuto. Potrebbero volerci alcuni minuti...",
                     "created": "Work creato con successo!"
                 },
                 "advancedSettings": "Impostazioni Avanzate",
@@ -12238,7 +12238,7 @@
                 "formTitle": "Nuovo Work: configurazione manuale",
                 "formSubtitle": "Configura il tuo Work con pieno controllo su ogni impostazione",
                 "proposalBanner": {
-                    "title": "Precompilato da un suggerimento dell’AI.",
+                    "title": "Precompilato da un suggerimento dell’IA.",
                     "subtitle": "Modifica quello che vuoi prima di creare."
                 },
                 "basicInfo": "Informazioni Base",
@@ -12249,7 +12249,7 @@
                 "githubRequired": "Collega prima il tuo account GitHub.",
                 "slugHelp": "Identificatore adatto all'URL (solo lettere minuscole, numeri e trattini)",
                 "descriptionLabel": "Descrizione *",
-                "descriptionPlaceholder": "Un elenco curato dei migliori strumenti e risorse AI per sviluppatori",
+                "descriptionPlaceholder": "Un elenco curato dei migliori strumenti e risorse IA per sviluppatori",
                 "advancedSettings": "Impostazioni Avanzate",
                 "advancedSubtitle": "Organizzazione, intestazioni personalizzate e altro",
                 "organizationLabel": "Crea sotto organizzazione",
@@ -12278,8 +12278,8 @@
                 "title": "Importa Esistente",
                 "subtitle": "Importa un Work da un repository GitHub esistente",
                 "importNow": "Importa ora",
-                "aiProviderSettings": "Provider AI",
-                "aiProviderSettingsDescription": "Scegli quale provider AI usare per l'analisi del README",
+                "aiProviderSettings": "Provider IA",
+                "aiProviderSettingsDescription": "Scegli quale provider IA usare per l'analisi del README",
                 "formTitle": "Importa Work da GitHub",
                 "formSubtitle": "Importa elementi da un repository GitHub esistente per creare il tuo Work",
                 "sync": {
@@ -12288,7 +12288,7 @@
                 },
                 "worksConfigRestore": {
                     "title": "Ripristina impostazioni .works/works.yml",
-                    "description": "Applica le impostazioni di provider AI, modello, pianificazione e repository correlati da questo repository."
+                    "description": "Applica le impostazioni di provider IA, modello, pianificazione e repository correlati da questo repository."
                 },
                 "sourceMethod": {
                     "url": {
@@ -12344,7 +12344,7 @@
                 },
                 "research": {
                     "title": "Modalità Importa e Ricerca",
-                    "description": "Gli elementi dal repository sorgente verranno usati come semi di ricerca. Il pipeline AI scoprirà nuovi elementi, riscriverà le descrizioni ed espanderà la tassonomia.",
+                    "description": "Gli elementi dal repository sorgente verranno usati come semi di ricerca. La pipeline IA scoprirà nuovi elementi, riscriverà le descrizioni ed espanderà la tassonomia.",
                     "seedDetected": "~{count} elementi seed rilevati",
                     "expansionFactor": "Obiettivo di espansione",
                     "expansionDescription": "Quante volte più grande deve essere la collezione finale rispetto alla sorgente?",
@@ -12352,13 +12352,13 @@
                     "preview": "~{seedCount} elementi seed → obiettivo ~{targetCount} elementi finali (~{newItems} nuovi elementi da scoprire)",
                     "enrichmentOptions": "Opzioni di arricchimento",
                     "enrichDescriptions": "Riscrivi descrizioni",
-                    "enrichDescriptionsHint": "L'AI riscriverà ed espanderà tutte le descrizioni importate",
+                    "enrichDescriptionsHint": "L'IA riscriverà ed espanderà tutte le descrizioni importate",
                     "expandTaxonomy": "Espandi categorie e tag",
                     "expandTaxonomyHint": "Genera nuove categorie e tag oltre la tassonomia sorgente",
                     "parsePrIssues": "Analizza PR e issue",
                     "parsePrIssuesHint": "Estrai elementi aggiuntivi da pull request e issue",
                     "legalNote": "Nota:",
-                    "legalDescription": "La modalità ricerca usa il repository sorgente solo come dati di input. La collezione finale consisterà principalmente di elementi appena scoperti con descrizioni originali generate dall'AI. Il contenuto sorgente non viene copiato verbatim.",
+                    "legalDescription": "La modalità ricerca usa il repository sorgente solo come dati di input. La collezione finale consisterà principalmente di elementi appena scoperti con descrizioni originali generate dall'IA. Il contenuto sorgente non viene copiato verbatim.",
                     "importButton": "Avvia Importa e Ricerca",
                     "importingButton": "Avvio pipeline di ricerca...",
                     "mainRepository": {
@@ -12422,7 +12422,7 @@
                     },
                     "research": {
                         "title": "Importa e Ricerca",
-                        "description": "Usa come semi di ricerca, scopri automaticamente nuovi elementi e arricchisci il contenuto con AI."
+                        "description": "Usa come semi di ricerca, scopri automaticamente nuovi elementi e arricchisci il contenuto con l'IA."
                     },
                     "back": "Indietro"
                 },
@@ -12493,7 +12493,7 @@
             },
             "promptHints": {
                 "minLength": "Aggiungi una descrizione (almeno 10 caratteri) per iniziare.",
-                "submitTitle": "Crea con AI"
+                "submitTitle": "Crea con l'IA"
             },
             "buttons": {
                 "manual": "Crea Work manualmente",
@@ -12602,7 +12602,7 @@
                     "forInstall": "Hai installato questa app su Ever Platform. L’App che crei qui è quella a cui è destinata l’installazione."
                 },
                 "autoProvision": "Lascia che un agente capisca come eseguirla",
-                "autoProvisionHelp": "Si avvia quando il repository è pronto. Consuma token AI e minuti dei runner di build, entro i limiti di provisioning. Puoi annullarlo, oppure deselezionare questa opzione e avviarlo più tardi dalla Panoramica con Provision.",
+                "autoProvisionHelp": "Si avvia quando il repository è pronto. Consuma token IA e minuti dei runner di build, entro i limiti di provisioning. Puoi annullarlo, oppure deselezionare questa opzione e avviarlo più tardi dalla Panoramica con Provision.",
                 "deployTargetTitle": "Dove deve essere eseguita?",
                 "deployTargets": {
                     "none": {
@@ -13319,7 +13319,7 @@
             "welcomeSubtitle": "Chiedi come creare Works, generare contenuti o organizzare i tuoi dati.",
             "disclosure": "Stai chattando con l'assistente SI di Ever. Può commettere errori. Conserviamo questa conversazione finché non la elimini.",
             "disclosureTemporary": "Stai chattando con l'assistente SI di Ever. Può commettere errori. Questa conversazione viene eliminata insieme a questo account temporaneo.",
-            "welcomeMessage": "Ciao! Posso aiutarti a creare Works usando linguaggio naturale. Chiedi qualcosa come \"Crea un Work per tool AI\" o descrivi ciò di cui hai bisogno.",
+            "welcomeMessage": "Ciao! Posso aiutarti a creare Works usando linguaggio naturale. Chiedi qualcosa come \"Crea un Work per tool IA\" o descrivi ciò di cui hai bisogno.",
             "capabilities": {
                 "workCreation": "Creazione di Work",
                 "workCreationDesc": "Costruisci Works da descrizioni in linguaggio naturale",
@@ -13379,7 +13379,7 @@
                 "listGitProviders": "Verifica dei provider",
                 "listAvailablePipelines": "Caricamento delle pipeline",
                 "createWorkManual": "Creazione del Work",
-                "createWorkWithAI": "Creazione del Work con IA",
+                "createWorkWithAI": "Creazione del Work con l'IA",
                 "importWork": "Importazione del Work",
                 "analyzeImportSource": "Analisi del repository",
                 "inspectAppSource": "Verifica del repository",
@@ -13434,7 +13434,7 @@
             "historyDaysAgo": "{days}g fa",
             "suggestions": {
                 "s1": "Mostra i miei Works",
-                "s2": "Crea un Work per tool AI",
+                "s2": "Crea un Work per tool IA",
                 "s3": "Controlla la mia connessione git",
                 "s4": "Mostra le mie statistiche"
             },
@@ -13789,12 +13789,12 @@
                 "search": "Ricerca",
                 "content": "Contenuti",
                 "dataSource": "Sorgente dati",
-                "ai": "AI",
+                "ai": "IA",
                 "mcp": "MCP",
                 "pipeline": "Pipeline"
             },
             "capabilities": {
-                "ai-provider": "Provider AI",
+                "ai-provider": "Provider IA",
                 "search": "Ricerca",
                 "search-research": "Ricerca approfondita",
                 "screenshot": "Screenshot",
@@ -13999,7 +13999,7 @@
             },
             "actions": {
                 "addTemplate": "Aggiungi modello personalizzato",
-                "customizeTemplate": "Crea con AI",
+                "customizeTemplate": "Crea con l'IA",
                 "refreshTemplates": "Aggiorna modelli"
             },
             "hero": {
@@ -14140,10 +14140,10 @@
                 "syncBaseFailed": "Impossibile sincronizzare il modello con la sua base."
             },
             "customizeDialog": {
-                "title": "Crea un modello personalizzato con AI",
+                "title": "Crea un modello personalizzato con l'IA",
                 "titleIterate": "Personalizza di nuovo {name}",
                 "titleStatus": "Stato della personalizzazione: {name}",
-                "description": "Duplichiamo un modello di base in un nuovo repo nel tuo account GitHub, poi vi eseguiamo l’agente AI che hai scelto per applicare modifiche alla sola UI. Le funzionalità restano invariate.",
+                "description": "Duplichiamo un modello di base in un nuovo repo nel tuo account GitHub, poi vi eseguiamo l’agente IA che hai scelto per applicare modifiche alla sola UI. Le funzionalità restano invariate.",
                 "descriptionIterate": "Esegui un altro giro di modifiche dell’agente sullo stesso repository. Ogni volta viene inviato un nuovo commit.",
                 "descriptionStatus": "Stato in tempo reale dell’ultima personalizzazione di questo modello.",
                 "templateLabel": "Modello",
@@ -14152,10 +14152,10 @@
                 "namePlaceholder": "es. Tema viola scuro",
                 "nameHelp": "Mostrato nel tuo catalogo e usato come nome del nuovo repo GitHub.",
                 "baseLabel": "Modello di base",
-                "baseHelp": "Sono elencati solo i modelli di base personalizzabili con AI.",
+                "baseHelp": "Sono elencati solo i modelli di base personalizzabili con l'IA.",
                 "providerLabel": "Agente di modifica del codice",
                 "providerHelp": "Scegli uno dei tuoi plugin di modifica del codice installati. Quello predefinito è già selezionato.",
-                "aiProviderLabel": "Provider AI",
+                "aiProviderLabel": "Provider IA",
                 "aiProviderHelp": "{plugin} si appoggia a un LLM esterno: scegli quale usare.",
                 "targetLabel": "Destinazione GitHub",
                 "targetHelp": "Dove creare il nuovo repo. Account personale o un’organizzazione di cui fai parte.",
@@ -14189,11 +14189,11 @@
                     "nameRequired": "Il nome del modello è obbligatorio.",
                     "baseRequired": "Scegli un modello di base.",
                     "providerRequired": "Scegli un agente di modifica del codice.",
-                    "aiProviderRequired": "Scegli un provider AI per l’agente selezionato.",
+                    "aiProviderRequired": "Scegli un provider IA per l’agente selezionato.",
                     "promptTooShort": "Descrivi le modifiche con almeno qualche parola.",
                     "noCustomizableBases": "Nessun modello di base personalizzabile disponibile.",
                     "noProviders": "Nessun plugin per agenti di modifica del codice è installato o abilitato. Installane uno dal catalogo dei plugin (es. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} richiede un provider AI, ma non ce n’è nessuno installato o abilitato. Installane uno (es. openai, anthropic, google) dal catalogo dei plugin.",
+                    "noAiProviders": "{plugin} richiede un provider IA, ma non ce n’è nessuno installato o abilitato. Installane uno (es. openai, anthropic, google) dal catalogo dei plugin.",
                     "noTargets": "Collega un account GitHub per scegliere una destinazione.",
                     "browsePlugins": "Sfoglia il catalogo dei plugin",
                     "noRuns": "Ancora nessuna personalizzazione eseguita per questo modello."
@@ -14205,7 +14205,7 @@
                 "templateLabel": "Modello personalizzato",
                 "cancel": "Annulla",
                 "submit": "Sincronizza e sostituisci",
-                "warning": "Questa azione sostituisce il repository del modello personalizzato con il codice più recente del modello di base, poi lo invia a GitHub. Lo stile creato dall’AI e le modifiche manuali al codice nel repo del modello possono essere sovrascritti."
+                "warning": "Questa azione sostituisce il repository del modello personalizzato con il codice più recente del modello di base, poi lo invia a GitHub. Lo stile creato dall’IA e le modifiche manuali al codice nel repo del modello possono essere sovrascritti."
             }
         },
         "templateSelector": {
@@ -20372,7 +20372,7 @@
     "emailAddressVerify": {
         "metaTitle": "Conferma indirizzo email",
         "title": "Conferma questo indirizzo email",
-        "intro": "Questo indirizzo è stato aggiunto perché gli agenti AI inviino email da lì. Confermalo solo se te lo aspettavi.",
+        "intro": "Questo indirizzo è stato aggiunto perché gli agenti IA inviino email da lì. Confermalo solo se te lo aspettavi.",
         "confirm": "Conferma questo indirizzo",
         "confirming": "Conferma in corso…",
         "confirmed": "Indirizzo confermato. Ora gli agenti possono inviare email da questo indirizzo.",

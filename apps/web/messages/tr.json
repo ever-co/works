@@ -423,8 +423,8 @@
                 "description": "Ever Works açık kaynaklı bir iş oluşturucudur. Yapılandırılmış içerik işleri — araçlar, işler, bağlantılar, ürünler — oluşturun ve bunları canlı web siteleri olarak yayınlayın.",
                 "detail": "Sizi ayarlayalım. Aşağıdaki sağlayıcılarınızı bağlayın, ardından ilk Work'ünüzü oluşturun.",
                 "feature1": {
-                    "title": "AI destekli içerik",
-                    "description": "AI sağlayıcınızı kullanarak iş öğelerini otomatik olarak üretin ve zenginleştirin"
+                    "title": "Yapay zekâ destekli içerik",
+                    "description": "Yapay zekâ sağlayıcınızı kullanarak iş öğelerini otomatik olarak üretin ve zenginleştirin"
                 },
                 "feature2": {
                     "title": "Anında yayınlama",
@@ -1093,7 +1093,7 @@
                 },
                 "providers": {
                     "pipeline": "İş akışı",
-                    "ai": "AI sağlayıcısı",
+                    "ai": "Yapay zekâ sağlayıcısı",
                     "search": "Arama",
                     "contentExtractor": "İçerik çıkarıcı",
                     "screenshot": "Ekran görüntüsü",
@@ -2110,13 +2110,13 @@
                     "capabilities": "Yetkinlikler",
                     "runtime": "Çalışma zamanı",
                     "runtimeHint": "Bu ajanın modeli, sıklığı ve boştayken davranışı.",
-                    "aiProvider": "AI sağlayıcısı",
+                    "aiProvider": "Yapay zekâ sağlayıcısı",
                     "accountDefault": "Hesap varsayılanı",
                     "customProvider": "Sağlayıcı kimliği girin…",
                     "customProviderExample": "örn. openrouter",
                     "model": "Model",
                     "modelHint": "Sağlayıcının varsayılanını kullanmak için boş bırakın.",
-                    "modelNeedsProvider": "Önce bir AI sağlayıcısı seçin.",
+                    "modelNeedsProvider": "Önce bir yapay zekâ sağlayıcısı seçin.",
                     "environment": "Ortam",
                     "environmentNone": "Yok (varsayılan)",
                     "heartbeatCadence": "Kalp atışı sıklığı",
@@ -4412,7 +4412,7 @@
                 "nameLabel": "Başlık",
                 "namePlaceholder": "İsteğe bağlı — açıklamadan türetmek için boş bırakın",
                 "descriptionLabel": "Açıklama",
-                "descriptionPlaceholder": "Bu fikrin dönüşmesi gereken Work'ü açıklayın, örneğin “Framework türüne ve lisansa göre düzenlenmiş, açık kaynaklı YZ ajan framework'lerinin özenle seçilmiş bir dizini.”",
+                "descriptionPlaceholder": "Bu fikrin dönüşmesi gereken Work'ü açıklayın, örneğin “Framework türüne ve lisansa göre düzenlenmiş, açık kaynaklı yapay zekâ ajan framework'lerinin özenle seçilmiş bir dizini.”",
                 "descriptionHint": "En az 10 karakter.",
                 "cancel": "İptal",
                 "create": "Fikir oluştur",
@@ -4563,7 +4563,7 @@
         },
         "header": {
             "welcome": "Tekrar hoş geldiniz, {username}!",
-            "subtitle": "AI destekli Works'ünüzü yönetin ve performanslarını izleyin",
+            "subtitle": "Yapay zekâ destekli Works'ünüzü yönetin ve performanslarını izleyin",
             "onboarding": {
                 "badge": "Başlangıç {currentStep}/{totalSteps}",
                 "dismiss": "Başlangıç kısayolunu gizle"
@@ -4598,7 +4598,7 @@
                 "quickTips": {
                     "title": "Hızlı İpuçları",
                     "tip1": "Panodaki 'Work Oluştur' düğmesine tıklayarak ilk Work'ünüzü oluşturun.",
-                    "tip2": "Work'ünüzü ilgili öğelerle otomatik olarak doldurmak için AI üretecisini kullanın.",
+                    "tip2": "Work'ünüzü ilgili öğelerle otomatik olarak doldurmak için yapay zekâ üretecisini kullanın.",
                     "tip3": "Works'ünüzü depolar olarak senkronize etmek ve dağıtmak için GitHub hesabınızı bağlayın.",
                     "tip4": "Bu Yardım ve Kaynaklar panelini yeniden açmak için istediğiniz zaman ? tuşuna basın."
                 },
@@ -4629,7 +4629,7 @@
                 },
                 "faq": {
                     "title": "Sıkça Sorulan Sorular",
-                    "q1": "Yapay zeka üretimi nasıl çalışır?",
+                    "q1": "Yapay zekâ üretimi nasıl çalışır?",
                     "a1": "Kısa, yönlendirilmiş bir işlem hattı olarak çalışır:",
                     "a1s1": "Work’ünüzü tanımlayın — konusu, hedef kitlesi ve amacı.",
                     "a1s2": "Yapay zekâ kaynakları araştırır; öğeler, kategoriler ve etiketler oluşturur.",
@@ -5238,7 +5238,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "AI destekli Works'ünüzü yönetin ve düzenleyin",
+            "subtitle": "Yapay zekâ destekli Works'ünüzü yönetin ve düzenleyin",
             "summary": {
                 "totalWorks": "Toplam Works",
                 "generating": "Üretiliyor",
@@ -5256,12 +5256,12 @@
             },
             "empty": {
                 "title": "Henüz Work yok",
-                "description": "İçeriğinizi düzenlemeye ve sergilemeye başlamak için ilk AI destekli Work'ünüzü oluşturun.",
+                "description": "İçeriğinizi düzenlemeye ve sergilemeye başlamak için ilk yapay zekâ destekli Work'ünüzü oluşturun.",
                 "action": "İlk Work'ünüzü Oluşturun",
                 "notFound": {
                     "title": "Work bulunamadı",
                     "withSearch": "Arama terimlerinizi ayarlamayı deneyin",
-                    "withoutSearch": "Başlamak için ilk AI destekli Work'ünüzü oluşturun"
+                    "withoutSearch": "Başlamak için ilk yapay zekâ destekli Work'ünüzü oluşturun"
                 }
             },
             "viewMode": {
@@ -5449,7 +5449,7 @@
                     "stop": "Durdur"
                 },
                 "queue": {
-                    "placeholder": "Sağlık alanındaki en iyi 50 AI girişiminden oluşan bir Work oluştur"
+                    "placeholder": "Sağlık alanındaki en iyi 50 yapay zekâ girişiminden oluşan bir Work oluştur"
                 },
                 "metrics": {
                     "works": "Work’ler",
@@ -5591,7 +5591,7 @@
                 }
             },
             "pluginCategories": {
-                "ai-provider": "AI Sağlayıcıları",
+                "ai-provider": "Yapay Zekâ Sağlayıcıları",
                 "deployment": "Dağıtım",
                 "search": "Arama",
                 "screenshot": "Ekran Görüntüleri",
@@ -6754,8 +6754,8 @@
                     "orgEnabledHelper": "Tüm kuruluşu kapsayan ve kuruluş sahibine gönderilen tek bir ortak özet. Üyeler kendi kişisel özetlerini almaya devam eder.",
                     "cadenceLabel": "Sıklık",
                     "cadenceHelper": "Günlük son 24 saati, haftalık son 7 günü kapsar.",
-                    "narrativeLabel": "AI yorumu ekle",
-                    "narrativeHelper": "Sayıların üstüne kısa bir yazılı yorum ekler. Sayılar her zaman tam olarak hesaplanır; kullanılabilir bir AI sağlayıcısı yoksa yorum atlanır ve özet bunu belirtir.",
+                    "narrativeLabel": "Yapay zekâ yorumu ekle",
+                    "narrativeHelper": "Sayıların üstüne kısa bir yazılı yorum ekler. Sayılar her zaman tam olarak hesaplanır; kullanılabilir bir yapay zekâ sağlayıcısı yoksa yorum atlanır ve özet bunu belirtir.",
                     "lastRunAt": "Son gönderim: {when}"
                 },
                 "actions": {
@@ -6766,7 +6766,7 @@
                     "saveSuccess": "Özet ayarları kaydedildi",
                     "saveError": "Özet ayarları kaydedilemedi",
                     "noOrg": "Bu oturum için etkin bir kuruluş yok, bu nedenle yapılandırılacak bir kuruluş özeti yok. Önce bir kuruluş oluşturun veya bir kuruluşa geçin.",
-                    "noAiProvider": "Yapılandırılmış bir AI sağlayıcısı yok, bu nedenle özetler yazılı yorum olmadan gelecek. Tüm sayılar yine de hesaplanır ve gönderilir."
+                    "noAiProvider": "Yapılandırılmış bir yapay zekâ sağlayıcısı yok, bu nedenle özetler yazılı yorum olmadan gelecek. Tüm sayılar yine de hesaplanır ve gönderilir."
                 }
             },
             "environments": {
@@ -7192,25 +7192,25 @@
                     "everAiCredits": "Planınızla ayda {credits, number} kredi",
                     "everAiCreditsUnknown": "Planınıza dahil (aylık krediler, bu kurulum planını okuduğunda gösterilir)",
                     "everAiBalance": "{balance, number} kredi kaldı",
-                    "everAiAvailable": "Kullanılabilir. Kullanmak için bu kurulumun bir yöneticisi, AI sağlayıcıları arasında Ever AI sağlayıcısını etkinleştirir. Ever AI’ın karşılayamadığı bir istek, başka bir AI sağlayıcı etkinse kendi AI anahtarlarınıza gider.",
-                    "everAiOwnKeys": "Bunun yerine kendi AI anahtarlarınız kullanılıyor.",
-                    "everAiLastOwnKeys": "Ever AI’ın yanıtlamadığı son istek: {at} UTC. Ever Platform bunun için hiçbir şey tahsil etmedi. Başka bir AI sağlayıcı yanıtlayabildiyse isteği kendi AI anahtarlarınız yanıtladı; aksi hâlde istek başarısız oldu.",
-                    "everAiLastFailed": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Ever Platform çağrının kullandığını ücretlendirdiği için istek ayrıca kendi AI anahtarlarınıza gönderilmedi.",
-                    "everAiLastFailedCredits": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Ever Platform bunun için {credits, number} kredi düştü, bu yüzden istek ayrıca kendi AI anahtarlarınıza gönderilmedi.",
-                    "everAiLastCreditsHeld": "Ever AI’ın kabul edemediği son istek: {at} UTC. Kuruluşun süren Ever AI çağrıları, isteğin ihtiyaç duyduğu kredileri tutuyordu; istek birkaç kez yeniden gönderildi, ardından kendi AI anahtarlarınıza gönderilmedi. Hiçbir şey düşülmedi ve kredi eklemeniz gerekmiyor: yeniden deneyin.",
-                    "everAiLastFailedNothingDebited": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Hiçbir şey düşülmedi; yanıtın bir kısmı zaten gelmişti, bu yüzden istek kendi AI anahtarlarınıza gönderilmedi.",
+                    "everAiAvailable": "Kullanılabilir. Kullanmak için bu kurulumun bir yöneticisi, yapay zekâ sağlayıcıları arasında Ever AI sağlayıcısını etkinleştirir. Ever AI’ın karşılayamadığı bir istek, başka bir yapay zekâ sağlayıcı etkinse kendi yapay zekâ anahtarlarınıza gider.",
+                    "everAiOwnKeys": "Bunun yerine kendi yapay zekâ anahtarlarınız kullanılıyor.",
+                    "everAiLastOwnKeys": "Ever AI’ın yanıtlamadığı son istek: {at} UTC. Ever Platform bunun için hiçbir şey tahsil etmedi. Başka bir yapay zekâ sağlayıcı yanıtlayabildiyse isteği kendi yapay zekâ anahtarlarınız yanıtladı; aksi hâlde istek başarısız oldu.",
+                    "everAiLastFailed": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Ever Platform çağrının kullandığını ücretlendirdiği için istek ayrıca kendi yapay zekâ anahtarlarınıza gönderilmedi.",
+                    "everAiLastFailedCredits": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Ever Platform bunun için {credits, number} kredi düştü, bu yüzden istek ayrıca kendi yapay zekâ anahtarlarınıza gönderilmedi.",
+                    "everAiLastCreditsHeld": "Ever AI’ın kabul edemediği son istek: {at} UTC. Kuruluşun süren Ever AI çağrıları, isteğin ihtiyaç duyduğu kredileri tutuyordu; istek birkaç kez yeniden gönderildi, ardından kendi yapay zekâ anahtarlarınıza gönderilmedi. Hiçbir şey düşülmedi ve kredi eklemeniz gerekmiyor: yeniden deneyin.",
+                    "everAiLastFailedNothingDebited": "Ever AI’ın tamamlayamadığı son istek: {at} UTC. Hiçbir şey düşülmedi; yanıtın bir kısmı zaten gelmişti, bu yüzden istek kendi yapay zekâ anahtarlarınıza gönderilmedi.",
                     "everAiFreeDailyLimitAt": "{scope, select, person {Bu kuruluşu Ever Platform’da oluşturan kişinin kuruluşlarının paylaştığı bugünkü ücretsiz Ever AI kredileri tükendi} platform {Ever Platform’un bugünkü ücretsiz Ever AI kredileri tükendi} other {Kuruluşun bugünkü ücretsiz Ever AI kredileri tükendi}}; krediler {time} UTC’de yenilenir. Ever Platform’da kredi satın almak bu günlük sınırı kaldırır.",
                     "everAiFreeCreditsOff": "{scope, select, person {Bu kuruluşu Ever Platform’da oluşturan kişinin ücretsiz kredileri} platform {Ücretsiz krediler} other {Kuruluşun ücretsiz kredileri}} Ever Platform’da Ever AI için ödeme yapmaz. Ever Platform’da kredi satın almak Ever AI’ın yanıt vermesini sağlar.",
                     "everAiUnavailable": {
                         "switched_off": "Ever AI bu kurulumda kapalı.",
                         "not_connected": "Bu kurulum Ever Platform’a bağlı değil.",
                         "not_offered": "Ever Platform şu anda Ever AI sunmuyor.",
-                        "not_consented": "Bu kurulumu bağlayan kuruluş, Ever Platform’da bu kurulum için barındırılan sohbet tamamlamalarını etkinleştirmedi. Bu kuruluşun bir sahibi veya yöneticisi, bunları app.ever.co’da kuruluşun eşleştirmesi için etkinleştirir; bu onay, isteği buradaki hangi kuruluş veya kullanıcı gönderirse göndersin, bu kurulumun gönderdiği her AI isteğini kapsar.",
+                        "not_consented": "Bu kurulumu bağlayan kuruluş, Ever Platform’da bu kurulum için barındırılan sohbet tamamlamalarını etkinleştirmedi. Bu kuruluşun bir sahibi veya yöneticisi, bunları app.ever.co’da kuruluşun eşleştirmesi için etkinleştirir; bu onay, isteği buradaki hangi kuruluş veya kullanıcı gönderirse göndersin, bu kurulumun gönderdiği her yapay zekâ isteğini kapsar.",
                         "no_payer_link": "Bu kurulumun hiçbir Kuruluşu, kurulumu Ever Platform’da bağlayan kuruluşla eşleştirilmemiş; bu yüzden barındırılan sohbet tamamlamalarının etkinleştirilebileceği bir eşleştirme yok. Burada bir Kuruluşu o kuruluşla eşleştirin (Ayarlar → Ever Platform → Kuruluş eşleştirmesi, app.ever.co’dan alınan bir eşleştirme koduyla); ardından o kuruluşun bir sahibi veya yöneticisi eşleştirme için barındırılan sohbet tamamlamalarını etkinleştirir.",
                         "credits_exhausted": "Kuruluşun Ever Platform kredileri şimdilik tükendi.",
                         "free_daily_limit": "Günlük ücretsiz Ever AI kredisi hakkı tükendi; UTC gece yarısında yeniden başlar. Ever Platform’da kredi satın almak bu günlük sınırı kaldırır.",
-                        "cooling_down": "Ever Platform, bu kurulumdan daha fazla AI isteği göndermeden önce beklemesini istedi (çok fazla istek vardı veya son istekler başarısız oldu). Ever AI birkaç dakika içinde yeniden denenir.",
-                        "busy": "Ever Platform meşgul ve şu anda AI isteklerini yanıtlayamıyor. Ever AI birkaç dakika içinde yeniden denenir.",
+                        "cooling_down": "Ever Platform, bu kurulumdan daha fazla yapay zekâ isteği göndermeden önce beklemesini istedi (çok fazla istek vardı veya son istekler başarısız oldu). Ever AI birkaç dakika içinde yeniden denenir.",
+                        "busy": "Ever Platform meşgul ve şu anda yapay zekâ isteklerini yanıtlayamıyor. Ever AI birkaç dakika içinde yeniden denenir.",
                         "credential_refused": "Ever Platform, yeni bir jetonla bile bu kurulumun kimlik bilgisini kabul etmedi. Ever AI 10 dakika içinde yeniden denenir; bu sürerse kurulumu Ayarlar → Ever Platform bölümünden yeniden bağlayın.",
                         "refused": "Ever Platform isteği reddetti.",
                         "unreachable": "Ever Platform’a ulaşılamadı.",
@@ -7687,7 +7687,7 @@
                 "syncErrorLabel": "Senkronizasyon hatası",
                 "syncErrorTitle": "Yapılandırma Senkronizasyonu Başarısız",
                 "actions": {
-                    "configureAi": "AI sağlayıcısını yapılandır",
+                    "configureAi": "Yapay zekâ sağlayıcısını yapılandır",
                     "connectGithub": "GitHub'ı Bağla",
                     "updateGit": "Git ayarlarını değiştir",
                     "viewBudgets": "Kullanımı ve bütçeleri gör",
@@ -7993,7 +7993,7 @@
                     "loadFailed": "Program ayarları yüklenemedi.",
                     "providerCategories": {
                         "pipeline": "İş Akışı",
-                        "ai": "Yapay Zeka",
+                        "ai": "Yapay Zekâ",
                         "search": "Arama",
                         "screenshot": "Ekran Görüntüsü",
                         "contentExtractor": "İçerik Çıkarıcı"
@@ -8188,7 +8188,7 @@
                     "delete": "Sil"
                 },
                 "aiModel": {
-                    "title": "YZ Modeli",
+                    "title": "Yapay Zekâ Modeli",
                     "provider": "Sağlayıcı",
                     "model": "Model",
                     "default": "Varsayılan",
@@ -8246,8 +8246,8 @@
                     "scheduleOn": "Zamanlanmış karşılaştırmalar açıldı",
                     "scheduleOff": "Zamanlanmış karşılaştırmalar kapatıldı",
                     "scheduleFailed": "Zamanlama kaydedilemedi. Tekrar deneyin.",
-                    "aiConfigSaved": "YZ modeli ayarları kaydedildi",
-                    "aiConfigFailed": "YZ yapılandırması kaydedilemedi"
+                    "aiConfigSaved": "Yapay zekâ modeli ayarları kaydedildi",
+                    "aiConfigFailed": "Yapay zekâ yapılandırması kaydedilemedi"
                 },
                 "detail": {
                     "backToComparisons": "Karşılaştırmalara dön",
@@ -8357,7 +8357,7 @@
                     },
                     "provider": {
                         "title": "{provider} Deposu",
-                        "body": "Work'ünüzün, Veri Deposu'ndan AI tarafından üretilen okunabilir ve göz atılabilir sürümü. {provider} üzerinde yayımlanır ancak hiçbir yere dağıtılmaz — insanlar doğrudan {provider} üzerinde okur. Bir Harika Liste için bu, özenle hazırlanmış bir README demektir; diğer Work türlerinde ise aynı içeriğin Markdown karşılığıdır. Üretilmesini Ayarlar'dan kapatabilirsiniz."
+                        "body": "Work'ünüzün, Veri Deposu'ndan yapay zekâ tarafından üretilen okunabilir ve göz atılabilir sürümü. {provider} üzerinde yayımlanır ancak hiçbir yere dağıtılmaz — insanlar doğrudan {provider} üzerinde okur. Bir Harika Liste için bu, özenle hazırlanmış bir README demektir; diğer Work türlerinde ise aynı içeriğin Markdown karşılığıdır. Üretilmesini Ayarlar'dan kapatabilirsiniz."
                     },
                     "work": {
                         "title": "Work Deposu",
@@ -8886,10 +8886,10 @@
                 "selectOption": "Bir seçenek seçin",
                 "workName": "Work Adı",
                 "generationPrompt": "Worker İstemi",
-                "modelOverride": "AI Modeli Geçersiz Kılma",
+                "modelOverride": "Yapay Zekâ Modelini Geçersiz Kılma",
                 "modelOverridePlaceholder": "ör. openai/gpt-6.1-sol veya openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "İsteğe bağlı. Burada geçersiz kılmadığınız sürece varsayılan olarak içe aktarılan veya önceki modeli kullanır.",
-                "modelOverrideUnavailable": "Kullanılabilir listeden bir model seçmek için önce yapılandırılmış bir AI sağlayıcısı seçin.",
+                "modelOverrideUnavailable": "Kullanılabilir listeden bir model seçmek için önce yapılandırılmış bir yapay zekâ sağlayıcısı seçin.",
                 "websiteTemplateHelperText": "Work deposu ilk oluşturulduğunda kullanılacak Work şablonunu seçin.",
                 "websiteTemplateLockedHelperText": "Şablon seçimi, ilk web sitesi üretildikten sonra kilitlenir.",
                 "recommended": "Önerilen",
@@ -8944,13 +8944,13 @@
                 "methodFork": "Fork",
                 "workNamePlaceholder": "Work adını girin",
                 "methodCreateFromTemplate": "Şablondan Oluştur",
-                "aiProcessingConfiguration": "AI İşleme Yapılandırması",
+                "aiProcessingConfiguration": "Yapay Zekâ İşleme Yapılandırması",
                 "maxSearchQueries": "Maks. Arama Sorguları",
                 "resultsPerQuery": "Sorgu Başına Sonuçlar",
                 "maxPagesToProcess": "İşlenecek Maks. Sayfalar",
                 "relevanceThreshold": "Alaka Eşiği",
-                "aiFirstGeneration": "Önce AI Oluşturma",
-                "aiFirstGenerationDescription": "Web aramasından önce başlangıç öğelerinin AI ile oluşturulmasını etkinleştir.",
+                "aiFirstGeneration": "Önce Yapay Zekâ ile Oluşturma",
+                "aiFirstGenerationDescription": "Web aramasından önce başlangıç öğelerinin yapay zekâ ile oluşturulmasını etkinleştir.",
                 "contentFiltering": "İçerik Filtreleme",
                 "contentFilteringDescription": "İçerik kalitesi filtrelemesini etkinleştir",
                 "recreateConfirmTitle": "Work verilerini yeniden oluştur?",
@@ -8959,14 +8959,14 @@
                 "recreateInlineTitle": "Yeniden oluşturma mevcut öğeleri kaldıracak",
                 "recreateInlineDescription": "Bu mod mevcut öğeleri siler ve sıfırdan yeniden oluşturur. Her şeyi değiştirmek istiyorsanız devam edin.",
                 "companyNameDescription": "Oluşturulan içeriği marka kimliğinizle kişiselleştirmek için kullanılır.",
-                "companyWebsiteDescription": "AI, marka bağlamınızı daha iyi anlamak için web sitenizi analiz edecek.",
-                "initialCategoriesDescription": "Öğeleri organize etmek için tohum kategoriler. AI bunları başlangıç noktası olarak kullanacak.",
+                "companyWebsiteDescription": "Yapay zekâ, marka bağlamınızı daha iyi anlamak için web sitenizi analiz edecek.",
+                "initialCategoriesDescription": "Öğeleri organize etmek için tohum kategoriler. Yapay zekâ bunları başlangıç noktası olarak kullanacak.",
                 "priorityCategoriesDescription": "Oluşturulan çıktıda ilk sırada görünecek kategoriler. Önemli bölümleri vurgulamak için yararlı.",
-                "targetKeywordsDescription": "AI aramasını ve içerik oluşturmayı yönlendirmek için anahtar kelimeler. Daha spesifik anahtar kelimeler daha iyi sonuçlar verir.",
+                "targetKeywordsDescription": "Yapay zekâ aramasını ve içerik oluşturmayı yönlendirmek için anahtar kelimeler. Daha spesifik anahtar kelimeler daha iyi sonuçlar verir.",
                 "sourceUrlsFieldDescription": "İçerik çıkarmak için belirli URL'ler. Boşsa, oluşturucu web'i otomatik arar.",
                 "generationMethodDescription": "Mevcut öğeleri güncellemek mi yoksa her şeyi sıfırdan yeniden oluşturmak mı seçin.",
                 "websiteRepositoryCreationMethodDescription": "Work deposunun nasıl oluşturulacağı. Çoğu durumda şablon önerilir.",
-                "maxSearchQueriesDescription": "AI'nin alakalı içerik bulmak için oluşturacağı arama sorgusu sayısı (1-50).",
+                "maxSearchQueriesDescription": "Yapay zekânın alakalı içerik bulmak için oluşturacağı arama sorgusu sayısı (1-50).",
                 "resultsPerQueryDescription": "Arama sorgusu başına alınacak maksimum sonuç (1-20).",
                 "maxPagesToProcessDescription": "İçerik çıkarma için işlenecek maksimum web sayfası (1-100).",
                 "relevanceThresholdDescription": "İçeriğin dahil edilmesi için minimum alaka puanı (0-1). Daha yüksek değerler daha sıkı filtreleme anlamına gelir.",
@@ -8993,8 +8993,8 @@
                 "searchProviderDescription": "Web araması ve içerik keşfi için sağlayıcı",
                 "screenshotProvider": "Ekran Görüntüsü Sağlayıcısı",
                 "screenshotProviderDescription": "Öğelerin ekran görüntülerini yakalamak için sağlayıcı",
-                "aiProvider": "AI Sağlayıcısı",
-                "aiProviderDescription": "İçerik oluşturma ve çıkarma için AI model sağlayıcısı",
+                "aiProvider": "Yapay Zekâ Sağlayıcısı",
+                "aiProviderDescription": "İçerik oluşturma ve çıkarma için yapay zekâ model sağlayıcısı",
                 "contentExtractorProvider": "İçerik Çıkarıcı",
                 "contentExtractorProviderDescription": "Web sayfalarından içerik çıkarmak için sağlayıcı",
                 "useWorkDefault": "Work Varsayılanını Kullan",
@@ -9012,7 +9012,7 @@
                     "promptComparison": "İstemleri karşılaştırıyor",
                     "promptProcessing": "İstemi işliyor",
                     "domainDetection": "Alan türünü algılıyor",
-                    "aiFirstItemsGeneration": "Başlangıç AI öğelerini oluşturuyor",
+                    "aiFirstItemsGeneration": "İlk öğeler yapay zekâ ile oluşturuluyor",
                     "searchQueriesGeneration": "Arama sorguları oluşturuyor",
                     "webSearch": "Web'i arıyor",
                     "contentRetrieval": "İçerik getiriyor",
@@ -9600,7 +9600,7 @@
                         },
                         "itemGeneration": {
                             "title": "Öğe Oluşturma",
-                            "description": "Web aramasından önce AI tarafından oluşturulan ilk öğeler için ek talimatlar.",
+                            "description": "Web aramasından önce yapay zekâ tarafından oluşturulan ilk öğeler için ek talimatlar.",
                             "placeholder": "ör., Aktif bakım yapılan kurumsal düzeyde çözümlere odaklanın..."
                         },
                         "itemExtraction": {
@@ -10808,7 +10808,7 @@
                 "askWhy": {
                     "trigger": "Nedenini sor",
                     "title": "Bu belge neden çıktı",
-                    "subtitle": "Kaydedilmiş getirme izi: AI yok, tahmin yok.",
+                    "subtitle": "Kaydedilmiş getirme izi: yapay zekâ yok, tahmin yok.",
                     "loading": "Getirme izi yükleniyor…",
                     "error": "Getirme izi yüklenemedi.",
                     "empty": "Bu belge son {days} gün içinde getirilmedi.",
@@ -11933,7 +11933,7 @@
             "title": "Yeni bir şey başlatın",
             "subtitle": "Ne oluşturmak istediğinizi anlatın. Sonucu yönlendirmek için aşağıdan bir tür seçin.",
             "promptLabel": "Ne oluşturmak istiyorsunuz?",
-            "promptPlaceholder": "Ne istediğinizi anlatın, örneğin “Yeni AI kodlama ajanlarının haftalık seçki listesi” veya “SaaS lansmanım için açılış sayfası”.",
+            "promptPlaceholder": "Ne istediğinizi anlatın, örneğin “Yeni yapay zekâ kodlama ajanlarının haftalık seçki listesi” veya “SaaS lansmanım için açılış sayfası”.",
             "chipLabel": "Bir tür seçin",
             "chips": {
                 "mission": "Misyon",
@@ -11954,7 +11954,7 @@
             "chipDescriptions": {
                 "mission": "Ajanın üzerinde çalışmayı sürdürdüğü, devam eden bir Hedef. Zamanlamayla veya tek seferde Fikirler üretir.",
                 "idea": "Ajanın, yapabileceğiniz bir Work planına dönüştürdüğü tek seferlik bir özet.",
-                "agent": "Misyonlarda, Work’lerde veya tüm Çalışma alanınızda çalışan bir AI ekip arkadaşı.",
+                "agent": "Misyonlarda, Work’lerde veya tüm Çalışma alanınızda çalışan bir yapay zekâ ekip arkadaşı.",
                 "task": "Bir kişiye veya Ajana atanan, takip edilebilir bir öğe.",
                 "website": "Bir işletme, hizmet veya marka için çok sayfalı bir site: içerik ve kod otomatik üretilir.",
                 "landing-page": "Tek konuya odaklanan tek sayfa: bekleme listeleri, ürün lansmanları, webinar kayıtları, potansiyel müşteri toplama.",
@@ -11983,7 +11983,7 @@
             },
             "cards": {
                 "ai": {
-                    "title": "AI ile Work Oluştur",
+                    "title": "Yapay Zekâ ile Work Oluştur",
                     "subtitle": "Ne istediğinizi anlatın, ajan onaya hazır bir plan hazırlasın.",
                     "cta": "Başla"
                 },
@@ -12121,14 +12121,14 @@
                 "managedByEverWorks": "Depo, Ever Works tarafından yönetilen GitHub kuruluşunda oluşturulacak."
             },
             "ai": {
-                "title": "AI ile Oluştur",
-                "subtitle": "Work’ünüzü doğal dilde anlatın, kurulumu AI halletsin",
+                "title": "Yapay Zekâ ile Oluştur",
+                "subtitle": "Work’ünüzü doğal dilde anlatın, kurulumu yapay zekâ halletsin",
                 "getStarted": "Başla",
-                "formTitle": "AI ile Yeni Work",
-                "formSubtitle": "Work’ünüzü anlatın, kurulumu ve ilk içerik üretimini AI halletsin",
+                "formTitle": "Yapay Zekâ ile Yeni Work",
+                "formSubtitle": "Work’ünüzü anlatın, kurulumu ve ilk içerik üretimini yapay zekâ halletsin",
                 "workNameLabel": "Work Adı",
-                "workNamePlaceholder": "ör. Harika AI Araçları",
-                "workNameHelp": "Bu alanı boş bırakırsanız AI bir ad önerir",
+                "workNamePlaceholder": "ör. Harika Yapay Zekâ Araçları",
+                "workNameHelp": "Bu alanı boş bırakırsanız yapay zekâ bir ad önerir",
                 "promptLabel": "Work’ünüzü Anlatın",
                 "slugChecking": "Uygunluk kontrol ediliyor…",
                 "slugAvailable": "{slug} kullanılabilir",
@@ -12140,8 +12140,8 @@
                 "inspirationText": "İlham mı lazım? Bunlardan birini deneyin:",
                 "examplePrompts": {
                     "0": {
-                        "name": "AI Geliştirici Araçları",
-                        "prompt": "Geliştiriciler için en iyi AI araçlarını kataloglayan bir Work oluştur"
+                        "name": "Yapay Zekâ Geliştirici Araçları",
+                        "prompt": "Geliştiriciler için en iyi yapay zekâ araçlarını kataloglayan bir Work oluştur"
                     },
                     "1": {
                         "name": "React Bileşenleri Merkezi",
@@ -12160,8 +12160,8 @@
                         "prompt": "Popüler SaaS araçlarına kendi sunucunda barındırılabilen açık kaynak alternatiflerin dizinini oluştur"
                     },
                     "5": {
-                        "name": "AI Kodlama Ajanları",
-                        "prompt": "Fiyatlandırma ve IDE desteğiyle AI kodlama ajanları ve asistanlarının seçkin dizinini oluştur"
+                        "name": "Yapay Zekâ Kodlama Ajanları",
+                        "prompt": "Fiyatlandırma ve IDE desteğiyle yapay zekâ kodlama ajanları ve asistanlarının seçkin dizinini oluştur"
                     },
                     "6": {
                         "name": "Indie Üretici Araçları",
@@ -12172,18 +12172,18 @@
                         "prompt": "Açılış sayfaları ve portföyler için tasarım ilham sitelerinin koleksiyonunu oluştur"
                     }
                 },
-                "featuresTitle": "AI sizin için şunları yapacak:",
+                "featuresTitle": "Yapay zekâ sizin için şunları yapacak:",
                 "features": {
                     "0": "Uygun ad ve açıklama üret",
                     "1": "İlk kategoriler ve yapı oluştur",
                     "2": "İlgili öğeleri otomatik bulup ekle",
                     "3": "Uygun dokümantasyonla GitHub deposu kur"
                 },
-                "generateButton": "AI ile Üret",
+                "generateButton": "Yapay Zekâ ile Üret",
                 "generatingButton": "Work Üretiliyor...",
                 "cancelButton": "İptal",
                 "noteTitle": "Not:",
-                "noteText": "AI üretimi, isteğinizin karmaşıklığına göre genellikle 2-5 dakika sürer. Work’ünüz hazır olduğunda size haber verilecek.",
+                "noteText": "Yapay zekâ üretimi, isteğinizin karmaşıklığına göre genellikle 2-5 dakika sürer. Work’ünüz hazır olduğunda size haber verilecek.",
                 "errors": {
                     "promptRequired": "Lütfen oluşturmak istediğiniz Work türünü tarif edin",
                     "unconfiguredProviders": "{providers} yapılandırılmamış. Üretmeden önce kurulum için Ayarlar → Eklentiler’e gidin.",
@@ -12197,7 +12197,7 @@
                 },
                 "success": {
                     "started": "Work oluşturuldu, içerik üretiliyor…",
-                    "generating": "AI içerik üretiyor. Birkaç dakika sürebilir...",
+                    "generating": "Yapay zekâ içerik üretiyor. Birkaç dakika sürebilir...",
                     "created": "Work başarıyla oluşturuldu!"
                 },
                 "advancedSettings": "Gelişmiş Ayarlar",
@@ -12238,18 +12238,18 @@
                 "formTitle": "Yeni Work: Elle Kurulum",
                 "formSubtitle": "Work’ünüzü her ayar üzerinde tam kontrolle yapılandırın",
                 "proposalBanner": {
-                    "title": "Bir AI önerisinden önceden dolduruldu.",
+                    "title": "Bir yapay zekâ önerisinden önceden dolduruldu.",
                     "subtitle": "Oluşturmadan önce istediğiniz her şeyi değiştirin."
                 },
                 "basicInfo": "Temel Bilgiler",
                 "nameLabel": "Work Adı *",
-                "namePlaceholder": "ör. Harika AI Araçları",
+                "namePlaceholder": "ör. Harika Yapay Zekâ Araçları",
                 "slugLabel": "Work Slug’ı *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Lütfen önce GitHub hesabınızı bağlayın.",
                 "slugHelp": "URL dostu tanımlayıcı (sadece küçük harf, rakam ve tire)",
                 "descriptionLabel": "Açıklama *",
-                "descriptionPlaceholder": "Geliştiriciler için en iyi AI araçları ve kaynaklarının seçkin listesi",
+                "descriptionPlaceholder": "Geliştiriciler için en iyi yapay zekâ araçları ve kaynaklarının seçkin listesi",
                 "advancedSettings": "Gelişmiş Ayarlar",
                 "advancedSubtitle": "Kuruluş, özel başlıklar ve daha fazlası",
                 "organizationLabel": "Kuruluş altında oluştur",
@@ -12278,8 +12278,8 @@
                 "title": "Mevcut Olanı İçe Aktar",
                 "subtitle": "Mevcut bir GitHub deposundan bir Work içe aktarın",
                 "importNow": "Şimdi içe aktar",
-                "aiProviderSettings": "AI Sağlayıcısı",
-                "aiProviderSettingsDescription": "README'yi ayrıştırmak için hangi AI sağlayıcısını kullanacağınızı seçin",
+                "aiProviderSettings": "Yapay Zekâ Sağlayıcısı",
+                "aiProviderSettingsDescription": "README'yi ayrıştırmak için hangi yapay zekâ sağlayıcısını kullanacağınızı seçin",
                 "formTitle": "GitHub’dan Work İçe Aktar",
                 "formSubtitle": "Work’ünüzü oluşturmak için mevcut bir GitHub deposundan öğeleri içe aktarın",
                 "sync": {
@@ -12288,7 +12288,7 @@
                 },
                 "worksConfigRestore": {
                     "title": ".works/works.yml ayarlarını geri yükle",
-                    "description": "Bu depodan AI sağlayıcısı, model, zamanlama ve ilgili depo ayarlarını uygula."
+                    "description": "Bu depodan yapay zekâ sağlayıcısı, model, zamanlama ve ilgili depo ayarlarını uygula."
                 },
                 "sourceMethod": {
                     "url": {
@@ -12344,7 +12344,7 @@
                 },
                 "research": {
                     "title": "İçe Aktar & Araştırma Modu",
-                    "description": "Kaynak depodaki öğeler araştırma tohumları olarak kullanılacak. AI hattı yeni öğeler keşfedecek, açıklamaları yeniden yazacak ve taksonomiyi genişletecek.",
+                    "description": "Kaynak depodaki öğeler araştırma tohumları olarak kullanılacak. Yapay zekâ hattı yeni öğeler keşfedecek, açıklamaları yeniden yazacak ve taksonomiyi genişletecek.",
                     "seedDetected": "~{count} tohum öğe tespit edildi",
                     "expansionFactor": "Genişletme hedefi",
                     "expansionDescription": "Son koleksiyon kaynakla kıyasla kaç kat büyük olmalı?",
@@ -12352,13 +12352,13 @@
                     "preview": "~{seedCount} tohum öğe → hedef ~{targetCount} son öğe (~{newItems} yeni keşfedilecek öğe)",
                     "enrichmentOptions": "Zenginleştirme seçenekleri",
                     "enrichDescriptions": "Açıklamaları yeniden yaz",
-                    "enrichDescriptionsHint": "AI tüm içe aktarılan açıklamaları yeniden yazıp genişletecek",
+                    "enrichDescriptionsHint": "Yapay zekâ tüm içe aktarılan açıklamaları yeniden yazıp genişletecek",
                     "expandTaxonomy": "Kategorileri & etiketleri genişlet",
                     "expandTaxonomyHint": "Kaynak taksonomisi ötesinde yeni kategoriler ve etiketler üret",
                     "parsePrIssues": "PR'leri & sorunları ayrıştır",
                     "parsePrIssuesHint": "Çekme istekleri ve sorunlardan ek öğeler çıkar",
                     "legalNote": "Not:",
-                    "legalDescription": "Araştırma modu, kaynak depoyu yalnızca girdi verisi olarak kullanır. Son koleksiyon, büyük ölçüde AI ile üretilmiş özgün açıklamalara sahip, yeni keşfedilen öğelerden oluşur. Kaynak içerik birebir kopyalanmaz.",
+                    "legalDescription": "Araştırma modu, kaynak depoyu yalnızca girdi verisi olarak kullanır. Son koleksiyon, büyük ölçüde yapay zekâ ile üretilmiş özgün açıklamalara sahip, yeni keşfedilen öğelerden oluşur. Kaynak içerik birebir kopyalanmaz.",
                     "importButton": "İçe Aktar & Araştırmayı Başlat",
                     "importingButton": "Araştırma hattı başlatılıyor...",
                     "mainRepository": {
@@ -12422,7 +12422,7 @@
                     },
                     "research": {
                         "title": "İçe Aktar & Araştırma",
-                        "description": "Araştırma tohumu olarak kullanın, yeni öğeleri otomatik keşfedin ve AI ile içeriği zenginleştirin."
+                        "description": "Araştırma tohumu olarak kullanın, yeni öğeleri otomatik keşfedin ve yapay zekâ ile içeriği zenginleştirin."
                     },
                     "back": "Geri"
                 },
@@ -12493,7 +12493,7 @@
             },
             "promptHints": {
                 "minLength": "Başlamak için bir açıklama ekleyin (en az 10 karakter).",
-                "submitTitle": "AI ile Oluştur"
+                "submitTitle": "Yapay Zekâ ile Oluştur"
             },
             "buttons": {
                 "manual": "Work’ü Elle Oluştur",
@@ -12602,7 +12602,7 @@
                     "forInstall": "Bu uygulamayı Ever Platform’da yüklediniz. O yükleme, burada oluşturacağınız Uygulama içindir."
                 },
                 "autoProvision": "Nasıl çalıştırılacağını bir ajan bulsun",
-                "autoProvisionHelp": "Depo hazır olduğunda başlar. Hazırlama sınırları dahilinde AI token’ları ve derleme runner dakikaları harcar. İptal edebilir ya da bu seçeneğin işaretini kaldırıp daha sonra Genel Bakış’tan “Hazırla” ile başlatabilirsiniz.",
+                "autoProvisionHelp": "Depo hazır olduğunda başlar. Hazırlama sınırları dahilinde yapay zekâ token’ları ve derleme runner dakikaları harcar. İptal edebilir ya da bu seçeneğin işaretini kaldırıp daha sonra Genel Bakış’tan “Hazırla” ile başlatabilirsiniz.",
                 "deployTargetTitle": "Nerede çalışmalı?",
                 "deployTargets": {
                     "none": {
@@ -13319,7 +13319,7 @@
             "welcomeSubtitle": "Works oluşturma, içerik üretme veya verilerinizi düzenleme hakkında sorun.",
             "disclosure": "Ever'ın SI asistanıyla sohbet ediyorsunuz. Hata yapabilir. Bu sohbeti siz silene kadar saklarız.",
             "disclosureTemporary": "Ever'ın SI asistanıyla sohbet ediyorsunuz. Hata yapabilir. Bu sohbet, bu geçici hesapla birlikte silinir.",
-            "welcomeMessage": "Merhaba! Doğal dil kullanarak Works oluşturmanıza yardımcı olabilirim. \"AI araçları için bir Work oluştur\" gibi bir şey sorun veya ihtiyacınızı tarif edin.",
+            "welcomeMessage": "Merhaba! Doğal dil kullanarak Works oluşturmanıza yardımcı olabilirim. \"Yapay zekâ araçları için bir Work oluştur\" gibi bir şey sorun veya ihtiyacınızı tarif edin.",
             "capabilities": {
                 "workCreation": "Work Oluşturma",
                 "workCreationDesc": "Doğal dil açıklamalarından Works oluşturun",
@@ -13434,7 +13434,7 @@
             "historyDaysAgo": "{days}g önce",
             "suggestions": {
                 "s1": "Works'ümü göster",
-                "s2": "AI araçları için bir Work oluştur",
+                "s2": "Yapay zekâ araçları için bir Work oluştur",
                 "s3": "Git bağlantımı kontrol et",
                 "s4": "İstatistiklerimi göster"
             },
@@ -13789,12 +13789,12 @@
                 "search": "Arama",
                 "content": "İçerik",
                 "dataSource": "Veri Kaynağı",
-                "ai": "AI",
+                "ai": "Yapay Zekâ",
                 "mcp": "MCP",
                 "pipeline": "İş Akışı"
             },
             "capabilities": {
-                "ai-provider": "AI Sağlayıcısı",
+                "ai-provider": "Yapay Zekâ Sağlayıcısı",
                 "search": "Arama",
                 "search-research": "Derin Arama",
                 "screenshot": "Ekran Görüntüsü",
@@ -13999,7 +13999,7 @@
             },
             "actions": {
                 "addTemplate": "Özel şablon ekle",
-                "customizeTemplate": "AI ile Oluştur",
+                "customizeTemplate": "Yapay Zekâ ile Oluştur",
                 "refreshTemplates": "Şablonları yenile"
             },
             "hero": {
@@ -14140,10 +14140,10 @@
                 "syncBaseFailed": "Şablon, temel şablonundan eşitlenemedi."
             },
             "customizeDialog": {
-                "title": "AI ile özel şablon oluştur",
+                "title": "Yapay zekâ ile özel şablon oluştur",
                 "titleIterate": "{name} şablonunu yeniden özelleştir",
                 "titleStatus": "Özelleştirme durumu: {name}",
-                "description": "Bir temel şablonu GitHub hesabınızdaki yeni bir depoya kopyalarız, ardından seçtiğiniz AI ajanını bu depoda çalıştırarak yalnızca arayüz değişiklikleri yaparız. İşlevler olduğu gibi kalır.",
+                "description": "Bir temel şablonu GitHub hesabınızdaki yeni bir depoya kopyalarız, ardından seçtiğiniz yapay zekâ ajanını bu depoda çalıştırarak yalnızca arayüz değişiklikleri yaparız. İşlevler olduğu gibi kalır.",
                 "descriptionIterate": "Aynı depoda ajan düzenlemelerinden bir tur daha çalıştırın. Her seferinde yeni bir commit push edilir.",
                 "descriptionStatus": "Bu şablonun en son özelleştirme çalıştırmasının canlı durumu.",
                 "templateLabel": "Şablon",
@@ -14152,10 +14152,10 @@
                 "namePlaceholder": "örn. Koyu Mor Tema",
                 "nameHelp": "Kataloğunuzda gösterilir ve yeni GitHub deposunu adlandırmak için kullanılır.",
                 "baseLabel": "Temel şablon",
-                "baseHelp": "Yalnızca AI ile özelleştirilebilir olarak işaretlenmiş temel şablonlar listelenir.",
+                "baseHelp": "Yalnızca yapay zekâ ile özelleştirilebilir olarak işaretlenmiş temel şablonlar listelenir.",
                 "providerLabel": "Kod düzenleme ajanı",
                 "providerHelp": "Yüklü kod düzenleme eklentilerinizden birini seçin. Varsayılan önceden seçilidir.",
-                "aiProviderLabel": "AI sağlayıcısı",
+                "aiProviderLabel": "Yapay zekâ sağlayıcısı",
                 "aiProviderHelp": "{plugin} harici bir LLM ile çalışır. Hangisinin kullanılacağını seçin.",
                 "targetLabel": "GitHub hedefi",
                 "targetHelp": "Yeni deponun oluşturulacağı yer. Kişisel hesap veya üyesi olduğunuz bir kuruluş.",
@@ -14189,11 +14189,11 @@
                     "nameRequired": "Şablon adı gerekli.",
                     "baseRequired": "Bir temel şablon seçin.",
                     "providerRequired": "Bir kod düzenleme ajanı seçin.",
-                    "aiProviderRequired": "Seçilen ajan için bir AI sağlayıcısı seçin.",
+                    "aiProviderRequired": "Seçilen ajan için bir yapay zekâ sağlayıcısı seçin.",
                     "promptTooShort": "Değişiklikleri en az birkaç kelimeyle anlatın.",
                     "noCustomizableBases": "Özelleştirilebilir temel şablon yok.",
                     "noProviders": "Yüklü veya etkin bir kod düzenleme ajanı eklentisi yok. Eklenti kataloğundan bir tane yükleyin (örn. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} için bir AI sağlayıcısı gerekir, ancak yüklü veya etkin bir sağlayıcı yok. Eklenti kataloğundan bir tane yükleyin (örn. openai, anthropic, google).",
+                    "noAiProviders": "{plugin} için bir yapay zekâ sağlayıcısı gerekir, ancak yüklü veya etkin bir sağlayıcı yok. Eklenti kataloğundan bir tane yükleyin (örn. openai, anthropic, google).",
                     "noTargets": "Hedef seçmek için bir GitHub hesabı bağlayın.",
                     "browsePlugins": "Eklenti kataloğuna göz at",
                     "noRuns": "Bu şablon için henüz özelleştirme çalıştırması yok."
@@ -14205,7 +14205,7 @@
                 "templateLabel": "Özel şablon",
                 "cancel": "İptal",
                 "submit": "Eşitle ve değiştir",
-                "warning": "Bu işlem, özel şablonun deposunu temel şablonun en son koduyla değiştirir ve ardından GitHub’a push eder. Şablon deposundaki AI stil düzenlemelerinin ve elle yapılan kod değişikliklerinin üzerine yazılabilir."
+                "warning": "Bu işlem, özel şablonun deposunu temel şablonun en son koduyla değiştirir ve ardından GitHub’a push eder. Şablon deposundaki yapay zekâ stil düzenlemelerinin ve elle yapılan kod değişikliklerinin üzerine yazılabilir."
             }
         },
         "templateSelector": {
@@ -14277,7 +14277,7 @@
                 "search": "Arama",
                 "content": "İçerik",
                 "dataSource": "Veri Kaynağı",
-                "ai": "Yapay Zeka",
+                "ai": "Yapay Zekâ",
                 "pipeline": "İş Akışı"
             },
             "missingRequiredFields": "Eksik zorunlu alanlar: {fields}",
@@ -15772,13 +15772,13 @@
         "auth": {
             "backToHome": "Ana sayfaya dön",
             "feature": {
-                "title": "AI ile Works Oluşturun",
+                "title": "Yapay Zekâ ile Works Oluşturun",
                 "subtitle": "Doğal dil kullanarak dakikalar içinde güzel, aranabilir Works oluşturun. Kodlama gerekmez.",
-                "badge": "AI Destekli",
+                "badge": "Yapay Zekâ Destekli",
                 "benefits": {
                     "ai": {
-                        "title": "AI Destekli Oluşturma",
-                        "description": "İstediğinizi tarif edin ve AI'nın işi yapmasına izin verin"
+                        "title": "Yapay Zekâ Destekli Oluşturma",
+                        "description": "İstediğinizi tarif edin ve yapay zekânın işi yapmasına izin verin"
                     },
                     "templates": {
                         "title": "Profesyonel Şablonlar",
@@ -15792,7 +15792,7 @@
                 "howItWorks": {
                     "step1": "Fikrinizi tarif edin",
                     "step2": "Bir şablon seçin",
-                    "step3": "AI içerik üretir",
+                    "step3": "Yapay zekâ içerik üretir",
                     "step4": "Yayınla ve paylaş"
                 }
             },
@@ -15916,7 +15916,7 @@
             "updateSuccess": "Work başarıyla güncellendi!",
             "updateFailed": "Work güncellenemedi",
             "invalidGeneratedData": "Geçerli Work verisi üretilemedi",
-            "aiGenerationStarted": "Work oluşturuldu! AI içerik üretiyor...",
+            "aiGenerationStarted": "Work oluşturuldu! Yapay zekâ içerik üretiyor...",
             "generationNotStarted": "Work oluşturuldu, ancak üretimi başlamadı: {reason}. Tekrar denemek için açın.",
             "invalidId": "Geçersiz Work kimliği",
             "deleteSuccess": "Work başarıyla silindi",

@@ -9130,7 +9130,7 @@
                 "modelOverride": "تجاوز نموذج الذكاء الاصطناعي",
                 "modelOverridePlaceholder": "مثل openai/gpt-6.1-sol أو openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "اختياري. يستخدم النموذج المستورد أو السابق افتراضيًا إلا إذا قمت بتجاوزه هنا.",
-                "modelOverrideUnavailable": "اختر مزود AI مُكوّن أولاً لاختيار نموذج من القائمة المتاحة.",
+                "modelOverrideUnavailable": "اختر أولاً مزود ذكاء اصطناعي مُعدًّا لاختيار نموذج من القائمة المتاحة.",
                 "websiteTemplateHelperText": "اختر قالب الـ Work الذي سيُستَخدم عند إنشاء مستودع الـ Work لأول مرة.",
                 "websiteTemplateLockedHelperText": "يصبح اختيار القالب مقفلًا بعد أول توليد لموقع الويب.",
                 "recommended": "مُوصى به",
