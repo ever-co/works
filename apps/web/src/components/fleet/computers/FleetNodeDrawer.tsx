@@ -175,7 +175,7 @@ export function FleetNodeDrawer({
     const serverCeiling = detail?.node.dailyCostCeilingCents ?? node?.dailyCostCeilingCents ?? null;
     const ceilingSeedKey = `${nodeId}|${serverCeiling ?? ''}`;
     useEffect(() => {
-        ceilingInput.changeDraft(centsToUsdInput(serverCeiling));
+        ceilingInput.changeDraft(centsToUsdInput(serverCeiling, locale));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [ceilingSeedKey]);
 
@@ -215,7 +215,7 @@ export function FleetNodeDrawer({
         if (typed.kind === 'amount') onSaveCostCeiling(typed.cents);
     };
     const chooseCeiling = (cents: number) => {
-        ceilingInput.changeDraft(centsToUsdInput(cents));
+        ceilingInput.changeDraft(centsToUsdInput(cents, locale));
         onSaveCostCeiling(cents);
     };
 

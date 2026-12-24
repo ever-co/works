@@ -5469,7 +5469,8 @@
                     "goalQueued": "เตรียมแผนของ Work Agent แล้ว",
                     "goalError": "เพิ่มคำขอสร้างเข้าคิวไม่สำเร็จ",
                     "goalCanceled": "ยกเลิกคำขอสร้างของ Work Agent แล้ว",
-                    "cancelError": "ยกเลิกคำขอสร้างไม่สำเร็จ"
+                    "cancelError": "ยกเลิกคำขอสร้างไม่สำเร็จ",
+                    "numberNeeded": "{field}: ป้อนค่าตั้งแต่ {min} ถึง {max}"
                 },
                 "statuses": {
                     "pending": "รอดำเนินการ",
@@ -13841,6 +13842,7 @@
             "confirmDisable": "ยืนยันการปิดใช้งาน",
             "cancel": "ยกเลิก",
             "missingRequiredFields": "ขาดฟิลด์ที่จำเป็น: {fields}",
+            "invalidNumbers": "ป้อนตัวเลขที่ถูกต้อง: {fields}",
             "saveError": "ไม่สามารถบันทึกการตั้งค่าได้ กรุณาลองใหม่อีกครั้ง",
             "enableFirstToSave": "เปิดใช้งานปลั๊กอินนี้ก่อน แล้วบันทึกการตั้งค่า",
             "goToPluginSettings": "ไปที่การตั้งค่าปลั๊กอิน",

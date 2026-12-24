@@ -5434,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Giới hạn Ý tưởng chờ xử lý mặc định cho mỗi Sứ mệnh (-1 = không giới hạn)",
                     "maxAutoRetries": "Số lần thử lại tối đa (0–5)",
                     "backoffSeconds": "Thời gian chờ ban đầu (giây, 10–3600)",
-                    "exponentialBackoffFactor": "Hệ số thời gian chờ (1.0–4.0)",
+                    "exponentialBackoffFactor": "Hệ số thời gian chờ (1,0–4,0)",
                     "accountWideCapEnabled": "Đặt hạn mức hằng tháng",
                     "accountWideMonthlyCap": "Hạn mức chi tiêu hằng tháng (USD)",
                     "accountWideAllowOverage": "Cho phép vượt hạn mức (kèm cảnh báo)"
@@ -5469,7 +5469,8 @@
                     "goalQueued": "Đã chuẩn bị kế hoạch của Work Agent",
                     "goalError": "Không thể đưa yêu cầu dựng vào hàng đợi",
                     "goalCanceled": "Đã hủy yêu cầu dựng của Work Agent",
-                    "cancelError": "Không thể hủy yêu cầu dựng"
+                    "cancelError": "Không thể hủy yêu cầu dựng",
+                    "numberNeeded": "{field}: nhập giá trị từ {min} đến {max}"
                 },
                 "statuses": {
                     "pending": "Đang chờ",
@@ -6463,7 +6464,7 @@
                     "todaySpend": "Chi tiêu hôm nay ({day} UTC)",
                     "trippedOn": "Lần kích hoạt gần nhất",
                     "inputLabel": "Mức trần mỗi ngày cho toàn Fleet (USD)",
-                    "inputPlaceholder": "vd. 25.00, để trống nếu không đặt mức trần",
+                    "inputPlaceholder": "vd. 25,00, để trống nếu không đặt mức trần",
                     "hint": "Tính đến từng cent, tối đa {max} mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
                     "save": "Lưu",
                     "clear": "Xóa",
@@ -13841,6 +13842,7 @@
             "confirmDisable": "Xác nhận tắt",
             "cancel": "Hủy",
             "missingRequiredFields": "Thiếu các trường bắt buộc: {fields}",
+            "invalidNumbers": "Nhập một số hợp lệ: {fields}",
             "saveError": "Không thể lưu cài đặt. Vui lòng thử lại.",
             "enableFirstToSave": "Hãy bật plugin này trước, sau đó lưu cài đặt của nó.",
             "goToPluginSettings": "Đi đến cài đặt plugin",

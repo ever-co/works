@@ -34,6 +34,7 @@ describe('centsToUsdInput / formatCeilingCents', () => {
     it('round-trips cents through the input representation', () => {
         expect(centsToUsdInput(1250)).toBe('12.50');
         expect(usdInputToCents(centsToUsdInput(1250))).toBe(1250);
+        expect(centsToUsdInput(1250, 'de')).toBe('12,50');
         expect(centsToUsdInput(null)).toBe('');
         expect(centsToUsdInput(undefined)).toBe('');
     });

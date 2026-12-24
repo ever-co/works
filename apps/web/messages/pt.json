@@ -5434,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Limite padrão de Ideias pendentes por Missão (-1 = ilimitado)",
                     "maxAutoRetries": "Máximo de novas tentativas (0–5)",
                     "backoffSeconds": "Espera inicial (segundos, 10–3600)",
-                    "exponentialBackoffFactor": "Fator de espera (1.0–4.0)",
+                    "exponentialBackoffFactor": "Fator de espera (1,0–4,0)",
                     "accountWideCapEnabled": "Definir um limite mensal",
                     "accountWideMonthlyCap": "Limite de gasto mensal (USD)",
                     "accountWideAllowOverage": "Permitir excedente além do limite (com aviso)"
@@ -5469,7 +5469,8 @@
                     "goalQueued": "Plano do Agente Work preparado",
                     "goalError": "Falha ao colocar a solicitação de build na fila",
                     "goalCanceled": "Solicitação de build do Agente Work cancelada",
-                    "cancelError": "Falha ao cancelar a solicitação de build"
+                    "cancelError": "Falha ao cancelar a solicitação de build",
+                    "numberNeeded": "{field}: digite um valor de {min} a {max}"
                 },
                 "statuses": {
                     "pending": "Pendente",
@@ -6463,7 +6464,7 @@
                     "todaySpend": "Gasto hoje ({day} UTC)",
                     "trippedOn": "Último acionamento",
                     "inputLabel": "Teto diário para todo o Fleet (USD)",
-                    "inputPlaceholder": "ex.: 25.00 (deixe vazio para não ter teto)",
+                    "inputPlaceholder": "ex.: 25,00 (deixe vazio para não ter teto)",
                     "hint": "Centavos inteiros, no máximo {max} por dia. Vazio apaga o seu valor e volta ao padrão da instalação.",
                     "save": "Salvar",
                     "clear": "Limpar",
@@ -13841,6 +13842,7 @@
             "confirmDisable": "Confirmar Desativação",
             "cancel": "Cancelar",
             "missingRequiredFields": "Campos obrigatórios em falta: {fields}",
+            "invalidNumbers": "Digite um número válido: {fields}",
             "saveError": "Falha ao guardar as definições. Tente novamente.",
             "enableFirstToSave": "Ative primeiro este plugin, depois guarde as suas definições.",
             "goToPluginSettings": "Ir para as definições do plugin",

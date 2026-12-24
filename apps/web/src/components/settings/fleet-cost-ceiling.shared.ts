@@ -1,15 +1,19 @@
 import { FLEET_MAX_DAILY_COST_CEILING_CENTS } from '@ever-works/contracts';
 import { formatMoneyCents } from '@/lib/utils/money';
+import { moneyDraftText } from '@/lib/utils/typed-money';
 
 /**
  * Fleet cost accounting (EW-777) — the dollars ⇄ cents helpers the
  * ceiling editors share. Pure, so they are unit-tested without React.
  */
 
-/** Cents → `"12.50"`; null → empty (the input's "no ceiling" state). */
-export function centsToUsdInput(cents: number | null | undefined): string {
+/**
+ * Cents → `"12.50"`, or `"12,50"` where the page writes a comma; null → empty (the input's "no
+ * ceiling" state).
+ */
+export function centsToUsdInput(cents: number | null | undefined, locale = 'en'): string {
     if (cents === null || cents === undefined || !Number.isFinite(cents)) return '';
-    return (cents / 100).toFixed(2);
+    return moneyDraftText(cents, locale);
 }
 
 /**

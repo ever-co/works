@@ -5675,7 +5675,7 @@
                     "missionDefaultOutstandingCap": "Límite predeterminado de Ideas pendientes por Misión (-1 = ilimitado)",
                     "maxAutoRetries": "Máximo de reintentos (0–5)",
                     "backoffSeconds": "Espera inicial (segundos, 10–3600)",
-                    "exponentialBackoffFactor": "Factor de espera (1.0–4.0)",
+                    "exponentialBackoffFactor": "Factor de espera (1,0–4,0)",
                     "accountWideCapEnabled": "Establecer un límite mensual",
                     "accountWideMonthlyCap": "Límite de gasto mensual (USD)",
                     "accountWideAllowOverage": "Permitir superar el límite (con aviso)"
@@ -5710,7 +5710,8 @@
                     "goalQueued": "Plan del agente de Work preparado",
                     "goalError": "Error al encolar la solicitud de build",
                     "goalCanceled": "Solicitud de build del agente de Work cancelada",
-                    "cancelError": "Error al cancelar la solicitud de build"
+                    "cancelError": "Error al cancelar la solicitud de build",
+                    "numberNeeded": "{field}: introduce un valor entre {min} y {max}"
                 },
                 "statuses": {
                     "pending": "Pendiente",
@@ -6704,7 +6705,7 @@
                     "todaySpend": "Gasto de hoy ({day} UTC)",
                     "trippedOn": "Última activación",
                     "inputLabel": "Límite diario para toda la Fleet (USD)",
-                    "inputPlaceholder": "p. ej. 25.00; déjalo vacío para no tener límite",
+                    "inputPlaceholder": "p. ej. 25,00; déjalo vacío para no tener límite",
                     "hint": "Centavos enteros, como máximo {max} al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado de la instalación.",
                     "save": "Guardar",
                     "clear": "Borrar",
@@ -14081,6 +14082,7 @@
             "confirmDisable": "Confirmar deshabilitación",
             "cancel": "Cancelar",
             "missingRequiredFields": "Faltan campos obligatorios: {fields}",
+            "invalidNumbers": "Introduce un número válido: {fields}",
             "saveError": "Error al guardar la configuración. Inténtalo de nuevo.",
             "enableFirstToSave": "Habilita primero este complemento, luego guarda su configuración.",
             "goToPluginSettings": "Ir a la configuración del complemento",

@@ -3,29 +3,60 @@ import {
     numberDraftText,
     readTypedNumber,
     steppedNumber,
+    withPossibleReading,
     type TypedNumber,
 } from '@/lib/utils/typed-number';
 import { useTypedDraft } from './use-typed-draft';
 
-const STEP = { up: 1, down: -1 } as const;
+const SIGN_OF_A_STEP = { up: 1, down: -1 } as const;
 
 interface NumberDraftOptions {
     /** What the number counts. It may be typed next to it. */
     unit?: string;
+    /** The number the field starts with. */
+    initial?: number | null;
     /** The smallest number the arrow keys reach. */
     min?: number;
+    /** The largest number the arrow keys reach. */
+    max?: number;
+    /** What one step of the arrow keys adds. */
+    step?: number;
+    /** A number outside `min` and `max` becomes the nearest one inside while it is typed. */
+    staysInside?: boolean;
+    /** Which numbers the field can take. An unclear `1.234` with one possible reading is clear. */
+    isPossible?: (value: number) => boolean;
+    onEdit?: (text: string) => void;
 }
 
-/** The typed number of a field whose unit is not always money. It starts empty, one step is one. */
-export function useNumberDraft({ unit = '', min = -Infinity }: NumberDraftOptions = {}) {
+const EVERY_NUMBER = () => true;
+
+/** The typed number of a field that is not an amount of money. */
+export function useNumberDraft({
+    unit = '',
+    initial = null,
+    min = -Infinity,
+    max = Infinity,
+    step = 1,
+    staysInside = false,
+    isPossible = EVERY_NUMBER,
+    onEdit,
+}: NumberDraftOptions = {}) {
     const locale = useLocale();
     const inputMode = min < 0 ? 'text' : 'decimal';
+    const inside = (value: number) => Math.min(max, Math.max(min, value));
     return useTypedDraft<TypedNumber>(
         {
-            read: (draft) => readTypedNumber(draft, locale, unit),
+            read: (draft) => withPossibleReading(readTypedNumber(draft, locale, unit), isPossible),
             textOf: (value) => numberDraftText(value, locale),
-            stepFrom: (typed, direction) => steppedNumber(typed, STEP[direction], min),
+            stepFrom: (typed, direction) => {
+                const next = steppedNumber(typed, SIGN_OF_A_STEP[direction] * step, min);
+                if (next === null) return null;
+                return Math.min(max, next);
+            },
+            limit: staysInside ? inside : undefined,
         },
-        { initial: null, inputMode },
+        { initial, inputMode, onEdit },
     );
 }
+
+export type NumberDraft = ReturnType<typeof useNumberDraft>;

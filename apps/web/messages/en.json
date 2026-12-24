@@ -6041,7 +6041,8 @@
                     "goalQueued": "Work agent plan prepared",
                     "goalError": "Failed to queue build request",
                     "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "cancelError": "Failed to cancel build request",
+                    "numberNeeded": "{field}: enter a value from {min} to {max}"
                 },
                 "statuses": {
                     "pending": "Pending",
@@ -14616,6 +14617,7 @@
             "confirmDisable": "Confirm Disable",
             "cancel": "Cancel",
             "missingRequiredFields": "Missing required fields: {fields}",
+            "invalidNumbers": "Enter a valid number: {fields}",
             "saveError": "Failed to save settings. Please try again.",
             "enableFirstToSave": "Enable this plugin first, then save its settings.",
             "goToPluginSettings": "Go to plugin settings",

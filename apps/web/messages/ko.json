@@ -5469,7 +5469,8 @@
                     "goalQueued": "Work 에이전트 계획이 준비되었습니다",
                     "goalError": "빌드 요청을 대기열에 추가하지 못했습니다",
                     "goalCanceled": "Work 에이전트 빌드 요청이 취소되었습니다",
-                    "cancelError": "빌드 요청을 취소하지 못했습니다"
+                    "cancelError": "빌드 요청을 취소하지 못했습니다",
+                    "numberNeeded": "{field}: {min}에서 {max} 사이의 값을 입력하세요"
                 },
                 "statuses": {
                     "pending": "대기 중",
@@ -13841,6 +13842,7 @@
             "confirmDisable": "비활성화 확인",
             "cancel": "취소",
             "missingRequiredFields": "누락된 필수 필드: {fields}",
+            "invalidNumbers": "올바른 숫자를 입력하세요: {fields}",
             "saveError": "설정 저장 실패. 다시 시도해 주세요.",
             "enableFirstToSave": "먼저 이 플러그인을 활성화한 후 설정을 저장하세요.",
             "goToPluginSettings": "플러그인 설정으로 이동",

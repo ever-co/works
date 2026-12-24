@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { LiveRun } from './live-run';
@@ -10,7 +11,30 @@ import { NumberField } from './number-field';
 import { StatusPill, STATUS_STYLES } from './status-pill';
 import { ToggleRow } from './toggle-row';
 import type { WorkAgentRun, WorkAgentRunLog } from '@/lib/api/work-agent';
+import { capInputToCents } from '@/components/agents/agent-budget-cap';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
+import { shortMoneyText, type TypedMoney } from '@/lib/utils/typed-money';
+
+vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
+
+function EnglishPage({ children }: { children: ReactNode }) {
+    return (
+        <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
+            {children}
+        </NextIntlClientProvider>
+    );
+}
+
+function Budget({ cents, onRead }: { cents: number; onRead?: (typed: TypedMoney) => void }) {
+    const draft = useMoneyDraft(capInputToCents, { initialCents: cents, textOf: shortMoneyText });
+    return (
+        <>
+            <MoneyField label="Budget" draft={draft} />
+            <button onClick={() => onRead?.(draft.readDraft())}>Read</button>
+        </>
+    );
+}
 
 /**
  * Phase 4 PR K — first snapshot tests for apps/web (Decision A10).
@@ -86,26 +110,17 @@ describe('work-agent primitives — snapshot lock', () => {
     });
 
     it('MoneyField converts cents → dollars on render', () => {
-        const { container } = render(
-            <MoneyField label="Budget" cents={2500} onChange={() => undefined} />,
-        );
-        const input = container.querySelector('input[type="number"]') as HTMLInputElement;
+        render(<Budget cents={2500} />, { wrapper: EnglishPage });
         // 2500 cents → 25 dollars.
-        expect(input.value).toBe('25');
+        expect(screen.getByLabelText('Budget')).toHaveDisplayValue('25');
     });
 
     it('MoneyField converts dollars → cents on change', () => {
-        // The component is controlled; the input's displayed value only
-        // updates when the parent re-renders with new `cents`. So we
-        // verify the conversion formula by firing one programmatic
-        // change event (the formula is what we care about — userEvent
-        // char-by-char typing would interact with the controlled value
-        // reset and obscure the unit-conversion contract).
-        const onChange = vi.fn();
-        const { container } = render(<MoneyField label="x" cents={0} onChange={onChange} />);
-        const input = container.querySelector('input[type="number"]') as HTMLInputElement;
-        fireEvent.change(input, { target: { value: '50' } });
-        expect(onChange).toHaveBeenCalledWith(5000);
+        const onRead = vi.fn();
+        render(<Budget cents={0} onRead={onRead} />, { wrapper: EnglishPage });
+        fireEvent.change(screen.getByLabelText('Budget'), { target: { value: '50' } });
+        fireEvent.click(screen.getByText('Read'));
+        expect(onRead).toHaveBeenCalledWith({ kind: 'amount', cents: 5000 });
     });
 
     it('StatusPill renders a colored pill for the given status', () => {

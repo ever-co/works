@@ -5710,7 +5710,8 @@
                     "goalQueued": "تم إعداد خطة وكيل Work",
                     "goalError": "فشل وضع طلب البناء في قائمة الانتظار",
                     "goalCanceled": "تم إلغاء طلب البناء الخاص بوكيل Work",
-                    "cancelError": "فشل إلغاء طلب البناء"
+                    "cancelError": "فشل إلغاء طلب البناء",
+                    "numberNeeded": "{field}: أدخل قيمة من {min} إلى {max}"
                 },
                 "statuses": {
                     "pending": "معلق",
@@ -14081,6 +14082,7 @@
             "confirmDisable": "تأكيد إلغاء التفعيل",
             "cancel": "إلغاء",
             "missingRequiredFields": "حقول مطلوبة مفقودة: {fields}",
+            "invalidNumbers": "أدخل رقمًا صالحًا: {fields}",
             "saveError": "فشل في حفظ الإعدادات. يرجى المحاولة مرة أخرى.",
             "enableFirstToSave": "فعّل هذه الإضافة أولاً، ثم احفظ إعداداتها.",
             "goToPluginSettings": "الذهاب إلى إعدادات الإضافة",

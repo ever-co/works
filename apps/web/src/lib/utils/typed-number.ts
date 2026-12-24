@@ -161,6 +161,21 @@ export function readTypedNumber(value: string, locale: string, unit = ''): Typed
     return withSign(readWrittenNumber(size, locale, readPlainNumber, Infinity), isNegative);
 }
 
+/**
+ * An unclear number is clear when the field can take one of its readings only. When it can take
+ * neither, the thousand is meant, which the limits of the field then refuse.
+ */
+export function withPossibleReading(
+    typed: TypedNumber,
+    isPossible: (value: number) => boolean,
+): TypedNumber {
+    if (typed.kind !== 'unclear') return typed;
+    const possible = typed.choices.filter(isPossible);
+    if (possible.length === typed.choices.length) return typed;
+    const [value = typed.choices[0]] = possible;
+    return { kind: 'number', value };
+}
+
 /** A number with the decimal sign of the page and without grouping: `1234`, `1,234`. */
 export function numberText(value: number, locale: string, minimumDecimals = 0): string {
     return new Intl.NumberFormat(locale, {

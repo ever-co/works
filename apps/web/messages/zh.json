@@ -5469,7 +5469,8 @@
                     "goalQueued": "Work 智能体计划已准备好",
                     "goalError": "将构建请求加入队列失败",
                     "goalCanceled": "Work 智能体构建请求已取消",
-                    "cancelError": "取消构建请求失败"
+                    "cancelError": "取消构建请求失败",
+                    "numberNeeded": "{field}：请输入 {min} 到 {max} 之间的值"
                 },
                 "statuses": {
                     "pending": "待处理",
@@ -13841,6 +13842,7 @@
             "confirmDisable": "确认禁用",
             "cancel": "取消",
             "missingRequiredFields": "缺少必需字段：{fields}",
+            "invalidNumbers": "请输入有效的数字：{fields}",
             "saveError": "保存设置失败。请重试。",
             "enableFirstToSave": "先启用此插件，然后保存其设置。",
             "goToPluginSettings": "转到插件设置",
