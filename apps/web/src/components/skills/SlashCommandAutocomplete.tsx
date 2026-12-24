@@ -205,7 +205,7 @@ export function SlashCommandPopup({
             aria-label={t('slashCommands')}
             data-testid="composer-slash-popup"
             className={cn(
-                'absolute bottom-full left-0 right-0 z-50 mb-2 max-h-56 overflow-auto',
+                'absolute bottom-full start-0 end-0 z-50 mb-2 max-h-56 overflow-auto',
                 'rounded-xl border border-border dark:border-border-dark',
                 'bg-surface dark:bg-surface-dark shadow-lg p-1',
                 className,

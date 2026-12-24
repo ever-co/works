@@ -15,6 +15,30 @@ import {
 } from '../../works/repository-work-guard';
 import { SiteContentWebsiteRendererService } from '../site-content/site-content-website-renderer.service';
 
+type TemplateRef = { owner: string; repo: string };
+
+type CheckoutFailure = { message: string; code?: unknown; owner?: unknown; repo?: unknown };
+
+/**
+ * A template checkout that must exist refuses with `repository_not_ready` when the branch is not on
+ * the template (or the clone answered nothing); the person reads which branch, and that nothing
+ * was changed.
+ */
+function templateFailureReason(
+    error: CheckoutFailure,
+    template: TemplateRef,
+    branch: string,
+): string {
+    const notReady = error.code === 'repository_not_ready';
+    const sameOwner = error.owner === template.owner;
+    const sameRepo = error.repo === template.repo;
+    const isTemplateCheckout = notReady && sameOwner && sameRepo;
+    if (!isTemplateCheckout) {
+        return error.message;
+    }
+    return `The template ${template.owner}/${template.repo} has no branch '${branch}', so the website was not changed.`;
+}
+
 @Injectable()
 export class WebsiteUpdateService {
     private readonly logger = new Logger(WebsiteUpdateService.name);
@@ -152,7 +176,8 @@ export class WebsiteUpdateService {
                 };
             } catch (templateError) {
                 this.logger.error(`Template update failed: ${templateError.message}`);
-                throw new Error(`All update methods failed. Last error: ${templateError.message}`);
+                const reason = templateFailureReason(templateError, template, branch);
+                throw new Error(`All update methods failed. Last error: ${reason}`);
             }
         }
 
@@ -306,6 +331,7 @@ export class WebsiteUpdateService {
                     repo: template.repo,
                     branch: resolvedBranch,
                     committer: work.resolveCommitter(user),
+                    expectExisting: true,
                 },
             ],
             gitOptions,
@@ -319,6 +345,7 @@ export class WebsiteUpdateService {
 
                 // Remove existing origin and add new one
                 await this.gitFacade.switchBranch(work.gitProvider, originalDir, resolvedBranch);
+                await this.assertTemplateHasFiles(originalDir, template, resolvedBranch);
                 await this.gitFacade.replaceRemote(
                     work.gitProvider,
                     originalDir,
@@ -362,6 +389,7 @@ export class WebsiteUpdateService {
                     repo: template.repo,
                     branch: resolvedBranch,
                     committer,
+                    expectExisting: true,
                 },
                 {
                     owner: websiteOwner,
@@ -372,6 +400,7 @@ export class WebsiteUpdateService {
             ],
             gitOptions,
             async ([originalDir, targetDir]) => {
+                await this.assertTemplateHasFiles(originalDir, template, resolvedBranch);
                 await this.replaceRepositoryFiles(originalDir, targetDir);
 
                 // Include deletions and read the replacement files even if their timestamps
@@ -394,6 +423,24 @@ export class WebsiteUpdateService {
         this.logger.log(
             `Successfully updated ${websiteOwner}/${websiteRepo} using template method (branch: ${resolvedBranch})`,
         );
+    }
+
+    /**
+     * Both methods force-push what the template checkout holds, the template method after deleting
+     * every file of the website: a checkout with nothing in it would leave an empty website.
+     */
+    private async assertTemplateHasFiles(
+        templateDir: string,
+        template: TemplateRef,
+        branch: string,
+    ): Promise<void> {
+        const entries = await fs.readdir(templateDir, { withFileTypes: true });
+        const hasFiles = entries.some((entry) => entry.name !== '.git');
+        if (!hasFiles) {
+            throw new Error(
+                `The branch '${branch}' of the template ${template.owner}/${template.repo} has no files, so the website was not changed.`,
+            );
+        }
     }
 
     /**

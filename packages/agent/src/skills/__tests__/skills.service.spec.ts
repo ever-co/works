@@ -160,6 +160,54 @@ describe('SkillsService', () => {
         });
     });
 
+    describe('isAccountSlugTaken', () => {
+        it('is true when the account has a Skill with the slug asked for', async () => {
+            skills.findByOwnerSlug.mockResolvedValueOnce({ id: 's1', slug: 'harbor-notes' });
+            await expect(
+                svc.isAccountSlugTaken('u1', { slug: 'harbor-notes', title: 'Anything' }),
+            ).resolves.toBe(true);
+            expect(skills.findByOwnerSlug).toHaveBeenCalledWith('tenant', 'u1', 'harbor-notes');
+        });
+
+        it('reads the slug from the title when none is given', async () => {
+            skills.findByOwnerSlug.mockResolvedValueOnce(null);
+            await expect(svc.isAccountSlugTaken('u1', { title: 'Harbor Notes' })).resolves.toBe(
+                false,
+            );
+            expect(skills.findByOwnerSlug).toHaveBeenCalledWith('tenant', 'u1', 'harbor-notes');
+        });
+
+        it('is false without a lookup when the title gives no slug', async () => {
+            await expect(svc.isAccountSlugTaken('u1', { title: '   ' })).resolves.toBe(false);
+            expect(skills.findByOwnerSlug).not.toHaveBeenCalled();
+        });
+
+        it('agrees with create', async () => {
+            skills.findByOwnerSlug.mockResolvedValue({ id: 's1', slug: 'harbor-notes' });
+            await expect(svc.isAccountSlugTaken('u1', { title: 'Harbor Notes' })).resolves.toBe(
+                true,
+            );
+            await expect(
+                svc.create('u1', {
+                    ownerType: 'tenant',
+                    ownerId: 'u1',
+                    title: 'Harbor Notes',
+                    description: 'd',
+                    instructionsMd: 'x',
+                }),
+            ).rejects.toThrow(ConflictException);
+        });
+    });
+
+    describe('accountSlugOf', () => {
+        it('gives the slug asked for, else the one the title gives', () => {
+            expect(svc.accountSlugOf({ slug: 'harbor-notes', title: 'Anything' })).toBe(
+                'harbor-notes',
+            );
+            expect(svc.accountSlugOf({ title: 'Release Notes' })).toBe('release-notes');
+        });
+    });
+
     describe('update', () => {
         it('404s for cross-user', async () => {
             skills.findByIdAndUser.mockResolvedValueOnce(null);

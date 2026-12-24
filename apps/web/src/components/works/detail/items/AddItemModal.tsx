@@ -9,6 +9,7 @@ import { addItem } from '@/app/actions/dashboard/items';
 import { Loader2, Plus } from 'lucide-react';
 import { AddItemForm, ItemFormData } from './AddItemForm';
 import { ItemData } from '@/lib/api/types-only';
+import { slugFromName } from '@/lib/works/work-slug.shared';
 
 interface AddItemModalProps {
     workId: string;
@@ -73,9 +74,7 @@ export const AddItemModal = memo(function AddItemModal({
                         featured: formData.featured,
                         // If user wants to create PR, disable pay_and_publish_now to avoid auto-merge
                         pay_and_publish_now: updateWithPR ? false : formData.pay_and_publish_now,
-                        slug:
-                            formData.slug ||
-                            formData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                        slug: formData.slug || slugFromName(formData.name, 'item'),
                         brand: formData.brand || undefined,
                         brand_logo_url: formData.brand_logo_url || undefined,
                         images: formData.images.length > 0 ? formData.images : undefined,

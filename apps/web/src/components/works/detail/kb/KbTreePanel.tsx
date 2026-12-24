@@ -184,7 +184,7 @@ function KbTreeGroup({ workId, kbClass, label, docs, activePath }: KbTreeGroupPr
                  * fans out to `deleteKbDocumentAction` in parallel for
                  * every doc in the class.
                  */}
-                <span className="ml-auto">
+                <span className="ms-auto">
                     <KbTreeClassDeleteButton
                         workId={workId}
                         classLabel={label}
@@ -260,7 +260,7 @@ function KbInheritedSection({
                 )}
             >
                 {sectionTitle}
-                <span className="ml-1 text-text-muted/60">({sorted.length})</span>
+                <span className="ms-1 text-text-muted/60">({sorted.length})</span>
             </h3>
             <p
                 className="text-[11px] text-text-muted dark:text-text-muted-dark/60"

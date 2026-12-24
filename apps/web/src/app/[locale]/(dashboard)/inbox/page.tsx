@@ -8,6 +8,7 @@ import {
     type InboxDecisionCounts,
     type InboxItem,
 } from '@/lib/api/inbox.shared';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { InboxClient, InboxDecisionsClient, type InboxView } from '@/components/inbox';
 
 export async function generateMetadata({
@@ -92,7 +93,7 @@ export default async function InboxPage({ searchParams }: { searchParams: InboxS
                 };
             }
         } catch (err) {
-            decisionsError = err instanceof Error ? err.message : 'Failed to load your decisions.';
+            decisionsError = await loadErrorText(err);
         }
         return (
             <InboxDecisionsClient
@@ -124,7 +125,7 @@ export default async function InboxPage({ searchParams }: { searchParams: InboxS
         items = result?.data ?? [];
         unreadCount = result?.meta?.unreadCount ?? 0;
     } catch (err) {
-        loadError = err instanceof Error ? err.message : 'Failed to load your inbox.';
+        loadError = await loadErrorText(err);
     }
 
     return (

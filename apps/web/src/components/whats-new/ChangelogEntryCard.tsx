@@ -147,7 +147,7 @@ export function ChangelogEntryCard({
                 </span>
                 <time
                     dateTime={entry.publishedAt}
-                    className="ml-auto text-text-muted dark:text-text-muted-dark"
+                    className="ms-auto text-text-muted dark:text-text-muted-dark"
                 >
                     {formatPublishedAt(entry.publishedAt, locale)}
                 </time>

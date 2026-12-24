@@ -5,13 +5,13 @@ import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { CircleDollarSign } from 'lucide-react';
 import { FLEET_MAX_DAILY_COST_CEILING_CENTS } from '@ever-works/contracts';
+import { AmountChoice } from '@/components/ui/amount-choice';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { FleetCostCeilingView } from '@/lib/api/fleet';
 import { getFleetCostCeilingAction, setFleetCostCeilingAction } from '@/app/actions/settings/fleet';
-import { CeilingAmountChoice } from './CeilingAmountChoice';
-import { centsToUsdInput, formatCeilingCents } from './fleet-cost-ceiling.shared';
-import { useCeilingDraft } from './use-ceiling-draft';
+import { centsToUsdInput, formatCeilingCents, usdInputToCents } from './fleet-cost-ceiling.shared';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
 import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
 
@@ -37,7 +37,7 @@ export function FleetCostCeiling() {
     const locale = useLocale();
     const [view, setView] = useState<FleetCostCeilingView | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
-    const { draft, changeDraft, readDraft, choices } = useCeilingDraft();
+    const { draft, changeDraft, readDraft, choices } = useMoneyDraft(usdInputToCents);
     const [isPending, startTransition] = useTransition();
 
     useEffect(() => {
@@ -45,20 +45,20 @@ export function FleetCostCeiling() {
             const result = await getFleetCostCeilingAction();
             if (result.success) {
                 setView(result.data);
-                changeDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents, locale));
                 setLoadError(null);
             } else {
                 setLoadError(result.error);
             }
         });
-    }, [changeDraft]);
+    }, [changeDraft, locale]);
 
     const submit = (cents: number | null) => {
         startTransition(async () => {
             const result = await setFleetCostCeilingAction(cents);
             if (result.success) {
                 setView(result.data);
-                changeDraft(centsToUsdInput(result.data.dailyCeilingCents));
+                changeDraft(centsToUsdInput(result.data.dailyCeilingCents, locale));
                 toast.success(cents === null ? t('cleared') : t('saved'));
             } else {
                 toast.error(result.error);
@@ -69,11 +69,12 @@ export function FleetCostCeiling() {
     const handleSave = () => {
         const typed = readDraft();
         if (typed.kind === 'invalid') toast.error(t('invalid'));
+        if (typed.kind === 'empty') submit(null);
         if (typed.kind === 'amount') submit(typed.cents);
     };
 
     const handleChoice = (cents: number) => {
-        changeDraft(centsToUsdInput(cents));
+        changeDraft(centsToUsdInput(cents, locale));
         submit(cents);
     };
 
@@ -188,8 +189,9 @@ export function FleetCostCeiling() {
                         {t('clear')}
                     </Button>
                 </div>
-                <CeilingAmountChoice
+                <AmountChoice
                     choices={choices}
+                    currency="usd"
                     disabled={isPending}
                     onChoose={handleChoice}
                 />

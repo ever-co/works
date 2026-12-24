@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-react';
 import { sortNeedsALook, type FleetNodeView, type NeedsALookItem } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { useMounted } from '@/lib/hooks/use-mounted';
 import type { FleetNeedsALookResult } from '@/lib/api/fleet';
@@ -13,6 +14,7 @@ import { absoluteTime, relativeTime } from '../fleet-hub.shared';
 import { captureFleetEvent } from '../fleet-telemetry';
 import { getNeedsALookCommand } from './needs-a-look-commands';
 import { needsALookActionKey } from './needs-a-look-labels';
+import { useNeedsALookText } from './use-needs-a-look-text';
 
 const SEVERITY_DOT: Readonly<Record<NeedsALookItem['severity'], string>> = {
     critical: 'bg-danger',
@@ -56,6 +58,7 @@ export function NeedsALookList({
     reload: reloadAction = fetchFleetNeedsALookAction,
 }: NeedsALookListProps) {
     const t = useTranslations('fleet.overview.needsALook');
+    const textOf = useNeedsALookText();
     const locale = useLocale();
     const [result, setResult] = useState<FleetNeedsALookResult | null>(initial);
     const [error, setError] = useState<string | null>(initial ? null : initialError);
@@ -204,6 +207,8 @@ export function NeedsALookList({
                         const command = item.action?.command
                             ? getNeedsALookCommand(item.action.command)
                             : null;
+                        const text = textOf(item);
+                        const name = names.get(item.nodeId) ?? text.name ?? t('unknownComputer');
                         return (
                             <li
                                 key={`${item.nodeId}:${item.id}`}
@@ -221,18 +226,18 @@ export function NeedsALookList({
                                 <div className="min-w-0 flex-1">
                                     <p className="text-sm text-text dark:text-text-dark">
                                         <span className="sr-only">{`${t(`severities.${item.severity}`)}: `}</span>
-                                        <span className="font-medium">
-                                            {names.get(item.nodeId) ?? t('unknownComputer')}
-                                        </span>
+                                        <span className="font-medium">{name}</span>
                                         <span className="mx-1.5 text-text-muted dark:text-text-muted-dark">
                                             ·
                                         </span>
-                                        <bdi>{item.title}</bdi>
+                                        <span dir={directionOfText(text.title)}>{text.title}</span>
                                     </p>
-                                    {(item.detail || item.since) && (
+                                    {(text.detail || item.since) && (
                                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                            <bdi>{item.detail}</bdi>
-                                            {item.detail && ' · '}
+                                            <span dir={directionOfText(text.detail)}>
+                                                {text.detail}
+                                            </span>
+                                            {text.detail && ' · '}
                                             <span
                                                 title={
                                                     mounted

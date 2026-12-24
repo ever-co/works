@@ -195,7 +195,7 @@ export function SchedulesList() {
                         count={countsByType[source] ?? 0}
                     />
                 ))}
-                <label className="ml-auto inline-flex items-center gap-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark cursor-pointer select-none">
+                <label className="ms-auto inline-flex items-center gap-2 text-xs font-medium text-text-secondary dark:text-text-secondary-dark cursor-pointer select-none">
                     <input
                         type="checkbox"
                         checked={activeOnly}
@@ -292,7 +292,7 @@ function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
 
             {/* Cadence */}
             <div className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark mr-1">
+                <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark me-1">
                     {t('columns.cadence')}:
                 </span>
                 {cadenceText(schedule)}
@@ -300,7 +300,7 @@ function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
 
             {/* Next run */}
             <div className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark mr-1">
+                <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark me-1">
                     {t('columns.nextRun')}:
                 </span>
                 {schedule.nextRunAt ? (

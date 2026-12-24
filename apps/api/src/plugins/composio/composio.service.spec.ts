@@ -100,9 +100,7 @@ describe('ComposioService', () => {
     describe('listToolkits', () => {
         it('passes the requested limit through to the SDK', async () => {
             const sdk = buildSdkStub();
-            (sdk.toolkits.get as jest.Mock).mockResolvedValue({
-                items: [{ slug: 'GMAIL', name: 'Gmail' }],
-            });
+            (sdk.toolkits.get as jest.Mock).mockResolvedValue([{ slug: 'GMAIL', name: 'Gmail' }]);
             injectSdk(service, sdk);
 
             const items = await service.listToolkits('user-1', 50);
@@ -112,7 +110,7 @@ describe('ComposioService', () => {
 
         it('clamps the limit into [1, 200]', async () => {
             const sdk = buildSdkStub();
-            (sdk.toolkits.get as jest.Mock).mockResolvedValue({ items: [] });
+            (sdk.toolkits.get as jest.Mock).mockResolvedValue([]);
             injectSdk(service, sdk);
 
             await service.listToolkits('user-1', 99999);

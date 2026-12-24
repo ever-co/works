@@ -1087,9 +1087,37 @@ export class DataRepository {
             // File doesn't exist yet — proceed with write
         }
 
+        await fs.writeFile(realPath, this.itemYaml(rest), 'utf-8');
+    }
+
+    /**
+     * Write an item to a slug nobody uses yet, and answer `false` when the slug is taken. The file
+     * is created only if it is not there, so of two calls at the same moment only one gets the
+     * slug. Files with the older `.yaml` ending are looked up before, because none are written now.
+     */
+    async writeNewItem(item: ItemData): Promise<boolean> {
+        const { slug, ...rest } = item;
+        const itemDir = this.getItemPath(slug);
+        if (await this.fileExists(await this.inRepo(path.join(itemDir, `${slug}.yaml`)))) {
+            return false;
+        }
+
+        await this.createItemDir(item);
+        const realPath = await this.inRepo(path.join(itemDir, `${slug}.yml`));
+        try {
+            await fs.writeFile(realPath, this.itemYaml(rest), { encoding: 'utf-8', flag: 'wx' });
+            return true;
+        } catch (error) {
+            if (error?.code === 'EEXIST') {
+                return false;
+            }
+            throw error;
+        }
+    }
+
+    private itemYaml(content: Omit<ItemData, 'slug'>): string {
         const updated_at = format(new Date(), 'yyyy-MM-dd HH:mm');
-        const str = yaml.stringify({ ...rest, updated_at });
-        await fs.writeFile(realPath, str, 'utf-8');
+        return yaml.stringify({ ...content, updated_at });
     }
 
     private parseItemYaml<T>(content: string, filepath: string): T {

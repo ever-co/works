@@ -202,9 +202,11 @@ export function KbSearchPalette({
             >
                 <span aria-hidden="true">🔍</span>
                 <span>{t('triggerLabel')}</span>
-                <kbd className="ml-2 rounded border border-border/60 bg-card/70 px-1 py-0.5 font-mono text-[10px] text-text-muted dark:border-border-dark/60 dark:bg-card-primary-dark/60 dark:text-text-muted-dark/70">
-                    ⌘K
-                </kbd>
+                <span className="ms-2 flex">
+                    <kbd className="rounded border border-border/60 bg-card/70 px-1 py-0.5 font-mono text-[10px] text-text-muted dark:border-border-dark/60 dark:bg-card-primary-dark/60 dark:text-text-muted-dark/70">
+                        ⌘K
+                    </kbd>
+                </span>
             </button>
 
             {open ? (

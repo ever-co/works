@@ -144,7 +144,7 @@ this.eventEmitter.emit(
 // Password reset request
 this.eventEmitter.emit(
 	UserForgotPasswordEvent.EVENT_NAME,
-	new UserForgotPasswordEvent(user, resetToken, callbackUrl, '1 hour')
+	new UserForgotPasswordEvent(user, resetToken, callbackUrl, '1 hour', PASSWORD_RESET_MINUTES, requestLocale)
 );
 ```
 

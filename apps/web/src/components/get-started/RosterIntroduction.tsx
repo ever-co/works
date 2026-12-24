@@ -98,7 +98,7 @@ export function RosterIntroduction({
                                                 <p className="text-sm font-semibold text-text dark:text-text-dark">
                                                     {agent.name}
                                                     {agent.title ? (
-                                                        <span className="ml-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
+                                                        <span className="ms-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
                                                             {agent.title}
                                                         </span>
                                                     ) : null}

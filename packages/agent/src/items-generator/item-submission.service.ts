@@ -1,11 +1,12 @@
+import { isDeepStrictEqual } from 'node:util';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { GitFacadeService } from '../facades/git.facade';
 import { Work } from '../entities/work.entity';
 import { User } from '../entities/user.entity';
 import { DataRepository, IDataConfig } from '../generators/data-generator/data-repository';
-import { slugifyText } from '../utils/text.utils';
+import { slugifyOrHash, slugifyText, trimEdgeChars } from '../utils/text.utils';
 import { ScreenshotFacadeService } from '../facades/screenshot.facade';
-import type { MutableItemData } from '@ever-works/contracts';
+import type { ItemData, MutableItemData } from '@ever-works/contracts';
 import {
     SubmitItemDto,
     SubmitItemResponseDto,
@@ -16,6 +17,37 @@ import {
 import { format } from 'date-fns';
 import { config as appConfig } from '../config';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
+
+const MAX_SLUG_VARIANTS = 100;
+
+/** An address without the differences that never lead to another page. */
+function comparableUrl(value: string | undefined): string {
+    const url = value?.trim() ?? '';
+    if (!URL.canParse(url)) {
+        return url;
+    }
+    return trimEdgeChars(new URL(url).href, '', '/');
+}
+
+function contentOf(item: ItemData & { updated_at?: string }): unknown {
+    const { slug: _slug, updated_at: _updatedAt, ...content } = item;
+    return JSON.parse(JSON.stringify(content));
+}
+
+/** One name from one source is one item. Without a source only the whole content can tell. */
+function isSameItem(existing: ItemData, sent: ItemData): boolean {
+    const existingName = String(existing.name ?? '').trim();
+    if (existingName !== sent.name.trim()) {
+        return false;
+    }
+
+    const existingUrl = comparableUrl(existing.source_url);
+    const sentUrl = comparableUrl(sent.source_url);
+    if (existingUrl || sentUrl) {
+        return existingUrl === sentUrl;
+    }
+    return isDeepStrictEqual(contentOf(existing), contentOf(sent));
+}
 
 @Injectable()
 export class ItemSubmissionService {
@@ -59,6 +91,37 @@ export class ItemSubmissionService {
             `${branchName ? ` on branch \`${branchName}\`` : ''} — fix the failing checks (or ` +
             `change the Work's checks policy) and try again.`
         );
+    }
+
+    /**
+     * Write a new item and answer the slug it got. An item that has the slug already is left as it
+     * is, and the new one gets the next free number. The same item, sent again, keeps its place,
+     * and so does every item when the caller asked to replace the one that is there.
+     */
+    private async writeToOwnSlug(
+        data: DataRepository,
+        item: MutableItemData,
+        replaceExisting: boolean,
+    ): Promise<{ slug: string; replaced: boolean }> {
+        const askedFor = slugifyText(item.slug ?? '');
+        const isUsable = replaceExisting ? askedFor !== '' : /[a-z0-9]/.test(askedFor);
+        const slug = isUsable ? askedFor : slugifyOrHash(item.name, 'item');
+
+        let candidate = slug;
+        for (let variant = 2; variant <= MAX_SLUG_VARIANTS; variant += 1) {
+            if (await data.writeNewItem({ ...item, slug: candidate })) {
+                return { slug: candidate, replaced: false };
+            }
+            if (replaceExisting) {
+                return { slug: candidate, replaced: true };
+            }
+            const existing = await data.getItem(candidate).catch(() => null);
+            if (existing && isSameItem(existing, item)) {
+                return { slug: candidate, replaced: true };
+            }
+            candidate = `${slug}-${variant}`;
+        }
+        throw new Error(`Too many items share the slug "${slug}"`);
     }
 
     /**
@@ -174,7 +237,7 @@ export class ItemSubmissionService {
                 tags: submitItemDto.tags || [],
                 featured: submitItemDto.featured || false,
                 order: submitItemDto.order,
-                slug: submitItemDto.slug || slugifyText(submitItemDto.name),
+                slug: submitItemDto.slug,
                 brand: submitItemDto.brand,
                 brand_logo_url: submitItemDto.brand_logo_url || null,
                 images: submitItemDto.images || [],
@@ -222,8 +285,12 @@ export class ItemSubmissionService {
             // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
             const itemWithMarkdown = { ...itemData };
 
-            // Ensure slug is set
-            itemWithMarkdown.slug = slugifyText(itemWithMarkdown.slug || itemWithMarkdown.name);
+            const { slug: itemSlug, replaced } = await this.writeToOwnSlug(
+                data,
+                itemWithMarkdown,
+                submitItemDto.replace_existing === true,
+            );
+            itemWithMarkdown.slug = itemSlug;
 
             // Create item work and write files
             await data.createItemDir(itemWithMarkdown);
@@ -264,6 +331,7 @@ export class ItemSubmissionService {
                     slug: work.slug,
                     item_name: itemWithMarkdown.name,
                     item_slug: itemWithMarkdown.slug,
+                    replaced,
                     message: `Item "${itemWithMarkdown.name}" has been successfully added and published (committed directly to ${defaultBranch}).`,
                     direct_commit: true,
                     item: itemWithMarkdown,
@@ -334,6 +402,7 @@ export class ItemSubmissionService {
                 slug: work.slug,
                 item_name: itemWithMarkdown.name,
                 item_slug: itemWithMarkdown.slug,
+                replaced,
                 message: `Item "${itemWithMarkdown.name}" has been submitted for review. PR #${pr.number} created.`,
                 pr_number: pr.number,
                 pr_url: pr.url,

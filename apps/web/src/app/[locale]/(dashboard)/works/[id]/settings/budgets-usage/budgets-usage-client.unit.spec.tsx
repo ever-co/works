@@ -1,13 +1,18 @@
-import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+
+const page = vi.hoisted(() => ({ locale: 'en' }));
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
-    useLocale: () => 'en',
+    useLocale: () => page.locale,
 }));
 
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children }: { children?: React.ReactNode }) => <a>{children}</a>,
+}));
 const toastSuccess = vi.fn();
 const toastError = vi.fn();
 vi.mock('sonner', () => ({
@@ -55,6 +60,12 @@ describe('BudgetsUsageClient', () => {
         };
     }
 
+    beforeEach(() => {
+        page.locale = 'en';
+        createBudget.mockReset().mockResolvedValue({ success: false });
+        updateBudget.mockReset().mockResolvedValue({ success: false });
+    });
+
     it('renders the title, description, and current period spend', () => {
         const { container } = render(<BudgetsUsageClient {...(makeProps() as any)} />);
         expect(container.textContent).toContain('title');
@@ -85,6 +96,32 @@ describe('BudgetsUsageClient', () => {
         });
         const { container } = render(<BudgetsUsageClient {...(props as any)} />);
         expect(container.textContent).toContain('openai');
+    });
+
+    it('keeps room for the spent amount, so the field of a plugin moves below it on a phone', () => {
+        const props = makeProps({
+            initialBudgets: [
+                {
+                    id: 'b1',
+                    workId: 'work-1',
+                    scope: 'plugin',
+                    pluginId: 'openai',
+                    monthlyCapCents: 5000,
+                    currency: 'usd',
+                    allowOverage: false,
+                },
+            ],
+        });
+        render(<BudgetsUsageClient {...(props as any)} />);
+
+        const spent = screen.getByText(/^rowSpend/).parentElement;
+        expect(spent).toHaveClass('flex-1', 'min-w-48');
+        expect(spent?.parentElement).toHaveClass('flex-wrap');
+
+        const save = screen.getByRole('button', { name: 'saveButton' });
+        const remove = screen.getByRole('button', { name: 'deleteAria' });
+        expect(remove.parentElement).toBe(save.parentElement);
+        expect(save.parentElement).not.toBe(spent?.parentElement);
     });
 
     it('renders the spend-by-plugin breakdown table when perPlugin is non-empty', () => {
@@ -179,5 +216,121 @@ describe('BudgetsUsageClient', () => {
         const { container } = render(<BudgetsUsageClient {...(props as any)} />);
         // €25.00 from EUR formatting wins over the 'usd' on the summary
         expect(container.textContent).toMatch(/€25\.00/);
+    });
+
+    describe('a typed limit', () => {
+        const budget = (scope: 'global' | 'plugin') => ({
+            id: `budget-${scope}`,
+            workId: 'work-1',
+            scope,
+            pluginId: scope === 'plugin' ? 'openai' : null,
+            monthlyCapCents: 700,
+            currency: 'usd',
+            allowOverage: false,
+        });
+
+        const typeInto = async (field: HTMLElement, value: string) => {
+            await userEvent.clear(field);
+            await userEvent.type(field, value);
+        };
+
+        it('keeps the comma for the whole Work on a German page', async () => {
+            page.locale = 'de';
+            render(<BudgetsUsageClient {...(makeProps() as any)} />);
+            const field = screen.getByLabelText(/capLabel/, { selector: '[placeholder="50,00"]' });
+
+            await typeInto(field, '12,50');
+            await userEvent.click(screen.getByText('createButton'));
+
+            await waitFor(() => expect(createBudget).toHaveBeenCalledTimes(1));
+            expect(JSON.stringify(createBudget.mock.calls[0])).toContain('"monthlyCapCents":1250');
+        });
+
+        it('shows a stored plugin limit with the comma of the page and saves a new one', async () => {
+            page.locale = 'de';
+            const props = makeProps({ initialBudgets: [budget('plugin')] });
+            render(<BudgetsUsageClient {...(props as any)} />);
+
+            await typeInto(screen.getByDisplayValue('7,00'), '12,50');
+            await userEvent.click(screen.getByText('saveButton'));
+
+            await waitFor(() => expect(updateBudget).toHaveBeenCalledTimes(1));
+            expect(JSON.stringify(updateBudget.mock.calls[0])).toContain('"monthlyCapCents":1250');
+        });
+
+        it('keeps the comma of a new plugin limit', async () => {
+            page.locale = 'de';
+            const plugin = { pluginId: 'openai', name: 'OpenAI' };
+            const props = makeProps({ availablePlugins: [plugin] });
+            render(<BudgetsUsageClient {...(props as any)} />);
+
+            await userEvent.type(screen.getByRole('combobox'), 'openai');
+            await userEvent.click(await screen.findByRole('option'));
+            await typeInto(screen.getByPlaceholderText('20,00'), '12,50');
+            await userEvent.click(screen.getByText('addButton'));
+
+            await waitFor(() => expect(createBudget).toHaveBeenCalledTimes(1));
+            expect(JSON.stringify(createBudget.mock.calls[0])).toContain('"monthlyCapCents":1250');
+        });
+
+        it('asks which amount 1.234 is in the currency of the limit', async () => {
+            page.locale = 'de';
+            const stored = { ...budget('global'), currency: 'eur' };
+            const props = makeProps({ initialBudgets: [stored] });
+            render(<BudgetsUsageClient {...(props as any)} />);
+
+            await typeInto(screen.getByDisplayValue('7,00'), '1.234');
+            await userEvent.click(screen.getByText('saveButton'));
+            expect(updateBudget).not.toHaveBeenCalled();
+
+            const question = within(screen.getByTestId('amount-choice'));
+            await userEvent.click(question.getByText(/^1\.234,00\s€$/));
+            await waitFor(() => expect(updateBudget).toHaveBeenCalledTimes(1));
+            expect(JSON.stringify(updateBudget.mock.calls[0])).toContain(
+                '"monthlyCapCents":123400',
+            );
+        });
+
+        const WITHOUT_A_NUMBER = ['$', '€', 'usd', ' ', '.', ',', '-'];
+
+        it.each(['global', 'plugin'] as const)(
+            'saves nothing for a %s limit without a number',
+            async (scope) => {
+                const props = makeProps({ initialBudgets: [budget(scope)] });
+                render(<BudgetsUsageClient {...(props as any)} />);
+                const field = screen.getByDisplayValue('7.00');
+                for (const typed of WITHOUT_A_NUMBER) {
+                    await typeInto(field, typed);
+                    await userEvent.click(screen.getByText('saveButton'));
+                    expect(updateBudget, typed).not.toHaveBeenCalled();
+                }
+            },
+        );
+
+        it('saves nothing for a new plugin limit without a number', async () => {
+            const plugin = { pluginId: 'openai', name: 'OpenAI' };
+            const props = makeProps({ availablePlugins: [plugin] });
+            render(<BudgetsUsageClient {...(props as any)} />);
+            await userEvent.type(screen.getByRole('combobox'), 'openai');
+            await userEvent.click(await screen.findByRole('option'));
+            for (const typed of WITHOUT_A_NUMBER) {
+                await typeInto(screen.getByPlaceholderText('20.00'), typed);
+                await userEvent.click(screen.getByText('addButton'));
+                expect(createBudget, typed).not.toHaveBeenCalled();
+            }
+        });
+
+        it('steps by one cent with the arrow keys and never reaches zero', async () => {
+            const props = makeProps({ initialBudgets: [budget('global')] });
+            render(<BudgetsUsageClient {...(props as any)} />);
+            const field = screen.getByDisplayValue('7.00');
+
+            await userEvent.type(field, '{ArrowUp}');
+            expect(field).toHaveDisplayValue('7.01');
+
+            await typeInto(field, '0.02');
+            await userEvent.type(field, '{ArrowDown}{ArrowDown}{ArrowDown}');
+            expect(field).toHaveDisplayValue('0.01');
+        });
     });
 });

@@ -27,6 +27,7 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { SkillMarkdownEditor } from '@/components/skills/SkillMarkdownEditor';
 import { SkillReadinessPanel } from '@/components/skills/SkillReadinessPanel';
+import { useBindingTargetNames } from '@/components/skills/use-binding-target-names';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { browserApiFetch } from '@/lib/api/browser-api';
@@ -583,6 +584,7 @@ function BindingsPanel({
     };
 
     const sorted = useMemo(() => [...bindings].sort((a, b) => a.priority - b.priority), [bindings]);
+    const targetNames = useBindingTargetNames(bindings);
 
     // Prefix icon inside the "Bind to" trigger — tracks the selected type.
     const TargetTypeIcon = TARGET_TYPE_ICONS[targetType];
@@ -624,8 +626,12 @@ function BindingsPanel({
                                         {t(b.targetType)}
                                     </span>
                                     {b.targetId && (
-                                        <span className="font-mono text-[11px] text-text-muted">
-                                            {b.targetId.slice(0, 8)}…
+                                        <span
+                                            dir="auto"
+                                            className="font-mono text-[11px] text-text-muted"
+                                        >
+                                            {targetNames.get(b.targetId) ??
+                                                `${b.targetId.slice(0, 8)}…`}
                                         </span>
                                     )}
                                     <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-info/10 text-info border border-info/20">

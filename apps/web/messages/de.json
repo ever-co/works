@@ -505,7 +505,7 @@
                     "status": {
                         "title": "Geräteauthentifizierungsstatus",
                         "fallback": "Geräteauthentifizierung für dieses Plugin starten oder aktualisieren.",
-                        "backendHint": "Geräteauthentifizierung wird in einem verwalteten Backend-Arbeitsbereich für Ihr Benutzerkonto gespeichert. Sie muss auf demselben Ever Works-Installation abgeschlossen und verwendet werden.",
+                        "backendHint": "Geräteauthentifizierung wird in einem verwalteten Backend-Arbeitsbereich für Ihr Benutzerkonto gespeichert. Sie muss auf derselben Ever Works-Installation abgeschlossen und verwendet werden.",
                         "deviceCode": "Gerätecode",
                         "verificationUrl": "Verifizierungs-URL"
                     },
@@ -2245,7 +2245,7 @@
                 "capHint": "Läufe, die starten, nachdem die Ausgaben dieses Agenten das Limit erreicht haben, werden bis zum Beginn des nächsten Zeitraums gestoppt.",
                 "saveCap": "Limit speichern",
                 "removeCap": "Limit entfernen",
-                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
+                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50,00.",
                 "capSaved": "Ausgabenlimit gespeichert",
                 "capRemoved": "Ausgabenlimit entfernt",
                 "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuchen Sie es erneut.",
@@ -3085,6 +3085,8 @@
                 "extraRepos": "Auch in",
                 "extraReposUpdateError": "Die zusätzlichen Repositorys konnten nicht aktualisiert werden",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Gelöschtes Konto",
+                "deletedAgentAuthor": "Gelöschter Agent",
                 "postFailed": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
             },
             "recurring": {
@@ -3923,7 +3925,8 @@
                 "agent": "Agent",
                 "skill": "Fähigkeit",
                 "task": "Aufgabe"
-            }
+            },
+            "notAvailable": "Mit dieser Vorlage können Sie noch nicht beginnen."
         },
         "catalogPage": {
             "title": "Was Sie tun können",
@@ -5672,7 +5675,7 @@
                     "missionDefaultOutstandingCap": "Standard-Obergrenze offener Ideen pro Mission (-1 = unbegrenzt)",
                     "maxAutoRetries": "Max. Wiederholungen (0–5)",
                     "backoffSeconds": "Anfängliche Wartezeit (Sekunden, 10–3600)",
-                    "exponentialBackoffFactor": "Wartezeit-Faktor (1.0–4.0)",
+                    "exponentialBackoffFactor": "Wartezeit-Faktor (1,0–4,0)",
                     "accountWideCapEnabled": "Monatliche Obergrenze festlegen",
                     "accountWideMonthlyCap": "Monatliche Ausgabenobergrenze (USD)",
                     "accountWideAllowOverage": "Überziehung über die Obergrenze hinaus erlauben (mit Warnung)"
@@ -5707,7 +5710,8 @@
                     "goalQueued": "Plan des Work-Agenten vorbereitet",
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
                     "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
-                    "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
+                    "cancelError": "Build-Anfrage konnte nicht abgebrochen werden",
+                    "numberNeeded": "{field}: Geben Sie einen Wert von {min} bis {max} ein"
                 },
                 "statuses": {
                     "pending": "Ausstehend",
@@ -5737,7 +5741,8 @@
                     "tasks": "Aufgaben",
                     "taskChat": "Chatverläufe der Aufgaben",
                     "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen.",
-                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports."
+                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports.",
+                    "knowledgeBaseSyncNote": "Dokumente der Wissensdatenbank sind nicht Teil der Synchronisation."
                 },
                 "exportButton": "Daten exportieren",
                 "exporting": "Exportiere…",
@@ -5762,6 +5767,8 @@
                     "agents": "Agenten",
                     "skills": "Fähigkeiten",
                     "tasks": "Aufgaben",
+                    "willBeSkipped": "{count, plural, one {# wird übersprungen} other {# werden übersprungen}}",
+                    "skippedReason": "Ein Agent oder eine Fähigkeit wird übersprungen, wenn Ihr Konto den Kurznamen bereits verwendet. Eine Fähigkeit, die nur zu einem Teil des Kontos gehörte, etwa zu einem Work, wird ebenfalls übersprungen.",
                     "version": "Formatversion",
                     "missingPlugins": "Diese Plugins sind nicht installiert und werden übersprungen",
                     "conflicts": "Slug-Konflikte",
@@ -5777,6 +5784,7 @@
                     "importSuccess": "Daten erfolgreich importiert",
                     "importFailed": "Import mit Fehlern abgeschlossen",
                     "importError": "Fehler beim Importieren der Daten",
+                    "applyUnanswered": "Vom Server kam keine Antwort. Der Import läuft möglicherweise noch: Prüfen Sie Ihre Works und Aufgaben, bevor Sie diese Datei erneut importieren.",
                     "cancel": "Abbrechen",
                     "done": "Fertig",
                     "validationErrors": "Validierungsfehler",
@@ -6393,6 +6401,25 @@
                     "confirmed": "Zahlung bestätigt. Vielen Dank.",
                     "settling": "Zahlung eingegangen. Sie wird noch verbucht; diese Seite zeigt sie in Kürze an.",
                     "licenceBody": "Ihre kommerzielle Lizenz {name} ist mit dieser Zahlung erfasst. Sie gilt für die Installation, die Sie selbst betreiben. Ihr Plan und Ihre Credits in diesem gehosteten Dienst bleiben unverändert."
+                },
+                "refusals": {
+                    "paidPlan": "Kostenpflichtige Pläne werden über die Abrechnung aktiviert und können nicht selbst zugewiesen werden.",
+                    "changesOff": "Planwechsel sind auf dieser Installation nicht verfügbar.",
+                    "planNotFound": "Plan nicht gefunden.",
+                    "cardPaymentsOff": "Kartenzahlungen sind auf dieser Installation noch nicht aktiviert.",
+                    "packGone": "Dieses Guthabenpaket ist nicht mehr verfügbar.",
+                    "planNotForSale": "Dieser Plan kann nicht gekauft werden.",
+                    "rechargeNeedsCard": "Fügen Sie eine Zahlungsmethode hinzu, bevor Sie die automatische Aufladung aktivieren.",
+                    "rechargeInvalid": "Diese Einstellungen für die automatische Aufladung sind ungültig.",
+                    "paygNeedsCard": "Fügen Sie eine Zahlungsmethode hinzu, bevor Sie die nutzungsabhängige Abrechnung aktivieren.",
+                    "capOutOfRange": "Diese monatliche Obergrenze liegt außerhalb des zulässigen Bereichs.",
+                    "seatsInUse": "Das sind weniger Plätze, als Sie bereits nutzen.",
+                    "seatsNotSold": "Dieser Plan bietet keine zusätzlichen Plätze an.",
+                    "nothingToCancel": "Es gibt kein aktives Abonnement, das gekündigt werden kann.",
+                    "alreadyEnded": "Dieses Abonnement ist bereits beendet.",
+                    "noBillingAccount": "Es gibt noch kein Abrechnungskonto, das Sie verwalten können.",
+                    "methodGone": "Diese Zahlungsmethode ist nicht mehr verfügbar.",
+                    "lastMethod": "Fügen Sie eine andere Zahlungsmethode hinzu, bevor Sie bei einem kostenpflichtigen Plan die letzte entfernen."
                 }
             },
             "usage": {
@@ -6678,7 +6705,7 @@
                     "todaySpend": "Ausgaben heute ({day} UTC)",
                     "trippedOn": "Zuletzt ausgelöst",
                     "inputLabel": "Fleet-weite Obergrenze pro Tag (USD)",
-                    "inputPlaceholder": "z. B. 25.00, leer lassen für keine Obergrenze",
+                    "inputPlaceholder": "z. B. 25,00, leer lassen für keine Obergrenze",
                     "hint": "Ganze Cent, höchstens {max} pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Installation zurück.",
                     "save": "Speichern",
                     "clear": "Löschen",
@@ -8464,7 +8491,8 @@
                     "article": "Artikel",
                     "extendedAnalysis": "Erweiterte Analyse",
                     "sources": "Quellen"
-                }
+                },
+                "notAWebAddress": "Das ist keine Webadresse, deshalb lässt sie sich nicht öffnen."
             },
             "history": {
                 "title": "Generierungsverlauf",
@@ -12071,7 +12099,7 @@
                 "status": {
                     "pending": "Ausstehend",
                     "awaitingConfig": "Benötigt Ihre Einstellungen",
-                    "provisioning": "Wird bereitgestellt",
+                    "provisioning": "Wird eingerichtet",
                     "ready": "Bereit",
                     "degraded": "Beeinträchtigt",
                     "failed": "Fehlgeschlagen",
@@ -12176,7 +12204,8 @@
                 "ideaCreated": "Idee hinzugefügt",
                 "agentDraft": "Agenteneinstellung wird geöffnet — zum Erstellen fertigstellen.",
                 "taskDraft": "Aufgabeneinstellung wird geöffnet — zum Erstellen fertigstellen.",
-                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut."
+                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut.",
+                "attachmentsNotLinked": "{count, plural, one {# Anhang konnte nicht mit der Mission verknüpft werden. Er bleibt in Ihren Uploads gespeichert.} other {# Anhänge konnten nicht mit der Mission verknüpft werden. Sie bleiben in Ihren Uploads gespeichert.}}"
             },
             "cards": {
                 "ai": {
@@ -12704,6 +12733,7 @@
                 "objectiveLabel": "Vorhaben",
                 "objectivePlaceholder": "25 qualifizierte Demos mit Platform-Engineering-Teams buchen",
                 "targetLabel": "Zielwert (optional)",
+                "targetInvalid": "Geben Sie eine ganze Zahl ab 1 ein oder lassen Sie das Feld leer.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "Demos",
                 "channelsLabel": "Kanäle (optional)",
@@ -14052,6 +14082,7 @@
             "confirmDisable": "Deaktivierung bestätigen",
             "cancel": "Abbrechen",
             "missingRequiredFields": "Fehlende Pflichtfelder: {fields}",
+            "invalidNumbers": "Geben Sie eine gültige Zahl ein: {fields}",
             "saveError": "Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.",
             "enableFirstToSave": "Aktivieren Sie dieses Plugin zuerst, dann speichern Sie seine Einstellungen.",
             "goToPluginSettings": "Zu Plugin-Einstellungen",
@@ -14168,6 +14199,13 @@
                     "lastFired": "zuletzt ausgelöst: {date}",
                     "delete": "Auslöser {name} löschen"
                 }
+            },
+            "clusterSource": {
+                "shared": "Gemeinsamer Kunden-Cluster von Ever Works",
+                "internal": "Interner Cluster von Ever Works (nur für Admins)",
+                "internalHint": "Das Repository der Website muss in der GitHub-Organisation ever-works liegen.",
+                "own": "Eigener Cluster: eigene kubeconfig einfügen",
+                "ownHint": "Fügen Sie unten Ihre eigene kubeconfig ein."
             }
         },
         "templates": {
@@ -15813,6 +15851,8 @@
             "forbidden": "Verboten: Sie haben keine Berechtigung für diese Aktion.",
             "serverError": "Serverfehler: {message}",
             "unexpected": "Unerwarteter Serverfehler aufgetreten.",
+            "noAnswer": "Der Server hat nicht geantwortet. Versuchen Sie es gleich noch einmal.",
+            "noAnswerToChange": "Der Server hat nicht geantwortet. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
             "apiError": "API-Fehler: {status} {statusText}",
             "loginFailed": "Anmeldung fehlgeschlagen",
             "registerFailed": "Registrierung fehlgeschlagen",
@@ -15990,7 +16030,8 @@
             "noMatches": "Keine Treffer für „{query}“",
             "nothingToChoose": "Nichts zur Auswahl vorhanden",
             "customValue": "Eigenen Wert eingeben…",
-            "setValue": "Übernehmen"
+            "setValue": "Übernehmen",
+            "whichNumber": "Welche Zahl meinen Sie?"
         },
         "theme": {
             "toggle": "Theme umschalten",
@@ -16644,6 +16685,7 @@
             "organizationHint": "Alle in der Organisation.",
             "saving": "Wird gespeichert…",
             "error": "Die Sichtbarkeit konnte nicht geändert werden.",
+            "loading": "Sichtbarkeit wird geladen…",
             "loadError": "Die Sichtbarkeit konnte nicht geladen werden."
         },
         "teams": {
@@ -17338,6 +17380,88 @@
                     "powerOff": "Ausschalten…",
                     "destroy": "Vernichten…",
                     "remove": "Entfernen…"
+                },
+                "messages": {
+                    "diskFull": "Festplatte zu {percent} voll · {free} frei",
+                    "diskFullStops": "Festplatte zu {percent} voll · {free} frei, bei {floor} hört der Node auf",
+                    "diskLeft": "Noch {free} auf der Festplatte frei",
+                    "diskLeftStops": "Noch {free} auf der Festplatte frei, bei {floor} hört der Node auf",
+                    "diskCriticalNext": "Unter seiner Untergrenze lehnt der Node neue Arbeit ab. Schaffen Sie Platz auf dem Volume mit den Arbeitsordnern.",
+                    "diskLowNext": "Weniger als ein Zehntel des Volumes mit den Arbeitsordnern ist frei.",
+                    "quarantinedNext": "Prüfen Sie auf {name}, dass dort kein früherer Job mehr läuft, und führen Sie dann aus: {command}",
+                    "upgradeRequired": "Führt ever-works-node {version} aus; diese Installation benötigt {minVersion} oder neuer. Nimmt bis zur Aktualisierung keine Arbeit an.",
+                    "upgradeRequiredUnknown": "Führt ein älteres ever-works-node aus, als diese Installation benötigt. Nimmt bis zur Aktualisierung keine Arbeit an.",
+                    "upgradeNext": "Führen Sie auf {name} {command} aus und starten Sie dann den Node-Dienst neu.",
+                    "healthOnly": "Meldet nur den Zustand. Für mehr starten Sie den Node mit {flags}.",
+                    "healthOnlyNext": "Führen Sie auf {name} zum Beispiel aus: {command}",
+                    "helperChanged": "Das Bildschirm-Hilfsprogramm hat sich seit der Genehmigung geändert",
+                    "helperChangedNext": "Bis zur erneuten Genehmigung startet nichts. Führen Sie auf {name} aus: {command}",
+                    "helperReducedTrust": "Das Bildschirm-Hilfsprogramm läuft mit eingeschränktem Vertrauen",
+                    "helperReducedTrustNext": "Es ist über seinen Hash zugelassen, nicht über eine Signatur.",
+                    "runsFailed": "{count, plural, one {Die letzte Agent-Ausführung ist fehlgeschlagen} other {Die letzten # Agent-Ausführungen sind fehlgeschlagen}}",
+                    "runsFailedAtLeast": "{count, plural, one {Mindestens die letzte Agent-Ausführung ist fehlgeschlagen} other {Mindestens die letzten # Agent-Ausführungen sind fehlgeschlagen}}",
+                    "runsFailedNext": "Der Computer konnte die letzte nicht zu Ende bringen. Die Meldung steht in seinem Job-Verlauf.",
+                    "runsFailedCause": "Die letzte konnte nicht starten: {cause}. Die vollständige Meldung steht im Job-Verlauf des Computers.",
+                    "runCauses": {
+                        "diskFull": "Die Festplatte des Computers ist voll",
+                        "network": "Das Netzwerk ist beim Abrufen des Repositorys ausgefallen",
+                        "authRefused": "Das Repository hat die Zugangsdaten abgelehnt",
+                        "refNotFound": "Den abzurufenden Branch oder Ref gibt es nicht",
+                        "timeout": "Das Abrufen des Repositorys hat zu lange gedauert",
+                        "repositoryCacheCorrupt": "Der Repository-Cache des Computers ist beschädigt oder gesperrt",
+                        "permissionDenied": "Der Computer hat das Schreiben in den Arbeitsordner verweigert"
+                    },
+                    "agentNotReady": "Kann keine Agents ausführen: {causes}",
+                    "agentCauses": {
+                        "notInstalled": "{count, plural, one {{names} ist nicht installiert} other {{names} sind nicht installiert}}",
+                        "sessionExpired": "{count, plural, one {{names} ist abgemeldet (Sitzung abgelaufen)} other {{names} sind abgemeldet (Sitzung abgelaufen)}}",
+                        "signedOut": "{count, plural, one {{names} ist abgemeldet} other {{names} sind abgemeldet}}",
+                        "accessDenied": "{count, plural, one {{names} hat keinen Zugriff (Zugriff verweigert)} other {{names} haben keinen Zugriff (Zugriff verweigert)}}",
+                        "limitReached": "{count, plural, one {{names} hat das Nutzungslimit erreicht} other {{names} haben ihr Nutzungslimit erreicht}}",
+                        "tooOld": "{count, plural, one {{names} ist zu alt für diesen Node} other {{names} sind zu alt für diesen Node}}",
+                        "unsupported": "{count, plural, one {{names} wird von dieser Node-Version nicht unterstützt} other {{names} werden von dieser Node-Version nicht unterstützt}}",
+                        "none": "Es ist keine Agent-CLI installiert",
+                        "together": "{first}; {next}"
+                    },
+                    "agentNext": {
+                        "install": "Installieren Sie eine Agent-CLI auf diesem Computer; bis dahin nimmt er keine Agent-Aufgaben an.",
+                        "signIn": "Melden Sie eine Agent-CLI auf diesem Computer wieder an oder installieren Sie eine; bis dahin nimmt er keine Agent-Aufgaben an.",
+                        "open": "Öffnen Sie diesen Computer, um zu sehen, was jede Agent-CLI braucht; bis dahin nimmt er keine Agent-Aufgaben an."
+                    },
+                    "waitingAgent": "Der Agent {agent} wartet auf Sie",
+                    "waitingProvider": "{provider} wartet auf Sie",
+                    "waitingSession": "Eine Sitzung wartet auf Sie",
+                    "waitingAsks": "{waiting} · „{prompt}“",
+                    "sessionsEnded": "{count, plural, one {Neu gestartet, # Sitzung endete ohne Ergebnis} other {Neu gestartet, # Sitzungen endeten ohne Ergebnis}}",
+                    "sessionsEndedNext": "Ihre letzten Bildschirme bleiben auf der Seite des Computers unter „{tab}“ erhalten.",
+                    "scheduleMissed": "Der Zeitplan „{schedule}“ lief nicht: Der Computer war länger als die Übergangsfrist im Ruhezustand",
+                    "scheduleMissedUnnamed": "Ein Zeitplan lief nicht: Der Computer war länger als die Übergangsfrist im Ruhezustand",
+                    "scheduleFailed": "{count, plural, one {Der Zeitplan „{schedule}“ ist # Mal fehlgeschlagen} other {Der Zeitplan „{schedule}“ ist # Mal in Folge fehlgeschlagen}}",
+                    "scheduleFailedUnnamed": "{count, plural, one {Ein Zeitplan ist # Mal fehlgeschlagen} other {Ein Zeitplan ist # Mal in Folge fehlgeschlagen}}",
+                    "schedulePausedNext": "{count, plural, one {Nach # Fehler pausiert. Beheben Sie ihn und setzen Sie den Zeitplan dann fort.} other {Nach # Fehlern in Folge pausiert. Beheben Sie die Ursache und setzen Sie den Zeitplan dann fort.}}",
+                    "scheduleAsleepNext": "Installieren Sie den Node als Dienst, damit der Zeitplan auch bei geschlossenem Deckel läuft.",
+                    "schedulePausesNext": "{count, plural, one {Nach # Fehler pausiert der Zeitplan von selbst.} other {Nach # Fehlern in Folge pausiert der Zeitplan von selbst.}}",
+                    "machineUnclaimed": "Nicht zugeordnete Maschine bei {provider} mit dem Tag ever-works",
+                    "machineUnclaimedNext": "Sie trägt die Tags dieser Ever Works-Umgebung, aber kein Computer hier hat sie erstellt. Vernichten Sie die Maschine oder sehen Sie bei {provider} nach.",
+                    "machineUnclaimedBills": "Sie trägt die Tags dieser Ever Works-Umgebung, aber kein Computer hier hat sie erstellt, und sie kostet etwa {rate}/Stunde. Vernichten Sie die Maschine, damit keine Kosten mehr anfallen, oder sehen Sie bei {provider} nach.",
+                    "machineGone": "Bei {provider} nicht mehr vorhanden",
+                    "machineGoneNext": "Es fallen keine Kosten mehr an. Entfernen Sie den Computer aus Fleet, wenn Sie seinen Verlauf nicht mehr brauchen.",
+                    "machineNotCreated": "Konnte nicht erstellt werden",
+                    "machineRefusedNext": "{provider} hat das Erstellen abgelehnt. Es fallen keine Kosten an; entfernen Sie den Computer und versuchen Sie es noch einmal.",
+                    "machinePoweredOff": "Nach {duration} im Leerlauf ausgeschaltet",
+                    "machinePoweredOffBills": "Nach {duration} im Leerlauf ausgeschaltet, kostet aber weiter",
+                    "machinePoweredOffNext": "Schalten Sie den Computer ein, wenn Sie ihn wieder brauchen.",
+                    "machinePoweredOffBillsNext": "{provider} berechnet diese Größe auch im ausgeschalteten Zustand ({rate}/Stunde). Vernichten Sie die Maschine, damit keine Kosten mehr anfallen, oder schalten Sie sie ein, wenn Sie sie brauchen.",
+                    "machineIdle": "Seit {duration} im Leerlauf",
+                    "machineIdleCost": "Seit {duration} im Leerlauf · {cost} im Leerlauf ausgegeben",
+                    "machineIdleNext": "Seitdem arbeitet keine Sitzung, läuft kein Job und liegt die CPU unter {percent}; das kostet {rate}/Stunde. Schalten Sie den Computer aus oder lassen Sie ihn auf seiner Seite weiterlaufen.",
+                    "machineNotEnrolled": "War nie online und kostet {rate}/Stunde",
+                    "machineNotEnrolledNext": "Vor {duration} bei {provider} erstellt. Vernichten Sie die Maschine, damit keine Kosten mehr anfallen, und erstellen Sie sie dann neu.",
+                    "jobWithoutRunner": "{repository}: Kein Runner kann „{job}“ übernehmen",
+                    "jobWithoutRunnerRun": "{repository}, Workflow-Ausführung {run}: Kein Runner kann „{job}“ übernehmen",
+                    "jobNotTaken": "kein Runner hat ihn übernommen",
+                    "runnerStopped": "Der Runner {runner} ist stehen geblieben",
+                    "runnerStoppedNext": "Der Runner für {target} ist seit {duration} offline"
                 }
             },
             "computers": {

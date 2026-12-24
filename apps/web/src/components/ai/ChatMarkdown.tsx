@@ -21,7 +21,7 @@ const markdownClass = cn(
     'prose-th:px-2 prose-th:py-1 prose-th:border prose-th:border-border dark:prose-th:border-white/10 prose-th:bg-surface-secondary/50 dark:prose-th:bg-white/5',
     'prose-td:px-2 prose-td:py-1 prose-td:border prose-td:border-border dark:prose-td:border-white/10',
     'prose-a:text-primary prose-a:no-underline hover:prose-a:underline',
-    'prose-blockquote:my-2 prose-blockquote:border-l-primary/30 prose-blockquote:text-text-muted dark:prose-blockquote:text-text-muted-dark',
+    'prose-blockquote:my-2 prose-blockquote:border-s-primary/30 prose-blockquote:text-text-muted dark:prose-blockquote:text-text-muted-dark',
     'prose-hr:my-3 prose-hr:border-border dark:prose-hr:border-white/10',
     'prose-strong:font-semibold',
     'text-xs',

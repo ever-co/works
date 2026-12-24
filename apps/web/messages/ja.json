@@ -2068,8 +2068,8 @@
                 "noIdeas": "アイデアはまだありません。追加すると、ここでエージェントのスコープに指定できます。",
                 "templateStepTitle": "テンプレートから始める（任意）",
                 "startFromScratch": "ゼロから始める",
-                "pickParentHint": "続けるには、上で {scope} を選択するか、スコープに「テナント」を選んでください。",
-                "nextDisabledReason": "続けるには、所属先を選択するか、スコープに「テナント」を選んでください。"
+                "pickParentHint": "続けるには、上で {scope} を選択するか、スコープに「ワークスペース」を選んでください。",
+                "nextDisabledReason": "続けるには、所属先を選択するか、スコープに「ワークスペース」を選んでください。"
             },
             "settings": {
                 "identity": {
@@ -2926,8 +2926,8 @@
                 "work": "Work",
                 "workNone": "Work なし（Workspace）",
                 "workPlaceholder": "Work を選択…",
-                "workHint": "任意。ファイルは Work にスコープされたタスクにのみ添付できます。",
-                "workScopedTask": "Work にスコープされたタスク",
+                "workHint": "任意。ファイルは Work に限定したタスクにのみ添付できます。",
+                "workScopedTask": "Work に限定したタスク",
                 "missionScopedTask": "ミッションに限定したタスク",
                 "ideaScopedTask": "アイデアに限定したタスク",
                 "prefillPromptNotice": "このフォームは URL リンクから事前入力されました。タスクを作成する前に内容を確認してください。",
@@ -2978,7 +2978,7 @@
                 "openFile": "{filename} を開く",
                 "detachFile": "{filename} を取り外す",
                 "detachFailed": "取り外しに失敗しました",
-                "attachmentsWorkOnly": "添付ファイルは Work にスコープされたタスクでのみ利用できます。ファイルを添付するには、詳細パネルで Work を選択してください。",
+                "attachmentsWorkOnly": "添付ファイルは Work に限定したタスクでのみ利用できます。ファイルを添付するには、詳細パネルで Work を選択してください。",
                 "workNone": "Work なし（Workspace）",
                 "workPlaceholder": "Work を選択…",
                 "workUpdateError": "Work の更新に失敗しました",
@@ -3054,6 +3054,8 @@
                 "extraRepos": "追加のリポジトリ",
                 "extraReposUpdateError": "追加のリポジトリを更新できませんでした",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "削除されたアカウント",
+                "deletedAgentAuthor": "削除されたエージェント",
                 "postFailed": "メッセージを送信できませんでした。もう一度お試しください。"
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "エージェント",
                 "skill": "スキル",
                 "task": "タスク"
-            }
+            },
+            "notAvailable": "このテンプレートからはまだ開始できません。"
         },
         "catalogPage": {
             "title": "できること",
@@ -4316,11 +4319,11 @@
                 "title": "チームとエージェント",
                 "loading": "読み込み中…",
                 "unavailable": "このミッションの担当者を読み込めませんでした。",
-                "empty": "このミッションを担当するチームはまだなく、このミッションや紐付けられた Works にスコープされたエージェントもいません。",
+                "empty": "このミッションを担当するチームはまだなく、このミッションや紐付けられた Works に限定したエージェントもいません。",
                 "teamNoAgents": "このチームには、あなたが閲覧できるエージェントはいません。",
                 "otherAgents": "その他のエージェント",
                 "agents": "エージェント",
-                "viaMission": "このミッションにスコープ",
+                "viaMission": "このミッションに限定",
                 "viaWork": "{name} を担当",
                 "viaWorkUnnamed": "紐付けられた Work を担当",
                 "neverRan": "未実行",
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Work エージェントの計画を作成しました",
                     "goalError": "ビルドリクエストをキューに追加できませんでした",
                     "goalCanceled": "Work エージェントのビルドリクエストをキャンセルしました",
-                    "cancelError": "ビルドリクエストをキャンセルできませんでした"
+                    "cancelError": "ビルドリクエストをキャンセルできませんでした",
+                    "numberNeeded": "{field}: {min} から {max} までの値を入力してください"
                 },
                 "statuses": {
                     "pending": "保留中",
@@ -5496,7 +5500,8 @@
                     "tasks": "タスク",
                     "taskChat": "タスクのチャットスレッド",
                     "taskChatNote": "チャットスレッドを含めるとサイズが大きく増えることがあります。必要なときだけオンにしてください。",
-                    "knowledgeBaseNote": "ナレッジベースのドキュメントはエクスポートに含まれません。"
+                    "knowledgeBaseNote": "ナレッジベースのドキュメントはエクスポートに含まれません。",
+                    "knowledgeBaseSyncNote": "ナレッジベースのドキュメントは同期に含まれません。"
                 },
                 "exportButton": "データをエクスポート",
                 "exporting": "エクスポート中...",
@@ -5521,6 +5526,8 @@
                     "agents": "エージェント",
                     "skills": "スキル",
                     "tasks": "タスク",
+                    "willBeSkipped": "{count} 件はスキップされます",
+                    "skippedReason": "アカウントですでに使われている短い名前のエージェントやスキルはスキップされます。アカウントの一部（たとえば 1 つの Work）だけに属していたスキルもスキップされます。",
                     "version": "フォーマット バージョン",
                     "missingPlugins": "これらのプラグインはインストールされておらず、スキップされます",
                     "conflicts": "スラグ競合",
@@ -5536,6 +5543,7 @@
                     "importSuccess": "データが正常にインポートされました",
                     "importFailed": "エラーでインポートが完了しました",
                     "importError": "データのインポートに失敗しました",
+                    "applyUnanswered": "サーバーから応答がありませんでした。インポートはまだ実行中の可能性があります。このファイルをもう一度インポートする前に、Works とタスクを確認してください。",
                     "cancel": "キャンセル",
                     "done": "完了",
                     "validationErrors": "検証エラー",
@@ -6152,6 +6160,25 @@
                     "confirmed": "お支払いが確認されました。ありがとうございます。",
                     "settling": "お支払いを受け付けました。現在処理中のため、まもなくこのページに反映されます。",
                     "licenceBody": "{name} 商用ライセンスは、このお支払いに紐づけて記録されました。ご自身で運用するデプロイに適用され、このホスト型サービスのプランとクレジットは変わりません。"
+                },
+                "refusals": {
+                    "paidPlan": "有料プランは請求手続きで有効になり、ご自身で割り当てることはできません。",
+                    "changesOff": "この環境ではプランを変更できません。",
+                    "planNotFound": "プランが見つかりません。",
+                    "cardPaymentsOff": "この環境ではカード決済がまだ有効になっていません。",
+                    "packGone": "そのクレジットパックは現在ご利用いただけません。",
+                    "planNotForSale": "そのプランは購入できません。",
+                    "rechargeNeedsCard": "自動チャージを有効にする前に、支払い方法を追加してください。",
+                    "rechargeInvalid": "その自動チャージの設定は無効です。",
+                    "paygNeedsCard": "従量課金を有効にする前に、支払い方法を追加してください。",
+                    "capOutOfRange": "その月額上限は許可された範囲外です。",
+                    "seatsInUse": "すでに使用中のシート数を下回っています。",
+                    "seatsNotSold": "このプランでは追加シートを購入できません。",
+                    "nothingToCancel": "キャンセルできる有効なサブスクリプションがありません。",
+                    "alreadyEnded": "このサブスクリプションはすでに終了しています。",
+                    "noBillingAccount": "管理できる請求アカウントがまだありません。",
+                    "methodGone": "その支払い方法は利用できなくなりました。",
+                    "lastMethod": "有料プランでは、最後の支払い方法を削除する前に別の方法を追加してください。"
                 }
             },
             "usage": {
@@ -8223,7 +8250,8 @@
                     "article": "記事",
                     "extendedAnalysis": "拡張分析",
                     "sources": "ソース"
-                }
+                },
+                "notAWebAddress": "ウェブアドレスではないため、開きません。"
             },
             "history": {
                 "title": "生成履歴",
@@ -11935,7 +11963,8 @@
                 "ideaCreated": "アイデアを追加しました",
                 "submitError": "作成できませんでした。もう一度お試しください。",
                 "agentDraft": "エージェントの設定を開いています。完了すると作成されます。",
-                "taskDraft": "タスクの設定を開いています。完了すると作成されます。"
+                "taskDraft": "タスクの設定を開いています。完了すると作成されます。",
+                "attachmentsNotLinked": "{count, plural, other {# 件の添付ファイルをミッションにリンクできませんでした。ファイルはアップロードに保存されています。}}"
             },
             "cards": {
                 "ai": {
@@ -12464,6 +12493,7 @@
                 "objectiveLabel": "目的",
                 "objectivePlaceholder": "プラットフォームエンジニアリングチームとの有望なデモを 25 件予約する",
                 "targetLabel": "目標値 (任意)",
+                "targetInvalid": "1 以上の整数を入力するか、空欄のままにしてください。",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "デモ",
                 "channelsLabel": "チャネル (任意)",
@@ -13812,6 +13842,7 @@
             "confirmDisable": "無効化の確認",
             "cancel": "キャンセル",
             "missingRequiredFields": "必須フィールドが不足しています: {fields}",
+            "invalidNumbers": "有効な数値を入力してください: {fields}",
             "saveError": "設定の保存に失敗しました。もう一度お試しください。",
             "enableFirstToSave": "まずこのプラグインを有効にしてから設定を保存してください。",
             "goToPluginSettings": "プラグイン設定に移動",
@@ -13928,6 +13959,13 @@
                     "lastFired": "最終実行: {date}",
                     "delete": "トリガー {name} を削除"
                 }
+            },
+            "clusterSource": {
+                "shared": "Ever Works の顧客向け共有クラスター",
+                "internal": "Ever Works の内部クラスター（管理者のみ）",
+                "internalHint": "ウェブサイトのリポジトリは GitHub の ever-works 組織に置く必要があります。",
+                "own": "カスタム: ご自身の kubeconfig を貼り付け",
+                "ownHint": "ご自身の kubeconfig を下に貼り付けてください。"
             }
         },
         "templates": {
@@ -15814,6 +15852,8 @@
             "forbidden": "禁止: この操作を実行する権限がありません。",
             "serverError": "サーバーエラー: {message}",
             "unexpected": "予期しないサーバーエラーが発生しました。",
+            "noAnswer": "サーバーから応答がありませんでした。しばらくしてからもう一度お試しください。",
+            "noAnswerToChange": "サーバーから応答がありませんでした。もう一度お試しになる前に、変更が反映されているかご確認ください。",
             "apiError": "APIエラー: {status} {statusText}",
             "loginFailed": "ログインに失敗しました",
             "registerFailed": "登録に失敗しました",
@@ -15991,7 +16031,8 @@
             "noMatches": "「{query}」に一致するものがありません",
             "nothingToChoose": "選択できる項目がありません",
             "customValue": "カスタム値を入力…",
-            "setValue": "設定"
+            "setValue": "設定",
+            "whichNumber": "どちらの数値ですか？"
         },
         "theme": {
             "toggle": "テーマの切り替え",
@@ -16645,6 +16686,7 @@
             "organizationHint": "組織の全員が閲覧できます。",
             "saving": "保存中…",
             "error": "公開範囲を変更できませんでした。",
+            "loading": "公開範囲を読み込み中…",
             "loadError": "公開範囲を読み込めませんでした。"
         },
         "teams": {
@@ -17339,6 +17381,88 @@
                     "powerOff": "電源を切る…",
                     "destroy": "破棄…",
                     "remove": "削除…"
+                },
+                "messages": {
+                    "diskFull": "ディスク使用率 {percent} · 残り {free}",
+                    "diskFullStops": "ディスク使用率 {percent} · 残り {free}（{floor} でノードが停止します）",
+                    "diskLeft": "ディスクの残り {free}",
+                    "diskLeftStops": "ディスクの残り {free}（{floor} でノードが停止します）",
+                    "diskCriticalNext": "下限を下回ると、ノードは新しい作業を受け付けません。ワークスペースのあるボリュームの空き容量を増やしてください。",
+                    "diskLowNext": "ワークスペースのあるボリュームの空きは 10 分の 1 未満です。",
+                    "quarantinedNext": "{name} で以前のジョブがまだ実行されていないことを確認してから、次を実行してください: {command}",
+                    "upgradeRequired": "ever-works-node {version} を使用しています。このデプロイには {minVersion} 以降が必要です。更新するまで作業を受け付けません。",
+                    "upgradeRequiredUnknown": "このデプロイに必要なバージョンより古い ever-works-node を使用しています。更新するまで作業を受け付けません。",
+                    "upgradeNext": "{name} で {command} を実行し、その後ノードのサービスを再起動してください。",
+                    "healthOnly": "状態の報告だけを行っています。ほかの作業も行うには {flags} を付けて起動してください。",
+                    "healthOnlyNext": "たとえば {name} で次を実行します: {command}",
+                    "helperChanged": "画面ヘルパーが承認後に変更されています",
+                    "helperChangedNext": "もう一度承認されるまで何も開始されません。{name} で次を実行してください: {command}",
+                    "helperReducedTrust": "画面ヘルパーが信頼レベルの低い状態で動作しています",
+                    "helperReducedTrustNext": "署名ではなくハッシュで許可されています。",
+                    "runsFailed": "{count, plural, =1 {エージェントの直近の実行が失敗しました} other {エージェントの直近 # 回の実行が失敗しました}}",
+                    "runsFailedAtLeast": "{count, plural, =1 {少なくともエージェントの直近の実行が失敗しました} other {エージェントの少なくとも直近 # 回の実行が失敗しました}}",
+                    "runsFailedNext": "コンピューターは最後の実行を完了できませんでした。メッセージはジョブ履歴にあります。",
+                    "runsFailedCause": "最後の実行を開始できませんでした（{cause}）。メッセージの全文はコンピューターのジョブ履歴にあります。",
+                    "runCauses": {
+                        "diskFull": "コンピューターのディスクがいっぱいです",
+                        "network": "リポジトリの取得中にネットワークが切断されました",
+                        "authRefused": "リポジトリが認証情報を拒否しました",
+                        "refNotFound": "取得するブランチまたは ref が存在しません",
+                        "timeout": "リポジトリの取得に時間がかかりすぎました",
+                        "repositoryCacheCorrupt": "コンピューターのリポジトリキャッシュが破損しているか、ロックされています",
+                        "permissionDenied": "コンピューターが作業フォルダーへの書き込みを拒否しました"
+                    },
+                    "agentNotReady": "エージェントを実行できません: {causes}",
+                    "agentCauses": {
+                        "notInstalled": "{count, plural, other {{names} がインストールされていません}}",
+                        "sessionExpired": "{count, plural, other {{names} がサインアウトしています（セッションの期限切れ）}}",
+                        "signedOut": "{count, plural, other {{names} がサインアウトしています}}",
+                        "accessDenied": "{count, plural, other {{names} にアクセス権がありません（アクセス拒否）}}",
+                        "limitReached": "{count, plural, other {{names} が使用量の上限に達しました}}",
+                        "tooOld": "{count, plural, other {{names} はこのノードには古すぎます}}",
+                        "unsupported": "{count, plural, other {{names} はこのバージョンのノードに対応していません}}",
+                        "none": "エージェント CLI がインストールされていません",
+                        "together": "{first}、{next}"
+                    },
+                    "agentNext": {
+                        "install": "このコンピューターにエージェント CLI をインストールしてください。それまでエージェントのタスクを受け付けません。",
+                        "signIn": "このコンピューターでエージェント CLI にもう一度サインインするか、新しくインストールしてください。それまでエージェントのタスクを受け付けません。",
+                        "open": "このコンピューターを開いて、各エージェント CLI に必要なことを確認してください。それまでエージェントのタスクを受け付けません。"
+                    },
+                    "waitingAgent": "エージェント {agent} があなたを待っています",
+                    "waitingProvider": "{provider} があなたを待っています",
+                    "waitingSession": "セッションがあなたを待っています",
+                    "waitingAsks": "{waiting} · 「{prompt}」",
+                    "sessionsEnded": "{count, plural, other {再起動しました。# 件のセッションが結果なしで終了しました}}",
+                    "sessionsEndedNext": "最後の画面は、コンピューターの「{tab}」タブに残っています。",
+                    "scheduleMissed": "スケジュール「{schedule}」は実行されませんでした。猶予期間を過ぎてもコンピューターがスリープしていました",
+                    "scheduleMissedUnnamed": "スケジュールが実行されませんでした。猶予期間を過ぎてもコンピューターがスリープしていました",
+                    "scheduleFailed": "{count, plural, =1 {スケジュール「{schedule}」が # 回失敗しました} other {スケジュール「{schedule}」が # 回連続で失敗しました}}",
+                    "scheduleFailedUnnamed": "{count, plural, =1 {スケジュールが # 回失敗しました} other {スケジュールが # 回連続で失敗しました}}",
+                    "schedulePausedNext": "{count, plural, =1 {# 回失敗したため一時停止中です。原因を解決してから再開してください。} other {# 回連続で失敗したため一時停止中です。原因を解決してから再開してください。}}",
+                    "scheduleAsleepNext": "ノートパソコンを閉じていても実行されるように、ノードをサービスとしてインストールしてください。",
+                    "schedulePausesNext": "{count, plural, =1 {# 回失敗すると自動的に一時停止します。} other {# 回連続で失敗すると自動的に一時停止します。}}",
+                    "machineUnclaimed": "{provider} にある所有者不明のマシン（ever-works タグ付き）",
+                    "machineUnclaimedNext": "この Ever Works のタグが付いていますが、ここにはこれを作成したコンピューターがありません。破棄するか、{provider} で確認してください。",
+                    "machineUnclaimedBills": "この Ever Works のタグが付いていますが、ここにはこれを作成したコンピューターがなく、約 {rate}/時間の料金が発生しています。課金を止めるには破棄してください。または {provider} で確認してください。",
+                    "machineGone": "{provider} にはもう存在しません",
+                    "machineGoneNext": "料金はもう発生していません。履歴が不要になったら Fleet から削除してください。",
+                    "machineNotCreated": "作成できませんでした",
+                    "machineRefusedNext": "{provider} が作成を拒否しました。料金は発生していません。削除してから、もう一度お試しください。",
+                    "machinePoweredOff": "アイドル状態が {duration} 続いたため、電源を切りました",
+                    "machinePoweredOffBills": "アイドル状態が {duration} 続いたため電源を切りましたが、料金は引き続き発生しています",
+                    "machinePoweredOffNext": "必要になったら電源を入れてください。",
+                    "machinePoweredOffBillsNext": "{provider} は電源オフの間もこのサイズの料金を請求します（{rate}/時間）。課金を止めるには破棄してください。必要なときは電源を入れてください。",
+                    "machineIdle": "アイドル {duration}",
+                    "machineIdleCost": "アイドル {duration} · その間 {cost}",
+                    "machineIdleNext": "それ以降、作業中のセッションも実行中のジョブもなく、CPU は {percent} 未満です。{rate}/時間の料金が発生しています。電源を切るか、このコンピューターのページで稼働を続ける設定にしてください。",
+                    "machineNotEnrolled": "一度もオンラインにならず、{rate}/時間の料金が発生しています",
+                    "machineNotEnrolledNext": "{duration} 前に {provider} で作成されました。課金を止めるには破棄し、その後もう一度作成してください。",
+                    "jobWithoutRunner": "{repository}: 「{job}」を引き受けられるランナーがありません",
+                    "jobWithoutRunnerRun": "{repository}、ワークフロー実行 {run}: 「{job}」を引き受けられるランナーがありません",
+                    "jobNotTaken": "引き受けたランナーがありません",
+                    "runnerStopped": "ランナー {runner} が停止しました",
+                    "runnerStoppedNext": "{target} のランナーは {duration} オフラインです"
                 }
             },
             "computers": {

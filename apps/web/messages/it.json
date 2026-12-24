@@ -2068,8 +2068,8 @@
                 "noIdeas": "Non hai ancora idee: aggiungine una per collegarvi un agente.",
                 "templateStepTitle": "Parti da un modello (facoltativo)",
                 "startFromScratch": "Parti da zero",
-                "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Tenant.",
-                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Tenant per continuare."
+                "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Spazio di lavoro.",
+                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare."
             },
             "settings": {
                 "identity": {
@@ -2190,7 +2190,7 @@
                 "capHint": "Le esecuzioni avviate dopo che la spesa di questo agente ha raggiunto il limite vengono fermate fino all'inizio del periodo successivo.",
                 "saveCap": "Salva limite",
                 "removeCap": "Rimuovi limite",
-                "capInvalid": "Inserisci un importo pari o superiore a 0, ad esempio 50.00.",
+                "capInvalid": "Inserisci un importo pari o superiore a 0, ad esempio 50,00.",
                 "capSaved": "Limite di spesa salvato",
                 "capRemoved": "Limite di spesa rimosso",
                 "capSaveFailed": "Impossibile salvare il limite di spesa. Riprova.",
@@ -3054,6 +3054,8 @@
                 "extraRepos": "Anche in",
                 "extraReposUpdateError": "Impossibile aggiornare i repository aggiuntivi",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Account eliminato",
+                "deletedAgentAuthor": "Agente eliminato",
                 "postFailed": "Impossibile inviare il messaggio. Riprova."
             },
             "recurring": {
@@ -3892,7 +3894,8 @@
                 "agent": "Agente",
                 "skill": "Competenza",
                 "task": "Task"
-            }
+            },
+            "notAvailable": "Non puoi ancora iniziare da questo modello."
         },
         "catalogPage": {
             "title": "Cosa puoi fare",
@@ -5431,7 +5434,7 @@
                     "missionDefaultOutstandingCap": "Limite predefinito di Idee in sospeso per Missione (-1 = illimitato)",
                     "maxAutoRetries": "Numero massimo di nuovi tentativi (0–5)",
                     "backoffSeconds": "Attesa iniziale (secondi, 10–3600)",
-                    "exponentialBackoffFactor": "Fattore di attesa (1.0–4.0)",
+                    "exponentialBackoffFactor": "Fattore di attesa (1,0–4,0)",
                     "accountWideCapEnabled": "Imposta un limite mensile",
                     "accountWideMonthlyCap": "Limite di spesa mensile (USD)",
                     "accountWideAllowOverage": "Consenti l’eccedenza oltre il limite (con avviso)"
@@ -5466,7 +5469,8 @@
                     "goalQueued": "Piano dell’Agente Work preparato",
                     "goalError": "Impossibile mettere in coda la richiesta di build",
                     "goalCanceled": "Richiesta di build dell’Agente Work annullata",
-                    "cancelError": "Impossibile annullare la richiesta di build"
+                    "cancelError": "Impossibile annullare la richiesta di build",
+                    "numberNeeded": "{field}: inserisci un valore compreso tra {min} e {max}"
                 },
                 "statuses": {
                     "pending": "In attesa",
@@ -5496,7 +5500,8 @@
                     "tasks": "Task",
                     "taskChat": "Thread di chat dei task",
                     "taskChatNote": "I thread di chat possono aumentare molto le dimensioni. Attivali solo quando ti servono.",
-                    "knowledgeBaseNote": "I documenti della base di conoscenza non fanno parte dell'esportazione."
+                    "knowledgeBaseNote": "I documenti della base di conoscenza non fanno parte dell'esportazione.",
+                    "knowledgeBaseSyncNote": "I documenti della base di conoscenza non fanno parte della sincronizzazione."
                 },
                 "exportButton": "Esporta dati",
                 "exporting": "Esportazione in corso...",
@@ -5521,6 +5526,8 @@
                     "agents": "Agenti",
                     "skills": "Competenze",
                     "tasks": "Task",
+                    "willBeSkipped": "{count} da ignorare",
+                    "skippedReason": "Un Agente o una Competenza viene ignorato quando il tuo account usa già il suo nome breve. Viene ignorata anche una Competenza che apparteneva solo a una parte dell’account, come un Work.",
                     "version": "Versione formato",
                     "missingPlugins": "Questi plugin non sono installati e verranno ignorati",
                     "conflicts": "Conflitti slug",
@@ -5536,6 +5543,7 @@
                     "importSuccess": "Dati importati con successo",
                     "importFailed": "Importazione completata con errori",
                     "importError": "Errore nell'importazione dei dati",
+                    "applyUnanswered": "Il server non ha risposto. L'importazione potrebbe essere ancora in corso: controlla i tuoi Works e i task prima di importare di nuovo questo file.",
                     "cancel": "Annulla",
                     "done": "Fatto",
                     "validationErrors": "Errori di validazione",
@@ -6152,6 +6160,25 @@
                     "confirmed": "Pagamento confermato. Grazie.",
                     "settling": "Pagamento ricevuto. È ancora in fase di elaborazione; questa pagina lo mostrerà a breve.",
                     "licenceBody": "La tua licenza commerciale {name} è registrata su questo pagamento. Si applica all’installazione che gestisci tu; il tuo piano e i tuoi crediti su questo servizio in hosting restano invariati."
+                },
+                "refusals": {
+                    "paidPlan": "I piani a pagamento si attivano tramite la fatturazione e non puoi assegnarteli autonomamente.",
+                    "changesOff": "Il cambio di piano non è disponibile su questa installazione.",
+                    "planNotFound": "Piano non trovato.",
+                    "cardPaymentsOff": "I pagamenti con carta non sono ancora attivi su questa installazione.",
+                    "packGone": "Quel pacchetto di crediti non è più disponibile.",
+                    "planNotForSale": "Quel piano non è disponibile per l'acquisto.",
+                    "rechargeNeedsCard": "Aggiungi un metodo di pagamento prima di attivare la ricarica automatica.",
+                    "rechargeInvalid": "Queste impostazioni della ricarica automatica non sono valide.",
+                    "paygNeedsCard": "Aggiungi un metodo di pagamento prima di attivare il pagamento a consumo.",
+                    "capOutOfRange": "Quel limite mensile non rientra nell'intervallo consentito.",
+                    "seatsInUse": "Sono meno posti di quelli che usi già.",
+                    "seatsNotSold": "Questo piano non offre posti aggiuntivi.",
+                    "nothingToCancel": "Non c'è alcun abbonamento attivo da annullare.",
+                    "alreadyEnded": "Questo abbonamento è già terminato.",
+                    "noBillingAccount": "Non c'è ancora un account di fatturazione da gestire.",
+                    "methodGone": "Quel metodo di pagamento non è più disponibile.",
+                    "lastMethod": "Aggiungi un altro metodo di pagamento prima di rimuovere l'ultimo in un piano a pagamento."
                 }
             },
             "usage": {
@@ -6437,7 +6464,7 @@
                     "todaySpend": "Spesa di oggi ({day} UTC)",
                     "trippedOn": "Ultimo superamento",
                     "inputLabel": "Tetto giornaliero per tutta la Fleet (USD)",
-                    "inputPlaceholder": "es. 25.00, lascia vuoto per nessun tetto",
+                    "inputPlaceholder": "es. 25,00, lascia vuoto per nessun tetto",
                     "hint": "Centesimi interi, al massimo {max} al giorno. Se lasci il campo vuoto, il tuo valore viene cancellato e si torna al predefinito dell’installazione.",
                     "save": "Salva",
                     "clear": "Cancella",
@@ -8223,7 +8250,8 @@
                     "article": "Articolo",
                     "extendedAnalysis": "Analisi estesa",
                     "sources": "Fonti"
-                }
+                },
+                "notAWebAddress": "Non è un indirizzo web, quindi non si apre."
             },
             "history": {
                 "title": "Cronologia generazioni",
@@ -11935,7 +11963,8 @@
                 "ideaCreated": "Idea aggiunta",
                 "submitError": "La creazione non è riuscita. Riprova.",
                 "agentDraft": "Apertura della configurazione dell’agente: completala per crearlo.",
-                "taskDraft": "Apertura della configurazione del Task: completala per crearlo."
+                "taskDraft": "Apertura della configurazione del Task: completala per crearlo.",
+                "attachmentsNotLinked": "{count, plural, one {Non è stato possibile collegare # allegato alla missione. È ancora salvato tra i tuoi caricamenti.} many {Non è stato possibile collegare # di allegati alla missione. Sono ancora salvati tra i tuoi caricamenti.} other {Non è stato possibile collegare # allegati alla missione. Sono ancora salvati tra i tuoi caricamenti.}}"
             },
             "cards": {
                 "ai": {
@@ -12464,6 +12493,7 @@
                 "objectiveLabel": "Scopo",
                 "objectivePlaceholder": "Fissare 25 demo qualificate con team di platform engineering",
                 "targetLabel": "Traguardo (facoltativo)",
+                "targetInvalid": "Inserisci un numero intero pari o superiore a 1, oppure lascia il campo vuoto.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo",
                 "channelsLabel": "Canali (facoltativo)",
@@ -13812,6 +13842,7 @@
             "confirmDisable": "Conferma disabilitazione",
             "cancel": "Annulla",
             "missingRequiredFields": "Campi obbligatori mancanti: {fields}",
+            "invalidNumbers": "Inserisci un numero valido: {fields}",
             "saveError": "Impossibile salvare le impostazioni. Riprova.",
             "enableFirstToSave": "Abilita prima questo plugin, poi salva le sue impostazioni.",
             "goToPluginSettings": "Vai alle impostazioni del plugin",
@@ -13928,6 +13959,13 @@
                     "lastFired": "ultima attivazione: {date}",
                     "delete": "Elimina il trigger {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cluster condiviso di Ever Works per i clienti",
+                "internal": "Cluster interno di Ever Works (solo amministratori)",
+                "internalHint": "Il repository del sito web deve trovarsi nell'organizzazione ever-works su GitHub.",
+                "own": "Personale: incolla il tuo kubeconfig",
+                "ownHint": "Incolla qui sotto il tuo kubeconfig."
             }
         },
         "templates": {
@@ -15814,6 +15852,8 @@
             "forbidden": "Proibito: Non hai il permesso di eseguire questa azione.",
             "serverError": "Errore server: {message}",
             "unexpected": "Si è verificato un errore server imprevisto.",
+            "noAnswer": "Il server non ha risposto. Riprova tra un momento.",
+            "noAnswerToChange": "Il server non ha risposto. Controlla se la tua modifica c'è prima di riprovare.",
             "apiError": "Errore API: {status} {statusText}",
             "loginFailed": "Accesso fallito",
             "registerFailed": "Registrazione fallita",
@@ -15991,7 +16031,8 @@
             "noMatches": "Nessun risultato per «{query}»",
             "nothingToChoose": "Nessuna opzione disponibile",
             "customValue": "Inserisci un valore personalizzato…",
-            "setValue": "Applica"
+            "setValue": "Applica",
+            "whichNumber": "Quale numero intendi?"
         },
         "theme": {
             "toggle": "Attiva/disattiva tema",
@@ -16645,6 +16686,7 @@
             "organizationHint": "Tutti i membri dell'organizzazione.",
             "saving": "Salvataggio…",
             "error": "Impossibile modificare la visibilità.",
+            "loading": "Caricamento della visibilità…",
             "loadError": "Impossibile caricare la visibilità."
         },
         "teams": {
@@ -17339,6 +17381,88 @@
                     "powerOff": "Spegni…",
                     "destroy": "Distruggi…",
                     "remove": "Rimuovi…"
+                },
+                "messages": {
+                    "diskFull": "Disco pieno al {percent} · {free} liberi",
+                    "diskFullStops": "Disco pieno al {percent} · {free} liberi, il nodo si ferma a {floor}",
+                    "diskLeft": "Restano {free} sul disco",
+                    "diskLeftStops": "Restano {free} sul disco, il nodo si ferma a {floor}",
+                    "diskCriticalNext": "Sotto la sua soglia minima il nodo rifiuta nuovo lavoro. Libera spazio sul volume dei workspace.",
+                    "diskLowNext": "È libero meno di un decimo del volume dei workspace.",
+                    "quarantinedNext": "Su {name}, dopo aver controllato che non sia ancora in esecuzione alcun job precedente, esegui: {command}",
+                    "upgradeRequired": "Usa ever-works-node {version}; questa installazione richiede {minVersion} o una versione più recente. Non accetta lavoro finché non viene aggiornato.",
+                    "upgradeRequiredUnknown": "Usa una versione di ever-works-node più vecchia di quella richiesta da questa installazione. Non accetta lavoro finché non viene aggiornato.",
+                    "upgradeNext": "Su {name}, esegui {command}, poi riavvia il servizio del nodo.",
+                    "healthOnly": "Segnala solo il suo stato. Avvialo con {flags} per fargli fare di più.",
+                    "healthOnlyNext": "Per esempio, su {name} esegui: {command}",
+                    "helperChanged": "Il suo helper dello schermo è cambiato da quando è stato approvato",
+                    "helperChangedNext": "Non si avvia nulla finché non viene approvato di nuovo. Su {name}, esegui: {command}",
+                    "helperReducedTrust": "Il suo helper dello schermo funziona con attendibilità ridotta",
+                    "helperReducedTrustNext": "È ammesso in base al suo hash, non a una firma.",
+                    "runsFailed": "{count, plural, one {L’ultima esecuzione di un agente non è riuscita} other {Le ultime # esecuzioni di agenti non sono riuscite}}",
+                    "runsFailedAtLeast": "{count, plural, one {Almeno l’ultima esecuzione di un agente non è riuscita} other {Almeno le ultime # esecuzioni di agenti non sono riuscite}}",
+                    "runsFailedNext": "Il computer non è riuscito a completare l’ultima. Il messaggio è nella sua cronologia dei job.",
+                    "runsFailedCause": "L’ultima non è riuscita ad avviarsi: {cause}. Il messaggio completo è nella cronologia dei job del computer.",
+                    "runCauses": {
+                        "diskFull": "il disco del computer è pieno",
+                        "network": "la rete si è interrotta durante il recupero del repository",
+                        "authRefused": "il repository ha rifiutato le credenziali",
+                        "refNotFound": "il branch o il riferimento da recuperare non esiste",
+                        "timeout": "il recupero del repository ha richiesto troppo tempo",
+                        "repositoryCacheCorrupt": "la cache dei repository del computer è danneggiata o bloccata",
+                        "permissionDenied": "il computer non ha permesso la scrittura nella cartella di lavoro"
+                    },
+                    "agentNotReady": "Non può eseguire agenti: {causes}",
+                    "agentCauses": {
+                        "notInstalled": "{count, plural, one {{names} non è installato} other {{names} non sono installati}}",
+                        "sessionExpired": "{count, plural, one {{names} è disconnesso (sessione scaduta)} other {{names} sono disconnessi (sessione scaduta)}}",
+                        "signedOut": "{count, plural, one {{names} è disconnesso} other {{names} sono disconnessi}}",
+                        "accessDenied": "{count, plural, one {{names} non ha accesso (accesso negato)} other {{names} non hanno accesso (accesso negato)}}",
+                        "limitReached": "{count, plural, one {{names} ha raggiunto il limite di utilizzo} other {{names} hanno raggiunto il limite di utilizzo}}",
+                        "tooOld": "{count, plural, one {{names} è troppo vecchio per questo nodo} other {{names} sono troppo vecchi per questo nodo}}",
+                        "unsupported": "{count, plural, one {{names} non è supportato da questa versione del nodo} other {{names} non sono supportati da questa versione del nodo}}",
+                        "none": "non è installata alcuna CLI agente",
+                        "together": "{first}; {next}"
+                    },
+                    "agentNext": {
+                        "install": "Installa una CLI agente su questo computer; fino ad allora non accetta attività per gli agenti.",
+                        "signIn": "Accedi di nuovo a una CLI agente su questo computer, oppure installane una; fino ad allora non accetta attività per gli agenti.",
+                        "open": "Apri questo computer per vedere di cosa ha bisogno ogni CLI agente; fino ad allora non accetta attività per gli agenti."
+                    },
+                    "waitingAgent": "L’agente {agent} ti sta aspettando",
+                    "waitingProvider": "{provider} ti sta aspettando",
+                    "waitingSession": "Una sessione ti sta aspettando",
+                    "waitingAsks": "{waiting} · «{prompt}»",
+                    "sessionsEnded": "{count, plural, one {Riavviato, # sessione terminata senza risultato} other {Riavviato, # sessioni terminate senza risultato}}",
+                    "sessionsEndedNext": "Le loro ultime schermate sono conservate nella scheda «{tab}» del computer.",
+                    "scheduleMissed": "La programmazione «{schedule}» non è stata eseguita: il computer è rimasto in sospensione oltre il periodo di tolleranza",
+                    "scheduleMissedUnnamed": "Una programmazione non è stata eseguita: il computer è rimasto in sospensione oltre il periodo di tolleranza",
+                    "scheduleFailed": "{count, plural, one {La programmazione «{schedule}» non è riuscita # volta} other {La programmazione «{schedule}» non è riuscita # volte di fila}}",
+                    "scheduleFailedUnnamed": "{count, plural, one {Una programmazione non è riuscita # volta} other {Una programmazione non è riuscita # volte di fila}}",
+                    "schedulePausedNext": "{count, plural, one {Messa in pausa dopo # errore. Correggilo, poi riprendila.} other {Messa in pausa dopo # errori di fila. Correggili, poi riprendila.}}",
+                    "scheduleAsleepNext": "Installa il nodo come servizio, così viene eseguita anche a coperchio chiuso.",
+                    "schedulePausesNext": "{count, plural, one {Si mette in pausa da sola dopo # errore.} other {Si mette in pausa da sola dopo # errori di fila.}}",
+                    "machineUnclaimed": "Macchina non associata presso {provider}, con il tag ever-works",
+                    "machineUnclaimedNext": "Ha i tag di questa istanza di Ever Works, ma nessun computer qui l’ha creata. Distruggila oppure controllala presso {provider}.",
+                    "machineUnclaimedBills": "Ha i tag di questa istanza di Ever Works, ma nessun computer qui l’ha creata, e costa circa {rate}/ora. Distruggila per interrompere gli addebiti oppure controllala presso {provider}.",
+                    "machineGone": "Non esiste più presso {provider}",
+                    "machineGoneNext": "Non viene più addebitato nulla. Rimuovilo da Fleet quando non ti serve più la sua cronologia.",
+                    "machineNotCreated": "Impossibile crearlo",
+                    "machineRefusedNext": "{provider} ha rifiutato la creazione. Non viene addebitato nulla; rimuovilo e riprova.",
+                    "machinePoweredOff": "Spento dopo {duration} di inattività",
+                    "machinePoweredOffBills": "Spento dopo {duration} di inattività, ma continua a costare",
+                    "machinePoweredOffNext": "Accendilo quando ti serve di nuovo.",
+                    "machinePoweredOffBillsNext": "{provider} addebita questa dimensione anche da spento ({rate}/ora). Distruggilo per interrompere gli addebiti oppure accendilo quando ti serve.",
+                    "machineIdle": "Inattivo da {duration}",
+                    "machineIdleCost": "Inattivo da {duration} · {cost} nel frattempo",
+                    "machineIdleNext": "Da allora nessuna sessione lavora, nessun job è in esecuzione e la CPU è sotto il {percent}; costa {rate}/ora. Spegnilo oppure tienilo acceso dalla sua pagina.",
+                    "machineNotEnrolled": "Non è mai andato online e costa {rate}/ora",
+                    "machineNotEnrolledNext": "Creato {duration} fa presso {provider}. Distruggilo per interrompere gli addebiti, poi crealo di nuovo.",
+                    "jobWithoutRunner": "{repository}: nessun runner può prendere «{job}»",
+                    "jobWithoutRunnerRun": "{repository}, esecuzione {run} del workflow: nessun runner può prendere «{job}»",
+                    "jobNotTaken": "nessun runner lo ha preso",
+                    "runnerStopped": "Il runner {runner} si è fermato",
+                    "runnerStoppedNext": "Il runner di {target} è offline da {duration}"
                 }
             },
             "computers": {

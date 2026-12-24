@@ -725,5 +725,83 @@ describe('AgentExportService', () => {
                 });
             });
         });
+
+        describe('isImportSlugTaken', () => {
+            it('is true when the account has an Agent with the slug the name gives', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(makeAgent());
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'Harbor Writer';
+                envelope.identity.slug = 'writer';
+
+                await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(true);
+                expect(agents.findByUserIdAndSlug).toHaveBeenCalledWith(
+                    'u1',
+                    AgentScope.TENANT,
+                    'harbor-writer',
+                );
+            });
+
+            it('is false when no Agent of the account has that slug', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
+                await expect(svc.isImportSlugTaken('u1', baseEnvelope())).resolves.toBe(false);
+            });
+
+            it('is false for an envelope the import refuses, without a lookup', async () => {
+                const envelope = {
+                    ...baseEnvelope(),
+                    version: 2,
+                } as unknown as AgentExportEnvelope;
+                await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(false);
+                expect(agents.findByUserIdAndSlug).not.toHaveBeenCalled();
+            });
+
+            it('agrees with importOne in skip mode', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(makeAgent());
+                await expect(svc.isImportSlugTaken('u1', baseEnvelope())).resolves.toBe(true);
+                await expect(
+                    svc.importOne('u1', baseEnvelope(), { onConflict: 'skip' }),
+                ).rejects.toThrow(ConflictException);
+            });
+
+            it('is false for a Work Agent, which an account import refuses, without a lookup', async () => {
+                agents.findByUserIdAndSlug.mockResolvedValue(makeAgent());
+                const envelope = baseEnvelope();
+                envelope.identity.scope = AgentScope.WORK;
+
+                await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(false);
+                expect(agents.findByUserIdAndSlug).not.toHaveBeenCalled();
+                await expect(svc.importOne('u1', envelope, { onConflict: 'skip' })).rejects.toThrow(
+                    BadRequestException,
+                );
+            });
+        });
+
+        describe('accountImportSlugOf', () => {
+            it('gives the slug the name gives', () => {
+                const envelope = baseEnvelope();
+                envelope.identity.name = 'Harbor Writer (imported)';
+                envelope.identity.slug = 'harbor-writer-2';
+
+                expect(svc.accountImportSlugOf(envelope)).toBe('harbor-writer-imported');
+            });
+
+            it('gives none for an envelope that is not valid', () => {
+                const envelope = {
+                    ...baseEnvelope(),
+                    version: 2,
+                } as unknown as AgentExportEnvelope;
+
+                expect(svc.accountImportSlugOf(envelope)).toBeNull();
+            });
+
+            it('gives none for an Agent that belonged to a Mission, an Idea or a Work', () => {
+                for (const scope of [AgentScope.MISSION, AgentScope.IDEA, AgentScope.WORK]) {
+                    const envelope = baseEnvelope();
+                    envelope.identity.scope = scope;
+
+                    expect(svc.accountImportSlugOf(envelope)).toBeNull();
+                }
+            });
+        });
     });
 });
