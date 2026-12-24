@@ -28,4 +28,13 @@ describe('the filters of a list on a narrow page', () => {
 
         expect(label).toContain('@lg/main:min-w-32');
     });
+
+    it.each([TASKS, MISSIONS])('have fields as high as the selects beside them in %s', (file) => {
+        const fields = read(file).match(/className="w-full rounded-lg[^"]* text-xs [^"]*"/g) ?? [];
+
+        expect(fields.length).toBeGreaterThan(0);
+        for (const field of fields) {
+            expect(field).toMatch(/ h-8 /);
+        }
+    });
 });
