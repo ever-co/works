@@ -998,7 +998,8 @@ export class AccountImportService {
                 await this.workRepository.update(existing.id, updateData);
 
                 await this.importWorkRelations(existing.id, userId, dir, includesSecrets, result);
-                await this.importWorkRepoData(existing, dir, user, result);
+                const isMadeNow = false;
+                await this.importWorkRepoData(existing, dir, user, result, isMadeNow);
                 result.worksUpdated++;
                 return;
             }
@@ -1079,7 +1080,8 @@ export class AccountImportService {
         const newDir = await this.workRepository.create(createData, user);
 
         await this.importWorkRelations(newDir.id, userId, dir, includesSecrets, result);
-        await this.importWorkRepoData(newDir, dir, user, result);
+        const isMadeNow = true;
+        await this.importWorkRepoData(newDir, dir, user, result, isMadeNow);
         result.worksCreated++;
     }
 
@@ -1353,6 +1355,8 @@ export class AccountImportService {
      * The clone the import writes a Work's content into, or `null` when that content stays out,
      * with the reason in `result.warnings`. A data repository that does not exist, the normal
      * case of a move to a new account, is created the way the first generation creates it.
+     * Only a Work this import made gets one: a Work in use whose repository answers "not found",
+     * for example a private one the connected login may not see, keeps its owner and its record.
      * Any other clone failure throws, as before.
      */
     private async openDataRepository(
@@ -1361,6 +1365,7 @@ export class AccountImportService {
         user: any,
         committer: any,
         result: ImportResult,
+        isMadeNow: boolean,
     ): Promise<string | null> {
         const owner = work.getRepoOwner?.() || dir.owner || user.username;
         const repo = `${work.slug || dir.slug}-data`;
@@ -1371,6 +1376,9 @@ export class AccountImportService {
             if (error instanceof NoGitCredentialsError) {
                 leaveContentOut(result, work.slug || dir.slug, CONNECT_GIT_PROVIDER);
                 return null;
+            }
+            if (!isMadeNow) {
+                throw error;
             }
             const isAbsent = await this.isAbsentDataRepository(
                 error,
@@ -1522,6 +1530,7 @@ export class AccountImportService {
         dir: ExportedWork,
         user: any,
         result: ImportResult,
+        isMadeNow: boolean,
     ): Promise<void> {
         const hasItems = dir.items && dir.items.length > 0;
         const hasComparisons = dir.comparisons && dir.comparisons.length > 0;
@@ -1535,7 +1544,14 @@ export class AccountImportService {
 
         try {
             const committer = user.asCommitter?.() || { name: user.username, email: user.email };
-            const dest = await this.openDataRepository(work, dir, user, committer, result);
+            const dest = await this.openDataRepository(
+                work,
+                dir,
+                user,
+                committer,
+                result,
+                isMadeNow,
+            );
             if (!dest) {
                 return;
             }

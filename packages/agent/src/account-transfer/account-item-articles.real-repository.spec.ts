@@ -18,6 +18,7 @@ interface RepoDataImport {
         exported: ExportedWork,
         user: unknown,
         result: ImportResult,
+        isMadeNow: boolean,
     ): Promise<void>;
 }
 
@@ -97,7 +98,7 @@ describe('An item article across an account import and the next export, in a rea
             gitProvider: 'github',
             items,
         } as unknown as ExportedWork;
-        await importer.importWorkRepoData(work, exported, user, result);
+        await importer.importWorkRepoData(work, exported, user, result, false);
         return result;
     }
 

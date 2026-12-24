@@ -13,6 +13,7 @@ interface RepoDataImport {
         exported: ExportedWork,
         user: unknown,
         result: ImportResult,
+        isMadeNow: boolean,
     ): Promise<void>;
 }
 
@@ -74,7 +75,7 @@ describe("AccountImportService, a moved Work's data repository", () => {
         await fs.promises.rm(clone, { recursive: true, force: true });
     });
 
-    async function importContent(): Promise<ImportResult> {
+    async function importContent(isMadeNow = true): Promise<ImportResult> {
         const unused = {} as never;
         const importer = new AccountImportService(
             unused,
@@ -94,7 +95,7 @@ describe("AccountImportService, a moved Work's data repository", () => {
         jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
         jest.spyOn(logger, 'log').mockImplementation(() => undefined);
         const result = { warnings: [], errors: [] } as unknown as ImportResult;
-        await importer.importWorkRepoData(work, exported, user, result);
+        await importer.importWorkRepoData(work, exported, user, result, isMadeNow);
         return result;
     }
 
@@ -170,6 +171,22 @@ describe("AccountImportService, a moved Work's data repository", () => {
             'work-1',
             expect.objectContaining({ owner: expect.anything() }),
         );
+    });
+
+    it('keeps the owner, the record and the warning of a Work in use whose repository answers not found', async () => {
+        gitFacade.cloneOrPull.mockReset().mockRejectedValue(NOT_FOUND);
+
+        const isMadeNow = false;
+        const result = await importContent(isMadeNow);
+
+        expect(gitFacade.repositoryExists).not.toHaveBeenCalled();
+        expect(gitFacade.createRepository).not.toHaveBeenCalled();
+        expect(workRepository.update).not.toHaveBeenCalled();
+        expect(work.owner).toBe('nadia-old');
+        expect(result.warnings).toEqual([
+            `Repo data for work "atlases" could not be imported: ${NOT_FOUND.message}`,
+        ]);
+        expect(result.worksWithoutContent).toEqual(['atlases']);
     });
 
     it.each([
