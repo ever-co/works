@@ -164,6 +164,18 @@ describe('LicenceMembersNotice', () => {
         await hidden();
     });
 
+    it('inside an Organization the same people see it, with the same action', async () => {
+        nav.pathname = '/org/balcony-club/settings/members';
+        const { unmount } = renderNotice(over(27, 25));
+        await shown();
+        expect(screen.getByRole('button', { name: /^Add members/ })).toBeInTheDocument();
+        unmount();
+
+        // The API gives a regular member no summary, in no workspace.
+        renderNotice(null);
+        await hidden();
+    });
+
     it('its action is a button that opens where members are added, in a new tab', async () => {
         const open = vi.spyOn(window, 'open').mockImplementation(() => null);
         renderNotice(over(27, 25));
