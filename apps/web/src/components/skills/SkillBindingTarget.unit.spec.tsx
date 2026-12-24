@@ -7,9 +7,10 @@ import type { Skill } from '@/lib/api/skills';
 import { SkillDetailClient } from './SkillDetailClient';
 
 const loadOptions = vi.hoisted(() => vi.fn());
+const createBinding = vi.hoisted(() => vi.fn());
 
 vi.mock('@/app/actions/skills', () => ({
-    createBindingAction: vi.fn(),
+    createBindingAction: createBinding,
     deleteBindingAction: vi.fn(),
     deleteSkillAction: vi.fn(),
     deleteSkillFileAction: vi.fn(),
@@ -96,5 +97,49 @@ describe('target list of a Skill', () => {
         await pickAgentAsTarget();
         const hint = rawText('de', 'dashboard.skillsPage.detail.picker.pasteUuid');
         await waitFor(() => expect(screen.getByPlaceholderText(hint)).toBeTruthy());
+    });
+});
+
+describe('priority of a Skill on a German page', () => {
+    const text = (key: string) => rawText('de', `dashboard.skillsPage.detail.${key}`);
+
+    afterEach(() => {
+        cleanup();
+        createBinding.mockReset();
+    });
+
+    function addWithPriority(typed: string) {
+        createBinding.mockResolvedValue({ id: 'binding-1', targetType: 'tenant', priority: 1 });
+        render(page());
+        const field = screen.getByLabelText(text('priority'));
+        fireEvent.change(field, { target: { value: typed } });
+        fireEvent.blur(field);
+        fireEvent.click(screen.getByRole('button', { name: text('add') }));
+        return field;
+    }
+
+    it.each([
+        ['7', 7],
+        ['1.000', 1000],
+        ['', 100],
+    ])('takes "%s" as %s', async (typed, priority) => {
+        addWithPriority(typed);
+
+        await waitFor(() =>
+            expect(createBinding).toHaveBeenCalledWith('skill-1', {
+                targetType: 'tenant',
+                targetId: null,
+                priority,
+            }),
+        );
+    });
+
+    it('asks for a whole number instead of taking "1,5"', () => {
+        expect(addWithPriority('1,5')).toHaveDisplayValue('1,5');
+
+        const refusal = rawText('de', 'dashboard.plugins.wholeNumbersNeeded');
+        const message = refusal.replace('{fields}', text('priority'));
+        expect(screen.getByRole('alert')).toHaveTextContent(message);
+        expect(createBinding).not.toHaveBeenCalled();
     });
 });
