@@ -8,6 +8,7 @@ import {
     type FleetKillSwitchState,
     type FleetNodeView,
 } from '@/lib/api/fleet';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { FleetSettings } from '@/components/settings/FleetSettings';
 import { FleetSettingsLinkCard } from '@/components/fleet/FleetSettingsLinkCard';
 import {
@@ -69,37 +70,25 @@ export default async function FleetSettingsPage() {
     if (killSwitchResult.status === 'fulfilled') {
         initialKillSwitch = killSwitchResult.value;
     } else {
-        killSwitchError =
-            killSwitchResult.reason instanceof Error
-                ? killSwitchResult.reason.message
-                : 'Failed to read the stop flag';
+        killSwitchError = await loadErrorText(killSwitchResult.reason);
     }
 
     if (nodesResult.status === 'fulfilled') {
         initialNodes = nodesResult.value;
     } else {
-        loadError =
-            nodesResult.reason instanceof Error
-                ? nodesResult.reason.message
-                : 'Failed to load fleet nodes';
+        loadError = await loadErrorText(nodesResult.reason);
     }
 
     if (tokensResult.status === 'fulfilled') {
         initialTokens = tokensResult.value;
     } else {
-        tokensError =
-            tokensResult.reason instanceof Error
-                ? tokensResult.reason.message
-                : 'Failed to load outstanding enrollment tokens';
+        tokensError = await loadErrorText(tokensResult.reason);
     }
 
     if (preferencesResult.status === 'fulfilled') {
         initialPreferences = preferencesResult.value;
     } else {
-        preferencesError =
-            preferencesResult.reason instanceof Error
-                ? preferencesResult.reason.message
-                : 'Failed to load execution preferences';
+        preferencesError = await loadErrorText(preferencesResult.reason);
     }
 
     const downloads = resolveFleetDownloadUrls();

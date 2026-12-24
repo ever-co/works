@@ -13,7 +13,7 @@ describeAreaStrings({
         'pluginCategories.build': ['de', 'fr', 'nl', 'pt'],
         'pluginCategories.connector': ['nl'],
         'pluginCategories.database': ['nl'],
-        'pluginCategories.deployment': ['id', 'nl'],
+        'pluginCategories.deployment': ['nl'],
         'pluginCategories.pipeline': ['de', 'fr', 'id', 'it', 'nl', 'pt', 'th', 'vi'],
         'pluginCategories.screenshot': ['de', 'nl'],
         'plugins.pipelineDefault.autoLabel': ['de', 'fr', 'it'],
