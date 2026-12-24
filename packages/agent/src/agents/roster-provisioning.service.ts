@@ -224,7 +224,7 @@ export class RosterProvisioningService {
                 lanes[index] = { ...lane, outcome: 'reused', agentId: held0.id };
                 record = this.buildRecord(input, 'creating', startedAt, lanes, null);
                 const endedReused = await this.writeProgress(input, record);
-                if (endedReused) return endedReused;
+                if (endedReused) return this.endOvertaken(input, scope, lanes, specs, endedReused);
                 continue;
             }
 
@@ -233,12 +233,14 @@ export class RosterProvisioningService {
             if (outcome.outcome === 'skippedNoSeat') seatsExhausted = true;
             record = this.buildRecord(input, 'creating', startedAt, lanes, null);
             const endedCreating = await this.writeProgress(input, record);
-            if (endedCreating) return endedCreating;
+            if (endedCreating) return this.endOvertaken(input, scope, lanes, specs, endedCreating);
         }
 
         record = this.buildRecord(input, 'binding', startedAt, lanes, null);
         const endedBeforeBinding = await this.writeProgress(input, record);
-        if (endedBeforeBinding) return endedBeforeBinding;
+        if (endedBeforeBinding) {
+            return this.endOvertaken(input, scope, lanes, specs, endedBeforeBinding);
+        }
         await this.bind(input, scope, lanes, specs);
 
         const finishedAt = new Date();
@@ -359,13 +361,14 @@ export class RosterProvisioningService {
         scope: OwnershipScope,
         lanes: RosterLaneResult[],
         specs: Map<string, RosterLaneSpec>,
+        bindable: (lane: RosterLaneResult) => boolean = isMadeOrFound,
     ): Promise<void> {
         const coordinatorLane = lanes.find((lane) => specs.get(lane.laneKey)?.isCoordinator);
         const coordinatorId = coordinatorLane?.agentId ?? null;
 
         for (let index = 0; index < lanes.length; index += 1) {
             const lane = lanes[index];
-            if (lane.outcome !== 'created' && lane.outcome !== 'reused') continue;
+            if (!bindable(lane)) continue;
             if (!lane.agentId) continue;
             const spec = specs.get(lane.laneKey);
             if (!spec) continue;
@@ -406,6 +409,24 @@ export class RosterProvisioningService {
                 );
             }
         }
+    }
+
+    /**
+     * End a delivery that another one overtook: a second delivery of the same
+     * job that finished first, or a newer run the person started. Their record
+     * stays as it is. The Agents this delivery created still get their skills
+     * and start, because the other delivery sees them as reused and leaves
+     * them alone (FR-24).
+     */
+    private async endOvertaken(
+        input: RosterProvisionInput,
+        scope: OwnershipScope,
+        lanes: RosterLaneResult[],
+        specs: Map<string, RosterLaneSpec>,
+        ended: RosterProvisionRecord,
+    ): Promise<RosterProvisionRecord> {
+        await this.bind(input, scope, lanes, specs, isMadeByThisRun);
+        return ended;
     }
 
     /** Attach the template's suggested skills; a failure is a warning (FR-23). */
@@ -663,6 +684,15 @@ function createdLane(
         agentId: created.id,
         finalName: created.name === lane.requestedName ? null : created.name,
     };
+}
+
+function isMadeByThisRun(lane: RosterLaneResult): boolean {
+    return lane.outcome === 'created';
+}
+
+function isMadeOrFound(lane: RosterLaneResult): boolean {
+    const found = lane.outcome === 'reused';
+    return found || isMadeByThisRun(lane);
 }
 
 function isInWorkspace(holder: Agent, scope: OwnershipScope): boolean {
