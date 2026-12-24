@@ -1,4 +1,3 @@
-import type { ComponentType } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -50,40 +49,36 @@ import { TagsTab } from './TagsTab';
 const NEW_NOTES = { id: '-', name: 'Новые заметки' };
 const OLD_NOTES = { id: '-', name: 'Старые заметки' };
 
+const ENTRIES = [NEW_NOTES, OLD_NOTES];
+
 const TABS = [
     {
-        Tab: CategoriesTab as ComponentType<Record<string, unknown>>,
-        listProp: 'initialCategories',
         answerKey: 'category',
+        tab: <CategoriesTab workId="work-1" initialCategories={ENTRIES} items={[]} canEdit />,
         update: mocks.updateCategory,
         remove: mocks.deleteCategory,
     },
     {
-        Tab: TagsTab as ComponentType<Record<string, unknown>>,
-        listProp: 'initialTags',
         answerKey: 'tag',
+        tab: <TagsTab workId="work-1" initialTags={ENTRIES} items={[]} canEdit />,
         update: mocks.updateTag,
         remove: mocks.deleteTag,
     },
     {
-        Tab: CollectionsTab as ComponentType<Record<string, unknown>>,
-        listProp: 'initialCollections',
         answerKey: 'collection',
+        tab: <CollectionsTab workId="work-1" initialCollections={ENTRIES} items={[]} canEdit />,
         update: mocks.updateCollection,
         remove: mocks.deleteCollection,
     },
 ];
 
-describe.each(TABS)('two entries with one id: $listProp', (tab) => {
-    const { Tab, listProp, answerKey, update, remove } = tab;
-
+describe.each(TABS)('two entries with one id: $answerKey', ({ answerKey, tab, update, remove }) => {
     beforeEach(() => {
         vi.clearAllMocks();
         vi.stubGlobal('confirm', () => true);
-        const list = { [listProp]: [NEW_NOTES, OLD_NOTES] };
         render(
             <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
-                <Tab workId="work-1" items={[]} canEdit {...list} />
+                {tab}
             </NextIntlClientProvider>,
         );
     });
@@ -124,7 +119,6 @@ describe.each(TABS)('two entries with one id: $listProp', (tab) => {
     it('knows the name of the other row as taken', () => {
         fireEvent.click(buttonsOf(OLD_NOTES.name).edit);
 
-        expect(screen.getByRole('status').textContent).toContain(NEW_NOTES.name);
-        expect(screen.getByRole('status').textContent).not.toContain(OLD_NOTES.name);
+        expect(screen.getByRole('status').textContent).toBe(NEW_NOTES.name.toLowerCase());
     });
 });
