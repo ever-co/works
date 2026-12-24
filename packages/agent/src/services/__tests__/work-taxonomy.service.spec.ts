@@ -998,6 +998,35 @@ describe('WorkTaxonomyService', () => {
     // ============================================================================
     // Collections
     // ============================================================================
+    describe('a tag change on the list the data repository holds when it is saved', () => {
+        const coasts = buildTag({ id: 'coasts', name: 'Coasts' });
+
+        it('adds the tag next to one somebody else added meanwhile', async () => {
+            const written = holdInCheckout(dataGenerator.changeTags, [coasts]);
+
+            await service.createTag('w-1', { name: 'Maps' } as any, 'u-1');
+
+            expect(written()).toEqual([coasts, { id: 'maps', name: 'Maps' }]);
+            expect(dataGenerator.getCategoriesTags).not.toHaveBeenCalled();
+        });
+
+        it('renames the tag in that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeTags, [buildTag(), coasts]);
+
+            await service.updateTag('w-1', 'tag-1', { name: 'Renamed' } as any, 'u-1');
+
+            expect(written()).toEqual([buildTag({ name: 'Renamed' }), coasts]);
+        });
+
+        it('removes the tag from that list', async () => {
+            const written = holdInCheckout(dataGenerator.changeTags, [buildTag(), coasts]);
+
+            await service.deleteTag('w-1', 'tag-1', 'u-1');
+
+            expect(written()).toEqual([coasts]);
+        });
+    });
+
     describe('getCollections', () => {
         it('runs ensureAccess and returns collections array', async () => {
             const cols = [buildCollection({ id: 'a' })];

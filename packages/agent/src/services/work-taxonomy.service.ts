@@ -309,24 +309,22 @@ export class WorkTaxonomyService {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
 
-        // Get existing tags
-        const { tags } = await this.dataGenerator.getCategoriesTags(work, user);
+        // Save to data repository, checking the name against the list it holds then
+        const newTag = await this.dataGenerator.changeTags(work, user, (tags) => {
+            // Check for duplicate name
+            const normalizedName = dto.name.toLowerCase().trim();
+            if (tags.some((t) => t.name.toLowerCase() === normalizedName)) {
+                throw new BadRequestException('A tag with this name already exists');
+            }
 
-        // Check for duplicate name
-        const normalizedName = dto.name.toLowerCase().trim();
-        if (tags.some((t) => t.name.toLowerCase() === normalizedName)) {
-            throw new BadRequestException('A tag with this name already exists');
-        }
+            // Create new tag with slugified ID to match item tag references
+            const created: Tag = {
+                id: slugifyText(dto.name.trim()),
+                name: dto.name.trim(),
+            };
 
-        // Create new tag with slugified ID to match item tag references
-        const newTag: Tag = {
-            id: slugifyText(dto.name.trim()),
-            name: dto.name.trim(),
-        };
-
-        // Save to data repository
-        const updatedTags = [...tags, newTag];
-        await this.dataGenerator.saveTags(work, user, updatedTags);
+            return { entries: [...tags, created], result: created };
+        });
 
         await this.recordTaxonomyHistory({
             workId,
@@ -359,27 +357,26 @@ export class WorkTaxonomyService {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
 
-        // Get existing tags
-        const { tags } = await this.dataGenerator.getCategoriesTags(work, user);
+        // Save to data repository, changing the entry in the list it holds then
+        const updatedTag = await this.dataGenerator.changeTags(work, user, (tags) => {
+            // Find the tag to update
+            const tagIndex = findTaxonomyEntry(tags, tagId, currentName, 'tag');
 
-        // Find the tag to update
-        const tagIndex = findTaxonomyEntry(tags, tagId, currentName, 'tag');
+            // Check for duplicate name if name is being changed
+            if (dto.name && isNameTaken(tags, tagIndex, dto.name)) {
+                throw new BadRequestException('A tag with this name already exists');
+            }
 
-        // Check for duplicate name if name is being changed
-        if (dto.name && isNameTaken(tags, tagIndex, dto.name)) {
-            throw new BadRequestException('A tag with this name already exists');
-        }
+            // Update tag
+            const updated: Tag = {
+                ...tags[tagIndex],
+                ...(dto.name && { name: dto.name.trim() }),
+            };
 
-        // Update tag
-        const updatedTag: Tag = {
-            ...tags[tagIndex],
-            ...(dto.name && { name: dto.name.trim() }),
-        };
+            tags[tagIndex] = updated;
 
-        tags[tagIndex] = updatedTag;
-
-        // Save to data repository
-        await this.dataGenerator.saveTags(work, user, tags);
+            return { entries: tags, result: updated };
+        });
 
         await this.recordTaxonomyHistory({
             workId,
@@ -414,18 +411,17 @@ export class WorkTaxonomyService {
         const { work } = await this.ownershipService.ensureCanEdit(workId, userId);
         const user = await this.ensureUser(userId);
 
-        // Get existing tags
-        const { tags } = await this.dataGenerator.getCategoriesTags(work, user);
+        // Save to data repository, removing the entry from the list it holds then
+        const removedTag = await this.dataGenerator.changeTags(work, user, (tags) => {
+            // Find the tag
+            const tagIndex = findTaxonomyEntry(tags, tagId, currentName, 'tag');
 
-        // Find the tag
-        const tagIndex = findTaxonomyEntry(tags, tagId, currentName, 'tag');
+            const removed = tags[tagIndex];
+            // Remove tag
+            tags.splice(tagIndex, 1);
 
-        const removedTag = tags[tagIndex];
-        // Remove tag
-        tags.splice(tagIndex, 1);
-
-        // Save to data repository
-        await this.dataGenerator.saveTags(work, user, tags);
+            return { entries: tags, result: removed };
+        });
 
         await this.recordTaxonomyHistory({
             workId,
