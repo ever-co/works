@@ -20,6 +20,9 @@ Capabilities: `connector`, `connector-notion`, `event-source`.
   `IngestedEventEnvelope`s (`notion.page`) for the event-ingest spine. Each
   envelope carries the page URL as `sourceUrl` so Memory/Activity rows link
   back to the origin.
+  A configured database Notion refuses (not shared with the integration, or
+  gone) is left out with a warning in the log, and the others are still read;
+  any other failure fails the pull, which is tried again over the same window.
 - **Opt-in historical backfill** — `backfillDays` (default `0` = off, max 90)
   widens the FIRST pull's window only, bounded to
   `NOTION_BACKFILL_MAX_PAGES` result pages per phase.

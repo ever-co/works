@@ -344,6 +344,8 @@ describe('NotionConnectorPlugin', () => {
 		});
 
 		it('moves on to the next database when a database has no data source to read', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
 			databasesRetrieveMock.mockResolvedValueOnce({ object: 'database', id: 'db-a' });
 			const res = await plugin.pullEvents({
 				since: '2026-07-20T00:00:00.000Z',
@@ -352,6 +354,52 @@ describe('NotionConnectorPlugin', () => {
 			expect(dataSourcesQueryMock).not.toHaveBeenCalled();
 			expect(res.events).toEqual([]);
 			expect(JSON.parse(res.nextCursor as string)).toMatchObject({ m: 'db', d: 'db-b', b: 0 });
+			expect(warn).toHaveBeenCalledWith(
+				'notion-connector: skipped database db-a, this connection cannot read it (no data source to read)'
+			);
+		});
+
+		it('leaves out a database Notion refuses and goes on with the next one', async () => {
+			const warn = vi.fn();
+			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
+			databasesRetrieveMock.mockRejectedValueOnce({
+				code: 'object_not_found',
+				message: 'Could not find database'
+			});
+			const first = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(first.events).toEqual([]);
+			expect(JSON.parse(first.nextCursor as string)).toMatchObject({ m: 'db', d: 'db-b', b: 0 });
+			expect(warn.mock.calls[0][0]).toContain('skipped database db-a');
+
+			dataSourcesQueryMock.mockRejectedValueOnce({ code: 'restricted_resource', message: 'No access' });
+			const second = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				cursor: first.nextCursor,
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(second).toEqual({ events: [] });
+			expect(warn.mock.calls[1][0]).toContain('skipped database db-b');
+		});
+
+		it('lets the pull fail, to be tried again, when Notion refuses the token or is unavailable', async () => {
+			dataSourcesQueryMock.mockRejectedValueOnce({ code: 'rate_limited', message: 'Slow down' });
+			await expect(
+				plugin.pullEvents({
+					since: '2026-07-20T00:00:00.000Z',
+					settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+				})
+			).rejects.toMatchObject({ code: 'rate_limited' });
+
+			databasesRetrieveMock.mockRejectedValueOnce({ code: 'unauthorized', message: 'API token is invalid' });
+			await expect(
+				plugin.pullEvents({
+					since: '2026-07-20T00:00:00.000Z',
+					settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+				})
+			).rejects.toMatchObject({ code: 'unauthorized' });
 		});
 
 		it('returns no events for a db sweep with no configured databases left', async () => {

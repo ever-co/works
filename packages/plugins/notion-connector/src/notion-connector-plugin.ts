@@ -14,6 +14,7 @@ import type {
 	EventSourceBackfillInput,
 	EventSourceBackfillResult,
 	PluginCategory,
+	PluginContext,
 	PluginSettings,
 	JsonSchema
 } from '@ever-works/plugin';
@@ -68,6 +69,17 @@ function resolveDatabaseIds(settings: PluginSettings | undefined): string[] {
 function notionErrorMessage(err: unknown): string {
 	const e = err as { code?: string; message?: string };
 	return e.message ?? e.code ?? 'unknown error';
+}
+
+/**
+ * True when Notion refuses one database itself (not shared with the
+ * integration, or gone), so the other databases can still be read. Any other
+ * failure (a refused token, a rate limit, an outage, a request Notion rejects)
+ * fails the pull, which is tried again over the same window.
+ */
+function isUnreadableDatabaseError(err: unknown): boolean {
+	const code = (err as { code?: string } | null)?.code;
+	return code === 'object_not_found' || code === 'restricted_resource';
 }
 
 /** True when the error means the integration token cannot comment. */
@@ -285,8 +297,11 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 
 	private readonly idempotencyCache = new Map<string, ChannelSendResult>();
 
-	async onLoad(): Promise<void> {
-		// No-op — no warm-up resources; a Client is created per call.
+	private logger: PluginContext['logger'] | undefined;
+
+	async onLoad(context: PluginContext): Promise<void> {
+		// No warm-up resources; a Client is created per call.
+		this.logger = context?.logger;
 	}
 
 	async onUnload(): Promise<void> {
@@ -436,7 +451,13 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 				return { events: [] };
 			}
 			const nextDatabaseId = databaseIds[dbIndex + 1];
-			const dataSourceIds = await dataSourceIdsOf(client, databaseId);
+			let dataSourceIds: string[];
+			try {
+				dataSourceIds = await dataSourceIdsOf(client, databaseId);
+			} catch (err) {
+				if (!isUnreadableDatabaseError(err)) throw err;
+				return this.skipDatabase(databaseId, notionErrorMessage(err), nextDatabaseId, since, backfill);
+			}
 			let sourceIndex = -1;
 			if (cursor?.ds) {
 				sourceIndex = dataSourceIds.indexOf(cursor.ds);
@@ -449,19 +470,21 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 			}
 			const dataSourceId = dataSourceIds[sourceIndex];
 			if (!dataSourceId) {
-				// No data source to read in this database: go on with the next one.
-				if (!nextDatabaseId) {
-					return { events };
-				}
-				return { events, nextCursor: JSON.stringify(nextDbPhase(nextDatabaseId, undefined, since, backfill)) };
+				return this.skipDatabase(databaseId, 'no data source to read', nextDatabaseId, since, backfill);
 			}
-			const page = await client.dataSources.query({
-				data_source_id: dataSourceId,
-				page_size: NOTION_PULL_PAGE_SIZE,
-				...(after ? { start_cursor: after } : {}),
-				filter: { timestamp: 'last_edited_time', last_edited_time: { on_or_after: since } },
-				sorts: [{ timestamp: 'last_edited_time', direction: 'ascending' }]
-			});
+			let page: NotionResultPage;
+			try {
+				page = await client.dataSources.query({
+					data_source_id: dataSourceId,
+					page_size: NOTION_PULL_PAGE_SIZE,
+					...(after ? { start_cursor: after } : {}),
+					filter: { timestamp: 'last_edited_time', last_edited_time: { on_or_after: since } },
+					sorts: [{ timestamp: 'last_edited_time', direction: 'ascending' }]
+				});
+			} catch (err) {
+				if (!isUnreadableDatabaseError(err)) throw err;
+				return this.skipDatabase(databaseId, notionErrorMessage(err), nextDatabaseId, since, backfill);
+			}
 			for (const result of page.results ?? []) {
 				const envelope = this.normalizePage(result, since, databaseId);
 				if (envelope) events.push(envelope);
@@ -578,6 +601,23 @@ export class NotionConnectorPlugin implements IConnectorPlugin, IEventSourcePlug
 		return page.nextCursor
 			? { events: page.events, nextCursor: page.nextCursor }
 			: { events: page.events, complete: true };
+	}
+
+	/** A database Notion refuses is left out with a log line, and the sweep goes on to the next one. */
+	private skipDatabase(
+		databaseId: string,
+		reason: string,
+		nextDatabaseId: string | undefined,
+		since: string,
+		backfill: boolean
+	): EventSourcePullResult {
+		this.logger?.warn(
+			`notion-connector: skipped database ${databaseId}, this connection cannot read it (${reason})`
+		);
+		if (!nextDatabaseId) {
+			return { events: [] };
+		}
+		return { events: [], nextCursor: JSON.stringify(nextDbPhase(nextDatabaseId, undefined, since, backfill)) };
 	}
 
 	private normalizePage(page: NotionPageObject, since: string, databaseId?: string): IngestedEventEnvelope | null {
