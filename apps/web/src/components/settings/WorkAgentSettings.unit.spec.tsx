@@ -15,6 +15,7 @@ vi.mock('@/i18n/navigation', () => ({
     Link: () => null,
     useRouter: () => ({ refresh: vi.fn() }),
 }));
+vi.mock('@/app/actions/server-answers', () => ({ serverAnswersAction: vi.fn() }));
 vi.mock('@/app/actions/settings/work-agent', () => ({
     cancelWorkBuildRequestAction: vi.fn(),
     createWorkBuildRequestAction: queueRequest,

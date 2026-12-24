@@ -34,7 +34,7 @@ function assertWithinBaseDir(targetPath: string): string {
 	const resolvedTargetPath = path.resolve(targetPath);
 
 	if (resolvedTargetPath !== resolvedBaseDir && !resolvedTargetPath.startsWith(`${resolvedBaseDir}${path.sep}`)) {
-		throw new Error(`Resolved Hermes workspace path escaped the base temp work: ${resolvedTargetPath}`);
+		throw new Error(`Resolved Hermes workspace path escaped the base temp folder: ${resolvedTargetPath}`);
 	}
 
 	return resolvedTargetPath;

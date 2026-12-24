@@ -8520,6 +8520,7 @@
                     "categoriesRequired": "En az bir kategori seçin",
                     "tags": "Etiketler",
                     "tagPlaceholder": "Etiket ekleyin ve Enter'a basın",
+                    "removeTag": "{tag} etiketini kaldır",
                     "slug": "Slug (İsteğe Bağlı)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL dostu tanımlayıcı. Boş bırakılırsa otomatik oluşturulur",
@@ -8558,6 +8559,8 @@
                 },
                 "editDisplay": "Görüntülemeyi Düzenle",
                 "editDisplayDescription": "Öne çıkan durumunu değiştirin ve görüntüleme sırasını ayarlayın.",
+                "editTags": "Etiketleri düzenle",
+                "editTagsDescription": "Etiket ekleyin veya kaldırın. Bir öğe etiketsiz de kalabilir.",
                 "editContent": "İçeriği düzenle",
                 "editContentDescription": "Bu öğenin uzun Markdown metnini düzenleyin. Veri deposunda '<slug>'.md dosyasına yazılır.",
                 "editContentSuccess": "Öğe içeriği güncellendi.",
@@ -13770,6 +13773,7 @@
             "settingsSaved": "Ayarlar başarıyla kaydedildi",
             "noSettings": "Bu eklentinin yapılandırılabilir ayarı yok",
             "couldNotLoad": "Bu eklenti bu sunucuda yüklenemedi. Bu kurulumun operatörüne haber verin.",
+            "notSavedCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlarınız kaydedilmedi. Bu kurulumun operatörüne haber verin.",
             "builtIn": "Dahili",
             "system": "Sistem",
             "docs": "Belgeler",
@@ -15823,7 +15827,8 @@
             "title": "Bir şeyler ters gitti",
             "description": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin veya sorun devam ederse destekle iletişime geçin.",
             "errorId": "Hata Kimliği",
-            "tryAgain": "Tekrar dene"
+            "tryAgain": "Tekrar dene",
+            "tryingAgain": "Tekrar deneniyor…"
         }
     },
     "metadata": {

@@ -140,14 +140,24 @@ export function isoToPipedriveTime(iso: string): string {
 	return date.toISOString().replace('T', ' ').slice(0, 19);
 }
 
+/** The SDK's error interceptor rejects with the answer body itself, not an axios error. */
+function rejectedBodyReason(err: { error?: unknown }): string | undefined {
+	if (typeof err.error === 'string') {
+		return err.error;
+	}
+	return undefined;
+}
+
 /** Extract a readable message from a `pipedrive` SDK error. */
 function pipedriveErrorMessage(err: unknown): string {
 	const e = err as {
 		message?: string;
+		error?: unknown;
 		response?: { data?: { error?: string; error_info?: string }; status?: number };
 	};
 	return (
 		e.response?.data?.error ??
+		rejectedBodyReason(e) ??
 		e.message ??
 		(typeof e.response?.status === 'number' ? `HTTP ${e.response.status}` : 'unknown error')
 	);

@@ -8520,6 +8520,7 @@
                     "categoriesRequired": "Wybierz co najmniej jedną kategorię",
                     "tags": "Tagi",
                     "tagPlaceholder": "Dodaj tag i naciśnij Enter",
+                    "removeTag": "Usuń tag {tag}",
                     "slug": "Slug (opcjonalnie)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Przyjazny dla URL identyfikator. Zostanie automatycznie wygenerowany, jeśli pozostawisz puste",
@@ -8558,6 +8559,8 @@
                 },
                 "editDisplay": "Edytuj wyświetlanie",
                 "editDisplayDescription": "Przełącz status polecanego i ustaw kolejność wyświetlania.",
+                "editTags": "Edytuj tagi",
+                "editTagsDescription": "Dodaj lub usuń tagi. Element może też pozostać bez tagów.",
                 "editContent": "Edytuj treść",
                 "editContentDescription": "Edytuj szczegółową treść markdown tego elementu. Jest zapisywana w pliku '<slug>'.md w repozytorium danych.",
                 "editContentSuccess": "Zaktualizowano treść elementu.",
@@ -13770,6 +13773,7 @@
             "settingsSaved": "Ustawienia zapisane pomyślnie",
             "noSettings": "Ta wtyczka nie ma konfigurowalnych ustawień",
             "couldNotLoad": "Nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
+            "notSavedCouldNotLoad": "Ustawienia nie zostały zapisane, ponieważ nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
             "builtIn": "Wbudowane",
             "system": "System",
             "docs": "Dokumentacja",
@@ -15823,7 +15827,8 @@
             "title": "Coś poszło nie tak",
             "description": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie lub skontaktuj się z pomocą, jeśli problem będzie się powtarzał.",
             "errorId": "ID błędu",
-            "tryAgain": "Spróbuj ponownie"
+            "tryAgain": "Spróbuj ponownie",
+            "tryingAgain": "Próbujemy ponownie…"
         }
     },
     "metadata": {

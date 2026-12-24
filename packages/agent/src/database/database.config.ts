@@ -123,7 +123,7 @@ export const databaseConfig = registerAs('database', (): DatabaseConfig => {
                 : ':memory:';
         }
 
-        // Ensure work exists for file-based SQLite databases (SQLite-specific logic)
+        // Ensure folder exists for file-based SQLite databases (SQLite-specific logic)
         if (database !== ':memory:' && !database.startsWith(':')) {
             const dbDir = path.dirname(database);
             if (!fs.existsSync(dbDir)) {

@@ -8761,6 +8761,7 @@
                     "categoriesRequired": "Sélectionnez au moins une catégorie",
                     "tags": "Étiquettes",
                     "tagPlaceholder": "Ajouter une étiquette et appuyer sur Entrée",
+                    "removeTag": "Retirer l’étiquette {tag}",
                     "slug": "Identifiant URL (facultatif)",
                     "slugPlaceholder": "identifiant-personnalise",
                     "slugHelp": "Identifiant convivial pour les URL. Sera généré automatiquement s’il est laissé vide",
@@ -8799,6 +8800,8 @@
                 },
                 "editDisplay": "Modifier l’affichage",
                 "editDisplayDescription": "Basculer le statut mis en avant et définir l’ordre d’affichage.",
+                "editTags": "Modifier les étiquettes",
+                "editTagsDescription": "Ajoutez ou retirez des étiquettes. Un élément peut aussi rester sans étiquette.",
                 "editContent": "Modifier le contenu",
                 "editContentDescription": "Modifier le corps Markdown long pour cet élément. Écrit dans '<slug>'.md dans le dépôt de données.",
                 "editContentSuccess": "Contenu de l'élément mis à jour.",
@@ -14010,6 +14013,7 @@
             "settingsSaved": "Paramètres enregistrés avec succès",
             "noSettings": "Ce plugin n'a pas de paramètres configurables",
             "couldNotLoad": "Impossible de charger ce plugin sur ce serveur. Prévenez l’opérateur de cette installation.",
+            "notSavedCouldNotLoad": "Vos paramètres n’ont pas été enregistrés, car ce plugin n’a pas pu être chargé sur ce serveur. Prévenez l’opérateur de cette installation.",
             "builtIn": "Intégré",
             "system": "Système",
             "docs": "Docs",
@@ -15822,7 +15826,8 @@
             "title": "Quelque chose s'est mal passé",
             "description": "Une erreur inattendue s'est produite. Veuillez réessayer ou contacter le support si le problème persiste.",
             "errorId": "ID d'erreur",
-            "tryAgain": "Réessayer"
+            "tryAgain": "Réessayer",
+            "tryingAgain": "Nouvelle tentative…"
         }
     },
     "metadata": {
