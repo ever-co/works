@@ -121,6 +121,8 @@ function StatusBadge({
                         warnings={isWarning ? warnings : undefined}
                         isWarn={isWarning}
                         updatedAt={work.updatedAt}
+                        errorCode={work.generateStatus?.errorCode}
+                        errorRepository={work.generateStatus?.errorRepository}
                     />
                 </HoverPopup>
             ) : (

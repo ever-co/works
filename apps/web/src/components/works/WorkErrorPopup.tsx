@@ -5,6 +5,7 @@ import { AlertCircle, AlertTriangle, ArrowRight, Check, Clipboard } from 'lucide
 import { useTranslations } from 'next-intl';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+import { websiteRepositoryRefusalOf } from '@/lib/works/website-repository-refusal.shared';
 
 type SettingsAction = 'configureAi' | 'connectGithub' | 'updateGit' | 'viewBudgets' | 'openPlugins';
 
@@ -67,6 +68,10 @@ interface WorkErrorPopupProps {
     isWarn?: boolean;
     /** ISO timestamp of when the error/warning occurred */
     updatedAt?: string | null;
+    /** The API code of the run's error (`generateStatus.errorCode`), worded here when it is known */
+    errorCode?: string | null;
+    /** The repository the run's error names (`generateStatus.errorRepository`) */
+    errorRepository?: string | null;
 }
 
 /**
@@ -79,17 +84,25 @@ export function WorkErrorPopup({
     warnings,
     isWarn = false,
     updatedAt,
+    errorCode,
+    errorRepository,
 }: WorkErrorPopupProps) {
     const t = useTranslations('dashboard.workCard');
+    const tRefusal = useTranslations('api.websiteRepositoryRefusals');
     const relativeTimeText = useRelativeTimeText();
     const [copied, setCopied] = useState(false);
     const settingsLink = message ? getSettingsLink(message, workId) : null;
+    const refusal = websiteRepositoryRefusalOf(errorCode, errorRepository);
+    let shownMessage = message;
+    if (message && refusal) {
+        shownMessage = tRefusal(refusal.key, { repository: refusal.repository });
+    }
     const activityHref = ROUTES.DASHBOARD_WORK_ACTIVITY(workId);
 
     const handleCopy = useCallback(
         (e: React.MouseEvent) => {
             e.stopPropagation();
-            const text = message ?? warnings?.join('\n') ?? '';
+            const text = shownMessage ?? warnings?.join('\n') ?? '';
             if (!text) return;
             navigator.clipboard
                 .writeText(text)
@@ -103,7 +116,7 @@ export function WorkErrorPopup({
                     // surfacing a toast or error here would be disproportionate to the action.
                 });
         },
-        [message, warnings],
+        [shownMessage, warnings],
     );
 
     return (
@@ -132,9 +145,9 @@ export function WorkErrorPopup({
 
             {/* Message / warnings + copy button */}
             <div className="px-3 py-2 group relative">
-                {message && !isWarn && (
+                {shownMessage && !isWarn && (
                     <p className="text-[11px] leading-relaxed text-text-secondary dark:text-zinc-400 wrap-break-word pe-6">
-                        {message}
+                        {shownMessage}
                     </p>
                 )}
                 {isWarn && warnings && (

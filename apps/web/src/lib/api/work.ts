@@ -295,6 +295,10 @@ export type GenerateStatus = {
     itemsProcessed?: number;
     /** Error message if status is ERROR */
     error?: string;
+    /** The API code of that error, when it had one (`website_repository_taken`, ...) */
+    errorCode?: string;
+    /** The repository that error names, as `owner/repo` */
+    errorRepository?: string;
     /** Warnings from degraded services (e.g. circuit breaker tripped) */
     warnings?: string[];
     /** Recent log entries for live display during generation */

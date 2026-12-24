@@ -659,6 +659,8 @@ function WorkStatusBadge({
                 warnings={isWarn ? warnings : undefined}
                 isWarn={isWarn}
                 updatedAt={work.platformSyncLastErrorAt ?? work.updatedAt}
+                errorCode={work.generateStatus?.errorCode}
+                errorRepository={work.generateStatus?.errorRepository}
             />
         </HoverPopup>
     );

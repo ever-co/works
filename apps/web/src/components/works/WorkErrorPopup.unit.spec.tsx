@@ -37,4 +37,40 @@ describe('WorkErrorPopup', () => {
         renderPopup('Invalid API key', 'de');
         expect(screen.getByTitle('Fehler kopieren')).toBeInTheDocument();
     });
+
+    describe('a refused website repository', () => {
+        const sentence =
+            'Website repository mara-lind/bakery-website is also the website of another Work, so nothing was written to it.';
+
+        function renderRefusal(locale: string, errorRepository: string | null) {
+            render(
+                <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
+                    <WorkErrorPopup
+                        workId="w1"
+                        message={sentence}
+                        errorCode="website_repository_shared"
+                        errorRepository={errorRepository}
+                    />
+                </NextIntlClientProvider>,
+            );
+        }
+
+        // The run's status carried only the English sentence, so the popup showed it in every language.
+        it('says it in the page language, naming the repository', () => {
+            renderRefusal('de', 'mara-lind/bakery-website');
+
+            expect(
+                screen.getByText(
+                    'Das Repository der Website mara-lind/bakery-website ist auch die Website eines anderen Works, daher wurde nichts hineingeschrieben. Löschen Sie das andere Work, wenn es Ihnen gehört, oder erstellen Sie dieses Work unter einem anderen Namen neu, und führen Sie es dann erneut aus.',
+                ),
+            ).toBeInTheDocument();
+            expect(screen.queryByText(sentence)).not.toBeInTheDocument();
+        });
+
+        it("keeps the run's own sentence when the status names no repository", () => {
+            renderRefusal('de', null);
+
+            expect(screen.getByText(sentence)).toBeInTheDocument();
+        });
+    });
 });
