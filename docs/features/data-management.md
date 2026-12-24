@@ -264,6 +264,9 @@ works/
     tags.json                    # Tags
     collections.json             # Collections
     comparisons.json             # Comparison data
+works-by-owner/
+  my-org/
+    my-work/                     # A second Work with the same short name, same files as above
 agents/
   my-agent.json                  # One file per Agent, when Agents are included
 skills/
