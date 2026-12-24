@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "Hapus repositori data JSON dari GitHub",
                 "deleteMarkdownRepository": "Hapus repositori markdown",
                 "deleteMarkdownRepositoryDescription": "Hapus repositori markdown yang berisi README",
+                "deleteDataAndMarkdownRepository": "Hapus repositori data dan markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Hapus dari GitHub satu repositori yang berisi data JSON dan README",
                 "deleteWebsiteRepository": "Hapus repositori Work",
                 "deleteWebsiteRepositoryDescription": "Hapus repositori Work yang dideploy",
                 "deleteAppWorkloadsNote": "Aplikasi dihentikan dan dihapus dari {target}. Data yang tersimpan tetap ada kecuali Anda memilih sebaliknya.",

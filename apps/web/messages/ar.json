@@ -9717,6 +9717,8 @@
                 "deleteDataRepositoryDescription": "إزالة مستودع بيانات JSON من GitHub",
                 "deleteMarkdownRepository": "حذف مستودع Markdown",
                 "deleteMarkdownRepositoryDescription": "إزالة مستودع Markdown الذي يحتوي على README",
+                "deleteDataAndMarkdownRepository": "حذف مستودع البيانات وMarkdown",
+                "deleteDataAndMarkdownRepositoryDescription": "إزالة مستودع GitHub الواحد الذي يحتوي على بيانات JSON وREADME",
                 "deleteWebsiteRepository": "حذف مستودع الـ Work",
                 "deleteWebsiteRepositoryDescription": "إزالة مستودع الـ Work المنشور",
                 "deleteAppWorkloadsNote": "يتم إيقاف التطبيق وإزالته من {target}. تبقى البيانات المخزّنة ما لم تختر غير ذلك.",

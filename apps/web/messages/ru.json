@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "Удалить репозиторий JSON-данных из GitHub",
                 "deleteMarkdownRepository": "Удалить репозиторий markdown",
                 "deleteMarkdownRepositoryDescription": "Удалить репозиторий markdown, содержащий README",
+                "deleteDataAndMarkdownRepository": "Удалить репозиторий данных и markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Удалить из GitHub один общий репозиторий с JSON-данными и README",
                 "deleteWebsiteRepository": "Удалить репозиторий Work",
                 "deleteWebsiteRepositoryDescription": "Удалить развернутый репозиторий Work",
                 "deleteAppWorkloadsNote": "Приложение останавливается и удаляется из {target}. Сохранённые данные остаются, если вы не выберете иное.",

@@ -9717,6 +9717,8 @@
                 "deleteDataRepositoryDescription": "Supprimer le dépôt de données JSON de GitHub",
                 "deleteMarkdownRepository": "Supprimer le dépôt markdown",
                 "deleteMarkdownRepositoryDescription": "Supprimer le dépôt markdown contenant le README",
+                "deleteDataAndMarkdownRepository": "Supprimer le dépôt de données et markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Supprimer de GitHub le dépôt unique qui contient les données JSON et le README",
                 "deleteWebsiteRepository": "Supprimer le dépôt du Work",
                 "deleteWebsiteRepositoryDescription": "Supprimer le dépôt du Work déployé",
                 "deleteAppWorkloadsNote": "L'app est arrêtée et retirée de {target}. Les données stockées sont conservées, sauf si vous en décidez autrement.",

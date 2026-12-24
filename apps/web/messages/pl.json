@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "Usuń repozytorium danych JSON z GitHub",
                 "deleteMarkdownRepository": "Usuń repozytorium markdown",
                 "deleteMarkdownRepositoryDescription": "Usuń repozytorium markdown zawierające README",
+                "deleteDataAndMarkdownRepository": "Usuń repozytorium danych i markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Usuń z GitHub jedno repozytorium, które zawiera dane JSON i README",
                 "deleteWebsiteRepository": "Usuń repozytorium Work",
                 "deleteWebsiteRepositoryDescription": "Usuń wdrożone repozytorium Work",
                 "deleteAppWorkloadsNote": "Aplikacja zostaje zatrzymana i usunięta z {target}. Zapisane dane pozostają, chyba że wybierzesz inaczej.",

@@ -9717,6 +9717,8 @@
                 "deleteDataRepositoryDescription": "Премахни хранилището с JSON данни от GitHub",
                 "deleteMarkdownRepository": "Изтрий хранилището с markdown",
                 "deleteMarkdownRepositoryDescription": "Премахни хранилището с markdown, съдържащ README",
+                "deleteDataAndMarkdownRepository": "Изтрий хранилището с данни и markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Премахни от GitHub общото хранилище с JSON данните и README",
                 "deleteWebsiteRepository": "Изтрий хранилището на Work",
                 "deleteWebsiteRepositoryDescription": "Премахни разположеното хранилище на Work",
                 "deleteAppWorkloadsNote": "Приложението се спира и се премахва от {target}. Съхранените данни се запазват, освен ако не изберете друго.",

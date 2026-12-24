@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "GitHub'dan JSON veri deposunu kaldırın",
                 "deleteMarkdownRepository": "Markdown deposunu sil",
                 "deleteMarkdownRepositoryDescription": "README içeren markdown deposunu kaldırın",
+                "deleteDataAndMarkdownRepository": "Veri ve markdown deposunu sil",
+                "deleteDataAndMarkdownRepositoryDescription": "Hem JSON verilerini hem README'yi içeren tek depoyu GitHub'dan kaldırın",
                 "deleteWebsiteRepository": "Work deposunu sil",
                 "deleteWebsiteRepositoryDescription": "Dağıtılmış Work deposunu kaldırın",
                 "deleteAppWorkloadsNote": "Uygulama durdurulur ve {target} üzerinden kaldırılır. Aksini seçmediğiniz sürece saklanan veriler korunur.",

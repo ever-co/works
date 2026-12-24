@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "Verwijder de JSON-data-repository van GitHub",
                 "deleteMarkdownRepository": "Markdown-repository verwijderen",
                 "deleteMarkdownRepositoryDescription": "Verwijder de markdown-repository met de README",
+                "deleteDataAndMarkdownRepository": "Data- en markdown-repository verwijderen",
+                "deleteDataAndMarkdownRepositoryDescription": "Verwijder de ene repository met zowel de JSON-data als de README van GitHub",
                 "deleteWebsiteRepository": "Work-repository verwijderen",
                 "deleteWebsiteRepositoryDescription": "Verwijder de gedeployde Work-repository",
                 "deleteAppWorkloadsNote": "De app wordt gestopt en verwijderd uit {target}. Opgeslagen gegevens blijven bewaard, tenzij je anders kiest.",

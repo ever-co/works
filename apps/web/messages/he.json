@@ -9717,6 +9717,8 @@
                 "deleteDataRepositoryDescription": "הסר את מאגר נתוני ה-JSON מ-GitHub",
                 "deleteMarkdownRepository": "מחק מאגר Markdown",
                 "deleteMarkdownRepositoryDescription": "הסר את מאגר ה-Markdown המכיל את ה-README",
+                "deleteDataAndMarkdownRepository": "מחק מאגר נתונים ו-Markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "הסר מ-GitHub את המאגר האחד שמכיל גם את נתוני ה-JSON וגם את ה-README",
                 "deleteWebsiteRepository": "מחק את מאגר ה-Work",
                 "deleteWebsiteRepositoryDescription": "הסר את מאגר ה-Work שנפרס",
                 "deleteAppWorkloadsNote": "האפליקציה נעצרת ומוסרת מתוך {target}. הנתונים השמורים נשארים, אלא אם תבחר אחרת.",

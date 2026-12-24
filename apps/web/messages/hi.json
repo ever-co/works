@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "GitHub से JSON डेटा रिपॉजिटरी हटाएं",
                 "deleteMarkdownRepository": "मार्कडाउन रिपॉजिटरी हटाएं",
                 "deleteMarkdownRepositoryDescription": "README युक्त मार्कडाउन रिपॉजिटरी हटाएं",
+                "deleteDataAndMarkdownRepository": "डेटा और मार्कडाउन रिपॉजिटरी हटाएं",
+                "deleteDataAndMarkdownRepositoryDescription": "GitHub से वह एक रिपॉजिटरी हटाएं जिसमें JSON डेटा और README दोनों हैं",
                 "deleteWebsiteRepository": "Work रिपॉजिटरी हटाएं",
                 "deleteWebsiteRepositoryDescription": "डिप्लॉय की गई Work रिपॉजिटरी हटाएं",
                 "deleteAppWorkloadsNote": "ऐप को रोककर {target} से हटा दिया जाता है। जब तक आप कुछ और न चुनें, संग्रहीत डेटा रखा जाता है।",

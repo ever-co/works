@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "从 GitHub 删除 JSON 数据仓库",
                 "deleteMarkdownRepository": "删除 Markdown 仓库",
                 "deleteMarkdownRepositoryDescription": "删除包含 README 的 Markdown 仓库",
+                "deleteDataAndMarkdownRepository": "删除数据和 Markdown 仓库",
+                "deleteDataAndMarkdownRepositoryDescription": "从 GitHub 删除同时包含 JSON 数据和 README 的仓库",
                 "deleteWebsiteRepository": "删除 Work 仓库",
                 "deleteWebsiteRepositoryDescription": "移除已部署的 Work 仓库",
                 "deleteAppWorkloadsNote": "应用将被停止并从 {target} 移除。除非您另行选择，否则已存储的数据会保留。",

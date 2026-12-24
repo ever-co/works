@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "Xóa kho lưu trữ dữ liệu JSON khỏi GitHub",
                 "deleteMarkdownRepository": "Xóa kho lưu trữ markdown",
                 "deleteMarkdownRepositoryDescription": "Xóa kho lưu trữ markdown chứa README",
+                "deleteDataAndMarkdownRepository": "Xóa kho lưu trữ dữ liệu và markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Xóa khỏi GitHub kho lưu trữ duy nhất chứa cả dữ liệu JSON và README",
                 "deleteWebsiteRepository": "Xóa kho lưu trữ Work",
                 "deleteWebsiteRepositoryDescription": "Xóa kho lưu trữ Work đã triển khai",
                 "deleteAppWorkloadsNote": "Ứng dụng bị dừng và gỡ khỏi {target}. Dữ liệu đã lưu được giữ lại, trừ khi bạn chọn khác.",

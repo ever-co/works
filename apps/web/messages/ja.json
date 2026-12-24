@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "GitHub から JSON データ リポジトリを削除",
                 "deleteMarkdownRepository": "Markdown リポジトリを削除",
                 "deleteMarkdownRepositoryDescription": "README を含む Markdown リポジトリを削除",
+                "deleteDataAndMarkdownRepository": "データと Markdown のリポジトリを削除",
+                "deleteDataAndMarkdownRepositoryDescription": "JSON データと README の両方を含む 1 つのリポジトリを GitHub から削除",
                 "deleteWebsiteRepository": "Work リポジトリを削除",
                 "deleteWebsiteRepositoryDescription": "デプロイされた Work リポジトリを削除",
                 "deleteAppWorkloadsNote": "アプリは停止され、{target} から削除されます。保存データは、別の選択をしないかぎり保持されます。",

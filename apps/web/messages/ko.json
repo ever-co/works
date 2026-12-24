@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "GitHub에서 JSON 데이터 저장소 제거",
                 "deleteMarkdownRepository": "마크다운 저장소 삭제",
                 "deleteMarkdownRepositoryDescription": "README가 포함된 마크다운 저장소 제거",
+                "deleteDataAndMarkdownRepository": "데이터 및 마크다운 저장소 삭제",
+                "deleteDataAndMarkdownRepositoryDescription": "JSON 데이터와 README가 함께 있는 저장소 하나를 GitHub에서 제거",
                 "deleteWebsiteRepository": "Work 저장소 삭제",
                 "deleteWebsiteRepositoryDescription": "배포된 Work 저장소 제거",
                 "deleteAppWorkloadsNote": "앱이 중지되고 {target}에서 제거됩니다. 다르게 선택하지 않는 한 저장된 데이터는 유지됩니다.",

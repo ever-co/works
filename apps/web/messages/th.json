@@ -9476,6 +9476,8 @@
                 "deleteDataRepositoryDescription": "ลบคลังข้อมูล JSON ออกจาก GitHub",
                 "deleteMarkdownRepository": "ลบคลัง Markdown",
                 "deleteMarkdownRepositoryDescription": "ลบคลัง Markdown ที่มี README",
+                "deleteDataAndMarkdownRepository": "ลบคลังข้อมูลและ Markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "ลบคลังเดียวที่มีทั้งข้อมูล JSON และ README ออกจาก GitHub",
                 "deleteWebsiteRepository": "ลบคลัง Work",
                 "deleteWebsiteRepositoryDescription": "ลบคลัง Work ที่ปรับใช้แล้ว",
                 "deleteAppWorkloadsNote": "แอปจะหยุดทำงานและถูกนำออกจาก {target} ข้อมูลที่จัดเก็บไว้จะยังคงอยู่ เว้นแต่คุณจะเลือกเป็นอย่างอื่น",
