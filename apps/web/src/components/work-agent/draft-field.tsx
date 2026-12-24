@@ -5,10 +5,10 @@ interface DraftFieldProps {
     field: ComponentProps<'input'>;
     onLeave: () => void;
     /** The question about an unclear number. */
-    children: ReactNode;
+    children?: ReactNode;
 }
 
-/** Looks like `NumberField`, for a number a person can write with a comma. */
+/** A field of the Work Agent settings for a number the way the page writes it. */
 export function DraftField({ label, field, onLeave, children }: DraftFieldProps) {
     return (
         <div className="space-y-2">
