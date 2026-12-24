@@ -1108,7 +1108,11 @@ describe('AuthController', () => {
                 } as any,
             );
 
-            expect(authService.updateUserProfile).toHaveBeenCalledWith('u1', { username: 'new' });
+            expect(authService.updateUserProfile).toHaveBeenCalledWith(
+                'u1',
+                { username: 'new' },
+                expect.any(Function),
+            );
             expect(result).toEqual({ id: 'u1' });
         });
     });

@@ -23,6 +23,13 @@ import type {
 } from '../contracts/capabilities/git-provider.interface.js';
 import { countCommitRange } from './commit-range.js';
 
+/** A file of the index: its path, and the blob and mode it is staged with. */
+type IndexEntry = { filepath: string; oid: string; mode: number };
+
+function isUnderAny(filepath: string, paths: readonly string[]): boolean {
+	return paths.some((folder) => filepath === folder || filepath.startsWith(`${folder}/`));
+}
+
 /**
  * Node >= 19 ships `http(s).globalAgent` with `timeout: 5000` - a SOCKET-IDLE deadline, not a
  * total-request budget. `isomorphic-git/http/node` never passes an `agent`, so every git-over-HTTP
@@ -524,7 +531,7 @@ export class GitOperations implements IGitOperations {
 	 */
 	async addAll(dir: string, options?: GitAddAllOptions): Promise<void> {
 		const cache = {};
-		const statusMatrix = await git.statusMatrix({ fs, dir, cache });
+		const statusMatrix = await this.statusUnder(dir, cache, options?.paths);
 		const changed: string[] = [];
 
 		for (const [filepath, headStatus, workdirStatus, stageStatus] of statusMatrix) {
@@ -541,6 +548,14 @@ export class GitOperations implements IGitOperations {
 		for (let start = 0; start < changed.length; start += ADD_ALL_BATCH_SIZE) {
 			await git.add({ fs, dir, filepath: changed.slice(start, start + ADD_ALL_BATCH_SIZE), cache });
 		}
+	}
+
+	/** The status of every path of `dir`, or of those under `paths` when they are given. */
+	private statusUnder(dir: string, cache: object, paths?: readonly string[]) {
+		if (paths === undefined) {
+			return git.statusMatrix({ fs, dir, cache });
+		}
+		return git.statusMatrix({ fs, dir, cache, filepaths: [...paths] });
 	}
 
 	/**
@@ -561,10 +576,57 @@ export class GitOperations implements IGitOperations {
 	/**
 	 * Point local `branch` at `sha` and check it out, discarding the working tree and index (C-10:
 	 * drop a just-made commit whose push failed). `sha` must already be in the local object store.
+	 * With `paths`, only those files and folders are checked out again, and the rest of the working
+	 * tree and index is left as it is.
 	 */
-	async resetBranchTo(dir: string, branch: string, sha: string): Promise<void> {
+	async resetBranchTo(dir: string, branch: string, sha: string, paths?: readonly string[]): Promise<void> {
 		await git.writeRef({ fs, dir, ref: `refs/heads/${branch}`, value: sha, force: true });
-		await git.checkout({ fs, dir, ref: branch, force: true });
+		if (paths === undefined) {
+			await git.checkout({ fs, dir, ref: branch, force: true });
+			return;
+		}
+		const cache = {};
+		const othersStaged = await this.indexEntriesOutside(dir, cache, paths);
+		await git.checkout({ fs, dir, cache, ref: branch, force: true, filepaths: [...paths] });
+		await this.stageAgainWhereDropped(dir, cache, othersStaged);
+	}
+
+	/** The files the index holds outside `paths`, with the blob and mode each is staged with. */
+	private async indexEntriesOutside(dir: string, cache: object, paths: readonly string[]): Promise<IndexEntry[]> {
+		return git.walk({
+			fs,
+			dir,
+			cache,
+			trees: [git.STAGE()],
+			map: async (filepath, [entry]) => {
+				if (isUnderAny(filepath, paths)) {
+					return null;
+				}
+				if (!entry) {
+					return undefined;
+				}
+				const type = await entry.type();
+				if (type !== 'blob') {
+					return undefined;
+				}
+				return { filepath, oid: await entry.oid(), mode: await entry.mode() };
+			}
+		});
+	}
+
+	/**
+	 * The checkout of some paths drops from the index every entry under a parent folder that the
+	 * commit it goes back to lacks (isomorphic-git removes the folder from the index even when the
+	 * disk keeps it, not empty): what another caller had staged there is staged again, as it was.
+	 */
+	private async stageAgainWhereDropped(dir: string, cache: object, entries: IndexEntry[]): Promise<void> {
+		const stillStaged = new Set(await git.listFiles({ fs, dir, cache }));
+		for (const entry of entries) {
+			if (stillStaged.has(entry.filepath)) {
+				continue;
+			}
+			await git.updateIndex({ fs, dir, cache, ...entry, add: true });
+		}
 	}
 
 	async commit(dir: string, message: string, committer?: GitCommitter): Promise<string | null> {

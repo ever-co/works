@@ -2540,7 +2540,8 @@
                     "saved": "Niveau d'accès pour {provider} enregistré",
                     "appliesNext": "Les modifications s'appliquent au prochain appel d'outil de cet agent. Rien n'est redémarré.",
                     "blockedByExistingRule": "Bloqué par une règle existante : {rules}. Les niveaux d'accès ne suppriment jamais une règle ajoutée à cet agent. Réactivez l'outil pour utiliser ce niveau."
-                }
+                },
+                "savedNotShown": "La modification est enregistrée, mais la liste n'a pas pu être chargée. Rechargez la page pour la voir."
             },
             "messageAgent": "Écrire à {agent}",
             "subTabsLabel": "Sections de la page Agents",
@@ -10674,6 +10675,7 @@
                     "label": "Visionneuse DOCX",
                     "loading": "Rendu du document Word…",
                     "renderFailed": "Impossible d'afficher l'aperçu de ce DOCX ({error}).",
+                    "renderFailedWithoutReason": "Impossible d'afficher l'aperçu de ce DOCX.",
                     "tooLargeTitle": "DOCX trop volumineux pour l'aperçu",
                     "tooLargeBody": "Ce fichier fait {size}, au-delà de la limite d'aperçu de {cap}. Cliquez pour le télécharger et l'ouvrir dans Word.",
                     "download": "Télécharger le DOCX"
@@ -10682,6 +10684,7 @@
                     "label": "Visionneuse de tableur",
                     "loading": "Rendu du tableur…",
                     "renderFailed": "Impossible d'afficher l'aperçu de ce XLSX ({error}).",
+                    "renderFailedWithoutReason": "Impossible d'afficher l'aperçu de ce XLSX.",
                     "tooLargeTitle": "Tableur trop volumineux pour l'aperçu",
                     "tooLargeBody": "Ce fichier fait {size}, au-delà de la limite d'aperçu de {cap}. Cliquez pour le télécharger et l'ouvrir dans Excel.",
                     "download": "Télécharger le XLSX",
@@ -10736,6 +10739,7 @@
                     "loading": "Chargement de la citation…",
                     "missing": "Citation « {raw} » introuvable dans cette base de connaissances.",
                     "error": "Impossible de résoudre la citation ({error}).",
+                    "errorWithoutReason": "Impossible de résoudre la citation.",
                     "open": "Ouvrir le document",
                     "citedLabel": "Cité :"
                 },
@@ -10995,8 +10999,11 @@
                         "placeholder": "Aucun commit pour ce document pour l'instant.",
                         "placeholderDescription": "Le traitement de réplication Git en arrière-plan remplira cette liste après la prochaine modification. Si cela persiste, le point de terminaison du backend est peut-être encore en cours de déploiement : suivi sous EW-732.",
                         "restore": "Restaurer",
+                        "restoreQuestion": "Remplacer le texte actuel par cette version ? Le texte qui ne figure pas encore dans cette liste sera perdu.",
                         "restored": "Restauré",
+                        "restoredNote": "Le document contient maintenant le texte de cette version.",
                         "failed": "Échec de la restauration",
+                        "loadFailed": "L'historique n'a pas pu être chargé. Fermez cette fenêtre et rouvrez-la pour réessayer.",
                         "close": "Fermer"
                     }
                 },
@@ -14546,6 +14553,8 @@
             "resetToDefaults": "Réinitialiser par défaut",
             "resetConfirm": "Cela effacera toutes les surcharges spécifiques au Work. Les paramètres reviendront à vos valeurs au niveau utilisateur.",
             "resetSuccess": "Paramètres réinitialisés par défaut",
+            "resetError": "Impossible de réinitialiser les paramètres. Veuillez réessayer.",
+            "resetCouldNotLoad": "Les paramètres n’ont pas été réinitialisés, car ce plugin n’a pas pu être chargé sur ce serveur. Prévenez l’opérateur de cette installation.",
             "cancel": "Annuler",
             "clickToConfigure": "Cliquez pour configurer",
             "changeModels": "Changer",

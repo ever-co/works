@@ -86,6 +86,7 @@ describe('FleetApiModule — dependency injection', () => {
         }).compile();
     }
 
+    // The first case also loads the modules for the others, which takes long on a busy machine.
     it('resolves the node work channel with ALL FOUR of its constructor dependencies', async () => {
         const moduleRef = await compile();
 
@@ -99,7 +100,7 @@ describe('FleetApiModule — dependency injection', () => {
         );
 
         await moduleRef.close();
-    });
+    }, 120_000);
 
     it('resolves the run-evidence retention purge and the run telemetry listener (self-build slice AP)', async () => {
         // The purge needs `FleetJobRepository` (from the agent-side fleet

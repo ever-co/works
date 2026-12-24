@@ -8,6 +8,7 @@ import {
     type BackupDomainKey,
     type BackupDomainStatus,
     type BackupOmission,
+    type BackupOmissionReason,
     type BackupTrimReport,
 } from '@ever-works/contracts';
 import { WorkspaceBackupRepository } from '../../database/repositories/workspace-backup.repository';
@@ -55,6 +56,10 @@ import type {
  *   other fourteen, the coverage summary showing the shortfall (spec FR-17,
  *   S-13). This is only cheap because the domains do not share a
  *   transaction.
+ * - **A file that breaks costs that file.** It is listed in the manifest with
+ *   its name, size and reason, and the copy goes on, however many break. Only
+ *   a storage that refuses the archive itself ends the run, as
+ *   `storage_unavailable` (spec S-23).
  * - **It reports for itself.** A heartbeat after every domain and every page
  *   means a worker that dies is noticed in ten minutes by the sweeper rather
  *   than leaving a backup at "running" forever (spec FR-5, S-14). On top of
@@ -168,6 +173,17 @@ class WorkspaceBackupTimeoutError extends Error {
     constructor(readonly minutes: number) {
         super(`The backup did not finish within ${minutes} minutes and was stopped`);
         this.name = 'WorkspaceBackupTimeoutError';
+    }
+}
+
+/**
+ * The storage does not take the archive (spec S-23). Raised into the writer so
+ * the run stops at once; never escapes the runner.
+ */
+class BackupStorageUnavailableError extends Error {
+    constructor(cause: unknown) {
+        super(cause instanceof Error ? cause.message : String(cause));
+        this.name = 'BackupStorageUnavailableError';
     }
 }
 
@@ -455,6 +471,10 @@ export class WorkspaceBackupRunner {
                 await this.fail(backupId, 'too_large', error.message);
                 return { status: 'failed', reason: 'too_large', backupId };
             }
+            if (error instanceof BackupStorageUnavailableError) {
+                await this.fail(backupId, 'storage_unavailable', error.message);
+                return { status: 'failed', reason: 'storage_unavailable', backupId };
+            }
             const detail = error instanceof Error ? error.message : String(error);
             this.logger.error(`Workspace backup ${backupId} failed: ${detail}`);
             await this.fail(backupId, 'internal', detail);
@@ -631,7 +651,12 @@ export class WorkspaceBackupRunner {
         // collectors produce them.
         const upload = storage
             .putArchive(writer.stream, { filename, ownerId: row.userId })
-            .catch((error: unknown) => ({ error }) as const);
+            .catch((error: unknown) => {
+                // Nobody takes the archive any more, so whatever still writes
+                // to it would wait until the ceiling.
+                writer.abort(new BackupStorageUnavailableError(error));
+                return { error } as const;
+            });
 
         const cancelled = { value: false };
         const queuedFiles: QueuedBackupFile[] = [];
@@ -735,7 +760,7 @@ export class WorkspaceBackupRunner {
             );
         }
 
-        const omissions = await this.copyFiles(
+        const { omissions, includedBytes } = await this.copyFiles(
             queuedFiles,
             writer,
             storage,
@@ -762,7 +787,7 @@ export class WorkspaceBackupRunner {
             includeFullHistory: row.includeFullHistory,
             outcomes,
             filesIncluded: queuedFiles.length - omissions.length,
-            fileBytes: writer.attachmentBytes,
+            fileBytes: includedBytes,
             omissions,
             archiveBytes: writer.bytesWritten,
         });
@@ -783,7 +808,12 @@ export class WorkspaceBackupRunner {
         // does not look stalled to the sweeper at the very end.
         await heartbeat();
 
-        const archive = await writer.close();
+        const archive = await writer.close().catch(async (error: unknown) => {
+            // A storage that refuses the end of the archive breaks the stream
+            // first and only then says why.
+            await upload;
+            throw writer.abortReason ?? error;
+        });
         const stored = await upload;
         if ('error' in stored) {
             await this.fail(
@@ -1280,8 +1310,9 @@ export class WorkspaceBackupRunner {
         storage: BackupStorage,
         heartbeat: () => Promise<void>,
         shouldStop: () => boolean,
-    ): Promise<BackupOmission[]> {
+    ): Promise<{ omissions: BackupOmission[]; includedBytes: number }> {
         const omissions: BackupOmission[] = [];
+        let includedBytes = 0;
 
         for (const file of queued) {
             // One report per file. With a 2 GiB attachment budget over a
@@ -1303,35 +1334,40 @@ export class WorkspaceBackupRunner {
 
             const verdict = writer.canAcceptFile(file.sizeBytes);
             if (!verdict.accepted) {
-                omissions.push({
-                    id: file.id,
-                    name: file.filename,
-                    sizeBytes: file.sizeBytes,
-                    reason: verdict.reason ?? 'size_limit',
-                });
+                omissions.push(omissionOf(file, verdict.reason ?? 'size_limit'));
                 continue;
             }
 
+            let reason: BackupOmissionReason;
             try {
                 const object = await storage.readObject(file.storageKey);
-                await writer.addFileEntry(
+                const entry = await writer.addFileEntry(
                     `files/${file.id}/${this.safeName(file.filename)}`,
                     object.stream,
                     file.sizeBytes,
                 );
-            } catch {
-                // The metadata row is already written; the bytes simply are
-                // not there any more. Say so rather than failing the archive.
-                omissions.push({
-                    id: file.id,
-                    name: file.filename,
-                    sizeBytes: file.sizeBytes,
-                    reason: 'file_missing',
-                });
+                if (entry.error === undefined) {
+                    includedBytes += entry.bytes;
+                    continue;
+                }
+                // Its beginning is in the archive, whatever the storage says.
+                reason = 'unreadable';
+            } catch (error) {
+                reason = omissionReasonFor(error);
             }
+
+            // The archive itself has ended, so no other file can go in. The
+            // caller settles why.
+            if (writer.abortReason) {
+                break;
+            }
+
+            // The metadata row is already written; the bytes simply are not
+            // all there. Say so rather than failing the archive.
+            omissions.push(omissionOf(file, reason));
         }
 
-        return omissions;
+        return { omissions, includedBytes };
     }
 
     /** Keep a stored filename from becoming a path when it lands in the zip. */
@@ -1363,6 +1399,30 @@ export class WorkspaceBackupRunner {
         }
         return 'domain_failed';
     }
+}
+
+function omissionOf(file: QueuedBackupFile, reason: BackupOmissionReason): BackupOmission {
+    return { id: file.id, name: file.filename, sizeBytes: file.sizeBytes, reason };
+}
+
+/**
+ * Is the file gone, or can it not be read? Each backend reports a file it
+ * does not have in its own way: an error code on disk, an HTTP status
+ * elsewhere, sometimes only the message.
+ */
+function omissionReasonFor(error: unknown): BackupOmissionReason {
+    const failure = (error ?? {}) as {
+        code?: unknown;
+        status?: unknown;
+        message?: unknown;
+        $metadata?: { httpStatusCode?: unknown };
+    };
+    const status = failure.$metadata?.httpStatusCode ?? failure.status;
+    const isGone =
+        status === 404 ||
+        failure.code === 'ENOENT' ||
+        /not found|HTTP 404/i.test(String(failure.message));
+    return isGone ? 'file_missing' : 'unreadable';
 }
 
 /**

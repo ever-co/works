@@ -2509,7 +2509,8 @@
                     "saved": "Livello di accesso per {provider} salvato",
                     "appliesNext": "Le modifiche si applicano alla prossima chiamata a strumento di questo agente. Non viene riavviato nulla.",
                     "blockedByExistingRule": "Bloccato da una regola esistente: {rules}. I livelli di accesso non rimuovono mai una regola aggiunta a questo agente. Riattiva lo strumento per usare questo livello."
-                }
+                },
+                "savedNotShown": "La modifica è salvata, ma non è stato possibile caricare l'elenco. Ricarica la pagina per vederla."
             },
             "messageAgent": "Scrivi a {agent}",
             "subTabsLabel": "Sezioni di Agenti",
@@ -10433,6 +10434,7 @@
                     "label": "Visualizzatore DOCX",
                     "loading": "Rendering del documento Word…",
                     "renderFailed": "Impossibile mostrare l'anteprima di questo DOCX ({error}).",
+                    "renderFailedWithoutReason": "Impossibile mostrare l'anteprima di questo DOCX.",
                     "tooLargeTitle": "DOCX troppo grande per l'anteprima",
                     "tooLargeBody": "Questo file pesa {size}, oltre il limite di anteprima di {cap}. Fai clic per scaricarlo e aprirlo in Word.",
                     "download": "Scarica DOCX"
@@ -10441,6 +10443,7 @@
                     "label": "Visualizzatore di fogli di calcolo",
                     "loading": "Rendering del foglio di calcolo…",
                     "renderFailed": "Impossibile mostrare l'anteprima di questo XLSX ({error}).",
+                    "renderFailedWithoutReason": "Impossibile mostrare l'anteprima di questo XLSX.",
                     "tooLargeTitle": "Foglio di calcolo troppo grande per l'anteprima",
                     "tooLargeBody": "Questo file pesa {size}, oltre il limite di anteprima di {cap}. Fai clic per scaricarlo e aprirlo in Excel.",
                     "download": "Scarica XLSX",
@@ -10495,6 +10498,7 @@
                     "loading": "Caricamento della citazione…",
                     "missing": "Citazione «{raw}» non trovata in questa base di conoscenza.",
                     "error": "Impossibile risolvere la citazione ({error}).",
+                    "errorWithoutReason": "Impossibile risolvere la citazione.",
                     "open": "Apri documento",
                     "citedLabel": "Citato:"
                 },
@@ -10754,8 +10758,11 @@
                         "placeholder": "Ancora nessun commit per questo documento.",
                         "placeholderDescription": "Il processo in background di replica su Git popolerà questo elenco dopo la prossima modifica. Se il problema persiste, l'endpoint del backend potrebbe essere ancora in fase di rilascio: il seguito è tracciato in EW-732.",
                         "restore": "Ripristina",
+                        "restoreQuestion": "Sostituire il testo attuale con questa versione? Il testo che non è ancora in questo elenco andrà perso.",
                         "restored": "Ripristinato",
+                        "restoredNote": "Il documento contiene ora il testo di questa versione.",
                         "failed": "Ripristino non riuscito",
+                        "loadFailed": "Impossibile caricare la cronologia. Chiudi questa finestra e riaprila per riprovare.",
                         "close": "Chiudi"
                     }
                 },
@@ -14306,6 +14313,8 @@
             "resetToDefaults": "Reimposta sui valori predefiniti",
             "resetConfirm": "Questo cancellerà tutte le sovrascritture specifiche del Work. Le impostazioni torneranno ai valori a livello utente.",
             "resetSuccess": "Impostazioni reimpostate sui valori predefiniti",
+            "resetError": "Impossibile reimpostare le impostazioni. Riprova.",
+            "resetCouldNotLoad": "Le impostazioni non sono state reimpostate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "cancel": "Annulla",
             "clickToConfigure": "Clicca per configurare",
             "changeModels": "Cambia",

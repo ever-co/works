@@ -2509,7 +2509,8 @@
                     "saved": "Toegangsniveau voor {provider} opgeslagen",
                     "appliesNext": "Wijzigingen gelden vanaf de volgende toolaanroep van deze agent. Er wordt niets opnieuw gestart.",
                     "blockedByExistingRule": "Geblokkeerd door een bestaande regel: {rules}. Toegangsniveaus verwijderen nooit een regel die voor deze agent is toegevoegd. Schakel de tool weer in om dit niveau te gebruiken."
-                }
+                },
+                "savedNotShown": "De wijziging is opgeslagen, maar de lijst kon niet worden geladen. Laad de pagina opnieuw om de wijziging te zien."
             },
             "messageAgent": "{agent} een bericht sturen",
             "subTabsLabel": "Onderdelen van Agenten",
@@ -10433,6 +10434,7 @@
                     "label": "DOCX-viewer",
                     "loading": "Word-document weergeven…",
                     "renderFailed": "Deze DOCX kon niet op de pagina worden weergegeven ({error}).",
+                    "renderFailedWithoutReason": "Deze DOCX kon niet op de pagina worden weergegeven.",
                     "tooLargeTitle": "DOCX te groot voor een voorbeeld op de pagina",
                     "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Word te openen.",
                     "download": "DOCX downloaden"
@@ -10441,6 +10443,7 @@
                     "label": "Spreadsheetviewer",
                     "loading": "Spreadsheet weergeven…",
                     "renderFailed": "Deze XLSX kon niet op de pagina worden weergegeven ({error}).",
+                    "renderFailedWithoutReason": "Deze XLSX kon niet op de pagina worden weergegeven.",
                     "tooLargeTitle": "Spreadsheet te groot voor een voorbeeld op de pagina",
                     "tooLargeBody": "Dit bestand is {size}, boven de limiet van {cap} voor weergave op de pagina. Klik om het te downloaden en in Excel te openen.",
                     "download": "XLSX downloaden",
@@ -10495,6 +10498,7 @@
                     "loading": "Bronverwijzing laden…",
                     "missing": "Bronverwijzing \"{raw}\" niet gevonden in deze kennisbank.",
                     "error": "Bronverwijzing kon niet worden opgezocht ({error}).",
+                    "errorWithoutReason": "Bronverwijzing kon niet worden opgezocht.",
                     "open": "Document openen",
                     "citedLabel": "Geciteerd:"
                 },
@@ -10754,8 +10758,11 @@
                         "placeholder": "Nog geen commits voor dit document.",
                         "placeholderDescription": "Het achtergrondproces dat naar Git spiegelt, vult deze lijst na de volgende bewerking. Blijft dit zo, dan wordt het backend-endpoint mogelijk nog uitgerold: volg de voortgang in EW-732.",
                         "restore": "Herstellen",
+                        "restoreQuestion": "De huidige tekst vervangen door deze versie? Tekst die nog niet in deze lijst staat, gaat verloren.",
                         "restored": "Hersteld",
+                        "restoredNote": "Het document bevat nu de tekst van deze versie.",
                         "failed": "Herstellen mislukt",
+                        "loadFailed": "De geschiedenis kon niet worden geladen. Sluit dit venster en open het opnieuw om het nog eens te proberen.",
                         "close": "Sluiten"
                     }
                 },
@@ -14306,6 +14313,8 @@
             "resetToDefaults": "Herstellen naar standaardwaarden",
             "resetConfirm": "Dit wist alle Work-specifieke overschrijvingen. Instellingen vallen terug op je gebruikersniveauwaarden.",
             "resetSuccess": "Instellingen hersteld naar standaardwaarden",
+            "resetError": "Kon de instellingen niet herstellen. Probeer het opnieuw.",
+            "resetCouldNotLoad": "De instellingen zijn niet hersteld, omdat deze plug-in op deze server niet kon worden geladen. Meld het aan de operator van deze installatie.",
             "cancel": "Annuleren",
             "clickToConfigure": "Klik om te configureren",
             "changeModels": "Wijzigen",

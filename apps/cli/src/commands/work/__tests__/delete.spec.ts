@@ -42,6 +42,7 @@ describe('work delete', () => {
     const run = async (options: {
         yes?: string[];
         relatedRepositories?: typeof oneRepository;
+        repositoryNames?: Record<'data' | 'markdown' | 'website', string | null>;
         response?: Record<string, unknown>;
     }): Promise<void> => {
         promptWorkSelection.mockResolvedValue({
@@ -53,6 +54,7 @@ describe('work delete', () => {
                 slug: 'ai-tools',
                 owner: 'anna',
                 sourceRepository: { relatedRepositories: options.relatedRepositories },
+                repositoryNames: options.repositoryNames,
             },
         });
         deleteWork.mockResolvedValue({ status: 'success', slug: 'ai-tools', ...options.response });
@@ -142,6 +144,47 @@ describe('work delete', () => {
         const [, notDeleted] = printed.join('\n').split('Some repositories were not deleted.');
         expect(notDeleted).toContain('• anna/ai-tools-data');
         expect(notDeleted).toContain('• anna/ai-tools-website');
+    });
+
+    it('names each repository of an imported Work in the account it is in', async () => {
+        const website = 'Delete website repository marie/ai-tools-website?';
+        await run({
+            repositoryNames: {
+                data: 'anna/ai-tools',
+                markdown: 'marie/ai-tools',
+                website: 'marie/ai-tools-website',
+            },
+            yes: [website],
+            response: { deleted_repositories: ['marie/ai-tools-website'] },
+        });
+
+        expect(asked.slice(0, 3)).toEqual([
+            'Delete data repository anna/ai-tools?',
+            'Delete markdown repository marie/ai-tools?',
+            website,
+        ]);
+        const text = printed.join('\n');
+        expect(text).toContain('Delete website repository marie/ai-tools-website: Yes');
+        const [, notDeleted] = text.split('Some repositories were not deleted.');
+        expect(notDeleted).toContain('• anna/ai-tools\n');
+        expect(notDeleted).toContain('• marie/ai-tools');
+        expect(notDeleted).not.toContain('website');
+    });
+
+    it('asks nothing about a repository the Work does not have', async () => {
+        await run({ repositoryNames: { data: 'marie/ai-tools', markdown: null, website: null } });
+
+        expect(asked.slice(0, 2)).toEqual([
+            'Delete data repository marie/ai-tools?',
+            'Force delete (skip safety checks)?',
+        ]);
+        expect(deleteWork).toHaveBeenCalledWith(
+            'work-1',
+            expect.objectContaining({
+                delete_markdown_repository: false,
+                delete_website_repository: false,
+            }),
+        );
     });
 
     it('gives the reason for a repository the API kept', async () => {

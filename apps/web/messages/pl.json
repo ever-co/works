@@ -2509,7 +2509,8 @@
                     "saved": "Zapisano poziom dostępu dla {provider}",
                     "appliesNext": "Zmiany obowiązują od następnego wywołania narzędzia przez tego agenta. Nic nie jest uruchamiane ponownie.",
                     "blockedByExistingRule": "Zablokowane przez istniejącą regułę: {rules}. Poziomy dostępu nigdy nie usuwają reguły dodanej dla tego agenta. Włącz narzędzie ponownie, aby używać tego poziomu."
-                }
+                },
+                "savedNotShown": "Zmiana została zapisana, ale nie udało się wczytać listy. Odśwież stronę, aby ją zobaczyć."
             },
             "messageAgent": "Napisz do {agent}",
             "subTabsLabel": "Sekcje agentów",
@@ -10433,6 +10434,7 @@
                     "label": "Przeglądarka DOCX",
                     "loading": "Renderowanie dokumentu Word…",
                     "renderFailed": "Nie udało się wyświetlić tego pliku DOCX na stronie ({error}).",
+                    "renderFailedWithoutReason": "Nie udało się wyświetlić tego pliku DOCX na stronie.",
                     "tooLargeTitle": "DOCX jest za duży na podgląd na stronie",
                     "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i otworzyć w programie Word.",
                     "download": "Pobierz DOCX"
@@ -10441,6 +10443,7 @@
                     "label": "Przeglądarka arkuszy",
                     "loading": "Renderowanie arkusza…",
                     "renderFailed": "Nie udało się wyświetlić tego pliku XLSX na stronie ({error}).",
+                    "renderFailedWithoutReason": "Nie udało się wyświetlić tego pliku XLSX na stronie.",
                     "tooLargeTitle": "Arkusz jest za duży na podgląd na stronie",
                     "tooLargeBody": "Ten plik ma {size}, czyli więcej niż limit {cap} dla podglądu na stronie. Kliknij, aby go pobrać i otworzyć w programie Excel.",
                     "download": "Pobierz XLSX",
@@ -10495,6 +10498,7 @@
                     "loading": "Wczytywanie cytowania…",
                     "missing": "Nie znaleziono cytowania „{raw}” w tej bazie wiedzy.",
                     "error": "Nie udało się odczytać cytowania ({error}).",
+                    "errorWithoutReason": "Nie udało się odczytać cytowania.",
                     "open": "Otwórz dokument",
                     "citedLabel": "Cytowane:"
                 },
@@ -10754,8 +10758,11 @@
                         "placeholder": "Ten dokument nie ma jeszcze żadnych zatwierdzeń.",
                         "placeholderDescription": "Proces w tle, który odzwierciedla dokumenty w Git, wypełni tę listę po kolejnej edycji. Jeśli ten stan się utrzymuje, endpoint backendu może być jeszcze wdrażany: śledź postępy w EW-732.",
                         "restore": "Przywróć",
+                        "restoreQuestion": "Zastąpić obecny tekst tą wersją? Tekst, którego nie ma jeszcze na tej liście, przepadnie.",
                         "restored": "Przywrócono",
+                        "restoredNote": "Dokument zawiera teraz tekst tej wersji.",
                         "failed": "Przywracanie nie powiodło się",
+                        "loadFailed": "Nie udało się wczytać historii. Zamknij to okno i otwórz je ponownie, aby spróbować jeszcze raz.",
                         "close": "Zamknij"
                     }
                 },
@@ -14306,6 +14313,8 @@
             "resetToDefaults": "Resetuj do domyślnych",
             "resetConfirm": "To wyczyści wszystkie nadpisania specyficzne dla tego Work. Ustawienia wrócą do wartości na poziomie użytkownika.",
             "resetSuccess": "Ustawienia zresetowane do domyślnych",
+            "resetError": "Nie udało się zresetować ustawień. Spróbuj ponownie.",
+            "resetCouldNotLoad": "Ustawienia nie zostały zresetowane, ponieważ nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
             "cancel": "Anuluj",
             "clickToConfigure": "Kliknij, aby skonfigurować",
             "changeModels": "Zmiana",

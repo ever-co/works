@@ -2509,7 +2509,8 @@
                     "saved": "Tingkat akses untuk {provider} disimpan",
                     "appliesNext": "Perubahan berlaku pada panggilan alat berikutnya oleh agen ini. Tidak ada yang dimulai ulang.",
                     "blockedByExistingRule": "Diblokir oleh aturan yang sudah ada: {rules}. Tingkat akses tidak pernah menghapus aturan yang ditambahkan pada agen ini. Hidupkan kembali alat tersebut untuk memakai tingkat ini."
-                }
+                },
+                "savedNotShown": "Perubahan sudah disimpan, tetapi daftar tidak dapat dimuat. Muat ulang halaman untuk melihatnya."
             },
             "messageAgent": "Kirim pesan ke {agent}",
             "subTabsLabel": "Bagian Agen",
@@ -10433,6 +10434,7 @@
                     "label": "Penampil DOCX",
                     "loading": "Merender dokumen Word…",
                     "renderFailed": "Tidak dapat merender DOCX ini secara langsung ({error}).",
+                    "renderFailedWithoutReason": "Tidak dapat merender DOCX ini secara langsung.",
                     "tooLargeTitle": "DOCX terlalu besar untuk dipratinjau langsung",
                     "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Word.",
                     "download": "Unduh DOCX"
@@ -10441,6 +10443,7 @@
                     "label": "Penampil spreadsheet",
                     "loading": "Merender spreadsheet…",
                     "renderFailed": "Tidak dapat merender XLSX ini secara langsung ({error}).",
+                    "renderFailedWithoutReason": "Tidak dapat merender XLSX ini secara langsung.",
                     "tooLargeTitle": "Spreadsheet terlalu besar untuk dipratinjau langsung",
                     "tooLargeBody": "Berkas ini berukuran {size}, melebihi batas pratinjau langsung {cap}. Klik untuk mengunduh dan membukanya di Excel.",
                     "download": "Unduh XLSX",
@@ -10495,6 +10498,7 @@
                     "loading": "Memuat kutipan…",
                     "missing": "Kutipan \"{raw}\" tidak ditemukan di basis pengetahuan ini.",
                     "error": "Gagal menemukan sumber kutipan ({error}).",
+                    "errorWithoutReason": "Gagal menemukan sumber kutipan.",
                     "open": "Buka dokumen",
                     "citedLabel": "Dikutip:"
                 },
@@ -10754,8 +10758,11 @@
                         "placeholder": "Belum ada commit untuk dokumen ini.",
                         "placeholderDescription": "Tugas latar belakang pencerminan Git akan mengisi daftar ini setelah edit berikutnya masuk. Jika ini terus terjadi, endpoint backend mungkin masih diluncurkan: pantau tindak lanjutnya di EW-732.",
                         "restore": "Pulihkan",
+                        "restoreQuestion": "Ganti teks saat ini dengan versi ini? Teks yang belum ada di daftar ini akan hilang.",
                         "restored": "Dipulihkan",
+                        "restoredNote": "Dokumen kini berisi teks dari versi ini.",
                         "failed": "Gagal memulihkan",
+                        "loadFailed": "Riwayat tidak dapat dimuat. Tutup jendela ini lalu buka kembali untuk mencoba lagi.",
                         "close": "Tutup"
                     }
                 },
@@ -14306,6 +14313,8 @@
             "resetToDefaults": "Atur ulang ke Default",
             "resetConfirm": "Ini akan menghapus semua timpaan khusus Work. Pengaturan akan kembali ke nilai tingkat pengguna Anda.",
             "resetSuccess": "Pengaturan diatur ulang ke default",
+            "resetError": "Pengaturan tidak dapat diatur ulang. Silakan coba lagi.",
+            "resetCouldNotLoad": "Pengaturan tidak diatur ulang karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "cancel": "Batal",
             "clickToConfigure": "Klik untuk mengonfigurasi",
             "changeModels": "Ubah",

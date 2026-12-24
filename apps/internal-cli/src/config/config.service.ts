@@ -58,7 +58,7 @@ export class ConfigService {
         try {
             await fs.ensureDir(this.configDir);
         } catch (error) {
-            throw new Error(`Failed to create config work: ${error.message}`);
+            throw new Error(`Failed to create the config folder: ${error.message}`);
         }
     }
 

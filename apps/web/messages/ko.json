@@ -2509,7 +2509,8 @@
                     "saved": "{provider} 액세스 수준이 저장되었습니다",
                     "appliesNext": "변경 사항은 이 에이전트의 다음 도구 호출부터 적용됩니다. 다시 시작되는 것은 없습니다.",
                     "blockedByExistingRule": "기존 규칙에 의해 차단됨: {rules}. 액세스 수준은 이 에이전트에 추가된 규칙을 제거하지 않습니다. 이 수준을 사용하려면 도구를 다시 켜세요."
-                }
+                },
+                "savedNotShown": "변경 사항은 저장되었지만 목록을 불러오지 못했습니다. 페이지를 새로고침하여 확인하세요."
             },
             "messageAgent": "{agent}에게 메시지 보내기",
             "subTabsLabel": "에이전트 섹션",
@@ -10433,6 +10434,7 @@
                     "label": "DOCX 뷰어",
                     "loading": "Word 문서 렌더링 중…",
                     "renderFailed": "이 DOCX를 인라인으로 렌더링할 수 없습니다({error}).",
+                    "renderFailedWithoutReason": "이 DOCX를 인라인으로 렌더링할 수 없습니다.",
                     "tooLargeTitle": "DOCX가 너무 커서 인라인으로 미리 볼 수 없습니다",
                     "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 Word에서 여세요.",
                     "download": "DOCX 다운로드"
@@ -10441,6 +10443,7 @@
                     "label": "스프레드시트 뷰어",
                     "loading": "스프레드시트 렌더링 중…",
                     "renderFailed": "이 XLSX를 인라인으로 렌더링할 수 없습니다({error}).",
+                    "renderFailedWithoutReason": "이 XLSX를 인라인으로 렌더링할 수 없습니다.",
                     "tooLargeTitle": "스프레드시트가 너무 커서 인라인으로 미리 볼 수 없습니다",
                     "tooLargeBody": "이 파일은 {size}이며 인라인 표시 한도인 {cap}보다 큽니다. 클릭하여 다운로드한 후 Excel에서 여세요.",
                     "download": "XLSX 다운로드",
@@ -10495,6 +10498,7 @@
                     "loading": "인용 불러오는 중…",
                     "missing": "이 지식 베이스에서 인용 \"{raw}\"을(를) 찾을 수 없습니다.",
                     "error": "인용을 확인하지 못했습니다({error}).",
+                    "errorWithoutReason": "인용을 확인하지 못했습니다.",
                     "open": "문서 열기",
                     "citedLabel": "인용:"
                 },
@@ -10754,8 +10758,11 @@
                         "placeholder": "이 문서에 대한 커밋이 아직 없습니다.",
                         "placeholderDescription": "다음 편집이 반영되면 Git 미러 백그라운드 작업이 이 목록을 채웁니다. 이 상태가 계속되면 백엔드 엔드포인트가 아직 배포 중일 수 있습니다. 후속 조치는 EW-732에서 확인하세요.",
                         "restore": "복원",
+                        "restoreQuestion": "현재 텍스트를 이 버전으로 바꿀까요? 아직 이 목록에 없는 텍스트는 사라집니다.",
                         "restored": "복원됨",
+                        "restoredNote": "이제 문서에 이 버전의 텍스트가 들어 있습니다.",
                         "failed": "복원 실패",
+                        "loadFailed": "기록을 불러오지 못했습니다. 이 창을 닫았다가 다시 열어 재시도하세요.",
                         "close": "닫기"
                     }
                 },
@@ -14306,6 +14313,8 @@
             "resetToDefaults": "기본값으로 재설정",
             "resetConfirm": "이 작업은 모든 Work별 재정의를 지웁니다. 설정은 사용자 수준 값으로 되돌아갑니다.",
             "resetSuccess": "설정이 기본값으로 재설정되었습니다",
+            "resetError": "설정을 재설정하지 못했습니다. 다시 시도해 주세요.",
+            "resetCouldNotLoad": "이 서버에서 이 플러그인을 불러오지 못해 설정이 재설정되지 않았습니다. 이 설치의 운영자에게 알려 주세요.",
             "cancel": "취소",
             "clickToConfigure": "구성 클릭",
             "changeModels": "변경",

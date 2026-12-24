@@ -20,7 +20,7 @@ import { InheritedValueHint } from './InheritedValueHint';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { updateWorkPluginSettings } from '@/app/actions/plugins';
 import { RotateCcw, Save, Check } from 'lucide-react';
-import { PluginSaveError } from '@/lib/plugin-save-error';
+import { isPluginLoadFailure, PluginSaveError } from '@/lib/plugin-save-error';
 
 interface WorkPluginSettingsModalProps {
     open: boolean;
@@ -39,6 +39,7 @@ export function WorkPluginSettingsModal({
     const router = useRouter();
     const [showResetConfirm, setShowResetConfirm] = useState(false);
     const [isResetting, setIsResetting] = useState(false);
+    const [resetError, setResetError] = useState<string | null>(null);
     const [modifiedFields, setModifiedFields] = useState<Set<string>>(new Set());
     const inheritedSettings = plugin.resolvedSettings || plugin.settings;
     const workSettings = useMemo(() => plugin.workSettings || {}, [plugin.workSettings]);
@@ -119,7 +120,13 @@ export function WorkPluginSettingsModal({
         // We rely on saveSuccess being set after a successful save
     };
 
+    const handleOpenChange = (isOpen: boolean) => {
+        if (!isOpen) setResetError(null);
+        onOpenChange(isOpen);
+    };
+
     const handleReset = async () => {
+        setResetError(null);
         const settingsToReset: Record<string, null> = {};
         const secretSettingsToReset: Record<string, null> = {};
 
@@ -152,26 +159,35 @@ export function WorkPluginSettingsModal({
                         ? secretSettingsToReset
                         : undefined,
             });
-            if (result.success) {
-                router.refresh();
-                setShowResetConfirm(false);
-                onOpenChange(false);
-            } else {
-                console.error('Failed to reset settings:', result.error);
+            if (!result.success) {
+                throw new PluginSaveError(result);
             }
+            router.refresh();
+            setShowResetConfirm(false);
+            onOpenChange(false);
         } catch (error) {
             console.error('Failed to reset settings:', error);
+            if (isPluginLoadFailure(error)) {
+                setResetError(t('resetCouldNotLoad'));
+                return;
+            }
+            setResetError(t('resetError'));
         } finally {
             setIsResetting(false);
         }
     };
 
+    const handleCancelReset = () => {
+        setResetError(null);
+        setShowResetConfirm(false);
+    };
+
     const hasWorkOverrides = Object.keys(workSettings).length > 0;
 
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
+        <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogContent className="max-w-xl">
-                <DialogClose onClose={() => onOpenChange(false)} />
+                <DialogClose onClose={() => handleOpenChange(false)} />
                 <DialogHeader>
                     <div className="flex items-center gap-3">
                         <PluginIcon icon={plugin.icon} name={plugin.name} size={40} />
@@ -227,11 +243,16 @@ export function WorkPluginSettingsModal({
                         <p className="text-sm text-text dark:text-text-dark mb-2">
                             {t('resetConfirm')}
                         </p>
+                        {resetError && (
+                            <p role="alert" className="text-sm text-danger mb-2">
+                                {resetError}
+                            </p>
+                        )}
                         <div className="flex gap-2">
                             <Button
                                 size="sm"
                                 variant="ghost"
-                                onClick={() => setShowResetConfirm(false)}
+                                onClick={handleCancelReset}
                                 disabled={isResetting}
                             >
                                 {t('cancel')}
@@ -269,7 +290,7 @@ export function WorkPluginSettingsModal({
                                 {saveMessage || t('saved')}
                             </span>
                         )}
-                        <Button variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
+                        <Button variant="ghost" size="sm" onClick={() => handleOpenChange(false)}>
                             {t('cancel')}
                         </Button>
                         <Button

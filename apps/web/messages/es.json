@@ -2540,7 +2540,8 @@
                     "saved": "Nivel de acceso para {provider} guardado",
                     "appliesNext": "Los cambios se aplican en la próxima llamada a herramienta de este agente. No se reinicia nada.",
                     "blockedByExistingRule": "Bloqueado por una regla existente: {rules}. Los niveles de acceso nunca eliminan una regla añadida a este agente. Vuelve a activar la herramienta para usar este nivel."
-                }
+                },
+                "savedNotShown": "El cambio está guardado, pero no se pudo cargar la lista. Recarga la página para verlo."
             },
             "messageAgent": "Escribir a {agent}",
             "subTabsLabel": "Secciones de Agentes",
@@ -10674,6 +10675,7 @@
                     "label": "Visor de DOCX",
                     "loading": "Renderizando documento de Word…",
                     "renderFailed": "No se pudo mostrar la vista previa de este DOCX ({error}).",
+                    "renderFailedWithoutReason": "No se pudo mostrar la vista previa de este DOCX.",
                     "tooLargeTitle": "DOCX demasiado grande para la vista previa",
                     "tooLargeBody": "Este archivo ocupa {size}, por encima del límite de vista previa de {cap}. Haz clic para descargarlo y abrirlo en Word.",
                     "download": "Descargar DOCX"
@@ -10682,6 +10684,7 @@
                     "label": "Visor de hojas de cálculo",
                     "loading": "Renderizando hoja de cálculo…",
                     "renderFailed": "No se pudo mostrar la vista previa de este XLSX ({error}).",
+                    "renderFailedWithoutReason": "No se pudo mostrar la vista previa de este XLSX.",
                     "tooLargeTitle": "Hoja de cálculo demasiado grande para la vista previa",
                     "tooLargeBody": "Este archivo ocupa {size}, por encima del límite de vista previa de {cap}. Haz clic para descargarlo y abrirlo en Excel.",
                     "download": "Descargar XLSX",
@@ -10736,6 +10739,7 @@
                     "loading": "Cargando la cita…",
                     "missing": "No se encontró la cita «{raw}» en esta base de conocimiento.",
                     "error": "No se pudo resolver la cita ({error}).",
+                    "errorWithoutReason": "No se pudo resolver la cita.",
                     "open": "Abrir documento",
                     "citedLabel": "Citado:"
                 },
@@ -10995,8 +10999,11 @@
                         "placeholder": "Aún no hay commits para este documento.",
                         "placeholderDescription": "El proceso en segundo plano de réplica en Git completará esta lista tras la próxima edición. Si esto persiste, puede que el endpoint del backend aún se esté desplegando: el seguimiento está en EW-732.",
                         "restore": "Restaurar",
+                        "restoreQuestion": "¿Reemplazar el texto actual por esta versión? El texto que aún no esté en esta lista se perderá.",
                         "restored": "Restaurado",
+                        "restoredNote": "El documento tiene ahora el texto de esta versión.",
                         "failed": "Error al restaurar",
+                        "loadFailed": "No se pudo cargar el historial. Cierra esta ventana y vuelve a abrirla para intentarlo de nuevo.",
                         "close": "Cerrar"
                     }
                 },
@@ -14546,6 +14553,8 @@
             "resetToDefaults": "Restablecer valores predeterminados",
             "resetConfirm": "Esto eliminará todas las anulaciones específicas del Work. La configuración volverá a tus valores a nivel de usuario.",
             "resetSuccess": "Configuración restablecida a predeterminados",
+            "resetError": "No se pudo restablecer la configuración. Inténtalo de nuevo.",
+            "resetCouldNotLoad": "No se restableció la configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "cancel": "Cancelar",
             "clickToConfigure": "Haz clic para configurar",
             "changeModels": "Cambio",

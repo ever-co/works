@@ -2509,7 +2509,8 @@
                     "saved": "{provider} 的访问级别已保存",
                     "appliesNext": "更改将在此智能体下次调用工具时生效，不会重启任何内容。",
                     "blockedByExistingRule": "被现有规则阻止：{rules}。访问级别绝不会移除在此智能体上添加的规则。要使用此级别，请重新开启该工具。"
-                }
+                },
+                "savedNotShown": "更改已保存，但无法加载列表。请刷新页面查看。"
             },
             "messageAgent": "给 {agent} 发消息",
             "subTabsLabel": "智能体分区",
@@ -10433,6 +10434,7 @@
                     "label": "DOCX 查看器",
                     "loading": "正在渲染 Word 文档…",
                     "renderFailed": "无法内嵌渲染此 DOCX（{error}）。",
+                    "renderFailedWithoutReason": "无法内嵌渲染此 DOCX。",
                     "tooLargeTitle": "DOCX 过大，无法内嵌预览",
                     "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Word 中打开。",
                     "download": "下载 DOCX"
@@ -10441,6 +10443,7 @@
                     "label": "电子表格查看器",
                     "loading": "正在渲染电子表格…",
                     "renderFailed": "无法内嵌渲染此 XLSX（{error}）。",
+                    "renderFailedWithoutReason": "无法内嵌渲染此 XLSX。",
                     "tooLargeTitle": "电子表格过大，无法内嵌预览",
                     "tooLargeBody": "此文件大小为 {size}，超过了 {cap} 的内嵌显示上限。点击下载后在 Excel 中打开。",
                     "download": "下载 XLSX",
@@ -10495,6 +10498,7 @@
                     "loading": "正在加载引用…",
                     "missing": "在此知识库中找不到引用“{raw}”。",
                     "error": "无法解析引用（{error}）。",
+                    "errorWithoutReason": "无法解析引用。",
                     "open": "打开文档",
                     "citedLabel": "引用："
                 },
@@ -10754,8 +10758,11 @@
                         "placeholder": "此文档还没有提交。",
                         "placeholderDescription": "下一次编辑生效后，Git 镜像后台任务会填充此列表。如果一直如此，可能是后端接口仍在发布中，后续进展请关注 EW-732。",
                         "restore": "恢复",
+                        "restoreQuestion": "要用此版本替换当前文本吗？尚未出现在此列表中的文本将会丢失。",
                         "restored": "已恢复",
+                        "restoredNote": "文档现在是此版本的文本。",
                         "failed": "恢复失败",
+                        "loadFailed": "无法加载历史记录。请关闭此窗口并重新打开以重试。",
                         "close": "关闭"
                     }
                 },
@@ -14306,6 +14313,8 @@
             "resetToDefaults": "重置为默认值",
             "resetConfirm": "这将清除所有 Work 特定覆盖。设置将回退到用户级值。",
             "resetSuccess": "设置已重置为默认值",
+            "resetError": "无法重置设置。请重试。",
+            "resetCouldNotLoad": "由于无法在此服务器上加载此插件，设置未重置。请告知此安装的运维人员。",
             "cancel": "取消",
             "clickToConfigure": "点击配置",
             "changeModels": "更改",
