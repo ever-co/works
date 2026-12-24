@@ -8039,7 +8039,7 @@
                         "notConfigured": "non configurata"
                     },
                     "providers": {
-                        "title": "Provider attivi per prossima esecuzione",
+                        "title": "Provider attivi per la prossima esecuzione",
                         "sessionBudget": "Budget per sessione: {amount}"
                     },
                     "billing": {
