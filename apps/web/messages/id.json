@@ -3054,6 +3054,8 @@
                 "extraRepos": "Juga di",
                 "extraReposUpdateError": "Gagal memperbarui repositori tambahan",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Akun yang dihapus",
+                "deletedAgentAuthor": "Agen yang dihapus",
                 "postFailed": "Pesan tidak dapat dikirim. Coba lagi."
             },
             "recurring": {

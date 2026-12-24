@@ -3054,6 +3054,8 @@
                 "extraRepos": "추가 저장소",
                 "extraReposUpdateError": "추가 저장소를 업데이트하지 못했습니다",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "삭제된 계정",
+                "deletedAgentAuthor": "삭제된 에이전트",
                 "postFailed": "메시지를 보내지 못했습니다. 다시 시도하세요."
             },
             "recurring": {

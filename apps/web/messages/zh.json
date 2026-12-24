@@ -3054,6 +3054,8 @@
                 "extraRepos": "附加仓库",
                 "extraReposUpdateError": "更新附加仓库失败",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "已删除的账户",
+                "deletedAgentAuthor": "已删除的智能体",
                 "postFailed": "无法发送消息，请重试。"
             },
             "recurring": {

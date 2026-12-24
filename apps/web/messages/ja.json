@@ -3054,6 +3054,8 @@
                 "extraRepos": "追加のリポジトリ",
                 "extraReposUpdateError": "追加のリポジトリを更新できませんでした",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "削除されたアカウント",
+                "deletedAgentAuthor": "削除されたエージェント",
                 "postFailed": "メッセージを送信できませんでした。もう一度お試しください。"
             },
             "recurring": {

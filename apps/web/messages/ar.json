@@ -3085,6 +3085,8 @@
                 "extraRepos": "أيضًا في",
                 "extraReposUpdateError": "فشل تحديث المستودعات الإضافية",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "حساب محذوف",
+                "deletedAgentAuthor": "وكيل محذوف",
                 "postFailed": "تعذّر إرسال الرسالة. حاول مرة أخرى."
             },
             "recurring": {

@@ -3085,6 +3085,8 @@
                 "extraRepos": "גם במאגרים",
                 "extraReposUpdateError": "עדכון המאגרים הנוספים נכשל",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "חשבון שנמחק",
+                "deletedAgentAuthor": "סוכן שנמחק",
                 "postFailed": "לא ניתן לשלוח את ההודעה. נסה שוב."
             },
             "recurring": {

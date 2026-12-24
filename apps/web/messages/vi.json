@@ -3054,6 +3054,8 @@
                 "extraRepos": "Kho lưu trữ bổ sung",
                 "extraReposUpdateError": "Không thể cập nhật các kho lưu trữ bổ sung",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Tài khoản đã bị xóa",
+                "deletedAgentAuthor": "Agent đã bị xóa",
                 "postFailed": "Không thể gửi tin nhắn, hãy thử lại."
             },
             "recurring": {

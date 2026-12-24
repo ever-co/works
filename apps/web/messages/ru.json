@@ -3054,6 +3054,8 @@
                 "extraRepos": "Также в",
                 "extraReposUpdateError": "Не удалось обновить дополнительные репозитории",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Удалённый аккаунт",
+                "deletedAgentAuthor": "Удалённый агент",
                 "postFailed": "Не удалось отправить сообщение. Попробуйте снова."
             },
             "recurring": {

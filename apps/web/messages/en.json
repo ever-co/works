@@ -3308,6 +3308,8 @@
                 "extraRepos": "Also in",
                 "extraReposUpdateError": "Failed to update the extra repositories",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Deleted account",
+                "deletedAgentAuthor": "Deleted Agent",
                 "postFailed": "The message could not be sent. Try again."
             },
             "recurring": {

@@ -3085,6 +3085,8 @@
                 "extraRepos": "También en",
                 "extraReposUpdateError": "No se pudieron actualizar los repositorios adicionales",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Cuenta eliminada",
+                "deletedAgentAuthor": "Agente eliminado",
                 "postFailed": "No se pudo enviar el mensaje. Inténtalo de nuevo."
             },
             "recurring": {

@@ -3054,6 +3054,8 @@
                 "extraRepos": "Także w",
                 "extraReposUpdateError": "Nie udało się zaktualizować dodatkowych repozytoriów",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Usunięte konto",
+                "deletedAgentAuthor": "Usunięty agent",
                 "postFailed": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
             },
             "recurring": {

@@ -3054,6 +3054,8 @@
                 "extraRepos": "Ayrıca şurada",
                 "extraReposUpdateError": "Ek depolar güncellenemedi",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Silinmiş hesap",
+                "deletedAgentAuthor": "Silinmiş ajan",
                 "postFailed": "Mesaj gönderilemedi. Tekrar deneyin."
             },
             "recurring": {

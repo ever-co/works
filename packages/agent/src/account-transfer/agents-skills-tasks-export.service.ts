@@ -14,7 +14,7 @@ import {
     TaskApproverRepository,
     TaskChatMessageRepository,
 } from '../database/repositories/task-side.repositories';
-import { ChatAuthorNames } from '../tasks-domain/task-chat-author-names';
+import { ChatAuthorNames, chatAuthorNamesFrom } from '../tasks-domain/task-chat-author-names';
 import { ExportUnreadParts } from './export-unread-parts';
 import {
     type AccountExportV2Tail,
@@ -195,7 +195,7 @@ export class AgentsSkillsTasksExportService {
         const idToSlug = new Map<string, string>();
         for (const t of rows) idToSlug.set(t.id, t.slug);
 
-        const authorNames = this.chatAuthorNames();
+        const authorNames = chatAuthorNamesFrom(this.users, this.agents);
         const out: ExportedTask[] = [];
         for (const task of rows) {
             const owner = `Task ${task.slug}`;
@@ -292,20 +292,6 @@ export class AgentsSkillsTasksExportService {
             'the number of older chat messages it left out',
         );
         return { messages, leftOut: Math.max(0, total - messages.length) };
-    }
-
-    /** The names of chat authors for one export, each author read once. */
-    private chatAuthorNames(): ChatAuthorNames {
-        const users = this.users;
-        return new ChatAuthorNames({
-            findUser: async (id) => {
-                if (!users) {
-                    return null;
-                }
-                return users.findById(id);
-            },
-            findAgent: (id) => this.agents.findById(id),
-        });
     }
 }
 

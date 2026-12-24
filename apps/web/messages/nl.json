@@ -3054,6 +3054,8 @@
                 "extraRepos": "Ook in",
                 "extraReposUpdateError": "Bijwerken van de extra repositories mislukt",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Verwijderd account",
+                "deletedAgentAuthor": "Verwijderde agent",
                 "postFailed": "Het bericht kon niet worden verzonden. Probeer het opnieuw."
             },
             "recurring": {

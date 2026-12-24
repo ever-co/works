@@ -3054,6 +3054,8 @@
                 "extraRepos": "Також у",
                 "extraReposUpdateError": "Не вдалося оновити додаткові репозиторії",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Видалений обліковий запис",
+                "deletedAgentAuthor": "Видалений агент",
                 "postFailed": "Не вдалося надіслати повідомлення. Спробуйте ще раз."
             },
             "recurring": {

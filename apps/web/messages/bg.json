@@ -3085,6 +3085,8 @@
                 "extraRepos": "Също в",
                 "extraReposUpdateError": "Неуспешно обновяване на допълнителните хранилища",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Изтрит акаунт",
+                "deletedAgentAuthor": "Изтрит агент",
                 "postFailed": "Съобщението не можа да бъде изпратено. Опитайте отново."
             },
             "recurring": {

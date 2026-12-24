@@ -3085,6 +3085,8 @@
                 "extraRepos": "Également dans",
                 "extraReposUpdateError": "Échec de la mise à jour des dépôts supplémentaires",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Compte supprimé",
+                "deletedAgentAuthor": "Agent supprimé",
                 "postFailed": "Impossible d’envoyer le message. Réessayez."
             },
             "recurring": {

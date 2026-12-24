@@ -3054,6 +3054,8 @@
                 "extraRepos": "คลังข้อมูลเพิ่มเติม",
                 "extraReposUpdateError": "อัปเดตคลังข้อมูลเพิ่มเติมไม่สำเร็จ",
                 "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "บัญชีที่ถูกลบ",
+                "deletedAgentAuthor": "เอเจนต์ที่ถูกลบ",
                 "postFailed": "ส่งข้อความไม่สำเร็จ ลองอีกครั้ง"
             },
             "recurring": {
