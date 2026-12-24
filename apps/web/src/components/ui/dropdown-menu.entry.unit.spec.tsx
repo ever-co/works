@@ -38,6 +38,17 @@ describe('DropdownMenuItem', () => {
         expect(entry).toHaveClass('text-start');
     });
 
+    // A long text would squeeze the icon and so start further out than the texts of the other entries.
+    it('keeps the icon at its size beside a long text', async () => {
+        const entry = await openMenuWith(
+            <DropdownMenuItem>
+                <svg />
+                Quelle erneut prüfen
+            </DropdownMenuItem>,
+        );
+        expect(entry).toHaveClass('[&>svg]:shrink-0');
+    });
+
     it('lets an entry choose another side', async () => {
         const entry = await openMenuWith(
             <DropdownMenuItem className="text-center">Mehr</DropdownMenuItem>,
