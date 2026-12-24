@@ -74,7 +74,7 @@ export function AppBlueprintUpgradeDialog({
                                   })}
                         </DialogDescription>
                     </DialogHeader>
-                    <ul className="list-disc space-y-1 pl-5 text-sm text-text dark:text-text-dark">
+                    <ul className="list-disc space-y-1 ps-5 text-sm text-text dark:text-text-dark">
                         <li>{t('pointPullRequest')}</li>
                         <li>{t('pointKept')}</li>
                         <li>{t('pointMerge')}</li>

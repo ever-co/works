@@ -170,12 +170,12 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                                 <div className="min-w-0">
                                     <p className="font-medium">
                                         {!status.required && (
-                                            <span className="mr-1 text-xs font-normal text-text-muted">
+                                            <span className="me-1 text-xs font-normal text-text-muted">
                                                 {t('detail.optional')}:
                                             </span>
                                         )}
                                         {categoryName(status.capability)}
-                                        <span className="ml-2 text-xs font-normal text-text-muted">
+                                        <span className="ms-2 text-xs font-normal text-text-muted">
                                             {status.satisfiedBy
                                                 ? t('detail.providedBy', {
                                                       name: status.satisfiedBy.name,
@@ -237,7 +237,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                                         {step.requiresApproval && (
                                             <span
                                                 data-testid="step-asks-you"
-                                                className="ml-2 inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning"
+                                                className="ms-2 inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning"
                                             >
                                                 <Flag className="h-3 w-3" aria-hidden="true" />
                                                 {t('detail.asksYouFlag')}

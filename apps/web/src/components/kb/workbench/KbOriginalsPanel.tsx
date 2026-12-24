@@ -174,7 +174,7 @@ function StatusChip({ status, label }: { status: Status; label: string }) {
                 : 'bg-card-hover text-text-muted dark:bg-card-primary-dark/40 dark:text-text-muted-dark/70';
     return (
         <span
-            className={cn('ml-auto shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium', tone)}
+            className={cn('ms-auto shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium', tone)}
         >
             {label}
         </span>

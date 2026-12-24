@@ -324,6 +324,24 @@ describe('KbDocumentContextMenu', () => {
         });
     });
 
+    it("shows the page's own text when the browser refuses to copy", async () => {
+        render(
+            <KbDocumentContextMenu
+                renameEnabled
+                workId="work-1"
+                document={doc()}
+                clipboardWrite={() => Promise.reject(new Error('Write permission denied.'))}
+            >
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-copy-path'));
+        expect((await screen.findByTestId('kb-workbench-context-menu-error')).textContent).toBe(
+            'copyFailed',
+        );
+    });
+
     it('copies a wikilink to the clipboard', async () => {
         const writes: string[] = [];
         render(
@@ -641,6 +659,24 @@ describe('KbDocumentContextMenu', () => {
     // never returns a result. Each of these asserts the same two things the
     // Restore fix pinned: the failure is named, and the control it came from
     // is usable again instead of stuck behind `pending`.
+
+    it.each([
+        ['is refused', () => Promise.resolve(new Response('{}', { status: 500 }))],
+        ['never arrives', () => Promise.reject(new TypeError('Failed to fetch'))],
+    ])('says that the document could not be duplicated when the request %s', async (_, answer) => {
+        vi.spyOn(globalThis, 'fetch').mockImplementationOnce(answer);
+        render(
+            <KbDocumentContextMenu renameEnabled workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-duplicate'));
+
+        expect((await screen.findByTestId('kb-workbench-context-menu-error')).textContent).toBe(
+            'duplicateFailed',
+        );
+    });
 
     it('reports an archive whose server action rejects, and leaves the menu usable', async () => {
         updateActionMock.mockRejectedValueOnce(new Error('connection lost'));

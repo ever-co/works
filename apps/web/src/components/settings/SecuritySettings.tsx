@@ -100,7 +100,7 @@ export function SecuritySettings({ user, everId }: SecuritySettingsProps) {
                     </h3>
                 </div>
 
-                <div className="space-y-4 pl-7">
+                <div className="space-y-4 ps-7">
                     {/* Current Password */}
                     <div className="relative">
                         <Input

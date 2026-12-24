@@ -111,6 +111,27 @@ describe('NotificationChannelsSettings', () => {
         expect(actions.createNotificationChannel).not.toHaveBeenCalled();
     });
 
+    it.each([
+        ['ar', 'قنوات الإشعارات'],
+        ['ja', '通知チャンネル'],
+    ])('names the page in %s', (locale, title) => {
+        renderPage(locale);
+        expect(screen.getByRole('heading', { name: title })).toBeVisible();
+    });
+
+    it('shows a technical example or value from left to right in every language', () => {
+        const dialog = openGermanDialog();
+        const provider = within(dialog).getByLabelText('Anbieter');
+        fireEvent.change(provider, { target: { value: 'whatsapp-channel' } });
+        expect(within(dialog).getByPlaceholderText('+15551234567')).toHaveAttribute('dir', 'ltr');
+
+        fireEvent.change(provider, { target: { value: 'telegram-channel' } });
+        const chatId = within(dialog).getByPlaceholderText('@kanal oder numerische ID');
+        expect(chatId).not.toHaveAttribute('dir');
+        fireEvent.change(chatId, { target: { value: '@team' } });
+        expect(chatId).toHaveAttribute('dir', 'ltr');
+    });
+
     it('sends the same provider details in every language', async () => {
         actions.createNotificationChannel.mockResolvedValue({
             success: true,

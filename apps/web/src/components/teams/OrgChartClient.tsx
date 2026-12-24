@@ -388,7 +388,7 @@ export function OrgChartClient({ payload }: OrgChartClientProps) {
             onPointerUp={handlePointerEnd}
             onPointerCancel={handlePointerEnd}
         >
-            <div className="absolute right-3 top-3 z-10 flex gap-1.5">
+            <div className="absolute end-3 top-3 z-10 flex gap-1.5">
                 <button
                     type="button"
                     data-testid="org-chart-zoom-in"

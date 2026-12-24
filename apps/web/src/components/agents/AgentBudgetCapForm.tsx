@@ -1,19 +1,16 @@
 'use client';
 
 import { useState, type Dispatch } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { setAgentBudgetCapAction } from '@/app/actions/agents';
+import { AmountChoice } from '@/components/ui/amount-choice';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { AgentBudgetSnapshot } from '@/lib/api/agents';
-import {
-    capCentsToInput,
-    capInputToCents,
-    hasSign,
-    isNegativeInput,
-    isSignKey,
-} from './agent-budget-cap';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
+import { moneyDraftText } from '@/lib/utils/typed-money';
+import { capInputToCents, hasSign, isNegativeInput, isSignKey } from './agent-budget-cap';
 
 interface Props {
     agentId: string;
@@ -26,7 +23,12 @@ type SuccessKey = 'capSaved' | 'capRemoved';
 /** Sets or removes the Agent's spending cap (`PUT /agents/:id/budget`) on the Budgets tab. */
 export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
     const t = useTranslations('dashboard.agentsPage.budgets');
-    const [capInput, setCapInput] = useState(() => capCentsToInput(snapshot.capCents));
+    const locale = useLocale();
+    const cap = useMoneyDraft(capInputToCents, {
+        currency: snapshot.currency,
+        initialCents: snapshot.capCents,
+        minCents: 0,
+    });
     const [error, setError] = useState<string | null>(null);
     const [saving, setSaving] = useState(false);
     const hasCap = snapshot.capCents !== null;
@@ -40,7 +42,7 @@ export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
                 toast.error(result.message || t('capSaveFailed'));
                 return;
             }
-            setCapInput(capCentsToInput(result.budget.capCents));
+            cap.changeCents(result.budget.capCents);
             onSaved(result.budget);
             toast.success(t(successKey));
         } catch {
@@ -52,12 +54,18 @@ export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
 
     const handleSave = () => {
         setError(null);
-        const capCents = capInputToCents(capInput);
-        if (capCents === null) {
+        const typed = cap.readDraft();
+        if (typed.kind === 'unclear') return;
+        if (typed.kind !== 'amount') {
             setError(t('capInvalid'));
             return;
         }
-        void submit(capCents, 'capSaved');
+        void submit(typed.cents, 'capSaved');
+    };
+
+    const chooseAmount = (cents: number) => {
+        cap.changeCents(cents);
+        void submit(cents, 'capSaved');
     };
 
     const handleRemove = () => {
@@ -72,16 +80,16 @@ export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
                     <Input
                         label={t('capLabel', { interval, currency: snapshot.currency })}
                         variant="form"
-                        type="number"
-                        min={0}
-                        step="0.01"
-                        inputMode="decimal"
-                        placeholder="50.00"
-                        value={capInput}
+                        {...cap.field}
+                        onStep={cap.step}
+                        className="rtl:pr-4 rtl:pl-8 rtl:text-right"
+                        placeholder={moneyDraftText(5000, locale)}
                         onKeyDown={(event) => {
                             if (isSignKey(event.key)) {
                                 event.preventDefault();
+                                return;
                             }
+                            cap.field.onKeyDown(event);
                         }}
                         onPaste={(event) => {
                             if (hasSign(event.clipboardData.getData('text'))) {
@@ -93,7 +101,7 @@ export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
                             if (isNegativeInput(value)) {
                                 return;
                             }
-                            setCapInput(value);
+                            cap.changeDraft(value);
                         }}
                         disabled={saving}
                         aria-invalid={error !== null}
@@ -120,6 +128,12 @@ export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
                     </Button>
                 )}
             </div>
+            <AmountChoice
+                choices={cap.choices}
+                currency={snapshot.currency}
+                disabled={saving}
+                onChoose={chooseAmount}
+            />
             {error && (
                 <p role="alert" className="text-xs text-danger">
                     {error}

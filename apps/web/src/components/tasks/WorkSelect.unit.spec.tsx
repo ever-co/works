@@ -1,6 +1,9 @@
+import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
 import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 /**
  * The Work picker's `ownedOnly` mode (review of #3164): the Task and Goal APIs file only on a
@@ -63,15 +66,27 @@ function sharedRows(count: number, from = 0): Row[] {
     }));
 }
 
-function renderPicker(props: Partial<React.ComponentProps<typeof WorkSelect>> = {}) {
+/** The picker inside the texts of a language, English unless another one is named. */
+function withTexts(children: ReactNode, locale = 'en') {
+    return (
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
+            {children}
+        </NextIntlClientProvider>
+    );
+}
+
+function renderPicker(props: Partial<React.ComponentProps<typeof WorkSelect>> = {}, locale = 'en') {
     return render(
-        <WorkSelect
-            value=""
-            onValueChange={vi.fn()}
-            noneLabel="No Work"
-            testId="picker"
-            {...props}
-        />,
+        withTexts(
+            <WorkSelect
+                value=""
+                onValueChange={vi.fn()}
+                noneLabel="No Work"
+                testId="picker"
+                {...props}
+            />,
+            locale,
+        ),
     );
 }
 
@@ -171,6 +186,17 @@ describe('WorkSelect — ownedOnly', () => {
         getWorks.mockRejectedValueOnce(hiddenServerError());
         renderPicker();
         await offered();
-        expect(screen.getByRole('alert')).toHaveTextContent(/^Failed to load Works\.$/);
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            /^This list could not be loaded\. Please try again\.$/,
+        );
+    });
+
+    it('says in German that the list could not be loaded', async () => {
+        getWorks.mockResolvedValueOnce({ success: false, works: [], total: 0 });
+        renderPicker({}, 'de');
+        await offered();
+        expect(screen.getByRole('alert')).toHaveTextContent(
+            /^Diese Liste konnte nicht geladen werden\. Bitte versuchen Sie es erneut\.$/,
+        );
     });
 });

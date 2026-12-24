@@ -2245,7 +2245,7 @@
                 "capHint": "Läufe, die starten, nachdem die Ausgaben dieses Agenten das Limit erreicht haben, werden bis zum Beginn des nächsten Zeitraums gestoppt.",
                 "saveCap": "Limit speichern",
                 "removeCap": "Limit entfernen",
-                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
+                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50,00.",
                 "capSaved": "Ausgabenlimit gespeichert",
                 "capRemoved": "Ausgabenlimit entfernt",
                 "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuchen Sie es erneut.",
@@ -3084,7 +3084,8 @@
                 "openAgent": "Diesen Agent öffnen",
                 "extraRepos": "Auch in",
                 "extraReposUpdateError": "Die zusätzlichen Repositorys konnten nicht aktualisiert werden",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
             },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
@@ -5736,7 +5737,8 @@
                     "tasks": "Aufgaben",
                     "taskChat": "Chatverläufe der Aufgaben",
                     "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen.",
-                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports."
+                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports.",
+                    "knowledgeBaseSyncNote": "Dokumente der Wissensdatenbank sind nicht Teil der Synchronisation."
                 },
                 "exportButton": "Daten exportieren",
                 "exporting": "Exportiere…",
@@ -5761,6 +5763,8 @@
                     "agents": "Agenten",
                     "skills": "Fähigkeiten",
                     "tasks": "Aufgaben",
+                    "willBeSkipped": "{count, plural, one {# wird übersprungen} other {# werden übersprungen}}",
+                    "skippedReason": "Ein Agent oder eine Fähigkeit wird übersprungen, wenn Ihr Konto den Kurznamen bereits verwendet. Eine Fähigkeit, die nur zu einem Teil des Kontos gehörte, etwa zu einem Work, wird ebenfalls übersprungen.",
                     "version": "Formatversion",
                     "missingPlugins": "Diese Plugins sind nicht installiert und werden übersprungen",
                     "conflicts": "Slug-Konflikte",
@@ -5776,6 +5780,7 @@
                     "importSuccess": "Daten erfolgreich importiert",
                     "importFailed": "Import mit Fehlern abgeschlossen",
                     "importError": "Fehler beim Importieren der Daten",
+                    "applyUnanswered": "Vom Server kam keine Antwort. Der Import läuft möglicherweise noch: Prüfen Sie Ihre Works und Aufgaben, bevor Sie diese Datei erneut importieren.",
                     "cancel": "Abbrechen",
                     "done": "Fertig",
                     "validationErrors": "Validierungsfehler",
@@ -7892,7 +7897,16 @@
                 "warningsTitle": "Mit Warnungen abgeschlossen",
                 "viewDetails": "Generierungsdetails anzeigen",
                 "syncErrorLabel": "Synchronisierungsfehler",
-                "syncErrorTitle": "Konfigurationssynchronisierung fehlgeschlagen"
+                "syncErrorTitle": "Konfigurationssynchronisierung fehlgeschlagen",
+                "actions": {
+                    "configureAi": "KI-Anbieter einrichten",
+                    "connectGithub": "GitHub verbinden",
+                    "updateGit": "Git-Einstellungen ändern",
+                    "viewBudgets": "Nutzung und Budgets ansehen",
+                    "openPlugins": "Zu den Plugins"
+                },
+                "copy": "Fehler kopieren",
+                "copied": "Kopiert!"
             }
         },
         "workList": {
@@ -9046,6 +9060,14 @@
                         "rowErrors": "Fehler pro Zeile",
                         "rowError": "<strong>Zeile {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exportieren",
+                    "exporting": "Wird exportiert…",
+                    "downloadingCsv": "CSV wird heruntergeladen…",
+                    "downloadingExcel": "Excel wird heruntergeladen…",
+                    "failed": "Export fehlgeschlagen",
+                    "failedWith": "Export fehlgeschlagen: {reason}"
                 }
             },
             "generator": {
@@ -10247,8 +10269,42 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Deploy-Status wird geladen...",
-                    "openWebsite": "Website öffnen"
+                    "loadingStatus": "Bereitstellungsstatus wird geladen...",
+                    "openWebsite": "Website öffnen",
+                    "states": {
+                        "initializing": {
+                            "title": "Bereitstellung wird vorbereitet",
+                            "message": "Die Umgebung für die Bereitstellung wird eingerichtet."
+                        },
+                        "queued": {
+                            "title": "In der Warteschlange",
+                            "message": "Es wird darauf gewartet, dass der Workflow für die Bereitstellung startet."
+                        },
+                        "building": {
+                            "title": "Wird gebaut",
+                            "message": "Das Container-Image wird gebaut und in die Registry hochgeladen."
+                        },
+                        "ready": {
+                            "title": "Erfolgreich bereitgestellt",
+                            "message": "Ihre Website ist online."
+                        },
+                        "error": {
+                            "title": "Bereitstellung fehlgeschlagen",
+                            "message": "Der Workflow für die Bereitstellung wurde mit einem Fehler beendet. Einzelheiten finden Sie in den Protokollen von GitHub Actions im Repository der Website."
+                        },
+                        "canceled": {
+                            "title": "Bereitstellung abgebrochen",
+                            "message": "Die Bereitstellung wurde abgebrochen."
+                        },
+                        "timeout": {
+                            "title": "Zeitüberschreitung bei der Bereitstellung",
+                            "message": "Die Bereitstellung hat zu lange gedauert. Möglicherweise wird sie im Cluster noch ausgerollt."
+                        },
+                        "unknown": {
+                            "title": "Status unbekannt",
+                            "message": "Bisher keine aktuellen Bereitstellungen."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Kein Bereitstellungsanbieter",
@@ -10864,7 +10920,9 @@
                         "deleteConfirmInstruction": "Geben Sie „{name}“ zur Bestätigung ein. Dies kann nicht rückgängig gemacht werden.",
                         "deleteConfirmInput": "Dokumentname",
                         "deleteCancel": "Abbrechen",
-                        "deleteConfirm": "Löschen"
+                        "deleteConfirm": "Löschen",
+                        "duplicateFailed": "Das Dokument konnte nicht dupliziert werden. Versuchen Sie es erneut.",
+                        "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen"
                     },
                     "search": {
                         "placeholder": "Dokumente der Wissensdatenbank durchsuchen…",
@@ -12579,7 +12637,8 @@
                     "showingOrgRepos": "Zeige Repositories für {org}",
                     "errors": {
                         "fetchFailed": "Fehler beim Laden der Repositories"
-                    }
+                    },
+                    "noDescription": "Keine Beschreibung"
                 },
                 "chooseMode": {
                     "title": "Import-Methode wählen",
@@ -15930,7 +15989,12 @@
             "increment": "Erhöhen",
             "decrement": "Verringern",
             "yes": "Ja",
-            "no": "Nein"
+            "no": "Nein",
+            "listLoadFailed": "Diese Liste konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+            "noMatches": "Keine Treffer für „{query}“",
+            "nothingToChoose": "Nichts zur Auswahl vorhanden",
+            "customValue": "Eigenen Wert eingeben…",
+            "setValue": "Übernehmen"
         },
         "theme": {
             "toggle": "Theme umschalten",
@@ -16056,7 +16120,8 @@
                 "reading": "Datei wird gelesen…",
                 "truncated": "Die ersten {size} dieser Datei werden angezeigt.",
                 "unreadable": "Diese Datei konnte nicht gelesen werden."
-            }
+            },
+            "dropHint": "Dateien oder einen Ordner hier ablegen, um sie anzuhängen"
         },
         "uploadErrors": {
             "aborted": "Upload abgebrochen",
@@ -16583,6 +16648,7 @@
             "organizationHint": "Alle in der Organisation.",
             "saving": "Wird gespeichert…",
             "error": "Die Sichtbarkeit konnte nicht geändert werden.",
+            "loading": "Sichtbarkeit wird geladen…",
             "loadError": "Die Sichtbarkeit konnte nicht geladen werden."
         },
         "teams": {
@@ -17277,6 +17343,88 @@
                     "powerOff": "Ausschalten…",
                     "destroy": "Vernichten…",
                     "remove": "Entfernen…"
+                },
+                "messages": {
+                    "diskFull": "Festplatte zu {percent} voll · {free} frei",
+                    "diskFullStops": "Festplatte zu {percent} voll · {free} frei, bei {floor} hört der Node auf",
+                    "diskLeft": "Noch {free} auf der Festplatte frei",
+                    "diskLeftStops": "Noch {free} auf der Festplatte frei, bei {floor} hört der Node auf",
+                    "diskCriticalNext": "Unter seiner Untergrenze lehnt der Node neue Arbeit ab. Schaffen Sie Platz auf dem Volume mit den Arbeitsordnern.",
+                    "diskLowNext": "Weniger als ein Zehntel des Volumes mit den Arbeitsordnern ist frei.",
+                    "quarantinedNext": "Prüfen Sie auf {name}, dass dort kein früherer Job mehr läuft, und führen Sie dann aus: {command}",
+                    "upgradeRequired": "Führt ever-works-node {version} aus; diese Umgebung benötigt {minVersion} oder neuer. Nimmt bis zur Aktualisierung keine Arbeit an.",
+                    "upgradeRequiredUnknown": "Führt ein älteres ever-works-node aus, als diese Umgebung benötigt. Nimmt bis zur Aktualisierung keine Arbeit an.",
+                    "upgradeNext": "Führen Sie auf {name} {command} aus und starten Sie dann den Node-Dienst neu.",
+                    "healthOnly": "Meldet nur den Zustand. Für mehr starten Sie den Node mit {flags}.",
+                    "healthOnlyNext": "Führen Sie auf {name} zum Beispiel aus: {command}",
+                    "helperChanged": "Das Bildschirm-Hilfsprogramm hat sich seit der Genehmigung geändert",
+                    "helperChangedNext": "Bis zur erneuten Genehmigung startet nichts. Führen Sie auf {name} aus: {command}",
+                    "helperReducedTrust": "Das Bildschirm-Hilfsprogramm läuft mit eingeschränktem Vertrauen",
+                    "helperReducedTrustNext": "Es ist über seinen Hash zugelassen, nicht über eine Signatur.",
+                    "runsFailed": "{count, plural, one {Die letzte Agent-Ausführung ist fehlgeschlagen} other {Die letzten # Agent-Ausführungen sind fehlgeschlagen}}",
+                    "runsFailedAtLeast": "{count, plural, one {Mindestens die letzte Agent-Ausführung ist fehlgeschlagen} other {Mindestens die letzten # Agent-Ausführungen sind fehlgeschlagen}}",
+                    "runsFailedNext": "Der Computer konnte die letzte nicht zu Ende bringen. Die Meldung steht in seinem Job-Verlauf.",
+                    "runsFailedCause": "Die letzte konnte nicht starten: {cause}. Die vollständige Meldung steht im Job-Verlauf des Computers.",
+                    "runCauses": {
+                        "diskFull": "Die Festplatte des Computers ist voll",
+                        "network": "Das Netzwerk ist beim Abrufen des Repositorys ausgefallen",
+                        "authRefused": "Das Repository hat die Zugangsdaten abgelehnt",
+                        "refNotFound": "Den abzurufenden Branch oder Ref gibt es nicht",
+                        "timeout": "Das Abrufen des Repositorys hat zu lange gedauert",
+                        "repositoryCacheCorrupt": "Der Repository-Cache des Computers ist beschädigt oder gesperrt",
+                        "permissionDenied": "Der Computer hat das Schreiben in den Arbeitsordner verweigert"
+                    },
+                    "agentNotReady": "Kann keine Agents ausführen: {causes}",
+                    "agentCauses": {
+                        "notInstalled": "{count, plural, one {{names} ist nicht installiert} other {{names} sind nicht installiert}}",
+                        "sessionExpired": "{count, plural, one {{names} ist abgemeldet (Sitzung abgelaufen)} other {{names} sind abgemeldet (Sitzung abgelaufen)}}",
+                        "signedOut": "{count, plural, one {{names} ist abgemeldet} other {{names} sind abgemeldet}}",
+                        "accessDenied": "{count, plural, one {{names} hat keinen Zugriff (Zugriff verweigert)} other {{names} haben keinen Zugriff (Zugriff verweigert)}}",
+                        "limitReached": "{count, plural, one {{names} hat das Nutzungslimit erreicht} other {{names} haben ihr Nutzungslimit erreicht}}",
+                        "tooOld": "{count, plural, one {{names} ist zu alt für diesen Node} other {{names} sind zu alt für diesen Node}}",
+                        "unsupported": "{count, plural, one {{names} wird von dieser Node-Version nicht unterstützt} other {{names} werden von dieser Node-Version nicht unterstützt}}",
+                        "none": "Es ist keine Agent-CLI installiert",
+                        "together": "{first}; {next}"
+                    },
+                    "agentNext": {
+                        "install": "Installieren Sie eine Agent-CLI auf diesem Computer; bis dahin nimmt er keine Agent-Aufgaben an.",
+                        "signIn": "Melden Sie eine Agent-CLI auf diesem Computer wieder an oder installieren Sie eine; bis dahin nimmt er keine Agent-Aufgaben an.",
+                        "open": "Öffnen Sie diesen Computer, um zu sehen, was jede Agent-CLI braucht; bis dahin nimmt er keine Agent-Aufgaben an."
+                    },
+                    "waitingAgent": "Der Agent {agent} wartet auf Sie",
+                    "waitingProvider": "{provider} wartet auf Sie",
+                    "waitingSession": "Eine Sitzung wartet auf Sie",
+                    "waitingAsks": "{waiting} · „{prompt}“",
+                    "sessionsEnded": "{count, plural, one {Neu gestartet, # Sitzung endete ohne Ergebnis} other {Neu gestartet, # Sitzungen endeten ohne Ergebnis}}",
+                    "sessionsEndedNext": "Ihre letzten Bildschirme bleiben auf der Seite des Computers unter „{tab}“ erhalten.",
+                    "scheduleMissed": "Der Zeitplan „{schedule}“ lief nicht: Der Computer war länger als die Übergangsfrist im Ruhezustand",
+                    "scheduleMissedUnnamed": "Ein Zeitplan lief nicht: Der Computer war länger als die Übergangsfrist im Ruhezustand",
+                    "scheduleFailed": "{count, plural, one {Der Zeitplan „{schedule}“ ist # Mal fehlgeschlagen} other {Der Zeitplan „{schedule}“ ist # Mal in Folge fehlgeschlagen}}",
+                    "scheduleFailedUnnamed": "{count, plural, one {Ein Zeitplan ist # Mal fehlgeschlagen} other {Ein Zeitplan ist # Mal in Folge fehlgeschlagen}}",
+                    "schedulePausedNext": "{count, plural, one {Nach # Fehler pausiert. Beheben Sie ihn und setzen Sie den Zeitplan dann fort.} other {Nach # Fehlern in Folge pausiert. Beheben Sie die Ursache und setzen Sie den Zeitplan dann fort.}}",
+                    "scheduleAsleepNext": "Installieren Sie den Node als Dienst, damit der Zeitplan auch bei geschlossenem Deckel läuft.",
+                    "schedulePausesNext": "{count, plural, one {Nach # Fehler pausiert der Zeitplan von selbst.} other {Nach # Fehlern in Folge pausiert der Zeitplan von selbst.}}",
+                    "machineUnclaimed": "Nicht zugeordnete Maschine bei {provider} mit dem Tag ever-works",
+                    "machineUnclaimedNext": "Sie trägt die Tags dieser Ever Works-Umgebung, aber kein Computer hier hat sie erstellt. Vernichten Sie die Maschine oder sehen Sie bei {provider} nach.",
+                    "machineUnclaimedBills": "Sie trägt die Tags dieser Ever Works-Umgebung, aber kein Computer hier hat sie erstellt, und sie kostet etwa {rate}/Stunde. Vernichten Sie die Maschine, damit keine Kosten mehr anfallen, oder sehen Sie bei {provider} nach.",
+                    "machineGone": "Bei {provider} nicht mehr vorhanden",
+                    "machineGoneNext": "Es fallen keine Kosten mehr an. Entfernen Sie den Computer aus Fleet, wenn Sie seinen Verlauf nicht mehr brauchen.",
+                    "machineNotCreated": "Konnte nicht erstellt werden",
+                    "machineRefusedNext": "{provider} hat das Erstellen abgelehnt. Es fallen keine Kosten an; entfernen Sie den Computer und versuchen Sie es noch einmal.",
+                    "machinePoweredOff": "Nach {duration} im Leerlauf ausgeschaltet",
+                    "machinePoweredOffBills": "Nach {duration} im Leerlauf ausgeschaltet, kostet aber weiter",
+                    "machinePoweredOffNext": "Schalten Sie den Computer ein, wenn Sie ihn wieder brauchen.",
+                    "machinePoweredOffBillsNext": "{provider} berechnet diese Größe auch im ausgeschalteten Zustand ({rate}/Stunde). Vernichten Sie die Maschine, damit keine Kosten mehr anfallen, oder schalten Sie sie ein, wenn Sie sie brauchen.",
+                    "machineIdle": "Seit {duration} im Leerlauf",
+                    "machineIdleCost": "Seit {duration} im Leerlauf · {cost} im Leerlauf ausgegeben",
+                    "machineIdleNext": "Seitdem arbeitet keine Sitzung, läuft kein Job und liegt die CPU unter {percent}; das kostet {rate}/Stunde. Schalten Sie den Computer aus oder lassen Sie ihn auf seiner Seite weiterlaufen.",
+                    "machineNotEnrolled": "War nie online und kostet {rate}/Stunde",
+                    "machineNotEnrolledNext": "Vor {duration} bei {provider} erstellt. Vernichten Sie die Maschine, damit keine Kosten mehr anfallen, und erstellen Sie sie dann neu.",
+                    "jobWithoutRunner": "{repository}: Kein Runner kann „{job}“ übernehmen",
+                    "jobWithoutRunnerRun": "{repository}, Workflow-Ausführung {run}: Kein Runner kann „{job}“ übernehmen",
+                    "jobNotTaken": "kein Runner hat ihn übernommen",
+                    "runnerStopped": "Der Runner {runner} ist stehen geblieben",
+                    "runnerStoppedNext": "Der Runner für {target} ist seit {duration} offline"
                 }
             },
             "computers": {

@@ -134,7 +134,7 @@ export function KbAskWhyPanel({
                                         <li
                                             key={`${entry.at}-${index}`}
                                             data-testid="kb-ask-why-entry"
-                                            className="flex flex-col gap-0.5 border-l-2 border-border pl-2 dark:border-border-dark"
+                                            className="flex flex-col gap-0.5 border-s-2 border-border ps-2 dark:border-border-dark"
                                         >
                                             <span className="text-xs text-text dark:text-text-dark">
                                                 {entry.query ?? t('alwaysInjected')}

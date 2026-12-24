@@ -29,8 +29,8 @@ export function CanvasOverlay() {
             />
             <aside
                 className={cn(
-                    'fixed right-0 top-0 z-50 flex h-full w-[min(560px,92vw)] flex-col',
-                    'border-l border-border bg-surface shadow-2xl',
+                    'fixed end-0 top-0 z-50 flex h-full w-[min(560px,92vw)] flex-col',
+                    'border-s border-border bg-surface shadow-2xl',
                     'dark:border-border-dark dark:bg-surface-dark',
                 )}
                 role="complementary"
