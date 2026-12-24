@@ -60,7 +60,9 @@ describe('KbGitHistoryModal: restoring a version', () => {
         const request = await askToRestore();
         expect(screen.getByRole('alert')).toHaveTextContent(text(`${HISTORY}.restoreQuestion`));
 
-        fireEvent.click(screen.getByTestId('kb-workbench-history-modal-cancel'));
+        fireEvent.click(
+            screen.getByRole('button', { name: text('dashboard.workDetail.kb.history.cancel') }),
+        );
 
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
         expect(request).toHaveBeenCalledTimes(1);
@@ -101,6 +103,13 @@ describe('KbGitHistoryModal: restoring a version', () => {
         const row = screen.getByTestId('kb-workbench-history-modal-row');
         expect(row).toHaveTextContent(/0?1\.12\.2026/);
         expect(row).not.toHaveTextContent(COMMIT.authoredAt);
+    });
+
+    it('keeps the name apart from the date, so a page in Arabic does not mix them', async () => {
+        await askToRestore();
+        const row = screen.getByTestId('kb-workbench-history-modal-row');
+        const apart = [...row.querySelectorAll('bdi')].map((part) => part.textContent);
+        expect(apart).toEqual([COMMIT.authorName, expect.stringMatching(/2026/)]);
     });
 });
 
