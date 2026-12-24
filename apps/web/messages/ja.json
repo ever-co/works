@@ -5465,7 +5465,8 @@
                     "goalQueued": "Work エージェントの計画を作成しました",
                     "goalError": "ビルドリクエストをキューに追加できませんでした",
                     "goalCanceled": "Work エージェントのビルドリクエストをキャンセルしました",
-                    "cancelError": "ビルドリクエストをキャンセルできませんでした"
+                    "cancelError": "ビルドリクエストをキャンセルできませんでした",
+                    "numberNeeded": "{field}: {min} から {max} までの値を入力してください"
                 },
                 "statuses": {
                     "pending": "保留中",

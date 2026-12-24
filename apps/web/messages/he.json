@@ -5706,7 +5706,8 @@
                     "goalQueued": "תוכנית של סוכן Work הוכנה",
                     "goalError": "הוספת בקשת בנייה לתור נכשלה",
                     "goalCanceled": "בקשת בנייה של סוכן Work בוטלה",
-                    "cancelError": "ביטול בקשת בנייה נכשל"
+                    "cancelError": "ביטול בקשת בנייה נכשל",
+                    "numberNeeded": "{field}: הזן ערך בין {min} ל-{max}"
                 },
                 "statuses": {
                     "pending": "ממתינה",

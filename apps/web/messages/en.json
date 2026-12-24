@@ -6037,7 +6037,8 @@
                     "goalQueued": "Work agent plan prepared",
                     "goalError": "Failed to queue build request",
                     "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "cancelError": "Failed to cancel build request",
+                    "numberNeeded": "{field}: enter a value from {min} to {max}"
                 },
                 "statuses": {
                     "pending": "Pending",

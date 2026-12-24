@@ -5465,7 +5465,8 @@
                     "goalQueued": "Przygotowano plan Work Agent",
                     "goalError": "Nie udało się dodać zlecenia budowy do kolejki",
                     "goalCanceled": "Anulowano zlecenie budowy Work Agent",
-                    "cancelError": "Nie udało się anulować zlecenia budowy"
+                    "cancelError": "Nie udało się anulować zlecenia budowy",
+                    "numberNeeded": "{field}: wpisz wartość od {min} do {max}"
                 },
                 "statuses": {
                     "pending": "Oczekujące",

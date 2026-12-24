@@ -5465,7 +5465,8 @@
                     "goalQueued": "Đã chuẩn bị kế hoạch của Work Agent",
                     "goalError": "Không thể đưa yêu cầu dựng vào hàng đợi",
                     "goalCanceled": "Đã hủy yêu cầu dựng của Work Agent",
-                    "cancelError": "Không thể hủy yêu cầu dựng"
+                    "cancelError": "Không thể hủy yêu cầu dựng",
+                    "numberNeeded": "{field}: nhập giá trị từ {min} đến {max}"
                 },
                 "statuses": {
                     "pending": "Đang chờ",

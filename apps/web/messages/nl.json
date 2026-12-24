@@ -5465,7 +5465,8 @@
                     "goalQueued": "Plan van Work Agent opgesteld",
                     "goalError": "Kon bouwverzoek niet in de wachtrij zetten",
                     "goalCanceled": "Bouwverzoek van Work Agent geannuleerd",
-                    "cancelError": "Kon bouwverzoek niet annuleren"
+                    "cancelError": "Kon bouwverzoek niet annuleren",
+                    "numberNeeded": "{field}: voer een waarde in van {min} tot en met {max}"
                 },
                 "statuses": {
                     "pending": "In afwachting",

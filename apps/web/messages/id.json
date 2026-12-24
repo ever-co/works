@@ -5465,7 +5465,8 @@
                     "goalQueued": "Rencana agen Work telah disiapkan",
                     "goalError": "Gagal mengantrekan permintaan build",
                     "goalCanceled": "Permintaan build agen Work dibatalkan",
-                    "cancelError": "Gagal membatalkan permintaan build"
+                    "cancelError": "Gagal membatalkan permintaan build",
+                    "numberNeeded": "{field}: masukkan nilai dari {min} hingga {max}"
                 },
                 "statuses": {
                     "pending": "Menunggu",

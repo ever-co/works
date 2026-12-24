@@ -2,11 +2,11 @@
 // build). Extracted from WorkAgentSettings.tsx so the Mission detail
 // page (Phase 6 PR R), Idea Card (Phase 5 PR M), and Auto-retry +
 // Account-budget sub-sections (Phase 4 PR EE) all consume the same
-// components.
+// components. The fields that ask back (money-field, decimal-field) are
+// imported from their own files: their buttons bring the page's links along.
 export { LiveRun, type LiveRunLabels } from './live-run';
 export { LogList } from './log-list';
 export { Metric } from './metric';
-export { MoneyField } from './money-field';
 export { NumberField } from './number-field';
 export { StatusPill, STATUS_STYLES } from './status-pill';
 export { ToggleRow } from './toggle-row';
