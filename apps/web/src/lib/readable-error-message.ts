@@ -23,11 +23,13 @@ function isReactHiddenErrorText(message: string): boolean {
 }
 
 /**
- * What `fetch` says when the connection is lost before an answer comes: Node, then the browser
- * engines. The text is English in every language. Some browsers add the host at the end.
+ * What `fetch` says when the connection is lost: Node before an answer comes and in the middle of
+ * one, then the browser engines. The text is English in every language. Some browsers add the
+ * host at the end.
  */
 const LOST_CONNECTION_TEXTS = [
     'fetch failed',
+    'terminated',
     'Failed to fetch',
     'Load failed',
     'NetworkError when attempting to fetch resource',

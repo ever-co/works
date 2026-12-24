@@ -45,6 +45,7 @@ describe('readableErrorMessage', () => {
 
     it.each([
         ['Node', 'fetch failed'],
+        ['Node in the middle of an answer', 'terminated'],
         ['Chrome', 'Failed to fetch'],
         ['Chrome with the host', 'Failed to fetch (app.example.com)'],
         ['Safari', 'Load failed'],
