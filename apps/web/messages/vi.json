@@ -15895,6 +15895,7 @@
             "noAnswerToChange": "Máy chủ không phản hồi. Hãy kiểm tra xem thay đổi của bạn đã được lưu chưa trước khi thử lại.",
             "serverFailed": "Đã xảy ra lỗi trên máy chủ. Hãy thử lại sau giây lát.",
             "serverFailedToChange": "Đã xảy ra lỗi trên máy chủ. Hãy kiểm tra xem thay đổi của bạn đã được lưu chưa trước khi thử lại.",
+            "outdatedPage": "Ứng dụng đã được cập nhật trong khi trang này đang mở. Hãy sao chép nội dung bạn đã nhập, rồi tải lại trang để tiếp tục.",
             "apiError": "Lỗi API: {status} {statusText}",
             "loginFailed": "Đăng nhập thất bại",
             "registerFailed": "Đăng ký thất bại",

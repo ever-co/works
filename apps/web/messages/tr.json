@@ -15895,6 +15895,7 @@
             "noAnswerToChange": "Sunucu yanıt vermedi. Tekrar denemeden önce değişikliğinizin kaydedilip kaydedilmediğini kontrol edin.",
             "serverFailed": "Sunucuda bir şeyler ters gitti. Biraz sonra tekrar deneyin.",
             "serverFailedToChange": "Sunucuda bir şeyler ters gitti. Tekrar denemeden önce değişikliğinizin kaydedilip kaydedilmediğini kontrol edin.",
+            "outdatedPage": "Bu sayfa açıkken uygulama güncellendi. Yazdıklarınızı kopyalayın, ardından devam etmek için sayfayı yeniden yükleyin.",
             "apiError": "API Hatası: {status} {statusText}",
             "loginFailed": "Oturum açma başarısız",
             "registerFailed": "Kayıt başarısız",

@@ -15895,6 +15895,7 @@
             "noAnswerToChange": "O servidor não respondeu. Verifique se a sua alteração está lá antes de tentar novamente.",
             "serverFailed": "Algo deu errado no servidor. Tente novamente em instantes.",
             "serverFailedToChange": "Algo deu errado no servidor. Verifique se a sua alteração está lá antes de tentar novamente.",
+            "outdatedPage": "O aplicativo foi atualizado enquanto esta página estava aberta. Copie o que você digitou e recarregue a página para continuar.",
             "apiError": "Erro de API: {status} {statusText}",
             "loginFailed": "Falha no login",
             "registerFailed": "Falha ao registrar",

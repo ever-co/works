@@ -16072,6 +16072,7 @@
             "noAnswerToChange": "The server did not answer. Check whether your change is there before you try again.",
             "serverFailed": "Something went wrong on the server. Try again in a moment.",
             "serverFailedToChange": "Something went wrong on the server. Check whether your change is there before you try again.",
+            "outdatedPage": "The app was updated while this page was open. Copy what you typed, then reload the page to continue.",
             "apiError": "API Error: {status} {statusText}",
             "loginFailed": "Login failed",
             "registerFailed": "Failed to register",

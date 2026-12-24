@@ -15895,6 +15895,7 @@
             "noAnswerToChange": "Il server non ha risposto. Controlla se la tua modifica c'è prima di riprovare.",
             "serverFailed": "Qualcosa è andato storto sul server. Riprova tra un momento.",
             "serverFailedToChange": "Qualcosa è andato storto sul server. Controlla se la tua modifica c'è prima di riprovare.",
+            "outdatedPage": "L'app è stata aggiornata mentre questa pagina era aperta. Copia ciò che hai scritto, poi ricarica la pagina per continuare.",
             "apiError": "Errore API: {status} {statusText}",
             "loginFailed": "Accesso fallito",
             "registerFailed": "Registrazione fallita",

@@ -15895,6 +15895,7 @@
             "noAnswerToChange": "Server tidak merespons. Periksa apakah perubahan Anda sudah tersimpan sebelum mencoba lagi.",
             "serverFailed": "Terjadi kesalahan di server. Coba lagi sebentar lagi.",
             "serverFailedToChange": "Terjadi kesalahan di server. Periksa apakah perubahan Anda sudah tersimpan sebelum mencoba lagi.",
+            "outdatedPage": "Aplikasi diperbarui saat halaman ini terbuka. Salin yang telah Anda ketik, lalu muat ulang halaman untuk melanjutkan.",
             "apiError": "Kesalahan API: {status} {statusText}",
             "loginFailed": "Gagal masuk",
             "registerFailed": "Gagal mendaftar",

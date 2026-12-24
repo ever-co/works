@@ -15894,6 +15894,7 @@
             "noAnswerToChange": "Le serveur n'a pas répondu. Vérifiez si votre modification est là avant de réessayer.",
             "serverFailed": "Quelque chose s'est mal passé sur le serveur. Réessayez dans un instant.",
             "serverFailedToChange": "Quelque chose s'est mal passé sur le serveur. Vérifiez si votre modification est là avant de réessayer.",
+            "outdatedPage": "L'application a été mise à jour pendant que cette page était ouverte. Copiez ce que vous avez saisi, puis rechargez la page pour continuer.",
             "apiError": "Erreur API : {status} {statusText}",
             "loginFailed": "Échec de la connexion",
             "registerFailed": "Échec de l'inscription",

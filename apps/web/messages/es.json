@@ -15894,6 +15894,7 @@
             "noAnswerToChange": "El servidor no respondió. Comprueba si tu cambio está ahí antes de intentarlo de nuevo.",
             "serverFailed": "Algo salió mal en el servidor. Inténtalo de nuevo en un momento.",
             "serverFailedToChange": "Algo salió mal en el servidor. Comprueba si tu cambio está ahí antes de intentarlo de nuevo.",
+            "outdatedPage": "La aplicación se actualizó mientras esta página estaba abierta. Copia lo que has escrito y recarga la página para continuar.",
             "apiError": "Error de API: {status} {statusText}",
             "loginFailed": "Fallo al iniciar sesión",
             "registerFailed": "Fallo al registrarse",
