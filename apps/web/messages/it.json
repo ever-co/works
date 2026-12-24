@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "Database personalizzato",
-                        "description": "Usa il tuo database: inserisci la stringa di connessione durante la configurazione (vale per tutti i tuoi Works, e per ogni Work viene creato un database)."
+                        "description": "Usa il tuo database. Inserisci i dati di connessione nella pagina «Distribuzione» di ogni Work."
                     }
                 },
                 "deploy": {
@@ -2318,6 +2318,7 @@
                     "steerNewRun": "Questa esecuzione è già terminata: avviane una nuova per continuare.",
                     "interrupt": "Interrompi",
                     "cancel": "Annulla",
+                    "controlFailed": "Operazione non riuscita. Verifica se questa esecuzione è ancora in corso, poi riprova.",
                     "runBy": "Eseguita da {agent}",
                     "receiptHeading": "Ricevuta"
                 },
@@ -3200,7 +3201,7 @@
                 "none": "Nessun controllo"
             },
             "decisionConflicts": {
-                "title": "Questo può riaprire decisioni già prese: {count}",
+                "title": "Questo può riaprire {count, plural, one {# decisione già presa} other {# decisioni già prese}}",
                 "subtitle": "La tua organizzazione ha già registrato una decisione su questo argomento.",
                 "overlap": "Termini in comune: {terms}",
                 "advisory": "Solo a titolo informativo: nulla è bloccato. Apri una decisione per leggerne le motivazioni, oppure sostituiscila se la scelta è cambiata.",
@@ -4246,7 +4247,7 @@
                 "deleted": "Missione eliminata",
                 "deleteError": "Impossibile eliminare",
                 "runNowError": "Impossibile eseguire ora",
-                "cloned": "Clonata. Idee riportate: {ideasCloned}; scartate e saltate: {ideasSkipped}.",
+                "cloned": "Clonata: {ideasCloned, plural, one {# Idea riportata} other {# Idee riportate}}, {ideasSkipped, plural, one {# scartata e saltata} other {# scartate e saltate}}.",
                 "cloneError": "Impossibile clonare la Missione",
                 "runNow": {
                     "noop-placeholder": "Esecuzione immediata in coda (segnaposto)",
@@ -4541,8 +4542,8 @@
                     "deleting": "Eliminazione…",
                     "error": "Impossibile eliminare l'Idea",
                     "blocked": {
-                        "linked-works": "Impossibile eliminare: questa Idea è collegata a {count} Work. Eliminali o scollegali prima.",
-                        "idea-agents": "Impossibile eliminare: {count} Agente/i sono associati a questa Idea. Eliminali o cambia ambito.",
+                        "linked-works": "Impossibile eliminare: questa Idea è collegata a {count, plural, one {# Work. Eliminalo o scollegalo prima.} other {# Works. Eliminali o scollegali prima.}}",
+                        "idea-agents": "Impossibile eliminare: {count, plural, one {# Agente è associato a questa Idea. Eliminalo prima o cambiane l’ambito.} other {# Agenti sono associati a questa Idea. Eliminali prima o cambiane l’ambito.}}",
                         "build-in-flight": "Impossibile eliminare durante una build. Attendi il completamento.",
                         "unknown": "Impossibile eliminare questa Idea al momento."
                     },
@@ -5631,7 +5632,7 @@
                 "backToCategory": "Torna a {category}",
                 "pipelineDefault": {
                     "title": "Pipeline predefinita",
-                    "description": "Scegli quale pipeline usare di default durante la generazione degli elementi del lavoro.",
+                    "description": "Scegli quale pipeline usare di default durante la generazione degli elementi.",
                     "autoLabel": "Auto",
                     "autoDescription": "Usa la pipeline risolta dal sistema per ogni Work",
                     "enforceLabel": "Impone questa predefinita",
@@ -6183,6 +6184,10 @@
                     "noBillingAccount": "Non c'è ancora un account di fatturazione da gestire.",
                     "methodGone": "Quel metodo di pagamento non è più disponibile.",
                     "lastMethod": "Aggiungi un altro metodo di pagamento prima di rimuovere l'ultimo in un piano a pagamento."
+                },
+                "noAnswer": {
+                    "nothingChanged": "La fatturazione non è raggiungibile in questo momento. Non è stato modificato nulla. Riprova tra qualche minuto.",
+                    "mayHaveChanged": "La fatturazione non ha risposto in tempo. La modifica potrebbe essere andata comunque a buon fine, quindi controlla la tua pagina di fatturazione prima di riprovare."
                 }
             },
             "usage": {
@@ -6569,7 +6574,7 @@
                 "limits": {
                     "title": "Limiti delle risorse",
                     "hint": "Dal suo prossimo heartbeat, il nodo applica il valore più basso tra i propri flag di avvio (--concurrency, --max-cpu, --max-memory) e questo tetto. Un tetto può solo ridurre ciò che fa la macchina, e una reinstallazione su quella macchina non può annullarlo. Lascia un campo vuoto per non impostare alcun tetto.",
-                    "enforcing": "Applica {jobs} job alla volta · CPU {cpu} · memoria {memory}",
+                    "enforcing": "Applica {jobs, plural, one {# job} other {# job}} alla volta · CPU {cpu} · memoria {memory}",
                     "notReported": "Limiti non segnalati da questo nodo (un daemon meno recente, o uno non avviato con --work).",
                     "noCeilingValue": "nessun tetto",
                     "ceilingSummary": "Tetto della piattaforma: {jobs} job · CPU {cpu} · memoria {memory}",
@@ -6842,6 +6847,7 @@
                 "test": "Prova",
                 "testOk": "OK: {count} strumenti ({tools})",
                 "testFailed": "Test di connessione non riuscito.",
+                "addFailed": "Impossibile aggiungere la connessione. Controlla l'indirizzo e i dati di accesso, poi riprova.",
                 "delete": "Elimina",
                 "form": {
                     "provider": "Tipo di connessione",
@@ -6936,7 +6942,7 @@
                 "imported": "Repository importato",
                 "importError": "Impossibile importare il repository",
                 "envFiles": {
-                    "masked": "File env salvati: {count}. I contenuti restano nascosti finché non li mostri.",
+                    "masked": "{count, plural, one {# file env salvato} other {# file env salvati}}. I contenuti restano nascosti finché non li mostri.",
                     "reveal": "Mostra",
                     "revealError": "Impossibile caricare i file env",
                     "add": "Aggiungi file .env",
@@ -8401,6 +8407,7 @@
                 "title": "Feed attività",
                 "subtitle": "Tutto ciò che accade in questo Work",
                 "noActivity": "Nessuna attività ancora",
+                "loadFailed": "Impossibile caricare l'attività. Riprova tra un momento.",
                 "created": "Work creato",
                 "workCreated": "Work creato con successo",
                 "justNow": "Proprio ora",
@@ -8517,6 +8524,7 @@
                     "categoriesRequired": "Seleziona almeno una categoria",
                     "tags": "Tag",
                     "tagPlaceholder": "Aggiungi un tag e premi Invio",
+                    "removeTag": "Rimuovi il tag {tag}",
                     "slug": "Slug (Opzionale)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificatore ottimizzato per URL. Verrà generato automaticamente se lasciato vuoto",
@@ -8555,6 +8563,8 @@
                 },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",
+                "editTags": "Modifica tag",
+                "editTagsDescription": "Aggiungi o rimuovi tag. Un elemento può anche restare senza tag.",
                 "editContent": "Modifica contenuto",
                 "editContentDescription": "Modifica il testo Markdown esteso di questo elemento. Viene scritto in '<slug>'.md nel repository dati.",
                 "editContentSuccess": "Contenuto dell'elemento aggiornato.",
@@ -9505,6 +9515,8 @@
                 "deleteDataRepositoryDescription": "Rimuovi il repository dati JSON da GitHub",
                 "deleteMarkdownRepository": "Elimina repository markdown",
                 "deleteMarkdownRepositoryDescription": "Rimuovi il repository markdown contenente il README",
+                "deleteDataAndMarkdownRepository": "Elimina repository dati e markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "Rimuovi da GitHub l’unico repository che contiene i dati JSON e il README",
                 "deleteWebsiteRepository": "Elimina repository del Work",
                 "deleteWebsiteRepositoryDescription": "Rimuovi il repository distribuito del Work",
                 "deleteAppWorkloadsNote": "L'app viene arrestata e rimossa da {target}. I dati archiviati vengono conservati, a meno che tu non scelga diversamente.",
@@ -10223,6 +10235,7 @@
                     "added": "Dominio aggiunto. Configura DNS per verificarlo.",
                     "addedAndVerified": "Dominio aggiunto e verificato!",
                     "addFailed": "Impossibile aggiungere dominio",
+                    "invalidFormat": "Inserisci un dominio, ad esempio example.com.",
                     "removed": "Dominio rimosso",
                     "removeFailed": "Impossibile rimuovere dominio",
                     "verified": "Dominio verificato con successo!",
@@ -10285,6 +10298,7 @@
                     "switchedToShared": "Passaggio a Ever Works DB effettuato. Ridistribuisci per applicarlo al sito online.",
                     "saved": "DATABASE_URL salvata. Ridistribuisci per applicarla al sito online.",
                     "saveFailed": "Impossibile salvare le impostazioni del database",
+                    "invalidDatabaseUrl": "L'indirizzo del database deve iniziare con postgres:// o postgresql://.",
                     "testSucceeded": "Connessione riuscita.",
                     "testFailed": "Connessione non riuscita.",
                     "sharedTitle": "Ever Works DB",
@@ -12676,6 +12690,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Questo provider Git non è disponibile. Attiva il suo plugin in Impostazioni → Plugin e riprova."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} non connesso",
@@ -12695,7 +12712,7 @@
                 "connectError": "Connessione fallita",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "I tuoi repository vengono creati nell’organizzazione GitHub gestita da Ever Works: non devi collegare nulla. Puoi cambiare questa scelta nella configurazione iniziale, in Archiviazione."
+                    "description": "I tuoi repository vengono creati nell’organizzazione GitHub gestita da Ever Works: non devi collegare nulla. Puoi cambiare questa scelta nella configurazione iniziale, in «La tua archiviazione Git»."
                 }
             },
             "settings": {
@@ -13753,6 +13770,8 @@
             "settingsTitle": "Impostazioni plugin",
             "settingsSaved": "Impostazioni salvate con successo",
             "noSettings": "Questo plugin non ha impostazioni configurabili",
+            "couldNotLoad": "Impossibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
+            "notSavedCouldNotLoad": "Le impostazioni non sono state salvate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "builtIn": "Integrato",
             "system": "Sistema",
             "docs": "Documenti",
@@ -13848,6 +13867,7 @@
             "cancel": "Annulla",
             "missingRequiredFields": "Campi obbligatori mancanti: {fields}",
             "invalidNumbers": "Inserisci un numero valido: {fields}",
+            "wholeNumbersNeeded": "Inserisci un numero intero: {fields}",
             "saveError": "Impossibile salvare le impostazioni. Riprova.",
             "enableFirstToSave": "Abilita prima questo plugin, poi salva le sue impostazioni.",
             "goToPluginSettings": "Vai alle impostazioni del plugin",
@@ -14792,7 +14812,7 @@
                 "copyCurl": "Copia esempio",
                 "curlHint": "Il timestamp firmato non può discostarsi di più di {window} secondi dall’ora attuale.",
                 "rotate": "Ruota segreto",
-                "rotateHint": "Il segreto attuale smette di funzionare dopo un periodo di tolleranza di 24 ore.",
+                "rotateHint": "Dopo la rotazione il segreto precedente continua a funzionare per 24 ore, poi smette.",
                 "rotateConfirm": "Ruotare il segreto di firma? Quello precedente continua a funzionare per 24 ore, poi smette.",
                 "secretWarning": "Copia subito il nuovo segreto: non potrai vederlo di nuovo.",
                 "recentFires": "Attivazioni recenti",
@@ -15805,7 +15825,8 @@
             "title": "Qualcosa è andato storto",
             "description": "Si è verificato un errore imprevisto. Riprova o contatta l'assistenza se il problema persiste.",
             "errorId": "ID errore",
-            "tryAgain": "Riprova"
+            "tryAgain": "Riprova",
+            "tryingAgain": "Nuovo tentativo…"
         }
     },
     "metadata": {
@@ -15907,6 +15928,7 @@
             "deleteKeptRepositories": "{count, plural, one {Non possiamo confermare che {names} appartenga solo a questo Work, quindi il repository resta su GitHub, dove puoi eliminarlo tu.} other {Non possiamo confermare che {names} appartengano solo a questo Work, quindi i repository restano su GitHub, dove puoi eliminarli tu.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {Abbiamo conservato {names} perché un altro Work usa il repository.} other {Abbiamo conservato {names} perché un altro Work usa i repository.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {Non possiamo confermare che {names} appartenga solo a questo Work, quindi il repository resta nell’organizzazione GitHub di Ever Works. Contatta il supporto per farlo eliminare.} other {Non possiamo confermare che {names} appartengano solo a questo Work, quindi i repository restano nell’organizzazione GitHub di Ever Works. Contatta il supporto per farli eliminare.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {Non abbiamo potuto confermare che {names} sia stato eliminato da GitHub, quindi il repository potrebbe essere ancora lì.} other {Non abbiamo potuto confermare che {names} siano stati eliminati da GitHub, quindi i repository potrebbero essere ancora lì.}}",
             "deleteFailed": "Impossibile eliminare il Work",
             "fetchFailed": "Impossibile recuperare Works",
             "organization": {
@@ -16332,6 +16354,7 @@
             "addNew": "Aggiungi organizzazione",
             "loading": "Caricamento…",
             "switchFailed": "Impossibile cambiare organizzazione. Riprova.",
+            "createdNotOpened": "L'organizzazione è stata creata, ma non è stato possibile aprirla. Chiudi questa finestra, poi passa alla nuova organizzazione.",
             "personal": "Personale",
             "switching": "Passaggio a {name}…",
             "lostAccess": "Non hai più accesso a quella organizzazione."
@@ -16378,7 +16401,8 @@
             "cancel": "Annulla",
             "errors": {
                 "notAvailable": "Lo spostamento non è disponibile per questa organizzazione. I tuoi elementi esistenti resteranno nel tuo account personale.",
-                "generic": "Spostamento dei tuoi elementi esistenti non riuscito"
+                "generic": "Spostamento dei tuoi elementi esistenti non riuscito",
+                "notOpened": "L'organizzazione è stata creata, ma non è stato possibile aprirla. Riprova."
             }
         },
         "registerCompany": {
@@ -19735,7 +19759,7 @@
                 "topModel": "modello principale {model}",
                 "tokensOnly": "solo token",
                 "unknownModels": "escluse {count} richieste a modelli sconosciuti ({models}): solo token",
-                "excludedNodes": "Computer non mostrati che non puoi vedere: {count}",
+                "excludedNodes": "{count, plural, one {Non mostrato: # computer che non puoi vedere} other {Non mostrati: # computer che non puoi vedere}}",
                 "otherHidden": "Non mostrate: sessioni non avviate da Ever Works su computer che non sono tuoi",
                 "priceList": "Calcolato ai prezzi di listino dei modelli, v{version}.",
                 "priceListMixed": "Calcolato ai prezzi di listino dei modelli, {versions}; v{version} in vigore dal {since}.",

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
+import { workAccount } from '@/lib/works/work-account.shared';
 
 const MAX_VISIBLE = 15;
 
@@ -133,6 +134,7 @@ interface KanbanCardProps {
 
 function KanbanCard({ work, col }: KanbanCardProps) {
     const t = useTranslations('dashboard.works.kanban');
+    const account = workAccount(work);
     const status = work.generateStatus?.status;
     const isGenerating = status === GenerateStatusType.GENERATING;
     const hasWarnings = !!work.generateStatus?.warnings?.length;
@@ -163,7 +165,7 @@ function KanbanCard({ work, col }: KanbanCardProps) {
                             dir="auto"
                             className="text-[10px] text-text-muted dark:text-text-muted-dark mt-0.5 truncate"
                         >
-                            {work.owner ? `${work.owner}/` : ''}
+                            {account && `${account}/`}
                             {work.slug}
                         </p>
                     )}

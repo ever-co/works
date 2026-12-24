@@ -15,6 +15,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import {
     BadGatewayException,
     BadRequestException,
+    Logger,
     NotFoundException,
     UnauthorizedException,
 } from '@nestjs/common';
@@ -29,18 +30,19 @@ jest.mock('@ever-works/agent/plugins', () => ({
 jest.mock('@composio/core', () => ({
     Composio: jest.fn().mockImplementation(() => ({
         toolkits: { get: jest.fn() },
-        connectedAccounts: { list: jest.fn(), initiate: jest.fn() },
+        connectedAccounts: { list: jest.fn(), link: jest.fn() },
         triggers: { create: jest.fn(), delete: jest.fn(), verifyWebhook: jest.fn() },
     })),
 }));
 
+import { Composio } from '@composio/core';
 import { PluginSettingsService } from '@ever-works/agent/plugins';
 import { ComposioService, type ComposioSdkLike } from './composio.service';
 
 function buildSdkStub(): ComposioSdkLike {
     return {
         toolkits: { get: jest.fn() },
-        connectedAccounts: { list: jest.fn(), initiate: jest.fn() },
+        connectedAccounts: { list: jest.fn(), link: jest.fn() },
         triggers: { create: jest.fn(), delete: jest.fn(), verifyWebhook: jest.fn() },
     } as unknown as ComposioSdkLike;
 }
@@ -79,6 +81,23 @@ describe('ComposioService', () => {
             ],
         }).compile();
         service = module.get(ComposioService);
+    });
+
+    describe('SDK client', () => {
+        it('turns off the SDK usage reporting and its version check', async () => {
+            settingsService.getResolvedSettings.mockResolvedValue(buildResolvedSettings());
+            const sdkOwner = service as unknown as { getSdk(userId: string): Promise<unknown> };
+
+            await sdkOwner.getSdk('user-1');
+
+            expect(Composio).toHaveBeenLastCalledWith(
+                expect.objectContaining({
+                    apiKey: 'test-key',
+                    allowTracking: false,
+                    disableVersionCheck: true,
+                }),
+            );
+        });
     });
 
     describe('listToolkits — settings gating', () => {
@@ -191,7 +210,7 @@ describe('ComposioService', () => {
 
         it('returns the SDK redirect URL + connectedAccountId on success', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockResolvedValue({
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
                 id: 'ca_new',
                 connectionRequest: { redirectUrl: 'https://composio.example/oauth/gmail?token=x' },
             });
@@ -205,12 +224,12 @@ describe('ComposioService', () => {
                 redirectUrl: 'https://composio.example/oauth/gmail?token=x',
                 connectedAccountId: 'ca_new',
             });
-            expect(sdk.connectedAccounts.initiate).toHaveBeenCalledWith('user-1', 'ac_xyz', {});
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {});
         });
 
         it('falls back to top-level redirectUrl when connectionRequest is missing', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockResolvedValue({
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
                 redirectUrl: 'https://composio.example/oauth/raw',
             });
             injectSdk(service, sdk);
@@ -225,7 +244,7 @@ describe('ComposioService', () => {
 
         it('forwards callbackUrl to the SDK and always pins user_id to JWT user', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockResolvedValue({
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
                 redirectUrl: 'https://composio.example/oauth',
             });
             injectSdk(service, sdk);
@@ -235,7 +254,7 @@ describe('ComposioService', () => {
                 authConfigId: 'ac_xyz',
                 callbackUrl: 'https://app.ever.works/settings/plugins/composio/callback',
             });
-            expect(sdk.connectedAccounts.initiate).toHaveBeenCalledWith('user-1', 'ac_xyz', {
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {
                 callbackUrl: 'https://app.ever.works/settings/plugins/composio/callback',
             });
         });
@@ -245,7 +264,7 @@ describe('ComposioService', () => {
         // browser to the attacker origin after the OAuth dance.
         it('drops a callbackUrl on a non-allow-listed (attacker) host', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockResolvedValue({
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
                 redirectUrl: 'https://composio.example/oauth',
             });
             injectSdk(service, sdk);
@@ -257,14 +276,14 @@ describe('ComposioService', () => {
             });
             // Falls back to omitting callbackUrl (SDK uses platform default) —
             // the attacker host is never forwarded.
-            expect(sdk.connectedAccounts.initiate).toHaveBeenCalledWith('user-1', 'ac_xyz', {});
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {});
         });
 
         // EW-719: fail CLOSED on a non-http(s) scheme even if a host string is
         // present (e.g. a smuggled javascript:/data: URL).
         it('drops a callbackUrl with a non-http(s) scheme', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockResolvedValue({
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
                 redirectUrl: 'https://composio.example/oauth',
             });
             injectSdk(service, sdk);
@@ -274,14 +293,14 @@ describe('ComposioService', () => {
                 authConfigId: 'ac_xyz',
                 callbackUrl: 'javascript:alert(1)//app.ever.works',
             });
-            expect(sdk.connectedAccounts.initiate).toHaveBeenCalledWith('user-1', 'ac_xyz', {});
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {});
         });
 
         // EW-719: the legit happy path — a callbackUrl on the platform web-app
         // origin (config.webAppUrl() host) is allow-listed and forwarded.
         it('forwards a callbackUrl on the platform web-app origin', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockResolvedValue({
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
                 redirectUrl: 'https://composio.example/oauth',
             });
             injectSdk(service, sdk);
@@ -291,14 +310,53 @@ describe('ComposioService', () => {
                 authConfigId: 'ac_xyz',
                 callbackUrl: 'https://app.ever.works/settings/plugins/composio/callback?foo=bar',
             });
-            expect(sdk.connectedAccounts.initiate).toHaveBeenCalledWith('user-1', 'ac_xyz', {
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {
                 callbackUrl: 'https://app.ever.works/settings/plugins/composio/callback?foo=bar',
             });
         });
 
+        it('lets a reconnect add a connection next to the ACTIVE one', async () => {
+            const sdk = buildSdkStub();
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
+                id: 'ca_second',
+                redirectUrl: 'https://composio.example/link/lt_2',
+            });
+            injectSdk(service, sdk);
+
+            const result = await service.initiateConnection('user-1', {
+                toolkitSlug: 'GITHUB',
+                authConfigId: 'ac_xyz',
+                allowMultiple: true,
+            });
+
+            expect(result).toEqual({
+                redirectUrl: 'https://composio.example/link/lt_2',
+                connectedAccountId: 'ca_second',
+            });
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {
+                allowMultiple: true,
+            });
+        });
+
+        it("keeps Composio's guard against a second ACTIVE connection unless the caller reconnects", async () => {
+            const sdk = buildSdkStub();
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({
+                redirectUrl: 'https://composio.example/link/lt_3',
+            });
+            injectSdk(service, sdk);
+
+            await service.initiateConnection('user-1', {
+                toolkitSlug: 'GITHUB',
+                authConfigId: 'ac_xyz',
+                allowMultiple: false,
+            });
+
+            expect(sdk.connectedAccounts.link).toHaveBeenCalledWith('user-1', 'ac_xyz', {});
+        });
+
         it('translates 5xx errors into BadGatewayException', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockRejectedValue(
+            (sdk.connectedAccounts.link as jest.Mock).mockRejectedValue(
                 sdkError(503, 'upstream down'),
             );
             injectSdk(service, sdk);
@@ -311,9 +369,79 @@ describe('ComposioService', () => {
             ).rejects.toBeInstanceOf(BadGatewayException);
         });
 
+        // `link()` wraps every API refusal in its own error and keeps the HTTP status as
+        // `statusCode`, not `status`.
+        it('translates a refused key on the connect link into UnauthorizedException', async () => {
+            const sdk = buildSdkStub();
+            const refused = new Error('Failed to create connected account link');
+            (refused as { statusCode?: number }).statusCode = 401;
+            (sdk.connectedAccounts.link as jest.Mock).mockRejectedValue(refused);
+            injectSdk(service, sdk);
+
+            await expect(
+                service.initiateConnection('user-1', {
+                    toolkitSlug: 'GMAIL',
+                    authConfigId: 'ac_xyz',
+                }),
+            ).rejects.toBeInstanceOf(UnauthorizedException);
+        });
+
+        it("logs Composio's own reason when the connect link wraps it, and keeps it out of the answer", async () => {
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+            const sdk = buildSdkStub();
+            const composioAnswer = new Error(
+                '400 {"error":{"message":"Auth config ac_1 is disabled"}}',
+            );
+            const refused = new Error('Failed to create connected account link', {
+                cause: composioAnswer,
+            });
+            (refused as { statusCode?: number }).statusCode = 400;
+            (sdk.connectedAccounts.link as jest.Mock).mockRejectedValue(refused);
+            injectSdk(service, sdk);
+
+            const failure = service.initiateConnection('user-1', {
+                toolkitSlug: 'GMAIL',
+                authConfigId: 'ac_1',
+            });
+
+            const answer = await failure.catch((error: unknown) => error);
+
+            expect(answer).toBeInstanceOf(BadRequestException);
+            expect((answer as Error).message).not.toContain('Auth config ac_1 is disabled');
+            expect(warn).toHaveBeenCalledWith(
+                expect.stringContaining('Auth config ac_1 is disabled'),
+            );
+            warn.mockRestore();
+        });
+
+        it("logs Composio's own reason for a 5xx the connect link wraps", async () => {
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+            const sdk = buildSdkStub();
+            const composioAnswer = new Error(
+                '500 {"error":{"message":"Toolkit registry unavailable"}}',
+            );
+            const refused = new Error('Failed to create connected account link', {
+                cause: composioAnswer,
+            });
+            (refused as { statusCode?: number }).statusCode = 500;
+            (sdk.connectedAccounts.link as jest.Mock).mockRejectedValue(refused);
+            injectSdk(service, sdk);
+
+            const failure = service.initiateConnection('user-1', {
+                toolkitSlug: 'GMAIL',
+                authConfigId: 'ac_1',
+            });
+
+            await expect(failure).rejects.toBeInstanceOf(BadGatewayException);
+            expect(warn).toHaveBeenCalledWith(
+                expect.stringContaining('Toolkit registry unavailable'),
+            );
+            warn.mockRestore();
+        });
+
         it('translates 404 errors into NotFoundException', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockRejectedValue(
+            (sdk.connectedAccounts.link as jest.Mock).mockRejectedValue(
                 sdkError(404, 'no toolkit'),
             );
             injectSdk(service, sdk);
@@ -328,7 +456,7 @@ describe('ComposioService', () => {
 
         it('throws when the SDK does not return a redirect URL', async () => {
             const sdk = buildSdkStub();
-            (sdk.connectedAccounts.initiate as jest.Mock).mockResolvedValue({});
+            (sdk.connectedAccounts.link as jest.Mock).mockResolvedValue({});
             injectSdk(service, sdk);
 
             await expect(

@@ -47,6 +47,7 @@ import {
 import { unassignAgentFromIdeaAction } from '@/app/actions/agents';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { Button } from '@/components/ui/button';
 import {
@@ -386,9 +387,7 @@ export function IdeaDetailClient({
                 toast.success(tDetail('agents.unassignedToast', { name: agent.name }));
                 router.refresh();
             } catch (error) {
-                toast.error(
-                    error instanceof Error ? error.message : tDetail('agents.unassignFailed'),
-                );
+                toast.error(readableErrorMessage(error, tDetail('agents.unassignFailed')));
             } finally {
                 setUnassigningId(null);
             }
@@ -527,7 +526,7 @@ export function IdeaDetailClient({
                 toast.success(tDetail(`toasts.${successKey}`));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : tDetail('toasts.actionError'));
+                toast.error(readableErrorMessage(err, tDetail('toasts.actionError')));
             }
         });
     };
@@ -553,7 +552,7 @@ export function IdeaDetailClient({
                     tDetail(`deleteDialog.blocked.${result.reason}`, { count: result.count }),
                 );
             } catch (err) {
-                setDeleteError(err instanceof Error ? err.message : tDetail('deleteDialog.error'));
+                setDeleteError(readableErrorMessage(err, tDetail('deleteDialog.error')));
             }
         });
     };
@@ -964,7 +963,9 @@ export function IdeaDetailClient({
                     {/* ── Attachments ──────────────────────────────────── */}
                     <EntityAttachmentsSection
                         initial={attachments}
-                        onAttach={(uploadId) => attachUploadToIdeaAction(idea.id, uploadId)}
+                        onAttach={(uploadId, filename) =>
+                            attachUploadToIdeaAction(idea.id, uploadId, filename)
+                        }
                         onDetach={(attachmentId) =>
                             detachIdeaAttachmentAction(idea.id, attachmentId)
                         }

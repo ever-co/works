@@ -160,13 +160,14 @@ Ever Works Git storage has one exception. Only the platform can delete a reposit
 
 Each entry of `kept_repositories` has the `repository` (`owner/name`) and a `reason`:
 
-| Reason                 | Meaning                                                                                         |
-| ---------------------- | ----------------------------------------------------------------------------------------------- |
-| `not_proven`           | Nothing proves that this Work created it. The person can delete it on GitHub.                   |
-| `used_by_another_work` | Another Work uses it.                                                                           |
-| `platform_storage`     | Not proven either, and it is in the platform's own organization, so only support can remove it. |
+| Reason                 | Meaning                                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `not_proven`           | Nothing proves that this Work created it. The person can delete it on GitHub.                      |
+| `used_by_another_work` | Another Work uses it.                                                                              |
+| `platform_storage`     | Not proven either, and it is in the platform's own organization, so only support can remove it.    |
+| `not_confirmed`        | GitHub does not answer for it, could not be asked, or did not delete it, so it may still be there. |
 
-Repository deletion errors for individual repositories are caught and logged but do not prevent the overall deletion from proceeding. Only `HttpException` errors are re-thrown.
+Repository deletion errors for individual repositories are caught, logged and answered in `kept_repositories` as `not_confirmed`, but do not prevent the overall deletion from proceeding. Only `HttpException` errors are re-thrown.
 
 ## Error Handling
 

@@ -13,6 +13,7 @@ import {
     type InboxItem,
     type InboxReplyOutcome,
 } from '@/lib/api/inbox.shared';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { replyToInboxItemAction } from '@/app/actions/dashboard/inbox';
 
 interface InboxReplyComposerProps {
@@ -97,7 +98,7 @@ export function InboxReplyComposer({
             setOtherSelected(false);
             onReplied(outcome);
         } catch (error) {
-            toast.error(error instanceof Error ? error.message : t('toast.error'));
+            toast.error(readableErrorMessage(error, t('toast.error')));
         } finally {
             onSendingChange?.(false);
             setIsSending(false);

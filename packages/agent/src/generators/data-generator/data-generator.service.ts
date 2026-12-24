@@ -67,6 +67,7 @@ import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/
 import { readEntriesPerRun, type EntriesPerRunSource } from '../site-content/entries-per-run';
 import { SITE_CONTENT_OUTPUT_KEY, type SiteContent } from '../site-content/site-content.types';
 import { STORE_DATA_CONFIG, withStoreCatalogBrief, withStorePrices } from './store-catalog';
+import { assignItemSlugs, slugOfItem } from './item-slugs';
 import { indexRelationTargets, mergeItemRelations, withItemRelations } from './item-relations';
 
 const PARALLEL_WRITE_CONCURRENCY = 10;
@@ -488,7 +489,7 @@ export class DataGeneratorService {
                 success: false,
                 error: {
                     code: 'DATA_REPO_FAILED' as const,
-                    message: 'Failed to create data repository from cloned work',
+                    message: 'Failed to create data repository from the cloned folder',
                     cause: err instanceof Error ? err : new Error(String(err)),
                 },
                 warnings,
@@ -669,17 +670,13 @@ export class DataGeneratorService {
             // Items already have markdown from pipeline - write to disk
             this.logger.debug(`Writing ${newItems.length} items to disk...`);
 
-            const existingSlugSet = new Set(
-                (existingData.existingItems || []).map((item) =>
-                    slugifyText(item.slug || item.name),
-                ),
-            );
             const existingItemsBySlug = new Map(
-                (existingData.existingItems || []).map((item) => [
-                    slugifyText(item.slug || item.name),
-                    item,
-                ]),
+                (existingData.existingItems || []).map((item) => [slugOfItem(item), item] as const),
             );
+            const itemSlugs = assignItemSlugs(newItems, {
+                existing: existingItemsBeforeGeneration ?? [],
+                isRecreate,
+            });
 
             // A `price` is written for a store's products only (`withStorePrices`
             // set it); any other kind's items never carry one, even when a
@@ -690,12 +687,14 @@ export class DataGeneratorService {
             // run: the existing ones (none on a recreate) and the generated ones.
             const relationTargets = indexRelationTargets([
                 ...(existingData.existingItems || []),
-                ...newItems,
+                ...newItems.map((item, index) => ({ name: item.name, slug: itemSlugs[index] })),
             ]);
 
             // Prepare items with slugs and count new vs updated
             // Create mutable copies since pipeline returns readonly items
-            const itemsWithSlugs: ItemData[] = newItems.map((item) => {
+            const itemsWithSlugs: ItemData[] = newItems.map((item, index) => {
+                const slug = itemSlugs[index];
+                const existingItem = existingItemsBySlug.get(slug);
                 // Create mutable copies of arrays from readonly source
                 const category: string | string[] = Array.isArray(item.category)
                     ? [...(item.category as readonly string[])]
@@ -711,7 +710,7 @@ export class DataGeneratorService {
                     name: item.name,
                     description: item.description,
                     source_url: item.source_url,
-                    slug: slugifyText(item.slug || item.name),
+                    slug,
                     category,
                     tags,
                     collection: item.collection,
@@ -722,31 +721,28 @@ export class DataGeneratorService {
                     brand: item.brand,
                     brand_logo_url: item.brand_logo_url,
                     images: item.images ? [...item.images] : undefined,
-                    health: existingItemsBySlug.get(slugifyText(item.slug || item.name))?.health,
-                    source_validation: existingItemsBySlug.get(slugifyText(item.slug || item.name))
-                        ?.source_validation,
+                    health: existingItem?.health,
+                    source_validation: existingItem?.source_validation,
                     // A store product's price (`withStorePrices`); no key for an item without one.
                     ...(writesPrice && typeof item.price === 'string' && item.price.trim()
                         ? { price: item.price }
                         : {}),
                 };
-                const slug = slugifyText(item.slug || item.name);
-                const relations = mergeItemRelations(
-                    existingItemsBySlug.get(slug)?.relations,
-                    item.relations,
-                    { selfSlug: slug, targets: relationTargets },
-                );
+                const relations = mergeItemRelations(existingItem?.relations, item.relations, {
+                    selfSlug: slug,
+                    targets: relationTargets,
+                });
                 return withItemRelations(mutableItem, relations);
             });
 
             const newItemsCount = itemsWithSlugs.filter(
-                (item) => !existingSlugSet.has(item.slug!),
+                (item) => !existingItemsBySlug.has(item.slug!),
             ).length;
 
             const updatedItemsCount = itemsWithSlugs.length - newItemsCount;
             const changelogEntries: WorkHistoryChangeEntry[] = itemsWithSlugs.map((item) => ({
                 entityType: 'item',
-                action: existingSlugSet.has(item.slug!) ? 'updated' : 'added',
+                action: existingItemsBySlug.has(item.slug!) ? 'updated' : 'added',
                 name: item.name,
                 slug: item.slug,
             }));
@@ -754,15 +750,12 @@ export class DataGeneratorService {
             if (isRecreate && existingItemsBeforeGeneration.length > 0) {
                 const generatedSlugSet = new Set(itemsWithSlugs.map((item) => item.slug!));
                 const removedEntries = existingItemsBeforeGeneration
-                    .filter((item) => {
-                        const slug = slugifyText(item.slug || item.name);
-                        return !generatedSlugSet.has(slug);
-                    })
+                    .filter((item) => !generatedSlugSet.has(slugOfItem(item)))
                     .map((item): WorkHistoryChangeEntry => ({
                         entityType: 'item',
                         action: 'removed',
                         name: item.name,
-                        slug: slugifyText(item.slug || item.name),
+                        slug: slugOfItem(item),
                     }));
 
                 changelogEntries.push(...removedEntries);

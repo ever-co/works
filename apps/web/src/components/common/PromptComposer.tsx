@@ -28,6 +28,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { AttachmentStrip } from './composer/AttachmentStrip';
 import { AttachmentPreview } from './composer/AttachmentPreview';
 import { VoiceBar } from './composer/VoiceBar';
@@ -572,8 +573,8 @@ export function PromptComposer({
                     let message = tComposer('uploadFailed');
                     if (err instanceof UploadError) {
                         message = uploadErrorMessage(err);
-                    } else if (err instanceof Error) {
-                        message = err.message;
+                    } else {
+                        message = readableErrorMessage(err, message);
                     }
                     patchFile(localId, { uploading: false, progress: 0, error: message });
                 });

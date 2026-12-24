@@ -41,11 +41,16 @@ export type ContentRepositoryRole = 'data' | 'work';
 /** The Work fields the decision reads; the `Work` entity satisfies it. */
 export interface ContentRepositoryOwner {
     readonly storageProvider?: string | null;
-    readonly sourceRepository?: Pick<SourceRepository, 'owner' | 'repo' | 'repositoryId'> | null;
+    readonly sourceRepository?: Pick<
+        SourceRepository,
+        'owner' | 'repo' | 'repositoryId' | 'relatedRepositories'
+    > | null;
     readonly dataRepositoryFullName?: string | null;
     readonly dataRepositoryId?: string | null;
     readonly mainRepositoryFullName?: string | null;
     readonly mainRepositoryId?: string | null;
+    readonly generateStatus?: unknown;
+    readonly generationStartedAt?: Date | null;
     getRepoOwner(role: ContentRepositoryRole): string;
     getDataRepo(): string;
     getMainRepo(): string;
@@ -152,19 +157,47 @@ export async function decideContentRepositoryDeletion(
         return decideOwnRepositoryDeletion(target, proof, reads);
     }
 
-    let whoCanDelete = 'you can delete it on GitHub yourself';
-    if (isInOrganization(target, platformOrg)) {
-        whoCanDelete = 'support can remove it';
+    const unanswered = await answersNothing(target, reads);
+    let whatNext = 'you can delete it on GitHub yourself';
+    if (unanswered) {
+        whatNext = 'and GitHub does not answer for it';
+    } else if (isInOrganization(target, platformOrg)) {
+        whatNext = 'support can remove it';
     }
     return {
         remove: false,
         target,
-        reason: `nothing records that this Work created it, ${whoCanDelete}`,
-        unanswered: await answersNothing(target, reads),
+        reason: `nothing records that this Work created it, ${whatNext}`,
+        unanswered,
     };
 }
 
-/** A Work that never generated has no repositories, so there is none to call kept. */
+/**
+ * Whether there can be a repository in that role although GitHub does not answer it. A Work that
+ * never generated and links none has no repositories; one that recorded only the other role never
+ * made this one; one from before the record that has generated can have both. On Ever Works Git
+ * storage there is only the recorded one.
+ */
+export function mayHaveContentRepository(
+    work: ContentRepositoryOwner,
+    role: ContentRepositoryRole,
+): boolean {
+    const source = work.sourceRepository;
+    if (source && work.storageProvider === EVER_WORKS_GIT_STORAGE) {
+        const { fullName } = contentRepositoryTarget(work, role);
+        return sameFullName(`${source.owner}/${source.repo}`, fullName);
+    }
+    const recordedNames = {
+        data: work.dataRepositoryFullName,
+        work: work.mainRepositoryFullName,
+    };
+    if (recordedNames[role] || source?.relatedRepositories?.[role]) return true;
+    const hasRecord = Boolean(recordedNames.data || recordedNames.work);
+    const hasGenerated = Boolean(work.generationStartedAt || work.generateStatus);
+    return hasGenerated && !hasRecord;
+}
+
+/** Whether GitHub answers no repository under that name, or could not be asked. */
 async function answersNothing(
     target: WebsiteRepositoryTarget,
     reads: WebsiteRepositoryOwnershipReads,
@@ -173,7 +206,7 @@ async function answersNothing(
         const identity = await reads.identity(target.owner, target.repo);
         return !identity;
     } catch {
-        return false;
+        return true;
     }
 }
 

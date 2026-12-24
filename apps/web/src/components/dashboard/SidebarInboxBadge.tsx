@@ -23,8 +23,12 @@ export function SidebarInboxBadge({ className }: { className?: string }) {
     useEffect(() => {
         let cancelled = false;
         const load = async () => {
-            const next = await getInboxUnreadCountAction();
-            if (!cancelled) setCount(next);
+            try {
+                const next = await getInboxUnreadCountAction();
+                if (!cancelled) setCount(next);
+            } catch {
+                // The API did not answer: the last count stays until the next poll.
+            }
         };
         void load();
         const timer = setInterval(() => void load(), INBOX_POLL_INTERVAL_MS);

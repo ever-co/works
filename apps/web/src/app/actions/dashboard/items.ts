@@ -5,6 +5,7 @@ import type { Category, Collection, ItemData, Tag } from '@/lib/api';
 import { screenshotAPI } from '@/lib/api';
 import { workAPI } from '@/lib/api';
 import { getAuthFromCookie } from '@/lib/auth';
+import { signedOutMessage } from '@/lib/auth/signed-out-message';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
 import { revalidatePath } from 'next/cache';
@@ -468,7 +469,7 @@ export async function updateSourceValidationSettings(
 ) {
     const user = await getAuthFromCookie();
     if (!user) {
-        return { status: 'error' as const, message: 'Not authenticated' };
+        return { status: 'error' as const, message: await signedOutMessage() };
     }
 
     try {

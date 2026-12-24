@@ -48,11 +48,15 @@ import {
 import { DecimalField } from '@/components/work-agent/decimal-field';
 import { MoneyField } from '@/components/work-agent/money-field';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { useEditedPreferences } from '@/lib/hooks/use-edited-preferences';
 import { useMoneyDraft, type MoneyDraft } from '@/lib/hooks/use-money-draft';
 import { useNumberDraft } from '@/lib/hooks/use-number-draft';
 import { useOutsideValue } from '@/lib/hooks/use-outside-value';
+import { useStoredState } from '@/lib/hooks/use-stored-state';
 import { formatMoneyCents, WITHOUT_EMPTY_CENTS } from '@/lib/utils/money';
+import { refreshWhenServerAnswers } from '@/lib/utils/refresh-when-server-answers';
 import { shortMoneyText } from '@/lib/utils/typed-money';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** The three budgets go from $0 to $10,000 in steps of a dollar. */
 const BUDGET = { minCents: 0, maxCents: 1_000_000, stepCents: 100, textOf: shortMoneyText };
@@ -90,12 +94,18 @@ export function WorkAgentSettings({
     const [isSavingAccountBudget, startSavingAccountBudget] = useTransition();
     const [isCanceling, startCanceling] = useTransition();
     const [isQueueing, startQueueing] = useTransition();
-    const [localPreferences, setLocalPreferences] = useState(preferences);
+    const {
+        edited: localPreferences,
+        setStored: setStoredPreferences,
+        updatePreference,
+        updateGuardrail,
+        forgetChanges,
+    } = useEditedPreferences(preferences);
     // Security: cap build-request instruction length client-side to prevent oversized
     // payloads from reaching the server action and inflating LLM token budgets.
     const MAX_INSTRUCTION_LENGTH = 10_000;
     const [instruction, setInstruction] = useState('');
-    const [dryRun, setDryRun] = useState(preferences.guardrails.dryRunByDefault);
+    const [dryRun, setDryRun] = useStoredState(preferences.guardrails.dryRunByDefault);
 
     // Phase 4 PR L — local edit state for the four promoted constants.
     // `null` on the API field means "use platform default" — the UI
@@ -103,24 +113,24 @@ export function WorkAgentSettings({
     // the user has explicitly overridden it. On save, the override
     // value is sent; if the user wants to clear back to default they
     // hit "Use default" which sends null.
-    const [cadenceMinutes, setCadenceMinutes] = useState<number>(
+    const [cadenceMinutes, setCadenceMinutes] = useStoredState<number>(
         parseCadenceMinutes(preferences.autoGenerateCadence) ?? DEFAULT_CADENCE_MINUTES,
     );
-    const [batchSize, setBatchSize] = useState<number>(
+    const [batchSize, setBatchSize] = useStoredState<number>(
         preferences.autoGenerateBatchSize ?? DEFAULT_BATCH_SIZE,
     );
-    const [autoBuildThrottle, setAutoBuildThrottle] = useState<number>(
+    const [autoBuildThrottle, setAutoBuildThrottle] = useStoredState<number>(
         preferences.autoBuildThrottlePerDay ?? DEFAULT_AUTOBUILD_THROTTLE,
     );
-    const [missionCap, setMissionCap] = useState<number>(
+    const [missionCap, setMissionCap] = useStoredState<number>(
         preferences.missionDefaultOutstandingCap ?? DEFAULT_MISSION_OUTSTANDING_CAP,
     );
 
     // Phase 4 PR EE — auto-retry policy (NOT NULL on the DB side per
     // PR 0.5 — these have hardcoded defaults in the entity, so we
     // just mirror whatever the API returns).
-    const [maxAutoRetries, setMaxAutoRetries] = useState<number>(preferences.maxAutoRetries);
-    const [backoffSeconds, setBackoffSeconds] = useState<number>(preferences.backoffSeconds);
+    const [maxAutoRetries, setMaxAutoRetries] = useStoredState(preferences.maxAutoRetries);
+    const [backoffSeconds, setBackoffSeconds] = useStoredState(preferences.backoffSeconds);
     const backoffFactor = useNumberDraft({
         ...BACKOFF_FACTOR,
         initial: preferences.exponentialBackoffFactor,
@@ -152,47 +162,22 @@ export function WorkAgentSettings({
         initialCents: storedAccountCap,
     });
     useOutsideValue(storedAccountCap, accountCap.changeCents);
-    const [accountCapEnabled, setAccountCapEnabled] = useState<boolean>(
+    const [accountCapEnabled, setAccountCapEnabled] = useStoredState<boolean>(
         preferences.accountWideMonthlyCapCents !== null,
     );
-    const [accountAllowOverage, setAccountAllowOverage] = useState<boolean>(
+    const [accountAllowOverage, setAccountAllowOverage] = useStoredState<boolean>(
         preferences.accountWideAllowOverage,
     );
 
     useEffect(() => {
-        setLocalPreferences(preferences);
-        setDryRun(preferences.guardrails.dryRunByDefault);
-        setCadenceMinutes(
-            parseCadenceMinutes(preferences.autoGenerateCadence) ?? DEFAULT_CADENCE_MINUTES,
-        );
-        setBatchSize(preferences.autoGenerateBatchSize ?? DEFAULT_BATCH_SIZE);
-        setAutoBuildThrottle(preferences.autoBuildThrottlePerDay ?? DEFAULT_AUTOBUILD_THROTTLE);
-        setMissionCap(preferences.missionDefaultOutstandingCap ?? DEFAULT_MISSION_OUTSTANDING_CAP);
-        setMaxAutoRetries(preferences.maxAutoRetries);
-        setBackoffSeconds(preferences.backoffSeconds);
-        setAccountCapEnabled(preferences.accountWideMonthlyCapCents !== null);
-        setAccountAllowOverage(preferences.accountWideAllowOverage);
-    }, [preferences]);
-
-    useEffect(() => {
         const intervalMs = activeRun ? 5_000 : 15_000;
-        const interval = window.setInterval(() => router.refresh(), intervalMs);
+        const refresh = () => router.refresh();
+        const interval = window.setInterval(
+            () => void refreshWhenServerAnswers(refresh),
+            intervalMs,
+        );
         return () => window.clearInterval(interval);
     }, [activeRun, router]);
-
-    const updatePreference = <K extends keyof WorkAgentPreferences>(
-        key: K,
-        value: WorkAgentPreferences[K],
-    ) => setLocalPreferences((current) => ({ ...current, [key]: value }));
-
-    const updateGuardrail = (
-        key: keyof WorkAgentPreferences['guardrails'],
-        value: number | boolean,
-    ) =>
-        setLocalPreferences((current) => ({
-            ...current,
-            guardrails: { ...current.guardrails, [key]: value },
-        }));
 
     const askForNumber = (field: string, min: string, max: string) =>
         toast.error(t('toasts.numberNeeded', { field, min, max }));
@@ -237,11 +222,12 @@ export function WorkAgentSettings({
                     maxBudgetCentsPerRun,
                     requireApprovalAboveBudgetCents,
                 });
-                setLocalPreferences(saved);
+                setStoredPreferences(saved);
+                forgetChanges();
                 router.refresh();
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -254,10 +240,11 @@ export function WorkAgentSettings({
                     dryRun,
                 });
                 setInstruction('');
+                setDryRun(preferences.guardrails.dryRunByDefault);
                 router.refresh();
                 toast.success(t('toasts.goalQueued'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.goalError'));
+                toast.error(readableErrorMessage(error, t('toasts.goalError')));
             }
         });
     };
@@ -279,7 +266,7 @@ export function WorkAgentSettings({
                               autoGenerateBatchSize: batchSize,
                           },
                 );
-                setLocalPreferences(saved);
+                setStoredPreferences(saved);
                 router.refresh();
                 // After reset, refresh the displayed values to the new
                 // platform-default-driven view.
@@ -291,7 +278,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -310,7 +297,7 @@ export function WorkAgentSettings({
                               missionDefaultOutstandingCap: missionCap,
                           },
                 );
-                setLocalPreferences(saved);
+                setStoredPreferences(saved);
                 router.refresh();
                 if (resetToDefault) {
                     setAutoBuildThrottle(
@@ -322,7 +309,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -352,7 +339,7 @@ export function WorkAgentSettings({
                               exponentialBackoffFactor,
                           },
                 );
-                setLocalPreferences(saved);
+                setStoredPreferences(saved);
                 router.refresh();
                 if (resetToDefault) {
                     setMaxAutoRetries(saved.maxAutoRetries);
@@ -361,7 +348,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -397,7 +384,7 @@ export function WorkAgentSettings({
                               accountWideAllowOverage: accountAllowOverage,
                           },
                 );
-                setLocalPreferences(saved);
+                setStoredPreferences(saved);
                 router.refresh();
                 if (resetToDefault) {
                     setAccountCapEnabled(saved.accountWideMonthlyCapCents !== null);
@@ -409,7 +396,7 @@ export function WorkAgentSettings({
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.settingsError'));
+                toast.error(readableErrorMessage(error, t('toasts.settingsError')));
             }
         });
     };
@@ -421,7 +408,7 @@ export function WorkAgentSettings({
                 router.refresh();
                 toast.success(t('toasts.goalCanceled'));
             } catch (error) {
-                toast.error(error instanceof Error ? error.message : t('toasts.cancelError'));
+                toast.error(readableErrorMessage(error, t('toasts.cancelError')));
             }
         });
     };

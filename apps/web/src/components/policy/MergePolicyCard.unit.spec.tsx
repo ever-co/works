@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { MergePolicyOverride, ResolvedMergePolicy } from '@ever-works/contracts';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
@@ -280,5 +280,114 @@ describe('MergePolicyCard', () => {
                 'Die Merge-Richtlinie konnte nicht gespeichert werden.',
             ),
         );
+    });
+});
+
+/** The card with a server that keeps what is saved, one row for each organization. */
+describe('MergePolicyCard — branches that are typed and not saved', () => {
+    const ORGANIZATIONS = { o1: null, o2: { protectedBranches: ['release'] } };
+    let rows: Record<string, MergePolicyOverride | null>;
+    let sendAnswer: () => void;
+
+    function OrganizationCard({ organizationId }: { organizationId: string }) {
+        const save = (next: MergePolicyOverride | null) => {
+            rows[organizationId] = next;
+            return Promise.resolve({ success: true });
+        };
+        return (
+            <NextIntlClientProvider locale="en" messages={localeMessages('en')} timeZone="UTC">
+                <MergePolicyCard
+                    scope="organization"
+                    organizationId={organizationId}
+                    storedOverride={rows[organizationId]}
+                    onSave={save}
+                    title="Merge policy"
+                    subtitle="Whether agents may land pull requests."
+                    testIdPrefix="mp"
+                />
+            </NextIntlClientProvider>
+        );
+    }
+
+    const field = () => screen.getByTestId('mp-protected-branches');
+
+    /** Lets the server answer a load of the policy, and the card show it. */
+    async function waitForPolicy(loads: number) {
+        await waitFor(() => expect(fetch).toHaveBeenCalledTimes(loads));
+        await act(async () => {
+            sendAnswer();
+            await new Promise((resolve) => setTimeout(resolve));
+        });
+        expect(field()).toBeEnabled();
+    }
+
+    async function openAndType(text: string) {
+        const card = render(<OrganizationCard organizationId="o1" />);
+        await waitForPolicy(1);
+        fireEvent.change(field(), { target: { value: text } });
+        return card;
+    }
+
+    beforeEach(() => {
+        rows = { ...ORGANIZATIONS };
+        const answer = (url: string) => {
+            const organizationId = new URLSearchParams(url.split('?')[1]).get('organizationId');
+            const override = rows[organizationId ?? ''];
+            const policy = { ...RESOLUTION.policy, ...override };
+            const response = {
+                ok: true,
+                json: () => Promise.resolve({ ...RESOLUTION, policy }),
+            };
+            return new Promise((resolve) => {
+                sendAnswer = () => resolve(response);
+            });
+        };
+        vi.stubGlobal('fetch', vi.fn(answer));
+    });
+    afterEach(() => vi.unstubAllGlobals());
+
+    it.each(['mp-requireHumanApproval', 'mp-method-rebase'])(
+        'stay when %s is changed, and are saved with it',
+        async (control) => {
+            await openAndType('main\ndevelop\nrelease/2027');
+
+            fireEvent.click(screen.getByTestId(control));
+            await waitForPolicy(2);
+            expect(field()).toHaveValue('main\ndevelop\nrelease/2027');
+
+            fireEvent.click(screen.getByTestId('mp-protected-branches-save'));
+            await waitForPolicy(3);
+            expect(rows.o1?.protectedBranches).toEqual(['main', 'develop', 'release/2027']);
+        },
+    );
+
+    it('follow the stored list again once they are saved', async () => {
+        await openAndType(' main \n\nmain\nrelease');
+
+        fireEvent.click(screen.getByTestId('mp-protected-branches-save'));
+        await waitForPolicy(2);
+
+        expect(field()).toHaveValue('main\nrelease');
+    });
+
+    it('go when the branches are reset to the inherited ones', async () => {
+        await openAndType('release');
+        fireEvent.click(screen.getByTestId('mp-protected-branches-save'));
+        await waitForPolicy(2);
+
+        fireEvent.change(field(), { target: { value: 'release\nhotfix' } });
+        fireEvent.click(screen.getByTestId('mp-protectedBranches-reset'));
+        await waitForPolicy(3);
+
+        expect(field()).toHaveValue('main\ndevelop');
+    });
+
+    it('do not move to another organization', async () => {
+        const card = await openAndType('main\nhotfix');
+
+        card.rerender(<OrganizationCard organizationId="o2" />);
+        await waitForPolicy(2);
+
+        expect(field()).toHaveValue('release');
     });
 });
