@@ -1376,6 +1376,15 @@ export class DataRepository {
         return this.updateItem(slug, updates);
     }
 
+    /**
+     * Writes an item with its article into the item's folder, which must exist. The same text
+     * goes to the yml's `markdown` and to `<slug>.md`, so both files of the item hold it.
+     */
+    async writeItemWithArticle(item: ItemData, article: string): Promise<void> {
+        await this.writeItem({ ...item, markdown: article });
+        await this.writeItemMarkdown(item, article);
+    }
+
     async writeItemMarkdown(item: ItemData, markdown: string) {
         const filepath = path.join(this.getItemPath(item.slug), `${item.slug}.md`);
         await fs.writeFile(await this.inRepo(filepath), markdown, 'utf-8');

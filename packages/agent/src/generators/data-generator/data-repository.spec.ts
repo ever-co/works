@@ -1,6 +1,7 @@
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import type { ItemData } from '@ever-works/contracts';
 import { DataRepository, RuntimeYamlCompatibilityError } from './data-repository';
 import { cpuMsAsync } from '../../../test/cpu-time';
 
@@ -420,6 +421,20 @@ describe('DataRepository', () => {
             const item = await repository.getItem('atlas');
 
             expect(item).toEqual({ name: 'Atlas', slug: 'atlas' });
+        });
+
+        it('writes the same text to both files of an item', async () => {
+            const repository = await DataRepository.create(repoDir);
+            const item = { name: 'Atlas', slug: 'atlas', description: 'Maps.' } as ItemData;
+
+            await repository.writeItemWithArticle(item, '# Atlas\n\nEvery country.\n');
+
+            await expect(repository.getItem('atlas')).resolves.toMatchObject({
+                markdown: '# Atlas\n\nEvery country.\n',
+            });
+            await expect(repository.getMarkdown('atlas')).resolves.toBe(
+                '# Atlas\n\nEvery country.\n',
+            );
         });
     });
 
