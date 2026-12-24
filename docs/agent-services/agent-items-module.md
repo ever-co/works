@@ -191,7 +191,7 @@ PR-based submission is controlled by:
 
 ### Item Slug Generation
 
-If no `slug` is provided, it is auto-generated from the item name using `slugifyText()`. Slugs must be unique within a work -- the service checks for existing item works before creating.
+If no `slug` is provided, it is auto-generated from the item name using `slugifyOrHash()`: a name without a Latin letter or digit, such as `メモ`, becomes `item-<hash>`. Slugs are unique within a work. When another item already has the slug, the new item gets the next free one (`atlas-2`, `atlas-3`) and the existing item stays as it is. The same name from the same `source_url` is the same item and is written to its own place again; without a `source_url`, all of the content has to be the same. To change the name or the `source_url` of an item, send the complete item with its `slug` and `replace_existing: true`, because fields that are left out are removed; the answer says in `replaced` whether an item was written over.
 
 ## Dependencies
 
@@ -199,7 +199,7 @@ If no `slug` is provided, it is auto-generated from the item name using `slugify
 | ------------------------------ | ---------------------------------------------------------------------------------------- |
 | `@ever-works/agent/facades`    | `GitFacadeService` for repository operations, `ScreenshotFacadeService` for auto-capture |
 | `@ever-works/agent/generators` | `DataRepository` for item file I/O                                                       |
-| `@ever-works/agent/utils`      | `slugifyText` for slug generation                                                        |
+| `@ever-works/agent/utils`      | `slugifyText`, `slugifyOrHash` for slugs                                                 |
 | `isomorphic-git`               | Local git clone, commit, push operations                                                 |
 
 ## Usage Examples

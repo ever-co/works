@@ -1,4 +1,10 @@
-import { slugifyText, stripHtmlTags, trimEdgeChars, unSlugifyText } from '../text.utils';
+import {
+    slugifyOrHash,
+    slugifyText,
+    stripHtmlTags,
+    trimEdgeChars,
+    unSlugifyText,
+} from '../text.utils';
 import { cpuMs } from '../../../test/cpu-time';
 
 describe('slugifyText', () => {
@@ -57,6 +63,24 @@ describe('slugifyText', () => {
         // toString() chained explicitly inside the function — accepts numbers, etc.
         // Cast to silence TS narrowing while exercising runtime behaviour.
         expect(slugifyText(123 as unknown as string)).toBe('123');
+    });
+});
+
+describe('slugifyOrHash', () => {
+    it.each(['Hello, World!', 'Café 2', 'foo_bar', 'メモ v2'])(
+        'leaves "%s" to slugifyText',
+        (text) => {
+            expect(slugifyOrHash(text, 'item')).toBe(slugifyText(text));
+        },
+    );
+
+    it.each(['メモ', 'Новая заметка', 'ملاحظة جديدة', '!!!'])('gives "%s" a slug', (text) => {
+        expect(slugifyOrHash(text, 'item')).toMatch(/^item-[a-f0-9]{10}$/);
+    });
+
+    it('gives the same text the same slug, and another text another one', () => {
+        expect(slugifyOrHash('メモ', 'item')).toBe(slugifyOrHash(' メモ ', 'item'));
+        expect(slugifyOrHash('メモ', 'item')).not.toBe(slugifyOrHash('地図', 'item'));
     });
 });
 
