@@ -33,6 +33,9 @@ import {
  */
 const REVISION_BUMP_MAX_ATTEMPTS = 5;
 
+// `consolidation` is `simple-json`: compact JSON in a TEXT column on every driver.
+const SUPERSEDED_MARK = '%"state":"superseded"%';
+
 export interface KbDocumentListOptions {
     workId?: string;
     organizationId?: string;
@@ -63,6 +66,9 @@ export interface KbDocumentListOptions {
     reviewState?: KbReviewState;
     /** Leaves out the documents that a merged one replaced. */
     excludeSuperseded?: boolean;
+    /** Only the documents a model may not read, see `whyWithheldFromModels`. */
+    withheldFromModels?: boolean;
+    excludeIds?: string[];
     q?: string;
     /**
      * Memory facets — widen the `q` predicate to the document BODY.
@@ -374,11 +380,25 @@ export class WorkKnowledgeDocumentRepository {
         }
 
         if (opts.excludeSuperseded) {
-            // `consolidation` is `simple-json`: compact JSON in a TEXT column on every driver.
             qb.andWhere(
                 '(doc.consolidation IS NULL OR doc.consolidation NOT LIKE :supersededMark)',
-                { supersededMark: '%"state":"superseded"%' },
+                { supersededMark: SUPERSEDED_MARK },
             );
+        }
+
+        if (opts.withheldFromModels) {
+            qb.andWhere(
+                '(doc.status <> :readableStatus OR doc.reviewState = :waitingState OR doc.consolidation LIKE :replacedMark)',
+                {
+                    readableStatus: KbDocumentStatus.ACTIVE,
+                    waitingState: KbReviewState.PROPOSED,
+                    replacedMark: SUPERSEDED_MARK,
+                },
+            );
+        }
+
+        if (opts.excludeIds && opts.excludeIds.length > 0) {
+            qb.andWhere('doc.id NOT IN (:...excludeIds)', { excludeIds: opts.excludeIds });
         }
 
         if (opts.q) {
