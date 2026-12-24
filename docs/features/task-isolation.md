@@ -77,7 +77,7 @@ Any other branch stays, also when its Task is cancelled, so you can finish the w
 
 The sweep looks at up to 200 Tasks a night, those it has not looked at for the longest time first. It comes back to a branch it kept after a week, or on the next night when the Task has changed or something went wrong. When an account has reached the request limit of GitHub, the sweep waits until GitHub answers again, and the Tasks of other accounts follow later, usually the next night.
 
-The sweep does not look at a Task whose branch state is already `merged`. To have those branches removed too, turn on the automatic deletion of merged branches in the repository's settings at your Git provider.
+A Task whose branch state is `merged` keeps that state and the links to its pull requests after its branches are gone. The sweep leaves alone the branches that were merged before it deleted merged ones. Delete those by hand, or in the repository's settings at your Git provider.
 
 With `manual`, the sweep deletes nothing. Use **Discard branch**.
 
