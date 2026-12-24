@@ -23,6 +23,12 @@ describe('shownShareOfCap', () => {
 		expect(shownShareOfCap(3_754, 10_000, 1)).toBe(37.5);
 	});
 
+	it('says the whole cap with decimals once the spend reaches it', () => {
+		expect(shownShareOfCap(5_000, 5_000, 1)).toBe(100);
+		expect(shownShareOfCap(5_000, 5_000, 2)).toBe(100);
+		expect(shownShareOfCap(5_001, 5_000, 2)).toBe(100.02);
+	});
+
 	it('answers 0 without a cap', () => {
 		expect(shownShareOfCap(500, 0)).toBe(0);
 		expect(shownShareOfCap(500, -100)).toBe(0);
