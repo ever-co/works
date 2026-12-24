@@ -82,6 +82,22 @@ function truncateTranscript(text: string): string {
 }
 
 /** Date-only string (`yyyy-mm-dd`) the recordings list API expects. */
+/**
+ * Why Zoom refused a call. A refused sign-in carries the reason only in the body of its answer
+ * (`{ reason, error }`), which the client's own error message leaves out.
+ */
+function zoomErrorMessage(err: unknown): string {
+	const reason = (err as { response?: { data?: { reason?: unknown } } } | undefined)?.response?.data?.reason;
+	const hasReason = typeof reason === 'string' && reason.length > 0;
+	if (hasReason) {
+		return reason;
+	}
+	if (err instanceof Error) {
+		return err.message;
+	}
+	return String(err);
+}
+
 function toDateOnly(iso: string): string {
 	return iso.slice(0, 10);
 }
@@ -362,10 +378,7 @@ export class ZoomConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 			await this.createClient(credentials).listAllRecordings({ page_size: 1 });
 			return { valid: true, details: { accountId: credentials.accountId } };
 		} catch (err) {
-			return {
-				valid: false,
-				message: `Zoom recordings lookup failed: ${err instanceof Error ? err.message : String(err)}`
-			};
+			return { valid: false, message: `Zoom recordings lookup failed: ${zoomErrorMessage(err)}` };
 		}
 	}
 
@@ -436,12 +449,17 @@ export class ZoomConnectorPlugin implements IConnectorPlugin, IEventSourcePlugin
 		}
 
 		const client = this.createClient(credentials);
-		const page = await client.listAllRecordings({
-			from: toDateOnly(from),
-			to: toDateOnly(to),
-			page_size: ZOOM_PULL_PAGE_SIZE,
-			...(pageToken ? { next_page_token: pageToken } : {})
-		});
+		let page: ZoomRecordingsPage;
+		try {
+			page = await client.listAllRecordings({
+				from: toDateOnly(from),
+				to: toDateOnly(to),
+				page_size: ZOOM_PULL_PAGE_SIZE,
+				...(pageToken ? { next_page_token: pageToken } : {})
+			});
+		} catch (err) {
+			throw new Error(`Zoom recordings lookup failed: ${zoomErrorMessage(err)}`);
+		}
 
 		const events: IngestedEventEnvelope[] = [];
 		for (const meeting of page.meetings ?? []) {
