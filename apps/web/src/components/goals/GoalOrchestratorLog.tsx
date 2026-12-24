@@ -46,7 +46,7 @@ export function GoalOrchestratorLog({ events }: { events: GoalEvent[] }) {
                             </span>
                         ) : null}
                         <time
-                            className="ml-auto text-[11px] text-text-muted dark:text-text-muted-dark"
+                            className="ms-auto text-[11px] text-text-muted dark:text-text-muted-dark"
                             dateTime={event.createdAt}
                         >
                             {dateTimeText(event.createdAt, DAY_AND_TIME)}

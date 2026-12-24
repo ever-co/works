@@ -272,6 +272,7 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -420,6 +421,7 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 
@@ -441,6 +443,7 @@ export const authAPI = {
             data,
             method: 'POST',
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

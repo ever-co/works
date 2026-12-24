@@ -1,3 +1,7 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { PluginContext } from '@ever-works/plugin';
 
@@ -117,6 +121,34 @@ describe('GitHubPlugin', () => {
 			expect(url).toContain('repo');
 			expect(url).toContain('main');
 			expect(url).toContain('README.md');
+		});
+	});
+
+	describe('local checkout', () => {
+		const hasGit = spawnSync('git', ['--version']).status === 0;
+
+		it.skipIf(!hasGit)('resolves a ref of the checkout, and null for one it does not have', async () => {
+			const dir = mkdtempSync(join(tmpdir(), 'github-plugin-ref-'));
+			try {
+				const git = (...args: string[]) =>
+					spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' }).stdout.trim();
+				git('init', '--quiet', '--initial-branch=main');
+				git(
+					'-c',
+					'user.name=Spec',
+					'-c',
+					'user.email=spec@example.invalid',
+					'commit',
+					'--allow-empty',
+					'-m',
+					'first'
+				);
+
+				await expect(plugin.resolveRef(dir, 'refs/heads/main')).resolves.toBe(git('rev-parse', 'HEAD'));
+				await expect(plugin.resolveRef(dir, 'refs/remotes/origin/main')).resolves.toBeNull();
+			} finally {
+				rmSync(dir, { recursive: true, force: true });
+			}
 		});
 	});
 

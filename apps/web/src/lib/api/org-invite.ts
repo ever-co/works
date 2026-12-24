@@ -73,6 +73,7 @@ export const orgInviteAPI = {
             method: 'POST',
             data: { token },
             wrapInData: false,
+            changesNothing: true,
         });
     },
 

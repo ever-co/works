@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Activity, Archive, Bot, BotOff, Pause, PencilLine, TriangleAlert } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Select } from '@/components/ui/select';
@@ -103,6 +104,8 @@ export function AgentSelect({
 }: AgentSelectProps) {
     const [agents, setAgents] = useState<AgentPickerOption[]>([]);
     const [loading, setLoading] = useState(true);
+    const tUi = useTranslations('common.ui');
+    /** Empty when the failure came without a text of its own. */
     const [loadError, setLoadError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -113,7 +116,7 @@ export function AgentSelect({
                 if (!cancelled) setAgents(rows);
             } catch (err) {
                 if (!cancelled) {
-                    setLoadError(readableErrorMessage(err, 'Failed to load Agents.'));
+                    setLoadError(readableErrorMessage(err, ''));
                 }
             } finally {
                 if (!cancelled) setLoading(false);
@@ -158,9 +161,9 @@ export function AgentSelect({
                     </option>
                 ))}
             </Select>
-            {loadError && (
+            {loadError !== null && (
                 <p className="text-[11px] text-danger" role="alert">
-                    {loadError}
+                    {loadError || tUi('listLoadFailed')}
                 </p>
             )}
         </div>

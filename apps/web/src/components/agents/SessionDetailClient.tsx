@@ -176,7 +176,7 @@ function MessageBubble({ entry }: { entry: AgentRunTimelineEntry }) {
             >
                 <p className="text-[10px] uppercase tracking-wide text-text-muted mb-1">
                     {isUser ? t('roleUser') : t('roleAgent')}
-                    <span className="ml-2 normal-case tracking-normal tabular-nums">
+                    <span className="ms-2 normal-case tracking-normal tabular-nums">
                         {dateTimeText(entry.createdAt, CLOCK_TIME)}
                     </span>
                 </p>

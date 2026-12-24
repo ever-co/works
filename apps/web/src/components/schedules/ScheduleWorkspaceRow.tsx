@@ -89,14 +89,14 @@ export function ScheduleWorkspaceRow({
                 role="cell"
                 className="truncate text-sm text-text-secondary dark:text-text-secondary-dark"
             >
-                <span className="mr-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
+                <span className="me-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.agent')}:
                 </span>
                 <bdi>{schedule.agentName ?? t('agentNone')}</bdi>
             </div>
 
             <div role="cell" className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                <span className="mr-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
+                <span className="me-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.cadence')}:
                 </span>
                 {cadenceText(schedule)}
@@ -108,7 +108,7 @@ export function ScheduleWorkspaceRow({
             </div>
 
             <div role="cell" className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                <span className="mr-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
+                <span className="me-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.next')}:
                 </span>
                 {schedule.nextRunAt ? (
@@ -126,7 +126,7 @@ export function ScheduleWorkspaceRow({
             </div>
 
             <div role="cell" className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                <span className="mr-1 text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
+                <span className="me-1 text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.last')}:
                 </span>
                 {schedule.lastRunAt && schedule.lastRunStatus === 'skipped' ? (

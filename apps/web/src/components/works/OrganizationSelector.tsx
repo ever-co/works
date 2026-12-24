@@ -94,7 +94,7 @@ export function OrganizationSelector({
                     )}
                 >
                     <Loader2 className="animate-spin h-4 w-4 text-text-muted dark:text-text-muted-dark" />
-                    <span className="ml-2 text-xs text-text-muted dark:text-text-muted-dark">
+                    <span className="ms-2 text-xs text-text-muted dark:text-text-muted-dark">
                         {t('organizationSelector.loading')}
                     </span>
                 </div>

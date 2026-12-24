@@ -285,7 +285,7 @@ function SourceReview({
                                 <span className="min-w-0 break-words">
                                     <b>{item.title}</b> · {item.slug}
                                     {changes && status.release && (
-                                        <span className="ml-1 font-medium">
+                                        <span className="ms-1 font-medium">
                                             {t(`comparison.${changes.state(item.slug)}`)}
                                         </span>
                                     )}

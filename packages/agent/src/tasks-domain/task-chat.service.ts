@@ -24,7 +24,10 @@ import {
 import type { Task, TaskExternalAuthor } from '../entities/task.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
-import { assertNoSecrets } from '../utils/secret-scan';
+import { assertTaskChatBody } from './task-chat-body';
+import { ChatAuthorNames, chatAuthorNamesFrom } from './task-chat-author-names';
+import { UserRepository } from '../database/repositories/user.repository';
+import { AgentRepository } from '../database/repositories/agent.repository';
 import { optionalTextWithoutNul } from '../utils/sanitize.util';
 import { AGENT_CHAT_REPLY_DISPATCHER, type AgentChatReplyDispatcher } from './task-dispatcher';
 import { RUN_STEERING_PORT, type RunSteeringPort } from './run-steering-port';
@@ -62,11 +65,13 @@ import { renderTaskThreadPost, taskThreadPost, type TaskThreadPost } from './tas
  * window, the API returns 403 (not 400) — the user IS authorized to
  * edit, just not anymore. Mirrors GitHub PR comment behavior.
  */
-const MAX_CHAT_BYTES = 16 * 1024;
 const EDIT_WINDOW_MS = 5 * 60_000;
 
 const MENTION_RE = /@([a-z0-9-]{1,80})\b/g;
 const KB_LINK_RE = /\[\[([^\]]{1,200})\]\]/g;
+
+/** A chat message as the Task page lists it, with its author's name when there is one. */
+export type NamedTaskChatMessage = TaskChatMessage & { authorName?: string; authorDeleted?: true };
 
 export interface PostChatInput {
     taskId: string;
@@ -161,6 +166,10 @@ export class TaskChatService {
         @Optional()
         @Inject(TASK_QUESTION_ANSWER_PORT)
         private readonly questionAnswers?: TaskQuestionAnswerPort,
+        // The names of comment authors on the Task page. Appended LAST + @Optional()
+        // (positional-spec arity rule); unbound, comments are listed without names.
+        @Optional() private readonly users?: UserRepository,
+        @Optional() private readonly agents?: AgentRepository,
     ) {}
 
     async list(
@@ -168,9 +177,48 @@ export class TaskChatService {
         taskId: string,
         opts: { limit?: number; offset?: number } = {},
         ownershipScope?: OwnershipScope,
-    ): Promise<TaskChatMessage[]> {
+    ): Promise<NamedTaskChatMessage[]> {
         await this.requireReadableTask(userId, taskId, ownershipScope);
-        return this.messages.findByTaskId(taskId, opts.limit ?? 50, opts.offset ?? 0);
+        const messages = await this.messages.findByTaskId(
+            taskId,
+            opts.limit ?? 50,
+            opts.offset ?? 0,
+        );
+        return this.withAuthorNames(messages);
+    }
+
+    /**
+     * The messages, each with `authorName` when the app has a name to show for its author:
+     * a person's display name, else their username, never an e-mail address, or an Agent's
+     * name. `authorDeleted` marks an author the account no longer has.
+     */
+    async withAuthorNames(messages: TaskChatMessage[]): Promise<NamedTaskChatMessage[]> {
+        const names = chatAuthorNamesFrom(this.users, this.agents);
+        const named: NamedTaskChatMessage[] = [];
+        for (const message of messages) {
+            named.push(await this.withAuthorName(message, names));
+        }
+        return named;
+    }
+
+    private async withOwnAuthorName(message: TaskChatMessage): Promise<NamedTaskChatMessage> {
+        const [named] = await this.withAuthorNames([message]);
+        return named;
+    }
+
+    private async withAuthorName(
+        message: TaskChatMessage,
+        names: ChatAuthorNames,
+    ): Promise<NamedTaskChatMessage> {
+        const authorName = await names.nameOf(message.authorType, message.authorId);
+        if (authorName) {
+            return { ...message, authorName };
+        }
+        const deleted = await names.isGone(message.authorType, message.authorId);
+        if (deleted) {
+            return { ...message, authorDeleted: true };
+        }
+        return message;
     }
 
     async post(
@@ -178,7 +226,7 @@ export class TaskChatService {
         input: PostChatInput,
         lookups: MentionLookups = {},
         ownershipScope?: OwnershipScope,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const { task, owned } = await this.resolveReadableTask(
             userId,
             input.taskId,
@@ -445,7 +493,7 @@ export class TaskChatService {
                 );
             }
         }
-        return row;
+        return this.withOwnAuthorName(row);
     }
 
     async edit(
@@ -458,7 +506,7 @@ export class TaskChatService {
         // wrote (`authorType: 'integration'`, author = its key) with no edit
         // window. Appended LAST; absent, the rules below are unchanged.
         integrationAuthorId?: string,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const msg = await this.messages.findById(messageId);
         if (!msg) throw new NotFoundException(`Chat message ${messageId} not found.`);
 
@@ -490,7 +538,7 @@ export class TaskChatService {
         ownedTask: Task,
         newBody: string,
         lookups: MentionLookups,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const messageId = msg.id;
         const body = optionalTextWithoutNul(newBody);
         this.assertBody(body);
@@ -543,7 +591,7 @@ export class TaskChatService {
 
         const refreshed = await this.messages.findById(messageId);
         if (!refreshed) throw new NotFoundException(`Chat message ${messageId} vanished.`);
-        return refreshed;
+        return this.withOwnAuthorName(refreshed);
     }
 
     /**
@@ -842,18 +890,7 @@ export class TaskChatService {
     }
 
     private assertBody(body: string): void {
-        if (!body || body.trim().length === 0) {
-            throw new BadRequestException('Chat body is required.');
-        }
-        // Review 2026-10-17 F40: counted in characters (code points), as the integration
-        // DTO (`@Length`) and the contract (`maxLength`) count them: an emoji is one, not
-        // two UTF-16 units. A body within the cap in UTF-16 units is within it in
-        // characters too, so only a longer one is counted.
-        const length = body.length <= MAX_CHAT_BYTES ? body.length : [...body].length;
-        if (length > MAX_CHAT_BYTES) {
-            throw new BadRequestException(`Chat body exceeds max ${MAX_CHAT_BYTES} characters.`);
-        }
-        assertNoSecrets(body, 'task.chat.body');
+        assertTaskChatBody(body);
     }
 
     /**

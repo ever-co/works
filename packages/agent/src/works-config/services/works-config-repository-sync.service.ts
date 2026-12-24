@@ -1,14 +1,18 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import type { GitCommitter } from '@ever-works/plugin';
 import { WorkRepository } from '@src/database/repositories/work.repository';
 import { isAppWork } from '@src/works/app-work-guard';
 import { isNonFastForwardPushError } from '@src/utils/git-push.utils';
-import { GitFacadeService } from '@src/facades/git.facade';
+import { GitFacadeService, type GitFacadeOptions } from '@src/facades/git.facade';
 import { DataRepository } from '@src/generators/data-generator/data-repository';
 import type { User } from '@src/entities/user.entity';
 import { WorksConfigSyncFailedEvent, type WorksConfigSyncReason } from '@src/events';
 import { WorksConfigProjectionService } from './works-config-projection.service';
 import { WorksConfigWriterService } from './works-config-writer.service';
+
+/** Pushes in all, when each one before was refused because somebody pushed after the pull. */
+const PUSH_ATTEMPTS = 3;
 
 export type WorksConfigRepositorySyncOptions = {
     workId: string;
@@ -100,24 +104,34 @@ export class WorksConfigRepositorySyncService {
             });
 
             const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepository.dir);
-            if (changes.length === 0) {
-                this.logger.debug(`.works/works.yml already up to date for ${owner}/${repo}`);
-                return;
+            if (changes.length > 0) {
+                await this.gitFacade.addAll(work.gitProvider, dataRepository.dir);
+                await this.gitFacade.commit(
+                    work.gitProvider,
+                    dataRepository.dir,
+                    `sync .works/works.yml after ${options.reason}`,
+                    committer,
+                );
+            } else {
+                const hasUnsentCommit = await this.hasUnsentCommit(
+                    work.gitProvider,
+                    dataRepository.dir,
+                );
+                if (!hasUnsentCommit) {
+                    this.logger.debug(`.works/works.yml already up to date for ${owner}/${repo}`);
+                    return;
+                }
             }
-
-            await this.gitFacade.addAll(work.gitProvider, dataRepository.dir);
-            await this.gitFacade.commit(
-                work.gitProvider,
-                dataRepository.dir,
-                `sync .works/works.yml after ${options.reason}`,
-                committer,
-            );
             await this.gitFacade.pull(dest, committer, {
                 userId: options.userId,
                 providerId: work.gitProvider,
                 workId: work.id,
             });
-            await this.pushSyncedConfig(dest, options.userId, work.gitProvider, work.id);
+            await this.pushSyncedConfig(dest, committer, {
+                userId: options.userId,
+                providerId: work.gitProvider,
+                workId: work.id,
+            });
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
 
@@ -137,27 +151,47 @@ export class WorksConfigRepositorySyncService {
         }
     }
 
+    /**
+     * Whether the checkout's branch holds a commit its remote does not. A sync whose push was
+     * refused leaves its commit in the checkout, so the next sync finds the file already written
+     * and must still send that commit.
+     */
+    private async hasUnsentCommit(providerId: string, dir: string): Promise<boolean> {
+        const branch = await this.gitFacade.getCurrentBranch(providerId, dir);
+        if (!branch) {
+            return false;
+        }
+        const local = await this.gitFacade.resolveRef(providerId, dir, `refs/heads/${branch}`);
+        const remote = await this.gitFacade.resolveRef(
+            providerId,
+            dir,
+            `refs/remotes/origin/${branch}`,
+        );
+        const hasLocalCommit = local !== null;
+        return hasLocalCommit && local !== remote;
+    }
+
+    /**
+     * A push refused because somebody pushed after the pull gets their commits pulled in and is
+     * sent again. The remote's history is never rewritten: when the push is still refused, the
+     * error reaches the failure event and the next sync tries again.
+     */
     private async pushSyncedConfig(
         dir: string,
-        userId: string,
-        providerId: string,
-        workId: string,
+        committer: GitCommitter,
+        gitOptions: GitFacadeOptions,
     ): Promise<void> {
-        try {
-            await this.gitFacade.push({ dir }, { userId, providerId, workId });
-        } catch (error) {
-            if (!isNonFastForwardPushError(error)) {
-                throw error;
+        for (let attempt = 1; ; attempt += 1) {
+            try {
+                await this.gitFacade.push({ dir }, gitOptions);
+                return;
+            } catch (error) {
+                const canTryAgain = attempt < PUSH_ATTEMPTS && isNonFastForwardPushError(error);
+                if (!canTryAgain) {
+                    throw error;
+                }
+                await this.gitFacade.pull(dir, committer, gitOptions);
             }
-
-            // Security: a force push rewrites remote history and can silently
-            // discard commits made by a concurrent push. Emit an auditable
-            // WARNING including the repository directory so operators can trace
-            // every history-overwriting recovery to a specific repo/run.
-            this.logger.warn(
-                `.works/works.yml sync push was rejected as non-fast-forward for ${dir}; force pushing (remote history will be overwritten)`,
-            );
-            await this.gitFacade.push({ dir, force: true }, { userId, providerId, workId });
         }
     }
 }

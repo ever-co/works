@@ -4,7 +4,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useEffect, useState, useTransition } from 'react';
 import type { ComponentType } from 'react';
 import { toast } from 'sonner';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import {
     Bot,
     CircleStop,
@@ -17,6 +17,7 @@ import {
     Wallet,
     Zap,
 } from 'lucide-react';
+import { capInputToCents } from '@/components/agents/agent-budget-cap';
 import { Button } from '@/components/ui/button';
 import {
     cancelWorkBuildRequestAction,
@@ -36,7 +37,6 @@ import {
     DEFAULT_CADENCE_MINUTES,
     DEFAULT_MISSION_OUTSTANDING_CAP,
     LiveRun,
-    MoneyField,
     NumberField,
     ToggleRow,
     WorkAgentStatusPill,
@@ -45,7 +45,26 @@ import {
     parseCadenceMinutes,
     parseCapCents,
 } from '@/components/work-agent';
+import { DecimalField } from '@/components/work-agent/decimal-field';
+import { MoneyField } from '@/components/work-agent/money-field';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { useMoneyDraft, type MoneyDraft } from '@/lib/hooks/use-money-draft';
+import { useNumberDraft } from '@/lib/hooks/use-number-draft';
+import { useOutsideValue } from '@/lib/hooks/use-outside-value';
+import { formatMoneyCents, WITHOUT_EMPTY_CENTS } from '@/lib/utils/money';
+import { shortMoneyText } from '@/lib/utils/typed-money';
+
+/** The three budgets go from $0 to $10,000 in steps of a dollar. */
+const BUDGET = { minCents: 0, maxCents: 1_000_000, stepCents: 100, textOf: shortMoneyText };
+
+const DEFAULT_BACKOFF_FACTOR = 2;
+const BACKOFF_FACTOR = {
+    min: 1,
+    max: 4,
+    step: 0.1,
+    staysInside: true,
+    isPossible: (value: number) => value >= 1 && value <= 4,
+};
 
 interface WorkAgentSettingsProps {
     preferences: WorkAgentPreferences;
@@ -62,6 +81,7 @@ export function WorkAgentSettings({
 }: WorkAgentSettingsProps) {
     const t = useTranslations('dashboard.settings.workAgent');
     const format = useFormatter();
+    const locale = useLocale();
     const router = useRouter();
     const [isSaving, startSaving] = useTransition();
     const [isSavingAutoGen, startSavingAutoGen] = useTransition();
@@ -101,17 +121,37 @@ export function WorkAgentSettings({
     // just mirror whatever the API returns).
     const [maxAutoRetries, setMaxAutoRetries] = useState<number>(preferences.maxAutoRetries);
     const [backoffSeconds, setBackoffSeconds] = useState<number>(preferences.backoffSeconds);
-    const [exponentialBackoffFactor, setExponentialBackoffFactor] = useState<number>(
-        preferences.exponentialBackoffFactor,
+    const backoffFactor = useNumberDraft({
+        ...BACKOFF_FACTOR,
+        initial: preferences.exponentialBackoffFactor,
+    });
+    useOutsideValue(preferences.exponentialBackoffFactor, backoffFactor.changeValue);
+
+    const runBudget = useMoneyDraft(capInputToCents, {
+        ...BUDGET,
+        initialCents: preferences.guardrails.maxBudgetCentsPerRun,
+    });
+    useOutsideValue(preferences.guardrails.maxBudgetCentsPerRun, runBudget.changeCents);
+    const approvalBudget = useMoneyDraft(capInputToCents, {
+        ...BUDGET,
+        initialCents: preferences.guardrails.requireApprovalAboveBudgetCents,
+    });
+    useOutsideValue(
+        preferences.guardrails.requireApprovalAboveBudgetCents,
+        approvalBudget.changeCents,
     );
 
     // Phase 4 PR EE — account-wide budget. Cap is nullable bigint
     // (string-over-the-wire) — when null the user hasn't set an
     // explicit account-wide guard. `allowOverage` is NOT NULL with
     // default true on the entity side.
-    const [accountCapCents, setAccountCapCents] = useState<number>(
-        parseCapCents(preferences.accountWideMonthlyCapCents) ?? DEFAULT_ACCOUNT_MONTHLY_CAP_CENTS,
-    );
+    const storedAccountCap =
+        parseCapCents(preferences.accountWideMonthlyCapCents) ?? DEFAULT_ACCOUNT_MONTHLY_CAP_CENTS;
+    const accountCap = useMoneyDraft(capInputToCents, {
+        ...BUDGET,
+        initialCents: storedAccountCap,
+    });
+    useOutsideValue(storedAccountCap, accountCap.changeCents);
     const [accountCapEnabled, setAccountCapEnabled] = useState<boolean>(
         preferences.accountWideMonthlyCapCents !== null,
     );
@@ -130,12 +170,7 @@ export function WorkAgentSettings({
         setMissionCap(preferences.missionDefaultOutstandingCap ?? DEFAULT_MISSION_OUTSTANDING_CAP);
         setMaxAutoRetries(preferences.maxAutoRetries);
         setBackoffSeconds(preferences.backoffSeconds);
-        setExponentialBackoffFactor(preferences.exponentialBackoffFactor);
         setAccountCapEnabled(preferences.accountWideMonthlyCapCents !== null);
-        setAccountCapCents(
-            parseCapCents(preferences.accountWideMonthlyCapCents) ??
-                DEFAULT_ACCOUNT_MONTHLY_CAP_CENTS,
-        );
         setAccountAllowOverage(preferences.accountWideAllowOverage);
     }, [preferences]);
 
@@ -159,7 +194,39 @@ export function WorkAgentSettings({
             guardrails: { ...current.guardrails, [key]: value },
         }));
 
+    const askForNumber = (field: string, min: string, max: string) =>
+        toast.error(t('toasts.numberNeeded', { field, min, max }));
+
+    /** No answer when the field shows no clear amount. The person is asked for one then. */
+    const centsOf = (draft: MoneyDraft, field: string): number | null => {
+        const typed = draft.readDraft();
+        if (typed.kind === 'amount') return typed.cents;
+        if (typed.kind === 'unclear') return null;
+        const [min, max] = [BUDGET.minCents, BUDGET.maxCents].map((cents) =>
+            formatMoneyCents(cents, 'usd', locale, WITHOUT_EMPTY_CENTS),
+        );
+        askForNumber(field, min, max);
+        return null;
+    };
+
+    const typedBackoffFactor = (): number | null => {
+        const typed = backoffFactor.readDraft();
+        if (typed.kind === 'number') return typed.value;
+        if (typed.kind === 'unclear') return null;
+        const field = t('fields.exponentialBackoffFactor');
+        askForNumber(field, format.number(BACKOFF_FACTOR.min), format.number(BACKOFF_FACTOR.max));
+        return null;
+    };
+
     const savePreferences = () => {
+        const maxBudgetCentsPerRun = centsOf(runBudget, t('fields.maxBudgetPerRun'));
+        if (maxBudgetCentsPerRun === null) return;
+        const requireApprovalAboveBudgetCents = centsOf(
+            approvalBudget,
+            t('fields.approvalThreshold'),
+        );
+        if (requireApprovalAboveBudgetCents === null) return;
+
         startSaving(async () => {
             try {
                 const saved = await updateWorkAgentPreferencesAction({
@@ -167,6 +234,8 @@ export function WorkAgentSettings({
                     autoApproveLowImpact: localPreferences.autoApproveLowImpact,
                     dailySuggestionsEnabled: localPreferences.dailySuggestionsEnabled,
                     ...localPreferences.guardrails,
+                    maxBudgetCentsPerRun,
+                    requireApprovalAboveBudgetCents,
                 });
                 setLocalPreferences(saved);
                 router.refresh();
@@ -259,6 +328,10 @@ export function WorkAgentSettings({
     };
 
     const saveAutoRetryPrefs = (resetToDefault: boolean) => {
+        let exponentialBackoffFactor: number | null = DEFAULT_BACKOFF_FACTOR;
+        if (!resetToDefault) exponentialBackoffFactor = typedBackoffFactor();
+        if (exponentialBackoffFactor === null) return;
+
         startSavingAutoRetry(async () => {
             try {
                 // Auto-retry fields are NOT NULL on the DB side, so
@@ -271,7 +344,7 @@ export function WorkAgentSettings({
                         ? {
                               maxAutoRetries: 2,
                               backoffSeconds: 60,
-                              exponentialBackoffFactor: 2,
+                              exponentialBackoffFactor,
                           }
                         : {
                               maxAutoRetries,
@@ -284,7 +357,7 @@ export function WorkAgentSettings({
                 if (resetToDefault) {
                     setMaxAutoRetries(saved.maxAutoRetries);
                     setBackoffSeconds(saved.backoffSeconds);
-                    setExponentialBackoffFactor(saved.exponentialBackoffFactor);
+                    backoffFactor.changeValue(saved.exponentialBackoffFactor);
                 }
                 toast.success(t('toasts.settingsSaved'));
             } catch (error) {
@@ -293,7 +366,19 @@ export function WorkAgentSettings({
         });
     };
 
+    /** The cap to save: `null` for no cap, no answer when the field shows no clear amount. */
+    const typedAccountCap = (): string | null | undefined => {
+        if (!accountCapEnabled) return null;
+        const cents = centsOf(accountCap, t('fields.accountWideMonthlyCap'));
+        if (cents === null) return undefined;
+        return formatCapCents(cents);
+    };
+
     const saveAccountBudgetPrefs = (resetToDefault: boolean) => {
+        let accountWideMonthlyCapCents: string | null | undefined = null;
+        if (!resetToDefault) accountWideMonthlyCapCents = typedAccountCap();
+        if (accountWideMonthlyCapCents === undefined) return;
+
         startSavingAccountBudget(async () => {
             try {
                 // Cap: nullable. Either user enabled it (send the cents-
@@ -304,13 +389,11 @@ export function WorkAgentSettings({
                 const saved = await updateWorkAgentPreferencesAction(
                     resetToDefault
                         ? {
-                              accountWideMonthlyCapCents: null,
+                              accountWideMonthlyCapCents,
                               accountWideAllowOverage: true,
                           }
                         : {
-                              accountWideMonthlyCapCents: accountCapEnabled
-                                  ? formatCapCents(accountCapCents)
-                                  : null,
+                              accountWideMonthlyCapCents,
                               accountWideAllowOverage: accountAllowOverage,
                           },
                 );
@@ -318,7 +401,7 @@ export function WorkAgentSettings({
                 router.refresh();
                 if (resetToDefault) {
                     setAccountCapEnabled(saved.accountWideMonthlyCapCents !== null);
-                    setAccountCapCents(
+                    accountCap.changeCents(
                         parseCapCents(saved.accountWideMonthlyCapCents) ??
                             DEFAULT_ACCOUNT_MONTHLY_CAP_CENTS,
                     );
@@ -353,7 +436,7 @@ export function WorkAgentSettings({
                         description={t('sections.agent.description')}
                     />
 
-                    <div className="pl-11 grid gap-4 @3xl/main:grid-cols-2">
+                    <div className="ps-11 grid gap-4 @3xl/main:grid-cols-2">
                         <ToggleRow
                             label={t('fields.enabled')}
                             checked={localPreferences.enabled}
@@ -390,7 +473,7 @@ export function WorkAgentSettings({
                         description={t('sections.guardrails.description')}
                     />
 
-                    <div className="pl-11 grid gap-3 @3xl/main:grid-cols-2">
+                    <div className="ps-11 grid gap-3 @3xl/main:grid-cols-2">
                         <NumberField
                             label={t('fields.maxWorksPerRun')}
                             value={localPreferences.guardrails.maxWorksPerRun}
@@ -405,18 +488,8 @@ export function WorkAgentSettings({
                             max={500}
                             onChange={(value) => updateGuardrail('maxItemsPerWork', value)}
                         />
-                        <MoneyField
-                            label={t('fields.maxBudgetPerRun')}
-                            cents={localPreferences.guardrails.maxBudgetCentsPerRun}
-                            onChange={(value) => updateGuardrail('maxBudgetCentsPerRun', value)}
-                        />
-                        <MoneyField
-                            label={t('fields.approvalThreshold')}
-                            cents={localPreferences.guardrails.requireApprovalAboveBudgetCents}
-                            onChange={(value) =>
-                                updateGuardrail('requireApprovalAboveBudgetCents', value)
-                            }
-                        />
+                        <MoneyField label={t('fields.maxBudgetPerRun')} draft={runBudget} />
+                        <MoneyField label={t('fields.approvalThreshold')} draft={approvalBudget} />
                         <ToggleRow
                             label={t('fields.confirmBeforeCreate')}
                             checked={localPreferences.guardrails.requireApprovalBeforeCreate}
@@ -433,7 +506,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4">
+                    <div className="ps-11 pt-4">
                         <Button size="sm" onClick={savePreferences} disabled={isSaving}>
                             {t('actions.saveSettings')}
                         </Button>
@@ -452,9 +525,9 @@ export function WorkAgentSettings({
                         description={t('sections.autoGenerateIdeas.description')}
                     />
 
-                    <AccountRequiredNote action="schedule" className="ml-11 mb-4" />
+                    <AccountRequiredNote action="schedule" className="ms-11 mb-4" />
 
-                    <div className="pl-11 grid gap-3 @3xl/main:grid-cols-2">
+                    <div className="ps-11 grid gap-3 @3xl/main:grid-cols-2">
                         <NumberField
                             label={t('fields.autoGenerateCadenceMinutes')}
                             value={cadenceMinutes}
@@ -471,7 +544,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4 flex flex-wrap items-center gap-2">
+                    <div className="ps-11 pt-4 flex flex-wrap items-center gap-2">
                         <Button
                             size="sm"
                             onClick={() => saveAutoGeneratePrefs(false)}
@@ -502,7 +575,7 @@ export function WorkAgentSettings({
                         description={t('sections.autoBuildWorks.description')}
                     />
 
-                    <div className="pl-11 grid gap-3 @3xl/main:grid-cols-2">
+                    <div className="ps-11 grid gap-3 @3xl/main:grid-cols-2">
                         <NumberField
                             label={t('fields.autoBuildThrottlePerDay')}
                             value={autoBuildThrottle}
@@ -519,7 +592,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4 flex flex-wrap items-center gap-2">
+                    <div className="ps-11 pt-4 flex flex-wrap items-center gap-2">
                         <Button
                             size="sm"
                             onClick={() => saveAutoBuildPrefs(false)}
@@ -550,7 +623,7 @@ export function WorkAgentSettings({
                         description={t('sections.autoRetry.description')}
                     />
 
-                    <div className="pl-11 grid gap-3 @3xl/main:grid-cols-3">
+                    <div className="ps-11 grid gap-3 @3xl/main:grid-cols-3">
                         <NumberField
                             label={t('fields.maxAutoRetries')}
                             value={maxAutoRetries}
@@ -565,17 +638,13 @@ export function WorkAgentSettings({
                             max={3600}
                             onChange={setBackoffSeconds}
                         />
-                        <NumberField
+                        <DecimalField
                             label={t('fields.exponentialBackoffFactor')}
-                            value={exponentialBackoffFactor}
-                            min={1}
-                            max={4}
-                            step={0.1}
-                            onChange={setExponentialBackoffFactor}
+                            draft={backoffFactor}
                         />
                     </div>
 
-                    <div className="pl-11 pt-4 flex flex-wrap items-center gap-2">
+                    <div className="ps-11 pt-4 flex flex-wrap items-center gap-2">
                         <Button
                             size="sm"
                             onClick={() => saveAutoRetryPrefs(false)}
@@ -606,7 +675,7 @@ export function WorkAgentSettings({
                         description={t('sections.accountBudgets.description')}
                     />
 
-                    <div className="pl-11 space-y-3">
+                    <div className="ps-11 space-y-3">
                         <ToggleRow
                             label={t('fields.accountWideCapEnabled')}
                             checked={accountCapEnabled}
@@ -616,8 +685,7 @@ export function WorkAgentSettings({
                             <div className="grid gap-3 @3xl/main:grid-cols-2">
                                 <MoneyField
                                     label={t('fields.accountWideMonthlyCap')}
-                                    cents={accountCapCents}
-                                    onChange={setAccountCapCents}
+                                    draft={accountCap}
                                 />
                             </div>
                         )}
@@ -628,7 +696,7 @@ export function WorkAgentSettings({
                         />
                     </div>
 
-                    <div className="pl-11 pt-4 flex flex-wrap items-center gap-2">
+                    <div className="ps-11 pt-4 flex flex-wrap items-center gap-2">
                         <Button
                             size="sm"
                             onClick={() => saveAccountBudgetPrefs(false)}
@@ -656,7 +724,7 @@ export function WorkAgentSettings({
                         description={t('sections.queue.description')}
                     />
 
-                    <div className="pl-11 space-y-3">
+                    <div className="ps-11 space-y-3">
                         <textarea
                             value={instruction}
                             onChange={(event) => setInstruction(event.target.value)}
@@ -704,7 +772,7 @@ export function WorkAgentSettings({
                             title={t('sections.liveRun.title')}
                             description={t('sections.liveRun.description')}
                         />
-                        <div className="pl-11 space-y-3">
+                        <div className="ps-11 space-y-3">
                             <LiveRun
                                 activeRun={activeRun}
                                 logs={logs}
@@ -726,7 +794,7 @@ export function WorkAgentSettings({
                             title={t('sections.recentGoals.title')}
                             description={t('sections.recentGoals.description')}
                         />
-                        <div className="pl-11 space-y-3">
+                        <div className="ps-11 space-y-3">
                             {buildRequests.length === 0 ? (
                                 <p className="text-sm text-text-muted dark:text-text-muted-dark">
                                     {t('empty.noGoals')}

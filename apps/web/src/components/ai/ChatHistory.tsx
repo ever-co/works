@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { readableTitle } from '@/lib/ai/attachments';
 import { cn } from '@/lib/utils/cn';
 import { useChatContext } from './ChatProvider';
 import { MessageSquare, Trash2, ArrowLeft, Loader2 } from 'lucide-react';
@@ -121,7 +122,7 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
                                                     : 'text-text-secondary dark:text-text-secondary-dark',
                                             )}
                                         >
-                                            {conv.title || t('historyUntitled')}
+                                            {readableTitle(conv.title) ?? t('historyUntitled')}
                                         </p>
                                         <p className="text-[10px] text-text-muted dark:text-text-muted-dark mt-0.5">
                                             {formatDate(conv.updatedAt)}

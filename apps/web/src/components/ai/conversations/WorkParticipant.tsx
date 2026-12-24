@@ -210,7 +210,7 @@ function CitedAnswer({ reply, origin }: { reply: Answer; origin: string }) {
         (row) => /^[a-zA-Z0-9_-]{1,120}$/.test(row.source) && row.path === '/item/' + row.source,
     );
     return (
-        <div role="status" className="space-y-2 border-l-2 border-card-border pl-3">
+        <div role="status" className="space-y-2 border-s-2 border-card-border ps-3">
             <p className="whitespace-pre-wrap">{sources.length ? reply.answer : t('empty')}</p>
             {sources.length > 0 && (
                 <ul aria-label={t('sources')} className="space-y-1">

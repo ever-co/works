@@ -499,7 +499,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                     }
                     onClick={onClose}
                     data-testid="help-open-full-page"
-                    className="ml-auto text-xs font-medium text-primary hover:underline dark:text-primary-dark"
+                    className="ms-auto text-xs font-medium text-primary hover:underline dark:text-primary-dark"
                 >
                     {t('openFullPage')}
                 </Link>

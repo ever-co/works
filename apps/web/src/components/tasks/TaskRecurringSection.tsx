@@ -2,7 +2,7 @@
 
 import { useRouter } from '@/i18n/navigation';
 import { useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Repeat, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -209,17 +209,18 @@ function ActivePanel({ task }: { task: Task }) {
     );
 }
 
-const DAYS_OF_WEEK = [
-    { value: 'MO', label: 'Mon' },
-    { value: 'TU', label: 'Tue' },
-    { value: 'WE', label: 'Wed' },
-    { value: 'TH', label: 'Thu' },
-    { value: 'FR', label: 'Fri' },
-    { value: 'SA', label: 'Sat' },
-    { value: 'SU', label: 'Sun' },
-] as const;
+const DAYS_OF_WEEK = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const;
 
-type DayOfWeek = (typeof DAYS_OF_WEEK)[number]['value'];
+type DayOfWeek = (typeof DAYS_OF_WEEK)[number];
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const A_MONDAY = Date.UTC(2026, 0, 5);
+
+/** The short names of the week's days in the page language, Monday first like DAYS_OF_WEEK. */
+function weekdayNames(locale: string): string[] {
+    const name = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
+    return DAYS_OF_WEEK.map((_day, index) => name.format(A_MONDAY + index * DAY_MS));
+}
 
 function detectBrowserTimezone(): string {
     try {
@@ -231,6 +232,7 @@ function detectBrowserTimezone(): string {
 
 function InactivePanel({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.recurring');
+    const dayNames = weekdayNames(useLocale());
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const [frequency, setFrequency] = useState<Frequency>('WEEKLY');
@@ -479,22 +481,22 @@ function InactivePanel({ task }: { task: Task }) {
                     <div className="@md/main:col-span-2">
                         <span className={FIELD_LABEL_CLASS}>{t('dayOfWeek')}</span>
                         <div className="flex flex-wrap gap-1">
-                            {DAYS_OF_WEEK.map((d) => {
-                                const active = daysOfWeek.includes(d.value);
+                            {DAYS_OF_WEEK.map((day, index) => {
+                                const active = daysOfWeek.includes(day);
                                 return (
                                     <button
-                                        key={d.value}
+                                        key={day}
                                         type="button"
                                         aria-pressed={active}
                                         disabled={pending}
-                                        onClick={() => toggleDay(d.value)}
+                                        onClick={() => toggleDay(day)}
                                         className={`text-xs px-2 h-8 rounded-lg border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                                             active
                                                 ? 'border-primary bg-primary/10 text-primary'
                                                 : 'border-border dark:border-border-secondary-dark bg-card dark:bg-card-primary-dark text-text-secondary dark:text-text-secondary-dark hover:border-border-secondary dark:hover:border-white/40'
                                         }`}
                                     >
-                                        {d.label}
+                                        {dayNames[index]}
                                     </button>
                                 );
                             })}
@@ -578,7 +580,7 @@ function InactivePanel({ task }: { task: Task }) {
             <p className="text-[11px] font-mono break-all text-text-muted dark:text-text-muted-dark">
                 {t('rulePreview')}: {ruleString || '—'}
                 {!isValidRule && ruleString && (
-                    <span className="text-danger ml-2">· {t('ruleInvalid')}</span>
+                    <span className="text-danger ms-2">· {t('ruleInvalid')}</span>
                 )}
             </p>
             <div className="flex items-center gap-2 pt-2 border-t border-border/40 dark:border-border-dark/40">

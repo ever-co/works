@@ -243,7 +243,7 @@ function CredentialField({
         revealLabel = t('hideSecret');
     }
     const labelRow = (
-        <div className="flex items-center justify-between mb-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 mb-1.5">
             <label className="flex items-center gap-1.5 text-sm font-medium text-text dark:text-text-dark">
                 {field.secret && <Lock className="w-3.5 h-3.5 text-text-muted" aria-hidden />}
                 <span>{text.label}</span>
