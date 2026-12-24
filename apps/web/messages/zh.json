@@ -14,8 +14,8 @@
             "oauth": {
                 "missingCode": "缺少授权码。请再次尝试登录。",
                 "invalidState": "无效的授权状态。请再次尝试登录。",
-                "unsupportedProvider": "不支持此身份验证提供程序。",
-                "providerConflict": "此提供程序帐户已链接到另一个用户。如果这是意外情况，请使用其他帐户或联系支持。",
+                "unsupportedProvider": "不支持此身份验证提供商。",
+                "providerConflict": "此提供商帐户已链接到另一个用户。如果这是意外情况，请使用其他帐户或联系支持。",
                 "existingAccountUnverified": "使用此电子邮件地址的帐户已存在，但该邮箱从未经过验证，因此我们无法将此次登录与该帐户关联。如果该帐户是您创建的，请使用当时的方式登录。如果不是，请联系支持。",
                 "callbackFailed": "无法完成身份验证。请重试。"
             },
@@ -1676,7 +1676,7 @@
                 "open": "进行中",
                 "subtitle": "智能体从运行中记住的内容 — 与上传的文档相互独立。",
                 "title": "智能体记忆",
-                "unavailable": "未启用智能体记忆提供程序。",
+                "unavailable": "未启用智能体记忆提供商。",
                 "unavailableHint": "如需使用，请在“{plugins}”页面启用一个智能体记忆插件。"
             },
             "review": {
@@ -8039,7 +8039,7 @@
                         "notConfigured": "未配置"
                     },
                     "providers": {
-                        "title": "下次运行的活动提供程序",
+                        "title": "下次运行的活动提供商",
                         "sessionBudget": "每个会话的预算：{amount}"
                     },
                     "billing": {
@@ -8189,12 +8189,12 @@
                 },
                 "aiModel": {
                     "title": "AI 模型",
-                    "provider": "提供程序",
+                    "provider": "提供商",
                     "model": "模型",
                     "default": "默认",
                     "defaultSuffix": "(默认)",
                     "loadingModels": "加载模型中...",
-                    "providerDefault": "提供程序默认",
+                    "providerDefault": "提供商默认",
                     "extendedAnalysisLabel": "扩展分析",
                     "extendedAnalysisDescription": "为每个比较生成深入的深度分析"
                 },
@@ -8350,7 +8350,7 @@
                 "dataRepo": "数据仓库",
                 "websiteRepo": "Work 仓库",
                 "mainRepo": "{provider} 仓库",
-                "gitProvider": "Git 提供程序",
+                "gitProvider": "Git 提供商",
                 "organization": "组织",
                 "created": "创建时间",
                 "lastUpdated": "最后更新",
@@ -8360,7 +8360,7 @@
                 "customOverwrite": "自定义（覆盖）",
                 "yes": "是",
                 "no": "否",
-                "deployProvider": "部署提供程序",
+                "deployProvider": "部署提供商",
                 "notConnected": "未连接",
                 "notConfigured": "未配置",
                 "viewSite": "查看站点",
@@ -13450,7 +13450,7 @@
                 "failed": "上传失败"
             },
             "dictation": {
-                "provider": "语音提供程序",
+                "provider": "语音提供商",
                 "providerAuto": "自动",
                 "start": "语音输入",
                 "stop": "停止录音",

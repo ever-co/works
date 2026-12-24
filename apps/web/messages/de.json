@@ -9798,15 +9798,15 @@
                 "updateSuccess": "Einstellungen erfolgreich aktualisiert",
                 "updateFailed": "Fehler beim Aktualisieren der Einstellungen",
                 "deployProvider": {
-                    "title": "Bereitsteller",
+                    "title": "Bereitstellungsanbieter",
                     "description": "Wählen Sie aus, wo Ihr Work bereitgestellt werden soll",
                     "configure": "Konfigurieren",
                     "ready": "Bereit zur Bereitstellung",
                     "notConfigured": "Nicht konfiguriert",
                     "deployed": "Bereitgestellt",
                     "viewSite": "Website anzeigen",
-                    "updateSuccess": "Bereitsteller erfolgreich aktualisiert",
-                    "updateFailed": "Fehler beim Aktualisieren des Bereitstellers"
+                    "updateSuccess": "Bereitstellungsanbieter erfolgreich aktualisiert",
+                    "updateFailed": "Fehler beim Aktualisieren des Bereitstellungsanbieters"
                 },
                 "visibilityUpdateFailed": "Fehler beim Aktualisieren der Repository-Sichtbarkeit",
                 "visibilityUpdated": "{name} ist jetzt {visibility}",
