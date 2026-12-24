@@ -111,6 +111,11 @@ describe('assertContentRepositoryTarget', () => {
 
     it.each([
         ['renamed', { name: 'my-shop', movedFrom: 'alice/my-app' }, 'called alice/my-shop'],
+        [
+            'renamed when the answer has an id too',
+            { id: '42', name: 'my-shop', movedFrom: 'alice/my-app' },
+            'called alice/my-shop',
+        ],
         ['renamed in capitals only', { name: 'My-App' }, 'called alice/My-App'],
     ])('says that a repository was %s', (_label, answer, words) => {
         expect(() => check(makeRepo(answer))).toThrow(
