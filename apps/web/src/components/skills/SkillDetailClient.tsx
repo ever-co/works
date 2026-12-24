@@ -736,18 +736,20 @@ function BindingsPanel({
                         >
                             {t('priority')}
                         </label>
-                        <NumberInput
-                            id="skill-binding-priority"
-                            variant="form"
-                            value={priority}
-                            onChange={setPriority}
-                            min={MIN_PRIORITY}
-                            max={MAX_PRIORITY}
-                            isWhole
-                            staysInside
-                            placeholder={String(DEFAULT_PRIORITY)}
-                            className="w-24 h-8 px-2 pe-8 rtl:pr-2 text-xs"
-                        />
+                        <div className="w-24">
+                            <NumberInput
+                                id="skill-binding-priority"
+                                variant="form"
+                                value={priority}
+                                onChange={setPriority}
+                                min={MIN_PRIORITY}
+                                max={MAX_PRIORITY}
+                                isWhole
+                                staysInside
+                                placeholder={String(DEFAULT_PRIORITY)}
+                                className="h-8 px-2 pe-8 rtl:pr-2 text-xs"
+                            />
+                        </div>
                     </div>
                     <Button type="submit" size="sm" disabled={pending}>
                         <Plus className="w-3.5 h-3.5 me-1" />
