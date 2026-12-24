@@ -1098,3 +1098,74 @@ describe('WebsiteGeneratorService — three runs after a website repository was 
         expect(branchSync.addMissingFromTemplate).toHaveBeenCalledTimes(1);
     });
 });
+
+// Both refusals tell the person to rename or move the repository on GitHub and run the Work
+// again. Each case does that between the first and the second run: the second run makes the
+// website under the name now free, and the third finds it again and makes nothing more.
+describe('WebsiteGeneratorService — a refused website repository renamed or moved, then run again', () => {
+    const WAY_OUT =
+        'Rename or move that repository on GitHub, or create this Work again under another name, then run it again.';
+
+    const moves = [
+        ['renamed', `${ORG}/marie-own-site`],
+        ['moved to another account', 'mara-elsewhere/tools-website'],
+    ] as const;
+
+    const refusals = [
+        {
+            code: 'website_repository_taken',
+            state: { imported: false },
+        },
+        {
+            code: 'website_repository_not_owned',
+            state: {
+                websiteRepositoryFullName: `${ORG}/tools-website`,
+                websiteRepositoryId: '555',
+            },
+        },
+    ] as const;
+
+    const methods = [
+        WebsiteRepositoryCreationMethod.DUPLICATE,
+        WebsiteRepositoryCreationMethod.CREATE_USING_TEMPLATE,
+    ];
+
+    it.each(
+        refusals.flatMap((refusal) =>
+            moves.flatMap(([how, movedTo]) =>
+                methods.map((method) => [refusal.code, how, method, refusal, movedTo] as const),
+            ),
+        ),
+    )('%s, then %s (%s)', async (_code, _how, method, refusal, movedTo) => {
+        const { service, gitFacade } = harness({ created: [], commits: [OWN_COMMIT] });
+        const github = smallGitHub({ repositories: { [`${ORG}/tools-website`]: '999' } });
+        github.wire(gitFacade);
+        const work = managedWork(refusal.state);
+
+        await expect(service.initialize(work, user, method)).rejects.toMatchObject({
+            response: expect.objectContaining({
+                code: refusal.code,
+                message: expect.stringContaining(WAY_OUT),
+            }),
+        });
+
+        github.ids.delete(`${ORG}/tools-website`);
+        github.ids.set(movedTo, '999');
+        github.forwards.set(`${ORG}/tools-website`, movedTo);
+        for (let run = 2; run <= 3; run += 1) {
+            await service.initialize(work, user, method);
+
+            expect({
+                run,
+                fullName: work.websiteRepositoryFullName,
+                id: work.websiteRepositoryId,
+            }).toEqual({
+                run,
+                fullName: `${ORG}/tools-website`,
+                id: '777',
+            });
+        }
+        expect(github.ids.size).toBe(2);
+        expect(github.ids.get(movedTo)).toBe('999');
+    });
+});

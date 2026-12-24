@@ -451,6 +451,21 @@ describe('the refusals a found repository answers', () => {
         });
     });
 
+    it('names the repository, the reason and both ways out when the record names another one', () => {
+        expect(
+            websiteRepositoryNotOwnedError(
+                'mara/bakery-website',
+                'GitHub answers mara/bakery-website (id 999) for it, not the repository this Work created (id 555)',
+            ).getResponse(),
+        ).toEqual({
+            status: 'error',
+            code: 'website_repository_not_owned',
+            repository: 'mara/bakery-website',
+            message:
+                "Website repository mara/bakery-website is not this Work's, so nothing was written to it: GitHub answers mara/bakery-website (id 999) for it, not the repository this Work created (id 555). Rename or move that repository on GitHub, or create this Work again under another name, then run it again.",
+        });
+    });
+
     it('names the repository and the ways out when it is the website of another Work too', () => {
         expect(websiteRepositorySharedError('mara/bakery-website').getResponse()).toEqual({
             status: 'error',

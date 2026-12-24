@@ -546,7 +546,7 @@ export function websiteRepositoryNotOwnedError(
         websiteRepositoryRefusal(
             'website_repository_not_owned',
             fullName,
-            `Website repository ${fullName} is not this Work's, so nothing was written to it: ${reason}.`,
+            `Website repository ${fullName} is not this Work's, so nothing was written to it: ${reason}. Rename or move that repository on GitHub, or create this Work again under another name, then run it again.`,
         ),
     );
 }

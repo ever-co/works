@@ -200,6 +200,13 @@ describe("WebsiteUpdateService.updateRepository, the Work's own website reposito
                 identity: { id: '987654321', fullName: `${ORG}/bakery` },
             },
         ],
+        [
+            'the new website a run made after the refused repository was renamed away',
+            {
+                record: { fullName: `${ORG}/bakery-website`, id: '777' },
+                identity: { id: '777', fullName: `${ORG}/bakery-website` },
+            },
+        ],
     ])('goes on to the update for %s', async (_case, setup: Setup) => {
         const { service, gitFacade, work } = harness(setup);
 
