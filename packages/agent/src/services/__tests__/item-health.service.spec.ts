@@ -1122,6 +1122,9 @@ describe('ItemHealthService', () => {
             const result = await service.runScheduledCheck(buildWork(), buildUser());
 
             expect(dataRepo.updateItem).toHaveBeenCalledTimes(1);
+            expect(gitFacade.addAll).toHaveBeenCalledTimes(1);
+            expect(gitFacade.commit).toHaveBeenCalledTimes(1);
+            expect(gitFacade.push).toHaveBeenCalledTimes(1);
             expect(result.items).toEqual([moved]);
         });
 
@@ -1132,6 +1135,9 @@ describe('ItemHealthService', () => {
             const result = await service.runScheduledCheck(buildWork(), buildUser());
 
             expect(dataRepo.updateItem).not.toHaveBeenCalled();
+            expect(gitFacade.addAll).not.toHaveBeenCalled();
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
             expect(result.items[0].health?.status).toBe('healthy');
         });
 

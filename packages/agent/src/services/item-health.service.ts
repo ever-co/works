@@ -98,6 +98,16 @@ const MANUAL_ACCURACY_CACHE_MINUTES = 60;
 const SCHEDULE_RECHECK_CACHE_MINUTES = 24 * 60;
 const MANUAL_RESPONSE_CACHE_MINUTES = 5;
 
+/**
+ * No check could be written onto its item any more, since each was moved or removed meanwhile:
+ * nothing is saved, and the items are answered as the checks found them.
+ */
+class NothingToSaveError extends Error {
+    constructor(readonly checkedItems: ItemData[]) {
+        super('No item check is left to save');
+    }
+}
+
 @Injectable()
 export class ItemHealthService {
     private readonly logger = new Logger(ItemHealthService.name);
@@ -303,17 +313,24 @@ export class ItemHealthService {
         checks: ItemCheck[],
     ): Promise<ItemData[]> {
         const dest = await this.pullDataCheckout(work, committer);
-        return commitAndPushChange(this.gitFacade, {
-            provider: work.gitProvider,
-            owner: work.getRepoOwner(),
-            repo: work.getDataRepo(),
-            dir: dest,
-            committer,
-            gitOptions: this.gitOptionsOf(work),
-            writeAndStage: (touched) =>
-                this.writeItemChecks(work.gitProvider, dest, checks, touched),
-            commitMessage: (written) => this.buildCommitMessage(trigger, written.length),
-        });
+        try {
+            return await commitAndPushChange(this.gitFacade, {
+                provider: work.gitProvider,
+                owner: work.getRepoOwner(),
+                repo: work.getDataRepo(),
+                dir: dest,
+                committer,
+                gitOptions: this.gitOptionsOf(work),
+                writeAndStage: (touched) =>
+                    this.writeItemChecks(work.gitProvider, dest, checks, touched),
+                commitMessage: (written) => this.buildCommitMessage(trigger, written.length),
+            });
+        } catch (error) {
+            if (error instanceof NothingToSaveError) {
+                return error.checkedItems;
+            }
+            throw error;
+        }
     }
 
     /** Write each check onto its item as the checkout holds it, and stage those items only. */
@@ -327,6 +344,10 @@ export class ItemHealthService {
         const checkedItems: ItemData[] = [];
         for (const check of checks) {
             checkedItems.push(await this.writeItemCheck(data, check, touched));
+        }
+        const wroteNothing = touched.length === 0;
+        if (wroteNothing) {
+            throw new NothingToSaveError(checkedItems);
         }
         await this.gitFacade.addAll(provider, data.dir, { paths: touched });
         return checkedItems;
