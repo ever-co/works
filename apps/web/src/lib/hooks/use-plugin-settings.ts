@@ -15,6 +15,7 @@ import {
     validateRequiredSettings,
     sanitizeSettingsForSave,
 } from '@ever-works/plugin/api';
+import { isPluginLoadFailure } from '@/lib/plugin-save-error';
 import { holdsUnreadableNumber } from '@/lib/utils/unreadable-number';
 import { choiceLabel } from '@/components/plugins/form/utils';
 
@@ -274,6 +275,10 @@ export function usePluginSettings({
             // Security: log full error server-side only; never expose raw exception messages
             // (which may contain internal hostnames, DB URLs, stack traces) to the client.
             console.error('Failed to save settings:', error);
+            if (isPluginLoadFailure(error)) {
+                setValidationError(t('notSavedCouldNotLoad'));
+                return;
+            }
             setValidationError(t('saveError'));
         } finally {
             setIsSaving(false);

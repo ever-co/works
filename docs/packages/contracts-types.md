@@ -351,7 +351,7 @@ interface FormSchema {
 
 ## API Contract Types
 
-The `api/` subwork contains types shared between the API and its consumers (frontend, CLI).
+The `api/` subfolder contains types shared between the API and its consumers (frontend, CLI).
 
 ### GenerateStatusType
 

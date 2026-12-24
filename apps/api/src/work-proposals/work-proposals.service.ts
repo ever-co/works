@@ -155,8 +155,13 @@ export class WorkProposalsApiService {
     async listAttachments(userId: string, proposalId: string) {
         return this.proposals.listAttachments(userId, proposalId);
     }
-    async addAttachment(userId: string, proposalId: string, uploadId: string) {
-        return this.proposals.addAttachment(userId, proposalId, uploadId);
+    async addAttachment(
+        userId: string,
+        proposalId: string,
+        uploadId: string,
+        sentName?: string | null,
+    ) {
+        return this.proposals.addAttachment(userId, proposalId, uploadId, sentName);
     }
     async removeAttachment(userId: string, proposalId: string, attachmentId: string) {
         return this.proposals.removeAttachment(userId, proposalId, attachmentId);

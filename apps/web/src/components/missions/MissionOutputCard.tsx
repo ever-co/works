@@ -11,6 +11,7 @@ import type { Mission, MissionOutputMode } from '@/lib/api/missions';
 import { updateMissionAction } from '@/app/actions/dashboard/missions';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { MissionIsolationOffWork } from './mission-task-output-works';
 
 const sectionCard =
@@ -21,6 +22,9 @@ const MODES: MissionOutputMode[] = ['ideas', 'tasks', 'both'];
 /** APW-08 T36 — the bounds the API enforces (plan §3.3). */
 export const TASKS_PER_TICK = { min: 1, max: 3 } as const;
 export const OPEN_TASKS_CAP = { min: 1, max: 10 } as const;
+
+/** What an empty limit means. */
+const DEFAULT_LIMITS = { tasksPerTick: 1, openTasksCap: 3 };
 
 function clamp(value: number, bounds: { min: number; max: number }): number {
     return Math.min(bounds.max, Math.max(bounds.min, value));
@@ -59,8 +63,9 @@ export function MissionOutputCard({
     const t = useTranslations('dashboard.missionDetail.output');
     const [pending, startSave] = useTransition();
     const [mode, setMode] = useState<MissionOutputMode>(mission.outputMode ?? 'ideas');
-    const [perTick, setPerTick] = useState<FieldNumber>(mission.taskOutput?.tasksPerTick ?? 1);
-    const [openCap, setOpenCap] = useState<FieldNumber>(mission.taskOutput?.openTasksCap ?? 3);
+    const storedLimits = { ...DEFAULT_LIMITS, ...mission.taskOutput };
+    const [perTick, setPerTick] = useState<FieldNumber>(storedLimits.tasksPerTick);
+    const [openCap, setOpenCap] = useState<FieldNumber>(storedLimits.openTasksCap);
     const numbersToSave = useNumbersToSave();
     const [warned, setWarned] = useState(false);
     const [warnedIsolationOff, setWarnedIsolationOff] = useState(false);
@@ -70,15 +75,21 @@ export function MissionOutputCard({
     const [warnedAgentMerge, setWarnedAgentMerge] = useState(false);
     const filesTasks = mode === 'tasks' || mode === 'both';
 
+    const limitsWithoutNumber = () => {
+        if (filesTasks) return DEFAULT_LIMITS;
+        return storedLimits;
+    };
+
     const save = () => {
         const numbers = numbersToSave({
             perTick: { label: t('tasksPerTick'), value: perTick, isHidden: !filesTasks },
             openCap: { label: t('openCap'), value: openCap, isHidden: !filesTasks },
         });
         if (!numbers) return;
+        const fallback = limitsWithoutNumber();
         const taskOutput = {
-            tasksPerTick: clamp(numbers.perTick ?? 1, TASKS_PER_TICK),
-            openTasksCap: clamp(numbers.openCap ?? 3, OPEN_TASKS_CAP),
+            tasksPerTick: clamp(numbers.perTick ?? fallback.tasksPerTick, TASKS_PER_TICK),
+            openTasksCap: clamp(numbers.openCap ?? fallback.openTasksCap, OPEN_TASKS_CAP),
         };
         startSave(async () => {
             try {
@@ -96,7 +107,7 @@ export function MissionOutputCard({
                 setWarnedAgentMerge(warnings.includes('repoWorkAllowsAgentMerge'));
                 toast.success(t('saved'));
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('saveError'));
+                toast.error(readableErrorMessage(err, t('saveError')));
             }
         });
     };

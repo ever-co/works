@@ -32,6 +32,7 @@ import { RunDispatchGateService } from './run-dispatch-gate.service';
 import { TerminalSessionLauncher } from './terminal-session-launcher.service';
 import { TaskReviewRejectionRepository } from '../database/repositories/task-review-rejection.repository';
 import type { OwnershipScope } from '../database/ownership-scope';
+import { attachedFilesBlock } from '../utils/attached-files';
 // Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
 import { isAgentReviewRunScope } from '../tasks-domain/task-agent-review';
 // Pure leaf, no imports at all.
@@ -398,7 +399,9 @@ export class RunSteeringService implements RunSteeringPort {
             return { dispatched: 'new-run', runId: run.id };
         }
 
-        const appended = await this.runs.appendPendingInput(run.id, message);
+        const files = attachedFilesBlock(input.attachedFiles);
+        const turn = files ? `${message}\n\n${files}` : message;
+        const appended = await this.runs.appendPendingInput(run.id, turn);
         if (!appended) {
             // Lost the race with a terminal write between our read and the
             // guarded UPDATE. Same answer as the terminal branch.

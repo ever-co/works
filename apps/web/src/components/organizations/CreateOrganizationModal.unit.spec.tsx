@@ -368,7 +368,7 @@ describe('CreateOrganizationModal — EW-661 Phase 9', () => {
 
         await waitFor(() => {
             expect(screen.getByRole('alert')).toHaveTextContent(
-                'Failed to persist active Organization (503)',
+                'organizations.upgrade.errors.notOpened',
             );
         });
         expect(screen.getByText('organizations.upgrade.title')).toBeInTheDocument();

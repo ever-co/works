@@ -30,11 +30,11 @@ export type DeploymentStatus = 'pending' | 'building' | 'deploying' | 'ready' | 
 export interface DeploymentConfig {
 	/** Project/site name */
 	readonly projectName: string;
-	/** Source work to deploy */
+	/** Source folder to deploy */
 	readonly sourceDir: string;
 	/** Build command */
 	readonly buildCommand?: string;
-	/** Output work */
+	/** Output folder */
 	readonly outputDir?: string;
 	/** Environment variables */
 	readonly env?: Record<string, string>;

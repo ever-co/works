@@ -72,3 +72,35 @@ describe('GitFacadeService — the caller’s AbortSignal reaches the plugin', (
         expect(getUser.mock.calls[0]).toEqual(['tok']);
     });
 });
+
+describe('GitFacadeService — a caller that asks to fail fast', () => {
+    const calls: [string, unknown[]][] = [
+        ['getRepository', ['acme', 'app']],
+        ['getCommitShaForRef', ['acme', 'app', 'heads/main']],
+        ['isAncestorCommit', ['acme', 'app', 'older-sha', 'newer-sha']],
+        ['getPullRequest', ['acme', 'app', 7]],
+        ['deleteBranch', ['acme', 'app', 'task/t-1']],
+    ];
+
+    async function argumentsAtPlugin(
+        method: string,
+        args: unknown[],
+        options: object,
+    ): Promise<unknown[]> {
+        const pluginMethod = jest.fn().mockResolvedValue(null);
+        const facade = makeFacade({ [method]: pluginMethod });
+        const methods = facade as unknown as Record<string, (...all: unknown[]) => unknown>;
+        await methods[method](...args, options);
+        return pluginMethod.mock.calls[0];
+    }
+
+    it.each(calls)('%s hands it to the plugin', async (method, args) => {
+        const received = await argumentsAtPlugin(method, args, { ...BASE, failFast: true });
+        expect(received).toEqual([...args, 'tok', { failFast: true }]);
+    });
+
+    it.each(calls)('%s hands over nothing extra otherwise', async (method, args) => {
+        const received = await argumentsAtPlugin(method, args, BASE);
+        expect(received).toEqual([...args, 'tok']);
+    });
+});

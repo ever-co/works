@@ -222,7 +222,7 @@ export async function readGeneratedItems(workspacePath: string, logger?: Logger)
 			.filter((entry) => !entry.isDirectory() && entry.name.endsWith('.json'))
 			.map((entry) => entry.name);
 	} catch {
-		logger?.warn('Could not read Codex workspace work');
+		logger?.warn('Could not read Codex workspace folder');
 		return [];
 	}
 

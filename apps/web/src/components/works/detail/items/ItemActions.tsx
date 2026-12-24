@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useTransition, memo, useEffect } from 'react';
-import { ItemData } from '@/lib/api/types-only';
+import { ItemData, Tag } from '@/lib/api/types-only';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import {
     Loader2,
     MoreVertical,
@@ -36,11 +37,14 @@ import {
     ShieldAlert,
     Link2,
     FileText,
+    Tags as TagsIcon,
 } from 'lucide-react';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { parseItemDisplayOrder } from '@/lib/works/item-display-order.shared';
 import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
 import { MarkdownBodyField } from './MarkdownBodyField';
+import { TagsField, withTag } from './TagsField';
 
 type ItemActionsProps = {
     item: ItemData;
@@ -56,6 +60,7 @@ export const ItemActions = memo(function ItemActions({
     const t = useTranslations('dashboard.workDetail.items');
     const { workId, screenshotProviders, activeScreenshotProvider } = useItemsContext();
     const [isDisplayDialogOpen, setIsDisplayDialogOpen] = useState(false);
+    const [isTagsDialogOpen, setIsTagsDialogOpen] = useState(false);
     const [isContentDialogOpen, setIsContentDialogOpen] = useState(false);
     const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
     const [isScreenshotDialogOpen, setIsScreenshotDialogOpen] = useState(false);
@@ -230,6 +235,14 @@ export const ItemActions = memo(function ItemActions({
                         {t('editDisplay', { defaultValue: 'Edit display' })}
                     </DropdownMenuItem>
                     <DropdownMenuItem
+                        onClick={() => setIsTagsDialogOpen(true)}
+                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
+                    >
+                        <TagsIcon className="w-4 h-4" />
+                        {t('editTags')}
+                    </DropdownMenuItem>
+
+                    <DropdownMenuItem
                         onClick={() => setIsContentDialogOpen(true)}
                         className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-text dark:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 hover:text-text dark:hover:text-white focus:bg-black/5 dark:focus:bg-white/10 transition-colors"
                     >
@@ -296,6 +309,15 @@ export const ItemActions = memo(function ItemActions({
                 onUpdate={onUpdate}
             />
 
+            {isTagsDialogOpen && (
+                <TagsDialog
+                    onClose={() => setIsTagsDialogOpen(false)}
+                    item={item}
+                    workId={workId}
+                    onUpdate={onUpdate}
+                />
+            )}
+
             <EditContentDialog
                 open={isContentDialogOpen}
                 onOpenChange={setIsContentDialogOpen}
@@ -336,9 +358,7 @@ type DisplayDialogProps = {
 const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDialogProps) => {
     const t = useTranslations('dashboard.workDetail.items');
     const [featured, setFeatured] = useState<boolean>(!!item.featured);
-    const [order, setOrder] = useState<string>(
-        item.order === undefined || item.order === null ? '' : String(item.order),
-    );
+    const [order, setOrder] = useState<FieldNumber>(item.order ?? null);
     const [createPr, setCreatePr] = useState<boolean>(false);
     const [isSubmitting, startTransition] = useTransition();
     // The API takes a whole number of 0 or more (`@IsInt() @Min(0)`); say so
@@ -400,12 +420,11 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
                         <label className="text-sm font-medium text-text dark:text-text-dark">
                             {t('orderLabel', { defaultValue: 'Display order (optional)' })}
                         </label>
-                        <Input
-                            type="number"
+                        <NumberInput
                             min={0}
-                            step={1}
+                            isWhole
                             value={order}
-                            onChange={(e) => setOrder(e.target.value)}
+                            onChange={setOrder}
                             placeholder="0"
                             error={orderError}
                             aria-invalid={orderError ? true : undefined}
@@ -443,6 +462,119 @@ const DisplayDialog = ({ open, onOpenChange, item, workId, onUpdate }: DisplayDi
                         loading={isSubmitting}
                     >
                         {t('updateItem', { defaultValue: 'Update item' })}
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    );
+};
+
+function tagNameOf(tag: unknown): string {
+    if (typeof tag !== 'object' || tag === null) {
+        return String(tag ?? '').trim();
+    }
+    const { id, name } = tag as Partial<Tag>;
+    return String(name || id || '').trim();
+}
+
+/** Somebody can also write the tags of an item by hand, so they come in any form YAML allows. */
+function tagNamesOf(item: ItemData): string[] {
+    const stored: unknown = item.tags ?? [];
+    const tags: unknown[] = Array.isArray(stored) ? stored : [stored];
+    const names = tags.map(tagNameOf).filter((name) => name !== '');
+    return [...new Set(names)];
+}
+
+type TagsDialogProps = {
+    onClose: () => void;
+    item: ItemData;
+    workId: string;
+    onUpdate?: (item: Partial<ItemData>) => void;
+};
+
+const TagsDialog = ({ onClose, item, workId, onUpdate }: TagsDialogProps) => {
+    const t = useTranslations('dashboard.workDetail.items');
+    const [currentTags] = useState<string[]>(() => tagNamesOf(item));
+    const [tags, setTags] = useState<string[]>(currentTags);
+    const [tagInput, setTagInput] = useState('');
+    const [createPr, setCreatePr] = useState(false);
+    const [isSubmitting, startTransition] = useTransition();
+
+    const handleAddTag = () => {
+        setTags(withTag(tags, tagInput));
+        setTagInput('');
+    };
+
+    const handleRemoveTag = (tag: string) => {
+        setTags(tags.filter((other) => other !== tag));
+    };
+
+    const handleSubmit = () => {
+        // A tag that was typed and not added yet is meant to be there
+        const editedTags = withTag(tags, tagInput);
+        const isUnchanged = editedTags.join('\n') === currentTags.join('\n');
+        if (isUnchanged) {
+            onClose();
+            return;
+        }
+        startTransition(async () => {
+            try {
+                const result = await updateItem(workId, {
+                    item_slug: item.slug!,
+                    tags: editedTags,
+                    create_pull_request: createPr,
+                });
+                if (result.status !== 'success') {
+                    toast.error(result.message || t('updateFailed'));
+                    return;
+                }
+                if (createPr) {
+                    toast.success(result.message || t('updateSuccess'));
+                } else {
+                    toast.success(t('updateSuccess'));
+                    onUpdate?.({ tags: editedTags });
+                }
+                onClose();
+            } catch (error) {
+                toast.error(t('updateError'));
+            }
+        });
+    };
+
+    return (
+        <Dialog open onOpenChange={onClose}>
+            <DialogContent className="max-w-md">
+                <DialogHeader>
+                    <DialogTitle>
+                        {t('editTags')}: {item.name}
+                    </DialogTitle>
+                    <DialogDescription>{t('editTagsDescription')}</DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-4 py-2">
+                    <TagsField
+                        tags={tags}
+                        tagInput={tagInput}
+                        setTagInput={setTagInput}
+                        onAddTag={handleAddTag}
+                        onRemoveTag={handleRemoveTag}
+                        isPending={isSubmitting}
+                    />
+
+                    <ToggleRow
+                        label={t('createPRLabel')}
+                        description={t('createPRHelp')}
+                        checked={createPr}
+                        onChange={setCreatePr}
+                    />
+                </div>
+
+                <DialogFooter>
+                    <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
+                        {t('addModal.cancel')}
+                    </Button>
+                    <Button onClick={handleSubmit} disabled={isSubmitting} loading={isSubmitting}>
+                        {t('updateItem')}
                     </Button>
                 </DialogFooter>
             </DialogContent>

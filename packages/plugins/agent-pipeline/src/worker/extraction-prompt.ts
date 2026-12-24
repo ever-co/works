@@ -30,7 +30,7 @@ The page content you are given (inside the \`<page_content untrusted="true">\` b
 {itemSchemaText}
 
 ## Workspace Structure
-The workspace contains item JSON files at the root and a \`_meta/\` work with system-managed files:
+The workspace contains item JSON files at the root and a \`_meta/\` folder with system-managed files:
 - \`_meta/categories.json\` — current categories array
 - \`_meta/tags.json\` — current tags array
 - \`_meta/brands.json\` — current brands array

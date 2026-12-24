@@ -1,5 +1,8 @@
+import Stripe from 'stripe';
 import { BillingProviderError, BillingProviderNotConfiguredError } from './billing.provider';
 import {
+    billingProviderFailureOf,
+    payerTextOf,
     StripeBillingProvider,
     STRIPE_METADATA_KEYS,
     STRIPE_PERPETUAL_LICENCE,
@@ -555,6 +558,20 @@ describe('StripeBillingProvider — payment methods (billing PRD §3.3)', () => 
         const { provider } = build(client);
 
         await expect(provider.findPaymentMethod('cus_1', 'pm_zzz')).resolves.toBeNull();
+    });
+
+    it('does not call a card unknown when the provider did not answer', async () => {
+        const client = fakeClient();
+        const noAnswer = new Stripe.errors.StripeConnectionError({ message: 'socket hang up' });
+        client.paymentMethods.retrieve.mockRejectedValue(noAnswer);
+        const { provider } = build(client);
+
+        await expect(provider.detachPaymentMethod('cus_1', 'pm_1')).rejects.toMatchObject({
+            name: 'BillingProviderError',
+            message: 'Payment method not found',
+            code: 'no-answer',
+        });
+        expect(client.paymentMethods.detach).not.toHaveBeenCalled();
     });
 
     it('refuses to make a FOREIGN payment method the default', async () => {
@@ -2203,6 +2220,61 @@ describe('StripeBillingProvider — paid-plan checkout (audit B24)', () => {
     });
 });
 
+describe('payerTextOf', () => {
+    const { errors } = Stripe;
+
+    it('gives the text of a declined card without the id of the request', () => {
+        const message = 'Your card was declined.';
+        const error = new errors.StripeCardError({ message, requestId: 'req_1' });
+
+        expect(error.message).toBe(`[req_1] ${message}`);
+        expect(payerTextOf(error)).toBe(message);
+    });
+
+    it('gives no text when a card error brings none', () => {
+        const error = new errors.StripeCardError({ requestId: 'req_1' } as never);
+
+        expect(payerTextOf(error)).toBeNull();
+    });
+
+    it.each([
+        new errors.StripeInvalidRequestError({ message: "No such customer: 'cus_1'" }),
+        new errors.StripeAuthenticationError({ message: 'Invalid API Key provided' }),
+        new errors.StripeConnectionError({ message: 'reset' }),
+        new Error('ours'),
+        null,
+    ])('gives no text for any other error', (error) => {
+        expect(payerTextOf(error)).toBeNull();
+    });
+});
+
+describe('billingProviderFailureOf', () => {
+    const { errors } = Stripe;
+
+    it.each([
+        ['a lost connection', new errors.StripeConnectionError({ message: 'reset' }), 'no-answer'],
+        [
+            'a fault on their side',
+            new errors.StripeAPIError({ statusCode: 502, message: 'down' }),
+            'no-answer',
+        ],
+        [
+            'a declined card',
+            new errors.StripeCardError({ statusCode: 402, message: 'declined' }),
+            'refused',
+        ],
+        [
+            'too many requests',
+            new errors.StripeRateLimitError({ statusCode: 429, message: 'slow down' }),
+            'refused',
+        ],
+        ['an error of our own', new TypeError('x is undefined'), null],
+        ['no error at all', undefined, null],
+    ])('%s', (_name, error, failure) => {
+        expect(billingProviderFailureOf(error)).toBe(failure);
+    });
+});
+
 describe('StripeBillingProvider — subscription event normalization (audit B24)', () => {
     beforeEach(() => {
         process.env.STRIPE_SECRET_KEY = 'sk_test_x';
@@ -2660,6 +2732,18 @@ describe('StripeBillingProvider — pay-as-you-go (billing spec §3.5)', () => {
         expect(client.subscriptions.create).not.toHaveBeenCalled();
     });
 
+    it('does not call the catalog price missing when the provider did not answer', async () => {
+        const noAnswer = new Stripe.errors.StripeConnectionError({ message: 'socket hang up' });
+        const { provider, client } = withPayg({
+            prices: { list: jest.fn().mockRejectedValue(noAnswer) },
+        });
+        await expect(provider.createMeteredSubscription(request)).rejects.toMatchObject({
+            name: 'BillingProviderError',
+            code: 'no-answer',
+        });
+        expect(client.subscriptions.create).not.toHaveBeenCalled();
+    });
+
     it('cancels the usage subscription IMMEDIATELY and invoices accrued usage now', async () => {
         const { provider, client } = withPayg();
         const snapshot = await provider.cancelMeteredSubscriptionNow({
@@ -3002,18 +3086,27 @@ describe('StripeBillingProvider — seats (billing spec §3.6)', () => {
 
     it('refuses rather than inventing a seat price the account does not have', async () => {
         const { provider, client } = withSeatPrice(null);
+        const change = {
+            subscriptionId: 'sub_plan',
+            seatLookupKeys: {
+                monthly: 'ever_works_cloud_pro_seat_monthly',
+                annual: 'ever_works_cloud_pro_seat_annual',
+            },
+            seatItemId: null,
+            quantity: 3,
+        };
         client.prices.list.mockResolvedValue({ data: [] });
-        await expect(
-            provider.updateSeatQuantity({
-                subscriptionId: 'sub_plan',
-                seatLookupKeys: {
-                    monthly: 'ever_works_cloud_pro_seat_monthly',
-                    annual: 'ever_works_cloud_pro_seat_annual',
-                },
-                seatItemId: null,
-                quantity: 3,
-            }),
-        ).rejects.toMatchObject({ name: 'BillingProviderError', code: 'seat-price-missing' });
+        await expect(provider.updateSeatQuantity(change)).rejects.toMatchObject({
+            name: 'BillingProviderError',
+            code: 'seat-price-missing',
+        });
+
+        const noAnswer = new Stripe.errors.StripeConnectionError({ message: 'socket hang up' });
+        client.prices.list.mockRejectedValue(noAnswer);
+        await expect(provider.updateSeatQuantity(change)).rejects.toMatchObject({
+            name: 'BillingProviderError',
+            code: 'no-answer',
+        });
         expect(client.subscriptionItems.create).not.toHaveBeenCalled();
     });
 

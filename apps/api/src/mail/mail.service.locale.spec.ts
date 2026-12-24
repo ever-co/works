@@ -355,6 +355,23 @@ describe('MailService: the account e-mails in the language of the person', () =>
         );
     });
 
+    it('says how far past the cap the spending went, with the bar full', async () => {
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Work',
+            capability: 'ai-provider',
+            threshold: 'overage',
+            currentSpendCents: 25000,
+            capCents: 10000,
+            currency: 'usd',
+            periodLabel: '2026',
+            settingsUrl: LINK,
+        });
+
+        expect(sent().context?.percentLabel).toBe('250%');
+        expect(sent().context?.progressWidth).toBe('100%');
+    });
+
     it('keeps the provider login whole in a right-to-left ownership offer', async () => {
         const work = {
             id: 'work-1',

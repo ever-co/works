@@ -7,6 +7,7 @@ import { AlertTriangle, Laptop } from 'lucide-react';
 import { toast } from 'sonner';
 import { Select } from '@/components/ui/select';
 import { ROUTES } from '@/lib/constants';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { runnerDotClass } from '@/components/dashboard/runner-status.shared';
 import {
     clearFleetAgentAffinityAction,
@@ -59,6 +60,7 @@ export function AgentFleetSection({ agentId, fleet, className }: Props) {
     // page's strings, reused so the two surfaces can never disagree
     // about what "Paused" or "Local runner" means.
     const tFleet = useTranslations('dashboard.settings.fleet');
+    const tSettings = useTranslations('dashboard.agentsPage.settings.toast');
 
     const nodes = useMemo(() => selectableFleetNodes(fleet.nodes), [fleet.nodes]);
     const [nodeId, setNodeId] = useState<string | null>(
@@ -106,7 +108,7 @@ export function AgentFleetSection({ agentId, fleet, className }: Props) {
                     // the picker re-enables on a node the API never bound
                     // and says nothing. Same shape as `pickEnvironment`.
                     setNodeId(previous);
-                    toast.error(error instanceof Error ? error.message : String(error));
+                    toast.error(readableErrorMessage(error, tSettings('saveFailed')));
                 } finally {
                     setSaving(false);
                 }

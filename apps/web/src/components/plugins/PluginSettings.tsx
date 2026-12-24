@@ -23,6 +23,7 @@ import { PluginIcon } from './PluginIcon';
 import { PluginSettingsFormFields } from './PluginSettingsFormFields';
 import { PluginReadme } from './PluginReadme';
 import { PluginEnablePanel } from './PluginEnablePanel';
+import { PluginLoadFailure } from './PluginLoadFailure';
 import { PluginDisableWarning } from './PluginDisableWarning';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
 import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnection';
@@ -34,6 +35,7 @@ import { usePluginNames } from './use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
+import { PluginSaveError } from '@/lib/plugin-save-error';
 
 interface PluginSettingsProps {
     plugin: UserPlugin;
@@ -84,7 +86,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 if (errorMessage.includes('not installed for this user')) {
                     return { validationError: t('enableFirstToSave') };
                 }
-                throw new Error(errorMessage);
+                throw new PluginSaveError(result);
             }
 
             const validation = (result.data as Record<string, unknown>)?.validation as
@@ -455,6 +457,8 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                     )}
                 </div>
             ) : null}
+
+            {!hasSettings && plugin.state === 'error' && <PluginLoadFailure />}
 
             {/* Readme Section */}
             {plugin.readme && (
