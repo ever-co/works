@@ -18,3 +18,16 @@ export function decodeAddressPart(part: string): string {
         return part;
     }
 }
+
+const PARTS_WITHOUT_A_NAME = new Set(['', '.', '..']);
+
+/**
+ * The path that a catch-all page got from its own address, such as `brand/voice.md`. Parts without
+ * a name are left out. A slash hidden in a part names nothing a page can show, so the path is empty.
+ */
+export function decodeAddressPath(parts: string[]): string {
+    const names = parts.map((part) => decodeAddressPart(part));
+    const hidesSlash = names.some((name) => /[/\\]/.test(name));
+    if (hidesSlash) return '';
+    return names.filter((name) => !PARTS_WITHOUT_A_NAME.has(name)).join('/');
+}
