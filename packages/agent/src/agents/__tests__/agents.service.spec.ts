@@ -36,6 +36,7 @@ function makeRepo<T extends object>(overrides: Partial<T> = {}): jest.Mocked<T> 
         findByIdAndUser: jest.fn(),
         findByUserIdScoped: jest.fn(),
         findByUserIdAndSlug: jest.fn(),
+        findNamesInScope: jest.fn(async () => []),
         findDueForHeartbeat: jest.fn(),
         create: jest.fn(),
         save: jest.fn(),

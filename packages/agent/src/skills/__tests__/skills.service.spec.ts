@@ -40,6 +40,7 @@ describe('SkillsService', () => {
             findById: jest.fn(),
             findByIdAndUser: jest.fn(),
             findByOwnerSlug: jest.fn(),
+            findTitlesOfOwner: jest.fn(async () => []),
             findByUserIdFiltered: jest.fn(),
             create: jest.fn(),
             updateById: jest.fn(),

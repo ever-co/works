@@ -202,7 +202,16 @@ export class SkillsService {
             const holder = await findHolder(slug);
             return holder ? null : slug;
         }
-        return findFreeSlug({ name: input.title, slug, prefix: SKILL_SLUG_PREFIX, findHolder });
+        return findFreeSlug({
+            name: input.title,
+            slug,
+            prefix: SKILL_SLUG_PREFIX,
+            findEntries: async () => {
+                const skills = await this.skills.findTitlesOfOwner(ownerType, ownerId);
+                return skills.map(({ id, title }) => ({ id, name: title }));
+            },
+            findHolder,
+        });
     }
 
     /** The slug a Skill created on the account from this input takes. */

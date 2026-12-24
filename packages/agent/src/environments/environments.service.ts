@@ -23,7 +23,7 @@ import {
 } from '../entities/environment.entity';
 import { Agent } from '../entities/agent.entity';
 import { EnvironmentRepository } from './environment.repository';
-import { findFreeSlug } from '../utils/free-slug';
+import { findFreeSlug, isSameEntryName } from '../utils/free-slug';
 import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 
@@ -159,15 +159,7 @@ export class EnvironmentsService {
     }
 
     async create(userId: string, input: CreateEnvironmentInput): Promise<EnvironmentDto> {
-        const slug = await findFreeSlug({
-            name: input.name,
-            slug: this.deriveSlug(input.name),
-            prefix: ENVIRONMENT_SLUG_PREFIX,
-            findHolder: (candidate) => this.environments.findByUserIdAndSlug(userId, candidate),
-        });
-        if (slug === null) {
-            throw new ConflictException(`An Environment named "${input.name}" already exists.`);
-        }
+        const slug = await this.requireFreeSlug(userId, input.name);
 
         const networkingMode = this.requireNetworkingMode(input.networkingMode ?? 'unrestricted');
         const normalized = this.validateAndNormalize({
@@ -214,22 +206,8 @@ export class EnvironmentsService {
         const row = await this.requireOwned(userId, id);
 
         if (input.name !== undefined && input.name !== row.name) {
-            const wantedSlug = this.deriveSlug(input.name);
-            if (wantedSlug !== row.slug) {
-                const slug = await findFreeSlug({
-                    name: input.name,
-                    slug: wantedSlug,
-                    prefix: ENVIRONMENT_SLUG_PREFIX,
-                    ownId: row.id,
-                    findHolder: (candidate) =>
-                        this.environments.findByUserIdAndSlug(userId, candidate),
-                });
-                if (slug === null) {
-                    throw new ConflictException(
-                        `An Environment named "${input.name}" already exists.`,
-                    );
-                }
-                row.slug = slug;
+            if (!isSameEntryName(input.name, row.name)) {
+                row.slug = await this.requireFreeSlug(userId, input.name, row.id);
             }
             row.name = input.name;
         }
@@ -354,6 +332,22 @@ export class EnvironmentsService {
             throw new BadRequestException(`Invalid networking mode: ${String(value)}`);
         }
         return value;
+    }
+
+    /** The slug a name takes. A name the user already has an Environment for is refused. */
+    private async requireFreeSlug(userId: string, name: string, ownId?: string): Promise<string> {
+        const slug = await findFreeSlug({
+            name,
+            slug: this.deriveSlug(name),
+            prefix: ENVIRONMENT_SLUG_PREFIX,
+            ownId,
+            findEntries: () => this.environments.findByUser(userId),
+            findHolder: (candidate) => this.environments.findByUserIdAndSlug(userId, candidate),
+        });
+        if (slug === null) {
+            throw new ConflictException(`An Environment named "${name}" already exists.`);
+        }
+        return slug;
     }
 
     private deriveSlug(name: string): string {

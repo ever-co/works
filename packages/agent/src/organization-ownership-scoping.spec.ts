@@ -717,6 +717,7 @@ describe('Organization ownership scoping', () => {
                         scopedRows(rows, userId, scope).find((row) => row.id === id) ?? null,
                 ),
                 findByUserIdAndSlug: jest.fn(async () => null),
+                findNamesInScope: jest.fn(async () => []),
                 create: jest.fn(async (partial: Partial<Agent>) => {
                     const saved = agent({ ...partial, ...EVER_SCOPE });
                     rows.push(saved);
@@ -793,6 +794,7 @@ describe('Organization ownership scoping', () => {
             } as Work;
             const agents = {
                 findByUserIdAndSlug: jest.fn(async () => null),
+                findNamesInScope: jest.fn(async () => []),
                 create: jest.fn(async (partial: Partial<Agent>) => agent(partial)),
             };
             const memberships = { replaceForAgent: jest.fn(async () => undefined) };

@@ -46,7 +46,7 @@ import { addInsertionOrderTieBreak } from '../database/insertion-order';
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { config } from '../config';
-import { findFreeSlug } from '../utils/free-slug';
+import { findFreeSlug, isSameEntryName } from '../utils/free-slug';
 import { AGENT_SLUG_PREFIX } from './agent-slug';
 import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
@@ -577,29 +577,17 @@ export class AgentsService {
             await this.seatGuard.assertSeatAvailable(owner);
         }
 
-        const target = {
-            missionId: input.scope === AgentScope.MISSION ? (input.missionId ?? null) : null,
-            ideaId: input.scope === AgentScope.IDEA ? (input.ideaId ?? null) : null,
-            workId: input.scope === AgentScope.WORK ? (input.workId ?? null) : null,
-        };
-        const slug = await findFreeSlug({
-            name: input.name,
-            slug: agentSlugOf(input.name),
-            prefix: AGENT_SLUG_PREFIX,
-            findHolder: (candidate) =>
-                this.agents.findByUserIdAndSlug(
-                    userId,
-                    input.scope,
-                    candidate,
-                    target,
-                    ownershipScope,
-                ),
-        });
-        if (slug === null) {
-            throw new ConflictException(
-                `An Agent named "${input.name}" already exists in this scope.`,
-            );
-        }
+        const slug = await this.requireFreeSlug(
+            userId,
+            input.name,
+            {
+                scope: input.scope,
+                missionId: input.scope === AgentScope.MISSION ? (input.missionId ?? null) : null,
+                ideaId: input.scope === AgentScope.IDEA ? (input.ideaId ?? null) : null,
+                workId: input.scope === AgentScope.WORK ? (input.workId ?? null) : null,
+            },
+            ownershipScope,
+        );
 
         const permissions: AgentPermissions = {
             ...AGENT_PERMISSIONS_DEFAULT,
@@ -700,6 +688,40 @@ export class AgentsService {
         return toAgentDto(created);
     }
 
+    /** The slug a name takes in its place. A name that an Agent there has already is refused. */
+    private async requireFreeSlug(
+        userId: string,
+        name: string,
+        place: Pick<Agent, 'scope'> & Partial<Pick<Agent, 'missionId' | 'ideaId' | 'workId'>>,
+        ownershipScope?: OwnershipScope,
+        ownId?: string,
+    ): Promise<string> {
+        const target = {
+            missionId: place.missionId ?? null,
+            ideaId: place.ideaId ?? null,
+            workId: place.workId ?? null,
+        };
+        const slug = await findFreeSlug({
+            name,
+            slug: agentSlugOf(name),
+            prefix: AGENT_SLUG_PREFIX,
+            ownId,
+            findEntries: () => this.agents.findNamesInScope(userId, place.scope, target),
+            findHolder: (candidate) =>
+                this.agents.findByUserIdAndSlug(
+                    userId,
+                    place.scope,
+                    candidate,
+                    target,
+                    ownershipScope,
+                ),
+        });
+        if (slug === null) {
+            throw new ConflictException(`An Agent named "${name}" already exists in this scope.`);
+        }
+        return slug;
+    }
+
     async update(
         userId: string,
         id: string,
@@ -713,33 +735,14 @@ export class AgentsService {
         // The settings page sends the name with every save. An imported Agent can have a slug that its
         // name does not give, so only a new name may change it.
         if (input.name !== undefined && input.name !== agent.name) {
-            const wantedSlug = agentSlugOf(input.name);
-            if (wantedSlug !== agent.slug) {
-                const target = {
-                    missionId: agent.missionId ?? null,
-                    ideaId: agent.ideaId ?? null,
-                    workId: agent.workId ?? null,
-                };
-                const slug = await findFreeSlug({
-                    name: input.name,
-                    slug: wantedSlug,
-                    prefix: AGENT_SLUG_PREFIX,
-                    ownId: agent.id,
-                    findHolder: (candidate) =>
-                        this.agents.findByUserIdAndSlug(
-                            userId,
-                            agent.scope,
-                            candidate,
-                            target,
-                            ownershipScope,
-                        ),
-                });
-                if (slug === null) {
-                    throw new ConflictException(
-                        `An Agent named "${input.name}" already exists in this scope.`,
-                    );
-                }
-                patch.slug = slug;
+            if (!isSameEntryName(input.name, agent.name)) {
+                patch.slug = await this.requireFreeSlug(
+                    userId,
+                    input.name,
+                    agent,
+                    ownershipScope,
+                    agent.id,
+                );
             }
             patch.name = input.name;
         }

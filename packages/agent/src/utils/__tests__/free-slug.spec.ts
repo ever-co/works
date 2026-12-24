@@ -1,50 +1,43 @@
-import { findFreeSlug, type SlugHolder } from '../free-slug';
-import { hashSlug, slugifyOrHash } from '../text.utils';
+import { findFreeSlug, type NamedEntry } from '../free-slug';
+import { hashSlug } from '../text.utils';
 
-/** Gives names a slug one after the other, as creating them does. */
-async function slugsOf(names: string[]): Promise<Array<string | null>> {
-    const holders = new Map<string, SlugHolder>();
-    const slugs: Array<string | null> = [];
-    for (const name of names) {
-        const slug = await findFreeSlug({
-            name,
-            slug: slugifyOrHash(name, 'agent'),
-            prefix: 'agent',
-            findHolder: async (candidate) => holders.get(candidate) ?? null,
-        });
-        if (slug !== null) {
-            holders.set(slug, { id: slug, name });
+/** Asks for a slug where each of these slugs belongs to a name. */
+function slugAmong(taken: Record<string, string>, name: string, ownSlug?: string) {
+    const entryOf = (slug: string): NamedEntry | null => {
+        if (!(slug in taken)) {
+            return null;
         }
-        slugs.push(slug);
-    }
-    return slugs;
+        return { id: slug, name: taken[slug] };
+    };
+    return findFreeSlug({
+        name,
+        slug: '-2026',
+        prefix: 'agent',
+        ownId: ownSlug,
+        findEntries: async () => Object.keys(taken).flatMap((slug) => entryOf(slug) ?? []),
+        findHolder: async (slug) => entryOf(slug),
+    });
 }
 
 describe('findFreeSlug', () => {
-    it.each([
-        ['Отчёт 2026', 'План 2026', '-2026'],
-        ['新しい AI', '古い AI', '-ai'],
-    ])('gives "%s" and "%s" a slug each', async (first, second, shared) => {
-        expect(await slugsOf([first, second])).toEqual([shared, hashSlug(second, 'agent')]);
+    const planSlug = hashSlug('План 2026', 'agent');
+
+    it('gives the slug of the name while nobody has it', async () => {
+        expect(await slugAmong({}, 'План 2026')).toBe('-2026');
     });
 
-    it.each([
-        ['the same name', ['План 2026', 'План 2026']],
-        ['the same name after another one', ['Отчёт 2026', 'План 2026', 'План 2026']],
-        ['a name that differs in signs only', ['Reviewer', 'Reviewer!']],
-    ])('gives none to %s', async (_case, names) => {
-        const slugs = await slugsOf(names);
-
-        expect(slugs.pop()).toBeNull();
-        expect(slugs).not.toContain(null);
+    it('gives a slug of its own to another name', async () => {
+        expect(await slugAmong({ '-2026': 'Отчёт 2026' }, 'План 2026')).toBe(planSlug);
     });
 
-    it('lets a row keep a slug it has', async () => {
-        const row = { id: 'a1', name: 'Отчёт 2026' };
-        const findHolder = async (slug: string) => (slug === '-2026' ? row : null);
-        const wanted = { name: 'План 2026', slug: '-2026', prefix: 'agent', findHolder };
+    it('gives none to a name that is there, whatever its slug', async () => {
+        expect(await slugAmong({ '-2026': 'План 2026' }, 'План 2026')).toBeNull();
+        expect(await slugAmong({ [planSlug]: 'План 2026' }, 'план  2026!')).toBeNull();
+    });
 
-        expect(await findFreeSlug({ ...wanted, ownId: 'a1' })).toBe('-2026');
-        expect(await findFreeSlug({ ...wanted, ownId: 'a2' })).toBe(hashSlug('План 2026', 'agent'));
+    it('lets an entry keep the slug it has', async () => {
+        const taken = { '-2026': 'Отчёт 2026' };
+
+        expect(await slugAmong(taken, 'План 2026', '-2026')).toBe('-2026');
     });
 });
