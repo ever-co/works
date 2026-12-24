@@ -10741,7 +10741,9 @@
                         "placeholder": "Nog geen commits voor dit document.",
                         "placeholderDescription": "Het achtergrondproces dat naar Git spiegelt, vult deze lijst na de volgende bewerking. Blijft dit zo, dan wordt het backend-endpoint mogelijk nog uitgerold: volg de voortgang in EW-732.",
                         "restore": "Herstellen",
+                        "restoreQuestion": "De huidige tekst vervangen door deze versie? Tekst die nog niet in deze lijst staat, gaat verloren.",
                         "restored": "Hersteld",
+                        "restoredNote": "Het document bevat nu de tekst van deze versie.",
                         "failed": "Herstellen mislukt",
                         "loadFailed": "De geschiedenis kon niet worden geladen. Sluit dit venster en open het opnieuw om het nog eens te proberen.",
                         "close": "Sluiten"

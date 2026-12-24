@@ -10982,7 +10982,9 @@
                         "placeholder": "Noch keine Commits für dieses Dokument.",
                         "placeholderDescription": "Der Hintergrundjob für die Git-Spiegelung füllt diese Liste nach der nächsten Änderung. Bleibt sie leer, wird der Backend-Endpunkt möglicherweise noch ausgerollt: Die Nachverfolgung läuft unter EW-732.",
                         "restore": "Wiederherstellen",
+                        "restoreQuestion": "Den aktuellen Text durch diese Version ersetzen? Text, der noch nicht in dieser Liste steht, geht verloren.",
                         "restored": "Wiederhergestellt",
+                        "restoredNote": "Das Dokument enthält jetzt den Text dieser Version.",
                         "failed": "Wiederherstellung fehlgeschlagen",
                         "loadFailed": "Der Verlauf konnte nicht geladen werden. Schließen Sie dieses Fenster und öffnen Sie es erneut, um es noch einmal zu versuchen.",
                         "close": "Schließen"

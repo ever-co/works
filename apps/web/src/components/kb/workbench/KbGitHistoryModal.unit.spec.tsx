@@ -4,6 +4,10 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { KbDocumentDto } from '@ever-works/contracts';
 import { localeMessages, rawText } from '@/lib/__tests__/locale-messages';
+
+const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
+vi.mock('@/i18n/navigation', () => ({ useRouter: () => ({ refresh }) }));
+
 import { KbGitHistoryModal } from './KbGitHistoryModal';
 
 const HISTORY = 'dashboard.workDetail.kb.workbench.history';
@@ -33,8 +37,64 @@ function openHistory() {
     );
 }
 
+/** Opens the history of a document with one version and asks to restore it. */
+async function askToRestore() {
+    const request = vi.spyOn(global, 'fetch');
+    request.mockResolvedValueOnce(answer({ items: [COMMIT] }, 200));
+    openHistory();
+    fireEvent.click(await screen.findByTestId('kb-workbench-history-modal-restore'));
+    return request;
+}
+
+function confirmRestore() {
+    fireEvent.click(screen.getByTestId('kb-workbench-history-modal-confirm'));
+}
+
 afterEach(() => {
     vi.restoreAllMocks();
+    refresh.mockClear();
+});
+
+describe('KbGitHistoryModal: restoring a version', () => {
+    it('asks first and sends nothing when the person cancels', async () => {
+        const request = await askToRestore();
+        expect(screen.getByRole('alert')).toHaveTextContent(text(`${HISTORY}.restoreQuestion`));
+
+        fireEvent.click(screen.getByTestId('kb-workbench-history-modal-cancel'));
+
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        expect(request).toHaveBeenCalledTimes(1);
+    });
+
+    it('restores the chosen version, says so and reads the page again', async () => {
+        const request = await askToRestore();
+        request.mockResolvedValueOnce(answer({ id: 'd-1', body: 'The old text' }, 200));
+        confirmRestore();
+
+        const note = await screen.findByTestId('kb-workbench-history-modal-restored-note');
+        expect(note).toHaveTextContent(text(`${HISTORY}.restoredNote`));
+        expect(request).toHaveBeenLastCalledWith(
+            '/api/works/w-1/kb/documents/d-1/restore',
+            expect.objectContaining({
+                method: 'POST',
+                body: JSON.stringify({ commitSha: COMMIT.sha }),
+            }),
+        );
+        expect(refresh).toHaveBeenCalledTimes(1);
+    });
+
+    it('shows the reason of the API and leaves the page as it is', async () => {
+        const request = await askToRestore();
+        request.mockResolvedValueOnce(answer({ message: 'This document is locked.' }, 403));
+        confirmRestore();
+
+        const shown = await screen.findByTestId('kb-workbench-history-modal-row-error');
+        expect(shown).toHaveTextContent('This document is locked.');
+        expect(
+            screen.queryByTestId('kb-workbench-history-modal-restored-note'),
+        ).not.toBeInTheDocument();
+        expect(refresh).not.toHaveBeenCalled();
+    });
 });
 
 describe('KbGitHistoryModal: a request that failed', () => {
@@ -54,13 +114,9 @@ describe('KbGitHistoryModal: a request that failed', () => {
     });
 
     it('says next to the version that restoring it failed', async () => {
-        const request = vi.spyOn(global, 'fetch');
-        request.mockResolvedValueOnce(answer({ items: [COMMIT] }, 200));
-        openHistory();
-        const restore = await screen.findByTestId('kb-workbench-history-modal-restore');
-
+        const request = await askToRestore();
         request.mockResolvedValueOnce(new Response('<html></html>', { status: 404 }));
-        fireEvent.click(restore);
+        confirmRestore();
 
         const shown = await screen.findByTestId('kb-workbench-history-modal-row-error');
         expect(shown).toHaveTextContent(text(`${HISTORY}.failed`));

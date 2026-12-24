@@ -11311,7 +11311,9 @@
                         "placeholder": "No commits yet for this document.",
                         "placeholderDescription": "The Git-mirror background job will populate this list after the next edit lands. If this persists, the backend endpoint may still be rolling out — track follow-up at EW-732.",
                         "restore": "Restore",
+                        "restoreQuestion": "Replace the current text with this version? Text that isn't in this list yet will be lost.",
                         "restored": "Restored",
+                        "restoredNote": "The document now has the text of this version.",
                         "failed": "Restore failed",
                         "loadFailed": "The history couldn't be loaded. Close this window and open it again to retry.",
                         "close": "Close"
