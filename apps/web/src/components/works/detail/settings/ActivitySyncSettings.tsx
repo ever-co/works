@@ -110,7 +110,7 @@ export function ActivitySyncSettings() {
                                 <div className="text-xs font-medium text-text dark:text-text-dark">
                                     {t(`modes.${mode}.label`)}
                                     {mode === 'pull' && (
-                                        <span className="ml-2 text-[10px] uppercase tracking-wider text-text-muted">
+                                        <span className="ms-2 text-[10px] uppercase tracking-wider text-text-muted">
                                             {t('defaultBadge')}
                                         </span>
                                     )}

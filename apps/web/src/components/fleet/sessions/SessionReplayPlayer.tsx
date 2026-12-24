@@ -241,7 +241,7 @@ export function SessionReplayPlayer({
                                     key={index}
                                     className="absolute h-1 rounded bg-warning/70"
                                     style={{
-                                        left: `${mark.start * 100}%`,
+                                        insetInlineStart: `${mark.start * 100}%`,
                                         width: `${Math.max(0.5, (mark.end - mark.start) * 100)}%`,
                                     }}
                                 />

@@ -610,7 +610,7 @@ function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
                                         ))}
                                     </select>
                                     {isDuplicate ? (
-                                        <span className="ml-2 text-xs text-danger">
+                                        <span className="ms-2 text-xs text-danger">
                                             {t('mapping.alreadyMapped')}
                                         </span>
                                     ) : null}

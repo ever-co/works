@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, History, List, SquarePen, Trash2 } from 'lucide-react';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { readableTitle } from '@/lib/ai/attachments';
 import { cn } from '@/lib/utils/cn';
 import {
     DropdownMenu,
@@ -138,7 +139,8 @@ export function ChatHistoryMenu({
                                         }}
                                     >
                                         <span dir="auto" className="min-w-0 flex-1 truncate">
-                                            {conversation.title || t('historyUntitled')}
+                                            {readableTitle(conversation.title) ??
+                                                t('historyUntitled')}
                                         </span>
                                         <span className="shrink-0 text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
                                             {formatConversationDate(conversation.updatedAt, {

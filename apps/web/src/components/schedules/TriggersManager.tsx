@@ -456,7 +456,7 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
                                 size="icon"
                                 variant="ghost"
                                 aria-label={t('reveal.copy')}
-                                className="absolute right-1 top-1"
+                                className="absolute end-1 top-1"
                                 onClick={() => copy(curl, 'curl')}
                             >
                                 {copied === 'curl' ? (

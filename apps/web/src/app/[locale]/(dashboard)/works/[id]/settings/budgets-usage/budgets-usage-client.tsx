@@ -13,6 +13,9 @@ import { toast } from 'sonner';
 import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { formatMoneyCents } from '@/lib/utils/money';
+import { moneyDraftText } from '@/lib/utils/typed-money';
+import { useMoneyDraft } from '@/lib/hooks/use-money-draft';
+import { AmountChoice } from '@/components/ui/amount-choice';
 import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboard/budgets';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { usePluginNames } from '@/components/plugins/use-plugin-names';
@@ -345,9 +348,10 @@ function GlobalCapForm({
 }: GlobalCapFormProps) {
     const tGlobal = useTranslations('dashboard.workDetail.settings.budgets.globalCap');
     const locale = useLocale();
-    const [capInput, setCapInput] = useState(
-        existing ? (existing.monthlyCapCents / 100).toFixed(2) : '',
-    );
+    const cap = useMoneyDraft(dollarsToCents, {
+        currency,
+        initialCents: existing?.monthlyCapCents ?? null,
+    });
     const [allowOverage, setAllowOverage] = useState(existing?.allowOverage ?? false);
     const [error, setError] = useState<string | null>(null);
 
@@ -359,13 +363,7 @@ function GlobalCapForm({
     // would flip the bar red one tick before the cap is actually hit.
     const isOver = existing != null && spendCents >= existing.monthlyCapCents;
 
-    const handleSave = () => {
-        setError(null);
-        const cents = dollarsToCents(capInput);
-        if (cents === null) {
-            setError(tGlobal('errorPositive'));
-            return;
-        }
+    const save = (cents: number) => {
         if (existing) {
             const patch: { monthlyCapCents?: number; allowOverage?: boolean } = {};
             if (cents !== existing.monthlyCapCents) patch.monthlyCapCents = cents;
@@ -377,20 +375,32 @@ function GlobalCapForm({
         }
     };
 
+    const handleSave = () => {
+        setError(null);
+        const typed = cap.readDraft();
+        if (typed.kind === 'unclear') return;
+        if (typed.kind !== 'amount') {
+            setError(tGlobal('errorPositive'));
+            return;
+        }
+        save(typed.cents);
+    };
+
+    const chooseAmount = (cents: number) => {
+        cap.changeCents(cents);
+        save(cents);
+    };
+
     return (
         <div className="mt-4 space-y-3">
             <div className="flex flex-wrap items-end gap-3">
                 <label className="flex flex-col text-xs text-text-muted dark:text-text-muted-dark">
                     {tGlobal('capLabel', { currency: currency.toUpperCase() })}
                     <input
-                        type="number"
-                        min="0.01"
-                        step="0.01"
-                        value={capInput}
-                        onChange={(e) => setCapInput(e.target.value)}
+                        {...cap.field}
                         disabled={disabled}
-                        placeholder="50.00"
-                        className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                        placeholder={moneyDraftText(5000, locale)}
+                        className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm rtl:text-right text-text dark:text-text-dark"
                     />
                 </label>
 
@@ -408,7 +418,7 @@ function GlobalCapForm({
                     type="button"
                     onClick={handleSave}
                     disabled={disabled}
-                    className="ml-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
+                    className="ms-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
                 >
                     {existing ? tGlobal('saveButton') : tGlobal('createButton')}
                 </button>
@@ -424,6 +434,13 @@ function GlobalCapForm({
                     </button>
                 )}
             </div>
+
+            <AmountChoice
+                choices={cap.choices}
+                currency={currency}
+                disabled={disabled}
+                onChoose={chooseAmount}
+            />
 
             {existing && (
                 <div className="space-y-1.5">
@@ -482,7 +499,10 @@ function PluginBudgetRow({
 }: PluginBudgetRowProps) {
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const locale = useLocale();
-    const [capInput, setCapInput] = useState((budget.monthlyCapCents / 100).toFixed(2));
+    const cap = useMoneyDraft(dollarsToCents, {
+        currency,
+        initialCents: budget.monthlyCapCents,
+    });
     const [allowOverage, setAllowOverage] = useState(budget.allowOverage);
     const [error, setError] = useState<string | null>(null);
 
@@ -491,18 +511,28 @@ function PluginBudgetRow({
             ? Math.min(150, Math.round((spendCents / budget.monthlyCapCents) * 100))
             : 0;
 
-    const handleSave = () => {
-        setError(null);
-        const cents = dollarsToCents(capInput);
-        if (cents === null) {
-            setError(tPlugin('errorPositive'));
-            return;
-        }
+    const save = (cents: number) => {
         const patch: { monthlyCapCents?: number; allowOverage?: boolean } = {};
         if (cents !== budget.monthlyCapCents) patch.monthlyCapCents = cents;
         if (allowOverage !== budget.allowOverage) patch.allowOverage = allowOverage;
         if (Object.keys(patch).length === 0) return;
         onUpdate(budget.id, patch);
+    };
+
+    const handleSave = () => {
+        setError(null);
+        const typed = cap.readDraft();
+        if (typed.kind === 'unclear') return;
+        if (typed.kind !== 'amount') {
+            setError(tPlugin('errorPositive'));
+            return;
+        }
+        save(typed.cents);
+    };
+
+    const chooseAmount = (cents: number) => {
+        cap.changeCents(cents);
+        save(cents);
     };
 
     return (
@@ -522,13 +552,9 @@ function PluginBudgetRow({
             </div>
 
             <input
-                type="number"
-                min="0.01"
-                step="0.01"
-                value={capInput}
-                onChange={(e) => setCapInput(e.target.value)}
+                {...cap.field}
                 disabled={disabled}
-                className="w-28 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                className="w-28 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm rtl:text-right text-text dark:text-text-dark"
             />
 
             <label className="flex items-center gap-2 text-xs text-text dark:text-text-dark">
@@ -558,6 +584,15 @@ function PluginBudgetRow({
             >
                 <Trash2 className="w-4 h-4" />
             </button>
+
+            <div className="basis-full empty:hidden">
+                <AmountChoice
+                    choices={cap.choices}
+                    currency={currency}
+                    disabled={disabled}
+                    onChoose={chooseAmount}
+                />
+            </div>
 
             {error && (
                 <p className="basis-full flex items-center gap-1 text-xs text-red-500">
@@ -591,9 +626,10 @@ function PluginBudgetForm({
     onCreate,
 }: PluginBudgetFormProps) {
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
+    const locale = useLocale();
     const [pluginId, setPluginId] = useState('');
     const [pluginQuery, setPluginQuery] = useState('');
-    const [capInput, setCapInput] = useState('');
+    const cap = useMoneyDraft(dollarsToCents, { currency });
     const [allowOverage, setAllowOverage] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -614,24 +650,12 @@ function PluginBudgetForm({
         );
     }, [selectablePlugins, pluginQuery]);
 
-    const handleAdd = () => {
-        setError(null);
-        if (!pluginId) {
-            setError(tPlugin('errorPluginRequired'));
-            return;
-        }
-        // A non-empty pluginQuery means the user typed after the last
-        // selection event (Combobox onChange resets it to ''). Reject
-        // so a typed-but-not-picked query can't submit the prior pick.
-        if (pluginQuery) {
-            setError(tPlugin('errorPluginRequired'));
-            return;
-        }
-        const cents = dollarsToCents(capInput);
-        if (cents === null) {
-            setError(tPlugin('errorPositive'));
-            return;
-        }
+    // A non-empty pluginQuery means the user typed after the last
+    // selection event (Combobox onChange resets it to ''). Reject
+    // so a typed-but-not-picked query can't submit the prior pick.
+    const isPluginMissing = !pluginId || pluginQuery !== '';
+
+    const add = (cents: number) => {
         onCreate({
             scope: 'plugin',
             pluginId,
@@ -640,8 +664,33 @@ function PluginBudgetForm({
         });
         setPluginId('');
         setPluginQuery('');
-        setCapInput('');
+        cap.changeDraft('');
         setAllowOverage(false);
+    };
+
+    const handleAdd = () => {
+        setError(null);
+        if (isPluginMissing) {
+            setError(tPlugin('errorPluginRequired'));
+            return;
+        }
+        const typed = cap.readDraft();
+        if (typed.kind === 'unclear') return;
+        if (typed.kind !== 'amount') {
+            setError(tPlugin('errorPositive'));
+            return;
+        }
+        add(typed.cents);
+    };
+
+    const chooseAmount = (cents: number) => {
+        setError(null);
+        cap.changeCents(cents);
+        if (isPluginMissing) {
+            setError(tPlugin('errorPluginRequired'));
+            return;
+        }
+        add(cents);
     };
 
     return (
@@ -772,14 +821,10 @@ function PluginBudgetForm({
                     <label className="flex flex-col text-xs text-text-muted dark:text-text-muted-dark">
                         {tPlugin('capLabel', { currency: currency.toUpperCase() })}
                         <input
-                            type="number"
-                            min="0.01"
-                            step="0.01"
-                            value={capInput}
-                            onChange={(e) => setCapInput(e.target.value)}
+                            {...cap.field}
                             disabled={disabled}
-                            placeholder="20.00"
-                            className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                            placeholder={moneyDraftText(2000, locale)}
+                            className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm rtl:text-right text-text dark:text-text-dark"
                         />
                     </label>
                     <label className="flex items-center gap-2 text-sm text-text dark:text-text-dark mb-1.5">
@@ -795,12 +840,18 @@ function PluginBudgetForm({
                         type="button"
                         onClick={handleAdd}
                         disabled={disabled}
-                        className="ml-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
+                        className="ms-auto inline-flex items-center gap-1 rounded-md bg-button-primary dark:bg-button-primary-dark text-button-primary-foreground dark:text-button-primary-foreground-dark px-3 py-1.5 text-sm font-medium disabled:opacity-60"
                     >
                         <Plus className="w-4 h-4" /> {tPlugin('addButton')}
                     </button>
                 </div>
             )}
+            <AmountChoice
+                choices={cap.choices}
+                currency={currency}
+                disabled={disabled}
+                onChoose={chooseAmount}
+            />
             {error && (
                 <p className="flex items-center gap-1 text-xs text-red-500">
                     <AlertCircle className="w-3.5 h-3.5" /> {error}

@@ -181,7 +181,7 @@ export default function CampaignFormClient() {
                         <h3 className="text-xs font-semibold text-text dark:text-text-dark">
                             {t('provisions.title')}
                         </h3>
-                        <ul className="mt-1.5 space-y-1 text-xs text-text-muted dark:text-text-muted-dark list-disc pl-4">
+                        <ul className="mt-1.5 space-y-1 text-xs text-text-muted dark:text-text-muted-dark list-disc ps-4">
                             <li>{t('provisions.work')}</li>
                             <li>{t('provisions.goal')}</li>
                             <li>{t('provisions.agents')}</li>

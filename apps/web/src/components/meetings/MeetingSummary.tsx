@@ -40,7 +40,7 @@ const summaryProse = cn(
     "prose-code:before:content-[''] prose-code:after:content-['']",
     'prose-pre:my-3 prose-pre:rounded-lg prose-pre:bg-surface prose-pre:text-[11px]',
     'dark:prose-pre:bg-surface-dark',
-    'prose-blockquote:my-3 prose-blockquote:border-l-info/30 prose-blockquote:font-normal',
+    'prose-blockquote:my-3 prose-blockquote:border-s-info/30 prose-blockquote:font-normal',
     'prose-blockquote:not-italic prose-blockquote:text-text-secondary',
     'dark:prose-blockquote:text-text-secondary-dark',
     'prose-hr:my-4 prose-hr:border-border dark:prose-hr:border-border-dark',

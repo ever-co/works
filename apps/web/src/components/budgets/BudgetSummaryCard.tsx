@@ -39,7 +39,7 @@ export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
 
             {/* Spend + Cap stats */}
             <div className="flex items-stretch divide-x divide-border/60 dark:divide-border-dark/60">
-                <div className="flex-1 pr-4 min-w-0">
+                <div className="flex-1 pe-4 min-w-0">
                     <p className="text-[11px] text-text-muted dark:text-text-muted-dark mb-1">
                         {t('currentSpend')}
                     </p>
@@ -47,7 +47,7 @@ export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
                         {formatMoneyCents(summary.currentSpendCents, summary.currency, locale)}
                     </p>
                 </div>
-                <div className="flex-1 pl-4 min-w-0">
+                <div className="flex-1 ps-4 min-w-0">
                     <p className="text-[11px] text-text-muted dark:text-text-muted-dark mb-1">
                         {t('cap')}
                     </p>

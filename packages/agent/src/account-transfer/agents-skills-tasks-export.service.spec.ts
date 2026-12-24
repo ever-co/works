@@ -1,7 +1,10 @@
 import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.service';
 
 function makeSvc(over: any = {}) {
-    const agents = { findByUserIdScoped: jest.fn().mockResolvedValue({ rows: [], total: 0 }) };
+    const agents = {
+        findByUserIdScoped: jest.fn().mockResolvedValue({ rows: [], total: 0 }),
+        findById: jest.fn().mockResolvedValue(null),
+    };
     const agentExport = { exportOne: jest.fn() };
     const skills = { findByUserIdFiltered: jest.fn().mockResolvedValue({ rows: [], total: 0 }) };
     const bindings = { findBySkillId: jest.fn().mockResolvedValue([]) };
@@ -14,6 +17,7 @@ function makeSvc(over: any = {}) {
         countByTaskId: jest.fn().mockResolvedValue(0),
     };
     const skillFiles = { findBySkillId: jest.fn().mockResolvedValue([]) };
+    const users = { findById: jest.fn().mockResolvedValue(null) };
     const deps = {
         agents,
         agentExport,
@@ -25,6 +29,7 @@ function makeSvc(over: any = {}) {
         approvers,
         chat,
         skillFiles,
+        users,
         ...over,
     };
     const svc = new AgentsSkillsTasksExportService(
@@ -38,6 +43,7 @@ function makeSvc(over: any = {}) {
         deps.approvers,
         deps.chat,
         deps.skillFiles,
+        deps.users,
     );
     return { svc, ...deps };
 }
@@ -435,6 +441,32 @@ describe('AgentsSkillsTasksExportService.exportTail', () => {
         expect(exported?.chat?.[0].body).toBe('Message 1');
         expect(exported?.chat?.[499].body).toBe('Message 500');
         expect(exported?.chatMessagesLeftOut).toBe(242);
+    });
+
+    it("names each message's author as the app shows them, never by an e-mail address", async () => {
+        const { svc, tasks, chat, users, agents } = makeSvc();
+        tasks.findByUserIdFiltered.mockResolvedValue({ rows: [chattyTask()], total: 1 });
+        const at = new Date('2026-12-02T10:00:00.000Z');
+        chat.findNewestByTaskId.mockResolvedValue([
+            { authorType: 'user', authorId: 'u-lena', body: 'Room booked', createdAt: at },
+            { authorType: 'agent', authorId: 'a-scout', body: 'Agenda drafted', createdAt: at },
+            { authorType: 'user', authorId: 'u-omar', body: 'Thanks', createdAt: at },
+            { authorType: 'system', authorId: null, body: 'Status changed', createdAt: at },
+            { authorType: 'user', authorId: 'u-lena', body: 'See you there', createdAt: at },
+        ]);
+        users.findById.mockImplementation(async (id: string) => {
+            if (id === 'u-lena') return { displayName: 'Lena Hart', username: 'lena.hart' };
+            if (id === 'u-omar') return { displayName: null, username: 'omar@example.com' };
+            return null;
+        });
+        agents.findById.mockResolvedValue({ name: 'Scout' });
+
+        const tail = await svc.exportTail('u1', { includeTasks: true, includeTaskChat: true });
+
+        const names = tail.tasks?.[0].chat?.map((message) => message.authorName);
+        expect(names).toEqual(['Lena Hart', 'Scout', undefined, undefined, 'Lena Hart']);
+        expect(tail.tasks?.[0].chat?.[2]).not.toHaveProperty('authorName');
+        expect(users.findById).toHaveBeenCalledTimes(2);
     });
 
     it('writes no left-out count when a chat of exactly 500 messages fits', async () => {

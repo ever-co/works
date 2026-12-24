@@ -609,7 +609,7 @@ function CreateWebhookDialog({
                     <p className="text-muted-foreground">{t('noOrganizations')}</p>
                 )}
                 {organizations.map((org) => (
-                    <label key={org.id} className="mr-4 inline-flex items-center gap-1">
+                    <label key={org.id} className="me-4 inline-flex items-center gap-1">
                         <input
                             type="checkbox"
                             checked={orgIds.includes(org.id)}
@@ -622,7 +622,7 @@ function CreateWebhookDialog({
             <fieldset className="text-sm">
                 <legend className="font-medium">{t('events')}</legend>
                 {patterns.map((pattern) => (
-                    <label key={pattern} className="mr-4 inline-flex items-center gap-1">
+                    <label key={pattern} className="me-4 inline-flex items-center gap-1">
                         <input
                             type="checkbox"
                             checked={events.includes(pattern)}
@@ -631,7 +631,7 @@ function CreateWebhookDialog({
                         <code>{pattern}</code>
                     </label>
                 ))}
-                <label className="mr-4 inline-flex items-center gap-1">
+                <label className="me-4 inline-flex items-center gap-1">
                     <input
                         type="checkbox"
                         checked={events.includes(RUNTIME_TYPE)}
