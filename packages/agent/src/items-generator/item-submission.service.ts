@@ -294,6 +294,8 @@ export class ItemSubmissionService {
                 workId: work.id,
             };
 
+            const itemData = await this.prepareItem(work, submitItemDto);
+
             // Clone or pull the data repository
             const dest = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
             const config = await this.readDataConfig(dest);
@@ -301,7 +303,14 @@ export class ItemSubmissionService {
             // A pull request is made from the shared copy, as before: the README step that follows
             // switches that copy to the item's branch.
             if (!publishesDirectly(submitItemDto, config)) {
-                return await this.submitInCheckout(work, user, submitItemDto, dest, config);
+                return await this.submitInCheckout(
+                    work,
+                    user,
+                    submitItemDto,
+                    itemData,
+                    dest,
+                    config,
+                );
             }
 
             // An item published straight away is written in a copy of its own: a refused push is
@@ -312,7 +321,7 @@ export class ItemSubmissionService {
                 `work:${work.id}:item-submission`,
                 [{ owner, repo, committer }],
                 gitOptions,
-                ([own]) => this.submitInCheckout(work, user, submitItemDto, own, config),
+                ([own]) => this.submitInCheckout(work, user, submitItemDto, itemData, own, config),
             );
         } catch (error) {
             this.logger.error('Failed to submit item', error);
@@ -341,6 +350,7 @@ export class ItemSubmissionService {
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
+        itemData: MutableItemData,
         dest: string,
         config: IDataConfig | null,
     ): Promise<SubmitItemResponseDto> {
@@ -381,63 +391,6 @@ export class ItemSubmissionService {
                 });
             }
             this.logger.log(`Switched to main branch: ${defaultBranch}`);
-        }
-
-        // Prepare item data
-        // Handle both category (string) and categories (array) for backward compatibility
-        const category =
-            submitItemDto.categories && submitItemDto.categories.length > 0
-                ? submitItemDto.categories
-                : submitItemDto.category;
-
-        const itemData: MutableItemData = {
-            name: submitItemDto.name,
-            description: submitItemDto.description,
-            source_url: submitItemDto.source_url,
-            category,
-            tags: submitItemDto.tags || [],
-            featured: submitItemDto.featured || false,
-            order: submitItemDto.order,
-            slug: submitItemDto.slug,
-            brand: submitItemDto.brand,
-            brand_logo_url: submitItemDto.brand_logo_url || null,
-            images: submitItemDto.images || [],
-            markdown: submitItemDto.markdown,
-        };
-
-        // Capture screenshot if source URL provided and no images yet. Platform demo mode
-        // (R41): screenshots are off on a demo whatever provider is installed, so the
-        // submission goes on exactly as with no provider. With DEMO unset this is inert.
-        if (
-            submitItemDto.source_url &&
-            !appConfig.demo.isEnabled() &&
-            this.screenshotFacade.isAvailable()
-        ) {
-            try {
-                const result = await this.screenshotFacade.capture(
-                    {
-                        url: submitItemDto.source_url,
-                        blockAds: true,
-                        blockCookieBanners: true,
-                        cache: true,
-                    },
-                    {
-                        userId: workOwner.id,
-                        workId: work.id,
-                    },
-                );
-
-                if (result.success && result.cacheUrl) {
-                    if (!itemData.images.includes(result.cacheUrl)) {
-                        itemData.images = [result.cacheUrl, ...itemData.images];
-                        this.logger.debug(`Captured screenshot for item: ${submitItemDto.name}`);
-                    }
-                }
-            } catch (error) {
-                this.logger.warn(
-                    `Failed to capture screenshot for ${submitItemDto.name}: ${error instanceof Error ? error.message : 'Unknown'}`,
-                );
-            }
         }
 
         // TODO: Badge processing and markdown generation should use pipeline step executors
@@ -552,6 +505,70 @@ export class ItemSubmissionService {
             auto_merged: false,
             item: itemWithMarkdown, // Return the created item for client-side list update
         };
+    }
+
+    /** The item a submission sends, with a screenshot of its source when none came with it. */
+    private async prepareItem(work: Work, submitItemDto: SubmitItemDto): Promise<MutableItemData> {
+        const workOwner = work.user as User;
+
+        // Prepare item data
+        // Handle both category (string) and categories (array) for backward compatibility
+        const category =
+            submitItemDto.categories && submitItemDto.categories.length > 0
+                ? submitItemDto.categories
+                : submitItemDto.category;
+
+        const itemData: MutableItemData = {
+            name: submitItemDto.name,
+            description: submitItemDto.description,
+            source_url: submitItemDto.source_url,
+            category,
+            tags: submitItemDto.tags || [],
+            featured: submitItemDto.featured || false,
+            order: submitItemDto.order,
+            slug: submitItemDto.slug,
+            brand: submitItemDto.brand,
+            brand_logo_url: submitItemDto.brand_logo_url || null,
+            images: submitItemDto.images || [],
+            markdown: submitItemDto.markdown,
+        };
+
+        // Capture screenshot if source URL provided and no images yet. Platform demo mode
+        // (R41): screenshots are off on a demo whatever provider is installed, so the
+        // submission goes on exactly as with no provider. With DEMO unset this is inert.
+        if (
+            submitItemDto.source_url &&
+            !appConfig.demo.isEnabled() &&
+            this.screenshotFacade.isAvailable()
+        ) {
+            try {
+                const result = await this.screenshotFacade.capture(
+                    {
+                        url: submitItemDto.source_url,
+                        blockAds: true,
+                        blockCookieBanners: true,
+                        cache: true,
+                    },
+                    {
+                        userId: workOwner.id,
+                        workId: work.id,
+                    },
+                );
+
+                if (result.success && result.cacheUrl) {
+                    if (!itemData.images.includes(result.cacheUrl)) {
+                        itemData.images = [result.cacheUrl, ...itemData.images];
+                        this.logger.debug(`Captured screenshot for item: ${submitItemDto.name}`);
+                    }
+                }
+            } catch (error) {
+                this.logger.warn(
+                    `Failed to capture screenshot for ${submitItemDto.name}: ${error instanceof Error ? error.message : 'Unknown'}`,
+                );
+            }
+        }
+
+        return itemData;
     }
 
     async removeItem(
