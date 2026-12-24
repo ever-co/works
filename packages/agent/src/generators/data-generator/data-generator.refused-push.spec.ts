@@ -41,6 +41,8 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
         let head = 'sha-0';
         return {
             cloneOrPull: jest.fn().mockResolvedValue(dir),
+            repositoryExists: jest.fn().mockResolvedValue(true),
+            getStatus: jest.fn().mockResolvedValue([{ path: '.works/templates/header.md' }]),
             addAll: jest.fn().mockResolvedValue(undefined),
             commit: jest.fn(async () => {
                 head = 'sha-new';
@@ -147,5 +149,51 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
             tags_enabled: true,
             header: { submit_enabled: true, pricing_enabled: false },
         });
+    });
+
+    it('writes the README template again on top of a push made meanwhile', async () => {
+        const gitFacade = makeGitFacade({
+            push: jest.fn().mockRejectedValueOnce(new Error(REFUSED)).mockResolvedValue(undefined),
+        });
+
+        const result = await makeService(gitFacade).updateMarkdownTemplate(
+            work as never,
+            user as never,
+        );
+
+        expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+        expect(gitFacade.push).toHaveBeenCalledTimes(2);
+        expect(result.updated).toBe(true);
+    });
+
+    it('answers that the README template is up to date when the pull brought the same one', async () => {
+        const gitFacade = makeGitFacade({
+            push: jest.fn().mockRejectedValueOnce(new Error(REFUSED)).mockResolvedValue(undefined),
+            getStatus: jest
+                .fn()
+                .mockResolvedValueOnce([{ path: '.works/templates/header.md' }])
+                .mockResolvedValue([]),
+        });
+
+        const result = await makeService(gitFacade).updateMarkdownTemplate(
+            work as never,
+            user as never,
+        );
+
+        expect(gitFacade.push).toHaveBeenCalledTimes(1);
+        expect(result).toMatchObject({ updated: false, reason: 'no_changes' });
+    });
+
+    it('commits nothing when the README template is already up to date', async () => {
+        const gitFacade = makeGitFacade({ getStatus: jest.fn().mockResolvedValue([]) });
+
+        const result = await makeService(gitFacade).updateMarkdownTemplate(
+            work as never,
+            user as never,
+        );
+
+        expect(gitFacade.commit).not.toHaveBeenCalled();
+        expect(gitFacade.push).not.toHaveBeenCalled();
+        expect(result).toMatchObject({ updated: false, reason: 'no_changes' });
     });
 });

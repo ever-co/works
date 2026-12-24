@@ -424,7 +424,7 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
-    it('names the file of a list where the repository keeps it, as git does', async () => {
+    it('names the files of the lists and of the README template, as git does', async () => {
         const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
         await fs.mkdir(path.join(repoDir, 'tags'), { recursive: true });
 
@@ -433,6 +433,10 @@ describe('DataRepository', () => {
         expect(repository.getListFile('categories')).toBe('categories.yml');
         expect(repository.getListFile('tags')).toBe('tags/tags.yml');
         expect(repository.getListFile('collections')).toBe('collections.yml');
+        expect(repository.getMarkdownTemplateFiles()).toEqual([
+            'markdown/header.md',
+            'markdown/footer.md',
+        ]);
 
         await fs.rm(repoDir, { recursive: true, force: true });
     });

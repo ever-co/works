@@ -203,6 +203,9 @@ type WebsiteSettingsChange = {
     aiChat?: DirectoryChatConfig;
 };
 
+/** The change was already in the data repository: there is nothing to commit. */
+class NothingToCommitError extends Error {}
+
 /**
  * EW-P2-4 floor: a Work with no repository (a Project Work) must never
  * clone the derived `<slug>-data` name — it does not exist, or is an
@@ -1038,7 +1041,6 @@ export class DataGeneratorService {
     async updateMarkdownTemplate(work: Work, user: User): Promise<UpdateMarkdownTemplateResult> {
         // Use work owner's credentials (they set up the repos)
         const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
         const owner = work.getRepoOwner();
         const repo = work.getDataRepo();
 
@@ -1067,25 +1069,29 @@ export class DataGeneratorService {
             };
         }
 
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner, repo, committer },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+        const header = this.getHeader(work);
+        const footer = this.getFooter(work);
 
-        const dataRepo = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
+        try {
+            await this.commitDataChange(
+                work,
+                user,
+                'update README template',
+                async (dataRepo, touched) => {
+                    touched.push(...dataRepo.getMarkdownTemplateFiles());
+                    await dataRepo.ensureWorksExist();
+                    await dataRepo.writeMarkdownTemplate(header, footer);
 
-        await dataRepo.ensureWorksExist();
-
-        await dataRepo.writeMarkdownTemplate(this.getHeader(work), this.getFooter(work));
-
-        const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepo.dir);
-        const hasChanges = changes.length > 0;
-
-        if (!hasChanges) {
+                    const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepo.dir);
+                    if (changes.length === 0) {
+                        throw new NothingToCommitError();
+                    }
+                },
+            );
+        } catch (error) {
+            if (!(error instanceof NothingToCommitError)) {
+                throw error;
+            }
             this.logger.log(`No README template changes detected for ${work.slug}`);
             return {
                 updated: false,
@@ -1093,23 +1099,6 @@ export class DataGeneratorService {
                 message: 'README template already up to date.',
             };
         }
-
-        await this.gitFacade.addAll(work.gitProvider, dataRepo.dir);
-        await this.gitFacade.commit(
-            work.gitProvider,
-            dataRepo.dir,
-            'update README template',
-            committer,
-        );
-
-        await this.gitFacade.push(
-            { dir: dest },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
 
         return {
             updated: true,

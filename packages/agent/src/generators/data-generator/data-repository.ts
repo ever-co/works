@@ -560,6 +560,13 @@ export class DataRepository {
         return this.asGitPath(files[list]);
     }
 
+    /** The header and footer files of the README template, as git names its paths. */
+    getMarkdownTemplateFiles(): string[] {
+        return ['header.md', 'footer.md'].map((file) =>
+            this.asGitPath(path.join(this.markdownTemplatePath, file)),
+        );
+    }
+
     private asGitPath(target: string): string {
         return path.relative(this.dir, target).split(path.sep).join('/');
     }
