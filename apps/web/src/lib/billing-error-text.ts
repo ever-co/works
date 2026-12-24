@@ -37,15 +37,39 @@ type BillingFailure =
     | 'paymentMethod.removeError';
 
 /**
+ * The reason behind each `code` of the billing API. `null` = none a person can act on, so only the
+ * failure is named. A code that means something else in each action is left out: there the status
+ * decides.
+ */
+const REFUSAL_OF_CODE: ReadonlyMap<string, BillingRefusal | null> = new Map([
+    ['billing_provider_refused', null],
+    ['billing_provider_error', null],
+    ['billing_not_configured', 'cardPaymentsOff'],
+    ['subscription_ended', 'alreadyEnded'],
+    ['no_billing_account', 'noBillingAccount'],
+    ['payment_method_not_found', 'methodGone'],
+    ['last_payment_method', 'lastMethod'],
+    ['unknown_credit_pack', 'packGone'],
+    ['unknown_plan', 'planNotFound'],
+    ['plan_not_purchasable', 'planNotForSale'],
+    ['payg_cap_out_of_range', 'capOutOfRange'],
+    ['seats_below_usage', 'seatsInUse'],
+    ['seats_not_purchasable', 'seatsNotSold'],
+]);
+
+type RefusalsByStatus = Partial<Record<number, BillingRefusal>>;
+
+/**
  * The text a person reads when a billing action fails, in the page language.
  *
- * The API's own sentence is never shown. `refusals` gives the reason behind each HTTP status
- * the action knows; every other error is only named by `failure`.
+ * The API's own sentence is never shown. Its `code` gives the reason; without one, `refusals`
+ * gives the reason behind each HTTP status the action knows. Every other error is only named by
+ * `failure`.
  */
 export async function billingErrorText(
     error: unknown,
     failure: BillingFailure,
-    refusals: Partial<Record<number, BillingRefusal>>,
+    refusals: RefusalsByStatus,
 ): Promise<string> {
     const accountRequired = accountRequiredMessageOf(error);
     if (accountRequired) return accountRequired;
@@ -53,7 +77,13 @@ export async function billingErrorText(
     const t = await getTranslations('dashboard.settings.billing');
     if (!(error instanceof ApiResponseError)) return t(failure);
 
-    const refusal = refusals[error.statusCode];
+    const refusal = refusalOf(error, refusals);
     if (!refusal) return t(failure);
     return t(`refusals.${refusal}`);
+}
+
+function refusalOf(error: ApiResponseError, refusals: RefusalsByStatus): BillingRefusal | null {
+    const ofCode = REFUSAL_OF_CODE.get(error.code ?? '');
+    if (ofCode !== undefined) return ofCode;
+    return refusals[error.statusCode] ?? null;
 }

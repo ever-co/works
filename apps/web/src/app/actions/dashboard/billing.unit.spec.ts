@@ -39,6 +39,7 @@ vi.mock('@/lib/api/server-api', () => {
         constructor(
             message: string,
             readonly statusCode: number,
+            readonly code?: string,
         ) {
             super(message);
         }
@@ -182,6 +183,22 @@ describe('a failed billing action', () => {
             expect((await run()).error).toBe(text);
         },
     );
+
+    it.each([
+        ['billing_provider_refused', 409, 'currentPlan.cancelError'],
+        ['billing_provider_error', 409, 'currentPlan.cancelError'],
+        ['billing_not_configured', 503, 'refusals.cardPaymentsOff'],
+        ['subscription_ended', 409, 'refusals.alreadyEnded'],
+        ['no_active_subscription', 409, 'refusals.nothingToCancel'],
+    ])('reads the reason from the code %s first', async (code, status, text) => {
+        billing.cancelSubscription.mockRejectedValue(
+            new ApiResponseError('internal detail', status, code),
+        );
+
+        const result = await actions.cancelSubscriptionAction();
+
+        expect(result.error).toBe(rawText('de', `${BILLING}.${text}`));
+    });
 
     it('says in English what it said before', async () => {
         page.locale = 'en';
