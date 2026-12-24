@@ -984,6 +984,14 @@ export interface IGitOperations {
 	 */
 	resetBranchTo?(dir: string, branch: string, sha: string, paths?: readonly string[]): Promise<void>;
 	/**
+	 * Put the files `paths` back in the index as HEAD has them, leaving the working copy as it is: a
+	 * file HEAD lacks is no longer staged, a deletion no longer staged either. Used, after a commit was
+	 * taken back, for what was staged with it but not written by its caller: a pull removes from the
+	 * disk a staged file the pulled commit lacks, never an untracked one. Optional, like
+	 * {@link readLocalCommit}.
+	 */
+	unstage?(dir: string, paths: readonly string[]): Promise<void>;
+	/**
 	 * Absolute path of the working copy for `owner/repo`.
 	 *
 	 * The name is derived from the provider identity, the owner and the repository name

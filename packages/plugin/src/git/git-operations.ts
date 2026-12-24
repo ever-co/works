@@ -596,6 +596,13 @@ export class GitOperations implements IGitOperations {
 		await this.stageAgainWhereDropped(dir, cache, othersStaged);
 	}
 
+	async unstage(dir: string, paths: readonly string[]): Promise<void> {
+		const cache = {};
+		for (const filepath of paths) {
+			await git.resetIndex({ fs, dir, cache, filepath });
+		}
+	}
+
 	/** The files the index holds outside `paths`, with the blob and mode each is staged with. */
 	private async indexEntriesOutside(dir: string, cache: object, paths: readonly string[]): Promise<IndexEntry[]> {
 		return git.walk({
