@@ -168,7 +168,7 @@ pnpm test:cov
 Output:
 
 - **Console** -- summary table showing statement, branch, function, and line coverage.
-- **`coverage/`** -- work containing JSON data and an HTML report.
+- **`coverage/`** -- folder containing JSON data and an HTML report.
 
 ### Plugin Coverage
 

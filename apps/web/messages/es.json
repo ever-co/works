@@ -2356,6 +2356,7 @@
                     "steerNewRun": "Esta ejecución ya terminó: inicia una nueva para continuar.",
                     "interrupt": "Interrumpir",
                     "cancel": "Cancelar",
+                    "controlFailed": "No ha funcionado. Comprueba si esta ejecución sigue en curso y vuelve a intentarlo.",
                     "runBy": "Ejecutada por {agent}",
                     "receiptHeading": "Recibo"
                 },
@@ -7090,6 +7091,7 @@
                 "test": "Probar",
                 "testOk": "OK: {count} herramientas ({tools})",
                 "testFailed": "La prueba de conexión falló.",
+                "addFailed": "No se pudo añadir la conexión. Comprueba la dirección y los datos de acceso y vuelve a intentarlo.",
                 "delete": "Eliminar",
                 "form": {
                     "provider": "Tipo de conexión",
@@ -8766,6 +8768,7 @@
                     "categoriesRequired": "Selecciona al menos una categoría",
                     "tags": "Etiquetas",
                     "tagPlaceholder": "Agrega una etiqueta y presiona Enter",
+                    "removeTag": "Quitar la etiqueta {tag}",
                     "slug": "Slug (Opcional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Identificador compatible con URL. Se generará automáticamente si se deja vacío",
@@ -8804,6 +8807,8 @@
                 },
                 "editDisplay": "Editar visualización",
                 "editDisplayDescription": "Alterna el estado destacado y establece el orden de visualización.",
+                "editTags": "Editar etiquetas",
+                "editTagsDescription": "Agrega o quita etiquetas. Un elemento también puede quedarse sin etiquetas.",
                 "editContent": "Editar contenido",
                 "editContentDescription": "Edita el cuerpo en formato Markdown para este elemento. Se escribe en '<slug>'.md en el repositorio de datos.",
                 "editContentSuccess": "Contenido del elemento actualizado.",
@@ -14009,6 +14014,7 @@
             "settingsSaved": "Configuración guardada correctamente",
             "noSettings": "Este complemento no tiene configuración personalizable",
             "couldNotLoad": "No se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
+            "notSavedCouldNotLoad": "No se guardó tu configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",
@@ -15821,7 +15827,8 @@
             "title": "Algo salió mal",
             "description": "Ocurrió un error inesperado. Por favor, intenta de nuevo o contacta con soporte si el problema persiste.",
             "errorId": "ID de error",
-            "tryAgain": "Intentar de nuevo"
+            "tryAgain": "Intentar de nuevo",
+            "tryingAgain": "Intentándolo de nuevo…"
         }
     },
     "metadata": {
@@ -16349,6 +16356,7 @@
             "addNew": "Añadir organización",
             "loading": "Cargando…",
             "switchFailed": "No se pudo cambiar de organización. Inténtalo de nuevo.",
+            "createdNotOpened": "La organización se creó, pero no se pudo abrir. Cierra esta ventana y cambia a ella.",
             "personal": "Personal",
             "switching": "Cambiando a {name}…",
             "lostAccess": "Ya no tienes acceso a esa organización."
@@ -16395,7 +16403,8 @@
             "cancel": "Cancelar",
             "errors": {
                 "notAvailable": "No es posible mover elementos a esta organización. Tus elementos existentes se quedarán en tu cuenta personal.",
-                "generic": "No se pudieron mover tus elementos existentes"
+                "generic": "No se pudieron mover tus elementos existentes",
+                "notOpened": "La organización se creó, pero no se pudo abrir. Inténtalo de nuevo."
             }
         },
         "registerCompany": {

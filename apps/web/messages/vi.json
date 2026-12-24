@@ -2325,6 +2325,7 @@
                     "steerNewRun": "Lượt chạy này đã kết thúc. Hãy bắt đầu một lượt chạy mới để tiếp tục.",
                     "interrupt": "Ngắt",
                     "cancel": "Hủy",
+                    "controlFailed": "Thao tác không thành công. Hãy kiểm tra xem lượt chạy này còn đang chạy không rồi thử lại.",
                     "runBy": "Chạy bởi {agent}",
                     "receiptHeading": "Biên nhận"
                 },
@@ -6849,6 +6850,7 @@
                 "test": "Kiểm tra",
                 "testOk": "OK: {count} công cụ ({tools})",
                 "testFailed": "Kiểm tra kết nối thất bại.",
+                "addFailed": "Không thể thêm kết nối. Hãy kiểm tra địa chỉ và thông tin truy cập rồi thử lại.",
                 "delete": "Xóa",
                 "form": {
                     "provider": "Loại kết nối",
@@ -8525,6 +8527,7 @@
                     "categoriesRequired": "Chọn ít nhất một danh mục",
                     "tags": "Thẻ",
                     "tagPlaceholder": "Thêm thẻ và nhấn Enter",
+                    "removeTag": "Xóa thẻ {tag}",
                     "slug": "Slug (Tùy Chọn)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Định danh thân thiện với URL. Sẽ được tự động tạo nếu để trống",
@@ -8563,6 +8566,8 @@
                 },
                 "editDisplay": "Chỉnh Sửa Hiển Thị",
                 "editDisplayDescription": "Chuyển đổi trạng thái nổi bật và đặt thứ tự hiển thị.",
+                "editTags": "Chỉnh sửa thẻ",
+                "editTagsDescription": "Thêm hoặc xóa thẻ. Một mục cũng có thể không có thẻ nào.",
                 "editContent": "Chỉnh sửa nội dung",
                 "editContentDescription": "Chỉnh sửa nội dung markdown dài cho mục này. Được ghi vào '<slug>'.md trong kho dữ liệu.",
                 "editContentSuccess": "Đã cập nhật nội dung của mục.",
@@ -13769,6 +13774,7 @@
             "settingsSaved": "Đã lưu cài đặt thành công",
             "noSettings": "Plugin này không có cài đặt có thể cấu hình",
             "couldNotLoad": "Không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
+            "notSavedCouldNotLoad": "Cài đặt của bạn chưa được lưu vì không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
             "builtIn": "Tích hợp sẵn",
             "system": "Hệ thống",
             "docs": "Tài liệu",
@@ -15822,7 +15828,8 @@
             "title": "Có điều gì đó không ổn",
             "description": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại hoặc liên hệ hỗ trợ nếu vấn đề vẫn tiếp diễn.",
             "errorId": "ID Lỗi",
-            "tryAgain": "Thử lại"
+            "tryAgain": "Thử lại",
+            "tryingAgain": "Đang thử lại…"
         }
     },
     "metadata": {
@@ -16350,6 +16357,7 @@
             "addNew": "Thêm tổ chức",
             "loading": "Đang tải…",
             "switchFailed": "Không thể chuyển tổ chức. Hãy thử lại.",
+            "createdNotOpened": "Tổ chức đã được tạo nhưng không mở được. Hãy đóng cửa sổ này rồi chuyển sang tổ chức mới.",
             "personal": "Cá nhân",
             "switching": "Đang chuyển sang {name}…",
             "lostAccess": "Bạn không còn quyền truy cập vào tổ chức đó."
@@ -16396,7 +16404,8 @@
             "cancel": "Hủy",
             "errors": {
                 "notAvailable": "Không thể chuyển mục vào Tổ chức này. Các mục hiện có vẫn ở trong tài khoản cá nhân của bạn.",
-                "generic": "Không thể chuyển các mục hiện có của bạn"
+                "generic": "Không thể chuyển các mục hiện có của bạn",
+                "notOpened": "Tổ chức đã được tạo nhưng không mở được. Hãy thử lại."
             }
         },
         "registerCompany": {

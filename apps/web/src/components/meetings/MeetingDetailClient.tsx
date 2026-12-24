@@ -67,6 +67,7 @@ import { MeetingSummary } from './MeetingSummary';
 import { MeetingSummaryGenerating } from './MeetingSummaryGenerating';
 import { deleteMeetingAction, ingestMeetingTranscriptAction, updateMeetingAction } from './actions';
 import { safeWebUrl } from '@/lib/utils/safe-link';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 export interface MeetingDetailClientProps {
     meeting: Meeting;
@@ -303,7 +304,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                 );
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.transcriptError'));
+                toast.error(readableErrorMessage(err, t('toasts.transcriptError')));
             }
         });
     };
@@ -399,7 +400,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                 toast.success(t('toasts.saved'));
                 router.refresh();
             } catch (err) {
-                toast.error(err instanceof Error ? err.message : t('toasts.saveError'));
+                toast.error(readableErrorMessage(err, t('toasts.saveError')));
             }
         });
     };
@@ -436,7 +437,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
             router.refresh();
             return true;
         } catch (err) {
-            toast.error(err instanceof Error ? err.message : t('toasts.saveError'));
+            toast.error(readableErrorMessage(err, t('toasts.saveError')));
             return false;
         } finally {
             setAddingParticipant(false);
@@ -465,7 +466,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                 // `/meetings` redirect that would bounce them there anyway.
                 router.push(ROUTES.DASHBOARD_MEMORY_MEETINGS);
             } catch (err) {
-                setDeleteError(err instanceof Error ? err.message : t('deleteDialog.error'));
+                setDeleteError(readableErrorMessage(err, t('deleteDialog.error')));
             }
         });
     };

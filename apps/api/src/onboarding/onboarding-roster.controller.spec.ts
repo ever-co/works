@@ -22,12 +22,21 @@ function lanes(...keys: string[]) {
     return keys.map((key) => ({ laneKey: key, name: key }));
 }
 
+/** The stand-in's stored record, read from the row the harness was given. */
+function storedOf(row: Record<string, unknown>) {
+    const record = row.provisioning ?? null;
+    let storedText: string | null = null;
+    if (record) storedText = JSON.stringify(record);
+    return { checklistId: row.id, storedText, record };
+}
+
 interface Harness {
     controller: OnboardingRosterController;
     checklists: {
         ensure: jest.Mock;
         find: jest.Mock;
         patch: jest.Mock;
+        findStoredProvisioning: jest.Mock;
         startProvisioningIfUnchanged: jest.Mock;
     };
     agents: { findByUserAndLanes: jest.Mock };
@@ -47,6 +56,7 @@ function harness(
         ensure: jest.fn(async () => row),
         find: jest.fn(async () => row),
         patch: jest.fn(async () => row),
+        findStoredProvisioning: jest.fn(async () => storedOf(row)),
         startProvisioningIfUnchanged: jest.fn(async () => true),
     };
     const agents = { findByUserAndLanes: jest.fn(async () => []) };
@@ -182,7 +192,7 @@ describe('OnboardingRosterController', () => {
             expect(result.state).toBe('queued');
             expect(result.runId).toHaveLength(36);
             expect(h.checklists.startProvisioningIfUnchanged).toHaveBeenCalledTimes(1);
-            const queued = h.checklists.startProvisioningIfUnchanged.mock.calls[0][3];
+            const queued = h.checklists.startProvisioningIfUnchanged.mock.calls[0][1];
             expect(queued.state).toBe('queued');
             expect(queued.lanes.map((lane: { outcome: string }) => lane.outcome)).toEqual([
                 'pending',

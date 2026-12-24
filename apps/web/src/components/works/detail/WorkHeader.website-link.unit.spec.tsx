@@ -65,3 +65,27 @@ describe('WorkHeader: the link to the published site', () => {
         expect(websiteLink(pathname)).toBe(SITE);
     });
 });
+
+describe('WorkHeader: the organization of the Work', () => {
+    afterEach(cleanup);
+
+    it('names the account of the Work when its data was imported from another one', () => {
+        const imported = {
+            ...work,
+            organization: true,
+            owner: 'acme',
+            sourceRepository: {
+                relatedRepositories: { data: { owner: 'acme', repo: 'herbs' } },
+            },
+            repositoryNames: {
+                data: 'acme/herbs',
+                markdown: 'balcony-club/herbs',
+                website: 'balcony-club/herbs-website',
+            },
+        } as unknown as Work;
+        render(<WorkHeader work={imported} />);
+
+        expect(screen.getByText('balcony-club')).toBeInTheDocument();
+        expect(screen.queryByText('acme')).not.toBeInTheDocument();
+    });
+});

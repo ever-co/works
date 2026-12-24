@@ -2325,6 +2325,7 @@
                     "steerNewRun": "Bu çalıştırma zaten tamamlandı. Devam etmek için yeni bir çalıştırma başlatın.",
                     "interrupt": "Mevcut işlemi durdur",
                     "cancel": "İptal et",
+                    "controlFailed": "İşlem tamamlanamadı. Bu çalıştırmanın hâlâ sürüp sürmediğini kontrol edip yeniden deneyin.",
                     "runBy": "Çalıştıran: {agent}",
                     "receiptHeading": "Fiş"
                 },
@@ -6849,6 +6850,7 @@
                 "test": "Test et",
                 "testOk": "Tamam: {count} araç ({tools})",
                 "testFailed": "Bağlantı testi başarısız oldu.",
+                "addFailed": "Bağlantı eklenemedi. Adresi ve erişim bilgilerini kontrol edip yeniden deneyin.",
                 "delete": "Sil",
                 "form": {
                     "provider": "Bağlantı türü",
@@ -8525,6 +8527,7 @@
                     "categoriesRequired": "En az bir kategori seçin",
                     "tags": "Etiketler",
                     "tagPlaceholder": "Etiket ekleyin ve Enter'a basın",
+                    "removeTag": "{tag} etiketini kaldır",
                     "slug": "Slug (İsteğe Bağlı)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL dostu tanımlayıcı. Boş bırakılırsa otomatik oluşturulur",
@@ -8563,6 +8566,8 @@
                 },
                 "editDisplay": "Görüntülemeyi Düzenle",
                 "editDisplayDescription": "Öne çıkan durumunu değiştirin ve görüntüleme sırasını ayarlayın.",
+                "editTags": "Etiketleri düzenle",
+                "editTagsDescription": "Etiket ekleyin veya kaldırın. Bir öğe etiketsiz de kalabilir.",
                 "editContent": "İçeriği düzenle",
                 "editContentDescription": "Bu öğenin uzun Markdown metnini düzenleyin. Veri deposunda '<slug>'.md dosyasına yazılır.",
                 "editContentSuccess": "Öğe içeriği güncellendi.",
@@ -13769,6 +13774,7 @@
             "settingsSaved": "Ayarlar başarıyla kaydedildi",
             "noSettings": "Bu eklentinin yapılandırılabilir ayarı yok",
             "couldNotLoad": "Bu eklenti bu sunucuda yüklenemedi. Bu kurulumun operatörüne haber verin.",
+            "notSavedCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlarınız kaydedilmedi. Bu kurulumun operatörüne haber verin.",
             "builtIn": "Dahili",
             "system": "Sistem",
             "docs": "Belgeler",
@@ -15822,7 +15828,8 @@
             "title": "Bir şeyler ters gitti",
             "description": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin veya sorun devam ederse destekle iletişime geçin.",
             "errorId": "Hata Kimliği",
-            "tryAgain": "Tekrar dene"
+            "tryAgain": "Tekrar dene",
+            "tryingAgain": "Tekrar deneniyor…"
         }
     },
     "metadata": {
@@ -16350,6 +16357,7 @@
             "addNew": "Kuruluş ekle",
             "loading": "Yükleniyor…",
             "switchFailed": "Kuruluş değiştirilemedi. Yeniden deneyin.",
+            "createdNotOpened": "Kuruluş oluşturuldu ancak açılamadı. Bu pencereyi kapatın, ardından yeni kuruluşa geçin.",
             "personal": "Kişisel",
             "switching": "{name} kuruluşuna geçiliyor…",
             "lostAccess": "Artık o kuruluşa erişiminiz yok."
@@ -16396,7 +16404,8 @@
             "cancel": "İptal",
             "errors": {
                 "notAvailable": "Taşıma bu kuruluş için kullanılamıyor. Mevcut öğeleriniz kişisel hesabınızda kalacak.",
-                "generic": "Mevcut öğeleriniz taşınamadı"
+                "generic": "Mevcut öğeleriniz taşınamadı",
+                "notOpened": "Kuruluş oluşturuldu ancak açılamadı. Yeniden deneyin."
             }
         },
         "registerCompany": {

@@ -139,7 +139,7 @@ flowchart LR
 
 1. **Platform generates content.** The AI pipeline discovers items, generates descriptions, captures screenshots, and produces structured data (YAML) and long-form content (Markdown).
 2. **Platform commits to Git.** Generated content is committed and pushed to a Git repository (the CMS data repository, e.g., `ever-works/awesome-time-tracking-data`).
-3. **Template reads from Git.** The Template clones the CMS repository into its `.content/` work at build time (via `scripts/clone.cjs`).
+3. **Template reads from Git.** The Template clones the CMS repository into its `.content/` folder at build time (via `scripts/clone.cjs`).
 4. **Template renders the website.** Next.js reads the structured files and renders the work website with all items, categories, and content.
 5. **Template deploys automatically.** Vercel detects changes in the CMS repository (via Git integration or webhooks) and triggers a rebuild.
 

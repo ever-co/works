@@ -225,7 +225,7 @@ export class WorkGenerationService {
             status: 'pending',
             slug: work.slug,
             parameters: dto,
-            message: `Processing request for '${dto.name}'. Check logs or data work for updates.`,
+            message: `Processing request for '${dto.name}'. Check logs or the data repository for updates.`,
             historyId: history.id,
         };
     }
@@ -358,7 +358,7 @@ export class WorkGenerationService {
             slug: work.slug,
             status: 'pending',
             parameters: payload,
-            message: `Processing update for '${work.name}'. Check logs or data work for updates.`,
+            message: `Processing update for '${work.name}'. Check logs or the data repository for updates.`,
             historyId: history.id,
         };
     }

@@ -24,6 +24,7 @@ describe('ConversationAttachmentResolver', () => {
                         workId: null,
                         originalFilename: 'pricing.pdf',
                         mimeType: 'application/pdf',
+                        fileSize: '2048',
                     },
                     {
                         sha256: PNG,
@@ -55,16 +56,18 @@ describe('ConversationAttachmentResolver', () => {
                 uploadId: PDF,
                 filename: 'pricing.pdf',
                 mimeType: 'application/pdf',
+                sizeBytes: 2048,
                 url: `/api/uploads/u1/${PDF}.pdf`,
             },
             {
                 uploadId: PNG.toUpperCase(),
                 filename: 'hero.png',
                 mimeType: 'image/png',
+                sizeBytes: null,
                 url: `/api/uploads/u1/${PNG}.png?workId=w-1`,
             },
             // Not readable here any more: named by nothing, opened by nothing.
-            { uploadId: GONE, filename: null, mimeType: null, url: null },
+            { uploadId: GONE, filename: null, mimeType: null, sizeBytes: null, url: null },
         ]);
         // The stored message is never changed.
         expect(message.attachments).toEqual([
