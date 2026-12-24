@@ -368,19 +368,47 @@ export class GitOperations implements IGitOperations {
 		const auth = this.getAuth(token);
 		const resolvedCommitter = this.mergeCommitter(committer);
 
-		await git.pull({
-			onAuth: () => auth,
-			onProgress: yieldToEventLoop,
-			fs,
-			http,
-			dir,
-			author: resolvedCommitter,
-			singleBranch: true,
-			// See `remoteUrl`: the checkout's config never chooses where this goes.
-			remote: 'origin',
-			url,
-			corsProxy: NO_CORS_PROXY
-		});
+		try {
+			await git.pull({
+				onAuth: () => auth,
+				onProgress: yieldToEventLoop,
+				fs,
+				http,
+				dir,
+				author: resolvedCommitter,
+				singleBranch: true,
+				// See `remoteUrl`: the checkout's config never chooses where this goes.
+				remote: 'origin',
+				url,
+				corsProxy: NO_CORS_PROXY
+			});
+		} catch (error: unknown) {
+			// isomorphic-git fails this pull with a TypeError when the repository has no commit yet: its
+			// fetch finds nothing to merge and the merge reads it anyway. There is nothing to bring in then.
+			if (await this.remoteHasNoRefs(url, auth)) {
+				return;
+			}
+			throw error;
+		}
+	}
+
+	/**
+	 * Whether the repository at `url` has no ref at all: created, never pushed to. Reads the remote's ref
+	 * advertisement only; `false` when even that fails.
+	 */
+	private async remoteHasNoRefs(url: string, auth: GitAuth): Promise<boolean> {
+		try {
+			const serverRefs = await git.listServerRefs({
+				http,
+				url,
+				onAuth: () => auth,
+				protocolVersion: 1,
+				corsProxy: NO_CORS_PROXY
+			});
+			return serverRefs.length === 0;
+		} catch {
+			return false;
+		}
 	}
 
 	/** Whether `dir` is a shallow checkout: git lists the commits whose parents it lacks in `.git/shallow`. */
