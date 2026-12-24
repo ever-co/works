@@ -682,6 +682,7 @@
         "provisioning": {
             "working": "Ajanlarınız kuruluyor…",
             "readyTitle": "Ajanlarınız hazır",
+            "partialHeadline": "Ajanlarınızın bir kısmı hazır",
             "progress": "{done} / {total}",
             "hint": "Bu yaklaşık bir dakika sürer. Siz devam edebilirsiniz, biz arka planda tamamlarız.",
             "meetThem": "Ajanlarınızla tanışın",

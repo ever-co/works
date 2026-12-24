@@ -682,6 +682,7 @@
         "provisioning": {
             "working": "에이전트를 설정하는 중…",
             "readyTitle": "에이전트가 준비되었습니다",
+            "partialHeadline": "일부 에이전트가 준비되었습니다",
             "progress": "{total}개 중 {done}개",
             "hint": "1분 정도 걸립니다. 계속 진행하셔도 됩니다. 나머지는 백그라운드에서 마무리합니다.",
             "meetThem": "에이전트 만나 보기",

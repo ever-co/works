@@ -682,6 +682,7 @@
         "provisioning": {
             "working": "Menyiapkan agen Anda…",
             "readyTitle": "Agen Anda sudah siap",
+            "partialHeadline": "Sebagian agen Anda sudah siap",
             "progress": "{done} dari {total}",
             "hint": "Ini memakan waktu sekitar satu menit. Anda bisa melanjutkan, kami akan menyelesaikannya di latar belakang.",
             "meetThem": "Kenali agen Anda",

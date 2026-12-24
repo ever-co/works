@@ -682,6 +682,7 @@
         "provisioning": {
             "working": "Konfigurujemy Twoich agentów…",
             "readyTitle": "Twoi agenci są gotowi",
+            "partialHeadline": "Część Twoich agentów jest gotowa",
             "progress": "{done} z {total}",
             "hint": "To potrwa około minuty. Możesz iść dalej: dokończymy w tle.",
             "meetThem": "Poznaj swoich agentów",

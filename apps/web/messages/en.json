@@ -794,6 +794,7 @@
         "provisioning": {
             "working": "Setting up your agents…",
             "readyTitle": "Your agents are ready",
+            "partialHeadline": "Some of your agents are ready",
             "progress": "{done} of {total}",
             "hint": "This takes about a minute. You can keep going — we'll finish in the background.",
             "continue": "Continue setup",

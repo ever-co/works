@@ -682,6 +682,7 @@
         "provisioning": {
             "working": "Je agenten worden ingesteld…",
             "readyTitle": "Je agenten zijn klaar",
+            "partialHeadline": "Een deel van je agenten is klaar",
             "progress": "{done} van {total}",
             "hint": "Dit duurt ongeveer een minuut. Je kunt gewoon doorgaan, wij ronden het op de achtergrond af.",
             "meetThem": "Maak kennis met je agenten",

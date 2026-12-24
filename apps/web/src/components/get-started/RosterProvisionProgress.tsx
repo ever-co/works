@@ -109,6 +109,7 @@ export function RosterProvisionProgress({
         if (stalled) return t('stalledTitle');
         if (runState === 'failed') return t('failedTitle');
         if (runState === 'ready') return t('readyTitle');
+        if (runState === 'partial') return t('partialHeadline');
         return t('working');
     };
 

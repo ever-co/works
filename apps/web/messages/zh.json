@@ -682,6 +682,7 @@
         "provisioning": {
             "working": "正在设置您的智能体…",
             "readyTitle": "您的智能体已准备就绪",
+            "partialHeadline": "部分智能体已准备就绪",
             "progress": "{done} / {total}",
             "hint": "大约需要一分钟。您可以继续操作，我们会在后台完成设置。",
             "meetThem": "认识您的智能体",

@@ -682,6 +682,7 @@
         "provisioning": {
             "working": "Đang thiết lập các Agent của bạn…",
             "readyTitle": "Các Agent của bạn đã sẵn sàng",
+            "partialHeadline": "Một số Agent của bạn đã sẵn sàng",
             "progress": "{done}/{total}",
             "hint": "Quá trình này mất khoảng một phút. Bạn cứ tiếp tục, chúng tôi sẽ hoàn tất trong nền.",
             "meetThem": "Làm quen với các Agent",

@@ -168,6 +168,22 @@ describe('RosterProvisionProgress', () => {
         expect(screen.getByTestId('roster-provision-open-intro')).toBeInTheDocument();
     });
 
+    it('heads a finished partial run as partly ready, not as still being set up', () => {
+        render(
+            <RosterProvisionProgress
+                runId="run-1"
+                initialState={state('partial', [
+                    lane('coordination', 'created'),
+                    lane('content', 'failed', { failureReason: 'unknown' }),
+                ])}
+            />,
+        );
+
+        const headline = screen.getByRole('heading', { level: 3 });
+        expect(headline).toHaveTextContent('onboarding.provisioning.partialHeadline');
+        expect(headline).not.toHaveTextContent('onboarding.provisioning.working');
+    });
+
     it('offers a retry and no introduction when nothing was created', () => {
         render(
             <RosterProvisionProgress
