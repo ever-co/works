@@ -677,6 +677,10 @@ export class TaskRepository {
      * be open behind it. The branch GC never collected one before
      * `not_found` existed (every read moved `updatedAt`), and it still
      * does not.
+     *
+     * Ordered by the clean-up's own last look, never looked at first: it
+     * keeps every branch that holds unmerged commits, and without an order
+     * the same kept ones could take all the places every night.
      */
     async findBranchCleanupCandidates(staleDays: number): Promise<Task[]> {
         const cutoff = new Date(Date.now() - staleDays * 24 * 60 * 60 * 1000);
@@ -697,8 +701,30 @@ export class TaskRepository {
                     prNotFound: TASK_PR_NOT_FOUND_STATE,
                 },
             )
+            .orderBy('CASE WHEN task.branchCleanupCheckedAt IS NULL THEN 0 ELSE 1 END', 'ASC')
+            .addOrderBy('task.branchCleanupCheckedAt', 'ASC')
+            .addOrderBy('task.id', 'ASC')
             .take(200)
             .getMany();
+    }
+
+    /**
+     * The branch clean-up looked at this Task and left a branch in place.
+     * Keeps `updatedAt` (a sweep write, as `updatePrStatusCache`): the look
+     * is no sign of life, and moving it would hide an abandoned Task from
+     * the clean-up for as long as a change made by a person does.
+     */
+    async recordBranchCleanupCheck(
+        taskId: string,
+        patch: Pick<Task, 'branchCleanupCheckedAt'> & Partial<Pick<Task, 'linkedPullRequests'>>,
+    ): Promise<void> {
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({ ...patch, updatedAt: () => keepUpdatedAt })
+            .where('id = :taskId', { taskId })
+            .execute();
     }
 
     /**

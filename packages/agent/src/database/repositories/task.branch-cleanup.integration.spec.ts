@@ -198,4 +198,30 @@ describe('TaskRepository.findBranchCleanupCandidates (real SQLite)', () => {
         await repository.updatePrStatusCache(done.id, { ciCheckedAt: new Date() });
         expect(await candidateIds()).toEqual([done.id]);
     });
+
+    it('comes to the Tasks it has not looked at for the longest time before the 200 it kept last night', async () => {
+        const status = TaskStatus.CANCELLED;
+        const keptLastNight = await openPrTask(new Date(), { status });
+        const row = await taskRows.findOneByOrFail({ id: keptLastNight.id });
+        const copies = Array.from({ length: 199 }, (_, index) => ({
+            ...row,
+            id: undefined,
+            slug: `T-kept-${index}`,
+        }));
+        await taskRows.insert(copies as never);
+        await taskRows.update({ status }, { branchCleanupCheckedAt: ago(DAY) });
+        const keptLastWeek = await openPrTask(new Date(), { status });
+        await repository.recordBranchCleanupCheck(keptLastWeek.id, {
+            branchCleanupCheckedAt: ago(7 * DAY),
+        });
+        const neverLookedAt = await openPrTask(new Date(), { status });
+
+        const candidates = await repository.findBranchCleanupCandidates(STALE_DAYS);
+
+        expect(candidates).toHaveLength(200);
+        expect(candidates.slice(0, 2).map((task) => task.id)).toEqual([
+            neverLookedAt.id,
+            keptLastWeek.id,
+        ]);
+    });
 });
