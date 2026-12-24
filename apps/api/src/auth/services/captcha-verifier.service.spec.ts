@@ -75,6 +75,47 @@ describe('CaptchaVerifierService (EW-617 G7)', () => {
         expect(body.get('remoteip')).toBe('1.2.3.4');
     });
 
+    it.each([
+        ['a pod', '10.0.3.17'],
+        ['a pod on a dual-stack socket', '::ffff:10.0.3.17'],
+        ['this machine', '::1'],
+        ['no address', 'unknown'],
+        ['nothing', null],
+    ])('does not name %s as the visitor to the provider', async (_what, remoteIp) => {
+        process.env.CAPTCHA_PROVIDER = 'turnstile';
+        process.env.CAPTCHA_SECRET = 'sec';
+        const fakeFetch = jest.fn(
+            async (_url: string, _init: RequestInit) =>
+                new Response(JSON.stringify({ success: true }), { status: 200 }),
+        ) as any;
+        const { svc } = buildSvc(fakeFetch);
+
+        await svc.verify({ token: 'tok-1', remoteIp });
+
+        const sent = new URLSearchParams(String(fakeFetch.mock.calls[0][1].body));
+        expect(sent.has('remoteip')).toBe(false);
+        expect(sent.get('response')).toBe('tok-1');
+    });
+
+    it.each([
+        ['1.2.3.4', '1.2.3.4'],
+        ['::ffff:1.2.3.4', '1.2.3.4'],
+        ['2606:4700::1111', '2606:4700::1111'],
+    ])('names the public address %s to the provider as %s', async (remoteIp, expected) => {
+        process.env.CAPTCHA_PROVIDER = 'turnstile';
+        process.env.CAPTCHA_SECRET = 'sec';
+        const fakeFetch = jest.fn(
+            async (_url: string, _init: RequestInit) =>
+                new Response(JSON.stringify({ success: true }), { status: 200 }),
+        ) as any;
+        const { svc } = buildSvc(fakeFetch);
+
+        await svc.verify({ token: 'tok-1', remoteIp });
+
+        const sent = new URLSearchParams(String(fakeFetch.mock.calls[0][1].body));
+        expect(sent.get('remoteip')).toBe(expected);
+    });
+
     it('treats success=false from provider as a failed verify (no throw)', async () => {
         process.env.CAPTCHA_PROVIDER = 'turnstile';
         process.env.CAPTCHA_SECRET = 'sec';
