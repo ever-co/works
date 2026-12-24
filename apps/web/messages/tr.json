@@ -16343,6 +16343,7 @@
             "addNew": "Kuruluş ekle",
             "loading": "Yükleniyor…",
             "switchFailed": "Kuruluş değiştirilemedi. Yeniden deneyin.",
+            "createdNotOpened": "Kuruluş oluşturuldu ancak açılamadı. Bu pencereyi kapatın, ardından yeni kuruluşa geçin.",
             "personal": "Kişisel",
             "switching": "{name} kuruluşuna geçiliyor…",
             "lostAccess": "Artık o kuruluşa erişiminiz yok."
@@ -16389,7 +16390,8 @@
             "cancel": "İptal",
             "errors": {
                 "notAvailable": "Taşıma bu kuruluş için kullanılamıyor. Mevcut öğeleriniz kişisel hesabınızda kalacak.",
-                "generic": "Mevcut öğeleriniz taşınamadı"
+                "generic": "Mevcut öğeleriniz taşınamadı",
+                "notOpened": "Kuruluş oluşturuldu ancak açılamadı. Yeniden deneyin."
             }
         },
         "registerCompany": {

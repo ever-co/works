@@ -16343,6 +16343,7 @@
             "addNew": "Adicionar organização",
             "loading": "Carregando…",
             "switchFailed": "Não foi possível trocar de organização. Tente novamente.",
+            "createdNotOpened": "A organização foi criada, mas não foi possível abri-la. Feche esta janela e mude para ela.",
             "personal": "Pessoal",
             "switching": "Mudando para {name}…",
             "lostAccess": "Você não tem mais acesso a essa organização."
@@ -16389,7 +16390,8 @@
             "cancel": "Cancelar",
             "errors": {
                 "notAvailable": "Não é possível mover itens para esta organização. Seus itens existentes continuarão na sua conta pessoal.",
-                "generic": "Não foi possível mover seus itens existentes"
+                "generic": "Não foi possível mover seus itens existentes",
+                "notOpened": "A organização foi criada, mas não foi possível abri-la. Tente novamente."
             }
         },
         "registerCompany": {

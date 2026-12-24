@@ -16343,6 +16343,7 @@
             "addNew": "Thêm tổ chức",
             "loading": "Đang tải…",
             "switchFailed": "Không thể chuyển tổ chức. Hãy thử lại.",
+            "createdNotOpened": "Tổ chức đã được tạo nhưng không mở được. Hãy đóng cửa sổ này rồi chuyển sang tổ chức mới.",
             "personal": "Cá nhân",
             "switching": "Đang chuyển sang {name}…",
             "lostAccess": "Bạn không còn quyền truy cập vào tổ chức đó."
@@ -16389,7 +16390,8 @@
             "cancel": "Hủy",
             "errors": {
                 "notAvailable": "Không thể chuyển mục vào Tổ chức này. Các mục hiện có vẫn ở trong tài khoản cá nhân của bạn.",
-                "generic": "Không thể chuyển các mục hiện có của bạn"
+                "generic": "Không thể chuyển các mục hiện có của bạn",
+                "notOpened": "Tổ chức đã được tạo nhưng không mở được. Hãy thử lại."
             }
         },
         "registerCompany": {

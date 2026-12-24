@@ -16343,6 +16343,7 @@
             "addNew": "Dodaj organizację",
             "loading": "Wczytywanie…",
             "switchFailed": "Nie udało się przełączyć organizacji. Spróbuj ponownie.",
+            "createdNotOpened": "Organizacja została utworzona, ale nie udało się jej otworzyć. Zamknij to okno, a potem przełącz się na nią.",
             "personal": "Osobiste",
             "switching": "Przełączanie na {name}…",
             "lostAccess": "Nie masz już dostępu do tej organizacji."
@@ -16389,7 +16390,8 @@
             "cancel": "Anuluj",
             "errors": {
                 "notAvailable": "Przeniesienie nie jest dostępne dla tej organizacji. Istniejące elementy pozostaną na Twoim koncie osobistym.",
-                "generic": "Nie udało się przenieść istniejących elementów"
+                "generic": "Nie udało się przenieść istniejących elementów",
+                "notOpened": "Organizacja została utworzona, ale nie udało się jej otworzyć. Spróbuj ponownie."
             }
         },
         "registerCompany": {
