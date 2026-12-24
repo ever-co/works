@@ -62,6 +62,11 @@ import {
 } from '../policy/agent-protected-repo-paths';
 import { resolveTaskIsolation, protectedTaskBranchReason, taskBranchName } from './task-isolation';
 import {
+    readTaskBranchCleanupState,
+    type TaskBranchCleanupState,
+    type TaskBranchCleanupTarget,
+} from './task-branch-cleanup';
+import {
     mapAttachmentEdgesToRepos,
     resolveAttachedReposForAgent,
     toAdvisoryRepoSpecs,
@@ -3187,67 +3192,135 @@ export class TaskWorkspaceService {
 
     /**
      * M6 — GC sweep for remote task branches. Called by the
-     * workspace-gc cron: deletes branches of TERMINAL Tasks per the
-     * Work's `taskBranchCleanup` policy ('on-merge' → eligible as soon
-     * as the Task is done/cancelled; 'manual' → never auto-deleted),
-     * plus a hard staleness cutoff for abandoned non-terminal branches.
+     * workspace-gc cron for TERMINAL Tasks and, past a hard staleness
+     * cutoff, abandoned ones. A branch goes only when nothing on it would
+     * be lost (`readTaskBranchCleanupState`); one that holds unmerged
+     * commits stays, whatever the Task's status. A Work whose
+     * `taskBranchCleanup` policy is 'manual' keeps all of its branches.
      */
     async sweepStaleBranches(opts: { staleDays: number }): Promise<{ cleaned: number }> {
         const candidates = await this.tasks.findBranchCleanupCandidates(opts.staleDays);
         let cleaned = 0;
         for (const task of candidates) {
             try {
-                await this.discardBranchForSweep(task);
-                cleaned += 1;
+                const allBranchesGone = await this.discardFinishedBranches(task);
+                if (allBranchesGone) cleaned += 1;
             } catch (error) {
                 this.logger.warn(
                     `branch GC failed for task ${task.id}: ${
                         error instanceof Error ? error.message : String(error)
                     }`,
                 );
+                await this.recordBranchesKept(task).catch(() => undefined);
             }
         }
         if (cleaned > 0) this.logger.log(`branch GC cleaned ${cleaned} task branches`);
         return { cleaned };
     }
 
-    private async discardBranchForSweep(task: Task): Promise<void> {
-        if (task.workId && this.gitFacade && task.branchRef) {
-            const work = await this.works.findById(task.workId);
-            // EW-P2-4 — a repo-less (Project) Work has no branch to delete.
-            const branchTarget = work ? resolveTaskRepository(work) : null;
-            if (work && branchTarget && work.taskBranchCleanup !== 'manual') {
-                try {
-                    await this.gitFacade.deleteBranch(
-                        branchTarget.owner,
-                        branchTarget.repo,
-                        task.branchRef,
-                        { userId: task.userId, providerId: work.gitProvider, workId: work.id },
-                    );
-                } catch {
-                    // already gone — fine
-                }
-                // Same reach as the interactive discard: without this, every
-                // multi-repo Task leaks one branch per extra repository on
-                // every remote, forever — the GC only ever saw the primary.
-                const survivingMounts = await this.discardMountBranches(
-                    task,
-                    task.userId,
-                    Array.isArray(task.linkedPullRequests) ? task.linkedPullRequests : [],
-                );
-                await this.tasks.updateById(task.id, {
-                    branchState: 'cleaned',
-                    // Same rule as the interactive discard: only the branches
-                    // that really went lose their entry. The sweep is worse
-                    // than the discard when it over-clears, because it keeps
-                    // `branchRef` — so the row would still show a branch
-                    // cockpit while the only record of a live mount branch
-                    // and its open pull request had just been erased, and no
-                    // later sweep would look at this Task again.
-                    linkedPullRequests: survivingMounts.length > 0 ? survivingMounts : null,
-                });
-            }
+    /**
+     * Deletes the finished branches of one Task, in every repository it
+     * spans. True when none is left; otherwise the Task keeps its
+     * `branchState`, so a later sweep looks at the rest again.
+     */
+    private async discardFinishedBranches(task: Task): Promise<boolean> {
+        const work = task.workId ? await this.works.findById(task.workId) : null;
+        if (!work || work.taskBranchCleanup === 'manual') {
+            await this.recordBranchesKept(task);
+            return false;
         }
+        // EW-P2-4 — a repo-less (Project) Work has no branch to delete.
+        const branchTarget = resolveTaskRepository(work);
+        if (!branchTarget || !task.branchRef) {
+            await this.recordBranchesKept(task);
+            return false;
+        }
+        const isPrimaryGone = await this.discardFinishedBranch(task, {
+            owner: branchTarget.owner,
+            repo: branchTarget.repo,
+            branch: task.branchRef,
+            baseRef: work.taskIsolationBaseBranch?.trim() || null,
+            prNumber: task.prNumber ?? null,
+            gitOptions: { userId: task.userId, providerId: work.gitProvider, workId: work.id },
+        });
+        // Same reach as the interactive discard: without this, every
+        // multi-repo Task leaks one branch per extra repository on
+        // every remote, forever — the GC only ever saw the primary.
+        const mounts = Array.isArray(task.linkedPullRequests) ? task.linkedPullRequests : [];
+        const survivingMounts = await this.discardMountBranches(task, task.userId, mounts, {
+            onlyFinished: true,
+        });
+        if (isPrimaryGone && survivingMounts.length === 0) {
+            await this.tasks.updateById(task.id, {
+                branchState: 'cleaned',
+                linkedPullRequests: null,
+            });
+            return true;
+        }
+        await this.recordBranchesKept(task, survivingMounts);
+        return false;
+    }
+
+    /** True when the branch is no longer on its remote. */
+    private async discardFinishedBranch(
+        task: Task,
+        target: TaskBranchCleanupTarget,
+    ): Promise<boolean> {
+        const state = await this.readBranchCleanupState(task, target);
+        if (state === 'gone') return true;
+        if (state === 'unfinished' || !this.gitFacade) return false;
+        const { owner, repo, branch, gitOptions } = target;
+        try {
+            await this.gitFacade.deleteBranch(owner, repo, branch, gitOptions);
+            return true;
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            if (branchAlreadyGone(message)) return true;
+            this.logger.warn(
+                `Task ${task.id}: branch GC could not delete ${branch} in ${owner}/${repo}, trying again later: ${message}`,
+            );
+            return false;
+        }
+    }
+
+    /** A provider that does not answer leaves the branch where it is. */
+    private async readBranchCleanupState(
+        task: Task,
+        target: TaskBranchCleanupTarget,
+    ): Promise<TaskBranchCleanupState> {
+        if (!this.gitFacade) return 'unfinished';
+        try {
+            return await readTaskBranchCleanupState(this.gitFacade, target);
+        } catch (error) {
+            this.logger.warn(
+                `Task ${task.id}: branch GC could not check ${target.branch} in ${target.owner}/${target.repo}, keeping it: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+            return 'unfinished';
+        }
+    }
+
+    /**
+     * `mounts` = the linked entries still on the row. They are written only
+     * when the sweep changed them, so a run that records a pull request
+     * meanwhile does not lose it to a sweep that had nothing to say.
+     */
+    private async recordBranchesKept(
+        task: Task,
+        mounts?: readonly TaskLinkedPullRequest[],
+    ): Promise<void> {
+        const branchCleanupCheckedAt = new Date();
+        const isUnchanged = !mounts || haveSameEntries(mounts, task.linkedPullRequests ?? []);
+        if (isUnchanged) {
+            await this.tasks.recordBranchCleanupCheck(task.id, { branchCleanupCheckedAt });
+            return;
+        }
+        const linkedPullRequests = mounts.length > 0 ? [...mounts] : null;
+        await this.tasks.recordBranchCleanupCheck(task.id, {
+            branchCleanupCheckedAt,
+            linkedPullRequests,
+        });
     }
 
     /**
@@ -3273,11 +3346,15 @@ export class TaskWorkspaceService {
      * the github plugin implements it. The caller keeps those on the row so
      * a branch the discard could not reach does not lose the one record
      * pointing at it and at the pull request it left open.
+     *
+     * `onlyFinished` (the nightly sweep, which nobody confirmed) leaves a
+     * branch that holds unmerged commits, and its entry, exactly as they are.
      */
     private async discardMountBranches(
         task: Task,
         userId: string,
         entries: readonly TaskLinkedPullRequest[],
+        { onlyFinished = false }: { onlyFinished?: boolean } = {},
     ): Promise<TaskLinkedPullRequest[]> {
         if (entries.length === 0) return [];
         if (!this.gitFacade) {
@@ -3313,13 +3390,28 @@ export class TaskWorkspaceService {
                     userId,
                     task.agentId,
                 );
+                if (onlyFinished) {
+                    const state = await this.readBranchCleanupState(task, {
+                        owner,
+                        repo,
+                        branch,
+                        baseRef: entry.baseRef,
+                        prNumber: entry.prNumber,
+                        gitOptions,
+                    });
+                    if (state === 'unfinished') {
+                        survivors.push(entry);
+                        continue;
+                    }
+                    if (state === 'gone') continue;
+                }
                 await this.gitFacade.deleteBranch(owner, repo, branch, gitOptions);
                 this.logger.log(
                     `Task ${task.id}: discarded mount branch ${branch} in ${repositoryId}.`,
                 );
             } catch (error) {
                 const message = error instanceof Error ? error.message : String(error);
-                if (mountBranchAlreadyGone(message)) {
+                if (branchAlreadyGone(message)) {
                     // Nothing to keep a record of: the branch is gone, which
                     // is what the discard wanted. The primary path has always
                     // treated this as success ("discard stays idempotent") —
@@ -4310,8 +4402,17 @@ export class TaskWorkspaceService {
     }
 }
 
+/** The very same entry objects, in the same order. */
+function haveSameEntries(
+    left: readonly TaskLinkedPullRequest[],
+    right: readonly TaskLinkedPullRequest[],
+): boolean {
+    if (left.length !== right.length) return false;
+    return left.every((entry, index) => entry === right[index]);
+}
+
 /**
- * Did a mount-branch delete fail because the branch was ALREADY gone?
+ * Did a branch delete fail because the branch was ALREADY gone?
  *
  * Deliberately narrow: ONLY GitHub's literal `deleteRef` answer for a ref
  * that is not there (HTTP 422, "Reference does not exist"). A bare status
@@ -4323,7 +4424,7 @@ export class TaskWorkspaceService {
  * dropping a live one costs them a branch and an open pull request that
  * nothing points at any more.
  */
-function mountBranchAlreadyGone(message: string): boolean {
+function branchAlreadyGone(message: string): boolean {
     return message.toLowerCase().includes('reference does not exist');
 }
 

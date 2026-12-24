@@ -10,8 +10,9 @@ import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-inte
  * Task went terminal (done/cancelled) or was abandoned — the ephemeral
  * sandbox checkout dies with the sandbox, but the branch lives on the
  * provider forever. This sweep deletes branches per the Work's
- * `taskBranchCleanup` policy ('manual' Works are never auto-cleaned)
- * and marks the Task `branchState='cleaned'`.
+ * `taskBranchCleanup` policy ('manual' Works are never auto-cleaned),
+ * only those with no unmerged commits, and marks the Task
+ * `branchState='cleaned'` once none is left.
  *
  * Shipped in the same wave as branch creation, deliberately — leak
  * prevention is part of the feature, not a follow-up.

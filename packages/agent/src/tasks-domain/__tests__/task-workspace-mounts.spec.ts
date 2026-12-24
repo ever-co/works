@@ -724,8 +724,14 @@ describe('TaskWorkspaceService discard reaches every repository the Task pushed'
             findById: jest.Mock;
             updateById: jest.Mock;
             findBranchCleanupCandidates: jest.Mock;
+            recordBranchCleanupCheck: jest.Mock;
         };
-        gitFacade: { deleteBranch: jest.Mock };
+        gitFacade: {
+            deleteBranch: jest.Mock;
+            getRepository: jest.Mock;
+            getCommitShaForRef: jest.Mock;
+            isAncestorCommit: jest.Mock;
+        };
         attachments: { listEnabledForAgentWithRepos: jest.Mock };
         repoConnections: { findByIdAndUser: jest.Mock };
     };
@@ -801,8 +807,15 @@ describe('TaskWorkspaceService discard reaches every repository the Task pushed'
                 findById: jest.fn().mockResolvedValue(task),
                 updateById: jest.fn().mockResolvedValue(undefined),
                 findBranchCleanupCandidates: jest.fn().mockResolvedValue([task]),
+                recordBranchCleanupCheck: jest.fn().mockResolvedValue(undefined),
             },
-            gitFacade: { deleteBranch: jest.fn().mockResolvedValue(undefined) },
+            // Every branch is in its base, so the sweep may delete all of them.
+            gitFacade: {
+                deleteBranch: jest.fn().mockResolvedValue(undefined),
+                getRepository: jest.fn().mockResolvedValue({ defaultBranch: 'main' }),
+                getCommitShaForRef: jest.fn().mockResolvedValue('c'.repeat(40)),
+                isAncestorCommit: jest.fn().mockResolvedValue(true),
+            },
             // The template mount is an agent attachment (provider `github`)…
             attachments: {
                 listEnabledForAgentWithRepos: jest.fn().mockResolvedValue([attachment()]),
@@ -983,29 +996,27 @@ describe('TaskWorkspaceService discard reaches every repository the Task pushed'
         );
     });
 
-    it('sweeps only what it actually deleted, so a refused branch keeps its record', async () => {
-        // Worse here than in the interactive discard: the sweep KEEPS
-        // `branchRef` and only flips the state to `cleaned`, so an
-        // over-clearing sweep would leave the Task page rendering a branch
-        // cockpit whose linked-pull-request list had just been emptied while
-        // the branch and its PR were still live.
+    it('sweeps only what it actually deleted, so a refused branch keeps its record and the Task its place in the sweep', async () => {
+        // `cleaned` would be the last word on this Task: no later sweep looks
+        // at it again, while the branch and its pull request are still live.
         d.gitFacade.deleteBranch.mockImplementation((_owner: string, repo: string) =>
             repo === 'workspace'
-                ? Promise.reject(new Error('Delete branch not supported by this provider'))
+                ? Promise.reject(new Error('Resource not accessible by integration'))
                 : Promise.resolve(undefined),
         );
 
         await expect(build().sweepStaleBranches({ staleDays: 30 })).resolves.toEqual({
-            cleaned: 1,
+            cleaned: 0,
         });
 
-        expect(d.tasks.updateById).toHaveBeenCalledWith('task-1', {
-            branchState: 'cleaned',
+        expect(d.tasks.updateById).not.toHaveBeenCalled();
+        expect(d.tasks.recordBranchCleanupCheck).toHaveBeenCalledWith('task-1', {
+            branchCleanupCheckedAt: expect.any(Date),
             linkedPullRequests: [
                 expect.objectContaining({
                     repositoryId: 'ever-works/workspace',
                     state: 'failed',
-                    error: expect.stringContaining('Delete branch not supported by this provider'),
+                    error: expect.stringContaining('Resource not accessible by integration'),
                 }),
             ],
         });
