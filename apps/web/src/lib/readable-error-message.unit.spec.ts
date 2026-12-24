@@ -47,6 +47,8 @@ describe('readableErrorMessage', () => {
         expect(readFileSync(nextFile, 'utf8')).toContain(`'${text}'`);
 
         expect(readableErrorMessage(new Error(text), FALLBACK)).toBe(FALLBACK);
+        const wrapped = new Error(`Upload failed: ${text}`);
+        expect(readableErrorMessage(wrapped, FALLBACK)).toBe(FALLBACK);
     });
 
     it("gives the page's text when the page is older than the web server", () => {

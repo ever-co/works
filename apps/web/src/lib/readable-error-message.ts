@@ -33,7 +33,7 @@ function isReactHiddenErrorText(message: string): boolean {
 /** True when a server action got no answer that Next could use. */
 function isNextActionError(error: Error): boolean {
     if (error.name === OLD_PAGE_ERROR_NAME) return true;
-    return error.message === UNREADABLE_ANSWER_TEXT;
+    return error.message.includes(UNREADABLE_ANSWER_TEXT);
 }
 
 /**
