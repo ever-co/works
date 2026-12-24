@@ -76,6 +76,7 @@ describe('SimClientWrapper through the installed Sim SDK', () => {
 	const logger = { log: vi.fn(), warn: vi.fn() };
 
 	afterEach(async () => {
+		vi.restoreAllMocks();
 		outsideHosts?.restore();
 		outsideHosts = undefined;
 		await api?.close();
@@ -148,6 +149,18 @@ describe('SimClientWrapper through the installed Sim SDK', () => {
 
 			await expect(client.executeWorkflow(WORKFLOW_ID, INPUT, SETTINGS)).rejects.toThrow('Workflow not found');
 			expect(routesSeen()).toEqual([V2_RUN]);
+		});
+
+		it('does not try the older route when the v2 API cannot be reached', async () => {
+			const gone = await startLocalApi(() => ({}));
+			await gone.close();
+			outsideHosts = refuseOutsideHosts();
+			const sent = vi.spyOn(globalThis, 'fetch');
+			const client = new SimClientWrapper({ apiKey: 'test-key', baseUrl: `${gone.url}/`, logger });
+
+			await expect(client.executeWorkflow(WORKFLOW_ID, INPUT, SETTINGS)).rejects.toThrow();
+			const urlsSent = sent.mock.calls.map(([input]) => String(input));
+			expect(urlsSent).toEqual([`${gone.url}/api/v2/workflows/${WORKFLOW_ID}/execute`]);
 		});
 
 		it.each([
