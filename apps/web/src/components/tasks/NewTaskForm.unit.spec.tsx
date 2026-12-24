@@ -207,8 +207,7 @@ describe('NewTaskForm: a double click', () => {
             }),
         );
         createWithChecks([row(1)]);
-        const button = screen.getByRole('button', { name: 'create' });
-        await waitFor(() => expect(createTask).toHaveBeenCalledTimes(1));
+        const button = await screen.findByRole('button', { name: 'creating' });
         expect(button).toBeDisabled();
 
         fireEvent.click(button);

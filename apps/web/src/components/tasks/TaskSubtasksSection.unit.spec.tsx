@@ -220,6 +220,7 @@ describe('TaskSubtasksSection', () => {
 describe('TaskSubtasksSection: a double click', () => {
     it('adds one sub-task', async () => {
         let finish = () => {};
+        createTaskAction.mockReset();
         createTaskAction.mockReturnValueOnce(
             new Promise<void>((resolve) => {
                 finish = resolve;
