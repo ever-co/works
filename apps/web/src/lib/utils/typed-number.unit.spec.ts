@@ -3,6 +3,7 @@ import { localeNames } from '@/lib/__tests__/locale-messages';
 import {
     numberDraftText,
     readTypedNumber,
+    readWholeNumber,
     readWrittenNumber,
     steppedNumber,
     withPossibleReading,
@@ -158,6 +159,36 @@ describe('steppedNumber', () => {
     it('does not guess where the number is not clear', () => {
         expect(steppedNumber({ kind: 'invalid' }, 1)).toBeNull();
         expect(steppedNumber({ kind: 'unclear', choices: [1234, 1.234] }, 1)).toBeNull();
+    });
+});
+
+describe('readWholeNumber', () => {
+    it.each([
+        ['1000', 1000],
+        ['1.000', 1000],
+        ['1,000', 1000],
+        ['1 000', 1000],
+        ['1.234', 1234],
+        ['-1.234', -1234],
+        ['20.000 users', 20_000],
+        ['1.234.567', 1_234_567],
+        ['1,00,000', 100_000],
+        ['0', 0],
+    ])('reads %s the same in every language', (typed, value) => {
+        for (const locale of localeNames()) {
+            const whole = readWholeNumber(typed, locale, 'users');
+            expect(whole, locale).toEqual({ kind: 'number', value });
+        }
+    });
+
+    it.each(['1,5', '1.5', '0,125', '1.234,50', 'abc', '-'])('takes no %s', (typed) => {
+        for (const locale of localeNames()) {
+            expect(readWholeNumber(typed, locale), locale).toEqual({ kind: 'invalid' });
+        }
+    });
+
+    it('knows an empty field', () => {
+        expect(readWholeNumber(' ', 'de')).toEqual({ kind: 'empty' });
     });
 });
 
