@@ -81,6 +81,33 @@ describe('ComposioConnectionsPanel', () => {
         });
     });
 
+    it('keeps waiting after Reconnect until the new connection is active', async () => {
+        vi.useFakeTimers({ shouldAdvanceTime: true });
+        showToolkits([ACTIVE_GITHUB]);
+        const startedGithub = { id: 'ca_new', status: 'INITIATED', toolkitSlug: 'github' };
+
+        await connectWith('Reconnect');
+        await vi.waitFor(() => expect(window.open).toHaveBeenCalledTimes(1));
+        listComposioConnectedAccounts.mockResolvedValue({
+            success: true,
+            data: [ACTIVE_GITHUB, startedGithub],
+        });
+        await vi.advanceTimersByTimeAsync(2000);
+
+        expect(screen.getByRole('button', { name: 'Waiting…' })).toBeDisabled();
+
+        listComposioConnectedAccounts.mockResolvedValue({
+            success: true,
+            data: [ACTIVE_GITHUB, { ...startedGithub, status: 'ACTIVE' }],
+        });
+        await vi.advanceTimersByTimeAsync(2000);
+
+        await vi.waitFor(() =>
+            expect(screen.getByRole('button', { name: 'Reconnect' })).toBeEnabled(),
+        );
+        vi.useRealTimers();
+    });
+
     it('connects a toolkit with no active connection without asking for a second one', async () => {
         showToolkits([]);
 

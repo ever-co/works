@@ -27,6 +27,27 @@ const POLL_INTERVAL_MS = 2000;
 const POLL_TIMEOUT_MS = 5 * 60 * 1000;
 
 /**
+ * True once the connection just started is ACTIVE. On Reconnect the older connection of the
+ * toolkit is already ACTIVE, so the one the call returned is the one to wait for.
+ */
+function isNewConnectionActive(
+    accounts: ComposioConnectedAccount[],
+    toolkitSlug: string,
+    connectedAccountId: string | undefined,
+): boolean {
+    if (connectedAccountId) {
+        return accounts.some(
+            (account) => account.id === connectedAccountId && account.status === ACTIVE_STATUS,
+        );
+    }
+    const upper = toolkitSlug.toUpperCase();
+    return accounts.some(
+        (account) =>
+            (account.toolkitSlug ?? '').toUpperCase() === upper && account.status === ACTIVE_STATUS,
+    );
+}
+
+/**
  * Settings-page panel that lists the Composio toolkit catalog the caller's
  * API key has access to and the caller's current connected accounts. For
  * each toolkit row the user supplies an authConfigId (ac_*) and clicks
@@ -86,17 +107,13 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
     }, []);
 
     const startPolling = useCallback(
-        (toolkitSlug: string) => {
+        (toolkitSlug: string, connectedAccountId: string | undefined) => {
             if (pollTimerRef.current !== null) window.clearInterval(pollTimerRef.current);
             setPollingSlug(toolkitSlug);
             const startedAt = Date.now();
-            const upper = toolkitSlug.toUpperCase();
             pollTimerRef.current = window.setInterval(async () => {
                 const latest = await refreshAccounts();
-                const active = latest.some(
-                    (a) =>
-                        (a.toolkitSlug ?? '').toUpperCase() === upper && a.status === ACTIVE_STATUS,
-                );
+                const active = isNewConnectionActive(latest, toolkitSlug, connectedAccountId);
                 if (active || Date.now() - startedAt > POLL_TIMEOUT_MS) {
                     if (pollTimerRef.current !== null) {
                         window.clearInterval(pollTimerRef.current);
@@ -142,7 +159,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                     return;
                 }
                 window.open(redirectUrl, '_blank', 'noopener,noreferrer,width=600,height=700');
-                startPolling(toolkit.slug);
+                startPolling(toolkit.slug, result.data.connectedAccountId);
             } finally {
                 setConnectingSlug(null);
             }
