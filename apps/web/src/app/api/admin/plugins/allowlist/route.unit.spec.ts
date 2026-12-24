@@ -16,8 +16,14 @@ const NEW_ENTRY = JSON.stringify({
 });
 const SWITCH_OFF = JSON.stringify({ enabled: false });
 
-function requestOf(method: string, body?: string): NextRequest {
-    return new NextRequest('http://web.example/allowlist', { method, body });
+const JSON_BODY = { 'content-type': 'application/json' };
+
+function requestOf(
+    method: string,
+    body?: BodyInit,
+    headers: Record<string, string> = JSON_BODY,
+): NextRequest {
+    return new NextRequest('http://web.example/allowlist', { method, body, headers });
 }
 
 function contextOf(id: string) {
@@ -100,6 +106,39 @@ describe('/api/admin/plugins/allowlist', () => {
 
         expect(response.status).toBe(401);
         expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['plain text', NEW_ENTRY, { 'content-type': 'text/plain' }],
+        [
+            'plain text that names JSON',
+            NEW_ENTRY,
+            { 'content-type': 'text/plain; note=application/json' },
+        ],
+        ['a form', NEW_ENTRY, { 'content-type': 'application/x-www-form-urlencoded' }],
+        ['a body without a type', new Blob([NEW_ENTRY]), {}],
+    ])('takes JSON only, so it refuses %s', async (_kind, body, headers) => {
+        const response = await POST(requestOf('POST', body, headers));
+
+        expect(response.status).toBe(415);
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('takes JSON only when an entry is switched, too', async () => {
+        const plainText = requestOf('PATCH', SWITCH_OFF, { 'content-type': 'text/plain' });
+
+        const response = await PATCH(plainText, contextOf(ID));
+
+        expect(response.status).toBe(415);
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('takes JSON that names its letters', async () => {
+        const headers = { 'content-type': 'application/json; charset=utf-8' };
+
+        await POST(requestOf('POST', NEW_ENTRY, headers));
+
+        expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
     it('keeps a slash of an id inside its part of the address', async () => {

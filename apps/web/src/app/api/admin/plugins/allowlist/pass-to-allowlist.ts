@@ -17,14 +17,24 @@ function entryAddress(id: string): string | null {
     }
 }
 
+function isSentAsJson(request: ScopedBffRequest['request']): boolean {
+    const contentType = request.headers.get('content-type') ?? '';
+    const [mediaType] = contentType.split(';');
+    return mediaType.trim().toLowerCase() === 'application/json';
+}
+
 /**
  * Hands a change of the plugin allowlist on to the API. Only the API decides who may make it, so
  * its status and its reason go back to the page as they are.
  */
 async function passOn(address: string, { request, headers }: ScopedBffRequest): Promise<Response> {
+    const body = await request.text();
+    if (body && !isSentAsJson(request)) {
+        return Response.json({ message: 'This address takes JSON only' }, { status: 415 });
+    }
+
     headers.set('Accept', 'application/json');
     headers.set('Content-Type', 'application/json');
-    const body = await request.text();
     const upstream = await fetch(address, {
         method: request.method,
         headers,
