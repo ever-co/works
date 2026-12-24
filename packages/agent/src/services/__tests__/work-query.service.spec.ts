@@ -8,7 +8,8 @@ import type { WorkDeploymentRepository } from '@src/database/repositories/work-d
 import type { WorkCustomDomainRepository } from '@src/database/repositories/work-custom-domain.repository';
 import { WorkDeployment, DeploymentEnvironment } from '@src/entities/work-deployment.entity';
 import { WorkCustomDomain } from '@src/entities/work-custom-domain.entity';
-import { Work } from '@src/entities/work.entity';
+import { Work, type WorkKind } from '@src/entities/work.entity';
+import type { WorkRepositoryNames } from '@ever-works/contracts/api';
 import { cpuMs } from '../../../test/cpu-time';
 
 /** The names a Work resolves to; the tests below that read them use the entity itself. */
@@ -850,7 +851,7 @@ describe('WorkQueryService', () => {
             });
         });
 
-        it.each([
+        it.each<[WorkKind, WorkRepositoryNames]>([
             ['app', { data: null, markdown: null, website: 'marie/recipes-website' }],
             ['repo', { data: 'marie/recipes-data', markdown: null, website: null }],
             ['project', { data: null, markdown: null, website: null }],
