@@ -23,6 +23,25 @@ function isReactHiddenErrorText(message: string): boolean {
 }
 
 /**
+ * What `fetch` says when the connection is lost: Node before an answer comes and in the middle of
+ * one, then the browser engines. The text is English in every language. Some browsers add the
+ * host at the end.
+ */
+const LOST_CONNECTION_TEXTS = [
+    'fetch failed',
+    'terminated',
+    'Failed to fetch',
+    'Load failed',
+    'NetworkError when attempting to fetch resource',
+] as const;
+
+/** True when a request got no answer at all, so there is no message of the server to show. */
+function isLostConnection(error: Error): boolean {
+    if (error.name !== 'TypeError') return false;
+    return LOST_CONNECTION_TEXTS.some((text) => error.message.startsWith(text));
+}
+
+/**
  * True when the error's text says nothing to the person: a production build replaced it with one
  * of React's own, or it is Next's redirect or not-found code. A development build keeps the real
  * message and sets a `digest` too, so a digest alone does not hide anything.
@@ -43,5 +62,6 @@ export function readableErrorMessage(error: unknown, fallback: string): string {
     if (!(error instanceof Error)) return fallback;
     if (error.message.trim() === '') return fallback;
     if (isHiddenServerError(error)) return fallback;
+    if (isLostConnection(error)) return fallback;
     return error.message;
 }

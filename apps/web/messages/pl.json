@@ -15818,6 +15818,7 @@
             "forbidden": "Brak dostępu: Nie masz uprawnień do wykonania tej akcji.",
             "serverError": "Błąd serwera: {message}",
             "unexpected": "Wystąpił nieoczekiwany błąd serwera.",
+            "noAnswer": "Serwer nie odpowiedział. Spróbuj ponownie za chwilę.",
             "apiError": "Błąd API: {status} {statusText}",
             "loginFailed": "Nie udało się zalogować",
             "registerFailed": "Nie udało się zarejestrować",

@@ -15818,6 +15818,7 @@
             "forbidden": "निषिद्ध: आपको इस क्रिया को करने की अनुमति नहीं है।",
             "serverError": "सर्वर त्रुटि: {message}",
             "unexpected": "अप्रत्याशित सर्वर त्रुटि हुई।",
+            "noAnswer": "सर्वर ने जवाब नहीं दिया। थोड़ी देर में फिर से कोशिश करें।",
             "apiError": "API त्रुटि: {status} {statusText}",
             "loginFailed": "लॉगिन विफल",
             "registerFailed": "पंजीकरण विफल",

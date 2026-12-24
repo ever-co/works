@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { ROUTES } from '@/lib/constants';
 import { getAuthFromCookie } from '@/lib/auth';
+import { loadErrorText } from '@/lib/api/load-error-text';
 import { ApiResponseError } from '@/lib/api/server-api';
 import type { FleetControlPolicyFamiliesInput, FleetNodeLimitCeiling } from '@ever-works/contracts';
 import {
@@ -393,7 +394,7 @@ export async function getFleetKillSwitchAction(): Promise<FleetActionResult<Flee
         return {
             success: false,
             data: null,
-            error: errorMessage(error, 'Failed to read the stop flag'),
+            error: await loadErrorText(error),
         };
     }
 }
