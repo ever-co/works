@@ -1497,6 +1497,14 @@ export class WorksController {
     ): Promise<ItemsGeneratorResponseDto> {
         const user = await this.authService.getUser(auth.userId);
 
+        // After the start, as in `generateItems`: a refused start records no run.
+        const started = await this.workGenerationService.updateItemsGenerator({
+            workId: id,
+            updateDto: updateItemsGeneratorDto,
+            user,
+            awaitCompletion: false,
+        });
+
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1508,12 +1516,7 @@ export class WorksController {
             })
             .catch(() => {});
 
-        return this.workGenerationService.updateItemsGenerator({
-            workId: id,
-            updateDto: updateItemsGeneratorDto,
-            user,
-            awaitCompletion: false,
-        });
+        return started;
     }
 
     @Post('works/:id/cancel-generation')
