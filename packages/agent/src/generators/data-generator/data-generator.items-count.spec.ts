@@ -105,6 +105,8 @@ describe('DataGeneratorService stored item count', () => {
             commit: jest.fn().mockResolvedValue('sha'),
             push: jest.fn(),
             getWebUrl: jest.fn().mockResolvedValue('https://github.com/ever-works/kiln'),
+            resolveRef: jest.fn().mockResolvedValue('sha-0'),
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
         };
 
         const module: TestingModule = await Test.createTestingModule({

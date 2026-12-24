@@ -389,6 +389,8 @@ describe('Generation per kind, end to end (chip kind -> template -> generation -
             getWebUrl: jest.fn().mockResolvedValue('https://github.com/ever-works/kiln'),
             getStatus: jest.fn().mockResolvedValue([{ path: WEB_TEMPLATE_SITE_CONFIG_PATH }]),
             removeLocalDir: jest.fn().mockResolvedValue(undefined),
+            resolveRef: jest.fn().mockResolvedValue('sha-0'),
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
         };
         model = modelDouble();
         pipelineOrchestrator = {

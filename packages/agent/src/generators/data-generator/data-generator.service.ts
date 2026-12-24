@@ -58,7 +58,11 @@ import { WorksConfigWriterService } from '@src/works-config/services/works-confi
 import { worksConfigSpecSource } from '@src/works-config/works-config-spec';
 import type { ResolvedWorksConfig } from '@src/works-config/services/works-config.service';
 import { redactSecrets } from '../../utils/secret-scan';
-import { commitAndPushChange } from '../../utils/git-push.utils';
+import {
+    type CheckoutChange,
+    commitAndPushChange,
+    commitAndPushOnce,
+} from '../../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 import { PullRequestGateService } from '../../policy/pull-request-gate.service';
 import { SiteContentGeneratorService } from '../site-content/site-content-generator.service';
@@ -232,12 +236,30 @@ type ImportedDataWrite = {
     siteContentWritten: boolean;
 };
 
+/** What a sync wrote, and how many items the checkout held before it. */
+type ImportedDataSync = ImportedDataWrite & { existingItemsCount: number };
+
+/** A sync of imported data left the checkout as it was: there is nothing to commit. */
+class NothingToSyncError extends Error {
+    constructor(readonly existingItemsCount: number) {
+        super('The imported data is already in the data repository');
+    }
+}
+
+/** How many files a warning about files staged off the sync's list names at most. */
+const UNLISTED_FILES_SHOWN = 20;
+
 function syncCommitMessage(written: ImportedDataWrite): string {
     const message = `sync: ${written.newItemsCount} new, ${written.updatedItemsCount} updated items`;
     if (!written.siteContentWritten) {
         return message;
     }
     return `${message}, ${SITE_CONTENT_FILE}`;
+}
+
+/** Whether `file` is one of `listed`, or inside one of them. */
+function isListed(file: string, listed: readonly string[]): boolean {
+    return listed.some((entry) => file === entry || file.startsWith(`${entry}/`));
 }
 
 /**
@@ -2438,9 +2460,26 @@ export class DataGeneratorService {
             commitMessage?: string;
         } = { updateWithPullRequest: true },
     ): Promise<InitializeResult> {
+        // The sync writes in the shared copy of the data repository, and switches its branch for a
+        // pull request: it waits for the Work's other calls on that copy, and they wait for it.
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.syncInSharedCheckout(work, user, importedData, options),
+        );
+    }
+
+    private async syncInSharedCheckout(
+        work: Work,
+        user: User,
+        importedData: ImportedData,
+        options: {
+            updateWithPullRequest: boolean;
+            commitMessage?: string;
+        },
+    ): Promise<InitializeResult> {
         const committer = work.resolveCommitter(user);
         const repoName = work.getDataRepo();
         const repoOwner = work.getRepoOwner();
+        const gitOptions = { userId: user.id, providerId: work.gitProvider, workId: work.id };
         let runtimeCertificationComplete = false;
 
         try {
@@ -2449,17 +2488,12 @@ export class DataGeneratorService {
             // Clone/Pull the repository
             const dest = await this.gitFacade.cloneOrPull(
                 { owner: repoOwner, repo: repoName, committer },
-                { userId: user.id, providerId: work.gitProvider, workId: work.id },
+                gitOptions,
             );
 
             const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
             await data.assertRuntimeCompatible();
             runtimeCertificationComplete = true;
-            await data.ensureWorksExist();
-            await data.ensureDefaultConfig();
-
-            // Get existing data to compare
-            const existingItems = await data.getItems().catch(() => []);
 
             // Handle branching
             const provider = work.gitProvider;
@@ -2481,26 +2515,29 @@ export class DataGeneratorService {
                 await this.gitFacade.switchBranch(provider, dest, defaultBranch).catch(() => {});
             }
 
-            const written = await this.writeImportedData(work, data, importedData, existingItems);
-            const { newItemsCount, updatedItemsCount, siteContentWritten } = written;
-
-            const changes = await this.gitFacade.getStatus(provider, data.dir);
-
-            if (changes.length === 0) {
-                return await this.answerUnchangedSync(work, data, existingItems.length);
+            // A push refused because somebody pushed first is taken back for the files the sync
+            // wrote, and the sync is written again on the items the pull brought.
+            const sync: CheckoutChange<ImportedDataSync> = {
+                provider,
+                owner: repoOwner,
+                repo: repoName,
+                dir: dest,
+                committer,
+                gitOptions,
+                writeAndStage: (touched) =>
+                    this.writeAndStageImportedData(work, dest, importedData, touched),
+                commitMessage: (written) => options.commitMessage || syncCommitMessage(written),
+            };
+            let written: ImportedDataSync;
+            try {
+                written = await this.publishSync(sync, options.updateWithPullRequest);
+            } catch (error) {
+                if (error instanceof NothingToSyncError) {
+                    return await this.answerUnchangedSync(work, data, error.existingItemsCount);
+                }
+                throw error;
             }
-
-            // Commit
-            await this.gitFacade.addAll(provider, data.dir);
-            const commitMsg = options.commitMessage || syncCommitMessage(written);
-
-            await this.gitFacade.commit(provider, data.dir, commitMsg, committer);
-
-            // Push
-            await this.gitFacade.push(
-                { dir: dest },
-                { userId: user.id, providerId: work.gitProvider, workId: work.id },
-            );
+            const { newItemsCount, updatedItemsCount, siteContentWritten } = written;
 
             // Update DB stats: the items the checkout holds after the sync, not
             // the existing items that parsed plus the new ones (an unreadable
@@ -2517,7 +2554,7 @@ export class DataGeneratorService {
             const stats: GenerationStats = {
                 newItemsCount,
                 updatedItemsCount,
-                totalItemsCount: itemsCount ?? existingItems.length + newItemsCount,
+                totalItemsCount: itemsCount ?? written.existingItemsCount + newItemsCount,
             };
 
             let prUpdate: PRUpdate | null = null;
@@ -2558,7 +2595,7 @@ export class DataGeneratorService {
 
             const result: InitializeResult = {
                 success: true,
-                hasExistingItems: existingItems.length > 0,
+                hasExistingItems: written.existingItemsCount > 0,
                 prUpdate,
                 stats,
             };
@@ -2587,12 +2624,66 @@ export class DataGeneratorService {
         }
     }
 
+    /** Publish a sync: once on its new branch for a pull request, else with a try after a refusal. */
+    private publishSync(
+        sync: CheckoutChange<ImportedDataSync>,
+        asPullRequest: boolean,
+    ): Promise<ImportedDataSync> {
+        if (asPullRequest) {
+            return commitAndPushOnce(this.gitFacade, sync);
+        }
+        return commitAndPushChange(this.gitFacade, sync);
+    }
+
+    /**
+     * Write the imported data into the checkout in `dir` and stage the whole checkout, as before
+     * the sync took the Work's turn. Each file the sync writes goes in `touched` before it is
+     * written, so a refused commit is taken back for those only; a changed file off that list is
+     * still staged, and logged, to learn whether the list misses one.
+     */
+    private async writeAndStageImportedData(
+        work: Work,
+        dir: string,
+        importedData: ImportedData,
+        touched: string[],
+    ): Promise<ImportedDataSync> {
+        const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+        await data.ensureWorksExist();
+        touched.push(data.getConfigFile());
+        await data.ensureDefaultConfig();
+
+        // Get existing data to compare
+        const existingItems = await data.getItems().catch(() => []);
+        const written = await this.writeImportedData(
+            work,
+            data,
+            importedData,
+            existingItems,
+            touched,
+        );
+
+        const changes = await this.gitFacade.getStatus(work.gitProvider, data.dir);
+        if (changes.length === 0) {
+            // The checkout is as it was: there is nothing to take back either.
+            touched.splice(0);
+            throw new NothingToSyncError(existingItems.length);
+        }
+        this.warnOfUnlistedChanges(
+            dir,
+            changes.map((change) => change.path),
+            touched,
+        );
+        await this.gitFacade.addAll(work.gitProvider, data.dir);
+        return { ...written, existingItemsCount: existingItems.length };
+    }
+
     /** Write the lists, the settings, the items and the site copy a sync brings. */
     private async writeImportedData(
         work: Work,
         data: DataRepository,
         importedData: ImportedData,
         existingItems: ItemData[],
+        touched: string[],
     ): Promise<ImportedDataWrite> {
         const existingSlugSet = new Set(
             existingItems.map((item) => slugifyText(item.slug || item.name)),
@@ -2600,14 +2691,17 @@ export class DataGeneratorService {
 
         // Write categories, tags, and collections (merge)
         if (importedData.categories.length > 0) {
+            touched.push(data.getListFile('categories'));
             const existingCategories = await data.getCategories().catch(() => []);
             await data.writeCategories(this.merge(existingCategories, importedData.categories));
         }
         if (importedData.tags.length > 0) {
+            touched.push(data.getListFile('tags'));
             const existingTags = await data.getTags().catch(() => []);
             await data.writeTags(this.merge(existingTags, importedData.tags));
         }
         if (importedData.collections && importedData.collections.length > 0) {
+            touched.push(data.getListFile('collections'));
             const existingCollections = await data.getCollections().catch(() => []);
             await data.writeCollections(this.merge(existingCollections, importedData.collections));
         }
@@ -2649,16 +2743,21 @@ export class DataGeneratorService {
         const updatedItemsCount = itemsWithSlugs.length - newItemsCount;
 
         // Write items
+        for (const item of itemsWithSlugs) {
+            touched.push(data.getItemFolder(item.slug));
+        }
         await pMap(itemsWithSlugs, (item) => this.writeItemToDisk(data, item), {
             concurrency: PARALLEL_WRITE_CONCURRENCY,
         });
         // The source's copy replaces the stored one, as its items do (the
         // sync's pull request shows the change); none in the source keeps it.
+        touched.push(SITE_CONTENT_FILE);
         const siteContentWritten = await this.writeImportedSiteContent(
             work,
             data,
             importedData.siteContent,
         );
+        // The Works config lives in the settings file, already in `touched`.
         await this.worksConfigWriter.writeToDataRepository({
             work,
             dataRepository: data,
@@ -2668,6 +2767,18 @@ export class DataGeneratorService {
         });
 
         return { newItemsCount, updatedItemsCount, siteContentWritten };
+    }
+
+    /** Log the changed files of a sync that are not on the list of files it writes. */
+    private warnOfUnlistedChanges(dir: string, changed: string[], listed: string[]): void {
+        const unlisted = changed.filter((file) => !isListed(file, listed));
+        if (unlisted.length === 0) {
+            return;
+        }
+        const shown = unlisted.slice(0, UNLISTED_FILES_SHOWN).join(', ');
+        this.logger.warn(
+            `The sync of ${dir} stages ${unlisted.length} changed file(s) it does not list as its own: ${shown}`,
+        );
     }
 
     /**

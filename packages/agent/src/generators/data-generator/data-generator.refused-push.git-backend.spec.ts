@@ -3,6 +3,7 @@ import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { Logger } from '@nestjs/common';
 import { GitOperations } from '@ever-works/plugin/git';
 import { GitFacadeService } from '../../facades/git.facade';
 import {
@@ -79,7 +80,11 @@ function delay(ms: number): Promise<void> {
         }
 
         /** A data service of the API process, with `hooks` run around its git steps. */
-        function makeService(hooks: GitStepHooks = {}): DataGeneratorService {
+        function makeService(
+            hooks: GitStepHooks = {},
+            workOperations: object = {},
+            worksConfigWriter: object = {},
+        ): DataGeneratorService {
             const facade = new GitFacadeService(
                 {} as never,
                 {} as never,
@@ -113,8 +118,8 @@ function delay(ms: number): Promise<void> {
             return new DataGeneratorService(
                 facade,
                 {} as never,
-                {} as never,
-                {} as never,
+                workOperations as never,
+                worksConfigWriter as never,
                 {} as never,
             );
         }
@@ -216,6 +221,47 @@ function delay(ms: number): Promise<void> {
 
             expect(published('README.md')).toContain('field notes, edited');
             expect(published('tags.yml')).toContain('Coasts');
+        });
+
+        it('takes back a refused sync for its own files only, then syncs on top', async () => {
+            const dir = await ops.cloneOrPull({ ...DATA, token: 'token' });
+            await fs.promises.writeFile(path.join(dir, 'notes.md'), 'draft\n');
+            const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+            const service = makeService(
+                {},
+                { updateWork: jest.fn(), updateLastPullRequest: jest.fn() },
+                { writeToDataRepository: jest.fn() },
+            );
+            jest.spyOn(service, 'refreshDataCache').mockResolvedValue(null);
+            pushesFirst = true;
+
+            const result = await service.updateWithImportedData(
+                work as never,
+                user as never,
+                {
+                    items: [
+                        {
+                            name: 'Atlas',
+                            slug: 'atlas',
+                            description: 'Maps of the world',
+                            source_url: 'https://atlas.example.com',
+                            category: 'maps',
+                            tags: [],
+                        },
+                    ],
+                    categories: [{ id: 'maps', name: 'Maps' }],
+                    tags: [],
+                } as never,
+                { updateWithPullRequest: false },
+            );
+
+            expect(result).toMatchObject({ success: true });
+            expect(published('README.md')).toContain('field notes, edited');
+            expect(published('data/atlas/atlas.yml')).toContain('Atlas');
+            expect(published('categories.yml')).toContain('Maps');
+            // Staged with the sync, as the whole checkout is, and named in the log.
+            expect(published('notes.md')).toContain('draft');
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('notes.md'));
         });
     },
 );

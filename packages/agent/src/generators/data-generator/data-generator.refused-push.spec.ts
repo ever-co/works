@@ -6,6 +6,7 @@ import * as yaml from 'yaml';
 import type { ReferenceEntry } from '@ever-works/plugin';
 import { DataGeneratorService } from './data-generator.service';
 import { DataRepository, type IDataConfig } from './data-repository';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 
 /** The push refusal of isomorphic-git when somebody pushed after the pull. */
 const REFUSED =
@@ -442,5 +443,167 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
 
         expect(gitFacade.commit).not.toHaveBeenCalled();
         expect(gitFacade.push).not.toHaveBeenCalled();
+    });
+
+    describe('a sync of imported data', () => {
+        const atlas = {
+            name: 'Atlas',
+            slug: 'atlas',
+            description: 'Maps of the world',
+            source_url: 'https://atlas.example.com',
+            category: 'maps',
+            tags: [],
+        };
+        const imported = { items: [atlas], categories: [{ id: 'maps', name: 'Maps' }], tags: [] };
+        const SYNC_FILES = ['.works/works.yml', 'categories.yml', 'data/atlas', 'site.yml'];
+
+        function makeSyncGitFacade(overrides: Record<string, jest.Mock> = {}) {
+            return makeGitFacade({
+                getMainBranch: jest.fn().mockResolvedValue('main'),
+                switchBranch: jest.fn(async (_p: string, _d: string, branch: string) => branch),
+                getStatus: jest.fn().mockResolvedValue([{ path: 'data/atlas/atlas.yml' }]),
+                ...overrides,
+            });
+        }
+
+        function makeSyncService(gitFacade: ReturnType<typeof makeGitFacade>) {
+            const service = new DataGeneratorService(
+                gitFacade as never,
+                {} as never,
+                { updateWork: jest.fn(), updateLastPullRequest: jest.fn() } as never,
+                { writeToDataRepository: jest.fn() } as never,
+                {} as never,
+            );
+            jest.spyOn(service, 'refreshDataCache').mockResolvedValue(null);
+            return service;
+        }
+
+        function sync(gitFacade: ReturnType<typeof makeGitFacade>, updateWithPullRequest = false) {
+            return makeSyncService(gitFacade).updateWithImportedData(
+                work as never,
+                user as never,
+                imported as never,
+                { updateWithPullRequest },
+            );
+        }
+
+        async function teammatePushedAtlas(): Promise<void> {
+            await fs.promises.mkdir(path.join(dir, 'data', 'atlas'), { recursive: true });
+            await fs.promises.writeFile(
+                path.join(dir, 'data', 'atlas', 'atlas.yml'),
+                yaml.stringify({ ...atlas, description: 'Pushed by a teammate' }),
+                'utf-8',
+            );
+        }
+
+        it("waits for the Work's turn on the shared copy before it pulls it", async () => {
+            const gitFacade = makeSyncGitFacade();
+            let endItemCall: () => void = () => undefined;
+            const itemCallMayEnd = new Promise<void>((resolve) => {
+                endItemCall = resolve;
+            });
+            const itemCall = inTurnOnSharedCheckout(
+                dataCheckoutOf(work as never),
+                () => itemCallMayEnd,
+            );
+
+            const synced = sync(gitFacade);
+            for (let tick = 0; tick < 20; tick += 1) {
+                await Promise.resolve();
+            }
+            const pulledDuringItemCall = gitFacade.cloneOrPull.mock.calls.length;
+            endItemCall();
+            await itemCall;
+
+            expect(pulledDuringItemCall).toBe(0);
+            expect(await synced).toMatchObject({ success: true });
+        });
+
+        it('stages the whole checkout and logs a changed file it does not list', async () => {
+            const gitFacade = makeSyncGitFacade({
+                getStatus: jest
+                    .fn()
+                    .mockResolvedValue([
+                        { path: 'data/atlas/atlas.yml' },
+                        { path: 'notes/draft.md' },
+                    ]),
+            });
+
+            await sync(gitFacade);
+
+            expect(gitFacade.addAll).toHaveBeenCalledWith('github', dir);
+            expect(Logger.prototype.warn).toHaveBeenCalledWith(
+                expect.stringContaining(
+                    '1 changed file(s) it does not list as its own: notes/draft.md',
+                ),
+            );
+        });
+
+        it('takes back its own files only and syncs again on the items the pull brought', async () => {
+            const gitFacade = makeSyncGitFacade({
+                push: jest
+                    .fn()
+                    .mockRejectedValueOnce(new Error(REFUSED))
+                    .mockResolvedValue(undefined),
+                pull: jest.fn(teammatePushedAtlas),
+                // The take back removes the item the first try wrote, as the anchor had none.
+                resetBranchTo: jest.fn(() =>
+                    fs.promises.rm(path.join(dir, 'data', 'atlas'), {
+                        recursive: true,
+                        force: true,
+                    }),
+                ),
+            });
+
+            const result = await sync(gitFacade);
+
+            expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                'github',
+                dir,
+                'main',
+                'sha-0',
+                SYNC_FILES,
+            );
+            expect(gitFacade.push).toHaveBeenCalledTimes(2);
+            expect(gitFacade.commit).toHaveBeenLastCalledWith(
+                'github',
+                dir,
+                'sync: 0 new, 1 updated items',
+                AUTHOR,
+            );
+            expect(result).toMatchObject({
+                success: true,
+                stats: { newItemsCount: 0, updatedItemsCount: 1 },
+            });
+        });
+
+        it('commits and takes back nothing when the checkout is left as it was', async () => {
+            const gitFacade = makeSyncGitFacade({ getStatus: jest.fn().mockResolvedValue([]) });
+
+            const result = await sync(gitFacade);
+
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+            expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+            expect(result).toMatchObject({ success: true, prUpdate: null });
+        });
+
+        it('pushes a sync sent as a pull request once, on its new branch', async () => {
+            const gitFacade = makeSyncGitFacade({
+                push: jest.fn().mockRejectedValue(new Error(REFUSED)),
+            });
+
+            const result = await sync(gitFacade, true);
+
+            expect(gitFacade.switchBranch).toHaveBeenLastCalledWith(
+                'github',
+                dir,
+                expect.stringMatching(/^sync-\d+$/),
+                true,
+            );
+            expect(gitFacade.push).toHaveBeenCalledTimes(1);
+            expect(gitFacade.pull).not.toHaveBeenCalled();
+            expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+            expect(result).toMatchObject({ success: false });
+        });
     });
 });
