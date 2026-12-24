@@ -66,13 +66,14 @@ const FACTS_OF_MESSAGE = {
 	'machine-refused': { name: 'text', provider: 'text' },
 	/** `detail` is what the provider said, in its own words. */
 	'machine-failed': { name: 'text' },
+	/** `provider` and its price are there when the machine bills while it is off. */
 	'machine-powered-off': {
 		name: 'text',
-		provider: 'text',
 		hours: 'number',
 		billsWhileOff: 'boolean',
-		hourlyCents: 'number',
-		currency: 'text'
+		provider: 'text?',
+		hourlyCents: 'number?',
+		currency: 'text?'
 	},
 	'machine-idle': {
 		name: 'text',

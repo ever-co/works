@@ -4,6 +4,7 @@ import {
     fleetCloudIdleHours,
     formatFleetCloudMoney,
     type FleetNodeView,
+    type NeedsALookFacts,
     type NeedsALookItem,
 } from '@ever-works/contracts';
 import type { NeedsALookContext, NeedsALookProducer } from '../needs-a-look/needs-a-look.producer';
@@ -122,6 +123,14 @@ export function cloudIdleItems(
                 cloud.pending === 'powering-off')
         ) {
             const hours = cloud.idlePolicy.afterHours;
+            let costWhileOff: Partial<NeedsALookFacts<'machine-powered-off'>> = {};
+            if (cloud.billsWhileOff) {
+                costWhileOff = {
+                    provider: cloud.providerName,
+                    hourlyCents: cloud.hourlyRateCents,
+                    currency: cloud.currency,
+                };
+            }
             items.push({
                 id: `cloud-idle:${node.id}:powered-off:${cloud.poweredOffByPolicyAt}`,
                 nodeId: node.id,
@@ -137,11 +146,9 @@ export function cloudIdleItems(
                     code: 'machine-powered-off',
                     facts: {
                         name: node.name,
-                        provider: cloud.providerName,
                         hours,
                         billsWhileOff: cloud.billsWhileOff,
-                        hourlyCents: cloud.hourlyRateCents,
-                        currency: cloud.currency,
+                        ...costWhileOff,
                     },
                 },
                 action: { label: 'Power on…', route: `${route}&cloud=power-on` },

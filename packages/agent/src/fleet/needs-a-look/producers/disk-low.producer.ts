@@ -15,6 +15,17 @@ import {
     reportingNodes,
 } from './health-producer.shared';
 
+function diskLowMessage(
+    severity: 'critical' | 'warn',
+    freeBytes: number,
+    floorBytes: number | null | undefined,
+    percent: number | undefined,
+): NeedsALookMessage | undefined {
+    if (severity !== 'critical') return { code: 'disk-low', facts: { freeBytes, percent } };
+    if (typeof floorBytes !== 'number') return undefined;
+    return { code: 'disk-critical', facts: { freeBytes, floorBytes, percent } };
+}
+
 /**
  * `disk-low` (FR-12, spec S5) — free disk at or below the node's own floor
  * plus 1 GiB is `critical` ("the node stops at 5 GiB"); below 10% of the
@@ -29,17 +40,6 @@ import {
  * the one the node reported; when it reported none, the sentence says only
  * what is left.
  */
-function diskLowMessage(
-    severity: 'critical' | 'warn',
-    freeBytes: number,
-    floorBytes: number | null | undefined,
-    percent: number | undefined,
-): NeedsALookMessage | undefined {
-    if (severity !== 'critical') return { code: 'disk-low', facts: { freeBytes, percent } };
-    if (typeof floorBytes !== 'number') return undefined;
-    return { code: 'disk-critical', facts: { freeBytes, floorBytes, percent } };
-}
-
 export function diskLowItems(
     nodes: readonly FleetNodeView[],
     context: Pick<NeedsALookContext, 'now'>,
