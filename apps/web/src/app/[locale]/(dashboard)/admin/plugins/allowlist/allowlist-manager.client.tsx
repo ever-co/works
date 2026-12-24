@@ -176,62 +176,64 @@ export function AllowlistManager({ initial }: Props) {
                 </div>
             ) : null}
 
-            <table className="w-full divide-y divide-gray-200 text-start text-sm dark:divide-gray-700">
-                <thead className="text-xs uppercase text-gray-500 dark:text-gray-400">
-                    <tr>
-                        <th className="py-2">{t('package')}</th>
-                        <th className="py-2">{t('versionRange')}</th>
-                        <th className="py-2">{t('source')}</th>
-                        <th className="py-2">{t('enabled')}</th>
-                        <th className="py-2 text-end">{t('actions')}</th>
-                    </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                    {entries.length === 0 ? (
+            <div className="overflow-x-auto">
+                <table className="w-full divide-y divide-gray-200 text-start text-sm dark:divide-gray-700">
+                    <thead className="text-xs uppercase text-gray-500 dark:text-gray-400">
                         <tr>
-                            <td colSpan={5} className="py-8 text-center text-gray-500">
-                                {t('empty')}
-                            </td>
+                            <th className="py-2 pe-4">{t('package')}</th>
+                            <th className="py-2 pe-4">{t('versionRange')}</th>
+                            <th className="py-2 pe-4">{t('source')}</th>
+                            <th className="py-2 pe-4">{t('enabled')}</th>
+                            <th className="py-2 text-end">{t('actions')}</th>
                         </tr>
-                    ) : (
-                        entries.map((row) => (
-                            <tr key={row.id}>
-                                <td className="py-2 font-mono text-xs">
-                                    <bdi dir="ltr">{row.packageName}</bdi>
-                                </td>
-                                <td className="py-2 font-mono text-xs">
-                                    <bdi dir="ltr">{row.versionRange}</bdi>
-                                </td>
-                                <td className="py-2">{row.source}</td>
-                                <td className="py-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => toggleEnabled(row)}
-                                        disabled={pending}
-                                        className={`rounded px-2 py-0.5 text-xs ${
-                                            row.enabled
-                                                ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200'
-                                                : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
-                                        }`}
-                                    >
-                                        {row.enabled ? t('enabled') : t('disabled')}
-                                    </button>
-                                </td>
-                                <td className="py-2 text-end">
-                                    <button
-                                        type="button"
-                                        onClick={() => remove(row)}
-                                        disabled={pending}
-                                        className="text-xs text-red-700 hover:underline dark:text-red-300"
-                                    >
-                                        {t('remove')}
-                                    </button>
+                    </thead>
+                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                        {entries.length === 0 ? (
+                            <tr>
+                                <td colSpan={5} className="py-8 text-center text-gray-500">
+                                    {t('empty')}
                                 </td>
                             </tr>
-                        ))
-                    )}
-                </tbody>
-            </table>
+                        ) : (
+                            entries.map((row) => (
+                                <tr key={row.id}>
+                                    <td className="py-2 pe-4 font-mono text-xs">
+                                        <bdi dir="ltr">{row.packageName}</bdi>
+                                    </td>
+                                    <td className="py-2 pe-4 font-mono text-xs">
+                                        <bdi dir="ltr">{row.versionRange}</bdi>
+                                    </td>
+                                    <td className="py-2 pe-4">{row.source}</td>
+                                    <td className="py-2 pe-4">
+                                        <button
+                                            type="button"
+                                            onClick={() => toggleEnabled(row)}
+                                            disabled={pending}
+                                            className={`rounded px-2 py-0.5 text-xs ${
+                                                row.enabled
+                                                    ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200'
+                                                    : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
+                                            }`}
+                                        >
+                                            {row.enabled ? t('enabled') : t('disabled')}
+                                        </button>
+                                    </td>
+                                    <td className="py-2 text-end">
+                                        <button
+                                            type="button"
+                                            onClick={() => remove(row)}
+                                            disabled={pending}
+                                            className="text-xs text-red-700 hover:underline dark:text-red-300"
+                                        >
+                                            {t('remove')}
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))
+                        )}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }
