@@ -28,7 +28,7 @@ import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
-import { slugifyText } from '../utils/text.utils';
+import { hasLetterOrDigit, slugifyOrHash, slugifyText } from '../utils/text.utils';
 import { normalizeInvocationSlug } from './skill-invocation';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
@@ -93,7 +93,13 @@ const MAX_BODY_BYTES = 64 * 1024;
 
 /** The slug a new Skill takes: the one it asks for, else the one its title gives. */
 function skillSlugOf(input: { slug?: string; title: string }): string {
-    return input.slug ?? slugifyText(input.title);
+    if (input.slug !== undefined && input.slug !== null) {
+        return input.slug;
+    }
+    if (hasLetterOrDigit(input.title)) {
+        return slugifyOrHash(input.title, 'skill');
+    }
+    return slugifyText(input.title);
 }
 
 /** Skills shelf — the result of the on/off switch. */
