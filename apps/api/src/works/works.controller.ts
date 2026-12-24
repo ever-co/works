@@ -176,7 +176,7 @@ import {
     getWorkCountCacheKey,
     getWorkItemsCacheKey,
 } from './work-cache.constants';
-import { markFailedSave, readWorkThroughCache } from './work-read-cache';
+import { askForFreshReads, readWorkThroughCache } from './work-read-cache';
 
 /**
  * Body shape for `POST /api/works/:id/import-items` (Phase 3 execute).
@@ -331,7 +331,7 @@ export class WorksController {
     private async readAgainAfterFailedSave(workId: string, userId: string): Promise<void> {
         try {
             await this.workOwnershipService.ensureCanEdit(workId, userId);
-            await markFailedSave(this.cacheManager, workId);
+            await askForFreshReads(this.cacheManager, workId);
         } catch (error) {
             this.logger.debug(`Cached reads of a Work kept after a failed save: ${error}`);
         }
