@@ -26,6 +26,8 @@ import {
  * hands its callback. Assertions match on it to prove the targets write and
  * the membership write were enlisted in the SAME transaction.
  */
+const HASH_SLUG = /^agent-[0-9a-f]{10}$/;
+
 const TX_MANAGER = { __txScopedEntityManager: true };
 
 function makeRepo<T extends object>(overrides: Partial<T> = {}): jest.Mocked<T> {
@@ -162,6 +164,22 @@ describe('AgentsService', () => {
             ).rejects.toThrow(BadRequestException);
         });
 
+        it.each(['メモ', 'Мой помощник', 'مساعد', '新しい メモ'])(
+            'gives "%s" a slug of its own',
+            async (name) => {
+                agents.findByUserIdAndSlug.mockResolvedValue(null);
+                agents.create.mockImplementation(async (a: Partial<Agent>) => makeAgent(a));
+
+                await svc.create('u1', { scope: AgentScope.TENANT, name });
+                await svc.create('u1', { scope: AgentScope.TENANT, name: `${name}ー` });
+
+                const [first, second] = agents.create.mock.calls.map(([agent]) => agent);
+                expect(first).toMatchObject({ name, slug: expect.stringMatching(HASH_SLUG) });
+                expect(second.slug).toMatch(HASH_SLUG);
+                expect(second.slug).not.toBe(first.slug);
+            },
+        );
+
         it('rejects duplicate slug in same scope', async () => {
             agents.findByUserIdAndSlug.mockResolvedValueOnce(makeAgent());
             await expect(
@@ -249,6 +267,19 @@ describe('AgentsService', () => {
                 }),
             ).rejects.toThrow(BadRequestException);
             expect(agents.create).not.toHaveBeenCalled();
+        });
+
+        it('takes a new name in another alphabet', async () => {
+            agents.findByIdAndUser.mockResolvedValueOnce(makeAgent());
+            agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
+            agents.findById.mockResolvedValueOnce(makeAgent({ name: 'メモ' }));
+
+            await svc.update('u1', 'a1', { name: 'メモ' });
+
+            expect(agents.updateById).toHaveBeenCalledWith(
+                'a1',
+                expect.objectContaining({ name: 'メモ', slug: expect.stringMatching(HASH_SLUG) }),
+            );
         });
 
         it('rejects invalid cadence on update', async () => {

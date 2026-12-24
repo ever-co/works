@@ -46,7 +46,7 @@ import { addInsertionOrderTieBreak } from '../database/insertion-order';
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { config } from '../config';
-import { slugifyText } from '../utils/text.utils';
+import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { toAgentDto, type AgentDto } from './types';
 import { computeNextHeartbeat } from './heartbeat-cron';
@@ -82,6 +82,16 @@ const SUPPORTED_AGENT_TARGET_TYPES = new Set(['mission', 'idea', 'work', 'wildca
 
 /** What a pause answers: the Agent, marked when it was paused already. */
 export type AgentPauseResult = AgentDto & { alreadyPaused?: boolean };
+
+/** The slug a name gives, in any alphabet. A name of signs alone gives none and is refused. */
+function agentSlugOf(name: string): string {
+    if (!hasLetterOrDigit(name)) {
+        throw new BadRequestException(
+            'Agent name must contain at least one alphanumeric character.',
+        );
+    }
+    return slugifyOrHash(name, 'agent');
+}
 
 function alreadyPausedResult(agent: Agent): AgentPauseResult {
     return { ...toAgentDto(agent), alreadyPaused: true };
@@ -565,16 +575,7 @@ export class AgentsService {
             await this.seatGuard.assertSeatAvailable(owner);
         }
 
-        const slug = slugifyText(input.name);
-        // `slugifyText('---')` returns `-` (dash), not the empty string,
-        // because slug preservation keeps dashes. We need at least one
-        // alphanumeric character in the resulting slug — a slug that's
-        // pure punctuation is useless for routing / DB lookup.
-        if (!slug || !/[a-z0-9]/i.test(slug)) {
-            throw new BadRequestException(
-                'Agent name must contain at least one alphanumeric character.',
-            );
-        }
+        const slug = agentSlugOf(input.name);
 
         const conflict = await this.agents.findByUserIdAndSlug(
             userId,
@@ -703,12 +704,7 @@ export class AgentsService {
         const patch: Partial<Agent> = {};
 
         if (input.name !== undefined) {
-            const slug = slugifyText(input.name);
-            if (!slug || !/[a-z0-9]/i.test(slug)) {
-                throw new BadRequestException(
-                    'Agent name must contain at least one alphanumeric character.',
-                );
-            }
+            const slug = agentSlugOf(input.name);
             if (slug !== agent.slug) {
                 const conflict = await this.agents.findByUserIdAndSlug(
                     userId,
