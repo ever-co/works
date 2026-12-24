@@ -63,8 +63,11 @@ import {
 import { resolveTaskIsolation, protectedTaskBranchReason, taskBranchName } from './task-isolation';
 import {
     readTaskBranchCleanupState,
+    TASK_BRANCH_SWEEP_CALL_MS,
     type TaskBranchCleanupState,
     type TaskBranchCleanupTarget,
+    type TaskBranchSweepOptions,
+    type TaskBranchSweepSummary,
 } from './task-branch-cleanup';
 import {
     mapAttachmentEdgesToRepos,
@@ -3197,11 +3200,29 @@ export class TaskWorkspaceService {
      * be lost (`readTaskBranchCleanupState`); one that holds unmerged
      * commits stays, whatever the Task's status. A Work whose
      * `taskBranchCleanup` policy is 'manual' keeps all of its branches.
+     *
+     * The worker calls this over HTTP and stops waiting after 45 seconds, so
+     * one call ends itself well before that and says whether it is finished.
+     * The worker then calls again with the same `startedAt`.
      */
-    async sweepStaleBranches(opts: { staleDays: number }): Promise<{ cleaned: number }> {
-        const candidates = await this.tasks.findBranchCleanupCandidates(opts.staleDays);
+    async sweepStaleBranches(opts: TaskBranchSweepOptions): Promise<TaskBranchSweepSummary> {
+        const { staleDays, limit } = opts;
+        const startedAt = opts.startedAt ?? new Date().toISOString();
+        const endsAt = Date.now() + TASK_BRANCH_SWEEP_CALL_MS;
+        const candidates = await this.tasks.findBranchCleanupCandidates(staleDays, {
+            startedAt: new Date(startedAt),
+            limit,
+        });
         let cleaned = 0;
+        let looked = 0;
+        let isFinished = true;
         for (const task of candidates) {
+            const isOutOfTime = looked > 0 && Date.now() >= endsAt;
+            if (isOutOfTime) {
+                isFinished = false;
+                break;
+            }
+            looked += 1;
             try {
                 const allBranchesGone = await this.discardFinishedBranches(task);
                 if (allBranchesGone) cleaned += 1;
@@ -3215,7 +3236,7 @@ export class TaskWorkspaceService {
             }
         }
         if (cleaned > 0) this.logger.log(`branch GC cleaned ${cleaned} task branches`);
-        return { cleaned };
+        return { cleaned, looked, startedAt, isFinished };
     }
 
     /**

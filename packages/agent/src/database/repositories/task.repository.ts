@@ -689,9 +689,13 @@ export class TaskRepository {
      *
      * Ordered by the clean-up's own last look, never looked at first: it
      * keeps every branch that holds unmerged commits, and without an order
-     * the same kept ones could take all the places every night.
+     * the same kept ones could take all the places every night. `startedAt`
+     * is when tonight's clean-up began, so none comes back the same night.
      */
-    async findBranchCleanupCandidates(staleDays: number): Promise<Task[]> {
+    async findBranchCleanupCandidates(
+        staleDays: number,
+        { startedAt = new Date(), limit = 200 }: { startedAt?: Date; limit?: number } = {},
+    ): Promise<Task[]> {
         const cutoff = new Date(Date.now() - staleDays * 24 * 60 * 60 * 1000);
         return this.repository
             .createQueryBuilder('task')
@@ -710,10 +714,14 @@ export class TaskRepository {
                     prNotFound: TASK_PR_NOT_FOUND_STATE,
                 },
             )
+            .andWhere(
+                '(task.branchCleanupCheckedAt IS NULL OR task.branchCleanupCheckedAt < :startedAt)',
+                { startedAt },
+            )
             .orderBy('CASE WHEN task.branchCleanupCheckedAt IS NULL THEN 0 ELSE 1 END', 'ASC')
             .addOrderBy('task.branchCleanupCheckedAt', 'ASC')
             .addOrderBy('task.id', 'ASC')
-            .take(200)
+            .take(limit)
             .getMany();
     }
 

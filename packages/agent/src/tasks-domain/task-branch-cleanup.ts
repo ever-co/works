@@ -27,6 +27,29 @@ export interface TaskBranchCleanupTarget {
  */
 export type TaskBranchCleanupState = 'gone' | 'finished' | 'unfinished';
 
+export interface TaskBranchSweepOptions {
+    staleDays: number;
+    /** The most Tasks this call may look at. */
+    limit?: number;
+    /** When tonight's clean-up began: the answer of its first call, for the calls after it. */
+    startedAt?: string;
+}
+
+export interface TaskBranchSweepSummary {
+    /** Tasks with no branch left. */
+    cleaned: number;
+    looked: number;
+    startedAt: string;
+    /** False when the time of this call ran out and Tasks may be left for another one. */
+    isFinished: boolean;
+}
+
+/**
+ * No Task is started after this long, so that the one in hand still ends before the worker's
+ * request does (45 seconds, `getInternalRequestTimeoutMs`).
+ */
+export const TASK_BRANCH_SWEEP_CALL_MS = 25_000;
+
 /** Throws when the provider does not answer: the caller keeps the branch then. */
 export async function readTaskBranchCleanupState(
     git: TaskBranchCleanupGit,

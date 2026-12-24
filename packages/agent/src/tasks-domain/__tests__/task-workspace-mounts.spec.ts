@@ -945,7 +945,7 @@ describe('TaskWorkspaceService discard reaches every repository the Task pushed'
     it('sweeps mount branches too, so a multi-repo Task cannot leak one branch per extra repository', async () => {
         const result = await build().sweepStaleBranches({ staleDays: 30 });
 
-        expect(result).toEqual({ cleaned: 1 });
+        expect(result).toMatchObject({ cleaned: 1 });
         expect(deleted()).toEqual([
             ['ever-works/ever-works', 'task/tsk-9-task1', 'github'],
             ['ever-works/directory-web-template', 'task/tsk-9-task1', 'github'],
@@ -1005,7 +1005,7 @@ describe('TaskWorkspaceService discard reaches every repository the Task pushed'
                 : Promise.resolve(undefined),
         );
 
-        await expect(build().sweepStaleBranches({ staleDays: 30 })).resolves.toEqual({
+        await expect(build().sweepStaleBranches({ staleDays: 30 })).resolves.toMatchObject({
             cleaned: 0,
         });
 
