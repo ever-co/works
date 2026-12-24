@@ -1,6 +1,7 @@
 import { ConflictException } from '@nestjs/common';
 import { AgentStatus } from '../../entities/agent.entity';
 import {
+    ROSTER_PROVISION_LIMITS,
     RosterProvisioningService,
     type RosterProvisionInput,
 } from '../roster-provisioning.service';
@@ -334,6 +335,46 @@ describe('RosterProvisioningService.execute', () => {
             name: 'Content',
             organizationId: null,
         });
+    });
+
+    // An attempt is given up after 20 s, but the create it started can still
+    // go through. The next attempt then meets the lane filled by this run's
+    // own draft, which must get its skills and start like any created Agent.
+    it('starts the Agent a slow attempt made after all instead of leaving it a draft', async () => {
+        jest.useFakeTimers();
+        try {
+            let researchAttempts = 0;
+            const h = harness({
+                created: async (slug, name) => {
+                    if (slug !== 'lead-researcher') return { id: `agent-${slug}`, name };
+                    researchAttempts += 1;
+                    if (researchAttempts === 1) {
+                        return new Promise<{ id: string; name: string }>(() => {});
+                    }
+                    throw takenName(name);
+                },
+                laneHolders: {
+                    research: {
+                        id: 'agent-slow',
+                        name: 'Research',
+                        lane: 'research',
+                        status: AgentStatus.DRAFT,
+                        organizationId: null,
+                    },
+                },
+            });
+
+            const running = h.service.execute(input());
+            await jest.advanceTimersByTimeAsync(ROSTER_PROVISION_LIMITS.attemptTimeoutMs);
+            const record = await running;
+
+            const research = record.lanes.find((lane) => lane.laneKey === 'research');
+            expect(research).toMatchObject({ outcome: 'created', agentId: 'agent-slow' });
+            expect(h.agents.resume).toHaveBeenCalledWith('user-1', 'agent-slow', expect.anything());
+            expect(record.state).toBe('ready');
+        } finally {
+            jest.useRealTimers();
+        }
     });
 
     it('counts the lane as done when a run beside this one filled it in the same workspace', async () => {

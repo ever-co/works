@@ -253,6 +253,7 @@ export class RosterProvisioningService {
         deadline: number,
     ): Promise<RosterLaneResult> {
         let lastReason: LaneFailureReason = 'unknown';
+        let earlierAttemptTimedOut = false;
 
         for (let attempt = 1; attempt <= ROSTER_PROVISION_LIMITS.attemptsPerLane; attempt += 1) {
             if (Date.now() >= deadline) {
@@ -262,12 +263,7 @@ export class RosterProvisioningService {
                 const created = await this.withTimeout(
                     this.createWithFreeName(input, scope, lane.requestedName, spec),
                 );
-                return {
-                    ...lane,
-                    outcome: 'created',
-                    agentId: created.id,
-                    finalName: created.name === lane.requestedName ? null : created.name,
-                };
+                return createdLane(lane, created);
             } catch (error) {
                 if (isSeatLimitError(error)) {
                     // The plan is out of seats. This lane and every lane
@@ -279,8 +275,16 @@ export class RosterProvisioningService {
                     return { ...lane, outcome: 'failed', failureReason: 'nameUnavailable' };
                 }
                 if (error instanceof LaneFilledError) {
+                    // An attempt given up after its time can still go
+                    // through: its Agent then holds the lane, as a draft
+                    // in this workspace. It is this run's own, so it gets
+                    // its skills and starts like any created Agent.
+                    const madeBySlowAttempt =
+                        earlierAttemptTimedOut && isDraftInWorkspace(error.holder, scope);
+                    if (madeBySlowAttempt) return createdLane(lane, error.holder);
                     return filledLane(lane, scope, error.holder);
                 }
+                if (error instanceof AttemptTimeoutError) earlierAttemptTimedOut = true;
                 lastReason = error instanceof AttemptTimeoutError ? 'timedOut' : 'unknown';
                 this.logger.warn(
                     `Roster lane "${lane.laneKey}" attempt ${attempt} failed: ${describe(error)}`,
@@ -601,6 +605,28 @@ function isSeatLimitError(error: unknown): boolean {
     return error instanceof Error && error.name === 'SeatLimitExceededError';
 }
 
+function createdLane(
+    lane: RosterLaneResult,
+    created: { id: string; name: string },
+): RosterLaneResult {
+    return {
+        ...lane,
+        outcome: 'created',
+        agentId: created.id,
+        finalName: created.name === lane.requestedName ? null : created.name,
+    };
+}
+
+function isInWorkspace(holder: Agent, scope: OwnershipScope): boolean {
+    const holderOrganizationId = holder.organizationId ?? null;
+    return holderOrganizationId === (scope.organizationId ?? null);
+}
+
+function isDraftInWorkspace(holder: Agent, scope: OwnershipScope): boolean {
+    const isDraft = holder.status === AgentStatus.DRAFT;
+    return isDraft && isInWorkspace(holder, scope);
+}
+
 /**
  * The lane an Agent of the person already fills. Working in this workspace,
  * it is this lane's Agent: a run beside this one made it after the read of
@@ -613,15 +639,13 @@ function filledLane(
     holder: Agent,
 ): RosterLaneResult {
     const isArchived = holder.status === AgentStatus.ARCHIVED;
-    const holderOrganizationId = holder.organizationId ?? null;
-    const isInThisWorkspace = holderOrganizationId === (scope.organizationId ?? null);
-    if (isInThisWorkspace && !isArchived) {
+    if (isInWorkspace(holder, scope) && !isArchived) {
         return { ...lane, outcome: 'reused', agentId: holder.id };
     }
     const filledBy = {
         agentId: holder.id,
         name: holder.name,
-        organizationId: holderOrganizationId,
+        organizationId: holder.organizationId ?? null,
     };
     if (isArchived) {
         return { ...lane, outcome: 'failed', failureReason: 'filledByArchivedAgent', filledBy };
