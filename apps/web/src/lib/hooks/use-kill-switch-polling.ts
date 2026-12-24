@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import type { FleetKillSwitchState } from '@/lib/api/fleet';
 import { getFleetKillSwitchAction } from '@/app/actions/settings/fleet';
 
@@ -31,6 +32,8 @@ export function useKillSwitchPolling(
     initialState: FleetKillSwitchState | null = null,
     initialError: string | null = null,
 ): KillSwitchPollingResult {
+    const t = useTranslations('api.errors');
+    const noAnswer = t('noAnswer');
     const [state, setState] = useState<FleetKillSwitchState | null>(initialState);
     const [loading, setLoading] = useState(initialState === null && initialError === null);
     const [error, setError] = useState<string | null>(initialError);
@@ -51,12 +54,12 @@ export function useKillSwitchPolling(
                 setError(result.error);
             }
         } catch {
-            if (!cancelled.current) setError('Failed to read the stop flag');
+            if (!cancelled.current) setError(noAnswer);
         } finally {
             inFlight.current = false;
             if (!cancelled.current) setLoading(false);
         }
-    }, []);
+    }, [noAnswer]);
 
     useEffect(() => {
         cancelled.current = false;

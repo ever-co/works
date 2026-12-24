@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { kbAPI } from '@/lib/api/kb';
+import { slugFromName } from '@/lib/works/work-slug.shared';
 import type { ActionResult } from '@/app/actions/plugins';
 // Security (EW-718): route every caught error through the co-located pure
 // mapper so raw backend strings (internal paths, DB detail, upstream provider
@@ -90,17 +91,7 @@ export async function createKbDocumentAction(args: {
         // Canonical slug — keep aligned with spec §8 path shape so the
         // git mirror + embed pipeline pick up the new row exactly the
         // same way uploaded docs do.
-        const slug = trimmedTitle
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/^-+|-+$/g, '')
-            .slice(0, 96);
-        if (slug.length === 0) {
-            return {
-                success: false,
-                error: 'Title must contain at least one alphanumeric character',
-            };
-        }
+        const slug = slugFromName(trimmedTitle, 'document', 96);
         const path = `${docClass}/${slug}.md`;
 
         const created = await kbAPI.createDocument(workId, {

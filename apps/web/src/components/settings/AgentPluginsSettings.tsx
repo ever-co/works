@@ -97,7 +97,7 @@ function FindingList({ findings }: { findings: AgentPluginFinding[] }) {
                                 <span className="mx-1.5 text-muted-foreground">·</span>
                                 <span dir="auto">{finding.message}</span>
                                 {finding.subject ? (
-                                    <span className="ml-1.5 text-muted-foreground">
+                                    <span className="ms-1.5 text-muted-foreground">
                                         ({finding.subject})
                                     </span>
                                 ) : null}

@@ -2245,7 +2245,7 @@
                 "capHint": "Les exécutions qui démarrent une fois que les dépenses de cet agent ont atteint le plafond sont arrêtées jusqu'au début de la période suivante.",
                 "saveCap": "Enregistrer le plafond",
                 "removeCap": "Supprimer le plafond",
-                "capInvalid": "Saisissez un montant de 0 ou plus, par exemple 50.00.",
+                "capInvalid": "Saisissez un montant de 0 ou plus, par exemple 50,00.",
                 "capSaved": "Plafond de dépenses enregistré",
                 "capRemoved": "Plafond de dépenses supprimé",
                 "capSaveFailed": "Impossible d'enregistrer le plafond de dépenses. Réessayez.",
@@ -3084,7 +3084,10 @@
                 "openAgent": "Ouvrir cet Agent",
                 "extraRepos": "Également dans",
                 "extraReposUpdateError": "Échec de la mise à jour des dépôts supplémentaires",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Compte supprimé",
+                "deletedAgentAuthor": "Agent supprimé",
+                "postFailed": "Impossible d’envoyer le message. Réessayez."
             },
             "recurring": {
                 "section": "Calendrier récurrent",
@@ -3922,7 +3925,8 @@
                 "agent": "Agent",
                 "skill": "Compétence",
                 "task": "Tâche"
-            }
+            },
+            "notAvailable": "Vous ne pouvez pas encore partir de ce modèle."
         },
         "catalogPage": {
             "title": "Ce que vous pouvez faire",
@@ -5671,7 +5675,7 @@
                     "missionDefaultOutstandingCap": "Plafond par défaut d’Idées en attente par Mission (-1 = illimité)",
                     "maxAutoRetries": "Nombre max. de nouvelles tentatives (0–5)",
                     "backoffSeconds": "Délai d’attente initial (secondes, 10–3600)",
-                    "exponentialBackoffFactor": "Facteur du délai d’attente (1.0–4.0)",
+                    "exponentialBackoffFactor": "Facteur du délai d’attente (1,0–4,0)",
                     "accountWideCapEnabled": "Définir un plafond mensuel",
                     "accountWideMonthlyCap": "Plafond de dépenses mensuel (USD)",
                     "accountWideAllowOverage": "Autoriser le dépassement du plafond (avec avertissement)"
@@ -5706,7 +5710,8 @@
                     "goalQueued": "Plan de l'agent Work préparé",
                     "goalError": "Échec de la mise en file d'attente de la demande de build",
                     "goalCanceled": "Demande de build de l'agent Work annulée",
-                    "cancelError": "Échec de l'annulation de la demande de build"
+                    "cancelError": "Échec de l'annulation de la demande de build",
+                    "numberNeeded": "{field} : saisissez une valeur entre {min} et {max}"
                 },
                 "statuses": {
                     "pending": "En attente",
@@ -5736,7 +5741,8 @@
                     "tasks": "Tâches",
                     "taskChat": "Fils de discussion des tâches",
                     "taskChatNote": "Les fils de discussion peuvent beaucoup alourdir le contenu. Activez-les uniquement si vous en avez besoin.",
-                    "knowledgeBaseNote": "Les documents de la base de connaissances ne font pas partie de l'export."
+                    "knowledgeBaseNote": "Les documents de la base de connaissances ne font pas partie de l'export.",
+                    "knowledgeBaseSyncNote": "Les documents de la base de connaissances ne font pas partie de la synchronisation."
                 },
                 "exportButton": "Exporter les données",
                 "exporting": "Exportation…",
@@ -5761,6 +5767,8 @@
                     "agents": "Agents",
                     "skills": "Compétences",
                     "tasks": "Tâches",
+                    "willBeSkipped": "{count} à ignorer",
+                    "skippedReason": "Un Agent ou une Compétence est ignoré quand votre compte utilise déjà son nom court. Une Compétence qui n’appartenait qu’à une partie du compte, par exemple un Work, est aussi ignorée.",
                     "version": "Version du format",
                     "missingPlugins": "Ces plugins ne sont pas installés et seront ignorés",
                     "conflicts": "Conflits de slug",
@@ -5776,6 +5784,7 @@
                     "importSuccess": "Données importées avec succès",
                     "importFailed": "Importation terminée avec des erreurs",
                     "importError": "Échec de l’importation des données",
+                    "applyUnanswered": "Le serveur n’a pas répondu. L’importation est peut-être encore en cours : vérifiez vos Works et vos tâches avant d’importer ce fichier à nouveau.",
                     "cancel": "Annuler",
                     "done": "Terminé",
                     "validationErrors": "Erreurs de validation",
@@ -6392,6 +6401,25 @@
                     "confirmed": "Paiement confirmé. Merci.",
                     "settling": "Paiement reçu. Il est encore en cours de traitement ; cette page l'affichera sous peu.",
                     "licenceBody": "Votre licence commerciale {name} est enregistrée pour ce paiement. Elle s'applique au déploiement que vous gérez vous-même ; votre forfait et vos crédits sur ce service hébergé restent inchangés."
+                },
+                "refusals": {
+                    "paidPlan": "Les forfaits payants s'activent via la facturation et vous ne pouvez pas vous les attribuer.",
+                    "changesOff": "Le changement de forfait n'est pas disponible sur cette installation.",
+                    "planNotFound": "Forfait introuvable.",
+                    "cardPaymentsOff": "Les paiements par carte ne sont pas encore activés sur cette installation.",
+                    "packGone": "Ce pack de crédits n'est plus disponible.",
+                    "planNotForSale": "Ce forfait n'est pas disponible à l'achat.",
+                    "rechargeNeedsCard": "Ajoutez un moyen de paiement avant d'activer la recharge automatique.",
+                    "rechargeInvalid": "Ces réglages de recharge automatique ne sont pas valides.",
+                    "paygNeedsCard": "Ajoutez un moyen de paiement avant d'activer la facturation à l'usage.",
+                    "capOutOfRange": "Ce plafond mensuel est en dehors de la plage autorisée.",
+                    "seatsInUse": "Ce nombre de sièges est inférieur à celui que vous utilisez déjà.",
+                    "seatsNotSold": "Ce forfait ne propose pas de sièges supplémentaires.",
+                    "nothingToCancel": "Aucun abonnement actif à résilier.",
+                    "alreadyEnded": "Cet abonnement est déjà terminé.",
+                    "noBillingAccount": "Il n'y a pas encore de compte de facturation à gérer.",
+                    "methodGone": "Ce moyen de paiement n'est plus disponible.",
+                    "lastMethod": "Ajoutez un autre moyen de paiement avant de retirer le dernier d'un forfait payant."
                 }
             },
             "usage": {
@@ -6677,7 +6705,7 @@
                     "todaySpend": "Dépenses du jour ({day} UTC)",
                     "trippedOn": "Dernier déclenchement",
                     "inputLabel": "Plafond quotidien pour toute la Fleet (USD)",
-                    "inputPlaceholder": "ex. 25.00, laisser vide pour aucun plafond",
+                    "inputPlaceholder": "ex. 25,00, laisser vide pour aucun plafond",
                     "hint": "Centimes entiers, {max} par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
                     "save": "Enregistrer",
                     "clear": "Effacer",
@@ -7892,7 +7920,16 @@
                 "warningsTitle": "Terminé avec des avertissements",
                 "viewDetails": "Voir les détails de génération",
                 "syncErrorLabel": "Erreur de synchronisation",
-                "syncErrorTitle": "Échec de la synchronisation de la configuration"
+                "syncErrorTitle": "Échec de la synchronisation de la configuration",
+                "actions": {
+                    "configureAi": "Configurer le fournisseur d’IA",
+                    "connectGithub": "Connecter GitHub",
+                    "updateGit": "Modifier les paramètres Git",
+                    "viewBudgets": "Voir l’utilisation et les budgets",
+                    "openPlugins": "Aller aux plugins"
+                },
+                "copy": "Copier l’erreur",
+                "copied": "Copié !"
             }
         },
         "workList": {
@@ -8454,7 +8491,8 @@
                     "article": "Article",
                     "extendedAnalysis": "Analyse étendue",
                     "sources": "Sources"
-                }
+                },
+                "notAWebAddress": "Ce n'est pas une adresse web, elle ne s'ouvre donc pas."
             },
             "history": {
                 "title": "Historique des générations",
@@ -9046,6 +9084,14 @@
                         "rowErrors": "Erreurs par ligne",
                         "rowError": "<strong>Ligne {row} :</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exporter",
+                    "exporting": "Exportation…",
+                    "downloadingCsv": "Téléchargement du CSV…",
+                    "downloadingExcel": "Téléchargement du fichier Excel…",
+                    "failed": "Échec de l’exportation",
+                    "failedWith": "Échec de l’exportation : {reason}"
                 }
             },
             "generator": {
@@ -9581,7 +9627,7 @@
                         "removeButton": "Supprimer",
                         "rowSpend": "Dépensé {spent} de {cap} ({percent} %)",
                         "overageSuffix": " · dépassement autorisé",
-                        "errorPositive": "Entrez une valeur de plafond positive (par ex. 50.00).",
+                        "errorPositive": "Entrez une valeur de plafond positive (par ex. 50,00).",
                         "createSuccess": "Création du plafond global réussie",
                         "createError": "Échec de la création du plafond global",
                         "updateSuccess": "Mise à jour du plafond global réussie",
@@ -10248,7 +10294,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Chargement du statut de déploiement...",
-                    "openWebsite": "Ouvrir le site web"
+                    "openWebsite": "Ouvrir le site web",
+                    "states": {
+                        "initializing": {
+                            "title": "Préparation du déploiement",
+                            "message": "Préparation de l’environnement de déploiement."
+                        },
+                        "queued": {
+                            "title": "En file d'attente",
+                            "message": "En attente du démarrage du workflow de déploiement."
+                        },
+                        "building": {
+                            "title": "Construction en cours",
+                            "message": "Construction de l’image du conteneur et envoi vers le registre."
+                        },
+                        "ready": {
+                            "title": "Déploiement réussi",
+                            "message": "Votre site web est en ligne."
+                        },
+                        "error": {
+                            "title": "Échec du déploiement",
+                            "message": "Le workflow de déploiement s’est terminé par une erreur. Consultez les journaux GitHub Actions du dépôt du site web pour en savoir plus."
+                        },
+                        "canceled": {
+                            "title": "Déploiement annulé",
+                            "message": "Le déploiement a été annulé."
+                        },
+                        "timeout": {
+                            "title": "Délai de déploiement dépassé",
+                            "message": "Le déploiement a pris trop de temps. Le cluster est peut-être encore en train de le terminer."
+                        },
+                        "unknown": {
+                            "title": "Statut inconnu",
+                            "message": "Aucun déploiement récent pour le moment."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Aucun fournisseur de déploiement",
@@ -10864,7 +10944,9 @@
                         "deleteConfirmInstruction": "Saisissez « {name} » pour confirmer. Cette action est irréversible.",
                         "deleteConfirmInput": "Nom du document",
                         "deleteCancel": "Annuler",
-                        "deleteConfirm": "Supprimer"
+                        "deleteConfirm": "Supprimer",
+                        "duplicateFailed": "Impossible de dupliquer le document. Réessayez.",
+                        "copyFailed": "Impossible de copier dans le presse-papiers"
                     },
                     "search": {
                         "placeholder": "Rechercher dans les documents de la base de connaissances…",
@@ -12122,7 +12204,8 @@
                 "ideaCreated": "Idée ajoutée",
                 "agentDraft": "Ouverture de la configuration de l'Agent — terminez pour créer.",
                 "taskDraft": "Ouverture de la configuration de la Tâche — terminez pour créer.",
-                "submitError": "La création n’a pas abouti. Veuillez réessayer."
+                "submitError": "La création n’a pas abouti. Veuillez réessayer.",
+                "attachmentsNotLinked": "{count, plural, one {# pièce jointe n’a pas pu être liée à la mission. Elle reste enregistrée dans vos fichiers importés.} many {# de pièces jointes n’ont pas pu être liées à la mission. Elles restent enregistrées dans vos fichiers importés.} other {# pièces jointes n’ont pas pu être liées à la mission. Elles restent enregistrées dans vos fichiers importés.}}"
             },
             "cards": {
                 "ai": {
@@ -12579,7 +12662,8 @@
                     "showingOrgRepos": "Affichage des dépôts pour {org}",
                     "errors": {
                         "fetchFailed": "Échec du chargement des dépôts"
-                    }
+                    },
+                    "noDescription": "Aucune description"
                 },
                 "chooseMode": {
                     "title": "Choisir la méthode d'import",
@@ -12649,6 +12733,7 @@
                 "objectiveLabel": "But",
                 "objectivePlaceholder": "Obtenir 25 démos qualifiées avec des équipes d’ingénierie de plateforme",
                 "targetLabel": "Cible (facultatif)",
+                "targetInvalid": "Saisissez un nombre entier supérieur ou égal à 1, ou laissez le champ vide.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "démos",
                 "channelsLabel": "Canaux (facultatif)",
@@ -13997,6 +14082,7 @@
             "confirmDisable": "Confirmer la désactivation",
             "cancel": "Annuler",
             "missingRequiredFields": "Champs obligatoires manquants : {fields}",
+            "invalidNumbers": "Saisissez un nombre valide : {fields}",
             "saveError": "Échec de l'enregistrement des paramètres. Veuillez réessayer.",
             "enableFirstToSave": "Activez d'abord ce plugin, puis enregistrez ses paramètres.",
             "goToPluginSettings": "Aller aux paramètres du plugin",
@@ -14113,6 +14199,13 @@
                     "lastFired": "dernier déclenchement : {date}",
                     "delete": "Supprimer le déclencheur {name}"
                 }
+            },
+            "clusterSource": {
+                "shared": "Cluster partagé d'Ever Works pour les clients",
+                "internal": "Cluster interne d'Ever Works (réservé aux administrateurs)",
+                "internalHint": "Le dépôt du site web doit se trouver dans l'organisation ever-works sur GitHub.",
+                "own": "Personnel : collez votre propre kubeconfig",
+                "ownHint": "Collez votre propre kubeconfig ci-dessous."
             }
         },
         "templates": {
@@ -15758,6 +15851,8 @@
             "forbidden": "Interdit : Vous n'avez pas la permission d'effectuer cette action.",
             "serverError": "Erreur serveur : {message}",
             "unexpected": "Une erreur serveur inattendue s'est produite.",
+            "noAnswer": "Le serveur n'a pas répondu. Réessayez dans un instant.",
+            "noAnswerToChange": "Le serveur n'a pas répondu. Vérifiez si votre modification est là avant de réessayer.",
             "apiError": "Erreur API : {status} {statusText}",
             "loginFailed": "Échec de la connexion",
             "registerFailed": "Échec de l'inscription",
@@ -15930,7 +16025,13 @@
             "increment": "Incrémenter",
             "decrement": "Décrémenter",
             "yes": "Oui",
-            "no": "Non"
+            "no": "Non",
+            "listLoadFailed": "Impossible de charger cette liste. Réessayez.",
+            "noMatches": "Aucun résultat pour « {query} »",
+            "nothingToChoose": "Aucun choix disponible",
+            "customValue": "Saisir une valeur personnalisée…",
+            "setValue": "Appliquer",
+            "whichNumber": "Quel nombre voulez-vous dire ?"
         },
         "theme": {
             "toggle": "Basculer le thème",
@@ -15942,7 +16043,7 @@
             "public": "Public"
         },
         "footer": {
-            "build": "Construction",
+            "build": "Build",
             "web": "Web",
             "api": "API",
             "about": "À propos",
@@ -16056,7 +16157,8 @@
                 "reading": "Lecture du fichier…",
                 "truncated": "Seuls les {size} premiers de ce fichier sont affichés.",
                 "unreadable": "Impossible de lire ce fichier."
-            }
+            },
+            "dropHint": "Déposez des fichiers ou un dossier pour les joindre"
         },
         "uploadErrors": {
             "aborted": "Envoi annulé",
@@ -16583,6 +16685,7 @@
             "organizationHint": "Tous les membres de l'organisation.",
             "saving": "Enregistrement…",
             "error": "Impossible de modifier la visibilité.",
+            "loading": "Chargement de la visibilité…",
             "loadError": "Impossible de charger la visibilité."
         },
         "teams": {
@@ -17277,6 +17380,88 @@
                     "powerOff": "Éteindre…",
                     "destroy": "Détruire…",
                     "remove": "Retirer…"
+                },
+                "messages": {
+                    "diskFull": "Disque plein à {percent} · {free} libres",
+                    "diskFullStops": "Disque plein à {percent} · {free} libres, le nœud s’arrête à {floor}",
+                    "diskLeft": "Il reste {free} sur le disque",
+                    "diskLeftStops": "Il reste {free} sur le disque, le nœud s’arrête à {floor}",
+                    "diskCriticalNext": "Sous son seuil minimal, le nœud refuse tout nouveau travail. Libérez de l’espace sur le volume des espaces de travail.",
+                    "diskLowNext": "Moins d’un dixième du volume des espaces de travail est libre.",
+                    "quarantinedNext": "Sur {name}, vérifiez qu’aucun ancien job n’y tourne encore, puis lancez : {command}",
+                    "upgradeRequired": "Utilise ever-works-node {version} ; ce déploiement nécessite la version {minVersion} ou une plus récente. Il ne prend aucun travail avant la mise à jour.",
+                    "upgradeRequiredUnknown": "Utilise une version d’ever-works-node plus ancienne que celle que nécessite ce déploiement. Il ne prend aucun travail avant la mise à jour.",
+                    "upgradeNext": "Sur {name}, lancez {command}, puis redémarrez le service du nœud.",
+                    "healthOnly": "Signale seulement son état. Lancez-le avec {flags} pour en faire plus.",
+                    "healthOnlyNext": "Par exemple, sur {name}, lancez : {command}",
+                    "helperChanged": "Son utilitaire d’écran a changé depuis son approbation",
+                    "helperChangedNext": "Rien ne démarre avant une nouvelle approbation. Sur {name}, lancez : {command}",
+                    "helperReducedTrust": "Son utilitaire d’écran fonctionne avec une confiance réduite",
+                    "helperReducedTrustNext": "Il est admis par son hash, pas par une signature.",
+                    "runsFailed": "{count, plural, one {La dernière exécution d’agent a échoué} other {Les # dernières exécutions d’agent ont échoué}}",
+                    "runsFailedAtLeast": "{count, plural, one {Au moins la dernière exécution d’agent a échoué} other {Au moins les # dernières exécutions d’agent ont échoué}}",
+                    "runsFailedNext": "L’ordinateur n’a pas pu terminer la dernière. Le message se trouve dans l’historique de ses jobs.",
+                    "runsFailedCause": "La dernière n’a pas pu démarrer : {cause}. Le message complet se trouve dans l’historique des jobs de l’ordinateur.",
+                    "runCauses": {
+                        "diskFull": "le disque de l’ordinateur est plein",
+                        "network": "le réseau a lâché pendant la récupération du dépôt",
+                        "authRefused": "le dépôt a refusé les identifiants",
+                        "refNotFound": "la branche ou la référence à récupérer n’existe pas",
+                        "timeout": "la récupération du dépôt a pris trop de temps",
+                        "repositoryCacheCorrupt": "le cache des dépôts de l’ordinateur est endommagé ou verrouillé",
+                        "permissionDenied": "l’ordinateur a refusé l’écriture dans le dossier de travail"
+                    },
+                    "agentNotReady": "Ne peut exécuter aucun agent : {causes}",
+                    "agentCauses": {
+                        "notInstalled": "{count, plural, one {{names} n’est pas installé} other {{names} ne sont pas installés}}",
+                        "sessionExpired": "{count, plural, one {{names} est déconnecté (session expirée)} other {{names} sont déconnectés (session expirée)}}",
+                        "signedOut": "{count, plural, one {{names} est déconnecté} other {{names} sont déconnectés}}",
+                        "accessDenied": "{count, plural, one {{names} n’a pas accès (accès refusé)} other {{names} n’ont pas accès (accès refusé)}}",
+                        "limitReached": "{count, plural, one {{names} a atteint sa limite d’utilisation} other {{names} ont atteint leur limite d’utilisation}}",
+                        "tooOld": "{count, plural, one {{names} est trop ancien pour ce nœud} other {{names} sont trop anciens pour ce nœud}}",
+                        "unsupported": "{count, plural, one {{names} n’est pas pris en charge par cette version du nœud} other {{names} ne sont pas pris en charge par cette version du nœud}}",
+                        "none": "aucune CLI d’agent n’est installée",
+                        "together": "{first} ; {next}"
+                    },
+                    "agentNext": {
+                        "install": "Installez une CLI d’agent sur cet ordinateur ; d’ici là, il ne prend aucune tâche d’agent.",
+                        "signIn": "Reconnectez une CLI d’agent sur cet ordinateur, ou installez-en une ; d’ici là, il ne prend aucune tâche d’agent.",
+                        "open": "Ouvrez cet ordinateur pour voir ce qu’il manque à chaque CLI d’agent ; d’ici là, il ne prend aucune tâche d’agent."
+                    },
+                    "waitingAgent": "L’agent {agent} vous attend",
+                    "waitingProvider": "{provider} vous attend",
+                    "waitingSession": "Une session vous attend",
+                    "waitingAsks": "{waiting} · « {prompt} »",
+                    "sessionsEnded": "{count, plural, one {Redémarré, # session terminée sans résultat} other {Redémarré, # sessions terminées sans résultat}}",
+                    "sessionsEndedNext": "Leurs derniers écrans sont conservés dans l’onglet « {tab} » de l’ordinateur.",
+                    "scheduleMissed": "La planification « {schedule} » n’a pas été exécutée : l’ordinateur est resté en veille au-delà du délai de grâce",
+                    "scheduleMissedUnnamed": "Une planification n’a pas été exécutée : l’ordinateur est resté en veille au-delà du délai de grâce",
+                    "scheduleFailed": "{count, plural, one {La planification « {schedule} » a échoué # fois} other {La planification « {schedule} » a échoué # fois de suite}}",
+                    "scheduleFailedUnnamed": "{count, plural, one {Une planification a échoué # fois} other {Une planification a échoué # fois de suite}}",
+                    "schedulePausedNext": "{count, plural, one {Mise en pause après # échec. Corrigez-le, puis reprenez-la.} other {Mise en pause après # échecs consécutifs. Corrigez-les, puis reprenez-la.}}",
+                    "scheduleAsleepNext": "Installez le nœud comme service pour qu’elle s’exécute même capot fermé.",
+                    "schedulePausesNext": "{count, plural, one {Elle se met en pause d’elle-même après # échec.} other {Elle se met en pause d’elle-même après # échecs consécutifs.}}",
+                    "machineUnclaimed": "Machine non rattachée chez {provider}, avec l’étiquette ever-works",
+                    "machineUnclaimedNext": "Elle porte les étiquettes de cette instance d’Ever Works, mais aucun ordinateur ici ne l’a créée. Détruisez-la, ou vérifiez-la chez {provider}.",
+                    "machineUnclaimedBills": "Elle porte les étiquettes de cette instance d’Ever Works, mais aucun ordinateur ici ne l’a créée, et elle coûte environ {rate}/heure. Détruisez-la pour arrêter la facturation, ou vérifiez-la chez {provider}.",
+                    "machineGone": "N’existe plus chez {provider}",
+                    "machineGoneNext": "Plus rien n’est facturé. Retirez-le de Fleet quand vous n’aurez plus besoin de son historique.",
+                    "machineNotCreated": "N’a pas pu être créé",
+                    "machineRefusedNext": "{provider} a refusé la création. Rien n’est facturé ; retirez-le et réessayez.",
+                    "machinePoweredOff": "Éteint après {duration} d’inactivité",
+                    "machinePoweredOffBills": "Éteint après {duration} d’inactivité, toujours facturé",
+                    "machinePoweredOffNext": "Rallumez-le quand vous en aurez de nouveau besoin.",
+                    "machinePoweredOffBillsNext": "{provider} facture cette taille même éteinte ({rate}/heure). Détruisez la machine pour arrêter la facturation, ou rallumez-la quand vous en aurez besoin.",
+                    "machineIdle": "Inactif depuis {duration}",
+                    "machineIdleCost": "Inactif depuis {duration} · {cost} pendant ce temps",
+                    "machineIdleNext": "Depuis, aucune session ne travaille, aucun job ne tourne et le processeur reste sous {percent} ; il coûte {rate}/heure. Éteignez-le, ou laissez-le tourner depuis sa page.",
+                    "machineNotEnrolled": "Ne s’est jamais connecté et coûte {rate}/heure",
+                    "machineNotEnrolledNext": "Créé il y a {duration} chez {provider}. Détruisez-le pour arrêter la facturation, puis créez-le à nouveau.",
+                    "jobWithoutRunner": "{repository} : aucun runner ne peut prendre « {job} »",
+                    "jobWithoutRunnerRun": "{repository}, exécution {run} du workflow : aucun runner ne peut prendre « {job} »",
+                    "jobNotTaken": "aucun runner ne l’a pris",
+                    "runnerStopped": "Le runner {runner} s’est arrêté",
+                    "runnerStoppedNext": "Le runner de {target} est hors ligne depuis {duration}"
                 }
             },
             "computers": {

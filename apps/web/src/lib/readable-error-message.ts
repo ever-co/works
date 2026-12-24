@@ -1,3 +1,5 @@
+import { isLostConnection } from './no-answer-error';
+
 /**
  * React's own texts for an error thrown in a server action, as a production build hands it to the
  * page: the browser gets the minified one, a server render the full one. Neither says anything
@@ -43,5 +45,6 @@ export function readableErrorMessage(error: unknown, fallback: string): string {
     if (!(error instanceof Error)) return fallback;
     if (error.message.trim() === '') return fallback;
     if (isHiddenServerError(error)) return fallback;
+    if (isLostConnection(error)) return fallback;
     return error.message;
 }

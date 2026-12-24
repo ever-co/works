@@ -221,14 +221,20 @@ describe('DefaultInboundEmailDispatcher', () => {
             ]);
             await svc.dispatch({
                 ...basePayload,
+                providerMessageId: '<pm\u0000@example.com>',
                 messageIdHeader: 'own\u0000@example.com',
                 inReplyTo: 'parent\u0000@example.com',
                 references: ['first\u0000@example.com'],
             });
+            expect(messages.findByProviderMessageId).toHaveBeenCalledWith(
+                basePayload.pluginId,
+                '<pm\ufffd@example.com>',
+            );
             expect(messages.findByMessageIdHeaders).toHaveBeenCalledWith('u1', [
                 'own\ufffd@example.com',
             ]);
             expect(messages.save.mock.calls[0][0]).toMatchObject({
+                providerMessageId: '<pm\ufffd@example.com>',
                 messageIdHeader: 'own\ufffd@example.com',
                 inReplyTo: 'parent\ufffd@example.com',
                 references: ['first\ufffd@example.com'],

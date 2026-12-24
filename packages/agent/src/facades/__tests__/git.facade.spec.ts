@@ -1738,6 +1738,37 @@ describe('GitFacadeService', () => {
         });
     });
 
+    describe('resolveRef', () => {
+        it('answers what the plugin resolves the ref to', async () => {
+            const gitPlugin = createMockGitPlugin('github', 'GitHub');
+            gitPlugin.resolveRef = jest.fn().mockResolvedValue('abc123');
+            const registered = createRegisteredPlugin(gitPlugin, {
+                capabilities: [PLUGIN_CAPABILITIES.GIT_PROVIDER],
+            });
+            registry.get.mockReturnValue(registered);
+            registry.getByCapability.mockReturnValue([registered]);
+
+            const sha = await service.resolveRef('github', '/tmp/checkout', 'refs/heads/main');
+
+            expect(sha).toBe('abc123');
+            expect(gitPlugin.resolveRef).toHaveBeenCalledWith('/tmp/checkout', 'refs/heads/main');
+        });
+
+        it('answers null when the plugin cannot resolve refs', async () => {
+            const gitPlugin = createMockGitPlugin('github', 'GitHub');
+            gitPlugin.resolveRef = undefined;
+            const registered = createRegisteredPlugin(gitPlugin, {
+                capabilities: [PLUGIN_CAPABILITIES.GIT_PROVIDER],
+            });
+            registry.get.mockReturnValue(registered);
+            registry.getByCapability.mockReturnValue([registered]);
+
+            await expect(
+                service.resolveRef('github', '/tmp/checkout', 'refs/heads/main'),
+            ).resolves.toBeNull();
+        });
+    });
+
     describe('createBranch', () => {
         it('should call plugin.createBranch when supported', async () => {
             const gitPlugin = createMockGitPlugin('github', 'GitHub');

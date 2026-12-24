@@ -1,4 +1,9 @@
-import { TASK_LOSS_LINE_LIMIT, taskLossLines, taskPartsLeftBehind } from './imported-task-losses';
+import {
+    NOTHING_RESTORED,
+    TASK_LOSS_LINE_LIMIT,
+    taskLossLines,
+    taskPartsLeftBehind,
+} from './imported-task-losses';
 import type { ExportedTask } from './agents-skills-tasks-types';
 
 function exportedTask(overrides: Partial<ExportedTask> = {}): ExportedTask {
@@ -35,6 +40,9 @@ const comment = (body: string) => ({
     body,
     createdAt: '2026-12-02T09:00:00.000Z',
 });
+
+const chatOf = (count: number) =>
+    Array.from({ length: count }, (_, index) => comment(`Note ${index + 1}`));
 
 describe('what an imported Task leaves behind', () => {
     it('names nothing for a backlog Task with no chat, people, links or schedule', () => {
@@ -89,6 +97,67 @@ describe('what an imported Task leaves behind', () => {
         });
 
         expect(taskPartsLeftBehind(task)).toEqual([]);
+    });
+
+    it('names only what the import did not give back', () => {
+        const task = exportedTask({
+            status: 'done',
+            chat: chatOf(5),
+            assignees: [
+                { type: 'agent', identifier: 'a-old-1' },
+                { type: 'user', identifier: 'u-old-2' },
+            ],
+            parentTaskSlug: 'T-4',
+            workSourceId: 'w-old-1',
+        });
+
+        expect(
+            taskPartsLeftBehind(task, {
+                status: true,
+                chatMessages: 3,
+                assignees: 1,
+                parent: true,
+                extraRepos: 0,
+            }),
+        ).toEqual(['2 of its 5 chat messages', '1 of its 2 assignees', 'its Work']);
+    });
+
+    it('counts the older chat messages the export left out of the file', () => {
+        const task = exportedTask({ chat: chatOf(500), chatMessagesLeftOut: 242 });
+        const restored = { ...NOTHING_RESTORED, chatMessages: 500 };
+
+        expect(taskPartsLeftBehind(task, restored)).toEqual(['242 of its 742 chat messages']);
+        expect(taskPartsLeftBehind(exportedTask({ chatMessagesLeftOut: 3 }))).toEqual([
+            'its 3 chat messages',
+        ]);
+    });
+
+    it('names the extra repositories the account has no connection for', () => {
+        const repo = (repoConnectionId: string) => ({ repoConnectionId, mountDir: null });
+        const one = exportedTask({ extraRepos: [repo('c-docs')] });
+        const three = exportedTask({ extraRepos: [repo('c-docs'), repo('c-site'), repo('c-api')] });
+
+        expect(taskPartsLeftBehind(one)).toEqual(['its extra repository']);
+        expect(taskPartsLeftBehind(three)).toEqual(['its 3 extra repositories']);
+        expect(taskPartsLeftBehind(three, { ...NOTHING_RESTORED, extraRepos: 2 })).toEqual([
+            '1 of its 3 extra repositories',
+        ]);
+        expect(taskPartsLeftBehind(three, { ...NOTHING_RESTORED, extraRepos: 3 })).toEqual([]);
+        expect(taskPartsLeftBehind(exportedTask({ extraRepos: null }))).toEqual([]);
+    });
+
+    it('reads a left-out count that is not a whole number above zero as none', () => {
+        for (const chatMessagesLeftOut of [-4, 2.5, Number.NaN, '7' as unknown as number]) {
+            expect(taskPartsLeftBehind(exportedTask({ chatMessagesLeftOut }))).toEqual([]);
+        }
+    });
+
+    it('names nothing for a Task the import gave back whole', () => {
+        const task = exportedTask({ status: 'cancelled', chat: chatOf(2), parentTaskSlug: 'T-4' });
+        const restored = { ...NOTHING_RESTORED, status: true, chatMessages: 2, parent: true };
+
+        expect(taskPartsLeftBehind(task, restored)).toEqual([]);
+        expect(taskLossLines([{ task, importedSlug: 'T-9', restored }])).toEqual([]);
     });
 
     it('says what a Task lost and the number it has now, its status included', () => {

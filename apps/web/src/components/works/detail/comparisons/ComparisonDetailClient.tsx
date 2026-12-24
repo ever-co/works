@@ -169,8 +169,8 @@ export function ComparisonDetailClient({
             >
                 {/* Ambient blobs */}
                 <div className="pointer-events-none absolute inset-0">
-                    <div className="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-sky-500/10 blur-3xl dark:bg-sky-500/15" />
-                    <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl dark:bg-violet-500/15" />
+                    <div className="absolute -start-16 -top-16 h-48 w-48 rounded-full bg-sky-500/10 blur-3xl dark:bg-sky-500/15" />
+                    <div className="absolute -bottom-16 -end-16 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl dark:bg-violet-500/15" />
                 </div>
 
                 <div className="relative px-6 py-7 sm:px-8">
@@ -328,7 +328,7 @@ export function ComparisonDetailClient({
                 }`}
                 style={{ transitionDelay: `${150 + dimCount * 55 + 60}ms` }}
             >
-                <div className="pointer-events-none absolute right-0 top-0 h-24 w-24 translate-x-1/3 -translate-y-1/3 rounded-full bg-amber-400/20 blur-2xl dark:bg-amber-400/10" />
+                <div className="pointer-events-none absolute end-0 top-0 h-24 w-24 translate-x-1/3 rtl:-translate-x-1/3 -translate-y-1/3 rounded-full bg-amber-400/20 blur-2xl dark:bg-amber-400/10" />
                 <div className="relative">
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                         <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400 opacity-70">
@@ -415,14 +415,14 @@ export function ComparisonDetailClient({
                                         ) : (
                                             <span
                                                 className="break-all text-text-secondary dark:text-text-secondary-dark line-through"
-                                                title="Unsafe URL scheme (blocked by L-10 allow-list)"
+                                                title={t('notAWebAddress')}
                                             >
                                                 {source.url}
                                             </span>
                                         );
                                     })()}
                                     {source.note && (
-                                        <span className="ml-1 text-text-secondary dark:text-text-secondary-dark opacity-60">
+                                        <span className="ms-1 text-text-secondary dark:text-text-secondary-dark opacity-60">
                                             ({source.note})
                                         </span>
                                     )}

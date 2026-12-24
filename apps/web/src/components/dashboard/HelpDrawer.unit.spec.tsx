@@ -71,6 +71,14 @@ describe('HelpDrawer — the Manual tab (AW-25) beside the existing four', () =>
         );
     });
 
+    it('fits a phone in a language with long tab names', () => {
+        render(<HelpDrawer open onClose={vi.fn()} />);
+        const panel = screen.getByRole('dialog').querySelector('.w-screen');
+
+        expect(panel).toHaveClass('min-w-0');
+        expect(screen.getByRole('tablist')).toHaveClass('overflow-x-auto');
+    });
+
     it('keeps every existing tab rendering its own content', () => {
         render(<HelpDrawer open onClose={vi.fn()} onboarding={onboarding} />);
         fireEvent.click(screen.getByRole('tab', { name: 'dashboard.header.help.tabs.tips' }));

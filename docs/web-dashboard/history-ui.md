@@ -116,16 +116,17 @@ interface HistoryTableProps {
 **Formatting Utilities**:
 
 ```typescript
-// Duration: seconds -> human-readable
-formatDuration(3661); // "1h 1m"
-formatDuration(125); // "2m 5s"
-formatDuration(45); // "45s"
-formatDuration(0); // "\u2014" (em dash)
+// Duration: seconds -> human-readable, with unitText from useDurationUnitText()
+formatDuration(3661, unitText); // "1h 1m"
+formatDuration(125, unitText); // "2m 5s", in German "2 Min. 5 Sek."
+formatDuration(45, unitText); // "45s"
+formatDuration(0, unitText); // "\u2014" (em dash)
 
-// Tokens: number -> compact notation
-formatTokens(1500000); // "1.5M"
-formatTokens(45000); // "45.0K"
-formatTokens(500); // "500"
+// Tokens: number -> compact notation of the page language
+formatTokens(1500000, 'en'); // "1.5M"
+formatTokens(45000, 'en'); // "45.0K"
+formatTokens(500, 'en'); // "500"
+formatTokens(1500000, 'de'); // "1,5 Mio."
 
 // Cost: number -> USD format (currently hidden in UI)
 formatCost(0.0234); // "$0.0234"

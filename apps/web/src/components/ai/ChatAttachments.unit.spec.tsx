@@ -58,6 +58,7 @@ function Harness() {
         <>
             <ChatAttachButton onFiles={addFiles} />
             <ChatAttachmentChips items={items} onRemove={remove} />
+            <output data-testid="sent-names">{items.map((item) => item.ref?.name)}</output>
         </>
     );
 }
@@ -224,5 +225,23 @@ describe('the files of a message that could not go out', () => {
         const { result } = await sentImage();
         act(() => result.current.clear());
         expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:mock-preview');
+    });
+});
+
+describe('the name a file is sent with', () => {
+    it('is the name the person gave it', async () => {
+        render(<Harness />);
+        pick(imageFile('garden-plan.png'));
+        await waitFor(() =>
+            expect(screen.getByTestId('sent-names')).toHaveTextContent(/^garden-plan\.png$/),
+        );
+    });
+
+    it('is the name in the storage when the file has none', async () => {
+        render(<Harness />);
+        pick(imageFile(''));
+        await waitFor(() =>
+            expect(screen.getByTestId('sent-names')).toHaveTextContent(/^sha256-abc\.png$/),
+        );
     });
 });

@@ -110,7 +110,7 @@ export function RunsTable({
                                         {row.agentName ?? t('table.unknownAgent')}
                                     </span>
                                     {row.agentArchived && (
-                                        <span className="ml-1 text-[10px] text-text-muted">
+                                        <span className="ms-1 text-[10px] text-text-muted">
                                             ({t('table.archived')})
                                         </span>
                                     )}

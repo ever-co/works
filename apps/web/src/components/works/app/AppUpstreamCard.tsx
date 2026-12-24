@@ -446,7 +446,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                     }
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="ml-2 text-primary dark:text-gray-100 hover:underline"
+                                    className="ms-2 text-primary dark:text-gray-100 hover:underline"
                                 >
                                     #{state.readiness.setupPullRequestNumber ?? ''}
                                 </a>
@@ -457,7 +457,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                 data-testid="app-upstream-readiness-retry"
                                 onClick={onTryAgain}
                                 disabled={retrying}
-                                className="ml-2 font-medium text-primary dark:text-gray-100 underline hover:no-underline disabled:opacity-60"
+                                className="ms-2 font-medium text-primary dark:text-gray-100 underline hover:no-underline disabled:opacity-60"
                             >
                                 {t('readiness.tryAgain')}
                             </button>
@@ -476,7 +476,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                   })
                                 : t('notSyncedYet')}
                             {sync.nextRunAt && (
-                                <span className="ml-2">
+                                <span className="ms-2">
                                     {t('nextSync', {
                                         when: formatNextSync(sync.nextRunAt, locale),
                                     })}
@@ -492,7 +492,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                         href={safeHttpsUrl(result.pullRequestUrl) ?? undefined}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="ml-2 text-primary dark:text-gray-100 hover:underline"
+                                        className="ms-2 text-primary dark:text-gray-100 hover:underline"
                                     >
                                         #{sync.pullRequest.number}
                                     </a>
@@ -500,7 +500,7 @@ export function AppUpstreamCard({ workId, variant, initialState }: AppUpstreamCa
                                 {result.taskId && (
                                     <a
                                         href={ROUTES.DASHBOARD_TASK(result.taskId)}
-                                        className="ml-2 text-primary dark:text-gray-100 hover:underline"
+                                        className="ms-2 text-primary dark:text-gray-100 hover:underline"
                                     >
                                         {t('openTheTask')}
                                     </a>

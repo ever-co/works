@@ -16,7 +16,9 @@ The Ever Works web application uses Next.js App Router API routes for operations
 ```
 apps/web/src/app/api/
 ├── chat/
-│   └── route.ts                  # POST - Streaming AI chat responses
+│   ├── route.ts                  # POST - Streaming AI chat responses
+│   └── conversations/
+│       └── route.ts              # POST - Conversation of a new chat
 │
 ├── auth/
 │   ├── authorize/
@@ -57,6 +59,7 @@ This is the streaming endpoint consumed by `ChatProvider` (the `useChat` hook fr
     workId?: string;
     conversationId?: string;
     currentPageUrl?: string;
+    locale?: string; // language of the page, at most 16 characters
     attachmentIds?: string[]; // at most 20
 }
 ```
@@ -81,7 +84,7 @@ export async function POST(request: Request) {
 	}
 
 	const parsed = chatBodySchema.safeParse(await request.json());
-	const { messages, providerOverride, model, workId, conversationId, currentPageUrl } = parsed.data;
+	const { messages, providerOverride, model, workId, conversationId, currentPageUrl, locale } = parsed.data;
 	const result = await runAgent({
 		messages,
 		authToken: token,
@@ -89,7 +92,8 @@ export async function POST(request: Request) {
 		model,
 		workId,
 		conversationId,
-		currentPageUrl
+		currentPageUrl,
+		locale
 	});
 
 	return result.toUIMessageStreamResponse({ originalMessages: messages });

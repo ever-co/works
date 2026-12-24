@@ -391,6 +391,9 @@ export function GitHubSync() {
                             {tSections('taskChatNote')}
                         </p>
                     )}
+                    <p className="text-[11px] text-text-muted dark:text-text-muted-dark leading-relaxed">
+                        {tSections('knowledgeBaseSyncNote')}
+                    </p>
                 </fieldset>
             </div>
 

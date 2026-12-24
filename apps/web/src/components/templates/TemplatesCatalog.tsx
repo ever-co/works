@@ -293,13 +293,13 @@ function TemplateCard({
                     </div>
                 )}
                 {isDefault && (
-                    <span className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-black/50 text-white dark:text-white backdrop-blur-sm">
+                    <span className="absolute top-2 end-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-black/50 text-white dark:text-white backdrop-blur-sm">
                         <Star className="w-2.5 h-2.5 fill-current" />
                         {t('card.default')}
                     </span>
                 )}
                 {template.latestCustomization && (
-                    <div className="absolute top-2 left-2">
+                    <div className="absolute top-2 start-2">
                         <CustomizationStatusChip
                             summary={template.latestCustomization}
                             onClick={() => onViewStatus(template)}
@@ -995,8 +995,8 @@ export function TemplatesCatalog({
             </div>
 
             <div className="flex flex-col gap-3 mb-6">
-                <div className="flex flex-col @sm/main:flex-row gap-3">
-                    <div className="flex-1">
+                <div className="flex flex-wrap gap-3">
+                    <div className="min-w-60 flex-1">
                         <div className="relative">
                             <Search className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark" />
                             <Input
@@ -1008,7 +1008,7 @@ export function TemplatesCatalog({
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex max-w-full flex-wrap items-center gap-2 shrink-0">
                         <Button
                             variant="ghost"
                             size="sm"

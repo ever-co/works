@@ -4,6 +4,7 @@ import {
     fleetActionsRunnerCovers,
     type FleetActionsJobView,
     type FleetNodeView,
+    type JobWithoutRunnerReason,
     type NeedsALookItem,
 } from '@ever-works/contracts';
 import { config } from '../../config';
@@ -28,6 +29,21 @@ export function fleetActionsJobDiagnosisSentence(
             return `waiting for ${job.diagnosisDetail ?? 'a runner'}`;
         default:
             return 'no runner has taken it';
+    }
+}
+
+function jobWithoutRunnerReason(
+    job: Pick<FleetActionsJobView, 'diagnosis'>,
+): JobWithoutRunnerReason {
+    switch (job.diagnosis) {
+        case 'missing-label':
+        case 'wrong-scope':
+        case 'all-busy':
+            return job.diagnosis;
+        case 'offline-matching-runner':
+            return 'runner-offline';
+        default:
+            return 'not-taken';
     }
 }
 
@@ -57,6 +73,7 @@ export function jobUnassignableItems(
         const host =
             own.find((runner) => fleetActionsRunnerCovers(runner, job.repository)) ?? own[0];
         const run = job.runNumber ? ` #${job.runNumber}` : '';
+        const reason = jobWithoutRunnerReason(job);
         items.push({
             id: fleetActionsJobItemId(job.repository, job.jobId),
             nodeId: host.nodeId,
@@ -67,6 +84,18 @@ export function jobUnassignableItems(
                 200,
             ),
             detail: fleetActionsJobDiagnosisSentence(job).slice(0, 500),
+            message: {
+                code: 'job-without-runner',
+                facts: {
+                    repository: job.repository,
+                    job: job.name,
+                    run: job.runNumber || undefined,
+                    reason,
+                    subject:
+                        job.diagnosisDetail ??
+                        (reason === 'wrong-scope' ? job.repository : undefined),
+                },
+            },
             action: {
                 label: 'Cancel workflow run…',
                 route: `/fleet?actionsJob=${encodeURIComponent(`${job.repository}#${job.runId}`)}`,

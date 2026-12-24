@@ -5,7 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { BudgetSummaryCard } from '@/components/budgets/BudgetSummaryCard';
 import { FactRow } from '@/components/memory/FactRow';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
-import { localeMessages } from './locale-messages';
+import { localeMessages, localeNames, readLocaleBundle } from './locale-messages';
+import { writesDecimalsWithComma } from '@/lib/utils/typed-number';
 
 vi.mock('@/i18n/navigation', () => ({
     Link: () => null,
@@ -83,4 +84,37 @@ describe('the decimal sign of the page', () => {
     ])('is used for the tokens of a run in %s', (locale, tokens) => {
         expect(formatCompactTokens(12_400, locale)).toBe(tokens);
     });
+});
+
+/** Versions and model names, and the time of day, which Indonesian writes with a point. */
+const POINT_IS_NO_DECIMAL_SIGN = new Set([
+    'dashboard.about.product.license',
+    'dashboard.settings.environments.fields.pipPackagesHelper',
+    'dashboard.tasksPage.recurring.cronHint',
+    'dashboard.workDetail.generator.modelOverridePlaceholder',
+]);
+
+const DECIMAL_POINT = /(?<![\d.])\d+\.\d{1,2}(?![\d.])/;
+
+function textsOf(node: unknown, path = ''): [string, string][] {
+    if (typeof node === 'string') return [[path, node]];
+    return Object.entries(node as object).flatMap(([key, value]) => {
+        const ownPath = path === '' ? key : `${path}.${key}`;
+        return textsOf(value, ownPath);
+    });
+}
+
+describe('the examples in the texts', () => {
+    it.each(localeNames().filter(writesDecimalsWithComma))(
+        'have a decimal comma in %s',
+        (locale) => {
+            const withPoint = textsOf(readLocaleBundle(locale))
+                .filter(
+                    ([path, text]) =>
+                        DECIMAL_POINT.test(text) && !POINT_IS_NO_DECIMAL_SIGN.has(path),
+                )
+                .map(([path]) => path);
+            expect(withPoint).toEqual([]);
+        },
+    );
 });

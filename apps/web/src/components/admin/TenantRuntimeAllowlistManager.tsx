@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { AlertTriangle, Save, Eraser, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { jobRuntimeProviderLabel } from '@/components/settings/job-runtime-provider-labels';
 import type { TenantJobRuntimeProviderId } from '@/lib/api/tenant-job-runtime';
 import type { TenantRuntimeAllowlistResponse } from '@/lib/api/operator-tenant-runtime-allowlist';
 import {
@@ -47,20 +48,13 @@ const KNOWN_PROVIDERS: readonly TenantJobRuntimeProviderId[] = [
     'node',
 ] as const;
 
-const PROVIDER_LABELS: Record<TenantJobRuntimeProviderId, string> = {
-    trigger: 'Trigger.dev',
-    temporal: 'Temporal',
-    bullmq: 'BullMQ',
-    pgboss: 'pg-boss',
-    inngest: 'Inngest',
-    node: 'Fleet nodes',
-};
-
 export function TenantRuntimeAllowlistManager({
     tenantId,
     initial,
 }: TenantRuntimeAllowlistManagerProps) {
     const t = useTranslations('dashboard.adminTenantRuntimeAllowlist');
+    const tRuntime = useTranslations('dashboard.settings.jobRuntime');
+    const nodeProviderName = tRuntime('node.providerName');
     const [saved, setSaved] = useState<TenantRuntimeAllowlistResponse>(initial);
     const [draft, setDraft] = useState<Set<TenantJobRuntimeProviderId>>(
         () => new Set(initial.providerIds),
@@ -137,14 +131,16 @@ export function TenantRuntimeAllowlistManager({
     // on/off + saved-list empty/populated — so resolve it once here
     // rather than scattering ternaries through JSX.
     const gatingDisabled = !saved.perTenantGatingEnabled;
-    const savedList = saved.providerIds.map((id) => PROVIDER_LABELS[id] ?? id).join(', ');
+    const savedList = saved.providerIds
+        .map((id) => jobRuntimeProviderLabel(id, nodeProviderName))
+        .join(', ');
 
     return (
         <div className="space-y-8">
             {gatingDisabled ? (
                 <div className="flex items-start gap-2 p-3 bg-warning/10 border border-warning/20 rounded-lg">
                     <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
-                    <p className="text-sm text-text dark:text-text-dark">
+                    <p className="wrap-anywhere text-sm text-text dark:text-text-dark">
                         {t('gatingDisabledBanner')}
                     </p>
                 </div>
@@ -177,7 +173,7 @@ export function TenantRuntimeAllowlistManager({
                         <Checkbox
                             key={providerId}
                             id={`runtime-allowlist-${providerId}`}
-                            label={PROVIDER_LABELS[providerId]}
+                            label={jobRuntimeProviderLabel(providerId, nodeProviderName)}
                             checked={draft.has(providerId)}
                             onChange={(e) => toggle(providerId, e.target.checked)}
                             disabled={isPending}
@@ -214,15 +210,18 @@ export function TenantRuntimeAllowlistManager({
                         {saved.providerIds.map((providerId) => (
                             <li
                                 key={providerId}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 pl-3 pr-1.5 py-1 text-xs text-text dark:text-text-dark"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 ps-3 pe-1.5 py-1 text-xs text-text dark:text-text-dark"
                             >
-                                <span>{PROVIDER_LABELS[providerId] ?? providerId}</span>
+                                <span>{jobRuntimeProviderLabel(providerId, nodeProviderName)}</span>
                                 <button
                                     type="button"
                                     onClick={() => handleDeleteRow(providerId)}
                                     disabled={isPending}
                                     aria-label={t('actions.removeProvider', {
-                                        provider: PROVIDER_LABELS[providerId] ?? providerId,
+                                        provider: jobRuntimeProviderLabel(
+                                            providerId,
+                                            nodeProviderName,
+                                        ),
                                     })}
                                     className="inline-flex items-center justify-center w-5 h-5 rounded-full hover:bg-danger/10 hover:text-danger disabled:opacity-50 transition-colors"
                                 >

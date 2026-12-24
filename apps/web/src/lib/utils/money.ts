@@ -51,3 +51,26 @@ export function formatMoneyCents(
 ): string {
     return formatMoney(cents / 100, currency, locale, digits);
 }
+
+/** Some languages write US dollars this way, so people type it on every page. */
+const LONG_DOLLAR_SIGN = 'US$';
+
+/** What a person writes next to an amount in this currency, the longest first: `EUR`, `€`. */
+export function currencySigns(currency: string, locale: string): string[] {
+    const code = currency.toUpperCase();
+    try {
+        const signs = (['symbol', 'narrowSymbol'] as const).map((currencyDisplay) => {
+            const format = new Intl.NumberFormat(locale, {
+                style: 'currency',
+                currency: code,
+                currencyDisplay,
+            });
+            const sign = format.formatToParts(0).find((part) => part.type === 'currency');
+            return sign?.value ?? code;
+        });
+        if (code === 'USD') signs.push(LONG_DOLLAR_SIGN);
+        return [code, ...signs].sort((a, b) => b.length - a.length);
+    } catch {
+        return [code];
+    }
+}

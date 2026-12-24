@@ -24,6 +24,17 @@ describe('matchHelpScreen (spec S-1 "On this screen")', () => {
         expect(match.articleIds).toEqual(expect.arrayContaining(['dashboard', 'getting-started']));
     });
 
+    it('finds the same articles inside an Organization', () => {
+        const home = matchHelpScreen('/', articles);
+        expect(matchHelpScreen('/dashboard', articles)).toEqual(home);
+        expect(matchHelpScreen('/org/balcony-club/dashboard', articles)).toEqual(home);
+        expect(matchHelpScreen('/org/balcony-club', articles)).toEqual(home);
+
+        const knowledgeBase = matchHelpScreen('/works/abc/kb', articles);
+        expect(matchHelpScreen('/org/balcony-club/works/abc/kb', articles)).toEqual(knowledgeBase);
+        expect(knowledgeBase.articleIds).toEqual(['knowledge-base']);
+    });
+
     it('maps a list screen and its detail screen', () => {
         expect(matchHelpScreen('/missions', articles).articleIds).toEqual(['missions']);
         expect(matchHelpScreen('/missions/0f4c2a', articles).articleIds).toEqual(['missions']);

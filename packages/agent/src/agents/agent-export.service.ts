@@ -106,6 +106,11 @@ function scheduleRefusal(cadence: string | null): ScheduleRefusal | null {
     return null;
 }
 
+/** The slug an imported Agent takes: the one its name gives, else the one it was exported with. */
+function importSlugOf(envelope: AgentExportEnvelope): string {
+    return slugifyText(envelope.identity.name) || envelope.identity.slug;
+}
+
 /** When an Agent on `cadence` runs next, counted from now, as a save sets it. */
 function nextRunOf(cadence: string | null): Date | null {
     if (!isScheduledCadence(cadence)) {
@@ -384,6 +389,41 @@ export class AgentExportService {
         return envelope;
     }
 
+    /**
+     * Whether importing the envelope in skip mode would be skipped: this account already has an
+     * Agent with the slug it takes, in the scope it carries. The preview of an account import
+     * counts these. An envelope the import refuses is not counted: it ends as an error instead.
+     */
+    async isImportSlugTaken(userId: string, envelope: AgentExportEnvelope): Promise<boolean> {
+        const slug = this.accountImportSlugOf(envelope);
+        if (slug === null) {
+            return false;
+        }
+        const conflict = await this.agents.findByUserIdAndSlug(
+            userId,
+            envelope.identity.scope,
+            slug,
+        );
+        return conflict !== null;
+    }
+
+    /**
+     * The slug an account import gives the envelope, or null when that import refuses it before
+     * it looks the slug up: an envelope that is not valid, or one that belonged to a Mission, an
+     * Idea or a Work, which an account import does not place.
+     */
+    accountImportSlugOf(envelope: AgentExportEnvelope): string | null {
+        try {
+            this.assertValidEnvelope(envelope);
+        } catch {
+            return null;
+        }
+        if (envelope.identity.scope !== AgentScope.TENANT) {
+            return null;
+        }
+        return importSlugOf(envelope);
+    }
+
     async importOne(
         userId: string,
         envelope: AgentExportEnvelope,
@@ -458,7 +498,7 @@ export class AgentExportService {
             }
         }
 
-        const originalSlug = slugifyText(envelope.identity.name) || envelope.identity.slug;
+        const originalSlug = importSlugOf(envelope);
         const mode = options.onConflict ?? 'rename';
 
         const conflict = await this.agents.findByUserIdAndSlug(
