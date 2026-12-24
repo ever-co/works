@@ -350,7 +350,7 @@ function TemplateCard({
                     )}
                 </p>
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-border dark:border-border-dark mt-auto">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border dark:border-border-dark mt-auto">
                     {safeRepositoryUrl ? (
                         <a
                             href={safeRepositoryUrl}
@@ -370,7 +370,7 @@ function TemplateCard({
                         </span>
                     )}
 
-                    <div className="flex items-center gap-1 shrink-0">
+                    <div className="flex items-center gap-1 shrink-0 ms-auto">
                         {/* Phase 8 PR Y — "Use this Template" button on
                             Mission Template cards. Routes the user
                             into the unified /new page (PR CC2) with
