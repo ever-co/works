@@ -15948,6 +15948,7 @@
             "deleteKeptRepositoriesUsed": "{count, plural, one {{names} deposunu koruduk, çünkü başka bir Work onu kullanıyor.} other {{names} depolarını koruduk, çünkü başka bir Work onları kullanıyor.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {{names} deposunun yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depo Ever Works’ün GitHub kuruluşunda kalıyor. Silinmesi için destekle iletişime geçin.} other {{names} depolarının yalnızca bu Work'e ait olduğunu doğrulayamıyoruz, bu yüzden depolar Ever Works’ün GitHub kuruluşunda kalıyor. Silinmeleri için destekle iletişime geçin.}}",
             "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {{names} deposunun GitHub'dan silindiğini doğrulayamadık, bu yüzden hâlâ orada olabilir.} other {{names} depolarının GitHub'dan silindiğini doğrulayamadık, bu yüzden hâlâ orada olabilirler.}}",
+            "deleteKeptRepositoriesRecorded": "{count, plural, one {{names} deposunu koruduk, çünkü bu Work onu web sitesi olarak şu an kullandığından farklı bir hesap veya adla kaydetmişti. Onu GitHub'da kendiniz silebilirsiniz.} other {{names} depolarını koruduk, çünkü bu Work onları şu an kullandığından farklı bir hesap veya adla kaydetmişti. Onları GitHub'da kendiniz silebilirsiniz.}}",
             "deleteFailed": "Work silinemedi",
             "fetchFailed": "Works getirilemedi",
             "organization": {

@@ -15948,6 +15948,7 @@
             "deleteKeptRepositoriesUsed": "{count, plural, one {हमने {names} को रखा है, क्योंकि कोई दूसरा Work इस रिपॉजिटरी का उपयोग करता है।} other {हमने {names} को रखा है, क्योंकि कोई दूसरा Work इन रिपॉजिटरी का उपयोग करता है।}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {हम पुष्टि नहीं कर सकते कि {names} केवल इसी Work की है, इसलिए यह रिपॉजिटरी Ever Works के GitHub संगठन में बनी रहेगी। इसे हटवाने के लिए समर्थन से संपर्क करें।} other {हम पुष्टि नहीं कर सकते कि {names} केवल इसी Work की हैं, इसलिए ये रिपॉजिटरी Ever Works के GitHub संगठन में बनी रहेंगी। इन्हें हटवाने के लिए समर्थन से संपर्क करें।}}",
             "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {हम पुष्टि नहीं कर सके कि {names} GitHub से हटाई गई है, इसलिए यह रिपॉजिटरी अब भी वहाँ हो सकती है।} other {हम पुष्टि नहीं कर सके कि {names} GitHub से हटाई गई हैं, इसलिए ये रिपॉजिटरी अब भी वहाँ हो सकती हैं।}}",
+            "deleteKeptRepositoriesRecorded": "{count, plural, one {हमने {names} को रखा है, क्योंकि इस Work ने इसे अपनी वेबसाइट के रूप में उस खाते या नाम से अलग खाते या नाम के तहत दर्ज किया था, जिसका यह अब उपयोग करता है। आप इसे GitHub पर खुद हटा सकते हैं।} other {हमने {names} को रखा है, क्योंकि इस Work ने इन्हें उस खाते या नाम से अलग खाते या नाम के तहत दर्ज किया था, जिसका यह अब उपयोग करता है। आप इन्हें GitHub पर खुद हटा सकते हैं।}}",
             "deleteFailed": "Work हटाने में विफल",
             "fetchFailed": "Works लाने में विफल",
             "organization": {

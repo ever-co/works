@@ -15948,6 +15948,7 @@
             "deleteKeptRepositoriesUsed": "{count, plural, other {Kami mempertahankan {names} karena Work lain menggunakan repositori itu.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} hanya milik Work ini, jadi repositori itu tetap ada di organisasi GitHub Ever Works. Hubungi dukungan untuk menghapusnya.}}",
             "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {Kami tidak dapat memastikan bahwa {names} telah dihapus dari GitHub, jadi repositori itu mungkin masih ada di sana.}}",
+            "deleteKeptRepositoriesRecorded": "{count, plural, other {Kami mempertahankan {names} karena Work ini mencatatnya sebagai situs webnya dengan akun atau nama lain dari yang digunakannya sekarang. Anda dapat menghapusnya sendiri di GitHub.}}",
             "deleteFailed": "Gagal menghapus Work",
             "fetchFailed": "Gagal mengambil Works",
             "organization": {

@@ -15948,6 +15948,7 @@
             "deleteKeptRepositoriesUsed": "{count, plural, other {{names} は別の Work が使用しているため、残しています。}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {{names} がこの Work だけのものか確認できないため、Ever Works の GitHub 組織に残しています。削除を希望する場合は、サポートに連絡してください。}}",
             "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {{names} が GitHub から削除されたことを確認できなかったため、まだ残っている可能性があります。}}",
+            "deleteKeptRepositoriesRecorded": "{count, plural, other {{names} は、この Work が現在とは別のアカウントまたは名前でウェブサイトとして記録したものなので、残しています。GitHub で自分で削除できます。}}",
             "deleteFailed": "Work の削除に失敗しました",
             "fetchFailed": "Works の取得に失敗しました",
             "organization": {

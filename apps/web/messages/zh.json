@@ -15948,6 +15948,7 @@
             "deleteKeptRepositoriesUsed": "{count, plural, other {我们保留了 {names}，因为另一个 Work 正在使用。}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {我们无法确认 {names} 仅属于此 Work，因此仍保留在 Ever Works 的 GitHub 组织中。如需删除，请联系支持。}}",
             "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {我们无法确认 {names} 已从 GitHub 删除，因此可能仍然存在。}}",
+            "deleteKeptRepositoriesRecorded": "{count, plural, other {我们保留了 {names}，因为此 Work 曾以与现在不同的账号或名称将其记录为自己的网站。您可以在 GitHub 上自行删除。}}",
             "deleteFailed": "删除 Work 失败",
             "fetchFailed": "获取 Works 失败",
             "organization": {

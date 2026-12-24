@@ -15948,6 +15948,7 @@
             "deleteKeptRepositoriesUsed": "{count, plural, other {Chúng tôi giữ lại {names} vì một Work khác đang dùng kho lưu trữ này.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, other {Chúng tôi không thể xác nhận {names} chỉ thuộc về Work này, nên kho lưu trữ vẫn còn trong tổ chức GitHub của Ever Works. Hãy liên hệ hỗ trợ để xóa.}}",
             "deleteKeptRepositoriesUnconfirmed": "{count, plural, other {Chúng tôi không thể xác nhận {names} đã được xóa khỏi GitHub, nên kho lưu trữ có thể vẫn còn ở đó.}}",
+            "deleteKeptRepositoriesRecorded": "{count, plural, other {Chúng tôi giữ lại {names} vì Work này đã ghi nhận kho lưu trữ đó là trang web của mình dưới một tài khoản hoặc tên khác với tài khoản hoặc tên đang dùng bây giờ. Bạn có thể tự xóa trên GitHub.}}",
             "deleteFailed": "Xóa Work thất bại",
             "fetchFailed": "Lấy danh sách Works thất bại",
             "organization": {
