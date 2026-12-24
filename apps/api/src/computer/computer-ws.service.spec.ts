@@ -202,19 +202,30 @@ describe('ComputerWsService (integration)', () => {
     it('ends a view after the grace once its last viewer leaves, and not while someone is back', async () => {
         const view = '9a000000-0000-4000-8000-000000000004';
         const token = () => attach.mint({ userId: 'u1', sessionId: view, role: 'viewer' }).token;
+        const viewers = async (count: number) => {
+            while (relay.getStatus(view).viewerCount !== count) await tick(5);
+        };
+        const graceMs = (lastViewerGraceMs: number) =>
+            sessions.limits.mockReturnValue({ lastViewerGraceMs });
+        const hasEnded = () => sessions.closeById.mock.calls.some(([ended]) => ended === view);
 
+        // Long enough for the second viewer to come back on a busy machine.
+        graceMs(1_000);
         const first = await connect(`/ws/computer/${view}`);
         first.send(JSON.stringify({ kind: 'auth', token: token() }));
-        await tick();
+        await viewers(1);
         first.close();
-        await tick(50);
+        await viewers(0);
+        const graceStarted = Date.now();
         const second = await connect(`/ws/computer/${view}`);
         second.send(JSON.stringify({ kind: 'auth', token: token() }));
-        await tick(250);
-        expect(sessions.closeById).not.toHaveBeenCalledWith(view, 'no-viewer');
+        await viewers(1);
+        await tick(graceStarted + 1_200 - Date.now());
+        expect(hasEnded()).toBe(false);
 
+        graceMs(50);
         second.close();
-        await tick(300);
+        while (!hasEnded()) await tick(5);
         expect(sessions.closeById).toHaveBeenCalledWith(view, 'no-viewer');
     });
 
