@@ -1,9 +1,9 @@
 import { DataSource } from 'typeorm';
-import { AddTaskMergedBranchPendingSince1798550000000 } from '../1798550000000-AddTaskMergedBranchPendingSince';
+import { AddTaskMergedBranchPendingSince1798560000000 } from '../1798560000000-AddTaskMergedBranchPendingSince';
 
-describe('AddTaskMergedBranchPendingSince1798550000000', () => {
+describe('AddTaskMergedBranchPendingSince1798560000000', () => {
     let dataSource: DataSource;
-    const migration = new AddTaskMergedBranchPendingSince1798550000000();
+    const migration = new AddTaskMergedBranchPendingSince1798560000000();
     const up = () => migration.up(dataSource.createQueryRunner());
     const down = () => migration.down(dataSource.createQueryRunner());
     const rows = () => dataSource.query(`SELECT * FROM "tasks" ORDER BY "id"`);
