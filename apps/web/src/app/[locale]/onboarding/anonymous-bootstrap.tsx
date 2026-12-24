@@ -6,16 +6,17 @@ import { useRouter, Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { useTurnstile } from '@/components/onboarding/use-turnstile';
 import { startAnonymousOnboarding } from '@/app/actions/onboarding/anonymous';
+import {
+    cameBackWithoutSession,
+    clearGuestStartMark,
+    handoffOf,
+    markGuestStart,
+} from '@/lib/anonymous/guest-start-mark';
 
 type Phase = 'starting' | 'error';
 
 /** Why there is no guest session; a key of `onboarding.setup.guest.errors`. */
 type GuestError = 'attempted' | 'throttled' | 'captcha' | 'error';
-
-// Cross-mount guard key. If a mint "succeeds" but the session doesn't take and
-// we land back here, we must NOT auto-remint (that loops until the 5/hour/IP
-// throttle) — show the manual fallback instead.
-const SESSION_GUARD = 'ew_anon_onboarding_attempted';
 
 function readHashParam(hash: string, key: string): string | null {
     if (!hash) return null;
@@ -58,14 +59,8 @@ export function AnonymousOnboardingBootstrap() {
     // set-state-in-effect). Same shape as the magic-link redeem client.
     const attempt = useCallback(() => {
         startTransition(async () => {
-            let alreadyTried = false;
-            try {
-                alreadyTried = sessionStorage.getItem(SESSION_GUARD) === '1';
-                sessionStorage.setItem(SESSION_GUARD, '1');
-            } catch {
-                /* private mode — the ref guard still prevents same-mount reruns */
-            }
-            if (alreadyTried) {
+            const handoff = handoffOf(window.location.hash);
+            if (cameBackWithoutSession(handoff)) {
                 setPhase('error');
                 setGuestError('attempted');
                 return;
@@ -82,12 +77,14 @@ export function AnonymousOnboardingBootstrap() {
                 correlationId: corrId || undefined,
             });
             if (result.success) {
+                markGuestStart(handoff);
                 // Cookie is set. Re-render THIS url (hash preserved — refresh()
                 // never touches the URL) so the server page takes the authed
                 // branch and mounts the wizard, which reads #prompt from the hash.
                 router.refresh();
                 return;
             }
+            clearGuestStartMark();
             setPhase('error');
             setGuestError(result.reason ?? 'error');
         });
@@ -106,11 +103,7 @@ export function AnonymousOnboardingBootstrap() {
     }, [ready, forceAttempt, attempt]);
 
     const retry = useCallback(() => {
-        try {
-            sessionStorage.removeItem(SESSION_GUARD);
-        } catch {
-            /* private mode */
-        }
+        clearGuestStartMark();
         attempt();
     }, [attempt]);
 
