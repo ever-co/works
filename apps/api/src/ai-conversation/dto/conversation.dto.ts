@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
     ArrayMaxSize,
     IsArray,
@@ -17,6 +17,7 @@ import {
     MAX_ATTACHMENTS_PER_MESSAGE,
     MAX_CONVERSATION_BODY_BYTES,
 } from '@ever-works/contracts';
+import { replaceNameDisguisingCharacters } from '../../common/uploaded-file-name';
 
 /**
  * Named Conversations — request bodies for the routes added beside the
@@ -43,11 +44,25 @@ export class ConversationNameDto {
     name: string | null;
 }
 
+/** The same clean-up the name of an upload gets. Anything but a string is left to the validator. */
+function withoutDisguise(name: unknown): unknown {
+    if (typeof name !== 'string') return name;
+    return replaceNameDisguisingCharacters(name);
+}
+
 export class ConversationAttachmentRefDto {
     @ApiProperty({ maxLength: 64 })
     @IsString()
     @MaxLength(64)
     uploadId: string;
+
+    /** The name of the file on the sender's device, shown with the message. */
+    @ApiProperty({ required: false, maxLength: 512 })
+    @IsOptional()
+    @Transform(({ value }) => withoutDisguise(value))
+    @IsString()
+    @MaxLength(512)
+    filename?: string;
 }
 
 /**

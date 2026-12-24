@@ -402,6 +402,71 @@ describe('SiteContentWebsiteRendererService', () => {
         });
     });
 
+    describe('on a website that was not just reset from its template', () => {
+        const siteConfigFile = () => path.join(websiteDir, WEB_TEMPLATE_SITE_CONFIG_PATH);
+
+        async function applyOnExistingWebsite() {
+            const plan = await renderer().prepare(workOf('blog'), user);
+            if ('skipped' in plan) {
+                throw new Error(`prepare skipped: ${plan.skipped}`);
+            }
+            return renderer().apply(workOf('blog'), user, plan, {
+                leaveUnreadableSiteConfig: true,
+            });
+        }
+
+        it('keeps a line its owner added after the settings, and writes the settings', async () => {
+            const ownLine = 'export const bannerText = "Open on Sundays";\n';
+            await writeFile(siteConfigFile(), `${TEMPLATE_SITE_CONFIG}\n${ownLine}`);
+
+            const result = await applyOnExistingWebsite();
+
+            const siteConfig = await readFile(siteConfigFile(), 'utf-8');
+            expect(siteConfig).toContain('"name": "Rooted"');
+            expect(siteConfig.endsWith(ownLine)).toBe(true);
+            expect(result).toEqual({ rendered: true, filesChanged: 1, commitSha: 'abc123' });
+        });
+
+        it('leaves a site config it cannot read, still writes the posts, and says which file', async () => {
+            const changed =
+                'export const siteConfig: SiteConfig = buildSiteConfig({ name: "Rooted" });\n';
+            await writeFile(siteConfigFile(), changed);
+
+            const result = await applyOnExistingWebsite();
+
+            expect(await readFile(siteConfigFile(), 'utf-8')).toBe(changed);
+            const blogFiles = await readdir(path.join(websiteDir, WEB_TEMPLATE_BLOG_DIR));
+            expect(blogFiles).toContain('soil-basics.md');
+            expect(result).toEqual(
+                expect.objectContaining({
+                    rendered: true,
+                    siteConfigLeft: expect.stringContaining(WEB_TEMPLATE_SITE_CONFIG_PATH),
+                }),
+            );
+        });
+
+        it('still writes the posts when the site config was moved away', async () => {
+            await rm(siteConfigFile());
+
+            const result = await applyOnExistingWebsite();
+
+            const blogFiles = await readdir(path.join(websiteDir, WEB_TEMPLATE_BLOG_DIR));
+            expect(blogFiles).toContain('soil-basics.md');
+            expect(result).toEqual(
+                expect.objectContaining({
+                    siteConfigLeft: expect.stringContaining('is not in the website repository'),
+                }),
+            );
+        });
+
+        it('fails, as before, when the website was just reset and the file cannot be read', async () => {
+            await rm(siteConfigFile());
+
+            await expect(renderer().render(workOf('blog'), user)).rejects.toThrow();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+        });
+    });
+
     it('does not commit when the website already has the content', async () => {
         gitFacade.getStatus.mockResolvedValue([]);
         await expect(renderer().render(workOf('blog'), user)).resolves.toEqual({
