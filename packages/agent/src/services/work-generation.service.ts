@@ -51,6 +51,7 @@ import {
     RuntimeBindingStamperService,
 } from '@src/tasks';
 import { WorkScheduleBillingMode, GenerateStatusType } from '@src/entities/types';
+import { GENERATION_START_RENEWAL_MS, isGenerating } from '@src/works/generation-start';
 import {
     assertNotAppWorkTemplateTarget,
     assertNotRepositoryWork,
@@ -196,16 +197,25 @@ export class WorkGenerationService {
         // Require editor role to generate/update items
         const access = await this.ownershipService.ensureCanEdit(workId, user.id);
         this.ensureNotRepositoryWork(access.work);
-        this.ensureNotAlreadyGenerating(access.work);
         const triggerContext = this.resolveContext(context);
 
-        const scopeOptions = { userId: user.id, workId };
+        const startedAt = await this.claimStart(access.work);
+        if (!startedAt) {
+            throw this.alreadyGenerating(access.work);
+        }
 
-        await this.prepareProviders(dto, scopeOptions);
-
-        const work = await this.provisionDemoRepository(access.work, user);
-
-        const history = await this.createGenerationHistoryRecord(work, user, dto, triggerContext);
+        const { work, history } = await this.prepareStart(access.work, startedAt, async () => {
+            await this.prepareProviders(dto, { userId: user.id, workId });
+            const work = await this.provisionDemoRepository(access.work, user);
+            await this.confirmStart(work, startedAt);
+            const history = await this.createGenerationHistoryRecord(
+                work,
+                user,
+                dto,
+                triggerContext,
+            );
+            return { work, history };
+        });
 
         if (awaitCompletion) {
             await this.runInProcessGeneration(work, user, dto, history, triggerContext);
@@ -233,36 +243,79 @@ export class WorkGenerationService {
     async updateItemsGenerator(
         options: UpdateItemsGeneratorOptions,
     ): Promise<ItemsGeneratorResponseDto> {
-        const {
-            workId,
-            updateDto,
-            user,
-            awaitCompletion = true,
-            context = DEFAULT_TRIGGER_CONTEXT,
-        } = options;
+        const { workId, user, awaitCompletion = true, context = DEFAULT_TRIGGER_CONTEXT } = options;
 
         // Require editor role to generate/update items
         const { work } = await this.ownershipService.ensureCanEdit(workId, user.id);
         this.ensureNotRepositoryWork(work);
 
-        // For scheduled runs, skip gracefully if work is busy (don't penalize the schedule)
-        if (
-            work.generateStatus?.status === GenerateStatusType.GENERATING &&
-            context.triggeredBy === 'schedule' &&
-            context.scheduleId
-        ) {
-            await this.workScheduleService.finalizeScheduleRun(context.scheduleId, {
-                status: 'skipped',
-                reason: 'Work already has a generation in progress',
-            });
-            return {
-                slug: work.slug,
-                status: 'skipped' as any,
-                message: 'Skipped — work already generating',
-            };
-        }
-        this.ensureNotAlreadyGenerating(work);
         const triggerContext = this.resolveContext(context);
+        const startedAt = await this.claimStart(work);
+
+        // For scheduled runs, skip gracefully if work is busy (don't penalize the schedule)
+        if (!startedAt && context.triggeredBy === 'schedule' && context.scheduleId) {
+            return this.skipScheduledRun(work, context.scheduleId);
+        }
+        if (!startedAt) {
+            throw this.alreadyGenerating(work);
+        }
+
+        const { payload, history } = await this.prepareStart(work, startedAt, async () => {
+            const payload = await this.prepareUpdatePayload(work, options);
+            await this.confirmStart(work, startedAt);
+            const history = await this.createGenerationHistoryRecord(
+                work,
+                user,
+                payload,
+                triggerContext,
+            );
+            return { payload, history };
+        });
+
+        if (awaitCompletion) {
+            await this.runInProcessGeneration(work, user, payload, history, triggerContext);
+        } else {
+            await this.dispatchGenerationTask(
+                WORK_GENERATION_MODE.UPDATE,
+                work,
+                user,
+                payload,
+                history.id,
+                history,
+                triggerContext,
+            );
+        }
+
+        return {
+            slug: work.slug,
+            status: 'pending',
+            parameters: payload,
+            message: `Processing update for '${work.name}'. Check logs or the data repository for updates.`,
+            historyId: history.id,
+        };
+    }
+
+    private async skipScheduledRun(
+        work: Work,
+        scheduleId: string,
+    ): Promise<ItemsGeneratorResponseDto> {
+        await this.workScheduleService.finalizeScheduleRun(scheduleId, {
+            status: 'skipped',
+            reason: 'Work already has a generation in progress',
+        });
+        return {
+            slug: work.slug,
+            status: 'skipped' as any,
+            message: 'Skipped — work already generating',
+        };
+    }
+
+    /** What the last run asked for, with the changes of this update on top. */
+    private async prepareUpdatePayload(
+        work: Work,
+        options: UpdateItemsGeneratorOptions,
+    ): Promise<CreateItemsGeneratorDto> {
+        const { workId, updateDto, user, context = DEFAULT_TRIGGER_CONTEXT } = options;
 
         let lastRequestData;
         try {
@@ -333,34 +386,7 @@ export class WorkGenerationService {
             };
         }
 
-        const history = await this.createGenerationHistoryRecord(
-            work,
-            user,
-            payload,
-            triggerContext,
-        );
-
-        if (awaitCompletion) {
-            await this.runInProcessGeneration(work, user, payload, history, triggerContext);
-        } else {
-            await this.dispatchGenerationTask(
-                WORK_GENERATION_MODE.UPDATE,
-                work,
-                user,
-                payload,
-                history.id,
-                history,
-                triggerContext,
-            );
-        }
-
-        return {
-            slug: work.slug,
-            status: 'pending',
-            parameters: payload,
-            message: `Processing update for '${work.name}'. Check logs or the data repository for updates.`,
-            historyId: history.id,
-        };
+        return payload;
     }
 
     async cancelGeneration(workId: string, user: User): Promise<CancelGenerationResponseDto> {
@@ -1880,9 +1906,64 @@ Only include image URLs that are absolute URLs (starting with http).`;
         }
     }
 
-    private ensureNotAlreadyGenerating(work: Work): void {
-        if (work.generateStatus?.status === GenerateStatusType.GENERATING) {
-            throw new ConflictException(`Work "${work.name}" already has a generation in progress`);
+    /**
+     * Marks the work as generating before the steps that take long (providers, a Git clone), so that
+     * a second start is refused from the first moment on. Null when a generation already runs.
+     */
+    private async claimStart(work: Work): Promise<Date | null> {
+        if (isGenerating(work)) {
+            return null;
+        }
+        return this.workRepository.claimGenerationStart(work);
+    }
+
+    private alreadyGenerating(work: Work): ConflictException {
+        return new ConflictException({
+            statusCode: 409,
+            error: 'Conflict',
+            code: 'GenerationInProgress',
+            message: `Work "${work.name}" already has a generation in progress`,
+        });
+    }
+
+    /**
+     * Renews the claim while `prepare` runs: only the start of a server that stopped can be taken
+     * over. A work whose start failed is given back.
+     */
+    private async prepareStart<T>(
+        work: Work,
+        startedAt: Date,
+        prepare: () => Promise<T>,
+    ): Promise<T> {
+        const renewal = setInterval(() => {
+            this.workRepository
+                .renewGenerationStart(work.id, startedAt)
+                .catch((error) =>
+                    this.logger.warn(`Failed to renew the start of work ${work.id}`, error),
+                );
+        }, GENERATION_START_RENEWAL_MS);
+        renewal.unref?.();
+
+        try {
+            return await prepare();
+        } catch (error) {
+            await this.workRepository
+                .releaseGenerationStart(work, startedAt)
+                .catch((releaseError) =>
+                    this.logger.error(`Failed to give work ${work.id} back`, releaseError),
+                );
+            throw error;
+        } finally {
+            clearInterval(renewal);
+        }
+    }
+
+    private async confirmStart(work: Work, startedAt: Date): Promise<void> {
+        const isConfirmed = await this.workRepository.confirmGenerationStart(work.id, startedAt);
+        if (!isConfirmed) {
+            throw new ConflictException(
+                `The generation of "${work.name}" was stopped before it started`,
+            );
         }
     }
 

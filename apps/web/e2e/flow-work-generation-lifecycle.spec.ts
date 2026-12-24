@@ -455,10 +455,9 @@ test.describe('Work generation lifecycle (Trigger-gated)', () => {
     }) => {
         const { id } = await createWork(request, token, 'regen');
 
-        // Trigger generation three times in a row. Because the provider gate fires
-        // before markGenerationStarted, the work never enters a 'generating' state,
-        // so the ensureNotAlreadyGenerating ConflictException is never reached —
-        // each call returns the SAME truthful enqueue status and the work stays
+        // Trigger generation three times in a row. A start refused by the provider
+        // gate gives the work back, so the next one is never told that a generation
+        // is in progress: each call returns the SAME truthful enqueue status and the work stays
         // coherent (never wedged into a stuck terminal/locked state).
         const first = await generate(request, token, id);
         const second = await generate(request, token, id);
