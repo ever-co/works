@@ -1,3 +1,4 @@
+import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { serverAnswersAction } = vi.hoisted(() => ({ serverAnswersAction: vi.fn() }));
@@ -35,6 +36,16 @@ describe('refreshWhenServerAnswers', () => {
         expect(refresh).not.toHaveBeenCalled();
 
         serverAnswersAction.mockResolvedValue(true);
+        await refreshWhenServerAnswers(refresh);
+
+        expect(refresh).toHaveBeenCalledTimes(1);
+    });
+
+    it('reloads a page that was opened before a new version of the web app', async () => {
+        serverAnswersAction.mockRejectedValue(
+            new UnrecognizedActionError('Server Action "4f1c" was not found on the server.'),
+        );
+
         await refreshWhenServerAnswers(refresh);
 
         expect(refresh).toHaveBeenCalledTimes(1);
