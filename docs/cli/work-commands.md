@@ -121,7 +121,7 @@ Monitor work generation status in real time.
 
 ### `ever-works work submit-item`
 
-Submit a new item to an existing work (`POST /api/works/:id/submit-item`). It asks for the item URL, name, description and category (all required), then tags, brand, brand logo URL and image URLs (optional, comma-separated where several are allowed) and `Mark as featured?`, shows a summary, and asks `Submit this item?`. A new item never replaces another one; with `--replace-existing` it writes over the item that already has the slug, for example to correct its source URL. Tags, a brand and images that you do not enter again are lost, the article stays.
+Submit a new item to an existing work (`POST /api/works/:id/submit-item`). It asks for the item URL, name, description and category (all required), then tags, brand, brand logo URL and image URLs (optional, comma-separated where several are allowed) and `Mark as featured?`, shows a summary, and asks `Submit this item?`. A new item never replaces another one; with `--replace-existing` it writes over the item that already has the slug, for example to correct its source URL. Tags, a brand and images that you do not enter stay as they are, and so does the article.
 
 ### `ever-works work remove-item`
 
