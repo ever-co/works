@@ -74,13 +74,19 @@ import { assertK8sIngressHostAllowed } from './k8s-ingress-host.rule';
 
 type Settings = Record<string, unknown>;
 
+/** Whether a request sets this setting. `null` clears it. */
+function isGiven(settings: Settings | undefined, key: string): boolean {
+    return (settings?.[key] ?? null) !== null;
+}
+
 /** The settings a Work goes on taking from the account: all but the ones it is given itself. */
 function inheritedSettings(
     accountSettings: Settings | null | undefined,
     ...given: (Settings | undefined)[]
 ): Settings {
-    const isGiven = (key: string) => given.some((settings) => (settings?.[key] ?? null) !== null);
-    return pickBy(accountSettings, (_value, key) => !isGiven(key));
+    return pickBy(accountSettings, (_value, key) => {
+        return !given.some((settings) => isGiven(settings, key));
+    });
 }
 
 @Injectable()
@@ -1461,12 +1467,12 @@ export class PluginOperationsService {
                 ...(secretSettings || {}),
             });
 
-            // A cleared setting falls back to the stored one of the user
-            const keptSettings = Object.fromEntries(
-                Object.entries(workPlugin.settings ?? {}).filter(
-                    ([key]) => settings?.[key] !== null,
-                ),
-            );
+            // A cleared setting falls back to the stored one of the user. One that arrives as a
+            // secret leaves the settings below and is saved as a new secret.
+            const keptSettings = pickBy(workPlugin.settings, (_value, key) => {
+                const isCleared = settings?.[key] === null;
+                return !isCleared && !isGiven(secretSettings, key);
+            });
 
             // NOW merge with user settings for validation
             const allSettingsForValidation = {

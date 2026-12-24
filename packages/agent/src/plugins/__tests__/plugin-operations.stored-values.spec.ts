@@ -267,6 +267,21 @@ describe('a stored value outside the limits of its setting', () => {
             },
         );
 
+        it('is refused as a secret when it is stored as a setting, and stays stored', async () => {
+            const { service, works } = setUp({ user: small, work: STORED });
+
+            const save = service.updateWorkPluginSettings(
+                'work-1',
+                PLUGIN_ID,
+                'user-1',
+                undefined,
+                { maxTokens: 5000 },
+            );
+
+            expect(await reasonsOf(save)).toContain('maxTokens');
+            expect(works.saved).toEqual(row(STORED));
+        });
+
         describe('when the plugin is enabled for it', () => {
             const enable = (
                 { service }: ReturnType<typeof setUp>,
