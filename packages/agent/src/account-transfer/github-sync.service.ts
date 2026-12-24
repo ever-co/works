@@ -9,7 +9,7 @@ import { AccountExportService } from './account-export.service';
 import { AccountImportService } from './account-import.service';
 import { redactSecrets } from '../utils/secret-scan';
 import { ExportUnreadParts } from './export-unread-parts';
-import type { UnreadPlace } from './export-unread-parts';
+import type { UnreadPlace, WorkContentPart } from './export-unread-parts';
 import type {
     SyncStatus,
     ConfigureSyncDto,
@@ -480,41 +480,37 @@ export class GitHubSyncService {
             this.writeJsonFile(path.join(dirPath, 'members.json'), members);
             this.writeJsonFile(path.join(dirPath, 'domains.json'), customDomains);
             this.writeJsonFile(path.join(dirPath, 'plugins.json'), workPlugins);
-            if (advancedPrompts && Object.keys(advancedPrompts).length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'prompts.json'), advancedPrompts);
-            }
-            if (schedule) {
-                this.writeJsonFile(path.join(dirPath, 'schedule.json'), schedule);
-            }
-            if (siteConfig && Object.keys(siteConfig).length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'site-config.json'), siteConfig);
-            }
-            if (markdownTemplate && (markdownTemplate.header || markdownTemplate.footer)) {
-                this.writeJsonFile(path.join(dirPath, 'markdown-template.json'), markdownTemplate);
-            }
-            if (items && items.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'items.json'), items);
-            }
-            if (categories && categories.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'categories.json'), categories);
-            }
-            if (tags && tags.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'tags.json'), tags);
-            }
-            if (collections && collections.length > 0) {
-                this.writeJsonFile(path.join(dirPath, 'collections.json'), collections);
-            }
-            if (comparisons && comparisons.length > 0) {
-                const comparisonsPath = path.join(dirPath, 'comparisons.json');
-                this.writeJsonFile(
-                    comparisonsPath,
-                    this.withKeptComparisonTexts(
-                        comparisons,
-                        comparisonsPath,
-                        keptComparisonSlugs(kept, work.slug),
-                    ),
-                );
-            }
+
+            const unreadParts = keptWorkParts(kept, work.slug);
+            const writePart = (
+                fileName: string,
+                content: unknown,
+                hasContent: boolean,
+                part?: WorkContentPart,
+            ) => {
+                const notRead = isUnreadWorkPart(unreadParts, part);
+                this.writeOrRemovePart(path.join(dirPath, fileName), content, hasContent, notRead);
+            };
+            writePart('prompts.json', advancedPrompts, hasEntries(advancedPrompts));
+            writePart('schedule.json', schedule, Boolean(schedule));
+            writePart('site-config.json', siteConfig, hasEntries(siteConfig), 'siteConfig');
+            writePart(
+                'markdown-template.json',
+                markdownTemplate,
+                hasTemplateText(markdownTemplate),
+                'markdownTemplate',
+            );
+            writePart('items.json', items, hasRows(items), 'items');
+            writePart('categories.json', categories, hasRows(categories), 'categories');
+            writePart('tags.json', tags, hasRows(tags), 'tags');
+            writePart('collections.json', collections, hasRows(collections), 'collections');
+            const comparisonsPath = path.join(dirPath, 'comparisons.json');
+            const comparisonRows = this.withKeptComparisonTexts(
+                comparisons ?? [],
+                comparisonsPath,
+                keptComparisonSlugs(kept, work.slug),
+            );
+            writePart('comparisons.json', comparisonRows, hasRows(comparisons), 'comparisons');
         }
 
         // Phase 19.5 — Agents/Skills/Tasks v2 tail. Each section
@@ -667,6 +663,43 @@ export class GitHubSyncService {
      * What an earlier sync wrote at `filePath`, or `null` when there is no plain file there to
      * trust. A link is refused for the same reason {@link readJsonDir} refuses one.
      */
+    /**
+     * A part with content is written. A part the export read and found empty loses its file,
+     * so the repository looks like that of a Work that never had it and a restore brings
+     * nothing back: every reader of this layout reads a missing file as an empty part, while
+     * an empty object in `schedule.json` would restore a schedule. A part the export could
+     * not read keeps the file an earlier sync wrote.
+     */
+    private writeOrRemovePart(
+        filePath: string,
+        content: unknown,
+        hasContent: boolean,
+        notRead: boolean,
+    ): void {
+        if (hasContent) {
+            this.writeJsonFile(filePath, content);
+            return;
+        }
+        if (notRead) {
+            return;
+        }
+        this.removeEarlierCopy(filePath);
+    }
+
+    /** Removes the file itself, never what a link in the repository points to. */
+    private removeEarlierCopy(filePath: string): void {
+        let entry: fs.Stats;
+        try {
+            entry = fs.lstatSync(filePath);
+        } catch {
+            return;
+        }
+        if (entry.isDirectory()) {
+            return;
+        }
+        fs.unlinkSync(filePath);
+    }
+
     private readEarlierCopy(filePath: string): unknown {
         try {
             if (!fs.lstatSync(filePath).isFile()) {
@@ -914,6 +947,50 @@ function hasKeptForm(key: string, earlier: unknown): boolean {
         return typeof earlier === 'number';
     }
     return Array.isArray(earlier) && earlier.every(isJsonObject);
+}
+
+/** The content parts of the Work `workSlug` that the export could not read. */
+function keptWorkParts(places: readonly UnreadPlace[], workSlug: string): Set<WorkContentPart> {
+    const parts = new Set<WorkContentPart>();
+    for (const place of places) {
+        if (place.section !== 'works' || place.slug !== workSlug) {
+            continue;
+        }
+        parts.add(place.field);
+    }
+    return parts;
+}
+
+/** A part kept in the Work's database, such as its schedule, is always read with the Work. */
+function isUnreadWorkPart(
+    unreadParts: ReadonlySet<WorkContentPart>,
+    part: WorkContentPart | undefined,
+): boolean {
+    if (!part) {
+        return false;
+    }
+    if (unreadParts.has('content')) {
+        return true;
+    }
+    return unreadParts.has(part);
+}
+
+function hasRows(value: readonly unknown[] | undefined): boolean {
+    return Array.isArray(value) && value.length > 0;
+}
+
+function hasEntries(value: object | null | undefined): boolean {
+    if (!value) {
+        return false;
+    }
+    return Object.keys(value).length > 0;
+}
+
+function hasTemplateText(template: { header?: string; footer?: string } | undefined): boolean {
+    if (!template) {
+        return false;
+    }
+    return Boolean(template.header || template.footer);
 }
 
 function isJsonObject(value: unknown): value is Record<string, unknown> {
