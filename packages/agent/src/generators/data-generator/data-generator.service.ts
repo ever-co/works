@@ -61,6 +61,8 @@ import { WorksConfigWriterService } from '@src/works-config/services/works-confi
 import { worksConfigSpecSource } from '@src/works-config/works-config-spec';
 import type { ResolvedWorksConfig } from '@src/works-config/services/works-config.service';
 import { redactSecrets } from '../../utils/secret-scan';
+import { commitAndPushChange } from '../../utils/git-push.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 import { PullRequestGateService } from '../../policy/pull-request-gate.service';
 import { SiteContentGeneratorService } from '../site-content/site-content-generator.service';
 import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/generation-profile';
@@ -150,6 +152,116 @@ const getWorkDefaultDataConfig = (work: Work): Partial<IDataConfig> => ({
     // A store's items are products (labels the directory template shows).
     ...(resolveGenerationProfile(work.kind) === 'store' ? STORE_DATA_CONFIG : {}),
 });
+
+export type WebsiteSettings = {
+    categories_enabled?: boolean;
+    collections_enabled?: boolean;
+    companies_enabled?: boolean;
+    tags_enabled?: boolean;
+    surveys_enabled?: boolean;
+    export_enabled?: boolean;
+    import_enabled?: boolean;
+    import_max_rows?: number;
+    header?: {
+        submit_enabled?: boolean;
+        pricing_enabled?: boolean;
+        layout_enabled?: boolean;
+        language_enabled?: boolean;
+        theme_enabled?: boolean;
+        layout_default?: string;
+        pagination_default?: string;
+        theme_default?: string;
+    };
+    homepage?: {
+        hero_enabled?: boolean;
+        search_enabled?: boolean;
+        default_view?: string;
+        default_sort?: string;
+    };
+    footer?: {
+        subscribe_enabled?: boolean;
+        version_enabled?: boolean;
+        theme_selector_enabled?: boolean;
+    };
+};
+
+export type WebsiteCustomMenu = {
+    header?: Array<{
+        label: string;
+        path: string;
+        target?: '_self' | '_blank';
+        icon?: string;
+    }>;
+    footer?: Array<{
+        label: string;
+        path: string;
+        target?: '_self' | '_blank';
+        icon?: string;
+    }>;
+};
+
+/**
+ * One person's change to a list of the data repository (categories, tags or collections): it gets
+ * the list as the checkout holds it and answers the list to write, and what goes back to the caller.
+ */
+export type DataListChange<T, R> = (entries: T[]) => { entries: T[]; result: R };
+
+/** What a save of the website settings changes in `.works/works.yml`. */
+type WebsiteSettingsChange = {
+    settings: WebsiteSettings;
+    customMenu?: WebsiteCustomMenu;
+    companyName?: string;
+    companyWebsite?: string;
+    aiChat?: DirectoryChatConfig;
+};
+
+/** The change was already in the data repository: there is nothing to commit. */
+class NothingToCommitError extends Error {}
+
+/**
+ * EW-P2-4 floor: a Work with no repository (a Project Work) must never
+ * clone the derived `<slug>-data` name — it does not exist, or is an
+ * unrelated repository. The read paths answer empty before getting
+ * here; anything else is refused.
+ */
+function assertWorkHasRepository(work: Work): void {
+    if (!workKindHasRepository(work.kind)) {
+        throw new BadRequestException(
+            `Work "${work.slug}" has no repository (kind "${work.kind}") — there is no data repository to read or write.`,
+        );
+    }
+}
+
+/** The config with the settings change applied, the settings' sections merged one by one. */
+function withWebsiteSettings(currentConfig: IDataConfig, change: WebsiteSettingsChange) {
+    const { settings, customMenu, companyName, companyWebsite, aiChat } = change;
+
+    // Deep merge settings
+    const newSettings = {
+        ...currentConfig.settings,
+        ...settings,
+        header: settings.header
+            ? { ...currentConfig.settings?.header, ...settings.header }
+            : currentConfig.settings?.header,
+        homepage: settings.homepage
+            ? { ...currentConfig.settings?.homepage, ...settings.homepage }
+            : currentConfig.settings?.homepage,
+        footer: settings.footer
+            ? { ...currentConfig.settings?.footer, ...settings.footer }
+            : currentConfig.settings?.footer,
+    };
+
+    // Build new config
+    return {
+        ...currentConfig,
+        company_name: companyName !== undefined ? companyName : currentConfig.company_name,
+        company_website:
+            companyWebsite !== undefined ? companyWebsite : currentConfig.company_website,
+        settings: newSettings,
+        ...(aiChat ? { aiChat: mergeDirectoryChat(currentConfig.aiChat, aiChat) } : {}),
+        custom_menu: customMenu !== undefined ? customMenu : currentConfig.custom_menu,
+    };
+}
 
 /**
  * Does this clone failure (or anything in its `cause` chain) say the remote
@@ -470,7 +582,6 @@ export class DataGeneratorService {
                     work,
                     user,
                     generatedReferences,
-                    existingData.existingReferences,
                 );
             }
 
@@ -990,7 +1101,6 @@ export class DataGeneratorService {
     async updateMarkdownTemplate(work: Work, user: User): Promise<UpdateMarkdownTemplateResult> {
         // Use work owner's credentials (they set up the repos)
         const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
         const owner = work.getRepoOwner();
         const repo = work.getDataRepo();
 
@@ -1019,25 +1129,30 @@ export class DataGeneratorService {
             };
         }
 
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner, repo, committer },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+        const header = this.getHeader(work);
+        const footer = this.getFooter(work);
 
-        const dataRepo = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
+        try {
+            await this.commitDataChange(
+                work,
+                user,
+                'update README template',
+                async (dataRepo, touched) => {
+                    touched.push(...dataRepo.getMarkdownTemplateFiles());
+                    await dataRepo.ensureWorksExist();
+                    await dataRepo.writeMarkdownTemplate(header, footer);
 
-        await dataRepo.ensureWorksExist();
-
-        await dataRepo.writeMarkdownTemplate(this.getHeader(work), this.getFooter(work));
-
-        const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepo.dir);
-        const hasChanges = changes.length > 0;
-
-        if (!hasChanges) {
+                    const changes = await this.gitFacade.getStatus(work.gitProvider, dataRepo.dir);
+                    const templateChanged = changes.some((change) => touched.includes(change.path));
+                    if (!templateChanged) {
+                        throw new NothingToCommitError();
+                    }
+                },
+            );
+        } catch (error) {
+            if (!(error instanceof NothingToCommitError)) {
+                throw error;
+            }
             this.logger.log(`No README template changes detected for ${work.slug}`);
             return {
                 updated: false,
@@ -1045,23 +1160,6 @@ export class DataGeneratorService {
                 message: 'README template already up to date.',
             };
         }
-
-        await this.gitFacade.addAll(work.gitProvider, dataRepo.dir);
-        await this.gitFacade.commit(
-            work.gitProvider,
-            dataRepo.dir,
-            'update README template',
-            committer,
-        );
-
-        await this.gitFacade.push(
-            { dir: dest },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
 
         return {
             updated: true,
@@ -1144,102 +1242,117 @@ export class DataGeneratorService {
     }
 
     /**
+     * Change the Work's categories as its data repository holds them. `change` gets the list read
+     * from the checkout, again after the pull that follows a refused push, so what somebody else
+     * pushed meanwhile stays; what it answers besides the list comes back. A change it refuses
+     * leaves the list file as it is.
+     */
+    async changeCategories<R>(work: Work, user: User, change: DataListChange<Category, R>) {
+        return this.commitDataChange(work, user, 'update categories', async (data, touched) => {
+            const changed = change(await data.getCategories());
+            touched.push(data.getListFile('categories'));
+            await data.writeCategories(changed.entries);
+            return changed.result;
+        });
+    }
+
+    /** Change the Work's tags as its data repository holds them, as `changeCategories` does. */
+    async changeTags<R>(work: Work, user: User, change: DataListChange<Tag, R>) {
+        return this.commitDataChange(work, user, 'update tags', async (data, touched) => {
+            const changed = change(await data.getTags());
+            touched.push(data.getListFile('tags'));
+            await data.writeTags(changed.entries);
+            return changed.result;
+        });
+    }
+
+    /** Change the Work's collections as its data repository holds them, as `changeCategories` does. */
+    async changeCollections<R>(work: Work, user: User, change: DataListChange<Collection, R>) {
+        return this.commitDataChange(work, user, 'update collections', async (data, touched) => {
+            const changed = change(await data.getCollections());
+            touched.push(data.getListFile('collections'));
+            await data.writeCollections(changed.entries);
+            return changed.result;
+        });
+    }
+
+    /**
      * Save categories to the data repository and push changes
      */
     async saveCategories(work: Work, user: User, categories: Category[]) {
-        const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
-        const repo = work.getDataRepo();
-
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: work.getRepoOwner(), repo, committer },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
-
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-        await data.writeCategories(categories);
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(work.gitProvider, data.dir, 'update categories', committer);
-        await this.gitFacade.push(
-            { dir: dest },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+        await this.commitDataChange(work, user, 'update categories', (data, touched) => {
+            touched.push(data.getListFile('categories'));
+            return data.writeCategories(categories);
+        });
     }
 
     /**
      * Save tags to the data repository and push changes
      */
     async saveTags(work: Work, user: User, tags: Tag[]) {
-        const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
-        const repo = work.getDataRepo();
-
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: work.getRepoOwner(), repo, committer },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
-
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-        await data.writeTags(tags);
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(work.gitProvider, data.dir, 'update tags', committer);
-        await this.gitFacade.push(
-            { dir: dest },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+        await this.commitDataChange(work, user, 'update tags', (data, touched) => {
+            touched.push(data.getListFile('tags'));
+            return data.writeTags(tags);
+        });
     }
 
     /**
      * Save collections to the data repository and push changes
      */
     async saveCollections(work: Work, user: User, collections: Collection[]) {
+        await this.commitDataChange(work, user, 'update collections', (data, touched) => {
+            touched.push(data.getListFile('collections'));
+            return data.writeCollections(collections);
+        });
+    }
+
+    /**
+     * Write a change into the Work's data repository, then commit and push it. A push refused
+     * because somebody pushed after the pull is tried once more on top of their commits: `write`
+     * runs again on a repository read anew, since this one keeps what it read the first time.
+     * `write` puts each file it writes in `touched` before writing it: a refused commit is taken
+     * back for those only. The change takes the turn of the Work's item calls on the shared copy,
+     * so that it is never taken back while one of them is between its write and its commit, and
+     * nothing pulls over what one of them staged. A Work without a repository is refused first.
+     */
+    private async commitDataChange<T>(
+        work: Work,
+        user: User,
+        message: string,
+        write: (data: DataRepository, touched: string[]) => Promise<T>,
+    ): Promise<T> {
+        assertWorkHasRepository(work);
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
         const repo = work.getDataRepo();
+        const gitOptions = {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
 
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: work.getRepoOwner(), repo, committer },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const dest = await this.gitFacade.cloneOrPull(
+                { owner: work.getRepoOwner(), repo, committer },
+                gitOptions,
+            );
 
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-        await data.writeCollections(collections);
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(work.gitProvider, data.dir, 'update collections', committer);
-        await this.gitFacade.push(
-            { dir: dest },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+            return commitAndPushChange(this.gitFacade, {
+                provider: work.gitProvider,
+                owner: work.getRepoOwner(),
+                repo,
+                dir: dest,
+                committer,
+                gitOptions,
+                writeAndStage: async (touched) => {
+                    const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
+                    const written = await write(data, touched);
+                    await this.gitFacade.addAll(work.gitProvider, data.dir, { paths: touched });
+                    return written;
+                },
+                commitMessage: () => message,
+            });
+        });
     }
 
     async count(work: Work, user: User) {
@@ -1433,102 +1546,30 @@ export class DataGeneratorService {
     async updateWebsiteSettings(
         work: Work,
         user: User,
-        settings: {
-            categories_enabled?: boolean;
-            collections_enabled?: boolean;
-            companies_enabled?: boolean;
-            tags_enabled?: boolean;
-            surveys_enabled?: boolean;
-            export_enabled?: boolean;
-            import_enabled?: boolean;
-            import_max_rows?: number;
-            header?: {
-                submit_enabled?: boolean;
-                pricing_enabled?: boolean;
-                layout_enabled?: boolean;
-                language_enabled?: boolean;
-                theme_enabled?: boolean;
-                layout_default?: string;
-                pagination_default?: string;
-                theme_default?: string;
-            };
-            homepage?: {
-                hero_enabled?: boolean;
-                search_enabled?: boolean;
-                default_view?: string;
-                default_sort?: string;
-            };
-            footer?: {
-                subscribe_enabled?: boolean;
-                version_enabled?: boolean;
-                theme_selector_enabled?: boolean;
-            };
-        },
-        customMenu?: {
-            header?: Array<{
-                label: string;
-                path: string;
-                target?: '_self' | '_blank';
-                icon?: string;
-            }>;
-            footer?: Array<{
-                label: string;
-                path: string;
-                target?: '_self' | '_blank';
-                icon?: string;
-            }>;
-        },
+        settings: WebsiteSettings,
+        customMenu?: WebsiteCustomMenu,
         companyName?: string,
         companyWebsite?: string,
         aiChat?: DirectoryChatConfig,
     ): Promise<void> {
-        const workOwner = this.getWorkOwner(work);
-        const committer = work.resolveCommitter(user);
-
-        const data = await this.repositoryData(work, user);
-        const currentConfig = await data.getConfig();
-
-        // Deep merge settings
-        const newSettings = {
-            ...currentConfig.settings,
-            ...settings,
-            header: settings.header
-                ? { ...currentConfig.settings?.header, ...settings.header }
-                : currentConfig.settings?.header,
-            homepage: settings.homepage
-                ? { ...currentConfig.settings?.homepage, ...settings.homepage }
-                : currentConfig.settings?.homepage,
-            footer: settings.footer
-                ? { ...currentConfig.settings?.footer, ...settings.footer }
-                : currentConfig.settings?.footer,
+        const change: WebsiteSettingsChange = {
+            settings,
+            customMenu,
+            companyName,
+            companyWebsite,
+            aiChat,
         };
 
-        // Build new config
-        const newConfig = {
-            ...currentConfig,
-            company_name: companyName !== undefined ? companyName : currentConfig.company_name,
-            company_website:
-                companyWebsite !== undefined ? companyWebsite : currentConfig.company_website,
-            settings: newSettings,
-            ...(aiChat ? { aiChat: mergeDirectoryChat(currentConfig.aiChat, aiChat) } : {}),
-            custom_menu: customMenu !== undefined ? customMenu : currentConfig.custom_menu,
-        };
-
-        await data.writeConfig(newConfig);
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(
-            work.gitProvider,
-            data.dir,
+        // Each try merges the change into the config as the checkout holds it, so after a
+        // refused push the settings somebody else saved meanwhile are kept.
+        await this.commitDataChange(
+            work,
+            user,
             'update website settings',
-            committer,
-        );
-        await this.gitFacade.push(
-            { dir: data.dir },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
+            async (data, touched) => {
+                touched.push(data.getConfigFile());
+                const currentConfig = await data.getConfig();
+                await data.writeConfig(withWebsiteSettings(currentConfig, change));
             },
         );
 
@@ -1540,15 +1581,7 @@ export class DataGeneratorService {
     }
 
     private async repositoryData(work: Work, user: User) {
-        // EW-P2-4 floor: a Work with no repository (a Project Work) must never
-        // clone the derived `<slug>-data` name — it does not exist, or is an
-        // unrelated repository. The read paths answer empty before getting
-        // here; anything else is refused.
-        if (!workKindHasRepository(work.kind)) {
-            throw new BadRequestException(
-                `Work "${work.slug}" has no repository (kind "${work.kind}") — there is no data repository to read or write.`,
-            );
-        }
+        assertWorkHasRepository(work);
         // Use work owner's credentials (they set up the repos)
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
@@ -2038,11 +2071,15 @@ export class DataGeneratorService {
         return Array.isArray(references) ? (references as ReferenceEntry[]) : [];
     }
 
+    /**
+     * Keep the references a generation without new items processed, in the Work's turn on the shared
+     * copy of its data repository. They are merged into the references the copy holds when they are
+     * written, again after a refused push, so a reference somebody kept meanwhile stays.
+     */
     private async persistReferencesToExistingDataRepository(
         work: Work,
         user: User,
         references: ReferenceEntry[],
-        existingReferences: ReferenceEntry[],
     ): Promise<void> {
         const workOwner = this.getWorkOwner(work);
         const owner = work.getRepoOwner();
@@ -2060,42 +2097,31 @@ export class DataGeneratorService {
             return;
         }
 
-        const dest = await this.gitFacade.cloneOrPull(
-            {
-                owner,
-                repo,
-                committer: work.resolveCommitter(user),
-            },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
+        try {
+            await this.commitDataChange(
+                work,
+                user,
+                'update processed references',
+                async (data, touched) => {
+                    const referencesFile = data.getListFile('references');
+                    touched.push(referencesFile);
+                    const existingReferences = await data.getReferences();
+                    await data.writeReferences(mergeReferences(existingReferences, references));
 
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-        await data.writeReferences(mergeReferences(existingReferences, references));
-
-        const changes = await this.gitFacade.getStatus(work.gitProvider, data.dir);
-        if (changes.length === 0) {
-            return;
+                    const changes = await this.gitFacade.getStatus(work.gitProvider, data.dir);
+                    const referencesChanged = changes.some(
+                        (change) => change.path === referencesFile,
+                    );
+                    if (!referencesChanged) {
+                        throw new NothingToCommitError();
+                    }
+                },
+            );
+        } catch (error) {
+            if (!(error instanceof NothingToCommitError)) {
+                throw error;
+            }
         }
-
-        await this.gitFacade.addAll(work.gitProvider, data.dir);
-        await this.gitFacade.commit(
-            work.gitProvider,
-            data.dir,
-            'update processed references',
-            work.resolveCommitter(user),
-        );
-        await this.gitFacade.push(
-            { dir: data.dir },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
     }
 
     private async writeItemToDisk(data: DataRepository, item: ItemData) {

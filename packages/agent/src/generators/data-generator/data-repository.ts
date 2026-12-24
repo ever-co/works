@@ -563,12 +563,34 @@ export class DataRepository {
 
     /** The folder of the item `slug`, from the root of the repository, as git names its paths. */
     getItemFolder(slug: string): string {
-        return path.relative(this.dir, this.getItemPath(slug)).split(path.sep).join('/');
+        return this.asGitPath(this.getItemPath(slug));
     }
 
     /** The settings file, from the root of the repository, as git names its paths. */
     getConfigFile(): string {
-        return path.relative(this.dir, this.configPath).split(path.sep).join('/');
+        return this.asGitPath(this.configPath);
+    }
+
+    /** The file of the categories, tags, collections or references, as git names its paths. */
+    getListFile(list: 'categories' | 'tags' | 'collections' | 'references'): string {
+        const files = {
+            categories: this.categoriesPath,
+            tags: this.tagsPath,
+            collections: this.collectionsPath,
+            references: this.referencesPath,
+        };
+        return this.asGitPath(files[list]);
+    }
+
+    /** The header and footer files of the README template, as git names its paths. */
+    getMarkdownTemplateFiles(): string[] {
+        return ['header.md', 'footer.md'].map((file) =>
+            this.asGitPath(path.join(this.markdownTemplatePath, file)),
+        );
+    }
+
+    private asGitPath(target: string): string {
+        return path.relative(this.dir, target).split(path.sep).join('/');
     }
 
     /** Whether {@link getConfig} wrote the default settings, the repository having none. */
@@ -1038,6 +1060,11 @@ export class DataRepository {
         // Same path-traversal confinement as item slugs (see confineSlugPath):
         // comparison slugs feed fs.rm / fs.writeFile / fs.readFile sinks.
         return this.confineSlugPath(this.comparisonsDir, slug);
+    }
+
+    /** The folder of the comparison `slug`, from the root of the repository, as git names its paths. */
+    getComparisonFolder(slug: string): string {
+        return this.asGitPath(this.getComparisonPath(slug));
     }
 
     /**

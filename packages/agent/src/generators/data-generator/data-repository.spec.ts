@@ -485,6 +485,49 @@ describe('DataRepository', () => {
         await fs.rm(repoDir, { recursive: true, force: true });
     });
 
+    it('names the folder of a comparison from the root of the repository, as git does', async () => {
+        const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+
+        const repository = await DataRepository.create(repoDir);
+
+        expect(repository.getComparisonFolder('atlas--globe')).toBe('comparisons/atlas--globe');
+        expect(() => repository.getComparisonFolder('../outside')).toThrow();
+
+        await fs.rm(repoDir, { recursive: true, force: true });
+    });
+
+    it('names the files of the lists and of the README template, as git does', async () => {
+        const repoDir = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        await fs.mkdir(path.join(repoDir, 'tags'), { recursive: true });
+
+        const repository = await DataRepository.create(repoDir);
+
+        expect(repository.getListFile('categories')).toBe('categories.yml');
+        expect(repository.getListFile('tags')).toBe('tags/tags.yml');
+        expect(repository.getListFile('collections')).toBe('collections.yml');
+        expect(repository.getMarkdownTemplateFiles()).toEqual([
+            'markdown/header.md',
+            'markdown/footer.md',
+        ]);
+
+        await fs.rm(repoDir, { recursive: true, force: true });
+    });
+
+    it('names the file of the references as git does, in their folder when the repository has one', async () => {
+        const flat = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        const foldered = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
+        await fs.mkdir(path.join(foldered, 'references'), { recursive: true });
+
+        const withoutFolder = await DataRepository.create(flat);
+        const withFolder = await DataRepository.create(foldered);
+
+        expect(withoutFolder.getListFile('references')).toBe('references.yml');
+        expect(withFolder.getListFile('references')).toBe('references/references.yml');
+
+        await fs.rm(flat, { recursive: true, force: true });
+        await fs.rm(foldered, { recursive: true, force: true });
+    });
+
     it('tells when reading the settings wrote the default ones, and names their file', async () => {
         const bare = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
         const settled = await fs.mkdtemp(path.join(os.tmpdir(), 'data-repository-spec-'));
