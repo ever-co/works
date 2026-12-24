@@ -13,6 +13,7 @@ import { WorkSwitcher } from './WorkSwitcher';
  */
 
 const page = vi.hoisted(() => ({ pathname: '/', search: '' }));
+const account = vi.hoisted(() => ({ works: [] as Work[] }));
 const { replace, openDocument } = vi.hoisted(() => ({
     replace: vi.fn(),
     openDocument: vi.fn(() => Promise.resolve(true)),
@@ -38,15 +39,15 @@ vi.mock('nextjs-toploader/app', () => ({ useRouter: () => ({ replace }) }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 vi.mock('@/lib/leave-page', () => ({ openDocument }));
 vi.mock('@/app/actions/dashboard/works', () => ({
-    getWorks: () => Promise.resolve({ success: true, works: WORKS }),
+    getWorks: () => Promise.resolve({ success: true, works: account.works }),
     getWorkForStatusRefresh: () => Promise.resolve(null),
 }));
 vi.mock('@/lib/hooks/use-dashboard-current-work', () => ({ useDashboardCurrentWork: () => null }));
 vi.mock('@/lib/hooks/use-organizations', () => ({
     useOrganizations: () => ({
         organizations: [
-            { id: 'org-balcony', slug: 'balcony-club' },
-            { id: 'org-reading', slug: 'reading-club' },
+            { id: 'org-balcony', slug: 'balcony-club', name: 'Balcony club' },
+            { id: 'org-reading', slug: 'reading-club', name: 'Reading club' },
         ],
     }),
 }));
@@ -61,14 +62,19 @@ function renderSwitcher(pathname: string, search = '') {
     );
 }
 
-async function choose(name: string) {
+async function openList() {
     await waitFor(() => expect(screen.getByRole('combobox')).toHaveValue('Herbs'));
     await userEvent.click(screen.getByRole('button'));
+}
+
+async function choose(name: string) {
+    await openList();
     await userEvent.click(await screen.findByRole('option', { name: new RegExp(name) }));
 }
 
 describe('WorkSwitcher inside and outside an Organization', () => {
     beforeEach(() => {
+        account.works = WORKS;
         replace.mockClear();
         openDocument.mockClear();
     });
@@ -149,4 +155,29 @@ describe('WorkSwitcher inside and outside an Organization', () => {
             expect(openDocument).not.toHaveBeenCalled();
         },
     );
+
+    it('names the workspace of each Work when they lie in more than one', async () => {
+        renderSwitcher('/org/balcony-club/works/herbs');
+        await openList();
+
+        expect(await screen.findByRole('option', { name: /Tomatoes/ })).toHaveTextContent(
+            'Balcony club',
+        );
+        expect(screen.getByRole('option', { name: /Novels/ })).toHaveTextContent('Reading club');
+        expect(screen.getByRole('option', { name: /Recipes/ })).toHaveTextContent('Personal');
+        expect(screen.getByRole('option', { name: /Shared/ })).not.toHaveTextContent('Personal');
+    });
+
+    it.each([
+        ['one Organization', 'org-balcony'],
+        ['the personal workspace', null],
+    ])('leaves the list as it is when all Works lie in %s', async (_place, organizationId) => {
+        account.works = WORKS.slice(0, 2).map((work) => ({ ...work, organizationId }));
+        renderSwitcher('/works/herbs');
+        await openList();
+
+        await screen.findByRole('option', { name: /Tomatoes/ });
+        expect(screen.queryByText('Balcony club')).toBeNull();
+        expect(screen.queryByText('Personal')).toBeNull();
+    });
 });
