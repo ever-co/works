@@ -1,6 +1,10 @@
 import { HttpException, HttpStatus, Logger } from '@nestjs/common';
 import type { Type } from '@nestjs/common';
-import { BillingProviderError, billingProviderFailureOf } from '@ever-works/agent/subscriptions';
+import {
+    BillingProviderError,
+    billingProviderFailureOf,
+    payerTextOf,
+} from '@ever-works/agent/subscriptions';
 
 /**
  * Why a billing request was refused. Several reasons share one HTTP status, so a client that wants
@@ -40,6 +44,12 @@ const CODE_OF_PROVIDER_ERROR: Readonly<Record<string, BillingErrorCode>> = {
     'payment-method-not-found': BILLING_ERROR_CODES.paymentMethodNotFound,
 };
 
+/** For a failure whose own text is not written for the person who pays. */
+const NEUTRAL_TEXTS = {
+    'no-answer': 'Internal server error',
+    refused: 'The card provider did not accept this request. Try again later, or contact support.',
+};
+
 const logger = new Logger('Billing');
 
 /** The exception with this message, as before, and the reason's code in its body. */
@@ -57,17 +67,18 @@ export function codeOfProviderError(error: BillingProviderError): BillingErrorCo
 }
 
 /**
- * An error the payment provider's client threw, with its code. It keeps the status and the message
- * Nest gives such an error on its own. Any other error comes back untouched.
+ * An error the payment provider's client threw, with its code. It keeps the status Nest gives such
+ * an error on its own. The provider's text goes to the log, and to the person only when it is
+ * written for them. Any other error comes back untouched.
  */
 export function codedProviderFailure(error: unknown): unknown {
     if (error instanceof HttpException) return error;
     const failure = billingProviderFailureOf(error);
     if (!failure) return error;
-    const { statusCode, message, stack } = error as Error & { statusCode?: number };
+    const { statusCode, stack } = error as Error & { statusCode?: number };
     logger.error(`The payment provider failed (${failure})`, stack);
     const code = CODE_OF_PROVIDER_ERROR[failure];
     const status = statusCode ?? HttpStatus.INTERNAL_SERVER_ERROR;
-    const text = statusCode ? message : 'Internal server error';
+    const text = payerTextOf(error) ?? NEUTRAL_TEXTS[failure];
     return new HttpException({ statusCode: status, message: text, code }, status, { cause: error });
 }

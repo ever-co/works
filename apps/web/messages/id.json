@@ -8520,6 +8520,7 @@
                     "categoriesRequired": "Pilih setidaknya satu kategori",
                     "tags": "Tag",
                     "tagPlaceholder": "Tambah tag dan tekan Enter",
+                    "removeTag": "Hapus tag {tag}",
                     "slug": "Slug (Opsional)",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "Pengidentifikasi ramah URL. Akan dihasilkan otomatis jika dibiarkan kosong",
@@ -8558,6 +8559,8 @@
                 },
                 "editDisplay": "Edit Tampilan",
                 "editDisplayDescription": "Toggle status unggulan dan atur urutan tampilan.",
+                "editTags": "Edit tag",
+                "editTagsDescription": "Tambahkan atau hapus tag. Item juga boleh tidak memiliki tag.",
                 "editContent": "Edit konten",
                 "editContentDescription": "Edit isi Markdown panjang untuk item ini. Ditulis ke '<slug>'.md di repositori data.",
                 "editContentSuccess": "Konten item diperbarui.",
@@ -13770,6 +13773,7 @@
             "settingsSaved": "Pengaturan disimpan dengan sukses",
             "noSettings": "Plugin ini tidak memiliki pengaturan yang dapat dikonfigurasi",
             "couldNotLoad": "Plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
+            "notSavedCouldNotLoad": "Pengaturan Anda tidak disimpan karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "builtIn": "Bawaan",
             "system": "Sistem",
             "docs": "Dokumen",
@@ -15824,7 +15828,8 @@
             "title": "Terjadi kesalahan",
             "description": "Terjadi kesalahan tak terduga. Silakan coba lagi atau hubungi dukungan jika masalah berlanjut.",
             "errorId": "ID Kesalahan",
-            "tryAgain": "Coba lagi"
+            "tryAgain": "Coba lagi",
+            "tryingAgain": "Mencoba lagi…"
         }
     },
     "metadata": {

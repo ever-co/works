@@ -8520,6 +8520,7 @@
                     "categoriesRequired": "至少选择一个类别",
                     "tags": "标签",
                     "tagPlaceholder": "添加标签并按 Enter",
+                    "removeTag": "移除标签 {tag}",
                     "slug": "Slug（可选）",
                     "slugPlaceholder": "custom-item-slug",
                     "slugHelp": "URL 友好的标识符。如果留空将自动生成",
@@ -8558,6 +8559,8 @@
                 },
                 "editDisplay": "编辑显示",
                 "editDisplayDescription": "切换精选状态并设置显示顺序。",
+                "editTags": "编辑标签",
+                "editTagsDescription": "添加或移除标签。项目也可以没有标签。",
                 "editContent": "编辑内容",
                 "editContentDescription": "编辑此项目的长篇 Markdown 正文。内容会写入数据仓库中的 '<slug>'.md。",
                 "editContentSuccess": "项目内容已更新。",
@@ -13770,6 +13773,7 @@
             "settingsSaved": "设置保存成功",
             "noSettings": "此插件没有可配置的设置",
             "couldNotLoad": "无法在此服务器上加载此插件。请告知此安装的运维人员。",
+            "notSavedCouldNotLoad": "由于无法在此服务器上加载此插件，您的设置未保存。请告知此安装的运维人员。",
             "builtIn": "内置",
             "system": "系统",
             "docs": "文档",
@@ -15824,7 +15828,8 @@
             "title": "出了点问题",
             "description": "发生了意外错误。如果问题持续存在，请重试或联系支持。",
             "errorId": "错误 ID",
-            "tryAgain": "重试"
+            "tryAgain": "重试",
+            "tryingAgain": "正在重试…"
         }
     },
     "metadata": {

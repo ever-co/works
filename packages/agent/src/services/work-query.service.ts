@@ -9,8 +9,17 @@ import { Work } from '@src/entities/work.entity';
 import { WorkMemberRole, GenerateStatusType, WorkScheduleStatus } from '@src/entities/types';
 import { WorkOwnershipService } from './work-ownership.service';
 import { normalizeGeneratorError, rethrowAsNormalized } from './utils/error.utils';
-import { assertNotRepositoryWork, isRepositoryWork } from '@src/works/repository-work-guard';
+import {
+    assertNotRepositoryWork,
+    hasRepositoryRole,
+    isRepositoryWork,
+} from '@src/works/repository-work-guard';
 import { isAppWork } from '@src/works/app-work-guard';
+import { contentRepositoryTarget } from '@src/works/content-repository-ownership';
+import {
+    websiteRepositoryTarget,
+    type WebsiteRepositoryTarget,
+} from '@src/works/website-repository-ownership';
 import {
     canConfigureDirectoryChat,
     truncateWorkSlug,
@@ -34,7 +43,12 @@ import { WorkDeploymentRepository } from '@src/database/repositories/work-deploy
 import { DeploymentEnvironment, WorkDeployment } from '@src/entities/work-deployment.entity';
 import { WorkCustomDomainRepository } from '@src/database/repositories/work-custom-domain.repository';
 import { WorkCustomDomain } from '@src/entities/work-custom-domain.entity';
-import type { WorkCurrentHealthDto, WorkStatusProjectionDto } from '@ever-works/contracts/api';
+import type {
+    RepositoryRole,
+    WorkCurrentHealthDto,
+    WorkRepositoryNames,
+    WorkStatusProjectionDto,
+} from '@ever-works/contracts/api';
 
 /**
  * APW-11 (App Launcher) — the kind whose exposure default is **on**.
@@ -106,7 +120,21 @@ export type WorkWithRole = Omit<Work, WorkMethods> & {
      * shape.
      */
     appLauncher?: WorkAppLauncherStatus;
+    repositoryNames: WorkRepositoryNames;
 } & WorkStatusProjectionDto;
+
+/** Made before `owner` is replaced for the answer: the names go by the stored one. */
+function repositoryNamesOf(work: Work): WorkRepositoryNames {
+    const nameOf = (role: RepositoryRole, target: WebsiteRepositoryTarget): string | null => {
+        if (!hasRepositoryRole(work, role)) return null;
+        return target.fullName;
+    };
+    return {
+        data: nameOf('data', contentRepositoryTarget(work, 'data')),
+        markdown: nameOf('work', contentRepositoryTarget(work, 'work')),
+        website: nameOf('website', websiteRepositoryTarget(work)),
+    };
+}
 
 /**
  * APW-11 (App Launcher, plan §4.4) — the exposure projection the Work detail
@@ -221,6 +249,7 @@ export class WorkQueryService {
 
             // Add userRole to each work without additional queries
             const worksWithRoles: WorkWithRole[] = works.map((dir) => {
+                const repositoryNames = repositoryNamesOf(dir);
                 dir.owner = dir.getRepoOwner();
 
                 const recoveredItemsCount = recoveredItemCounts.get(dir.id);
@@ -239,6 +268,7 @@ export class WorkQueryService {
                     ...dir,
                     itemsCount,
                     userRole,
+                    repositoryNames,
                     ...this.toStatusProjection(dir, latestDeployments.get(dir.id)),
                 } as WorkWithRole;
             });
@@ -294,11 +324,12 @@ export class WorkQueryService {
             const accessResult = await this.ownershipService.ensureAccess(id, user.id);
             const work = accessResult.work;
             await this.claimTransfers?.followCompletedTransfers(work);
-            work.owner = work.getRepoOwner();
+            const repositoryNames = repositoryNamesOf(work);
             const websiteRepositoryInitialized = await this.websiteRepositoryState.isInitialized(
                 work,
                 user,
             );
+            work.owner = work.getRepoOwner();
             const latestDeployment = await this.workDeploymentRepository.findLatest(
                 work.id,
                 DeploymentEnvironment.PRODUCTION,
@@ -356,6 +387,7 @@ export class WorkQueryService {
             const workWithRole: WorkWithRole = {
                 ...work,
                 userRole: accessResult.role,
+                repositoryNames,
                 websiteRepositoryInitialized,
                 appLauncher: this.toAppLauncherStatus(work, latestReady, verifiedProductionDomains),
                 ...this.toStatusProjection(work, latestDeployment ?? undefined),

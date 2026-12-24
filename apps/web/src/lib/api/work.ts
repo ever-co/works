@@ -25,6 +25,7 @@ import {
     type RepoVisibility as ContractRepoVisibility,
     type RepositoryTarget as ContractRepositoryTarget,
     type SourceRepository as ContractSourceRepository,
+    type WorkRepositoryNames,
     type WorksConfigSnapshot as ContractWorksConfigSnapshot,
     type WorkCurrentHealthDto,
     type WorkLastRunDto,
@@ -445,6 +446,8 @@ export interface Work {
     comparisonsEnabled?: boolean;
     // Import Source FIELDS
     sourceRepository?: SourceRepository;
+    /** Absent from an API older than the field. */
+    repositoryNames?: WorkRepositoryNames;
     repoVisibility?: RepoVisibility;
     // Git committer overrides
     committerName?: string | null;

@@ -20,6 +20,7 @@ import {
     type AssembledPrompt,
     type AgentRunKind,
 } from './prompt-assembler.service';
+import { readTaskWorkIds, RUN_TASK_READER, type RunTaskReader } from './run-task-works';
 import { getCurrentPeriodStart, getNextPeriodStart } from './budget-period';
 import {
     AGENT_RUN_CHAT_BACK_POSTER,
@@ -52,6 +53,7 @@ import { TOOL_GRANT_ENFORCER, type ToolGrantEnforcer } from '../policy/tool-gran
 import { filterSkillsByToolGrants } from '../policy/skill-activation';
 import { withRunSuppression } from '../skills/skill-readiness.ladder';
 import { fitSkillsToTokenBudget } from '../skills/skill-budget';
+import type { AttachedFile } from '../utils/attached-files';
 import { isGenerationCancelledError } from '../utils/generation-cancellation.utils';
 import { redactSecrets } from '../utils/secret-scan';
 // FL-19 P2 — a held fleet act files a Decision. A LEAF module (contracts only), so the
@@ -112,8 +114,15 @@ export interface AgentRunContext {
     kind: AgentRunKind;
     /** Task body / chat message body / null (heartbeat). */
     immediateInput?: string | null;
+    /** The files sent with `immediateInput`. The Agent is told about them, not given them. */
+    attachedFiles?: readonly AttachedFile[];
     /** Conversation context for task / chat runs. */
-    conversationContext?: Array<{ author: string; body: string; createdAt?: string }>;
+    conversationContext?: Array<{
+        author: string;
+        body: string;
+        createdAt?: string;
+        files?: readonly AttachedFile[];
+    }>;
     /** Optional scope description override. */
     scopeContext?: string | null;
     /** Caller-supplied schema name for the OUTPUT CONTRACT segment. */
@@ -364,6 +373,10 @@ export class AgentRunService {
         @Optional()
         @Inject(APP_WORKS_TELEMETRY_SINK)
         private readonly appWorksSink?: AppWorksTelemetrySink,
+        // Bound API-side. Unbound: a Task run reads no documents of the Knowledge base.
+        @Optional()
+        @Inject(RUN_TASK_READER)
+        private readonly runTasks?: RunTaskReader,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -523,6 +536,7 @@ export class AgentRunService {
             kind: context.kind,
             observeOnly,
             immediateInput: context.immediateInput ?? undefined,
+            attachedFiles: context.attachedFiles,
             conversationContext: context.conversationContext,
             skills: skillsForPrompt,
             scopeContext: context.scopeContext ?? null,
@@ -1034,6 +1048,7 @@ export class AgentRunService {
                   context.taskId,
                   ownerChatTurn,
                   appWorkTask,
+                  await this.readWorksOfTask(context),
               )
             : [];
         let baseDescriptors = resolvedDescriptors;
@@ -2438,6 +2453,20 @@ export class AgentRunService {
         }
     }
 
+    /** `undefined` for a run without a Task, and when a Task could not be read. */
+    private async readWorksOfTask(
+        context: AgentRunContext,
+    ): Promise<Array<string | null> | undefined> {
+        if (!context.taskId || !this.runTasks) return undefined;
+        try {
+            return await readTaskWorkIds(this.runTasks, context.taskId);
+        } catch (err) {
+            const reason = err instanceof Error ? err.message : String(err);
+            this.logger.warn(`Run ${context.runId}: the Work of its Task is unknown: ${reason}`);
+            return undefined;
+        }
+    }
+
     /**
      * APW-08 T47 — one WARN run-log row naming what the policy withheld, with the per-group
      * counter (ACC-08-33). Tool names and groups only; no tool argument exists at this point.
@@ -2530,6 +2559,7 @@ export class AgentRunService {
         taskId?: string | null,
         ownerChatTurn = false,
         appWorkTask = false,
+        taskWorkIds?: Array<string | null>,
     ): Promise<AgentToolDescriptor[]> {
         const service = this.toolService;
         if (!service) return [];
@@ -2542,6 +2572,7 @@ export class AgentRunService {
             ...(ownerChatTurn ? { ownerChatTurn: true } : {}),
             // APW-08 T47 — platform state, never model input.
             ...(appWorkTask ? { appWorkTask: true } : {}),
+            ...(taskWorkIds ? { taskWorkIds } : {}),
         };
         if (typeof service.resolveGrantedTools !== 'function') {
             return this.applyDelegationScope(

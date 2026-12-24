@@ -170,7 +170,8 @@ const getAuthFromCookieImpl = async (isSignInPage: boolean): Promise<AuthUser | 
         return normalizeProfileUser(await authAPI.getProfile());
     } catch (error) {
         if (await clearAuthCookieOnUnauthorized(error, redirectOnDemoExpiry)) return null;
-        if (isSignInPage && isNetworkError(error)) {
+        const gotNoAnswer = error instanceof NoAnswerError || isNetworkError(error);
+        if (isSignInPage && gotNoAnswer) {
             console.warn('API unreachable during auth validation; showing the sign-in page.');
             return null;
         }
