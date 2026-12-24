@@ -707,15 +707,14 @@ describe('ConversationMessageService', () => {
             expect(rows[0]).toMatchObject({ described: true });
         });
 
-        it('describes the message a send returns, after storing the bare references', async () => {
-            const result = await service.send(
-                'u1',
-                'c1',
-                { body: 'the deck', attachments: [{ uploadId: 'a'.repeat(64) }] },
-                SCOPE,
-            );
+        it('describes the message a send returns, after storing the references', async () => {
+            const attachments = [
+                { uploadId: 'a'.repeat(64) },
+                { uploadId: 'b'.repeat(64), filename: 'garden plan.png' },
+            ];
+            const result = await service.send('u1', 'c1', { body: 'the deck', attachments }, SCOPE);
             expect(conversations.insertMessage).toHaveBeenCalledWith(
-                expect.objectContaining({ attachments: [{ uploadId: 'a'.repeat(64) }] }),
+                expect.objectContaining({ attachments }),
             );
             expect(result.message).toMatchObject({ described: true });
         });

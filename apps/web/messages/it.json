@@ -8033,7 +8033,8 @@
                         "notConfigured": "non configurata"
                     },
                     "providers": {
-                        "title": "Fornitori attivi per prossima esecuzione"
+                        "title": "Fornitori attivi per prossima esecuzione",
+                        "sessionBudget": "Budget per sessione: {amount}"
                     },
                     "billing": {
                         "subscription": "Abbonamento",
@@ -15854,6 +15855,8 @@
             "unexpected": "Si è verificato un errore server imprevisto.",
             "noAnswer": "Il server non ha risposto. Riprova tra un momento.",
             "noAnswerToChange": "Il server non ha risposto. Controlla se la tua modifica c'è prima di riprovare.",
+            "serverFailed": "Qualcosa è andato storto sul server. Riprova tra un momento.",
+            "serverFailedToChange": "Qualcosa è andato storto sul server. Controlla se la tua modifica c'è prima di riprovare.",
             "apiError": "Errore API: {status} {statusText}",
             "loginFailed": "Accesso fallito",
             "registerFailed": "Registrazione fallita",
@@ -15897,6 +15900,9 @@
             "invalidId": "ID del Work non valido",
             "deleteSuccess": "Work eliminato con successo",
             "deletePending": "Eliminazione in corso… L'App viene rimossa da dove è in esecuzione. Il Work scomparirà al termine.",
+            "deleteKeptRepositories": "{count, plural, one {Non possiamo confermare che {names} appartenga solo a questo Work, quindi il repository resta su GitHub, dove puoi eliminarlo tu.} other {Non possiamo confermare che {names} appartengano solo a questo Work, quindi i repository restano su GitHub, dove puoi eliminarli tu.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {Abbiamo conservato {names} perché un altro Work usa il repository.} other {Abbiamo conservato {names} perché un altro Work usa i repository.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {Non possiamo confermare che {names} appartenga solo a questo Work, quindi il repository resta nell’organizzazione GitHub di Ever Works. Contatta il supporto per farlo eliminare.} other {Non possiamo confermare che {names} appartengano solo a questo Work, quindi i repository restano nell’organizzazione GitHub di Ever Works. Contatta il supporto per farli eliminare.}}",
             "deleteFailed": "Impossibile eliminare il Work",
             "fetchFailed": "Impossibile recuperare Works",
             "organization": {

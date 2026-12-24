@@ -13,12 +13,14 @@ interface TypedDraftRules<Typed> {
     limit?: (value: number) => number;
 }
 
-interface TypedDraftOptions {
+interface TypedDraftOptions<Typed> {
     initial: number | null;
+    /** What the person typed before the field was taken off the page, shown in place of `initial`. */
+    initialText?: string;
     /** The number pad of a phone has no minus sign. */
     inputMode: 'decimal' | 'text';
-    /** Hears every text the person types, steps to or picks. */
-    onEdit?: (text: string) => void;
+    /** Hears every text the person types, steps to or picks, with what it means. */
+    onEdit?: (text: string, typed: Typed) => void;
 }
 
 function clearValue(typed: TypedMoney | TypedNumber): number | null {
@@ -41,13 +43,13 @@ function directionOfKey(key: string): StepDirection | null {
  */
 export function useTypedDraft<Typed extends TypedMoney | TypedNumber>(
     { read, textOf, stepFrom, limit = NO_LIMIT }: TypedDraftRules<Typed>,
-    { initial, inputMode, onEdit }: TypedDraftOptions,
+    { initial, initialText, inputMode, onEdit }: TypedDraftOptions<Typed>,
 ) {
     const textOrEmpty = (value: number | null) => {
         if (value === null) return '';
         return textOf(value);
     };
-    const [draft, setDraft] = useState(() => textOrEmpty(initial));
+    const [draft, setDraft] = useState(() => initialText ?? textOrEmpty(initial));
     const [choices, setChoices] = useState<readonly number[]>([]);
 
     const changeDraft = useCallback((text: string) => {
@@ -59,7 +61,7 @@ export function useTypedDraft<Typed extends TypedMoney | TypedNumber>(
 
     const editDraft = (text: string) => {
         changeDraft(text);
-        onEdit?.(text);
+        onEdit?.(text, read(text));
     };
 
     const typeDraft = (text: string) => {
@@ -81,7 +83,9 @@ export function useTypedDraft<Typed extends TypedMoney | TypedNumber>(
     /** Writes a clear number the way it is saved, for the moment the person leaves the field. */
     const settle = () => {
         const value = clearValue(read(draft));
-        if (value !== null) editDraft(textOf(value));
+        if (value === null) return;
+        const settled = textOf(value);
+        if (settled !== draft) editDraft(settled);
     };
 
     const step = (direction: StepDirection) => {

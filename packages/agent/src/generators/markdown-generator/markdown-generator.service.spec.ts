@@ -88,6 +88,7 @@ const createGitFacadeMock = (): FacadeMock =>
 const createWorkOpsMock = (): WorkOpsMock =>
     ({
         updateLastPullRequest: jest.fn().mockResolvedValue(undefined),
+        updateWork: jest.fn().mockResolvedValue(undefined),
     }) as unknown as WorkOpsMock;
 
 const createWork = (overrides: Partial<Record<string, unknown>> = {}): Work =>
@@ -212,6 +213,37 @@ describe('MarkdownGeneratorService', () => {
 
             const [payload] = gitFacade.createRepository.mock.calls[0];
             expect(payload.organization).toBe('acme');
+        });
+
+        it('records the repository on the Work when the create call made it', async () => {
+            const gitFacade = createGitFacadeMock();
+            gitFacade.createRepository.mockResolvedValueOnce({
+                id: '4242',
+                owner: 'acme',
+                name: 'test-work',
+                fullName: 'acme/test-work',
+            } as any);
+            const workOps = createWorkOpsMock();
+            mountDataRepoMock();
+
+            const service = new MarkdownGeneratorService(gitFacade, workOps);
+            await service.initialize(createWork(), createUser());
+
+            expect(workOps.updateWork).toHaveBeenCalledWith('dir-1', {
+                mainRepositoryFullName: 'acme/test-work',
+                mainRepositoryId: '4242',
+            });
+        });
+
+        it('records nothing for a repository that was there before', async () => {
+            const gitFacade = createGitFacadeMock();
+            const workOps = createWorkOpsMock();
+            mountDataRepoMock();
+
+            const service = new MarkdownGeneratorService(gitFacade, workOps);
+            await service.initialize(createWork(), createUser());
+
+            expect(workOps.updateWork).not.toHaveBeenCalled();
         });
 
         it('throws when the created repository owner/name does not match the work expectation', async () => {

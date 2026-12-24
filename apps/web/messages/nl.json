@@ -8033,7 +8033,8 @@
                         "notConfigured": "niet geconfigureerd"
                     },
                     "providers": {
-                        "title": "Actieve providers voor volgende uitvoering"
+                        "title": "Actieve providers voor volgende uitvoering",
+                        "sessionBudget": "Budget per sessie: {amount}"
                     },
                     "billing": {
                         "subscription": "Abonnement",
@@ -15854,6 +15855,8 @@
             "unexpected": "Onverwachte serverfout opgetreden.",
             "noAnswer": "De server reageerde niet. Probeer het over een ogenblik opnieuw.",
             "noAnswerToChange": "De server reageerde niet. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
+            "serverFailed": "Er is iets misgegaan op de server. Probeer het over een ogenblik opnieuw.",
+            "serverFailedToChange": "Er is iets misgegaan op de server. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
             "apiError": "API-fout: {status} {statusText}",
             "loginFailed": "Inloggen mislukt",
             "registerFailed": "Registreren mislukt",
@@ -15897,6 +15900,9 @@
             "invalidId": "Ongeldige Work-ID",
             "deleteSuccess": "Work succesvol verwijderd",
             "deletePending": "Wordt verwijderd… De app wordt weggehaald van de plek waar die draait. Het Work verdwijnt zodra dat klaar is.",
+            "deleteKeptRepositories": "{count, plural, one {We kunnen niet bevestigen dat {names} alleen bij dit Work hoort. De repository blijft daarom op GitHub staan, waar je die zelf kunt verwijderen.} other {We kunnen niet bevestigen dat {names} alleen bij dit Work horen. De repositories blijven daarom op GitHub staan, waar je ze zelf kunt verwijderen.}}",
+            "deleteKeptRepositoriesUsed": "{count, plural, one {We hebben {names} behouden, omdat een ander Work de repository gebruikt.} other {We hebben {names} behouden, omdat een ander Work de repositories gebruikt.}}",
+            "deleteKeptRepositoriesSupport": "{count, plural, one {We kunnen niet bevestigen dat {names} alleen bij dit Work hoort. De repository blijft daarom in de GitHub-organisatie van Ever Works staan. Neem contact op met de ondersteuning om die te laten verwijderen.} other {We kunnen niet bevestigen dat {names} alleen bij dit Work horen. De repositories blijven daarom in de GitHub-organisatie van Ever Works staan. Neem contact op met de ondersteuning om ze te laten verwijderen.}}",
             "deleteFailed": "Work verwijderen mislukt",
             "fetchFailed": "Works ophalen mislukt",
             "organization": {
@@ -17412,7 +17418,7 @@
                         "repositoryCacheCorrupt": "de repositorycache van de computer is beschadigd of vergrendeld",
                         "permissionDenied": "de computer weigerde te schrijven in de werkmap"
                     },
-                    "agentNotReady": "Kan geen agents uitvoeren: {causes}",
+                    "agentNotReady": "Kan geen agenten uitvoeren: {causes}",
                     "agentCauses": {
                         "notInstalled": "{count, plural, one {{names} is niet geïnstalleerd} other {{names} zijn niet geïnstalleerd}}",
                         "sessionExpired": "{count, plural, one {{names} is afgemeld (sessie verlopen)} other {{names} zijn afgemeld (sessie verlopen)}}",
