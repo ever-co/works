@@ -15080,6 +15080,8 @@
             "resetToDefaults": "Reset to Defaults",
             "resetConfirm": "This will clear all Work-specific overrides. Settings will fall back to your user-level values.",
             "resetSuccess": "Settings reset to defaults",
+            "resetError": "Could not reset the settings. Please try again.",
+            "resetCouldNotLoad": "The settings were not reset, because this plugin could not be loaded on this server. Tell the person who runs this installation.",
             "cancel": "Cancel",
             "clickToConfigure": "Click to configure",
             "changeModels": "Change",

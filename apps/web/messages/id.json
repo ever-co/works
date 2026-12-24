@@ -14307,6 +14307,8 @@
             "resetToDefaults": "Atur ulang ke Default",
             "resetConfirm": "Ini akan menghapus semua timpaan khusus Work. Pengaturan akan kembali ke nilai tingkat pengguna Anda.",
             "resetSuccess": "Pengaturan diatur ulang ke default",
+            "resetError": "Pengaturan tidak dapat diatur ulang. Silakan coba lagi.",
+            "resetCouldNotLoad": "Pengaturan tidak diatur ulang karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "cancel": "Batal",
             "clickToConfigure": "Klik untuk mengonfigurasi",
             "changeModels": "Ubah",

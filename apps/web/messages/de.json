@@ -14547,6 +14547,8 @@
             "resetToDefaults": "Auf Standard zurücksetzen",
             "resetConfirm": "Dies löscht alle Work-spezifischen Überschreibungen. Einstellungen fallen auf Ihre Benutzerebene-Werte zurück.",
             "resetSuccess": "Einstellungen auf Standard zurückgesetzt",
+            "resetError": "Die Einstellungen konnten nicht zurückgesetzt werden. Bitte versuchen Sie es erneut.",
+            "resetCouldNotLoad": "Die Einstellungen wurden nicht zurückgesetzt, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
             "cancel": "Abbrechen",
             "clickToConfigure": "Zum Konfigurieren klicken",
             "changeModels": "Ändern",

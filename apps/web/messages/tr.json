@@ -14307,6 +14307,8 @@
             "resetToDefaults": "Varsayılana Sıfırla",
             "resetConfirm": "Bu, Work'e özel tüm geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
             "resetSuccess": "Ayarlar varsayılana sıfırlandı",
+            "resetError": "Ayarlar sıfırlanamadı. Lütfen tekrar deneyin.",
+            "resetCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlar sıfırlanmadı. Bu kurulumun operatörüne haber verin.",
             "cancel": "İptal",
             "clickToConfigure": "Yapılandırmak için tıklayın",
             "changeModels": "Değiştir",

@@ -14307,6 +14307,8 @@
             "resetToDefaults": "Reimposta sui valori predefiniti",
             "resetConfirm": "Questo cancellerà tutte le sovrascritture specifiche del Work. Le impostazioni torneranno ai valori a livello utente.",
             "resetSuccess": "Impostazioni reimpostate sui valori predefiniti",
+            "resetError": "Impossibile reimpostare le impostazioni. Riprova.",
+            "resetCouldNotLoad": "Le impostazioni non sono state reimpostate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "cancel": "Annulla",
             "clickToConfigure": "Clicca per configurare",
             "changeModels": "Cambia",

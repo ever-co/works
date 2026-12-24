@@ -14547,6 +14547,8 @@
             "resetToDefaults": "Réinitialiser par défaut",
             "resetConfirm": "Cela effacera toutes les surcharges spécifiques au Work. Les paramètres reviendront à vos valeurs au niveau utilisateur.",
             "resetSuccess": "Paramètres réinitialisés par défaut",
+            "resetError": "Impossible de réinitialiser les paramètres. Veuillez réessayer.",
+            "resetCouldNotLoad": "Les paramètres n’ont pas été réinitialisés, car ce plugin n’a pas pu être chargé sur ce serveur. Prévenez l’opérateur de cette installation.",
             "cancel": "Annuler",
             "clickToConfigure": "Cliquez pour configurer",
             "changeModels": "Changer",
