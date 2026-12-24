@@ -35,7 +35,7 @@ export function PluginNumberField({ schema, value, required, onChange }: PluginN
         <div className="space-y-2">
             <Input
                 {...draft.field}
-                onBlur={() => draft.readDraft()}
+                onBlur={draft.leave}
                 onStep={draft.step}
                 required={required}
                 variant="form"

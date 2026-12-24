@@ -83,7 +83,9 @@ export function useTypedDraft<Typed extends TypedMoney | TypedNumber>(
     /** Writes a clear number the way it is saved, for the moment the person leaves the field. */
     const settle = () => {
         const value = clearValue(read(draft));
-        if (value !== null) editDraft(textOf(value));
+        if (value === null) return;
+        const settled = textOf(value);
+        if (settled !== draft) editDraft(settled);
     };
 
     const step = (direction: StepDirection) => {
