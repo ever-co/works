@@ -13,12 +13,12 @@ interface TypedDraftRules<Typed> {
     limit?: (value: number) => number;
 }
 
-interface TypedDraftOptions {
+interface TypedDraftOptions<Typed> {
     initial: number | null;
     /** The number pad of a phone has no minus sign. */
     inputMode: 'decimal' | 'text';
-    /** Hears every text the person types, steps to or picks. */
-    onEdit?: (text: string) => void;
+    /** Hears every text the person types, steps to or picks, with what it means. */
+    onEdit?: (text: string, typed: Typed) => void;
 }
 
 function clearValue(typed: TypedMoney | TypedNumber): number | null {
@@ -41,7 +41,7 @@ function directionOfKey(key: string): StepDirection | null {
  */
 export function useTypedDraft<Typed extends TypedMoney | TypedNumber>(
     { read, textOf, stepFrom, limit = NO_LIMIT }: TypedDraftRules<Typed>,
-    { initial, inputMode, onEdit }: TypedDraftOptions,
+    { initial, inputMode, onEdit }: TypedDraftOptions<Typed>,
 ) {
     const textOrEmpty = (value: number | null) => {
         if (value === null) return '';
@@ -59,7 +59,7 @@ export function useTypedDraft<Typed extends TypedMoney | TypedNumber>(
 
     const editDraft = (text: string) => {
         changeDraft(text);
-        onEdit?.(text);
+        onEdit?.(text, read(text));
     };
 
     const typeDraft = (text: string) => {

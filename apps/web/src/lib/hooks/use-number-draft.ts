@@ -28,7 +28,7 @@ interface NumberDraftOptions {
     isWhole?: boolean;
     /** Which numbers the field can take. An unclear `1.234` with one possible reading is clear. */
     isPossible?: (value: number) => boolean;
-    onEdit?: (text: string) => void;
+    onEdit?: (text: string, typed: TypedNumber) => void;
 }
 
 const EVERY_NUMBER = () => true;
