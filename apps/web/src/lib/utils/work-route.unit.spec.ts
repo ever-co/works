@@ -18,6 +18,7 @@ describe('getWorkPart', () => {
 describe('getComparisonSlug', () => {
     it.each([
         ['/works/w1/generator/comparisons/basil-or-mint', 'basil-or-mint'],
+        ['/works/w1/generator/comparisons/100%25-basil', '100%-basil'],
         ['/works/w1/generator/comparisons', null],
         ['/works/w1/generator', null],
         ['/works/w1/kb/comparisons/basil-or-mint', null],

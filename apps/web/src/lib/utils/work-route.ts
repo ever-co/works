@@ -1,3 +1,5 @@
+import { decodeAddressPart } from './address-part';
+
 const WORKS_SEGMENT = 'works';
 const NON_WORK_DETAIL_SEGMENTS = new Set(['new']);
 
@@ -43,7 +45,11 @@ export function getComparisonSlug(pathname: string): string | null {
         return null;
     }
 
-    return slug ?? null;
+    if (!slug) {
+        return null;
+    }
+
+    return decodeAddressPart(slug);
 }
 
 export function replaceWorkIdInPath(pathname: string, nextWorkId: string): string | null {

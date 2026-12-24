@@ -174,11 +174,14 @@ describe('WebsiteGeneratorService', () => {
 
     it('on a website that already has branches, leaves a site config it cannot read and says so', async () => {
         const gitFacade = createGitFacadeMock();
-        gitFacade.createRepository.mockResolvedValue({
+        const website = {
             owner: 'acme',
             name: 'test-work-web',
             fullName: 'acme/test-work-web',
-        } as any);
+        };
+        gitFacade.createRepository.mockResolvedValue(website as any);
+        // A run reads the website a Work recorded by its id before it creates anything.
+        gitFacade.getRepository = jest.fn().mockResolvedValue(website);
         const branchSyncService = createBranchSyncMock();
         const left =
             'apps/web/lib/site.config.ts was changed in the website repository, so it was left as it is';

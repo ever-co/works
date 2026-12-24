@@ -18,6 +18,7 @@ import {
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { NumberInput } from '@/components/ui/number-input';
 import { MarkdownField, isOverMarkdownLimit } from '@/components/markdown/MarkdownField';
 
 import { Select } from '@/components/ui/select';
@@ -45,6 +46,8 @@ import { SearchableSelect, type SearchableSelectOption } from '@/components/ui/s
 import { PluginModelSelect } from '@/components/plugins/form/PluginModelSelect';
 import type { Agent, AgentIdleBehavior, AgentPermissions } from '@/lib/api/agents';
 import { AGENT_IDLE_BEHAVIORS, isAgentIdleBehavior } from '@/lib/api/agents.shared';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
+import { useNumbersToSave } from '@/lib/hooks/use-numbers-to-save';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
 /** `UpdateAgentDto.capabilities` @MaxLength. */
@@ -171,10 +174,13 @@ export function AgentSettingsClient({
         ],
         [tCadence],
     );
-    const [maxSkillContextTokens, setMaxSkillContextTokens] = useState(
-        String(agent.maxSkillContextTokens),
+    const [maxSkillContextTokens, setMaxSkillContextTokens] = useState<FieldNumber>(
+        agent.maxSkillContextTokens,
     );
-    const [pauseAfterFailures, setPauseAfterFailures] = useState(String(agent.pauseAfterFailures));
+    const [pauseAfterFailures, setPauseAfterFailures] = useState<FieldNumber>(
+        agent.pauseAfterFailures,
+    );
+    const numbersToSave = useNumbersToSave();
     const [permissions, setPermissions] = useState<AgentPermissions>(agent.permissions);
     // Both terminal actions in the Identity header confirm through a
     // dialog rather than `window.confirm`: archive because it takes the
@@ -246,6 +252,19 @@ export function AgentSettingsClient({
     const save = () => {
         // The capabilities field shows its own "too long" message.
         if (isOverMarkdownLimit(capabilities.trim(), CAPABILITIES_MAX_LENGTH)) return;
+        const numbers = numbersToSave({
+            maxSkillContextTokens: {
+                label: t('skillContextTokens'),
+                value: maxSkillContextTokens,
+                isNeeded: true,
+            },
+            pauseAfterFailures: {
+                label: t('pauseAfterFailures'),
+                value: pauseAfterFailures,
+                isNeeded: true,
+            },
+        });
+        if (!numbers) return;
         startSaving(async () => {
             try {
                 const normalizedCadence = heartbeatCadence.trim();
@@ -261,8 +280,7 @@ export function AgentSettingsClient({
                             ? null
                             : normalizedCadence,
                     ...idleBehaviorUpdate(idleBehavior),
-                    maxSkillContextTokens: Number(maxSkillContextTokens),
-                    pauseAfterFailures: Number(pauseAfterFailures),
+                    ...numbers,
                     permissions,
                 });
                 setAgent(updated);
@@ -577,23 +595,23 @@ export function AgentSettingsClient({
                             ))}
                         </Select>
                     </div>
-                    <Input
+                    <NumberInput
                         label={t('skillContextTokens')}
                         variant="form"
-                        type="number"
                         min={500}
                         max={20000}
+                        isWhole
                         value={maxSkillContextTokens}
-                        onChange={(event) => setMaxSkillContextTokens(event.target.value)}
+                        onChange={setMaxSkillContextTokens}
                     />
-                    <Input
+                    <NumberInput
                         label={t('pauseAfterFailures')}
                         variant="form"
-                        type="number"
                         min={1}
                         max={20}
+                        isWhole
                         value={pauseAfterFailures}
-                        onChange={(event) => setPauseAfterFailures(event.target.value)}
+                        onChange={setPauseAfterFailures}
                     />
                 </div>
             </section>

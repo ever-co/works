@@ -936,7 +936,7 @@
                     },
                     "custom": {
                         "title": "מסד נתונים משלך",
-                        "description": "שימוש במסד נתונים משלך: את מחרוזת החיבור מזינים במהלך ההגדרה (היא משמשת לכל ה-Works שלך, ולכל Work נוצר מסד נתונים)."
+                        "description": "שימוש במסד נתונים משלך. את פרטי החיבור מזינים בעמוד הפריסה של כל Work."
                     }
                 },
                 "deploy": {
@@ -3231,7 +3231,7 @@
                 "none": "אין בדיקות"
             },
             "decisionConflicts": {
-                "title": "זה עלול לפתוח מחדש החלטות שכבר התקבלו (מספר: {count})",
+                "title": "זה עלול לפתוח מחדש {count, plural, one {החלטה אחת שכבר התקבלה} two {שתי החלטות שכבר התקבלו} other {# החלטות שכבר התקבלו}}",
                 "subtitle": "הארגון שלך כבר תיעד החלטה בנושא הזה.",
                 "overlap": "מונחים משותפים: {terms}",
                 "advisory": "לידיעה בלבד: שום דבר לא חסום. פתחו החלטה כדי לקרוא את הנימוק, או החליפו אותה בהחלטה חדשה אם העמדה השתנתה.",
@@ -4277,7 +4277,7 @@
                 "deleted": "היוזמה נמחקה",
                 "deleteError": "לא ניתן היה למחוק",
                 "runNowError": "לא ניתן היה להריץ עכשיו",
-                "cloned": "שוכפל: הועברו {ideasCloned} רעיונות, ודולגו {ideasSkipped} רעיונות שנדחו.",
+                "cloned": "שוכפל: {ideasCloned, plural, one {הועבר רעיון אחד} two {הועברו שני רעיונות} other {הועברו # רעיונות}}, {ideasSkipped, plural, one {ודולג רעיון אחד שנדחה} two {ודולגו שני רעיונות שנדחו} other {ודולגו # רעיונות שנדחו}}.",
                 "cloneError": "לא ניתן היה לשכפל את היוזמה",
                 "runNow": {
                     "noop-placeholder": "הרצה מיידית נכנסה לתור (מציין מקום)",
@@ -4572,8 +4572,8 @@
                     "deleting": "מוחק…",
                     "error": "מחיקת הרעיון נכשלה",
                     "blocked": {
-                        "linked-works": "לא ניתן למחוק: הרעיון מקושר ל-{count} Works. מחק או נתק אותם קודם.",
-                        "idea-agents": "לא ניתן למחוק: {count} סוכנים משויכים לרעיון. מחק אותם או שנה את ההיקף.",
+                        "linked-works": "לא ניתן למחוק: הרעיון מקושר ל-{count, plural, one {# Work. מחק או נתק אותו קודם.} two {# Works. מחק או נתק אותם קודם.} other {# Works. מחק או נתק אותם קודם.}}",
+                        "idea-agents": "לא ניתן למחוק: {count, plural, one {סוכן אחד משויך לרעיון. מחק אותו או שנה את ההיקף.} two {שני סוכנים משויכים לרעיון. מחק אותם או שנה את ההיקף.} other {# סוכנים משויכים לרעיון. מחק אותם או שנה את ההיקף.}}",
                         "build-in-flight": "לא ניתן למחוק בזמן בנייה. המתן לסיום.",
                         "unknown": "לא ניתן למחוק את הרעיון כרגע."
                     },
@@ -5868,7 +5868,7 @@
                 "backToCategory": "חזור ל-{category}",
                 "pipelineDefault": {
                     "title": "צינור ברירת מחדל",
-                    "description": "בחר איזה צינור משמש כברירת מחדל בעת יצירת פריטי עבודה.",
+                    "description": "בחר איזה צינור משמש כברירת מחדל בעת יצירת פריטים.",
                     "autoLabel": "אוטו",
                     "autoDescription": "השתמש בצינור שמתפתר על ידי המערכת לכל Work",
                     "enforceLabel": "אכף ברירת מחדל זו",
@@ -6420,6 +6420,10 @@
                     "noBillingAccount": "עדיין אין חשבון חיוב לניהול.",
                     "methodGone": "אמצעי התשלום הזה כבר לא זמין.",
                     "lastMethod": "יש להוסיף אמצעי תשלום אחר לפני הסרת האחרון בתוכנית בתשלום."
+                },
+                "noAnswer": {
+                    "nothingChanged": "מערכת החיוב אינה זמינה כרגע. שום דבר לא השתנה. נסה שוב בעוד כמה דקות.",
+                    "mayHaveChanged": "מערכת החיוב לא הגיבה בזמן. ייתכן שהשינוי בוצע בכל זאת, לכן בדוק את דף החיוב לפני שתנסה שוב."
                 }
             },
             "usage": {
@@ -6806,7 +6810,7 @@
                 "limits": {
                     "title": "מגבלות משאבים",
                     "hint": "הצומת אוכף את הנמוך מבין דגלי ההפעלה שלו (‎--concurrency‎‏, ‎--max-cpu‎‏, ‎--max-memory‎) לבין התקרה הזו, החל מפעימת הלב הבאה שלו. תקרה יכולה רק להוריד את מה שהמכונה עושה, והתקנה מחדש במכונה הזו לא יכולה לבטל אותה. השאירו שדה ריק כדי שלא תהיה לו תקרה.",
-                    "enforcing": "נאכף: {jobs} Jobs במקביל · CPU {cpu} · זיכרון {memory}",
+                    "enforcing": "נאכף: {jobs, plural, one {# Job} two {# Jobs} other {# Jobs}} במקביל · CPU {cpu} · זיכרון {memory}",
                     "notReported": "הצומת הזה לא מדווח על מגבלות (Daemon ישן יותר, או כזה שלא הופעל עם ‎--work‎).",
                     "noCeilingValue": "ללא תקרה",
                     "ceilingSummary": "תקרת הפלטפורמה: {jobs} Jobs · CPU {cpu} · זיכרון {memory}",
@@ -7173,7 +7177,7 @@
                 "imported": "המאגר יובא",
                 "importError": "ייבוא המאגר נכשל",
                 "envFiles": {
-                    "masked": "קובצי env שמורים: {count}. התוכן מוסתר עד שתחשוף אותו.",
+                    "masked": "{count, plural, one {נשמר קובץ env אחד} two {נשמרו שני קובצי env} other {נשמרו # קובצי env}}. התוכן מוסתר עד שתחשוף אותו.",
                     "reveal": "חשוף",
                     "revealError": "טעינת קובצי env נכשלה",
                     "add": "הוסף קובץ ‎.env‎",
@@ -8231,7 +8235,7 @@
                         "ai": "בינה מלאכותית",
                         "search": "חיפוש",
                         "screenshot": "צילום מסך",
-                        "contentExtractor": "מגרש תוכן"
+                        "contentExtractor": "מחלץ תוכן"
                     }
                 },
                 "card": {
@@ -8638,6 +8642,7 @@
                 "title": "פיד פעילות",
                 "subtitle": "כל מה שקורה ב-Work זה",
                 "noActivity": "עדיין אין פעילות",
+                "loadFailed": "לא ניתן היה לטעון את הפעילות. כדאי לנסות שוב בעוד רגע.",
                 "created": "Work נוצר",
                 "workCreated": "ה-Work נוצר בהצלחה",
                 "justNow": "רק עכשיו",
@@ -9742,6 +9747,8 @@
                 "deleteDataRepositoryDescription": "הסר את מאגר נתוני ה-JSON מ-GitHub",
                 "deleteMarkdownRepository": "מחק מאגר Markdown",
                 "deleteMarkdownRepositoryDescription": "הסר את מאגר ה-Markdown המכיל את ה-README",
+                "deleteDataAndMarkdownRepository": "מחק מאגר נתונים ו-Markdown",
+                "deleteDataAndMarkdownRepositoryDescription": "הסר מ-GitHub את המאגר האחד שמכיל גם את נתוני ה-JSON וגם את ה-README",
                 "deleteWebsiteRepository": "מחק את מאגר ה-Work",
                 "deleteWebsiteRepositoryDescription": "הסר את מאגר ה-Work שנפרס",
                 "deleteAppWorkloadsNote": "האפליקציה נעצרת ומוסרת מתוך {target}. הנתונים השמורים נשארים, אלא אם תבחר אחרת.",
@@ -10460,6 +10467,7 @@
                     "added": "דומיין הוסף. הגדר DNS כדי לאמת אותו.",
                     "addedAndVerified": "דומיין הוסף ונאמת!",
                     "addFailed": "נכשל בהוספת דומיין",
+                    "invalidFormat": "יש להזין דומיין כמו example.com.",
                     "removed": "דומיין הוסר",
                     "removeFailed": "נכשל בהסרת דומיין",
                     "verified": "דומיין נאמת בהצלחה!",
@@ -10522,6 +10530,7 @@
                     "switchedToShared": "המעבר ל-Ever Works DB הושלם. פרסו מחדש כדי להחיל אותו באתר החי.",
                     "saved": "DATABASE_URL נשמר. פרסו מחדש כדי להחיל אותו באתר החי.",
                     "saveFailed": "לא ניתן היה לשמור את הגדרות מסד הנתונים",
+                    "invalidDatabaseUrl": "כתובת מסד הנתונים חייבת להתחיל ב-postgres:// או ב-postgresql://.",
                     "testSucceeded": "החיבור הצליח.",
                     "testFailed": "החיבור נכשל.",
                     "sharedTitle": "Ever Works DB",
@@ -12912,6 +12921,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "ספק ה-Git הזה אינו זמין. הפעל את התוסף שלו בהגדרות ← תוספים ונסה שוב."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} לא מחובר",
@@ -12931,7 +12943,7 @@
                 "connectError": "נכשל בחיבור",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "המאגרים שלך נוצרים בארגון ה-GitHub המנוהל של Ever Works, ואין צורך לחבר דבר. אפשר לשנות זאת בתהליך ההיכרות, תחת „אחסון”."
+                    "description": "המאגרים שלך נוצרים בארגון ה-GitHub המנוהל של Ever Works, ואין צורך לחבר דבר. אפשר לשנות זאת בתהליך ההיכרות, תחת „אחסון ה-Git שלך”."
                 }
             },
             "settings": {
@@ -13989,6 +14001,7 @@
             "settingsTitle": "הגדרות תוסף",
             "settingsSaved": "ההגדרות נשמרו בהצלחה",
             "noSettings": "לתוסף זה אין הגדרות ניתנות להגדרה",
+            "couldNotLoad": "לא ניתן היה לטעון את התוסף הזה בשרת הזה. יש להודיע למי שמפעיל את ההתקנה הזו.",
             "builtIn": "מובנה",
             "system": "מערכת",
             "docs": "תיעוד",
@@ -14084,6 +14097,7 @@
             "cancel": "ביטול",
             "missingRequiredFields": "שדות נדרשים חסרים: {fields}",
             "invalidNumbers": "הזן מספר תקין: {fields}",
+            "wholeNumbersNeeded": "הזן מספר שלם: {fields}",
             "saveError": "נכשל בשמירת ההגדרות. נסה שוב.",
             "enableFirstToSave": "הפעל תחילה את התוסף, ואז שמור את הגדרותיו.",
             "goToPluginSettings": "עבור להגדרות התוסף",
@@ -14818,7 +14832,7 @@
                 "copyCurl": "העתק את הדוגמה",
                 "curlHint": "חותמת הזמן החתומה יכולה לסטות מהשעה הנוכחית ב-{window} שניות לכל היותר.",
                 "rotate": "החלף סוד",
-                "rotateHint": "הסוד הנוכחי מפסיק לפעול אחרי תקופת חסד של 24 שעות.",
+                "rotateHint": "אחרי ההחלפה הסוד הישן ממשיך לפעול עוד 24 שעות, ואז מפסיק.",
                 "rotateConfirm": "להחליף את סוד החתימה? הסוד הישן ימשיך לפעול עוד 24 שעות, ואז יפסיק.",
                 "secretWarning": "העתק את הסוד החדש עכשיו, כי לא תוכל לראות אותו שוב.",
                 "recentFires": "הפעלות אחרונות",
@@ -15902,6 +15916,7 @@
             "deleteKeptRepositories": "{count, plural, one {אי אפשר לאשר שהמאגר {names} שייך רק ל-Work הזה, ולכן הוא נשאר ב-GitHub, ושם אפשר למחוק אותו.} two {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים ב-GitHub, ושם אפשר למחוק אותם.} other {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים ב-GitHub, ושם אפשר למחוק אותם.}}",
             "deleteKeptRepositoriesUsed": "{count, plural, one {שמרנו את המאגר {names} כי Work אחר משתמש בו.} two {שמרנו את המאגרים {names} כי Work אחר משתמש בהם.} other {שמרנו את המאגרים {names} כי Work אחר משתמש בהם.}}",
             "deleteKeptRepositoriesSupport": "{count, plural, one {אי אפשר לאשר שהמאגר {names} שייך רק ל-Work הזה, ולכן הוא נשאר בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותו.} two {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותם.} other {אי אפשר לאשר שהמאגרים {names} שייכים רק ל-Work הזה, ולכן הם נשארים בארגון GitHub של Ever Works. אפשר לפנות לתמיכה כדי להסיר אותם.}}",
+            "deleteKeptRepositoriesUnconfirmed": "{count, plural, one {לא הצלחנו לאשר שהמאגר {names} נמחק מ-GitHub, ולכן ייתכן שהוא עדיין שם.} two {לא הצלחנו לאשר שהמאגרים {names} נמחקו מ-GitHub, ולכן ייתכן שהם עדיין שם.} other {לא הצלחנו לאשר שהמאגרים {names} נמחקו מ-GitHub, ולכן ייתכן שהם עדיין שם.}}",
             "deleteFailed": "נכשל במחיקת ה-Work",
             "fetchFailed": "נכשל בקבלת Works",
             "organization": {
@@ -19730,7 +19745,7 @@
                 "topModel": "המודל העיקרי: {model}",
                 "tokensOnly": "אסימונים בלבד",
                 "unknownModels": "לא כולל {count} בקשות למודלים לא מוכרים ({models}): אסימונים בלבד",
-                "excludedNodes": "לא מוצגים: מחשבים שאין לכם הרשאה לראות ({count})",
+                "excludedNodes": "{count, plural, one {לא מוצג: מחשב אחד שאין לכם הרשאה לראות} two {לא מוצגים: שני מחשבים שאין לכם הרשאה לראות} other {לא מוצגים: # מחשבים שאין לכם הרשאה לראות}}",
                 "otherHidden": "לא מוצגות: הפעלות שלא התחילו מ-Ever Works, במחשבים שאינם שלכם",
                 "priceList": "מתומחר לפי מחירון המודלים v{version}.",
                 "priceListMixed": "מתומחר לפי מחירון המודלים {versions}. גרסה v{version} בתוקף מאז {since}.",
@@ -20202,7 +20217,7 @@
         "reminder": {
             "ready": "ה-Work שלכם מוכן",
             "kept": "ה-Work הזה נמצא בחשבון זמני",
-            "description": "שמרו את החשבון שלכם כדי לשמור עליה. חשבונות זמניים נמחקים אחרי כמה ימים.",
+            "description": "שמרו את החשבון שלכם כדי לשמור על ה-Work הזה. חשבונות זמניים נמחקים אחרי כמה ימים.",
             "action": "שמירת החשבון שלי"
         },
         "login": {
