@@ -1441,7 +1441,7 @@
                 "subtitleRich": "<link>Avviane una</link> per dare all’agente un Obiettivo persistente che continui a generare Idee per te."
             },
             "badges": {
-                "scheduled": "Programmata"
+                "scheduled": "Pianificata"
             },
             "counters": {
                 "ideas": "Idee",
@@ -1460,7 +1460,7 @@
                 "openNew": "Apri il creatore unificato"
             },
             "card": {
-                "scheduled": "Programmata",
+                "scheduled": "Pianificata",
                 "oneShot": "Singola",
                 "schedulePrefix": "Cron:",
                 "autoBuildOn": "Costruzione automatica attiva",
@@ -1474,7 +1474,7 @@
                 "link": "Crea manualmente",
                 "or": "Oppure",
                 "title": "Nuova missione",
-                "subtitle": "Descrivi un obiettivo continuo. L’agente ne genera Idee, una volta sola o a intervalli programmati.",
+                "subtitle": "Descrivi un obiettivo continuo. L’agente ne genera Idee, una volta sola o secondo una pianificazione.",
                 "nameLabel": "Titolo",
                 "namePlaceholder": "Facoltativo — lascia vuoto per ricavarlo dalla descrizione",
                 "descriptionLabel": "Descrizione",
@@ -1482,11 +1482,11 @@
                 "descriptionHint": "Almeno 10 caratteri.",
                 "typeLabel": "Tipo",
                 "typeOneShot": "Singola — esegui una volta",
-                "typeScheduled": "Programmata — esegui ripetutamente",
-                "scheduleLabel": "Programmazione",
+                "typeScheduled": "Pianificata — esegui ripetutamente",
+                "scheduleLabel": "Pianificazione",
                 "schedulePlaceholder": "0 9 * * *",
                 "scheduleHint": "Espressione cron a cinque campi. Esempio: 0 9 * * * viene eseguita ogni giorno alle 09:00.",
-                "scheduleRequired": "Una missione programmata richiede un’espressione cron.",
+                "scheduleRequired": "Una missione pianificata richiede un’espressione cron.",
                 "cancel": "Annulla",
                 "create": "Crea missione",
                 "creating": "Creazione…",
@@ -3060,7 +3060,7 @@
                 "postFailed": "Impossibile inviare il messaggio. Riprova."
             },
             "recurring": {
-                "section": "Programma ricorrente",
+                "section": "Pianificazione ricorrente",
                 "promoteToRecurring": "Promuovi a ricorrente",
                 "demote": "Abbassa a una tantum",
                 "daily": "Quotidiano",
@@ -3071,31 +3071,31 @@
                 "dayOfWeek": "Giorno della settimana",
                 "dayOfMonth": "Giorno del mese",
                 "timezone": "Fuso orario",
-                "save": "Salva programma",
+                "save": "Salva pianificazione",
                 "cron": "Espressione cron",
                 "cronHint": "Cinque campi: minuto, ora, giorno del mese, mese, giorno della settimana, valutati in UTC. Esempi: «0 9 * * 1» il lunedì alle 09:00, «*/15 * * * *» ogni 15 minuti, «0 0 1 * *» il giorno 1 di ogni mese.",
                 "errorPickWeekday": "Scegli almeno un giorno della settimana.",
-                "errorTimeRequired": "Scegli un orario: il programma viene eseguito a quell’ora nel suo fuso orario.",
+                "errorTimeRequired": "Scegli un orario: la pianificazione viene eseguita a quell’ora nel suo fuso orario.",
                 "errorInvalidRule": "Serve una regola di ricorrenza valida.",
                 "errorInvalidCron": "Un’espressione cron richiede esattamente 5 campi.",
                 "frequency": "Frequenza",
                 "endsAt": "Fine (facoltativo)",
                 "maxOccurrences": "Occorrenze max (facoltativo)",
                 "maxOpenInstances": "Al massimo aperte contemporaneamente",
-                "maxOpenInstancesHint": "Salta un’esecuzione programmata finché questo numero di esecuzioni precedenti è ancora aperto (in corso, o in attesa di una pull request aperta). Vuoto = nessun limite.",
+                "maxOpenInstancesHint": "Salta un’esecuzione pianificata finché questo numero di esecuzioni precedenti è ancora aperto (in corso, o in attesa di una pull request aperta). Vuoto = nessun limite.",
                 "maxOpenInstancesInvalid": "Inserisci un numero intero da 1 a {max}, oppure lascia vuoto per nessun limite.",
                 "rulePreview": "Anteprima della regola",
                 "ruleInvalid": "non valida",
                 "cancel": "Annulla",
-                "inactiveHint": "Questo Task non si ripete. Promuovilo a modello ricorrente per generare nuove istanze secondo un programma.",
+                "inactiveHint": "Questo Task non si ripete. Promuovilo a modello ricorrente per generare nuove istanze secondo una pianificazione.",
                 "rule": "Regola",
                 "nextAt": "Prossima il",
                 "ends": "Fine",
                 "max": "Max",
                 "lastSkipped": "Ultima saltata",
-                "stopConfirm": "Interrompere il programma ricorrente? Le istanze esistenti restano; non ne verranno create di nuove.",
-                "stopError": "Impossibile interrompere il programma ricorrente",
-                "saveError": "Impossibile salvare il programma"
+                "stopConfirm": "Interrompere la pianificazione ricorrente? Le istanze esistenti restano; non ne verranno create di nuove.",
+                "stopError": "Impossibile interrompere la pianificazione ricorrente",
+                "saveError": "Impossibile salvare la pianificazione"
             },
             "status": {
                 "backlog": "Backlog",
@@ -3270,24 +3270,24 @@
                 "overdue": "Scaduto · {date}"
             },
             "schedule": {
-                "section": "Programmazione",
+                "section": "Pianificazione",
                 "modeOnce": "Esegui una volta",
-                "modeScheduled": "Programmato",
+                "modeScheduled": "Pianificato",
                 "modeRecurring": "Ricorrente",
-                "onceHint": "Questo Task viene eseguito quando lo si avvia. Non c’è alcuna programmazione.",
+                "onceHint": "Questo Task viene eseguito quando lo si avvia. Non c’è alcuna pianificazione.",
                 "scheduledHint": "Esegui questo Task una sola volta, in automatico, nel momento che scegli.",
                 "recurringHint": "Crea una nuova istanza di questo Task a intervalli regolari.",
                 "runAt": "Esegui il",
-                "save": "Programma",
-                "unschedule": "Rimuovi la programmazione",
-                "scheduleError": "Impossibile programmare questo Task",
-                "unscheduleError": "Impossibile rimuovere la programmazione",
+                "save": "Pianifica",
+                "unschedule": "Rimuovi la pianificazione",
+                "scheduleError": "Impossibile pianificare questo Task",
+                "unscheduleError": "Impossibile rimuovere la pianificazione",
                 "errorInvalidDate": "Scegli una data e un’ora valide.",
                 "errorPastDate": "Scegli un momento futuro.",
                 "armedFor": "Avvio previsto: {at}",
                 "firedAt": "Avviato: {at}",
-                "stillScheduled": "Ancora programmato: {at}",
-                "recurringConflict": "Questo Task è un modello ricorrente. Interrompi la ricorrenza prima di programmare un’esecuzione singola."
+                "stillScheduled": "Ancora pianificato: {at}",
+                "recurringConflict": "Questo Task è un modello ricorrente. Interrompi la ricorrenza prima di pianificare un’esecuzione singola."
             },
             "subtasks": {
                 "section": "Sotto-task",
@@ -4143,7 +4143,7 @@
                 "agents": "Agenti"
             },
             "badges": {
-                "scheduled": "Programmata",
+                "scheduled": "Pianificata",
                 "oneShot": "Singola",
                 "cloned": "Clonata",
                 "clonedTooltip": "Questa Missione è un fork completo di un’altra"
@@ -4159,7 +4159,7 @@
                 "spend": "Spesa nel tempo"
             },
             "fields": {
-                "schedule": "Programmazione (cron, UTC)",
+                "schedule": "Pianificazione (cron, UTC)",
                 "autoBuildWorks": "Costruisci automaticamente i Works dalle Idee generate",
                 "capInherit": "Eredita il limite predefinito dell’utente",
                 "outstandingCap": "Limite di Idee in sospeso (-1 = illimitato)"
@@ -4786,9 +4786,9 @@
                     "memberInvited": "Membro Invitato",
                     "memberRoleChanged": "Ruolo Modificato",
                     "memberRemoved": "Membro Rimosso",
-                    "scheduleCreated": "Programma Creato",
-                    "scheduleExecuted": "Programma Eseguito",
-                    "scheduleSkipped": "Programma Saltato",
+                    "scheduleCreated": "Pianificazione Creata",
+                    "scheduleExecuted": "Pianificazione Eseguita",
+                    "scheduleSkipped": "Pianificazione Saltata",
                     "import": "Importazione",
                     "login": "Accesso",
                     "signup": "Registrazione",
@@ -4815,10 +4815,10 @@
                     "templateArchived": "Modello Archiviato",
                     "templateForked": "Fork del Modello Creato",
                     "templateDefaultSet": "Modello Predefinito Impostato",
-                    "scheduleUpdated": "Programma Aggiornato",
-                    "scheduleDeleted": "Programma Eliminato",
-                    "schedulePaused": "Programma Sospeso",
-                    "scheduleResumed": "Programma Ripreso",
+                    "scheduleUpdated": "Pianificazione Aggiornata",
+                    "scheduleDeleted": "Pianificazione Eliminata",
+                    "schedulePaused": "Pianificazione Sospesa",
+                    "scheduleResumed": "Pianificazione Ripresa",
                     "export": "Esportazione",
                     "settingsUpdated": "Impostazioni Aggiornate",
                     "websiteSettingsUpdated": "Impostazioni del Sito Aggiornate",
@@ -6735,7 +6735,7 @@
             },
             "digest": {
                 "title": "Riepilogo",
-                "subtitle": "Resoconti di attività programmati: esecuzioni degli agenti, avanzamento dei task, pull request, eventi delle fonti collegate e progressi degli obiettivi, inviati con la cadenza che scegli. Il tuo riepilogo personale e quello della tua organizzazione sono impostazioni separate: attivarne uno non cambia mai l’altro.",
+                "subtitle": "Resoconti di attività pianificati: esecuzioni degli agenti, avanzamento dei task, pull request, eventi delle fonti collegate e progressi degli obiettivi, inviati con la cadenza che scegli. Il tuo riepilogo personale e quello della tua organizzazione sono impostazioni separate: attivarne uno non cambia mai l’altro.",
                 "scopes": {
                     "personal": "Personale",
                     "organization": "Organizzazione"
@@ -7708,7 +7708,7 @@
                 "pause": "Metti in pausa",
                 "resume": "Riprendi",
                 "dialogTitle": "Metti in pausa {name}",
-                "dialogDescription": "Tutto ciò che è già in corso arriva alla fine. Per questo Work non parte nulla di nuovo (aggiornamenti programmati, sincronizzazioni, controlli, esecuzioni degli agenti per i suoi task) finché non lo riprendi.",
+                "dialogDescription": "Tutto ciò che è già in corso arriva alla fine. Per questo Work non parte nulla di nuovo (aggiornamenti pianificati, sincronizzazioni, controlli, esecuzioni degli agenti per i suoi task) finché non lo riprendi.",
                 "reasonLabel": "Nota (facoltativa)",
                 "reasonPlaceholder": "Perché è in pausa",
                 "cancel": "Annulla",
@@ -7881,7 +7881,7 @@
                 "activity": "Attività",
                 "items": "Elementi",
                 "generator": "Worker",
-                "schedule": "Programmazione",
+                "schedule": "Pianificazione",
                 "history": "Cronologia",
                 "comparisons": "Confronti",
                 "plugins": "Plugin",
@@ -7987,10 +7987,10 @@
             },
             "schedule": {
                 "page": {
-                    "title": "Aggiornamenti programmati",
+                    "title": "Aggiornamenti pianificati",
                     "subtitle": "Automatizza i refresh per {name} con cadenza dedicata e gestione errori.",
                     "fallbackName": "questo Work",
-                    "loadFailed": "Impossibile caricare le impostazioni di programmazione.",
+                    "loadFailed": "Impossibile caricare le impostazioni di pianificazione.",
                     "providerCategories": {
                         "pipeline": "Pipeline",
                         "ai": "AI",
@@ -8002,7 +8002,7 @@
                 "card": {
                     "title": "Automazione",
                     "subtitle": {
-                        "enabled": "Regola cadenza, fatturazione e protezioni per mantenere affidabili i refresh programmati.",
+                        "enabled": "Regola cadenza, fatturazione e protezioni per mantenere affidabili i refresh pianificati.",
                         "disabled": "Automatizza i refresh senza limiti di abbonamento: imposta cadenza e protezioni liberamente."
                     },
                     "summary": {
@@ -8010,7 +8010,7 @@
                         "nextRun": "Prossima esecuzione",
                         "lastRun": "Ultima esecuzione",
                         "failures": "Errori",
-                        "notScheduled": "Non programmata",
+                        "notScheduled": "Non pianificata",
                         "never": "Mai",
                         "statusMap": {
                             "active": "Automazione attiva",
@@ -8030,9 +8030,9 @@
                         "maxFailures": "Limite errori",
                         "maxFailuresHelp": "Metti automaticamente in pausa dopo questo numero di errori.",
                         "createPullRequest": "Crea Pull Request",
-                        "createPullRequestHelp": "Quando abilitato, gli aggiornamenti programmati creano una pull request invece di commit diretto.",
+                        "createPullRequestHelp": "Quando abilitato, gli aggiornamenti pianificati creano una pull request invece di commit diretto.",
                         "pipeline": "Pipeline",
-                        "pipelineHelp": "Sovrascrivi la pipeline da eseguire in programmazione. Lascia predefinito per usare la stessa pipeline dell'ultima generazione manuale."
+                        "pipelineHelp": "Sovrascrivi la pipeline da eseguire secondo la pianificazione. Lascia predefinito per usare la stessa pipeline dell'ultima generazione manuale."
                     },
                     "pipeline": {
                         "inherit": "Usa impostazioni ultima esecuzione",
@@ -8069,46 +8069,46 @@
                         "saving": "Salvataggio...",
                         "runNow": "Esegui ora",
                         "starting": "Avvio...",
-                        "cancel": "Annulla programmazione",
+                        "cancel": "Annulla pianificazione",
                         "cancelling": "Annullamento...",
                         "startAutomation": "Avvia automazione",
                         "stopAutomation": "Ferma automazione"
                     },
                     "success": {
-                        "saved": "Programmazione salvata.",
-                        "runStarted": "Esecuzione programmata avviata.",
-                        "cancelled": "Programmazione annullata.",
+                        "saved": "Pianificazione salvata.",
+                        "runStarted": "Esecuzione pianificata avviata.",
+                        "cancelled": "Pianificazione annullata.",
                         "started": "Automazione avviata.",
                         "stopped": "Automazione fermata."
                     },
                     "errors": {
                         "requireUsage": "Abilita pay-per-use per usare questa cadenza.",
-                        "updateFailed": "Impossibile aggiornare la programmazione.",
+                        "updateFailed": "Impossibile aggiornare la pianificazione.",
                         "runFailed": "Impossibile avviare l'esecuzione.",
-                        "cancelFailed": "Impossibile annullare la programmazione.",
+                        "cancelFailed": "Impossibile annullare la pianificazione.",
                         "generationRunning": "La generazione è in corso, attendi il completamento.",
-                        "scheduleInactive": "La programmazione deve essere attiva per eseguire ora."
+                        "scheduleInactive": "La pianificazione deve essere attiva per eseguire ora."
                     },
                     "empty": {
                         "title": "Esegui prima una generazione manuale",
-                        "description": "Completa una esecuzione manuale riuscita per sbloccare la programmazione automatica. Una volta che il Work ha dati, possiamo mantenerlo aggiornato per te.",
+                        "description": "Completa una esecuzione manuale riuscita per sbloccare la pianificazione automatica. Una volta che il Work ha dati, possiamo mantenerlo aggiornato per te.",
                         "refresh": "Aggiorna stato"
                     },
-                    "requiresGeneration": "Esegui almeno una generazione di elementi prima di abilitare le programmazioni.",
+                    "requiresGeneration": "Esegui almeno una generazione di elementi prima di abilitare le pianificazioni.",
                     "blocked": {
-                        "disabled": "Gli aggiornamenti programmati sono al momento disattivati.",
-                        "setupRequired": "Completa la configurazione iniziale del Work prima di attivare gli aggiornamenti programmati.",
-                        "checkFailed": "Al momento non è possibile verificare se la programmazione è disponibile. Riprova tra poco."
+                        "disabled": "Gli aggiornamenti pianificati sono al momento disattivati.",
+                        "setupRequired": "Completa la configurazione iniziale del Work prima di attivare gli aggiornamenti pianificati.",
+                        "checkFailed": "Al momento non è possibile verificare se la pianificazione è disponibile. Riprova tra poco."
                     }
                 },
                 "actions": {
                     "invalid": "Dati non validi",
-                    "updated": "Programmazione aggiornata.",
-                    "updateFailed": "Impossibile aggiornare la programmazione.",
-                    "runStarted": "Esecuzione programmata avviata.",
+                    "updated": "Pianificazione aggiornata.",
+                    "updateFailed": "Impossibile aggiornare la pianificazione.",
+                    "runStarted": "Esecuzione pianificata avviata.",
                     "runFailed": "Impossibile attivare l'esecuzione.",
-                    "cancelled": "Programmazione annullata.",
-                    "cancelFailed": "Impossibile annullare la programmazione."
+                    "cancelled": "Pianificazione annullata.",
+                    "cancelFailed": "Impossibile annullare la pianificazione."
                 }
             },
             "statusCard": {
@@ -8320,7 +8320,7 @@
                     "changes": "Modifiche"
                 },
                 "trigger": {
-                    "schedule": "Programmata",
+                    "schedule": "Pianificata",
                     "api": "API"
                 },
                 "filters": {
@@ -8755,7 +8755,7 @@
                 "sourceValidationSettings": {
                     "title": "Controlli Salute Sorgente",
                     "subtitle": "Controlla automaticamente gli URL sorgente degli elementi in base a una pianificazione ricorrente.",
-                    "enableLabel": "Abilita controlli programmati",
+                    "enableLabel": "Abilita controlli pianificati",
                     "enableHelp": "Verifica periodicamente che tutti gli URL sorgente degli elementi siano raggiungibili e accurati.",
                     "cadenceLabel": "Frequenza controllo",
                     "cadenceHelp": "Con che frequenza eseguire la validazione sorgente sui tuoi elementi.",
@@ -8867,7 +8867,7 @@
             "generator": {
                 "tabs": {
                     "generate": "Work",
-                    "schedule": "Programma",
+                    "schedule": "Pianificazione",
                     "history": "Cronologia",
                     "comparisons": "Confronti",
                     "navigationLabel": "Schede Worker"
@@ -11952,7 +11952,7 @@
                 "store": "Negozio"
             },
             "chipDescriptions": {
-                "mission": "Un obiettivo continuo su cui l’agente continua a lavorare. Genera idee secondo una programmazione o una sola volta.",
+                "mission": "Un obiettivo continuo su cui l’agente continua a lavorare. Genera idee secondo una pianificazione o una sola volta.",
                 "idea": "Un brief una tantum che l’agente trasforma in un piano di Work che puoi costruire.",
                 "agent": "Un membro AI del team che agisce nelle missioni, nei Works o in tutto il tuo spazio di lavoro.",
                 "task": "Un elemento tracciabile assegnato a una persona o a un agente.",
@@ -12856,7 +12856,7 @@
             },
             "empty": {
                 "title": "Ancora nessun obiettivo.",
-                "subtitle": "Crea un obiettivo per seguire una metrica aziendale fino a un traguardo: ricavi, iscrizioni, abbandoni, tasso di errore. Viene valutato automaticamente a intervalli programmati."
+                "subtitle": "Crea un obiettivo per seguire una metrica aziendale fino a un traguardo: ricavi, iscrizioni, abbandoni, tasso di errore. Viene valutato automaticamente secondo una pianificazione."
             },
             "pagination": {
                 "showing": "Visualizzazione di {from}-{to}",
@@ -12891,7 +12891,7 @@
         },
         "goalNew": {
             "title": "Nuovo obiettivo",
-            "subtitle": "Definisci quando l’obiettivo è raggiunto: con un traguardo misurabile per una metrica oppure con un elenco di risultati da realizzare, senza alcuna metrica. I nuovi obiettivi iniziano come bozza. Attiva l’obiettivo dalla sua pagina di dettaglio per avviare la valutazione programmata.",
+            "subtitle": "Definisci quando l’obiettivo è raggiunto: con un traguardo misurabile per una metrica oppure con un elenco di risultati da realizzare, senza alcuna metrica. I nuovi obiettivi iniziano come bozza. Attiva l’obiettivo dalla sua pagina di dettaglio per avviare la valutazione pianificata.",
             "backToGoals": "Torna agli obiettivi",
             "created": "Obiettivo creato",
             "sections": {
@@ -12928,7 +12928,7 @@
                 "delivery": "Realizzazione"
             },
             "kindHints": {
-                "metric": "Legge un numero da un provider di metriche a intervalli programmati e si completa quando il traguardo è raggiunto.",
+                "metric": "Legge un numero da un provider di metriche secondo una pianificazione e si completa quando il traguardo è raggiunto.",
                 "delivery": "Nessuna metrica. Si completa quando ogni criterio di completamento approvato è soddisfatto o non più richiesto. Per risultati come «rilasciare la funzione X in tre repository»."
             },
             "comparators": {
@@ -13684,7 +13684,7 @@
                     "retrying": "Nuovo tentativo in corso",
                     "sent": "Inviato",
                     "received": "Ricevuto",
-                    "scheduled": "Programmato",
+                    "scheduled": "Pianificato",
                     "initializing": "Inizializzazione",
                     "deploying": "Distribuzione in corso",
                     "verifying": "Verifica in corso",
@@ -14490,7 +14490,7 @@
             "neverRunYet": "mai eseguita finora",
             "lastNotTracked": "Non registrato per questa origine",
             "lastSkipped": "Saltata",
-            "lastSkippedHint": "L’ultima esecuzione programmata è stata saltata: troppe esecuzioni precedenti di questa pianificazione sono ancora aperte.",
+            "lastSkippedHint": "L’ultima esecuzione pianificata è stata saltata: troppe esecuzioni precedenti di questa pianificazione sono ancora aperte.",
             "loadMore": "Carica altro",
             "loading": "Caricamento delle pianificazioni…",
             "showingRange": "{shown} di {total} visualizzate",
@@ -16796,7 +16796,7 @@
                     "ports": "Porte",
                     "files": "File",
                     "commands": "Comandi",
-                    "schedules": "Programmazioni",
+                    "schedules": "Pianificazioni",
                     "checkouts": "Checkout",
                     "tasks": "Task",
                     "virtual": "Computer virtuali",
@@ -16819,7 +16819,7 @@
                     "machineRun": "Eseguire comandi su un computer",
                     "writeDestructive": "Eliminare elementi",
                     "writeInternal": "Modificare elementi nel workspace",
-                    "agentFanout": "Assumere agenti e impostare programmazioni",
+                    "agentFanout": "Assumere agenti e impostare pianificazioni",
                     "publishExternal": "Pubblicare fuori dal workspace",
                     "spendMetered": "Spendere crediti",
                     "other": "Agire su un computer"
@@ -17465,10 +17465,10 @@
                     "waitingAsks": "{waiting} · «{prompt}»",
                     "sessionsEnded": "{count, plural, one {Riavviato, # sessione terminata senza risultato} other {Riavviato, # sessioni terminate senza risultato}}",
                     "sessionsEndedNext": "Le loro ultime schermate sono conservate nella scheda «{tab}» del computer.",
-                    "scheduleMissed": "La programmazione «{schedule}» non è stata eseguita: il computer è rimasto in sospensione oltre il periodo di tolleranza",
-                    "scheduleMissedUnnamed": "Una programmazione non è stata eseguita: il computer è rimasto in sospensione oltre il periodo di tolleranza",
-                    "scheduleFailed": "{count, plural, one {La programmazione «{schedule}» non è riuscita # volta} other {La programmazione «{schedule}» non è riuscita # volte di fila}}",
-                    "scheduleFailedUnnamed": "{count, plural, one {Una programmazione non è riuscita # volta} other {Una programmazione non è riuscita # volte di fila}}",
+                    "scheduleMissed": "La pianificazione «{schedule}» non è stata eseguita: il computer è rimasto in sospensione oltre il periodo di tolleranza",
+                    "scheduleMissedUnnamed": "Una pianificazione non è stata eseguita: il computer è rimasto in sospensione oltre il periodo di tolleranza",
+                    "scheduleFailed": "{count, plural, one {La pianificazione «{schedule}» non è riuscita # volta} other {La pianificazione «{schedule}» non è riuscita # volte di fila}}",
+                    "scheduleFailedUnnamed": "{count, plural, one {Una pianificazione non è riuscita # volta} other {Una pianificazione non è riuscita # volte di fila}}",
                     "schedulePausedNext": "{count, plural, one {Messa in pausa dopo # errore. Correggilo, poi riprendila.} other {Messa in pausa dopo # errori di fila. Correggili, poi riprendila.}}",
                     "scheduleAsleepNext": "Installa il nodo come servizio, così viene eseguita anche a coperchio chiuso.",
                     "schedulePausesNext": "{count, plural, one {Si mette in pausa da sola dopo # errore.} other {Si mette in pausa da sola dopo # errori di fila.}}",
@@ -17842,7 +17842,7 @@
                 "processes": "Processi",
                 "ports": "Porte",
                 "files": "File",
-                "schedules": "Programmazioni",
+                "schedules": "Pianificazioni",
                 "checkouts": "Checkout",
                 "settings": "Impostazioni"
             },
@@ -17946,8 +17946,8 @@
                             "hint": "Eseguire comandi su questo computer"
                         },
                         "schedules": {
-                            "label": "Programmazioni",
-                            "hint": "Creare ed eseguire programmazioni su questo computer"
+                            "label": "Pianificazioni",
+                            "hint": "Creare ed eseguire pianificazioni su questo computer"
                         },
                         "checkouts": {
                             "label": "Checkout",
@@ -17967,7 +17967,7 @@
             }
         },
         "schedules": {
-            "unattendedCredentialNote": "Le esecuzioni avvengono su {computer} con l’accesso a Claude Code o Codex (o la chiave API) configurato su quel computer. Ever Works non ne conserva alcuna copia. Se quell’accesso scade, l’esecuzione successiva non riesce e questa programmazione compare in «Da controllare» finché qualcuno non accede di nuovo su {computer}.",
+            "unattendedCredentialNote": "Le esecuzioni avvengono su {computer} con l’accesso a Claude Code o Codex (o la chiave API) configurato su quel computer. Ever Works non ne conserva alcuna copia. Se quell’accesso scade, l’esecuzione successiva non riesce e questa pianificazione compare in «Da controllare» finché qualcuno non accede di nuovo su {computer}.",
             "agentSessions": {
                 "title": "Sessioni di agenti",
                 "row": "{agent} · {cadence}",
@@ -17978,21 +17978,21 @@
             },
             "breaker": {
                 "pauseAll": "Metti tutto in pausa",
-                "confirm": "Mettere in pausa {count, plural, one {# programmazione} other {# programmazioni}} su {computer}? {running, plural, =0 {Non c’è nulla in esecuzione.} one {# esecuzione in corso viene completata; non parte nulla di nuovo.} other {# esecuzioni in corso vengono completate; non parte nulla di nuovo.}} Non viene eliminato nulla.",
-                "done": "{count, plural, one {# programmazione messa in pausa} other {# programmazioni messe in pausa}} su {computer}.",
+                "confirm": "Mettere in pausa {count, plural, one {# pianificazione} other {# pianificazioni}} su {computer}? {running, plural, =0 {Non c’è nulla in esecuzione.} one {# esecuzione in corso viene completata; non parte nulla di nuovo.} other {# esecuzioni in corso vengono completate; non parte nulla di nuovo.}} Non viene eliminato nulla.",
+                "done": "{count, plural, one {# pianificazione messa in pausa} other {# pianificazioni messe in pausa}} su {computer}.",
                 "undo": "Annulla",
-                "undone": "{count, plural, one {# programmazione ripresa} other {# programmazioni riprese}}.",
-                "failed": "Impossibile mettere in pausa le programmazioni di questo computer."
+                "undone": "{count, plural, one {# pianificazione ripresa} other {# pianificazioni riprese}}.",
+                "failed": "Impossibile mettere in pausa le pianificazioni di questo computer."
             },
             "tab": {
                 "zones": "{computer} usa il fuso orario {zone} · il tuo è {viewerZone}",
                 "zonesUnknown": "{computer} non ha ancora comunicato il suo fuso orario, quindi i suoi orari sono in UTC · il tuo è {viewerZone}",
-                "new": "Nuova programmazione",
-                "needsManage": "Per le programmazioni la gestione della macchina deve essere attivata: esegui `ever-works-node start --manage` su {computer}.",
-                "unsupportedKind": "Le programmazioni non sono ancora disponibili su questo tipo di nodo.",
-                "emptyTitle": "Non c’è nulla di programmato su {computer}",
+                "new": "Nuova pianificazione",
+                "needsManage": "Per le pianificazioni la gestione della macchina deve essere attivata: esegui `ever-works-node start --manage` su {computer}.",
+                "unsupportedKind": "Le pianificazioni non sono ancora disponibili su questo tipo di nodo.",
+                "emptyTitle": "Non c’è nulla di pianificato su {computer}",
                 "emptyExample": "Per esempio: eseguire i test dal lunedì al venerdì alle 02:00, o fare il pull di ogni checkout ogni 30 minuti.",
-                "noCredits": "Una programmazione con un comando viene eseguita sul tuo computer: non consuma token del modello né crediti."
+                "noCredits": "Una pianificazione con un comando viene eseguita sul tuo computer: non consuma token del modello né crediti."
             },
             "glyphs": {
                 "active": "Attiva",
@@ -18021,7 +18021,7 @@
                 "synced": "Sincronizzata con {computer}",
                 "pending": "Verrà sincronizzata quando {computer} sarà di nuovo raggiungibile",
                 "unsupported": "NON VIENE MAI ESEGUITA · aggiorna il nodo su {computer}",
-                "refused": "Il computer ha rifiutato questa programmazione"
+                "refused": "Il computer ha rifiutato questa pianificazione"
             },
             "reasons": {
                 "offline": "{computer} è offline: per «Esegui ora» deve essere online"
@@ -18035,14 +18035,14 @@
                 "delete": "Elimina"
             },
             "confirmRun": "Eseguire «{name}» su {computer} ora? Queste sono macchine reali, non una sandbox.",
-            "runStarted": "«{name}» è in esecuzione. La prossima esecuzione programmata non si sposta.",
-            "confirmDelete": "Eliminare «{name}» su {computer}? La programmazione si ferma sul computer; {runs, plural, one {la sua # esecuzione resta leggibile} other {le sue # esecuzioni restano leggibili}} per 30 giorni.",
+            "runStarted": "«{name}» è in esecuzione. La prossima esecuzione pianificata non si sposta.",
+            "confirmDelete": "Eliminare «{name}» su {computer}? La pianificazione si ferma sul computer; {runs, plural, one {la sua # esecuzione resta leggibile} other {le sue # esecuzioni restano leggibili}} per 30 giorni.",
             "errors": {
-                "load": "Impossibile leggere le programmazioni di questo computer.",
-                "run": "Impossibile eseguire questa programmazione.",
-                "pause": "Impossibile mettere in pausa questa programmazione. Non è stato modificato nulla.",
-                "resume": "Impossibile riprendere questa programmazione. Non è stato modificato nulla.",
-                "delete": "Impossibile eliminare questa programmazione. Non è stato modificato nulla."
+                "load": "Impossibile leggere le pianificazioni di questo computer.",
+                "run": "Impossibile eseguire questa pianificazione.",
+                "pause": "Impossibile mettere in pausa questa pianificazione. Non è stato modificato nulla.",
+                "resume": "Impossibile riprendere questa pianificazione. Non è stato modificato nulla.",
+                "delete": "Impossibile eliminare questa pianificazione. Non è stato modificato nulla."
             },
             "dialog": {
                 "runs": "Esegue",
@@ -18061,8 +18061,8 @@
                 "checkout": "Checkout",
                 "checkoutHome": "cartella home (~)",
                 "credentialTitle": "Accesso sul computer",
-                "title": "Nuova programmazione su {computer}",
-                "editTitle": "Modifica programmazione su {computer}",
+                "title": "Nuova pianificazione su {computer}",
+                "editTitle": "Modifica pianificazione su {computer}",
                 "copyOf": "{name} (copia)",
                 "name": "Nome",
                 "namePlaceholder": "Test notturni",
@@ -18083,13 +18083,13 @@
                 "create": "Crea",
                 "save": "Salva",
                 "back": "Indietro",
-                "createConfirmed": "Crea programmazione",
-                "saveConfirmed": "Salva programmazione",
-                "failed": "Impossibile salvare questa programmazione. Non è stato modificato nulla.",
+                "createConfirmed": "Crea pianificazione",
+                "saveConfirmed": "Salva pianificazione",
+                "failed": "Impossibile salvare questa pianificazione. Non è stato modificato nulla.",
                 "confirmRunsAs": "Viene eseguito in {shell} come proprietario della macchina, da {folder}, senza input.",
                 "confirmWhen": "Quando: {cadence}, secondo l’orologio del computer.",
                 "confirm": {
-                    "create": "Programmare «{name}» su {computer}?",
+                    "create": "Pianificare «{name}» su {computer}?",
                     "update": "Modificare ciò che «{name}» esegue su {computer}?",
                     "move": "Spostare «{name}» su {computer}?",
                     "delete": "Eliminare «{name}» su {computer}?",
@@ -18137,7 +18137,7 @@
             },
             "neverRuns": {
                 "consent-missing": "NON VIENE MAI ESEGUITA · la gestione della macchina non è attivata: esegui `ever-works-node start --manage` su {computer}",
-                "node-removed": "NON VIENE MAI ESEGUITA · computer rimosso: sposta la programmazione su un altro computer",
+                "node-removed": "NON VIENE MAI ESEGUITA · computer rimosso: sposta la pianificazione su un altro computer",
                 "node-unsupported": "NON VIENE MAI ESEGUITA · aggiorna il nodo su {computer}"
             }
         },
@@ -18155,7 +18155,7 @@
                 "folderPlaceholder": "cartella home (~)",
                 "run": "Esegui su {count}",
                 "runNone": "Esegui",
-                "scheduleThis": "Programma questo comando…"
+                "scheduleThis": "Pianifica questo comando…"
             },
             "picker": {
                 "label": "Su",

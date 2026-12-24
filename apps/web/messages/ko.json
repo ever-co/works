@@ -4786,9 +4786,9 @@
                     "memberInvited": "멤버 초대됨",
                     "memberRoleChanged": "역할 변경됨",
                     "memberRemoved": "멤버 제거됨",
-                    "scheduleCreated": "스케줄 생성됨",
-                    "scheduleExecuted": "스케줄 실행됨",
-                    "scheduleSkipped": "스케줄 건너뜀",
+                    "scheduleCreated": "일정 생성됨",
+                    "scheduleExecuted": "일정 실행됨",
+                    "scheduleSkipped": "일정 건너뜀",
                     "import": "가져오기",
                     "login": "로그인",
                     "signup": "가입",
@@ -4815,10 +4815,10 @@
                     "templateArchived": "템플릿 보관됨",
                     "templateForked": "템플릿 포크됨",
                     "templateDefaultSet": "기본 템플릿 설정됨",
-                    "scheduleUpdated": "스케줄 업데이트됨",
-                    "scheduleDeleted": "스케줄 삭제됨",
-                    "schedulePaused": "스케줄 일시중지됨",
-                    "scheduleResumed": "스케줄 재개됨",
+                    "scheduleUpdated": "일정 업데이트됨",
+                    "scheduleDeleted": "일정 삭제됨",
+                    "schedulePaused": "일정 일시중지됨",
+                    "scheduleResumed": "일정 재개됨",
                     "export": "내보내기",
                     "settingsUpdated": "설정 업데이트됨",
                     "websiteSettingsUpdated": "웹사이트 설정 업데이트됨",
@@ -7586,7 +7586,7 @@
                     "subtitle": "“{name}”의 마지막 실행이 완료되지 않았습니다"
                 },
                 "schedulePaused": {
-                    "title": "예약이 일시중지됨",
+                    "title": "일정이 일시중지됨",
                     "subtitle": "반복된 실패 후 “{name}”이(가) 일시중지됨"
                 },
                 "generationFailed": {
@@ -7881,7 +7881,7 @@
                 "activity": "활동",
                 "items": "항목",
                 "generator": "Worker",
-                "schedule": "스케줄",
+                "schedule": "일정",
                 "history": "기록",
                 "comparisons": "비교",
                 "plugins": "플러그인",
@@ -7990,7 +7990,7 @@
                     "title": "예약된 업데이트",
                     "subtitle": "{name}에 대한 전용 주기와 실패 처리로 새로 고침을 자동화하세요.",
                     "fallbackName": "이 Work",
-                    "loadFailed": "스케줄 설정 로드 실패.",
+                    "loadFailed": "일정 설정 로드 실패.",
                     "providerCategories": {
                         "pipeline": "파이프라인",
                         "ai": "AI",
@@ -8002,7 +8002,7 @@
                 "card": {
                     "title": "자동화",
                     "subtitle": {
-                        "enabled": "스케줄된 새로 고침이 안정적으로 유지되도록 주기, 결제 및 보호 장치를 조정하세요.",
+                        "enabled": "예약된 새로 고침이 안정적으로 유지되도록 주기, 결제 및 보호 장치를 조정하세요.",
                         "disabled": "구독 제한 없이 새로 고침을 자동화하세요—주기와 실패 보호를 자유롭게 설정하세요."
                     },
                     "summary": {
@@ -8030,9 +8030,9 @@
                         "maxFailures": "실패 제한",
                         "maxFailuresHelp": "이 수만큼 실패 발생 시 자동으로 일시 중지합니다.",
                         "createPullRequest": "풀 리퀘스트 생성",
-                        "createPullRequestHelp": "활성화 시 스케줄된 업데이트가 직접 커밋하는 대신 풀 리퀘스트를 생성합니다.",
+                        "createPullRequestHelp": "활성화 시 예약된 업데이트가 직접 커밋하는 대신 풀 리퀘스트를 생성합니다.",
                         "pipeline": "파이프라인",
-                        "pipelineHelp": "스케줄에서 실행할 파이프라인을 재정의하세요. 마지막 수동 생성과 동일한 파이프라인을 사용하려면 기본값으로 두세요."
+                        "pipelineHelp": "일정에 따라 실행할 파이프라인을 재정의하세요. 마지막 수동 생성과 동일한 파이프라인을 사용하려면 기본값으로 두세요."
                     },
                     "pipeline": {
                         "inherit": "마지막 실행 설정 사용",
@@ -8069,32 +8069,32 @@
                         "saving": "저장 중...",
                         "runNow": "지금 실행",
                         "starting": "시작 중...",
-                        "cancel": "스케줄 취소",
+                        "cancel": "일정 취소",
                         "cancelling": "취소 중...",
                         "startAutomation": "자동화 시작",
                         "stopAutomation": "자동화 중지"
                     },
                     "success": {
-                        "saved": "스케줄 저장됨.",
-                        "runStarted": "스케줄 실행 시작됨.",
-                        "cancelled": "스케줄 취소됨.",
+                        "saved": "일정 저장됨.",
+                        "runStarted": "예약 실행 시작됨.",
+                        "cancelled": "일정 취소됨.",
                         "started": "자동화 시작됨.",
                         "stopped": "자동화 중지됨."
                     },
                     "errors": {
                         "requireUsage": "이 주기를 사용하려면 사용량 기반 결제를 활성화하세요.",
-                        "updateFailed": "스케줄 업데이트 실패.",
+                        "updateFailed": "일정 업데이트 실패.",
                         "runFailed": "실행 시작 실패.",
-                        "cancelFailed": "스케줄 취소 실패.",
+                        "cancelFailed": "일정 취소 실패.",
                         "generationRunning": "생성이 실행 중입니다. 완료될 때까지 기다려 주세요.",
-                        "scheduleInactive": "지금 실행하려면 스케줄이 활성 상태여야 합니다."
+                        "scheduleInactive": "지금 실행하려면 일정이 활성 상태여야 합니다."
                     },
                     "empty": {
                         "title": "먼저 수동 생성 실행",
-                        "description": "자동 스케줄링을 해제하려면 하나의 성공적인 수동 실행을 완료하세요. Work에 데이터가 있으면 최신 상태로 유지해 드리겠습니다.",
+                        "description": "자동 예약을 사용하려면 먼저 수동 실행을 한 번 성공적으로 완료하세요. Work에 데이터가 있으면 최신 상태로 유지해 드리겠습니다.",
                         "refresh": "상태 새로 고침"
                     },
-                    "requiresGeneration": "스케줄 활성화 전에 최소 하나의 항목 생성을 실행하세요.",
+                    "requiresGeneration": "일정 활성화 전에 최소 하나의 항목 생성을 실행하세요.",
                     "blocked": {
                         "disabled": "예약된 업데이트가 현재 비활성화되어 있습니다.",
                         "setupRequired": "예약된 업데이트를 켜기 전에 Work의 초기 설정을 완료하세요.",
@@ -8103,12 +8103,12 @@
                 },
                 "actions": {
                     "invalid": "잘못된 데이터",
-                    "updated": "스케줄 업데이트됨.",
-                    "updateFailed": "스케줄 업데이트 실패.",
-                    "runStarted": "스케줄 실행 시작됨.",
+                    "updated": "일정 업데이트됨.",
+                    "updateFailed": "일정 업데이트 실패.",
+                    "runStarted": "예약 실행 시작됨.",
                     "runFailed": "실행 트리거 실패.",
-                    "cancelled": "스케줄 취소됨.",
-                    "cancelFailed": "스케줄 취소 실패."
+                    "cancelled": "일정 취소됨.",
+                    "cancelFailed": "일정 취소 실패."
                 }
             },
             "statusCard": {
@@ -8867,7 +8867,7 @@
             "generator": {
                 "tabs": {
                     "generate": "Work",
-                    "schedule": "스케줄",
+                    "schedule": "일정",
                     "history": "기록",
                     "comparisons": "비교",
                     "navigationLabel": "Worker 탭"
@@ -9464,7 +9464,7 @@
                         "configName": "설정 이름",
                         "initialPrompt": "초기 프롬프트",
                         "model": "모델",
-                        "schedule": "스케줄",
+                        "schedule": "일정",
                         "providers": "제공자",
                         "websiteRepo": "Work 저장소"
                     },
@@ -12331,7 +12331,7 @@
                 "preview": {
                     "items": "항목",
                     "categories": "카테고리",
-                    "schedule": "스케줄: {cadence}",
+                    "schedule": "일정: {cadence}",
                     "providers": "제공자: {providers}"
                 },
                 "nameLabel": "Work 이름",

@@ -1456,7 +1456,7 @@
             "newMission": "Nieuwe missie",
             "empty": {
                 "title": "Nog geen Missies.",
-                "subtitle": "Start er een om de agent een blijvend Doel te geven. Elke Missie genereert Ideeën volgens een schema (of eenmalig), met een eigen limiet voor openstaande Ideeën en een eigen instelling voor automatisch bouwen.",
+                "subtitle": "Start er een om de agent een blijvend Doel te geven. Elke Missie genereert Ideeën volgens een planning (of eenmalig), met een eigen limiet voor openstaande Ideeën en een eigen instelling voor automatisch bouwen.",
                 "openNew": "Gecombineerde aanmaakpagina openen"
             },
             "card": {
@@ -1482,7 +1482,7 @@
                 "link": "Handmatig aanmaken",
                 "or": "Of",
                 "title": "Nieuwe missie",
-                "subtitle": "Beschrijf een doorlopend doel. De agent genereert er Ideeën uit — eenmalig of volgens schema.",
+                "subtitle": "Beschrijf een doorlopend doel. De agent genereert er Ideeën uit — eenmalig of volgens een planning.",
                 "nameLabel": "Titel",
                 "namePlaceholder": "Optioneel — laat leeg om hem uit de beschrijving af te leiden",
                 "descriptionLabel": "Beschrijving",
@@ -1491,7 +1491,7 @@
                 "typeLabel": "Type",
                 "typeOneShot": "Eenmalig — één keer uitvoeren",
                 "typeScheduled": "Gepland — herhaaldelijk uitvoeren",
-                "scheduleLabel": "Schema",
+                "scheduleLabel": "Planning",
                 "schedulePlaceholder": "0 9 * * *",
                 "scheduleHint": "Cron-expressie met vijf velden. Voorbeeld: 0 9 * * * draait elke dag om 09:00.",
                 "scheduleRequired": "Een geplande missie heeft een cron-expressie nodig.",
@@ -1695,7 +1695,7 @@
                     "weekly": "Week",
                     "monthly": "Maand"
                 },
-                "enabled": "Volgens schema uitvoeren",
+                "enabled": "Volgens een planning uitvoeren",
                 "lastRun": "Laatste run: {when}",
                 "mode": "Modus",
                 "modes": {
@@ -1704,7 +1704,7 @@
                 },
                 "subtitle": "Voegt periodiek bijna-identieke documenten samen. Voorstellen gaan naar de beoordelingswachtrij — niets wordt automatisch geaccepteerd of verwijderd.",
                 "title": "Geplande consolidatie",
-                "saveFailed": "Het schema kon niet worden opgeslagen. Je wijziging is niet bewaard, probeer het opnieuw."
+                "saveFailed": "De planning kon niet worden opgeslagen. Je wijziging is niet bewaard, probeer het opnieuw."
             },
             "facts": {
                 "title": "Feiten",
@@ -1918,8 +1918,8 @@
                 "noTitle": "(geen titel)",
                 "noCadence": "Geen hartslag",
                 "cadencePrefix": "Hartslag:",
-                "runsOnSchedule": "Draait volgens schema",
-                "runsOnScheduleNext": "Draait volgens schema · volgende run {time}",
+                "runsOnSchedule": "Draait volgens een planning",
+                "runsOnScheduleNext": "Draait volgens een planning · volgende run {time}",
                 "runsWhenAssigned": "Draait bij toewijzing",
                 "lastRun": "Laatste run {time} · {status}",
                 "lastRunCompleted": "voltooid",
@@ -3060,7 +3060,7 @@
                 "postFailed": "Het bericht kon niet worden verzonden. Probeer het opnieuw."
             },
             "recurring": {
-                "section": "Terugkerend schema",
+                "section": "Terugkerende planning",
                 "promoteToRecurring": "Bevorder naar terugkerend",
                 "demote": "Demoveer naar eenmalig",
                 "daily": "Dagelijks",
@@ -3071,11 +3071,11 @@
                 "dayOfWeek": "Dag van de week",
                 "dayOfMonth": "Dag van de maand",
                 "timezone": "Tijdzone",
-                "save": "Sla schema op",
+                "save": "Sla planning op",
                 "cron": "Cron-expressie",
                 "cronHint": "Vijf velden: minuut, uur, dag van de maand, maand, dag van de week, geëvalueerd in UTC. Voorbeelden: “0 9 * * 1” maandag om 09:00, “*/15 * * * *” elke 15 minuten, “0 0 1 * *” de 1e van elke maand.",
                 "errorPickWeekday": "Kies minstens één weekdag.",
-                "errorTimeRequired": "Kies een tijdstip: het schema start op dat tijdstip in de eigen tijdzone.",
+                "errorTimeRequired": "Kies een tijdstip: de planning start op dat tijdstip in de eigen tijdzone.",
                 "errorInvalidRule": "Een geldige herhalingsregel is vereist.",
                 "errorInvalidCron": "Een cron-expressie heeft precies 5 velden nodig.",
                 "frequency": "Frequentie",
@@ -3087,15 +3087,15 @@
                 "rulePreview": "Voorbeeld van regel",
                 "ruleInvalid": "ongeldig",
                 "cancel": "Annuleren",
-                "inactiveHint": "Deze taak wordt niet herhaald. Promoveer haar tot een terugkerende sjabloon om volgens een schema nieuwe exemplaren aan te maken.",
+                "inactiveHint": "Deze taak wordt niet herhaald. Promoveer haar tot een terugkerende sjabloon om volgens een planning nieuwe exemplaren aan te maken.",
                 "rule": "Regel",
                 "nextAt": "Volgende op",
                 "ends": "Eindigt",
                 "max": "Max.",
                 "lastSkipped": "Laatst overgeslagen",
-                "stopConfirm": "Het terugkerende schema stoppen? Bestaande exemplaren blijven bestaan; er worden geen nieuwe aangemaakt.",
-                "stopError": "Het terugkerende schema kon niet worden gestopt",
-                "saveError": "Het schema kon niet worden opgeslagen"
+                "stopConfirm": "De terugkerende planning stoppen? Bestaande exemplaren blijven bestaan; er worden geen nieuwe aangemaakt.",
+                "stopError": "De terugkerende planning kon niet worden gestopt",
+                "saveError": "De planning kon niet worden opgeslagen"
             },
             "status": {
                 "backlog": "Backlog",
@@ -3270,18 +3270,18 @@
                 "overdue": "Te laat · {date}"
             },
             "schedule": {
-                "section": "Schema",
+                "section": "Planning",
                 "modeOnce": "Eén keer uitvoeren",
                 "modeScheduled": "Gepland",
                 "modeRecurring": "Terugkerend",
-                "onceHint": "Deze taak wordt uitgevoerd wanneer ze wordt gestart. Er is geen schema.",
+                "onceHint": "Deze taak wordt uitgevoerd wanneer ze wordt gestart. Er is geen planning.",
                 "scheduledHint": "Voer deze taak één keer automatisch uit op het tijdstip dat je kiest.",
                 "recurringHint": "Maak volgens een vaste frequentie steeds een nieuw exemplaar van deze taak aan.",
                 "runAt": "Uitvoeren op",
                 "save": "Inplannen",
-                "unschedule": "Schema verwijderen",
+                "unschedule": "Planning verwijderen",
                 "scheduleError": "Deze taak kon niet worden ingepland",
-                "unscheduleError": "Het schema kon niet worden verwijderd",
+                "unscheduleError": "De planning kon niet worden verwijderd",
                 "errorInvalidDate": "Kies een geldige datum en tijd.",
                 "errorPastDate": "Kies een tijdstip in de toekomst.",
                 "armedFor": "Start ingesteld op {at}",
@@ -4159,7 +4159,7 @@
                 "spend": "Uitgaven in de tijd"
             },
             "fields": {
-                "schedule": "Schema (cron, UTC)",
+                "schedule": "Planning (cron, UTC)",
                 "autoBuildWorks": "Works automatisch bouwen uit gegenereerde Ideeën",
                 "capInherit": "Standaardlimiet van de gebruiker overnemen",
                 "outstandingCap": "Limiet openstaande Ideeën (-1 = onbeperkt)"
@@ -4786,9 +4786,9 @@
                     "memberInvited": "Lid uitgenodigd",
                     "memberRoleChanged": "Rol gewijzigd",
                     "memberRemoved": "Lid verwijderd",
-                    "scheduleCreated": "Schema gemaakt",
-                    "scheduleExecuted": "Schema uitgevoerd",
-                    "scheduleSkipped": "Schema overgeslagen",
+                    "scheduleCreated": "Planning gemaakt",
+                    "scheduleExecuted": "Planning uitgevoerd",
+                    "scheduleSkipped": "Planning overgeslagen",
                     "import": "Importeren",
                     "login": "Inloggen",
                     "signup": "Registreren",
@@ -4815,10 +4815,10 @@
                     "templateArchived": "Sjabloon gearchiveerd",
                     "templateForked": "Fork van sjabloon gemaakt",
                     "templateDefaultSet": "Standaardsjabloon ingesteld",
-                    "scheduleUpdated": "Schema bijgewerkt",
-                    "scheduleDeleted": "Schema verwijderd",
-                    "schedulePaused": "Schema gepauzeerd",
-                    "scheduleResumed": "Schema hervat",
+                    "scheduleUpdated": "Planning bijgewerkt",
+                    "scheduleDeleted": "Planning verwijderd",
+                    "schedulePaused": "Planning gepauzeerd",
+                    "scheduleResumed": "Planning hervat",
                     "export": "Exporteren",
                     "settingsUpdated": "Instellingen bijgewerkt",
                     "websiteSettingsUpdated": "Website-instellingen bijgewerkt",
@@ -8032,7 +8032,7 @@
                         "createPullRequest": "Pull requests maken",
                         "createPullRequestHelp": "Wanneer ingeschakeld, maken geplande updates een pull request in plaats van direct te committen.",
                         "pipeline": "Pipeline",
-                        "pipelineHelp": "Overschrijf welke pipeline op schema draait. Laat als standaard staan om dezelfde pipeline te gebruiken als je laatste handmatige generatie."
+                        "pipelineHelp": "Overschrijf welke pipeline volgens de planning draait. Laat als standaard staan om dezelfde pipeline te gebruiken als je laatste handmatige generatie."
                     },
                     "pipeline": {
                         "inherit": "Gebruik instellingen van laatste uitvoering",
@@ -8199,7 +8199,7 @@
                     "extendedAnalysisDescription": "Genereer een diepgaande analyse naast elke vergelijking"
                 },
                 "schedule": {
-                    "label": "Volgens schema genereren",
+                    "label": "Volgens een planning genereren",
                     "description": "Schrijft zelf de volgende vergelijking, in het ritme dat in de plug-in Comparison Generator is ingesteld. Wordt elke 6 uur gecontroleerd."
                 },
                 "manualForm": {
@@ -8245,7 +8245,7 @@
                     "deleted": "Vergelijking verwijderd",
                     "scheduleOn": "Geplande vergelijkingen ingeschakeld",
                     "scheduleOff": "Geplande vergelijkingen uitgeschakeld",
-                    "scheduleFailed": "Het schema kon niet worden opgeslagen. Probeer het opnieuw.",
+                    "scheduleFailed": "De planning kon niet worden opgeslagen. Probeer het opnieuw.",
                     "aiConfigSaved": "AI-modelinstellingen opgeslagen",
                     "aiConfigFailed": "Kon AI-configuratie niet opslaan"
                 },
@@ -8754,7 +8754,7 @@
                 },
                 "sourceValidationSettings": {
                     "title": "Bronstatuscontroles",
-                    "subtitle": "Controleer itembron-URL's automatisch op een regelmatig schema.",
+                    "subtitle": "Controleer itembron-URL's automatisch volgens een regelmatige planning.",
                     "enableLabel": "Geplande controles inschakelen",
                     "enableHelp": "Controleer periodiek of alle itembron-URL's bereikbaar en nauwkeurig zijn.",
                     "cadenceLabel": "Controlefrequentie",
@@ -8867,7 +8867,7 @@
             "generator": {
                 "tabs": {
                     "generate": "Work",
-                    "schedule": "Schema",
+                    "schedule": "Planning",
                     "history": "Geschiedenis",
                     "comparisons": "Vergelijkingen",
                     "navigationLabel": "Worker-tabbladen"
@@ -9464,7 +9464,7 @@
                         "configName": "Configuratienaam",
                         "initialPrompt": "Initiële prompt",
                         "model": "Model",
-                        "schedule": "Schema",
+                        "schedule": "Planning",
                         "providers": "Providers",
                         "websiteRepo": "Work-repo"
                     },
@@ -11952,7 +11952,7 @@
                 "store": "Winkel"
             },
             "chipDescriptions": {
-                "mission": "Een doorlopend doel waar de agent aan blijft werken. Genereert ideeën volgens een schema of eenmalig.",
+                "mission": "Een doorlopend doel waar de agent aan blijft werken. Genereert ideeën volgens een planning of eenmalig.",
                 "idea": "Een eenmalige briefing die de agent omzet in een Work-plan dat je kunt bouwen.",
                 "agent": "Een AI-teamlid dat actief is in missies, Works of je hele werkruimte.",
                 "task": "Een item dat je kunt volgen, toegewezen aan een persoon of een agent.",
@@ -12331,7 +12331,7 @@
                 "preview": {
                     "items": "items",
                     "categories": "categorieën",
-                    "schedule": "Schema: {cadence}",
+                    "schedule": "Planning: {cadence}",
                     "providers": "Providers: {providers}"
                 },
                 "nameLabel": "Work-naam",
@@ -12856,7 +12856,7 @@
             },
             "empty": {
                 "title": "Nog geen doelen.",
-                "subtitle": "Maak een doel om een zakelijke indicator tot aan een streefwaarde te volgen, zoals inkomsten, aanmeldingen, verloop of foutpercentage. De indicator wordt automatisch volgens een schema geëvalueerd."
+                "subtitle": "Maak een doel om een zakelijke indicator tot aan een streefwaarde te volgen, zoals inkomsten, aanmeldingen, verloop of foutpercentage. De indicator wordt automatisch volgens een planning geëvalueerd."
             },
             "pagination": {
                 "showing": "{from}-{to} weergegeven",
@@ -12928,7 +12928,7 @@
                 "delivery": "Oplevering"
             },
             "kindHints": {
-                "metric": "Leest volgens een schema een getal uit bij een indicatorprovider en is voltooid zodra de streefwaarde is bereikt.",
+                "metric": "Leest volgens een planning een getal uit bij een indicatorprovider en is voltooid zodra de streefwaarde is bereikt.",
                 "delivery": "Geen indicator. Is voltooid wanneer elk goedgekeurd afrondingscriterium klaar of vervallen is. Voor resultaten zoals “functie X uitbrengen in drie repositories”."
             },
             "comparators": {
@@ -16796,7 +16796,7 @@
                     "ports": "Poorten",
                     "files": "Bestanden",
                     "commands": "Opdrachten",
-                    "schedules": "Schema’s",
+                    "schedules": "Planningen",
                     "checkouts": "Checkouts",
                     "tasks": "Taken",
                     "virtual": "Virtuele computers",
@@ -16819,7 +16819,7 @@
                     "machineRun": "Opdrachten uitvoeren op een computer",
                     "writeDestructive": "Dingen verwijderen",
                     "writeInternal": "Dingen in de werkruimte wijzigen",
-                    "agentFanout": "Agenten inhuren en schema’s instellen",
+                    "agentFanout": "Agenten inhuren en planningen instellen",
                     "publishExternal": "Publiceren buiten de werkruimte",
                     "spendMetered": "Credits uitgeven",
                     "other": "Handelen op een computer"
@@ -17465,12 +17465,12 @@
                     "waitingAsks": "{waiting} · “{prompt}”",
                     "sessionsEnded": "{count, plural, one {Opnieuw gestart, # sessie eindigde zonder resultaat} other {Opnieuw gestart, # sessies eindigden zonder resultaat}}",
                     "sessionsEndedNext": "De laatste schermen blijven bewaard op het tabblad “{tab}” van de computer.",
-                    "scheduleMissed": "Het schema “{schedule}” is niet uitgevoerd: de computer sliep langer dan de overgangsperiode",
-                    "scheduleMissedUnnamed": "Een schema is niet uitgevoerd: de computer sliep langer dan de overgangsperiode",
-                    "scheduleFailed": "{count, plural, one {Het schema “{schedule}” is # keer mislukt} other {Het schema “{schedule}” is # keer op rij mislukt}}",
-                    "scheduleFailedUnnamed": "{count, plural, one {Een schema is # keer mislukt} other {Een schema is # keer op rij mislukt}}",
-                    "schedulePausedNext": "{count, plural, one {Gepauzeerd na # mislukte uitvoering. Los het op en hervat het schema daarna.} other {Gepauzeerd na # mislukte uitvoeringen op rij. Los het op en hervat het schema daarna.}}",
-                    "scheduleAsleepNext": "Installeer de node als service, zodat het schema ook met gesloten deksel wordt uitgevoerd.",
+                    "scheduleMissed": "De planning “{schedule}” is niet uitgevoerd: de computer sliep langer dan de overgangsperiode",
+                    "scheduleMissedUnnamed": "Een planning is niet uitgevoerd: de computer sliep langer dan de overgangsperiode",
+                    "scheduleFailed": "{count, plural, one {De planning “{schedule}” is # keer mislukt} other {De planning “{schedule}” is # keer op rij mislukt}}",
+                    "scheduleFailedUnnamed": "{count, plural, one {Een planning is # keer mislukt} other {Een planning is # keer op rij mislukt}}",
+                    "schedulePausedNext": "{count, plural, one {Gepauzeerd na # mislukte uitvoering. Los het op en hervat de planning daarna.} other {Gepauzeerd na # mislukte uitvoeringen op rij. Los het op en hervat de planning daarna.}}",
+                    "scheduleAsleepNext": "Installeer de node als service, zodat de planning ook met gesloten deksel wordt uitgevoerd.",
                     "schedulePausesNext": "{count, plural, one {Het pauzeert zichzelf na # mislukte uitvoering.} other {Het pauzeert zichzelf na # mislukte uitvoeringen op rij.}}",
                     "machineUnclaimed": "Niet-toegewezen machine bij {provider}, met de tag ever-works",
                     "machineUnclaimedNext": "De machine heeft de tags van deze Ever Works-omgeving, maar geen computer hier heeft haar aangemaakt. Vernietig de machine of bekijk haar bij {provider}.",
@@ -17842,7 +17842,7 @@
                 "processes": "Processen",
                 "ports": "Poorten",
                 "files": "Bestanden",
-                "schedules": "Schema’s",
+                "schedules": "Planningen",
                 "checkouts": "Checkouts",
                 "settings": "Instellingen"
             },
@@ -17946,8 +17946,8 @@
                             "hint": "Opdrachten op deze computer uitvoeren"
                         },
                         "schedules": {
-                            "label": "Schema’s",
-                            "hint": "Schema’s op deze computer maken en uitvoeren"
+                            "label": "Planningen",
+                            "hint": "Planningen op deze computer maken en uitvoeren"
                         },
                         "checkouts": {
                             "label": "Checkouts",
@@ -17967,7 +17967,7 @@
             }
         },
         "schedules": {
-            "unattendedCredentialNote": "Uitvoeringen draaien op {computer} met de aanmelding van Claude Code of Codex (of de API-sleutel) die op die computer is ingesteld. Ever Works bewaart er geen kopie van. Als die aanmelding verloopt, mislukt de volgende uitvoering en staat dit schema onder “Te bekijken” totdat iemand zich weer aanmeldt op {computer}.",
+            "unattendedCredentialNote": "Uitvoeringen draaien op {computer} met de aanmelding van Claude Code of Codex (of de API-sleutel) die op die computer is ingesteld. Ever Works bewaart er geen kopie van. Als die aanmelding verloopt, mislukt de volgende uitvoering en staat deze planning onder “Te bekijken” totdat iemand zich weer aanmeldt op {computer}.",
             "agentSessions": {
                 "title": "Agentsessies",
                 "row": "{agent} · {cadence}",
@@ -17978,21 +17978,21 @@
             },
             "breaker": {
                 "pauseAll": "Alles pauzeren",
-                "confirm": "{count, plural, one {# schema} other {# schema’s}} op {computer} pauzeren? {running, plural, =0 {Er loopt niets.} one {# lopende uitvoering wordt afgemaakt; er start niets nieuws.} other {# lopende uitvoeringen worden afgemaakt; er start niets nieuws.}} Er wordt niets verwijderd.",
-                "done": "{count, plural, one {# schema} other {# schema’s}} op {computer} gepauzeerd.",
+                "confirm": "{count, plural, one {# planning} other {# planningen}} op {computer} pauzeren? {running, plural, =0 {Er loopt niets.} one {# lopende uitvoering wordt afgemaakt; er start niets nieuws.} other {# lopende uitvoeringen worden afgemaakt; er start niets nieuws.}} Er wordt niets verwijderd.",
+                "done": "{count, plural, one {# planning} other {# planningen}} op {computer} gepauzeerd.",
                 "undo": "Ongedaan maken",
-                "undone": "{count, plural, one {# schema} other {# schema’s}} hervat.",
-                "failed": "De schema’s op deze computer konden niet worden gepauzeerd."
+                "undone": "{count, plural, one {# planning} other {# planningen}} hervat.",
+                "failed": "De planningen op deze computer konden niet worden gepauzeerd."
             },
             "tab": {
                 "zones": "{computer} gebruikt de tijdzone {zone} · jouw tijdzone is {viewerZone}",
                 "zonesUnknown": "{computer} heeft de tijdzone nog niet doorgegeven, dus de tijden staan in UTC · jouw tijdzone is {viewerZone}",
-                "new": "Nieuw schema",
-                "needsManage": "Voor schema’s moet machinebeheer zijn ingeschakeld: voer `ever-works-node start --manage` uit op {computer}.",
-                "unsupportedKind": "Schema’s zijn nog niet beschikbaar op dit soort node.",
+                "new": "Nieuwe planning",
+                "needsManage": "Voor planningen moet machinebeheer zijn ingeschakeld: voer `ever-works-node start --manage` uit op {computer}.",
+                "unsupportedKind": "Planningen zijn nog niet beschikbaar op dit soort node.",
                 "emptyTitle": "Er is niets gepland op {computer}",
                 "emptyExample": "Bijvoorbeeld: elke werkdag om 02:00 de tests uitvoeren, of elke 30 minuten elke checkout pullen.",
-                "noCredits": "Een schema met een opdracht draait op je eigen computer: het kost geen modeltokens en geen credits."
+                "noCredits": "Een planning met een opdracht draait op je eigen computer: dat kost geen modeltokens en geen credits."
             },
             "glyphs": {
                 "active": "Actief",
@@ -18021,7 +18021,7 @@
                 "synced": "Gesynchroniseerd met {computer}",
                 "pending": "Wordt gesynchroniseerd zodra {computer} terug is",
                 "unsupported": "WORDT NOOIT UITGEVOERD · werk de node op {computer} bij",
-                "refused": "De computer heeft dit schema geweigerd"
+                "refused": "De computer heeft deze planning geweigerd"
             },
             "reasons": {
                 "offline": "{computer} is offline: voor “Nu uitvoeren” moet de computer online zijn"
@@ -18036,13 +18036,13 @@
             },
             "confirmRun": "“{name}” nu uitvoeren op {computer}? Dit zijn echte machines, geen sandbox.",
             "runStarted": "“{name}” wordt uitgevoerd. De volgende geplande uitvoering verschuift niet.",
-            "confirmDelete": "“{name}” verwijderen op {computer}? Het schema stopt op de computer; de {runs, plural, one {# uitvoering ervan blijft} other {# uitvoeringen ervan blijven}} 30 dagen leesbaar.",
+            "confirmDelete": "“{name}” verwijderen op {computer}? De planning stopt op de computer; de {runs, plural, one {# uitvoering ervan blijft} other {# uitvoeringen ervan blijven}} 30 dagen leesbaar.",
             "errors": {
-                "load": "De schema’s van deze computer konden niet worden gelezen.",
-                "run": "Dit schema kon niet worden uitgevoerd.",
-                "pause": "Dit schema kon niet worden gepauzeerd. Er is niets gewijzigd.",
-                "resume": "Dit schema kon niet worden hervat. Er is niets gewijzigd.",
-                "delete": "Dit schema kon niet worden verwijderd. Er is niets gewijzigd."
+                "load": "De planningen van deze computer konden niet worden gelezen.",
+                "run": "Deze planning kon niet worden uitgevoerd.",
+                "pause": "Deze planning kon niet worden gepauzeerd. Er is niets gewijzigd.",
+                "resume": "Deze planning kon niet worden hervat. Er is niets gewijzigd.",
+                "delete": "Deze planning kon niet worden verwijderd. Er is niets gewijzigd."
             },
             "dialog": {
                 "runs": "Voert uit",
@@ -18061,8 +18061,8 @@
                 "checkout": "Checkout",
                 "checkoutHome": "homemap (~)",
                 "credentialTitle": "Aanmelding op de computer",
-                "title": "Nieuw schema op {computer}",
-                "editTitle": "Schema bewerken op {computer}",
+                "title": "Nieuwe planning op {computer}",
+                "editTitle": "Planning bewerken op {computer}",
                 "copyOf": "{name} (kopie)",
                 "name": "Naam",
                 "namePlaceholder": "Nachtelijke tests",
@@ -18083,9 +18083,9 @@
                 "create": "Aanmaken",
                 "save": "Opslaan",
                 "back": "Terug",
-                "createConfirmed": "Schema aanmaken",
-                "saveConfirmed": "Schema opslaan",
-                "failed": "Dit schema kon niet worden opgeslagen. Er is niets gewijzigd.",
+                "createConfirmed": "Planning aanmaken",
+                "saveConfirmed": "Planning opslaan",
+                "failed": "Deze planning kon niet worden opgeslagen. Er is niets gewijzigd.",
                 "confirmRunsAs": "Wordt uitgevoerd in {shell} als de eigenaar van de machine, vanuit {folder}, zonder invoer.",
                 "confirmWhen": "Wanneer: {cadence}, volgens de klok van de computer.",
                 "confirm": {
@@ -18137,7 +18137,7 @@
             },
             "neverRuns": {
                 "consent-missing": "WORDT NOOIT UITGEVOERD · machinebeheer is niet ingeschakeld: voer `ever-works-node start --manage` uit op {computer}",
-                "node-removed": "WORDT NOOIT UITGEVOERD · computer verwijderd: verplaats het schema naar een andere computer",
+                "node-removed": "WORDT NOOIT UITGEVOERD · computer verwijderd: verplaats de planning naar een andere computer",
                 "node-unsupported": "WORDT NOOIT UITGEVOERD · werk de node op {computer} bij"
             }
         },
@@ -20161,7 +20161,7 @@
             "payment": "Registreer je om een abonnement of credits te kopen.",
             "domain": "Registreer je om je eigen domein toe te voegen.",
             "apiKey": "Registreer je om API-sleutels te maken.",
-            "schedule": "Registreer je om dit volgens een schema uit te voeren.",
+            "schedule": "Registreer je om dit volgens een planning uit te voeren.",
             "save": "Mijn account opslaan"
         },
         "strip": {
