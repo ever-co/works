@@ -13,10 +13,7 @@ const ITEMS = [
     { slug: 'watering-can', name: 'Watering Can', category: 'tools' },
     { slug: 'garden-hose', name: 'Garden Hose', category: 'tools' },
 ];
-const ALREADY_RUNNING = expect.objectContaining({
-    status: 'skipped',
-    message: 'Comparison generation is already in progress for this work',
-});
+const ALREADY_RUNNING = expect.objectContaining({ status: 'skipped', reason: 'already_running' });
 
 describe('ComparisonGenerationService: one comparison per Work at a time', () => {
     let dataSource: DataSource;
@@ -92,7 +89,7 @@ describe('ComparisonGenerationService: one comparison per Work at a time', () =>
         await expect(run).rejects.toThrow('stopped by the test');
     };
 
-    it('refuses a second one while the first is being written', async () => {
+    it('refuses a second one while the first is being written, and names the reason', async () => {
         const first = service.generateNextComparison('work-1', 'user-1');
         await untilSearching();
 
