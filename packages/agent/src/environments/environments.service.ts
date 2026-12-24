@@ -23,6 +23,7 @@ import {
 } from '../entities/environment.entity';
 import { Agent } from '../entities/agent.entity';
 import { EnvironmentRepository } from './environment.repository';
+import { findFreeSlug } from '../utils/free-slug';
 import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 
@@ -117,6 +118,9 @@ export function toRuntimeEnvironmentData(row: Environment): RuntimeEnvironmentDa
 /** Width of `environments.slug` (`varchar(80)`) — see `deriveSlug`. */
 const ENVIRONMENT_SLUG_MAX_LENGTH = 80;
 
+/** What the slug starts with when the name has no Latin letter or digit. */
+const ENVIRONMENT_SLUG_PREFIX = 'environment';
+
 /** The only two persistable networking postures. */
 const ENVIRONMENT_NETWORKING_MODES: readonly EnvironmentNetworkingMode[] = [
     'unrestricted',
@@ -155,10 +159,13 @@ export class EnvironmentsService {
     }
 
     async create(userId: string, input: CreateEnvironmentInput): Promise<EnvironmentDto> {
-        const slug = this.deriveSlug(input.name);
-
-        const conflict = await this.environments.findByUserIdAndSlug(userId, slug);
-        if (conflict) {
+        const slug = await findFreeSlug({
+            name: input.name,
+            slug: this.deriveSlug(input.name),
+            prefix: ENVIRONMENT_SLUG_PREFIX,
+            findHolder: (candidate) => this.environments.findByUserIdAndSlug(userId, candidate),
+        });
+        if (slug === null) {
             throw new ConflictException(`An Environment named "${input.name}" already exists.`);
         }
 
@@ -207,10 +214,17 @@ export class EnvironmentsService {
         const row = await this.requireOwned(userId, id);
 
         if (input.name !== undefined && input.name !== row.name) {
-            const slug = this.deriveSlug(input.name);
-            if (slug !== row.slug) {
-                const conflict = await this.environments.findByUserIdAndSlug(userId, slug);
-                if (conflict && conflict.id !== row.id) {
+            const wantedSlug = this.deriveSlug(input.name);
+            if (wantedSlug !== row.slug) {
+                const slug = await findFreeSlug({
+                    name: input.name,
+                    slug: wantedSlug,
+                    prefix: ENVIRONMENT_SLUG_PREFIX,
+                    ownId: row.id,
+                    findHolder: (candidate) =>
+                        this.environments.findByUserIdAndSlug(userId, candidate),
+                });
+                if (slug === null) {
                     throw new ConflictException(
                         `An Environment named "${input.name}" already exists.`,
                     );
@@ -343,7 +357,7 @@ export class EnvironmentsService {
     }
 
     private deriveSlug(name: string): string {
-        const slug = slugifyOrHash(name, 'environment')
+        const slug = slugifyOrHash(name, ENVIRONMENT_SLUG_PREFIX)
             .slice(0, ENVIRONMENT_SLUG_MAX_LENGTH)
             .replace(/-+$/, '');
         if (!hasLetterOrDigit(name) || !/[a-z0-9]/.test(slug)) {
