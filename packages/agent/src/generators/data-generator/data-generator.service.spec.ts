@@ -73,6 +73,7 @@ describe('DataGeneratorService runtime YAML certification', () => {
             commit: jest.fn(),
             push: jest.fn(),
             resolveRef: jest.fn().mockResolvedValue('sha-0'),
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
         });
         jest.spyOn(service, 'refreshDataCache').mockResolvedValue(null);
         await (await DataRepository.create(dir)).writeConfig(current);
