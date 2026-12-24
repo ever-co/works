@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "Scopo",
                 "objectivePlaceholder": "Fissare 25 demo qualificate con team di platform engineering",
                 "targetLabel": "Traguardo (facoltativo)",
+                "targetInvalid": "Inserisci un numero intero pari o superiore a 1, oppure lascia il campo vuoto.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo",
                 "channelsLabel": "Canali (facoltativo)",
@@ -16009,7 +16010,8 @@
             "noMatches": "Nessun risultato per «{query}»",
             "nothingToChoose": "Nessuna opzione disponibile",
             "customValue": "Inserisci un valore personalizzato…",
-            "setValue": "Applica"
+            "setValue": "Applica",
+            "whichNumber": "Quale numero intendi?"
         },
         "theme": {
             "toggle": "Attiva/disattiva tema",

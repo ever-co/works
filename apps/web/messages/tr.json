@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "Amaç",
                 "objectivePlaceholder": "Platform mühendisliği ekipleriyle 25 nitelikli demo ayarlamak",
                 "targetLabel": "Hedef değer (isteğe bağlı)",
+                "targetInvalid": "1 veya daha büyük bir tam sayı girin ya da boş bırakın.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo",
                 "channelsLabel": "Kanallar (isteğe bağlı)",
@@ -16009,7 +16010,8 @@
             "noMatches": "“{query}” için eşleşme yok",
             "nothingToChoose": "Seçilecek bir şey yok",
             "customValue": "Özel bir değer girin…",
-            "setValue": "Ayarla"
+            "setValue": "Ayarla",
+            "whichNumber": "Hangi sayıyı kastediyorsunuz?"
         },
         "theme": {
             "toggle": "Tema değiştir",

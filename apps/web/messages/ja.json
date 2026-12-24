@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "目的",
                 "objectivePlaceholder": "プラットフォームエンジニアリングチームとの有望なデモを 25 件予約する",
                 "targetLabel": "目標値 (任意)",
+                "targetInvalid": "1 以上の整数を入力するか、空欄のままにしてください。",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "デモ",
                 "channelsLabel": "チャネル (任意)",
@@ -16009,7 +16010,8 @@
             "noMatches": "「{query}」に一致するものがありません",
             "nothingToChoose": "選択できる項目がありません",
             "customValue": "カスタム値を入力…",
-            "setValue": "設定"
+            "setValue": "設定",
+            "whichNumber": "どちらの数値ですか？"
         },
         "theme": {
             "toggle": "テーマの切り替え",

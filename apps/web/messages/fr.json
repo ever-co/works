@@ -12713,6 +12713,7 @@
                 "objectiveLabel": "But",
                 "objectivePlaceholder": "Obtenir 25 démos qualifiées avec des équipes d’ingénierie de plateforme",
                 "targetLabel": "Cible (facultatif)",
+                "targetInvalid": "Saisissez un nombre entier supérieur ou égal à 1, ou laissez le champ vide.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "démos",
                 "channelsLabel": "Canaux (facultatif)",
@@ -16008,7 +16009,8 @@
             "noMatches": "Aucun résultat pour « {query} »",
             "nothingToChoose": "Aucun choix disponible",
             "customValue": "Saisir une valeur personnalisée…",
-            "setValue": "Appliquer"
+            "setValue": "Appliquer",
+            "whichNumber": "Quel nombre voulez-vous dire ?"
         },
         "theme": {
             "toggle": "Basculer le thème",

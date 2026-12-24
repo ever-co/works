@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "Oczekiwany rezultat",
                 "objectivePlaceholder": "Umówić 25 wartościowych prezentacji z zespołami inżynierii platform",
                 "targetLabel": "Wartość docelowa (opcjonalnie)",
+                "targetInvalid": "Wpisz liczbę całkowitą równą 1 lub większą albo zostaw puste pole.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "prezentacje",
                 "channelsLabel": "Kanały (opcjonalnie)",
@@ -16009,7 +16010,8 @@
             "noMatches": "Brak wyników dla „{query}”",
             "nothingToChoose": "Brak opcji do wyboru",
             "customValue": "Wpisz własną wartość…",
-            "setValue": "Ustaw"
+            "setValue": "Ustaw",
+            "whichNumber": "O którą liczbę chodzi?"
         },
         "theme": {
             "toggle": "Przełącz motyw",

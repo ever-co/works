@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "วัตถุประสงค์",
                 "objectivePlaceholder": "นัดเดโมที่มีคุณภาพ 25 ครั้งกับทีมวิศวกรรมแพลตฟอร์ม",
                 "targetLabel": "ค่าเป้าหมาย (ไม่บังคับ)",
+                "targetInvalid": "ป้อนจำนวนเต็มตั้งแต่ 1 ขึ้นไป หรือเว้นว่างไว้",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "เดโม",
                 "channelsLabel": "ช่องทาง (ไม่บังคับ)",
@@ -16009,7 +16010,8 @@
             "noMatches": "ไม่พบรายการที่ตรงกับ “{query}”",
             "nothingToChoose": "ไม่มีตัวเลือก",
             "customValue": "ป้อนค่าที่กำหนดเอง…",
-            "setValue": "ตั้งค่า"
+            "setValue": "ตั้งค่า",
+            "whichNumber": "คุณหมายถึงตัวเลขใด?"
         },
         "theme": {
             "toggle": "สลับธีม",

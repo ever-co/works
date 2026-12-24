@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "Бажаний результат",
                 "objectivePlaceholder": "Призначити 25 кваліфікованих демонстрацій із командами платформної розробки",
                 "targetLabel": "Цільове значення (необов’язково)",
+                "targetInvalid": "Введіть ціле число від 1 або залиште поле порожнім.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "демонстрації",
                 "channelsLabel": "Канали (необов’язково)",
@@ -16009,7 +16010,8 @@
             "noMatches": "Немає збігів за запитом «{query}»",
             "nothingToChoose": "Немає з чого вибирати",
             "customValue": "Введіть власне значення…",
-            "setValue": "Задати"
+            "setValue": "Задати",
+            "whichNumber": "Яке число ви маєте на увазі?"
         },
         "theme": {
             "toggle": "Перемкнути тему",

@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "목적",
                 "objectivePlaceholder": "플랫폼 엔지니어링 팀과 유망한 데모 25건 예약하기",
                 "targetLabel": "목푯값(선택 사항)",
+                "targetInvalid": "1 이상의 정수를 입력하거나 비워 두세요.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "데모",
                 "channelsLabel": "채널(선택 사항)",
@@ -16009,7 +16010,8 @@
             "noMatches": "“{query}”에 대한 일치 항목이 없습니다",
             "nothingToChoose": "선택할 항목이 없습니다",
             "customValue": "사용자 지정 값 입력…",
-            "setValue": "설정"
+            "setValue": "설정",
+            "whichNumber": "어느 숫자를 말씀하시나요?"
         },
         "theme": {
             "toggle": "테마 토글",

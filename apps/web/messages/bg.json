@@ -12713,6 +12713,7 @@
                 "objectiveLabel": "Желан резултат",
                 "objectivePlaceholder": "Уговаряне на 25 квалифицирани демонстрации с екипи по платформено инженерство",
                 "targetLabel": "Целева стойност (по избор)",
+                "targetInvalid": "Въведете цяло число 1 или повече или оставете полето празно.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "демонстрации",
                 "channelsLabel": "Канали (по избор)",
@@ -16008,7 +16009,8 @@
             "noMatches": "Няма съвпадения за „{query}“",
             "nothingToChoose": "Няма от какво да изберете",
             "customValue": "Въведете собствена стойност…",
-            "setValue": "Задай"
+            "setValue": "Задай",
+            "whichNumber": "Кое число имате предвид?"
         },
         "theme": {
             "toggle": "Превключи тема",

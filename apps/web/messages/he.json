@@ -12713,6 +12713,7 @@
                 "objectiveLabel": "מטרה",
                 "objectivePlaceholder": "לקבוע 25 הדגמות איכותיות עם צוותי הנדסת פלטפורמה",
                 "targetLabel": "ערך יעד (לא חובה)",
+                "targetInvalid": "הזן מספר שלם של 1 ומעלה, או השאר את השדה ריק.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "הדגמות",
                 "channelsLabel": "ערוצים (לא חובה)",
@@ -16008,7 +16009,8 @@
             "noMatches": "אין התאמות עבור „{query}”",
             "nothingToChoose": "אין אפשרויות לבחירה",
             "customValue": "הזן ערך מותאם אישית…",
-            "setValue": "החל"
+            "setValue": "החל",
+            "whichNumber": "לאיזה מספר התכוונתם?"
         },
         "theme": {
             "toggle": "החלף נושא",

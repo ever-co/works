@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "Tujuan",
                 "objectivePlaceholder": "Menjadwalkan 25 demo berkualitas dengan tim platform engineering",
                 "targetLabel": "Target (opsional)",
+                "targetInvalid": "Masukkan bilangan bulat 1 atau lebih, atau biarkan kosong.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo",
                 "channelsLabel": "Saluran (opsional)",
@@ -16009,7 +16010,8 @@
             "noMatches": "Tidak ada yang cocok dengan “{query}”",
             "nothingToChoose": "Tidak ada pilihan",
             "customValue": "Masukkan nilai khusus…",
-            "setValue": "Terapkan"
+            "setValue": "Terapkan",
+            "whichNumber": "Angka mana yang Anda maksud?"
         },
         "theme": {
             "toggle": "Ubah tema",

@@ -12713,6 +12713,7 @@
                 "objectiveLabel": "Vorhaben",
                 "objectivePlaceholder": "25 qualifizierte Demos mit Platform-Engineering-Teams buchen",
                 "targetLabel": "Zielwert (optional)",
+                "targetInvalid": "Geben Sie eine ganze Zahl ab 1 ein oder lassen Sie das Feld leer.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "Demos",
                 "channelsLabel": "Kanäle (optional)",
@@ -16008,7 +16009,8 @@
             "noMatches": "Keine Treffer für „{query}“",
             "nothingToChoose": "Nichts zur Auswahl vorhanden",
             "customValue": "Eigenen Wert eingeben…",
-            "setValue": "Übernehmen"
+            "setValue": "Übernehmen",
+            "whichNumber": "Welche Zahl meinen Sie?"
         },
         "theme": {
             "toggle": "Theme umschalten",

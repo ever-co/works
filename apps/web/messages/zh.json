@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "目的",
                 "objectivePlaceholder": "与平台工程团队预约 25 场高质量演示",
                 "targetLabel": "目标值（可选）",
+                "targetInvalid": "请输入 1 或更大的整数，或留空。",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "演示",
                 "channelsLabel": "渠道（可选）",
@@ -16009,7 +16010,8 @@
             "noMatches": "没有与“{query}”匹配的项",
             "nothingToChoose": "没有可选项",
             "customValue": "输入自定义值…",
-            "setValue": "设置"
+            "setValue": "设置",
+            "whichNumber": "您指的是哪个数字？"
         },
         "theme": {
             "toggle": "切换主题",

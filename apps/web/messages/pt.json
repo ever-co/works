@@ -12473,6 +12473,7 @@
                 "objectiveLabel": "Resultado esperado",
                 "objectivePlaceholder": "Agendar 25 demonstrações qualificadas com equipes de engenharia de plataforma",
                 "targetLabel": "Meta (opcional)",
+                "targetInvalid": "Digite um número inteiro igual ou maior que 1 ou deixe em branco.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demonstrações",
                 "channelsLabel": "Canais (opcional)",
@@ -16009,7 +16010,8 @@
             "noMatches": "Nenhum resultado para “{query}”",
             "nothingToChoose": "Nenhuma opção disponível",
             "customValue": "Inserir um valor personalizado…",
-            "setValue": "Aplicar"
+            "setValue": "Aplicar",
+            "whichNumber": "Qual número você quer dizer?"
         },
         "theme": {
             "toggle": "Alternar tema",
