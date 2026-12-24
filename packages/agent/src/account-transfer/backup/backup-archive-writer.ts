@@ -277,9 +277,14 @@ export class BackupArchiveWriter {
             let bytes = 0;
             let failure: unknown;
 
+            const isAborted = () => this.aborted !== null;
             const lines = (async function* serialise() {
                 try {
                     for await (const row of rows) {
+                        // An aborted archiver throws away what it is given,
+                        // but goes on taking it: without this the rest of the
+                        // table would be read for nothing.
+                        if (isAborted()) return;
                         const line = `${stableStringify(row)}\n`;
                         const chunk = Buffer.from(line, 'utf8');
                         hash.update(chunk);
@@ -312,7 +317,7 @@ export class BackupArchiveWriter {
      * go past, so a source that lied about its size still cannot overrun it.
      */
     addFileEntry(name: string, source: Readable, sizeBytes: number): Promise<BackupArchiveEntry> {
-        return this.enqueue(name, async () => {
+        const adding = this.enqueue(name, async () => {
             const hash = createHash('sha256');
             let bytes = 0;
 
@@ -328,6 +333,10 @@ export class BackupArchiveWriter {
             this.attachmentBytesUsed += bytes || sizeBytes;
             return { name, records: 0, sha256: hash.digest('hex'), bytes };
         });
+        // Nobody takes the rest of a file that did not make it into the
+        // archive, so its storage must not go on sending it.
+        adding.catch(() => source.destroy());
+        return adding;
     }
 
     /**
