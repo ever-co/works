@@ -14,7 +14,11 @@ function searchToolWith(search: jest.Mock) {
         providerChain: ['valyu', 'tavily'],
         logger: { warn: jest.fn() } as never,
     });
-    return (query: string) => searchWeb.execute!({ query }, { toolCallId: 'call-1', messages: [] });
+    const execute = searchWeb.execute;
+    if (!execute) {
+        throw new Error('the searchWeb tool has no execute');
+    }
+    return (query: string) => execute({ query }, { toolCallId: 'call-1', messages: [] });
 }
 
 describe('searchWeb tool', () => {
