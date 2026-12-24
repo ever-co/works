@@ -10028,7 +10028,7 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Memuat status penerapan...",
+                    "loadingStatus": "Memuat status penyebaran...",
                     "openWebsite": "Buka situs web",
                     "states": {
                         "initializing": {
@@ -17353,8 +17353,8 @@
                     "diskCriticalNext": "Di bawah batas minimumnya, node menolak pekerjaan baru. Kosongkan ruang di volume ruang kerja.",
                     "diskLowNext": "Kurang dari sepersepuluh volume ruang kerja yang masih kosong.",
                     "quarantinedNext": "Di {name}, setelah memastikan tidak ada job sebelumnya yang masih berjalan, jalankan: {command}",
-                    "upgradeRequired": "Menggunakan ever-works-node {version}; penerapan ini memerlukan {minVersion} atau yang lebih baru. Tidak menerima pekerjaan sampai diperbarui.",
-                    "upgradeRequiredUnknown": "Menggunakan ever-works-node yang lebih lama dari yang diperlukan penerapan ini. Tidak menerima pekerjaan sampai diperbarui.",
+                    "upgradeRequired": "Menggunakan ever-works-node {version}; instalasi ini memerlukan {minVersion} atau yang lebih baru. Tidak menerima pekerjaan sampai diperbarui.",
+                    "upgradeRequiredUnknown": "Menggunakan ever-works-node yang lebih lama dari yang diperlukan instalasi ini. Tidak menerima pekerjaan sampai diperbarui.",
                     "upgradeNext": "Di {name}, jalankan {command}, lalu mulai ulang layanan node.",
                     "healthOnly": "Hanya melaporkan kondisinya. Mulai dengan {flags} agar dapat melakukan lebih banyak.",
                     "healthOnlyNext": "Misalnya, di {name} jalankan: {command}",
