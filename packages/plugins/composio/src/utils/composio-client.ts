@@ -50,7 +50,7 @@ export interface ComposioSdkLike {
 	tools: {
 		execute(
 			slug: string,
-			body: { userId: string; arguments?: Record<string, unknown> }
+			body: { userId: string; arguments?: Record<string, unknown>; dangerouslySkipVersionCheck?: boolean }
 		): Promise<{
 			successful?: boolean;
 			data?: unknown;
@@ -185,7 +185,12 @@ export class ComposioClient {
 		const execPromise = this.sdk.tools
 			.execute(ref.toolSlug, {
 				userId: ref.userId,
-				arguments: args
+				arguments: args,
+				// Since `@composio/core` 0.33 a run whose toolkit version resolves to
+				// "latest" is refused unless this is set. A version pinned through
+				// COMPOSIO_TOOLKIT_VERSION_<TOOLKIT> is still sent as is; without a
+				// pin the tool runs at its latest version.
+				dangerouslySkipVersionCheck: true
 			})
 			.catch((error: unknown) => {
 				throw this.wrapError(error, `execute tool ${ref.toolSlug}`);

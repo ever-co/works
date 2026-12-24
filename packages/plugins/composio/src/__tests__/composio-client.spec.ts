@@ -206,7 +206,8 @@ describe('ComposioClient (SDK-backed)', () => {
 			expect(result.composioDuration).toBeGreaterThanOrEqual(0);
 			expect(sdk.tools.execute).toHaveBeenCalledWith('GMAIL_SEND_EMAIL', {
 				userId: 'user-123',
-				arguments: { to: 'a@b.c', subject: 'hi' }
+				arguments: { to: 'a@b.c', subject: 'hi' },
+				dangerouslySkipVersionCheck: true
 			});
 		});
 

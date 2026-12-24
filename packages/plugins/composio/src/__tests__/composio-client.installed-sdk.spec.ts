@@ -138,4 +138,45 @@ describe('ComposioClient through the installed Composio SDK', () => {
 		const listCall = seen.find((request) => request.path.endsWith('/toolkits'));
 		expect(listCall?.query).toContain('limit=1');
 	});
+
+	describe('running a tool', () => {
+		const pinVariable = 'COMPOSIO_TOOLKIT_VERSION_GITHUB';
+		let pinBefore: string | undefined;
+
+		beforeEach(() => {
+			pinBefore = process.env[pinVariable];
+			delete process.env[pinVariable];
+		});
+
+		afterEach(() => {
+			if (pinBefore === undefined) {
+				delete process.env[pinVariable];
+				return;
+			}
+			process.env[pinVariable] = pinBefore;
+		});
+
+		function executeCall(): SeenRequest | undefined {
+			return seen.find((request) => request.path.includes('/tools/execute/'));
+		}
+
+		it('runs a tool with no pinned toolkit version at its latest version', async () => {
+			const result = await createClient().executeTool(TOOL_REF, { owner: 'garden' });
+
+			expect(result.data).toEqual({ repos: ['seed-orders'] });
+			expect(executeCall()?.body).toMatchObject({
+				user_id: 'user-1',
+				arguments: { owner: 'garden' },
+				version: 'latest'
+			});
+		});
+
+		it('sends the toolkit version pinned in the environment', async () => {
+			process.env[pinVariable] = '20250909_00';
+
+			await createClient().executeTool(TOOL_REF, { owner: 'garden' });
+
+			expect(executeCall()?.body).toMatchObject({ version: '20250909_00' });
+		});
+	});
 });
