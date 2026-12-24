@@ -6,7 +6,12 @@ jest.mock('@src/generators/data-generator/data-generator.service', () => ({
     DataGeneratorService: class MockDataGeneratorService {},
 }));
 
-import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    ConflictException,
+    ForbiddenException,
+    NotFoundException,
+} from '@nestjs/common';
 import { WorkTaxonomyService } from '../work-taxonomy.service';
 import { GenerateStatusType } from '@src/entities/types';
 import { WorkHistoryActivityType } from '@ever-works/contracts/api';
@@ -1147,6 +1152,86 @@ describe('WorkTaxonomyService', () => {
             const [entry] = generationHistoryRepository.createEntry.mock.calls[0];
             // Pinned: both are set to a single `now = new Date()` capture.
             expect(entry.startedAt).toBe(entry.finishedAt);
+        });
+    });
+
+    // ============================================================================
+    // Entries that share an id
+    // ============================================================================
+    describe('entries that share an id', () => {
+        const KINDS = [
+            {
+                kind: 'categories',
+                rename: (...args: unknown[]) => (service.updateCategory as any)(...args),
+                remove: (...args: unknown[]) => (service.deleteCategory as any)(...args),
+                saved: () => dataGenerator.saveCategories.mock.calls[0]?.[2],
+            },
+            {
+                kind: 'tags',
+                rename: (...args: unknown[]) => (service.updateTag as any)(...args),
+                remove: (...args: unknown[]) => (service.deleteTag as any)(...args),
+                saved: () => dataGenerator.saveTags.mock.calls[0]?.[2],
+            },
+            {
+                kind: 'collections',
+                rename: (...args: unknown[]) => (service.updateCollection as any)(...args),
+                remove: (...args: unknown[]) => (service.deleteCollection as any)(...args),
+                saved: () => dataGenerator.saveCollections.mock.calls[0]?.[2],
+            },
+        ];
+
+        describe.each(KINDS)('$kind', ({ kind, rename, remove, saved }) => {
+            const namesSaved = () => saved()?.map((entry: { name: string }) => entry.name);
+
+            beforeEach(() => {
+                const lists: Record<string, unknown[]> = {
+                    categories: [],
+                    tags: [],
+                    collections: [],
+                };
+                lists[kind] = [
+                    { id: '-', name: 'Новые заметки' },
+                    { id: '-', name: 'Старые заметки' },
+                    { id: '', name: 'メモ' },
+                ];
+                dataGenerator.getCategoriesTags.mockResolvedValue(lists);
+            });
+
+            it('deletes the one with the name that was sent', async () => {
+                await remove('w-1', '-', 'u-1', 'Старые заметки');
+
+                expect(namesSaved()).toEqual(['Новые заметки', 'メモ']);
+            });
+
+            it('renames the one with the name that was sent', async () => {
+                await rename('w-1', '-', { name: 'Архив' }, 'u-1', 'Старые заметки');
+
+                expect(namesSaved()).toEqual(['Новые заметки', 'Архив', 'メモ']);
+            });
+
+            it('reaches the one with an empty id', async () => {
+                await rename('w-1', '-', { name: '覚え書き' }, 'u-1', 'メモ');
+
+                expect(namesSaved()).toEqual(['Новые заметки', 'Старые заметки', '覚え書き']);
+                expect(saved()[2].id).toBe('');
+            });
+
+            it('changes nothing when the id alone could mean two of them', async () => {
+                await expect(remove('w-1', '-', 'u-1')).rejects.toBeInstanceOf(ConflictException);
+                await expect(rename('w-1', '-', { name: 'X' }, 'u-1')).rejects.toBeInstanceOf(
+                    ConflictException,
+                );
+
+                expect(saved()).toBeUndefined();
+            });
+
+            it('does not give the name of the other one with the same id', async () => {
+                await expect(
+                    rename('w-1', '-', { name: 'Старые заметки' }, 'u-1', 'Новые заметки'),
+                ).rejects.toBeInstanceOf(BadRequestException);
+
+                expect(saved()).toBeUndefined();
+            });
         });
     });
 });

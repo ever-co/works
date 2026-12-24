@@ -30,6 +30,7 @@ import { maskSecretSettings } from './types';
 import { getActiveCapabilities } from '../plugins/utils/active-capabilities.util';
 import { AgentsSkillsTasksExportService } from './agents-skills-tasks-export.service';
 import { ExportUnreadParts } from './export-unread-parts';
+import type { UnreadPlace } from './export-unread-parts';
 import { hasRepositoryRole } from '../works/repository-work-guard';
 
 /**
@@ -74,9 +75,14 @@ export class AccountExportService {
         @Optional() private readonly agentsSkillsTasksExport?: AgentsSkillsTasksExportService,
     ) {}
 
+    /**
+     * The whole export. A caller that keeps a copy of an earlier export, such as the GitHub
+     * sync, passes its own `unread` to learn where the parts that could not be read sit.
+     */
     async exportAccountData(
         userId: string,
         options: ExportOptions = {},
+        unread: ExportUnreadParts = new ExportUnreadParts(),
     ): Promise<AccountExportPayload> {
         const { includeSecrets = false } = options;
 
@@ -86,7 +92,6 @@ export class AccountExportService {
         }
 
         const works = await this.workRepository.findByUser(userId);
-        const unread = new ExportUnreadParts();
 
         // In order, a couple at a time — see `exportWorksInOrder`. This used
         // to be one `Promise.all` over every Work, i.e. a clone-or-pull of
@@ -572,8 +577,12 @@ export class AccountExportService {
 
             const data = await DataRepository.create(dest);
             const owner = `Work ${dir.slug}`;
-            const readPart = <T>(reading: Promise<T>, fallback: T, part: string) =>
-                unread.readOr(missingFileIsEmpty(reading, fallback), fallback, owner, part);
+            const readPart = <T>(
+                reading: Promise<T>,
+                fallback: T,
+                part: string,
+                place?: UnreadPlace,
+            ) => unread.readOr(missingFileIsEmpty(reading, fallback), fallback, owner, part, place);
 
             const [items, categories, tags, collections, siteConfig, comparisons, mdTemplate] =
                 await Promise.all([
@@ -593,6 +602,7 @@ export class AccountExportService {
                     data.getComparisonMarkdown(comp.slug),
                     undefined,
                     `the text of its comparison ${comp.slug}`,
+                    { section: 'comparisons', workSlug: dir.slug, slug: comp.slug },
                 );
                 exportedComparisons.push({ ...comp, markdown: md } as ExportedComparison);
             }

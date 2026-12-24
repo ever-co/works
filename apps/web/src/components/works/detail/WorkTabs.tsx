@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { getWorkPart } from '@/lib/utils/work-route';
+import { withoutWorkspacePrefix } from '@/lib/workspace-scope';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { Work } from '@/lib/api';
@@ -48,7 +50,8 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
     const t = useTranslations('dashboard.workDetail.tabs');
     const tUpstream = useTranslations('dashboard.workDetail.upstream');
     const tTooltip = useTranslations('dashboard.workDetail.tabs.tooltips');
-    const pathname = usePathname();
+    const pathname = withoutWorkspacePrefix(usePathname());
+    const openPart = getWorkPart(pathname);
     const { config } = useWorkDetail();
     const permissions = useWorkPermissions();
     const itemsCapability = getWorkCapabilities(work.kind).items;
@@ -94,7 +97,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/activity'),
+            isActive: openPart === 'activity',
         },
         {
             // Kind-aware: a directory has "Items", a blog has "Posts", a
@@ -120,7 +123,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/items'),
+            isActive: openPart === 'items',
         },
         {
             // The `/works/[id]/tasks` route already existed but was never
@@ -143,7 +146,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/tasks'),
+            isActive: openPart === 'tasks',
         },
         {
             // Wave 7 feature h — open PRs across the Work's repos, with
@@ -167,7 +170,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/pull-requests'),
+            isActive: openPart === 'pull-requests',
         },
         {
             name: t('kb'),
@@ -188,7 +191,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/kb'),
+            isActive: openPart === 'kb',
         },
         {
             name: t('generator'),
@@ -220,7 +223,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/generator'),
+            isActive: openPart === 'generator',
         },
         {
             // APW-02 T30 (Resolution R-8, FR-59) — the ONE Upstream tab. It is
@@ -248,7 +251,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/upstream'),
+            isActive: openPart === 'upstream',
         },
         {
             // APW-05 T25–T28 — the Builds tab: every Build of the App Work's
@@ -273,7 +276,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/builds'),
+            isActive: openPart === 'builds',
         },
         {
             name: t('plugins'),
@@ -295,7 +298,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/plugins'),
+            isActive: openPart === 'plugins',
         },
         {
             name: t('deploy'),
@@ -319,7 +322,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/deploy'),
+            isActive: openPart === 'deploy',
         },
         {
             name: t('settings'),
@@ -347,7 +350,7 @@ export function WorkTabs({ work, appRelation }: WorkTabsProps) {
                     />
                 </svg>
             ),
-            isActive: pathname.includes('/settings'),
+            isActive: openPart === 'settings',
         },
     ].filter((tab) => tab.visible !== false);
 
