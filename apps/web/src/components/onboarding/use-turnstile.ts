@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { isEverHostedDeployment } from '@/lib/about-info';
+import { loadTurnstile } from './turnstile-script';
 
 /**
  * EW-617 G7 — Cloudflare Turnstile (Managed mode) client hook.
@@ -40,7 +41,6 @@ function builtInSitekey(): string {
     return isEverHostedDeployment(window.location.origin) ? TURNSTILE_SITEKEY : '';
 }
 
-const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
 const CONTAINER_ID = 'ew617-turnstile-container';
 
 type TurnstileRenderOptions = {
@@ -100,38 +100,17 @@ export function useTurnstile(sitekey: string = builtInSitekey()) {
         () => typeof window !== 'undefined' && Boolean(window.turnstile),
     );
 
-    // Lazy-load the Turnstile script once. The Cloudflare API auto-detects
-    // duplicate loads, but we still guard against multiple <script> tags.
+    // `ready` means there is nothing left to wait for: also when the script is blocked, so that
+    // nobody waits for a captcha that never comes.
     useEffect(() => {
-        // Nothing to wait for without a captcha.
-        if (!sitekey) {
-            queueMicrotask(() => setReady(true));
-            return;
-        }
-        if (typeof window === 'undefined') return;
-        // Already initialised — make sure `ready` reflects that, then bail
-        // before any DOM work. Covers the narrow window where another mount
-        // loaded the script between our lazy-init read and this effect's
-        // commit, which would otherwise leave us stuck on ready=false.
-        // Defer via microtask to avoid triggering a synchronous cascading
-        // render inside the effect (react-hooks/set-state-in-effect).
-        if (window.turnstile) {
-            queueMicrotask(() => setReady(true));
-            return;
-        }
-
-        const existing = document.querySelector(`script[src^="${TURNSTILE_SCRIPT_SRC}"]`);
-        if (existing) {
-            existing.addEventListener('load', () => setReady(true), { once: true });
-            return;
-        }
-
-        const script = document.createElement('script');
-        script.src = `${TURNSTILE_SCRIPT_SRC}?render=explicit`;
-        script.async = true;
-        script.defer = true;
-        script.addEventListener('load', () => setReady(true), { once: true });
-        document.head.appendChild(script);
+        let mounted = true;
+        const settled = sitekey ? loadTurnstile() : Promise.resolve(false);
+        void settled.then(() => {
+            if (mounted) setReady(true);
+        });
+        return () => {
+            mounted = false;
+        };
     }, [sitekey]);
 
     // Render an invisible widget once the script is ready. We keep one
