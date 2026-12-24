@@ -12672,6 +12672,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Deze Git-provider is niet beschikbaar. Zet de plug-in ervan aan via Instellingen → Plug-ins en probeer het opnieuw."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} niet verbonden",

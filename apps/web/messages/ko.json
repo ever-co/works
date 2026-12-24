@@ -12672,6 +12672,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "이 Git 제공자를 사용할 수 없습니다. 설정 → 플러그인에서 해당 플러그인을 켠 후 다시 시도하세요."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} 연결되지 않음",

@@ -12912,6 +12912,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "ספק ה-Git הזה אינו זמין. הפעל את התוסף שלו בהגדרות ← תוספים ונסה שוב."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} לא מחובר",

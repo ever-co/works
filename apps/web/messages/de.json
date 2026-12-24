@@ -12912,6 +12912,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Dieser Git-Provider ist nicht verfügbar. Aktivieren Sie sein Plugin unter Einstellungen → Plugins und versuchen Sie es noch einmal."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} nicht verbunden",

@@ -12672,6 +12672,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "この Git プロバイダーは利用できません。設定 → プラグイン でプラグインを有効にしてから、もう一度お試しください。"
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} が接続されていません",

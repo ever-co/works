@@ -12672,6 +12672,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Nhà cung cấp Git này không khả dụng. Hãy bật plugin của nhà cung cấp trong Cài đặt → Plugin rồi thử lại."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} chưa được kết nối",

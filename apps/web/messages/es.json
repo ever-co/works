@@ -12912,6 +12912,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Este proveedor de Git no está disponible. Activa su complemento en Configuración → Complementos e inténtalo de nuevo."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} no conectado",

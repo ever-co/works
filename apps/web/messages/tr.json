@@ -12672,6 +12672,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Bu Git sağlayıcısı kullanılamıyor. Ayarlar → Eklentiler bölümünden eklentisini açın ve tekrar deneyin."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} bağlı değil",

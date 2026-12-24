@@ -16,6 +16,7 @@ import { getDemoConfig } from '../feature-flags/demo';
 import { accountRequiredKey } from '../anonymous/account-required';
 import { gotNoAnswer, NoAnswerError } from '../no-answer-error';
 import { failureWithoutReason, type FailureWithoutReason } from './answer-without-reason';
+import { gitProviderErrorKey } from './git-provider-error';
 import { PAGE_LOCALE_HEADER, pageLocaleOf } from './page-locale';
 
 export class ApiResponseError extends Error {
@@ -280,6 +281,11 @@ async function callApi<T>(
         const accountKey = accountRequiredKey(errorCode, errorDetails?.action);
         if (accountKey) {
             errorMessage = (await getTranslations('anonymousAccount.required'))(accountKey);
+        }
+
+        const gitProviderKey = gitProviderErrorKey(errorDetails?.error);
+        if (gitProviderKey) {
+            errorMessage = (await getTranslations('dashboard.gitProvider'))(gitProviderKey);
         }
 
         // Handle authentication errors

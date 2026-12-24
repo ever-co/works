@@ -12672,6 +12672,9 @@
             }
         },
         "gitProvider": {
+            "errors": {
+                "notAvailable": "Penyedia Git ini tidak tersedia. Aktifkan pluginnya di Pengaturan → Plugin, lalu coba lagi."
+            },
             "connection": {
                 "alert": {
                     "title": "{provider} belum terhubung",
