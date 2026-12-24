@@ -186,8 +186,12 @@ export class ComposioService {
                 );
             }
         }
+        // The SDK's usage reporting adds process-wide SIGTERM, SIGINT and beforeExit listeners and
+        // sends usage data to Composio; its version check asks the npm registry for every new client.
         return new Composio({
             apiKey,
+            allowTracking: false,
+            disableVersionCheck: true,
             ...(baseUrl ? { baseURL: baseUrl } : {}),
         }) as unknown as ComposioSdkLike;
     }
