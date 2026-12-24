@@ -75,7 +75,7 @@ With `taskBranchCleanup: on-merge`, a nightly sweep looks at the remote branches
 
 Any other branch stays, also when its Task is cancelled, so you can finish the work by hand. A branch stays too when the provider does not answer or refuses the delete. In a Task that spans several repositories each branch is judged on its own, and the Task becomes `cleaned` once all of them are gone.
 
-The sweep looks at up to 200 Tasks a night, those it has not looked at for the longest time first. It comes back to a branch it kept after a week, or on the next night when the Task has changed or something went wrong. When the provider says that its request limit is reached, the sweep stops and goes on the next night.
+The sweep looks at up to 200 Tasks a night, those it has not looked at for the longest time first. It comes back to a branch it kept after a week, or on the next night when the Task has changed or something went wrong. When an account has reached the request limit of GitHub, the sweep waits until GitHub answers again, and the Tasks of other accounts follow later, usually the next night.
 
 The sweep does not look at a Task whose branch state is already `merged`. To have those branches removed too, turn on the automatic deletion of merged branches in the repository's settings at your Git provider.
 
