@@ -147,6 +147,28 @@ describe('usePluginSettings numbers', () => {
         });
     });
 
+    it.each([
+        [
+            { retries: 50, scale: 15 },
+            'saveError Retries must be at most 10. Scale must be at most 3',
+        ],
+        [{ retries: 5 }, 'saveError'],
+    ])(
+        'names what the schema refuses of %o when the API refuses the save',
+        async (stored, message) => {
+            vi.spyOn(console, 'error').mockImplementation(() => undefined);
+            const { result, onSave } = renderSettings(stored);
+            onSave.mockRejectedValueOnce(new Error('refused'));
+
+            act(() => result.current.handleFieldChange('format', 'png', false));
+            await act(async () => {
+                await result.current.handleSave();
+            });
+
+            expect(result.current.validationError).toBe(message);
+        },
+    );
+
     it('names a stored value outside its limits when it is changed to another one', async () => {
         const { result, onSave } = renderSettings({ retries: 50 });
 
