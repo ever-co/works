@@ -331,12 +331,21 @@ export interface FencedContent {
 
 const TRUNCATION_NOTE = '\n[… truncated …]';
 
+/** The first `length` units of a text, never ending on half of an emoji. */
+function cutWhole(value: string, length: number): string {
+    const cut = value.slice(0, length);
+    const last = cut.charCodeAt(cut.length - 1);
+    const endsOnHalf = last >= 0xd800 && last <= 0xdbff;
+    if (endsOnHalf) return cut.slice(0, -1);
+    return cut;
+}
+
 /** `[value capped at maxChars, whether it was cut]` — a missing/invalid cap means no cap. */
 function capChars(value: string, maxChars: number | undefined): [string, boolean] {
     if (typeof maxChars !== 'number' || !Number.isFinite(maxChars) || maxChars < 0) {
         return [value, false];
     }
-    return value.length > maxChars ? [value.slice(0, maxChars), true] : [value, false];
+    return value.length > maxChars ? [cutWhole(value, maxChars), true] : [value, false];
 }
 
 /**
@@ -458,13 +467,13 @@ export function neutralizeUntrustedLine(
     const bounded = typeof max === 'number' && Number.isFinite(max) && max > 0;
     // Bound the work first (2x headroom: flattening and marker stripping only shrink).
     const source = String(value ?? '');
-    const flat = (bounded ? source.slice(0, max * 2) : source)
+    const flat = (bounded ? cutWhole(source, max * 2) : source)
         .replace(/[\r\n\u2028\u2029]+/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
     const defused = defuseFenceLookalikes(flat, options.extraFenceTokens ?? []);
     if (bounded && defused.length > max) {
-        return `${defused.slice(0, Math.max(0, max - 1))}…`;
+        return `${cutWhole(defused, Math.max(0, max - 1))}…`;
     }
     return defused;
 }

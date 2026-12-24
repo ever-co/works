@@ -51,6 +51,7 @@ import {
     type KbContentWrite,
 } from '../integrations-api/kb-content-provenance';
 import { buildKbContextBundle, type KbContextBundle } from './kb-context-bundle';
+import { whyWithheldFromModels, type KbWithheldReason } from './kb-withheld-documents';
 import type { KbConsolidationMarker } from './memory-consolidation';
 import type { EntityManager } from 'typeorm';
 import { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entity';
@@ -203,6 +204,9 @@ interface CreateDocumentInput {
 /** Inserts a create tries when another write takes its free path first (the unique index refuses it). */
 const KB_CREATE_PATH_ATTEMPTS = 3;
 
+export type KbDocumentForModel =
+    { withheld: KbWithheldReason; path: string } | { document: KbDocumentBodyDto };
+
 interface UpdateDocumentInput {
     title?: string;
     description?: string | null;
@@ -271,6 +275,8 @@ interface ListOptions {
      * column is still NULL. Omit for the historical "everything" list.
      */
     reviewState?: KbReviewState;
+    /** Leaves out the documents that a merged one replaced. */
+    excludeSuperseded?: boolean;
     q?: string;
     limit?: number;
     offset?: number;
@@ -834,6 +840,7 @@ export class KnowledgeBaseService {
                 locked: opts.locked,
                 language: opts.language,
                 reviewState: opts.reviewState,
+                excludeSuperseded: opts.excludeSuperseded,
                 q: undefined,
                 limit: opts.limit,
                 offset: opts.offset,
@@ -860,6 +867,7 @@ export class KnowledgeBaseService {
                 locked: opts.locked,
                 language: opts.language,
                 reviewState: opts.reviewState,
+                excludeSuperseded: opts.excludeSuperseded,
                 q: trimmedQ,
                 searchBody: opts.searchBody,
                 limit: fusionLimit,
@@ -927,6 +935,7 @@ export class KnowledgeBaseService {
         // semantic leg.
         const filtered = materialized.filter((d) => {
             if (opts.reviewState && !this.matchesReviewState(d, opts.reviewState)) return false;
+            if (opts.excludeSuperseded && d.consolidation?.state === 'superseded') return false;
             if (classFilter && !classFilter.includes(d.kbDocumentClass)) return false;
             if (opts.sources && opts.sources.length > 0 && !opts.sources.includes(d.source)) {
                 return false;
@@ -978,6 +987,24 @@ export class KnowledgeBaseService {
         }
 
         return this.toBodyDto(doc);
+    }
+
+    /** Like {@link getDocument}, for a model: a document it must not read comes without its text. */
+    async getDocumentForModel(
+        workId: string,
+        idOrPath: string,
+        userId: string,
+    ): Promise<KbDocumentForModel> {
+        await this.ownershipService.ensureCanView(workId, userId);
+
+        const doc = await this.documentRepository.findByWorkOrPath(workId, idOrPath);
+        if (!doc) {
+            throw new NotFoundException(`KB document not found: ${idOrPath}`);
+        }
+
+        const withheld = whyWithheldFromModels(doc);
+        if (withheld) return { withheld, path: doc.path };
+        return { document: this.toBodyDto(doc) };
     }
 
     /**

@@ -46,7 +46,9 @@ import { addInsertionOrderTieBreak } from '../database/insertion-order';
 import type { AgentBudget, AgentBudgetIntervalUnit } from '../entities/agent-budget.entity';
 import { AgentAttachmentRepository } from '../database/repositories/attachment.repositories';
 import { config } from '../config';
-import { slugifyText } from '../utils/text.utils';
+import { findFreeSlug, isSameEntryName } from '../utils/free-slug';
+import { AGENT_SLUG_PREFIX } from './agent-slug';
+import { hasLetterOrDigit, slugifyOrHash } from '../utils/text.utils';
 import { isUniqueConstraintError } from '../utils/db-error.utils';
 import { toAgentDto, type AgentDto } from './types';
 import { computeNextHeartbeat } from './heartbeat-cron';
@@ -65,6 +67,7 @@ import {
 // five canonical Agent files), so a secret-like value is hard-rejected
 // rather than redacted.
 import { assertNoSecrets } from '../utils/secret-scan';
+import { attachmentName } from '../utils/attachment-name';
 import {
     ownershipScopeOf,
     ownershipStamp,
@@ -82,6 +85,16 @@ const SUPPORTED_AGENT_TARGET_TYPES = new Set(['mission', 'idea', 'work', 'wildca
 
 /** What a pause answers: the Agent, marked when it was paused already. */
 export type AgentPauseResult = AgentDto & { alreadyPaused?: boolean };
+
+/** The slug a name gives, in any alphabet. A name of signs alone gives none and is refused. */
+function agentSlugOf(name: string): string {
+    if (!hasLetterOrDigit(name)) {
+        throw new BadRequestException(
+            'Agent name must contain at least one alphanumeric character.',
+        );
+    }
+    return slugifyOrHash(name, AGENT_SLUG_PREFIX);
+}
 
 function alreadyPausedResult(agent: Agent): AgentPauseResult {
     return { ...toAgentDto(agent), alreadyPaused: true };
@@ -565,33 +578,17 @@ export class AgentsService {
             await this.seatGuard.assertSeatAvailable(owner);
         }
 
-        const slug = slugifyText(input.name);
-        // `slugifyText('---')` returns `-` (dash), not the empty string,
-        // because slug preservation keeps dashes. We need at least one
-        // alphanumeric character in the resulting slug — a slug that's
-        // pure punctuation is useless for routing / DB lookup.
-        if (!slug || !/[a-z0-9]/i.test(slug)) {
-            throw new BadRequestException(
-                'Agent name must contain at least one alphanumeric character.',
-            );
-        }
-
-        const conflict = await this.agents.findByUserIdAndSlug(
+        const slug = await this.requireFreeSlug(
             userId,
-            input.scope,
-            slug,
+            input.name,
             {
+                scope: input.scope,
                 missionId: input.scope === AgentScope.MISSION ? (input.missionId ?? null) : null,
                 ideaId: input.scope === AgentScope.IDEA ? (input.ideaId ?? null) : null,
                 workId: input.scope === AgentScope.WORK ? (input.workId ?? null) : null,
             },
             ownershipScope,
         );
-        if (conflict) {
-            throw new ConflictException(
-                `An Agent named "${input.name}" already exists in this scope.`,
-            );
-        }
 
         const permissions: AgentPermissions = {
             ...AGENT_PERMISSIONS_DEFAULT,
@@ -692,6 +689,40 @@ export class AgentsService {
         return toAgentDto(created);
     }
 
+    /** The slug a name takes in its place. A name that an Agent there has already is refused. */
+    private async requireFreeSlug(
+        userId: string,
+        name: string,
+        place: Pick<Agent, 'scope'> & Partial<Pick<Agent, 'missionId' | 'ideaId' | 'workId'>>,
+        ownershipScope?: OwnershipScope,
+        ownId?: string,
+    ): Promise<string> {
+        const target = {
+            missionId: place.missionId ?? null,
+            ideaId: place.ideaId ?? null,
+            workId: place.workId ?? null,
+        };
+        const slug = await findFreeSlug({
+            name,
+            slug: agentSlugOf(name),
+            prefix: AGENT_SLUG_PREFIX,
+            ownId,
+            findEntries: () => this.agents.findNamesInScope(userId, place.scope, target),
+            findHolder: (candidate) =>
+                this.agents.findByUserIdAndSlug(
+                    userId,
+                    place.scope,
+                    candidate,
+                    target,
+                    ownershipScope,
+                ),
+        });
+        if (slug === null) {
+            throw new ConflictException(`An Agent named "${name}" already exists in this scope.`);
+        }
+        return slug;
+    }
+
     async update(
         userId: string,
         id: string,
@@ -702,31 +733,17 @@ export class AgentsService {
 
         const patch: Partial<Agent> = {};
 
-        if (input.name !== undefined) {
-            const slug = slugifyText(input.name);
-            if (!slug || !/[a-z0-9]/i.test(slug)) {
-                throw new BadRequestException(
-                    'Agent name must contain at least one alphanumeric character.',
-                );
-            }
-            if (slug !== agent.slug) {
-                const conflict = await this.agents.findByUserIdAndSlug(
+        // The settings page sends the name with every save. An imported Agent can have a slug that its
+        // name does not give, so only a new name may change it.
+        if (input.name !== undefined && input.name !== agent.name) {
+            if (!isSameEntryName(input.name, agent.name)) {
+                patch.slug = await this.requireFreeSlug(
                     userId,
-                    agent.scope,
-                    slug,
-                    {
-                        missionId: agent.missionId ?? null,
-                        ideaId: agent.ideaId ?? null,
-                        workId: agent.workId ?? null,
-                    },
+                    input.name,
+                    agent,
                     ownershipScope,
+                    agent.id,
                 );
-                if (conflict && conflict.id !== agent.id) {
-                    throw new ConflictException(
-                        `An Agent named "${input.name}" already exists in this scope.`,
-                    );
-                }
-                patch.slug = slug;
             }
             patch.name = input.name;
         }
@@ -1574,7 +1591,7 @@ export class AgentsService {
             }
             return {
                 ...r,
-                filename: u.originalFilename ?? null,
+                filename: attachmentName(r.filename, u.originalFilename),
                 mimeType: u.mimeType ?? null,
                 // bigint columns come back as strings from the pg driver.
                 sizeBytes: u.fileSize == null ? null : Number(u.fileSize),
@@ -1583,12 +1600,16 @@ export class AgentsService {
         });
     }
 
-    /** Attach an uploaded file to an Agent. Idempotent. */
+    /**
+     * Attach an uploaded file to an Agent, under `sentName` or else the name of the upload.
+     * Idempotent: a file that is already attached keeps its row and its name.
+     */
     async addAttachment(
         userId: string,
         id: string,
         uploadId: string,
         ownershipScope?: OwnershipScope,
+        sentName?: string | null,
     ): Promise<AgentAttachment> {
         await this.requireOwned(userId, id, ownershipScope);
         if (!uploadId || !SHA256_RE.test(uploadId)) {
@@ -1599,6 +1620,7 @@ export class AgentsService {
         // caller — without this a ghost/foreign id persisted a dangling
         // attachment edge. `user_uploads` records every upload by (userId,
         // sha256). 404 (not 403) — don't leak whether the upload exists.
+        let uploadName: string | null | undefined;
         if (this.uploadsRepo) {
             // sha256 is a case-insensitive content hash stored lowercase; the DTO
             // accepts /i, so normalize before the ownership lookup.
@@ -1608,6 +1630,7 @@ export class AgentsService {
                 }),
             });
             if (!owned) throw new NotFoundException(`Upload ${uploadId} not found.`);
+            uploadName = owned.originalFilename;
         }
         if (!this.agentAttachments) {
             throw new BadRequestException(
@@ -1615,7 +1638,11 @@ export class AgentsService {
             );
         }
         try {
-            return await this.agentAttachments.add(id, canonicalUploadId);
+            return await this.agentAttachments.add(
+                id,
+                canonicalUploadId,
+                attachmentName(sentName, uploadName),
+            );
         } catch (err) {
             if (err instanceof Error && /duplicate key|unique constraint/i.test(err.message)) {
                 const existing = (await this.agentAttachments.findByAgentId(id)).find(

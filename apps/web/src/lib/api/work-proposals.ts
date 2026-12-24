@@ -412,10 +412,14 @@ export const workProposalsAPI = {
         });
     },
 
-    async addAttachment(id: string, uploadId: string): Promise<WorkProposalAttachmentRow> {
+    async addAttachment(
+        id: string,
+        uploadId: string,
+        filename?: string,
+    ): Promise<WorkProposalAttachmentRow> {
         return serverMutation<WorkProposalAttachmentRow>({
             endpoint: `/me/work-proposals/${id}/attachments`,
-            data: { uploadId },
+            data: { uploadId, filename },
             method: 'POST',
             wrapInData: false,
         });
@@ -436,6 +440,7 @@ export interface WorkProposalAttachmentRow {
     readonly id: string;
     readonly workProposalId: string;
     readonly uploadId: string;
+    readonly filename?: string | null;
     readonly createdAt: string;
 }
 

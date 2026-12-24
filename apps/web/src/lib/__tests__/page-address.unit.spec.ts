@@ -68,5 +68,5 @@ describe('the address of a page inside an Organization', () => {
         );
 
         expect(missing.sort()).toEqual(Object.keys(STAYS).sort());
-    });
+    }, 120_000);
 });

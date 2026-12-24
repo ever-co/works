@@ -10,7 +10,9 @@ import {
     type UploadClassificationModalInput,
 } from '@/components/kb/workbench/UploadClassificationModal';
 import { UploadProgress, type UploadEntry } from '@/components/kb/workbench/UploadProgress';
+import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import { uploadKbFile, KbUploadError } from '@/lib/kb/kb-uploads';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import type { KbDocumentClass } from '@ever-works/contracts';
 
 /**
@@ -49,6 +51,7 @@ export function WorkbenchUploadCoordinator({
     currentDocPath,
 }: WorkbenchUploadCoordinatorProps) {
     const tUpload = useTranslations('common.promptComposer');
+    const failedAnswerText = useFailedAnswerText();
     const router = useRouter();
     const [pending, setPending] = useState<PendingDrop | null>(null);
     const [uploads, setUploads] = useState<UploadEntry[]>([]);
@@ -116,12 +119,11 @@ export function WorkbenchUploadCoordinator({
                             ),
                         );
                     } catch (err) {
-                        const message =
-                            err instanceof KbUploadError
-                                ? err.message
-                                : err instanceof Error
-                                  ? err.message
-                                  : tUpload('uploadFailed');
+                        const fallback = tUpload('uploadFailed');
+                        let message = readableErrorMessage(err, fallback);
+                        if (err instanceof KbUploadError) {
+                            message = failedAnswerText(err, { fallback });
+                        }
                         setUploads((prev) =>
                             prev.map((e) =>
                                 e.id === entryId ? { ...e, status: 'failed', error: message } : e,
@@ -142,7 +144,7 @@ export function WorkbenchUploadCoordinator({
                 /* in tests `useRouter` is a no-op stub */
             }
         },
-        [pending, workId, router, tUpload],
+        [pending, workId, router, tUpload, failedAnswerText],
     );
 
     const cancelModal = useCallback(() => {

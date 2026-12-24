@@ -16,5 +16,5 @@ describeAreaStrings({
         'form.name': ['de'],
         'form.transport': ['de', 'fr'],
     },
-    leafCount: 41,
+    leafCount: 42,
 });

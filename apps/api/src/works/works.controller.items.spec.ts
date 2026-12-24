@@ -253,7 +253,7 @@ describe('WorksController — items mutation endpoints', () => {
     // -----------------------------------------------------------------------
     describe('updateItemMetadata', () => {
         it('forwards args, invalidates caches, and logs ITEM_UPDATED with item details', async () => {
-            const dto: any = { item_slug: 'item-1', featured: true, order: 3 };
+            const dto: any = { item_slug: 'item-1', featured: true, order: 3, tags: ['maps'] };
             s.workGenerationService.updateItemMetadata.mockResolvedValue({ ok: true });
 
             const result = await controller.updateItemMetadata(auth, 'w-1', dto);
@@ -271,7 +271,7 @@ describe('WorksController — items mutation endpoints', () => {
                 action: 'item.updated',
                 status: 'COMPLETED',
                 summary: 'Updated item metadata',
-                details: { itemSlug: 'item-1', featured: true, order: 3 },
+                details: { itemSlug: 'item-1', featured: true, order: 3, tags: ['maps'] },
             });
             expect(result).toEqual({ ok: true });
         });

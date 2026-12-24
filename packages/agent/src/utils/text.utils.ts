@@ -42,8 +42,26 @@ export function slugifyOrHash(text: string, prefix: string): string {
     if (/[a-z0-9]/.test(slug)) {
         return slug;
     }
+    return hashSlug(text, prefix);
+}
+
+/** `<prefix>-<hash of the text>`: a slug that belongs to this text alone. */
+export function hashSlug(text: string, prefix: string): string {
     const hash = createHash('sha256').update(text.trim()).digest('hex').slice(0, 10);
     return `${prefix}-${hash}`;
+}
+
+/**
+ * Whether a text has a letter or a digit of any alphabet, so that it can name something. Signs
+ * that {@link slugifyText} writes out as letters count too ("™" gives `tm`).
+ */
+export function hasLetterOrDigit(text: string): boolean {
+    return /[\p{L}\p{N}]/u.test(text.normalize('NFKD'));
+}
+
+/** Whether {@link slugifyText} leaves out letters or digits of the text, as in "Отчёт 2026". */
+export function losesLettersInSlug(text: string): boolean {
+    return /(?!\w)[\p{L}\p{N}]/u.test(text.normalize('NFKD'));
 }
 
 /**

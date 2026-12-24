@@ -68,6 +68,7 @@ import type {
     GitWebhookInput,
     // APW-18 — a file's bytes and size, for the App spec readers.
     GitFileBytes,
+    GitProviderRequestOptions,
 } from '@ever-works/plugin';
 import { PLUGIN_CAPABILITIES } from '@ever-works/plugin';
 import { readPluginString } from '../plugins/services/lazy-plugin-proxy';
@@ -250,6 +251,12 @@ interface GitFacadeBaseOptions {
      * `getUser`, `getRepository` and `repositoryExists`).
      */
     readonly signal?: AbortSignal;
+    /**
+     * Says at once that the provider's request limit is reached or that it does not answer, for a
+     * caller that comes back later by itself (honoured by `getRepository`, `repositoryExists`,
+     * `getCommitShaForRef`, `isAncestorCommit`, `getPullRequest` and `deleteBranch`).
+     */
+    readonly failFast?: boolean;
 }
 
 /** Token-based auth — used when caller already has a token (e.g., public repo analysis) */
@@ -286,8 +293,19 @@ function withPlainDescription<T extends { readonly description?: string }>(reque
 }
 
 /** The per-call options a plugin read takes (only when there is something to pass). */
-function requestOptionsOf(options: GitFacadeOptions): { signal: AbortSignal } | undefined {
-    return options.signal ? { signal: options.signal } : undefined;
+function requestOptionsOf({
+    signal,
+    failFast,
+}: GitFacadeOptions): GitProviderRequestOptions | undefined {
+    const isEmpty = !signal && !failFast;
+    if (isEmpty) return undefined;
+    return { ...(signal ? { signal } : {}), ...(failFast ? { failFast } : {}) };
+}
+
+/** The same options as the last argument of a call, which is left out when there are none. */
+function requestArgumentOf(options: GitFacadeOptions): [GitProviderRequestOptions?] {
+    const requestOptions = requestOptionsOf(options);
+    return requestOptions ? [requestOptions] : [];
 }
 
 /**
@@ -1190,7 +1208,7 @@ export class GitFacadeService implements IGitFacade {
     ): Promise<void> {
         const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.deleteBranch) {
-            return plugin.deleteBranch(owner, repo, name, token);
+            return plugin.deleteBranch(owner, repo, name, token, ...requestArgumentOf(options));
         }
         throw new GitFacadeError(
             'Delete branch not supported by this provider',
@@ -1228,7 +1246,7 @@ export class GitFacadeService implements IGitFacade {
         const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.getCommitShaForRef;
         if (typeof impl !== 'function') return null;
-        return impl.call(plugin, owner, repo, ref, token);
+        return impl.call(plugin, owner, repo, ref, token, ...requestArgumentOf(options));
     }
 
     async getFileContent(
@@ -1352,7 +1370,13 @@ export class GitFacadeService implements IGitFacade {
     ): Promise<GitPullRequest | null> {
         const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         if (plugin.getPullRequest) {
-            return plugin.getPullRequest(owner, repo, prNumber, token);
+            return plugin.getPullRequest(
+                owner,
+                repo,
+                prNumber,
+                token,
+                ...requestArgumentOf(options),
+            );
         }
         return null;
     }
@@ -1931,7 +1955,15 @@ export class GitFacadeService implements IGitFacade {
         const { plugin, token } = await this.resolvePluginAndToken(options, owner);
         const impl = plugin.isAncestorCommit;
         if (typeof impl !== 'function') return null;
-        return impl.call(plugin, owner, repo, ancestorSha, descendantSha, token);
+        return impl.call(
+            plugin,
+            owner,
+            repo,
+            ancestorSha,
+            descendantSha,
+            token,
+            ...requestArgumentOf(options),
+        );
     }
 
     // ── APW-09 upstream pull requests (cross-repository) ──────────────

@@ -24,6 +24,7 @@ vi.mock('@/i18n/navigation', () => ({
     Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
     useRouter: () => router,
 }));
+vi.mock('@/app/actions/server-answers', () => ({ serverAnswersAction: vi.fn() }));
 vi.mock('@/app/actions/dashboard/deploy', () => actions);
 vi.mock('@/app/actions/dashboard/works', () => ({ updateWebsiteSettings: vi.fn() }));
 vi.mock('../WorkDetailContext', () => ({ useWorkDetail: () => ({ config: null }) }));

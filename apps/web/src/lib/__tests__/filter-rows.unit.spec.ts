@@ -28,4 +28,14 @@ describe('the filters of a list on a narrow page', () => {
 
         expect(label).toContain('@lg/main:min-w-32');
     });
+
+    it.each([TASKS, IDEAS, MISSIONS, MEETINGS])('have controls of one height in %s', (file) => {
+        const source = read(file);
+        const start = source.indexOf('@lg/main:flex-row');
+        const row = source.slice(start, source.indexOf('</form>', start));
+
+        // The selects (`xs`) and the buttons (`sm`) are h-8; a higher field lifts its label.
+        expect(row).toContain('size="sm"');
+        expect(row).not.toMatch(/[" ]h-(9|1\d)[" ]/);
+    });
 });
