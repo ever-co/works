@@ -1,6 +1,8 @@
 'use server';
 
+import { unstable_rethrow } from 'next/navigation';
 import { authAPI } from '@/lib/api';
+import { getAuthFromCookie } from '@/lib/auth';
 import { setAuthAccessCookie } from '@/lib/auth/cookies';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { NoAnswerError } from '@/lib/no-answer-error';
@@ -29,6 +31,16 @@ export async function startAnonymousOnboarding(input: {
     captchaToken?: string;
     correlationId?: string;
 }): Promise<StartAnonymousResult> {
+    // Another tab may have started a guest or signed somebody in since the page was drawn. Their
+    // session stays: a guest over it would put their Works out of reach.
+    try {
+        const current = await getAuthFromCookie();
+        if (current) return { success: true, userId: current.id };
+    } catch (error) {
+        unstable_rethrow(error);
+        return { success: false, reason: 'unreachable' };
+    }
+
     const correlationId =
         input.correlationId && UUID_V4.test(input.correlationId) ? input.correlationId : undefined;
 

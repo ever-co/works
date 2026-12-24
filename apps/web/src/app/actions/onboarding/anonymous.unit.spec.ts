@@ -3,10 +3,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     createAnonymous: vi.fn(),
     setAuthAccessCookie: vi.fn(),
+    getAuthFromCookie: vi.fn(),
 }));
 
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/api', () => ({ authAPI: { createAnonymous: mocks.createAnonymous } }));
+vi.mock('@/lib/auth', () => ({ getAuthFromCookie: mocks.getAuthFromCookie }));
 vi.mock('@/lib/auth/cookies', () => ({ setAuthAccessCookie: mocks.setAuthAccessCookie }));
 vi.mock('@/lib/api/server-api', () => ({
     ApiResponseError: class ApiResponseError extends Error {
@@ -27,6 +29,7 @@ import { startAnonymousOnboarding } from './anonymous';
 
 beforeEach(() => {
     vi.clearAllMocks();
+    mocks.getAuthFromCookie.mockResolvedValue(null);
     mocks.createAnonymous.mockResolvedValue({ access_token: 'guest-token', user: { id: 'g-1' } });
 });
 
@@ -59,5 +62,45 @@ describe('a start that fails', () => {
 
         await expect(startAnonymousOnboarding({})).resolves.toEqual({ success: false, reason });
         expect(mocks.setAuthAccessCookie).not.toHaveBeenCalled();
+    });
+});
+
+describe('a session that is already there', () => {
+    it('is kept, whether it is a guest or a signed-in person', async () => {
+        mocks.getAuthFromCookie.mockResolvedValue({ id: 'marie' });
+
+        await expect(startAnonymousOnboarding({ captchaToken: 'token' })).resolves.toEqual({
+            success: true,
+            userId: 'marie',
+        });
+        expect(mocks.createAnonymous).not.toHaveBeenCalled();
+        expect(mocks.setAuthAccessCookie).not.toHaveBeenCalled();
+    });
+
+    it('is not replaced by a guest while the API gives no answer', async () => {
+        mocks.getAuthFromCookie.mockRejectedValue(new NoAnswerError('no answer', new Error()));
+
+        await expect(startAnonymousOnboarding({})).resolves.toEqual({
+            success: false,
+            reason: 'unreachable',
+        });
+        expect(mocks.createAnonymous).not.toHaveBeenCalled();
+    });
+
+    it('makes room for a guest once the API refuses it', async () => {
+        mocks.getAuthFromCookie.mockResolvedValue(null);
+
+        await startAnonymousOnboarding({});
+
+        expect(mocks.setAuthAccessCookie).toHaveBeenCalledWith('guest-token');
+    });
+
+    it('lets a redirect of the session check through', async () => {
+        const redirect = Object.assign(new Error('NEXT_REDIRECT'), {
+            digest: 'NEXT_REDIRECT;replace;/login;307;',
+        });
+        mocks.getAuthFromCookie.mockRejectedValue(redirect);
+
+        await expect(startAnonymousOnboarding({})).rejects.toBe(redirect);
     });
 });
