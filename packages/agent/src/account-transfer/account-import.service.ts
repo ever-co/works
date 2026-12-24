@@ -1399,6 +1399,7 @@ export class AccountImportService {
                         );
                         continue;
                     }
+                    await data.createItemDir(item as any);
                     const { markdown, ...itemData } = item;
                     await data.writeItem(itemData as any);
                     if (markdown) {

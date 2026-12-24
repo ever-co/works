@@ -49,6 +49,7 @@ describe('AccountImportService', () => {
             writeCategories: jest.fn().mockResolvedValue(undefined),
             writeTags: jest.fn().mockResolvedValue(undefined),
             writeCollections: jest.fn().mockResolvedValue(undefined),
+            createItemDir: jest.fn().mockResolvedValue(undefined),
             writeItem: jest.fn().mockResolvedValue(undefined),
             writeItemMarkdown: jest.fn().mockResolvedValue(undefined),
             writeComparison: jest.fn().mockResolvedValue(undefined),
