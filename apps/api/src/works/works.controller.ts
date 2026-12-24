@@ -1742,6 +1742,7 @@ export class WorksController {
                     itemSlug: updateItemDto.item_slug,
                     featured: updateItemDto.featured,
                     order: updateItemDto.order,
+                    tags: updateItemDto.tags,
                 },
             })
             .catch(() => {});
