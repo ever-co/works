@@ -910,6 +910,87 @@ describe('BranchSyncService', () => {
         });
     });
 
+    describe('addMissingFromTemplate', () => {
+        /** The website holds `present` (the person's own heads) plus whatever was pushed since. */
+        function stubWebsiteWith(present: string[]) {
+            gitFacade.listBranches.mockImplementation(async (owner: string) => {
+                if (owner === baseTemplate.owner) {
+                    return ['main', 'stage', 'develop'].map((name) => ({
+                        name,
+                        commit: IN_SYNC_SHA,
+                    }));
+                }
+                const own = present.map((name) => ({ name, commit: BEHIND_SHA }));
+                const pushed = pushedRefs().map((name) => ({ name, commit: IN_SYNC_SHA }));
+                return [...own, ...pushed];
+            });
+        }
+
+        async function addMissing(work: ReturnType<typeof makeWork>) {
+            const pending = service.addMissingFromTemplate(work as any, { id: 'caller' } as any);
+            await jest.runAllTimersAsync();
+            return pending;
+        }
+
+        beforeEach(() => {
+            gitFacade.cloneBranch.mockResolvedValue('/tmp/template-branch');
+            gitFacade.getCloneUrl.mockResolvedValue(
+                'https://example.com/target-owner/target-repo.git',
+            );
+            websiteTemplateResolver.resolveForWork.mockResolvedValue(baseTemplate);
+        });
+
+        it('pushes only the template branches the website lacks, never forced', async () => {
+            stubWebsiteWith(['main']);
+
+            const summary = await addMissing(makeWork());
+
+            expect(pushedRefs()).toEqual(['stage', 'develop']);
+            for (const [options] of gitFacade.push.mock.calls) {
+                expect(options.force).toBe(false);
+            }
+            expect(summary).toEqual(expect.objectContaining({ synced: 2, skipped: 1, errors: 0 }));
+            expect(gitFacade.deleteBranch).not.toHaveBeenCalled();
+        });
+
+        it('pushes nothing when the website has every template branch', async () => {
+            stubWebsiteWith(['main', 'stage', 'develop', 'my-design']);
+
+            const summary = await addMissing(makeWork());
+
+            expect(gitFacade.cloneBranch).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+            expect(summary).toEqual(expect.objectContaining({ synced: 0, skipped: 3 }));
+        });
+
+        it('brings `main` from the beta branch when the Work follows it', async () => {
+            stubWebsiteWith(['stage', 'develop']);
+            websiteTemplateResolver.resolveForWork.mockResolvedValue({
+                ...baseTemplate,
+                betaBranch: 'stage',
+            });
+
+            await addMissing(makeWork({ websiteTemplateUseBeta: true }));
+
+            expect(pushedRefs()).toEqual(['main']);
+            expect(gitFacade.cloneBranch).toHaveBeenCalledWith(
+                expect.objectContaining({ branch: 'stage' }),
+                expect.anything(),
+            );
+        });
+
+        it('throws, and pushes nothing, when the website’s branches cannot be listed', async () => {
+            gitFacade.listBranches.mockRejectedValue(
+                Object.assign(new Error('API rate limit exceeded'), { status: 429 }),
+            );
+
+            await expect(
+                service.addMissingFromTemplate(makeWork() as any, { id: 'caller' } as any),
+            ).rejects.toThrow('API rate limit exceeded');
+            expect(gitFacade.push).not.toHaveBeenCalled();
+        });
+    });
+
     describe('syncFromTemplate', () => {
         it('resolves the template, builds the standard arg envelope, and forwards forcePush=true', async () => {
             const work = makeWork();

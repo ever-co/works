@@ -92,23 +92,7 @@ export class BranchSyncService {
         const websiteOwner = work.getRepoOwner('website');
         const websiteRepo = work.getWebsiteRepo();
         const template = await this.websiteTemplateResolver.resolveForWork(work);
-
-        // Security: validate the DB-sourced beta branch before it becomes a
-        // git ref / mapping key. An unsafe value is dropped (no beta mapping),
-        // matching the "no beta branch configured" path rather than feeding a
-        // malformed ref into cloneOrPull.
-        const useBetaBranch =
-            work.websiteTemplateUseBeta &&
-            template.betaBranch &&
-            isSafeGitBranchName(template.betaBranch);
-        if (work.websiteTemplateUseBeta && template.betaBranch && !useBetaBranch) {
-            this.logger.warn(
-                `Ignoring beta branch with unsafe name for ${websiteOwner}/${websiteRepo}`,
-            );
-        }
-        const branchMapping = useBetaBranch
-            ? { [template.betaBranch as string]: 'main' }
-            : undefined;
+        const branchMapping = this.betaBranchMapping(work, template);
 
         this.logger.log(
             `Syncing all branches from template to ${websiteOwner}/${websiteRepo}` +
@@ -141,6 +125,64 @@ export class BranchSyncService {
     }
 
     /**
+     * Push the template's branches the Work's website repository does not have, and nothing
+     * else: a branch it has is never touched, and none of these pushes is forced, so a branch
+     * that appears in the meantime is not overwritten either. Finishes a first setup that
+     * stopped before `stage` or `develop` were sent. A branch list that fails throws: nothing
+     * is pushed on a guess.
+     */
+    async addMissingFromTemplate(work: Work, user: User): Promise<BranchSyncSummary> {
+        const workOwner = getWorkOwner(work);
+        const websiteOwner = work.getRepoOwner('website');
+        const websiteRepo = work.getWebsiteRepo();
+        const template = await this.websiteTemplateResolver.resolveForWork(work);
+        const present = await this.gitFacade.listBranches(websiteOwner, websiteRepo, {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        });
+
+        return this.syncAllBranches({
+            targetOwner: websiteOwner,
+            targetRepo: websiteRepo,
+            userId: workOwner.id,
+            committer: work.resolveCommitter(user),
+            forcePush: false,
+            branchMapping: this.betaBranchMapping(work, template),
+            template,
+            providerId: work.gitProvider,
+            workId: work.id,
+            leaveTargetBranches: new Set(present.map((branch) => branch.name)),
+        });
+    }
+
+    /**
+     * `{ <beta branch>: 'main' }` when the Work follows the template's beta branch.
+     *
+     * Security: validate the DB-sourced beta branch before it becomes a git ref / mapping key.
+     * An unsafe value is dropped (no beta mapping), matching the "no beta branch configured"
+     * path rather than feeding a malformed ref into cloneOrPull.
+     */
+    private betaBranchMapping(
+        work: Work,
+        template: WebsiteTemplateConfig,
+    ): { [sourceBranch: string]: string } | undefined {
+        const useBetaBranch =
+            work.websiteTemplateUseBeta &&
+            template.betaBranch &&
+            isSafeGitBranchName(template.betaBranch);
+        if (work.websiteTemplateUseBeta && template.betaBranch && !useBetaBranch) {
+            this.logger.warn(
+                `Ignoring beta branch with unsafe name for ${work.getRepoOwner('website')}/${work.getWebsiteRepo()}`,
+            );
+        }
+        if (!useBetaBranch) {
+            return undefined;
+        }
+        return { [template.betaBranch as string]: 'main' };
+    }
+
+    /**
      * Sync branches from template repository to target repository
      * @param params.branchMapping - Optional mapping to also push source branch to different target (e.g., { 'stage': 'main' })
      * @param params.providerId - Git provider to use (e.g., 'github', 'gitlab')
@@ -157,6 +199,8 @@ export class BranchSyncService {
         workId?: string;
         /** Delete target branches not in syncBranches; needed after CREATE_USING_TEMPLATE copies all template branches */
         cleanupExtraBranches?: boolean;
+        /** Target branches left exactly as they are: no clone, no push. */
+        leaveTargetBranches?: ReadonlySet<string>;
     }): Promise<BranchSyncSummary> {
         const {
             targetOwner,
@@ -169,6 +213,7 @@ export class BranchSyncService {
             providerId,
             workId,
             cleanupExtraBranches = false,
+            leaveTargetBranches = new Set<string>(),
         } = params;
 
         const branchesToSync = [...template.syncBranches];
@@ -231,9 +276,21 @@ export class BranchSyncService {
         // Security: seed with any ref-name rejections so they're counted in the
         // summary's `errors` total alongside genuine sync failures.
         const results: BranchSyncResult[] = [...rejectedResults];
+        const operationsToRun: typeof syncOperations = [];
+        for (const op of syncOperations) {
+            if (leaveTargetBranches.has(op.targetBranch)) {
+                results.push({
+                    branch: op.branchName,
+                    status: 'skipped',
+                    message: `Branch '${op.targetBranch}' is already in ${targetOwner}/${targetRepo}; left as it is`,
+                });
+                continue;
+            }
+            operationsToRun.push(op);
+        }
 
-        for (let i = 0; i < syncOperations.length; i += this.MAX_CONCURRENT_SYNCS) {
-            const batch = syncOperations.slice(i, i + this.MAX_CONCURRENT_SYNCS);
+        for (let i = 0; i < operationsToRun.length; i += this.MAX_CONCURRENT_SYNCS) {
+            const batch = operationsToRun.slice(i, i + this.MAX_CONCURRENT_SYNCS);
 
             const batchResults = await Promise.allSettled(
                 batch.map((op) =>
@@ -268,7 +325,7 @@ export class BranchSyncService {
             }
 
             // Small delay between batches to avoid rate limiting
-            if (i + this.MAX_CONCURRENT_SYNCS < syncOperations.length) {
+            if (i + this.MAX_CONCURRENT_SYNCS < operationsToRun.length) {
                 await new Promise((r) => setTimeout(r, 1000));
             }
         }
