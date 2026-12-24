@@ -102,8 +102,7 @@ export function AnonymousOnboardingBootstrap() {
         runningRef.current = true;
 
         // Without cookies every start would make a guest whose session is lost at once.
-        const hasCookies = await Promise.resolve(navigator.cookieEnabled);
-        if (!hasCookies) {
+        if (!navigator.cookieEnabled) {
             showError({ reason: 'cookies' });
             return;
         }
@@ -134,12 +133,14 @@ export function AnonymousOnboardingBootstrap() {
     useEffect(() => {
         if (startedRef.current) return;
         startedRef.current = true;
-        if (cameBackWithoutSession(handoffOf(window.location.hash))) {
-            // Deferred, so that the effect itself sets no state (react-hooks/set-state-in-effect).
-            queueMicrotask(() => showError({ reason: 'session' }));
-            return;
-        }
-        void start();
+        // Deferred, so that the effect itself sets no state (react-hooks/set-state-in-effect).
+        queueMicrotask(() => {
+            if (cameBackWithoutSession(handoffOf(window.location.hash))) {
+                showError({ reason: 'session' });
+                return;
+            }
+            void start();
+        });
     }, [start, showError]);
 
     const { reason, minutes } = refusal;
