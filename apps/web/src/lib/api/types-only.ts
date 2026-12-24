@@ -98,6 +98,7 @@ export type {
 export type {
     // From types.ts
     MessageResponse,
+    TaxonomyEntryInput,
     Category,
     Badge,
     ItemBadges,
