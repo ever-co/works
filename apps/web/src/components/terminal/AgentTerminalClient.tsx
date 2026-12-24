@@ -83,7 +83,7 @@ export function AgentTerminalClient({
 
     return (
         <div className="flex flex-col h-full min-h-0 p-4 gap-3">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
                 <label
                     htmlFor="terminal-run-picker"
                     className="text-xs text-text-secondary dark:text-text-secondary-dark"
@@ -95,7 +95,7 @@ export function AgentTerminalClient({
                     data-testid="terminal-run-picker"
                     value={selected ?? ''}
                     onChange={(e) => setSelected(e.target.value || null)}
-                    className="rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-2 h-8 text-xs text-text dark:text-text-dark max-w-md"
+                    className="rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-2 h-8 text-xs text-text dark:text-text-dark min-w-0 max-w-md"
                 >
                     {runs.map((run) => (
                         <option key={run.id} value={run.id}>
