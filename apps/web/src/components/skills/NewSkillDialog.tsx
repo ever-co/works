@@ -20,9 +20,11 @@ import { Select } from '@/components/ui/select';
 import { SkillMarkdownEditor } from '@/components/skills/SkillMarkdownEditor';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import type { Skill, SkillFrontmatter, SkillOwnerType } from '@/lib/api/skills';
+import type { CreateSkillResult, SkillCreateRefusal } from '@/app/actions/skills';
+import type { SkillFrontmatter, SkillOwnerType } from '@/lib/api/skills';
 import { listAstTemplates, type AstTemplateEntry } from '@/lib/api/agent-templates';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 type CreateSkillFn = (input: {
     ownerType: SkillOwnerType;
@@ -33,7 +35,7 @@ type CreateSkillFn = (input: {
     frontmatter?: SkillFrontmatter;
     slug?: string;
     invocationSlug?: string | null;
-}) => Promise<Skill>;
+}) => Promise<CreateSkillResult>;
 
 /**
  * Wizard steps. `template` (optional) → `scope` → `details`. The
@@ -80,6 +82,7 @@ export function NewSkillDialog({
 }: NewSkillDialogProps) {
     const t = useTranslations('dashboard.skillsPage.newPage');
     const tScope = useTranslations('dashboard.skillsPage.detail');
+    const tCommand = useTranslations('dashboard.skillsPage.detail.invocation');
     const router = useRouter();
     const searchParams = useSearchParams();
     const [step, setStep] = useState<WizardStep>(templates.length > 0 ? 'template' : 'scope');
@@ -199,6 +202,12 @@ export function NewSkillDialog({
         setStep('scope');
     };
 
+    const refusalText = (reason: SkillCreateRefusal, command: string) => {
+        if (reason === 'titleTaken') return t('titleTaken');
+        if (reason === 'commandInvalid') return tCommand('commandInvalid');
+        return tCommand('commandTaken', { command: isolateLeftToRight(`/${command}`) });
+    };
+
     const handleSubmit = () => {
         const trimmedTitle = title.trim();
         if (!trimmedTitle) {
@@ -218,7 +227,7 @@ export function NewSkillDialog({
                         .trim()
                         .replace(/^\//, '')
                         .toLowerCase();
-                    const created = await createSkill({
+                    const result = await createSkill({
                         ownerType: scope,
                         // Tenant ownerId is derived server-side from the
                         // auth cookie (createCustomSkillAction).
@@ -230,7 +239,11 @@ export function NewSkillDialog({
                             defaultInstructions(trimmedTitle, trimmedDescription),
                         ...(trimmedInvocation ? { invocationSlug: trimmedInvocation } : {}),
                     });
-                    router.push(ROUTES.DASHBOARD_SKILL(created.id));
+                    if (!result.success) {
+                        setError(refusalText(result.reason, trimmedInvocation));
+                        return;
+                    }
+                    router.push(ROUTES.DASHBOARD_SKILL(result.skill.id));
                 } catch (err) {
                     setError(readableErrorMessage(err, t('createFailed')));
                 }

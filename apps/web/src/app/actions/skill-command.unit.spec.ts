@@ -1,16 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { update } = vi.hoisted(() => ({ update: vi.fn() }));
+const { create, update } = vi.hoisted(() => ({ create: vi.fn(), update: vi.fn() }));
 
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('next-intl/server', () => ({ getTranslations: vi.fn() }));
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie: vi.fn() }));
-vi.mock('@/lib/api/skills', () => ({ skillsAPI: { update } }));
+vi.mock('@/lib/api/skills', () => ({ skillsAPI: { create, update } }));
 
 import { ApiResponseError } from '@/lib/api/server-api';
-import { saveSkillCommandAction } from './skills';
+import { createCustomSkillAction, saveSkillCommandAction } from './skills';
 
 beforeEach(() => {
+    create.mockReset();
     update.mockReset();
 });
 
@@ -52,4 +53,46 @@ describe('saving the chat command of a Skill', () => {
             await expect(saveSkillCommandAction('skill-1', 'offers')).rejects.toBe(error);
         },
     );
+});
+
+describe('creating a Skill from the form', () => {
+    const FORM = {
+        ownerType: 'work' as const,
+        ownerId: 'work-1',
+        title: 'Write offers',
+        description: 'Writes an offer',
+        instructionsMd: '# Write offers',
+        invocationSlug: 'offers',
+    };
+
+    it('gives back the new Skill', async () => {
+        create.mockResolvedValue({ id: 'skill-1' });
+
+        const result = await createCustomSkillAction(FORM);
+
+        expect(result).toEqual({ success: true, skill: { id: 'skill-1' } });
+        expect(create).toHaveBeenCalledWith(FORM);
+    });
+
+    it.each([
+        [409, 'skill_slug_taken', 'titleTaken'],
+        [400, 'skill_command_invalid', 'commandInvalid'],
+        [409, 'skill_command_taken', 'commandTaken'],
+    ])('gives back the refusal %i %s as "%s"', async (status, code, reason) => {
+        create.mockRejectedValue(new ApiResponseError('Refused', status, code));
+
+        const result = await createCustomSkillAction(FORM);
+
+        expect(result).toEqual({ success: false, reason });
+    });
+
+    it.each([
+        new ApiResponseError('Conflict', 409),
+        new ApiResponseError('Too long', 400, 'something_else'),
+        new Error('fetch failed'),
+    ])('throws every other error on: %s', async (error) => {
+        create.mockRejectedValue(error);
+
+        await expect(createCustomSkillAction(FORM)).rejects.toBe(error);
+    });
 });

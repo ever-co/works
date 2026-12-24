@@ -3,7 +3,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
-    useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+    useTranslations: (ns: string) => (key: string, values?: Record<string, unknown>) => {
+        const name = `${ns}.${key}`;
+        if (!values?.command) return name;
+        return `${name} ${values.command}`;
+    },
 }));
 
 vi.mock('next/navigation', () => ({
@@ -25,10 +29,15 @@ vi.mock('@/lib/api/agent-templates', () => ({
 
 import { NewSkillDialog } from './NewSkillDialog';
 import type { AstTemplateEntry } from '@/lib/api/agent-templates';
+import type { CreateSkillResult } from '@/app/actions/skills';
 import type { Skill } from '@/lib/api/skills';
 
 const T = 'dashboard.skillsPage.newPage';
-const createSkill = vi.fn(async () => ({ id: 'skill-1' }) as Skill);
+const COMMAND = 'dashboard.skillsPage.detail.invocation';
+const createSkill = vi.fn(async (): Promise<CreateSkillResult> => ({
+    success: true,
+    skill: { id: 'skill-1' } as Skill,
+}));
 
 const TEMPLATES: AstTemplateEntry[] = [
     {
@@ -116,6 +125,28 @@ describe('NewSkillDialog', () => {
             }),
         );
         await vi.waitFor(() => expect(routerPushMock).toHaveBeenCalledWith('/skills/skill-1'));
+    });
+
+    it.each([
+        ['titleTaken', `${T}.titleTaken`],
+        ['commandInvalid', `${COMMAND}.commandInvalid`],
+        ['commandTaken', `${COMMAND}.commandTaken \u2066/plan\u2069`],
+    ] as const)('says what to change when the refusal is %s', async (reason, expected) => {
+        routerPushMock.mockClear();
+        createSkill.mockResolvedValueOnce({ success: false, reason });
+        const { container } = render(<NewSkillDialog createSkill={createSkill} />);
+        fireEvent.click(nextButton(container));
+        fireEvent.change(container.querySelector('#new-skill-title')!, {
+            target: { value: 'Code review checklist' },
+        });
+        fireEvent.change(container.querySelector('#new-skill-invocation-slug')!, {
+            target: { value: '/Plan' },
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: `${T}.create` }));
+
+        expect((await screen.findByRole('alert')).textContent).toBe(expected);
+        expect(routerPushMock).not.toHaveBeenCalled();
     });
 
     it.each([

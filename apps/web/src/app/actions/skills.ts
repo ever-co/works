@@ -51,6 +51,26 @@ export async function installCatalogSkillAction(input: {
     return skill;
 }
 
+export type SkillCreateRefusal = 'titleTaken' | 'commandInvalid' | 'commandTaken';
+
+export type CreateSkillResult =
+    { success: true; skill: Skill } | { success: false; reason: SkillCreateRefusal };
+
+const CREATE_REFUSALS: Record<string, SkillCreateRefusal> = {
+    skill_slug_taken: 'titleTaken',
+    skill_command_invalid: 'commandInvalid',
+    skill_command_taken: 'commandTaken',
+};
+
+function createRefusalOf(error: unknown): SkillCreateRefusal | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    return CREATE_REFUSALS[error.code ?? ''] ?? null;
+}
+
+/**
+ * Creates a Skill from the form. A refusal the person can fix comes back as a value, because the
+ * text of a thrown error doesn't reach the page in a production build.
+ */
 export async function createCustomSkillAction(input: {
     ownerType: SkillOwnerType;
     /**
@@ -66,13 +86,19 @@ export async function createCustomSkillAction(input: {
     frontmatter?: SkillFrontmatter;
     slug?: string;
     invocationSlug?: string | null;
-}): Promise<Skill> {
+}): Promise<CreateSkillResult> {
     const ownerId =
         input.ownerType === 'tenant' && !input.ownerId ? await getCurrentUserId() : input.ownerId;
-    const skill = await skillsAPI.create({ ...input, ownerId });
-    revalidatePath('/skills');
-    revalidatePath('/agents');
-    return skill;
+    try {
+        const skill = await skillsAPI.create({ ...input, ownerId });
+        revalidatePath('/skills');
+        revalidatePath('/agents');
+        return { success: true, skill };
+    } catch (error) {
+        const reason = createRefusalOf(error);
+        if (!reason) throw error;
+        return { success: false, reason };
+    }
 }
 
 export async function updateSkillAction(
