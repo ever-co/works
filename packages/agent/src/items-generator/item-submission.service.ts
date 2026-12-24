@@ -23,20 +23,44 @@ import {
     commitAndPushChange,
     commitAndPushOnce,
 } from '../utils/git-push.utils';
-import { withOwnCheckouts } from '../utils/own-checkout.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 
 const MAX_SLUG_VARIANTS = 100;
 
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
     provider: string;
+    owner: string;
+    repo: string;
     dir: string;
     data: DataRepository;
     item: MutableItemData;
     replaceExisting: boolean;
+    /**
+     * Who writes the default settings file of a repository without one, so that it goes out with
+     * the item as when the whole checkout was staged.
+     */
+    settingsFile: SettingsFileWriter;
     committer: GitCommitter;
     gitOptions: GitFacadeOptions;
 };
+
+/** The settings of a data repository, and whether reading them wrote the default settings file. */
+type DataSettings = { config: IDataConfig | null; writesFile: boolean };
+
+/**
+ * Who writes the default settings file into the item's commit: nobody, when the repository has
+ * settings; the reading of the settings, for the first try; the item itself on a later try, and
+ * only when the file is missing then, since a take back or a pull removed it.
+ */
+type SettingsFileWriter = 'nobody' | 'reading' | 'item when missing';
+
+function settingsFileWriterOf(settings: DataSettings): SettingsFileWriter {
+    if (settings.writesFile) {
+        return 'reading';
+    }
+    return 'nobody';
+}
 
 /** The item as written, under the slug it got. */
 type WrittenItem = { item: MutableItemData; replaced: boolean };
@@ -245,22 +269,41 @@ export class ItemSubmissionService {
     private itemChange(publication: ItemPublication): CheckoutChange<WrittenItem> {
         return {
             provider: publication.provider,
+            owner: publication.owner,
+            repo: publication.repo,
             dir: publication.dir,
             committer: publication.committer,
             gitOptions: publication.gitOptions,
-            writeAndStage: () => this.writeAndStageItem(publication),
+            writeAndStage: (touched) => this.writeAndStageItem(publication, touched),
             commitMessage: itemCommitMessage,
+            onNewCheckout: async (dir) => {
+                publication.dir = dir;
+                publication.data = await DataRepository.create(dir);
+            },
         };
     }
 
-    private async writeAndStageItem(publication: ItemPublication): Promise<WrittenItem> {
-        const written = await this.writeItemFiles(publication);
-        await this.gitFacade.add(publication.provider, publication.dir, '.');
+    /**
+     * Write the item and stage only what the call wrote, the item's folder and the default settings
+     * of a repository without them: what another writer of the shared copy has not committed yet
+     * stays out of the item's commit.
+     */
+    private async writeAndStageItem(
+        publication: ItemPublication,
+        touched: string[],
+    ): Promise<WrittenItem> {
+        const written = await this.writeItemFiles(publication, touched);
+        await this.gitFacade.add(publication.provider, publication.dir, touched);
         return written;
     }
 
-    private async writeItemFiles(publication: ItemPublication): Promise<WrittenItem> {
+    /** Write the item's files, each file or folder put in `touched` before it is written. */
+    private async writeItemFiles(
+        publication: ItemPublication,
+        touched: string[],
+    ): Promise<WrittenItem> {
         const { data } = publication;
+        await this.writeSettingsFile(publication, touched);
         const item = { ...publication.item };
         const { slug, replaced } = await this.writeToOwnSlug(
             data,
@@ -268,6 +311,7 @@ export class ItemSubmissionService {
             publication.replaceExisting,
         );
         item.slug = slug;
+        touched.push(data.getItemFolder(slug));
 
         await data.createItemDir(item);
         await data.writeItem(item);
@@ -280,10 +324,36 @@ export class ItemSubmissionService {
     }
 
     /**
+     * Put the default settings file in `touched` when this try is the one that wrote it. A settings
+     * file found on a later try was written by somebody else: it is neither staged nor taken back.
+     */
+    private async writeSettingsFile(
+        publication: ItemPublication,
+        touched: string[],
+    ): Promise<void> {
+        const { data } = publication;
+        if (publication.settingsFile === 'reading') {
+            publication.settingsFile = 'item when missing';
+            touched.push(data.getConfigFile());
+            return;
+        }
+        const mayWriteIt = publication.settingsFile === 'item when missing';
+        if (!mayWriteIt) {
+            return;
+        }
+        const isThere = await data.hasConfigFile();
+        if (isThere) {
+            return;
+        }
+        touched.push(data.getConfigFile());
+        await data.ensureDefaultConfig();
+    }
+
+    /**
      * Where the Work's data repository is cloned from: the work owner's credentials, since they set
      * up the repositories, and the current user as committer, for attribution.
      */
-    private dataCheckoutOf(work: Work, user: User) {
+    private dataCloneOf(work: Work, user: User) {
         const workOwner = work.user as User;
         const clone = {
             owner: work.getRepoOwner(),
@@ -300,46 +370,8 @@ export class ItemSubmissionService {
 
     /** The copy of the Work's data repository that its submissions share, pulled. */
     private pullSharedDataCheckout(work: Work, user: User): Promise<string> {
-        const { clone, gitOptions } = this.dataCheckoutOf(work, user);
+        const { clone, gitOptions } = this.dataCloneOf(work, user);
         return this.gitFacade.cloneOrPull(clone, gitOptions);
-    }
-
-    /**
-     * Run `use` on a copy of the Work's data repository that only this call uses, removed
-     * afterwards. A refused commit is taken back with a forced checkout, which in a copy shared by
-     * the Work's submissions would also remove what another one has written and not committed yet.
-     */
-    private inOwnDataCheckout<T>(
-        work: Work,
-        user: User,
-        use: (dest: string) => Promise<T>,
-    ): Promise<T> {
-        const { clone, gitOptions } = this.dataCheckoutOf(work, user);
-        return withOwnCheckouts(
-            this.gitFacade,
-            `work:${work.id}:item-submission`,
-            [clone],
-            gitOptions,
-            ([dest]) => use(dest),
-        );
-    }
-
-    /**
-     * Run `use` on the shared copy of the Work's data repository for a change sent as a pull
-     * request, as the README step after it switches that copy to the change's branch, and on a copy
-     * of its own for a change published straight away, the only way that takes a commit back.
-     */
-    private async inDataCheckoutFor<T>(
-        work: Work,
-        user: User,
-        sentAsPullRequest: boolean,
-        use: (dest: string) => Promise<T>,
-    ): Promise<T> {
-        if (sentAsPullRequest) {
-            const dest = await this.pullSharedDataCheckout(work, user);
-            return use(dest);
-        }
-        return this.inOwnDataCheckout(work, user, use);
     }
 
     /**
@@ -370,20 +402,9 @@ export class ItemSubmissionService {
         this.logger.debug(`Submitting item for work: ${work.slug}, item: ${submitItemDto.name}`);
 
         try {
-            const dest = await this.pullSharedDataCheckout(work, user);
-            const config = await this.readDataConfig(dest);
-
-            // A pull request is made from the shared copy, as before: the README step that follows
-            // switches that copy to the item's branch.
-            if (!publishesDirectly(submitItemDto, config)) {
-                return await this.submitInCheckout(work, user, submitItemDto, dest, config);
-            }
-
-            // An item published straight away is written in a copy of its own: a refused push is
-            // taken back with a forced checkout, which in the shared copy would also remove what
-            // another submission has written and not committed yet.
-            return await this.inOwnDataCheckout(work, user, (own) =>
-                this.submitInCheckout(work, user, submitItemDto, own, config),
+            const itemData = await this.prepareItem(work, submitItemDto);
+            return await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+                this.submitInSharedCheckout(work, user, submitItemDto, itemData),
             );
         } catch (error) {
             this.logger.error('Failed to submit item', error);
@@ -396,24 +417,42 @@ export class ItemSubmissionService {
         }
     }
 
-    /** The settings of the data repository checked out in `dest`, or none when they cannot be read. */
-    private async readDataConfig(dest: string): Promise<IDataConfig | null> {
+    /**
+     * Submit the item from the copy of the Work's data repository that its item calls share, as a
+     * pull request or straight away. The caller holds that copy's turn: no other item call of the
+     * Work writes in it meanwhile, and nobody switches it to another branch.
+     */
+    private async submitInSharedCheckout(
+        work: Work,
+        user: User,
+        submitItemDto: SubmitItemDto,
+        itemData: MutableItemData,
+    ): Promise<SubmitItemResponseDto> {
+        const dest = await this.pullSharedDataCheckout(work, user);
+        const settings = await this.readDataConfig(dest);
+        return this.submitInCheckout(work, user, submitItemDto, itemData, dest, settings);
+    }
+
+    /** The settings of the data repository checked out in `dest`, none when they cannot be read. */
+    private async readDataConfig(dest: string): Promise<DataSettings> {
         const data = await DataRepository.create(dest);
 
         // Get config to check autoapproval settings
-        return data.getConfig().catch((error) => {
+        const config = await data.getConfig().catch((error) => {
             this.logger.warn('Failed to get config, using defaults', error);
             return null;
         });
+        return { config, writesFile: data.wroteDefaultConfig === true };
     }
 
-    /** Submit the item from `dest`, a checkout of the Work's data repository with settings `config`. */
+    /** Submit the item from `dest`, a checkout of the Work's data repository with `settings`. */
     private async submitInCheckout(
         work: Work,
         user: User,
         submitItemDto: SubmitItemDto,
+        itemData: MutableItemData,
         dest: string,
-        config: IDataConfig | null,
+        settings: DataSettings,
     ): Promise<SubmitItemResponseDto> {
         const workOwner = work.user as User;
         const repo = work.getDataRepo();
@@ -422,7 +461,7 @@ export class ItemSubmissionService {
         const data = await DataRepository.create(dest);
 
         const forceCreatePR = submitItemDto.create_pull_request === true;
-        const shouldDirectCommit = publishesDirectly(submitItemDto, config);
+        const shouldDirectCommit = publishesDirectly(submitItemDto, settings.config);
         const shouldCreatePR = !shouldDirectCommit;
 
         this.logger.log(
@@ -454,71 +493,17 @@ export class ItemSubmissionService {
             this.logger.log(`Switched to main branch: ${defaultBranch}`);
         }
 
-        // Prepare item data
-        // Handle both category (string) and categories (array) for backward compatibility
-        const category =
-            submitItemDto.categories && submitItemDto.categories.length > 0
-                ? submitItemDto.categories
-                : submitItemDto.category;
-
-        const itemData: MutableItemData = {
-            name: submitItemDto.name,
-            description: submitItemDto.description,
-            source_url: submitItemDto.source_url,
-            category,
-            tags: submitItemDto.tags || [],
-            featured: submitItemDto.featured || false,
-            order: submitItemDto.order,
-            slug: submitItemDto.slug,
-            brand: submitItemDto.brand,
-            brand_logo_url: submitItemDto.brand_logo_url || null,
-            images: submitItemDto.images || [],
-            markdown: submitItemDto.markdown,
-        };
-
-        // Capture screenshot if source URL provided and no images yet. Platform demo mode
-        // (R41): screenshots are off on a demo whatever provider is installed, so the
-        // submission goes on exactly as with no provider. With DEMO unset this is inert.
-        if (
-            submitItemDto.source_url &&
-            !appConfig.demo.isEnabled() &&
-            this.screenshotFacade.isAvailable()
-        ) {
-            try {
-                const result = await this.screenshotFacade.capture(
-                    {
-                        url: submitItemDto.source_url,
-                        blockAds: true,
-                        blockCookieBanners: true,
-                        cache: true,
-                    },
-                    {
-                        userId: workOwner.id,
-                        workId: work.id,
-                    },
-                );
-
-                if (result.success && result.cacheUrl) {
-                    if (!itemData.images.includes(result.cacheUrl)) {
-                        itemData.images = [result.cacheUrl, ...itemData.images];
-                        this.logger.debug(`Captured screenshot for item: ${submitItemDto.name}`);
-                    }
-                }
-            } catch (error) {
-                this.logger.warn(
-                    `Failed to capture screenshot for ${submitItemDto.name}: ${error instanceof Error ? error.message : 'Unknown'}`,
-                );
-            }
-        }
-
         // TODO: Badge processing and markdown generation should use pipeline step executors
         // For now, proceed without badges/markdown (user-submitted items don't need AI enhancement)
         const publication: ItemPublication = {
             provider,
+            owner,
+            repo,
             dir: dest,
             data,
             item: itemData,
             replaceExisting: submitItemDto.replace_existing === true,
+            settingsFile: settingsFileWriterOf(settings),
             committer: work.resolveCommitter(user),
             gitOptions: {
                 userId: workOwner.id,
@@ -626,7 +611,82 @@ export class ItemSubmissionService {
         };
     }
 
+    /** The item a submission sends, with a screenshot of its source when none came with it. */
+    private async prepareItem(work: Work, submitItemDto: SubmitItemDto): Promise<MutableItemData> {
+        const workOwner = work.user as User;
+
+        // Prepare item data
+        // Handle both category (string) and categories (array) for backward compatibility
+        const category =
+            submitItemDto.categories && submitItemDto.categories.length > 0
+                ? submitItemDto.categories
+                : submitItemDto.category;
+
+        const itemData: MutableItemData = {
+            name: submitItemDto.name,
+            description: submitItemDto.description,
+            source_url: submitItemDto.source_url,
+            category,
+            tags: submitItemDto.tags || [],
+            featured: submitItemDto.featured || false,
+            order: submitItemDto.order,
+            slug: submitItemDto.slug,
+            brand: submitItemDto.brand,
+            brand_logo_url: submitItemDto.brand_logo_url || null,
+            images: submitItemDto.images || [],
+            markdown: submitItemDto.markdown,
+        };
+
+        // Capture screenshot if source URL provided and no images yet. Platform demo mode
+        // (R41): screenshots are off on a demo whatever provider is installed, so the
+        // submission goes on exactly as with no provider. With DEMO unset this is inert.
+        if (
+            submitItemDto.source_url &&
+            !appConfig.demo.isEnabled() &&
+            this.screenshotFacade.isAvailable()
+        ) {
+            try {
+                const result = await this.screenshotFacade.capture(
+                    {
+                        url: submitItemDto.source_url,
+                        blockAds: true,
+                        blockCookieBanners: true,
+                        cache: true,
+                    },
+                    {
+                        userId: workOwner.id,
+                        workId: work.id,
+                    },
+                );
+
+                if (result.success && result.cacheUrl) {
+                    if (!itemData.images.includes(result.cacheUrl)) {
+                        itemData.images = [result.cacheUrl, ...itemData.images];
+                        this.logger.debug(`Captured screenshot for item: ${submitItemDto.name}`);
+                    }
+                }
+            } catch (error) {
+                this.logger.warn(
+                    `Failed to capture screenshot for ${submitItemDto.name}: ${error instanceof Error ? error.message : 'Unknown'}`,
+                );
+            }
+        }
+
+        return itemData;
+    }
+
     async removeItem(
+        work: Work,
+        user: User,
+        removeItemDto: RemoveItemDto,
+    ): Promise<RemoveItemResponseDto> {
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.removeInSharedCheckout(work, user, removeItemDto),
+        );
+    }
+
+    /** Remove the item in the shared copy of the Work's data repository, whose turn the caller holds. */
+    private async removeInSharedCheckout(
         work: Work,
         user: User,
         removeItemDto: RemoveItemDto,
@@ -645,10 +705,8 @@ export class ItemSubmissionService {
         this.logger.debug(`Removing item for work: ${work.slug}, item slug: ${itemSlug}`);
 
         try {
-            const sentAsPullRequest = removeItemDto.create_pull_request === true;
-            return await this.inDataCheckoutFor(work, user, sentAsPullRequest, (dest) =>
-                this.removeInCheckout(work, user, removeItemDto, itemSlug, dest),
-            );
+            const dest = await this.pullSharedDataCheckout(work, user);
+            return await this.removeInCheckout(work, user, removeItemDto, itemSlug, dest);
         } catch (error) {
             this.logger.error('Failed to remove item', error);
             return {
@@ -725,6 +783,8 @@ export class ItemSubmissionService {
             : `Remove ${itemData.name}`;
         const removal: CheckoutChange<void> = {
             provider,
+            owner,
+            repo,
             dir: dest,
             committer: work.resolveCommitter(user),
             gitOptions: {
@@ -732,7 +792,8 @@ export class ItemSubmissionService {
                 providerId: work.gitProvider,
                 workId: work.id,
             },
-            writeAndStage: async () => {
+            writeAndStage: async (touched) => {
+                touched.push(data.getItemFolder(itemSlug));
                 const removed = await data.removeItem(itemSlug);
                 if (!removed) {
                     throw new ItemNotInCheckoutError();
@@ -826,6 +887,17 @@ export class ItemSubmissionService {
         user: User,
         updateItemDto: UpdateItemDto,
     ): Promise<SubmitItemResponseDto> {
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.updateInSharedCheckout(work, user, updateItemDto),
+        );
+    }
+
+    /** Update the item in the shared copy of the Work's data repository, whose turn the caller holds. */
+    private async updateInSharedCheckout(
+        work: Work,
+        user: User,
+        updateItemDto: UpdateItemDto,
+    ): Promise<SubmitItemResponseDto> {
         // Security (path traversal): `item_slug` is attacker-controlled and is
         // only validated as `@IsString()` at the DTO boundary, so a value such
         // as `../../../../tmp/evil` would escape the cloned data repo when it
@@ -841,10 +913,8 @@ export class ItemSubmissionService {
         this.logger.debug(`Updating item metadata for work: ${work.slug}, item slug: ${itemSlug}`);
 
         try {
-            const sentAsPullRequest = updateItemDto.create_pull_request === true;
-            return await this.inDataCheckoutFor(work, user, sentAsPullRequest, (dest) =>
-                this.updateInCheckout(work, user, updateItemDto, itemSlug, dest),
-            );
+            const dest = await this.pullSharedDataCheckout(work, user);
+            return await this.updateInCheckout(work, user, updateItemDto, itemSlug, dest);
         } catch (error) {
             this.logger.error('Failed to update item metadata', error);
             return {
@@ -909,6 +979,8 @@ export class ItemSubmissionService {
         // update gives it another address.
         const update: CheckoutChange<UpdatedItem> = {
             provider,
+            owner,
+            repo,
             dir: dest,
             committer,
             gitOptions: {
@@ -916,7 +988,8 @@ export class ItemSubmissionService {
                 providerId: work.gitProvider,
                 workId: work.id,
             },
-            writeAndStage: async () => {
+            writeAndStage: async (touched) => {
+                touched.push(data.getItemFolder(itemSlug));
                 const current = await data.getItem(itemSlug).catch(() => null);
                 if (!current) {
                     throw new ItemNotInCheckoutError();
