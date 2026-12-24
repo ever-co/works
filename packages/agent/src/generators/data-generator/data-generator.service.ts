@@ -1190,12 +1190,13 @@ export class DataGeneratorService {
     /**
      * Change the Work's categories as its data repository holds them. `change` gets the list read
      * from the checkout, again after the pull that follows a refused push, so what somebody else
-     * pushed meanwhile stays; what it answers besides the list comes back.
+     * pushed meanwhile stays; what it answers besides the list comes back. A change it refuses
+     * leaves the list file as it is.
      */
     async changeCategories<R>(work: Work, user: User, change: DataListChange<Category, R>) {
         return this.commitDataChange(work, user, 'update categories', async (data, touched) => {
-            touched.push(data.getListFile('categories'));
             const changed = change(await data.getCategories());
+            touched.push(data.getListFile('categories'));
             await data.writeCategories(changed.entries);
             return changed.result;
         });
@@ -1204,8 +1205,8 @@ export class DataGeneratorService {
     /** Change the Work's tags as its data repository holds them, as `changeCategories` does. */
     async changeTags<R>(work: Work, user: User, change: DataListChange<Tag, R>) {
         return this.commitDataChange(work, user, 'update tags', async (data, touched) => {
-            touched.push(data.getListFile('tags'));
             const changed = change(await data.getTags());
+            touched.push(data.getListFile('tags'));
             await data.writeTags(changed.entries);
             return changed.result;
         });
@@ -1214,8 +1215,8 @@ export class DataGeneratorService {
     /** Change the Work's collections as its data repository holds them, as `changeCategories` does. */
     async changeCollections<R>(work: Work, user: User, change: DataListChange<Collection, R>) {
         return this.commitDataChange(work, user, 'update collections', async (data, touched) => {
-            touched.push(data.getListFile('collections'));
             const changed = change(await data.getCollections());
+            touched.push(data.getListFile('collections'));
             await data.writeCollections(changed.entries);
             return changed.result;
         });

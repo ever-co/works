@@ -241,6 +241,25 @@ describe('DataGeneratorService, a data save whose push is refused', () => {
             expect(gitFacade.commit).not.toHaveBeenCalled();
             expect(gitFacade.push).not.toHaveBeenCalled();
         });
+
+        it.each(CHANGES)(
+            '$changer leaves the list file alone when the change is refused',
+            async ({ file, apply }) => {
+                const writtenBySync = [{ id: 'maps', name: 'Maps' }];
+                await writeList(file, writtenBySync);
+                const gitFacade = makeGitFacade();
+                const refuse = () => {
+                    throw new Error('An entry with this name already exists');
+                };
+
+                await expect(apply(makeService(gitFacade), refuse)).rejects.toThrow(
+                    'already exists',
+                );
+
+                expect(gitFacade.resetBranchTo).not.toHaveBeenCalled();
+                expect(readList(file)).toEqual(writtenBySync);
+            },
+        );
     });
 
     it('keeps the website settings somebody else saved meanwhile', async () => {
