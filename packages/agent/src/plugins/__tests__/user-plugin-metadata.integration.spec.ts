@@ -141,6 +141,18 @@ describe('the metadata of a plugin and its writers (better-sqlite3)', () => {
         expect(change).toHaveBeenCalledTimes(1);
     });
 
+    it('says so when others write faster than it can', async () => {
+        let writes = 0;
+        const change = userPlugins.changeMetadata(USER, PLUGIN, (metadata) => {
+            writes += 1;
+            void dataSource.query('UPDATE user_plugins SET metadata = ?', [`{"writes":${writes}}`]);
+            return { ...metadata, mine: true };
+        });
+
+        await expect(change).rejects.toThrow('kept changing');
+        expect((await stored()).metadata).toEqual({ writes });
+    });
+
     it('answers null for a plugin the person does not have', async () => {
         expect(await userPlugins.changeMetadata('user-2', PLUGIN, () => ({}))).toBeNull();
     });

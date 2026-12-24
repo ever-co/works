@@ -13,7 +13,7 @@ const MAX_ATTEMPTS = 5;
  * one is still there; otherwise the change is made again on the newer text. `change` returns the
  * metadata it was given when there is nothing to do.
  *
- * Answers the metadata as stored, or `null` when the row is gone or never held still.
+ * Answers the metadata as stored, or `null` when the row is gone.
  */
 export async function changeUserPluginMetadata(
     repository: Repository<UserPluginEntity>,
@@ -44,7 +44,7 @@ export async function changeUserPluginMetadata(
             .execute();
         if (result.affected) return after;
     }
-    return null;
+    throw new Error(`The metadata of ${owner.pluginId} kept changing, so nothing was stored`);
 }
 
 /** What a request may put into `metadata`: the state only the server keeps is left out. */
