@@ -477,6 +477,44 @@ describe('NotionConnectorPlugin', () => {
 			).rejects.toThrow('cannot read any of the configured databases: database db-a (Could not find database)');
 		});
 
+		it('says which database it could not read, and from when it is still to be read', async () => {
+			const notShared = { code: 'object_not_found', message: 'Could not find database' };
+			databasesRetrieveMock.mockRejectedValueOnce(notShared);
+			dataSourcesQueryMock.mockResolvedValueOnce({ results: [], has_more: false, next_cursor: null });
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(res.failedParts).toEqual([
+				{ part: 'db-a', start: { since: '2026-07-20T00:00:00.000Z', backfill: false }, error: notShared }
+			]);
+		});
+
+		it('names a database once when several of its data sources cannot be read', async () => {
+			databasesRetrieveMock.mockResolvedValueOnce({ data_sources: [{ id: 'ds-1' }, { id: 'ds-2' }] });
+			dataSourcesQueryMock.mockRejectedValueOnce({ code: 'restricted_resource', message: 'no' });
+			dataSourcesQueryMock.mockRejectedValueOnce({ code: 'restricted_resource', message: 'no' });
+			dataSourcesQueryMock.mockResolvedValueOnce({ results: [], has_more: false, next_cursor: null });
+			const res = await plugin.pullEvents({
+				since: '2026-07-20T00:00:00.000Z',
+				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
+			});
+			expect(res.failedParts?.map(({ part }) => part)).toEqual(['db-a']);
+		});
+
+		it('reads a database it missed from where it stopped, and the others from the watermark', async () => {
+			dataSourcesQueryMock.mockResolvedValue({ results: [], has_more: false, next_cursor: null });
+			const missedParts = [{ part: 'db-b', start: { since: '2026-07-01T00:00:00.000Z', backfill: false } }];
+			const settings = { ...SETTINGS, databaseIds: 'db-a, db-b' };
+			const input = { since: '2026-07-20T00:00:00.000Z', settings, missedParts };
+			const first = await plugin.pullEvents(input);
+			await plugin.pullEvents({ ...input, cursor: first.nextCursor });
+			const askedSince = dataSourcesQueryMock.mock.calls.map(
+				([query]) => query.filter.last_edited_time.on_or_after
+			);
+			expect(askedSince).toEqual(['2026-07-20T00:00:00.000Z', '2026-07-01T00:00:00.000Z']);
+		});
+
 		it('leaves out the databases left at the end of a sweep that already read one', async () => {
 			const warn = vi.fn();
 			await plugin.onLoad({ logger: { log: vi.fn(), error: vi.fn(), warn, debug: vi.fn() } } as never);
@@ -489,7 +527,9 @@ describe('NotionConnectorPlugin', () => {
 				cursor: JSON.stringify({ m: 'db', d: 'db-b', s: '2026-07-20T00:00:00.000Z', b: 0 }),
 				settings: { ...SETTINGS, databaseIds: 'db-a, db-b' }
 			});
-			expect(res).toEqual({ events: [] });
+			expect(res.events).toEqual([]);
+			expect(res.nextCursor).toBeUndefined();
+			expect(res.failedParts?.map(({ part }) => part)).toEqual(['db-b']);
 			expect(warn).toHaveBeenCalledWith(
 				'notion-connector: skipped database db-b, this connection cannot read it (Could not find database)'
 			);
