@@ -1488,7 +1488,7 @@ export class AccountImportService {
             leaveContentOut(
                 result,
                 slug,
-                `a repository named "${answered.fullName}" already exists in your Git account and was not written into. Rename or remove it, then import the file again.`,
+                `a repository named "${answered.fullName}" already exists in your Git account and was left as it is. Rename it on GitHub, then import the file again.`,
             );
             return null;
         }

@@ -250,7 +250,7 @@ describe("AccountImportService, a moved Work's data repository", () => {
         expect(result.createdRepositories).toBeUndefined();
         expect(result.worksWithoutContent).toEqual(['atlases']);
         expect(result.warnings).toEqual([
-            'The content of work "atlases" is in your file but not in a repository yet: a repository named "nadia/atlases-data" already exists in your Git account and was not written into. Rename or remove it, then import the file again.',
+            'The content of work "atlases" is in your file but not in a repository yet: a repository named "nadia/atlases-data" already exists in your Git account and was left as it is. Rename it on GitHub, then import the file again.',
         ]);
     });
 
