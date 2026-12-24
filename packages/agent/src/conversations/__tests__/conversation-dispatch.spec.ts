@@ -164,6 +164,18 @@ describe('ConversationDispatchService — the reply contract', () => {
         expect(dispatcher.enqueue).not.toHaveBeenCalled();
     });
 
+    it('hands the files of the message to the live run with it', async () => {
+        runs.findInFlightForConversationAgent.mockResolvedValue({ id: 'live-run' });
+        steering.steer.mockResolvedValue({ dispatched: 'injected', runId: 'live-run' });
+        const attachedFiles = [{ filename: 'notes.txt', mimeType: 'text/plain', sizeBytes: 12 }];
+
+        await service.dispatch(request({ agentVisibleBody: 'please check this', attachedFiles }));
+
+        expect(steering.steer).toHaveBeenCalledWith(
+            expect.objectContaining({ message: 'please check this', attachedFiles }),
+        );
+    });
+
     it('falls through to a new run when steering finds the run already finished or fails', async () => {
         runs.findInFlightForConversationAgent.mockResolvedValue({ id: 'live-run' });
         steering.steer.mockResolvedValueOnce({ dispatched: 'new-run', runId: 'live-run' });
