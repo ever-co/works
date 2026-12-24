@@ -1108,21 +1108,31 @@ describe('WorkLifecycleService', () => {
             expect(work.websiteTemplateId).toBe('classic');
         });
 
-        it('still re-creates the website when the provider cannot say whether it exists', async () => {
+        // Develop took "no answer" for "missing" and set the website up again; a setup that then
+        // finds the website leaves it, and the switch still answered "recreated".
+        it('stops the switch when the provider cannot say whether the website exists', async () => {
             const work = switchingWork();
             ownershipService.ensureCanEdit.mockResolvedValue({ work });
             websiteRepositoryState.isInitialized.mockResolvedValue(true);
             websiteUpdateService.updateRepository.mockRejectedValueOnce(templateBranchGone());
-            gitFacade.repositoryExists.mockRejectedValue(new Error('provider unavailable'));
-
-            const result = await service.switchWebsiteTemplate(work.id, 'minimal', user);
-
-            expect(websiteGenerator.initialize).toHaveBeenCalledWith(
-                work,
-                user,
-                'create-using-template',
+            gitFacade.repositoryExists.mockRejectedValue(
+                Object.assign(new Error('provider unavailable'), { status: 503 }),
             );
-            expect(result.switchMode).toBe('repository_recreated');
+
+            await expect(
+                service.switchWebsiteTemplate(work.id, 'minimal', user),
+            ).rejects.toMatchObject({
+                response: {
+                    code: 'website_repository_check_failed',
+                    message:
+                        'Whether website repository ever-works/test-work-website still exists could not be checked (HTTP 503), so the template was not switched. Try it again in a few minutes.',
+                },
+            });
+
+            expect(websiteGenerator.initialize).not.toHaveBeenCalled();
+            expect(workRepository.update).not.toHaveBeenCalled();
+            expect(work.websiteTemplateId).toBe('classic');
+            expect(work.websiteTemplateLastCommit).toBe('abc123');
         });
     });
 
