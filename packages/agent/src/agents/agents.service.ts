@@ -65,6 +65,7 @@ import {
 // five canonical Agent files), so a secret-like value is hard-rejected
 // rather than redacted.
 import { assertNoSecrets } from '../utils/secret-scan';
+import { attachmentName } from '../utils/attachment-name';
 import {
     ownershipScopeOf,
     ownershipStamp,
@@ -1572,7 +1573,7 @@ export class AgentsService {
             }
             return {
                 ...r,
-                filename: u.originalFilename ?? null,
+                filename: attachmentName(r.filename, u.originalFilename),
                 mimeType: u.mimeType ?? null,
                 // bigint columns come back as strings from the pg driver.
                 sizeBytes: u.fileSize == null ? null : Number(u.fileSize),
@@ -1581,12 +1582,16 @@ export class AgentsService {
         });
     }
 
-    /** Attach an uploaded file to an Agent. Idempotent. */
+    /**
+     * Attach an uploaded file to an Agent, under `sentName` or else the name of the upload.
+     * Idempotent: a file that is already attached keeps its row and its name.
+     */
     async addAttachment(
         userId: string,
         id: string,
         uploadId: string,
         ownershipScope?: OwnershipScope,
+        sentName?: string | null,
     ): Promise<AgentAttachment> {
         await this.requireOwned(userId, id, ownershipScope);
         if (!uploadId || !SHA256_RE.test(uploadId)) {
@@ -1597,6 +1602,7 @@ export class AgentsService {
         // caller — without this a ghost/foreign id persisted a dangling
         // attachment edge. `user_uploads` records every upload by (userId,
         // sha256). 404 (not 403) — don't leak whether the upload exists.
+        let uploadName: string | null | undefined;
         if (this.uploadsRepo) {
             // sha256 is a case-insensitive content hash stored lowercase; the DTO
             // accepts /i, so normalize before the ownership lookup.
@@ -1606,6 +1612,7 @@ export class AgentsService {
                 }),
             });
             if (!owned) throw new NotFoundException(`Upload ${uploadId} not found.`);
+            uploadName = owned.originalFilename;
         }
         if (!this.agentAttachments) {
             throw new BadRequestException(
@@ -1613,7 +1620,11 @@ export class AgentsService {
             );
         }
         try {
-            return await this.agentAttachments.add(id, canonicalUploadId);
+            return await this.agentAttachments.add(
+                id,
+                canonicalUploadId,
+                attachmentName(sentName, uploadName),
+            );
         } catch (err) {
             if (err instanceof Error && /duplicate key|unique constraint/i.test(err.message)) {
                 const existing = (await this.agentAttachments.findByAgentId(id)).find(

@@ -57,7 +57,7 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
         id: row.id,
         uploadId: row.uploadId,
         createdAt: row.createdAt,
-        filename: row.upload?.filename ?? null,
+        filename: row.filename ?? row.upload?.filename ?? null,
         mimeType: row.upload?.contentType ?? null,
         sizeBytes: row.upload?.sizeBytes ?? null,
         url: row.upload?.downloadUrl ?? downloadUrl(row.uploadId),
@@ -128,8 +128,8 @@ export function TaskAttachmentsSection({ taskId, workId, initial, initialError =
             <EntityAttachmentsSection<EntityAttachmentRow>
                 initial={initial.map(toTile)}
                 initialError={initialError}
-                onAttach={async (uploadId) =>
-                    toTile(await attachUploadAction(taskId, uploadId, role))
+                onAttach={async (uploadId, filename) =>
+                    toTile(await attachUploadAction(taskId, uploadId, role, filename))
                 }
                 onDetach={(attachmentId) => detachAttachmentAction(taskId, attachmentId)}
                 uploader={uploader}

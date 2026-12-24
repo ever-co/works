@@ -741,12 +741,13 @@ export async function attachUploadAction(
     taskId: string,
     uploadId: string,
     role: 'initial' | 'result' = 'initial',
+    filename?: string,
 ) {
     // Security: verify session server-side before mutating data
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
 
-    const row = await tasksAPI.addAttachment(taskId, uploadId, role);
+    const row = await tasksAPI.addAttachment(taskId, uploadId, role, filename);
     revalidatePath(`/tasks/${taskId}`);
     return row;
 }
