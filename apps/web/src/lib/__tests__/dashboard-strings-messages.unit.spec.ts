@@ -53,7 +53,7 @@ const SAME_IN_EVERY_LOCALE = new Set([
 const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
     'dashboard.workDetail.tabs.pullRequests': ['nl'],
     'dashboard.workDetail.deploy.form.deployment.unknownProvider': ['nl'],
-    'notifications-v2.emails.columns.provider': ['nl'],
+    'notifications-v2.emails.columns.provider': ['it', 'nl'],
     'dashboard.missionDetail.tabs.agents': ['fr'],
     'notifications-v2.emails.columns.direction': ['fr'],
     'notifications-v2.emails.wizard.addressPlaceholder': [

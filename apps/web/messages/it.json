@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Il tuo piano non ha più posti liberi. Gli agenti che abbiamo creato sono pronti a lavorare. Se è un'altra persona a pagare il piano, chiedile di aggiungere posti.",
             "noSeatsTitle": "Il tuo piano non ha posti liberi",
             "noSeatsBody": "Non è stato creato nulla. Il tuo piano ha bisogno di più posti. Se è un'altra persona a pagarlo, chiedile di aggiungere posti.",
+            "heldElsewhereTitle": "Tutti questi ruoli sono già coperti",
+            "heldElsewhereBody": "Non è stato creato alcun agente. Ogni riga qui sopra indica quale agente svolge già il lavoro.",
             "backToTeam": "Torna al mio team",
             "finishNow": "Completa la configurazione",
             "failedTitle": "Non siamo riusciti a configurare i tuoi agenti",
@@ -714,7 +716,11 @@
                 "noSeat": "Posti insufficienti nel tuo piano",
                 "permissionDenied": "Non hai l'autorizzazione ad aggiungere agenti",
                 "timedOut": "Ci è voluto troppo tempo. Riprova",
-                "unknown": "Qualcosa è andato storto da parte nostra"
+                "unknown": "Qualcosa è andato storto da parte nostra",
+                "filledInPersonal": "Già svolto da <agent>{name}</agent> nel tuo spazio di lavoro personale",
+                "filledInOrganization": "Già svolto da <agent>{name}</agent> in {organization}",
+                "filledInOtherOrganization": "Già svolto da {name} in un'altra organizzazione",
+                "filledByArchivedAgent": "Già svolto da <agent>{name}</agent>, che è archiviato"
             }
         },
         "introduction": {
@@ -1100,7 +1106,7 @@
                 },
                 "providers": {
                     "pipeline": "Pipeline",
-                    "ai": "Fornitore AI",
+                    "ai": "Provider AI",
                     "search": "Ricerca",
                     "contentExtractor": "Estrattore di contenuto",
                     "screenshot": "Screenshot",
@@ -1392,7 +1398,7 @@
             "oauthConnected": {
                 "title": "Account collegato",
                 "description": "Il tuo account è stato collegato con successo a {provider}.",
-                "defaultProvider": "Fornitore Git"
+                "defaultProvider": "Provider Git"
             },
             "oauthConflict": {
                 "title": "Account del provider già collegato",
@@ -2478,7 +2484,7 @@
                 },
                 "accessLevels": {
                     "title": "Livelli di accesso",
-                    "description": "Scegli che cosa può fare questo agente tramite ogni fornitore che offre livelli di accesso. Parti da un accesso ristretto: potrai ampliarlo in seguito senza ricollegarti.",
+                    "description": "Scegli che cosa può fare questo agente tramite ogni provider che offre livelli di accesso. Parti da un accesso ristretto: potrai ampliarlo in seguito senza ricollegarti.",
                     "pickerLabel": "Livello di accesso per {provider}",
                     "levels": {
                         "read": "Sola lettura",
@@ -5313,7 +5319,7 @@
                 "data": "Dati",
                 "githubApp": "GitHub App",
                 "workAgent": "Agente Work",
-                "gitProviders": "Fornitori Git",
+                "gitProviders": "Provider Git",
                 "dangerZone": "Zona di pericolo",
                 "billing": "Fatturazione",
                 "usageCredits": "Utilizzo e crediti",
@@ -5578,7 +5584,7 @@
                 "sync": {
                     "loading": "Caricamento stato sincronizzazione...",
                     "connectGitHub": "Connetti GitHub",
-                    "connectGitHubDescription": "Connetti il tuo account GitHub nelle impostazioni Fornitori Git per abilitare la sincronizzazione.",
+                    "connectGitHubDescription": "Connetti il tuo account GitHub nelle impostazioni Provider Git per abilitare la sincronizzazione.",
                     "setupSync": "Configura sincronizzazione GitHub",
                     "createNewRepo": "Crea nuovo repository privato (ever-works-config)",
                     "or": "oppure",
@@ -5603,13 +5609,13 @@
                 }
             },
             "pluginCategories": {
-                "ai-provider": "Fornitori AI",
+                "ai-provider": "Provider AI",
                 "deployment": "Distribuzione",
                 "search": "Ricerca",
                 "screenshot": "Screenshot",
                 "content-extractor": "Estrattori di contenuto",
                 "data-source": "Fonti dati",
-                "git-provider": "Fornitori Git",
+                "git-provider": "Provider Git",
                 "pipeline": "Pipeline",
                 "form": "Moduli",
                 "integration": "Integrazioni",
@@ -5617,11 +5623,11 @@
                 "theme": "Temi",
                 "storage": "Archiviazione",
                 "database": "Database",
-                "email-provider": "Fornitori email",
+                "email-provider": "Provider email",
                 "notification-channel": "Canali di notifica",
                 "connector": "Connettori",
                 "vector-store": "Archivi vettoriali",
-                "dns": "Fornitori DNS",
+                "dns": "Provider DNS",
                 "secret-store-resolver": "Archivi dei segreti",
                 "job-runtime": "Runtime dei job",
                 "memory": "Framework di memoria",
@@ -5629,8 +5635,8 @@
                 "metrics": "Metriche",
                 "app-dependency": "Dipendenze dell’app",
                 "build": "Build",
-                "identity": "Fornitori di identità",
-                "machine-provider": "Fornitori di macchine"
+                "identity": "Provider di identità",
+                "machine-provider": "Provider di macchine"
             },
             "plugins": {
                 "configure": "Configura",
@@ -7964,7 +7970,7 @@
                     "ownerClaim": {
                         "label": "Proprietario (rivendicazione)",
                         "description": "Trasferisce la proprietà del Work all'accettazione.",
-                        "usernameLabel": "Nome utente presso il fornitore (ad es. login GitHub)",
+                        "usernameLabel": "Nome utente presso il provider (ad es. login GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Indirizzo email (facoltativo)",
                         "emailPlaceholder": "lascia vuoto per consegna manuale"
@@ -7972,7 +7978,7 @@
                     "errors": {
                         "notPermitted": "Il tuo ruolo in questo Work non ti consente di creare questo invito. Chiedi a un proprietario del Work di inviarlo.",
                         "emailRequired": "L'indirizzo email è obbligatorio.",
-                        "providerUsernameRequired": "Il nome utente presso il fornitore è obbligatorio per gli inviti di rivendicazione della proprietà.",
+                        "providerUsernameRequired": "Il nome utente presso il provider è obbligatorio per gli inviti di rivendicazione della proprietà.",
                         "failed": "Impossibile invitare il membro. Riprova."
                     }
                 },
@@ -8051,7 +8057,7 @@
                         "notConfigured": "non configurata"
                     },
                     "providers": {
-                        "title": "Fornitori attivi per prossima esecuzione",
+                        "title": "Provider attivi per la prossima esecuzione",
                         "sessionBudget": "Budget per sessione: {amount}"
                     },
                     "billing": {
@@ -8201,12 +8207,12 @@
                 },
                 "aiModel": {
                     "title": "Modello AI",
-                    "provider": "Fornitore",
+                    "provider": "Provider",
                     "model": "Modello",
                     "default": "Predefinito",
                     "defaultSuffix": "(Predefinito)",
                     "loadingModels": "Caricamento modelli...",
-                    "providerDefault": "Predefinito fornitore",
+                    "providerDefault": "Predefinito del provider",
                     "extendedAnalysisLabel": "Analisi estesa",
                     "extendedAnalysisDescription": "Genera un'analisi approfondita per ogni confronto"
                 },
@@ -8362,7 +8368,7 @@
                 "dataRepo": "Repository dati",
                 "websiteRepo": "Repository del Work",
                 "mainRepo": "Repository {provider}",
-                "gitProvider": "Fornitore Git",
+                "gitProvider": "Provider Git",
                 "organization": "Organizzazione",
                 "created": "Creato",
                 "lastUpdated": "Ultimo aggiornamento",
@@ -8592,10 +8598,10 @@
                     "failed": "Impossibile catturare screenshot",
                     "error": "Si è verificato un errore durante la cattura dello screenshot",
                     "notConfigured": "Servizio screenshot non configurato",
-                    "providerLabel": "Fornitore",
-                    "providerRequired": "Seleziona un fornitore screenshot",
-                    "selectProviderTitle": "Scegli fornitore screenshot",
-                    "selectProviderDescription": "Seleziona quale fornitore screenshot usare per questo elemento.",
+                    "providerLabel": "Provider",
+                    "providerRequired": "Seleziona un provider screenshot",
+                    "selectProviderTitle": "Scegli provider screenshot",
+                    "selectProviderDescription": "Seleziona quale provider screenshot usare per questo elemento.",
                     "selected": "Selezionato",
                     "confirmCapture": "Cattura screenshot",
                     "captureFailed": "Impossibile catturare immagine",
@@ -9477,7 +9483,7 @@
                         "initialPrompt": "Prompt iniziale",
                         "model": "Modello",
                         "schedule": "Pianificazione",
-                        "providers": "Fornitori",
+                        "providers": "Provider",
                         "websiteRepo": "Repo del Work"
                     },
                     "sourceTypes": {
@@ -10144,7 +10150,7 @@
                         "title": "Distribuisci Work",
                         "description": "Distribuisci il repository del tuo Work.",
                         "deployButton": "Distribuisci su {provider}",
-                        "unknownProvider": "fornitore",
+                        "unknownProvider": "provider",
                         "deployingButton": "Distribuzione in corso...",
                         "deployingStateButton": "Distribuzione ({state}) in corso...",
                         "successMessage": "Il tuo sito web è stato distribuito con successo!",
@@ -10849,7 +10855,7 @@
                 "loading": "Caricamento delle pull request…",
                 "noOpen": "Nessuna pull request aperta in questo repository.",
                 "repoError": "Impossibile elencare le pull request: {message}",
-                "openExternal": "Apri la pull request #{number} sul fornitore Git",
+                "openExternal": "Apri la pull request #{number} sul provider Git",
                 "empty": {
                     "title": "Nessuna pull request aperta",
                     "body": "Le pull request aperte nei repository di questo Work compaiono qui, insieme alla revisione dell'agente."
@@ -12116,7 +12122,7 @@
             "subtitle": "Descrivi che cosa vuoi costruire, oppure passa alla configurazione manuale o importa un repository esistente.",
             "backToOptions": "Torna alle opzioni",
             "sidebar": {
-                "selectedProvider": "Fornitore Git",
+                "selectedProvider": "Provider Git",
                 "selectedDeployProvider": "Provider di distribuzione"
             },
             "deployProvider": {
@@ -12135,7 +12141,7 @@
                 "organizations": "Organizzazioni",
                 "personalHelp": "Il repository verrà creato sotto il tuo account GitHub personale",
                 "organizationHelp": "Il repository verrà creato sotto l'organizzazione {org}",
-                "connectRequired": "Collega un fornitore Git nella barra laterale per scegliere dove creare il tuo repository.",
+                "connectRequired": "Collega un provider Git nella barra laterale per scegliere dove creare il tuo repository.",
                 "managedByEverWorks": "Il repository verrà creato nell’organizzazione GitHub gestita da Ever Works."
             },
             "ai": {
@@ -12296,8 +12302,8 @@
                 "title": "Importa Esistente",
                 "subtitle": "Importa un Work da un repository GitHub esistente",
                 "importNow": "Importa ora",
-                "aiProviderSettings": "Fornitore AI",
-                "aiProviderSettingsDescription": "Scegli quale fornitore AI usare per l'analisi del README",
+                "aiProviderSettings": "Provider AI",
+                "aiProviderSettingsDescription": "Scegli quale provider AI usare per l'analisi del README",
                 "formTitle": "Importa Work da GitHub",
                 "formSubtitle": "Importa elementi da un repository GitHub esistente per creare il tuo Work",
                 "sync": {
@@ -12350,7 +12356,7 @@
                     "items": "elementi",
                     "categories": "categorie",
                     "schedule": "Pianificazione: {cadence}",
-                    "providers": "Fornitori: {providers}"
+                    "providers": "Provider: {providers}"
                 },
                 "nameLabel": "Nome del Work",
                 "namePlaceholder": "es., Il mio Work Awesome",
@@ -12846,7 +12852,7 @@
         },
         "goalsPage": {
             "title": "Obiettivi",
-            "subtitle": "Obiettivi misurabili, valutati automaticamente con i dati dei tuoi fornitori di metriche. Ogni obiettivo segue una metrica in tempo reale fino a un traguardo. Aprine uno per vederne i progressi, eseguire un controllo o impostare un esito.",
+            "subtitle": "Obiettivi misurabili, valutati automaticamente con i dati dei tuoi provider di metriche. Ogni obiettivo segue una metrica in tempo reale fino a un traguardo. Aprine uno per vederne i progressi, eseguire un controllo o impostare un esito.",
             "newGoal": "Nuovo obiettivo",
             "statuses": {
                 "draft": "Bozza",
@@ -12924,10 +12930,10 @@
                 "description": "Descrizione",
                 "descriptionPlaceholder": "Contesto facoltativo per questo obiettivo",
                 "goalKind": "Tipo di obiettivo",
-                "pluginId": "ID del plugin del fornitore",
+                "pluginId": "ID del plugin del provider",
                 "metricId": "ID della metrica",
                 "params": "Parametri (JSON)",
-                "paramsHint": "Parametri facoltativi specifici del fornitore, come oggetto JSON (es. un filtro per valuta).",
+                "paramsHint": "Parametri facoltativi specifici del provider, come oggetto JSON (es. un filtro per valuta).",
                 "paramsInvalid": "I parametri devono essere JSON valido.",
                 "paramsNotObject": "I parametri devono essere un oggetto JSON.",
                 "comparator": "Direzione",
@@ -12946,7 +12952,7 @@
                 "delivery": "Realizzazione"
             },
             "kindHints": {
-                "metric": "Legge un numero da un fornitore di metriche a intervalli programmati e si completa quando il traguardo è raggiunto.",
+                "metric": "Legge un numero da un provider di metriche a intervalli programmati e si completa quando il traguardo è raggiunto.",
                 "delivery": "Nessuna metrica. Si completa quando ogni criterio di completamento approvato è soddisfatto o non più richiesto. Per risultati come «rilasciare la funzione X in tre repository»."
             },
             "comparators": {
@@ -12962,7 +12968,7 @@
             },
             "errors": {
                 "titleRequired": "Il titolo è obbligatorio.",
-                "metricSourceRequired": "L’ID del plugin del fornitore e l’ID della metrica sono obbligatori.",
+                "metricSourceRequired": "L’ID del plugin del provider e l’ID della metrica sono obbligatori.",
                 "targetInvalid": "Il valore del traguardo deve essere un numero.",
                 "unitRequired": "L’unità è obbligatoria.",
                 "dodRequired": "Un obiettivo di realizzazione richiede almeno un criterio di completamento.",
@@ -13022,7 +13028,7 @@
             },
             "details": {
                 "kind": "Tipo",
-                "plugin": "Fornitore",
+                "plugin": "Provider",
                 "metric": "Metrica",
                 "window": "Periodo",
                 "baseline": "Valore iniziale",
@@ -13468,7 +13474,7 @@
                 "failed": "Caricamento non riuscito"
             },
             "dictation": {
-                "provider": "Fornitore vocale",
+                "provider": "Provider vocale",
                 "providerAuto": "Automatico",
                 "start": "Detta",
                 "stop": "Interrompi registrazione",
@@ -13736,7 +13742,7 @@
                     "byType": "per tipo",
                     "byCategory": "per categoria",
                     "byScope": "per ambito",
-                    "byAiProvider": "per fornitore IA",
+                    "byAiProvider": "per provider IA",
                     "byModel": "per modello",
                     "byDirection": "per direzione",
                     "byRole": "per ruolo",
@@ -13812,7 +13818,7 @@
                 "pipeline": "Pipeline"
             },
             "capabilities": {
-                "ai-provider": "Fornitore AI",
+                "ai-provider": "Provider AI",
                 "search": "Ricerca",
                 "search-research": "Ricerca approfondita",
                 "screenshot": "Screenshot",
@@ -13849,22 +13855,22 @@
                 "job-runtime-status": "Job: stato",
                 "job-runtime-worker-host": "Job: host del worker",
                 "secret-store-resolve": "Lettura dei segreti",
-                "skills-provider": "Fornitore di competenze",
-                "prompt-provider": "Fornitore di prompt",
+                "skills-provider": "Provider di competenze",
+                "prompt-provider": "Provider di prompt",
                 "task-tracker": "Gestione dei Task",
                 "agent-memory": "Memoria degli agenti",
-                "metrics-provider": "Fornitore di metriche",
+                "metrics-provider": "Provider di metriche",
                 "stats-sink": "Raccolta di statistiche",
                 "terminal-stream": "Flusso del terminale",
                 "workspace": "Area di lavoro",
                 "browser-automation": "Automazione del browser",
-                "playbook-provider": "Fornitore di playbook",
+                "playbook-provider": "Provider di playbook",
                 "connection-scopes": "Autorizzazioni della connessione",
                 "app-dependency": "Dipendenza dell’app",
                 "apps-tier": "Livello di hosting delle app",
                 "build": "Build",
-                "identity-provider": "Fornitore di identità",
-                "machine-provider": "Fornitore di macchine",
+                "identity-provider": "Provider di identità",
+                "machine-provider": "Provider di macchine",
                 "actions-runners": "Runner di Actions",
                 "domain-event-subscriber": "Sottoscrittore di eventi di dominio",
                 "upstream-contribution": "Contributo al repository originale",
@@ -14173,7 +14179,7 @@
                 "baseHelp": "Sono elencati solo i modelli di base personalizzabili con AI.",
                 "providerLabel": "Agente di modifica del codice",
                 "providerHelp": "Scegli uno dei tuoi plugin di modifica del codice installati. Quello predefinito è già selezionato.",
-                "aiProviderLabel": "Fornitore AI",
+                "aiProviderLabel": "Provider AI",
                 "aiProviderHelp": "{plugin} si appoggia a un LLM esterno: scegli quale usare.",
                 "targetLabel": "Destinazione GitHub",
                 "targetHelp": "Dove creare il nuovo repo. Account personale o un’organizzazione di cui fai parte.",
@@ -14207,11 +14213,11 @@
                     "nameRequired": "Il nome del modello è obbligatorio.",
                     "baseRequired": "Scegli un modello di base.",
                     "providerRequired": "Scegli un agente di modifica del codice.",
-                    "aiProviderRequired": "Scegli un fornitore AI per l’agente selezionato.",
+                    "aiProviderRequired": "Scegli un provider AI per l’agente selezionato.",
                     "promptTooShort": "Descrivi le modifiche con almeno qualche parola.",
                     "noCustomizableBases": "Nessun modello di base personalizzabile disponibile.",
                     "noProviders": "Nessun plugin per agenti di modifica del codice è installato o abilitato. Installane uno dal catalogo dei plugin (es. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} richiede un fornitore AI, ma non ce n’è nessuno installato o abilitato. Installane uno (es. openai, anthropic, google) dal catalogo dei plugin.",
+                    "noAiProviders": "{plugin} richiede un provider AI, ma non ce n’è nessuno installato o abilitato. Installane uno (es. openai, anthropic, google) dal catalogo dei plugin.",
                     "noTargets": "Collega un account GitHub per scegliere una destinazione.",
                     "browsePlugins": "Sfoglia il catalogo dei plugin",
                     "noRuns": "Ancora nessuna personalizzazione eseguita per questo modello."
@@ -14285,9 +14291,9 @@
             "noInstalledPlugins": "Nessun plugin installato. Visita le impostazioni Plugin per installare plugin.",
             "noPlugins": "Nessun plugin disponibile",
             "showAllPlugins": "Mostra tutti i plugin",
-            "capabilityProviders": "Fornitori di capacità",
+            "capabilityProviders": "Provider di capacità",
             "capabilityProvidersDescription": "Seleziona quale plugin fornisce ogni capacità per questo Work",
-            "noProvidersAvailable": "Nessun fornitore disponibile",
+            "noProvidersAvailable": "Nessun provider disponibile",
             "categories": {
                 "git": "Git",
                 "deployment": "Distribuzione",
@@ -16461,7 +16467,7 @@
             "columns": {
                 "address": "Indirizzo",
                 "direction": "Direzione",
-                "provider": "Fornitore",
+                "provider": "Provider",
                 "verified": "Verificato"
             },
             "actions": {
@@ -16539,7 +16545,7 @@
             "empty": "Ancora nessun canale. Aggiungi un webhook di Discord, un webhook in entrata di Slack, un bot di Telegram o un workflow di Novu per ricevere le notifiche anche fuori dall’app.",
             "columns": {
                 "name": "Nome",
-                "provider": "Fornitore",
+                "provider": "Provider",
                 "verified": "Verificato"
             },
             "actions": {
@@ -16564,7 +16570,7 @@
             },
             "dialog": {
                 "label": "Aggiungi canale di notifica",
-                "description": "Scegli un fornitore e inserisci i suoi dati di consegna. Dopo il salvataggio puoi inviare una prova.",
+                "description": "Scegli un provider e inserisci i suoi dati di consegna. Dopo il salvataggio puoi inviare una prova.",
                 "namePlaceholder": "Il mio canale {provider}",
                 "cancel": "Annulla",
                 "create": "Crea canale",
@@ -20315,7 +20321,7 @@
         },
         "form": {
             "accepted": "Invito accettato",
-            "transferPending": "Il trasferimento del repository è in attesa. Accettalo presso il tuo fornitore Git per completare il passaggio di consegne.",
+            "transferPending": "Il trasferimento del repository è in attesa. Accettalo presso il tuo provider Git per completare il passaggio di consegne.",
             "openTransferPage": "Apri la pagina di trasferimento →",
             "transferCompleted": "Trasferimento del repository completato.",
             "transferFailed": "Il tentativo di trasferire il repository non è riuscito. L'invito è registrato: chiedi alla persona che ti ha invitato di riprovare.",
@@ -20326,7 +20332,7 @@
             "accepting": "Accettazione in corso…",
             "acceptAndTransfer": "Accetta e avvia il trasferimento",
             "accept": "Accetta l'invito",
-            "transferNote": "Accettando, verrà avviato il trasferimento del repository. Potrebbe essere necessario confermarlo poi presso il tuo fornitore Git."
+            "transferNote": "Accettando, verrà avviato il trasferimento del repository. Potrebbe essere necessario confermarlo poi presso il tuo provider Git."
         },
         "errors": {
             "outsideOrganization": "Questo Work appartiene a un'organizzazione di cui non fai parte, quindi non può passare al tuo account. Chiedi invece alla persona che ti ha invitato di aggiungerti al Work come gestore.",

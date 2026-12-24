@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Paket Anda tidak punya kursi kosong lagi. Agen yang sudah kami buat siap bekerja. Jika orang lain yang membayar paket ini, minta mereka menambahkan kursi.",
             "noSeatsTitle": "Paket Anda tidak punya kursi kosong",
             "noSeatsBody": "Tidak ada yang dibuat. Paket Anda memerlukan lebih banyak kursi. Jika orang lain yang membayarnya, minta mereka menambahkan kursi.",
+            "heldElsewhereTitle": "Semua peran ini sudah terisi",
+            "heldElsewhereBody": "Tidak ada agen yang dibuat. Setiap baris di atas menyebutkan agen yang sudah mengerjakannya.",
             "backToTeam": "Kembali ke tim saya",
             "finishNow": "Selesaikan penyiapan",
             "failedTitle": "Kami tidak dapat menyiapkan agen Anda",
@@ -714,7 +716,11 @@
                 "noSeat": "Kursi di paket Anda tidak cukup",
                 "permissionDenied": "Anda tidak memiliki izin untuk menambahkan agen",
                 "timedOut": "Terlalu lama, coba lagi",
-                "unknown": "Terjadi masalah di pihak kami"
+                "unknown": "Terjadi masalah di pihak kami",
+                "filledInPersonal": "Sudah dikerjakan oleh <agent>{name}</agent> di ruang kerja pribadi Anda",
+                "filledInOrganization": "Sudah dikerjakan oleh <agent>{name}</agent> di {organization}",
+                "filledInOtherOrganization": "Sudah dikerjakan oleh {name} di organisasi lain",
+                "filledByArchivedAgent": "Sudah dikerjakan oleh <agent>{name}</agent>, yang diarsipkan"
             }
         },
         "introduction": {

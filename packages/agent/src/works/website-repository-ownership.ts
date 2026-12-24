@@ -119,7 +119,14 @@ function recordedForTarget(work: WebsiteRepositoryOwner, target: WebsiteReposito
  * the Work resolves to now; `null` otherwise (never recorded, or recorded for another name).
  */
 export function recordedWebsiteRepositoryId(work: WebsiteRepositoryOwner): string | null {
-    const target = websiteRepositoryTarget(work);
+    return recordedIdFor(work, websiteRepositoryTarget(work));
+}
+
+/** GitHub's id this Work recorded when its record names `target`; `null` otherwise. */
+function recordedIdFor(
+    work: WebsiteRepositoryOwner,
+    target: WebsiteRepositoryTarget,
+): string | null {
     if (!recordedForTarget(work, target)) return null;
     const id = (work.websiteRepositoryId ?? '').trim();
     return GITHUB_REPOSITORY_ID.test(id) ? id : null;
@@ -271,6 +278,56 @@ export async function decideExistingWebsiteRepository(
         proven: false,
         note: 'it already exists and this Work has no record of creating it; reused as before, and never deleted with the Work',
     };
+}
+
+/** What a create for the website's name may do when GitHub answered it under another name. */
+export type ForwardedWebsiteNameDecision =
+    /** The website this Work recorded, renamed or moved by the person: write to it there. */
+    | { readonly action: 'follow'; readonly id: string }
+    /** Another repository left the name: the name is free, so the website is made there. */
+    | { readonly action: 'create' }
+    /**
+     * The Work reserved the name and made nothing yet: the website takes its unique name, as
+     * for a taken name, and the name keeps leading where it leads.
+     */
+    | { readonly action: 'rename' }
+    | { readonly action: 'refuse'; readonly reason: string };
+
+/**
+ * A create for `target` answered `answered` instead: GitHub forwards the old name of a
+ * repository renamed or moved away from it, so the name now leads there. The id this Work
+ * recorded for `target` says whose that repository is; a name it reserved and has not made yet
+ * goes the way of a taken name; without either, nothing does.
+ *
+ * Reads fail loudly (the caller's create fails before anything is made or pushed).
+ */
+export async function decideForwardedWebsiteName(
+    work: WebsiteRepositoryOwner,
+    target: WebsiteRepositoryTarget,
+    answered: string,
+    reads: WebsiteRepositoryOwnershipReads,
+): Promise<ForwardedWebsiteNameDecision> {
+    const recordedId = recordedIdFor(work, target);
+    if (!recordedId && recordedForTarget(work, target)) {
+        return { action: 'rename' };
+    }
+    if (!recordedId) {
+        return {
+            action: 'refuse',
+            reason: `GitHub leads that name on to ${answered}, which was renamed or moved, and this Work has no record of creating it. If that is this Work's website, rename it back to ${target.repo}, then run this Work again`,
+        };
+    }
+    const identity = await reads.identity(target.owner, target.repo);
+    if (!identity) {
+        return {
+            action: 'refuse',
+            reason: `GitHub leads that name on to ${answered} and does not say which repository that is`,
+        };
+    }
+    if (identity.id === recordedId) {
+        return { action: 'follow', id: recordedId };
+    }
+    return { action: 'create' };
 }
 
 /** The 409 a refused reuse answers; nothing was pushed to the repository. */

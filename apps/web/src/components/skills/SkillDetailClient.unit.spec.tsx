@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, expect, it, vi } from 'vitest';
-import type { Skill } from '@/lib/api/skills';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { ChangeEventHandler, ReactNode } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Skill, SkillBinding, SkillFile } from '@/lib/api/skills';
 
 const { translate } = vi.hoisted(() => ({ translate: (key: string) => key }));
 
@@ -17,10 +18,29 @@ vi.mock('@/app/actions/skills', () => ({
     loadBindingTargetOptionsAction: vi.fn(async () => []),
     updateSkillAction: vi.fn(),
 }));
-vi.mock('./SkillMarkdownEditor', () => ({ SkillMarkdownEditor: () => null }));
+interface EditorProps {
+    value: string;
+    onChange: ChangeEventHandler<HTMLTextAreaElement>;
+    headerExtra?: ReactNode;
+}
+
+vi.mock('./SkillMarkdownEditor', () => ({
+    SkillMarkdownEditor: ({ value, onChange, headerExtra }: EditorProps) => (
+        <div>
+            {headerExtra}
+            <textarea aria-label="instructions" value={value} onChange={onChange} />
+        </div>
+    ),
+}));
 vi.mock('./SkillReadinessPanel', () => ({ SkillReadinessPanel: () => null }));
 vi.mock('./use-binding-target-names', () => ({ useBindingTargetNames: () => ({}) }));
 
+import {
+    deleteBindingAction,
+    deleteSkillAction,
+    deleteSkillFileAction,
+    updateSkillAction,
+} from '@/app/actions/skills';
 import { SkillDetailClient } from './SkillDetailClient';
 
 const SKILL = {
@@ -71,4 +91,69 @@ it('draws the icon of the chosen type inside the "Bind to" field', () => {
 
     expect(field.querySelector('.lucide-bot')).not.toBeNull();
     expect(field.querySelector('.lucide-building-2')).toBeNull();
+});
+
+describe('a change to a Skill that fails', () => {
+    /** What a server action's error says in a production build. */
+    const HIDDEN = new Error(
+        'Minified React error #441; visit https://react.dev/errors/441 for the full message.',
+    );
+    const REASON = new Error('This Skill belongs to somebody else');
+    const FILE = { id: 'file-1', filename: 'prices.md', kind: 'reference', sizeBytes: 12 };
+    const BINDING = { id: 'binding-1', targetType: 'tenant', targetId: null, priority: 1 };
+
+    function open(): void {
+        render(
+            <SkillDetailClient
+                skill={SKILL}
+                initialBindings={[BINDING as unknown as SkillBinding]}
+                initialFiles={[FILE as unknown as SkillFile]}
+            />,
+        );
+    }
+
+    function saveSlug(): void {
+        const field = screen.getByTestId('skill-invocation-slug');
+        fireEvent.change(field, { target: { value: 'offers' } });
+        fireEvent.submit(field.closest('form') as HTMLFormElement);
+    }
+
+    function deleteSkill(): void {
+        fireEvent.click(screen.getByRole('button', { name: 'delete' }));
+        fireEvent.click(screen.getByRole('button', { name: 'confirm' }));
+    }
+
+    const removeFile = () => fireEvent.click(screen.getByRole('button', { name: 'remove' }));
+    const removeBinding = () =>
+        fireEvent.click(screen.getByRole('button', { name: 'removeBinding' }));
+
+    it.each([
+        ['the name for chats', updateSkillAction, saveSlug, 'saveFailed'],
+        ['removing a file', deleteSkillFileAction, removeFile, 'deleteFailed'],
+        ['removing a binding', deleteBindingAction, removeBinding, 'unbindFailed'],
+        ['deleting the Skill', deleteSkillAction, deleteSkill, 'failed'],
+    ])('%s: shows the reason, else the text of the page', async (_name, action, press, text) => {
+        vi.mocked(action).mockRejectedValueOnce(HIDDEN).mockRejectedValueOnce(REASON);
+        open();
+
+        press();
+        expect((await screen.findByRole('alert')).textContent).toBe(text);
+
+        press();
+        await waitFor(() => expect(screen.getByRole('alert').textContent).toBe(REASON.message));
+    });
+
+    it('the instructions: adds a line below the heading only for a reason', async () => {
+        vi.mocked(updateSkillAction).mockRejectedValueOnce(HIDDEN).mockRejectedValueOnce(REASON);
+        open();
+        const field = screen.getByLabelText('instructions');
+
+        fireEvent.change(field, { target: { value: 'Be brief.' } });
+        await screen.findByText('body.saveFailed', undefined, { timeout: 5000 });
+        expect(screen.queryByRole('alert')).toBeNull();
+
+        fireEvent.change(field, { target: { value: 'Be brief and kind.' } });
+        const alert = await screen.findByRole('alert', undefined, { timeout: 5000 });
+        expect(alert.textContent).toBe(REASON.message);
+    });
 });

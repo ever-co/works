@@ -8,7 +8,8 @@ export function shownShareOfCap(spentCents: number, capCents: number, fractionDi
 		return 0;
 	}
 	const scale = 10 ** fractionDigits;
-	const share = Math.round((spentCents / capCents) * 100 * scale) / scale;
+	// From whole cents first: 12550 / 10000 * 100 is 125.49999999999999 in floating point.
+	const share = Math.round((spentCents * 100 * scale) / capCents) / scale;
 	const belowCap = spentCents < capCents;
 	if (belowCap && share >= 100) {
 		return (100 * scale - 1) / scale;
