@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { NO_ANSWER_DIGEST } from '@/lib/no-answer-error';
 
 export default function DashboardError({
     error,
@@ -12,6 +13,8 @@ export default function DashboardError({
     retry: () => void;
 }) {
     const t = useTranslations('errors.dashboard');
+    const tApi = useTranslations('api.errors');
+    const gotNoAnswer = error.digest === NO_ANSWER_DIGEST;
 
     useEffect(() => {
         // Security: log only the opaque digest to avoid exposing server-side stack traces or
@@ -29,9 +32,10 @@ export default function DashboardError({
                     {t('title')}
                 </h2>
                 <p className="text-text-muted dark:text-text-muted-dark mb-6 leading-relaxed">
-                    {t('description')}
+                    {gotNoAnswer && tApi('noAnswer')}
+                    {!gotNoAnswer && t('description')}
                 </p>
-                {error.digest && (
+                {error.digest && !gotNoAnswer && (
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mb-6 font-mono bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-1.5 rounded-md inline-block">
                         {t('errorId')}: {error.digest}
                     </p>
