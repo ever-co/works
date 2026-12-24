@@ -31,6 +31,13 @@ export type GenerateStatus = {
     itemsProcessed?: number;
     /** Error message if status is ERROR */
     error?: string;
+    /**
+     * The API code of that error when it had one (`website_repository_taken`, ...), so a screen can
+     * word it in the person's language; `error` keeps the English sentence for every other reader.
+     */
+    errorCode?: string;
+    /** The repository the error names, as `owner/repo`, for the screen's own sentence. */
+    errorRepository?: string;
     /** Warnings from circuit breaker or degraded services */
     warnings?: string[];
     /** Recent log entries for live display during generation */

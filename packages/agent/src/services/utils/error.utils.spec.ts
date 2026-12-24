@@ -1,4 +1,5 @@
-import { normalizeGeneratorError } from './error.utils';
+import { ConflictException, ServiceUnavailableException } from '@nestjs/common';
+import { normalizeGeneratorError, runErrorDetails } from './error.utils';
 import { cpuMs } from '../../../test/cpu-time';
 
 describe('normalizeGeneratorError', () => {
@@ -134,5 +135,41 @@ describe('normalizeGeneratorError', () => {
                 ),
             ),
         ).toBe('Insufficient credits. Add more using https://openrouter.ai/settings/credits');
+    });
+});
+
+describe('runErrorDetails', () => {
+    it('takes the code and the repository an API error answers with', () => {
+        const error = new ConflictException({
+            status: 'error',
+            code: 'website_repository_taken',
+            repository: 'mara-lind/bakery-website',
+            message: 'Website repository mara-lind/bakery-website already exists.',
+        });
+
+        expect(runErrorDetails(error)).toEqual({
+            errorCode: 'website_repository_taken',
+            errorRepository: 'mara-lind/bakery-website',
+        });
+    });
+
+    it('takes a code without a repository', () => {
+        const error = new ServiceUnavailableException({ code: 'website_repository_check_failed' });
+
+        expect(runErrorDetails(error)).toEqual({ errorCode: 'website_repository_check_failed' });
+    });
+
+    it('gives nothing for an error without an API answer, or with values of another shape', () => {
+        expect(runErrorDetails(new Error('pipeline crashed'))).toEqual({});
+        expect(runErrorDetails(undefined)).toEqual({});
+        expect(runErrorDetails(new ConflictException('plain sentence'))).toEqual({});
+        expect(
+            runErrorDetails(
+                new ConflictException({
+                    code: 'a code with spaces',
+                    repository: 'not a repository',
+                }),
+            ),
+        ).toEqual({});
     });
 });

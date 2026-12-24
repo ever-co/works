@@ -61,7 +61,7 @@ import { WorkOwnershipService } from './work-ownership.service';
 import { WorkMemoryService } from './work-memory.service';
 import { WorkLifecycleService } from './work-lifecycle.service';
 import { demoPipelineId, needsDemoRepositoryAtGeneration } from '../demo';
-import { normalizeGeneratorError } from './utils/error.utils';
+import { normalizeGeneratorError, runErrorDetails } from './utils/error.utils';
 import {
     classifyGenerationError,
     notifyForClassifiedError,
@@ -1781,6 +1781,7 @@ Only include image URLs that are absolute URLs (starting with http).`;
             this.workRepository.updateGenerateStatus(workId, {
                 status: finalStatus,
                 ...(errorMessage ? { error: errorMessage } : { step: null }),
+                ...runErrorDetails(error),
                 warnings,
             }),
         ]);

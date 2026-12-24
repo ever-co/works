@@ -100,3 +100,35 @@ export function normalizeGeneratorError(error: any): string {
     // wins is unchanged — only the chosen string is sanitised.
     return redactCredentials(detailedMessage || message);
 }
+
+/** What a run's status keeps of an error besides its sentence. */
+export interface RunErrorDetails {
+    errorCode?: string;
+    errorRepository?: string;
+}
+
+const RUN_ERROR_CODE = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
+const REPOSITORY_FULL_NAME = /^[\w.-]{1,100}\/[\w.-]{1,100}$/;
+
+/**
+ * The code and the repository an API error answers with (`{ code, repository }` in its response),
+ * for a run's status. Anything else, or a value of another shape, gives nothing.
+ */
+export function runErrorDetails(error: unknown): RunErrorDetails {
+    if (!(error instanceof HttpException)) {
+        return {};
+    }
+    const response = error.getResponse();
+    if (typeof response !== 'object' || response === null) {
+        return {};
+    }
+    const { code, repository } = response as { code?: unknown; repository?: unknown };
+    const details: RunErrorDetails = {};
+    if (typeof code === 'string' && RUN_ERROR_CODE.test(code)) {
+        details.errorCode = code;
+    }
+    if (typeof repository === 'string' && REPOSITORY_FULL_NAME.test(repository)) {
+        details.errorRepository = repository;
+    }
+    return details;
+}

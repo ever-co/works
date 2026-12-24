@@ -3404,6 +3404,53 @@ describe('WorkGenerationService', () => {
             expect(payload).not.toHaveProperty('step');
         });
 
+        // The status kept only the English sentence, so no screen could word a refusal in the
+        // person's language or name its repository there.
+        it('keeps the code and the repository of a refused website repository next to its sentence', async () => {
+            const service = buildService() as any;
+            const sentence =
+                'Website repository mara-lind/bakery-website is also the website of another Work, so nothing was written to it. Delete the other Work if it is yours, or create this Work again under another name, then run it again.';
+            await service.finalizeGeneration({
+                workId: 'work-1',
+                startTime: new Date(Date.now() - 1000),
+                history: undefined,
+                error: new ConflictException({
+                    status: 'error',
+                    code: 'website_repository_shared',
+                    repository: 'mara-lind/bakery-website',
+                    message: sentence,
+                }),
+                stats: null,
+                warnings: undefined,
+                context: { triggeredBy: 'user' },
+            });
+
+            const [, payload] = workRepository.updateGenerateStatus.mock.calls[0];
+            expect(payload).toMatchObject({
+                status: GenerateStatusType.ERROR,
+                error: sentence,
+                errorCode: 'website_repository_shared',
+                errorRepository: 'mara-lind/bakery-website',
+            });
+        });
+
+        it('keeps no code for an error that has none', async () => {
+            const service = buildService() as any;
+            await service.finalizeGeneration({
+                workId: 'work-1',
+                startTime: new Date(Date.now() - 1000),
+                history: undefined,
+                error: new Error('pipeline crashed'),
+                stats: null,
+                warnings: undefined,
+                context: { triggeredBy: 'user' },
+            });
+
+            const [, payload] = workRepository.updateGenerateStatus.mock.calls[0];
+            expect(payload).not.toHaveProperty('errorCode');
+            expect(payload).not.toHaveProperty('errorRepository');
+        });
+
         it('writes CANCELLED status + GENERATION_CANCELLED message on cancellation errors', async () => {
             const service = buildService() as any;
             await service.finalizeGeneration({
