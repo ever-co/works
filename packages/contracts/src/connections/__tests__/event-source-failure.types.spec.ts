@@ -3,9 +3,13 @@ import { describe, expect, it } from 'vitest';
 import {
 	EVENT_SOURCE_FAILURE_METADATA_KEY,
 	EVENT_SOURCE_FAILURE_REASONS,
+	EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY,
 	eventSourceFailureNeedsAttention,
+	eventSourceUnreadPartNeedsAttention,
 	readEventSourceFailure,
-	type EventSourceFailure
+	readEventSourceUnreadParts,
+	type EventSourceFailure,
+	type EventSourceUnreadPart
 } from '../event-source-failure.types.js';
 
 const failure: EventSourceFailure = {
@@ -62,4 +66,46 @@ describe('eventSourceFailureNeedsAttention', () => {
 			expect(eventSourceFailureNeedsAttention({ ...failure, reason, count: 3 })).toBe(true);
 		}
 	);
+});
+
+describe('readEventSourceUnreadParts', () => {
+	const deals: EventSourceUnreadPart = {
+		part: 'deals',
+		reason: 'permission_missing',
+		count: 2,
+		firstFailedAt: '2026-12-17T08:05:00.000Z',
+		lastFailedAt: '2026-12-17T08:10:00.000Z',
+		start: { since: '2026-12-17T08:00:00.000Z', backfill: true },
+		failedInThisSweep: true
+	};
+	const stored = (parts: unknown) => ({ version: 1, [EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY]: parts });
+
+	it('reads what was stored beside other keys', () => {
+		expect(readEventSourceUnreadParts(stored([deals]))).toEqual([deals]);
+	});
+
+	it.each([
+		['no metadata', undefined],
+		['null', null],
+		['nothing stored', { version: 1 }],
+		['no list', stored({ deals })]
+	])('answers an empty list for %s', (_name, metadata) => {
+		expect(readEventSourceUnreadParts(metadata)).toEqual([]);
+	});
+
+	it.each([
+		['that is null', null],
+		['without a name', { ...deals, part: '' }],
+		['with a count of zero', { ...deals, count: 0 }],
+		['without a date', { ...deals, lastFailedAt: undefined }],
+		['without a start', { ...deals, start: undefined }],
+		['with a start that is no date', { ...deals, start: { since: 'yesterday' } }]
+	])('leaves out an entry %s and keeps the others', (_name, broken) => {
+		expect(readEventSourceUnreadParts(stored([broken, deals]))).toEqual([deals]);
+	});
+
+	it('is worth a word to the person from the third failed read on', () => {
+		expect(eventSourceUnreadPartNeedsAttention(deals)).toBe(false);
+		expect(eventSourceUnreadPartNeedsAttention({ ...deals, count: 3 })).toBe(true);
+	});
 });
