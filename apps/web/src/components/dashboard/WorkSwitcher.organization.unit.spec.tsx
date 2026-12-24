@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -111,6 +111,22 @@ describe('WorkSwitcher inside and outside an Organization', () => {
             '/org/reading-club/works/novels/items',
         );
         expect(replace).not.toHaveBeenCalled();
+    });
+
+    it('shows that the other Organization is on its way while earlier saves finish', async () => {
+        let finishSaves: (opens: boolean) => void = () => {};
+        openDocument.mockImplementationOnce(
+            () => new Promise<boolean>((resolve) => (finishSaves = resolve)),
+        );
+        const { container } = renderSwitcher('/org/balcony-club/works/herbs/items');
+        await waitFor(() => expect(screen.getByRole('combobox')).toHaveValue('Herbs'));
+        expect(container.querySelector('.animate-spin')).toBeNull();
+
+        await choose('Novels');
+        expect(container.querySelector('.animate-spin')).not.toBeNull();
+
+        await act(async () => finishSaves(true));
+        expect(container.querySelector('.animate-spin')).toBeNull();
     });
 
     it('opens the Work of an Organization there from the personal workspace too', async () => {

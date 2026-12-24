@@ -325,7 +325,7 @@ export function WorkSwitcher() {
                             (isLoading || isNavigating) && 'opacity-80',
                         )}
                     >
-                        {isLoading ? (
+                        {isLoading || isNavigating ? (
                             <LoaderCircle className="h-4 w-4 shrink-0 animate-spin text-text-muted dark:text-text-muted-dark" />
                         ) : (
                             <Search className="h-4 w-4 shrink-0 text-text-muted dark:text-text-muted-dark" />
