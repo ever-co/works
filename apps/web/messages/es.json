@@ -1095,6 +1095,7 @@
                     "created": "Work «{name}» creado",
                     "started": "Generación iniciada",
                     "waiting": "Esperando a que el generador recoja el job…",
+                    "waitingLong": "El generador aún no ha empezado. Puedes salir de esta página: tu Work conserva su turno y la generación empezará sin ti.",
                     "unreachable": "No se puede acceder al servidor en este momento, seguimos intentándolo. La generación de tu Work continúa en cualquier caso.",
                     "done": "Listo: tu Work está generado. Abriéndolo ahora…",
                     "ready": "Listo: tu Work está generado.",

@@ -1095,6 +1095,7 @@
                     "created": "\"{name}\" adlı Work oluşturuldu",
                     "started": "İçerik üretimi başladı",
                     "waiting": "Oluşturucunun işi alması bekleniyor…",
+                    "waitingLong": "Oluşturucu henüz başlamadı. Bu sayfadan ayrılabilirsiniz: Work’ünüz sırasını korur ve üretim siz olmadan da başlar.",
                     "unreachable": "Şu anda sunucuya ulaşılamıyor, denemeye devam ediyoruz. Work’ünüzün içeriği her durumda üretilmeye devam eder.",
                     "done": "Tamamlandı: Work’ünüzün içeriği üretildi. Şimdi açılıyor…",
                     "ready": "Tamamlandı: Work’ünüzün içeriği üretildi.",

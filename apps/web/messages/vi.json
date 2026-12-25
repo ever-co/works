@@ -1095,6 +1095,7 @@
                     "created": "Đã tạo Work “{name}”",
                     "started": "Đã bắt đầu tạo nội dung",
                     "waiting": "Đang chờ trình tạo nội dung nhận tác vụ…",
+                    "waitingLong": "Trình tạo nội dung chưa bắt đầu. Bạn có thể rời trang này: Work của bạn vẫn giữ chỗ và quá trình tạo nội dung sẽ bắt đầu mà không cần bạn chờ.",
                     "unreachable": "Hiện không thể kết nối với máy chủ, hệ thống vẫn đang thử lại. Dù vậy, nội dung của Work vẫn tiếp tục được tạo.",
                     "done": "Xong, nội dung của Work đã được tạo. Đang mở…",
                     "ready": "Xong, nội dung của Work đã được tạo.",
