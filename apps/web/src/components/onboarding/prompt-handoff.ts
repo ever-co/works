@@ -4,7 +4,7 @@ import { sanitizePrompt } from '@/lib/utils/sanitize';
  * EW-617 — the hand-off from the ever.works home page.
  *
  * The home-page prompt box sends the visitor to
- * `app.ever.works/onboarding#prompt=…&corrId=…[&type=…][&attachments=…][&repos=…]`
+ * `app.ever.works/onboarding#prompt=…&corrId=…[&type=…][&attachments=…][&files=…][&repos=…]`
  * (a fragment, so the prompt never reaches a server log). `?prompt=` in the
  * query is the older form and still accepted.
  *
@@ -13,6 +13,7 @@ import { sanitizePrompt } from '@/lib/utils/sanitize';
  * Work kind, sent to quick-create as that kind.
  *
  * `repos` are the repository links added under the box, `attachments` the ids of uploaded files.
+ * `files` is the API's signed note that lets the new Work take these files over.
  */
 export interface PromptHandoff {
     /**
@@ -22,8 +23,10 @@ export interface PromptHandoff {
     readonly prompt: string;
     /** The prompt was longer than that, so its end is missing. */
     readonly shortened?: true;
-    /** Files were attached. They belong to another temporary account, so this one can't read them. */
+    /** Files were attached without a note, so this account can't read them. */
     readonly filesLeft?: true;
+    /** Lets the new Work take over the attached files, for one hour. */
+    readonly filesNote?: string;
     /** The Work kind for the chip the visitor picked, when it has one. */
     readonly kind?: HandoffWorkKind;
     /** The same URL with the consumed keys removed, for `history.replaceState`. */
@@ -33,10 +36,12 @@ export interface PromptHandoff {
 export type HandoffWorkKind =
     'website' | 'landing-page' | 'blog' | 'directory' | 'awesome-repo' | 'knowledge-base' | 'store';
 
-const CONSUMED_KEYS = ['prompt', 'corrId', 'type', 'repos', 'attachments'] as const;
+const CONSUMED_KEYS = ['prompt', 'corrId', 'type', 'repos', 'attachments', 'files'] as const;
 /** `/onboarding`, optionally locale-prefixed (`/en/onboarding`) or with a trailing slash. */
 const ONBOARDING_PATH = /^(?:\/[a-z]{2}(?:-[A-Za-z]{2})?)?\/onboarding\/?$/;
 const PROMPT_MAX_LENGTH = 5000;
+/** The API refuses a longer or differently built note, and with it the whole start. */
+const FILES_NOTE = /^(?=.{3,8000}$)[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 
 /**
  * Home-page chip → Work kind. Only chips that name a generated kind the
@@ -133,7 +138,9 @@ export function readPromptHandoff(href: string): PromptHandoff | null {
     const boundedPrompt = sanitizePrompt(wholePrompt, PROMPT_MAX_LENGTH);
     const isShortened = wholePrompt.length > PROMPT_MAX_LENGTH;
     const prompt = withLinks(boundedPrompt, readRepositoryLinks(read('repos')));
-    const hasFiles = Boolean(read('attachments')?.trim());
+    const files = read('files') ?? '';
+    const filesNote = FILES_NOTE.test(files) ? files : undefined;
+    const areFilesLeft = Boolean(read('attachments')?.trim()) && !filesNote;
 
     const kind = landingTypeToWorkKind(read('type'));
 
@@ -148,7 +155,8 @@ export function readPromptHandoff(href: string): PromptHandoff | null {
         prompt,
         ...(kind ? { kind } : {}),
         ...(isShortened ? { shortened: true as const } : {}),
-        ...(hasFiles ? { filesLeft: true as const } : {}),
+        ...(areFilesLeft ? { filesLeft: true as const } : {}),
+        ...(filesNote ? { filesNote } : {}),
         cleanedHref: url.toString(),
     };
 }

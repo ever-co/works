@@ -77,6 +77,26 @@ describe('readPromptHandoff — the ever.works home-page hand-off', () => {
         expect(readPromptHandoff(`${BASE}#prompt=Blog&attachments=`)?.filesLeft).toBeUndefined();
     });
 
+    it('brings the files along when the home page sends their note', () => {
+        const files = 'eyJ2IjoxfQ.c2lnbmF0dXJl';
+        const handoff = readPromptHandoff(`${BASE}#prompt=Blog&attachments=u1&files=${files}`);
+
+        expect(handoff?.filesNote).toBe(files);
+        expect(handoff?.filesLeft).toBeUndefined();
+        expect(handoff?.cleanedHref).toBe(BASE);
+    });
+
+    it.each(['no-signature', 'two.dots.here', 'sp ace.x', '.', `${'a'.repeat(8000)}.b`])(
+        'says that the files stayed behind when their note is unusable: %.20s',
+        (files) => {
+            const hash = new URLSearchParams({ prompt: 'Blog', attachments: 'u1', files });
+            const handoff = readPromptHandoff(`${BASE}#${hash}`);
+
+            expect(handoff?.filesNote).toBeUndefined();
+            expect(handoff?.filesLeft).toBe(true);
+        },
+    );
+
     it('strips the type too, so the URL no longer reads #type=directory-website', () => {
         const handoff = readPromptHandoff(`${BASE}#prompt=x&type=directory-website`);
 
