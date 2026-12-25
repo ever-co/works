@@ -148,13 +148,15 @@ const QUICK_CREATE_PROVIDER_GATE_MESSAGE = 'One or more selected providers are n
 
 /**
  * Whether a quick-create retry of the same funnel may reuse an earlier Work
- * with this generation status: one whose generation never started (no status)
- * or ended without content being generated (error, cancelled).
+ * with this generation status: one whose generation never started (no status),
+ * still prepares its start, or ended without content being generated (error,
+ * cancelled).
  */
-function isQuickCreateRetryTarget(status: string | null | undefined): boolean {
-    return (
-        !status || status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED
-    );
+function isQuickCreateRetryTarget(generateStatus: GenerateStatus | null | undefined): boolean {
+    const status = generateStatus?.status;
+    const hasEndedWithoutContent =
+        status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED;
+    return !status || hasEndedWithoutContent || Boolean(generateStatus?.preparing);
 }
 
 /**
@@ -162,10 +164,11 @@ function isQuickCreateRetryTarget(status: string | null | undefined): boolean {
  * answer (a lost connection, a reload) and sends the same request once more.
  */
 function isRunningQuickCreate(
-    earlier: { name: string; generateStatus?: { status?: string | null } | null },
+    earlier: { name: string; generateStatus?: GenerateStatus | null },
     requestedName: string,
 ): boolean {
-    const isGenerating = earlier.generateStatus?.status === GenerateStatusType.GENERATING;
+    const { status, preparing } = earlier.generateStatus ?? {};
+    const isGenerating = status === GenerateStatusType.GENERATING && !preparing;
     return isGenerating && earlier.name === requestedName;
 }
 // EW-P2-4 — validates the works-list `kind` filter.
@@ -181,7 +184,7 @@ import { WorkScheduleStatus } from '@ever-works/agent/entities';
 import { SubscriptionService } from '@ever-works/agent/subscriptions';
 import { ActivityLogService, workDeletedActivity } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
-import type { User } from '@ever-works/agent/entities';
+import type { GenerateStatus, User } from '@ever-works/agent/entities';
 import {
     WORK_CACHE_TTL_MS,
     getWorkCategoriesTagsCacheKey,
@@ -565,9 +568,11 @@ export class WorksController {
         //    left one more Work AND one more managed repository behind per
         //    click, and after three the visitor hit the Ever Works Deploy quota
         //    (3 active Works) and could not go on. Reused: a Work whose
-        //    generation never started (a refused start sets no status) or
-        //    ended in error / was cancelled. Not reused: one already generated,
-        //    or generating under another name — a new Work is a new request.
+        //    generation never started (a refused start sets no status), still
+        //    prepares its start (the answer is then a 409, or the next start
+        //    when that server stopped), or ended in error / was cancelled.
+        //    Not reused: one already generated, or generating under another
+        //    name — a new Work is a new request.
         const earlier = dto.correlationId
             ? await this.workRepository.findLatestByUserAndCorrelationId(user.id, dto.correlationId)
             : null;
@@ -579,7 +584,7 @@ export class WorksController {
             };
         }
         let work: { id: string; slug: string; name: string };
-        if (earlier && isQuickCreateRetryTarget(earlier.generateStatus?.status)) {
+        if (earlier && isQuickCreateRetryTarget(earlier.generateStatus)) {
             work = earlier;
         } else {
             work = await this.createQuickCreateWork(dto, user);
@@ -1512,6 +1517,14 @@ export class WorksController {
     ): Promise<ItemsGeneratorResponseDto> {
         const user = await this.authService.getUser(auth.userId);
 
+        // After the start, as in `generateItems`: a refused start records no run.
+        const started = await this.workGenerationService.updateItemsGenerator({
+            workId: id,
+            updateDto: updateItemsGeneratorDto,
+            user,
+            awaitCompletion: false,
+        });
+
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1523,12 +1536,7 @@ export class WorksController {
             })
             .catch(() => {});
 
-        return this.workGenerationService.updateItemsGenerator({
-            workId: id,
-            updateDto: updateItemsGeneratorDto,
-            user,
-            awaitCompletion: false,
-        });
+        return started;
     }
 
     @Post('works/:id/cancel-generation')
