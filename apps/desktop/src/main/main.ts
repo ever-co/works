@@ -1,8 +1,11 @@
-import { BrowserWindow, app, ipcMain, shell } from 'electron';
+import { BrowserWindow, app, dialog, ipcMain, shell } from 'electron';
+import type { MessageBoxOptions } from 'electron';
 import { execFile, spawn } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { withDefaultPackagesDir } from './packages-dir';
+import type { AutoUpdates } from './updater';
+import { startAutoUpdates } from './updater';
 import type {
 	DesktopConfig,
 	DesktopMode,
@@ -28,6 +31,7 @@ import {
 import { ProcessManager } from '../services/process-manager';
 import type { CommandRunner } from '../services/prereq-check';
 import { checkPrerequisites } from '../services/prereq-check';
+import { shouldRunUpdater } from '../services/update-policy';
 import { allowedOriginsFor, probeRemote, resolveRemoteConnection } from '../services/remote-connection';
 import type { LayoutIo, LayoutProbeInput, RuntimeLayout } from '../services/runtime-layout';
 import { resolveRuntimeLayout, resolveServiceLaunch, toLayoutSummary } from '../services/runtime-layout';
@@ -468,18 +472,64 @@ function bootstrap(): void {
 		}
 	});
 
-	createTray({
+	let updates: AutoUpdates | undefined;
+	// electron-updater starts the installer (or, for an AppImage, the new app) BEFORE it quits this one, so `before-quit`
+	// would stop the services too late: the Windows installer kills whatever still runs from the install directory, and a
+	// new AppImage loses the single-instance lock to this one. So the services stop first. `quitting` is set so the
+	// window's close handler lets the app quit instead of hiding it to the tray.
+	const installUpdate = async (): Promise<void> => {
+		quitting = true;
+		await stopServices().catch((error: unknown) => {
+			console.error('[ever-works-desktop] updater: stopping services:', error);
+		});
+		updates?.installNow();
+	};
+
+	const trayController = createTray({
 		onShow: () => {
 			window.show();
 			window.focus();
 		},
 		onStartServices: () => void startServices(),
 		onStopServices: () => void stopServices(),
+		onInstallUpdate: () => void installUpdate(),
 		onQuit: () => {
 			quitting = true;
 			app.quit();
 		}
 	});
+
+	if (
+		shouldRunUpdater({
+			isPackaged: app.isPackaged,
+			platform: process.platform,
+			repoRootOverride: process.env.EVER_WORKS_REPO_ROOT,
+			appImagePath: process.env.APPIMAGE
+		})
+	) {
+		updates = startAutoUpdates({
+			onUpdateReady: (version) => {
+				trayController.showUpdateReady(version);
+				const options: MessageBoxOptions = {
+					// Without a title, Windows shows the package name (`ever-works-desktop`) in the dialog's title bar.
+					title: 'Ever Works Desktop',
+					type: 'info',
+					buttons: ['Restart now', 'Later'],
+					defaultId: 0,
+					cancelId: 1,
+					message: `Ever Works Desktop ${version} is ready`,
+					detail: 'Restart now to install it, or it installs the next time you quit the app.'
+				};
+				// A window hidden to the tray would hide its dialog with it (an invisible sheet on macOS).
+				const shown = window.isVisible()
+					? dialog.showMessageBox(window, options)
+					: dialog.showMessageBox(options);
+				void shown.then(({ response }) => {
+					if (response === 0) void installUpdate();
+				});
+			}
+		});
+	}
 
 	app.on('before-quit', (event) => {
 		quitting = true;
