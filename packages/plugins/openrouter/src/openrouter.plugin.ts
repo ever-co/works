@@ -3,6 +3,9 @@ import { AiOperations } from '@ever-works/plugin/ai';
 import type {
 	AiModel,
 	AiModelCapabilities,
+	AiProviderCallScope,
+	AiProviderFetch,
+	AiProviderTransport,
 	AskJsonCompletionOptions,
 	AskJsonCompletionResponse,
 	ChatCompletionOptions,
@@ -31,6 +34,16 @@ import {
 	isRetiredModelFallbackEnabled,
 	type ModelTier
 } from './retired-model';
+import {
+	DEFAULT_FREE_FALLBACK_MODELS,
+	FREE_FALLBACK_MODELS_SETTING,
+	FREE_MODEL_FALLBACK_SETTING,
+	createFreeFallbackFetch,
+	freeFallbackModels
+} from './free-fallback';
+
+const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
+const PLATFORM_KEY_ENV = 'PLUGIN_OPENROUTER_API_KEY';
 
 /**
  * Tier defaults as of 2026-11-05 (models refresh). Each id was on
@@ -89,7 +102,7 @@ export class OpenRouterPlugin extends BaseAiProvider {
 				description: 'Connects to OpenRouter to access models from multiple providers',
 				'x-secret': true,
 				'x-scope': 'user',
-				'x-envVar': 'PLUGIN_OPENROUTER_API_KEY'
+				'x-envVar': PLATFORM_KEY_ENV
 			},
 			defaultModel: {
 				type: 'string',
@@ -134,7 +147,7 @@ export class OpenRouterPlugin extends BaseAiProvider {
 				// non-admin user must not repoint it (defense-in-depth atop the SSRF guard).
 				'x-adminOnly': true,
 				description: 'Custom API endpoint for proxies or compatible services',
-				default: 'https://openrouter.ai/api/v1',
+				default: OPENROUTER_BASE_URL,
 				'x-envVar': 'PLUGIN_OPENROUTER_BASE_URL',
 				// Security (SSRF): restrict baseUrl override to admin/global scope so a
 				// regular tenant can't repoint authenticated provider calls at an internal
@@ -169,6 +182,27 @@ export class OpenRouterPlugin extends BaseAiProvider {
 				'x-scope': 'global',
 				'x-adminOnly': true,
 				'x-hidden': true
+			},
+			[FREE_MODEL_FALLBACK_SETTING]: {
+				type: 'boolean',
+				title: 'Free Model Fallback',
+				description:
+					"When the installation's own OpenRouter account has no credit for a call, repeat the call on a free model",
+				default: true,
+				'x-envVar': 'PLUGIN_OPENROUTER_FREE_MODEL_FALLBACK',
+				'x-scope': 'global',
+				'x-adminOnly': true,
+				'x-hidden': true
+			},
+			[FREE_FALLBACK_MODELS_SETTING]: {
+				type: 'string',
+				title: 'Free Fallback Models',
+				description: 'The free models to try in this order, separated by commas',
+				default: DEFAULT_FREE_FALLBACK_MODELS,
+				'x-envVar': 'PLUGIN_OPENROUTER_FREE_FALLBACK_MODELS',
+				'x-scope': 'global',
+				'x-adminOnly': true,
+				'x-hidden': true
 			}
 		},
 		required: ['apiKey', 'defaultModel']
@@ -182,7 +216,7 @@ export class OpenRouterPlugin extends BaseAiProvider {
 		this.aiOps = new AiOperations({
 			apiKey: '',
 			model: BOOTSTRAP_MODEL,
-			baseURL: 'https://openrouter.ai/api/v1',
+			baseURL: OPENROUTER_BASE_URL,
 			temperature: 0.7,
 			maxTokens: 4096,
 			providerType: 'openrouter'
@@ -207,9 +241,10 @@ export class OpenRouterPlugin extends BaseAiProvider {
 			throw new Error('OpenRouter plugin not loaded');
 		}
 
-		const config = this.resolveConfig(options.settings);
+		const { config, answeredBy } = this.startCall(options.settings);
 		try {
-			return await this.aiOps.createChatCompletion(options, config);
+			const response = await this.aiOps.createChatCompletion(options, config);
+			return { ...response, model: answeredBy(response.model) };
 		} catch (error) {
 			const fallback = this.retiredModelFallback(
 				error,
@@ -218,7 +253,8 @@ export class OpenRouterPlugin extends BaseAiProvider {
 				complexityOf(options)
 			);
 			if (!fallback) throw error;
-			return this.aiOps.createChatCompletion({ ...options, model: fallback }, config);
+			const response = await this.aiOps.createChatCompletion({ ...options, model: fallback }, config);
+			return { ...response, model: answeredBy(response.model) };
 		}
 	}
 
@@ -227,14 +263,14 @@ export class OpenRouterPlugin extends BaseAiProvider {
 			throw new Error('OpenRouter plugin not loaded');
 		}
 
-		const config = this.resolveConfig(options.settings);
+		const { config, answeredBy } = this.startCall(options.settings);
 		// Only a stream that failed before its first chunk is retried: once text
 		// has reached the caller, a second answer cannot be spliced onto it.
 		let started = false;
 		try {
 			for await (const chunk of this.aiOps.createStreamingChatCompletion(options, config)) {
 				started = true;
-				yield chunk;
+				yield { ...chunk, model: answeredBy(chunk.model) };
 			}
 		} catch (error) {
 			const fallback = started
@@ -246,22 +282,24 @@ export class OpenRouterPlugin extends BaseAiProvider {
 						complexityOf(options)
 					);
 			if (!fallback) throw error;
-			yield* this.aiOps.createStreamingChatCompletion({ ...options, model: fallback }, config);
+			const chunks = this.aiOps.createStreamingChatCompletion({ ...options, model: fallback }, config);
+			for await (const chunk of chunks) {
+				yield { ...chunk, model: answeredBy(chunk.model) };
+			}
 		}
 	}
 
 	override async askJson(prompt: string, options?: AskJsonCompletionOptions): Promise<AskJsonCompletionResponse> {
+		const { config, answeredBy } = this.startCall(options?.settings);
 		try {
-			return await super.askJson(prompt, options);
+			const response = await this.askJsonWith(config, prompt, options);
+			return { ...response, model: answeredBy(response.model) };
 		} catch (error) {
 			if (!this.aiOps) throw error;
-			const fallback = this.retiredModelFallback(
-				error,
-				options?.model ?? this.resolveConfig(options?.settings).model,
-				options?.settings
-			);
+			const fallback = this.retiredModelFallback(error, options?.model ?? config.model, options?.settings);
 			if (!fallback) throw error;
-			return super.askJson(prompt, { ...options, model: fallback });
+			const response = await this.askJsonWith(config, prompt, { ...options, model: fallback });
+			return { ...response, model: answeredBy(response.model) };
 		}
 	}
 
@@ -373,7 +411,74 @@ export class OpenRouterPlugin extends BaseAiProvider {
 		};
 	}
 
+	/**
+	 * For a client that builds its own model (the agent pipeline): the same address and key, with
+	 * the free-model fallback. Null when the fallback can't apply, so that nothing changes.
+	 */
+	createTransport(_scope: AiProviderCallScope, settings?: PluginSettings): AiProviderTransport | null {
+		const freeFallback = this.freeFallbackFetch(settings);
+		if (!freeFallback) return null;
+		return {
+			baseUrl: OPENROUTER_BASE_URL,
+			apiKey: settings?.apiKey as string,
+			fetch: freeFallback,
+			fetchIsOptional: true
+		};
+	}
+
 	// Protected helpers
+
+	/**
+	 * What one AI call runs with, and the model that really answered it: usage is priced by the
+	 * model of the answer, so a free answer must not carry the name of the paid model.
+	 */
+	private startCall(settings: PluginSettings | undefined): {
+		config: Partial<AiOperationsConfig>;
+		answeredBy: (askedModel: string) => string;
+	} {
+		let freeModel: string | undefined;
+		const config = this.resolveConfig(settings);
+		const freeFallback = this.freeFallbackFetch(settings, (model) => {
+			freeModel = model;
+		});
+		if (freeFallback) config.fetch = freeFallback;
+		return { config, answeredBy: (askedModel) => freeModel ?? askedModel };
+	}
+
+	/**
+	 * The `fetch` that moves on to a free model when there is no credit, or undefined.
+	 *
+	 * - Only with the installation's own key. A person who brought their own key chose who reads
+	 *   their prompts, and providers of free models may keep them.
+	 * - Only towards OpenRouter itself. `AiOperations` leaves its address check to a supplied
+	 *   `fetch`, so no other address may ever get one from here.
+	 */
+	private freeFallbackFetch(
+		settings: PluginSettings | undefined,
+		onFreeAnswer?: (freeModel: string) => void
+	): AiProviderFetch | undefined {
+		const baseUrl = settings?.baseUrl || OPENROUTER_BASE_URL;
+		if (baseUrl !== OPENROUTER_BASE_URL) return undefined;
+		const platformKey = this.context?.envVars?.get(PLATFORM_KEY_ENV);
+		if (!platformKey || settings?.apiKey !== platformKey) return undefined;
+		const models = freeFallbackModels(settings);
+		if (models.length === 0) return undefined;
+		return createFreeFallbackFetch({
+			models,
+			onFallback: (paidModel, freeModel) => {
+				this.reportFreeModel(paidModel, freeModel);
+				onFreeAnswer?.(freeModel);
+			}
+		});
+	}
+
+	private reportFreeModel(paidModel: string, freeModel: string): void {
+		const message =
+			`The OpenRouter account has no credit for "${paidModel}"; the free model "${freeModel}" answered. ` +
+			'Add credit at OpenRouter to get the configured models back.';
+		if (this.logger) this.logger.warn(message);
+		else console.warn(`[OpenRouter] ${message}`);
+	}
 
 	/**
 	 * Retired-model safety net: the model to retry a failed call on once, or
