@@ -36,6 +36,11 @@ export interface AiProviderTransport {
 	readonly baseUrl: string;
 	readonly apiKey: string;
 	readonly fetch: AiProviderFetch;
+	/**
+	 * True when `baseUrl` and `apiKey` also work without {@link fetch}, which then only adds
+	 * something (a second try on another model). A client that can't take a `fetch` may go without it.
+	 */
+	readonly fetchIsOptional?: boolean;
 }
 
 /**
