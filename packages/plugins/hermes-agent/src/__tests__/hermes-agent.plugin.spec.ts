@@ -262,6 +262,21 @@ describe('HermesAgentPlugin', () => {
 		expect(capturedOptions?.provider).toBe('openrouter');
 	});
 
+	it('gives the model the Knowledge Base text of the Work', async () => {
+		await plugin.onLoad(createMockContext());
+		vi.mocked(processRunner.executeHermes).mockImplementation(() => ({
+			promise: Promise.resolve({ stdout: '', stderr: '', exitCode: 0, killed: false, duration: 0 }),
+			kill: vi.fn()
+		}));
+
+		await plugin.execute(work as never, request as never, existing as never, {
+			execContext: { kbPrompt: '<kb>brand voice</kb>' } as never
+		});
+
+		const [{ prompt }] = vi.mocked(processRunner.executeHermes).mock.calls.at(-1)!;
+		expect(prompt).toContain('\n\n<kb>brand voice</kb>\n</system_instructions>');
+	});
+
 	it('rejects concurrent execute calls on the same plugin instance', async () => {
 		await plugin.onLoad(
 			createMockContext({

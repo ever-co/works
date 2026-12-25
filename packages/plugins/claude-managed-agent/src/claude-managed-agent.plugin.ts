@@ -24,7 +24,7 @@ import type {
 	SandboxSessionResult,
 	RuntimeEnvironmentData
 } from '@ever-works/plugin';
-import { buildSuccessPipelineResult } from '@ever-works/plugin';
+import { buildSuccessPipelineResult, withBackground } from '@ever-works/plugin';
 
 import {
 	clampPerSessionBudgetUsd,
@@ -663,15 +663,8 @@ export class ClaudeManagedAgentPlugin implements IPipelinePlugin<ClaudeManagedAg
 			const model = (settings.model as string | undefined) || DEFAULT_MODEL;
 			const reuseControlPlane = settings.reuseControlPlane !== false;
 			preserveControlPlane = reuseControlPlane;
-			// Memory upgrades M3 — session preamble splice. The block
-			// arrives pre-fenced (`<agent_memory>…</agent_memory>`) +
-			// neutralized from the platform's shared recall helper; append
-			// verbatim. Absent = nothing to splice (provider off / toggle
-			// off / older orchestrator).
 			const baseSystemPrompt = buildSystemPrompt();
-			const systemPrompt = execContext.memoryRecall
-				? `${baseSystemPrompt}\n\n${execContext.memoryRecall}`
-				: baseSystemPrompt;
+			const systemPrompt = withBackground(baseSystemPrompt, execContext);
 			const workspaceSeedManifest = buildWorkspaceSeedManifest(DEFAULT_WORKSPACE_PATH, work, request, existing);
 			const uploadedSeedManifest = await client.uploadTextFile(
 				'ever-works-workspace-seed.json',
@@ -682,8 +675,9 @@ export class ClaudeManagedAgentPlugin implements IPipelinePlugin<ClaudeManagedAg
 			let agentId: string;
 			let environmentId: string;
 			// Per-session overrides (reuse mode only): the persistent agent
-			// carries the base system prompt; the run's model and any memory
-			// recall ride on the session so agent versions never churn per run.
+			// carries the base system prompt; the run's model, its Knowledge Base
+			// text and any memory recall ride on the session so agent versions
+			// never churn per run.
 			let sessionAgentOverrides: { system?: string; model?: string } | undefined;
 
 			// Resolved for BOTH modes: the networking policy is a security
@@ -708,7 +702,8 @@ export class ClaudeManagedAgentPlugin implements IPipelinePlugin<ClaudeManagedAg
 				);
 				agentId = controlPlane.agentId;
 				environmentId = controlPlane.environmentId;
-				sessionAgentOverrides = execContext.memoryRecall ? { model, system: systemPrompt } : { model };
+				sessionAgentOverrides = { model };
+				if (systemPrompt !== baseSystemPrompt) sessionAgentOverrides.system = systemPrompt;
 			} else {
 				agentId = (
 					await client.createAgent({
