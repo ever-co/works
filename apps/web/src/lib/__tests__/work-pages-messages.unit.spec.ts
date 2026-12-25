@@ -58,8 +58,8 @@ describeAreaStrings({
     sameAsEnglishIn: {
         'missions.title': ['fr'],
         'activity.filters.deployment': ['nl'],
-        'comparisons.aiModel.provider': ['nl'],
-        'items.screenshot.providerLabel': ['nl'],
+        'comparisons.aiModel.provider': ['it', 'nl'],
+        'items.screenshot.providerLabel': ['it', 'nl'],
         'deploy.form.deployment.unknownProvider': ['nl'],
         'agentsDropdown.trigger': ['fr'],
         'role.editor': ['es', 'id', 'pt'],

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Slot } from 'radix-ui';
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { Link } from '@/i18n/navigation';
@@ -9,6 +10,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'unstyled';
     size?: 'sm' | 'md' | 'lg' | 'icon';
     fullWidth?: boolean;
+    /** Draws the one child, a link for example, as the button itself. */
     asChild?: boolean;
     href?: string;
     loading?: boolean;
@@ -54,6 +56,14 @@ const buttonSizes = {
 /** A label wider than its dialog takes a second line there. A label that fits keeps the button's height. */
 const IN_DIALOG_FOOTER =
     'in-data-dialog-footer:h-auto in-data-dialog-footer:max-w-full in-data-dialog-footer:py-1 in-data-dialog-footer:whitespace-normal';
+
+/** A link has no `disabled`: it stays visible, and neither a click nor the Tab key reaches it. */
+const NOT_FOLLOWED = 'opacity-50 cursor-not-allowed pointer-events-none';
+
+function stopFollowing(event: React.MouseEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+}
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     (
@@ -103,6 +113,24 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                     {spinner}
                     {content}
                 </LinkComponent>
+            );
+        }
+
+        if (asChild) {
+            const isBlocked = disabled || loading;
+            const blockedProps = isBlocked
+                ? { 'aria-disabled': true, tabIndex: -1, onClickCapture: stopFollowing }
+                : {};
+            return (
+                <Slot.Root
+                    ref={ref}
+                    className={cn(classes, isBlocked && NOT_FOLLOWED)}
+                    {...props}
+                    {...blockedProps}
+                >
+                    {spinner}
+                    <Slot.Slottable>{content}</Slot.Slottable>
+                </Slot.Root>
             );
         }
 

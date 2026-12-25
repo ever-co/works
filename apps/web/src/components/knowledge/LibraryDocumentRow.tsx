@@ -16,6 +16,7 @@ import { Link } from '@/i18n/navigation';
 import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { cn } from '@/lib/utils/cn';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
 
@@ -32,7 +33,9 @@ export interface LibraryDocumentRowProps {
 
 /** Workbench route of a Work document; organization documents have none. */
 export function libraryDocumentHref(document: KbLibraryDocumentDto): string | null {
-    return document.workId ? `${ROUTES.DASHBOARD_WORK_KB(document.workId)}/${document.path}` : null;
+    return document.workId
+        ? `${ROUTES.DASHBOARD_WORK_KB(document.workId)}/${encodeAddressPath(document.path)}`
+        : null;
 }
 
 /**

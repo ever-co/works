@@ -87,6 +87,8 @@ curl -X PUT http://localhost:3100/api/works/<work-id>/collections/editors-picks 
   }'
 ```
 
+A field you leave out keeps its value. Send `"priority": null` to remove the priority.
+
 ### Delete a Collection
 
 | Method   | Endpoint                                   | Description         |

@@ -507,13 +507,13 @@ export const config = {
     // - … any path that contains a dot (a static asset) UNLESS it ends in
     //   `.md` (a KB document app route).
     //
-    // The exclusion `.*\.(?!md$)[^/]*$` reads as "a dot whose trailing
-    // segment is not exactly `md`" — i.e. every real static asset
+    // The exclusion `(?!.*\.md$).*\.[^/]*$` reads as "a name with a dot that
+    // does not end in `.md`", so `v2.1.md` is a page too. Every real static asset
     // (`favicon.ico`, `*.lottie`, `manifest.webmanifest`, images, fonts,
     // `.json`, …) is still excluded and bypasses the middleware exactly as
     // before, while the KB doc routes `/works/<id>/kb/<class>/<slug>.md`
     // are NOT excluded so the next-intl locale rewrite runs and client-side
     // navigation to them settles. MUST stay in lock-step with
     // `isStaticAssetPath` at the top of this file (its runtime twin).
-    matcher: '/((?!api|trpc|_next|_vercel|.*\\.(?!md$)[^/]*$).*)',
+    matcher: '/((?!api|trpc|_next|_vercel|(?!.*\\.md$).*\\.[^/]*$).*)',
 };
