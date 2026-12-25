@@ -88,8 +88,18 @@ describe('authAPI.connectOAuthCallback on a top-level provider redirect', () => 
  * (`DEMO_CREATE_PER_IP_PER_HOUR`), the captcha's `remoteIp` and the session's `ipAddress` all key
  * on it, so the call forwards the incoming `X-Forwarded-For` chain whole, exactly as the account
  * deletion calls do (`account-deletion.ts`; the API's `TRUST_PROXY_HOPS` counts from the right).
+ *
+ * A guest start is limited the same way. Without the address, five starts from anywhere in the
+ * world used up the hour of every other visitor.
  */
-describe('authAPI.startDemo forwards the visitor address', () => {
+describe.each([
+    { name: 'startDemo', call: () => authAPI.startDemo({ captchaToken: 'cap' }), path: 'demo' },
+    {
+        name: 'createAnonymous',
+        call: () => authAPI.createAnonymous({ captchaToken: 'cap' }),
+        path: 'anonymous',
+    },
+])('authAPI.$name forwards the visitor address', ({ call, path }) => {
     beforeEach(() => {
         vi.clearAllMocks();
         getAuthAccessCookieMock.mockResolvedValue(undefined);
@@ -115,10 +125,10 @@ describe('authAPI.startDemo forwards the visitor address', () => {
     }
 
     async function sentHeaders(): Promise<Headers> {
-        await authAPI.startDemo({ captchaToken: 'cap' });
+        await call();
         expect(fetch).toHaveBeenCalledTimes(1);
         const [url, init] = vi.mocked(fetch).mock.calls[0];
-        expect(url).toBe('https://api.example/auth/demo');
+        expect(url).toBe(`https://api.example/auth/${path}`);
         expect(JSON.parse(String(init?.body))).toEqual({ captchaToken: 'cap' });
         return new Headers(init?.headers);
     }

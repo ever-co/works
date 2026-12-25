@@ -318,6 +318,28 @@
         }
     },
     "onboarding": {
+        "setup": {
+            "captcha": {
+                "ask": "Harap konfirmasi bahwa Anda manusia. Kami melanjutkan segera setelahnya."
+            },
+            "guest": {
+                "starting": "Menyiapkan ruang kerja Anda…",
+                "title": "Mari kita mulai",
+                "retry": "Coba lagi",
+                "signUp": "Daftar",
+                "errors": {
+                    "throttled": "Terlalu banyak sesi tamu dimulai dari koneksi Anda. Harap coba lagi nanti, atau daftar untuk melanjutkan sekarang.",
+                    "captcha": "Kami tidak dapat memastikan bahwa Anda manusia. Harap coba lagi, atau daftar untuk melanjutkan.",
+                    "error": "Sesi tamu tidak dapat dimulai. Harap daftar untuk melanjutkan.",
+                    "unreachable": "Kami tidak dapat menghubungi server kami saat ini. Harap coba lagi sebentar lagi.",
+                    "blocked": "Pemeriksaan yang membedakan manusia dari bot tidak dapat dimuat. Mungkin pemblokir iklan atau jaringan Anda menghentikannya. Matikan pemblokir untuk halaman ini lalu coba lagi, atau daftar.",
+                    "unsupported": "Browser ini tidak dapat menjalankan pemeriksaan yang membedakan manusia dari bot. Perbarui, gunakan browser lain, atau daftar.",
+                    "cookies": "Izinkan cookie untuk situs ini, lalu coba lagi.",
+                    "session": "Sesi tamu Anda sudah dimulai, tetapi browser Anda tidak menyimpannya. Izinkan cookie untuk situs ini, lalu coba lagi.",
+                    "throttledFor": "Terlalu banyak sesi tamu dimulai dari koneksi Anda. Harap coba lagi dalam {minutes, plural, other {# menit}}, atau daftar untuk melanjutkan sekarang."
+                }
+            }
+        },
         "label": "Mulai",
         "title": "Selamat datang di Ever Works",
         "subtitle": "Buat dan terbitkan karya pertama Anda dalam hitungan menit.",
@@ -11141,6 +11163,7 @@
             "forbidden": "Dilarang: Anda tidak memiliki izin untuk melakukan tindakan ini.",
             "serverError": "Kesalahan server: {message}",
             "unexpected": "Terjadi kesalahan server tak terduga.",
+            "noAnswer": "Server tidak merespons. Coba lagi sebentar lagi.",
             "apiError": "Kesalahan API: {status} {statusText}",
             "loginFailed": "Gagal masuk",
             "registerFailed": "Gagal mendaftar",
