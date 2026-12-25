@@ -12,7 +12,7 @@ import {
 	type LocalApiReply,
 	type LocalApiRequest
 } from '@ever-works/plugin/testing';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { VercelApiService } from './vercel-api.service.js';
 
 const TOKEN = 'test-token';
@@ -74,6 +74,12 @@ function vercelApi(request: LocalApiRequest): LocalApiReply {
 describe('VercelApiService through the installed Vercel SDK', () => {
 	let api: LocalApi;
 	let outside: ReturnType<typeof refuseOutsideHosts>;
+
+	// The service loads the SDK on its first call. On a busy machine that alone can take longer than
+	// a test may, so it happens before the first test.
+	beforeAll(async () => {
+		await import('@vercel/sdk');
+	}, 60_000);
 
 	afterEach(async () => {
 		outside.restore();
