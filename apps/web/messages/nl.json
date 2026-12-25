@@ -15901,6 +15901,7 @@
             "noAnswerToChange": "De server reageerde niet. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
             "serverFailed": "Er is iets misgegaan op de server. Probeer het over een ogenblik opnieuw.",
             "serverFailedToChange": "Er is iets misgegaan op de server. Controleer of je wijziging er staat voordat je het opnieuw probeert.",
+            "outdatedPage": "De app is bijgewerkt terwijl deze pagina openstond. Kopieer wat je hebt getypt en laad de pagina daarna opnieuw om door te gaan.",
             "apiError": "API-fout: {status} {statusText}",
             "loginFailed": "Inloggen mislukt",
             "registerFailed": "Registreren mislukt",

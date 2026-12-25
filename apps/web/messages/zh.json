@@ -15901,6 +15901,7 @@
             "noAnswerToChange": "服务器没有响应。请先确认更改是否已生效，然后再重试。",
             "serverFailed": "服务器出了点问题。请稍后重试。",
             "serverFailedToChange": "服务器出了点问题。请先确认更改是否已生效，然后再重试。",
+            "outdatedPage": "此页面打开期间，应用已更新。请复制您输入的内容，然后刷新页面以继续。",
             "apiError": "API 错误：{status} {statusText}",
             "loginFailed": "登录失败",
             "registerFailed": "注册失败",

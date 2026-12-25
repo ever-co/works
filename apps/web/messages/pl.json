@@ -15901,6 +15901,7 @@
             "noAnswerToChange": "Serwer nie odpowiedział. Sprawdź, czy Twoja zmiana została zapisana, zanim spróbujesz ponownie.",
             "serverFailed": "Coś poszło nie tak na serwerze. Spróbuj ponownie za chwilę.",
             "serverFailedToChange": "Coś poszło nie tak na serwerze. Sprawdź, czy Twoja zmiana została zapisana, zanim spróbujesz ponownie.",
+            "outdatedPage": "Aplikacja została zaktualizowana, gdy ta strona była otwarta. Skopiuj wpisany tekst, a potem odśwież stronę, aby kontynuować.",
             "apiError": "Błąd API: {status} {statusText}",
             "loginFailed": "Nie udało się zalogować",
             "registerFailed": "Nie udało się zarejestrować",
