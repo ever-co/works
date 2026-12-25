@@ -2,6 +2,7 @@
 
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import { isEverHostedDeployment } from '@/lib/about-info';
+import { PAGE_IS_LEAVING } from '@/lib/utils/load-new-version';
 import { askTurnstile, type CaptchaAnswer } from './ask-turnstile';
 import { loadTurnstile } from './turnstile-script';
 
@@ -80,9 +81,13 @@ export function useTurnstile(sitekey: string = defaultSitekey()) {
         return question.answer;
     }, [sitekey]);
 
-    /** The token alone, empty when there is none: the server decides whether it needs one. */
+    /**
+     * The token alone, empty when there is none: the server decides whether it needs one. Never
+     * answers once the page was left or the question was asked again, so nothing is sent for it.
+     */
     const getToken = useCallback(async (): Promise<string> => {
-        const { token } = await solve();
+        const { token, failure } = await solve();
+        if (failure === 'cancelled') return PAGE_IS_LEAVING;
         return token;
     }, [solve]);
 

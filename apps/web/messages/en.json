@@ -1103,6 +1103,7 @@
                     "created": "Work \"{name}\" created",
                     "started": "Generation started",
                     "waiting": "Waiting for the generator to pick up the job…",
+                    "waitingLong": "The generator has not begun yet. You can leave this page: your Work keeps its place, and the generation begins without you.",
                     "unreachable": "Can't reach the server right now — still trying. Your Work keeps generating either way.",
                     "done": "Done — your Work is generated. Opening it now…",
                     "ready": "Done: your Work is generated.",

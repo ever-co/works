@@ -1095,6 +1095,7 @@
                     "created": "Work “{name}” gemaakt",
                     "started": "Generatie gestart",
                     "waiting": "Wachten tot de generator de job oppakt…",
+                    "waitingLong": "De generator is nog niet begonnen. Je kunt deze pagina verlaten: je Work houdt zijn plaats en de generatie begint ook zonder jou.",
                     "unreachable": "De server is op dit moment niet bereikbaar, we blijven het proberen. De generatie van je Work loopt hoe dan ook door.",
                     "done": "Klaar: je Work is gegenereerd. Het wordt nu geopend…",
                     "ready": "Klaar: je Work is gegenereerd.",

@@ -211,6 +211,48 @@ describe('consoleReducer — live generation status', () => {
         ]);
     });
 
+    it('says once that the visitor need not wait when the generator has not begun after a minute', () => {
+        const at = (seconds: number) => new Date(Date.parse(T0) + seconds * 1000).toISOString();
+        const poll = (state: ConsoleState, seconds: number) =>
+            consoleReducer(state, { type: 'status', status: status({}), at: at(seconds) });
+        const notes = (state: ConsoleState) =>
+            texts(state).filter((text) => text === t('lines.waitingLong')).length;
+
+        const early = poll(started(), 59);
+        const late = poll(early, 61);
+        const later = poll(late, 180);
+
+        expect([early, late, later].map(notes)).toEqual([0, 1, 1]);
+        expect(later.phase).toBe('generating');
+    });
+
+    it('does not call a generation late that is on a step or has written to its log', () => {
+        const late = '2026-11-21T10:05:00.000Z';
+        const onStep = consoleReducer(started(), {
+            type: 'status',
+            status: status({ step: 'search', stepName: 'Search', stepIndex: 0 }),
+            at: late,
+        });
+        const withLog = consoleReducer(started(), {
+            type: 'status',
+            status: status({
+                recentLogs: [
+                    {
+                        timestamp: T2,
+                        level: 'info',
+                        event: 'message',
+                        message: 'Reading',
+                        source: 'pipeline',
+                    },
+                ],
+            }),
+            at: late,
+        });
+
+        expect(texts(onStep)).not.toContain(t('lines.waitingLong'));
+        expect(texts(withLog)).not.toContain(t('lines.waitingLong'));
+    });
+
     it('streams the pipeline log without repeating entries it already shows', () => {
         const log = {
             timestamp: '2026-11-21T10:00:06.000Z',

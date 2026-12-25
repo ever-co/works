@@ -1095,6 +1095,7 @@
                     "created": "已创建 Work“{name}”",
                     "started": "生成已开始",
                     "waiting": "正在等待生成器接收作业…",
+                    "waitingLong": "生成器尚未开始。您可以离开此页面：您的 Work 会保留排队位置，生成会自动开始。",
                     "unreachable": "目前无法连接到服务器，仍在尝试。无论如何，您的 Work 都会继续生成。",
                     "done": "完成，您的 Work 已生成。正在打开…",
                     "ready": "完成，您的 Work 已生成。",
