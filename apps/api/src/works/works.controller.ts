@@ -757,9 +757,7 @@ export class WorksController {
             await this.generatorFormSchemaService.validateRequiredProvidersForPipeline(
                 providers?.pipeline,
                 providers,
-                {
-                    userId,
-                },
+                { userId },
             );
         } catch (error) {
             if (!(error instanceof BadRequestException)) {
