@@ -1020,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Atur sendiri penyiapannya ({count, plural, other {# langkah}})",
                 "close": "Tutup",
-                "intro": "Tinjau atau ubah sedikit prompt Anda, lalu mulai buat kontennya. Kami membuat Work dengan penyiapan di sebelah kiri dan menyusun kontennya, dan Anda dapat mengikuti setiap langkah di bawah."
+                "intro": "Tinjau atau ubah sedikit prompt Anda, lalu mulai buat kontennya. Kami membuat Work dengan penyiapan di sebelah kiri dan menyusun kontennya, dan Anda dapat mengikuti setiap langkah di bawah.",
+                "promptShortened": "Prompt Anda lebih dari 5.000 karakter, jadi bagian akhirnya terpotong.",
+                "filesLeft": "File yang Anda lampirkan tidak ikut terbawa. Tambahkan di Basis Pengetahuan Work Anda setelah Work dibuat."
             },
             "kinds": {
                 "website": "Situs web",

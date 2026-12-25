@@ -47,7 +47,12 @@ import {
     updateFirstRun,
     type FirstRun,
 } from './first-run-memory';
-import { newCorrelationId, readCorrelationId, readPromptHandoff } from './prompt-handoff';
+import {
+    newCorrelationId,
+    readCorrelationId,
+    readPromptHandoff,
+    withoutLinkLines,
+} from './prompt-handoff';
 import { useCatalogCardTexts } from './use-catalog-card-texts';
 import type { ResumedRun, StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
@@ -187,6 +192,7 @@ export function EverWorksOnboardingWizard({
     // sanitises and bounds it (control chars stripped, 5000-char cap — the same
     // limit the contract and QuickCreateWorkDto enforce).
     const promptHydratedRef = useRef(false);
+    const [promptNotes, setPromptNotes] = useState<readonly string[]>([]);
     const startQuickStart = flow.startQuickStart;
     useEffect(() => {
         if (!mounted || !open || promptHydratedRef.current) return;
@@ -201,11 +207,17 @@ export function EverWorksOnboardingWizard({
         if (accountId && !resumed) saveFirstRun({ accountId, prompt, kind, correlationId });
         if (!handoff) return;
 
-        // Strip what the hand-off consumed (prompt, corrId, type) so a reload
+        const notes = [
+            ...(handoff.shortened ? [t('quickStart.promptShortened')] : []),
+            ...(handoff.filesLeft ? [t('quickStart.filesLeft')] : []),
+        ];
+        setPromptNotes(notes);
+
+        // Strip what the hand-off consumed (prompt, corrId, type, repos, attachments) so a reload
         // doesn't re-trigger it and the prompt doesn't leak to analytics
         // referers. corrId was already read into `correlationId` above.
         window.history.replaceState({}, '', handoff.cleanedHref);
-    }, [accountId, correlationId, mounted, open, resumed, startQuickStart]);
+    }, [accountId, correlationId, mounted, open, resumed, startQuickStart, t]);
 
     // A started generation pins the wizard to its console: leaving the step
     // would drop the live view, and the Work exists now.
@@ -353,9 +365,10 @@ export function EverWorksOnboardingWizard({
             }),
         );
         updateFirstRun({ prompt, tried: true });
+        const subject = withoutLinkLines(prompt);
         const result = await askForWork({
-            slug: slugifyPrompt(prompt),
-            name: deriveNameFromPrompt(prompt),
+            slug: slugifyPrompt(subject),
+            name: deriveNameFromPrompt(subject),
             description: prompt.slice(0, 500),
             prompt,
             organization: false,
@@ -445,6 +458,7 @@ export function EverWorksOnboardingWizard({
                                         updateFirstRun({ prompt });
                                     }}
                                     intro={t('quickStart.intro')}
+                                    promptNotes={promptNotes}
                                     kindLabel={kindLabel}
                                     onQuickCreate={flow.state.prompt ? quickCreate : undefined}
                                     // Only the home-page hand-off opens the quick start, so

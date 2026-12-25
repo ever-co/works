@@ -1020,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Personalizza invece la configurazione ({count, plural, one {# passaggio} other {# passaggi}})",
                 "close": "Chiudi",
-                "intro": "Controlla o modifica il tuo prompt, poi avvia la generazione. Creiamo il Work con la configurazione a sinistra e ne generiamo i contenuti. Puoi seguire ogni passaggio qui sotto."
+                "intro": "Controlla o modifica il tuo prompt, poi avvia la generazione. Creiamo il Work con la configurazione a sinistra e ne generiamo i contenuti. Puoi seguire ogni passaggio qui sotto.",
+                "promptShortened": "Il tuo prompt superava i 5000 caratteri, quindi manca la parte finale.",
+                "filesLeft": "I file che hai allegato non sono stati trasferiti. Aggiungili nella Base di conoscenza del tuo Work quando sarà creato."
             },
             "kinds": {
                 "website": "Sito web",
