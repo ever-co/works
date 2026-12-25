@@ -592,7 +592,7 @@ export class OpenCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaProv
 		unsupported?: string;
 	}> {
 		const providerConfig = await execContext.aiFacade.getProviderConfig(facadeOptions);
-		if (providerConfig.fetch) {
+		if (providerConfig.fetch && !providerConfig.fetchIsOptional) {
 			// The OpenCode CLI dials `baseUrl` itself; a provider reachable only
 			// through the platform's transport (local AI on the owner's computers)
 			// cannot serve it. Say so instead of sending the CLI to a placeholder.

@@ -318,6 +318,28 @@
         }
     },
     "onboarding": {
+        "setup": {
+            "captcha": {
+                "ask": "请确认您是真人。确认后我们会立即继续。"
+            },
+            "guest": {
+                "starting": "正在准备您的工作区…",
+                "title": "让我们开始吧",
+                "retry": "重试",
+                "signUp": "注册",
+                "errors": {
+                    "throttled": "从您的网络启动的访客会话过多。请稍后重试，或注册以立即继续。",
+                    "captcha": "我们无法确认您是真人。请重试，或注册以继续。",
+                    "error": "无法启动访客会话。请注册以继续。",
+                    "unreachable": "我们目前无法连接到服务器。请稍后重试。",
+                    "blocked": "无法加载用于区分真人与机器人的检查。可能是广告拦截器或您的网络阻止了它。请为此页面关闭拦截器后重试，或注册。",
+                    "unsupported": "此浏览器无法运行用于区分真人与机器人的检查。请更新浏览器、换用其他浏览器，或注册。",
+                    "cookies": "请允许此网站使用 Cookie，然后重试。",
+                    "session": "您的访客会话已启动，但浏览器没有保存它。请允许此网站使用 Cookie，然后重试。",
+                    "throttledFor": "从您的网络启动的访客会话过多。请在 {minutes, plural, other {# 分钟}}后重试，或注册以立即继续。"
+                }
+            }
+        },
         "label": "开始使用",
         "title": "欢迎使用 Ever Works",
         "subtitle": "几分钟内构建并发布您的第一个作品。",
@@ -11141,6 +11163,7 @@
             "forbidden": "禁止：您没有权限执行此操作。",
             "serverError": "服务器错误：{message}",
             "unexpected": "发生了意外的服务器错误。",
+            "noAnswer": "服务器没有响应。请稍后重试。",
             "apiError": "API 错误：{status} {statusText}",
             "loginFailed": "登录失败",
             "registerFailed": "注册失败",

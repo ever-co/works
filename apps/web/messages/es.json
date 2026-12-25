@@ -318,6 +318,28 @@
         }
     },
     "onboarding": {
+        "setup": {
+            "captcha": {
+                "ask": "Confirma que eres una persona. Seguiremos en cuanto lo hagas."
+            },
+            "guest": {
+                "starting": "Preparando tu espacio de trabajo…",
+                "title": "Empecemos",
+                "retry": "Intentar de nuevo",
+                "signUp": "Regístrate",
+                "errors": {
+                    "throttled": "Se han iniciado demasiadas sesiones de invitado desde tu conexión. Inténtalo de nuevo más tarde o regístrate para continuar ahora.",
+                    "captcha": "No pudimos confirmar que eres una persona. Inténtalo de nuevo o regístrate para continuar.",
+                    "error": "No se pudo iniciar una sesión de invitado. Regístrate para continuar.",
+                    "unreachable": "Ahora mismo no podemos conectar con nuestro servidor. Inténtalo de nuevo en un momento.",
+                    "blocked": "No se pudo cargar la comprobación que distingue a las personas de los bots. Puede que la detenga un bloqueador de anuncios o tu red. Desactiva el bloqueador en esta página e inténtalo de nuevo, o regístrate.",
+                    "unsupported": "Este navegador no puede ejecutar la comprobación que distingue a las personas de los bots. Actualízalo, usa otro o regístrate.",
+                    "cookies": "Permite las cookies en este sitio e inténtalo de nuevo.",
+                    "session": "Tu sesión de invitado se inició, pero tu navegador no la conservó. Permite las cookies en este sitio e inténtalo de nuevo.",
+                    "throttledFor": "Se han iniciado demasiadas sesiones de invitado desde tu conexión. Inténtalo de nuevo en {minutes, plural, one {# minuto} other {# minutos}} o regístrate para continuar ahora."
+                }
+            }
+        },
         "label": "Primeros pasos",
         "title": "Bienvenido a Ever Works",
         "subtitle": "Crea y publica tu primer trabajo en minutos.",
@@ -11140,6 +11162,7 @@
             "forbidden": "Prohibido: No tienes permiso para realizar esta acción.",
             "serverError": "Error del servidor: {message}",
             "unexpected": "Ocurrió un error inesperado del servidor.",
+            "noAnswer": "El servidor no respondió. Inténtalo de nuevo en un momento.",
             "apiError": "Error de API: {status} {statusText}",
             "loginFailed": "Fallo al iniciar sesión",
             "registerFailed": "Fallo al registrarse",

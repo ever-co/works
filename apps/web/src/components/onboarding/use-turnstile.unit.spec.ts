@@ -1,99 +1,147 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { useTurnstile, TURNSTILE_SITEKEY } from './use-turnstile';
 
-/**
- * Guard for the options handed to `window.turnstile.render()`.
- *
- * The hook passed `size: 'invisible'`. Cloudflare accepts exactly `normal`,
- * `compact` and `flexible` there, so `render()` threw before a widget ever
- * existed:
- *
- *     Uncaught TurnstileError: [Cloudflare Turnstile] Invalid value for
- *     parameter "size", expected "compact", "flexible", or "normal",
- *     got "invisible".
- *
- * No widget meant no token, so `/onboarding` — the page the marketing site's
- * prompt hand-off lands on — showed "We couldn't verify your browser. Please
- * sign up to continue." for every anonymous visitor. Observed live on
- * app.ever.works.
- *
- * Invisibility is not a size: it comes from `appearance: 'execute'` +
- * `execution: 'execute'`, which the hook already sets, with the container
- * parked off-screen. So the option was invalid AND redundant.
- *
- * These tests assert the OPTIONS OBJECT rather than any rendered output,
- * because the defect lives entirely in the argument we hand to a third-party
- * script. A test that stubs `render()` as a no-op returning an id would pass
- * against the bug — the real Cloudflare script is what rejected it — so the
- * allowed-value list is pinned here explicitly.
- */
-
-/** The only values Cloudflare documents for `size`. */
-const CLOUDFLARE_ALLOWED_SIZES = ['normal', 'compact', 'flexible'];
-
-type RenderOptions = Record<string, unknown>;
-
-describe('useTurnstile — render options', () => {
-    let renderSpy: ReturnType<typeof vi.fn>;
+describe('useTurnstile: one token per question', () => {
+    const render = vi.fn();
+    const remove = vi.fn();
 
     beforeEach(() => {
-        renderSpy = vi.fn(() => 'widget-id-1');
-        (window as unknown as { turnstile?: unknown }).turnstile = {
-            render: renderSpy,
-            execute: vi.fn(),
-            reset: vi.fn(),
-            remove: vi.fn(),
-            getResponse: vi.fn(),
-        };
-
-        // The hook injects the Cloudflare script and waits for its load event
-        // before rendering. Resolve that immediately so the effect proceeds.
-        const realCreate = document.createElement.bind(document);
-        vi.spyOn(document, 'createElement').mockImplementation(((tag: string) => {
-            const el = realCreate(tag as 'div');
-            if (tag === 'script') {
-                queueMicrotask(() => el.dispatchEvent(new Event('load')));
-            }
-            return el;
-        }) as typeof document.createElement);
+        vi.clearAllMocks();
+        window.turnstile = { render, remove };
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
-        delete (window as unknown as { turnstile?: unknown }).turnstile;
-        document.getElementById('ew617-turnstile-container')?.remove();
+        delete window.turnstile;
     });
 
-    async function capturedOptions(): Promise<RenderOptions> {
-        renderHook(() => useTurnstile(TURNSTILE_SITEKEY));
-        await waitFor(() => expect(renderSpy).toHaveBeenCalled());
-        return renderSpy.mock.calls[0][1] as RenderOptions;
+    function useTurnstileInBox() {
+        const turnstile = useTurnstile(TURNSTILE_SITEKEY);
+        turnstile.box.hostRef.current ??= document.createElement('div');
+        return turnstile;
     }
 
-    it('never sends a size Cloudflare would reject', async () => {
-        const options = await capturedOptions();
+    it('asks in the box of the caller, with a widget of its own each time', async () => {
+        render.mockImplementation((_host, options) => {
+            options.callback(`token-${render.mock.calls.length}`);
+            return 'widget';
+        });
+        const { result } = renderHook(useTurnstileInBox);
 
-        // Control: the call really did carry options, so a passing assertion
-        // cannot be one that inspected nothing.
-        expect(Object.keys(options).length).toBeGreaterThan(0);
+        await expect(result.current.getToken()).resolves.toBe('token-1');
+        await expect(result.current.solve()).resolves.toEqual({ token: 'token-2' });
 
-        if ('size' in options && options.size !== undefined) {
-            expect(CLOUDFLARE_ALLOWED_SIZES).toContain(options.size);
-        }
-        expect(options.size).not.toBe('invisible');
-    });
-
-    it('gets its invisibility from appearance/execution, not from size', async () => {
-        const options = await capturedOptions();
-
-        expect(options.appearance).toBe('execute');
-        expect(options.execution).toBe('execute');
-    });
-
-    it('renders against the configured sitekey', async () => {
-        const options = await capturedOptions();
-
+        const [host, options] = render.mock.calls[0];
+        expect(host).toBe(result.current.box.hostRef.current);
         expect(options.sitekey).toBe(TURNSTILE_SITEKEY);
+    });
+
+    it('tells the box when the person has something to do', async () => {
+        render.mockReturnValue('widget');
+        const { result } = renderHook(useTurnstileInBox);
+        void result.current.getToken();
+        await waitFor(() => expect(render).toHaveBeenCalled());
+
+        act(() => render.mock.calls[0][1]['before-interactive-callback']());
+        expect(result.current.box.asking).toBe(true);
+
+        act(() => render.mock.calls[0][1].callback('token'));
+        expect(result.current.box.asking).toBe(false);
+    });
+
+    it('removes the widget when the page is left in the middle of it', async () => {
+        render.mockReturnValue('widget');
+        const { result, unmount } = renderHook(useTurnstileInBox);
+        void result.current.getToken();
+        await waitFor(() => expect(render).toHaveBeenCalled());
+
+        unmount();
+
+        expect(remove).toHaveBeenCalledWith('widget');
+    });
+
+    it('says that the script is blocked, and getToken stays an empty string then', async () => {
+        delete window.turnstile;
+        const { result } = renderHook(useTurnstileInBox);
+
+        const answer = result.current.solve();
+        const token = result.current.getToken();
+        document
+            .querySelector('script[src^="https://challenges.cloudflare.com/"]')
+            ?.dispatchEvent(new Event('error'));
+
+        await expect(answer).resolves.toEqual({ token: '', failure: 'blocked' });
+        await expect(token).resolves.toBe('');
+        await waitFor(() => expect(result.current.ready).toBe(true));
+    });
+});
+
+describe('useTurnstile: whose site key', () => {
+    const script = () =>
+        document.querySelector('script[src^="https://challenges.cloudflare.com/"]');
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        script()?.remove();
+    });
+
+    it.each([
+        'https://works.example.com',
+        'http://localhost:3000',
+        'https://ever.works.example.com',
+    ])('loads nothing from Cloudflare on %s, and makes nobody wait for it', async (origin) => {
+        vi.stubGlobal('location', new URL(origin));
+
+        const { result } = renderHook(() => useTurnstile());
+
+        await waitFor(() => expect(result.current.ready).toBe(true));
+        await expect(result.current.getToken()).resolves.toBe('');
+        expect(script()).toBeNull();
+    });
+
+    it.each(['https://ever.works', 'https://app.ever.works', 'https://demo.ever.works'])(
+        'loads the captcha on %s and is ready only once it did',
+        async (origin) => {
+            vi.stubGlobal('location', new URL(origin));
+
+            const { result } = renderHook(() => useTurnstile());
+
+            expect(script()).not.toBeNull();
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            expect(result.current.ready).toBe(false);
+
+            script()?.dispatchEvent(new Event('load'));
+            await waitFor(() => expect(result.current.ready).toBe(true));
+        },
+    );
+});
+
+describe('the site key of an installation', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+        delete window.turnstile;
+    });
+
+    async function sitekeyInUse(): Promise<string | undefined> {
+        const render = vi.fn((_host: HTMLElement, _options: { sitekey: string }) => 'widget');
+        window.turnstile = { render, remove: vi.fn() };
+        const { result, unmount } = renderHook(() => {
+            const turnstile = useTurnstile();
+            turnstile.box.hostRef.current ??= document.createElement('div');
+            return turnstile;
+        });
+        const answer = result.current.solve();
+        await act(async () => {});
+        const sitekey = render.mock.calls.at(0)?.[1].sitekey;
+        unmount();
+        await answer;
+        return sitekey;
+    }
+
+    it('is its own one, and none without it outside our own hosts', async () => {
+        expect(await sitekeyInUse()).toBeUndefined();
+
+        vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITEKEY', 'own-key');
+        expect(await sitekeyInUse()).toBe('own-key');
     });
 });
