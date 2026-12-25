@@ -387,20 +387,7 @@ export function EverWorksOnboardingWizard({
                 )}
 
                 <div className="grid grid-cols-1 gap-0 md:grid-cols-[260px_minmax(0,1fr)] min-h-[88dvh]">
-                    {quickStart ? (
-                        <QuickStartNav
-                            catalog={catalog}
-                            state={flow.state}
-                            stage={startedWork ? 'open' : runBusy ? 'generating' : 'generate'}
-                            fullStepCount={flow.steps.length}
-                            canCustomize={!runLocked}
-                            onCustomize={() => {
-                                forgetFirstRun();
-                                flow.customizeSetup();
-                            }}
-                            onClose={handleDismiss}
-                        />
-                    ) : (
+                    {quickStart ? null : (
                         <SideNav
                             steps={flow.steps}
                             activeIndex={stepIndex}
@@ -488,6 +475,21 @@ export function EverWorksOnboardingWizard({
                             />
                         )}
                     </section>
+
+                    {quickStart ? (
+                        <QuickStartNav
+                            catalog={catalog}
+                            state={flow.state}
+                            stage={startedWork ? 'open' : runBusy ? 'generating' : 'generate'}
+                            fullStepCount={flow.steps.length}
+                            canCustomize={!runLocked}
+                            onCustomize={() => {
+                                forgetFirstRun();
+                                flow.customizeSetup();
+                            }}
+                            onClose={handleDismiss}
+                        />
+                    ) : null}
                 </div>
             </DialogContent>
         </Dialog>
@@ -528,7 +530,8 @@ function resumedRunOf(run: FirstRun | null): ResumedRun | undefined {
 /**
  * The prompt-first quick start's side panel: a three-stage path instead of
  * the eleven wizard steps, the defaults the Work will be created with, and
- * the way into the full wizard.
+ * the way into the full wizard. It follows the step in the document, so a
+ * phone shows the running generation first; from `md` on it stands beside it.
  */
 function QuickStartNav({
     catalog,
@@ -572,7 +575,7 @@ function QuickStartNav({
     return (
         <aside
             data-testid="onboarding-quick-start"
-            className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-e border-border dark:border-border-dark"
+            className="relative flex flex-col bg-surface-secondary/50 dark:bg-surface-secondary-dark/60 border-t border-border dark:border-border-dark md:order-first md:border-t-0 md:border-e"
         >
             <div className="px-5 pt-8 pb-5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-white/5 px-2.5 py-1 rounded-full mb-3">
