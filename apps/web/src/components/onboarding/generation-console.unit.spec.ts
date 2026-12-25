@@ -240,11 +240,11 @@ describe('consoleReducer — live generation status', () => {
                     {
                         timestamp: T2,
                         level: 'info',
-                        event: 'log',
+                        event: 'message',
                         message: 'Reading',
-                        source: 'platform',
+                        source: 'pipeline',
                     },
-                ] as GenerateStatus['recentLogs'],
+                ],
             }),
             at: late,
         });
