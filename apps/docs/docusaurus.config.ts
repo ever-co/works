@@ -203,7 +203,7 @@ const config: Config = {
 						className: 'header-locale-link'
 					},
 					{
-						href: 'https://github.com/ever-works',
+						href: 'https://github.com/ever-co/works',
 						label: 'GitHub',
 						position: 'right',
 						className: 'header-github-link'
@@ -310,7 +310,7 @@ const config: Config = {
 			socialLinks: [
 				{
 					title: 'GitHub',
-					href: 'https://github.com/ever-works',
+					href: 'https://github.com/ever-co/works',
 					icon: 'github'
 				},
 				{
