@@ -413,7 +413,11 @@ describe('WorksController.quickCreateWork — a retry reuses the Work instead of
 
         const result = await (controller as any).quickCreateWork(auth, retryDto);
 
-        expect(result).toMatchObject({ status: 'pending', work: running });
+        expect(result).toEqual({
+            status: 'pending',
+            work: running,
+            generation: { historyId: '', message: 'Generation is already running' },
+        });
         expect(createWork).not.toHaveBeenCalled();
         expect(generateItems).not.toHaveBeenCalled();
         expect(funnel.emit).not.toHaveBeenCalled();
