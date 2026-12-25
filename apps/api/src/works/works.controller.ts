@@ -124,6 +124,11 @@ import { CommunityPrProcessorService } from '@ever-works/agent/community-pr';
 import { WorkRepository } from '@ever-works/agent/database';
 import { AuthService, CurrentUser, AuthSessionGuard } from '../auth';
 import { CaptchaVerifierService } from '../auth/services/captcha-verifier.service';
+import {
+    captchaRefusal,
+    captchaRefusalCode,
+    describeCaptchaRefusal,
+} from '../auth/services/captcha-refusal';
 import { MACHINE_PRINCIPAL_WORK_WRITABLE_FIELDS } from '@ever-works/contracts';
 import {
     MACHINE_REFUSED_WORK_DELETE_FIELDS,
@@ -159,6 +164,7 @@ function isQuickCreateRetryTarget(status: string | null | undefined): boolean {
 // EW-P2-4 — validates the works-list `kind` filter.
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
 import { trustedClientIp } from '../config/trust-proxy';
+import { ThrottleRefusal } from '../config/throttle-refusal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { GenerateWorkDetailDto } from './dto/generate-detail.dto';
 import { MarketplaceInstallClaimService } from './marketplace-install-claim.service';
@@ -499,6 +505,7 @@ export class WorksController {
 
     @Post('works/quick-create')
     @HttpCode(HttpStatus.ACCEPTED)
+    @ThrottleRefusal('too_many_requests')
     // EW-617 G4: one-call combined create-Work + start-generation for the
     // wizard's "Generate now" button. Throttled because each call kicks off
     // an AI pipeline + repo provisioning — same per-IP envelope as the
@@ -510,8 +517,17 @@ export class WorksController {
             'Creates a Work using onboarding defaults and immediately kicks off AI item generation in a single request. Returns the new work id + generation history id; the client polls /works/:id/generation-history for status.',
     })
     @ApiResponse({ status: 202, description: 'Work created and generation started' })
-    @ApiResponse({ status: 400, description: 'Invalid input data' })
+    @ApiResponse({
+        status: 400,
+        description:
+            'Invalid input data, or a refused captcha with `code` as on `POST /api/auth/anonymous`',
+    })
     @ApiResponse({ status: 409, description: 'Slug already taken' })
+    @ApiResponse({
+        status: 429,
+        description:
+            'Too many requests: `code` is `too_many_requests`, `retryAfterSeconds` (and the `Retry-After` header) says how long to wait',
+    })
     async quickCreateWork(
         @CurrentUser() auth: AuthenticatedUser,
         @Body() dto: QuickCreateWorkDto,
@@ -529,7 +545,11 @@ export class WorksController {
                 remoteIp: ipAddress,
             });
             if (!result.success) {
-                throw new BadRequestException('captcha verification failed');
+                const code = captchaRefusalCode(result.errorCodes);
+                this.logger.warn(
+                    `quick create refused: ${describeCaptchaRefusal(code, result)} user=${auth.userId}`,
+                );
+                throw captchaRefusal(code);
             }
         }
 
