@@ -240,6 +240,23 @@ describe('EverWorksOnboardingWizard on /onboarding after a reload or Back', () =
             expect(quickCreateWorkAction).toHaveBeenCalledTimes(1);
         });
 
+        it('waits for the Work when the server is still making it for an earlier request', async () => {
+            quickCreateWorkAction.mockReset().mockResolvedValue({
+                success: false,
+                error: 'This Work is being created right now.',
+                code: 'quick_create_running',
+            });
+            findStartedWorkAction.mockResolvedValueOnce(null).mockResolvedValue(WORK);
+            openPage();
+            await settle();
+            expect(screen.queryByTestId('onboarding-generate-error')).toBeNull();
+
+            await act(() => vi.advanceTimersByTimeAsync(6_500));
+
+            expect(await screen.findByTestId('onboarding-console-open-work')).toBeInTheDocument();
+            expect(quickCreateWorkAction).toHaveBeenCalledTimes(1);
+        });
+
         it('says so in the language of the page when there is no Work', async () => {
             findStartedWorkAction.mockResolvedValue(null);
             openPage();

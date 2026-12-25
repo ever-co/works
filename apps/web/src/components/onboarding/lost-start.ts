@@ -4,6 +4,9 @@ import type { StartedWork } from './generation-console';
 const ASK_AGAIN_MS = 3_000;
 const SHORTEST_SEARCH_MS = 10_000;
 
+/** Creating a Work takes up to this long. */
+export const LONGEST_CREATION_MS = 60_000;
+
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
