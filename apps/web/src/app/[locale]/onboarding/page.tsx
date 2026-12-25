@@ -105,6 +105,7 @@ export default async function OnboardingPage() {
             initialDeviceAuthStatuses={initialDeviceAuthStatuses}
             saveAccountStrip={saveAccountStrip}
             connectSuggestion={connectSuggestionOf(licenceSummary, user.id)}
+            accountId={user.id}
         />
     );
 }
