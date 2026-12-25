@@ -22,6 +22,7 @@ import type { AppSourceRelationSummary } from '@/lib/works/app-source-relation';
 import type { Agent } from '@/lib/api/agents';
 import { safeWebUrl } from '@/lib/utils/safe-link';
 import { workAccount } from '@/lib/works/work-account.shared';
+import { workSiteAddress } from '@/lib/works/work-site';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 
 interface WorkHeaderProps {
@@ -67,12 +68,13 @@ export function WorkHeader({
             ? t('status.generated')
             : t(`status.${statusStyle.labelKey}`);
     const comparisonSlug = getComparisonSlug(withoutWorkspacePrefix(pathname));
+    const siteAddress = workSiteAddress(work);
     // C-12: `work.website` is what a deployment plugin reported, so it is linked
     // only as an http(s) URL — on the comparison route and off it.
     const externalWebsiteUrl = safeWebUrl(
-        work.website && comparisonSlug
-            ? buildPublicComparisonUrl(work.website, comparisonSlug)
-            : work.website,
+        siteAddress && comparisonSlug
+            ? buildPublicComparisonUrl(siteAddress, comparisonSlug)
+            : siteAddress,
     );
 
     return (

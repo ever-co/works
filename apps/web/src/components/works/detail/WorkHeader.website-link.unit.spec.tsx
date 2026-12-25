@@ -64,6 +64,19 @@ describe('WorkHeader: the link to the published site', () => {
     ])('leads to the site itself on %s', (pathname) => {
         expect(websiteLink(pathname)).toBe(SITE);
     });
+
+    it('is not there while the first site is being built', () => {
+        const startedAt = new Date().toISOString();
+        const firstBuild = {
+            ...work,
+            appLauncher: { live: false },
+            currentHealth: { deployment: { readiness: 'pending' } },
+            lastRun: { deployment: { startedAt } },
+        } as unknown as Work;
+        render(<WorkHeader work={firstBuild} />);
+
+        expect(screen.queryByTestId('website-link')).toBeNull();
+    });
 });
 
 describe('WorkHeader: the organization of the Work', () => {
