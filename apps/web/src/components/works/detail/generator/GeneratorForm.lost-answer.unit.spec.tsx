@@ -202,6 +202,22 @@ describe('GeneratorForm: no answer to a start', () => {
         expect(screen.getByText('progress')).toBeTruthy();
     });
 
+    it('starts no second generation when the question about the first one fails', async () => {
+        generateItems.mockRejectedValueOnce(lostConnection());
+        getWorkForStatusRefresh.mockResolvedValueOnce(null);
+        getWorkForStatusRefresh.mockResolvedValue(ENDED);
+        openForm();
+        await typeAndStart();
+        await press('startGeneration');
+
+        expect(generateItems).toHaveBeenCalledTimes(1);
+        expect(screen.getByRole('alert').textContent).toBe('noAnswer');
+
+        await pass(3_000);
+        expect(screen.getByRole('alert').textContent).toBe('noAnswerToChange');
+        expect(generateItems).toHaveBeenCalledTimes(1);
+    });
+
     it('keeps the form when somebody else started before the first press', async () => {
         generateItems.mockResolvedValueOnce(IS_RUNNING);
         openForm();

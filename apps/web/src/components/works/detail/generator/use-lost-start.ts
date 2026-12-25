@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { useTranslations } from 'next-intl';
 import { getWorkForStatusRefresh } from '@/app/actions/dashboard/works';
 import { GenerateStatusType } from '@/lib/api/enums';
 import type { Work } from '@/lib/api/types-only';
@@ -20,8 +21,8 @@ interface LostStartHandlers {
 }
 
 /** When the newest generation of the Work started, running or finished. */
-function newestStartOf(work: Work | null): string | null {
-    return work?.lastRun?.generation?.startedAt ?? null;
+function newestStartOf(work: Work): string | null {
+    return work.lastRun?.generation?.startedAt ?? null;
 }
 
 /**
@@ -32,6 +33,7 @@ function newestStartOf(work: Work | null): string | null {
  * what the person typed would be gone.
  */
 export function useLostStart(work: Work, { onRunning, onEnded, onNoAnswer }: LostStartHandlers) {
+    const t = useTranslations('api.errors');
     const answerOf = useAnswerOf();
     const isLost = useRef(false);
     const newestStartBefore = useRef<string | null>(null);
@@ -58,7 +60,12 @@ export function useLostStart(work: Work, { onRunning, onEnded, onNoAnswer }: Los
             onNoAnswer(current.error);
             return false;
         }
-        if (current?.generateStatus?.status === GenerateStatusType.GENERATING) {
+        // The question itself failed, which says nothing about the start.
+        if (current === null) {
+            onNoAnswer(t('noAnswer'));
+            return false;
+        }
+        if (current.generateStatus?.status === GenerateStatusType.GENERATING) {
             settle(onRunning);
             return false;
         }
