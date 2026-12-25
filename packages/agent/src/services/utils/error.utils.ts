@@ -115,7 +115,11 @@ export function normalizeGeneratorError(error: any): string {
     // Before "not found", which would blame a missing model on the repository.
     const aiRefusal = aiRefusalMessage(lowerMessage);
     if (aiRefusal) {
-        return aiRefusal;
+        // The provider's own words name the model, or the page to add credits on.
+        const answer = redactCredentials(detailedMessage);
+        const isExplained = answer.includes(aiRefusal);
+        if (isExplained) return answer;
+        return `${aiRefusal} The AI provider said: ${answer}`;
     }
 
     if (lowerMessage.includes('not found')) {

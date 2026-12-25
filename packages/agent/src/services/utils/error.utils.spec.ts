@@ -46,6 +46,7 @@ describe('normalizeGeneratorError', () => {
         const message = normalizeGeneratorError(error);
 
         expect(message).toMatch(words);
+        expect(message.endsWith(answer)).toBe(true);
         expect(normalizeGeneratorError(message)).toBe(message);
     });
 
@@ -164,6 +165,8 @@ describe('normalizeGeneratorError', () => {
                     'Insufficient credits. Add more using https://openrouter.ai/settings/credits',
                 ),
             ),
-        ).toBe('Insufficient credits. Add more using https://openrouter.ai/settings/credits');
+        ).toMatch(
+            /: Insufficient credits\. Add more using https:\/\/openrouter\.ai\/settings\/credits$/,
+        );
     });
 });
