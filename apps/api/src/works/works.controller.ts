@@ -161,7 +161,13 @@ import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
 import { trustedClientIp } from '../config/trust-proxy';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { GenerateWorkDetailDto } from './dto/generate-detail.dto';
+import { nonSessionKbReviewState } from './kb-write-review';
 import { MarketplaceInstallClaimService } from './marketplace-install-claim.service';
+import {
+    StartFilesService,
+    type StartFilesAnswer,
+    type StartFilesOutcome,
+} from './start-files.service';
 import { GenerateManualComparisonDto } from './dto/generate-manual-comparison.dto';
 import { CACHE_MANAGER, Cache, CacheEntryRepository } from '@ever-works/agent/cache';
 import { UpdateWorkScheduleDto, UpdateSourceValidationDto } from '@ever-works/agent/dto';
@@ -298,6 +304,8 @@ export class WorksController {
         @Optional() private readonly sourceRefresh?: WorkSourceRepositoryRefreshService,
         // Appended LAST and optional for the same reason: absent, the relations fill route answers 503.
         @Optional() private readonly relationsFill?: ItemRelationsFillService,
+        // Appended LAST and optional for the same reason: absent, a start leaves its files.
+        @Optional() private readonly startFiles?: StartFilesService,
     ) {}
 
     private async invalidateWorkCaches(workId: string): Promise<void> {
@@ -520,6 +528,7 @@ export class WorksController {
         status: 'pending';
         work: { id: string; slug: string; name: string };
         generation: { historyId: string; message: string };
+        files?: StartFilesAnswer;
     }> {
         // EW-617 G7: captcha gate. No-ops in dev when CAPTCHA_PROVIDER is unset.
         if (this.captchaVerifier.isEnabled()) {
@@ -588,6 +597,10 @@ export class WorksController {
             generatorDto.providers = selection.providers;
             generatorDto.pluginConfig = selection.pluginConfig;
         }
+        const files = await this.addStartFiles(work.id, auth, dto.filesNote);
+        if (files) {
+            generatorDto._knowledgeDocumentIds = files.documentIds;
+        }
         const generation = await this.workGenerationService.generateItems(
             work.id,
             generatorDto,
@@ -602,7 +615,18 @@ export class WorksController {
                 historyId: generation.historyId ?? '',
                 message: generation.message ?? 'Generation started',
             },
+            ...(files ? { files: files.answer } : {}),
         };
+    }
+
+    private async addStartFiles(
+        workId: string,
+        auth: AuthenticatedUser,
+        filesNote: string | undefined,
+    ): Promise<StartFilesOutcome | undefined> {
+        if (!this.startFiles || !filesNote) return undefined;
+        const target = { workId, userId: auth.userId, ...nonSessionKbReviewState(auth) };
+        return this.startFiles.addTo(target, filesNote);
     }
 
     /**
