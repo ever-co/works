@@ -146,6 +146,18 @@ import { GenerateStatusType, type FillItemRelationsResponseDto } from '@ever-wor
  */
 const QUICK_CREATE_PROVIDER_GATE_MESSAGE = 'One or more selected providers are not available.';
 
+/** A second request of a quick create whose Work is still being made. */
+const QUICK_CREATE_RUNNING_CODE = 'quick_create_running';
+
+/** The lock is renewed while the start runs. A server that stopped holds it no longer than this. */
+const QUICK_CREATE_LOCK_MS = 90_000;
+
+interface QuickCreateAnswer {
+    status: 'pending';
+    work: { id: string; slug: string; name: string };
+    generation: { historyId: string; message: string };
+}
+
 /**
  * Whether a quick-create retry of the same funnel may reuse an earlier Work
  * with this generation status: one whose generation never started (no status),
@@ -178,7 +190,12 @@ import { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { GenerateWorkDetailDto } from './dto/generate-detail.dto';
 import { MarketplaceInstallClaimService } from './marketplace-install-claim.service';
 import { GenerateManualComparisonDto } from './dto/generate-manual-comparison.dto';
-import { CACHE_MANAGER, Cache, CacheEntryRepository } from '@ever-works/agent/cache';
+import {
+    CACHE_MANAGER,
+    Cache,
+    CacheEntryRepository,
+    DistributedTaskLockService,
+} from '@ever-works/agent/cache';
 import { UpdateWorkScheduleDto, UpdateSourceValidationDto } from '@ever-works/agent/dto';
 import { WorkScheduleStatus } from '@ever-works/agent/entities';
 import { SubscriptionService } from '@ever-works/agent/subscriptions';
@@ -313,6 +330,8 @@ export class WorksController {
         @Optional() private readonly sourceRefresh?: WorkSourceRepositoryRefreshService,
         // Appended LAST and optional for the same reason: absent, the relations fill route answers 503.
         @Optional() private readonly relationsFill?: ItemRelationsFillService,
+        // Appended LAST and optional for the same reason: absent, a start does not wait for another.
+        @Optional() private readonly startLocks?: DistributedTaskLockService,
     ) {}
 
     private async invalidateWorkCaches(workId: string): Promise<void> {
@@ -526,16 +545,16 @@ export class WorksController {
     })
     @ApiResponse({ status: 202, description: 'Work created and generation started' })
     @ApiResponse({ status: 400, description: 'Invalid input data' })
-    @ApiResponse({ status: 409, description: 'Slug already taken' })
+    @ApiResponse({
+        status: 409,
+        description:
+            'Slug already taken, or `code: "quick_create_running"`: a start with this `correlationId` is creating its Work right now',
+    })
     async quickCreateWork(
         @CurrentUser() auth: AuthenticatedUser,
         @Body() dto: QuickCreateWorkDto,
         @Req() req?: { ip?: string; headers?: Record<string, string | string[] | undefined> },
-    ): Promise<{
-        status: 'pending';
-        work: { id: string; slug: string; name: string };
-        generation: { historyId: string; message: string };
-    }> {
+    ): Promise<QuickCreateAnswer> {
         // EW-617 G7: captcha gate. No-ops in dev when CAPTCHA_PROVIDER is unset.
         if (this.captchaVerifier.isEnabled()) {
             const ipAddress = trustedClientIp(req ?? {});
@@ -562,6 +581,40 @@ export class WorksController {
             await this.assertQuickCreateRequiredProviders(gateSelection.providers, user.id);
         }
 
+        return this.quickCreateInItsTurn(dto, user);
+    }
+
+    /**
+     * Creating a Work takes up to a minute, and only then can a repeated start find it. A second
+     * request of the same start (a reload, another tab) is therefore refused until the first is
+     * through, instead of creating a second Work and a second repository.
+     */
+    private async quickCreateInItsTurn(
+        dto: QuickCreateWorkDto,
+        user: User,
+    ): Promise<QuickCreateAnswer> {
+        const start = () => this.startQuickCreate(dto, user);
+        if (!dto.correlationId || !this.startLocks) return start();
+
+        const { result } = await this.startLocks.runExclusive(
+            `quick-create:${user.id}:${dto.correlationId}`,
+            start,
+            { ttlMs: QUICK_CREATE_LOCK_MS },
+        );
+        if (!result) {
+            throw new ConflictException({
+                status: 'error',
+                code: QUICK_CREATE_RUNNING_CODE,
+                message: 'This Work is being created right now.',
+            });
+        }
+        return result;
+    }
+
+    private async startQuickCreate(
+        dto: QuickCreateWorkDto,
+        user: User,
+    ): Promise<QuickCreateAnswer> {
         // 0b. A retry of the same funnel — another "Generate now" click after a
         //    start was refused or a run failed — reuses the Work that funnel
         //    already created. Every click sends a fresh slug, so creating again
