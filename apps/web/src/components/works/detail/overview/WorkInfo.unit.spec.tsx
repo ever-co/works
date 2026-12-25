@@ -30,6 +30,26 @@ describe('WorkInfo: a long label', () => {
     });
 });
 
+describe('WorkInfo: the link to the published site', () => {
+    const published = { ...WORK, website: 'https://gardens.example.com' };
+
+    it('leads to the site', () => {
+        render(<WorkInfo work={published} config={null} />);
+        expect(screen.getByText('viewSite')).toHaveAttribute('href', published.website);
+    });
+
+    it('is not there while the first site is being built', () => {
+        const firstBuild = {
+            ...published,
+            appLauncher: { live: false },
+            currentHealth: { deployment: { readiness: 'pending' } },
+            lastRun: { deployment: { startedAt: new Date().toISOString() } },
+        } as unknown as Work;
+        render(<WorkInfo work={firstBuild} config={null} />);
+        expect(screen.queryByText('viewSite')).toBeNull();
+    });
+});
+
 describe('WorkInfo: the organization', () => {
     it('names the account of the Work when its data was imported from another one', () => {
         const imported = {

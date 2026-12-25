@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { pageIntervalRefresh } from '@/lib/utils';
 import { refreshWhenServerAnswers } from '@/lib/utils/refresh-when-server-answers';
+import { workSiteAddress } from '@/lib/works/work-site';
 import { TeamSelectionDialog, type DeployTeam } from './TeamSelectionDialog';
 import { DeployConfigDialog, type DeployConfigData } from './DeployConfigDialog';
 import { updateWebsiteSettings } from '@/app/actions/dashboard/works';
@@ -192,7 +193,8 @@ export function DeployForm({
 
     // Security: only expose the deployed-website link for http(s) URLs; rejects
     // javascript:/data: payloads (and non-string values) from the stored value.
-    const safeWebsite = safeExternalUrl(work.website);
+    const siteAddress = workSiteAddress(work);
+    const safeWebsite = safeExternalUrl(siteAddress);
 
     return (
         <div className="space-y-6">
@@ -233,7 +235,7 @@ export function DeployForm({
                             {t('form.deployment.description')}
                         </p>
 
-                        {work.website && (
+                        {siteAddress && (
                             <div className="mb-4 p-4 rounded-lg bg-success/10 border border-success/20">
                                 {work.deploymentState === 'READY' && (
                                     <p className="text-sm text-success mb-2">
