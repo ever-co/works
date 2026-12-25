@@ -14,6 +14,7 @@ import {
     handoffOf,
     markGuestStart,
 } from '@/lib/anonymous/guest-start-mark';
+import { loadNewVersion, PAGE_IS_LEAVING } from '@/lib/utils/load-new-version';
 
 type Phase = 'starting' | 'error';
 
@@ -52,7 +53,9 @@ async function askForGuestSession(
 ): ReturnType<typeof startAnonymousOnboarding> {
     try {
         return await startAnonymousOnboarding(input);
-    } catch {
+    } catch (error) {
+        // The prompt is still in the address, so the new page starts with it.
+        if (loadNewVersion(error)) return PAGE_IS_LEAVING;
         return { success: false, reason: 'unreachable' };
     }
 }
