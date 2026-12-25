@@ -59,7 +59,7 @@ function accepted(label: string): (data: unknown) => void {
         if (value.operationId)
             console.log(
                 chalk.gray(
-                    `Running as job ${value.operationId}; watch it with: ever-works fleet virtual list`,
+                    `Running as job ${value.operationId}; watch it with: works fleet virtual list`,
                 ),
             );
     };

@@ -22,11 +22,11 @@ apps/cli/src/commands/auth/
   ever-id-device.service.ts   # Ever ID sign-in with a code (--ever-id)
 ```
 
-Running `ever-works auth` without a subcommand prints the group's help and exits with code `1`.
+Running `works auth` without a subcommand prints the group's help and exits with code `1`.
 
 ## Commands
 
-### `ever-works auth login`
+### `works auth login`
 
 Authenticate with the Ever Works API. Defaults to the browser flow; use `--manual` for direct token entry or `--ever-id` for the Ever ID code flow.
 
@@ -68,13 +68,13 @@ This is the OAuth 2.0 device authorization grant, run against Ever ID with the C
 
 The terminal shows only the verification address and the code: the device code, the Ever ID access token and the session are never printed. Every failure prints one line and exits with code `1`, for example `The code expired. Run the command again.`, `Sign-in was declined at Ever ID. Run the command again to retry.`, or `Connect Ever ID to your Ever Works account in Settings → Security first.` An `--api-url` that uses `http:` is refused unless its host is `localhost`, `127.x.x.x` or `[::1]`, and the same rule applies to the Ever ID addresses the API returns (issuer, device and token endpoints, verification page). See [Ever ID](../features/ever-id.md).
 
-### `ever-works auth logout`
+### `works auth logout`
 
 Remove stored credentials: deletes `~/.ever-works/.credentials.json` and prints `Successfully logged out from <email>!`. When there is no session, it prints `No active session found.`
 
-### `ever-works auth status`
+### `works auth status`
 
-When no valid credentials are stored, prints `Not authenticated.` with a hint to run `ever-works auth login`, and exits with code `0`.
+When no valid credentials are stored, prints `Not authenticated.` with a hint to run `works auth login`, and exits with code `0`.
 
 Otherwise it displays:
 
@@ -84,7 +84,7 @@ Otherwise it displays:
 - Token expiry (days, hours, or minutes remaining), when the token carries one
 - A live check of the token against the API (`GET /api/auth/profile/fresh`)
 
-The live check prints `Token is valid`, and updates the stored email when the profile has a different one. A network or server error prints `Token verification failed`. When the API refuses the token with `401`, the HTTP client prints `Authentication failed. Please login again with "ever-works auth login".` and the command exits with code `1`.
+The live check prints `Token is valid`, and updates the stored email when the profile has a different one. A network or server error prints `Token verification failed`. When the API refuses the token with `401`, the HTTP client prints `Authentication failed. Please login again with "works auth login".` and the command exits with code `1`.
 
 If the stored token is a JWT that has expired, or the file is malformed, the credentials file is removed before any of this, and the command reports `Not authenticated.`
 
@@ -118,7 +118,7 @@ interface Credentials {
 | `createWithExpiry()`   | Build credentials, with the claims of a JWT token          |
 | `getTokenExpiryInfo()` | Remaining time, when the token says it                     |
 
-`requireAuth()` prints `Not authenticated. Please run "ever-works auth login" first.` and exits with code `1` when `get()` returns nothing. Every command that talks to the API with your session calls it first. The commands that need no session are `auth login`, `auth logout`, `auth status`, `work register` (it uses a GitHub token), `fleet tools` (it reads a catalogue built into the CLI) and `completion`.
+`requireAuth()` prints `Not authenticated. Please run "works auth login" first.` and exits with code `1` when `get()` returns nothing. Every command that talks to the API with your session calls it first. The commands that need no session are `auth login`, `auth logout`, `auth status`, `work register` (it uses a GitHub token), `fleet tools` (it reads a catalogue built into the CLI) and `completion`.
 
 ### Validation on Load
 

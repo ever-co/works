@@ -8,6 +8,7 @@ import { pluginsCommand } from './commands/plugins';
 import { registerKbCommands } from './commands/kb';
 import { fleetCommand } from './commands/fleet';
 import { completionCommand } from './commands/fleet/completion';
+import { PROGRAM_NAME } from './utils/program-names';
 import { runProgram } from './utils/run-program';
 
 // Load environment variables
@@ -18,9 +19,10 @@ const packageJson = JSON.parse(
 );
 
 program
-    .name('ever-works')
+    .name(PROGRAM_NAME)
     .description('Ever Works CLI - Open Work Builder Platform')
-    .version(packageJson.version);
+    .version(packageJson.version)
+    .addHelpText('after', '\n`ever-works ...` does the same.');
 
 // commands
 program.addCommand(authCommand);

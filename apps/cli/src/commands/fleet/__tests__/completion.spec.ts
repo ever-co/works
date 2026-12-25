@@ -50,4 +50,17 @@ describe('completion', () => {
             "complete -c ever-works -n '__fish_seen_subcommand_from action' -l 'yes'",
         );
     });
+
+    it('completes the other names of the program too', () => {
+        const tree = { ...completionTree(program()), name: 'works' };
+        expect(completionScript('bash', tree, ['ever-works'])).toContain(
+            'complete -F __works_complete works ever-works',
+        );
+        expect(completionScript('zsh', tree, ['ever-works'])).toMatch(
+            /^#compdef works ever-works\n/,
+        );
+        expect(completionScript('fish', tree, ['ever-works'])).toContain(
+            'complete -c ever-works -w works\n',
+        );
+    });
 });
