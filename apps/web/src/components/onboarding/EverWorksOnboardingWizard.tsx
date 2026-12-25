@@ -52,6 +52,9 @@ import { useCatalogCardTexts } from './use-catalog-card-texts';
 import type { ResumedRun, StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { useAnonymousAccount } from '@/lib/anonymous/anonymous-account-context';
+import { loadNewVersion, PAGE_IS_LEAVING } from '@/lib/utils/load-new-version';
+import type { quickCreateWorkAction } from '@/app/actions/works/quick-create';
+import { fetchWorkStatusFromApi, type FetchWorkStatus } from './use-generation-console';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
 
 export interface EverWorksOnboardingWizardProps {
@@ -293,6 +296,28 @@ export function EverWorksOnboardingWizard({
         }
     };
 
+    /** Sends the start. A page older than the server is loaded again and then starts by itself. */
+    const askForWork = async (input: Parameters<typeof quickCreateWorkAction>[0]) => {
+        try {
+            const actions = await import('@/app/actions/works/quick-create');
+            return await actions.quickCreateWorkAction(input);
+        } catch (error) {
+            if (!accountId || !loadNewVersion(error)) throw error;
+            saveFirstRun({ accountId, prompt: input.prompt, kind: handoffKind, correlationId });
+            return PAGE_IS_LEAVING;
+        }
+    };
+
+    /** The console of the standalone page goes on in the new version: the tab remembers its Work. */
+    const fetchWorkStatus: FetchWorkStatus = async (workId) => {
+        try {
+            return await fetchWorkStatusFromApi(workId);
+        } catch (error) {
+            if (!accountId || !loadNewVersion(error)) throw error;
+            return PAGE_IS_LEAVING;
+        }
+    };
+
     // EW-617 G4: anonymous + claimed users alike can one-click finish. The
     // endpoint reads provider defaults from onboarding state.
     const quickCreate = async (prompt: string): Promise<QuickCreateStarted> => {
@@ -315,8 +340,7 @@ export function EverWorksOnboardingWizard({
             }),
         );
         updateFirstRun({ prompt, tried: true });
-        const { quickCreateWorkAction } = await import('@/app/actions/works/quick-create');
-        const result = await quickCreateWorkAction({
+        const result = await askForWork({
             slug: slugifyPrompt(prompt),
             name: deriveNameFromPrompt(prompt),
             description: prompt.slice(0, 500),
@@ -417,6 +441,7 @@ export function EverWorksOnboardingWizard({
                                     // starts what was already asked for.
                                     autoStart={turnstile.ready && !resumed?.tried}
                                     resumed={resumedRunOf(resumed)}
+                                    fetchWorkStatus={fetchWorkStatus}
                                     {...runHandlers}
                                 />
                             ) : (
