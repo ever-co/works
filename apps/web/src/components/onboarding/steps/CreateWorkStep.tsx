@@ -8,7 +8,12 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { readableErrorMessage } from '@/lib/readable-error-message';
 import { GenerationConsole } from '../GenerationConsole';
-import { workLandingHref, type ConsolePhase, type StartedWork } from '../generation-console';
+import {
+    workLandingHref,
+    type ConsolePhase,
+    type ResumedRun,
+    type StartedWork,
+} from '../generation-console';
 import {
     fetchWorkStatusFromApi,
     useGenerationConsole,
@@ -56,6 +61,8 @@ export interface CreateWorkStepProps {
     readonly onBusyChange?: (busy: boolean) => void;
     /** The Work exists and its generation has started. */
     readonly onGenerationStarted?: (work: StartedWork) => void;
+    /** The Work is not there any more, so there is nothing to come back to. */
+    readonly onWorkMissing?: () => void;
     /**
      * "Open your Work" — pressed, or by itself once the generation finishes.
      * `href` is where to land: the Generator tab while it runs (live progress),
@@ -70,6 +77,8 @@ export interface CreateWorkStepProps {
      * "Try again" as a pressed one.
      */
     readonly autoStart?: boolean;
+    /** The run that was going on before a reload or Back: the console goes on with its Work. */
+    readonly resumed?: ResumedRun;
     /** Status source for the console; defaults to the one the Work page polls. */
     readonly fetchWorkStatus?: FetchWorkStatus;
     readonly pollIntervalMs?: number;
@@ -106,8 +115,10 @@ export function CreateWorkStep({
     kindLabel,
     onBusyChange,
     onGenerationStarted,
+    onWorkMissing,
     onOpenWork,
     autoStart = false,
+    resumed,
     fetchWorkStatus = fetchWorkStatusFromApi,
     pollIntervalMs,
 }: CreateWorkStepProps) {
@@ -125,7 +136,7 @@ export function CreateWorkStep({
     const [hasPrompt] = useState(() => trimmedPrompt.length > 0 && Boolean(onQuickCreate));
     const [editablePrompt, setEditablePrompt] = useState(trimmedPrompt);
     const [submitting, setSubmitting] = useState(false);
-    const run = useGenerationConsole({ fetchStatus: fetchWorkStatus, pollIntervalMs });
+    const run = useGenerationConsole({ fetchStatus: fetchWorkStatus, pollIntervalMs, resumed });
     const { phase, work } = run.state;
 
     const editable = phase === 'idle' || phase === 'start-failed';
@@ -136,16 +147,21 @@ export function CreateWorkStep({
     };
 
     // Land on the Work by itself once its content is generated — once.
-    const autoOpenedRef = useRef(false);
+    const autoOpenedRef = useRef(Boolean(resumed?.opened));
     useEffect(() => {
         if (phase !== 'generated' || !work || autoOpenedRef.current) return;
         autoOpenedRef.current = true;
         onOpenWork?.(work, workLandingHref(work.id, 'generated'));
     }, [phase, work, onOpenWork]);
 
+    const isWorkMissing = run.state.stopReason === 'not-found';
+    useEffect(() => {
+        if (isWorkMissing) onWorkMissing?.();
+    }, [isWorkMissing, onWorkMissing]);
+
     // Any start, pressed or automatic, uses up the automatic one: it never
     // fires after "Generate now", and never twice (re-renders, Strict Mode).
-    const startAttemptedRef = useRef(false);
+    const startAttemptedRef = useRef(Boolean(resumed));
 
     const handleQuickCreate = async () => {
         const value = editablePrompt.trim();
@@ -204,6 +220,7 @@ export function CreateWorkStep({
     };
 
     const headingKey = hasPrompt ? HEADING_KEYS[phase] : 'first';
+    const opensByItself = phase !== 'generated' || !resumed?.opened;
 
     return (
         <div className="space-y-5 max-w-2xl">
@@ -220,7 +237,11 @@ export function CreateWorkStep({
                         {t(`headings.${headingKey}`)}
                     </h3>
                     <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
-                        {!hasPrompt ? t('first') : editable ? (intro ?? t('review')) : t(phase)}
+                        {!hasPrompt
+                            ? t('first')
+                            : editable
+                              ? (intro ?? t('review'))
+                              : t(opensByItself ? phase : 'ready')}
                     </p>
                     {hasPrompt ? (
                         <div className="mt-3">

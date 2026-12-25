@@ -1046,6 +1046,7 @@
                 "starting": "Je Work en de bijbehorende repository worden gemaakt, daarna start de generatie. Volg de voortgang hieronder.",
                 "generating": "Je Work bestaat en de content wordt gegenereerd. Volg de voortgang hieronder of open het Work. De generatie loopt in beide gevallen door.",
                 "generated": "Alles is klaar. Je Work wordt geopend…",
+                "ready": "Alles is klaar. Open je Work hieronder.",
                 "failed": "Je Work bestaat, maar de generatie is gestopt. In het log hieronder zie je waar.",
                 "cancelled": "De generatie is geannuleerd.",
                 "lost": "Deze pagina volgt de generatie niet meer. De toelichting hieronder zegt waarom en wat je kunt doen.",
@@ -1096,6 +1097,7 @@
                     "waiting": "Wachten tot de generator de job oppakt…",
                     "unreachable": "De server is op dit moment niet bereikbaar, we blijven het proberen. De generatie van je Work loopt hoe dan ook door.",
                     "done": "Klaar: je Work is gegenereerd. Het wordt nu geopend…",
+                    "ready": "Klaar: je Work is gegenereerd.",
                     "failed": "Generatie mislukt: {error}",
                     "cancelled": "De generatie is geannuleerd."
                 },

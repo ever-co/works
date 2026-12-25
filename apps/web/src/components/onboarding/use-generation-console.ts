@@ -9,6 +9,8 @@ import {
     isTerminalPhase,
     MAX_FAILED_POLLS,
     nextPollDelay,
+    resumedConsoleState,
+    type ResumedRun,
     type WorkStatusResult,
 } from './generation-console';
 
@@ -34,6 +36,8 @@ export interface UseGenerationConsoleOptions {
     readonly fetchStatus: FetchWorkStatus;
     /** The Work page polls every 5 s; the console is the only thing on screen, so 3 s. */
     readonly pollIntervalMs?: number;
+    /** Read once, on the first render. */
+    readonly resumed?: ResumedRun;
 }
 
 const FINAL_STATUSES: ReadonlySet<string> = new Set([
@@ -53,10 +57,14 @@ function nowIso(): string {
 export function useGenerationConsole({
     fetchStatus,
     pollIntervalMs = 3_000,
+    resumed,
 }: UseGenerationConsoleOptions) {
     const t = useTranslations('onboarding.setup.console');
     const reducer = useMemo(() => createConsoleReducer(t), [t]);
-    const [state, dispatch] = useReducer(reducer, INITIAL_CONSOLE_STATE);
+    const [state, dispatch] = useReducer(reducer, undefined, () => {
+        if (!resumed) return INITIAL_CONSOLE_STATE;
+        return resumedConsoleState(resumed, nowIso(), t);
+    });
 
     // Always call the latest fetcher without restarting the poll when a parent
     // passes a new function identity.
