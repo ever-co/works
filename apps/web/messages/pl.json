@@ -1020,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Skonfiguruj ręcznie ({count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}})",
                 "close": "Zamknij",
-                "intro": "Przejrzyj lub popraw prompt, a potem uruchom generowanie. Utworzymy Work z ustawieniami widocznymi po lewej i jego treść, a Ty możesz śledzić każdy krok poniżej."
+                "intro": "Przejrzyj lub popraw prompt, a potem uruchom generowanie. Utworzymy Work z ustawieniami widocznymi po lewej i jego treść, a Ty możesz śledzić każdy krok poniżej.",
+                "promptShortened": "Twój prompt miał ponad 5000 znaków, dlatego brakuje jego końca.",
+                "filesLeft": "Załączone pliki nie zostały przeniesione. Dodaj je w Bazie wiedzy swojego Work, gdy już powstanie."
             },
             "kinds": {
                 "website": "Strona internetowa",

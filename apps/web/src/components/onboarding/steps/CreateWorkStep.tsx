@@ -55,6 +55,8 @@ export interface CreateWorkStepProps {
     readonly desktopChoice?: OnboardingDesktopChoice;
     /** Replaces the description under "Ready to generate" (the quick start has no "wizard choices"). */
     readonly intro?: string;
+    /** What did not come along with the prompt, shown under it. */
+    readonly promptNotes?: readonly string[];
     /** The Work kind the visitor picked on the home page, as a label ("Directory website"). */
     readonly kindLabel?: string;
     /** `true` when "Generate now" is pressed, `false` when that start is refused. */
@@ -112,6 +114,7 @@ export function CreateWorkStep({
     onPromptChange,
     desktopChoice,
     intro,
+    promptNotes,
     kindLabel,
     onBusyChange,
     onGenerationStarted,
@@ -272,6 +275,15 @@ export function CreateWorkStep({
                                 maxLength={5000}
                                 className="w-full resize-y rounded-lg border border-card-border bg-white px-4 py-3 text-sm text-text outline-none transition-colors duration-200 placeholder-text-muted hover:border-border-secondary focus:border-primary focus:ring-2 focus:ring-primary/20 read-only:opacity-70 dark:border-white/9 dark:bg-card-primary-dark dark:text-text-dark dark:placeholder-text-muted-dark dark:hover:border-border-secondary-dark dark:focus:border-white/9"
                             />
+                            {promptNotes?.map((note) => (
+                                <p
+                                    key={note}
+                                    data-testid="onboarding-prompt-note"
+                                    className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
+                                    {note}
+                                </p>
+                            ))}
                         </div>
                     ) : null}
                 </div>

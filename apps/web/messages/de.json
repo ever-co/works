@@ -1020,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Stattdessen Einrichtung anpassen ({count, plural, one {# Schritt} other {# Schritte}})",
                 "close": "Schließen",
-                "intro": "Prüfen Sie Ihren Prompt oder passen Sie ihn an, und starten Sie dann die Generierung. Wir erstellen das Work mit den Einstellungen links und generieren seine Inhalte. Unten können Sie jeden Schritt verfolgen."
+                "intro": "Prüfen Sie Ihren Prompt oder passen Sie ihn an, und starten Sie dann die Generierung. Wir erstellen das Work mit den Einstellungen links und generieren seine Inhalte. Unten können Sie jeden Schritt verfolgen.",
+                "promptShortened": "Ihr Prompt war länger als 5000 Zeichen, daher fehlt sein Ende.",
+                "filesLeft": "Ihre angehängten Dateien wurden nicht übernommen. Fügen Sie sie in der Wissensdatenbank Ihres Works hinzu, sobald es erstellt ist."
             },
             "kinds": {
                 "website": "Website",

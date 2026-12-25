@@ -1020,7 +1020,9 @@
                 "hosting": "Hospedagem",
                 "customize": "Personalizar a configuração ({count, plural, one {# passo} other {# passos}})",
                 "close": "Fechar",
-                "intro": "Revise ou ajuste seu prompt e depois inicie a geração. Criamos o Work com a configuração à esquerda e geramos o conteúdo dele. Você acompanha cada etapa abaixo."
+                "intro": "Revise ou ajuste seu prompt e depois inicie a geração. Criamos o Work com a configuração à esquerda e geramos o conteúdo dele. Você acompanha cada etapa abaixo.",
+                "promptShortened": "Seu prompt tinha mais de 5.000 caracteres, por isso o final foi cortado.",
+                "filesLeft": "Os arquivos que você anexou não foram transferidos. Adicione-os na Base de conhecimento do seu Work depois que ele for criado."
             },
             "kinds": {
                 "website": "Site",
