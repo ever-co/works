@@ -24,6 +24,37 @@ describe('normalizeGeneratorError', () => {
         );
     });
 
+    it.each([
+        [
+            '402 Insufficient credits. Add more using https://openrouter.ai/settings/credits',
+            /has run out of credits/,
+        ],
+        [
+            '429 You exceeded your current quota, please check your plan and billing details.',
+            /has run out of credits/,
+        ],
+        [
+            '429 Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day',
+            /free AI models have reached their limit/,
+        ],
+        ['404 No endpoints found for acme/old-model.', /no longer offered/],
+        ['404 model "llama3" not found, try pulling it first', /does not have this model/],
+    ])('says what to do about an AI provider that answers "%s"', (answer, words) => {
+        const error = new Error('Item generation failed') as Error & { cause?: Error };
+        error.cause = new Error(answer);
+
+        const message = normalizeGeneratorError(error);
+
+        expect(message).toMatch(words);
+        expect(normalizeGeneratorError(message)).toBe(message);
+    });
+
+    it('still blames the repository when only its name speaks of a model', () => {
+        expect(normalizeGeneratorError(new Error('Repository acme/ai-model not found'))).toBe(
+            'Repository not found. Please verify the repository exists and try again.',
+        );
+    });
+
     it('maps missing connected git accounts to a reconnect message', () => {
         const error = new Error(
             'No connected account found for user user-123 with provider github',
