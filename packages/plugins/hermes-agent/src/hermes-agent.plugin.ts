@@ -22,7 +22,7 @@ import type {
 	ValidationResult,
 	ItemData
 } from '@ever-works/plugin';
-import { buildSuccessPipelineResult, substituteVariables } from '@ever-works/plugin';
+import { buildSuccessPipelineResult, substituteVariables, withBackground } from '@ever-works/plugin';
 import {
 	DEFAULT_BINARY_PATH,
 	DEFAULT_MAX_TURNS,
@@ -570,7 +570,8 @@ export class HermesAgentPlugin implements IPlugin, IPipelinePlugin, IFormSchemaP
 		const sysTemplate = promptFacade
 			? ((await promptFacade.getPrompt(PROMPT_KEYS.SYSTEM, DEFAULT_SYSTEM_PROMPT, facadeOptions)) as string)
 			: DEFAULT_SYSTEM_PROMPT;
-		const systemPrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptInput));
+		const basePrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptInput));
+		const systemPrompt = withBackground(basePrompt, { kbPrompt: execContext?.kbPrompt });
 
 		const userTemplate = promptFacade
 			? ((await promptFacade.getPrompt(PROMPT_KEYS.USER, DEFAULT_USER_PROMPT, facadeOptions)) as string)
