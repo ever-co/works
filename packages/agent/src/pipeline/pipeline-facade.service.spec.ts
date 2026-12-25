@@ -190,6 +190,19 @@ describe('PipelineFacadeService', () => {
             expect(service.createStepExecutionContext(makeWork() as any).kbPrompt).toBeUndefined();
         });
 
+        it('goes on without the block when a document cannot be rendered', () => {
+            const bundle = { alwaysInjected: [{ id: 'broken' }] as any, queryRetrieved: [] };
+            const context = service.createStepExecutionContext(
+                makeWork() as any,
+                undefined,
+                undefined,
+                undefined,
+                bundle,
+            );
+            expect(context.kbPrompt).toBeUndefined();
+            expect(context.kbContext).toBe(bundle);
+        });
+
         it('forwards the provided kbContext bundle into the StepExecutionContext', () => {
             const bundle = {
                 alwaysInjected: [{ id: 'always-doc' }] as any,

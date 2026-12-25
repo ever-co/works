@@ -154,12 +154,28 @@ export class PipelineFacadeService {
             user: work.user,
             signal,
             kbContext,
-            kbPrompt: kbGenerationPrompt(kbContext),
+            kbPrompt: this.kbPromptSafe(work, kbContext),
             kbTools,
             memorySessionId,
             memoryRecall,
             runtimeEnvironment,
         };
+    }
+
+    /** A document that cannot be rendered costs the run its Knowledge Base text, never the run. */
+    private kbPromptSafe(
+        work: WorkReference,
+        kbContext: KbContextBundleData | undefined,
+    ): string | undefined {
+        try {
+            return kbGenerationPrompt(kbContext);
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `[${work.slug}] Continuing without the Knowledge Base text: ${reason}`,
+            );
+            return undefined;
+        }
     }
 
     private createBoundAgentMemoryFacade(
