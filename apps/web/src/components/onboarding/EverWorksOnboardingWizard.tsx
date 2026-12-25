@@ -194,7 +194,13 @@ export function EverWorksOnboardingWizard({
     // limit the contract and QuickCreateWorkDto enforce).
     const promptHydratedRef = useRef(false);
     const filesNoteRef = useRef<string | undefined>(undefined);
+    const leftFilesRef = useRef<readonly string[]>([]);
+    const notAddedText = useCallback(
+        (names: readonly string[]) => t('quickStart.filesNotAdded', { names: names.join(', ') }),
+        [t],
+    );
     const [promptNotes, setPromptNotes] = useState<readonly string[]>([]);
+    const [fileNotes, setFileNotes] = useState<readonly string[]>([]);
     const startQuickStart = flow.startQuickStart;
     useEffect(() => {
         if (!mounted || !open || promptHydratedRef.current) return;
@@ -212,18 +218,20 @@ export function EverWorksOnboardingWizard({
         }
         if (!handoff) return;
 
-        const notes = [
-            ...(handoff.shortened ? [t('quickStart.promptShortened')] : []),
-            ...(handoff.filesLeft ? [t('quickStart.filesLeft')] : []),
+        const { shortened, filesLeft, leftFiles = [] } = handoff;
+        leftFilesRef.current = leftFiles;
+        if (shortened) setPromptNotes([t('quickStart.promptShortened')]);
+        setFileNotes([
             ...(handoff.filesNote ? [t('quickStart.filesComing')] : []),
-        ];
-        setPromptNotes(notes);
+            ...(filesLeft ? [t('quickStart.filesLeft')] : []),
+            ...(leftFiles.length > 0 ? [notAddedText(leftFiles)] : []),
+        ]);
 
         // Strip what the hand-off consumed (prompt, corrId, type, repos, attachments, files) so a reload
         // doesn't re-trigger it and the prompt doesn't leak to analytics
         // referers. corrId was already read into `correlationId` above.
         window.history.replaceState({}, '', handoff.cleanedHref);
-    }, [accountId, correlationId, mounted, open, resumed, startQuickStart, t]);
+    }, [accountId, correlationId, mounted, notAddedText, open, resumed, startQuickStart, t]);
 
     // A started generation pins the wizard to its console: leaving the step
     // would drop the live view, and the Work exists now.
@@ -355,22 +363,17 @@ export function EverWorksOnboardingWizard({
         }
     };
 
-    /** Corrects the note under the prompt when files that were announced did not make it. */
-    const noteLeftFiles = (files: QuickCreateWorkResponse['files']) => {
-        const missing = missingFilesText(files);
-        if (!missing) return;
-        const announced = t('quickStart.filesComing');
-        setPromptNotes((notes) => [...notes.filter((note) => note !== announced), missing]);
-    };
-
-    const missingFilesText = (files: QuickCreateWorkResponse['files']): string | null => {
-        if (!files) return null;
-        if (files.left.length > 0) {
-            return t('quickStart.filesNotAdded', { names: files.left.join(', ') });
-        }
-        // The API refused the note, for example because it was more than an hour old.
-        if (files.added === 0) return t('quickStart.filesLeft');
-        return null;
+    /** Says under the prompt which of the announced files the new Work really has. */
+    const noteAddedFiles = (files: QuickCreateWorkResponse['files']) => {
+        if (!files) return;
+        const names = [...leftFilesRef.current, ...files.left];
+        // The API refuses the whole note when it is more than an hour old, and then names no file.
+        const isNoteRefused = files.added === 0 && files.left.length === 0;
+        setFileNotes([
+            ...(files.added > 0 ? [t('quickStart.filesComing')] : []),
+            ...(isNoteRefused ? [t('quickStart.filesLeft')] : []),
+            ...(names.length > 0 ? [notAddedText(names)] : []),
+        ]);
     };
 
     // EW-617 G4: anonymous + claimed users alike can one-click finish. The
@@ -414,7 +417,7 @@ export function EverWorksOnboardingWizard({
             // The message is in the page's language, so the code tells the console what went wrong.
             throw new Error(result.error ?? t('console.errors.start'), { cause: result.code });
         }
-        noteLeftFiles(result.data?.files);
+        noteAddedFiles(result.data?.files);
         return {
             workId: result.data?.work.id,
             workSlug: result.data?.work.slug,
@@ -490,7 +493,7 @@ export function EverWorksOnboardingWizard({
                                         updateFirstRun({ prompt });
                                     }}
                                     intro={t('quickStart.intro')}
-                                    promptNotes={promptNotes}
+                                    promptNotes={[...promptNotes, ...fileNotes]}
                                     kindLabel={kindLabel}
                                     onQuickCreate={flow.state.prompt ? quickCreate : undefined}
                                     // Only the home-page hand-off opens the quick start, so

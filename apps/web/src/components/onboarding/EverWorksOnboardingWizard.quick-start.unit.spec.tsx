@@ -248,8 +248,8 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
         const notes = () =>
             screen.getAllByTestId('onboarding-prompt-note').map((note) => note.textContent);
 
-        const startWith = async (files: { added: number; left: string[] }) => {
-            const hash = 'prompt=Seed%20swaps&attachments=upload-1&files=body.signature';
+        const startWith = async (files: { added: number; left: string[] }, left = '') => {
+            const hash = `prompt=Seed%20swaps&attachments=upload-1&files=body.signature${left}`;
             window.history.replaceState({}, '', `/onboarding#${hash}`);
             quickCreateWorkAction.mockResolvedValue({
                 success: true,
@@ -266,7 +266,7 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
             });
             renderWizard();
             await screen.findByTestId('onboarding-prompt-input');
-            expect(notes()).toEqual([COMING]);
+            expect(notes()[0]).toBe(COMING);
 
             await userEvent.click(screen.getByTestId('onboarding-generate-now'));
             await screen.findByTestId('onboarding-console-open-work');
@@ -283,7 +283,16 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
             await startWith({ added: 1, left: ['prices.xlsx', 'menu.pdf'] });
 
             expect(notes()).toEqual([
+                COMING,
                 'These files could not be added: prices.xlsx, menu.pdf. Add them in the Knowledge Base of your Work.',
+            ]);
+        });
+
+        it('says no longer that files come along when none did, and names all of them once', async () => {
+            await startWith({ added: 0, left: ['menu.pdf'] }, '&left=film.mov');
+
+            expect(notes()).toEqual([
+                'These files could not be added: film.mov, menu.pdf. Add them in the Knowledge Base of your Work.',
             ]);
         });
 
