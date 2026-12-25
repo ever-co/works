@@ -53,6 +53,7 @@ import type { ResumedRun, StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { useAnonymousAccount } from '@/lib/anonymous/anonymous-account-context';
 import { loadNewVersion, PAGE_IS_LEAVING } from '@/lib/utils/load-new-version';
+import { findLostStart } from './lost-start';
 import type { quickCreateWorkAction } from '@/app/actions/works/quick-create';
 import { fetchWorkStatusFromApi, type FetchWorkStatus } from './use-generation-console';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
@@ -288,15 +289,26 @@ export function EverWorksOnboardingWizard({
         }
     };
 
-    /** Sends the start. A page older than the server is loaded again and then starts by itself. */
-    const askForWork = async (input: Parameters<typeof quickCreateWorkAction>[0]) => {
+    /**
+     * Sends the start. A page older than the server is loaded again and then starts by itself.
+     * When any other start gets no answer, its Work is looked for.
+     */
+    const askForWork = async (
+        input: Parameters<typeof quickCreateWorkAction>[0],
+    ): ReturnType<typeof quickCreateWorkAction> => {
+        const askedAt = Date.now();
         try {
             const actions = await import('@/app/actions/works/quick-create');
             return await actions.quickCreateWorkAction(input);
         } catch (error) {
-            if (!accountId || !loadNewVersion(error)) throw error;
-            saveFirstRun({ accountId, prompt: input.prompt, kind: handoffKind, correlationId });
-            return PAGE_IS_LEAVING;
+            if (accountId && loadNewVersion(error)) {
+                saveFirstRun({ accountId, prompt: input.prompt, kind: handoffKind, correlationId });
+                return PAGE_IS_LEAVING;
+            }
+            const work = await findLostStart(correlationId, Date.now() - askedAt);
+            if (!work) return { success: false, error: t('console.errors.start') };
+            const generation = { historyId: '', message: '' };
+            return { success: true, data: { status: 'pending', work, generation } };
         }
     };
 
