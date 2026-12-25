@@ -175,6 +175,7 @@ export class StepPipelineExecutorService {
         try {
             return await this.knowledgeBaseService.resolveContext(work.id, {
                 query: request.prompt,
+                documentIds: request.knowledgeDocumentIds,
             });
         } catch (err) {
             this.logger.warn(

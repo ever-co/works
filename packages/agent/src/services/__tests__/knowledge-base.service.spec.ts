@@ -493,6 +493,24 @@ describe('KnowledgeBaseService', () => {
             expect(chunkRepoStub.findNearestByEmbedding).not.toHaveBeenCalled();
         });
 
+        it('reads the documents a run names, though the search does not know them yet', async () => {
+            const attached = buildDocument({ id: 'attached', title: 'Price list' });
+            const unread = buildDocument({ id: 'unread', reviewState: 'proposed' as never });
+            const old = buildDocument({ id: 'old', status: 'archived' as never });
+            docRepo.list.mockResolvedValue({ items: [], total: 0 });
+            docRepo.findById.mockImplementation(async (workId: string, id: string) => {
+                expect(workId).toBe(WORK_ID);
+                return [attached, unread, old].find((doc) => doc.id === id) ?? null;
+            });
+
+            const bundle = await service.resolveContext(WORK_ID, {
+                query: 'balcony pots',
+                documentIds: ['unread', 'attached', 'old', 'of-another-work'],
+            });
+
+            expect(bundle.queryRetrieved.map((doc) => doc.id)).toEqual(['attached']);
+        });
+
         it('layers queryRetrieved (semantic hits) on top of alwaysInjected, dedup by id', async () => {
             const sharedId = '00000000-0000-0000-0000-0000000000aa';
             const sharedAlways = buildDocument({
