@@ -156,6 +156,18 @@ function isQuickCreateRetryTarget(status: string | null | undefined): boolean {
         !status || status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED
     );
 }
+
+/**
+ * Whether a quick-create asks again for the start that is running now: the browser never got the
+ * answer (a lost connection, a reload) and sends the same request once more.
+ */
+function isRunningQuickCreate(
+    earlier: { name: string; generateStatus?: { status?: string | null } | null },
+    requestedName: string,
+): boolean {
+    const isGenerating = earlier.generateStatus?.status === GenerateStatusType.GENERATING;
+    return isGenerating && earlier.name === requestedName;
+}
 // EW-P2-4 — validates the works-list `kind` filter.
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
 import { trustedClientIp } from '../config/trust-proxy';
@@ -554,11 +566,18 @@ export class WorksController {
         //    click, and after three the visitor hit the Ever Works Deploy quota
         //    (3 active Works) and could not go on. Reused: a Work whose
         //    generation never started (a refused start sets no status) or
-        //    ended in error / was cancelled. Not reused: one generating now or
-        //    already generated — a new Work is a new request.
+        //    ended in error / was cancelled. Not reused: one already generated,
+        //    or generating under another name — a new Work is a new request.
         const earlier = dto.correlationId
             ? await this.workRepository.findLatestByUserAndCorrelationId(user.id, dto.correlationId)
             : null;
+        if (earlier && isRunningQuickCreate(earlier, dto.name)) {
+            return {
+                status: 'pending',
+                work: { id: earlier.id, slug: earlier.slug, name: earlier.name },
+                generation: { historyId: '', message: 'Generation is already running' },
+            };
+        }
         let work: { id: string; slug: string; name: string };
         if (earlier && isQuickCreateRetryTarget(earlier.generateStatus?.status)) {
             work = earlier;
@@ -738,7 +757,9 @@ export class WorksController {
             await this.generatorFormSchemaService.validateRequiredProvidersForPipeline(
                 providers?.pipeline,
                 providers,
-                { userId },
+                {
+                    userId,
+                },
             );
         } catch (error) {
             if (!(error instanceof BadRequestException)) {
