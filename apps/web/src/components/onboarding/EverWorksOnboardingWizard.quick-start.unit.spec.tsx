@@ -242,6 +242,60 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
         expect(prompt).toContain('https://github.com/example/seeds');
     });
 
+    describe('with a note of the attached files', () => {
+        const COMING =
+            'The files you attached go into the Knowledge Base of your Work, and the first generation reads them.';
+        const notes = () =>
+            screen.getAllByTestId('onboarding-prompt-note').map((note) => note.textContent);
+
+        const startWith = async (files: { added: number; left: string[] }) => {
+            const hash = 'prompt=Seed%20swaps&attachments=upload-1&files=body.signature';
+            window.history.replaceState({}, '', `/onboarding#${hash}`);
+            quickCreateWorkAction.mockResolvedValue({
+                success: true,
+                data: {
+                    status: 'pending',
+                    work: { id: 'w-1', slug: 'seed-swaps', name: 'Seed swaps' },
+                    generation: { historyId: 'h-1', message: 'Generation started' },
+                    files,
+                },
+            });
+            getWorkGenerationStatusAction.mockResolvedValue({
+                ok: true,
+                status: { status: 'generating' },
+            });
+            renderWizard();
+            await screen.findByTestId('onboarding-prompt-input');
+            expect(notes()).toEqual([COMING]);
+
+            await userEvent.click(screen.getByTestId('onboarding-generate-now'));
+            await screen.findByTestId('onboarding-console-open-work');
+        };
+
+        it('sends the note with the start and says where the files go', async () => {
+            await startWith({ added: 1, left: [] });
+
+            expect(quickCreateWorkAction.mock.calls[0][0].filesNote).toBe('body.signature');
+            expect(notes()).toEqual([COMING]);
+        });
+
+        it('names the files that could not be added', async () => {
+            await startWith({ added: 1, left: ['prices.xlsx', 'menu.pdf'] });
+
+            expect(notes()).toEqual([
+                'These files could not be added: prices.xlsx, menu.pdf. Add them in the Knowledge Base of your Work.',
+            ]);
+        });
+
+        it('says that the files stayed behind when their note was refused', async () => {
+            await startWith({ added: 0, left: [] });
+
+            expect(notes()).toEqual([
+                'The files you attached did not come along. Add them in the Knowledge Base of your Work once it is created.',
+            ]);
+        });
+    });
+
     it('says when the end of a very long prompt is missing', async () => {
         window.history.replaceState({}, '', `/onboarding#prompt=${'a'.repeat(5001)}`);
         renderWizard();

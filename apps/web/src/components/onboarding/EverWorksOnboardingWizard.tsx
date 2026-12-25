@@ -61,6 +61,7 @@ import { loadNewVersion, PAGE_IS_LEAVING } from '@/lib/utils/load-new-version';
 import { findLostStart, LONGEST_CREATION_MS } from './lost-start';
 import { START_RUNNING_CODE } from '@/lib/works/start-refusal';
 import type { quickCreateWorkAction } from '@/app/actions/works/quick-create';
+import type { QuickCreateWorkResponse } from '@/lib/api/works';
 import { fetchWorkStatusFromApi, type FetchWorkStatus } from './use-generation-console';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
 
@@ -192,6 +193,7 @@ export function EverWorksOnboardingWizard({
     // sanitises and bounds it (control chars stripped, 5000-char cap — the same
     // limit the contract and QuickCreateWorkDto enforce).
     const promptHydratedRef = useRef(false);
+    const filesNoteRef = useRef<string | undefined>(undefined);
     const [promptNotes, setPromptNotes] = useState<readonly string[]>([]);
     const startQuickStart = flow.startQuickStart;
     useEffect(() => {
@@ -202,18 +204,22 @@ export function EverWorksOnboardingWizard({
         const opening = resumed ?? handoff;
         if (!opening) return;
 
-        const { prompt, kind } = opening;
+        const { prompt, kind, filesNote } = opening;
+        filesNoteRef.current = filesNote;
         startQuickStart(prompt, kind);
-        if (accountId && !resumed) saveFirstRun({ accountId, prompt, kind, correlationId });
+        if (accountId && !resumed) {
+            saveFirstRun({ accountId, prompt, kind, filesNote, correlationId });
+        }
         if (!handoff) return;
 
         const notes = [
             ...(handoff.shortened ? [t('quickStart.promptShortened')] : []),
             ...(handoff.filesLeft ? [t('quickStart.filesLeft')] : []),
+            ...(handoff.filesNote ? [t('quickStart.filesComing')] : []),
         ];
         setPromptNotes(notes);
 
-        // Strip what the hand-off consumed (prompt, corrId, type, repos, attachments) so a reload
+        // Strip what the hand-off consumed (prompt, corrId, type, repos, attachments, files) so a reload
         // doesn't re-trigger it and the prompt doesn't leak to analytics
         // referers. corrId was already read into `correlationId` above.
         window.history.replaceState({}, '', handoff.cleanedHref);
@@ -326,7 +332,13 @@ export function EverWorksOnboardingWizard({
             return await followStart(LONGEST_CREATION_MS);
         } catch (error) {
             if (accountId && loadNewVersion(error)) {
-                saveFirstRun({ accountId, prompt: input.prompt, kind: handoffKind, correlationId });
+                saveFirstRun({
+                    accountId,
+                    prompt: input.prompt,
+                    kind: handoffKind,
+                    filesNote: input.filesNote,
+                    correlationId,
+                });
                 return PAGE_IS_LEAVING;
             }
             return followStart(Date.now() - askedAt);
@@ -341,6 +353,24 @@ export function EverWorksOnboardingWizard({
             if (!accountId || !loadNewVersion(error)) throw error;
             return PAGE_IS_LEAVING;
         }
+    };
+
+    /** Corrects the note under the prompt when files that were announced did not make it. */
+    const noteLeftFiles = (files: QuickCreateWorkResponse['files']) => {
+        const missing = missingFilesText(files);
+        if (!missing) return;
+        const announced = t('quickStart.filesComing');
+        setPromptNotes((notes) => [...notes.filter((note) => note !== announced), missing]);
+    };
+
+    const missingFilesText = (files: QuickCreateWorkResponse['files']): string | null => {
+        if (!files) return null;
+        if (files.left.length > 0) {
+            return t('quickStart.filesNotAdded', { names: files.left.join(', ') });
+        }
+        // The API refused the note, for example because it was more than an hour old.
+        if (files.added === 0) return t('quickStart.filesLeft');
+        return null;
     };
 
     // EW-617 G4: anonymous + claimed users alike can one-click finish. The
@@ -378,11 +408,13 @@ export function EverWorksOnboardingWizard({
             ...(handoffKind ? { kind: handoffKind } : {}),
             captchaToken: captchaToken || undefined,
             correlationId,
+            ...(filesNoteRef.current ? { filesNote: filesNoteRef.current } : {}),
         });
         if (!result.success) {
             // The message is in the page's language, so the code tells the console what went wrong.
             throw new Error(result.error ?? t('console.errors.start'), { cause: result.code });
         }
+        noteLeftFiles(result.data?.files);
         return {
             workId: result.data?.work.id,
             workSlug: result.data?.work.slug,
