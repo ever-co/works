@@ -142,7 +142,6 @@
 			"webpack-dev-middleware@<7.4.6": ">=7.4.6 <8.0.0",
 			"cross-spawn@>=7.0.0 <7.1.2": ">=7.1.2 <8.0.0",
 			"markdown-it@<14.3.3": ">=14.3.3 <15.0.0",
-			"tar@<7.5.24": ">=7.5.24 <8.0.0",
 			"pacote>tar": ">=8.1.12 <9.0.0",
 			"app-builder-lib>tar": ">=8.1.12 <9.0.0",
 			"@electron/rebuild>node-gyp": ">=13.2.0 <14.0.0",
