@@ -532,12 +532,57 @@ export class UploadsService {
         }
 
         const declared = (file.mimetype || '').toLowerCase();
+        const content = this.acceptedContent(file.buffer, declared);
+        const hash = createHash('sha256').update(file.buffer).digest('hex');
+        const filename = `${hash}.${content.ext}`;
+        const backend = await this.getBackend();
+        const workId = opts?.workId;
+        if (workId !== undefined) this.assertValidWorkId(workId);
+        const { key } = await backend.putObject({
+            buffer: file.buffer,
+            filename,
+            mimeType: content.storedMime,
+            size: file.size,
+            ownerId: userId,
+            ...(workId ? { workId } : {}),
+        });
+        await this.recordUpload({
+            userId,
+            sha256: hash,
+            key,
+            originalFilename: file.originalname,
+            mimeType: declared,
+            fileSize: file.size,
+            workId,
+            ownershipScope: opts?.ownershipScope,
+        });
+        const url = workId
+            ? `/api/uploads/${encodeURIComponent(userId)}/${filename}?workId=${encodeURIComponent(workId)}`
+            : `/api/uploads/${encodeURIComponent(userId)}/${filename}`;
+        return {
+            id: hash,
+            url,
+            filename,
+            size: file.size,
+            mimeType: declared, // echo declared MIME so Office docs read as such
+            hash,
+            key,
+        };
+    }
 
+    /**
+     * What bytes of a declared Content-Type are stored as. Refuses a type that is not accepted
+     * and bytes that are not what they are declared to be.
+     */
+    private acceptedContent(
+        buffer: Buffer,
+        declared: string,
+    ): { storedMime: string; ext: string } {
         // Branch 1: binary type with a known magic-byte signature.
         // Includes images (delegated to the same path as saveImage for
         // uniformity) plus PDF / ZIP / gzip / Office Open XML.
         if (ALLOWED_FILE_BINARY_MIME.has(declared)) {
-            const sniffed = this.sniffMagicBytes(file.buffer);
+            const sniffed = this.sniffMagicBytes(buffer);
             if (!sniffed) {
                 throw new BadRequestException({
                     status: 'error',
@@ -563,44 +608,10 @@ export class UploadsService {
                     )} does not match the file's magic bytes`,
                 });
             }
-            const hash = createHash('sha256').update(file.buffer).digest('hex');
-            const filename = `${hash}.${sniffed.ext}`;
-            const backend = await this.getBackend();
-            const workId = opts?.workId;
-            if (workId !== undefined) this.assertValidWorkId(workId);
             // For Office files the storage type is the ZIP (under-the-hood
             // format); the response echoes the declared MIME so the UI can
             // still show "Word document", not "ZIP archive".
-            const { key } = await backend.putObject({
-                buffer: file.buffer,
-                filename,
-                mimeType: sniffed.mime,
-                size: file.size,
-                ownerId: userId,
-                ...(workId ? { workId } : {}),
-            });
-            await this.recordUpload({
-                userId,
-                sha256: hash,
-                key,
-                originalFilename: file.originalname,
-                mimeType: declared,
-                fileSize: file.size,
-                workId,
-                ownershipScope: opts?.ownershipScope,
-            });
-            const url = workId
-                ? `/api/uploads/${encodeURIComponent(userId)}/${filename}?workId=${encodeURIComponent(workId)}`
-                : `/api/uploads/${encodeURIComponent(userId)}/${filename}`;
-            return {
-                id: hash,
-                url,
-                filename,
-                size: file.size,
-                mimeType: declared, // echo declared MIME so Office docs read as such
-                hash,
-                key,
-            };
+            return { storedMime: sniffed.mime, ext: sniffed.ext };
         }
 
         // Branch 2: text-like declared MIME (no magic bytes to sniff).
@@ -609,7 +620,7 @@ export class UploadsService {
         // mapped from the declared MIME.
         const textExt = TEXT_LIKE_MIMES.get(declared);
         if (textExt) {
-            if (!looksLikeUtf8Text(file.buffer)) {
+            if (!looksLikeUtf8Text(buffer)) {
                 throw new BadRequestException({
                     status: 'error',
                     code: 'NotTextContent',
@@ -618,41 +629,7 @@ export class UploadsService {
                     )} but the buffer is not valid UTF-8 text (NUL bytes or invalid encoding)`,
                 });
             }
-            const hash = createHash('sha256').update(file.buffer).digest('hex');
-            const filename = `${hash}.${textExt}`;
-            const backend = await this.getBackend();
-            const workId = opts?.workId;
-            if (workId !== undefined) this.assertValidWorkId(workId);
-            const { key } = await backend.putObject({
-                buffer: file.buffer,
-                filename,
-                mimeType: declared,
-                size: file.size,
-                ownerId: userId,
-                ...(workId ? { workId } : {}),
-            });
-            await this.recordUpload({
-                userId,
-                sha256: hash,
-                key,
-                originalFilename: file.originalname,
-                mimeType: declared,
-                fileSize: file.size,
-                workId,
-                ownershipScope: opts?.ownershipScope,
-            });
-            const url = workId
-                ? `/api/uploads/${encodeURIComponent(userId)}/${filename}?workId=${encodeURIComponent(workId)}`
-                : `/api/uploads/${encodeURIComponent(userId)}/${filename}`;
-            return {
-                id: hash,
-                url,
-                filename,
-                size: file.size,
-                mimeType: declared,
-                hash,
-                key,
-            };
+            return { storedMime: declared, ext: textExt };
         }
 
         throw new BadRequestException({
