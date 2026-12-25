@@ -52,6 +52,7 @@ import { DataSourceFacadeService } from '../facades/data-source.facade';
 import { PromptFacadeService } from '../facades/prompt.facade';
 import { AgentMemoryFacadeService } from '../facades/agent-memory.facade';
 import { config } from '../config';
+import { kbGenerationPrompt } from '../services/kb-generation-prompt';
 
 /**
  * Context for binding facades to a specific work/user.
@@ -153,6 +154,7 @@ export class PipelineFacadeService {
             user: work.user,
             signal,
             kbContext,
+            kbPrompt: kbGenerationPrompt(kbContext),
             kbTools,
             memorySessionId,
             memoryRecall,

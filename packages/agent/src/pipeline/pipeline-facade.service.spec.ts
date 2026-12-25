@@ -170,6 +170,26 @@ describe('PipelineFacadeService', () => {
             expect(ctx.agentMemoryFacade).toBeUndefined();
         });
 
+        it('renders the kbContext as the prompt block the pipelines add', () => {
+            const voice = {
+                id: 'v',
+                slug: 'voice',
+                title: 'Voice',
+                class: 'brand',
+                body: 'Be brief.',
+            };
+            const bundle = { alwaysInjected: [voice] as any, queryRetrieved: [] };
+            const context = service.createStepExecutionContext(
+                makeWork() as any,
+                undefined,
+                undefined,
+                undefined,
+                bundle,
+            );
+            expect(context.kbPrompt).toContain('Be brief.');
+            expect(service.createStepExecutionContext(makeWork() as any).kbPrompt).toBeUndefined();
+        });
+
         it('forwards the provided kbContext bundle into the StepExecutionContext', () => {
             const bundle = {
                 alwaysInjected: [{ id: 'always-doc' }] as any,
