@@ -1022,7 +1022,9 @@
                 "close": "Kapat",
                 "intro": "İsteminizi gözden geçirin veya düzenleyin, ardından üretimi başlatın. Work’ü soldaki kurulumla oluşturur ve içeriğini üretiriz; her adımı aşağıda izleyebilirsiniz.",
                 "promptShortened": "İsteminiz 5.000 karakterden uzundu, bu yüzden sonu eksik.",
-                "filesLeft": "Eklediğiniz dosyalar aktarılmadı. Oluşturulduktan sonra Work’ünüzün Bilgi Tabanı bölümüne ekleyin."
+                "filesLeft": "Eklediğiniz dosyalar aktarılmadı. Oluşturulduktan sonra Work’ünüzün Bilgi Tabanı bölümüne ekleyin.",
+                "filesComing": "Eklediğiniz dosyalar Work’ünüzün Bilgi Tabanı bölümüne eklenir ve ilk oluşturmada okunur.",
+                "filesNotAdded": "Şu dosyalar eklenemedi: {names}. Bunları Work’ünüzün Bilgi Tabanı bölümüne ekleyin."
             },
             "kinds": {
                 "website": "Web sitesi",

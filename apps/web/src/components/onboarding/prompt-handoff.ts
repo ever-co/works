@@ -4,7 +4,7 @@ import { sanitizePrompt } from '@/lib/utils/sanitize';
  * EW-617 — the hand-off from the ever.works home page.
  *
  * The home-page prompt box sends the visitor to
- * `app.ever.works/onboarding#prompt=…&corrId=…[&type=…][&attachments=…][&repos=…]`
+ * `app.ever.works/onboarding#prompt=…&corrId=…[&type=…][&attachments=…][&files=…][&left=…][&repos=…]`
  * (a fragment, so the prompt never reaches a server log). `?prompt=` in the
  * query is the older form and still accepted.
  *
@@ -13,6 +13,8 @@ import { sanitizePrompt } from '@/lib/utils/sanitize';
  * Work kind, sent to quick-create as that kind.
  *
  * `repos` are the repository links added under the box, `attachments` the ids of uploaded files.
+ * `files` is the API's signed note that lets the new Work take these files over, and every `left`
+ * is the name of a file the note does not hold.
  */
 export interface PromptHandoff {
     /**
@@ -22,8 +24,12 @@ export interface PromptHandoff {
     readonly prompt: string;
     /** The prompt was longer than that, so its end is missing. */
     readonly shortened?: true;
-    /** Files were attached. They belong to another temporary account, so this one can't read them. */
+    /** The names of attached files that stayed behind. */
+    readonly leftFiles?: readonly string[];
+    /** Files were attached, but nothing says which of them came along, so none did. */
     readonly filesLeft?: true;
+    /** Lets the new Work take over the attached files, for one hour. */
+    readonly filesNote?: string;
     /** The Work kind for the chip the visitor picked, when it has one. */
     readonly kind?: HandoffWorkKind;
     /** The same URL with the consumed keys removed, for `history.replaceState`. */
@@ -33,10 +39,23 @@ export interface PromptHandoff {
 export type HandoffWorkKind =
     'website' | 'landing-page' | 'blog' | 'directory' | 'awesome-repo' | 'knowledge-base' | 'store';
 
-const CONSUMED_KEYS = ['prompt', 'corrId', 'type', 'repos', 'attachments'] as const;
+const CONSUMED_KEYS = [
+    'prompt',
+    'corrId',
+    'type',
+    'repos',
+    'attachments',
+    'files',
+    'left',
+] as const;
 /** `/onboarding`, optionally locale-prefixed (`/en/onboarding`) or with a trailing slash. */
 const ONBOARDING_PATH = /^(?:\/[a-z]{2}(?:-[A-Za-z]{2})?)?\/onboarding\/?$/;
 const PROMPT_MAX_LENGTH = 5000;
+/** Ten names and the sign that there are more. */
+const LEFT_FILES_MAX = 11;
+const LEFT_FILE_NAME_MAX_LENGTH = 100;
+/** The API refuses a longer or differently built note, and with it the whole start. */
+const FILES_NOTE = /^(?=.{3,8000}$)[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 
 /**
  * Home-page chip → Work kind. Only chips that name a generated kind the
@@ -100,6 +119,13 @@ function readRepositoryLinks(value: string | null): string[] {
     return [...new Set(links)];
 }
 
+function readLeftFiles(hash: URLSearchParams): string[] {
+    const names = hash
+        .getAll('left')
+        .map((name) => sanitizePrompt(name, LEFT_FILE_NAME_MAX_LENGTH));
+    return names.filter(Boolean).slice(0, LEFT_FILES_MAX);
+}
+
 /** Each link on a line of its own, as long as the API still accepts the prompt. */
 function withLinks(prompt: string, links: readonly string[]): string {
     return links.reduce((text, link) => {
@@ -133,7 +159,11 @@ export function readPromptHandoff(href: string): PromptHandoff | null {
     const boundedPrompt = sanitizePrompt(wholePrompt, PROMPT_MAX_LENGTH);
     const isShortened = wholePrompt.length > PROMPT_MAX_LENGTH;
     const prompt = withLinks(boundedPrompt, readRepositoryLinks(read('repos')));
+    const files = read('files') ?? '';
+    const filesNote = FILES_NOTE.test(files) ? files : undefined;
+    const leftFiles = readLeftFiles(hash);
     const hasFiles = Boolean(read('attachments')?.trim());
+    const areFilesLeft = hasFiles && !filesNote && leftFiles.length === 0;
 
     const kind = landingTypeToWorkKind(read('type'));
 
@@ -148,7 +178,9 @@ export function readPromptHandoff(href: string): PromptHandoff | null {
         prompt,
         ...(kind ? { kind } : {}),
         ...(isShortened ? { shortened: true as const } : {}),
-        ...(hasFiles ? { filesLeft: true as const } : {}),
+        ...(areFilesLeft ? { filesLeft: true as const } : {}),
+        ...(filesNote ? { filesNote } : {}),
+        ...(leftFiles.length > 0 ? { leftFiles } : {}),
         cleanedHref: url.toString(),
     };
 }

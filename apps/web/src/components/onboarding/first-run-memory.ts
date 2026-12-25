@@ -20,6 +20,8 @@ export interface FirstRun {
     readonly prompt: string;
     /** The chip picked on the home page. */
     readonly kind?: HandoffWorkKind;
+    /** See `PromptHandoff.filesNote`. */
+    readonly filesNote?: string;
     /** The same for every try of one prompt: the API goes on with the Work of an earlier try. */
     readonly correlationId: string;
     /** The generation was asked for once, so it never starts by itself again. */
@@ -65,9 +67,9 @@ export function forgetFirstRun(): void {
 export function keepRunForNextAccount({ href, hash }: Location): void {
     const handoff = readPromptHandoff(href);
     if (!handoff) return;
-    const { prompt, kind } = handoff;
+    const { prompt, kind, filesNote } = handoff;
     const correlationId = readCorrelationId(hash) ?? newCorrelationId();
-    saveFirstRun({ accountId: NEXT_ACCOUNT, prompt, kind, correlationId });
+    saveFirstRun({ accountId: NEXT_ACCOUNT, prompt, kind, filesNote, correlationId });
 }
 
 /** The run this tab was busy with. One of another account is removed, never shown. */
