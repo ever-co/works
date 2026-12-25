@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     forgetFirstRun,
+    keepRunForNextAccount,
     readFirstRun,
     saveFirstRun,
     updateFirstRun,
@@ -30,6 +31,20 @@ describe('the first run a tab keeps', () => {
         saveFirstRun(RUN);
 
         expect(readFirstRun('u-2')).toBeNull();
+        expect(sessionStorage).toHaveLength(0);
+    });
+
+    it('hands the prompt of the address to the account that signs up next, and to no other', () => {
+        const address = 'https://app.example.com/en/onboarding#prompt=AI%20robots%20directory';
+        keepRunForNextAccount(new URL(`${address}&corrId=abcdef1234&type=directory`) as never);
+
+        expect(readFirstRun('u-1')).toEqual(RUN);
+        expect(readFirstRun('u-2')).toBeNull();
+    });
+
+    it('keeps nothing for the next account when the address has no prompt', () => {
+        keepRunForNextAccount(new URL('https://app.example.com/onboarding') as never);
+
         expect(sessionStorage).toHaveLength(0);
     });
 
