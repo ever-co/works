@@ -221,7 +221,6 @@ export function CreateWorkStep({
 
     const headingKey = hasPrompt ? HEADING_KEYS[phase] : 'first';
     const opensByItself = phase !== 'generated' || !resumed?.opened;
-    const runKey = opensByItself ? phase : 'ready';
 
     return (
         <div className="space-y-5 max-w-2xl">
@@ -238,7 +237,11 @@ export function CreateWorkStep({
                         {t(`headings.${headingKey}`)}
                     </h3>
                     <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
-                        {!hasPrompt ? t('first') : editable ? (intro ?? t('review')) : t(runKey)}
+                        {!hasPrompt
+                            ? t('first')
+                            : editable
+                              ? (intro ?? t('review'))
+                              : t(opensByItself ? phase : 'ready')}
                     </p>
                     {hasPrompt ? (
                         <div className="mt-3">
