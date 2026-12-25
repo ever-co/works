@@ -1021,7 +1021,7 @@
                 "customize": "Personnaliser plutôt la configuration ({count, plural, one {# étape} other {# étapes}})",
                 "close": "Fermer",
                 "intro": "Relisez ou ajustez votre prompt, puis lancez la génération. Nous créons le Work avec la configuration indiquée à gauche et nous générons son contenu. Vous pouvez suivre chaque étape ci-dessous.",
-                "promptShortened": "Votre prompt dépassait 5 000 caractères, sa fin a donc été coupée.",
+                "promptShortened": "Votre prompt dépassait 5 000 caractères, sa fin a donc été coupée.",
                 "filesLeft": "Les fichiers que vous avez joints n’ont pas été transmis. Ajoutez-les dans la Base de connaissances de votre Work une fois celui-ci créé."
             },
             "kinds": {
