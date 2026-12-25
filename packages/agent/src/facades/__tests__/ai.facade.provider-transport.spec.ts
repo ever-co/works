@@ -125,10 +125,28 @@ describe('AiFacadeService — provider transport', () => {
             defaultModel: 'flashnext',
         });
         expect(config.fetch).toBe(fetch);
+        expect(config).not.toHaveProperty('fetchIsOptional');
         expect(target.createTransport).toHaveBeenCalledWith(
             { userId: 'user-1', workId: 'work-1' },
             expect.objectContaining({ defaultModel: 'flashnext' }),
         );
+    });
+
+    it('says so when the address also works without the provider transport', async () => {
+        const target = plugin({
+            baseUrl: 'https://openrouter.ai/api/v1',
+            apiKey: 'sk-test-or',
+            fetch: jest.fn(),
+            fetchIsOptional: true,
+        });
+        const facade = await facadeFor(target, {});
+
+        const config = await facade.getProviderConfig({
+            ...USER,
+            providerOverride: 'fleet-local-ai',
+        });
+
+        expect(config.fetchIsOptional).toBe(true);
     });
 
     it('changes nothing for a provider without a transport (or one that declines)', async () => {
