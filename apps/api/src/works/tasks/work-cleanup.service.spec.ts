@@ -35,6 +35,8 @@ import type { WorkRepository, WorkGenerationHistoryRepository } from '@ever-work
 describe('WorkCleanupService', () => {
     let workRepository: {
         getUnfinishedGenerations: jest.Mock;
+        getLostGenerationStarts: jest.Mock;
+        undoLostGenerationStart: jest.Mock;
         recordGenerationFinishTime: jest.Mock;
         updateGenerateStatus: jest.Mock;
         findById: jest.Mock;
@@ -56,6 +58,8 @@ describe('WorkCleanupService', () => {
     beforeEach(() => {
         workRepository = {
             getUnfinishedGenerations: jest.fn().mockResolvedValue([]),
+            getLostGenerationStarts: jest.fn().mockResolvedValue([]),
+            undoLostGenerationStart: jest.fn().mockResolvedValue(undefined),
             recordGenerationFinishTime: jest.fn().mockResolvedValue(undefined),
             updateGenerateStatus: jest.fn().mockResolvedValue(undefined),
             findById: jest.fn().mockResolvedValue(null),
@@ -144,6 +148,26 @@ describe('WorkCleanupService', () => {
         });
         await service.handleStalledGenerations();
         expect(logSpy).not.toHaveBeenCalled();
+    });
+
+    it('undoes a start whose server stopped before it looks for stalled runs', async () => {
+        const lostStart = {
+            id: 'w-start',
+            generateStatus: { status: GenerateStatusType.GENERATING, preparing: {} },
+        };
+        workRepository.getLostGenerationStarts.mockResolvedValue([lostStart]);
+        taskLockService.runExclusive.mockImplementation(async (_k, w) => {
+            await w();
+        });
+
+        await service.handleStalledGenerations();
+
+        expect(workRepository.undoLostGenerationStart).toHaveBeenCalledWith(lostStart);
+        const [undone] = workRepository.undoLostGenerationStart.mock.invocationCallOrder;
+        const [searched] = workRepository.getUnfinishedGenerations.mock.invocationCallOrder;
+        expect(undone).toBeLessThan(searched);
+        expect(workRepository.updateGenerateStatus).not.toHaveBeenCalled();
+        expect(eventEmitter.emit).not.toHaveBeenCalled();
     });
 
     it('marks GENERATING stalled works as ERROR, finishes them, refetches, and emits event', async () => {
