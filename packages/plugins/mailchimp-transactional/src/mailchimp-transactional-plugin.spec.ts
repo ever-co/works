@@ -112,6 +112,24 @@ describe('MailchimpTransactionalPlugin', () => {
 		).rejects.toThrow(/Invalid_Key.*Invalid API key/);
 	});
 
+	it("throws Mandrill's reason when the SDK resolves with its HTTP client's error", async () => {
+		const refused = Object.assign(new Error('Request failed with status code 500'), {
+			name: 'AxiosError',
+			response: {
+				status: 500,
+				data: { status: 'error', code: -1, name: 'Invalid_Key', message: 'Invalid API key' }
+			}
+		});
+		sendMock.mockResolvedValueOnce(refused);
+
+		await expect(
+			plugin.sendEmail(
+				{ from: 'a@x.com', to: ['b@x.com'], subject: 's', bodyText: 't', messageRef: 'r-axios' },
+				{ userId: 'u' }
+			)
+		).rejects.toThrow('Mailchimp Transactional send failed (Invalid_Key): Invalid API key');
+	});
+
 	it('serves a repeated messageRef from the idempotency cache', async () => {
 		sendMock.mockResolvedValue([{ email: 'b@x.com', status: 'sent', _id: 'mand-cache' }]);
 		const input = { from: 'a@x.com', to: ['b@x.com'], subject: 's', bodyText: 't', messageRef: 'r-cache' };

@@ -217,6 +217,21 @@ describe('JiraConnectorPlugin', () => {
 			expect(second).toBe(first);
 		});
 
+		it("throws Jira's reason for a refused field when its list of messages is empty", async () => {
+			const tooLong = 'The entered text is too long. It exceeds the allowed limit of 32,767 characters.';
+			addCommentMock.mockRejectedValueOnce(
+				Object.assign(new Error('Request failed with status code 400'), {
+					response: { status: 400, data: { errorMessages: [], errors: { comment: tooLong } } }
+				})
+			);
+			await expect(
+				plugin.send(
+					{ text: 'x', messageRef: 'r-long', attribution: { userId: 'u1' }, target: { issueKey: 'ENG-42' } },
+					options
+				)
+			).rejects.toThrow(`JIRA addComment failed: ${tooLong}`);
+		});
+
 		it('throws a clear error when no issue key can be resolved', async () => {
 			await expect(
 				plugin.send({ text: 'x', messageRef: 'r', attribution: { userId: 'u1' } }, options)
