@@ -8255,6 +8255,7 @@
                     "selectTwo": "Wybierz dwa elementy do porównania",
                     "cannotCompareSelf": "Nie można porównać elementu z samym sobą",
                     "noRemaining": "Brak pozostałych par do wygenerowania",
+                    "alreadyRunning": "Porównanie dla tego Work jest już w toku. Spróbuj ponownie za kilka minut.",
                     "consecutiveErrors": "Zatrzymano po 3 kolejnych błędach",
                     "deleted": "Porównanie usunięte",
                     "scheduleOn": "Zaplanowane porównania włączone",

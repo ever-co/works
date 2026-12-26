@@ -33,7 +33,7 @@ import {
     DialogClose,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import type { ComparisonData } from '@/lib/api/work';
+import type { ComparisonData, ComparisonResult } from '@/lib/api/work';
 import type { ProviderOption } from '@/lib/api/types-only';
 import { ROUTES } from '@/lib/constants';
 import { buildPublicComparisonUrl, formatComparisonDate } from '@/lib/utils/comparison';
@@ -184,6 +184,14 @@ export function ComparisonsPageClient({
         }
     }, [workId]);
 
+    const sayWhySkipped = (result: ComparisonResult) => {
+        if (result.reason === 'already_running') {
+            toast.info(t('toast.alreadyRunning'));
+            return;
+        }
+        toast.info(result.message);
+    };
+
     const handleGenerateNext = () => {
         startTransition(async () => {
             const result = await generateNextComparison(workId);
@@ -192,7 +200,7 @@ export function ComparisonsPageClient({
                 toast.success(result.message);
                 await refreshComparisons();
             } else if (result.status === 'skipped') {
-                toast.info(result.message);
+                sayWhySkipped(result);
             } else {
                 toast.error(result.message);
             }
@@ -217,7 +225,7 @@ export function ComparisonsPageClient({
                 toast.success(result.message);
                 await refreshComparisons();
             } else if (result.status === 'skipped') {
-                toast.info(result.message);
+                sayWhySkipped(result);
             } else {
                 toast.error(result.message);
             }
@@ -267,6 +275,7 @@ export function ComparisonsPageClient({
         let completed = 0;
         let errors = 0;
         let consecutiveErrors = 0;
+        let isAlreadyRunning = false;
 
         while (!cancelRef.current) {
             const result = await generateNextComparison(workId);
@@ -276,6 +285,7 @@ export function ComparisonsPageClient({
                 consecutiveErrors = 0;
                 setGenerateAllProgress({ completed, total: remainingCount, errors });
             } else if (result.status === 'skipped') {
+                isAlreadyRunning = result.reason === 'already_running';
                 break;
             } else {
                 errors++;
@@ -290,7 +300,9 @@ export function ComparisonsPageClient({
 
         setIsGeneratingAll(false);
 
-        if (cancelRef.current) {
+        if (isAlreadyRunning) {
+            toast.info(t('toast.alreadyRunning'));
+        } else if (cancelRef.current) {
             toast.info(t('progress.stopped', { count: completed, errors }));
         } else {
             toast.success(t('progress.done', { count: completed }));

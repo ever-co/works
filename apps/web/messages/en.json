@@ -8752,6 +8752,7 @@
                     "selectTwo": "Please select two items to compare",
                     "cannotCompareSelf": "Cannot compare an item with itself",
                     "noRemaining": "No remaining pairs to generate",
+                    "alreadyRunning": "A comparison is already running for this Work. Try again in a few minutes.",
                     "consecutiveErrors": "Stopped after 3 consecutive errors",
                     "deleted": "Comparison deleted",
                     "scheduleOn": "Scheduled comparisons turned on",

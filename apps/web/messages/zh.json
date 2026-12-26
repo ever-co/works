@@ -8255,6 +8255,7 @@
                     "selectTwo": "请选择两个项目进行比较",
                     "cannotCompareSelf": "无法比较项目自身",
                     "noRemaining": "没有剩余对可生成",
+                    "alreadyRunning": "该 Work 已有比较正在运行。请过几分钟再试。",
                     "consecutiveErrors": "连续 3 个错误后停止",
                     "deleted": "比较已删除",
                     "scheduleOn": "已开启按计划比较",

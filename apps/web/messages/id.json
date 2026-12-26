@@ -8255,6 +8255,7 @@
                     "selectTwo": "Pilih dua item untuk dibandingkan",
                     "cannotCompareSelf": "Tidak dapat membandingkan item dengan dirinya sendiri",
                     "noRemaining": "Tidak ada pasangan tersisa untuk dihasilkan",
+                    "alreadyRunning": "Perbandingan untuk Work ini sudah berjalan. Coba lagi dalam beberapa menit.",
                     "consecutiveErrors": "Dihentikan setelah 3 kesalahan berturut-turut",
                     "deleted": "Perbandingan dihapus",
                     "scheduleOn": "Perbandingan terjadwal diaktifkan",

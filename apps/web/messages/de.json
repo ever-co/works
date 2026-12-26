@@ -8496,6 +8496,7 @@
                     "selectTwo": "Bitte wählen Sie zwei Einträge zum Vergleichen aus",
                     "cannotCompareSelf": "Ein Eintrag kann nicht mit sich selbst verglichen werden",
                     "noRemaining": "Keine verbleibenden Paare zum Generieren",
+                    "alreadyRunning": "Für dieses Work läuft bereits ein Vergleich. Versuchen Sie es in einigen Minuten erneut.",
                     "consecutiveErrors": "Nach 3 aufeinanderfolgenden Fehlern gestoppt",
                     "deleted": "Vergleich gelöscht",
                     "scheduleOn": "Geplante Vergleiche aktiviert",

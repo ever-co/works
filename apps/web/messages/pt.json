@@ -8255,6 +8255,7 @@
                     "selectTwo": "Selecione dois itens para comparar",
                     "cannotCompareSelf": "Não é possível comparar um item consigo mesmo",
                     "noRemaining": "Nenhum par restante para gerar",
+                    "alreadyRunning": "Já há uma comparação em execução para este Work. Tente novamente em alguns minutos.",
                     "consecutiveErrors": "Parado após 3 erros consecutivos",
                     "deleted": "Comparação excluída",
                     "scheduleOn": "Comparações programadas ativadas",
