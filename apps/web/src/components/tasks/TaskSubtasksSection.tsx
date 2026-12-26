@@ -62,33 +62,31 @@ export function TaskSubtasksSection({
         const value = title.trim();
         if (!value) return;
         setError(null);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    await createTaskAction({
-                        title: value,
-                        parentTaskId: task.id,
-                        // A sub-task must agree with its parent on EVERY
-                        // owner (API rule — `assertParentScopeMatches`
-                        // compares the whole tuple, not just the three
-                        // scope owners), so all six ride along. Dropping
-                        // `agentId` here made "Add" fail with a
-                        // scope-mismatch 400 on any Task that had an Agent
-                        // picked on this same page.
-                        workId: task.workId,
-                        missionId: task.missionId,
-                        ideaId: task.ideaId,
-                        teamId: task.teamId ?? null,
-                        agentId: task.agentId ?? null,
-                        goalId: task.goalId ?? null,
-                        priority: task.priority,
-                    });
-                    setTitle('');
-                    router.refresh();
-                } catch (err) {
-                    setError(readableErrorMessage(err, t('addError')));
-                }
-            })();
+        startTransition(async () => {
+            try {
+                await createTaskAction({
+                    title: value,
+                    parentTaskId: task.id,
+                    // A sub-task must agree with its parent on EVERY
+                    // owner (API rule — `assertParentScopeMatches`
+                    // compares the whole tuple, not just the three
+                    // scope owners), so all six ride along. Dropping
+                    // `agentId` here made "Add" fail with a
+                    // scope-mismatch 400 on any Task that had an Agent
+                    // picked on this same page.
+                    workId: task.workId,
+                    missionId: task.missionId,
+                    ideaId: task.ideaId,
+                    teamId: task.teamId ?? null,
+                    agentId: task.agentId ?? null,
+                    goalId: task.goalId ?? null,
+                    priority: task.priority,
+                });
+                setTitle('');
+                router.refresh();
+            } catch (err) {
+                setError(readableErrorMessage(err, t('addError')));
+            }
         });
     };
 

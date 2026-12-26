@@ -216,3 +216,27 @@ describe('TaskSubtasksSection', () => {
         expect((await screen.findByRole('alert')).textContent).toBe('addError');
     });
 });
+
+describe('TaskSubtasksSection: a double click', () => {
+    it('adds one sub-task', async () => {
+        let finish = () => {};
+        createTaskAction.mockReset();
+        createTaskAction.mockReturnValueOnce(
+            new Promise<void>((resolve) => {
+                finish = resolve;
+            }),
+        );
+        render(<TaskSubtasksSection task={makeParent()} initial={[]} />);
+        const input = screen.getByTestId('task-subtask-input');
+        fireEvent.change(input, { target: { value: 'Plan implementation' } });
+        const button = screen.getByRole('button', { name: 'add' });
+
+        fireEvent.click(button);
+        await waitFor(() => expect(button).toBeDisabled());
+        fireEvent.click(button);
+        expect(createTaskAction).toHaveBeenCalledTimes(1);
+
+        finish();
+        await waitFor(() => expect(input).toHaveValue(''));
+    });
+});
