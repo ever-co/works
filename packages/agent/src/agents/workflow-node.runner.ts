@@ -169,6 +169,8 @@ export class WorkflowNodeRunnerService implements WorkflowNodeRunner {
                 error: 'kb.search requires a query plus workId and userId in the run context',
             };
         }
+        const refusal = this.contextString(context, 'documentsRefusal');
+        if (refusal) return { ok: false, failureCode: 'kb-not-read', error: refusal };
         // `listDocuments` enforces `ensureCanView(workId, userId)` itself,
         // so the node cannot read a Work the run's user cannot see.
         const results = await this.kb.listDocuments(workId, userId, { q: query, limit: 10 });
