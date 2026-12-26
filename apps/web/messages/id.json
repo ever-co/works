@@ -13788,6 +13788,18 @@
             "noSettings": "Plugin ini tidak memiliki pengaturan yang dapat dikonfigurasi",
             "couldNotLoad": "Plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "notSavedCouldNotLoad": "Pengaturan Anda tidak disimpan karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
+            "eventSource": {
+                "notReading": "Tidak membaca peristiwa",
+                "notReadingAll": "Tidak membaca semua peristiwa",
+                "sinceDate": "Tidak ada peristiwa baru yang dibaca dari {name} sejak {date}.",
+                "notAllSince": "Tidak semua peristiwa dari {name} dibaca sejak {date}.",
+                "never": "Belum ada peristiwa yang dibaca dari {name}.",
+                "credentialRejected": "Layanan menolak kunci atau token. Masukkan yang baru di bawah, lalu simpan. Percobaan berikutnya dilakukan dalam beberapa menit.",
+                "permissionMissing": "Kunci berfungsi, tetapi tidak boleh membaca peristiwa ini. Berikan izin yang kurang di layanan tersebut, atau masukkan kunci lain di bawah.",
+                "rateLimited": "Layanan membatasi seberapa sering dapat dihubungi. Pembacaan berlanjut dengan sendirinya, Anda tidak perlu melakukan apa pun.",
+                "unreachable": "Layanan tidak dapat dijangkau. Pembacaan berlanjut dengan sendirinya begitu layanan menjawab. Jika ini berlangsung lama, periksa pengaturan di bawah.",
+                "failed": "Terjadi kesalahan saat membaca. Periksa pengaturan di bawah, lalu simpan. Jika itu tidak membantu, beri tahu operator instalasi ini."
+            },
             "builtIn": "Bawaan",
             "system": "Sistem",
             "docs": "Dokumen",

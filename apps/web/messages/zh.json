@@ -13788,6 +13788,18 @@
             "noSettings": "此插件没有可配置的设置",
             "couldNotLoad": "无法在此服务器上加载此插件。请告知此安装的运维人员。",
             "notSavedCouldNotLoad": "由于无法在此服务器上加载此插件，您的设置未保存。请告知此安装的运维人员。",
+            "eventSource": {
+                "notReading": "未读取事件",
+                "notReadingAll": "部分事件未读取",
+                "sinceDate": "自{date}起未能从 {name} 读取新事件。",
+                "notAllSince": "自{date}起未能从 {name} 读取部分事件。",
+                "never": "尚未从 {name} 读取到任何事件。",
+                "credentialRejected": "该服务拒绝了密钥或令牌。请在下方输入新的并保存。几分钟内会再次尝试。",
+                "permissionMissing": "密钥有效，但无权读取这些事件。请在该服务中授予缺少的权限，或在下方输入其他密钥。",
+                "rateLimited": "该服务限制了查询频率。读取会自动继续，您无需任何操作。",
+                "unreachable": "无法连接到该服务。服务恢复响应后，读取会自动继续。如果持续如此，请检查下方的设置。",
+                "failed": "读取时出现问题。请检查下方的设置并保存。如果仍无法解决，请告知此安装的运维人员。"
+            },
             "builtIn": "内置",
             "system": "系统",
             "docs": "文档",
