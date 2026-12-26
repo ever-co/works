@@ -82,4 +82,60 @@ describe('SlackConnectorPlugin through the installed Slack Web API SDK', () => {
 			)
 		).rejects.toThrow('Slack chat.postMessage failed: channel_not_found');
 	});
+
+	describe('pullEvents', () => {
+		const pull = () =>
+			new SlackConnectorPlugin().pullEvents({
+				since: '2026-12-17T08:00:00.000Z',
+				settings: { botToken: 'xoxb-test-token', eventChannelIds: 'C0GARDEN' }
+			});
+
+		it('gives up after two more tries when Slack is down, the next tick asks again', async () => {
+			await serve({ status: 503, body: 'down' });
+
+			await expect(pull()).rejects.toThrow();
+
+			expect(api.requests).toHaveLength(3);
+		}, 20_000);
+
+		it.each(['chat.getPermalink', 'auth.test'])(
+			'reads the page again later when Slack fails in the middle of it, at %s',
+			async (method) => {
+				const mention = { type: 'message', user: 'U1', text: 'hi <@U0BOT>', ts: '1797000000.000100' };
+				const answers: Record<string, unknown> = {
+					'conversations.history': { ok: true, messages: [mention] },
+					'chat.getPermalink': { ok: true, permalink: 'https://garden.example.com/p1' },
+					'auth.test': { ok: true, user_id: 'U0BOT' }
+				};
+				let isInTrouble = true;
+				api = await startLocalApi(({ path }) => {
+					if (isInTrouble && path.includes(method)) return { status: 503, body: 'down' };
+					const name = Object.keys(answers).find((candidate) => path.includes(candidate));
+					return { body: answers[name ?? ''] };
+				});
+				restoreFetch = refuseOutsideHosts({ redirect: { 'slack.com': api.url } }).restore;
+
+				await expect(pull()).rejects.toThrow();
+				isInTrouble = false;
+
+				const { events } = await pull();
+				expect(events).toMatchObject([{ kind: 'slack.mention', sourceUrl: 'https://garden.example.com/p1' }]);
+			},
+			30_000
+		);
+
+		it('still waits as long as Slack asks for before it goes on', async () => {
+			const replies: LocalApiReply[] = [
+				{ status: 429, headers: { 'Retry-After': '2' }, body: {} },
+				{ body: { ok: true, messages: [] } }
+			];
+			api = await startLocalApi(() => replies.shift() ?? { body: { ok: true, user_id: 'U0BOT' } });
+			restoreFetch = refuseOutsideHosts({ redirect: { 'slack.com': api.url } }).restore;
+			const startedAt = Date.now();
+
+			await expect(pull()).resolves.toEqual({ events: [] });
+
+			expect(Date.now() - startedAt).toBeGreaterThanOrEqual(1_900);
+		}, 20_000);
+	});
 });

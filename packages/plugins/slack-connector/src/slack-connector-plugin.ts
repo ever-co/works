@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { WebClient } from '@slack/web-api';
-import type { ChatPostMessageArguments, ChatPostMessageResponse } from '@slack/web-api';
+import { ErrorCode, WebClient } from '@slack/web-api';
+import type { ChatPostMessageArguments, ChatPostMessageResponse, WebClientOptions } from '@slack/web-api';
 import type {
 	IConnectorPlugin,
 	IEventSourcePlugin,
@@ -129,6 +129,23 @@ interface SlackHistoryMessage {
 	ts?: string;
 	thread_ts?: string;
 	team?: string;
+}
+
+/**
+ * The SDK repeats a call ten times over half an hour. That is right for a message that has to arrive,
+ * but the people after this one wait for a pull, and the next tick asks again anyway.
+ */
+const PULL_CLIENT_OPTIONS: WebClientOptions = {
+	retryConfig: { retries: 2, minTimeout: 1_000 },
+	timeout: 20_000
+};
+
+/**
+ * Slack itself said no. After anything else (an outage, a limit, no connection) the page has to be
+ * read again: an event is stored once, so a missing link or a missed mention would stay for good.
+ */
+function isRefusalBySlack(err: unknown): boolean {
+	return (err as { code?: string } | null)?.code === ErrorCode.PlatformError;
 }
 
 /**
@@ -407,7 +424,7 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		if (channelIndex === -1) channelIndex = 0;
 		const channel = channels[channelIndex];
 
-		const client = new WebClient(token);
+		const client = new WebClient(token, PULL_CLIENT_OPTIONS);
 		const history = await client.conversations.history({
 			channel,
 			oldest: isoToSlackTs(input.since),
@@ -482,12 +499,13 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 		};
 	}
 
-	/** Permalink lookup is best-effort — a failure just drops `sourceUrl`. */
+	/** A message Slack gives no link for is kept without `sourceUrl`. */
 	private async tryGetPermalink(client: WebClient, channel: string, ts: string): Promise<string | undefined> {
 		try {
 			const res = await client.chat.getPermalink({ channel, message_ts: ts });
 			return typeof res.permalink === 'string' ? res.permalink : undefined;
-		} catch {
+		} catch (err) {
+			if (!isRefusalBySlack(err)) throw err;
 			return undefined;
 		}
 	}
@@ -501,7 +519,8 @@ export class SlackConnectorPlugin implements IConnectorPlugin, IEventSourcePlugi
 				this.botUserIdCache.set(token, res.user_id);
 				return res.user_id;
 			}
-		} catch {
+		} catch (err) {
+			if (!isRefusalBySlack(err)) throw err;
 			// Mention detection degrades gracefully — events land as slack.message.
 		}
 		return undefined;
