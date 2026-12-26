@@ -31,10 +31,14 @@ interface RunExclusiveOptions {
  *     ANY single call can hold the lock, including heartbeat
  *     refreshes. After `hardDeadline`, the heartbeat stops
  *     refreshing and the lock decays into stale.
- *   - `MAX_STALE_LOCK_MS` (24 h) — a held lock older than this is
- *     forcibly stolen by the next acquirer (see `tryAcquire`'s
- *     `createdAt < staleBefore` clause). Prevents a process that
- *     died without `release()` from locking the world forever.
+ *   - `MAX_STALE_LOCK_MS` (24 h) — caps `maxLifetimeMs`, so the lock
+ *     of a process that died without `release()` never outlives a day.
+ *
+ * **Only `expiresAt` decides whether a lock is over.** The servers
+ * write it as a number and compare it with their own clock.
+ * `createdAt` comes from the database without a time zone: a server
+ * whose zone is ahead of the database's reads it hours too early and
+ * would take a lock that is still held.
  *
  * **Token-validated release.** Each acquirer mints a unique token
  * (`pid-time-random`) stored in `value`; `release()` deletes WHERE
@@ -80,7 +84,7 @@ export class DistributedTaskLockService {
         const refreshIntervalMs =
             options.refreshIntervalMs ?? Math.max(30_000, Math.floor(ttlMs / 3));
         const hardDeadline = Date.now() + maxLifetimeMs;
-        const token = await this.tryAcquire(key, ttlMs, maxLifetimeMs);
+        const token = await this.tryAcquire(key, ttlMs);
 
         if (!token) {
             options.onLocked?.();
@@ -127,35 +131,25 @@ export class DistributedTaskLockService {
         return `${TASK_LOCK_KEY_PREFIX}${key}`;
     }
 
-    private async tryAcquire(
-        key: string,
-        ttlMs: number,
-        maxLifetimeMs: number,
-    ): Promise<string | null> {
+    private async tryAcquire(key: string, ttlMs: number): Promise<string | null> {
         // Security: use CSPRNG instead of Math.random() to prevent token prediction and lock forgery
         const token = `${process.pid}-${Date.now()}-${randomBytes(16).toString('hex')}`;
         const lockKey = this.buildKey(key);
         const now = Date.now();
-        const staleBefore = new Date(
-            now - Math.min(maxLifetimeMs, DistributedTaskLockService.MAX_STALE_LOCK_MS),
-        );
 
         await this.cacheEntryRepository
             .createQueryBuilder()
             .delete()
             .from(CacheEntry)
             .where('key = :key', { key: lockKey })
-            .andWhere('(expiresAt < :now OR createdAt < :staleBefore)', {
-                now,
-                staleBefore,
-            })
+            .andWhere('expiresAt < :now', { now })
             .execute();
 
         try {
             await this.cacheEntryRepository.insert({
                 key: lockKey,
                 value: token,
-                expiresAt: Math.min(now + ttlMs, now + maxLifetimeMs),
+                expiresAt: now + ttlMs,
             });
             return token;
         } catch (error) {
