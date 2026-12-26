@@ -2113,7 +2113,9 @@
                 "teamLabel": "Team",
                 "teamNone": "Kein Team",
                 "reportsToLabel": "Berichtet an",
-                "reportsToNone": "Kein Manager"
+                "reportsToNone": "Kein Manager",
+                "freeSeats": "{count, plural, one {# freier Platz} other {# freie Plätze}} in Ihrem Plan. Dieser Agent belegt einen Platz.",
+                "noFreeSeats": "Alle Plätze Ihres Plans sind belegt. Fügen Sie unter <billing>Abrechnung</billing> Plätze hinzu oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren. Wenn jemand anderes den Plan bezahlt, bitten Sie diese Person, Plätze hinzuzufügen."
             },
             "orDivider": "Oder",
             "createManually": "Agent manuell erstellen",

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { NewAgentDialog } from '@/components/agents';
 import { createAgentAction } from '@/app/actions/agents';
+import { getFreeSeats } from '@/lib/api/free-seats';
 import { missionsAPI } from '@/lib/api/missions';
 import { teamsAPI } from '@/lib/api/teams';
 import { workAPI } from '@/lib/api/work';
@@ -28,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * tenant-scope only.
  */
 export default async function NewAgentPage() {
-    const [missions, worksResp, ideas, templates, orgs] = await Promise.all([
+    const [missions, worksResp, ideas, templates, orgs, freeSeats] = await Promise.all([
         missionsAPI.list().catch(() => [] as Mission[]),
         workAPI.getAll({ limit: 100 }).catch(
             () =>
@@ -47,6 +48,7 @@ export default async function NewAgentPage() {
         // orgs[0] is the active Organization. Defensive: no orgs (or a
         // flaky API) simply hides the Team / Reports-to selects.
         teamsAPI.listOrganizations().catch(() => [] as TeamsOrganization[]),
+        getFreeSeats(),
     ]);
 
     const missionOptions = missions.map((m) => ({ id: m.id, label: m.title }));
@@ -91,6 +93,7 @@ export default async function NewAgentPage() {
             activeOrgId={activeOrg?.id}
             teams={teamOptions}
             agentOptions={agentOptions}
+            freeSeats={freeSeats}
         />
     );
 }
