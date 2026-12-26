@@ -29,7 +29,7 @@ describe('WorkflowNodeRunnerService', () => {
     let runner: WorkflowNodeRunnerService;
     let delegation: { delegate: jest.Mock };
     let ai: { createChatCompletion: jest.Mock };
-    let kb: { listDocuments: jest.Mock };
+    let kb: { listDocumentsForModel: jest.Mock };
 
     const ctx = (over: Record<string, unknown> = {}) => ({
         graphId: 'g1',
@@ -50,7 +50,9 @@ describe('WorkflowNodeRunnerService', () => {
                 .fn()
                 .mockResolvedValue({ choices: [{ message: { content: 'an answer' } }] }),
         };
-        kb = { listDocuments: jest.fn().mockResolvedValue({ items: [], total: 0 }) };
+        kb = {
+            listDocumentsForModel: jest.fn().mockResolvedValue({ items: [], total: 0, leftOut: 0 }),
+        };
 
         const module: TestingModule = await Test.createTestingModule({
             providers: [
@@ -399,6 +401,30 @@ describe('WorkflowNodeRunnerService', () => {
 
         expect(result.ok).toBe(false);
         expect(result.failureCode).toBe('bad-node-config');
-        expect(kb.listDocuments).not.toHaveBeenCalled();
+        expect(kb.listDocumentsForModel).not.toHaveBeenCalled();
+    });
+
+    it('hands on what kb.search found and how many documents were left out', async () => {
+        const items = [{ id: 'd1', title: 'Brand voice' }];
+        kb.listDocumentsForModel.mockResolvedValue({ items, total: 1, leftOut: 1 });
+
+        const result = await runner.run(
+            { id: 'n1', kind: 'kb.search', config: { query: 'voice' } },
+            {},
+            ctx() as never,
+        );
+
+        expect(kb.listDocumentsForModel).toHaveBeenCalledWith('work-1', 'user-1', {
+            q: 'voice',
+            limit: 10,
+        });
+        expect(result).toEqual({
+            ok: true,
+            output: {
+                items,
+                total: 1,
+                note: expect.stringMatching(/^1 more document is left out here/),
+            },
+        });
     });
 });

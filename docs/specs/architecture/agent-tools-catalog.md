@@ -250,7 +250,7 @@ output:
     | { message: string; documents: { title: string; path: string }[] };
 ```
 
-Without a path, or with one that does not exist, the answer names the documents of the Work it may read: title and path, at most 50, the last changed first. The message says how many there are. A body is cut at 20,000 characters, and `note` then says so and gives the full length. `decision` is the state of a decision, so a superseded one is not taken for what holds today.
+Without a path, or with one that does not exist, the answer names the documents of the Work it may read: title and path, at most 50, the last changed first. The message says how many there are, and how many more are left out because of the rule below. A body is cut at 20,000 characters, and `note` then says so and gives the full length. `decision` is the state of a decision, so a superseded one is not taken for what holds today.
 
 It reads the documents that may also be added to a prompt: accepted, active, and not replaced by a merged one. The path of another document gets one sentence with the reason: it waits for review, is a draft, is archived, or was replaced.
 

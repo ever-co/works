@@ -1,6 +1,5 @@
 import { ForbiddenException, Logger, NotFoundException } from '@nestjs/common';
-import { KbDocumentStatus, KbReviewState } from '../entities/kb-types';
-import type { KbWithheldReason } from '../services/kb-withheld-documents';
+import { describeLeftOut, describeWithheld } from '../services/kb-withheld-documents';
 import type { KbDocumentForModel, KnowledgeBaseService } from '../services/knowledge-base.service';
 import { neutralizeUntrustedLine } from '../utils/untrusted-content';
 import type { AgentToolDescriptor } from './agent-tool.service';
@@ -12,7 +11,10 @@ export const KB_DOCUMENT_READER = 'KB_DOCUMENT_READER';
  * How `getKbDocument` reaches the Knowledge base. Bound by the API to `KnowledgeBaseService`, whose
  * two methods check on every call that the person may view the Work.
  */
-export type KbDocumentReader = Pick<KnowledgeBaseService, 'getDocumentForModel' | 'listDocuments'>;
+export type KbDocumentReader = Pick<
+    KnowledgeBaseService,
+    'getDocumentForModel' | 'listDocumentsForModel'
+>;
 
 /** About 5,000 tokens: every later step of a run sends the answer again. */
 export const KB_DOCUMENT_MAX_CHARS = 20_000;
@@ -42,13 +44,6 @@ export interface KbDocumentChoice {
 }
 
 const logger = new Logger('getKbDocument');
-
-const WITHHELD_WORDS: Record<KbWithheldReason, string> = {
-    archived: 'is archived',
-    draft: 'is a draft',
-    waits_for_review: 'waits for review by a person',
-    replaced: 'was replaced by a merged document',
-};
 
 const WORDS: OwnWorkWords = {
     nothingThere: 'are no documents to read',
@@ -80,9 +75,7 @@ async function findDocument(
 
 function describeDocument(found: KbDocumentForModel): KbDocumentText | { error: string } {
     if ('withheld' in found) {
-        const path = neutralizeUntrustedLine(found.path, { maxChars: MAX_NAME_CHARS });
-        const reason = WITHHELD_WORDS[found.withheld];
-        return { error: `The document "${path}" ${reason}, so it was not read.` };
+        return { error: describeWithheld(found.path, found.withheld) };
     }
     const { document } = found;
     const text: KbDocumentText = {
@@ -107,12 +100,10 @@ async function listDocuments(
     name: string,
     userId: string,
 ): Promise<KbDocumentChoice> {
-    const { items, total } = await reader.listDocuments(workId, userId, {
-        statuses: [KbDocumentStatus.ACTIVE],
-        reviewState: KbReviewState.ACCEPTED,
-        excludeSuperseded: true,
+    const { items, total, leftOut } = await reader.listDocumentsForModel(workId, userId, {
         limit: KB_DOCUMENT_LIST_LIMIT,
     });
+    const leftOutNote = describeLeftOut(leftOut);
     const documents = items.map((item) => ({
         title: neutralizeUntrustedLine(item.title, { maxChars: MAX_TITLE_CHARS }),
         path: item.path,
@@ -125,6 +116,7 @@ async function listDocuments(
     }
     if (documents.length === 0) {
         sentences.push('This Work has no accepted documents yet.');
+        if (leftOutNote) sentences.push(leftOutNote);
         return { message: sentences.join(' '), documents };
     }
     if (total > documents.length) {
@@ -134,6 +126,7 @@ async function listDocuments(
     } else {
         sentences.push('These are the accepted documents of this Work.');
     }
+    if (leftOutNote) sentences.push(leftOutNote);
     sentences.push('Call getKbDocument again with one of these paths to read it.');
     return { message: sentences.join(' '), documents };
 }
