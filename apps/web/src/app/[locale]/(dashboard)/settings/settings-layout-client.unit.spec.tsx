@@ -193,8 +193,8 @@ describe('SettingsLayoutClient — groups (shared Ever shell, A9)', () => {
 
     it('renders every tab exactly once, with the gates on and off', () => {
         for (const [flags, expected] of [
-            [{ fleetEnabled: true, appLauncherEnabled: true, everPlatformEnabled: true }, 25],
-            [{ fleetEnabled: false, appLauncherEnabled: false, everPlatformEnabled: false }, 22],
+            [{ fleetEnabled: true, appLauncherEnabled: true, everPlatformEnabled: true }, 26],
+            [{ fleetEnabled: false, appLauncherEnabled: false, everPlatformEnabled: false }, 23],
         ] as const) {
             const { unmount } = render(
                 <SettingsLayoutClient settingsMenu={null} {...flags}>
@@ -208,6 +208,16 @@ describe('SettingsLayoutClient — groups (shared Ever shell, A9)', () => {
             expect(new Set(hrefs).size).toBe(hrefs.length);
             unmount();
         }
+    });
+
+    it('puts Safety right above the Danger Zone, below every group', () => {
+        render(
+            <SettingsLayoutClient settingsMenu={null}>
+                <div />
+            </SettingsLayoutClient>,
+        );
+        const hrefs = [...document.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
+        expect(hrefs.slice(-2)).toEqual(['/settings/safety', '/settings/danger']);
     });
 
     it('never drops a tab: one no group names joins the product group', () => {

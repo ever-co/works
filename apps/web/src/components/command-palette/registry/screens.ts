@@ -292,6 +292,13 @@ export const DASHBOARD_SCREENS: readonly PaletteScreen[] = [
         breadcrumb: settings,
     },
     {
+        id: 'settings.safety',
+        href: ROUTES.DASHBOARD_SETTINGS_SAFETY,
+        icon: Settings,
+        title: (t) => t('dashboard.settings.tabs.safety'),
+        breadcrumb: settings,
+    },
+    {
         id: 'settings.dangerZone',
         href: ROUTES.DASHBOARD_SETTINGS_DANGER_ZONE,
         icon: Settings,
