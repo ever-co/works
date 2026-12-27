@@ -469,6 +469,19 @@ describe('WorksController.quickCreateWork — the same start sent twice at once'
         expect(result.files).toEqual({ added: 1, left: [] });
     });
 
+    it('lets the person try again after ten minutes when the first request never ends', async () => {
+        const startLocks = sharedLocks();
+        const { controller } = makeController({ startLocks });
+
+        await controller.quickCreateWork(auth, start as any);
+
+        expect(startLocks.runExclusive).toHaveBeenCalledWith(
+            'quick-create:user-1:corr-1',
+            expect.any(Function),
+            expect.objectContaining({ maxLifetimeMs: 600_000 }),
+        );
+    });
+
     it('holds up no other person and no other start', async () => {
         const startLocks = sharedLocks();
         const { controller } = makeController({ startLocks });

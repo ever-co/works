@@ -157,6 +157,9 @@ const QUICK_CREATE_RUNNING_CODE = 'quick_create_running';
 /** The lock is renewed while the start runs. A server that stopped holds it no longer than this. */
 const QUICK_CREATE_LOCK_MS = 90_000;
 
+/** A Git provider can make a request wait for up to an hour. The person may try again before that. */
+const QUICK_CREATE_LONGEST_MS = 10 * 60_000;
+
 interface QuickCreateAnswer {
     status: 'pending';
     work: { id: string; slug: string; name: string };
@@ -676,7 +679,7 @@ export class WorksController {
         const { result } = await this.startLocks.runExclusive(
             `quick-create:${user.id}:${dto.correlationId}`,
             start,
-            { ttlMs: QUICK_CREATE_LOCK_MS },
+            { ttlMs: QUICK_CREATE_LOCK_MS, maxLifetimeMs: QUICK_CREATE_LONGEST_MS },
         );
         if (!result) {
             throw new ConflictException({
