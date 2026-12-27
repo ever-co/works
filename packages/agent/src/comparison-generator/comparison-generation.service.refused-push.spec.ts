@@ -45,6 +45,11 @@ function comparisonOf(slug: string): ComparisonData {
     };
 }
 
+/** The lock of a Work nobody else writes a comparison for. */
+async function runAlone<T>(_key: string, work: () => Promise<T>) {
+    return { acquired: true, result: await work() };
+}
+
 async function waitFor(condition: () => boolean): Promise<void> {
     while (!condition()) {
         await new Promise((resolve) => setImmediate(resolve));
@@ -114,6 +119,7 @@ describe('ComparisonGenerationService, a comparison saved or removed while someb
             { createEntry: jest.fn().mockResolvedValue(undefined) } as never,
             { findByWorkAndPlugin: jest.fn().mockResolvedValue(null) } as never,
             { ensureCanEdit: jest.fn().mockResolvedValue(undefined) } as never,
+            { runExclusive: runAlone } as never,
         );
     }
 
