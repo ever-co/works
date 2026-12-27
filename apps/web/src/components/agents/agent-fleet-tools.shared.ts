@@ -52,7 +52,7 @@ export function fleetToolsFixHref(
 ): string | null {
     switch (fixRoute) {
         case 'agent-safety':
-            return ROUTES.DASHBOARD_AGENT_SETTINGS(agentId);
+            return ROUTES.DASHBOARD_AGENT_SAFETY(agentId);
         case 'agent-capabilities':
             return ROUTES.DASHBOARD_AGENT_CAPABILITIES(agentId);
         case 'fleet-settings':
