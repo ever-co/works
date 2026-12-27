@@ -168,6 +168,7 @@ In-platform Agents reach the KB through their own tool names — `kb_search`, `k
 
 - **Per-document locks** (`full` or `additions-only`) protect a document from being changed by scheduled regeneration or Agent runs.
 - **Org-level inheritance** — `legal`, `style`, and `seo` documents can be published once at the organization level and inherited by every Work, with per-Work override. (See [Tenants & Organizations](../advanced/multi-tenancy.md).)
+- **One file per document** — a document created at a path that is taken gets the next free name (`terms-2.md`), in a Work and in an organization, so no document replaces another one in a repository. Two names that differ only in their extension (`voice.md` and `voice.txt`) count as taken too: both would keep their details in `voice.yml`.
 - **Full audit** — every KB mutation flows through the activity log and Git history.
 
 Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate and only the three inheritable classes are accepted. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
