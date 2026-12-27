@@ -151,7 +151,7 @@ export const WHITELIST: WhitelistEntry[] = [
 		path: '/api/works/{id}/submit-item',
 		toolName: 'submit_item',
 		description:
-			'Add a single item to a work. To correct an item that exists (a typo in its name, another source URL), first read it with get_work_items, then send it again with its slug and replace_existing: true. What you leave out (tags, brand, images, order, featured, the article in markdown) stays as it is, and so does what this tool does not take, such as the price or the collection. An empty list (tags: []) removes the tags or the images. Without replace_existing a changed name or source URL adds a second item with a slug such as atlas-2.'
+			'Add a single item to a work. In a blog, a website or a knowledge base leave out source_url for a post, page or article you write yourself: it links to its own page on the site. In every other work source_url is required. To correct an item that exists (a typo in its name, another source URL), first read it with get_work_items, then send it again with its slug and replace_existing: true. What you leave out (tags, brand, images, order, featured, the article in markdown) stays as it is, and so does what this tool does not take, such as the price or the collection. An empty list (tags: []) removes the tags or the images. Without replace_existing a changed name or source URL adds a second item with a slug such as atlas-2.'
 	},
 	{ method: 'POST', path: '/api/works/{id}/remove-item', toolName: 'remove_item' },
 	{ method: 'POST', path: '/api/works/{id}/update-item', toolName: 'update_item' },
