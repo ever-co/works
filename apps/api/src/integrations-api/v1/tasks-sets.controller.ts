@@ -208,7 +208,7 @@ export class IntegrationTaskSetsController {
             }
             const have = rows.map((block) => block.blockedByTaskId);
             for (const blocker of wanted.filter((next) => !have.includes(next))) {
-                await this.tasks.addBlocker(user.userId, id, blocker, scope);
+                await this.tasks.addBlocker(user.userId, id, blocker, scope, { allowCycle: true });
             }
         });
         return this.answer(user, organizationId, id, res);
