@@ -67,6 +67,10 @@ describe('KnowledgeBaseService — global Memory uploads', () => {
                 updatedAt: new Date(),
             })),
             findById: jest.fn(),
+            pathExists: jest.fn().mockResolvedValue(false),
+            findExistingPath: jest.fn().mockResolvedValue(null),
+            findPathNestingClash: jest.fn().mockResolvedValue(null),
+            findPathsWithStem: jest.fn().mockResolvedValue([]),
         };
         overlayDispatcher = { dispatchKbOrgOverlayFanout: jest.fn().mockResolvedValue(undefined) };
         storage = {
