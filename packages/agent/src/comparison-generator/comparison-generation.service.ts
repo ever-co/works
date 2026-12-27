@@ -91,6 +91,12 @@ const ALREADY_RUNNING_RESULT: Readonly<ComparisonResult> = {
     reason: 'already_running',
 };
 
+async function readItems(dataRepo: DataRepository) {
+    const config = await dataRepo.getConfig();
+    const items = await dataRepo.getItems();
+    return { config, items };
+}
+
 @Injectable()
 export class ComparisonGenerationService {
     private readonly logger = new Logger(ComparisonGenerationService.name);
@@ -400,7 +406,7 @@ export class ComparisonGenerationService {
         return this.runExclusive(workId, async () => {
             const gitOptions = this.getWorkGitOptions(work);
 
-            const { config, items } = await this.readData(readInTurn, work, this.readItems);
+            const { config, items } = await this.readData(readInTurn, work, readItems);
 
             const comparisonState = config.metadata?.comparison_state ?? {
                 generated_pairs: [],
@@ -449,7 +455,7 @@ export class ComparisonGenerationService {
         await this.workOwnershipService.ensureCanView(workId, userId);
         const work = await this.findWorkOrFail(workId);
 
-        const { config, items } = await this.readData(readForPage, work, this.readItems);
+        const { config, items } = await this.readData(readForPage, work, readItems);
 
         const comparisonState = config.metadata?.comparison_state ?? {
             generated_pairs: [],
@@ -493,7 +499,7 @@ export class ComparisonGenerationService {
 
             const pairKey = buildPairKey(itemASlug, itemBSlug);
             const { items, isWritten } = await this.readData(readInTurn, work, async (dataRepo) => {
-                const { config, items } = await this.readItems(dataRepo);
+                const { config, items } = await readItems(dataRepo);
                 const generatedPairs = config.metadata?.comparison_state?.generated_pairs ?? [];
                 const isGenerated = generatedPairs.includes(pairKey);
                 const isWritten = isGenerated && (await dataRepo.comparisonExists(pairKey));
@@ -645,12 +651,6 @@ export class ComparisonGenerationService {
             options: this.getWorkGitOptions(work),
             read: async (dir) => read(await DataRepository.create(dir)),
         });
-    }
-
-    private async readItems(dataRepo: DataRepository) {
-        const config = await dataRepo.getConfig();
-        const items = await dataRepo.getItems();
-        return { config, items };
     }
 
     /** Run `use` on the shared copy of the Work's data repository, pulled, in the Work's turn on it. */
