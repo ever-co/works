@@ -452,6 +452,23 @@ describe('WorksController.quickCreateWork — the same start sent twice at once'
         expect(retry.work.id).toBe('w-1');
     });
 
+    it('adds the attached files in a start that runs in its turn', async () => {
+        const outcome = { answer: { added: 1, left: [] }, documentIds: ['doc-voice'] };
+        const startFiles = { addTo: jest.fn().mockResolvedValue(outcome) };
+        const { controller } = makeController({ startLocks: sharedLocks(), startFiles });
+
+        const result = await controller.quickCreateWork(
+            { ...auth, authMethod: 'session' },
+            { ...start, filesNote: 'signed' } as any,
+        );
+
+        expect(startFiles.addTo).toHaveBeenCalledWith(
+            { workId: 'w-1', userId: 'auth-1' },
+            'signed',
+        );
+        expect(result.files).toEqual({ added: 1, left: [] });
+    });
+
     it('holds up no other person and no other start', async () => {
         const startLocks = sharedLocks();
         const { controller } = makeController({ startLocks });
