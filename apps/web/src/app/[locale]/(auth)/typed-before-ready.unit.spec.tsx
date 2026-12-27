@@ -14,11 +14,17 @@ const actions = vi.hoisted(() => ({
     connectProvider: vi.fn(),
 }));
 const deletion = vi.hoisted(() => ({ request: vi.fn() }));
+const everId = vi.hoisted(() => ({ confirmEverIdSignUp: vi.fn(), cancelEverIdSignUp: vi.fn() }));
 const address = vi.hoisted(() => ({ search: '' }));
 
 vi.mock('@/app/actions/auth', () => actions);
+vi.mock('@/app/actions/ever-id', () => everId);
 vi.mock('@/lib/account-deletion-client', () => ({ accountDeletionClient: deletion }));
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => {
+    const text = (key: string) => key;
+    const translate = Object.assign(text, { rich: text });
+    return { useTranslations: () => translate };
+});
 vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(address.search),
 }));
@@ -28,6 +34,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/components/theme-toggle', () => ({ ThemeToggle: () => null }));
 
+import { EverIdCreateAccountClient } from './auth/ever-id/create-account/create-account-client';
 import { DeleteAccountRequestForm } from './delete-account/delete-account-request-form';
 import ForgotPasswordForm from './forgot-password/forgot-password-form';
 import { LoginClient } from './login/login-client';
@@ -139,6 +146,20 @@ describe('what is typed before the page is ready', () => {
         await becomeReady(page);
 
         expect(submitButton().disabled).toBe(false);
+    });
+
+    it('creates the Ever ID account with the terms agreed to, and not before the page is ready', async () => {
+        const identity = { name: 'Marie', email: EMAIL };
+        const page = <EverIdCreateAccountClient identity={identity} termsDocuments={TERMS} />;
+        showServerPage(page);
+        expect(submitButton().disabled).toBe(true);
+        field('terms').checked = true;
+
+        await becomeReady(page);
+        await pressSubmit();
+
+        expect(field('terms').checked).toBe(true);
+        expect(everId.confirmEverIdSignUp).toHaveBeenCalledTimes(1);
     });
 
     it('unlocks the button for a new password', async () => {
