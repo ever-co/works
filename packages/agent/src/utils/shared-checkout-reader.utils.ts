@@ -43,15 +43,15 @@ export function readInTurn<T>(reading: CopyReading<T>): Promise<T> {
     return inTurnOnSharedCheckout(checkoutOf(reading), () => pullAndRead(reading));
 }
 
-/** Reads the copy without a pull; one that is not there yet has to be waited for. */
-async function readAsItIs<T>(reading: CopyReading<T>): Promise<T> {
+/** The folder of the copy as it is, or null when nothing is checked out there yet. */
+async function existingCopy(reading: CopyReading<unknown>): Promise<string | null> {
     const { providerId, owner, repo } = checkoutOf(reading);
     const dir = await reading.git.getLocalDir(providerId, owner, repo);
     const isCheckedOut = existsSync(path.join(dir, '.git', 'index'));
     if (!isCheckedOut) {
-        return readInTurn(reading);
+        return null;
     }
-    return reading.read(dir, false);
+    return dir;
 }
 
 /** The pages waiting for the next turn on the copy with the same access, a new turn if none do. */
@@ -78,7 +78,8 @@ function pagesOfNextTurn(reading: CopyReading<unknown>): WaitingReader[] {
 
 /**
  * {@link readInTurn} for a page somebody is looking at. The requests of one page share a turn and a
- * pull, and one whose turn has not come after `longestWaitMs` reads the copy as it is.
+ * pull, and one whose turn has not come after `longestWaitMs` reads the copy as it is. Without a
+ * copy there is nothing to read yet, so it keeps its place and waits for its turn.
  */
 export function readForPage<T>(
     reading: CopyReading<T>,
@@ -86,15 +87,24 @@ export function readForPage<T>(
 ): Promise<T> {
     const pages = pagesOfNextTurn(reading);
     return new Promise<T>((resolve, reject) => {
+        let hasItsTurn = false;
         const readPage: WaitingReader = (pulled) => {
+            hasItsTurn = true;
             clearTimeout(late);
             const result = pulled.then((dir) => reading.read(dir, true));
             result.then(resolve, reject);
             return result;
         };
-        const late = setTimeout(() => {
+        const readAsItIs = async () => {
+            const dir = await existingCopy(reading);
+            if (hasItsTurn || !dir) {
+                return;
+            }
             pages.splice(pages.indexOf(readPage), 1);
-            readAsItIs(reading).then(resolve, reject);
+            resolve(await reading.read(dir, false));
+        };
+        const late = setTimeout(() => {
+            readAsItIs().catch(reject);
         }, longestWaitMs);
         pages.push(readPage);
     });

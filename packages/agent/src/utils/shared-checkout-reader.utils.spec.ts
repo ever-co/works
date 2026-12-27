@@ -109,14 +109,26 @@ describe('readers of a shared copy', () => {
         expect(git.cloneOrPull).not.toHaveBeenCalled();
     });
 
-    it('has a page wait for the run when there is no copy to show yet', async () => {
+    it('keeps the place of a page, and its shared pull, when there is no copy to show yet', async () => {
+        const steps: string[] = [];
         const run = holdTurn(CHECKOUT);
-        const read = readForPage(reading(wasUpToDate), SHORT_WAIT_MS);
+        const note = async () => {
+            steps.push('page read');
+        };
+        const reads = [
+            readForPage(reading(note), SHORT_WAIT_MS),
+            readForPage(reading(note), SHORT_WAIT_MS),
+        ];
+        const laterSave = holdTurn(CHECKOUT);
         await delay(3 * SHORT_WAIT_MS);
         expect(git.cloneOrPull).not.toHaveBeenCalled();
 
         await run.release();
+        await laterSave.release();
+        steps.push('saved');
+        await Promise.all(reads);
 
-        await expect(read).resolves.toBe(true);
+        expect(steps).toEqual(['page read', 'page read', 'saved']);
+        expect(git.cloneOrPull).toHaveBeenCalledTimes(1);
     });
 });
