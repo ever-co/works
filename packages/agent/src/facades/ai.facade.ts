@@ -1589,6 +1589,7 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                 : this.getSettingTyped<string>(settings, 'baseUrl', 'string'),
             apiKey,
             ...(transport ? { fetch: transport.fetch } : {}),
+            ...(transport?.fetchIsOptional ? { fetchIsOptional: true } : {}),
             defaultModel: this.getSettingTyped<string>(settings, 'defaultModel', 'string'),
             routing: {
                 simpleModel: this.getSettingTyped<string>(settings, 'simpleModel', 'string'),
