@@ -5448,7 +5448,7 @@
                     },
                     "accountBudgets": {
                         "title": "Budgetten voor het hele account",
-                        "description": "Optioneel plafond voor de totale uitgaven aan alle Works, Ideeën en Missies in je account per kalendermaand. Als dit is ingeschakeld en bereikt, pauzeert het platform het genereren van Ideeën en het automatisch bouwen tot de volgende cyclus (of gaat het in overschrijding als dat is toegestaan)."
+                        "description": "Optioneel plafond voor de totale uitgaven aan alle Works, Ideeën en Missies in je account per kalendermaand. Je krijgt een melding bij 80% en bij 100%. Als overschrijding niet is toegestaan, stoppen AI-aanroepen, het genereren van Ideeën, het automatisch bouwen en agentruns in de cloud bij de limiet, tot de volgende maand of tot je de limiet verhoogt."
                     }
                 },
                 "fields": {
@@ -13578,6 +13578,11 @@
                 "sending": "Verzenden…",
                 "budgetRefused": "{agent} heeft niet geantwoord: de uitgavenlimiet van de agent voor deze periode is bereikt.",
                 "openCaps": "Limieten openen"
+            },
+            "accountBudget": {
+                "stopped": "Je account heeft de maandelijkse uitgavenlimiet van {cap} bereikt, dus AI-aanroepen staan stil tot volgende maand. Verhoog de limiet of sta overschrijding toe om nu door te gaan.",
+                "openSetting": "Accountbudgetten openen",
+                "noReply": "{agent} heeft niet geantwoord: je account heeft de maandelijkse uitgavenlimiet bereikt."
             },
             "panel": {
                 "back": "Terug",

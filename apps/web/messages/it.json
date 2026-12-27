@@ -5448,7 +5448,7 @@
                     },
                     "accountBudgets": {
                         "title": "Budget a livello di account",
-                        "description": "Limite facoltativo alla spesa totale di tutti i Works, le Idee e le Missioni del tuo account in ogni mese solare. Quando è attivo e viene raggiunto, la piattaforma sospende la generazione di Idee e la costruzione automatica fino al ciclo successivo (o va in eccedenza, se consentito)."
+                        "description": "Limite facoltativo alla spesa totale di tutti i Works, le Idee e le Missioni del tuo account in ogni mese solare. Ricevi una notifica all’80% e al 100%. Se l’eccedenza non è consentita, al raggiungimento del limite le chiamate AI, la generazione di Idee, la costruzione automatica e le esecuzioni degli agenti nel cloud si fermano fino al mese successivo o finché non lo aumenti."
                     }
                 },
                 "fields": {
@@ -13578,6 +13578,11 @@
                 "sending": "Invio…",
                 "budgetRefused": "{agent} non ha risposto: è stato raggiunto il limite di spesa dell'agente per questo periodo.",
                 "openCaps": "Apri i limiti"
+            },
+            "accountBudget": {
+                "stopped": "Il tuo account ha raggiunto il limite di spesa mensile di {cap}, quindi le chiamate AI sono ferme fino al mese prossimo. Per continuare ora, aumenta il limite o consenti l’eccedenza.",
+                "openSetting": "Apri i budget dell’account",
+                "noReply": "{agent} non ha risposto: il tuo account ha raggiunto il limite di spesa mensile."
             },
             "panel": {
                 "back": "Indietro",

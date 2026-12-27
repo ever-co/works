@@ -5448,7 +5448,7 @@
                     },
                     "accountBudgets": {
                         "title": "Orçamentos de toda a conta",
-                        "description": "Limite opcional para o gasto total de todos os Works, Ideias e Missões da sua conta em cada mês civil. Quando ativado e atingido, a plataforma pausa a geração de Ideias e a construção automática até o próximo ciclo (ou entra em excedente, se permitido)."
+                        "description": "Limite opcional para o gasto total de todos os Works, Ideias e Missões da sua conta em cada mês civil. Você recebe um aviso em 80% e em 100%. Se o excedente não for permitido, ao atingir o limite as chamadas de IA, a geração de Ideias, a construção automática e as execuções de agentes na nuvem param até o próximo mês ou até você aumentá-lo."
                     }
                 },
                 "fields": {
@@ -13578,6 +13578,11 @@
                 "sending": "Enviando…",
                 "budgetRefused": "{agent} não respondeu: o limite de gastos do agente para este período foi atingido.",
                 "openCaps": "Abrir limites"
+            },
+            "accountBudget": {
+                "stopped": "Sua conta atingiu o limite de gasto mensal de {cap}, por isso as chamadas de IA estão paradas até o próximo mês. Para continuar agora, aumente o limite ou permita o excedente.",
+                "openSetting": "Abrir orçamentos da conta",
+                "noReply": "{agent} não respondeu: sua conta atingiu o limite de gasto mensal."
             },
             "panel": {
                 "back": "Voltar",

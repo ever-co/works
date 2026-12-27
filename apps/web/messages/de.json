@@ -5689,7 +5689,7 @@
                     },
                     "accountBudgets": {
                         "title": "Kontoweite Budgets",
-                        "description": "Optionale Obergrenze für die Gesamtausgaben aller Works, Ideen und Missionen in Ihrem Konto pro Kalendermonat. Ist sie aktiviert und erreicht, pausiert die Plattform die Ideengenerierung und das automatische Bauen bis zum nächsten Zyklus (oder überzieht, sofern erlaubt)."
+                        "description": "Optionale Obergrenze für die Gesamtausgaben aller Works, Ideen und Missionen in Ihrem Konto pro Kalendermonat. Sie erhalten eine Benachrichtigung bei 80 % und bei 100 %. Ist die Überziehung nicht erlaubt, stoppen KI-Aufrufe, Ideengenerierung, automatisches Bauen und Agentenläufe in der Cloud an der Obergrenze, bis der nächste Monat beginnt oder Sie sie erhöhen."
                     }
                 },
                 "fields": {
@@ -13818,6 +13818,11 @@
                 "sending": "Wird gesendet…",
                 "budgetRefused": "{agent} hat nicht geantwortet: Die Ausgabenobergrenze des Agenten für diesen Zeitraum ist erreicht.",
                 "openCaps": "Obergrenzen öffnen"
+            },
+            "accountBudget": {
+                "stopped": "Ihr Konto hat die monatliche Ausgabenobergrenze von {cap} erreicht, daher sind KI-Aufrufe bis zum nächsten Monat gestoppt. Um jetzt weiterzumachen, erhöhen Sie die Obergrenze oder erlauben Sie die Überziehung.",
+                "openSetting": "Kontoweite Budgets öffnen",
+                "noReply": "{agent} hat nicht geantwortet: Ihr Konto hat die monatliche Ausgabenobergrenze erreicht."
             },
             "panel": {
                 "back": "Zurück",

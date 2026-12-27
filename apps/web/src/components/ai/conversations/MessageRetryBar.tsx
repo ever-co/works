@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, Paperclip, RotateCw } from 'lucide-react';
 import { MAX_CONVERSATION_BODY_BYTES } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
+import { ACCOUNT_BUDGETS_HREF } from '@/lib/budgets/account-budget-stop';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { sizeText } from '@/lib/utils/size-text';
@@ -75,7 +76,8 @@ const actionClass = cn(
 /**
  * The line under a message that did not send: why, in plain language, and
  * Retry / Discard (FR-42..FR-46). Nothing here retries on its own. A budget
- * refusal also links to the caps that stopped the reply (spec §6.11).
+ * refusal also links to the caps that stopped the reply (spec §6.11): the
+ * Agent's own, or the account-wide one.
  */
 export function MessageRetryBar({
     failureCode,
@@ -89,6 +91,7 @@ export function MessageRetryBar({
     onAttachInstead,
 }: MessageRetryBarProps) {
     const t = useTranslations('dashboard.aiChat.sendFailure');
+    const tAccountBudget = useTranslations('dashboard.aiChat.accountBudget');
     const locale = useLocale();
 
     if (sending) {
@@ -105,15 +108,16 @@ export function MessageRetryBar({
     }
 
     const key = failureMessageKey(failureCode);
-    const line =
-        key === 'tooLong'
-            ? t('tooLong', {
-                  size: formatKilobytes(size ?? max, locale),
-                  max: formatKilobytes(max, locale),
-              })
-            : key === 'budgetRefused'
-              ? t('budgetRefused', { agent: agentName })
-              : t(key);
+    const isAccountStop = failureCode === 'account_budget_exceeded';
+    const failureLine = (): string => {
+        if (isAccountStop) return tAccountBudget('noReply', { agent: agentName });
+        if (key === 'budgetRefused') return t('budgetRefused', { agent: agentName });
+        if (key !== 'tooLong') return t(key);
+        return t('tooLong', {
+            size: formatKilobytes(size ?? max, locale),
+            max: formatKilobytes(max, locale),
+        });
+    };
 
     return (
         <div
@@ -124,9 +128,17 @@ export function MessageRetryBar({
         >
             <p className="flex items-start gap-1.5 text-[11px] leading-snug text-danger">
                 <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-                <span>{line}</span>
+                <span>{failureLine()}</span>
             </p>
             <div className="flex items-center gap-2">
+                {isAccountStop && (
+                    <Link
+                        href={ACCOUNT_BUDGETS_HREF}
+                        className="text-[11px] font-medium text-primary hover:underline"
+                    >
+                        {tAccountBudget('openSetting')}
+                    </Link>
+                )}
                 {key === 'budgetRefused' && (
                     <Link
                         href={

@@ -6019,7 +6019,7 @@
                     },
                     "accountBudgets": {
                         "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. You get a notice at 80% and at 100%. With overage off, AI calls, Idea generation, auto-build and Agent runs in the cloud stop at the cap until the next month or until you raise it."
                     }
                 },
                 "fields": {
@@ -14356,6 +14356,11 @@
                 "sending": "Sending…",
                 "budgetRefused": "{agent} did not reply — the agent's spend cap for this period was reached.",
                 "openCaps": "Open caps"
+            },
+            "accountBudget": {
+                "stopped": "Your account reached its monthly spending cap of {cap}, so AI calls are stopped until next month. To go on now, raise the cap or allow overage.",
+                "openSetting": "Open account-wide budgets",
+                "noReply": "{agent} did not reply: your account reached its monthly spending cap."
             },
             "changeCard": {
                 "starting": "Starting…",
