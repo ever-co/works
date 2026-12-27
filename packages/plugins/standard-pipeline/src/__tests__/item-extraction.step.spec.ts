@@ -483,16 +483,34 @@ describe('ItemExtractionStep', () => {
 			expect(result.extractedWebItems[1].name).toBe('Third Place');
 		});
 
-		it('does not mix up items whose names have no Latin letters', async () => {
-			const written = item({ name: 'Кафе Анна', description: 'Vegan' });
-			const found = item({ name: 'Бар Борис', source_url: 'https://boris.example.com' });
+		it.each([
+			['names without Latin letters', 'Кафе Анна', 'Бар Борис'],
+			['names that differ in a vowel sign', 'चाय की दुकान', 'चाय का दुकान'],
+			['names that differ in a sign', 'C', 'C#']
+		])('does not mix up %s', async (_what, writtenName, foundName) => {
+			const written = item({ name: writtenName, description: 'Vegan' });
+			const found = item({ name: foundName, source_url: 'https://boris.example.com' });
 
 			const result = await runWithDocuments(answers([written], [found]), [PAGE]);
 
 			expect(result.extractedWebItems.map((one) => [one.name, one.source_url])).toEqual([
-				['Кафе Анна', undefined],
-				['Бар Борис', 'https://boris.example.com']
+				[writtenName, undefined],
+				[foundName, 'https://boris.example.com']
 			]);
+		});
+
+		it('knows an item again when the page writes its name with other signs', async () => {
+			const written = item({ name: 'Next.js', description: 'What we use' });
+			const found = item({ name: 'NextJS', source_url: 'https://next.example.com' });
+
+			const result = await runWithDocuments(answers([written], [found]), [PAGE]);
+
+			expect(result.extractedWebItems).toHaveLength(1);
+			expect(result.extractedWebItems[0]).toMatchObject({
+				name: 'Next.js',
+				description: 'What we use',
+				source_url: 'https://next.example.com'
+			});
 		});
 
 		it('keeps the items of the pages and says so when the documents cannot be read', async () => {
