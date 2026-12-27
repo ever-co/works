@@ -404,6 +404,8 @@ export enum ActivityActionType {
     // row. Written on the template (`details.resourceType = 'task'`), with `{ scheduleId, failures,
     // error, instanceId, runId, before, after }`. Plain varchar storage: no migration.
     SCHEDULE_AUTO_PAUSED = 'schedule_auto_paused',
+    SCHEDULE_DUPLICATED = 'schedule_duplicated',
+    SCHEDULE_REASSIGNED = 'schedule_reassigned',
     // Live Feed — a run starting and a run reaching a terminal state, for
     // every trigger kind other than `heartbeat` (heartbeat runs keep the
     // three `agent_heartbeat_*` members above, unchanged). Declared here so
