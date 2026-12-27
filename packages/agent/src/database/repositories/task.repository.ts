@@ -11,6 +11,7 @@ import {
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { AgentRun } from '../../entities/agent-run.entity';
 import { ExternalRecordLink } from '../../entities/external-record-link.entity';
+import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import {
     buildCaseInsensitiveLikeClause,
@@ -37,6 +38,11 @@ import {
 import { TASK_PR_READ_RETRY_CAP_MS } from '../../tasks-domain/task-pr-read-retry';
 import { visibleToPredicate } from '../../record-visibility/visible-to';
 import { withoutNulCharacters } from '../../utils/sanitize.util';
+import {
+    OPEN_TASK_DECISION_ALIAS,
+    OPEN_TASK_DECISION_TASK_ID,
+    withOpenTaskDecisions,
+} from './open-task-decisions.query';
 
 export interface ListTasksFilter {
     /**
@@ -91,6 +97,12 @@ export interface ListTasksFilter {
      * predicate.
      */
     terminalUpdatedSince?: Date;
+    /**
+     * Task board: only Tasks with at least one open decision of this user (My Decisions).
+     * Applied after the owner / visibility predicate like every other filter, so it only
+     * ever narrows. Omitted = no predicate.
+     */
+    waitingOnUserId?: string;
     /**
      * Row order. Omitted and `'updatedAt'` both emit today's
      * `updatedAt DESC`, so every existing caller is unchanged. Every order
@@ -522,6 +534,14 @@ export class TaskRepository {
                         });
                 }),
             );
+        }
+
+        if (filter.waitingOnUserId) {
+            const waiting = qb.subQuery().from(InboxItem, OPEN_TASK_DECISION_ALIAS);
+            const waitingTaskIds = withOpenTaskDecisions(waiting, filter.waitingOnUserId)
+                .select(OPEN_TASK_DECISION_TASK_ID)
+                .getQuery();
+            qb.andWhere(`task.id IN ${waitingTaskIds}`);
         }
 
         // Board visibility: trigger-spawned Tasks whose trigger opted out
@@ -1466,26 +1486,6 @@ export class TaskRepository {
     }
 
     /**
-     * EW-P2-3 — give a due-soon claim back (the notice did not reach everyone),
-     * so the next scan retries. Only the claim stamped at `claimedAt` is
-     * released, never a later one.
-     */
-    async releaseDueSoonClaim(taskId: string, claimedAt: Date): Promise<boolean> {
-        const result = await this.repository
-            .createQueryBuilder()
-            .update(Task)
-            .set({ dueSoonNotifiedAt: null })
-            .where('id = :id', { id: taskId })
-            .andWhere('dueSoonNotifiedAt = :claimedAt', { claimedAt })
-            .execute();
-        return (result.affected ?? 0) > 0;
-    }
-
-    /**
-     * EW-P2-3 — update a Task only while one planning date still holds the
-     * value the caller validated against (`startAt` ≤ `dueAt` is a rule over
-     * BOTH columns; a PATCH that moves one end must not race a PATCH moving the
-    /**
      * Tasks that stopped moving: `in_progress`, nothing running, last changed inside
      * `[since, cutoff)`. The same rule as `isTaskStalled` in contracts, which flags the
      * card. The Task that stalled last comes first, so a capped read never misses a new
@@ -1513,6 +1513,26 @@ export class TaskRepository {
             .getMany();
     }
 
+    /**
+     * EW-P2-3 — give a due-soon claim back (the notice did not reach everyone),
+     * so the next scan retries. Only the claim stamped at `claimedAt` is
+     * released, never a later one.
+     */
+    async releaseDueSoonClaim(taskId: string, claimedAt: Date): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({ dueSoonNotifiedAt: null })
+            .where('id = :id', { id: taskId })
+            .andWhere('dueSoonNotifiedAt = :claimedAt', { claimedAt })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * EW-P2-3 — update a Task only while one planning date still holds the
+     * value the caller validated against (`startAt` ≤ `dueAt` is a rule over
+     * BOTH columns; a PATCH that moves one end must not race a PATCH moving the
      * other). Answers whether the row was written.
      */
     async updateByIdIfUnchanged(
