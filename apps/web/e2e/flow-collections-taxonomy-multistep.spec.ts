@@ -530,7 +530,7 @@ test.describe('flow: the git-gate 409 envelope is NoGitCredentialsError with a g
 // D. submit-item — the item WRITE surface returns TWO structurally different 400s
 // ───────────────────────────────────────────────────────────────────────────
 test.describe('flow: submit-item — validation 400 vs git-gate 400 on ONE endpoint', () => {
-    test('a DTO-invalid item (missing name) is a class-validator 400 naming the required fields (name, source_url, category, categories) — validation precedes the git-gate', async ({
+    test('a DTO-invalid item (missing name) is a class-validator 400 naming the required fields (name, category, categories) — validation precedes the git-gate', async ({
         request,
     }) => {
         // POST /works/:id/submit-item carries an item's name/description/source_url/category/
@@ -549,9 +549,19 @@ test.describe('flow: submit-item — validation 400 vs git-gate 400 on ONE endpo
         expect(Array.isArray(body.message), 'submit-item message is a string[]').toBe(true);
         const flat = (body.message as string[]).join(' ');
         expect(flat, 'names the required name field').toMatch(/name must be a string/i);
-        expect(flat, 'names the required source_url field').toMatch(/source_url must be a/i);
         expect(flat, 'names the required category field').toMatch(/category must be a string/i);
         expect(flat, 'names the required categories array').toMatch(/categories must be an array/i);
+
+        // The link is asked for by the kind of the Work: a directory needs it, a blog does not.
+        const noLink = await request.post(`${API_BASE}/api/works/${workId}/submit-item`, {
+            headers: authedHeaders(token),
+            data: { name: 'No link', description: 'an item with no url', category: 'tools' },
+        });
+        const noLinkBody = await readJson<ErrorEnvelope>(noLink);
+        expect(noLink.status(), `no link → 400; got ${msgOf(noLinkBody)}`).toBe(400);
+        expect(msgOf(noLinkBody), 'names the required source_url').toMatch(
+            /source_url is required/i,
+        );
     });
 
     test('submit-item enforces field bounds: a description over 5000 chars → 400 naming description, and a non-URL source_url → 400 naming source_url', async ({
