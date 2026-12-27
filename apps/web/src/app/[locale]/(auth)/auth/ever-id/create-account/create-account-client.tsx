@@ -41,7 +41,9 @@ export function EverIdCreateAccountClient({
     const checkboxId = useId();
     const [accepted, setAccepted] = useState(false);
     const isPageReady = useMounted();
-    const formRef = useEarlyInput((textOf) => setAccepted(textOf('terms') !== ''));
+    const formRef = useEarlyInput((textOf) => {
+        setAccepted(textOf('terms') !== '');
+    });
     const [error, setError] = useState<string | null>(null);
     const [expired, setExpired] = useState(identity === null);
     const [isCreating, startCreate] = useTransition();
