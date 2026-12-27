@@ -3442,6 +3442,10 @@
                     "assigneeRemoved": "Responsable quitado",
                     "blockerAdded": "Bloqueada por otra tarea",
                     "blockerRemoved": "Ya no está bloqueada por otra tarea",
+                    "reviewerRemoved": "Revisor quitado",
+                    "approverRemoved": "Aprobador quitado",
+                    "approved": "Tarea aprobada",
+                    "rejected": "Tarea rechazada",
                     "instanceCreated": "Repetición iniciada ahora",
                     "commented": "Comentario agregado",
                     "line": "<task>{name}</task>: {what}",
@@ -3699,7 +3703,9 @@
             "refusal": {
                 "blockersOpen": "Esta Tarea todavía tiene bloqueos abiertos. Termínalos o quítalos y vuelve a moverla.",
                 "moveNotAllowed": "Esta Tarea ha cambiado desde que se cargó la página. Recarga la página y vuelve a moverla.",
-                "notPermitted": "Solo el propietario, los asignados, los aprobadores y los revisores de esta Tarea pueden moverla. Pídeselo a uno de ellos."
+                "notPermitted": "Solo el propietario, los asignados, los aprobadores y los revisores de esta Tarea pueden moverla. Pídeselo a uno de ellos.",
+                "approvalNotAsked": "Solo una persona a la que se pidió su aprobación puede aprobar o rechazar esta Tarea. Pide al propietario que te añada como aprobador.",
+                "notInReview": "Esta Tarea no está en revisión. Muévela a En revisión y después apruébala o recházala."
             }
         },
         "skillsPage": {
@@ -5128,6 +5134,10 @@
                     "agentArchived": "Agente archivado",
                     "agentDeleted": "Agente eliminado",
                     "taskBlockerRemoved": "Bloqueo de tarea eliminado",
+                    "taskReviewerRemoved": "Revisor de tarea eliminado",
+                    "taskApproverRemoved": "Aprobador de tarea eliminado",
+                    "taskApproved": "Tarea aprobada",
+                    "taskRejected": "Tarea rechazada",
                     "taskRecurrenceFired": "Siguiente repetición creada",
                     "itemAdded": "Elemento agregado",
                     "itemUpdated": "Elemento actualizado",
@@ -5529,6 +5539,8 @@
                 "taskAssigned": "<b>{actor}</b>: tarea asignada",
                 "taskBlockerAdded": "<b>{actor}</b>: bloqueo añadido a una tarea",
                 "taskBlockerRemoved": "<b>{actor}</b>: bloqueo eliminado de una tarea",
+                "taskApproved": "<b>{actor}</b>: tarea aprobada",
+                "taskRejected": "<b>{actor}</b>: tarea rechazada",
                 "taskTransitioned": "<b>{actor}</b>: tarea movida a {to, select, backlog {«Pendiente»} todo {«Por hacer»} in_progress {«En progreso»} in_review {«En revisión»} blocked {«Bloqueado»} done {«Hecho»} cancelled {«Cancelado»} other {un nuevo estado}}",
                 "taskCommented": "<b>{actor}</b>: comentario añadido a una tarea",
                 "taskCompleted": "<b>{actor}</b>: tarea completada",

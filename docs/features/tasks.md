@@ -277,6 +277,8 @@ The automatic restore is a normal transition, so it has to be legal from **Block
 | **Approvers**        | Moving to **Done** when the Task requires all approvers and not all of them have approved. A Task with no approvers configured passes freely.                                                                         |
 | **Red quality gate** | An **Agent** moving a Task from In progress to In review while the latest run's gate is red or skipped and the Work requires passing acceptance checks. A person moving the Task themselves is never blocked by this. |
 
+Each person asked to approve a Task gets a notification when it moves to **In review**, and answers for themselves with `POST /api/tasks/:id/approval` (`approved` or `rejected`). Nobody can answer for them, the Task's owner included, and the answer can be changed for as long as the Task is in review. After a rejection the Task stays in review, and the approver is notified again the next time it comes back there.
+
 ### Who can move a Task
 
 A Task belongs to its owner (its **`userId`**), who can read, edit and move it. In an Organization, its visibility also lets its participants, its Team or Work members, or the whole Organization read it (the **Shared with me** and **Organization** tabs). Its user assignees, approvers and reviewers may also move it; other readers get _"Only the owner and the assignees, approvers and reviewers of a Task can move it."_ A Task you cannot read reads as _not found_ rather than _forbidden_.

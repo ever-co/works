@@ -40,6 +40,7 @@ import {
     type TerminalSessionStarter,
 } from './task-dispatcher';
 import { TaskNotificationService } from './task-notification.service';
+import { waitingApproverUserIds } from './task-people';
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import { describeTaskPatch } from '../domain-events/domain-event-task-fields';
 import { TaskRunDenormService } from './task-run-denorm.service';
@@ -786,6 +787,11 @@ export class TaskTransitionService {
                     toStatus: to,
                 })
                 .catch(() => undefined);
+            if (to === TaskStatus.IN_REVIEW) {
+                void this.askForApprovals(refreshed).catch((err) =>
+                    this.logger.warn(`Approval request failed for task ${refreshed.id}: ${err}`),
+                );
+            }
             if (to === TaskStatus.BLOCKED) {
                 void (async () => {
                     try {
@@ -809,6 +815,17 @@ export class TaskTransitionService {
         }
 
         return refreshed;
+    }
+
+    /** Spec 5.5 — a Task that enters review tells every person it still waits for. */
+    private async askForApprovals(task: Task): Promise<void> {
+        const waitingFor = waitingApproverUserIds(await this.approvers.findByTaskId(task.id));
+        if (waitingFor.length === 0) return;
+        await this.notifications?.emit(
+            'task_approval_requested',
+            { taskId: task.id, taskSlug: task.slug, taskTitle: task.title },
+            waitingFor,
+        );
     }
 
     /**

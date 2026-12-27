@@ -3411,6 +3411,10 @@
                     "assigneeRemoved": "Penerima tugas dihapus",
                     "blockerAdded": "Diblokir oleh tugas lain",
                     "blockerRemoved": "Tidak lagi diblokir oleh tugas lain",
+                    "reviewerRemoved": "Peninjau dihapus",
+                    "approverRemoved": "Pemberi persetujuan dihapus",
+                    "approved": "Tugas disetujui",
+                    "rejected": "Tugas ditolak",
                     "instanceCreated": "Pengulangan dimulai sekarang",
                     "commented": "Komentar ditambahkan",
                     "line": "<task>{name}</task>: {what}",
@@ -3668,7 +3672,9 @@
             "refusal": {
                 "blockersOpen": "Tugas ini masih memiliki pemblokir yang terbuka. Selesaikan atau hapus pemblokir itu, lalu pindahkan lagi.",
                 "moveNotAllowed": "Tugas ini sudah berubah sejak halaman dimuat. Muat ulang halaman, lalu pindahkan lagi.",
-                "notPermitted": "Hanya pemilik, penerima tugas, pemberi persetujuan, dan peninjau Tugas ini yang dapat memindahkannya. Mintalah kepada salah satu dari mereka."
+                "notPermitted": "Hanya pemilik, penerima tugas, pemberi persetujuan, dan peninjau Tugas ini yang dapat memindahkannya. Mintalah kepada salah satu dari mereka.",
+                "approvalNotAsked": "Hanya orang yang dimintai persetujuan yang dapat menyetujui atau menolak Tugas ini. Mintalah pemiliknya menambahkan Anda sebagai pemberi persetujuan.",
+                "notInReview": "Tugas ini tidak sedang diperiksa. Pindahkan ke Diperiksa, lalu setujui atau tolak."
             }
         },
         "skillsPage": {
@@ -4887,6 +4893,10 @@
                     "agentArchived": "Agen Diarsipkan",
                     "agentDeleted": "Agen Dihapus",
                     "taskBlockerRemoved": "Penghambat Tugas Dihapus",
+                    "taskReviewerRemoved": "Peninjau Tugas Dihapus",
+                    "taskApproverRemoved": "Pemberi Persetujuan Tugas Dihapus",
+                    "taskApproved": "Tugas Disetujui",
+                    "taskRejected": "Tugas Ditolak",
                     "taskRecurrenceFired": "Pengulangan Berikutnya Dibuat",
                     "itemAdded": "Item Ditambahkan",
                     "itemUpdated": "Item Diperbarui",
@@ -5288,6 +5298,8 @@
                 "taskAssigned": "<b>{actor}</b> menetapkan sebuah tugas",
                 "taskBlockerAdded": "<b>{actor}</b> menambahkan penghambat ke sebuah tugas",
                 "taskBlockerRemoved": "<b>{actor}</b> menghapus penghambat dari sebuah tugas",
+                "taskApproved": "<b>{actor}</b> menyetujui sebuah tugas",
+                "taskRejected": "<b>{actor}</b> menolak sebuah tugas",
                 "taskTransitioned": "<b>{actor}</b> memindahkan sebuah tugas ke {to, select, backlog {Daftar tunggu} todo {Perlu dikerjakan} in_progress {Dalam proses} in_review {Diperiksa} blocked {Diblokir} done {Selesai} cancelled {Dibatalkan} other {status baru}}",
                 "taskCommented": "<b>{actor}</b> mengomentari sebuah tugas",
                 "taskCompleted": "<b>{actor}</b> menyelesaikan sebuah tugas",

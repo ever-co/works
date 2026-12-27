@@ -3656,6 +3656,10 @@
                     "assigneeRemoved": "Assignee removed",
                     "blockerAdded": "Blocked by another Task",
                     "blockerRemoved": "No longer blocked by another Task",
+                    "reviewerRemoved": "Reviewer removed",
+                    "approverRemoved": "Approver removed",
+                    "approved": "Task approved",
+                    "rejected": "Task rejected",
                     "instanceCreated": "Occurrence started now",
                     "commented": "Comment added",
                     "line": "<task>{name}</task>: {what}",
@@ -3913,7 +3917,9 @@
             "refusal": {
                 "blockersOpen": "This Task still has open blockers. Finish or remove them, then move it again.",
                 "moveNotAllowed": "This Task has changed since the page loaded. Reload the page, then move it again.",
-                "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them."
+                "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them.",
+                "approvalNotAsked": "Only a person asked to approve this Task can approve or reject it. Ask the owner to add you as an approver.",
+                "notInReview": "This Task is not in review. Move it to In review, then approve or reject it."
             }
         },
         "skillsPage": {
@@ -5458,6 +5464,10 @@
                     "agentArchived": "Agent Archived",
                     "agentDeleted": "Agent Deleted",
                     "taskBlockerRemoved": "Task Blocker Removed",
+                    "taskReviewerRemoved": "Task Reviewer Removed",
+                    "taskApproverRemoved": "Task Approver Removed",
+                    "taskApproved": "Task Approved",
+                    "taskRejected": "Task Rejected",
                     "taskRecurrenceFired": "Next Occurrence Created",
                     "itemAdded": "Item Added",
                     "itemUpdated": "Item Updated",
@@ -5859,6 +5869,8 @@
                 "taskAssigned": "<b>{actor}</b> assigned a task",
                 "taskBlockerAdded": "<b>{actor}</b> added a blocker to a task",
                 "taskBlockerRemoved": "<b>{actor}</b> removed a blocker from a task",
+                "taskApproved": "<b>{actor}</b> approved a task",
+                "taskRejected": "<b>{actor}</b> rejected a task",
                 "taskTransitioned": "<b>{actor}</b> moved a task to {to, select, backlog {Backlog} todo {To do} in_progress {In progress} in_review {In review} blocked {Blocked} done {Done} cancelled {Cancelled} other {a new status}}",
                 "taskCommented": "<b>{actor}</b> commented on a task",
                 "taskCompleted": "<b>{actor}</b> completed a task",

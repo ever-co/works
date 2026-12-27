@@ -3442,6 +3442,10 @@
                     "assigneeRemoved": "הוסר אחראי",
                     "blockerAdded": "חסומה על ידי משימה אחרת",
                     "blockerRemoved": "כבר לא חסומה על ידי משימה אחרת",
+                    "reviewerRemoved": "הוסר סוקר",
+                    "approverRemoved": "הוסר מאשר",
+                    "approved": "המשימה אושרה",
+                    "rejected": "המשימה נדחתה",
                     "instanceCreated": "מופע התחיל עכשיו",
                     "commented": "נוספה תגובה",
                     "line": "<task>{name}</task>: {what}",
@@ -3699,7 +3703,9 @@
             "refusal": {
                 "blockersOpen": "למשימה הזו עדיין יש חסימות פתוחות. סיימו או הסירו אותן, ואז העבירו אותה שוב.",
                 "moveNotAllowed": "המשימה הזו השתנתה מאז שהדף נטען. טענו את הדף מחדש, ואז העבירו אותה שוב.",
-                "notPermitted": "רק הבעלים, המוקצים, המאשרים והסוקרים של המשימה הזו יכולים להעביר אותה. בקשו מאחד מהם."
+                "notPermitted": "רק הבעלים, המוקצים, המאשרים והסוקרים של המשימה הזו יכולים להעביר אותה. בקשו מאחד מהם.",
+                "approvalNotAsked": "רק מי שהתבקש לאשר את המשימה הזו יכול לאשר או לדחות אותה. בקשו מהבעלים להוסיף אתכם כמאשרים.",
+                "notInReview": "המשימה הזו אינה בביקורת. העבירו אותה אל „בביקורת”, ואז אשרו או דחו אותה."
             }
         },
         "skillsPage": {
@@ -5128,6 +5134,10 @@
                     "agentArchived": "סוכן הועבר לארכיון",
                     "agentDeleted": "סוכן נמחק",
                     "taskBlockerRemoved": "חסימת משימה הוסרה",
+                    "taskReviewerRemoved": "סוקר הוסר ממשימה",
+                    "taskApproverRemoved": "מאשר הוסר ממשימה",
+                    "taskApproved": "המשימה אושרה",
+                    "taskRejected": "המשימה נדחתה",
                     "taskRecurrenceFired": "המופע הבא נוצר",
                     "itemAdded": "פריט נוסף",
                     "itemUpdated": "פריט עודכן",
@@ -5529,6 +5539,8 @@
                 "taskAssigned": "<b>{actor}</b> · הוקצתה משימה",
                 "taskBlockerAdded": "<b>{actor}</b> · נוספה חסימה למשימה",
                 "taskBlockerRemoved": "<b>{actor}</b> · הוסרה חסימה ממשימה",
+                "taskApproved": "<b>{actor}</b> · אושרה משימה",
+                "taskRejected": "<b>{actor}</b> · נדחתה משימה",
                 "taskTransitioned": "<b>{actor}</b> · משימה הועברה אל: {to, select, backlog {תור המתנה} todo {משימות לביצוע} in_progress {בתהליך} in_review {בביקורת} blocked {חסום} done {הושלם} cancelled {בוטל} other {סטטוס חדש}}",
                 "taskCommented": "<b>{actor}</b> · נוספה תגובה למשימה",
                 "taskCompleted": "<b>{actor}</b> · הושלמה משימה",

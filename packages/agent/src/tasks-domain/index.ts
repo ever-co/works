@@ -103,6 +103,7 @@ export * from './task-extra-repos';
 export * from './repo-declared-commands';
 export * from './task-links';
 export * from './task-notification.service';
+export * from './task-people';
 export * from './task-templates.service';
 export {
     Task,

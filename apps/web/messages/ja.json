@@ -3411,6 +3411,10 @@
                     "assigneeRemoved": "担当者を削除",
                     "blockerAdded": "別のタスクでブロック中",
                     "blockerRemoved": "別のタスクによるブロックを解除",
+                    "reviewerRemoved": "レビュアーを削除",
+                    "approverRemoved": "承認者を削除",
+                    "approved": "タスクを承認",
+                    "rejected": "タスクを却下",
                     "instanceCreated": "繰り返しを今すぐ開始",
                     "commented": "コメントを追加",
                     "line": "<task>{name}</task>: {what}",
@@ -3668,7 +3672,9 @@
             "refusal": {
                 "blockersOpen": "このタスクにはまだ未解決のブロッカーがあります。完了するか削除してから、もう一度移動してください。",
                 "moveNotAllowed": "ページを読み込んだ後にこのタスクが変更されました。ページを再読み込みしてから、もう一度移動してください。",
-                "notPermitted": "このタスクを移動できるのは、オーナー、担当者、承認者、レビュアーだけです。いずれかの人に依頼してください。"
+                "notPermitted": "このタスクを移動できるのは、オーナー、担当者、承認者、レビュアーだけです。いずれかの人に依頼してください。",
+                "approvalNotAsked": "このタスクを承認または却下できるのは、承認を依頼された人だけです。承認者として追加するようオーナーに依頼してください。",
+                "notInReview": "このタスクはレビュー中ではありません。「レビュー中」に移動してから、承認または却下してください。"
             }
         },
         "skillsPage": {
@@ -4887,6 +4893,10 @@
                     "agentArchived": "エージェントのアーカイブ",
                     "agentDeleted": "エージェント削除",
                     "taskBlockerRemoved": "タスクのブロッカー解除",
+                    "taskReviewerRemoved": "タスクレビュアーの削除",
+                    "taskApproverRemoved": "タスク承認者の削除",
+                    "taskApproved": "タスクの承認",
+                    "taskRejected": "タスクの却下",
                     "taskRecurrenceFired": "次回の繰り返しを作成",
                     "itemAdded": "アイテム追加",
                     "itemUpdated": "アイテム更新",
@@ -5288,6 +5298,8 @@
                 "taskAssigned": "<b>{actor}</b> がタスクを割り当てました",
                 "taskBlockerAdded": "<b>{actor}</b> がタスクにブロッカーを追加しました",
                 "taskBlockerRemoved": "<b>{actor}</b> がタスクのブロッカーを解除しました",
+                "taskApproved": "<b>{actor}</b> がタスクを承認しました",
+                "taskRejected": "<b>{actor}</b> がタスクを却下しました",
                 "taskTransitioned": "<b>{actor}</b> がタスクを{to, select, backlog {「バックログ」} todo {「未着手」} in_progress {「進行中」} in_review {「レビュー中」} blocked {「ブロック中」} done {「完了」} cancelled {「キャンセル済み」} other {新しいステータス}}に移動しました",
                 "taskCommented": "<b>{actor}</b> がタスクにコメントしました",
                 "taskCompleted": "<b>{actor}</b> がタスクを完了しました",

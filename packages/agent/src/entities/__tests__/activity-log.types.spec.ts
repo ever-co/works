@@ -532,7 +532,10 @@ describe('activity-log.types', () => {
             // +1 relay_token_issued (AI-relay credential, slice a — a person's session was
             //    exchanged for a short-lived relay token), with its `feed-kind.ts` row in the
             //    same change -> 226. Nothing existing moves.
-            expect(literals).toHaveLength(226);
+            // +4 a Task's approvals (task_approved, task_rejected) and the people taken off it
+            //    (task_reviewer_removed, task_approver_removed), each with its `feed-kind.ts` row
+            //    in the same change -> 230. Nothing existing moves.
+            expect(literals).toHaveLength(230);
         });
 
         it('every literal fits the varchar(50) action_type column', () => {

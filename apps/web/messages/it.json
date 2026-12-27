@@ -3411,6 +3411,10 @@
                     "assigneeRemoved": "Assegnatario rimosso",
                     "blockerAdded": "Bloccato da un altro task",
                     "blockerRemoved": "Non più bloccato da un altro task",
+                    "reviewerRemoved": "Revisore rimosso",
+                    "approverRemoved": "Approvatore rimosso",
+                    "approved": "Task approvato",
+                    "rejected": "Task respinto",
                     "instanceCreated": "Ricorrenza avviata ora",
                     "commented": "Commento aggiunto",
                     "line": "<task>{name}</task>: {what}",
@@ -3668,7 +3672,9 @@
             "refusal": {
                 "blockersOpen": "Questo Task ha ancora dei blocchi aperti. Completali o rimuovili, poi spostalo di nuovo.",
                 "moveNotAllowed": "Questo Task è cambiato da quando la pagina è stata caricata. Ricarica la pagina, poi spostalo di nuovo.",
-                "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro."
+                "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro.",
+                "approvalNotAsked": "Solo una persona a cui è stata chiesta l'approvazione può approvare o respingere questo Task. Chiedi al proprietario di aggiungerti come approvatore.",
+                "notInReview": "Questo Task non è in revisione. Spostalo in In revisione, poi approvalo o respingilo."
             }
         },
         "skillsPage": {
@@ -4887,6 +4893,10 @@
                     "agentArchived": "Agente Archiviato",
                     "agentDeleted": "Agente Eliminato",
                     "taskBlockerRemoved": "Blocco del Task Rimosso",
+                    "taskReviewerRemoved": "Revisore Rimosso dal Task",
+                    "taskApproverRemoved": "Approvatore Rimosso dal Task",
+                    "taskApproved": "Task Approvato",
+                    "taskRejected": "Task Respinto",
                     "taskRecurrenceFired": "Prossima Ricorrenza Creata",
                     "itemAdded": "Elemento Aggiunto",
                     "itemUpdated": "Elemento Aggiornato",
@@ -5288,6 +5298,8 @@
                 "taskAssigned": "<b>{actor}</b>: task assegnato",
                 "taskBlockerAdded": "<b>{actor}</b>: blocco aggiunto a un task",
                 "taskBlockerRemoved": "<b>{actor}</b>: blocco rimosso da un task",
+                "taskApproved": "<b>{actor}</b>: task approvato",
+                "taskRejected": "<b>{actor}</b>: task respinto",
                 "taskTransitioned": "<b>{actor}</b>: task spostato in {to, select, backlog {«Backlog»} todo {«Da fare»} in_progress {«In corso»} in_review {«In revisione»} blocked {«Bloccato»} done {«Completato»} cancelled {«Annullato»} other {un nuovo stato}}",
                 "taskCommented": "<b>{actor}</b>: commento aggiunto a un task",
                 "taskCompleted": "<b>{actor}</b>: task completato",

@@ -105,8 +105,9 @@ export class TaskReviewerRepository {
     async remove(id: string, taskId?: string): Promise<void> {
         await this.repo.delete(taskId ? { id, taskId } : id);
     }
-    async removeForTask(taskId: string, id: string): Promise<boolean> {
-        const result = await this.repo.delete({ id, taskId });
+    async removeForTask(taskId: string, id: string, manager?: EntityManager): Promise<boolean> {
+        const repo = manager ? manager.getRepository(TaskReviewer) : this.repo;
+        const result = await repo.delete({ id, taskId });
         return (result.affected ?? 0) > 0;
     }
 }
@@ -143,8 +144,8 @@ export class TaskApproverRepository {
      * as they were. An AGENT verdict does not come through here: it is
      * written by `TaskAgentReviewRepository.recordVerdict`, in the same
      * transaction as the review ledger transition it depends on (Greptile
-     * P1-B on PR #2419). A future human-decision route should supply
-     * `decidedVia: 'user'`.
+     * P1-B on PR #2419). A person's decision (`TasksService.decideApproval`)
+     * supplies `decidedVia: 'user'`.
      *
      * These columns are provenance, never authorization: `task_approvers`
      * gates `in_review → done` and nothing else, and the merge gate reads
@@ -159,7 +160,9 @@ export class TaskApproverRepository {
             decidedByRunId?: string | null;
             decidedHeadSha?: string | null;
         },
+        manager?: EntityManager,
     ): Promise<void> {
+        const repo = manager ? manager.getRepository(TaskApprover) : this.repo;
         const patch: Partial<TaskApprover> = {
             approvalState,
             approvedAt: new Date(),
@@ -171,15 +174,16 @@ export class TaskApproverRepository {
         }
         // Security (IDOR): optional `taskId` scopes the update so an
         // approver row from another task can't be mutated by PK alone.
-        await this.repo.update(taskId ? { id, taskId } : id, patch);
+        await repo.update(taskId ? { id, taskId } : id, patch);
     }
     // Security (IDOR): optional `taskId` scopes the delete (see
     // TaskAssigneeRepository.remove). Behavior unchanged when omitted.
     async remove(id: string, taskId?: string): Promise<void> {
         await this.repo.delete(taskId ? { id, taskId } : id);
     }
-    async removeForTask(taskId: string, id: string): Promise<boolean> {
-        const result = await this.repo.delete({ id, taskId });
+    async removeForTask(taskId: string, id: string, manager?: EntityManager): Promise<boolean> {
+        const repo = manager ? manager.getRepository(TaskApprover) : this.repo;
+        const result = await repo.delete({ id, taskId });
         return (result.affected ?? 0) > 0;
     }
     /**

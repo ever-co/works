@@ -3411,6 +3411,10 @@
                     "assigneeRemoved": "Verantwoordelijke verwijderd",
                     "blockerAdded": "Geblokkeerd door een andere taak",
                     "blockerRemoved": "Niet meer geblokkeerd door een andere taak",
+                    "reviewerRemoved": "Reviewer verwijderd",
+                    "approverRemoved": "Goedkeurder verwijderd",
+                    "approved": "Taak goedgekeurd",
+                    "rejected": "Taak afgekeurd",
                     "instanceCreated": "Herhaling nu gestart",
                     "commented": "Reactie toegevoegd",
                     "line": "<task>{name}</task>: {what}",
@@ -3668,7 +3672,9 @@
             "refusal": {
                 "blockersOpen": "Deze Taak heeft nog open blokkades. Rond ze af of verwijder ze en verplaats de Taak dan opnieuw.",
                 "moveNotAllowed": "Deze Taak is gewijzigd sinds de pagina is geladen. Laad de pagina opnieuw en verplaats de Taak dan nog een keer.",
-                "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen."
+                "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen.",
+                "approvalNotAsked": "Alleen iemand aan wie goedkeuring is gevraagd, kan deze Taak goedkeuren of afkeuren. Vraag de eigenaar je als goedkeurder toe te voegen.",
+                "notInReview": "Deze Taak is niet in review. Verplaats hem naar In review en keur hem daarna goed of af."
             }
         },
         "skillsPage": {
@@ -4887,6 +4893,10 @@
                     "agentArchived": "Agent gearchiveerd",
                     "agentDeleted": "Agent verwijderd",
                     "taskBlockerRemoved": "Taakblokkade verwijderd",
+                    "taskReviewerRemoved": "Taakreviewer verwijderd",
+                    "taskApproverRemoved": "Taakgoedkeurder verwijderd",
+                    "taskApproved": "Taak goedgekeurd",
+                    "taskRejected": "Taak afgekeurd",
                     "taskRecurrenceFired": "Volgende herhaling gemaakt",
                     "itemAdded": "Item toegevoegd",
                     "itemUpdated": "Item bijgewerkt",
@@ -5288,6 +5298,8 @@
                 "taskAssigned": "<b>{actor}</b>: taak toegewezen",
                 "taskBlockerAdded": "<b>{actor}</b>: blokkade toegevoegd aan een taak",
                 "taskBlockerRemoved": "<b>{actor}</b>: blokkade verwijderd van een taak",
+                "taskApproved": "<b>{actor}</b>: taak goedgekeurd",
+                "taskRejected": "<b>{actor}</b>: taak afgekeurd",
                 "taskTransitioned": "<b>{actor}</b>: taak verplaatst naar {to, select, backlog {“Backlog”} todo {“Te doen”} in_progress {“In uitvoering”} in_review {“In review”} blocked {“Geblokkeerd”} done {“Klaar”} cancelled {“Geannuleerd”} other {een nieuwe status}}",
                 "taskCommented": "<b>{actor}</b>: opmerking toegevoegd aan een taak",
                 "taskCompleted": "<b>{actor}</b>: taak voltooid",

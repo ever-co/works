@@ -10,8 +10,8 @@ import { createTaskViaAPI, transitionTaskViaAPI, createAgentViaAPI } from './hel
  * true) and `tasks-collaboration.spec.ts` (which only asserts an approver is
  * BORN `pending`). Neither exercises the gate actually FIRING, the
  * force-override-vs-blocker-gate interaction, partial multi-approver state,
- * the policy-toggle escape hatch, or the (intentionally) missing approve /
- * remove-approver endpoints. That is this file.
+ * the policy-toggle escape hatch, or the approve / remove-approver endpoints.
+ * That is this file.
  *
  * Server-authoritative gate (`packages/agent/src/tasks-domain/
  * task-transition.service.ts` → `transition()`):
@@ -47,15 +47,12 @@ import { createTaskViaAPI, transitionTaskViaAPI, createAgentViaAPI } from './hel
  *         "Task <id> not found." (no existence leak via 403).
  *       · adding an approver to an ALREADY-`done` task → 201 (still 'pending'),
  *         the gate is evaluated only at transition time, never retroactively.
- *   - There is NO endpoint to APPROVE an approver (no PATCH/POST that flips
- *     approvalState → 'approved'); `TaskApproverRepository.setState` is never
- *     wired to a route in `TasksController`. Consequence: once ≥1 approver is
- *     attached under `requireAllApprovers:true`, the ONLY ways to reach `done`
- *     are (a) `force:true` or (b) flipping `requireAllApprovers:false`.
- *   - There is NO DELETE approver route: DELETE /api/tasks/:id/approvers/:id
- *     → 404 "Cannot DELETE …". The realistic "remove the gate" lever is
- *     PATCH /api/tasks/:id { requireAllApprovers:false } (→ 200) — or deleting
- *     the whole Task (cascade).
+ *   - POST /api/tasks/:id/approval { decision:'approved'|'rejected' } answers
+ *     the CALLER's own approver entry → 200 with the entry; not asked → 403,
+ *     Task not `in_review` → 409.
+ *   - DELETE /api/tasks/:id/approvers/:id → 200 { deleted:true } for the owner,
+ *     404 for an entry the Task does not have. PATCH /api/tasks/:id
+ *     { requireAllApprovers:false } (→ 200) opens the gate too.
  *   - POST /api/tasks/:id/transition { to:'done', force? }
  *       gated (≥1 pending approver, force≠true) → 409 (Conflict).
  *       force:true → 200, status 'done', completedAt set, requireAllApprovers
@@ -388,7 +385,7 @@ test.describe('Task approver gate — requireAllApprovers on → done (API)', ()
         expect((await getTask(request, token, dependent.id)).status).toBe('done');
     });
 
-    test('approver lifecycle edges: no approve/remove endpoints, duplicate→409, bad actor→400, cross-user→404, add-on-done is non-retroactive', async ({
+    test('approver lifecycle edges: approve only in review, remove, duplicate→409, bad actor→400, cross-user→404, add-on-done is non-retroactive', async ({
         request,
     }) => {
         const u = await registerUserViaAPI(request);
@@ -454,14 +451,20 @@ test.describe('Task approver gate — requireAllApprovers on → done (API)', ()
         });
         expect(dup.status(), `dup body=${await dup.text().catch(() => '')}`).toBe(409);
 
-        // (e) There is NO approve endpoint and NO remove-approver endpoint —
-        // document the real contract so the gate's permanence is explicit.
-        // Probe a couple of plausible shapes; all must 404 (route absent).
-        const removeById = await request.delete(
-            `${API_BASE}/api/tasks/${task.id}/approvers/${approverId}`,
-            { headers: authedHeaders(token) },
-        );
-        expect(removeById.status(), 'remove-approver-by-id route is not implemented').toBe(404);
+        // (e) The person asked can answer only once the Task is in review, and the
+        // owner can take the approver off again.
+        const tooEarly = await request.post(`${API_BASE}/api/tasks/${task.id}/approval`, {
+            headers: authedHeaders(token),
+            data: { decision: 'approved' },
+        });
+        expect(tooEarly.status()).toBe(409);
+        expect((await tooEarly.json()).code).toBe('TASK_NOT_IN_REVIEW');
+        const approverUrl = `${API_BASE}/api/tasks/${task.id}/approvers/${approverId}`;
+        const removed = await request.delete(approverUrl, { headers: authedHeaders(token) });
+        expect(removed.status()).toBe(200);
+        expect(await removed.json()).toEqual({ deleted: true });
+        const removedAgain = await request.delete(approverUrl, { headers: authedHeaders(token) });
+        expect(removedAgain.status()).toBe(404);
 
         // (f) Cross-user isolation — a stranger adding an approver to my task
         // gets a 404 (no existence leak), not a 403.

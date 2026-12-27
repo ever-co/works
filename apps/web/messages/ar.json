@@ -3442,6 +3442,10 @@
                     "assigneeRemoved": "تمت إزالة مكلَّف",
                     "blockerAdded": "معطَّلة بسبب مهمة أخرى",
                     "blockerRemoved": "لم تعد معطَّلة بسبب مهمة أخرى",
+                    "reviewerRemoved": "تمت إزالة مراجع",
+                    "approverRemoved": "تمت إزالة موافِق",
+                    "approved": "تمت الموافقة على المهمة",
+                    "rejected": "تم رفض المهمة",
                     "instanceCreated": "بدأ تكرار الآن",
                     "commented": "تمت إضافة تعليق",
                     "line": "<task>{name}</task>: {what}",
@@ -3699,7 +3703,9 @@
             "refusal": {
                 "blockersOpen": "لا تزال لهذه المهمة عوائق مفتوحة. أنهِها أو أزلها، ثم انقل المهمة مرة أخرى.",
                 "moveNotAllowed": "تغيّرت هذه المهمة منذ تحميل الصفحة. أعد تحميل الصفحة، ثم انقلها مرة أخرى.",
-                "notPermitted": "لا يستطيع نقل هذه المهمة إلا مالكها والمكلَّفون بها والموافقون عليها ومراجعوها. اطلب ذلك من أحدهم."
+                "notPermitted": "لا يستطيع نقل هذه المهمة إلا مالكها والمكلَّفون بها والموافقون عليها ومراجعوها. اطلب ذلك من أحدهم.",
+                "approvalNotAsked": "لا يستطيع الموافقة على هذه المهمة أو رفضها إلا من طُلبت موافقته. اطلب من مالك المهمة أن يضيفك كموافِق.",
+                "notInReview": "هذه المهمة ليست قيد المراجعة. انقلها إلى «قيد المراجعة»، ثم وافق عليها أو ارفضها."
             }
         },
         "skillsPage": {
@@ -5128,6 +5134,10 @@
                     "agentArchived": "تمت أرشفة الوكيل",
                     "agentDeleted": "تم حذف الوكيل",
                     "taskBlockerRemoved": "تمت إزالة عائق المهمة",
+                    "taskReviewerRemoved": "تمت إزالة مراجع المهمة",
+                    "taskApproverRemoved": "تمت إزالة موافِق على المهمة",
+                    "taskApproved": "تمت الموافقة على المهمة",
+                    "taskRejected": "تم رفض المهمة",
                     "taskRecurrenceFired": "تم إنشاء التكرار التالي",
                     "itemAdded": "تمت إضافة العنصر",
                     "itemUpdated": "تم تحديث العنصر",
@@ -5529,6 +5539,8 @@
                 "taskAssigned": "<b>{actor}</b> · تم إسناد مهمة",
                 "taskBlockerAdded": "<b>{actor}</b> · تمت إضافة عائق إلى مهمة",
                 "taskBlockerRemoved": "<b>{actor}</b> · تمت إزالة عائق من مهمة",
+                "taskApproved": "<b>{actor}</b> · تمت الموافقة على مهمة",
+                "taskRejected": "<b>{actor}</b> · تم رفض مهمة",
                 "taskTransitioned": "<b>{actor}</b> · نُقلت مهمة إلى: {to, select, backlog {قائمة الانتظار} todo {المطلوب إنجازه} in_progress {قيد التنفيذ} in_review {قيد المراجعة} blocked {مُعطَّل} done {مكتمل} cancelled {ملغى} other {حالة جديدة}}",
                 "taskCommented": "<b>{actor}</b> · أُضيف تعليق على مهمة",
                 "taskCompleted": "<b>{actor}</b> · اكتملت مهمة",

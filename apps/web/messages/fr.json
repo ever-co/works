@@ -3442,6 +3442,10 @@
                     "assigneeRemoved": "Responsable retiré",
                     "blockerAdded": "Bloquée par une autre tâche",
                     "blockerRemoved": "N’est plus bloquée par une autre tâche",
+                    "reviewerRemoved": "Relecteur retiré",
+                    "approverRemoved": "Approbateur retiré",
+                    "approved": "Tâche approuvée",
+                    "rejected": "Tâche refusée",
                     "instanceCreated": "Occurrence lancée maintenant",
                     "commented": "Commentaire ajouté",
                     "line": "<task>{name}</task> : {what}",
@@ -3699,7 +3703,9 @@
             "refusal": {
                 "blockersOpen": "Cette Tâche a encore des blocages ouverts. Terminez-les ou retirez-les, puis déplacez-la de nouveau.",
                 "moveNotAllowed": "Cette Tâche a changé depuis le chargement de la page. Rechargez la page, puis déplacez-la de nouveau.",
-                "notPermitted": "Seuls le propriétaire, les assignés, les approbateurs et les relecteurs de cette Tâche peuvent la déplacer. Demandez à l'un d'eux."
+                "notPermitted": "Seuls le propriétaire, les assignés, les approbateurs et les relecteurs de cette Tâche peuvent la déplacer. Demandez à l'un d'eux.",
+                "approvalNotAsked": "Seule une personne dont l'approbation est demandée peut approuver ou refuser cette Tâche. Demandez au propriétaire de vous ajouter comme approbateur.",
+                "notInReview": "Cette Tâche n'est pas en révision. Déplacez-la vers En révision, puis approuvez-la ou refusez-la."
             }
         },
         "skillsPage": {
@@ -5128,6 +5134,10 @@
                     "agentArchived": "Agent archivé",
                     "agentDeleted": "Agent supprimé",
                     "taskBlockerRemoved": "Blocage de tâche retiré",
+                    "taskReviewerRemoved": "Relecteur de tâche retiré",
+                    "taskApproverRemoved": "Approbateur de tâche retiré",
+                    "taskApproved": "Tâche approuvée",
+                    "taskRejected": "Tâche refusée",
                     "taskRecurrenceFired": "Occurrence suivante créée",
                     "itemAdded": "Élément ajouté",
                     "itemUpdated": "Élément mis à jour",
@@ -5529,6 +5539,8 @@
                 "taskAssigned": "<b>{actor}</b> : tâche assignée",
                 "taskBlockerAdded": "<b>{actor}</b> : blocage ajouté à une tâche",
                 "taskBlockerRemoved": "<b>{actor}</b> : blocage retiré d'une tâche",
+                "taskApproved": "<b>{actor}</b> : tâche approuvée",
+                "taskRejected": "<b>{actor}</b> : tâche refusée",
                 "taskTransitioned": "<b>{actor}</b> : tâche passée à {to, select, backlog {« En attente »} todo {« À faire »} in_progress {« En cours »} in_review {« En révision »} blocked {« Bloqué »} done {« Terminé »} cancelled {« Annulé »} other {un nouveau statut}}",
                 "taskCommented": "<b>{actor}</b> : commentaire ajouté à une tâche",
                 "taskCompleted": "<b>{actor}</b> : tâche terminée",
