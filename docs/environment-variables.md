@@ -60,12 +60,13 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 ## Core Configuration (Web)
 
-| Variable               | Description                               | Type     | Default                 | Required |
-| ---------------------- | ----------------------------------------- | -------- | ----------------------- | -------- |
-| `APP_NAME`             | Application name (fallback for site name) | `string` | `Ever Works`            | No       |
-| `NEXT_PUBLIC_APP_NAME` | Public application name                   | `string` | `Ever Works`            | No       |
-| `NEXT_PUBLIC_WEB_URL`  | Public, browser-facing web app URL        | `string` | `http://localhost:3000` | Yes      |
-| `API_URL`              | Backend API URL (server-side)             | `string` | `http://localhost:3100` | Yes      |
+| Variable                        | Description                                                                                                                                                                                  | Type     | Default                 | Required |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------- | -------- |
+| `APP_NAME`                      | Application name (fallback for site name)                                                                                                                                                    | `string` | `Ever Works`            | No       |
+| `NEXT_PUBLIC_APP_NAME`          | Public application name                                                                                                                                                                      | `string` | `Ever Works`            | No       |
+| `NEXT_PUBLIC_WEB_URL`           | Public, browser-facing web app URL                                                                                                                                                           | `string` | `http://localhost:3000` | Yes      |
+| `NEXT_PUBLIC_TURNSTILE_SITEKEY` | Site key of your own Cloudflare Turnstile widget, set when the web app is built. Goes with `CAPTCHA_PROVIDER=turnstile` on the API. Unset: no captcha is asked for outside Ever's own hosts. | `string` | -                       | No       |
+| `API_URL`                       | Backend API URL (server-side)                                                                                                                                                                | `string` | `http://localhost:3100` | Yes      |
 
 Route handlers that redirect to an absolute URL, such as the GitHub App setup and callback routes, build it on `NEXT_PUBLIC_WEB_URL` (falling back to `WEB_URL`), never on the address the web server listens on. Inside a container that address is the pod's own hostname, which a browser cannot resolve.
 
