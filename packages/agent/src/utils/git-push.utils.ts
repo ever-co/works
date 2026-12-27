@@ -32,6 +32,28 @@ export function canPushAgainAfterPull(error: unknown): boolean {
     return message.includes('One or more branches were not updated');
 }
 
+type BranchReadingFacade = Pick<GitFacadeService, 'getCurrentBranch' | 'resolveRef'>;
+
+/**
+ * Whether the checkout's branch holds a commit its remote does not. A push that failed leaves its
+ * commit in the checkout, so the next run finds the files already written and must still send
+ * that commit.
+ */
+export async function hasUnsentCommit(
+    gitFacade: BranchReadingFacade,
+    providerId: string,
+    dir: string,
+): Promise<boolean> {
+    const branch = await gitFacade.getCurrentBranch(providerId, dir);
+    if (!branch) {
+        return false;
+    }
+    const local = await gitFacade.resolveRef(providerId, dir, `refs/heads/${branch}`);
+    const remote = await gitFacade.resolveRef(providerId, dir, `refs/remotes/origin/${branch}`);
+    const hasLocalCommit = local !== null;
+    return hasLocalCommit && local !== remote;
+}
+
 type PublishingFacade = Pick<
     GitFacadeService,
     | 'resolveRef'
