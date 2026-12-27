@@ -157,16 +157,18 @@ pins 3.1.0 exactly, its newest release included), `@electron/osx-sign` and `@ele
 `build`. Version 6 is an ES module that Node loads through `require`, and it writes the same `Info.plist`. The one
 difference is a key whose value is undefined: 6 leaves it out, 3 wrote the key without a value.
 
-**`domutils` stays on 2 and 3 (added 2026-12-23).** Version 4 no longer exports `isTag`, which `cheerio-select` 2.1.0
-and `css-select` 4 and 5 call on every lookup. With 4 forced, every `cheerio` selector and the build error page of
-Docusaurus (`pretty-error`) throw `adapter.isTag is not a function`. The newest `cheerio`, `cheerio-select` and
-`renderkid` all ask for `domutils` 2 or 3. Re-check when one of them releases a version that takes `domutils` 4.
+**`domutils` 2 and 3 → 4, with a patch (added 2026-12-27).** Version 4 no longer exports `isTag` and five similar checks,
+which `cheerio`, `cheerio-select` 2.1.0 and `css-select` 4 and 5 call on every lookup: without them every `cheerio`
+selector and the build error page of Docusaurus (`pretty-error`) throw `adapter.isTag is not a function`. The checks only
+moved to `domhandler`, which `domutils` depends on, so `patches/domutils@4.1.2.patch` exports them from there again. The
+other functions take the same arguments as before. Raising `css-select` to 7 below `cheerio-select` does not replace the
+patch: `cheerio-select` calls its `_compileToken`, which 7 does not export.
 
-Checked again on 2026-12-27. Exporting `isTag` again with a patch would not be enough: version 4 is an ES module only,
-which Jest does not load through `require`, and `html-to-text` (below the API's mailer) reaches `domutils` that way. No
-outside HTML gets to the affected functions: `html-to-text` never calls `domutils`, `scrapfly-sdk` loads `cheerio` only
-in its `selector` getter, which our plugin does not use, and the docs build parses our own pages. Check this again
-before anything else starts to use `cheerio`.
+The patch belongs to one version, so the override names `4.1.2` exactly: raise the two together. An install without the
+patch file stops. `turbo prune` copies it for the images, and the API image, which installs from the whole lockfile,
+copies `patches/` itself. Version 4 is an ES module only. Node 26 loads it through `require`, Jest does not, so
+`apps/api/jest.config.js` compiles it and the packages below it. Drop the override and the patch when `cheerio-select` and
+`renderkid` release versions that take `domutils` 4.
 
 ### When there is no patched version at all
 
@@ -377,8 +379,11 @@ We'll switch to a patch when:
 
 - The fix isn't in any released version yet.
 - We've been waiting > 30 days for upstream.
+- The version with the fix dropped something its consumers still
+  need, and a line or two brings it back.
 
-Currently zero patched dependencies on `develop`.
+One patched dependency today: `domutils` 4.1.2, for the third
+reason (see its note above).
 
 ### Why not just bump the direct dependency
 
