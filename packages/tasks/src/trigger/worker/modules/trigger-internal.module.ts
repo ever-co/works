@@ -118,6 +118,12 @@ export const APP_UPSTREAM_SYNC_DISPATCHER_SERVICE = 'AppUpstreamSyncDispatcherSe
 /** See {@link APP_UPSTREAM_STATE_SERVICE} — T26's owed binding. */
 export const WORK_UPSTREAM_STATE_REPOSITORY = 'WorkUpstreamStateRepository';
 
+/**
+ * The Knowledge Base work a job asks the API for by ids (`KnowledgeBaseJobs` of
+ * `@ever-works/agent/tasks`): the documents and their chunks live API-side.
+ */
+export const KNOWLEDGE_BASE_JOBS = 'KnowledgeBaseJobs';
+
 @Module({
     providers: [
         TriggerInternalApiClient,
@@ -629,6 +635,12 @@ export const WORK_UPSTREAM_STATE_REPOSITORY = 'WorkUpstreamStateRepository';
                 createRemoteProxy(apiClient, 'KnowledgeBaseService'),
             inject: [TriggerInternalApiClient],
         },
+        {
+            provide: KNOWLEDGE_BASE_JOBS,
+            useFactory: (apiClient: TriggerInternalApiClient) =>
+                createRemoteProxy(apiClient, KNOWLEDGE_BASE_JOBS),
+            inject: [TriggerInternalApiClient],
+        },
         // APW-02 T28 — the App upstream trio. Same shape as DATA_SYNC_DISPATCHER_SERVICE
         // above: string tokens, one remote proxy each, no service class imported into
         // worker scope. `AppUpstreamSyncService` (T33's worker provider) injects the
@@ -747,6 +759,7 @@ export const WORK_UPSTREAM_STATE_REPOSITORY = 'WorkUpstreamStateRepository';
         GeneratorSkillsService,
         GenerationAdvancedPromptsService,
         KnowledgeBaseService,
+        KNOWLEDGE_BASE_JOBS,
         // APW-02 T28 — the App upstream trio, exported so the App Works job modules
         // (T32/T33) and the dispatcher cron (T34) resolve them from here.
         APP_UPSTREAM_STATE_SERVICE,

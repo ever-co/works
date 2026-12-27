@@ -16,7 +16,7 @@ const SANDBOX_QUOTA_MESSAGE = new DemoQuotaExceededError('sandbox').message;
  * The API's `DemoErrorFilter` answers a refusal (e.g. from `DemoAiQuotaService.consume`
  * over `remote/call`) with `{ statusCode, code, message, retryAfterMs? }`. Thrown in the
  * worker as the matching subclass, it behaves exactly as it would in the API process: the
- * AI facade's busy-wait reads `retryAfterMs`, and `instanceof` checks (the KB embed task's
+ * AI facade's busy-wait reads `retryAfterMs`, and `instanceof` checks (the KB transcribe task's
  * `DemoFeatureDisabledError`, the quota's `scope`) hold.
  *
  * Returns null for anything else — a body that is not JSON, has no `code`, or a code this
