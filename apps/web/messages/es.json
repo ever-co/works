@@ -2113,7 +2113,9 @@
                 "teamLabel": "Equipo",
                 "teamNone": "Sin equipo",
                 "reportsToLabel": "Reporta a",
-                "reportsToNone": "Sin responsable"
+                "reportsToNone": "Sin responsable",
+                "freeSeats": "{count, plural, one {# asiento libre} other {# asientos libres}} en tu plan. Este Agente ocupará uno.",
+                "noFreeSeats": "Todos los asientos de tu plan están en uso. Añade asientos en <billing>Facturación</billing> o libera uno quitando a un miembro o archivando un Agente. Si otra persona paga el plan, pídele que añada asientos."
             },
             "orDivider": "O",
             "createManually": "Crear Agente Manualmente",

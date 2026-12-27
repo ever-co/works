@@ -2113,7 +2113,9 @@
                 "teamLabel": "Équipe",
                 "teamNone": "Aucune équipe",
                 "reportsToLabel": "Rattaché à",
-                "reportsToNone": "Aucun manager"
+                "reportsToNone": "Aucun manager",
+                "freeSeats": "{count, plural, one {# siège libre} other {# sièges libres}} dans votre plan. Cet Agent en occupera un.",
+                "noFreeSeats": "Tous les sièges de votre plan sont utilisés. Ajoutez des sièges dans <billing>Facturation</billing>, ou libérez-en un en retirant un membre ou en archivant un Agent. Si quelqu'un d'autre paie le plan, demandez-lui d'en ajouter."
             },
             "orDivider": "Ou",
             "createManually": "Créer un Agent manuellement",

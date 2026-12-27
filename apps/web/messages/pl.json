@@ -2082,7 +2082,9 @@
                 "templateStepTitle": "Zacznij od szablonu (opcjonalnie)",
                 "startFromScratch": "Zacznij od zera",
                 "pickParentHint": "Aby kontynuować, wybierz powyżej obiekt typu {scope} albo zasięg „Obszar roboczy”.",
-                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Obszar roboczy”."
+                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Obszar roboczy”.",
+                "freeSeats": "{count, plural, one {# wolne miejsce} few {# wolne miejsca} many {# wolnych miejsc} other {# wolnego miejsca}} w Twoim planie. Ten Agent zajmie jedno.",
+                "noFreeSeats": "Wszystkie miejsca w Twoim planie są zajęte. Dodaj miejsca w <billing>Rozliczeniach</billing> albo zwolnij jedno, usuwając członka lub archiwizując Agenta. Jeśli za plan płaci ktoś inny, poproś tę osobę o dodanie miejsc."
             },
             "settings": {
                 "identity": {
