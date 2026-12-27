@@ -1046,6 +1046,7 @@
                 "starting": "Ihr Work und sein Repository werden erstellt, danach startet die Generierung. Unten können Sie den Fortschritt verfolgen.",
                 "generating": "Ihr Work ist erstellt, und seine Inhalte werden generiert. Verfolgen Sie den Fortschritt unten, oder öffnen Sie das Work. Die Generierung läuft in beiden Fällen weiter.",
                 "generated": "Alles fertig. Ihr Work wird geöffnet…",
+                "ready": "Alles fertig. Sie können Ihr Work unten öffnen.",
                 "failed": "Ihr Work ist erstellt, aber seine Generierung wurde gestoppt. Das Protokoll unten zeigt, an welcher Stelle.",
                 "cancelled": "Die Generierung wurde abgebrochen.",
                 "lost": "Diese Seite verfolgt die Generierung nicht mehr. Der Hinweis unten erklärt, warum das so ist und was Sie tun können.",
@@ -1096,6 +1097,7 @@
                     "waiting": "Warten, bis der Generator den Job übernimmt…",
                     "unreachable": "Der Server ist gerade nicht erreichbar, wir versuchen es weiter. Die Generierung Ihres Works läuft trotzdem weiter.",
                     "done": "Fertig: Ihr Work ist generiert. Es wird jetzt geöffnet…",
+                    "ready": "Fertig: Ihr Work ist generiert.",
                     "failed": "Generierung fehlgeschlagen: {error}",
                     "cancelled": "Die Generierung wurde abgebrochen."
                 },

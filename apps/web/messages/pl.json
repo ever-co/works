@@ -1046,6 +1046,7 @@
                 "starting": "Tworzymy Twój Work i jego repozytorium, a potem uruchomimy generowanie. Śledź postęp poniżej.",
                 "generating": "Twój Work jest utworzony, a jego treść jest właśnie generowana. Śledź postęp poniżej albo otwórz Work: generowanie trwa tak czy inaczej.",
                 "generated": "Wszystko gotowe. Otwieramy Twój Work…",
+                "ready": "Wszystko gotowe. Otwórz swój Work poniżej.",
                 "failed": "Twój Work jest utworzony, ale jego generowanie się zatrzymało. Log poniżej pokazuje, w którym miejscu.",
                 "cancelled": "Generowanie zostało anulowane.",
                 "lost": "Ta strona nie śledzi już generowania. Poniżej podajemy, dlaczego i co zrobić.",
@@ -1096,6 +1097,7 @@
                     "waiting": "Czekamy, aż generator podejmie zadanie…",
                     "unreachable": "Nie ma teraz połączenia z serwerem, nadal próbujemy. Generowanie Twojego Work trwa tak czy inaczej.",
                     "done": "Gotowe: Twój Work jest wygenerowany. Otwieramy go…",
+                    "ready": "Gotowe: Twój Work jest wygenerowany.",
                     "failed": "Generowanie nie powiodło się: {error}",
                     "cancelled": "Generowanie zostało anulowane."
                 },

@@ -1046,6 +1046,7 @@
                 "starting": "Đang tạo Work và kho mã của Work, sau đó sẽ bắt đầu tạo nội dung. Hãy theo dõi bên dưới.",
                 "generating": "Work của bạn đã có và nội dung đang được tạo. Hãy theo dõi bên dưới hoặc mở Work. Dù chọn cách nào, quá trình tạo nội dung vẫn tiếp tục.",
                 "generated": "Đã xong tất cả. Đang mở Work của bạn…",
+                "ready": "Đã xong tất cả. Hãy mở Work của bạn ở bên dưới.",
                 "failed": "Work của bạn đã được tạo, nhưng quá trình tạo nội dung đã dừng. Nhật ký bên dưới cho biết dừng ở đâu.",
                 "cancelled": "Quá trình tạo nội dung đã bị hủy.",
                 "lost": "Trang này đã ngừng theo dõi quá trình tạo nội dung. Ghi chú bên dưới cho biết lý do và việc cần làm.",
@@ -1096,6 +1097,7 @@
                     "waiting": "Đang chờ trình tạo nội dung nhận tác vụ…",
                     "unreachable": "Hiện không thể kết nối với máy chủ, hệ thống vẫn đang thử lại. Dù vậy, nội dung của Work vẫn tiếp tục được tạo.",
                     "done": "Xong, nội dung của Work đã được tạo. Đang mở…",
+                    "ready": "Xong, nội dung của Work đã được tạo.",
                     "failed": "Tạo nội dung thất bại: {error}",
                     "cancelled": "Quá trình tạo nội dung đã bị hủy."
                 },

@@ -1046,6 +1046,7 @@
                 "starting": "Work Anda dan repositorinya sedang dibuat, setelah itu pembuatan konten dimulai. Ikuti prosesnya di bawah.",
                 "generating": "Work Anda sudah ada dan kontennya sedang dibuat. Ikuti prosesnya di bawah, atau buka Work. Pembuatan konten tetap berjalan, apa pun yang Anda pilih.",
                 "generated": "Semua selesai. Membuka Work Anda…",
+                "ready": "Semua selesai. Buka Work Anda di bawah.",
                 "failed": "Work Anda sudah ada, tetapi pembuatan kontennya terhenti. Log di bawah menunjukkan di mana.",
                 "cancelled": "Pembuatan konten dibatalkan.",
                 "lost": "Halaman ini berhenti memantau pembuatan konten. Catatan di bawah menjelaskan alasannya dan apa yang perlu dilakukan.",
@@ -1096,6 +1097,7 @@
                     "waiting": "Menunggu generator mulai bekerja…",
                     "unreachable": "Server tidak dapat dijangkau saat ini, kami masih mencoba. Pembuatan konten Work Anda tetap berjalan.",
                     "done": "Selesai: konten Work Anda sudah dibuat. Membukanya sekarang…",
+                    "ready": "Selesai: konten Work Anda sudah dibuat.",
                     "failed": "Pembuatan konten gagal: {error}",
                     "cancelled": "Pembuatan konten dibatalkan."
                 },

@@ -1046,6 +1046,7 @@
                 "starting": "Nous créons votre Work et son dépôt, puis la génération démarre. Suivez la progression ci-dessous.",
                 "generating": "Votre Work existe et son contenu est en cours de génération. Suivez la progression ci-dessous ou ouvrez le Work : la génération continue dans les deux cas.",
                 "generated": "C’est terminé. Ouverture de votre Work…",
+                "ready": "C’est terminé. Ouvrez votre Work ci-dessous.",
                 "failed": "Votre Work existe, mais sa génération s’est arrêtée. Le journal ci-dessous indique à quel endroit.",
                 "cancelled": "La génération a été annulée.",
                 "lost": "Cette page ne suit plus la génération. La note ci-dessous explique pourquoi et ce que vous pouvez faire.",
@@ -1096,6 +1097,7 @@
                     "waiting": "En attente de la prise en charge du job par le générateur…",
                     "unreachable": "Impossible de joindre le serveur pour le moment, nous continuons d’essayer. La génération de votre Work se poursuit dans tous les cas.",
                     "done": "Terminé : votre Work est généré. Ouverture en cours…",
+                    "ready": "Terminé : votre Work est généré.",
                     "failed": "Échec de la génération : {error}",
                     "cancelled": "La génération a été annulée."
                 },

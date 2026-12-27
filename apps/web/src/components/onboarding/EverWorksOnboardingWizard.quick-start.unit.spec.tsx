@@ -171,6 +171,15 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
         );
     });
 
+    it('puts the prompt and the generation before the side panel, for a phone', async () => {
+        renderWizard();
+
+        const panel = await screen.findByTestId('onboarding-quick-start');
+        const prompt = screen.getByTestId('onboarding-prompt-input');
+        const position = prompt.compareDocumentPosition(panel);
+        expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
     it('carries the home-page type through as the Work kind', async () => {
         quickCreateWorkAction.mockResolvedValue({
             success: true,

@@ -69,6 +69,14 @@ export interface StartedWork {
     readonly name: string;
 }
 
+/** A run that was going on before the page was loaded again. */
+export interface ResumedRun {
+    readonly work: StartedWork;
+    readonly startedAt?: string;
+    /** The person was taken to the Work already, so it does not open by itself again. */
+    readonly opened?: boolean;
+}
+
 export interface ConsoleState {
     readonly phase: ConsolePhase;
     readonly lines: readonly ConsoleLine[];
@@ -87,6 +95,8 @@ export interface ConsoleState {
     readonly stopReason?: PollStopReason;
     /** Attempts made in this console (a retry is the second). */
     readonly attempts: number;
+    /** See {@link ResumedRun.opened}. */
+    readonly opened?: boolean;
 }
 
 export type ConsoleEvent =
@@ -113,6 +123,17 @@ export const INITIAL_CONSOLE_STATE: ConsoleState = {
     failedPolls: 0,
     attempts: 0,
 };
+
+/** The console right after a reload or Back: it follows the Work that was started before. */
+export function resumedConsoleState(
+    { work, startedAt, opened }: ResumedRun,
+    now: string,
+    t: ConsoleTexts,
+): ConsoleState {
+    const at = startedAt ?? now;
+    const starting = reduceConsole(INITIAL_CONSOLE_STATE, { type: 'start', at }, t);
+    return { ...reduceConsole(starting, { type: 'started', work, at }, t), opened };
+}
 
 /** Polls in a row that may fail before the console says it lost contact. */
 const POLL_FAILURES_BEFORE_WARNING = 3;
@@ -342,7 +363,7 @@ function applyStatus(
                 at,
                 tone: 'success',
                 source: 'platform',
-                text: t('lines.done'),
+                text: state.opened ? t('lines.ready') : t('lines.done'),
             });
             break;
         case GenerateStatusType.ERROR:

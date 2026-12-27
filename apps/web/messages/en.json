@@ -1054,6 +1054,7 @@
                 "starting": "Creating your Work and its repository, then starting the generation. Follow along below.",
                 "generating": "Your Work exists and its content is being generated. Follow along below, or open the Work — the generation keeps running either way.",
                 "generated": "All done. Opening your Work…",
+                "ready": "All done. Open your Work below.",
                 "failed": "Your Work exists, but its generation stopped. The log below says where.",
                 "cancelled": "The generation was cancelled.",
                 "lost": "This page stopped following the generation. The note below says why and what to do.",
@@ -1104,6 +1105,7 @@
                     "waiting": "Waiting for the generator to pick up the job…",
                     "unreachable": "Can't reach the server right now — still trying. Your Work keeps generating either way.",
                     "done": "Done — your Work is generated. Opening it now…",
+                    "ready": "Done: your Work is generated.",
                     "failed": "Generation failed: {error}",
                     "cancelled": "Generation was cancelled."
                 },
