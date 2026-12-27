@@ -49,6 +49,9 @@ export interface RunLedgerRequest {
     now?: Date;
 }
 
+/** The runs that are going on now, and how many there are beyond the rows returned. */
+export type OpenRunsPage = Pick<RunLedgerPage, 'rows' | 'total' | 'limit'>;
+
 /**
  * Runs ledger (AW-09) — the calendar-navigated read model over the SAME
  * `agent_runs` rows the Sessions list and the Costs dashboard read. There is
@@ -96,6 +99,23 @@ export class RunLedgerService {
             limit,
             everRan,
         };
+    }
+
+    /** Queued, running and waiting-for-an-answer runs, whatever day they began. */
+    async listOpenRuns(
+        userId: string,
+        request: Pick<RunLedgerRequest, 'filters' | 'limit'>,
+        ownershipScope?: OwnershipScope,
+    ): Promise<OpenRunsPage> {
+        const filters = toQueryFilters(request.filters);
+        const limit = clampLimit(request.limit);
+        const [runs, total] = await this.runs.listOpenLedgerRuns(
+            userId,
+            filters,
+            limit,
+            ownershipScope,
+        );
+        return { rows: await this.toRows(runs), total, limit };
     }
 
     /** Headline numbers for the same window + filters the list shows. */

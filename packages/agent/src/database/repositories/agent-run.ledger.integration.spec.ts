@@ -360,6 +360,62 @@ describe('AgentRunRepository — runs ledger reads (integration)', () => {
         });
     });
 
+    describe('listOpenLedgerRuns', () => {
+        it('lists queued, running and waiting runs whatever day they began, newest first', async () => {
+            const sinceMonths = await seedRun({
+                status: 'running',
+                startedAt: new Date('2026-03-01T10:00:00.000Z'),
+            });
+            const waiting = await seedRun({ awaitingInput: true, startedAt: at('09:00') });
+            const queued = await seedRun({
+                status: 'queued',
+                startedAt: null,
+                createdAt: at('11:00'),
+            });
+            await seedRun({ status: 'completed' });
+            await seedRun({ status: 'failed' });
+            await seedRun({ status: 'cancelled' });
+
+            const [rows, total] = await runs.listOpenLedgerRuns(USER, {}, 50);
+
+            expect(rows.map((row) => row.id)).toEqual([queued.id, waiting.id, sinceMonths.id]);
+            expect(total).toBe(3);
+        });
+
+        it('keeps to the caller, the scope and the Mission, and counts past the limit', async () => {
+            const taskRepo = dataSource.getRepository(Task);
+            await taskRepo.save(
+                taskRepo.create({
+                    id: TASK_IN_MISSION,
+                    userId: USER,
+                    slug: 'T-1',
+                    title: 'Review open pull requests',
+                    createdByType: 'user',
+                    createdById: USER,
+                    missionId: MISSION,
+                } as Partial<Task>),
+            );
+            const ofMission = { status: 'running', taskId: TASK_IN_MISSION } as const;
+            await seedRun({ ...ofMission, organizationId: ORG, startedAt: at('09:00') });
+            const newest = await seedRun({
+                ...ofMission,
+                organizationId: ORG,
+                startedAt: at('10:00'),
+            });
+            await seedRun({ ...ofMission, organizationId: null, startedAt: at('11:00') });
+            await seedRun({ ...ofMission, organizationId: ORG, userId: OTHER_USER });
+            await seedRun({ status: 'running', organizationId: ORG, taskId: TASK_LOOSE });
+
+            const [rows, total] = await runs.listOpenLedgerRuns(USER, { missionId: MISSION }, 1, {
+                tenantId: null,
+                organizationId: ORG,
+            });
+
+            expect(rows.map((row) => row.id)).toEqual([newest.id]);
+            expect(total).toBe(2);
+        });
+    });
+
     describe('hasAnyRunForUser', () => {
         it('answers per user and per scope, regardless of window', async () => {
             await seedRun({ startedAt: new Date('2024-01-01T00:00:00.000Z'), organizationId: ORG });
