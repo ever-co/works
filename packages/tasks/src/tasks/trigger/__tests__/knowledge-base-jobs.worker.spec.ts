@@ -47,10 +47,7 @@ const REEMBEDDED = {
     durationMs: 40,
 };
 
-const RESULTS: Record<string, unknown> = {
-    embedDocument: { status: 'completed', chunkCount: 2, model: 'test-embedding' },
-    reembedWork: REEMBEDDED,
-};
+const EMBEDDED = { status: 'completed', chunkCount: 2, model: 'test-embedding' };
 
 interface RemoteCall {
     name: string;
@@ -68,6 +65,7 @@ describe('the Knowledge Base jobs in the real worker', () => {
     let api: Server;
     let apiIsOlder: boolean;
     let calls: RemoteCall[];
+    let results: Record<string, unknown>;
     const savedUrl = process.env.TRIGGER_INTERNAL_API_URL;
     const savedSecret = process.env.TRIGGER_INTERNAL_SECRET;
 
@@ -81,7 +79,7 @@ describe('the Knowledge Base jobs in the real worker', () => {
             const body = JSON.parse((await readBody(request)) || '{}');
             response.setHeader('content-type', 'application/json');
 
-            const result = body.name === 'KnowledgeBaseJobs' ? RESULTS[body.method] : undefined;
+            const result = body.name === 'KnowledgeBaseJobs' ? results[body.method] : undefined;
             if (result && !apiIsOlder) {
                 calls.push({
                     name: body.name,
@@ -118,6 +116,7 @@ describe('the Knowledge Base jobs in the real worker', () => {
     beforeEach(() => {
         apiIsOlder = false;
         calls = [];
+        results = { embedDocument: EMBEDDED, reembedWork: REEMBEDDED };
     });
 
     it('hands the two ids to the API and gives its outcome', async () => {
@@ -159,6 +158,16 @@ describe('the Knowledge Base jobs in the real worker', () => {
                 ],
             },
         ]);
+    }, 180_000);
+
+    it('acks a Work whose new vectors the store refuses, instead of trying again', async () => {
+        results.reembedWork = { ...REEMBEDDED, skippedReason: 'vector-size-not-supported' };
+
+        await expect(reembed()).resolves.toEqual({
+            status: 'skipped',
+            reason: 'vector-size-not-supported',
+            workId: PAYLOAD.workId,
+        });
     }, 180_000);
 
     it.each([

@@ -96,6 +96,13 @@ export const kbReembedWorkTask = task<'kb-reembed-work', KbReembedWorkPayload>({
                 () => jobs.reembedWork(workId, { previousModel, newModel, newDims }, callId),
                 watchUntil,
             );
+            if (result.skippedReason) {
+                return {
+                    status: 'skipped' as const,
+                    reason: result.skippedReason,
+                    workId: payload.workId,
+                };
+            }
             return {
                 status: 'completed' as const,
                 workId: result.workId,

@@ -3,11 +3,16 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { AiFacadeService } from '../facades/ai.facade';
-import { EmbeddingModeResolver, VectorStoreFacadeService } from '../facades/vector-store.facade';
+import {
+    EmbeddingModeResolver,
+    takesVectorsOfSize,
+    VectorStoreFacadeService,
+} from '../facades/vector-store.facade';
 import { WorkKnowledgeChunkCoordinateRepository } from '../database/repositories/work-knowledge-chunk-coordinate.repository';
 import { WorkKnowledgeDocumentRepository } from '../database/repositories/work-knowledge-document.repository';
 import { redactErrorText } from '../utils/error-text-redaction';
 import { chunkMarkdown } from './kb-chunker';
+import type { KbEmbedSkipReason } from '../tasks/kb-embed-document.types';
 import type { KbReembedWorkPayload } from '../tasks/kb-reembed-work.types';
 
 /**
@@ -71,6 +76,8 @@ export interface KbReembedResult {
     readonly fromModel: string;
     readonly toModel: string;
     readonly durationMs: number;
+    /** Nothing was embedded, and a retry would change nothing. */
+    readonly skippedReason?: Extract<KbEmbedSkipReason, 'vector-size-not-supported'>;
 }
 
 const REEMBED_SYSTEM_USER_ID = 'kb-reembed-system';
@@ -103,6 +110,24 @@ export class KnowledgeBaseReembedService {
                 workId: payload.workId,
                 userId: REEMBED_SYSTEM_USER_ID,
             });
+
+            if (!takesVectorsOfSize(plugin, payload.newDims)) {
+                await this.recordFailure(
+                    payload,
+                    `'${payload.newModel}' makes vectors of ${payload.newDims}, which '${plugin.id}' refuses`,
+                    { processedDocuments, chunksReembedded },
+                );
+                return {
+                    workId: payload.workId,
+                    documentsReembedded: 0,
+                    documentsSkipped: 0,
+                    chunksReembedded: 0,
+                    fromModel: payload.previousModel,
+                    toModel: payload.newModel,
+                    durationMs: Date.now() - startedAt,
+                    skippedReason: 'vector-size-not-supported',
+                };
+            }
 
             // 2. List every coordinate row for the Work, then drop the
             // already-on-newModel rows for idempotency. We deliberately
@@ -273,24 +298,31 @@ export class KnowledgeBaseReembedService {
         } catch (error) {
             // Shown to the Work's members: a provider may echo the key it refused.
             const message = redactErrorText(error instanceof Error ? error.message : String(error));
-            await this.recordActivity({
-                actionType: ActivityActionType.KB_REEMBED_FAILED,
-                action: 'kb_reembed_failed',
-                status: ActivityStatus.FAILED,
-                workId: payload.workId,
-                summary:
-                    `Re-embed failed for work ${payload.workId} ` +
-                    `(${payload.previousModel} → ${payload.newModel}): ${message}`,
-                details: {
-                    error: message,
-                    fromModel: payload.previousModel,
-                    toModel: payload.newModel,
-                    processedDocuments,
-                    chunksReembedded,
-                },
-            });
+            await this.recordFailure(payload, message, { processedDocuments, chunksReembedded });
             throw error;
         }
+    }
+
+    private async recordFailure(
+        payload: KbReembedWorkPayload,
+        message: string,
+        progress: { processedDocuments: number; chunksReembedded: number },
+    ): Promise<void> {
+        await this.recordActivity({
+            actionType: ActivityActionType.KB_REEMBED_FAILED,
+            action: 'kb_reembed_failed',
+            status: ActivityStatus.FAILED,
+            workId: payload.workId,
+            summary:
+                `Re-embed failed for work ${payload.workId} ` +
+                `(${payload.previousModel} → ${payload.newModel}): ${message}`,
+            details: {
+                error: message,
+                fromModel: payload.previousModel,
+                toModel: payload.newModel,
+                ...progress,
+            },
+        });
     }
 
     /**

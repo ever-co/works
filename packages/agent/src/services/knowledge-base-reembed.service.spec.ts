@@ -251,4 +251,25 @@ describe('KnowledgeBaseReembedService', () => {
         expect(entry).not.toContain('sk-proj');
         expect(entry).not.toContain('wxyz');
     });
+
+    it('embeds nothing when the store refuses vectors of the new size, and says so once', async () => {
+        vectorStoreFacade.select.mockResolvedValue({
+            ...resolvedPlugin,
+            vectorCapabilities: { embedsOnWrite: false, nativeDimensions: OLD_DIMS },
+        });
+        coordinates.listByWork.mockResolvedValue([makeCoord(DOC_A, OLD_MODEL)] as any);
+        documents.findById.mockResolvedValue(makeDoc(DOC_A, '## hi\nbody') as any);
+        aiFacade.embed.mockResolvedValue({ embeddings: [[0.1, 0.2]], model: NEW_MODEL });
+
+        const result = await service.reembedWork(payload);
+
+        expect(result).toMatchObject({
+            documentsReembedded: 0,
+            skippedReason: 'vector-size-not-supported',
+        });
+        expect(aiFacade.embed).not.toHaveBeenCalled();
+        expect(activityLog.log.mock.calls.map(([entry]) => entry.actionType)).toEqual([
+            ActivityActionType.KB_REEMBED_FAILED,
+        ]);
+    });
 });
