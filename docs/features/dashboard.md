@@ -28,22 +28,22 @@ flowchart TD
     M[Missions] --> I[Ideas] --> W[Works] --> T[Tasks] --> AG[Agents]
 ```
 
-| Block                | Always shown?                   | What it is for                                                                                             |
-| -------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Prompt box**       | Yes                             | Start a Mission, an Idea, an Agent, a Task or a Work in one sentence, with the same chips as `/new`        |
-| **Stat tiles**       | Yes (Teams tile is conditional) | Counts and month spend, each a shortcut to its catalog, under **All** in the **Your workspace** card       |
-| **Needs you**        | Yes                             | Up to five decisions waiting on you and how long each has waited; **Open all (N)** opens them in the Inbox |
-| **Working now**      | Yes                             | Up to five runs in progress with their elapsed time; **See all runs**                                      |
-| **This week**        | Yes                             | Spend and runs over the last 7 days against your account-wide cap; **Manage spend**                        |
-| **Recent activity**  | Yes                             | The latest eight Live Feed events; **Open the feed**                                                       |
-| **Action approvals** | Only with pending proposals     | Approve or reject side-effectful actions your Agents want to take                                          |
-| **Also broken**      | Only with problems              | Inside **Needs you**: errored Agents, failed builds, blocked Tasks, an exhausted budget                    |
-| **Today**            | Yes                             | The schedules of your local day: up to three that already ran, then up to six still due                    |
-| **Missions**         | Yes                             | Three most recent Missions with Ideas / Works / Sites counters                                             |
-| **Ideas**            | Yes                             | Three Idea cards, quick-add, AI research ("Suggest more")                                                  |
-| **Works**            | Yes                             | Six most recent Works                                                                                      |
-| **Tasks**            | Yes                             | Five most recent in-flight Tasks, list or card view                                                        |
-| **Agents**           | Yes                             | Three most recent Agents with status, scope and heartbeat                                                  |
+| Block                | Always shown?                   | What it is for                                                                                                                                               |
+| -------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Prompt box**       | Yes                             | Start a Mission, an Idea, an Agent, a Task or a Work in one sentence, with the same chips as `/new`                                                          |
+| **Stat tiles**       | Yes (Teams tile is conditional) | Counts and month spend, each a shortcut to its catalog, under **All** in the **Your workspace** card                                                         |
+| **Needs you**        | Yes                             | Up to five decisions waiting on you and how long each has waited, answered right there when they come with choices; **Open all (N)** opens them in the Inbox |
+| **Working now**      | Yes                             | Up to five runs in progress with their elapsed time; **See all runs**                                                                                        |
+| **This week**        | Yes                             | Spend and runs over the last 7 days against your account-wide cap; **Manage spend**                                                                          |
+| **Recent activity**  | Yes                             | The latest eight Live Feed events; **Open the feed**                                                                                                         |
+| **Action approvals** | Only with pending proposals     | Approve or reject side-effectful actions your Agents want to take                                                                                            |
+| **Also broken**      | Only with problems              | Inside **Needs you**: errored Agents, failed builds, blocked Tasks, an exhausted budget                                                                      |
+| **Today**            | Yes                             | The schedules of your local day: up to three that already ran, then up to six still due                                                                      |
+| **Missions**         | Yes                             | Three most recent Missions with Ideas / Works / Sites counters                                                                                               |
+| **Ideas**            | Yes                             | Three Idea cards, quick-add, AI research ("Suggest more")                                                                                                    |
+| **Works**            | Yes                             | Six most recent Works                                                                                                                                        |
+| **Tasks**            | Yes                             | Five most recent in-flight Tasks, list or card view                                                                                                          |
+| **Agents**           | Yes                             | Three most recent Agents with status, scope and heartbeat                                                                                                    |
 
 Every number on the page is fetched in parallel when the page loads, and every fetch is caught individually: if one backend call fails you see a zero or a missing block, never a broken home page.
 
@@ -75,6 +75,12 @@ Each tile is two lines — the icon and count, then the label with an optional q
 | **Teams**           | Teams across your Organizations                                                                       | `/teams`                                                 |
 
 The **Teams** tile only appears once you belong to at least one Organization; with none, the grid stays at eight tiles. The Works, Items and Active Websites numbers come from `GET /api/works/stats`, the same endpoint the `/works` page uses for its summary. Month Spend is the number [Budgets & Usage](./budgets-and-usage.md) caps; the tile is a shortcut to that cap.
+
+### Answering a decision
+
+A decision that arrived with one to three choices shows them as buttons on its row. Press one and the row says _Answering…_, then leaves the list with a short message about what happened: the running Agent picked the answer up, a new Run is answering it, the proposal was approved or rejected, the escalation is resolved. If somebody answered it in the meantime, the message says so and nothing changes. If the answer could not be sent, the row stays with its choices so you can try again.
+
+A decision without choices, or with more than three, shows **Open** only: it is answered in the Inbox, under **My Decisions**. **Open** is on every row, because the full text of a decision is there. So is the place to write a reason: rejecting from the dashboard sends no reason.
 
 ### Needs attention
 
