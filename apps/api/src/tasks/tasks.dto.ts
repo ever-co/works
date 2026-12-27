@@ -25,6 +25,7 @@ import {
     TaskPriority,
     TaskStatus,
     type TaskActorType,
+    type TaskApprovalDecision,
     type TaskIsolationMode,
 } from '@ever-works/agent/tasks-domain';
 import { AcceptanceCheckDto, TaskExtraRepoDto } from '@ever-works/agent/dto';
@@ -38,6 +39,7 @@ import { SentFileName } from '../common/sent-file-name.decorator';
 // nullable unions because `string | null` reflects as `Object`.
 
 const TASK_ACTOR_TYPES: TaskActorType[] = ['user', 'agent'];
+const TASK_APPROVAL_DECISIONS: TaskApprovalDecision[] = ['approved', 'rejected'];
 const TASK_ISOLATION_MODES: TaskIsolationMode[] = ['on', 'off'];
 
 export class CreateTaskDto {
@@ -648,6 +650,15 @@ export class AddApproverDto {
     @IsString()
     @MaxLength(128)
     approverId: string;
+}
+
+export class DecideTaskApprovalDto {
+    @ApiProperty({
+        enum: TASK_APPROVAL_DECISIONS,
+        description: "The caller's own answer to the approval they were asked for.",
+    })
+    @IsIn(TASK_APPROVAL_DECISIONS)
+    decision: TaskApprovalDecision;
 }
 
 export class AddBlockerDto {
