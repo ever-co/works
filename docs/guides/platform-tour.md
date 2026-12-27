@@ -366,7 +366,7 @@ A segmented view of **Log**, **Runs**, **Live Feed** and **Schedules**, plus **S
 | **Webhooks**            | `/settings/integrations/webhooks`   | Outbound webhook subscriptions, their deliveries and redelivery.                                                                                                          |
 | **Ever Gauzy**          | `/settings/integrations/ever-gauzy` | Connect this workspace to Ever Gauzy with an integration key.                                                                                                             |
 | **Plugins by category** | `/settings/plugins/:category`       | Configure the plugins of one category; a dot marks a category with required settings missing.                                                                             |
-| **Safety** | `/settings/safety` | What your Agents may do on their own (the trust ladder), what the platform always enforces, and the log of what was stopped. |
+| **Safety**              | `/settings/safety`                  | What your Agents may do on their own (the trust ladder), what the platform always enforces, and the log of what was stopped.                                              |
 | **Danger Zone**         | `/settings/danger`                  | Export everything, then delete the account behind a typed-email confirmation.                                                                                             |
 
 **Fleet** sits directly above **Job Runtime** on purpose: Fleet is _where_ work can run, Job Runtime is _how_ it is dispatched. The Fleet entry disappears entirely on installations where the operator turned Fleet off.
