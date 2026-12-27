@@ -48,8 +48,6 @@ beforeEach(() => window.localStorage.clear());
 afterEach(() => window.localStorage.clear());
 
 describe('MarkdownField before its editor is there', () => {
-    const pendingText = () => screen.queryByTestId('field-pending')?.textContent;
-
     it('shows its text in the page the server sends', () => {
         const page = document.createElement('div');
         page.innerHTML = renderToString(<Harness initial="Sell bread online" />);
@@ -62,10 +60,12 @@ describe('MarkdownField before its editor is there', () => {
 
     it('keeps its text on the screen until the rich editor takes over', async () => {
         render(<Harness initial="Sell bread online" />);
+        expect(screen.getByText('Sell bread online')).toBeTruthy();
+
         const { element } = await richEditor();
 
         expect(element.textContent).toBe('Sell bread online');
-        expect(pendingText()).toBeUndefined();
+        expect(screen.queryByTestId('field-pending')).toBeNull();
     });
 
     it('says that the editor is loading when there is no text', () => {
