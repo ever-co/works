@@ -96,4 +96,26 @@ describe('watchBackgroundCall', () => {
 
         await expect(watch()).resolves.toBe(lost);
     });
+
+    it('ends one unanswered request after its time at the latest', async () => {
+        const REQUEST_TIMEOUT_MS = 45_000;
+        const lost = new Error('Trigger internal API request timed out after 45000ms');
+        ask.mockImplementation(
+            () =>
+                new Promise((_resolve, reject) => {
+                    setTimeout(() => reject(lost), REQUEST_TIMEOUT_MS);
+                }),
+        );
+        const watchUntil = Date.now() + NINE_MINUTES;
+        let endedAt = Number.POSITIVE_INFINITY;
+        const failure = watchBackgroundCall(ask, watchUntil).catch((error: unknown) => {
+            endedAt = Date.now();
+            return error;
+        });
+
+        await vi.advanceTimersByTimeAsync(NINE_MINUTES + 3 * REQUEST_TIMEOUT_MS);
+
+        await expect(failure).resolves.toBe(lost);
+        expect(endedAt).toBeLessThanOrEqual(watchUntil + REQUEST_TIMEOUT_MS);
+    });
 });
