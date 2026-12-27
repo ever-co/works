@@ -787,6 +787,11 @@ function ConfirmStep({
                             ? t('confirm.skipHint', { count: summary.duplicates })
                             : t('confirm.updateHint', { count: summary.duplicates })}
                     </p>
+                    {duplicateStrategy === 'update' && (
+                        <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
+                            {t('confirm.updateKeeps')}
+                        </p>
+                    )}
                 </div>
                 <div>
                     <label className="block text-xs font-medium text-text-muted dark:text-text-muted-dark mb-1.5">
