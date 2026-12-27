@@ -58,6 +58,13 @@ export interface GenerationRequest {
 	 */
 	readonly itemBrief?: string;
 
+	/**
+	 * Documents of the Work's Knowledge Base this run reads whatever its prompt says, for example
+	 * the files a person attached to the start of the Work. The search index finds a new document
+	 * only later.
+	 */
+	readonly knowledgeDocumentIds?: readonly string[];
+
 	// ============================================================================
 	// Plugin Configuration (Dynamic)
 	// ============================================================================

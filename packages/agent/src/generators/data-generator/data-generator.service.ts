@@ -1651,6 +1651,7 @@ export class DataGeneratorService {
             generationMethod: dto.generation_method,
             config: dto.pluginConfig || {},
             pluginConfig: dto._processedPluginConfig || undefined,
+            knowledgeDocumentIds: dto._knowledgeDocumentIds,
             providers: dto.providers
                 ? {
                       ai: dto.providers.ai,

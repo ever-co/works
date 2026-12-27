@@ -1140,6 +1140,11 @@ export class KnowledgeBaseService {
              * surfaces, demoted and labelled historical.
              */
             excludeArchived?: boolean;
+            /**
+             * Documents to read whatever the query finds, ahead of its hits. An id that is not an
+             * accepted document of this Work is left out.
+             */
+            documentIds?: readonly string[];
         } = {},
     ): Promise<KbContextBundle> {
         const alwaysInjected = await this.fetchAlwaysInjectedDocs(workId);
@@ -1153,12 +1158,15 @@ export class KnowledgeBaseService {
         const decisions = await this.fetchAcceptedDecisionDocs(workId);
 
         const trimmedQuery = opts.query?.trim() ?? '';
-        const queryRetrieved =
+        const found =
             trimmedQuery.length > 0
                 ? await this.fetchQueryRetrievedDocs(workId, trimmedQuery, opts.limit ?? 8, {
                       excludeArchived: opts.excludeArchived,
                   })
                 : [];
+        const named = await this.fetchNamedDocs(workId, opts.documentIds ?? []);
+        const namedIds = new Set(named.map((doc) => doc.id));
+        const queryRetrieved = [...named, ...found.filter((doc) => !namedIds.has(doc.id))];
 
         // Memory upgrades M10 — record what we just injected, for which
         // question. Fire-and-forget by construction: `logRetrieval`
@@ -1320,6 +1328,21 @@ export class KnowledgeBaseService {
             .filter((d) => d.consolidation?.state !== 'superseded')
             .filter((d) => d.reviewState !== KbReviewState.PROPOSED)
             .map((d) => this.toBodyDto(d));
+    }
+
+    /** The accepted documents of this Work among `documentIds`, in the order they were named. */
+    private async fetchNamedDocs(
+        workId: string,
+        documentIds: readonly string[],
+    ): Promise<KbDocumentBodyDto[]> {
+        const named: KbDocumentBodyDto[] = [];
+        for (const documentId of documentIds) {
+            const doc = await this.documentRepository.findById(workId, documentId);
+            const isActive = doc?.status === KbDocumentStatus.ACTIVE;
+            const isAccepted = doc?.reviewState !== KbReviewState.PROPOSED;
+            if (doc && isActive && isAccepted) named.push(this.toBodyDto(doc));
+        }
+        return named;
     }
 
     /**

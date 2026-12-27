@@ -80,6 +80,7 @@ function makeController(overrides: {
     formSchemaThrows?: Error;
     retryTarget?: unknown;
     requiredProvidersThrows?: Error;
+    startFiles?: { addTo: jest.Mock };
     startLocks?: unknown;
     captchaVerifier?: unknown;
 }) {
@@ -159,6 +160,7 @@ function makeController(overrides: {
         undefined,
         undefined,
         undefined,
+        overrides.startFiles as any,
         overrides.startLocks as any,
     );
 
@@ -184,6 +186,39 @@ const baseDto = {
 };
 
 describe('WorksController.quickCreateWork (EW-617 G4)', () => {
+    it('adds the attached files before the first generation, which reads them', async () => {
+        const startFiles = {
+            addTo: jest.fn().mockResolvedValue({
+                answer: { added: 1, left: ['big.pdf'] },
+                documentIds: ['doc-voice'],
+            }),
+        };
+        const { controller, generateItems } = makeController({ startFiles });
+
+        const result = await (controller as any).quickCreateWork(
+            { ...auth, authMethod: 'session' },
+            { ...baseDto, filesNote: 'signed' },
+        );
+
+        expect(startFiles.addTo).toHaveBeenCalledWith(
+            { workId: 'w-1', userId: 'auth-1' },
+            'signed',
+        );
+        expect(generateItems.mock.calls[0][1]._knowledgeDocumentIds).toEqual(['doc-voice']);
+        expect(result.files).toEqual({ added: 1, left: ['big.pdf'] });
+    });
+
+    it('answers as before without attached files', async () => {
+        const startFiles = { addTo: jest.fn() };
+        const { controller, generateItems } = makeController({ startFiles });
+
+        const result = await (controller as any).quickCreateWork(auth, baseDto);
+
+        expect(startFiles.addTo).not.toHaveBeenCalled();
+        expect(generateItems.mock.calls[0][1]).not.toHaveProperty('_knowledgeDocumentIds');
+        expect(result).not.toHaveProperty('files');
+    });
+
     it('creates the work then kicks off generation and returns the combined response', async () => {
         const { controller, createWork, generateItems, activityLog } = makeController({});
 
