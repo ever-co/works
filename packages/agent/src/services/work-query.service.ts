@@ -49,6 +49,7 @@ import type {
     WorkRepositoryNames,
     WorkStatusProjectionDto,
 } from '@ever-works/contracts/api';
+import { readForPage } from '../utils/shared-checkout-reader.utils';
 
 /**
  * APW-11 (App Launcher) — the kind whose exposure default is **on**.
@@ -360,7 +361,11 @@ export class WorkQueryService {
                 this.shouldBackfillDataCache(work) &&
                 work.generateStatus?.status === GenerateStatusType.GENERATED
             ) {
-                const refreshed = await this.dataGenerator.refreshDataCache(work, user);
+                const refreshed = await this.dataGenerator.refreshDataCache(
+                    work,
+                    user,
+                    readForPage,
+                );
                 if (refreshed) {
                     if (refreshed.configCache !== null) {
                         work.configCache = refreshed.configCache as Work['configCache'];
