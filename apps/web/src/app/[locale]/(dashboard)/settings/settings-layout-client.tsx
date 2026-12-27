@@ -13,6 +13,7 @@ import {
     FolderGit2,
     Bot,
     Boxes,
+    BrainCircuit,
     Cpu,
     Plug,
     Package,
@@ -110,6 +111,7 @@ export const SETTINGS_GROUPS: ReadonlyArray<{ id: SettingsGroupId; tabs: readonl
             'environments',
             'connections',
             'agent-plugins',
+            'models',
             'digest',
             'ever-platform',
         ],
@@ -246,6 +248,13 @@ export function SettingsLayoutClient({
                     label: t('tabs.agentPlugins'),
                     icon: Package,
                     href: `${baseSettingsPath}/agent-plugins`,
+                },
+                // Models (AW-16): the workspace's accounts per AI provider.
+                {
+                    id: 'models',
+                    label: t('tabs.models'),
+                    icon: BrainCircuit,
+                    href: ROUTES.DASHBOARD_SETTINGS_MODELS,
                 },
                 // Digest briefings — the personal cadence AND the org-scoped
                 // one live on one page, since they are two records of the
