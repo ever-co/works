@@ -14,9 +14,10 @@ interface ImagesFieldProps {
     setImageInput: (value: string) => void;
     onAddImage: () => void;
     onRemoveImage: (url: string) => void;
-    onCaptureScreenshot: () => void;
-    isCapturingScreenshot: boolean;
-    sourceUrl: string;
+    /** Without it the field offers no screenshot. */
+    onCaptureScreenshot?: () => void;
+    isCapturingScreenshot?: boolean;
+    sourceUrl?: string;
     isPending: boolean;
 }
 
@@ -28,12 +29,14 @@ export const ImagesField = memo(function ImagesField({
     onAddImage,
     onRemoveImage,
     onCaptureScreenshot,
-    isCapturingScreenshot,
-    sourceUrl,
+    isCapturingScreenshot = false,
+    sourceUrl = '',
     isPending,
 }: ImagesFieldProps) {
     const t = useTranslations('dashboard.workDetail.items.addModal');
+    const tDetails = useTranslations('dashboard.workDetail.items.editDetails');
     const { screenshotProviders } = useItemsContext();
+    const canCapture = onCaptureScreenshot !== undefined && screenshotProviders.length > 0;
 
     const isValidHttpUrl = (value: string) => {
         try {
@@ -61,6 +64,7 @@ export const ImagesField = memo(function ImagesField({
                         }
                     }}
                     placeholder={t('imagePlaceholder')}
+                    aria-label={t('images')}
                     variant="form"
                     className="flex-1"
                     disabled={isPending}
@@ -70,11 +74,12 @@ export const ImagesField = memo(function ImagesField({
                     variant="secondary"
                     onClick={onAddImage}
                     disabled={isPending || !imageInput.trim()}
+                    aria-label={tDetails('addImage')}
                 >
                     <Plus className="w-4 h-4" />
                 </Button>
             </div>
-            {screenshotProviders.length > 0 && (
+            {canCapture && (
                 <div className="flex items-center gap-2">
                     <Button
                         type="button"
@@ -118,6 +123,7 @@ export const ImagesField = memo(function ImagesField({
                             <button
                                 type="button"
                                 onClick={() => onRemoveImage(url)}
+                                aria-label={tDetails('removeImage', { url })}
                                 className="hover:opacity-70 shrink-0"
                             >
                                 <X className="w-3 h-3" />
