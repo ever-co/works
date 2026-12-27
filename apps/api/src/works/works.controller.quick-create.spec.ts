@@ -457,10 +457,9 @@ describe('WorksController.quickCreateWork — the same start sent twice at once'
         const startFiles = { addTo: jest.fn().mockResolvedValue(outcome) };
         const { controller } = makeController({ startLocks: sharedLocks(), startFiles });
 
-        const result = await controller.quickCreateWork(
-            { ...auth, authMethod: 'session' },
-            { ...start, filesNote: 'signed' } as any,
-        );
+        const visitor = { ...auth, authMethod: 'session' } as const;
+        const withFiles = { ...start, filesNote: 'signed' } as any;
+        const result = await controller.quickCreateWork(visitor, withFiles);
 
         expect(startFiles.addTo).toHaveBeenCalledWith(
             { workId: 'w-1', userId: 'auth-1' },
