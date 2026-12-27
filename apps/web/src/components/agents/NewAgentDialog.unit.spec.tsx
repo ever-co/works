@@ -167,28 +167,37 @@ describe('NewAgentDialog — Team / Reports-to selects (Teams & Companies §4.3)
     });
 });
 
-describe('NewAgentDialog: a double click', () => {
-    it('creates one Agent', async () => {
-        let finish = (_created: { id: string }) => {};
-        const create = vi.fn(
-            () =>
-                new Promise<{ id: string }>((resolve) => {
-                    finish = resolve;
-                }),
+describe('NewAgentDialog: a second press', () => {
+    it('creates no second Agent while the manager of the first one is saved', async () => {
+        const create = vi.fn(async () => ({ id: 'agent-9' }));
+        let finish = () => {};
+        vi.mocked(updateAgentAction).mockImplementationOnce(
+            () => new Promise((resolve) => (finish = () => resolve({} as never))),
         );
-        const { container } = render(<NewAgentDialog createAgent={create} />);
+        const { container } = render(
+            <NewAgentDialog
+                createAgent={create}
+                activeOrgId="org-1"
+                agentOptions={[{ id: 'agent-ceo', label: 'CEO' }]}
+            />,
+        );
         fireEvent.click(nextButton(container)); // tenant → details
         const name = container.querySelector('input[type="text"]') as HTMLInputElement;
         fireEvent.change(name, { target: { value: 'Coder' } });
+        fireEvent.change(screen.getByTestId('agent-create-reports-to'), {
+            target: { value: 'agent-ceo' },
+        });
+        vi.mocked(updateAgentAction).mockClear();
+        routerPushMock.mockClear();
         const button = screen.getByRole('button', { name: `${T}.create` });
 
         fireEvent.click(button);
-        await waitFor(() => expect(button).toBeDisabled());
+        await waitFor(() => expect(updateAgentAction).toHaveBeenCalled());
+        expect(button).toBeDisabled();
         fireEvent.click(button);
-        expect(create).toHaveBeenCalledTimes(1);
+        finish();
 
-        routerPushMock.mockClear();
-        finish({ id: 'agent-9' });
         await waitFor(() => expect(routerPushMock).toHaveBeenCalledTimes(1));
+        expect(create).toHaveBeenCalledTimes(1);
     });
 });
