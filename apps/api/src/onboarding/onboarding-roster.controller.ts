@@ -253,6 +253,8 @@ export class OnboardingRosterController {
         if (!row.rosterAcknowledgedAt) {
             await this.checklists.patch(auth.userId, organizationId, {
                 rosterAcknowledgedAt: new Date(),
+                // The checklist checks "Meet your agents" again on its next read.
+                evaluatedAt: null,
             });
         }
         return this.readState(auth.userId);
