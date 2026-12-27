@@ -191,10 +191,12 @@ function delay(ms: number): Promise<void> {
 
         it('syncs a Work with its source on a branch of its own only once a save of categories is pushed', async () => {
             const categoriesAdded = gate();
+            const syncEnded = gate();
             const categoriesService = makeService({
                 beforeCommit: async () => {
                     categoriesAdded.open();
-                    await delay(500);
+                    // A sync that does not wait has the time to run to its end here.
+                    await Promise.race([syncEnded.passed, delay(3000)]);
                 },
             });
 
@@ -209,6 +211,7 @@ function delay(ms: number): Promise<void> {
                 categories: [],
                 tags: [],
             });
+            void synced.then(syncEnded.open, syncEnded.open);
             const [, result] = await Promise.all([categories, synced]);
 
             expect(result).toMatchObject({ success: true, prUpdate: { number: 7 } });
