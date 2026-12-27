@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
 import { loadErrorText } from '@/lib/api/load-error-text';
+import { canEdit } from '@/lib/permissions';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
 import { KbSearchPalette } from '@/components/kb/workbench/KbSearchPalette';
@@ -35,9 +36,11 @@ type Params = { params: Promise<{ id: string; locale: string }> };
 export default async function WorkKnowledgeBaseReviewPage({ params }: Params) {
     const { id } = await params;
 
+    let mayEdit = false;
     try {
         const workResponse = await workAPI.get(id);
         if (!workResponse?.work) notFound();
+        mayEdit = canEdit(workResponse.work.userRole);
     } catch {
         notFound();
     }
@@ -56,7 +59,7 @@ export default async function WorkKnowledgeBaseReviewPage({ params }: Params) {
         <>
             <KbSearchPalette workId={id} />
             <WorkbenchShell
-                left={<WorkbenchUploadCoordinator workId={id} />}
+                left={<WorkbenchUploadCoordinator workId={id} canCreateDocument={mayEdit} />}
                 center={
                     <div className="flex flex-col gap-4">
                         {/* Memory upgrades M10 — the health panel sits ABOVE

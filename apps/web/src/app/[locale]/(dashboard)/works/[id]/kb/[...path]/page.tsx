@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { canEdit } from '@/lib/permissions';
 import { decodeAddressPath } from '@/lib/utils/address-part';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
@@ -65,9 +66,11 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         notFound();
     }
 
+    let mayEdit = false;
     try {
         const workResponse = await workAPI.get(id);
         if (!workResponse?.work) notFound();
+        mayEdit = canEdit(workResponse.work.userRole);
     } catch {
         notFound();
     }
@@ -114,7 +117,13 @@ export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) 
         <>
             <KbSearchPalette workId={id} />
             <WorkbenchShell
-                left={<WorkbenchUploadCoordinator workId={id} currentDocPath={doc.path} />}
+                left={
+                    <WorkbenchUploadCoordinator
+                        workId={id}
+                        currentDocPath={doc.path}
+                        canCreateDocument={mayEdit}
+                    />
+                }
                 center={
                     <div className="flex h-full flex-col">
                         {/* Memory upgrades M8 — renders only while the doc
