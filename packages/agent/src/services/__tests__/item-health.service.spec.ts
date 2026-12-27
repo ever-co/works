@@ -192,6 +192,19 @@ describe('ItemHealthService', () => {
             expect(gitFacade.cloneOrPull).not.toHaveBeenCalled();
         });
 
+        it('has nothing to check for a post whose link is its own page on the site', async () => {
+            const work = buildWork({ kind: 'blog' } as Partial<Work>);
+            ownershipService.ensureCanEdit.mockResolvedValue({ work });
+            dataRepo.getItems.mockResolvedValue([
+                { slug: 'weekly-notes', name: 'Weekly notes', source_url: '/blog/weekly-notes' },
+            ]);
+
+            const check = buildService().checkItem('work-1', 'weekly-notes', buildUser());
+
+            await expect(check).rejects.toThrow('has no source URL to check');
+            expect(checkLinksMock).not.toHaveBeenCalled();
+        });
+
         it('returns cached response and skips ensureCanEdit-after-cache work when cache hits', async () => {
             // Order pinned: ensureCanEdit ALWAYS runs before the cache lookup
             // (cache must not be readable without an access check), but the
