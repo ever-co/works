@@ -1020,7 +1020,9 @@
                 "hosting": "Alojamiento",
                 "customize": "Prefiero personalizar la configuración ({count, plural, one {# paso} other {# pasos}})",
                 "close": "Cerrar",
-                "intro": "Revisa o ajusta tu prompt y luego inicia la generación. Creamos el Work con la configuración de la izquierda y generamos su contenido. Puedes seguir cada paso abajo."
+                "intro": "Revisa o ajusta tu prompt y luego inicia la generación. Creamos el Work con la configuración de la izquierda y generamos su contenido. Puedes seguir cada paso abajo.",
+                "promptShortened": "Tu prompt tenía más de 5000 caracteres, así que falta el final.",
+                "filesLeft": "Los archivos que adjuntaste no se han transferido. Añádelos en la Base de conocimiento de tu Work cuando esté creado."
             },
             "kinds": {
                 "website": "Sitio web",

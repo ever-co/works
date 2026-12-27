@@ -1020,7 +1020,9 @@
                 "hosting": "Barındırma",
                 "customize": "Bunun yerine kurulumu özelleştir ({count, plural, one {# adım} other {# adım}})",
                 "close": "Kapat",
-                "intro": "İsteminizi gözden geçirin veya düzenleyin, ardından üretimi başlatın. Work’ü soldaki kurulumla oluşturur ve içeriğini üretiriz; her adımı aşağıda izleyebilirsiniz."
+                "intro": "İsteminizi gözden geçirin veya düzenleyin, ardından üretimi başlatın. Work’ü soldaki kurulumla oluşturur ve içeriğini üretiriz; her adımı aşağıda izleyebilirsiniz.",
+                "promptShortened": "İsteminiz 5.000 karakterden uzundu, bu yüzden sonu eksik.",
+                "filesLeft": "Eklediğiniz dosyalar aktarılmadı. Oluşturulduktan sonra Work’ünüzün Bilgi Tabanı bölümüne ekleyin."
             },
             "kinds": {
                 "website": "Web sitesi",

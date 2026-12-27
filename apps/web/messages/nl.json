@@ -1020,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Liever de installatie aanpassen ({count, plural, one {# stap} other {# stappen}})",
                 "close": "Sluiten",
-                "intro": "Controleer je prompt of pas hem aan en start dan de generatie. We maken het Work met de instellingen links en genereren de content. Je kunt elke stap hieronder volgen."
+                "intro": "Controleer je prompt of pas hem aan en start dan de generatie. We maken het Work met de instellingen links en genereren de content. Je kunt elke stap hieronder volgen.",
+                "promptShortened": "Je prompt was langer dan 5000 tekens, dus het einde ontbreekt.",
+                "filesLeft": "De bestanden die je hebt bijgevoegd, zijn niet meegekomen. Voeg ze toe in de Kennisbank van je Work zodra het is aangemaakt."
             },
             "kinds": {
                 "website": "Website",

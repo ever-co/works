@@ -1028,7 +1028,9 @@
                 "hosting": "Hosting",
                 "customize": "Customize setup instead ({count, plural, one {# step} other {# steps}})",
                 "close": "Close",
-                "intro": "Review or tweak your prompt, then generate. We create the Work with the setup on the left and build its content — you can follow every step below."
+                "intro": "Review or tweak your prompt, then generate. We create the Work with the setup on the left and build its content — you can follow every step below.",
+                "promptShortened": "Your prompt was longer than 5,000 characters, so its end is missing.",
+                "filesLeft": "The files you attached did not come along. Add them in the Knowledge Base of your Work once it is created."
             },
             "kinds": {
                 "website": "Website",

@@ -11,10 +11,19 @@ import { sanitizePrompt } from '@/lib/utils/sanitize';
  * `type` is the chip the visitor picked under the box ("Directory Website",
  * "Blog", …). It is removed from the URL and, where it names a generated
  * Work kind, sent to quick-create as that kind.
+ *
+ * `repos` are the repository links added under the box, `attachments` the ids of uploaded files.
  */
 export interface PromptHandoff {
-    /** Sanitised and bounded to the 5000 characters the API accepts. */
+    /**
+     * Sanitised and bounded to the 5000 characters the API accepts, followed by the links of the
+     * repositories the visitor added.
+     */
     readonly prompt: string;
+    /** The prompt was longer than that, so its end is missing. */
+    readonly shortened?: true;
+    /** Files were attached. They belong to another temporary account, so this one can't read them. */
+    readonly filesLeft?: true;
     /** The Work kind for the chip the visitor picked, when it has one. */
     readonly kind?: HandoffWorkKind;
     /** The same URL with the consumed keys removed, for `history.replaceState`. */
@@ -24,7 +33,7 @@ export interface PromptHandoff {
 export type HandoffWorkKind =
     'website' | 'landing-page' | 'blog' | 'directory' | 'awesome-repo' | 'knowledge-base' | 'store';
 
-const CONSUMED_KEYS = ['prompt', 'corrId', 'type'] as const;
+const CONSUMED_KEYS = ['prompt', 'corrId', 'type', 'repos', 'attachments'] as const;
 /** `/onboarding`, optionally locale-prefixed (`/en/onboarding`) or with a trailing slash. */
 const ONBOARDING_PATH = /^(?:\/[a-z]{2}(?:-[A-Za-z]{2})?)?\/onboarding\/?$/;
 const PROMPT_MAX_LENGTH = 5000;
@@ -72,6 +81,34 @@ export function newCorrelationId(): string {
     return `corr-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+/** The prompt without its lines that are only a link: they say nothing for a Work's name. */
+export function withoutLinkLines(prompt: string): string {
+    const lines = prompt.split('\n').filter((line) => !/^\s*https?:\/\/\S+\s*$/i.test(line));
+    return lines.join('\n').trim() || prompt;
+}
+
+/** The links in `repos`: a comma-separated list whose entries are encoded once more. */
+function readRepositoryLinks(value: string | null): string[] {
+    const links = (value ?? '').split(',').flatMap((entry) => {
+        try {
+            const link = new URL(decodeURIComponent(entry.trim()));
+            return link.protocol === 'https:' ? [link.toString()] : [];
+        } catch {
+            return [];
+        }
+    });
+    return [...new Set(links)];
+}
+
+/** Each link on a line of its own, as long as the API still accepts the prompt. */
+function withLinks(prompt: string, links: readonly string[]): string {
+    return links.reduce((text, link) => {
+        if (text.includes(link)) return text;
+        const longer = `${text}\n${link}`;
+        return longer.length > PROMPT_MAX_LENGTH ? text : longer;
+    }, prompt);
+}
+
 /**
  * Reads the hand-off from a full URL. `null` when there is no usable prompt,
  * or when the URL is not the onboarding page — the dashboard can auto-open the
@@ -91,8 +128,12 @@ export function readPromptHandoff(href: string): PromptHandoff | null {
     const hash = new URLSearchParams(url.hash.startsWith('#') ? url.hash.slice(1) : url.hash);
     const read = (key: string) => url.searchParams.get(key) ?? hash.get(key);
 
-    const prompt = sanitizePrompt(read('prompt') ?? '', PROMPT_MAX_LENGTH);
-    if (!prompt) return null;
+    const wholePrompt = sanitizePrompt(read('prompt') ?? '', Number.POSITIVE_INFINITY);
+    if (!wholePrompt) return null;
+    const boundedPrompt = sanitizePrompt(wholePrompt, PROMPT_MAX_LENGTH);
+    const isShortened = wholePrompt.length > PROMPT_MAX_LENGTH;
+    const prompt = withLinks(boundedPrompt, readRepositoryLinks(read('repos')));
+    const hasFiles = Boolean(read('attachments')?.trim());
 
     const kind = landingTypeToWorkKind(read('type'));
 
@@ -106,6 +147,8 @@ export function readPromptHandoff(href: string): PromptHandoff | null {
     return {
         prompt,
         ...(kind ? { kind } : {}),
+        ...(isShortened ? { shortened: true as const } : {}),
+        ...(hasFiles ? { filesLeft: true as const } : {}),
         cleanedHref: url.toString(),
     };
 }

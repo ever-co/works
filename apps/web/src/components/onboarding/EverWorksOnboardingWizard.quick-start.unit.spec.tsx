@@ -215,6 +215,49 @@ describe('EverWorksOnboardingWizard — a visitor arriving with a prompt from ev
         expect(window.location.hash).toBe('');
     });
 
+    it('shows the repositories that came along, and says which files did not', async () => {
+        const hash = new URLSearchParams({
+            prompt: 'Seed swaps',
+            corrId: 'abcdef1234',
+            repos: encodeURIComponent('https://github.com/example/seeds'),
+            attachments: 'upload-1',
+        });
+        window.history.replaceState({}, '', `/onboarding#${hash}`);
+        renderWizard();
+
+        expect(await screen.findByTestId('onboarding-prompt-input')).toHaveValue(
+            'Seed swaps\nhttps://github.com/example/seeds',
+        );
+        expect(screen.getAllByTestId('onboarding-prompt-note').map((n) => n.textContent)).toEqual([
+            'The files you attached did not come along. Add them in the Knowledge Base of your Work once it is created.',
+        ]);
+        expect(window.location.hash).toBe('');
+
+        quickCreateWorkAction.mockResolvedValue({ success: false, error: 'Busy' });
+        await userEvent.click(screen.getByTestId('onboarding-generate-now'));
+        await waitFor(() => expect(quickCreateWorkAction).toHaveBeenCalledTimes(1));
+        const [{ name, slug, prompt }] = quickCreateWorkAction.mock.calls[0];
+        expect(name).toBe('Seed swaps');
+        expect(slug).toMatch(/^seed-swaps-[a-z0-9]+$/);
+        expect(prompt).toContain('https://github.com/example/seeds');
+    });
+
+    it('says when the end of a very long prompt is missing', async () => {
+        window.history.replaceState({}, '', `/onboarding#prompt=${'a'.repeat(5001)}`);
+        renderWizard();
+
+        expect((await screen.findByTestId('onboarding-prompt-note')).textContent).toBe(
+            'Your prompt was longer than 5,000 characters, so its end is missing.',
+        );
+    });
+
+    it('has nothing to say under a prompt that came along whole', async () => {
+        renderWizard();
+
+        await screen.findByTestId('onboarding-quick-start');
+        expect(screen.queryByTestId('onboarding-prompt-note')).toBeNull();
+    });
+
     it('opens the full wizard from step 1 on "Customize setup", keeping the prompt', async () => {
         renderWizard();
 

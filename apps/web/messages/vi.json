@@ -1020,7 +1020,9 @@
                 "hosting": "Lưu trữ web",
                 "customize": "Chuyển sang tùy chỉnh thiết lập ({count, plural, other {# bước}})",
                 "close": "Đóng",
-                "intro": "Xem lại hoặc điều chỉnh prompt của bạn, rồi bắt đầu tạo nội dung. Chúng tôi tạo Work theo thiết lập ở bên trái và xây dựng nội dung cho Work đó. Bạn có thể theo dõi từng bước bên dưới."
+                "intro": "Xem lại hoặc điều chỉnh prompt của bạn, rồi bắt đầu tạo nội dung. Chúng tôi tạo Work theo thiết lập ở bên trái và xây dựng nội dung cho Work đó. Bạn có thể theo dõi từng bước bên dưới.",
+                "promptShortened": "Prompt của bạn dài hơn 5.000 ký tự nên phần cuối đã bị cắt.",
+                "filesLeft": "Các tệp bạn đính kèm chưa được chuyển sang. Hãy thêm chúng vào Cơ sở tri thức của Work sau khi Work được tạo."
             },
             "kinds": {
                 "website": "Trang web",
