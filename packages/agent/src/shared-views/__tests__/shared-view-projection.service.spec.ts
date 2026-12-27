@@ -227,6 +227,31 @@ describe('SharedViewProjectionService.projectBoard', () => {
         expect(published.recent.every((line) => line.narration.key === 'taskCompleted')).toBe(true);
     });
 
+    it('names in the strip only the tasks whose cards it publishes', async () => {
+        const created = (id: string, title: string) => ({
+            id,
+            createdAt: NOW.toISOString(),
+            kind: 'work',
+            status: 'completed',
+            actionType: 'task_created',
+            actor: { kind: 'agent', agentId: 'agent-nova', label: 'Nova' },
+            narration: {
+                key: 'taskCreated',
+                params: { actor: 'Nova', subject: title, hasSubject: 'yes' },
+            },
+            target: null,
+        });
+        const { service } = makeService({
+            feedItems: [created('a1', 'Task b1'), created('a2', 'Cancelled plan')],
+            board: focusBoard({ backlog: { cards: [card('b1')], total: 1 } }),
+        });
+        const published = await service.projectBoard(view(), NOW);
+
+        const subjects = published.recent.map((line) => line.narration.params.subject);
+        expect(subjects).toEqual(['Task b1', undefined]);
+        expect(JSON.stringify(published)).not.toContain('Cancelled plan');
+    });
+
     it('still publishes the board when the roster or the strip cannot be read', async () => {
         const { service } = makeService({
             feedError: new Error('feed down'),
