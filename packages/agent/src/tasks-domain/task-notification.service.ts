@@ -6,6 +6,7 @@ import {
     type CreateNotificationDto,
 } from '../entities/notification.types';
 import { TaskWatcherRepository } from '../database/repositories/task-side.repositories';
+import { RecordAccessPolicy } from '../record-visibility/record-access-policy.service';
 
 export type TaskNotificationEvent =
     | 'task_assigned'
@@ -43,6 +44,12 @@ const TYPE_BY_EVENT: Record<TaskNotificationEvent, NotificationType> = {
     task_run_no_agent: NotificationType.WARNING,
 };
 
+/** These notices say "you" to one person, so the people who watch the Task don't get them. */
+const EVENTS_FOR_ONE_PERSON: ReadonlySet<TaskNotificationEvent> = new Set([
+    'task_assigned',
+    'task_mentioned',
+]);
+
 /**
  * Tasks feature — Phase 18.4.
  *
@@ -66,6 +73,9 @@ export class TaskNotificationService {
     constructor(
         private readonly watchers: TaskWatcherRepository,
         @Optional() private readonly notifications?: NotificationService,
+        // Appended LAST + @Optional: without it nobody but the owner can read a Task, so
+        // nobody else can have started to watch it.
+        @Optional() private readonly accessPolicy?: RecordAccessPolicy,
     ) {}
 
     async emit(
@@ -93,11 +103,8 @@ export class TaskNotificationService {
         recipientUserIds: string[] = [],
     ): Promise<{ sent: number; recipients: number }> {
         if (!this.notifications) return { sent: 0, recipients: 0 };
-        const watchers = await this.watchers.findByTaskId(context.taskId).catch(() => []);
-        const uniqueRecipients = new Set<string>([
-            ...recipientUserIds,
-            ...watchers.map((w) => w.userId),
-        ]);
+        const watcherUserIds = await this.watchersToTell(event, context.taskId);
+        const uniqueRecipients = new Set<string>([...recipientUserIds, ...watcherUserIds]);
         if (uniqueRecipients.size === 0) return { sent: 0, recipients: 0 };
 
         const message = this.formatMessage(event, context);
@@ -168,6 +175,31 @@ export class TaskNotificationService {
             }
         }
         return { sent, recipients: uniqueRecipients.size };
+    }
+
+    /**
+     * Who hears about the event because they watch the Task. Somebody who put themselves on it is
+     * told only while they may still read it: a notice carries the title.
+     */
+    private async watchersToTell(event: TaskNotificationEvent, taskId: string): Promise<string[]> {
+        if (EVENTS_FOR_ONE_PERSON.has(event)) return [];
+        const watchers = await this.watchers.findByTaskId(taskId).catch(() => []);
+        const selfAdded = watchers.filter((watcher) => watcher.selfAdded);
+        if (selfAdded.length === 0 || !this.accessPolicy) {
+            return watchers.map((watcher) => watcher.userId);
+        }
+        const readers = await this.accessPolicy
+            .taskReadersAmong(
+                taskId,
+                selfAdded.map((watcher) => watcher.userId),
+            )
+            .catch((err) => {
+                this.logger.warn(`Could not check who may read task ${taskId}: ${err}`);
+                return new Set<string>();
+            });
+        return watchers
+            .filter((watcher) => !watcher.selfAdded || readers.has(watcher.userId))
+            .map((watcher) => watcher.userId);
     }
 
     private formatTitle(event: TaskNotificationEvent, ctx: TaskNotificationContext): string {
