@@ -290,10 +290,14 @@ with our own `tar` 8. Two overrides move the copies nobody calls any more: `paco
   downloaded tools with it, and both calls give the same result with `tar` 8. `@electron/rebuild>node-gyp` moves the copy
   below `@electron/rebuild`, which never runs because both desktop apps set `npmRebuild: false`. Check both overrides
   when `electron-builder` 27 is released: it asks for `tar` 8 itself.
-- **`tar` 7 is left in one build tool only:** `trigger.dev` 4.9.3 (newer 4.9 releases are on `tar` 8).
-  `pnpm audit --prod` does not report it, Dependabot does. The override `tar@<7.5.24` stays for it.
+- **`tar` 7 is out of the lockfile (2026-12-27).** Its last two users were the `trigger.dev` 4.9.3 CLI and `giget` 1 (below
+  `trigger.dev > c12`): Dependabot reports them, `pnpm audit --prod` does not. `trigger.dev>tar` and `giget@1>tar` move
+  both to `tar` 8. The CLI only writes archives with `create()`, `giget` only unpacks one with `extract()`, and they give
+  the same files as on `tar` 7. `trigger.dev` 4.9.7 and later ask for `tar` 8 themselves, but from 4.9.6 on `deploy` first
+  asks the server for a deploy key and stops when a self-hosted server is too old to know that request. Drop both
+  overrides with that upgrade, server first.
 
-**Re-check trigger:** drop both overrides when `pacote` releases a version on `tar` 8.
+**Re-check trigger:** drop `pacote>tar` and the `node-gyp` override when `pacote` releases a version on `tar` 8.
 
 **On `GHSA-2756-j7rr-9464` (`unzipper`, added 2026-12-08).** Published 2026-12-07, high. `unzipper`'s `Extract`
 accepts an entry when its resolved path starts with the target directory as a string, so an entry
