@@ -291,15 +291,21 @@ describe('isItemDuplicate', () => {
 	});
 
 	it('finds an item with a name in another alphabet again by the name', () => {
-		const index = createItemLookupIndex([item({ slug: '-', name: 'Старая заметка' })]);
+		const index = createItemLookupIndex([
+			item({ slug: '-', name: 'Старая заметка', source_url: 'https://one.example' })
+		]);
+		const found = item({ slug: 'item-0123456789', name: 'старая  заметка', source_url: 'https://two.example' });
 
-		expect(isItemDuplicate(item({ slug: 'item-0123456789', name: 'старая  заметка' }), index)).toBe(true);
+		expect(isItemDuplicate(found, index)).toBe(true);
 	});
 
 	it('finds a renamed item again by its slug', () => {
-		const index = createItemLookupIndex([item({ slug: 'old-name', name: 'New Name' })]);
+		const index = createItemLookupIndex([
+			item({ slug: 'old-name', name: 'New Name', source_url: 'https://one.example' })
+		]);
+		const found = item({ slug: 'old-name', name: 'Old Name', source_url: 'https://two.example' });
 
-		expect(isItemDuplicate(item({ slug: 'old-name', name: 'Old Name' }), index)).toBe(true);
+		expect(isItemDuplicate(found, index)).toBe(true);
 	});
 
 	it('returns false for non-duplicate', () => {
