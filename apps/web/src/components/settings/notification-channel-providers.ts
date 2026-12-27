@@ -94,6 +94,10 @@ export const PROVIDERS: ProviderDef[] = [
     },
 ];
 
+export function findProvider(pluginId: string): ProviderDef | undefined {
+    return PROVIDERS.find((provider) => provider.id === pluginId);
+}
+
 export function providerLabel(pluginId: string): string {
-    return PROVIDERS.find((p) => p.id === pluginId)?.label ?? pluginId;
+    return findProvider(pluginId)?.label ?? pluginId;
 }

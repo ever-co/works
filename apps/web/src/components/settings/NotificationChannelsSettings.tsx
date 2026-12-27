@@ -7,9 +7,13 @@ import {
     createNotificationChannel,
     sendNotificationChannelTest,
     deleteNotificationChannel,
+    updateNotificationChannel,
     type ChannelTestResult,
 } from '@/app/actions/notification-channels';
+import { EditNotificationChannelDialog } from './EditNotificationChannelDialog';
+import { NotificationChannelDeliveriesDialog } from './NotificationChannelDeliveriesDialog';
 import { NotificationChannelFields } from './NotificationChannelFields';
+import { isFailure } from './notification-channel-deliveries';
 import { PROVIDERS, providerLabel, type ProviderDef } from './notification-channel-providers';
 
 interface Props {
@@ -21,12 +25,15 @@ function buttonText(isBusy: boolean, busyText: string, restText: string): string
     return restText;
 }
 
+const ROW_BUTTON = 'text-sm text-muted-foreground hover:text-foreground disabled:opacity-50';
+
 type TestState = { status: 'ok' | 'error'; message: string };
 
 /**
  * EW-663 / EW-679 — Notification Channels settings UI.
- * Lists channels and provides the Add-channel wizard, per-row Test, and
- * Remove actions (all via server actions in `app/actions/notification-channels`).
+ * Lists channels and provides the Add-channel wizard and, per row, Test, Edit,
+ * Pause / Resume, Recent deliveries and Remove (all via server actions in
+ * `app/actions/notification-channels`).
  */
 export function NotificationChannelsSettings({ initialChannels }: Props) {
     const t = useTranslations('notifications-v2.channels');
@@ -37,7 +44,10 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
     // concurrently, so a single id can't be shared (Greptile P1).
     const [pendingTestIds, setPendingTestIds] = useState<ReadonlySet<string>>(new Set());
     const [pendingRemoveIds, setPendingRemoveIds] = useState<ReadonlySet<string>>(new Set());
-    const [removeErrors, setRemoveErrors] = useState<Record<string, string>>({});
+    const [pendingPauseIds, setPendingPauseIds] = useState<ReadonlySet<string>>(new Set());
+    const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
+    const [editId, setEditId] = useState<string | null>(null);
+    const [deliveriesId, setDeliveriesId] = useState<string | null>(null);
     const [, startTransition] = useTransition();
 
     function withId(set: ReadonlySet<string>, id: string, present: boolean): Set<string> {
@@ -45,6 +55,26 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         if (present) next.add(id);
         else next.delete(id);
         return next;
+    }
+
+    const editedChannel = channels.find((c) => c.id === editId);
+    const deliveriesChannel = channels.find((c) => c.id === deliveriesId);
+
+    function clearRowError(id: string) {
+        setRowErrors((prev) => {
+            const next = { ...prev };
+            delete next[id];
+            return next;
+        });
+    }
+
+    function changeChannel(id: string, patch: Partial<NotificationChannel>) {
+        setChannels((prev) =>
+            prev.map((c) => {
+                if (c.id !== id) return c;
+                return { ...c, ...patch };
+            }),
+        );
     }
 
     function sentText(status: string | undefined): string {
@@ -70,13 +100,38 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         });
     }
 
+    async function savePause(channel: NotificationChannel): Promise<string | null> {
+        const disabled = !channel.disabledAt;
+        const failedText = disabled ? t('errors.pauseFailed') : t('errors.resumeFailed');
+        try {
+            const result = await updateNotificationChannel(channel.id, { disabled });
+            if (!result.success || !result.channel) return result.error || failedText;
+            changeChannel(channel.id, result.channel);
+            return null;
+        } catch {
+            return failedText;
+        }
+    }
+
+    function handlePause(channel: NotificationChannel) {
+        const { id } = channel;
+        setPendingPauseIds((prev) => withId(prev, id, true));
+        clearRowError(id);
+        startTransition(async () => {
+            const error = await savePause(channel);
+            if (error) setRowErrors((prev) => ({ ...prev, [id]: error }));
+            setPendingPauseIds((prev) => withId(prev, id, false));
+        });
+    }
+
+    function pauseText(isPaused: boolean, isBusy: boolean): string {
+        if (isPaused) return buttonText(isBusy, t('actions.resuming'), t('actions.resume'));
+        return buttonText(isBusy, t('actions.pausing'), t('actions.pause'));
+    }
+
     function handleRemove(id: string) {
         setPendingRemoveIds((prev) => withId(prev, id, true));
-        setRemoveErrors((prev) => {
-            const next = { ...prev };
-            delete next[id];
-            return next;
-        });
+        clearRowError(id);
         startTransition(async () => {
             const result = await deleteNotificationChannel(id);
             if (result.success) {
@@ -87,7 +142,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                     return next;
                 });
             } else {
-                setRemoveErrors((prev) => ({
+                setRowErrors((prev) => ({
                     ...prev,
                     [id]: result.error || t('errors.removeFailed'),
                 }));
@@ -132,19 +187,36 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                         <tbody>
                             {channels.map((c) => {
                                 const test = testResults[c.id];
-                                const removeError = removeErrors[c.id];
+                                const rowError = rowErrors[c.id];
                                 const testing = pendingTestIds.has(c.id);
                                 const removing = pendingRemoveIds.has(c.id);
+                                const pausing = pendingPauseIds.has(c.id);
+                                const isPaused = Boolean(c.disabledAt);
+                                // The result of a test in this row is newer.
+                                const lastFailed =
+                                    !test && Boolean(c.lastDelivery && isFailure(c.lastDelivery));
                                 return (
                                     <tr key={c.id} className="border-b">
-                                        <td className="py-2 pe-4 font-medium">{c.name}</td>
+                                        <td className="py-2 pe-4 font-medium">
+                                            {c.name}
+                                            {isPaused && (
+                                                <span className="ms-2 inline-block rounded-full border px-2 text-xs font-normal text-muted-foreground">
+                                                    {t('paused')}
+                                                </span>
+                                            )}
+                                            {lastFailed && (
+                                                <span className="block text-xs font-normal text-red-600 dark:text-red-400">
+                                                    {t('lastFailed')}
+                                                </span>
+                                            )}
+                                        </td>
                                         <td className="py-2 pe-4">{providerLabel(c.pluginId)}</td>
                                         <td className="py-2 pe-4">{c.verified ? '✓' : '—'}</td>
                                         <td className="py-2 text-end">
                                             <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-                                                {removeError && (
+                                                {rowError && (
                                                     <span className="text-xs text-red-600">
-                                                        ✗ {removeError}
+                                                        ✗ {rowError}
                                                     </span>
                                                 )}
                                                 {test && (
@@ -159,17 +231,42 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                                         {test.message}
                                                     </span>
                                                 )}
+                                                {!isPaused && (
+                                                    <button
+                                                        type="button"
+                                                        className={ROW_BUTTON}
+                                                        disabled={testing}
+                                                        onClick={() => handleTest(c.id)}
+                                                    >
+                                                        {buttonText(
+                                                            testing,
+                                                            t('actions.testing'),
+                                                            t('actions.test'),
+                                                        )}
+                                                    </button>
+                                                )}
                                                 <button
                                                     type="button"
-                                                    className="text-sm text-muted-foreground hover:text-foreground disabled:opacity-50"
-                                                    disabled={testing}
-                                                    onClick={() => handleTest(c.id)}
+                                                    className={ROW_BUTTON}
+                                                    disabled={pausing}
+                                                    onClick={() => setEditId(c.id)}
                                                 >
-                                                    {buttonText(
-                                                        testing,
-                                                        t('actions.testing'),
-                                                        t('actions.test'),
-                                                    )}
+                                                    {t('actions.edit')}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className={ROW_BUTTON}
+                                                    disabled={pausing}
+                                                    onClick={() => handlePause(c)}
+                                                >
+                                                    {pauseText(isPaused, pausing)}
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className={ROW_BUTTON}
+                                                    onClick={() => setDeliveriesId(c.id)}
+                                                >
+                                                    {t('actions.deliveries')}
                                                 </button>
                                                 <button
                                                     type="button"
@@ -191,6 +288,25 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                         </tbody>
                     </table>
                 </div>
+            )}
+
+            {editedChannel && (
+                <EditNotificationChannelDialog
+                    channel={editedChannel}
+                    channels={channels}
+                    onClose={() => setEditId(null)}
+                    onSaved={(channel) => {
+                        changeChannel(channel.id, channel);
+                        setEditId(null);
+                    }}
+                />
+            )}
+
+            {deliveriesChannel && (
+                <NotificationChannelDeliveriesDialog
+                    channel={deliveriesChannel}
+                    onClose={() => setDeliveriesId(null)}
+                />
             )}
 
             {wizardOpen && (
