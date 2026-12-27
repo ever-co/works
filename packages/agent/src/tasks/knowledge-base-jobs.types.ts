@@ -1,4 +1,9 @@
+import type { KbReembedResult } from '../services/knowledge-base-reembed.service';
 import type { KbEmbedDocumentOutcome } from './kb-embed-document.types';
+import type { KbReembedWorkPayload } from './kb-reembed-work.types';
+
+/** The models a re-embedding goes from and to. */
+export type KbReembedModels = Pick<KbReembedWorkPayload, 'previousModel' | 'newModel' | 'newDims'>;
 
 /**
  * The answer to a call whose work goes on in the API after the answer. The
@@ -23,4 +28,10 @@ export interface KnowledgeBaseJobs {
         documentId: string,
         callId: string,
     ): Promise<BackgroundCallState<KbEmbedDocumentOutcome>>;
+
+    reembedWork(
+        workId: string,
+        models: KbReembedModels,
+        callId: string,
+    ): Promise<BackgroundCallState<KbReembedResult>>;
 }

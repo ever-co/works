@@ -2566,6 +2566,7 @@ describe('TriggerInternalController', () => {
             (controller as any).knowledgeBaseJobs = new KnowledgeBaseJobsService(
                 calls as any,
                 embeddings as any,
+                {} as any,
             );
             controller.onModuleInit();
         });

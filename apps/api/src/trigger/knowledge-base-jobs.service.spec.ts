@@ -4,20 +4,26 @@ jest.mock('@ever-works/agent/cache', () => ({
 }));
 jest.mock('@ever-works/agent/services', () => ({
     KnowledgeBaseEmbedService: class KnowledgeBaseEmbedService {},
+    KnowledgeBaseReembedService: class KnowledgeBaseReembedService {},
 }));
 
-import type { KnowledgeBaseEmbedService } from '@ever-works/agent/services';
+import type {
+    KnowledgeBaseEmbedService,
+    KnowledgeBaseReembedService,
+} from '@ever-works/agent/services';
 import type { BackgroundCall, BackgroundCallService } from './background-call.service';
 import { KnowledgeBaseJobsService } from './knowledge-base-jobs.service';
 
 describe('KnowledgeBaseJobsService', () => {
     let asked: BackgroundCall<unknown>[];
     let embedDocument: jest.Mock;
+    let reembedWork: jest.Mock;
     let jobs: KnowledgeBaseJobsService;
 
     beforeEach(() => {
         asked = [];
         embedDocument = jest.fn().mockResolvedValue({ status: 'unchanged', chunkCount: 3 });
+        reembedWork = jest.fn().mockResolvedValue({ documentsReembedded: 2 });
         const calls = {
             ask: async (call: BackgroundCall<unknown>) => {
                 asked.push(call);
@@ -27,6 +33,7 @@ describe('KnowledgeBaseJobsService', () => {
         jobs = new KnowledgeBaseJobsService(
             calls as unknown as BackgroundCallService,
             { embedDocument } as unknown as KnowledgeBaseEmbedService,
+            { reembedWork } as unknown as KnowledgeBaseReembedService,
         );
     });
 
@@ -57,5 +64,29 @@ describe('KnowledgeBaseJobsService', () => {
             `Missing ${name}`,
         );
         expect(embedDocument).not.toHaveBeenCalled();
+    });
+
+    const MODELS = { previousModel: 'small', newModel: 'large', newDims: 3072 };
+
+    it('embeds the documents of a Work anew, one run per Work at a time', async () => {
+        const state = await jobs.reembedWork('work-coffee', MODELS, 'attempt-1');
+
+        expect(state).toEqual({ status: 'done', result: { documentsReembedded: 2 } });
+        expect(reembedWork).toHaveBeenCalledWith({ workId: 'work-coffee', ...MODELS });
+        expect(asked).toEqual([
+            expect.objectContaining({ callId: 'attempt-1', lockKey: 'kb-reembed:work-coffee' }),
+        ]);
+    });
+
+    it.each([
+        ['workId', [undefined, MODELS, 'attempt-1']],
+        ['newModel', ['work-coffee', undefined, 'attempt-1']],
+        ['newModel', ['work-coffee', { ...MODELS, newModel: '' }, 'attempt-1']],
+        ['callId', ['work-coffee', MODELS, undefined]],
+    ])('refuses to embed anew without its %s: %p', async (name, args) => {
+        const [workId, models, callId] = args as [string, typeof MODELS, string];
+
+        await expect(jobs.reembedWork(workId, models, callId)).rejects.toThrow(`Missing ${name}`);
+        expect(reembedWork).not.toHaveBeenCalled();
     });
 });

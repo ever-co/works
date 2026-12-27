@@ -1,8 +1,13 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { KnowledgeBaseEmbedService } from '@ever-works/agent/services';
+import {
+    KnowledgeBaseEmbedService,
+    KnowledgeBaseReembedService,
+    type KbReembedResult,
+} from '@ever-works/agent/services';
 import type {
     BackgroundCallState,
     KbEmbedDocumentOutcome,
+    KbReembedModels,
     KnowledgeBaseJobs,
 } from '@ever-works/agent/tasks';
 import { BackgroundCallService } from './background-call.service';
@@ -17,6 +22,7 @@ export class KnowledgeBaseJobsService implements KnowledgeBaseJobs {
     constructor(
         private readonly calls: BackgroundCallService,
         private readonly embeddings: KnowledgeBaseEmbedService,
+        private readonly reembeddings: KnowledgeBaseReembedService,
     ) {}
 
     async embedDocument(
@@ -34,8 +40,26 @@ export class KnowledgeBaseJobsService implements KnowledgeBaseJobs {
             run: () => this.embeddings.embedDocument(workId, documentId),
         });
     }
+
+    async reembedWork(
+        workId: string,
+        models: KbReembedModels,
+        callId: string,
+    ): Promise<BackgroundCallState<KbReembedResult>> {
+        requireId(workId, 'workId');
+        requireId(models?.newModel, 'newModel');
+        requireId(callId, 'callId');
+        const { previousModel, newModel, newDims } = models;
+
+        return this.calls.ask({
+            callId,
+            lockKey: `kb-reembed:${workId}`,
+            run: () => this.reembeddings.reembedWork({ workId, previousModel, newModel, newDims }),
+        });
+    }
 }
 
+/** An absent value would widen a lookup, or re-embed what is up to date. */
 function requireId(value: unknown, name: string): void {
     const isNamed = typeof value === 'string' && value.length > 0;
     if (!isNamed) throw new BadRequestException(`Missing ${name}`);

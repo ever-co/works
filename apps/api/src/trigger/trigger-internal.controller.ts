@@ -868,8 +868,8 @@ export class TriggerInternalController implements OnModuleInit {
         // per the arity rule above.
         @Optional()
         private readonly knowledgeBaseService?: KnowledgeBaseService,
-        // The `kb-embed-document` job hands a document over by its ids and asks how its
-        // embedding stands. Provided by `TriggerInternalModule`. Appended LAST +
+        // The `kb-embed-document` and `kb-reembed-work` jobs hand their work over by ids and
+        // ask how it stands. Provided by `TriggerInternalModule`. Appended LAST +
         // `@Optional()` per the arity rule above.
         @Optional()
         private readonly knowledgeBaseJobs?: KnowledgeBaseJobsService,
@@ -1111,7 +1111,7 @@ export class TriggerInternalController implements OnModuleInit {
             KnowledgeBaseService: this.knowledgeBaseService
                 ? knowledgeBaseRemoteFacade(this.knowledgeBaseService)
                 : undefined,
-            // The Knowledge Base work a job asks for by ids: `embedDocument`.
+            // The Knowledge Base work a job asks for by ids: `embedDocument`, `reembedWork`.
             KnowledgeBaseJobs: this.knowledgeBaseJobs,
             // APW-02 T28 — the App upstream trio. `AppUpstreamStateService` backs
             // the `app-fork-readiness` / `app-upstream-sync` jobs' claim and
