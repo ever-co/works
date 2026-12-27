@@ -5,6 +5,7 @@ import type { MutableGenerationContext, StandardPipelineMetrics } from '../conte
 import { BasePipelineStep } from '../base-pipeline-step.js';
 import { getErrorStack } from '../utils/error.utils.js';
 import { appendCustomPrompt } from '../utils/prompt.utils.js';
+import { aiFacadeWithDocuments } from '../utils/documents.utils.js';
 import { PROMPT_KEYS } from '../prompt-keys.js';
 
 const SEARCH_QUERY_PROMPT =
@@ -19,6 +20,11 @@ Rules:
 - Generate {query_count} distinct, high-intent search queries as an array of strings.
 - Prefer queries that surface official resources (homepages, docs, repositories) over listicles.
 - Mix broad and long-tail variations to improve recall.` as const;
+
+/** What the step does with the documents of the Work, asked only when there are some. */
+const DOCUMENTS_TASK = `## Documents of this Work
+
+The person also stored the documents in the kb-tagged block at the end of this message. They describe this Work together with the topic above. Write the queries for what both say together: keep to the scope the documents set, and search for the items they name when an official page of them would help.`;
 
 const searchQuerySchema = z
 	.object({
@@ -40,7 +46,8 @@ export class SearchQueryGenerationStep extends BasePipelineStep {
 		execContext: StepExecutionContext
 	): Promise<MutableGenerationContext> {
 		const { request, work, metrics, advancedPrompts } = context;
-		const { logger, aiFacade, promptFacade } = execContext;
+		const { logger, promptFacade } = execContext;
+		const aiFacade = aiFacadeWithDocuments(execContext, DOCUMENTS_TASK);
 		const config = request.config || {};
 
 		const facadeOptions: FacadeOptions = {
