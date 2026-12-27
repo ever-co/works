@@ -45,9 +45,19 @@ function comparisonOf(slug: string): ComparisonData {
     };
 }
 
-/** The lock of a Work nobody else writes a comparison for. */
-async function runAlone<T>(_key: string, work: () => Promise<T>) {
-    return { acquired: true, result: await work() };
+/** The lock the servers share: whoever comes second gets nothing. */
+function sharedLocks() {
+    const held = new Set<string>();
+    const runExclusive = async <T>(key: string, work: () => Promise<T>) => {
+        if (held.has(key)) return { acquired: false };
+        held.add(key);
+        try {
+            return { acquired: true, result: await work() };
+        } finally {
+            held.delete(key);
+        }
+    };
+    return { runExclusive };
 }
 
 async function waitFor(condition: () => boolean): Promise<void> {
@@ -119,7 +129,7 @@ describe('ComparisonGenerationService, a comparison saved or removed while someb
             { createEntry: jest.fn().mockResolvedValue(undefined) } as never,
             { findByWorkAndPlugin: jest.fn().mockResolvedValue(null) } as never,
             { ensureCanEdit: jest.fn().mockResolvedValue(undefined) } as never,
-            { runExclusive: runAlone } as never,
+            sharedLocks() as never,
         );
     }
 
