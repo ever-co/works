@@ -70,6 +70,13 @@ vi.mock('./MissionActivityPanel', () => ({
     ),
 }));
 
+// So does the "Live runs" box (`MissionLiveRunsPanel.unit.spec.tsx`).
+vi.mock('./MissionLiveRunsPanel', () => ({
+    MissionLiveRunsPanel: ({ isOwner, version }: { isOwner: boolean; version: number }) => (
+        <div data-testid="mission-live-runs-stub" data-owner={isOwner} data-version={version} />
+    ),
+}));
+
 import { MissionDetailClient } from './MissionDetailClient';
 import type { Mission } from '@/lib/api/missions';
 import type { WorkProposal } from '@/lib/api/work-proposals';
@@ -165,7 +172,7 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
         expect(pauseMock).toHaveBeenCalledWith('m1');
     });
 
-    it('run-now action wires to runMissionNowAction, then the Activity box reads again', async () => {
+    it('run-now action wires to runMissionNowAction, then the Activity and Live runs boxes read again', async () => {
         runNowMock.mockClear();
         runNowMock.mockResolvedValueOnce({ status: 'spawned', missionId: 'm1' });
         render(<MissionDetailClient mission={mkMission()} ideas={[]} />);
@@ -177,6 +184,7 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
                 '1',
             ),
         );
+        expect(screen.getByTestId('mission-live-runs-stub')).toHaveAttribute('data-version', '1');
     });
 
     it('delete opens the confirmation dialog rather than deleting straight away', () => {
