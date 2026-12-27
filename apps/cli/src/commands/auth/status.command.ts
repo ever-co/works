@@ -13,7 +13,7 @@ export const statusCommand = new Command('status')
 
             if (!credentials) {
                 console.log(chalk.yellow('⚠ Not authenticated.'));
-                console.log(chalk.gray('Run "ever-works auth login" to authenticate.'));
+                console.log(chalk.gray('Run "works auth login" to authenticate.'));
                 return;
             }
 

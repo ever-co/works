@@ -161,6 +161,8 @@ export class AgentPluginGitSource {
     private readonly logger = new Logger(AgentPluginGitSource.name);
     private git: GitLike | null = null;
     private httpClient: unknown = null;
+    /** Waits minutes for the server. A lookup keeps the short limit, so one silent server can't hold up the rest. */
+    private cloneHttpClient: unknown = null;
 
     constructor(private readonly allowlist: AgentPluginAllowlistService) {}
 
@@ -171,6 +173,7 @@ export class AgentPluginGitSource {
     setGitImplementation(impl: GitLike, http: unknown): void {
         this.git = impl;
         this.httpClient = http;
+        this.cloneHttpClient = http;
     }
 
     /**
@@ -241,7 +244,7 @@ export class AgentPluginGitSource {
             );
         }
 
-        const { git, http } = await this.load(input.url);
+        const { git, cloneHttp } = await this.load(input.url);
         const fs = await nodeFs();
 
         // Wipe first: an aborted earlier clone leaves a partial tree that
@@ -252,7 +255,7 @@ export class AgentPluginGitSource {
         try {
             await git.clone({
                 fs,
-                http,
+                http: cloneHttp,
                 dir: input.destDir,
                 url: input.url,
                 depth: CLONE_DEPTH,
@@ -342,23 +345,25 @@ export class AgentPluginGitSource {
         return this.acquire(input);
     }
 
-    private async load(url: string): Promise<{ git: GitLike; http: unknown }> {
-        if (this.git && this.httpClient) {
-            return { git: this.git, http: this.httpClient };
+    private async load(url: string): Promise<{ git: GitLike; http: unknown; cloneHttp: unknown }> {
+        if (this.git && this.httpClient && this.cloneHttpClient) {
+            return { git: this.git, http: this.httpClient, cloneHttp: this.cloneHttpClient };
         }
         try {
             // Lazy, mirroring the pacote import in the code-plugin installer,
             // so packages/agent still builds and boots where the git source is
             // never used.
-            const [mod, httpMod] = await Promise.all([
+            const [mod, httpMod, { gitHttpClient }] = await Promise.all([
                 import('isomorphic-git'),
                 import('isomorphic-git/http/node'),
+                import('@ever-works/plugin/git'),
             ]);
             const git = ((mod as { default?: unknown }).default ?? mod) as GitLike;
             const http = (httpMod as { default?: unknown }).default ?? httpMod;
             this.git = git;
             this.httpClient = http;
-            return { git, http };
+            this.cloneHttpClient = gitHttpClient;
+            return { git, http, cloneHttp: gitHttpClient };
         } catch {
             throw new HttpException(
                 {

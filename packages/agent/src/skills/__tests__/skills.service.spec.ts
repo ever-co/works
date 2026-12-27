@@ -113,6 +113,23 @@ describe('SkillsService', () => {
             ).rejects.toThrow(ConflictException);
         });
 
+        it('answers a title that is taken with a code', async () => {
+            skills.findByOwnerSlug.mockResolvedValueOnce(makeSkill());
+
+            const refused = await svc
+                .create('u1', {
+                    ownerType: 'tenant',
+                    ownerId: 'u1',
+                    title: 'One',
+                    description: 'd',
+                    instructionsMd: 'x',
+                })
+                .catch((e) => e);
+
+            expect(refused.getStatus()).toBe(409);
+            expect(refused.getResponse()).toMatchObject({ code: 'skill_slug_taken' });
+        });
+
         it('takes another title that gives the same slug, and still refuses one it was sent', async () => {
             const holder = makeSkill({ title: 'Отчёт 2026', slug: '-2026' });
             skills.findByOwnerSlug.mockImplementation(async (_type, _owner, slug) =>

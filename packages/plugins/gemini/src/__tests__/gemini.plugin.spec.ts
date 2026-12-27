@@ -549,6 +549,30 @@ describe('GeminiPlugin', () => {
 			await plugin2.onUnload();
 		});
 
+		it('gives the model the Knowledge Base text of the Work', async () => {
+			await plugin.onLoad(createMockContext());
+			const { executeGemini } = await import('../utils/process-runner');
+
+			await plugin.execute(work, request, existing, {
+				execContext: {
+					aiFacade: {} as never,
+					searchFacade: {} as never,
+					screenshotFacade: { isAvailable: () => false } as never,
+					contentExtractorFacade: {} as never,
+					logger: { log: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
+					work,
+					user: { id: 'user1' },
+					kbPrompt: '<kb>brand voice</kb>'
+				}
+			});
+
+			expect(vi.mocked(executeGemini)).toHaveBeenCalledWith(
+				expect.objectContaining({
+					systemPrompt: 'default system prompt\n\n<kb>brand voice</kb>'
+				})
+			);
+		});
+
 		it('should capture screenshots when facade is available', async () => {
 			const ctx = createMockContext();
 			await plugin.onLoad(ctx);

@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
+import { CaptchaBox } from '@/components/onboarding/CaptchaBox';
 import { useTurnstile } from '@/components/onboarding/use-turnstile';
 import { startDemo } from '@/app/actions/demo/start-demo';
 
@@ -35,7 +36,7 @@ const FAILURE_KEY = {
 export function DemoLoginCard({ ttlHours, expired = false }: DemoLoginCardProps) {
     const t = useTranslations('demo.login');
     const router = useRouter();
-    const { getToken } = useTurnstile();
+    const { getToken, box } = useTurnstile();
     const inFlightRef = useRef(false);
     const [pending, setPending] = useState(false);
     const [failure, setFailure] = useState<FailureReason | null>(null);
@@ -87,16 +88,19 @@ export function DemoLoginCard({ ttlHours, expired = false }: DemoLoginCardProps)
                 </div>
             )}
 
-            <Button
-                type="button"
-                onClick={handleStart}
-                disabled={pending}
-                loading={pending}
-                fullWidth
-                className="bg-primary hover:bg-primary-hover"
-            >
-                {pending ? t('starting') : t('start')}
-            </Button>
+            <div>
+                <Button
+                    type="button"
+                    onClick={handleStart}
+                    disabled={pending}
+                    loading={pending}
+                    fullWidth
+                    className="bg-primary hover:bg-primary-hover"
+                >
+                    {pending ? t('starting') : t('start')}
+                </Button>
+                <CaptchaBox box={box} className="mt-4" />
+            </div>
 
             <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
                 {t('note', { hours: ttlHours })}

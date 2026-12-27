@@ -217,8 +217,8 @@ function form(request: RecordedRequest): Record<string, string> {
 }
 
 const PROMPT = `To sign in, open  ${VERIFICATION_URI}  and enter the code:  ${USER_CODE}`;
-const PROVIDER_UNAVAILABLE = `Ever ID isn't responding. Try "ever-works auth login" without --ever-id.`;
-const UNAVAILABLE = `Ever ID isn't available on this server. Try "ever-works auth login" without --ever-id.`;
+const PROVIDER_UNAVAILABLE = `Ever ID isn't responding. Try "works auth login" without --ever-id.`;
+const UNAVAILABLE = `Ever ID isn't available on this server. Try "works auth login" without --ever-id.`;
 const EXPIRED = 'The code expired. Run the command again.';
 const NOT_CONNECTED = 'Connect Ever ID to your Ever Works account in Settings → Security first.';
 

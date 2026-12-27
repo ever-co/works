@@ -81,6 +81,7 @@ function makeController(overrides: {
     retryTarget?: unknown;
     requiredProvidersThrows?: Error;
     startLocks?: unknown;
+    captchaVerifier?: unknown;
 }) {
     const createWork = jest.fn().mockResolvedValue(
         overrides.createWorkResult ?? {
@@ -150,10 +151,10 @@ function makeController(overrides: {
         {} as any,
         {} as any,
         { rotate: jest.fn(), getOrGenerate: jest.fn() } as any,
-        {
+        (overrides.captchaVerifier ?? {
             isEnabled: jest.fn().mockReturnValue(false),
             verify: jest.fn().mockResolvedValue({ success: true, skipped: true }),
-        } as any,
+        }) as any,
         funnel as any,
         undefined,
         undefined,
@@ -281,6 +282,31 @@ describe('WorksController.quickCreateWork (EW-617 G4)', () => {
         // The work was created — caller can retry just the generation step
         // via POST /works/:id/generate.
         expect(createWork).toHaveBeenCalledTimes(1);
+    });
+
+    it('says why the captcha was refused, before anything is created', async () => {
+        const { controller, createWork } = makeController({
+            captchaVerifier: {
+                isEnabled: () => true,
+                verify: async () => ({
+                    success: false,
+                    skipped: false,
+                    errorCodes: ['missing-input-response'],
+                }),
+            },
+        });
+
+        const refusal = await (controller as any)
+            .quickCreateWork(auth, baseDto)
+            .catch((error: BadRequestException) => error);
+
+        expect(refusal.getResponse()).toEqual({
+            statusCode: 400,
+            message: 'captcha verification failed',
+            error: 'Bad Request',
+            code: 'captcha_missing',
+        });
+        expect(createWork).not.toHaveBeenCalled();
     });
 
     it('defaults organization to false when omitted', async () => {
