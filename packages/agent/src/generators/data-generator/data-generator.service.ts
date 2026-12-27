@@ -64,6 +64,12 @@ import type { ResolvedWorksConfig } from '@src/works-config/services/works-confi
 import { redactSecrets } from '../../utils/secret-scan';
 import { commitAndPushChange } from '../../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
+import {
+    pullAndRead,
+    readForPage,
+    readInTurn,
+    type ReadCopy,
+} from '../../utils/shared-checkout-reader.utils';
 import { PullRequestGateService } from '../../policy/pull-request-gate.service';
 import { SiteContentGeneratorService } from '../site-content/site-content-generator.service';
 import { isSiteContentProfile, resolveGenerationProfile } from '../site-content/generation-profile';
@@ -1407,17 +1413,20 @@ export class DataGeneratorService {
      */
 
     async getItems(work: Work, user: User, options: { failWhenUnreadable?: boolean } = {}) {
-        return (await this.getExistingData(work, user, options)).existingItems;
+        const stored = await this.getExistingData(work, user, {
+            ...options,
+            readCopy: readForPage,
+        });
+        return stored.existingItems;
     }
 
     async getCategoriesTags(work: Work, user: User) {
-        const data = await this.repositoryData(work, user);
-
-        const [categories, tags, collections] = await Promise.all([
-            data.getCategories(),
-            data.getTags(),
-            data.getCollections(),
-        ]);
+        const [categories, tags, collections] = await this.readRepository(
+            readForPage,
+            work,
+            user,
+            (data) => Promise.all([data.getCategories(), data.getTags(), data.getCollections()]),
+        );
 
         return {
             categories,
@@ -1541,14 +1550,18 @@ export class DataGeneratorService {
     }
 
     async count(work: Work, user: User) {
-        const data = await this.repositoryData(work, user);
-
-        const [categories, tags, items, comparisons] = await Promise.allSettled([
-            data.getCategories(),
-            data.getTags(),
-            data.countItems(),
-            data.countComparisons(),
-        ]);
+        const [categories, tags, items, comparisons] = await this.readRepository(
+            readForPage,
+            work,
+            user,
+            (data) =>
+                Promise.allSettled([
+                    data.getCategories(),
+                    data.getTags(),
+                    data.countItems(),
+                    data.countComparisons(),
+                ]),
+        );
 
         const getArrayCount = <T>(
             result: PromiseSettledResult<T[]>,
@@ -1589,8 +1602,7 @@ export class DataGeneratorService {
     }
 
     async getConfig(work: Work, user: User) {
-        const data = await this.repositoryData(work, user);
-        return data.getConfig();
+        return this.readRepository(readForPage, work, user, (data) => data.getConfig());
     }
 
     /**
@@ -1610,8 +1622,15 @@ export class DataGeneratorService {
      * read paths must still tolerate NULL columns (e.g. a brand-new
      * Work whose data repo doesn't exist yet, or a transient git
      * outage). Returns `null` in that case.
+     *
+     * A page (`readForPage`) that would wait too long for its turn gets
+     * `null` too: what a copy holds in the middle of a write is not stored.
      */
-    async refreshDataCache(work: Work, user: User): Promise<RefreshedDataCache | null> {
+    async refreshDataCache(
+        work: Work,
+        user: User,
+        readCopy: ReadCopy = readInTurn,
+    ): Promise<RefreshedDataCache | null> {
         // An App, Repository or Project Work has no directory data repository: its
         // Work Repository is a code repository (or none at all), so cloning it as a
         // directory corpus can only 404 or misread a human's source tree. Answer the
@@ -1621,16 +1640,28 @@ export class DataGeneratorService {
             return null;
         }
         try {
-            const data = await this.repositoryData(work, user);
-
+            const stored = await this.readRepository(
+                readCopy,
+                work,
+                user,
+                async (data, isUpToDate) => {
+                    if (!isUpToDate) {
+                        return null;
+                    }
+                    return Promise.allSettled([
+                        data.getConfig(),
+                        data.getCategories(),
+                        data.getTags(),
+                        data.countItems(),
+                        data.countComparisons(),
+                    ]);
+                },
+            );
+            if (!stored) {
+                return null;
+            }
             const [configResult, categoriesResult, tagsResult, itemsResult, comparisonsResult] =
-                await Promise.allSettled([
-                    data.getConfig(),
-                    data.getCategories(),
-                    data.getTags(),
-                    data.countItems(),
-                    data.countComparisons(),
-                ]);
+                stored;
 
             const configCache = configResult.status === 'fulfilled' ? configResult.value : null;
             const categoriesCount =
@@ -1676,7 +1707,7 @@ export class DataGeneratorService {
 
     /**
      * Returns a lightweight snapshot of the data repository for sync purposes.
-     * Uses the shared repositoryData() helper to respect cloning/pulling patterns.
+     * Uses the shared readRepository() helper to respect cloning/pulling patterns.
      *
      * `itemsCount` is the repository's item directories, counted without
      * parsing a single item, so the sync stores the real count of a Work whose
@@ -1686,13 +1717,17 @@ export class DataGeneratorService {
      * sync then leaves the stored count alone.
      */
     async getDataSyncSnapshot(work: Work, user: User) {
-        const data = await this.repositoryData(work, user);
-
-        const [itemsCount, config, markdownTemplate] = await Promise.all([
-            this.countDataRepositoryItems(data, work),
-            data.getConfig().catch(() => null),
-            data.readMarkdownTemplate().catch(() => null),
-        ]);
+        const [itemsCount, config, markdownTemplate] = await this.readRepository(
+            readForPage,
+            work,
+            user,
+            (data) =>
+                Promise.all([
+                    this.countDataRepositoryItems(data, work),
+                    data.getConfig().catch(() => null),
+                    data.readMarkdownTemplate().catch(() => null),
+                ]),
+        );
 
         return {
             itemsCount,
@@ -1765,7 +1800,12 @@ export class DataGeneratorService {
         await this.refreshDataCache(work, user);
     }
 
-    private async repositoryData(work: Work, user: User) {
+    private async readRepository<T>(
+        readCopy: ReadCopy,
+        work: Work,
+        user: User,
+        read: (data: DataRepository, isUpToDate: boolean) => Promise<T>,
+    ): Promise<T> {
         assertWorkHasRepository(work);
         // Use work owner's credentials (they set up the repos)
         const workOwner = this.getWorkOwner(work);
@@ -1773,22 +1813,19 @@ export class DataGeneratorService {
 
         const repo = work.getDataRepo();
 
-        const dest = await this.gitFacade.cloneOrPull(
-            {
-                owner: work.getRepoOwner(),
-                repo,
-                committer,
-            },
-            {
+        return readCopy({
+            git: this.gitFacade,
+            copy: { owner: work.getRepoOwner(), repo, committer },
+            options: {
                 userId: workOwner.id,
                 providerId: work.gitProvider,
                 workId: work.id,
             },
-        );
-
-        const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-        return data;
+            read: async (dir, isUpToDate) => {
+                const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+                return read(data, isUpToDate);
+            },
+        });
     }
 
     /**
@@ -2010,7 +2047,11 @@ export class DataGeneratorService {
     private async getExistingData(
         work: Work,
         user: User,
-        options: { requireRuntimeCompatibility?: boolean; failWhenUnreadable?: boolean } = {},
+        options: {
+            requireRuntimeCompatibility?: boolean;
+            failWhenUnreadable?: boolean;
+            readCopy?: ReadCopy;
+        } = {},
     ): Promise<StoredData> {
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
@@ -2030,12 +2071,14 @@ export class DataGeneratorService {
                     `Work "${work.slug}" has no repository (kind "${work.kind}") — there is no data repository to read.`,
                 );
             }
-            let dest: string;
+            const readCopy = options.readCopy ?? readInTurn;
             try {
-                dest = await this.gitFacade.cloneOrPull(
-                    { owner: work.getRepoOwner(), repo, committer },
-                    gitOptions,
-                );
+                return await readCopy({
+                    git: this.gitFacade,
+                    copy: { owner: work.getRepoOwner(), repo, committer },
+                    options: gitOptions,
+                    read: (dir) => this.readExistingData(work, dir, options),
+                });
             } catch (cloneError) {
                 if (
                     await this.isAbsentRepository(cloneError, work.getRepoOwner(), repo, gitOptions)
@@ -2047,37 +2090,44 @@ export class DataGeneratorService {
                 }
                 throw cloneError;
             }
-            const data = await DataRepository.create(dest, getWorkDefaultDataConfig(work));
-
-            if (options.requireRuntimeCompatibility) {
-                await data.assertRuntimeCompatible();
-            }
-
-            const stored = await this.readStored(data, nothingStored());
-
-            // A content kind writes its copy on an update run when `site.yml`
-            // is missing (or no longer parses). Never read for a directory.
-            const hasSiteContent = isSiteContentProfile(resolveGenerationProfile(work.kind))
-                ? await data.getSiteContent().then(
-                      (site) => site !== null,
-                      (error: unknown) => {
-                          // Treated as missing so this run writes a fresh copy over it.
-                          this.logger.warn(
-                              `${SITE_CONTENT_FILE} of "${work.slug}" cannot be read, so this run ` +
-                                  `rewrites it: ${error instanceof Error ? error.message : String(error)}`,
-                          );
-                          return false;
-                      },
-                  )
-                : undefined;
-
-            return { ...stored, hasSiteContent };
         } catch (error) {
             if (options.requireRuntimeCompatibility || options.failWhenUnreadable) {
                 throw error;
             }
             return { ...nothingStored(), isUnread: true };
         }
+    }
+
+    private async readExistingData(
+        work: Work,
+        dir: string,
+        options: { requireRuntimeCompatibility?: boolean },
+    ): Promise<StoredData> {
+        const data = await DataRepository.create(dir, getWorkDefaultDataConfig(work));
+
+        if (options.requireRuntimeCompatibility) {
+            await data.assertRuntimeCompatible();
+        }
+
+        const stored = await this.readStored(data, nothingStored());
+
+        // A content kind writes its copy on an update run when `site.yml`
+        // is missing (or no longer parses). Never read for a directory.
+        const hasSiteContent = isSiteContentProfile(resolveGenerationProfile(work.kind))
+            ? await data.getSiteContent().then(
+                  (site) => site !== null,
+                  (error: unknown) => {
+                      // Treated as missing so this run writes a fresh copy over it.
+                      this.logger.warn(
+                          `${SITE_CONTENT_FILE} of "${work.slug}" cannot be read, so this run ` +
+                              `rewrites it: ${error instanceof Error ? error.message : String(error)}`,
+                      );
+                      return false;
+                  },
+              )
+            : undefined;
+
+        return { ...stored, hasSiteContent };
     }
 
     /**
@@ -2813,7 +2863,8 @@ export class DataGeneratorService {
 
             // Refresh the denormalised cache so the Overview / Generator
             // tabs see the synced counts without re-cloning the repo.
-            await this.refreshDataCache(work, user);
+            // This runs in the Work's turn, so the refresh takes none of its own.
+            await this.refreshDataCache(work, user, pullAndRead);
 
             const stats: GenerationStats = {
                 newItemsCount,
