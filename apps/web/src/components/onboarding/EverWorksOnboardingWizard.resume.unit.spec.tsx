@@ -48,6 +48,7 @@ vi.mock('./steps/CommunicationStep', () => ({
 }));
 
 import { EverWorksOnboardingWizard } from './EverWorksOnboardingWizard';
+import { keepRunForNextAccount } from './first-run-memory';
 
 const HANDOFF = '/onboarding#prompt=AI%20robots%20directory&corrId=abcdef1234&type=directory';
 const WORK = { id: 'w-1', slug: 'ai-robots', name: 'AI robots directory' };
@@ -145,6 +146,20 @@ describe('EverWorksOnboardingWizard on /onboarding after a reload or Back', () =
         reload();
 
         await waitFor(() => expect(quickCreateWorkAction).toHaveBeenCalledTimes(1));
+    });
+
+    it('starts the prompt by itself for somebody who signed up in between', async () => {
+        keepRunForNextAccount(window.location);
+        window.history.replaceState({}, '', '/onboarding');
+
+        openPage('new-account');
+
+        await waitFor(() => expect(quickCreateWorkAction).toHaveBeenCalledTimes(1));
+        expect(quickCreateWorkAction.mock.calls[0][0]).toMatchObject({
+            prompt: 'AI robots directory',
+            kind: 'directory',
+            correlationId: 'abcdef1234',
+        });
     });
 
     it('does not send the person to a Work they came Back from', async () => {

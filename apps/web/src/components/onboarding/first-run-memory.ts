@@ -1,7 +1,15 @@
 import type { StartedWork } from './generation-console';
-import type { HandoffWorkKind } from './prompt-handoff';
+import {
+    newCorrelationId,
+    readCorrelationId,
+    readPromptHandoff,
+    type HandoffWorkKind,
+} from './prompt-handoff';
 
 const STORAGE_KEY = 'ew_onboarding_first_run';
+
+/** In place of an account id while the person signs up. */
+const NEXT_ACCOUNT = 'next-account';
 
 /**
  * What /onboarding needs to go on after a reload or Back: the prompt leaves the address as soon as
@@ -53,11 +61,25 @@ export function forgetFirstRun(): void {
     }
 }
 
+/** Keeps the prompt of the address for the account the person signs up with in this tab. */
+export function keepRunForNextAccount({ href, hash }: Location): void {
+    const handoff = readPromptHandoff(href);
+    if (!handoff) return;
+    const { prompt, kind } = handoff;
+    const correlationId = readCorrelationId(hash) ?? newCorrelationId();
+    saveFirstRun({ accountId: NEXT_ACCOUNT, prompt, kind, correlationId });
+}
+
 /** The run this tab was busy with. One of another account is removed, never shown. */
 export function readFirstRun(accountId: string): FirstRun | null {
     const run = read();
     if (!run) return null;
     if (run.accountId === accountId) return run;
+    if (run.accountId === NEXT_ACCOUNT) {
+        const ownRun = { ...run, accountId };
+        saveFirstRun(ownRun);
+        return ownRun;
+    }
     forgetFirstRun();
     return null;
 }

@@ -47,7 +47,7 @@ import {
     updateFirstRun,
     type FirstRun,
 } from './first-run-memory';
-import { readPromptHandoff } from './prompt-handoff';
+import { newCorrelationId, readCorrelationId, readPromptHandoff } from './prompt-handoff';
 import { useCatalogCardTexts } from './use-catalog-card-texts';
 import type { ResumedRun, StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
@@ -139,17 +139,9 @@ export function EverWorksOnboardingWizard({
     // re-use it so the funnel chain is continuous from
     // `landing_prompt_submit` onwards.
     const correlationId = useMemo(() => {
-        if (typeof window !== 'undefined') {
-            const fromHash = readHashParam(window.location.hash, 'corrId');
-            if (fromHash && /^[A-Za-z0-9_-]{8,64}$/.test(fromHash)) return fromHash;
-        }
-        if (resumed) return resumed.correlationId;
-        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-            return crypto.randomUUID();
-        }
-        // Fallback for environments without crypto.randomUUID — only
-        // used in legacy browsers / older Node test envs.
-        return `corr-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        const fromHash =
+            typeof window === 'undefined' ? null : readCorrelationId(window.location.hash);
+        return fromHash ?? resumed?.correlationId ?? newCorrelationId();
     }, [resumed]);
 
     const flow = useOnboardingFlow({

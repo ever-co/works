@@ -7,7 +7,9 @@ import { ROUTES } from '@/lib/constants';
 import { CaptchaBox } from '@/components/onboarding/CaptchaBox';
 import type { CaptchaAnswer } from '@/components/onboarding/ask-turnstile';
 import { useTurnstile } from '@/components/onboarding/use-turnstile';
+import { keepRunForNextAccount } from '@/components/onboarding/first-run-memory';
 import { startAnonymousOnboarding } from '@/app/actions/onboarding/anonymous';
+import { returnToOnboardingAfterSignUp } from '@/app/actions/onboarding/sign-up';
 import {
     cameBackWithoutSession,
     clearGuestStartMark,
@@ -74,6 +76,12 @@ async function startGuest(answer: CaptchaAnswer): Promise<Refusal | null> {
     const isCheckStopped = answer.failure === 'blocked' || answer.failure === 'unsupported';
     if (result.reason === 'captcha' && isCheckStopped) return { reason: answer.failure };
     return { reason: result.reason ?? 'error', minutes: result.minutes };
+}
+
+/** The new account goes on with this prompt. Not waited for: signing up works without it too. */
+function keepPromptForSignUp(): void {
+    keepRunForNextAccount(window.location);
+    returnToOnboardingAfterSignUp().catch(() => undefined);
 }
 
 export function AnonymousOnboardingBootstrap() {
@@ -177,6 +185,7 @@ export function AnonymousOnboardingBootstrap() {
                             </button>
                             <Link
                                 href={ROUTES.AUTH_REGISTER}
+                                onClick={keepPromptForSignUp}
                                 className="px-4 py-2 rounded-md text-sm border border-border dark:border-border-dark text-text dark:text-text-dark"
                             >
                                 {t('signUp')}

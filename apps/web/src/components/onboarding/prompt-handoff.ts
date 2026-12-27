@@ -58,6 +58,20 @@ export function landingTypeToWorkKind(
         : undefined;
 }
 
+const CORRELATION_ID = /^[A-Za-z0-9_-]{8,64}$/;
+
+/** The id the home page gave this start, so that every try of it counts as one. */
+export function readCorrelationId(hash: string): string | null {
+    const id = new URLSearchParams(hash.replace(/^#/, '')).get('corrId');
+    return id && CORRELATION_ID.test(id) ? id : null;
+}
+
+export function newCorrelationId(): string {
+    // Missing on a page served over plain HTTP.
+    if (typeof crypto?.randomUUID === 'function') return crypto.randomUUID();
+    return `corr-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 /**
  * Reads the hand-off from a full URL. `null` when there is no usable prompt,
  * or when the URL is not the onboarding page — the dashboard can auto-open the
