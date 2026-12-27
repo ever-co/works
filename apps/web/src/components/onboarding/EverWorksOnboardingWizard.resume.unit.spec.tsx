@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import { renderInEnglish as render } from '@/lib/__tests__/english-texts';
 import userEvent from '@testing-library/user-event';
+import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error';
 import { ONBOARDING_DEFAULT_STATE } from '@ever-works/contracts/api';
 
 const { quickCreateWorkAction, getWorkGenerationStatusAction, onOpenWork, turnstile } = vi.hoisted(
@@ -192,6 +193,44 @@ describe('EverWorksOnboardingWizard on /onboarding after a reload or Back', () =
         await settle();
         expect(getWorkGenerationStatusAction).toHaveBeenLastCalledWith('w-1');
         expect(quickCreateWorkAction).toHaveBeenCalledTimes(2);
+    });
+
+    describe('when a release has replaced the version of the page', () => {
+        const newVersion = vi.fn();
+        const notFound = new UnrecognizedActionError('Server Action was not found on the server.');
+
+        beforeEach(() => {
+            const { href, hash, pathname, search, origin } = window.location;
+            const reload = newVersion;
+            vi.stubGlobal('location', { href, hash, pathname, search, origin, reload });
+        });
+
+        afterEach(() => vi.unstubAllGlobals());
+
+        it('loads the new one and starts the prompt there by itself', async () => {
+            quickCreateWorkAction.mockRejectedValueOnce(notFound);
+            openPage();
+            await waitFor(() => expect(newVersion).toHaveBeenCalledTimes(1));
+            expect(screen.queryByTestId('onboarding-generate-error')).toBeNull();
+
+            reload();
+
+            expect(await screen.findByTestId('onboarding-console-open-work')).toBeInTheDocument();
+            expect(quickCreateWorkAction).toHaveBeenCalledTimes(2);
+            const [first, second] = quickCreateWorkAction.mock.calls.map(([input]) => input);
+            expect(second.correlationId).toBe(first.correlationId);
+        });
+
+        it('loads the new one and goes on following the Work there', async () => {
+            getWorkGenerationStatusAction.mockRejectedValueOnce(notFound);
+            openPage();
+            await waitFor(() => expect(newVersion).toHaveBeenCalledTimes(1));
+
+            reload();
+
+            expect(await screen.findByTestId('onboarding-console-open-work')).toBeInTheDocument();
+            expect(quickCreateWorkAction).toHaveBeenCalledTimes(1);
+        });
     });
 
     it('offers the prompt again once the Work is gone', async () => {
