@@ -44,6 +44,7 @@ import {
     AnonymousUserCleanupService,
     DeployReadyPollerService,
     KnowledgeBaseReconcileService,
+    KnowledgeBaseService,
     WorkOwnershipService,
     WorkScheduleDispatcherService,
     WorkScheduleService,
@@ -87,6 +88,7 @@ import {
 } from '@ever-works/agent/fleet';
 import { fleetAiCompletionRemoteFacade } from '../fleet/fleet-ai-completion.remote';
 import { cacheManagerRemoteTarget } from './cache-manager.remote';
+import { knowledgeBaseRemoteFacade } from './knowledge-base.remote';
 import { ModelAccountHealthService } from '@ever-works/agent/model-routing';
 import { DesktopRecordingService } from '@ever-works/agent/computer';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
@@ -859,6 +861,12 @@ export class TriggerInternalController implements OnModuleInit {
         // LAST + `@Optional()` per the arity rule above.
         @Optional()
         private readonly generationAdvancedPromptsService?: GenerationAdvancedPromptsService,
+        // A Work generation the Trigger.dev worker runs reads the Work's Knowledge
+        // Base through `resolveContext()` over the internal RPC channel. Provided and
+        // exported by the agent `KnowledgeBaseModule`. Appended LAST + `@Optional()`
+        // per the arity rule above.
+        @Optional()
+        private readonly knowledgeBaseService?: KnowledgeBaseService,
     ) {}
 
     onModuleInit() {
@@ -1091,6 +1099,11 @@ export class TriggerInternalController implements OnModuleInit {
                       resolveForGeneration: (workId: string) =>
                           this.generationAdvancedPromptsService!.resolveForGeneration(workId),
                   }
+                : undefined,
+            // A worker-hosted Work generation calls `resolveContext(workId, options)` here, and
+            // only that. `undefined` (a loud "Unknown remote target") when the service is not bound.
+            KnowledgeBaseService: this.knowledgeBaseService
+                ? knowledgeBaseRemoteFacade(this.knowledgeBaseService)
                 : undefined,
             // APW-02 T28 — the App upstream trio. `AppUpstreamStateService` backs
             // the `app-fork-readiness` / `app-upstream-sync` jobs' claim and
