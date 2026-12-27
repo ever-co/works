@@ -7,7 +7,7 @@ import { inTurnOnSharedCheckout } from './shared-checkout.utils';
 export type CopyReading<T> = {
     git: Pick<GitFacadeService, 'cloneOrPull' | 'getLocalDir'>;
     copy: Parameters<GitFacadeService['cloneOrPull']>[0];
-    options: Omit<GitFacadeUserAuth, 'token'>;
+    options: GitFacadeUserAuth;
     /** `isUpToDate` is false for a copy read as it is, while somebody may still write in it. */
     read: (dir: string, isUpToDate: boolean) => Promise<T>;
 };
@@ -57,7 +57,8 @@ async function existingCopy(reading: CopyReading<unknown>): Promise<string | nul
 /** The pages waiting for the next turn on the copy with the same access, a new turn if none do. */
 function pagesOfNextTurn(reading: CopyReading<unknown>): WaitingReader[] {
     const { git, copy, options } = reading;
-    const key = JSON.stringify([copy.owner, copy.repo, options]);
+    const { providerId, userId, workId } = options;
+    const key = JSON.stringify([providerId, copy.owner, copy.repo, userId, workId]);
     const waiting = waitingPages.get(key);
     if (waiting) {
         return waiting;
