@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { z } from 'zod';
-import { AiFacadeService, AiFacadeError } from '../ai.facade';
+import { AiFacadeService, AiFacadeError, EmbeddingNotConfiguredError } from '../ai.facade';
 import { NoProviderError, ProviderNotFoundError } from '../base.facade';
 import {
     PluginRegistryService,
@@ -1342,6 +1342,40 @@ describe('AiFacadeService', () => {
             await expect(service.embed({ input: 'hello' }, defaultFacadeOptions)).rejects.toThrow(
                 AiFacadeError,
             );
+        });
+
+        it('says that embeddings are not configured when the plugin lacks createEmbedding', async () => {
+            const registered = createRegisteredPlugin(
+                createMockAiPlugin('legacy-provider', 'Legacy'),
+                { capabilities: ['ai-provider'] },
+            );
+            registry.getByCapability.mockReturnValue([registered]);
+
+            await expect(service.embed({ input: 'hello' }, defaultFacadeOptions)).rejects.toThrow(
+                EmbeddingNotConfiguredError,
+            );
+        });
+
+        it('says so too when the plugin has no embedding model, by the code of its error', async () => {
+            const aiPlugin = createMockAiPlugin('openrouter', 'OpenRouter');
+            const noModel = Object.assign(
+                new Error('Embedding model must be specified in options or config'),
+                { code: 'embeddings_not_supported' },
+            );
+            (aiPlugin as unknown as { createEmbedding: jest.Mock }).createEmbedding = jest
+                .fn()
+                .mockRejectedValue(noModel);
+            const registered = createRegisteredPlugin(aiPlugin, { capabilities: ['ai-provider'] });
+            registry.getByCapability.mockReturnValue([registered]);
+
+            const failure = service.embed({ input: 'hello' }, defaultFacadeOptions);
+
+            await expect(failure).rejects.toThrow(EmbeddingNotConfiguredError);
+            await expect(failure).rejects.toMatchObject({
+                operation: 'embed',
+                provider: 'openrouter',
+                cause: noModel,
+            });
         });
 
         it('rewraps plugin errors as AiFacadeError preserving the original cause', async () => {
