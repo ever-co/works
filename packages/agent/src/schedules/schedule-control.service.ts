@@ -26,6 +26,8 @@ import {
     SCHEDULE_ALREADY_RUNNING,
     SCHEDULE_CONTROL_UNAVAILABLE,
     SCHEDULE_NO_AGENT,
+    SCHEDULE_NOT_DUPLICABLE,
+    SCHEDULE_NOT_REASSIGNABLE,
     SCHEDULE_OWNER_ARCHIVED,
 } from './schedule-control.codes';
 import type {
@@ -76,6 +78,14 @@ export type ScheduleRunNowResult =
           ideasQueued: number | null;
       };
 
+/** The copy a Duplicate made. `schedule` is null when the copy could not be read back. */
+export interface ScheduleDuplicateResult {
+    id: string;
+    name: string;
+    ownerLink: string;
+    schedule: ScheduleView | null;
+}
+
 const SOURCE_TYPES: readonly ScheduleSourceType[] = [
     'recurring_task',
     'agent_heartbeat',
@@ -99,14 +109,20 @@ export function parseScheduleId(id: string): ParsedScheduleId | null {
     return { sourceType, ownerKey: parts[1] };
 }
 
-function refusalCode(reason: ScheduleControlReasonKey | undefined): string {
+function refusalCode(
+    control: ScheduleControlName,
+    reason: ScheduleControlReasonKey | undefined,
+): string {
+    if (control === 'duplicate') return SCHEDULE_NOT_DUPLICABLE;
+    if (control === 'reassign') return SCHEDULE_NOT_REASSIGNABLE;
     if (reason === 'noAgent') return SCHEDULE_NO_AGENT;
     if (reason === 'ownerArchived') return SCHEDULE_OWNER_ARCHIVED;
     return SCHEDULE_CONTROL_UNAVAILABLE;
 }
 
 /**
- * Schedules — run now, pause and resume, for any row of the workspace list.
+ * Schedules — run now, pause and resume, for any row of the workspace list,
+ * plus duplicate and reassign for a recurring Task.
  *
  * Owns NO write of its own. It resolves the synthetic id against the
  * caller's own projection (so a foreign or missing id is one and the same
@@ -409,6 +425,48 @@ export class ScheduleControlService {
         return after;
     }
 
+    async duplicate(ctx: ScheduleControlContext, id: string): Promise<ScheduleDuplicateResult> {
+        const { parsed, row } = await this.resolve(ctx, id);
+        this.assertAllowed(row, 'duplicate');
+        if (parsed.sourceType !== 'recurring_task') throw this.unavailable(row, 'duplicate');
+        const tasks = this.require(this.tasks, 'recurring tasks');
+        const scope = { tenantId: ctx.tenantId, organizationId: ctx.organizationId };
+        const copy = await tasks.duplicateRecurrence(ctx.userId, parsed.ownerKey, scope);
+
+        const copyId = `recurring_task:${copy.id}`;
+        await this.logActivity(ctx, row, ActivityActionType.SCHEDULE_DUPLICATED, {
+            control: 'duplicate',
+            before: null,
+            after: { scheduleId: copyId, name: copy.title, status: 'paused' },
+        });
+        const schedule = await this.schedules
+            .findOne({ userId: ctx.userId, organizationId: ctx.organizationId }, copyId)
+            .catch(() => null);
+        return { id: copyId, name: copy.title, ownerLink: `/tasks/${copy.id}`, schedule };
+    }
+
+    /** Hand the Schedule to another Agent. The Agent it already has is not a change. */
+    async reassign(
+        ctx: ScheduleControlContext,
+        id: string,
+        agentId: string,
+    ): Promise<ScheduleView> {
+        const { parsed, row } = await this.resolve(ctx, id);
+        this.assertAllowed(row, 'reassign');
+        if (parsed.sourceType !== 'recurring_task') throw this.unavailable(row, 'reassign');
+        const tasks = this.require(this.tasks, 'recurring tasks');
+        const scope = { tenantId: ctx.tenantId, organizationId: ctx.organizationId };
+        const moved = await tasks.reassignRecurrence(ctx.userId, parsed.ownerKey, agentId, scope);
+        if (!moved.changed) return row;
+
+        await this.logActivity(ctx, row, ActivityActionType.SCHEDULE_REASSIGNED, {
+            control: 'reassign',
+            before: { agentIds: moved.previousAgentIds, agentName: row.agentName ?? null },
+            after: { agentIds: [agentId], agentName: moved.agentName },
+        });
+        return this.reload(ctx, row);
+    }
+
     // ── internals ─────────────────────────────────────────────────
 
     private async resolve(
@@ -447,7 +505,7 @@ export class ScheduleControlService {
     private unavailable(row: ScheduleView, control: ScheduleControlName): ConflictException {
         const reasonKey = row.controls?.disabledReasons[control];
         return new ConflictException({
-            code: refusalCode(reasonKey),
+            code: refusalCode(control, reasonKey),
             reasonKey: reasonKey ?? null,
             message: `This control is not available for this schedule.`,
         });

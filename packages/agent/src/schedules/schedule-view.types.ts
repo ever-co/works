@@ -193,7 +193,9 @@ export type ScheduleControlReasonKey =
     /** FL-13: Run now needs the computer online. */
     | 'nodeOffline'
     /** FL-13: the computer was not started with `--manage`. */
-    | 'consentMissing';
+    | 'consentMissing'
+    /** FL-13: it runs as a session on the computer its Agent is pinned to. */
+    | 'runsOnComputer';
 
 export interface ScheduleControls {
     runNow: boolean;

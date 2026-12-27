@@ -508,6 +508,7 @@ export class SchedulesService {
                 health,
                 ownerStatus: row.ownerStatus,
                 nodeLinkUp: row.view.nodeSchedule?.linkUp,
+                agentSession: row.view.agentSession,
             });
         }
         return { rows, degraded };

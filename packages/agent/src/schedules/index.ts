@@ -6,6 +6,7 @@ export {
     parseScheduleId,
     type ParsedScheduleId,
     type ScheduleControlContext,
+    type ScheduleDuplicateResult,
     type ScheduleRunNowResult,
 } from './schedule-control.service';
 export {
