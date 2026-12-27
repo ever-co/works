@@ -53,6 +53,8 @@ import type { ResumedRun, StartedWork } from './generation-console';
 import { SaveAccountStrip } from '@/components/anonymous/SaveAccountStrip';
 import { useAnonymousAccount } from '@/lib/anonymous/anonymous-account-context';
 import { loadNewVersion, PAGE_IS_LEAVING } from '@/lib/utils/load-new-version';
+import { findLostStart, LONGEST_CREATION_MS } from './lost-start';
+import { START_RUNNING_CODE } from '@/lib/works/start-refusal';
 import type { quickCreateWorkAction } from '@/app/actions/works/quick-create';
 import { fetchWorkStatusFromApi, type FetchWorkStatus } from './use-generation-console';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
@@ -288,15 +290,34 @@ export function EverWorksOnboardingWizard({
         }
     };
 
-    /** Sends the start. A page older than the server is loaded again and then starts by itself. */
-    const askForWork = async (input: Parameters<typeof quickCreateWorkAction>[0]) => {
+    /** Goes on with the Work of a start whose own answer does not name it. */
+    const followStart = async (waitedMs: number): ReturnType<typeof quickCreateWorkAction> => {
+        const work = await findLostStart(correlationId, waitedMs);
+        if (!work) return { success: false, error: t('console.errors.start') };
+        const generation = { historyId: '', message: '' };
+        return { success: true, data: { status: 'pending', work, generation } };
+    };
+
+    /**
+     * Sends the start. A page older than the server is loaded again and then starts by itself.
+     * When any other start gets no answer, or was sent before and is still creating its Work, that
+     * Work is looked for.
+     */
+    const askForWork = async (
+        input: Parameters<typeof quickCreateWorkAction>[0],
+    ): ReturnType<typeof quickCreateWorkAction> => {
+        const askedAt = Date.now();
         try {
             const actions = await import('@/app/actions/works/quick-create');
-            return await actions.quickCreateWorkAction(input);
+            const answer = await actions.quickCreateWorkAction(input);
+            if (answer.code !== START_RUNNING_CODE) return answer;
+            return await followStart(LONGEST_CREATION_MS);
         } catch (error) {
-            if (!accountId || !loadNewVersion(error)) throw error;
-            saveFirstRun({ accountId, prompt: input.prompt, kind: handoffKind, correlationId });
-            return PAGE_IS_LEAVING;
+            if (accountId && loadNewVersion(error)) {
+                saveFirstRun({ accountId, prompt: input.prompt, kind: handoffKind, correlationId });
+                return PAGE_IS_LEAVING;
+            }
+            return followStart(Date.now() - askedAt);
         }
     };
 

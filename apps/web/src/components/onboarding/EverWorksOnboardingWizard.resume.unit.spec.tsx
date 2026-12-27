@@ -5,14 +5,19 @@ import userEvent from '@testing-library/user-event';
 import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error';
 import { ONBOARDING_DEFAULT_STATE } from '@ever-works/contracts/api';
 
-const { quickCreateWorkAction, getWorkGenerationStatusAction, onOpenWork, turnstile } = vi.hoisted(
-    () => ({
-        quickCreateWorkAction: vi.fn(),
-        getWorkGenerationStatusAction: vi.fn(),
-        onOpenWork: vi.fn(),
-        turnstile: { ready: true },
-    }),
-);
+const {
+    quickCreateWorkAction,
+    findStartedWorkAction,
+    getWorkGenerationStatusAction,
+    onOpenWork,
+    turnstile,
+} = vi.hoisted(() => ({
+    quickCreateWorkAction: vi.fn(),
+    findStartedWorkAction: vi.fn(),
+    getWorkGenerationStatusAction: vi.fn(),
+    onOpenWork: vi.fn(),
+    turnstile: { ready: true },
+}));
 
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
@@ -35,6 +40,7 @@ vi.mock('@/app/actions/onboarding/state', () => ({
 }));
 vi.mock('@/app/actions/dashboard/onboarding', () => ({ getOnboardingPluginStatuses: vi.fn() }));
 vi.mock('@/app/actions/works/quick-create', () => ({ quickCreateWorkAction }));
+vi.mock('@/app/actions/onboarding/started-work', () => ({ findStartedWorkAction }));
 vi.mock('@/app/actions/telemetry/funnel', () => ({ emitFunnelEventAction: vi.fn() }));
 vi.mock('@/app/actions/onboarding/generation-status', () => ({ getWorkGenerationStatusAction }));
 // The heavy steps are not under test here; they only have to exist.
@@ -208,6 +214,60 @@ describe('EverWorksOnboardingWizard on /onboarding after a reload or Back', () =
         await settle();
         expect(getWorkGenerationStatusAction).toHaveBeenLastCalledWith('w-1');
         expect(quickCreateWorkAction).toHaveBeenCalledTimes(2);
+    });
+
+    describe('when the answer to the start is lost', () => {
+        const gatewayPage = new Error('An unexpected response was received from the server.');
+
+        beforeEach(() => {
+            vi.useFakeTimers({ shouldAdvanceTime: true });
+            quickCreateWorkAction.mockRejectedValue(gatewayPage);
+        });
+
+        afterEach(() => vi.useRealTimers());
+
+        it('finds the Work and follows it, without a second start', async () => {
+            findStartedWorkAction.mockResolvedValueOnce(null).mockResolvedValue(WORK);
+            openPage();
+            await settle();
+            expect(screen.queryByTestId('onboarding-generate-error')).toBeNull();
+
+            await act(() => vi.advanceTimersByTimeAsync(6_500));
+
+            expect(await screen.findByTestId('onboarding-console-open-work')).toBeInTheDocument();
+            expect(findStartedWorkAction).toHaveBeenLastCalledWith('abcdef1234');
+            expect(getWorkGenerationStatusAction).toHaveBeenLastCalledWith('w-1');
+            expect(quickCreateWorkAction).toHaveBeenCalledTimes(1);
+        });
+
+        it('waits for the Work when the server is still making it for an earlier request', async () => {
+            quickCreateWorkAction.mockReset().mockResolvedValue({
+                success: false,
+                error: 'This Work is being created right now.',
+                code: 'quick_create_running',
+            });
+            findStartedWorkAction.mockResolvedValueOnce(null).mockResolvedValue(WORK);
+            openPage();
+            await settle();
+            expect(screen.queryByTestId('onboarding-generate-error')).toBeNull();
+
+            await act(() => vi.advanceTimersByTimeAsync(6_500));
+
+            expect(await screen.findByTestId('onboarding-console-open-work')).toBeInTheDocument();
+            expect(quickCreateWorkAction).toHaveBeenCalledTimes(1);
+        });
+
+        it('says so in the language of the page when there is no Work', async () => {
+            findStartedWorkAction.mockResolvedValue(null);
+            openPage();
+            await settle();
+
+            await act(() => vi.advanceTimersByTimeAsync(12_500));
+
+            const refusal = await screen.findByTestId('onboarding-generate-error');
+            expect(refusal.textContent).not.toContain(gatewayPage.message);
+            expect(quickCreateWorkAction).toHaveBeenCalledTimes(1);
+        });
     });
 
     describe('when a release has replaced the version of the page', () => {
