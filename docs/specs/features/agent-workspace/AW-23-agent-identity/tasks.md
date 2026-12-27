@@ -220,7 +220,7 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
 
 ### P1.d — Web
 
-- [x] **T16. Client, actions and the idle-behaviour fix.** (`getStatuses` comes with T17)
+- [x] **T16. Client, actions and the idle-behaviour fix.**
       Modify `apps/web/src/lib/api/agents.ts`: add `getIdentity`, `getStatuses`,
       `listHeld`; widen `pause(id, input?)`.
       **In the same change, correct `AgentIdleBehavior`** from
@@ -234,7 +234,7 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
       `getAgentStatusesAction`, `listAgentHeldAction`; widen `pauseAgentAction`.
       **Done when**: `pnpm --filter web type-check` passes with no `any` added.
 
-- [ ] **T17. The status polling hook.**
+- [x] **T17. The status polling hook.**
       Create `apps/web/src/lib/hooks/use-agent-status-polling.ts` as a structural copy of
       `apps/web/src/lib/hooks/use-kill-switch-polling.ts`: interval from
       `AGENT_STATUS_POLL_INTERVAL_MS` (imported, never redeclared), an `inFlight` ref
@@ -268,8 +268,7 @@ boolean` over HTTP 401/403 plus a small **closed, provider-agnostic** phrase lis
       **Done when**: every state in spec §6.1–6.6 and §6.11 renders, and nothing renders
       `undefined`.
 
-- [ ] **T20. Mount the card and the dot.** (the card is mounted; the dot on the list
-      comes with T17)
+- [x] **T20. Mount the card and the dot.**
       Modify `apps/web/src/app/[locale]/(dashboard)/agents/[id]/page.tsx`: replace the hero
       `<section>` with `<AgentIdentityCard/>` fed by `agentsAPI.getIdentity(id)`; keep the
       stat tiles, `AgentGuardrailsCard` and `AgentAttachmentsPanel` below it untouched. Add
