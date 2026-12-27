@@ -3345,6 +3345,41 @@
                 "approvalCleared": "Disetujui",
                 "approvalCount": "{approved} dari {total} pemberi persetujuan sudah menyetujui"
             },
+            "links": {
+                "section": "Tugas tertaut",
+                "loading": "Memuat Tugas tertaut…",
+                "unavailable": "Tugas tertaut tidak dapat dimuat.",
+                "retry": "Coba lagi",
+                "add": "Tautkan Tugas",
+                "empty": "Belum ada Tugas tertaut.",
+                "hiddenBlockers": "{count, plural, other {Tugas ini juga menunggu # Tugas yang tidak dapat Anda buka.}}",
+                "remove": "Hapus tautan ke {slug}",
+                "kinds": {
+                    "blockedBy": "Diblokir oleh",
+                    "blocks": "Memblokir",
+                    "related": "Terkait",
+                    "duplicates": "Duplikat dari",
+                    "duplicatedBy": "Diduplikasi oleh",
+                    "followUpOf": "Tindak lanjut dari",
+                    "followedUpBy": "Ditindaklanjuti oleh"
+                },
+                "refusal": {
+                    "circle": "Kedua Tugas ini akan saling menunggu dan tidak ada yang dapat dimulai. Hapus dahulu tautan ke arah sebaliknya.",
+                    "exists": "Kedua Tugas ini sudah tertaut. Hapus dahulu tautan itu untuk mengubahnya.",
+                    "failed": "Itu tidak berhasil dan tidak ada yang berubah. Coba lagi."
+                },
+                "dialog": {
+                    "title": "Tautkan {slug} ke Tugas lain",
+                    "kind": "Jenis tautan",
+                    "search": "Cari Tugas Anda…",
+                    "loading": "Mencari…",
+                    "loadFailed": "Tugas Anda tidak dapat dimuat. Tutup jendela ini dan coba lagi.",
+                    "noMatch": "Tidak ada Tugas yang cocok dengan pencarian itu.",
+                    "none": "Belum ada Tugas lain untuk ditautkan.",
+                    "more": "Masih ada lagi. Cari berdasarkan judul atau kode untuk menemukannya.",
+                    "cancel": "Batal"
+                }
+            },
             "activity": {
                 "section": "Aktivitas",
                 "empty": "Belum ada aktivitas yang tercatat untuk Tugas ini.",

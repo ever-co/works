@@ -3345,6 +3345,41 @@
                 "approvalCleared": "Onaylandı",
                 "approvalCount": "{total} onaylayandan {approved} kişi onay verdi"
             },
+            "links": {
+                "section": "Bağlantılı Görevler",
+                "loading": "Bağlantılı Görevler yükleniyor…",
+                "unavailable": "Bağlantılı Görevler yüklenmedi.",
+                "retry": "Yeniden dene",
+                "add": "Görev bağla",
+                "empty": "Henüz bağlantılı Görev yok.",
+                "hiddenBlockers": "{count, plural, one {Bu Görev, açamadığınız # Görevi de bekliyor.} other {Bu Görev, açamadığınız # Görevi de bekliyor.}}",
+                "remove": "{slug} bağlantısını kaldır",
+                "kinds": {
+                    "blockedBy": "Engelleyen",
+                    "blocks": "Engellediği",
+                    "related": "İlgili",
+                    "duplicates": "Şunun kopyası",
+                    "duplicatedBy": "Kopyası olan",
+                    "followUpOf": "Şunun devamı",
+                    "followedUpBy": "Devamı olan"
+                },
+                "refusal": {
+                    "circle": "Bu iki Görev birbirini bekler ve hiçbiri başlayamaz. Önce ters yöndeki bağlantıyı kaldırın.",
+                    "exists": "Bu iki Görev zaten bağlantılı. Değiştirmek için önce o bağlantıyı kaldırın.",
+                    "failed": "İşlem başarısız oldu ve hiçbir şey değişmedi. Yeniden deneyin."
+                },
+                "dialog": {
+                    "title": "{slug} için başka bir Görev bağla",
+                    "kind": "Bağlantı türü",
+                    "search": "Görevlerinizde arayın…",
+                    "loading": "Aranıyor…",
+                    "loadFailed": "Görevleriniz yüklenmedi. Bu pencereyi kapatıp yeniden deneyin.",
+                    "noMatch": "Bu aramayla eşleşen Görev yok.",
+                    "none": "Henüz bağlanacak başka Görev yok.",
+                    "more": "Daha fazlası var. Bulmak için başlığa veya koda göre arayın.",
+                    "cancel": "İptal"
+                }
+            },
             "activity": {
                 "section": "Etkinlik",
                 "empty": "Bu Görev için henüz etkinlik kaydedilmedi.",

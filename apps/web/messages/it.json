@@ -3345,6 +3345,41 @@
                 "approvalCleared": "Approvato",
                 "approvalCount": "Approvazioni date: {approved} di {total}"
             },
+            "links": {
+                "section": "Task collegati",
+                "loading": "Caricamento dei Task collegati…",
+                "unavailable": "I Task collegati non sono stati caricati.",
+                "retry": "Riprova",
+                "add": "Collega un Task",
+                "empty": "Ancora nessun Task collegato.",
+                "hiddenBlockers": "{count, plural, one {Questo Task aspetta anche # Task che non puoi aprire.} other {Questo Task aspetta anche # Task che non puoi aprire.}}",
+                "remove": "Rimuovi il collegamento con {slug}",
+                "kinds": {
+                    "blockedBy": "Bloccato da",
+                    "blocks": "Blocca",
+                    "related": "Correlati",
+                    "duplicates": "Duplicato di",
+                    "duplicatedBy": "Ha come duplicato",
+                    "followUpOf": "Seguito di",
+                    "followedUpBy": "Prosegue in"
+                },
+                "refusal": {
+                    "circle": "Questi due Task si aspetterebbero a vicenda e nessuno potrebbe iniziare. Rimuovi prima il collegamento nell'altra direzione.",
+                    "exists": "Questi due Task sono già collegati. Rimuovi prima quel collegamento per cambiarlo.",
+                    "failed": "Non ha funzionato e non è cambiato nulla. Riprova."
+                },
+                "dialog": {
+                    "title": "Collega {slug} a un altro Task",
+                    "kind": "Tipo di collegamento",
+                    "search": "Cerca nei tuoi Task…",
+                    "loading": "Ricerca in corso…",
+                    "loadFailed": "I tuoi Task non sono stati caricati. Chiudi questa finestra e riprova.",
+                    "noMatch": "Nessun Task corrisponde a questa ricerca.",
+                    "none": "Non c'è ancora un altro Task da collegare.",
+                    "more": "Ce ne sono altri. Cerca per titolo o codice per trovarli.",
+                    "cancel": "Annulla"
+                }
+            },
             "activity": {
                 "section": "Attività",
                 "empty": "Nessuna attività registrata per questo Task finora.",

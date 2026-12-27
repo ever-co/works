@@ -3376,6 +3376,41 @@
                 "approvalCleared": "Aprobada",
                 "approvalCount": "Aprobaciones dadas: {approved} de {total}"
             },
+            "links": {
+                "section": "Tareas vinculadas",
+                "loading": "Cargando las Tareas vinculadas…",
+                "unavailable": "No se cargaron las Tareas vinculadas.",
+                "retry": "Intentar de nuevo",
+                "add": "Vincular una Tarea",
+                "empty": "Aún no hay Tareas vinculadas.",
+                "hiddenBlockers": "{count, plural, one {Esta Tarea también espera a # Tarea que no puedes abrir.} other {Esta Tarea también espera a # Tareas que no puedes abrir.}}",
+                "remove": "Quitar el vínculo con {slug}",
+                "kinds": {
+                    "blockedBy": "Bloqueada por",
+                    "blocks": "Bloquea",
+                    "related": "Relacionadas",
+                    "duplicates": "Duplicado de",
+                    "duplicatedBy": "Duplicada por",
+                    "followUpOf": "Continuación de",
+                    "followedUpBy": "Continúa en"
+                },
+                "refusal": {
+                    "circle": "Estas dos Tareas se esperarían la una a la otra y ninguna podría empezar. Quita primero el vínculo en sentido contrario.",
+                    "exists": "Estas dos Tareas ya están vinculadas. Quita primero ese vínculo para cambiarlo.",
+                    "failed": "No ha funcionado y no ha cambiado nada. Inténtalo de nuevo."
+                },
+                "dialog": {
+                    "title": "Vincular {slug} con otra Tarea",
+                    "kind": "Tipo de vínculo",
+                    "search": "Buscar en tus Tareas…",
+                    "loading": "Buscando…",
+                    "loadFailed": "No se cargaron tus Tareas. Cierra esta ventana e inténtalo de nuevo.",
+                    "noMatch": "Ninguna Tarea coincide con esa búsqueda.",
+                    "none": "Aún no hay otra Tarea que vincular.",
+                    "more": "Hay más. Busca por título o código para encontrarlas.",
+                    "cancel": "Cancelar"
+                }
+            },
             "activity": {
                 "section": "Actividad",
                 "empty": "Aún no hay actividad registrada para esta Tarea.",

@@ -3376,6 +3376,41 @@
                 "approvalCleared": "Freigegeben",
                 "approvalCount": "{approved} von {total} Freigaben erteilt"
             },
+            "links": {
+                "section": "Verknüpfte Aufgaben",
+                "loading": "Verknüpfte Aufgaben werden geladen…",
+                "unavailable": "Die verknüpften Aufgaben wurden nicht geladen.",
+                "retry": "Noch einmal versuchen",
+                "add": "Aufgabe verknüpfen",
+                "empty": "Noch keine verknüpften Aufgaben.",
+                "hiddenBlockers": "{count, plural, one {Diese Aufgabe wartet außerdem auf # Aufgabe, die Sie nicht öffnen können.} other {Diese Aufgabe wartet außerdem auf # Aufgaben, die Sie nicht öffnen können.}}",
+                "remove": "Verknüpfung mit {slug} entfernen",
+                "kinds": {
+                    "blockedBy": "Blockiert durch",
+                    "blocks": "Blockiert",
+                    "related": "Verwandt",
+                    "duplicates": "Duplikat von",
+                    "duplicatedBy": "Dupliziert durch",
+                    "followUpOf": "Folgeaufgabe von",
+                    "followedUpBy": "Weitergeführt in"
+                },
+                "refusal": {
+                    "circle": "Diese beiden Aufgaben würden aufeinander warten, und keine könnte beginnen. Entfernen Sie zuerst die Verknüpfung in der anderen Richtung.",
+                    "exists": "Diese beiden Aufgaben sind bereits verknüpft. Entfernen Sie zuerst diese Verknüpfung, um sie zu ändern.",
+                    "failed": "Das hat nicht geklappt, und es wurde nichts geändert. Versuchen Sie es noch einmal."
+                },
+                "dialog": {
+                    "title": "{slug} mit einer anderen Aufgabe verknüpfen",
+                    "kind": "Art der Verknüpfung",
+                    "search": "Ihre Aufgaben durchsuchen…",
+                    "loading": "Suche läuft…",
+                    "loadFailed": "Ihre Aufgaben wurden nicht geladen. Schließen Sie dieses Fenster und versuchen Sie es noch einmal.",
+                    "noMatch": "Keine Aufgaben passen zu dieser Suche.",
+                    "none": "Es gibt noch keine andere Aufgabe zum Verknüpfen.",
+                    "more": "Es gibt weitere. Suchen Sie nach Titel oder Kürzel, um sie zu finden.",
+                    "cancel": "Abbrechen"
+                }
+            },
             "activity": {
                 "section": "Aktivität",
                 "empty": "Für diese Aufgabe wurde noch keine Aktivität erfasst.",

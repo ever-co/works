@@ -3376,6 +3376,41 @@
                 "approvalCleared": "Approuvée",
                 "approvalCount": "Approbations données : {approved} sur {total}"
             },
+            "links": {
+                "section": "Tâches liées",
+                "loading": "Chargement des Tâches liées…",
+                "unavailable": "Les Tâches liées n'ont pas été chargées.",
+                "retry": "Réessayer",
+                "add": "Lier une Tâche",
+                "empty": "Aucune Tâche liée pour l’instant.",
+                "hiddenBlockers": "{count, plural, one {Cette Tâche attend aussi # Tâche que vous ne pouvez pas ouvrir.} other {Cette Tâche attend aussi # Tâches que vous ne pouvez pas ouvrir.}}",
+                "remove": "Retirer le lien avec {slug}",
+                "kinds": {
+                    "blockedBy": "Bloquée par",
+                    "blocks": "Bloque",
+                    "related": "Liées",
+                    "duplicates": "Doublon de",
+                    "duplicatedBy": "A pour doublon",
+                    "followUpOf": "Suite de",
+                    "followedUpBy": "Suivie de"
+                },
+                "refusal": {
+                    "circle": "Ces deux Tâches s'attendraient l'une l'autre et aucune ne pourrait commencer. Retirez d'abord le lien dans l'autre sens.",
+                    "exists": "Ces deux Tâches sont déjà liées. Retirez d'abord ce lien pour le changer.",
+                    "failed": "Cela n'a pas fonctionné et rien n'a changé. Réessayez."
+                },
+                "dialog": {
+                    "title": "Lier {slug} à une autre Tâche",
+                    "kind": "Type de lien",
+                    "search": "Rechercher dans vos Tâches…",
+                    "loading": "Recherche…",
+                    "loadFailed": "Vos Tâches n'ont pas été chargées. Fermez cette fenêtre et réessayez.",
+                    "noMatch": "Aucune Tâche ne correspond à cette recherche.",
+                    "none": "Il n'y a pas encore d'autre Tâche à lier.",
+                    "more": "Il y en a d'autres. Cherchez par titre ou par code pour les trouver.",
+                    "cancel": "Annuler"
+                }
+            },
             "activity": {
                 "section": "Activité",
                 "empty": "Aucune activité enregistrée pour cette Tâche pour l’instant.",

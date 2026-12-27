@@ -3345,6 +3345,41 @@
                 "approvalCleared": "Goedgekeurd",
                 "approvalCount": "{approved} van {total} goedkeuringen gegeven"
             },
+            "links": {
+                "section": "Gekoppelde Taken",
+                "loading": "Gekoppelde Taken laden…",
+                "unavailable": "De gekoppelde Taken zijn niet geladen.",
+                "retry": "Opnieuw proberen",
+                "add": "Taak koppelen",
+                "empty": "Nog geen gekoppelde Taken.",
+                "hiddenBlockers": "{count, plural, one {Deze Taak wacht ook op # Taak die u niet kunt openen.} other {Deze Taak wacht ook op # Taken die u niet kunt openen.}}",
+                "remove": "Koppeling met {slug} verwijderen",
+                "kinds": {
+                    "blockedBy": "Geblokkeerd door",
+                    "blocks": "Blokkeert",
+                    "related": "Gerelateerd",
+                    "duplicates": "Duplicaat van",
+                    "duplicatedBy": "Heeft als duplicaat",
+                    "followUpOf": "Vervolg op",
+                    "followedUpBy": "Vervolgd door"
+                },
+                "refusal": {
+                    "circle": "Deze twee Taken zouden op elkaar wachten en geen van beide zou kunnen beginnen. Verwijder eerst de koppeling in de andere richting.",
+                    "exists": "Deze twee Taken zijn al gekoppeld. Verwijder eerst die koppeling om deze te wijzigen.",
+                    "failed": "Dat is niet gelukt en er is niets veranderd. Probeer het opnieuw."
+                },
+                "dialog": {
+                    "title": "{slug} aan een andere Taak koppelen",
+                    "kind": "Soort koppeling",
+                    "search": "Uw Taken doorzoeken…",
+                    "loading": "Zoeken…",
+                    "loadFailed": "Uw Taken zijn niet geladen. Sluit dit venster en probeer het opnieuw.",
+                    "noMatch": "Geen Taken komen overeen met die zoekopdracht.",
+                    "none": "Er is nog geen andere Taak om te koppelen.",
+                    "more": "Er zijn er meer. Zoek op titel of code om ze te vinden.",
+                    "cancel": "Annuleren"
+                }
+            },
             "activity": {
                 "section": "Activiteit",
                 "empty": "Nog geen activiteit vastgelegd voor deze Taak.",
