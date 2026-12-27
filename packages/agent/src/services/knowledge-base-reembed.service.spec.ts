@@ -198,7 +198,8 @@ describe('KnowledgeBaseReembedService', () => {
         const result = await service.reembedWork(payload);
 
         // Only the stale doc was looked up + embedded + upserted.
-        expect(documents.findById).toHaveBeenCalledTimes(1);
+        const lookedUp = new Set(documents.findById.mock.calls.map(([, documentId]) => documentId));
+        expect(lookedUp).toEqual(new Set([DOC_A]));
         expect(documents.findById).toHaveBeenCalledWith(WORK_ID, DOC_A);
         expect(aiFacade.embed).toHaveBeenCalledTimes(1);
         expect(vectorStoreFacade.upsertChunks).toHaveBeenCalledTimes(1);
@@ -271,5 +272,19 @@ describe('KnowledgeBaseReembedService', () => {
         expect(activityLog.log.mock.calls.map(([entry]) => entry.actionType)).toEqual([
             ActivityActionType.KB_REEMBED_FAILED,
         ]);
+    });
+
+    it('leaves a document alone that was saved while its vectors were made', async () => {
+        coordinates.listByWork.mockResolvedValue([makeCoord(DOC_A, OLD_MODEL)] as any);
+        documents.findById
+            .mockResolvedValueOnce(makeDoc(DOC_A, '## Espresso\n2.40') as any)
+            .mockResolvedValue(makeDoc(DOC_A, '## Espresso\n2.60') as any);
+        aiFacade.embed.mockResolvedValue({ embeddings: [[0.1, 0.2]], model: NEW_MODEL });
+
+        const result = await service.reembedWork(payload);
+
+        expect(vectorStoreFacade.upsertChunks).not.toHaveBeenCalled();
+        expect(coordinates.upsert).not.toHaveBeenCalled();
+        expect(result).toMatchObject({ documentsReembedded: 0, documentsSkipped: 1 });
     });
 });

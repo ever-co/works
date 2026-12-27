@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
+import type { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { AiFacadeService } from '../facades/ai.facade';
 import {
@@ -180,8 +181,7 @@ export class KnowledgeBaseReembedService {
                     continue;
                 }
 
-                const body = (doc.metadata as Record<string, unknown> | null)?.body as
-                    string | undefined;
+                const body = bodyOf(doc);
                 const chunks = chunkMarkdown(body ?? '', { maxTokens: 512, overlap: 64 });
 
                 if (chunks.length === 0) {
@@ -225,6 +225,13 @@ export class KnowledgeBaseReembedService {
                         );
                     }
                     embeddings = response.embeddings;
+
+                    // Saved while the vectors were made: the job of that save embeds the new text.
+                    const current = await this.documents.findById(payload.workId, coord.documentId);
+                    if (bodyOf(current) !== body) {
+                        documentsSkipped += 1;
+                        continue;
+                    }
                 }
 
                 // 5. Upsert via the facade — replaces the old chunks
@@ -357,4 +364,8 @@ export class KnowledgeBaseReembedService {
             );
         }
     }
+}
+
+function bodyOf(document: Pick<WorkKnowledgeDocument, 'metadata'> | null): string | undefined {
+    return document?.metadata?.body as string | undefined;
 }
