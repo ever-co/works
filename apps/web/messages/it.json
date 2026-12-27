@@ -1971,7 +1971,8 @@
                 "mcpServers": "Server MCP",
                 "capabilities": "Capacità",
                 "computer": "Computer",
-                "inbox": "Posta in arrivo"
+                "inbox": "Posta in arrivo",
+                "safety": "Sicurezza"
             },
             "email": {
                 "policy": {
@@ -2699,6 +2700,25 @@
                 "title": "Modelli di agenti",
                 "back": "Agenti",
                 "description": "Agenti già pronti da creare con un clic. Fai clic su «Usa modello» per aprire la creazione di un nuovo agente con il contenuto già compilato."
+            },
+            "safetyTab": {
+                "title": "Che cosa può fare {agent} da solo",
+                "subtitle": "Qui puoi solo restringere. Per permettere di più a un agente, modifica la scala del workspace.",
+                "openLadder": "Apri la scala del workspace",
+                "startingNote": "Dove un’impostazione iniziale non è ancora applicata, {agent} continua a fare quel tipo di lavoro come oggi. Scegli qui un livello per applicarlo solo a {agent}.",
+                "heldNote": "Un’azione fermata su uno dei tuoi computer aspetta in Le mie decisioni e viene eseguita appena la approvi. Ogni altra azione fermata è annotata in Impostazioni → Sicurezza degli agenti e non viene eseguita da sola in seguito.",
+                "guardrails": "Anche ciò che questo agente propone segue i suoi guardrail. Se non concordano, vale la regola più severa.",
+                "openGuardrails": "Apri i guardrail",
+                "count": "Impostati per questo agente: {count} tipi di lavoro su {total}",
+                "narrowed": "Ristretto qui. Il workspace consente {rung}.",
+                "setHere": "Impostato solo per questo agente",
+                "hold": "Limita a {rung}",
+                "goBack": "Torna all’impostazione del workspace",
+                "narrowOnly": "Qui puoi solo restringere. Per salire, modifica la scala del workspace. La modifica vale per ogni agente che non ha un livello proprio.",
+                "goBackFirst": "{agent} ha qui un livello proprio. Per farlo salire, torna prima all’impostazione del workspace.",
+                "revertTitle": "Togliere il livello di «{category}» per {agent}?",
+                "revertBack": "L’impostazione del workspace, {rung}, torna subito a valere per {agent}.",
+                "revertFree": "{agent} farà questo tipo di lavoro senza chiedertelo."
             }
         },
         "runsPage": {
@@ -7625,7 +7645,8 @@
                         "starting": "impostazione iniziale, non ancora applicata",
                         "available": "disponibile",
                         "notOffered": "non previsto per questo tipo di lavoro",
-                        "aboveLimit": "oltre il limite per questo tipo di lavoro"
+                        "aboveLimit": "oltre il limite per questo tipo di lavoro",
+                        "narrowOnly": "non disponibile qui, un agente si può solo restringere"
                     },
                     "statusNever": "Mai disponibile",
                     "statusStarting": "Non ancora applicato",

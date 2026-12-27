@@ -1971,7 +1971,8 @@
                 "mcpServers": "MCP 服务器",
                 "capabilities": "能力",
                 "computer": "计算机",
-                "inbox": "收件箱"
+                "inbox": "收件箱",
+                "safety": "安全"
             },
             "email": {
                 "policy": {
@@ -2699,6 +2700,25 @@
                 "title": "智能体模板",
                 "back": "智能体",
                 "description": "预先配置好的智能体，点击一下即可创建。点击“使用模板”会打开新建流程，内容已预先填好。"
+            },
+            "safetyTab": {
+                "title": "{agent} 可以自行做什么",
+                "subtitle": "此处只能收紧。如需让智能体做更多，请更改工作区阶梯。",
+                "openLadder": "打开工作区阶梯",
+                "startingNote": "在初始设置尚未强制执行的地方，{agent} 会像现在一样处理这类工作。在此选择级别，即可仅对 {agent} 生效。",
+                "heldNote": "在您的计算机上被停下的操作会在“我的决策”中等待，批准后即会运行。其他被停下的操作会记录在“设置 → 智能体安全”中，之后不会自动运行。",
+                "guardrails": "此智能体的提议也遵循其护栏。两者不一致时，以更严格的为准。",
+                "openGuardrails": "打开护栏",
+                "count": "已为此智能体设定：{total} 类工作中的 {count} 类",
+                "narrowed": "已在此收紧。工作区允许“{rung}”。",
+                "setHere": "仅为此智能体设定",
+                "hold": "限制为“{rung}”",
+                "goBack": "恢复工作区设置",
+                "narrowOnly": "此处只能收紧。如需提升级别，请更改工作区阶梯。更改会影响所有没有单独级别的智能体。",
+                "goBackFirst": "{agent} 在此有单独的级别。如需提升，请先恢复工作区设置。",
+                "revertTitle": "撤销 {agent} 的“{category}”级别？",
+                "revertBack": "工作区设置“{rung}”会立即重新适用于 {agent}。",
+                "revertFree": "{agent} 将直接处理这类工作，不会询问您。"
             }
         },
         "runsPage": {
@@ -7625,7 +7645,8 @@
                         "starting": "初始设置，尚未强制执行",
                         "available": "可选",
                         "notOffered": "不适用于这类工作",
-                        "aboveLimit": "超出这类工作的上限"
+                        "aboveLimit": "超出这类工作的上限",
+                        "narrowOnly": "此处不可用，智能体只能收紧"
                     },
                     "statusNever": "始终不可用",
                     "statusStarting": "尚未强制执行",

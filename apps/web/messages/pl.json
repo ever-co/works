@@ -1971,7 +1971,8 @@
                 "mcpServers": "Serwery MCP",
                 "capabilities": "Możliwości",
                 "computer": "Komputer",
-                "inbox": "Skrzynka odbiorcza"
+                "inbox": "Skrzynka odbiorcza",
+                "safety": "Bezpieczeństwo"
             },
             "email": {
                 "policy": {
@@ -2699,6 +2700,25 @@
                 "title": "Szablony agentów",
                 "back": "Agenci",
                 "description": "Gotowe wzorce agentów, które utworzysz jednym kliknięciem. Kliknij „Użyj szablonu”, aby otworzyć tworzenie nowego agenta z już wypełnioną treścią."
+            },
+            "safetyTab": {
+                "title": "Co {agent} może robić bez pytania",
+                "subtitle": "Tutaj można tylko ograniczać. Aby agent mógł więcej, zmień drabinę obszaru roboczego.",
+                "openLadder": "Otwórz drabinę obszaru roboczego",
+                "startingNote": "Tam, gdzie ustawienie początkowe nie jest jeszcze egzekwowane, {agent} wykonuje tę pracę tak jak dziś. Wybierz tutaj szczebel, aby obowiązywał tylko tego agenta.",
+                "heldNote": "Zatrzymana akcja na jednym z Twoich komputerów czeka w widoku Moje decyzje i wykonuje się, gdy ją zatwierdzisz. Każda inna zatrzymana akcja jest zapisana w Ustawienia → Bezpieczeństwo agentów i nie wykona się później sama.",
+                "guardrails": "Propozycje tego agenta podlegają też jego barierom ochronnym. Gdy się różnią, obowiązuje surowsza reguła.",
+                "openGuardrails": "Otwórz bariery ochronne",
+                "count": "Ustawione dla tego agenta: {count} z {total} rodzajów pracy",
+                "narrowed": "Ograniczone tutaj. Obszar roboczy pozwala na: {rung}.",
+                "setHere": "Ustawione tylko dla tego agenta",
+                "hold": "Ogranicz do: {rung}",
+                "goBack": "Wróć do ustawienia obszaru roboczego",
+                "narrowOnly": "Tutaj można tylko ograniczać. Aby podnieść szczebel, zmień drabinę obszaru roboczego. Zmieni się to dla każdego agenta bez własnego szczebla.",
+                "goBackFirst": "{agent} ma tutaj własny szczebel. Aby go podnieść, najpierw wróć do ustawienia obszaru roboczego.",
+                "revertTitle": "Cofnąć szczebel dla „{category}” (agent: {agent})?",
+                "revertBack": "Ustawienie obszaru roboczego ({rung}) od razu znów obowiązuje agenta {agent}.",
+                "revertFree": "{agent} będzie wykonywać tę pracę bez pytania Cię o zgodę."
             }
         },
         "runsPage": {
@@ -7625,7 +7645,8 @@
                         "starting": "ustawienie początkowe, jeszcze nieegzekwowane",
                         "available": "dostępny",
                         "notOffered": "niedostępny dla tego rodzaju pracy",
-                        "aboveLimit": "powyżej granicy dla tego rodzaju pracy"
+                        "aboveLimit": "powyżej granicy dla tego rodzaju pracy",
+                        "narrowOnly": "tutaj niedostępny, agenta można tylko ograniczyć"
                     },
                     "statusNever": "Nigdy nie jest dostępne",
                     "statusStarting": "Jeszcze nieegzekwowane",

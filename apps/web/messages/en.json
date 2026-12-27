@@ -2253,7 +2253,8 @@
                 "mcpServers": "MCP Servers",
                 "capabilities": "Capabilities",
                 "computer": "Computer",
-                "inbox": "Inbox"
+                "inbox": "Inbox",
+                "safety": "Safety"
             },
             "email": {
                 "policy": {
@@ -2943,6 +2944,25 @@
                 "title": "Agent templates",
                 "back": "Agents",
                 "description": "Pre-built Agent shapes you can spin up in a click. Click “Use template” to open the New flow with the body pre-filled."
+            },
+            "safetyTab": {
+                "title": "What {agent} can do on its own",
+                "subtitle": "You can only narrow here. To let an agent do more, change the workspace ladder.",
+                "openLadder": "Open the workspace ladder",
+                "startingNote": "Where a starting setting is not enforced yet, {agent} keeps doing that kind of work as it does today. Choose a rung here to hold only {agent} to it.",
+                "heldNote": "A stopped action on one of your computers waits in My Decisions and runs once you approve it. Any other stopped action is written down in Settings → Safety and does not run later by itself.",
+                "guardrails": "What this agent proposes also follows its guardrails. Where the two disagree, the stricter one wins.",
+                "openGuardrails": "Open the guardrails",
+                "count": "Set for this agent: {count} of {total} kinds of work",
+                "narrowed": "Narrowed here. The workspace allows {rung}.",
+                "setHere": "Set for this agent only",
+                "hold": "Hold to {rung}",
+                "goBack": "Back to the workspace setting",
+                "narrowOnly": "You can only narrow here. To move this up, change the workspace ladder. That changes it for every agent that has no rung of its own.",
+                "goBackFirst": "{agent} has a rung of its own here. To move it up, go back to the workspace setting first.",
+                "revertTitle": "Take back the rung of “{category}” for {agent}?",
+                "revertBack": "The workspace setting {rung} applies to {agent} again, at once.",
+                "revertFree": "{agent} will do this kind of work without asking you."
             }
         },
         "runsPage": {
@@ -8196,7 +8216,8 @@
                         "starting": "starting setting, not enforced yet",
                         "available": "available",
                         "notOffered": "not offered for this kind of work",
-                        "aboveLimit": "above the limit for this kind of work"
+                        "aboveLimit": "above the limit for this kind of work",
+                        "narrowOnly": "not available here, an agent can only be narrowed"
                     },
                     "statusNever": "Never available",
                     "statusStarting": "Not enforced yet",

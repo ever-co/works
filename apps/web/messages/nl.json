@@ -1971,7 +1971,8 @@
                 "mcpServers": "MCP-servers",
                 "capabilities": "Mogelijkheden",
                 "computer": "Computer",
-                "inbox": "Inbox"
+                "inbox": "Inbox",
+                "safety": "Veiligheid"
             },
             "email": {
                 "policy": {
@@ -2699,6 +2700,25 @@
                 "title": "Agentsjablonen",
                 "back": "Agenten",
                 "description": "Kant-en-klare agenten die je met één klik opzet. Klik op ‘Gebruik sjabloon’ om het aanmaken van een nieuwe agent te openen met de inhoud al ingevuld."
+            },
+            "safetyTab": {
+                "title": "Wat {agent} zelf mag doen",
+                "subtitle": "Hier kun je alleen beperken. Mag een agent meer doen, wijzig dan de ladder van de werkruimte.",
+                "openLadder": "Ladder van de werkruimte openen",
+                "startingNote": "Waar een startinstelling nog niet wordt afgedwongen, doet {agent} dat soort werk zoals nu. Kies hier een trede om die alleen voor {agent} te laten gelden.",
+                "heldNote": "Een gestopte actie op een van je computers wacht in Mijn beslissingen en wordt uitgevoerd zodra je haar goedkeurt. Elke andere gestopte actie staat in Instellingen → Veiligheid en wordt later niet vanzelf uitgevoerd.",
+                "guardrails": "Wat deze agent voorstelt volgt ook zijn vangrails. Spreken ze elkaar tegen, dan geldt de strengste regel.",
+                "openGuardrails": "Vangrails openen",
+                "count": "Ingesteld voor deze agent: {count} van {total} soorten werk",
+                "narrowed": "Hier beperkt. De werkruimte staat {rung} toe.",
+                "setHere": "Alleen voor deze agent ingesteld",
+                "hold": "Beperken tot {rung}",
+                "goBack": "Terug naar de instelling van de werkruimte",
+                "narrowOnly": "Hier kun je alleen beperken. Wijzig de ladder van de werkruimte om dit hoger te zetten. Dat geldt dan voor elke agent zonder eigen trede.",
+                "goBackFirst": "{agent} heeft hier een eigen trede. Ga eerst terug naar de instelling van de werkruimte om die hoger te zetten.",
+                "revertTitle": "De trede van ‘{category}’ voor {agent} intrekken?",
+                "revertBack": "De instelling van de werkruimte, {rung}, geldt meteen weer voor {agent}.",
+                "revertFree": "{agent} doet dit soort werk dan zonder het je te vragen."
             }
         },
         "runsPage": {
@@ -7625,7 +7645,8 @@
                         "starting": "startinstelling, nog niet afgedwongen",
                         "available": "beschikbaar",
                         "notOffered": "niet aangeboden voor dit soort werk",
-                        "aboveLimit": "boven de grens voor dit soort werk"
+                        "aboveLimit": "boven de grens voor dit soort werk",
+                        "narrowOnly": "hier niet beschikbaar, een agent kun je alleen beperken"
                     },
                     "statusNever": "Nooit beschikbaar",
                     "statusStarting": "Nog niet afgedwongen",

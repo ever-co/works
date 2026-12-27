@@ -1971,7 +1971,8 @@
                 "mcpServers": "Servidores MCP",
                 "capabilities": "Capacidades",
                 "computer": "Computador",
-                "inbox": "Caixa de entrada"
+                "inbox": "Caixa de entrada",
+                "safety": "Segurança"
             },
             "email": {
                 "policy": {
@@ -2699,6 +2700,25 @@
                 "title": "Modelos de agentes",
                 "back": "Agentes",
                 "description": "Agentes pré-configurados que você cria com um clique. Clique em “Usar modelo” para abrir a criação de um novo agente com o conteúdo já preenchido."
+            },
+            "safetyTab": {
+                "title": "O que {agent} pode fazer sem ajuda",
+                "subtitle": "Aqui você só pode restringir. Para um agente poder fazer mais, altere a escada do espaço de trabalho.",
+                "openLadder": "Abrir a escada do espaço de trabalho",
+                "startingNote": "Onde uma configuração inicial ainda não é aplicada, {agent} continua fazendo esse tipo de trabalho como hoje. Escolha um nível aqui para aplicá-lo só a {agent}.",
+                "heldNote": "Uma ação parada em um dos seus computadores espera em Minhas decisões e é executada quando você a aprova. Qualquer outra ação parada fica registrada em Configurações → Segurança dos agentes e não é executada depois por conta própria.",
+                "guardrails": "O que este agente propõe também segue as salvaguardas dele. Se houver divergência, vale a regra mais rígida.",
+                "openGuardrails": "Abrir as salvaguardas",
+                "count": "Definido para este agente: {count} de {total} tipos de trabalho",
+                "narrowed": "Restrito aqui. O espaço de trabalho permite {rung}.",
+                "setHere": "Definido só para este agente",
+                "hold": "Limitar a {rung}",
+                "goBack": "Voltar à configuração do espaço de trabalho",
+                "narrowOnly": "Aqui você só pode restringir. Para subir, altere a escada do espaço de trabalho. Isso muda para todos os agentes sem um nível próprio.",
+                "goBackFirst": "{agent} tem um nível próprio aqui. Para subir, volte primeiro à configuração do espaço de trabalho.",
+                "revertTitle": "Retirar o nível de “{category}” para {agent}?",
+                "revertBack": "A configuração do espaço de trabalho, {rung}, volta a valer para {agent} na hora.",
+                "revertFree": "{agent} fará esse tipo de trabalho sem perguntar a você."
             }
         },
         "runsPage": {
@@ -7625,7 +7645,8 @@
                         "starting": "configuração inicial, ainda não aplicada",
                         "available": "disponível",
                         "notOffered": "não oferecido para esse tipo de trabalho",
-                        "aboveLimit": "acima do limite para esse tipo de trabalho"
+                        "aboveLimit": "acima do limite para esse tipo de trabalho",
+                        "narrowOnly": "não disponível aqui, um agente só pode ser restringido"
                     },
                     "statusNever": "Nunca disponível",
                     "statusStarting": "Ainda não aplicado",

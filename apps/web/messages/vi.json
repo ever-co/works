@@ -1971,7 +1971,8 @@
                 "mcpServers": "Máy chủ MCP",
                 "capabilities": "Khả năng",
                 "computer": "Máy tính",
-                "inbox": "Hộp thư đến"
+                "inbox": "Hộp thư đến",
+                "safety": "An toàn"
             },
             "email": {
                 "policy": {
@@ -2699,6 +2700,25 @@
                 "title": "Mẫu Agent",
                 "back": "Agent",
                 "description": "Các Agent dựng sẵn mà bạn có thể tạo chỉ với một cú nhấp. Nhấp vào “Sử dụng mẫu” để mở quy trình tạo mới với nội dung đã được điền sẵn."
+            },
+            "safetyTab": {
+                "title": "Những gì {agent} được tự làm",
+                "subtitle": "Ở đây bạn chỉ có thể thu hẹp. Để Agent làm được nhiều hơn, hãy thay đổi thang của không gian làm việc.",
+                "openLadder": "Mở thang của không gian làm việc",
+                "startingNote": "Khi cài đặt ban đầu chưa được áp dụng, {agent} vẫn làm loại việc đó như hiện nay. Hãy chọn một bậc ở đây để chỉ áp dụng cho {agent}.",
+                "heldNote": "Hành động bị dừng trên một máy tính của bạn sẽ chờ trong Quyết định của tôi và chạy khi bạn phê duyệt. Mọi hành động bị dừng khác được ghi lại trong Cài đặt → An toàn và không tự chạy về sau.",
+                "guardrails": "Những gì Agent này đề xuất cũng tuân theo rào chắn an toàn của nó. Khi hai bên khác nhau, quy tắc chặt hơn được áp dụng.",
+                "openGuardrails": "Mở rào chắn an toàn",
+                "count": "Đã đặt cho Agent này: {count} trên {total} loại việc",
+                "narrowed": "Đã thu hẹp ở đây. Không gian làm việc cho phép {rung}.",
+                "setHere": "Chỉ đặt cho Agent này",
+                "hold": "Giới hạn ở {rung}",
+                "goBack": "Trở lại cài đặt của không gian làm việc",
+                "narrowOnly": "Ở đây bạn chỉ có thể thu hẹp. Để lên bậc, hãy thay đổi thang của không gian làm việc. Thay đổi đó áp dụng cho mọi Agent không có bậc riêng.",
+                "goBackFirst": "{agent} có bậc riêng ở đây. Để lên bậc, trước hết hãy trở lại cài đặt của không gian làm việc.",
+                "revertTitle": "Bỏ bậc của “{category}” cho {agent}?",
+                "revertBack": "Cài đặt của không gian làm việc, {rung}, lại áp dụng cho {agent} ngay lập tức.",
+                "revertFree": "{agent} sẽ làm loại việc này mà không hỏi bạn."
             }
         },
         "runsPage": {
@@ -7625,7 +7645,8 @@
                         "starting": "cài đặt ban đầu, chưa được áp dụng",
                         "available": "có thể chọn",
                         "notOffered": "không có cho loại việc này",
-                        "aboveLimit": "vượt giới hạn cho loại việc này"
+                        "aboveLimit": "vượt giới hạn cho loại việc này",
+                        "narrowOnly": "không có ở đây, Agent chỉ có thể được thu hẹp"
                     },
                     "statusNever": "Không bao giờ có",
                     "statusStarting": "Chưa được áp dụng",
