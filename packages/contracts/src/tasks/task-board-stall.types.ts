@@ -28,6 +28,12 @@ export const TASK_BOARD_MAX_STALL_AFTER_DAYS = 30;
 /** Run statuses after which nothing is running for a Task. */
 export const TASK_RUN_FINISHED_STATUSES = ['completed', 'failed', 'cancelled'] as const;
 
+/**
+ * When the stall sweep runs: four times a day, off the full hour. The API's own timer uses
+ * this value; the Trigger.dev task repeats it as a literal, and its spec keeps the two equal.
+ */
+export const TASK_STALL_SWEEP_CRON = '17 */6 * * *';
+
 const DAY_MS = 86_400_000;
 
 /** Clamp a configured threshold into 1..30; anything unusable is the default of 2. */
@@ -39,6 +45,12 @@ export function clampTaskBoardStallAfterDays(value: number | null | undefined): 
 /** The instant before which an untouched `in_progress` Task counts as stalled. */
 export function taskBoardStallCutoff(now: Date, days: number): Date {
 	return new Date(now.getTime() - clampTaskBoardStallAfterDays(days) * DAY_MS);
+}
+
+/** Whole days since the last change of a Task, for "No movement for 3 days". Never negative. */
+export function taskIdleDays(updatedAt: Date | string, now: Date): number {
+	const idleMs = now.getTime() - timeOf(updatedAt);
+	return Math.max(0, Math.floor(idleMs / DAY_MS));
 }
 
 export interface TaskStallInput {
