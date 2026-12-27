@@ -4,7 +4,12 @@ import { OAuthProvider } from '@/lib/api/enums';
 
 const address = vi.hoisted(() => ({ search: '' }));
 
-vi.mock('@/app/actions/auth', () => ({}));
+vi.mock('@/app/actions/auth', () => ({
+    connectProvider: vi.fn(),
+    issueMagicLink: vi.fn(),
+    login: vi.fn(),
+    register: vi.fn(),
+}));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(address.search),
