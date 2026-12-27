@@ -9116,6 +9116,13 @@
                         "titlePlaceholder": "Enter the title of the article"
                     }
                 },
+                "price": {
+                    "label": "Price (Optional)",
+                    "placeholder": "$24.00",
+                    "help": "Shown as you write it, for example $24.00. “Price on request” works too. Up to 40 characters.",
+                    "edit": "Edit price",
+                    "editDescription": "The store shows this price on the product. Leave it empty to take the price away."
+                },
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",
                 "editTags": "Edit tags",

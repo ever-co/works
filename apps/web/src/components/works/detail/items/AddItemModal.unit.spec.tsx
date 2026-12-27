@@ -59,6 +59,9 @@ vi.mock('./AddItemForm', () => ({
             >
                 add a tag and the mark
             </button>
+            <button type="button" onClick={() => setFormData({ ...formData, price: ' $24.00 ' })}>
+                enter a price
+            </button>
             <input
                 aria-label="name"
                 value={formData.name}
@@ -175,6 +178,11 @@ describe('AddItemModal', () => {
 
         expect(item.tags).toEqual(['maps']);
         expect(item.featured).toBe(true);
+    });
+
+    it('sends the price of a product, and none when the field is empty', async () => {
+        expect((await itemSentFor('Mug', 'enter a price')).price).toBe('$24.00');
+        expect((await itemSentFor('Plate')).price).toBeUndefined();
     });
 
     it('makes the slug from the name', async () => {

@@ -27,6 +27,7 @@ import { SourceValidationSettingsCard } from './SourceValidationSettingsCard';
 import { ItemsEmptyState } from './ItemsEmptyState';
 import { ItemsLoadFailed } from './ItemsLoadFailed';
 import { checkScreenshotAvailability, loadItemsForList } from '@/app/actions/dashboard/items';
+import { getWorkCapabilities } from '@ever-works/contracts';
 import { ItemsProvider } from './ItemsContext';
 import { siteEntryOf } from './site-entry';
 import type { ProviderOption } from '@/lib/api/types-only';
@@ -43,6 +44,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
     const permissions = useWorkPermissions();
     const { work } = useWorkDetail();
     const entry = siteEntryOf(work.kind);
+    const hasPrice = getWorkCapabilities(work.kind).items.hasPrice === true;
     const addLabel = entry === null ? t('addItem') : t(`addEntry.${entry}.submit`);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<TabType>('items');
@@ -170,6 +172,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             screenshotAvailable,
             screenshotProviders,
             activeScreenshotProvider,
+            hasPrice,
         }),
         [
             activeScreenshotProvider,
@@ -178,6 +181,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             work.website,
             screenshotAvailable,
             screenshotProviders,
+            hasPrice,
         ],
     );
 

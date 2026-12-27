@@ -10,6 +10,8 @@ interface ItemsContextType {
     screenshotAvailable: boolean;
     screenshotProviders: ProviderOption[];
     activeScreenshotProvider?: ProviderOption | null;
+    /** The items are the products of a store, each with a price. */
+    hasPrice?: boolean;
 }
 
 const ItemsContext = createContext<ItemsContextType>({

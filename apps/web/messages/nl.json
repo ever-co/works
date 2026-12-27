@@ -8619,6 +8619,13 @@
                         "titlePlaceholder": "Voer de titel van het artikel in"
                     }
                 },
+                "price": {
+                    "label": "Prijs (optioneel)",
+                    "placeholder": "$24.00",
+                    "help": "Wordt getoond zoals je hem schrijft, bijvoorbeeld $24.00. ‘Price on request’ kan ook. Maximaal 40 tekens.",
+                    "edit": "Prijs bewerken",
+                    "editDescription": "De winkel toont deze prijs bij het product. Laat het veld leeg om de prijs te verwijderen."
+                },
                 "editDisplay": "Weergave bewerken",
                 "editDisplayDescription": "Schakel uitgelichte status in/uit en stel weergavevolgorde in.",
                 "editTags": "Tags bewerken",
