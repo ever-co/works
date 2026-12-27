@@ -14,6 +14,7 @@ import type {
     ItemHealthStatus,
     ItemSourceValidation,
 } from '@ever-works/contracts';
+import type { GitCommitter } from '@ever-works/plugin';
 import { Work } from '@src/entities/work.entity';
 import { User } from '@src/entities/user.entity';
 import { WorkOwnershipService } from './work-ownership.service';
@@ -21,6 +22,8 @@ import { GitFacadeService } from '../facades/git.facade';
 import { AiFacadeService } from '../facades/ai.facade';
 import { ContentExtractorFacadeService } from '../facades/content-extractor.facade';
 import { DataRepository } from '../generators/data-generator/data-repository';
+import { commitAndPushChange } from '../utils/git-push.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import type { CheckItemHealthResponseDto } from '../items-generator/dto';
 import { CACHE_MANAGER, type Cache } from '../cache';
 import { assertNotRepositoryWork } from '../works/repository-work-guard';
@@ -41,6 +44,13 @@ type CheckLinksFn = (
         retry?: { limit?: number };
     },
 ) => Promise<Record<string, CheckLinkResult>>;
+
+/** What the check of one item found, to be written onto it. */
+type ItemCheck = {
+    item: ItemData;
+    health: ItemData['health'];
+    source_validation: ItemData['source_validation'];
+};
 
 type WorkHealthCheckResult = {
     checkedCount: number;
@@ -87,6 +97,16 @@ Rules:
 const MANUAL_ACCURACY_CACHE_MINUTES = 60;
 const SCHEDULE_RECHECK_CACHE_MINUTES = 24 * 60;
 const MANUAL_RESPONSE_CACHE_MINUTES = 5;
+
+/**
+ * No check could be written onto its item any more, since each was moved or removed meanwhile:
+ * nothing is saved, and the items are answered as the checks found them.
+ */
+class NothingToSaveError extends Error {
+    constructor(readonly checkedItems: ItemData[]) {
+        super('No item check is left to save');
+    }
+}
 
 @Injectable()
 export class ItemHealthService {
@@ -168,26 +188,16 @@ export class ItemHealthService {
         user: User,
         options: { trigger: HealthCheckTrigger; itemSlugs?: string[] },
     ): Promise<WorkHealthCheckResult> {
-        const workOwner = work.user as User;
         const committer = work.resolveCommitter(user);
-        const repo = work.getDataRepo();
-        const owner = work.getRepoOwner();
 
-        const dest = await this.gitFacade.cloneOrPull(
-            {
-                owner,
-                repo,
-                committer,
-            },
-            {
-                userId: workOwner.id,
-                providerId: work.gitProvider,
-                workId: work.id,
-            },
-        );
-
-        const data = await DataRepository.create(dest);
-        const allItems = await data.getItems();
+        // The items are read in the Work's turn on the shared copy of its data repository, and the
+        // results written in another turn: the links and sources are checked in between, which can
+        // take minutes, without holding up the Work's item calls.
+        const allItems = await inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const dest = await this.pullDataCheckout(work, committer);
+            const data = await DataRepository.create(dest);
+            return data.getItems();
+        });
 
         const itemsToCheck = allItems
             .filter((item): item is ItemData => Boolean(item))
@@ -239,7 +249,7 @@ export class ItemHealthService {
         });
 
         let changedCount = 0;
-        const checkedItems: ItemData[] = [];
+        const checks: ItemCheck[] = [];
 
         for (const item of itemsToCheck) {
             const result = results[item.source_url];
@@ -252,49 +262,128 @@ export class ItemHealthService {
                 user,
             );
 
-            const updatedItem = await data.updateItem(item.slug!, {
+            checks.push({
+                item,
                 health: nextHealth,
                 source_validation: nextSourceValidation,
             });
-
-            if (updatedItem) {
-                checkedItems.push(updatedItem);
-            } else {
-                checkedItems.push({
-                    ...item,
-                    health: nextHealth,
-                    source_validation: nextSourceValidation,
-                });
-            }
 
             if (!this.areHealthStatesEqual(item.health, nextHealth)) {
                 changedCount += 1;
             }
         }
 
-        if (checkedItems.length > 0) {
-            await this.gitFacade.addAll(work.gitProvider, data.dir);
-            await this.gitFacade.commit(
-                work.gitProvider,
-                data.dir,
-                this.buildCommitMessage(options.trigger, checkedItems.length),
-                committer,
-            );
-            await this.gitFacade.push(
-                { dir: dest },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            );
-        }
+        const checkedItems = await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.saveItemChecks(work, committer, options.trigger, checks),
+        );
 
         return {
             checkedCount: checkedItems.length,
             changedCount,
             items: checkedItems,
         };
+    }
+
+    /** Pull the shared copy of the Work's data repository, with its owner's credentials. */
+    private pullDataCheckout(work: Work, committer: GitCommitter): Promise<string> {
+        return this.gitFacade.cloneOrPull(
+            { owner: work.getRepoOwner(), repo: work.getDataRepo(), committer },
+            this.gitOptionsOf(work),
+        );
+    }
+
+    private gitOptionsOf(work: Work) {
+        const workOwner = work.user as User;
+        return {
+            userId: workOwner.id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        };
+    }
+
+    /**
+     * Write the checks onto the items of the shared copy, commit and push them. A push refused
+     * because somebody pushed first is taken back for the checked items only, pulled, and the checks
+     * are written again onto the items as the pull left them before the second push.
+     */
+    private async saveItemChecks(
+        work: Work,
+        committer: GitCommitter,
+        trigger: HealthCheckTrigger,
+        checks: ItemCheck[],
+    ): Promise<ItemData[]> {
+        const dest = await this.pullDataCheckout(work, committer);
+        try {
+            return await commitAndPushChange(this.gitFacade, {
+                provider: work.gitProvider,
+                owner: work.getRepoOwner(),
+                repo: work.getDataRepo(),
+                dir: dest,
+                committer,
+                gitOptions: this.gitOptionsOf(work),
+                writeAndStage: (touched) =>
+                    this.writeItemChecks(work.gitProvider, dest, checks, touched),
+                commitMessage: (written) => this.buildCommitMessage(trigger, written.length),
+            });
+        } catch (error) {
+            if (error instanceof NothingToSaveError) {
+                return error.checkedItems;
+            }
+            throw error;
+        }
+    }
+
+    /** Write each check onto its item as the checkout holds it, and stage those items only. */
+    private async writeItemChecks(
+        provider: string,
+        dest: string,
+        checks: ItemCheck[],
+        touched: string[],
+    ): Promise<ItemData[]> {
+        const data = await DataRepository.create(dest);
+        const checkedItems: ItemData[] = [];
+        for (const check of checks) {
+            checkedItems.push(await this.writeItemCheck(data, check, touched));
+        }
+        const wroteNothing = touched.length === 0;
+        if (wroteNothing) {
+            throw new NothingToSaveError(checkedItems);
+        }
+        await this.gitFacade.addAll(provider, data.dir, { paths: touched });
+        return checkedItems;
+    }
+
+    /**
+     * Write one check onto its item, unless somebody gave the item another source meanwhile: the
+     * result was for the old address, so the item is answered as the checkout holds it. An item
+     * removed meanwhile is answered with its result and nothing is written for it.
+     */
+    private async writeItemCheck(
+        data: DataRepository,
+        check: ItemCheck,
+        touched: string[],
+    ): Promise<ItemData> {
+        const slug = check.item.slug!;
+        const checked: ItemData = {
+            ...check.item,
+            health: check.health,
+            source_validation: check.source_validation,
+        };
+        const current = await data.getItem(slug).catch(() => null);
+        if (current === null) {
+            return checked;
+        }
+        const sourceMoved = current.source_url !== check.item.source_url;
+        if (sourceMoved) {
+            return current;
+        }
+
+        touched.push(data.getItemFolder(slug));
+        const updatedItem = await data.updateItem(slug, {
+            health: check.health,
+            source_validation: check.source_validation,
+        });
+        return updatedItem ?? checked;
     }
 
     private buildItemHealth(
