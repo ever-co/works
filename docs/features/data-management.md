@@ -194,6 +194,8 @@ Once conflicts are resolved, the import creates/updates:
 3. **Repository data** — clones the data repo, writes items, categories, tags, collections, comparisons, site config, and markdown templates, then commits and pushes
 4. **User plugins** — upserts plugin configurations
 
+A new Work is created only under a slug that can name its repositories: letters, digits, dots, hyphens and underscores, other than `.` and `..` alone. A Work whose slug is empty or has spaces, slashes or other signs is left out, the warnings name it, and the rest of the file is imported. Change its slug in the file, then import the file again. An existing Work that the file overwrites keeps its slug.
+
 ### Agents, Skills and Tasks
 
 Importing an export, or pulling a GitHub Sync repository, also restores the Agents, Skills and Tasks it contains, after your Works:
