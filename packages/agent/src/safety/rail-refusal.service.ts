@@ -96,7 +96,11 @@ export class RailRefusalService {
         const to = filter.to ?? new Date();
 
         const window = from
-            ? await this.repository.findInWindow(filter.userId, from, to)
+            ? await this.repository.findInWindow(filter.userId, from, to, {
+                  railId: filter.railId,
+                  category: filter.category,
+                  agentId: filter.agentId,
+              })
             : (await this.repository.list({ ...filter, limit: 500 })).rows;
 
         const grouped = groupByCollapseKey(window);

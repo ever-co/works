@@ -201,6 +201,27 @@ describe('RailRefusalService.list', () => {
         expect(page.items).toHaveLength(RAIL_REFUSAL_COLLAPSE_THRESHOLD);
     });
 
+    it('groups and counts only what the chosen rail, category and agent match', async () => {
+        const { service, repository } = makeService();
+        const from = new Date('2026-09-01');
+        const to = new Date('2026-09-30');
+
+        await service.list({
+            userId: 'user-1',
+            railId: 'caps',
+            category: 'spend.metered',
+            agentId: 'agent-7',
+            from,
+            to,
+        });
+
+        expect(repository.findInWindow).toHaveBeenCalledWith('user-1', from, to, {
+            railId: 'caps',
+            category: 'spend.metered',
+            agentId: 'agent-7',
+        });
+    });
+
     it('reports a cursor only when there is another page', async () => {
         const { service } = makeService({
             findInWindow: jest.fn().mockResolvedValue([refusalRow()]),

@@ -28,11 +28,15 @@ export interface RecordRailRefusalInput {
     collapseKey: string;
 }
 
-export interface ListRailRefusalsFilter {
-    userId: string;
+/** Which refusals to look at, inside one owner's log. */
+export interface RailRefusalMatch {
     railId?: SafetyRailId | null;
     category?: ActionCategory | null;
     agentId?: string | null;
+}
+
+export interface ListRailRefusalsFilter extends RailRefusalMatch {
+    userId: string;
     from?: Date | null;
     to?: Date | null;
     limit?: number;
@@ -105,9 +109,14 @@ export class RailRefusalRepository {
     }
 
     /** Every row in a window, for the counts and the collapse grouping. */
-    async findInWindow(userId: string, from: Date, to: Date): Promise<RailRefusal[]> {
+    async findInWindow(
+        userId: string,
+        from: Date,
+        to: Date,
+        match: RailRefusalMatch = {},
+    ): Promise<RailRefusal[]> {
         return this.refusals.find({
-            where: { userId, createdAt: Between(from, to) },
+            where: this.buildWhere({ ...match, userId, from, to }),
             order: { createdAt: 'DESC', id: 'DESC' },
         });
     }
