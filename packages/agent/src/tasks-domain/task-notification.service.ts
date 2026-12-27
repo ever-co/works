@@ -11,6 +11,8 @@ export type TaskNotificationEvent =
     | 'task_assigned'
     | 'task_mentioned'
     | 'task_status_changed'
+    // Spec 5.5 — a Task in review waits for this person's approval.
+    | 'task_approval_requested'
     | 'task_blocked'
     | 'task_due_soon'
     | 'task_recurrence_fired'
@@ -37,11 +39,15 @@ const TYPE_BY_EVENT: Record<TaskNotificationEvent, NotificationType> = {
     task_assigned: NotificationType.INFO,
     task_mentioned: NotificationType.INFO,
     task_status_changed: NotificationType.INFO,
+    task_approval_requested: NotificationType.WARNING,
     task_blocked: NotificationType.WARNING,
     task_due_soon: NotificationType.WARNING,
     task_recurrence_fired: NotificationType.INFO,
     task_run_no_agent: NotificationType.WARNING,
 };
+
+/** Notices that ask something of the people named, so the Task's watchers don't get them. */
+const PERSONAL_EVENTS: ReadonlySet<TaskNotificationEvent> = new Set(['task_approval_requested']);
 
 /**
  * Tasks feature — Phase 18.4.
@@ -93,11 +99,8 @@ export class TaskNotificationService {
         recipientUserIds: string[] = [],
     ): Promise<{ sent: number; recipients: number }> {
         if (!this.notifications) return { sent: 0, recipients: 0 };
-        const watchers = await this.watchers.findByTaskId(context.taskId).catch(() => []);
-        const uniqueRecipients = new Set<string>([
-            ...recipientUserIds,
-            ...watchers.map((w) => w.userId),
-        ]);
+        const watcherUserIds = await this.watcherUserIdsFor(event, context.taskId);
+        const uniqueRecipients = new Set<string>([...recipientUserIds, ...watcherUserIds]);
         if (uniqueRecipients.size === 0) return { sent: 0, recipients: 0 };
 
         const message = this.formatMessage(event, context);
@@ -170,6 +173,15 @@ export class TaskNotificationService {
         return { sent, recipients: uniqueRecipients.size };
     }
 
+    private async watcherUserIdsFor(
+        event: TaskNotificationEvent,
+        taskId: string,
+    ): Promise<string[]> {
+        if (PERSONAL_EVENTS.has(event)) return [];
+        const watchers = await this.watchers.findByTaskId(taskId).catch(() => []);
+        return watchers.map((watcher) => watcher.userId);
+    }
+
     private formatTitle(event: TaskNotificationEvent, ctx: TaskNotificationContext): string {
         switch (event) {
             case 'task_assigned':
@@ -178,6 +190,8 @@ export class TaskNotificationService {
                 return `Mentioned in ${ctx.taskSlug}`;
             case 'task_status_changed':
                 return `${ctx.taskSlug} → ${ctx.toStatus ?? 'updated'}`;
+            case 'task_approval_requested':
+                return `${ctx.taskSlug} waits for your approval`;
             case 'task_blocked':
                 return `${ctx.taskSlug} blocked`;
             case 'task_due_soon':
@@ -202,6 +216,8 @@ export class TaskNotificationService {
                 return `${actor} mentioned you in "${ctx.taskTitle}".`;
             case 'task_status_changed':
                 return `${actor} moved "${ctx.taskTitle}" from ${ctx.fromStatus ?? '?'} to ${ctx.toStatus ?? '?'}.`;
+            case 'task_approval_requested':
+                return `"${ctx.taskTitle}" is in review and waits for you to approve or reject it.`;
             case 'task_blocked':
                 return `"${ctx.taskTitle}" is blocked.`;
             case 'task_due_soon':

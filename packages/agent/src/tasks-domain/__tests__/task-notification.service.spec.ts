@@ -40,6 +40,28 @@ describe('TaskNotificationService', () => {
         );
     });
 
+    it('asks only the approvers for their approval, never the watchers', async () => {
+        watchers.findByTaskId.mockResolvedValue([{ userId: 'u-watcher' }]);
+
+        const sent = await svc.emit(
+            'task_approval_requested',
+            { taskId: 't1', taskSlug: 'T-1', taskTitle: 'Price list' },
+            ['u-approver'],
+        );
+
+        expect(sent).toBe(1);
+        expect(notifications.create).toHaveBeenCalledTimes(1);
+        expect(notifications.create).toHaveBeenCalledWith(
+            expect.objectContaining({
+                userId: 'u-approver',
+                type: NotificationType.WARNING,
+                title: 'T-1 waits for your approval',
+                message: '"Price list" is in review and waits for you to approve or reject it.',
+                actionUrl: '/tasks/t1',
+            }),
+        );
+    });
+
     it('unions watchers + explicit recipients and dedupes', async () => {
         watchers.findByTaskId.mockResolvedValueOnce([
             { userId: 'u-watcher' },
