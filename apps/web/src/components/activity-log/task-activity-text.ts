@@ -35,6 +35,10 @@ type PlainPhraseKey =
     | 'assigneeRemoved'
     | 'blockerAdded'
     | 'blockerRemoved'
+    | 'reviewerRemoved'
+    | 'approverRemoved'
+    | 'approved'
+    | 'rejected'
     | 'instanceCreated'
     | 'commented';
 
@@ -65,6 +69,10 @@ const PLAIN_KINDS: Record<string, PlainKind> = {
     task_assignee_removed: { key: 'assigneeRemoved', details: ['assigneeId'] },
     task_blocker_added: { key: 'blockerAdded', details: ['blockedByTaskId'] },
     task_blocker_removed: { key: 'blockerRemoved', details: ['blockId', 'blockedByTaskId'] },
+    task_reviewer_removed: { key: 'reviewerRemoved', details: ['reviewerType', 'reviewerId'] },
+    task_approver_removed: { key: 'approverRemoved', details: ['approverType', 'approverId'] },
+    task_approved: { key: 'approved', details: [] },
+    task_rejected: { key: 'rejected', details: [] },
     task_commented: { key: 'commented', details: ['messageId', 'mentions'] },
 };
 

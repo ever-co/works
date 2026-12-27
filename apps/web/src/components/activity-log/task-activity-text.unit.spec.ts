@@ -51,6 +51,18 @@ describe('Task activity rows', () => {
             taskActivityPhrase(taskRow('task_blocker_removed', { blockedByTaskId: 't2' })),
         ).toEqual({ key: 'blockerRemoved' });
         expect(
+            taskActivityPhrase(
+                taskRow('task_reviewer_removed', { reviewerType: 'user', reviewerId: 'u2' }),
+            ),
+        ).toEqual({ key: 'reviewerRemoved' });
+        expect(
+            taskActivityPhrase(
+                taskRow('task_approver_removed', { approverType: 'user', approverId: 'u2' }),
+            ),
+        ).toEqual({ key: 'approverRemoved' });
+        expect(taskActivityPhrase(taskRow('task_approved'))).toEqual({ key: 'approved' });
+        expect(taskActivityPhrase(taskRow('task_rejected'))).toEqual({ key: 'rejected' });
+        expect(
             taskActivityPhrase(taskRow('task_commented', { messageId: 'm1', mentions: [] })),
         ).toEqual({ key: 'commented' });
     });
