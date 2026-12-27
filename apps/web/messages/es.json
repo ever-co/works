@@ -2128,7 +2128,9 @@
                 "teamLabel": "Equipo",
                 "teamNone": "Sin equipo",
                 "reportsToLabel": "Reporta a",
-                "reportsToNone": "Sin responsable"
+                "reportsToNone": "Sin responsable",
+                "freeSeats": "{count, plural, one {# asiento libre} other {# asientos libres}} en tu plan. Este Agente ocupará uno.",
+                "noFreeSeats": "Todos los asientos de tu plan están en uso. Añade asientos en <billing>Facturación</billing> o libera uno quitando a un miembro o archivando un Agente. Si otra persona paga el plan, pídele que añada asientos."
             },
             "orDivider": "O",
             "createManually": "Crear Agente Manualmente",
@@ -3761,7 +3763,9 @@
                     "save": "Guardar",
                     "saving": "Guardando…",
                     "savedNote": "Guardado",
-                    "saveFailed": "No se pudo guardar"
+                    "saveFailed": "No se pudo guardar",
+                    "commandInvalid": "Este comando solo puede tener las letras de la a a la z, números y guiones. Empieza por una letra o un número.",
+                    "commandTaken": "Otra de tus habilidades ya usa {command}. Elige otro comando."
                 },
                 "files": {
                     "title": "Archivos",
@@ -3829,6 +3833,7 @@
                 "create": "Crear habilidad",
                 "creating": "Creando...",
                 "titleRequired": "El título es obligatorio.",
+                "titleTaken": "Ya existe una habilidad con este título. Elige otro título.",
                 "parentRequired": "Elige un elemento padre para este alcance.",
                 "createFailed": "No se pudo crear la habilidad",
                 "invocationLabel": "Slug de invocación (opcional)",
@@ -10674,7 +10679,7 @@
                     "descriptionLabel": "Descripción (opcional)",
                     "tagsLabel": "Etiquetas",
                     "tagsPlaceholder": "Escribe para buscar o añadir una etiqueta, Enter para confirmar",
-                    "tagsFetchFailed": "No se pudieron cargar las etiquetas existentes ({error}). Aún puedes escribir etiquetas nuevas.",
+                    "tagsFetchFailed": "No se pudieron cargar las etiquetas existentes. Aún puedes escribir etiquetas nuevas.",
                     "titleLabel": "Título",
                     "removeTag": "Quitar la etiqueta {tag}",
                     "cancel": "Cancelar",
@@ -10735,7 +10740,7 @@
                     "hint": "Escribe al menos {min} caracteres para buscar.",
                     "loading": "Buscando…",
                     "empty": "Ningún documento coincide con «{query}».",
-                    "error": "La búsqueda falló ({error})."
+                    "error": "La búsqueda falló."
                 },
                 "wikilink": {
                     "hint": "Escribe para buscar un documento de la base de conocimiento…",
@@ -11014,7 +11019,7 @@
                         "placeholder": "Aún no hay commits para este documento.",
                         "placeholderDescription": "El proceso en segundo plano de réplica en Git completará esta lista tras la próxima edición. Si esto persiste, puede que el endpoint del backend aún se esté desplegando: el seguimiento está en EW-732.",
                         "restore": "Restaurar",
-                        "restoreQuestion": "¿Reemplazar el texto actual por esta versión? El texto que aún no esté en esta lista se perderá.",
+                        "restoreQuestion": "¿Reemplazar el texto actual por esta versión?",
                         "restored": "Restaurado",
                         "restoredNote": "El documento tiene ahora el texto de esta versión.",
                         "failed": "Error al restaurar",
@@ -14043,6 +14048,18 @@
             "noSettings": "Este complemento no tiene configuración personalizable",
             "couldNotLoad": "No se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "notSavedCouldNotLoad": "No se guardó tu configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
+            "eventSource": {
+                "notReading": "No lee eventos",
+                "notReadingAll": "No lee todos los eventos",
+                "sinceDate": "No se han leído eventos nuevos de {name} desde el {date}.",
+                "notAllSince": "No se han leído todos los eventos de {name} desde el {date}.",
+                "never": "Todavía no se ha leído ningún evento de {name}.",
+                "credentialRejected": "El servicio rechazó la clave o el token. Introduce uno nuevo abajo y guarda. El siguiente intento será en unos minutos.",
+                "permissionMissing": "La clave funciona, pero no puede leer estos eventos. Dale en el servicio el permiso que falta o introduce otra clave abajo.",
+                "rateLimited": "El servicio limita la frecuencia de las consultas. La lectura continúa sola, no tienes que hacer nada.",
+                "unreachable": "No se puede acceder al servicio. La lectura continúa sola en cuanto responda. Si esto persiste, revisa la configuración de abajo.",
+                "failed": "Algo salió mal al leer. Revisa la configuración de abajo y guárdala. Si eso no ayuda, avisa al operador de esta instalación."
+            },
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",

@@ -34,6 +34,13 @@ const SETTINGS = {
 const DAY_MS = 86_400_000;
 const EPOCH = new Date(0).toISOString();
 
+/** What the client throws when Zoom refuses the sign-in: the reason is only in the answer's body. */
+function refusedSignIn(): Error {
+	return Object.assign(new Error('Request failed with status code 400'), {
+		response: { status: 400, data: { reason: 'Invalid client_id or client_secret', error: 'invalid_client' } }
+	});
+}
+
 function emptyPage(): ZoomRecordingsPage {
 	return { meetings: [] };
 }
@@ -284,6 +291,22 @@ describe('ZoomConnectorPlugin', () => {
 		const broken = await plugin.verifyConnection({}, { settings: SETTINGS });
 		expect(broken.valid).toBe(false);
 		expect(broken.message).toContain('invalid client');
+	});
+
+	it("verifyConnection says Zoom's reason when it refuses the sign-in", async () => {
+		listAllRecordingsMock.mockRejectedValueOnce(refusedSignIn());
+		const verification = await plugin.verifyConnection({}, { settings: SETTINGS });
+		expect(verification).toEqual({
+			valid: false,
+			message: 'Zoom recordings lookup failed: Invalid client_id or client_secret'
+		});
+	});
+
+	it("pullEvents says Zoom's reason when it refuses the sign-in", async () => {
+		listAllRecordingsMock.mockRejectedValueOnce(refusedSignIn());
+		await expect(plugin.pullEvents({ since: EPOCH, settings: SETTINGS })).rejects.toThrow(
+			'Zoom recordings lookup failed: Invalid client_id or client_secret'
+		);
 	});
 
 	it('send rejects loudly — Meetings v1 is transcript-first (bot-join is the follow-up)', async () => {

@@ -107,6 +107,13 @@ export interface StepExecutionContext {
 	readonly kbContext?: KbContextBundleData;
 
 	/**
+	 * The documents of `kbContext` as one finished prompt block: ordered, cut to its budget, fenced and
+	 * neutralized by the platform. Add it with `withBackground`, never with formatting of your own.
+	 * Absent when the Knowledge Base has nothing for this run, and on older orchestrators.
+	 */
+	readonly kbPrompt?: string;
+
+	/**
 	 * EW-641 Phase 2/d row 36c — LLM-callable KB tools facade. When
 	 * present, pipeline plugins that support tool-use (agent-pipeline
 	 * and friends) can build `kb_search` / `kb_read` / `kb_write` /

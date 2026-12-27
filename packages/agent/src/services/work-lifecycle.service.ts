@@ -1906,9 +1906,12 @@ export class WorkLifecycleService {
             });
         }
         if (error instanceof EverWorksGitRequestError) {
+            // The answer speaks of our own organization and token, so it goes to the log only.
+            this.logger.error(`Ever Works Git storage answered ${error.status}: ${error.message}`);
             throw new ServiceUnavailableException({
                 status: 'error',
-                message: `Ever Works Git storage is temporarily unavailable: ${error.message}`,
+                message:
+                    'Ever Works could not create the repository for this Work right now. Try again in a few minutes.',
                 code: error.code,
             });
         }

@@ -2097,7 +2097,9 @@
                 "templateStepTitle": "Bắt đầu từ mẫu (tùy chọn)",
                 "startFromScratch": "Bắt đầu từ đầu",
                 "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi “Không gian làm việc”.",
-                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi “Không gian làm việc” để tiếp tục."
+                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi “Không gian làm việc” để tiếp tục.",
+                "freeSeats": "{count, plural, other {# chỗ trống}} trong gói của bạn. Agent này sẽ dùng một chỗ.",
+                "noFreeSeats": "Tất cả chỗ trong gói của bạn đều đang được dùng. Thêm chỗ trong <billing>Thanh toán</billing>, hoặc giải phóng một chỗ bằng cách xóa một thành viên hay lưu trữ một Agent. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ."
             },
             "settings": {
                 "identity": {
@@ -3683,7 +3685,9 @@
                     "save": "Lưu",
                     "saving": "Đang lưu…",
                     "savedNote": "Đã lưu",
-                    "saveFailed": "Lưu thất bại"
+                    "saveFailed": "Lưu thất bại",
+                    "commandInvalid": "Lệnh này chỉ có thể gồm các chữ cái từ a đến z, chữ số và dấu gạch nối. Lệnh bắt đầu bằng một chữ cái hoặc chữ số.",
+                    "commandTaken": "Một Skill khác của bạn đã dùng {command}. Hãy chọn lệnh khác."
                 },
                 "files": {
                     "title": "Tệp",
@@ -3798,6 +3802,7 @@
                 "create": "Tạo Skill",
                 "creating": "Đang tạo...",
                 "titleRequired": "Tiêu đề là bắt buộc.",
+                "titleTaken": "Đã có một Skill với tiêu đề này. Hãy chọn tiêu đề khác.",
                 "parentRequired": "Hãy chọn mục cấp trên cho phạm vi này.",
                 "createFailed": "Không thể tạo Skill",
                 "invocationLabel": "Slug để gọi (tùy chọn)",
@@ -10433,7 +10438,7 @@
                     "descriptionLabel": "Mô tả (tùy chọn)",
                     "tagsLabel": "Thẻ",
                     "tagsPlaceholder": "Nhập để tìm hoặc thêm thẻ, Enter để xác nhận",
-                    "tagsFetchFailed": "Không thể tải các thẻ hiện có ({error}). Bạn vẫn có thể nhập thẻ mới.",
+                    "tagsFetchFailed": "Không thể tải các thẻ hiện có. Bạn vẫn có thể nhập thẻ mới.",
                     "titleLabel": "Tiêu đề",
                     "removeTag": "Xóa thẻ {tag}",
                     "cancel": "Hủy",
@@ -10494,7 +10499,7 @@
                     "hint": "Nhập ít nhất {min} ký tự để tìm kiếm.",
                     "loading": "Đang tìm kiếm…",
                     "empty": "Không có tài liệu nào khớp với \"{query}\".",
-                    "error": "Tìm kiếm thất bại ({error})."
+                    "error": "Tìm kiếm thất bại."
                 },
                 "wikilink": {
                     "hint": "Nhập để tìm tài liệu trong cơ sở tri thức…",
@@ -10773,7 +10778,7 @@
                         "placeholder": "Chưa có commit nào cho tài liệu này.",
                         "placeholderDescription": "Tác vụ nền đồng bộ Git sẽ điền danh sách này sau khi lần chỉnh sửa tiếp theo được ghi nhận. Nếu tình trạng này kéo dài, endpoint phía backend có thể vẫn đang được triển khai: theo dõi tiếp tại EW-732.",
                         "restore": "Khôi phục",
-                        "restoreQuestion": "Thay văn bản hiện tại bằng phiên bản này? Văn bản chưa có trong danh sách này sẽ bị mất.",
+                        "restoreQuestion": "Thay văn bản hiện tại bằng phiên bản này?",
                         "restored": "Đã khôi phục",
                         "restoredNote": "Tài liệu hiện có văn bản của phiên bản này.",
                         "failed": "Khôi phục thất bại",
@@ -13803,6 +13808,18 @@
             "noSettings": "Plugin này không có cài đặt có thể cấu hình",
             "couldNotLoad": "Không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
             "notSavedCouldNotLoad": "Cài đặt của bạn chưa được lưu vì không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
+            "eventSource": {
+                "notReading": "Không đọc được sự kiện",
+                "notReadingAll": "Không đọc được hết sự kiện",
+                "sinceDate": "Không có sự kiện mới nào được đọc từ {name} kể từ ngày {date}.",
+                "notAllSince": "Chưa đọc được hết sự kiện từ {name} kể từ ngày {date}.",
+                "never": "Chưa đọc được sự kiện nào từ {name}.",
+                "credentialRejected": "Dịch vụ đã từ chối khóa hoặc token. Hãy nhập giá trị mới bên dưới rồi lưu. Lần thử tiếp theo sẽ diễn ra trong vài phút.",
+                "permissionMissing": "Khóa hoạt động nhưng không được phép đọc các sự kiện này. Hãy cấp quyền còn thiếu tại dịch vụ hoặc nhập khóa khác bên dưới.",
+                "rateLimited": "Dịch vụ giới hạn tần suất truy vấn. Việc đọc sẽ tự tiếp tục, bạn không cần làm gì.",
+                "unreachable": "Không thể kết nối tới dịch vụ. Việc đọc sẽ tự tiếp tục ngay khi dịch vụ phản hồi. Nếu tình trạng này kéo dài, hãy kiểm tra cài đặt bên dưới.",
+                "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra cài đặt bên dưới rồi lưu. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này."
+            },
             "builtIn": "Tích hợp sẵn",
             "system": "Hệ thống",
             "docs": "Tài liệu",

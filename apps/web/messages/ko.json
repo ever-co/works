@@ -2097,7 +2097,9 @@
                 "templateStepTitle": "템플릿으로 시작하기 (선택 사항)",
                 "startFromScratch": "처음부터 시작하기",
                 "pickParentHint": "계속하려면 위에서 {scope} 항목을 선택하거나 워크스페이스 범위를 선택하세요.",
-                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 워크스페이스 범위를 선택하세요."
+                "nextDisabledReason": "계속하려면 소속 대상을 선택하거나 워크스페이스 범위를 선택하세요.",
+                "freeSeats": "요금제에 남은 좌석이 {count, plural, other {#개}} 있습니다. 이 에이전트가 1개를 사용합니다.",
+                "noFreeSeats": "요금제의 모든 좌석이 사용 중입니다. <billing>결제</billing>에서 좌석을 추가하거나, 멤버를 제거하거나 에이전트를 보관해 좌석을 비우세요. 요금제 비용을 다른 사람이 내고 있다면 그 사람에게 좌석 추가를 요청하세요."
             },
             "settings": {
                 "identity": {
@@ -3683,7 +3685,9 @@
                     "save": "저장",
                     "saving": "저장 중…",
                     "savedNote": "저장됨",
-                    "saveFailed": "저장 실패"
+                    "saveFailed": "저장 실패",
+                    "commandInvalid": "이 명령에는 a부터 z까지의 문자, 숫자, 하이픈만 사용할 수 있습니다. 문자나 숫자로 시작해야 합니다.",
+                    "commandTaken": "다른 스킬에서 이미 {command} 명령을 사용하고 있습니다. 다른 명령을 선택하세요."
                 },
                 "files": {
                     "title": "파일",
@@ -3798,6 +3802,7 @@
                 "create": "스킬 만들기",
                 "creating": "만드는 중...",
                 "titleRequired": "제목을 입력해야 합니다.",
+                "titleTaken": "이 제목의 스킬이 이미 있습니다. 다른 제목을 선택하세요.",
                 "parentRequired": "이 범위의 상위 항목을 선택하세요.",
                 "createFailed": "스킬을 만들지 못했습니다",
                 "invocationLabel": "호출 슬러그 (선택 사항)",
@@ -10433,7 +10438,7 @@
                     "descriptionLabel": "설명 (선택 사항)",
                     "tagsLabel": "태그",
                     "tagsPlaceholder": "검색하거나 태그 추가 입력, Enter로 확인",
-                    "tagsFetchFailed": "기존 태그를 불러올 수 없습니다({error}). 새 태그는 계속 입력할 수 있습니다.",
+                    "tagsFetchFailed": "기존 태그를 불러올 수 없습니다. 새 태그는 계속 입력할 수 있습니다.",
                     "titleLabel": "제목",
                     "removeTag": "{tag} 태그 제거",
                     "cancel": "취소",
@@ -10494,7 +10499,7 @@
                     "hint": "검색하려면 {min}자 이상 입력하세요.",
                     "loading": "검색 중…",
                     "empty": "\"{query}\"에 일치하는 문서가 없습니다.",
-                    "error": "검색에 실패했습니다({error})."
+                    "error": "검색에 실패했습니다."
                 },
                 "wikilink": {
                     "hint": "입력하여 지식 베이스 문서 검색…",
@@ -10773,7 +10778,7 @@
                         "placeholder": "이 문서에 대한 커밋이 아직 없습니다.",
                         "placeholderDescription": "다음 편집이 반영되면 Git 미러 백그라운드 작업이 이 목록을 채웁니다. 이 상태가 계속되면 백엔드 엔드포인트가 아직 배포 중일 수 있습니다. 후속 조치는 EW-732에서 확인하세요.",
                         "restore": "복원",
-                        "restoreQuestion": "현재 텍스트를 이 버전으로 바꿀까요? 아직 이 목록에 없는 텍스트는 사라집니다.",
+                        "restoreQuestion": "현재 텍스트를 이 버전으로 바꿀까요?",
                         "restored": "복원됨",
                         "restoredNote": "이제 문서에 이 버전의 텍스트가 들어 있습니다.",
                         "failed": "복원 실패",
@@ -13803,6 +13808,18 @@
             "noSettings": "이 플러그인은 구성할 수 있는 설정이 없습니다",
             "couldNotLoad": "이 서버에서 이 플러그인을 불러오지 못했습니다. 이 설치의 운영자에게 알려 주세요.",
             "notSavedCouldNotLoad": "이 서버에서 이 플러그인을 불러오지 못해 설정이 저장되지 않았습니다. 이 설치의 운영자에게 알려 주세요.",
+            "eventSource": {
+                "notReading": "이벤트를 읽지 못함",
+                "notReadingAll": "일부 이벤트를 읽지 못함",
+                "sinceDate": "{date} 이후로 {name}에서 새 이벤트를 읽지 못했습니다.",
+                "notAllSince": "{date} 이후로 {name}의 일부 이벤트를 읽지 못했습니다.",
+                "never": "아직 {name}에서 이벤트를 읽지 못했습니다.",
+                "credentialRejected": "서비스가 키 또는 토큰을 거부했습니다. 아래에 새 값을 입력하고 저장하세요. 몇 분 안에 다시 시도합니다.",
+                "permissionMissing": "키는 유효하지만 이 이벤트를 읽을 권한이 없습니다. 서비스에서 부족한 권한을 부여하거나 아래에 다른 키를 입력하세요.",
+                "rateLimited": "서비스가 요청 횟수를 제한하고 있습니다. 읽기는 자동으로 계속되므로 따로 할 일은 없습니다.",
+                "unreachable": "서비스에 연결할 수 없습니다. 응답하면 읽기가 자동으로 계속됩니다. 이 상태가 계속되면 아래 설정을 확인하세요.",
+                "failed": "읽는 중에 문제가 발생했습니다. 아래 설정을 확인하고 저장하세요. 해결되지 않으면 이 설치의 운영자에게 알려 주세요."
+            },
             "builtIn": "내장",
             "system": "시스템",
             "docs": "문서",

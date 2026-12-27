@@ -2097,7 +2097,9 @@
                 "templateStepTitle": "Comece com um modelo (opcional)",
                 "startFromScratch": "Começar do zero",
                 "pickParentHint": "Para continuar, escolha acima um objeto do tipo {scope} ou o escopo “Espaço de trabalho”.",
-                "nextDisabledReason": "Para continuar, escolha a missão, o Work ou a ideia do agente, ou o escopo “Espaço de trabalho”."
+                "nextDisabledReason": "Para continuar, escolha a missão, o Work ou a ideia do agente, ou o escopo “Espaço de trabalho”.",
+                "freeSeats": "{count, plural, one {# assento livre} other {# assentos livres}} no seu plano. Este Agente ocupará um.",
+                "noFreeSeats": "Todos os assentos do seu plano estão em uso. Adicione assentos em <billing>Cobrança</billing> ou libere um removendo um membro ou arquivando um Agente. Se outra pessoa paga pelo plano, peça a ela para adicionar assentos."
             },
             "settings": {
                 "identity": {
@@ -3683,7 +3685,9 @@
                     "save": "Salvar",
                     "saving": "Salvando…",
                     "savedNote": "Salvo",
-                    "saveFailed": "Falha ao salvar"
+                    "saveFailed": "Falha ao salvar",
+                    "commandInvalid": "Este comando só pode ter as letras de a a z, números e hifens. Ele começa com uma letra ou um número.",
+                    "commandTaken": "Outra das suas habilidades já usa {command}. Escolha outro comando."
                 },
                 "files": {
                     "title": "Arquivos",
@@ -3798,6 +3802,7 @@
                 "create": "Criar habilidade",
                 "creating": "Criando...",
                 "titleRequired": "O título é obrigatório.",
+                "titleTaken": "Já existe uma habilidade com este título. Escolha outro título.",
                 "parentRequired": "Escolha um objeto pai para este escopo.",
                 "createFailed": "Falha ao criar a habilidade",
                 "invocationLabel": "Slug de invocação (opcional)",
@@ -10433,7 +10438,7 @@
                     "descriptionLabel": "Descrição (opcional)",
                     "tagsLabel": "Etiquetas",
                     "tagsPlaceholder": "Digite para pesquisar ou adicionar uma etiqueta, Enter para confirmar",
-                    "tagsFetchFailed": "Não foi possível carregar as etiquetas existentes ({error}). Você ainda pode digitar novas etiquetas.",
+                    "tagsFetchFailed": "Não foi possível carregar as etiquetas existentes. Você ainda pode digitar novas etiquetas.",
                     "titleLabel": "Título",
                     "removeTag": "Remover etiqueta {tag}",
                     "cancel": "Cancelar",
@@ -10494,7 +10499,7 @@
                     "hint": "Digite pelo menos {min} caracteres para pesquisar.",
                     "loading": "Pesquisando…",
                     "empty": "Nenhum documento corresponde a \"{query}\".",
-                    "error": "Falha na pesquisa ({error})."
+                    "error": "Falha na pesquisa."
                 },
                 "wikilink": {
                     "hint": "Digite para pesquisar um documento da base de conhecimento…",
@@ -10773,7 +10778,7 @@
                         "placeholder": "Ainda não há commits para este documento.",
                         "placeholderDescription": "O processo em segundo plano de espelhamento no Git preencherá esta lista após a próxima edição. Se isso persistir, o endpoint do backend talvez ainda esteja sendo implantado: acompanhe em EW-732.",
                         "restore": "Restaurar",
-                        "restoreQuestion": "Substituir o texto atual por esta versão? O texto que ainda não está nesta lista será perdido.",
+                        "restoreQuestion": "Substituir o texto atual por esta versão?",
                         "restored": "Restaurado",
                         "restoredNote": "O documento agora tem o texto desta versão.",
                         "failed": "Falha ao restaurar",
@@ -13803,6 +13808,18 @@
             "noSettings": "Este plugin não tem definições configuráveis",
             "couldNotLoad": "Não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
             "notSavedCouldNotLoad": "As suas definições não foram guardadas, porque não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
+            "eventSource": {
+                "notReading": "Não lê eventos",
+                "notReadingAll": "Não lê todos os eventos",
+                "sinceDate": "Nenhum evento novo de {name} foi lido desde {date}.",
+                "notAllSince": "Nem todos os eventos de {name} foram lidos desde {date}.",
+                "never": "Nenhum evento de {name} foi lido ainda.",
+                "credentialRejected": "O serviço recusou a chave ou o token. Insira um novo abaixo e salve. A próxima tentativa acontece em alguns minutos.",
+                "permissionMissing": "A chave funciona, mas não pode ler estes eventos. Conceda a ela a permissão que falta no serviço ou insira outra chave abaixo.",
+                "rateLimited": "O serviço limita a frequência das consultas. A leitura continua sozinha, você não precisa fazer nada.",
+                "unreachable": "Não é possível acessar o serviço. A leitura continua sozinha assim que ele responder. Se isso persistir, verifique as configurações abaixo.",
+                "failed": "Algo deu errado durante a leitura. Verifique as configurações abaixo e salve. Se isso não ajudar, avise o operador desta instalação."
+            },
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",

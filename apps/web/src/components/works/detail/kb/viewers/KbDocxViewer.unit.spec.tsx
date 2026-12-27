@@ -186,7 +186,8 @@ describe('KbDocxViewerCanvas', () => {
             expect(screen.getByTestId('kb-docx-error')).toBeTruthy();
         });
         const err = screen.getByTestId('kb-docx-error');
-        expect(err.textContent).toContain('HTTP 503');
+        expect(err.textContent).toContain('renderFailedWithoutReason');
+        expect(err.textContent).not.toContain('HTTP');
         const link = err.querySelector('a') as HTMLAnchorElement;
         expect(link.href).toBe('https://files.example/x.docx');
         expect(link.getAttribute('download')).toBe('x.docx');

@@ -2097,7 +2097,9 @@
                 "templateStepTitle": "Bir şablonla başla (isteğe bağlı)",
                 "startFromScratch": "Sıfırdan başla",
                 "pickParentHint": "Devam etmek için yukarıdan şunu seçin: {scope}. Ya da “Çalışma alanı” kapsamını seçin.",
-                "nextDisabledReason": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri ya da “Çalışma alanı” kapsamını seçin."
+                "nextDisabledReason": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri ya da “Çalışma alanı” kapsamını seçin.",
+                "freeSeats": "Planınızda {count, plural, one {# boş koltuk} other {# boş koltuk}} var. Bu Ajan bir koltuk kullanacak.",
+                "noFreeSeats": "Planınızdaki tüm koltuklar kullanımda. <billing>Faturalama</billing> bölümünden koltuk ekleyin ya da bir üyeyi kaldırarak veya bir Ajanı arşivleyerek bir koltuk boşaltın. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin."
             },
             "settings": {
                 "identity": {
@@ -3683,7 +3685,9 @@
                     "save": "Kaydet",
                     "saving": "Kaydediliyor…",
                     "savedNote": "Kaydedildi",
-                    "saveFailed": "Kaydedilemedi"
+                    "saveFailed": "Kaydedilemedi",
+                    "commandInvalid": "Bu komutta yalnızca a ile z arasındaki harfler, rakamlar ve kısa çizgiler olabilir. Komut bir harf veya rakamla başlar.",
+                    "commandTaken": "Başka bir Yeteneğiniz zaten {command} komutunu kullanıyor. Farklı bir komut seçin."
                 },
                 "files": {
                     "title": "Dosyalar",
@@ -3798,6 +3802,7 @@
                 "create": "Yetenek oluştur",
                 "creating": "Oluşturuluyor...",
                 "titleRequired": "Başlık gerekli.",
+                "titleTaken": "Bu başlıkta bir Yetenek zaten var. Farklı bir başlık seçin.",
                 "parentRequired": "Bu kapsam için Yeteneğin ait olacağı yeri seçin.",
                 "createFailed": "Yetenek oluşturulamadı",
                 "invocationLabel": "Çağırma slug’ı (isteğe bağlı)",
@@ -10433,7 +10438,7 @@
                     "descriptionLabel": "Açıklama (isteğe bağlı)",
                     "tagsLabel": "Etiketler",
                     "tagsPlaceholder": "Aramak veya etiket eklemek için yazın, onaylamak için Enter",
-                    "tagsFetchFailed": "Mevcut etiketler yüklenemedi ({error}). Yine de yeni etiketler yazabilirsiniz.",
+                    "tagsFetchFailed": "Mevcut etiketler yüklenemedi. Yine de yeni etiketler yazabilirsiniz.",
                     "titleLabel": "Başlık",
                     "removeTag": "{tag} etiketini kaldır",
                     "cancel": "İptal",
@@ -10494,7 +10499,7 @@
                     "hint": "Aramak için en az {min} karakter yazın.",
                     "loading": "Aranıyor…",
                     "empty": "\"{query}\" ile eşleşen belge yok.",
-                    "error": "Arama başarısız oldu ({error})."
+                    "error": "Arama başarısız oldu."
                 },
                 "wikilink": {
                     "hint": "Bir Bilgi Tabanı belgesi aramak için yazın…",
@@ -10773,7 +10778,7 @@
                         "placeholder": "Bu belge için henüz commit yok.",
                         "placeholderDescription": "Git yansıtma arka plan işi, bir sonraki düzenleme kaydedildikten sonra bu listeyi dolduracak. Bu durum sürerse arka uç uç noktası hâlâ devreye alınıyor olabilir: takip için EW-732’ye bakın.",
                         "restore": "Geri yükle",
-                        "restoreQuestion": "Geçerli metin bu sürümle değiştirilsin mi? Henüz bu listede olmayan metin kaybolur.",
+                        "restoreQuestion": "Geçerli metin bu sürümle değiştirilsin mi?",
                         "restored": "Geri yüklendi",
                         "restoredNote": "Belgede artık bu sürümün metni var.",
                         "failed": "Geri yükleme başarısız",
@@ -13803,6 +13808,18 @@
             "noSettings": "Bu eklentinin yapılandırılabilir ayarı yok",
             "couldNotLoad": "Bu eklenti bu sunucuda yüklenemedi. Bu kurulumun operatörüne haber verin.",
             "notSavedCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlarınız kaydedilmedi. Bu kurulumun operatörüne haber verin.",
+            "eventSource": {
+                "notReading": "Olaylar okunmuyor",
+                "notReadingAll": "Bazı olaylar okunmuyor",
+                "sinceDate": "{date} tarihinden beri {name} üzerinden yeni olay okunmadı.",
+                "notAllSince": "{date} tarihinden beri {name} üzerinden bazı olaylar okunmadı.",
+                "never": "{name} üzerinden henüz hiç olay okunmadı.",
+                "credentialRejected": "Hizmet, anahtarı veya token değerini reddetti. Aşağıya yenisini girip kaydedin. Sonraki deneme birkaç dakika içinde yapılır.",
+                "permissionMissing": "Anahtar çalışıyor ama bu olayları okuma izni yok. Eksik izni hizmette verin veya aşağıya başka bir anahtar girin.",
+                "rateLimited": "Hizmet, ne sıklıkla sorgulanabileceğini sınırlıyor. Okuma kendiliğinden devam eder, bir şey yapmanız gerekmez.",
+                "unreachable": "Hizmete ulaşılamıyor. Yanıt verdiği anda okuma kendiliğinden devam eder. Bu durum sürerse aşağıdaki ayarları kontrol edin.",
+                "failed": "Okuma sırasında bir sorun oluştu. Aşağıdaki ayarları kontrol edip kaydedin. İşe yaramazsa bu kurulumun operatörüne haber verin."
+            },
             "builtIn": "Dahili",
             "system": "Sistem",
             "docs": "Belgeler",

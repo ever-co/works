@@ -1,6 +1,13 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+    BadRequestException,
+    ConflictException,
+    Injectable,
+    Logger,
+    NotFoundException,
+    ServiceUnavailableException,
+} from '@nestjs/common';
 import * as yaml from 'yaml';
 
 import { GitFacadeService } from '../facades/git.facade';
@@ -10,6 +17,7 @@ import { WorkKnowledgeDocument } from '../entities/work-knowledge-document.entit
 import { Work } from '../entities/work.entity';
 import { isAppWork } from '../works/app-work-guard';
 import { User } from '../entities/user.entity';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { retiredPathsOf } from './kb-document-move';
 import {
     KbDecisionState,
@@ -33,6 +41,12 @@ export interface MirroredDecisionMetadata {
     reviewState?: KbReviewState;
 }
 
+function changedMeanwhile(): ConflictException {
+    return new ConflictException(
+        'The document was changed in the meantime, so no version was restored. Open the history again.',
+    );
+}
+
 /**
  * EW-641 Phase 1B/a — two-layer KB sync.
  *
@@ -46,7 +60,8 @@ export interface MirroredDecisionMetadata {
  *
  * Invoked from the Trigger.dev `kb-mirror-document` task — never from
  * the inline HTTP request — so the API response can return immediately
- * after the DB write. Failures inside this service surface in the
+ * after the DB write. Restoring a version is the exception: it waits until
+ * the text it replaces is in Git. Failures inside this service surface in the
  * Trigger.dev run UI; the DB row remains the source of truth and
  * `lastCommitSha` stays at its prior value (or `null`) until the next
  * successful sync.
@@ -226,11 +241,20 @@ export class KnowledgeBaseGitMirrorService {
      * (Git returns `null` for an empty commit and the SHA stays put).
      */
     async materializeDocument(workId: string, documentId: string): Promise<void> {
+        await this.commitDocument(workId, documentId);
+    }
+
+    /**
+     * The commit behind {@link materializeDocument}: its SHA, or `null` when
+     * there was nothing to commit.
+     */
+    private async commitDocument(workId: string, documentId: string): Promise<string | null> {
         const doc = await this.documentRepository.findById(workId, documentId);
         if (!doc) {
             throw new NotFoundException(`KB document not found for mirror: ${documentId}`);
         }
 
+        let savedAs: string | null = null;
         await this.runInRepo(workId, async ({ dir, work, committer }) => {
             await this.ensureSkeletonOnDisk(dir);
             const movedFrom = await this.removeRetiredDocumentFiles(dir, workId, doc);
@@ -249,7 +273,9 @@ export class KnowledgeBaseGitMirrorService {
             if (commitSha) {
                 await this.documentRepository.update(doc.id, { lastCommitSha: commitSha });
             }
+            savedAs = commitSha;
         });
+        return savedAs;
     }
 
     /**
@@ -425,6 +451,10 @@ export class KnowledgeBaseGitMirrorService {
      * a sidecar the provider cannot serve, or one whose values are
      * absent/unknown, leaves the row's current decision state untouched.
      *
+     * The text it replaces is in Git before it is replaced: see
+     * {@link keepCurrentText}. When that fails, nothing is restored (503),
+     * and neither when somebody saved another text meanwhile (409).
+     *
      * Falls back gracefully when the provider does not implement
      * `getFileContent` (very old plugins) — the caller sees a 400 from
      * the service layer.
@@ -449,41 +479,33 @@ export class KnowledgeBaseGitMirrorService {
             throw new NotFoundException(`Work owner missing for restore: ${workId}`);
         }
 
-        const owner = work.getRepoOwner('data');
-        const repo = work.getDataRepo();
-        const relPath = path.posix.join(KnowledgeBaseGitMirrorService.KB_ROOT, doc.path);
-
-        const file = await this.gitFacade.getFileContent(
-            owner,
-            repo,
-            relPath,
-            {
-                providerId: work.gitProvider,
-                userId: workOwner.id,
-                workId: work.id,
-            },
-            commitSha,
-        );
-
-        if (!file) {
+        const body = await this.readBodyFromGit(work, workOwner, doc.path, commitSha);
+        if (body === null) {
             return { restored: false, body: null };
         }
 
-        const body = this.decodeFileContent(file);
-        const metadata = { ...(doc.metadata ?? {}), body };
+        // M12 — pull the decision metadata off the sidecar at the same
+        // commit. Best-effort: a provider that cannot serve the sidecar,
+        // or a sidecar with no usable values, restores the body alone.
+        const mirrored = await this.readSidecarDecisionMetadata(work, doc.path, commitSha);
+
+        await this.keepCurrentText(work, workOwner, doc);
+        const current = await this.documentRepository.findById(workId, documentId);
+        if (!current) {
+            throw new NotFoundException(`KB document not found for restore: ${documentId}`);
+        }
+        this.assertUnchangedSince(doc, current);
+
+        const metadata = { ...(current.metadata ?? {}), body };
         const patch: Partial<WorkKnowledgeDocument> = {
             metadata: metadata as Record<string, unknown>,
             wordCount: this.countWords(body),
             tokenCount: Math.ceil(body.length / 4),
         };
 
-        // M12 — pull the decision metadata off the sidecar at the same
-        // commit. Best-effort: a provider that cannot serve the sidecar,
-        // or a sidecar with no usable values, restores the body alone.
-        const mirrored = await this.readSidecarDecisionMetadata(work, doc.path, commitSha);
         if (mirrored.decisionStatus) {
             patch.decision = {
-                ...((doc.decision ?? {}) as KbDecisionState),
+                ...((current.decision ?? {}) as KbDecisionState),
                 status: mirrored.decisionStatus,
             };
         }
@@ -491,9 +513,88 @@ export class KnowledgeBaseGitMirrorService {
             patch.reviewState = mirrored.reviewState;
         }
 
-        await this.documentRepository.update(doc.id, patch);
+        const written = await this.documentRepository.update(doc.id, patch, {
+            expectedRevision: current.revision ?? 1,
+        });
+        if (!written) {
+            throw changedMeanwhile();
+        }
 
         return { restored: true, body };
+    }
+
+    /**
+     * Makes sure that Git holds the text a restore is about to replace. A saved text is copied
+     * there a little later, so the row can hold the only copy of the newest paragraph.
+     */
+    private async keepCurrentText(
+        work: Work,
+        workOwner: User,
+        doc: WorkKnowledgeDocument,
+    ): Promise<void> {
+        const currentText = this.readBody(doc);
+        if (!currentText) return;
+
+        const isInGit = async () => {
+            const newest = await this.readBodyFromGit(work, workOwner, doc.path);
+            return newest === currentText;
+        };
+
+        try {
+            if (await isInGit()) return;
+            if (!isAppWork(work)) {
+                const savedAs = await this.commitDocument(work.id, doc.id);
+                if (savedAs) return;
+            }
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(`Current text of KB document ${doc.id} not copied to Git: ${reason}`);
+        }
+
+        // The regular copy of the same text may have been faster.
+        const wasCopiedMeanwhile = await isInGit().catch(() => false);
+        if (wasCopiedMeanwhile) return;
+        if (isAppWork(work)) {
+            throw new ConflictException(
+                'The current text is not in the history, and documents of an App Work are not copied there. No version was restored, because the text would be lost.',
+            );
+        }
+        throw new ServiceUnavailableException(
+            'The current text could not be saved to the history, so no version was restored. Try again in a moment.',
+        );
+    }
+
+    /** A restore replaces the text the person saw, never one that somebody saved after that. */
+    private assertUnchangedSince(
+        before: WorkKnowledgeDocument,
+        current: WorkKnowledgeDocument,
+    ): void {
+        const hasOtherText = this.readBody(current) !== this.readBody(before);
+        const isLockedNow = current.locked && !before.locked;
+        if (hasOtherText || isLockedNow) {
+            throw changedMeanwhile();
+        }
+    }
+
+    /** The text of a document at `commitSha`, or in the newest version. `null` when it has no file there. */
+    private async readBodyFromGit(
+        work: Work,
+        workOwner: User,
+        docPath: string,
+        commitSha?: string,
+    ): Promise<string | null> {
+        const file = await this.gitFacade.getFileContent(
+            work.getRepoOwner('data'),
+            work.getDataRepo(),
+            path.posix.join(KnowledgeBaseGitMirrorService.KB_ROOT, docPath),
+            {
+                providerId: work.gitProvider,
+                userId: workOwner.id,
+                workId: work.id,
+            },
+            commitSha,
+        );
+        return file ? this.decodeFileContent(file) : null;
     }
 
     /**
@@ -609,6 +710,10 @@ export class KnowledgeBaseGitMirrorService {
      * Wrap a callback that needs the local clone + the resolved Work +
      * committer. Centralizes credential lookup and dir resolution so the
      * public methods read top-to-bottom.
+     *
+     * The clone is one folder for the whole process, and `cloneOrPull` puts it
+     * on the main branch. So the callback takes its turn with the item changes
+     * and the README step, which may be on a branch of their own there.
      */
     private async runInRepo(
         workId: string,
@@ -632,20 +737,22 @@ export class KnowledgeBaseGitMirrorService {
 
         const committer = work.resolveCommitter(workOwner);
 
-        const dir = await this.gitFacade.cloneOrPull(
-            {
-                owner: work.getRepoOwner('data'),
-                repo: work.getDataRepo(),
-                committer,
-            },
-            {
-                providerId: work.gitProvider,
-                userId: workOwner.id,
-                workId: work.id,
-            },
-        );
+        await inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const dir = await this.gitFacade.cloneOrPull(
+                {
+                    owner: work.getRepoOwner('data'),
+                    repo: work.getDataRepo(),
+                    committer,
+                },
+                {
+                    providerId: work.gitProvider,
+                    userId: workOwner.id,
+                    workId: work.id,
+                },
+            );
 
-        await callback({ dir, work, committer });
+            await callback({ dir, work, committer });
+        });
     }
 
     /**

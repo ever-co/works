@@ -2097,7 +2097,9 @@
                 "templateStepTitle": "从模板开始（可选）",
                 "startFromScratch": "从头开始",
                 "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“工作区”范围。",
-                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“工作区”范围。"
+                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“工作区”范围。",
+                "freeSeats": "您的套餐还有 {count, plural, other {#}} 个空闲席位。此智能体将占用一个席位。",
+                "noFreeSeats": "您套餐中的所有席位都已占用。请在<billing>账单</billing>中添加席位，或移除一名成员、归档一个智能体以空出席位。如果套餐由其他人付费，请让对方添加席位。"
             },
             "settings": {
                 "identity": {
@@ -3683,7 +3685,9 @@
                     "save": "保存",
                     "saving": "保存中…",
                     "savedNote": "已保存",
-                    "saveFailed": "保存失败"
+                    "saveFailed": "保存失败",
+                    "commandInvalid": "此命令只能包含字母 a 到 z、数字和连字符，并以字母或数字开头。",
+                    "commandTaken": "您的另一个技能已在使用 {command}。请选择其他命令。"
                 },
                 "files": {
                     "title": "文件",
@@ -3798,6 +3802,7 @@
                 "create": "创建技能",
                 "creating": "正在创建...",
                 "titleRequired": "标题为必填项。",
+                "titleTaken": "已有使用此标题的技能。请选择其他标题。",
                 "parentRequired": "请为此范围选择一个上级对象。",
                 "createFailed": "创建技能失败",
                 "invocationLabel": "调用标识符（可选）",
@@ -10433,7 +10438,7 @@
                     "descriptionLabel": "描述（可选）",
                     "tagsLabel": "标签",
                     "tagsPlaceholder": "输入以搜索或添加标签，按 Enter 确认",
-                    "tagsFetchFailed": "无法加载现有标签（{error}）。您仍可输入新标签。",
+                    "tagsFetchFailed": "无法加载现有标签。您仍可输入新标签。",
                     "titleLabel": "标题",
                     "removeTag": "移除标签 {tag}",
                     "cancel": "取消",
@@ -10494,7 +10499,7 @@
                     "hint": "请至少输入 {min} 个字符进行搜索。",
                     "loading": "搜索中…",
                     "empty": "没有与“{query}”匹配的文档。",
-                    "error": "搜索失败（{error}）。"
+                    "error": "搜索失败。"
                 },
                 "wikilink": {
                     "hint": "输入以搜索知识库文档…",
@@ -10773,7 +10778,7 @@
                         "placeholder": "此文档还没有提交。",
                         "placeholderDescription": "下一次编辑生效后，Git 镜像后台任务会填充此列表。如果一直如此，可能是后端接口仍在发布中，后续进展请关注 EW-732。",
                         "restore": "恢复",
-                        "restoreQuestion": "要用此版本替换当前文本吗？尚未出现在此列表中的文本将会丢失。",
+                        "restoreQuestion": "要用此版本替换当前文本吗？",
                         "restored": "已恢复",
                         "restoredNote": "文档现在是此版本的文本。",
                         "failed": "恢复失败",
@@ -13803,6 +13808,18 @@
             "noSettings": "此插件没有可配置的设置",
             "couldNotLoad": "无法在此服务器上加载此插件。请告知此安装的运维人员。",
             "notSavedCouldNotLoad": "由于无法在此服务器上加载此插件，您的设置未保存。请告知此安装的运维人员。",
+            "eventSource": {
+                "notReading": "未读取事件",
+                "notReadingAll": "部分事件未读取",
+                "sinceDate": "自{date}起未能从 {name} 读取新事件。",
+                "notAllSince": "自{date}起未能从 {name} 读取部分事件。",
+                "never": "尚未从 {name} 读取到任何事件。",
+                "credentialRejected": "该服务拒绝了密钥或令牌。请在下方输入新的并保存。几分钟内会再次尝试。",
+                "permissionMissing": "密钥有效，但无权读取这些事件。请在该服务中授予缺少的权限，或在下方输入其他密钥。",
+                "rateLimited": "该服务限制了查询频率。读取会自动继续，您无需任何操作。",
+                "unreachable": "无法连接到该服务。服务恢复响应后，读取会自动继续。如果持续如此，请检查下方的设置。",
+                "failed": "读取时出现问题。请检查下方的设置并保存。如果仍无法解决，请告知此安装的运维人员。"
+            },
             "builtIn": "内置",
             "system": "系统",
             "docs": "文档",

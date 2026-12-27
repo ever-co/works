@@ -2128,7 +2128,9 @@
                 "teamLabel": "Team",
                 "teamNone": "Kein Team",
                 "reportsToLabel": "Berichtet an",
-                "reportsToNone": "Kein Manager"
+                "reportsToNone": "Kein Manager",
+                "freeSeats": "{count, plural, one {# freier Platz} other {# freie Plätze}} in Ihrem Plan. Dieser Agent belegt einen Platz.",
+                "noFreeSeats": "Alle Plätze Ihres Plans sind belegt. Fügen Sie unter <billing>Abrechnung</billing> Plätze hinzu oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren. Wenn jemand anderes den Plan bezahlt, bitten Sie diese Person, Plätze hinzuzufügen."
             },
             "orDivider": "Oder",
             "createManually": "Agent manuell erstellen",
@@ -3761,7 +3763,9 @@
                     "save": "Speichern",
                     "saving": "Wird gespeichert…",
                     "savedNote": "Gespeichert",
-                    "saveFailed": "Speichern fehlgeschlagen"
+                    "saveFailed": "Speichern fehlgeschlagen",
+                    "commandInvalid": "Dieser Befehl kann nur die Buchstaben a bis z, Ziffern und Bindestriche enthalten. Er beginnt mit einem Buchstaben oder einer Ziffer.",
+                    "commandTaken": "Eine andere Ihrer Fähigkeiten verwendet {command} bereits. Wählen Sie einen anderen Befehl."
                 },
                 "files": {
                     "title": "Dateien",
@@ -3829,6 +3833,7 @@
                 "create": "Fähigkeit erstellen",
                 "creating": "Wird erstellt...",
                 "titleRequired": "Titel ist erforderlich.",
+                "titleTaken": "Es gibt bereits eine Fähigkeit mit diesem Titel. Wählen Sie einen anderen Titel.",
                 "parentRequired": "Wählen Sie ein übergeordnetes Element für diesen Bereich.",
                 "createFailed": "Fähigkeit konnte nicht erstellt werden",
                 "invocationLabel": "Aufruf-Slug (optional)",
@@ -10674,7 +10679,7 @@
                     "descriptionLabel": "Beschreibung (optional)",
                     "tagsLabel": "Tags",
                     "tagsPlaceholder": "Tippen, um ein Tag zu suchen oder hinzuzufügen, Enter zum Bestätigen",
-                    "tagsFetchFailed": "Vorhandene Tags konnten nicht geladen werden ({error}). Sie können trotzdem neue Tags eingeben.",
+                    "tagsFetchFailed": "Vorhandene Tags konnten nicht geladen werden. Sie können trotzdem neue Tags eingeben.",
                     "titleLabel": "Titel",
                     "removeTag": "Tag {tag} entfernen",
                     "cancel": "Abbrechen",
@@ -10735,7 +10740,7 @@
                     "hint": "Geben Sie mindestens {min} Zeichen ein, um zu suchen.",
                     "loading": "Wird gesucht…",
                     "empty": "Keine Dokumente entsprechen „{query}“.",
-                    "error": "Suche fehlgeschlagen ({error})."
+                    "error": "Suche fehlgeschlagen."
                 },
                 "wikilink": {
                     "hint": "Tippen, um ein Dokument der Wissensdatenbank zu suchen…",
@@ -11014,7 +11019,7 @@
                         "placeholder": "Noch keine Commits für dieses Dokument.",
                         "placeholderDescription": "Der Hintergrundjob für die Git-Spiegelung füllt diese Liste nach der nächsten Änderung. Bleibt sie leer, wird der Backend-Endpunkt möglicherweise noch ausgerollt: Die Nachverfolgung läuft unter EW-732.",
                         "restore": "Wiederherstellen",
-                        "restoreQuestion": "Den aktuellen Text durch diese Version ersetzen? Text, der noch nicht in dieser Liste steht, geht verloren.",
+                        "restoreQuestion": "Den aktuellen Text durch diese Version ersetzen?",
                         "restored": "Wiederhergestellt",
                         "restoredNote": "Das Dokument enthält jetzt den Text dieser Version.",
                         "failed": "Wiederherstellung fehlgeschlagen",
@@ -14043,6 +14048,18 @@
             "noSettings": "Dieses Plugin hat keine konfigurierbaren Einstellungen",
             "couldNotLoad": "Dieses Plugin konnte auf diesem Server nicht geladen werden. Bitte informieren Sie den Betreiber dieser Installation.",
             "notSavedCouldNotLoad": "Ihre Einstellungen wurden nicht gespeichert, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
+            "eventSource": {
+                "notReading": "Liest keine Ereignisse",
+                "notReadingAll": "Liest nicht alle Ereignisse",
+                "sinceDate": "Seit dem {date} wurden keine neuen Ereignisse von {name} gelesen.",
+                "notAllSince": "Seit dem {date} wurden nicht alle Ereignisse von {name} gelesen.",
+                "never": "Von {name} wurden noch keine Ereignisse gelesen.",
+                "credentialRejected": "Der Dienst hat den Schlüssel oder das Token abgelehnt. Geben Sie unten einen neuen Wert ein und speichern Sie. Der nächste Versuch folgt in wenigen Minuten.",
+                "permissionMissing": "Der Schlüssel funktioniert, darf diese Ereignisse aber nicht lesen. Geben Sie ihm beim Dienst die fehlende Berechtigung oder tragen Sie unten einen anderen Schlüssel ein.",
+                "rateLimited": "Der Dienst begrenzt, wie oft er abgefragt werden darf. Das Lesen geht von selbst weiter, Sie müssen nichts tun.",
+                "unreachable": "Der Dienst ist nicht erreichbar. Das Lesen geht von selbst weiter, sobald er antwortet. Falls das länger dauert, prüfen Sie die Einstellungen unten.",
+                "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie die Einstellungen unten und speichern Sie sie. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation."
+            },
             "builtIn": "Eingebaut",
             "system": "System",
             "docs": "Dokumentation",
