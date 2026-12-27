@@ -1030,7 +1030,9 @@
                 "close": "Close",
                 "intro": "Review or tweak your prompt, then generate. We create the Work with the setup on the left and build its content — you can follow every step below.",
                 "promptShortened": "Your prompt was longer than 5,000 characters, so its end is missing.",
-                "filesLeft": "The files you attached did not come along. Add them in the Knowledge Base of your Work once it is created."
+                "filesLeft": "The files you attached did not come along. Add them in the Knowledge Base of your Work once it is created.",
+                "filesComing": "The files you attached go into the Knowledge Base of your Work, and the first generation reads them.",
+                "filesNotAdded": "These files could not be added: {names}. Add them in the Knowledge Base of your Work."
             },
             "kinds": {
                 "website": "Website",
@@ -16109,6 +16111,7 @@
             "noAnswerToChange": "The server did not answer. Check whether your change is there before you try again.",
             "serverFailed": "Something went wrong on the server. Try again in a moment.",
             "serverFailedToChange": "Something went wrong on the server. Check whether your change is there before you try again.",
+            "outdatedPage": "The app was updated while this page was open. Copy what you typed, then reload the page to continue.",
             "apiError": "API Error: {status} {statusText}",
             "loginFailed": "Login failed",
             "registerFailed": "Failed to register",

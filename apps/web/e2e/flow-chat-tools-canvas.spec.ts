@@ -6,6 +6,7 @@ import {
     chatComposer,
     chatSendButton,
     isAiProviderConfigured,
+    isChatAnswer,
 } from './helpers/chat';
 
 /**
@@ -549,7 +550,7 @@ test.describe('Chat-everything — destructive request via the chat UI is safe (
 
             // Capture the web /api/chat round-trip (SSE 200 either way; adaptive).
             const respPromise = page
-                .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+                .waitForResponse(isChatAnswer, { timeout: 60_000 })
                 .catch(() => null);
 
             // HARDENING (workers=4 hydration race): the composer is an uncontrolled

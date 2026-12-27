@@ -111,9 +111,11 @@ export interface AiProviderConfig {
 	 * the caller's machines. A client that builds its own model from this config
 	 * MUST pass it as its `fetch` (the AI SDK's and the OpenAI SDK's `fetch`
 	 * option); `baseUrl` is then a placeholder origin only that transport
-	 * understands. Absent for every URL-based provider.
+	 * understands (unless `fetchIsOptional`). Absent for most URL-based providers.
 	 */
 	readonly fetch?: AiProviderFetch;
+	/** True when `baseUrl` is a real address that also works without `fetch`. */
+	readonly fetchIsOptional?: boolean;
 	readonly defaultModel?: string;
 	readonly routing: {
 		readonly simpleModel?: string;

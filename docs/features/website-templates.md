@@ -299,6 +299,8 @@ separate `<slug>-data` repository (see
 | `repository_reset`         | The website repository exists                               | Its contents are replaced from the new template — the duplicate method first, falling back to the create-using-template method. |
 | `repository_recreated`     | The repository record exists but the repo is gone           | The website repository is recreated from the new template.                                                                      |
 
+A switch that finds the website repository is not this Work's (see [Ownership](./generated-site.md#ownership-it-is-your-repository)) stops before anything is written and keeps the previous template. So does a switch whose update failed with a "not found" error while GitHub cannot say whether the website repository still exists: the repository is then neither missing nor there, and the switch says to try again in a few minutes.
+
 Switching also clears the Work's template bookkeeping — last commit, last
 update, last check, last error — so the next update check starts clean
 against the new template.

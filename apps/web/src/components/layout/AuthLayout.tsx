@@ -245,9 +245,9 @@ export function AuthLayout({
             <div className="flex">
                 {/* ── Left side – form ── */}
                 <div
-                    className={`w-full ${formWidth} min-h-screen flex items-center justify-center px-8 py-12 ${mLeft}`}
+                    className={`w-full ${formWidth} min-h-screen flex items-center justify-center px-6 py-12 sm:px-8 ${mLeft}`}
                 >
-                    <div className={`w-full ${innerMaxWidth} px-12`}>
+                    <div className={`w-full ${innerMaxWidth} sm:px-12`}>
                         <div className="mb-8 mt-5">
                             <h1 className="text-3xl font-bold text-text dark:text-text-dark mb-2">
                                 {title}

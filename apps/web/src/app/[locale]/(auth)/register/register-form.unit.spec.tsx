@@ -322,6 +322,19 @@ describe('signup — arriving from checkout carries what Stripe collected', () =
     });
 });
 
+describe('signup: the fields below each other', () => {
+    it('keeps them apart on a phone, not only side by side on a wide screen', () => {
+        renderForm();
+
+        const name = screen.getByLabelText(en.auth.register.form.name.label);
+        const fields = name.closest('.grid');
+        expect(fields).toHaveClass('gap-4');
+        expect(fields).toContainElement(
+            screen.getByLabelText(en.auth.register.form.confirmPassword.label),
+        );
+    });
+});
+
 describe('signup — an unloadable legal corpus explains itself (EW-075)', () => {
     it('control: with the documents loaded, no failure notice is shown', () => {
         renderForm();

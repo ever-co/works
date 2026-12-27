@@ -582,8 +582,8 @@ test.describe('Skill binding — permission gate, scope rules, cross-tenant isol
      * binding rows. Distinct from flow-agent-skills-binding.spec.ts Flow 4 (which
      * only asserts a single agent binding + the empty state): here we bind the
      * SAME work agent at two DIFFERENT scopes (work-target + tenant-wide) and
-     * assert the per-row "<targetType> binding" labels the client renders ("work
-     * binding" and "tenant binding"), plus the active-binding count. Driven via
+     * assert the per-row "<place> binding" labels the client renders ("Work
+     * binding" and "Workspace binding"), plus the active-binding count. Driven via
      * the seeded storageState session.
      */
     test('UI: a work agent’s Skills page renders scope-distinct binding rows (work + tenant) for the seeded user', async ({
@@ -634,9 +634,9 @@ test.describe('Skill binding — permission gate, scope rules, cross-tenant isol
         await expect(page.getByText(workScopedTitle).first()).toBeVisible({ timeout: 30_000 });
         await expect(page.getByText(tenantScopedTitle).first()).toBeVisible({ timeout: 30_000 });
 
-        // The per-row labels distinguish the binding SCOPE ("<targetType> binding").
+        // The per-row labels distinguish the binding SCOPE ("<place> binding").
         await expect(page.getByText(/work binding/i).first()).toBeVisible({ timeout: 30_000 });
-        await expect(page.getByText(/tenant binding/i).first()).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByText(/workspace binding/i).first()).toBeVisible({ timeout: 30_000 });
 
         // Priorities surface verbatim, and the active-binding count is plural.
         await expect(page.getByText(/priority\s*12/i).first()).toBeVisible({ timeout: 30_000 });

@@ -42,6 +42,13 @@ describe('the first run a tab keeps', () => {
         expect(readFirstRun('u-2')).toBeNull();
     });
 
+    it('hands the note of the attached files on with the prompt', () => {
+        const address = 'https://app.example.com/onboarding#prompt=Blog&corrId=abcdef1234';
+        keepRunForNextAccount(new URL(`${address}&files=body.signature`) as never);
+
+        expect(readFirstRun('u-1')?.filesNote).toBe('body.signature');
+    });
+
     it('keeps nothing for the next account when the address has no prompt', () => {
         keepRunForNextAccount(new URL('https://app.example.com/onboarding') as never);
 

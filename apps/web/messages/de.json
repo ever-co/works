@@ -1022,7 +1022,9 @@
                 "close": "Schließen",
                 "intro": "Prüfen Sie Ihren Prompt oder passen Sie ihn an, und starten Sie dann die Generierung. Wir erstellen das Work mit den Einstellungen links und generieren seine Inhalte. Unten können Sie jeden Schritt verfolgen.",
                 "promptShortened": "Ihr Prompt war länger als 5000 Zeichen, daher fehlt sein Ende.",
-                "filesLeft": "Ihre angehängten Dateien wurden nicht übernommen. Fügen Sie sie in der Wissensdatenbank Ihres Works hinzu, sobald es erstellt ist."
+                "filesLeft": "Ihre angehängten Dateien wurden nicht übernommen. Fügen Sie sie in der Wissensdatenbank Ihres Works hinzu, sobald es erstellt ist.",
+                "filesComing": "Ihre angehängten Dateien kommen in die Wissensdatenbank Ihres Works und werden schon bei der ersten Generierung gelesen.",
+                "filesNotAdded": "Diese Dateien konnten nicht hinzugefügt werden: {names}. Fügen Sie sie in der Wissensdatenbank Ihres Works hinzu."
             },
             "kinds": {
                 "website": "Website",
@@ -15931,6 +15933,7 @@
             "noAnswerToChange": "Der Server hat nicht geantwortet. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
             "serverFailed": "Auf dem Server ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal.",
             "serverFailedToChange": "Auf dem Server ist etwas schiefgelaufen. Prüfen Sie, ob Ihre Änderung vorhanden ist, bevor Sie es noch einmal versuchen.",
+            "outdatedPage": "Die App wurde aktualisiert, während diese Seite geöffnet war. Kopieren Sie Ihre Eingaben und laden Sie die Seite dann neu, um fortzufahren.",
             "apiError": "API-Fehler: {status} {statusText}",
             "loginFailed": "Anmeldung fehlgeschlagen",
             "registerFailed": "Registrierung fehlgeschlagen",

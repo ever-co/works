@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { DatabaseModule, UserUploadRepository } from '@ever-works/agent/database';
 import { FacadesModule } from '@ever-works/agent/facades';
 import { AuthModule } from '../auth/auth.module';
+import { FilesNoteController } from './files-note.controller';
+import { FilesNoteService } from './files-note.service';
 import { UploadsController } from './uploads.controller';
 import { UploadsService, WORK_REPO_RESOLVER, USER_UPLOAD_REPOSITORY } from './uploads.service';
 import { WorkRepoResolverService } from './work-repo-resolver.service';
@@ -21,15 +23,16 @@ import { WorkRepoResolverService } from './work-repo-resolver.service';
     // UploadsService can type-only-import the contract and avoid
     // pulling the agent package into the upload unit-test import graph.
     imports: [AuthModule, DatabaseModule, FacadesModule],
-    controllers: [UploadsController],
+    controllers: [UploadsController, FilesNoteController],
     providers: [
         UploadsService,
+        FilesNoteService,
         WorkRepoResolverService,
         { provide: WORK_REPO_RESOLVER, useExisting: WorkRepoResolverService },
         // Bind the upload-ownership repo (from DatabaseModule) to the Symbol token
         // so UploadsService records every upload in `user_uploads`.
         { provide: USER_UPLOAD_REPOSITORY, useExisting: UserUploadRepository },
     ],
-    exports: [UploadsService],
+    exports: [UploadsService, FilesNoteService],
 })
 export class UploadsModule {}
