@@ -22,6 +22,17 @@ function isBrandEntry(brand: unknown): brand is Brand {
     return typeof brand === 'object' && brand !== null;
 }
 
+/** The logo of an item: its own, or the one that stands in its brand. */
+export function brandLogoOf(item: Pick<ItemData, 'brand' | 'brand_logo_url'>): string {
+    if (item.brand_logo_url) {
+        return item.brand_logo_url;
+    }
+    if (isBrandEntry(item.brand)) {
+        return item.brand.logo_url ?? '';
+    }
+    return '';
+}
+
 function withoutRepeats(values: readonly string[]): string[] {
     const filled = values.map((value) => value.trim()).filter((value) => value !== '');
     return [...new Set(filled)];

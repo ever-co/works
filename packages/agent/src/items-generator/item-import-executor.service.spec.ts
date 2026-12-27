@@ -416,6 +416,31 @@ describe('ItemImportExecutorService', () => {
         expect(written.get('row-3')).not.toHaveProperty('relations');
     });
 
+    it('lays the columns of the file over the stored item, its article stays in its own file', async () => {
+        const stored = {
+            slug: 'row-0',
+            name: 'Row 0',
+            description: 'Old text',
+            source_url: 'https://row-0.test',
+            category: 'Tools',
+            tags: ['maps'],
+            price: '$10',
+            collection: 'europe',
+        };
+        const repo = makeDataRepo({ getItems: jest.fn().mockResolvedValue([stored]) });
+        dataRepoCreateMock.mockResolvedValue(repo);
+        const service = new ItemImportExecutorService(makeGitFacade() as any, itemImportService);
+
+        await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+            rows: [row(0, { slug: 'row-0', description: 'New text' }, { emptied: ['tags'] })],
+            duplicate_strategy: 'update',
+        });
+
+        const update = { ...stored, description: 'New text', tags: [] };
+        expect(repo.writeItem.mock.calls).toEqual([[update]]);
+        expect(repo.getItems).toHaveBeenCalledWith({ articles: false });
+    });
+
     it("rewrites slug to existing item's when matched only by source_url ('update' strategy)", async () => {
         const work = makeWork();
         const git = makeGitFacade();

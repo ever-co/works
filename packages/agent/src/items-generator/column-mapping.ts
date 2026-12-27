@@ -50,6 +50,19 @@ export const ALL_IMPORT_FIELDS = [...REQUIRED_IMPORT_FIELDS, ...OPTIONAL_IMPORT_
 export type ImportFieldName = (typeof ALL_IMPORT_FIELDS)[number];
 
 /**
+ * Fields an empty cell takes away from an item that an import updates. The slug names the item, and
+ * the categories count together with the required `category`.
+ */
+export const CLEARABLE_IMPORT_FIELDS: ReadonlyArray<ImportFieldName> = [
+    'tags',
+    'featured',
+    'order',
+    'brand',
+    'brand_logo_url',
+    'images',
+];
+
+/**
  * Fields whose values are arrays serialised as `value1;value2;value3`.
  */
 export const ARRAY_IMPORT_FIELDS: ReadonlySet<ImportFieldName> = new Set([
