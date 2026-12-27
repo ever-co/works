@@ -30,8 +30,17 @@ export abstract class BaseAiProvider extends BasePlugin implements IAiProviderPl
 	abstract createChatCompletion(options: ChatCompletionOptions): Promise<ChatCompletionResponse>;
 
 	async askJson(prompt: string, options?: AskJsonCompletionOptions): Promise<AskJsonCompletionResponse> {
+		return this.askJsonWith(this.resolveConfig(options?.settings), prompt, options);
+	}
+
+	/** {@link askJson} with a config of the caller, for a provider that adds something to one call. */
+	protected async askJsonWith(
+		config: Partial<AiOperationsConfig>,
+		prompt: string,
+		options?: AskJsonCompletionOptions
+	): Promise<AskJsonCompletionResponse> {
 		if (!this.aiOps) throw new Error('Plugin not loaded');
-		const resolvedConfig = this.resolveConfig(options?.settings);
+		const resolvedConfig = { ...config };
 		if (options?.model) resolvedConfig.model = options.model;
 		return this.aiOps.askJson(prompt, options?.schema ?? z.object({}), resolvedConfig, {
 			temperature: options?.temperature,

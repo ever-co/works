@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { getAuthFromCookie } from '@/lib/auth';
+import { unstable_rethrow } from 'next/navigation';
+import { getAuthFromCookieOrThrow, type AuthUser } from '@/lib/auth';
 import { pluginsAPI } from '@/lib/api/plugins';
 import { onboardingAPI } from '@/lib/api/onboarding';
 import { everConnectAPI } from '@/lib/api/ever-connect';
@@ -16,6 +17,7 @@ import { redirect } from '@/i18n/navigation';
 import { getLocale } from 'next-intl/server';
 import { ROUTES } from '@/lib/constants';
 import { AnonymousOnboardingBootstrap } from './anonymous-bootstrap';
+import { OnboardingNoAnswer } from './onboarding-no-answer';
 import { getSaveAccountStripForRequest } from '@/lib/anonymous/save-account-strip';
 
 // EW-617 zero-friction landing target. PUBLIC route: fresh marketing-site
@@ -46,7 +48,14 @@ const FALLBACK_STATE: OnboardingStateResponse = {
 };
 
 export default async function OnboardingPage() {
-    const user = await getAuthFromCookie();
+    let user: AuthUser | null;
+    try {
+        user = await getAuthFromCookieOrThrow();
+    } catch (error) {
+        unstable_rethrow(error);
+        console.error('Could not check the session for the onboarding page:', error);
+        return <OnboardingNoAnswer />;
+    }
 
     // No valid session → anonymous bootstrap (client-side mint → refresh).
     if (!user) {

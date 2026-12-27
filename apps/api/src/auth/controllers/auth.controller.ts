@@ -4,6 +4,7 @@ import {
     Body,
     UseGuards,
     Request,
+    Res,
     Get,
     Put,
     Query,
@@ -30,6 +31,11 @@ import { AnonymousAuthService } from '../services/anonymous-auth.service';
 import { ClaimAccountService } from '../services/claim-account.service';
 import { SavedAccountSessionService } from '../services/saved-account-session.service';
 import { CaptchaVerifierService } from '../services/captcha-verifier.service';
+import {
+    captchaRefusal,
+    captchaRefusalCode,
+    describeCaptchaRefusal,
+} from '../services/captcha-refusal';
 import { ZeroFrictionFunnelService } from '@ever-works/agent/services';
 import { ZERO_FRICTION_FUNNEL_EVENTS } from '@ever-works/contracts/telemetry';
 import { RegisterDto, LoginDto, UpdatePasswordDto, ClaimAccountDto } from '../dto/auth.dto';
@@ -48,13 +54,21 @@ import { ActivityLogService } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
 import { AUTH_PROVIDER } from '../providers/auth-provider.constants';
 import { AuthProvider } from '../providers/auth-provider.abstract';
-import { trustedClientIp } from '../../config/trust-proxy';
+import { addressPrefix, trustedClientIp } from '../../config/trust-proxy';
+import { ThrottleRefusal } from '../../config/throttle-refusal';
 import { Inject } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { toHeaders } from '../providers/request-headers';
 import { SocialAuthService } from '../services/social-auth.service';
 import { TermsAcceptanceService } from '../../terms/terms-acceptance.service';
+import {
+    GUEST_START_WINDOW_MS,
+    GuestStartLimitService,
+    guestStartTriesPerHour,
+    TOO_MANY_STARTS,
+} from '../services/guest-start-limit.service';
 import type { AuthenticatedUser } from '../types/auth.types';
+import type { Response } from 'express';
 import { EverIdProvidersInterceptor } from '../interceptors/ever-id-providers.interceptor';
 
 @ApiTags('Auth')
@@ -76,24 +90,8 @@ export class AuthController {
         @Inject(AUTH_PROVIDER)
         private readonly authProvider: AuthProvider,
         private readonly savedAccountSession: SavedAccountSessionService,
+        private readonly guestStartLimit: GuestStartLimitService,
     ) {}
-
-    /**
-     * EW-617 G8 — best-effort /24 (IPv4) or /48 (IPv6) prefix for telemetry.
-     * Truncating to a prefix means we never persist raw IPs in funnel events.
-     */
-    private truncateIp(ip: string | null): string | null {
-        if (!ip) return null;
-        if (ip.includes('.')) {
-            const parts = ip.split('.');
-            if (parts.length === 4) return `${parts[0]}.${parts[1]}.${parts[2]}.0/24`;
-            return null;
-        }
-        // IPv6 — keep first 3 hextets (~/48), drop the rest.
-        const v6 = ip.split(':');
-        if (v6.length >= 3) return `${v6[0]}:${v6[1]}:${v6[2]}::/48`;
-        return null;
-    }
 
     @Public()
     @Get('providers')
@@ -237,7 +235,10 @@ export class AuthController {
     // Security: key on a CONFIGURED throttler tier (`long`); a `default`-keyed
     // override matches no throttler in throttler.config.ts and is ignored,
     // silently falling back to the loose 1000/min global cap.
-    @Throttle({ long: { limit: 5, ttl: 60 * 60 * 1000 } })
+    // This limit counts every try. The guests themselves are counted once the captcha is
+    // accepted (`GuestStartLimitService`), so refused ones do not use up a visitor's starts.
+    @Throttle({ long: { limit: () => guestStartTriesPerHour(), ttl: GUEST_START_WINDOW_MS } })
+    @ThrottleRefusal(TOO_MANY_STARTS)
     @HttpCode(HttpStatus.CREATED)
     @ApiOperation({
         summary: 'Create an anonymous (zero-friction) user',
@@ -245,9 +246,21 @@ export class AuthController {
             'Mints a temporary User row + session token. The row + its Works are wiped automatically after ANONYMOUS_USER_TTL_DAYS (default 3) days unless the user calls POST /api/auth/claim first.',
     })
     @ApiResponse({ status: 201, description: 'Anonymous session issued' })
-    @ApiResponse({ status: 400, description: 'Captcha verification failed' })
-    @ApiResponse({ status: 429, description: 'Rate limit exceeded for this IP' })
-    async anonymous(@Request() req, @Body() body?: CreateAnonymousDto) {
+    @ApiResponse({
+        status: 400,
+        description:
+            'Captcha verification failed. `code` says why: `captcha_missing`, `captcha_expired` (used or too old, a new token helps), `captcha_refused`, `captcha_unavailable` (the provider failed) or `captcha_not_configured` (this server is not set up for it).',
+    })
+    @ApiResponse({
+        status: 429,
+        description:
+            'Rate limit exceeded for this IP: `code` is `too_many_starts`, `retryAfterSeconds` (and the `Retry-After` header) says how long to wait',
+    })
+    async anonymous(
+        @Request() req,
+        @Body() body?: CreateAnonymousDto,
+        @Res({ passthrough: true }) res?: Response,
+    ) {
         const ipAddress = trustedClientIp(req);
         const userAgent =
             typeof req.headers['user-agent'] === 'string'
@@ -261,7 +274,11 @@ export class AuthController {
         // unset in production, fail-closed rather than silently allowing
         // unauthenticated row-creation traffic.
         if (this.captchaVerifier.isRequired() && !this.captchaVerifier.isEnabled()) {
-            throw new BadRequestException(
+            this.logger.error(
+                `guest start refused: ${describeCaptchaRefusal('captcha_not_configured')}`,
+            );
+            throw captchaRefusal(
+                'captcha_not_configured',
                 'anonymous flow disabled: captcha is required in production but CAPTCHA_PROVIDER is not configured',
             );
         }
@@ -271,8 +288,18 @@ export class AuthController {
                 remoteIp: ipAddress,
             });
             if (!result.success) {
-                throw new BadRequestException('captcha verification failed');
+                const code = captchaRefusalCode(result.errorCodes);
+                this.logger.warn(
+                    `guest start refused: ${describeCaptchaRefusal(code, result)} from=${addressPrefix(ipAddress)}`,
+                );
+                throw captchaRefusal(code);
             }
+        }
+
+        const refusal = await this.guestStartLimit.take(ipAddress);
+        if (refusal) {
+            res?.setHeader('Retry-After', String(refusal.retryAfterSeconds));
+            throw refusal;
         }
 
         const response = await this.anonymousAuthService.createAnonymousUser({
@@ -301,7 +328,7 @@ export class AuthController {
                 correlationId: body.correlationId,
                 anonUserId: response.user.id,
                 anonymousExpiresAt: String(response.user.anonymousExpiresAt ?? ''),
-                ipPrefix: this.truncateIp(ipAddress),
+                ipPrefix: addressPrefix(ipAddress),
             });
         }
 

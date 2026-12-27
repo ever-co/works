@@ -318,6 +318,28 @@
         }
     },
     "onboarding": {
+        "setup": {
+            "captcha": {
+                "ask": "Veuillez confirmer que vous êtes humain. Nous continuons dès que c’est fait."
+            },
+            "guest": {
+                "starting": "Préparation de votre espace de travail…",
+                "title": "C’est parti",
+                "retry": "Réessayer",
+                "signUp": "S’inscrire",
+                "errors": {
+                    "throttled": "Trop de sessions d’invité ont été démarrées depuis votre connexion. Veuillez réessayer plus tard ou vous inscrire pour continuer maintenant.",
+                    "captcha": "Nous n’avons pas pu confirmer que vous êtes humain. Veuillez réessayer ou vous inscrire pour continuer.",
+                    "error": "Impossible de démarrer une session d’invité. Veuillez vous inscrire pour continuer.",
+                    "unreachable": "Nous n’arrivons pas à joindre notre serveur pour le moment. Veuillez réessayer dans un instant.",
+                    "blocked": "La vérification qui distingue les humains des robots n’a pas pu se charger. Un bloqueur de publicités ou votre réseau l’empêche peut-être. Désactivez le bloqueur pour cette page et réessayez, ou inscrivez-vous.",
+                    "unsupported": "Ce navigateur ne peut pas exécuter la vérification qui distingue les humains des robots. Mettez-le à jour, utilisez-en un autre ou inscrivez-vous.",
+                    "cookies": "Autorisez les cookies pour ce site, puis réessayez.",
+                    "session": "Votre session d’invité a démarré, mais votre navigateur ne l’a pas conservée. Autorisez les cookies pour ce site, puis réessayez.",
+                    "throttledFor": "Trop de sessions d’invité ont été démarrées depuis votre connexion. Veuillez réessayer dans {minutes, plural, one {# minute} other {# minutes}} ou vous inscrire pour continuer maintenant."
+                }
+            }
+        },
         "label": "Mise en route",
         "title": "Bienvenue sur Ever Works",
         "subtitle": "Créez et publiez votre premier travail en quelques minutes.",
@@ -11140,6 +11162,7 @@
             "forbidden": "Interdit : Vous n'avez pas la permission d'effectuer cette action.",
             "serverError": "Erreur serveur : {message}",
             "unexpected": "Une erreur serveur inattendue s'est produite.",
+            "noAnswer": "Le serveur n'a pas répondu. Réessayez dans un instant.",
             "apiError": "Erreur API : {status} {statusText}",
             "loginFailed": "Échec de la connexion",
             "registerFailed": "Échec de l'inscription",

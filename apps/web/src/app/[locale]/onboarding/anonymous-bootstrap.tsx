@@ -1,17 +1,41 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRouter, Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { CaptchaBox } from '@/components/onboarding/CaptchaBox';
+import type { CaptchaAnswer } from '@/components/onboarding/ask-turnstile';
 import { useTurnstile } from '@/components/onboarding/use-turnstile';
 import { startAnonymousOnboarding } from '@/app/actions/onboarding/anonymous';
+import {
+    cameBackWithoutSession,
+    clearGuestStartMark,
+    handoffOf,
+    markGuestStart,
+} from '@/lib/anonymous/guest-start-mark';
 
 type Phase = 'starting' | 'error';
 
-// Cross-mount guard key. If a mint "succeeds" but the session doesn't take and
-// we land back here, we must NOT auto-remint (that loops until the 5/hour/IP
-// throttle) — show the manual fallback instead.
-const SESSION_GUARD = 'ew_anon_onboarding_attempted';
+/** Why there is no guest session; a key of `onboarding.setup.guest.errors`. */
+type GuestError =
+    | 'throttled'
+    | 'captcha'
+    | 'blocked'
+    | 'unsupported'
+    | 'cookies'
+    | 'session'
+    | 'unreachable'
+    | 'error';
+
+interface Refusal {
+    readonly reason: GuestError;
+    /** With `throttled`: when the next start is allowed, if the server says so. */
+    readonly minutes?: number;
+}
+
+/** How long the page may take to come back with the session; then the browser did not keep it. */
+const SESSION_WAIT_MS = 20_000;
 
 function readHashParam(hash: string, key: string): string | null {
     if (!hash) return null;
@@ -22,118 +46,154 @@ function readHashParam(hash: string, key: string): string | null {
     }
 }
 
+/** An unreachable server must end in the page's own message: uncaught, it replaces the page with an error screen. */
+async function askForGuestSession(
+    input: Parameters<typeof startAnonymousOnboarding>[0],
+): ReturnType<typeof startAnonymousOnboarding> {
+    try {
+        return await startAnonymousOnboarding(input);
+    } catch {
+        return { success: false, reason: 'unreachable' };
+    }
+}
+
+/** Starts one guest: `null` once there is one, or why there is none. */
+async function startGuest(answer: CaptchaAnswer): Promise<Refusal | null> {
+    const corrId = readHashParam(window.location.hash, 'corrId');
+    const result = await askForGuestSession({
+        captchaToken: answer.token || undefined,
+        correlationId: corrId || undefined,
+    });
+    if (result.success) return null;
+
+    // An installation without a captcha needs no token, so the server decides first. Only when it
+    // wants one does it matter that this browser cannot get it.
+    const isCheckStopped = answer.failure === 'blocked' || answer.failure === 'unsupported';
+    if (result.reason === 'captcha' && isCheckStopped) return { reason: answer.failure };
+    return { reason: result.reason ?? 'error', minutes: result.minutes };
+}
+
 export function AnonymousOnboardingBootstrap() {
+    const t = useTranslations('onboarding.setup.guest');
     const router = useRouter();
-    const { getToken, ready } = useTurnstile();
-    const [, startTransition] = useTransition();
+    const { solve, box } = useTurnstile();
     const [phase, setPhase] = useState<Phase>('starting');
-    const [message, setMessage] = useState<string | null>(null);
+    const [refusal, setRefusal] = useState<Refusal>({ reason: 'error' });
     // Guard against React StrictMode's dev double-mount (and any remount)
     // firing two mints and burning the throttle. Mirrors the magic-link
     // redeem client's `redeemedTokens` ref.
     const startedRef = useRef(false);
-    // If Turnstile never becomes ready (CSP-blocked / ad-blocked), attempt anyway
-    // after a grace period so the user isn't stuck on a spinner — the server 400s
-    // (captcha) and we fall through to the sign-up affordance.
-    const [forceAttempt, setForceAttempt] = useState(false);
+    // A second press while a start is under way must not start a second guest.
+    const runningRef = useRef(false);
+    const sessionWaitRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-    // Kick off the mint inside a transition so the setStates land after the
-    // await boundary, not synchronously within the effect (react-hooks/
-    // set-state-in-effect). Same shape as the magic-link redeem client.
-    const attempt = useCallback(() => {
-        startTransition(async () => {
-            let alreadyTried = false;
-            try {
-                alreadyTried = sessionStorage.getItem(SESSION_GUARD) === '1';
-                sessionStorage.setItem(SESSION_GUARD, '1');
-            } catch {
-                /* private mode — the ref guard still prevents same-mount reruns */
-            }
-            if (alreadyTried) {
-                setPhase('error');
-                setMessage('We couldn’t start a guest session. Please sign up to continue.');
-                return;
-            }
-
-            setPhase('starting');
-            setMessage(null);
-            const corrId =
-                typeof window !== 'undefined'
-                    ? readHashParam(window.location.hash, 'corrId')
-                    : null;
-            const captchaToken = await getToken(); // '' when Turnstile unavailable
-            const result = await startAnonymousOnboarding({
-                captchaToken: captchaToken || undefined,
-                correlationId: corrId || undefined,
-            });
-            if (result.success) {
-                // Cookie is set. Re-render THIS url (hash preserved — refresh()
-                // never touches the URL) so the server page takes the authed
-                // branch and mounts the wizard, which reads #prompt from the hash.
-                router.refresh();
-                return;
-            }
-            setPhase('error');
-            setMessage(result.error ?? 'Something went wrong.');
-        });
-    }, [getToken, router, startTransition]);
-
-    useEffect(() => {
-        const t = setTimeout(() => setForceAttempt(true), 8000);
-        return () => clearTimeout(t);
+    const showError = useCallback((next: Refusal) => {
+        runningRef.current = false;
+        setRefusal(next);
+        setPhase('error');
     }, []);
+
+    useEffect(() => () => clearTimeout(sessionWaitRef.current), []);
+
+    // Not in a transition: React holds back every state set inside an async one until it ends, so
+    // "Try again" would show nothing and stay clickable while it runs.
+    const start = useCallback(async () => {
+        if (runningRef.current) return;
+        runningRef.current = true;
+
+        // Without cookies every start would make a guest whose session is lost at once.
+        if (!navigator.cookieEnabled) {
+            showError({ reason: 'cookies' });
+            return;
+        }
+
+        const handoff = handoffOf(window.location.hash);
+        const answer = await solve();
+        if (answer.failure === 'cancelled') {
+            runningRef.current = false;
+            return;
+        }
+        const refused = await startGuest(answer);
+        if (!refused) {
+            markGuestStart(handoff);
+            // Cookie is set. Re-render THIS url (hash preserved — refresh()
+            // never touches the URL) so the server page takes the authed
+            // branch and mounts the wizard, which reads #prompt from the hash.
+            router.refresh();
+            sessionWaitRef.current = setTimeout(
+                () => showError({ reason: 'session' }),
+                SESSION_WAIT_MS,
+            );
+            return;
+        }
+        clearGuestStartMark();
+        showError(refused);
+    }, [solve, router, showError]);
 
     useEffect(() => {
         if (startedRef.current) return;
-        if (!ready && !forceAttempt) return;
         startedRef.current = true;
-        attempt();
-    }, [ready, forceAttempt, attempt]);
+        // Deferred, so that the effect itself sets no state (react-hooks/set-state-in-effect).
+        queueMicrotask(() => {
+            if (cameBackWithoutSession(handoffOf(window.location.hash))) {
+                showError({ reason: 'session' });
+                return;
+            }
+            void start();
+        });
+    }, [start, showError]);
 
-    const retry = useCallback(() => {
-        try {
-            sessionStorage.removeItem(SESSION_GUARD);
-        } catch {
-            /* private mode */
-        }
-        attempt();
-    }, [attempt]);
+    const { reason, minutes } = refusal;
+    const errorText =
+        reason === 'throttled' && minutes
+            ? t('errors.throttledFor', { minutes })
+            : t(`errors.${reason}`);
 
-    if (phase === 'error') {
-        return (
-            <main className="min-h-screen grid place-items-center bg-surface dark:bg-surface-dark px-6">
-                <div className="max-w-md text-center space-y-4">
-                    <h1 className="text-lg font-semibold text-text dark:text-text-dark">
-                        Let’s get you started
-                    </h1>
-                    <p className="text-sm text-text/60 dark:text-text-dark/60">{message}</p>
-                    <div className="flex items-center justify-center gap-3">
-                        <button
-                            type="button"
-                            onClick={retry}
-                            className="px-4 py-2 rounded-md text-sm bg-text text-white dark:bg-white dark:text-black"
-                        >
-                            Try again
-                        </button>
-                        <Link
-                            href={ROUTES.AUTH_REGISTER}
-                            className="px-4 py-2 rounded-md text-sm border border-border dark:border-border-dark text-text dark:text-text-dark"
-                        >
-                            Sign up
-                        </Link>
-                    </div>
-                </div>
-            </main>
-        );
-    }
+    const retry = () => {
+        clearGuestStartMark();
+        setPhase('starting');
+        void start();
+    };
 
     return (
-        <main className="min-h-screen grid place-items-center bg-surface dark:bg-surface-dark">
-            <div className="flex flex-col items-center gap-4" role="status" aria-live="polite">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-text dark:border-border-dark dark:border-t-white" />
-                <p className="text-sm text-text/60 dark:text-text-dark/60">
-                    Setting up your workspace…
-                </p>
+        <main className="min-h-screen grid place-items-center bg-surface dark:bg-surface-dark px-6">
+            <div className="w-full max-w-md">
+                {phase === 'error' ? (
+                    <div className="text-center space-y-4">
+                        <h1 className="text-lg font-semibold text-text dark:text-text-dark">
+                            {t('title')}
+                        </h1>
+                        <p className="text-sm text-text/60 dark:text-text-dark/60">{errorText}</p>
+                        <div className="flex items-center justify-center gap-3">
+                            <button
+                                type="button"
+                                onClick={retry}
+                                className="px-4 py-2 rounded-md text-sm bg-text text-white dark:bg-white dark:text-black"
+                            >
+                                {t('retry')}
+                            </button>
+                            <Link
+                                href={ROUTES.AUTH_REGISTER}
+                                className="px-4 py-2 rounded-md text-sm border border-border dark:border-border-dark text-text dark:text-text-dark"
+                            >
+                                {t('signUp')}
+                            </Link>
+                        </div>
+                    </div>
+                ) : (
+                    <div
+                        className="flex flex-col items-center gap-4"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-text dark:border-border-dark dark:border-t-white" />
+                        <p className="text-sm text-text/60 dark:text-text-dark/60">
+                            {t('starting')}
+                        </p>
+                    </div>
+                )}
+                {/* Stays mounted in both phases: a retry needs it before React has drawn again. */}
+                <CaptchaBox box={box} className="mt-6" />
             </div>
         </main>
     );

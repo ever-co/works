@@ -19,6 +19,7 @@ import { ProfileStep } from './steps/ProfileStep';
 import { RosterStep } from './steps/RosterStep';
 import { CommunicationStep, SLACK_CONNECTOR_PLUGIN_ID } from './steps/CommunicationStep';
 import { CreateWorkStep, type QuickCreateStarted } from './steps/CreateWorkStep';
+import { CaptchaBox } from './CaptchaBox';
 import { useTurnstile } from './use-turnstile';
 import { AI_ICONS, DB_ICONS, DEPLOY_ICONS, STORAGE_ICONS } from './brand-icons';
 import { trackOnboardingEvent } from '@/app/actions/onboarding/track';
@@ -104,10 +105,10 @@ export function EverWorksOnboardingWizard({
     const [deviceAuthStatuses, setDeviceAuthStatuses] = useState(initialDeviceAuthStatuses);
     const [isStatusLoading, setIsStatusLoading] = useState(false);
 
-    // EW-617 G7 — Turnstile token producer. Renders a hidden Managed
-    // widget once at wizard mount; getToken() executes on demand
-    // before each captcha-gated API call. No-ops cleanly when the
-    // server's CAPTCHA_PROVIDER is unset.
+    // EW-617 G7 — Turnstile token producer. getToken() asks on demand
+    // before each captcha-gated API call, in the <CaptchaBox> below when
+    // Cloudflare wants a click. No-ops cleanly when the server's
+    // CAPTCHA_PROVIDER is unset.
     const turnstile = useTurnstile();
 
     // EW-617 G8 — correlation UUID minted on wizard mount, threaded
@@ -375,9 +376,8 @@ export function EverWorksOnboardingWizard({
                                     onQuickCreate={flow.state.prompt ? quickCreate : undefined}
                                     // Only the home-page hand-off opens the quick start, so
                                     // this visitor already pressed Start: generate without
-                                    // a second click, once the captcha widget can produce a
-                                    // token. Where Turnstile never loads, "Generate now"
-                                    // stays as before.
+                                    // a second click, once the captcha script has loaded
+                                    // or turned out to be blocked.
                                     autoStart={turnstile.ready}
                                     {...runHandlers}
                                 />
@@ -400,6 +400,9 @@ export function EverWorksOnboardingWizard({
                                 />
                             )}
                         </div>
+                        {/* Inside the dialog, which keeps every click outside of it from working,
+                            and outside the scrolling part, so that it is always in sight. */}
+                        <CaptchaBox box={turnstile.box} className="px-4 pb-6" />
                         {quickStart ? null : (
                             <WizardFooter
                                 stepIndex={stepIndex}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { EverWorksOnboardingWizard } from '@/components/onboarding/EverWorksOnboardingWizard';
@@ -12,6 +12,7 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import { AnonymousAccountContext } from '@/lib/anonymous/anonymous-account-context';
+import { clearGuestStartMark } from '@/lib/anonymous/guest-start-mark';
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
 
@@ -40,6 +41,9 @@ export function OnboardingPageClient(props: Props) {
     // to the dashboard auto-open logic. It closes only to leave the page, and
     // then this says where to while the next page loads.
     const [leaving, setLeaving] = useState<Leaving | null>(null);
+
+    // The session is there, so the next guest start in this tab is a new one.
+    useEffect(clearGuestStartMark, []);
 
     const handleClose = useCallback(() => {
         setLeaving({ to: 'dashboard' });

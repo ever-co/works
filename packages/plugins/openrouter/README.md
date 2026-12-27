@@ -47,6 +47,7 @@ OpenRouter is the default AI provider. During work generation, it handles conten
 - **Temperature** (`temperature`, hidden) — sampling temperature, 0–2. Defaults to 0.7.
 - **Max Tokens** (`maxTokens`, hidden) — limits the length of each AI-generated response. Defaults to 4096.
 - **Retired Model Fallback** (`retiredModelFallback`, hidden, admin only) — see [Retired-model safety net](#retired-model-safety-net). Defaults to on; also readable from `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK`.
+- **Free Model Fallback** (`freeModelFallback`) and **Free Fallback Models** (`freeFallbackModels`), hidden, admin only: see [Free models when the credit is used up](#free-models-when-the-credit-is-used-up). On by default; also readable from `PLUGIN_OPENROUTER_FREE_MODEL_FALLBACK` and `PLUGIN_OPENROUTER_FREE_FALLBACK_MODELS`.
 
 ## Model defaults
 
@@ -72,6 +73,15 @@ A deployment can pin a model id (in a tier env var or in saved plugin settings) 
 - **Never a fallback:** auth (401), credits (402), moderation (403), rate limits (429), upstream failures (5xx), `No endpoints found matching your data policy`, `No endpoints found that support tool use`, a model the caller named itself (no tier setting holds it), a `:free` model (the fallback would start charging), and a configured model that already is the built-in default (so there is no loop). A stream that has already sent text is not replayed.
 - **Scope:** chat completions, streamed completions and `askJson`. Connection validation still reports the configured model as failing, so the setting gets fixed.
 - **Turn it off:** set `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK=false`, or save `retiredModelFallback: false` in the plugin's global settings.
+
+## Free models when the credit is used up
+
+When OpenRouter answers `402` because the installation's own account has no credit for a call, the plugin repeats the call on a free model, so people keep getting answers until credit is added. A warning in the log names both models.
+
+- **Which models:** the ones in `freeFallbackModels`, in order: by default `z-ai/glm-5.3:free,nvidia/nemotron-3.5-super-vl:free,openrouter/free`. A model that is gone or busy is passed over. A paid id in the list is ignored.
+- **Whose key:** only the key in `PLUGIN_OPENROUTER_API_KEY`. A person's own key never switches, because providers of free models may keep prompts.
+- **Limits:** answers of free models can be weaker, and OpenRouter limits them per minute and per day. An account in debt is refused on free models too; then the person sees the "no credit" error.
+- **Turn it off:** set `PLUGIN_OPENROUTER_FREE_MODEL_FALLBACK=false`, or save `freeModelFallback: false` in the plugin's global settings.
 
 ## Troubleshooting
 

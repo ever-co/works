@@ -684,6 +684,27 @@ describe('OpenCodePlugin', () => {
 			expect(executeOpenCode).not.toHaveBeenCalled();
 		});
 
+		it('runs the CLI on a provider whose own transport is optional', async () => {
+			const { executeOpenCode } = await import('../utils/process-runner');
+			const getProviderConfig = vi.fn().mockResolvedValue({
+				providerId: 'openrouter',
+				providerName: 'OpenRouter',
+				baseUrl: 'https://openrouter.ai/api/v1',
+				apiKey: 'sk-test-or',
+				defaultModel: 'openai/gpt-6.1-sol',
+				routing: {},
+				fetch: vi.fn(),
+				fetchIsOptional: true
+			});
+			await plugin.onLoad(createMockContext());
+
+			await plugin.execute(work, request, existing, {
+				execContext: createExecContext({ aiFacade: { getProviderConfig } })
+			});
+
+			expect(executeOpenCode).toHaveBeenCalled();
+		});
+
 		it('should require execContext and still succeed when screenshot facade throws', async () => {
 			const ctx = createMockContext();
 			await plugin.onLoad(ctx);
