@@ -59,6 +59,7 @@ import { SettingsSchemaValidatorService } from '../plugins/services/settings-sch
 import { SubscriptionsModule } from '@src/subscriptions';
 import { RepositoryManagementService } from './repository-management.service';
 import { NotificationsModule } from '@src/notifications';
+import { BudgetsModule } from '@src/budgets/budgets.module';
 import {
     EVER_WORKS_DEPLOY_QUOTA_COUNTER,
     EverWorksDeployQuotaService,
@@ -87,6 +88,8 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         // rows for cron-fired scheduled updates. `@Optional()`-injected,
         // so this import is what makes the emit fire in production.
         ActivityLogModule,
+        // `WorkGenerationService` refuses a generation of an account stopped at its own cap.
+        BudgetsModule,
         DataGeneratorModule,
         ItemsGeneratorModule,
         FacadesModule,
