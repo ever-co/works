@@ -30,10 +30,10 @@ function runGit(args: string[], cwd?: string): string {
 	return result.stdout.trim();
 }
 
-/** A bare repository with no commit, served at `<base>/o/<name>.git`. */
-function makeEmptyRemote(name: string): string {
+/** A bare repository with no commit, served at `<base>/o/<name>.git`, whose HEAD names `initialBranch`. */
+function makeEmptyRemote(name: string, initialBranch = 'main'): string {
 	const bare = path.join(root, 'o', `${name}.git`);
-	runGit(['init', '--quiet', '--bare', '--initial-branch=main', bare]);
+	runGit(['init', '--quiet', '--bare', `--initial-branch=${initialBranch}`, bare]);
 	return bare;
 }
 
@@ -132,6 +132,74 @@ describe.skipIf(!hasGit)('GitOperations — a repository with no commit yet', ()
 		await expect(ops.pull(dir, 't', AUTHOR)).rejects.toThrow();
 		expect(await ops.cloneOrPull({ owner: 'o', repo: 'remade-own', token: 't' })).toBe(dir);
 		expect(fs.existsSync(path.join(dir, 'data', 'old', 'old.yml'))).toBe(false);
+	});
+
+	it('clones it on main, so the first push creates main', async () => {
+		const bare = makeEmptyRemote('first-push');
+		const ops = makeOps('first-push');
+		const dir = await ops.cloneOrPull({ owner: 'o', repo: 'first-push', token: 't' });
+		expect(await ops.getCurrentBranch(dir)).toBe('main');
+
+		const commit = await commitWorksConfig(dir);
+		await ops.push({ dir, token: 't' });
+		expect(runGit(['for-each-ref', '--format=%(refname) %(objectname)'], bare)).toBe(`refs/heads/main ${commit}`);
+	});
+
+	it('clones it on the branch the caller asks for', async () => {
+		makeEmptyRemote('asked-branch');
+		const dir = await makeOps('asked-branch').cloneOrPull({
+			owner: 'o',
+			repo: 'asked-branch',
+			token: 't',
+			branch: 'develop'
+		});
+
+		expect(await git.currentBranch({ fs, dir })).toBe('develop');
+	});
+
+	describe('whose default branch is not main', () => {
+		// An empty repository does not name its default branch to isomorphic-git: its ref advertisement carries
+		// no `symref=HEAD:` capability until a branch exists. The checkout takes the caller's branch, else main.
+
+		it('pushes its first commit to the default branch the caller passes', async () => {
+			const bare = makeEmptyRemote('trunk-asked', 'trunk');
+			const ops = makeOps('trunk-asked');
+			const dir = await ops.cloneOrPull({ owner: 'o', repo: 'trunk-asked', token: 't', branch: 'trunk' });
+
+			const commit = await commitWorksConfig(dir);
+			await ops.push({ dir, token: 't' });
+
+			expect(runGit(['for-each-ref', '--format=%(refname) %(objectname)'], bare)).toBe(
+				`refs/heads/trunk ${commit}`
+			);
+			const reader = path.join(root, 'trunk-asked-reader');
+			runGit(['clone', '--quiet', bare, reader]);
+			expect(fs.existsSync(path.join(reader, '.works', 'works.yml'))).toBe(true);
+		});
+
+		it('pushes its first commit to main when the caller passes no branch', async () => {
+			const bare = makeEmptyRemote('trunk-unasked', 'trunk');
+			const ops = makeOps('trunk-unasked');
+			const dir = await ops.cloneOrPull({ owner: 'o', repo: 'trunk-unasked', token: 't' });
+
+			const commit = await commitWorksConfig(dir);
+			await ops.push({ dir, token: 't' });
+
+			expect(runGit(['for-each-ref', '--format=%(refname) %(objectname)'], bare)).toBe(
+				`refs/heads/main ${commit}`
+			);
+			expect(runGit(['symbolic-ref', 'HEAD'], bare)).toBe('refs/heads/trunk');
+		});
+	});
+
+	it('moves a checkout made on master before, still without a commit, to main', async () => {
+		makeEmptyRemote('older-checkout');
+		const ops = makeOps('older-checkout');
+		const dir = await ops.cloneOrPull({ owner: 'o', repo: 'older-checkout', token: 't' });
+		await git.writeRef({ fs, dir, ref: 'HEAD', value: 'refs/heads/master', symbolic: true, force: true });
+
+		expect(await ops.cloneOrPull({ owner: 'o', repo: 'older-checkout', token: 't' })).toBe(dir);
+		expect(await git.currentBranch({ fs, dir })).toBe('main');
 	});
 
 	it('clones again the folder a read left before the repository existed, so its first commit is pushed', async () => {
