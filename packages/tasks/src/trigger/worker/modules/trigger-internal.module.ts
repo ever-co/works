@@ -4,6 +4,7 @@ import {
     DeployReadyPollerService,
     GenerationAdvancedPromptsService,
     KnowledgeBaseReconcileService,
+    KnowledgeBaseService,
     MemoryConsolidationScheduleService,
     MemoryFactEmbedService,
     MemoryFactSweepService,
@@ -619,6 +620,15 @@ export const WORK_UPSTREAM_STATE_REPOSITORY = 'WorkUpstreamStateRepository';
                 createRemoteProxy(apiClient, 'GenerationAdvancedPromptsService'),
             inject: [TriggerInternalApiClient],
         },
+        // A Work generation this worker runs reads the Work's Knowledge Base through
+        // `resolveContext()` on this proxy; the tables live API-side. The API publishes
+        // that one method: any other call on this token is refused there.
+        {
+            provide: KnowledgeBaseService,
+            useFactory: (apiClient: TriggerInternalApiClient) =>
+                createRemoteProxy(apiClient, 'KnowledgeBaseService'),
+            inject: [TriggerInternalApiClient],
+        },
         // APW-02 T28 — the App upstream trio. Same shape as DATA_SYNC_DISPATCHER_SERVICE
         // above: string tokens, one remote proxy each, no service class imported into
         // worker scope. `AppUpstreamSyncService` (T33's worker provider) injects the
@@ -736,6 +746,7 @@ export const WORK_UPSTREAM_STATE_REPOSITORY = 'WorkUpstreamStateRepository';
         SkillReadinessService,
         GeneratorSkillsService,
         GenerationAdvancedPromptsService,
+        KnowledgeBaseService,
         // APW-02 T28 — the App upstream trio, exported so the App Works job modules
         // (T32/T33) and the dispatcher cron (T34) resolve them from here.
         APP_UPSTREAM_STATE_SERVICE,
