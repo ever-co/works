@@ -18,6 +18,7 @@ import {
     INBOX_MAX_TITLE_CHARS,
     normalizeInboxOptions,
     normalizeInboxSourceMeta,
+    type InboxArchivedReason,
     type InboxItemKind,
     type InboxItemOption,
     type InboxItemSourceMeta,
@@ -79,10 +80,8 @@ export interface InboxOrganizationPin {
     organizationId?: string | null;
 }
 
-/** Filters of the decision view of the Inbox (My Decisions). */
-export interface ListInboxDecisionsOptions {
-    /** Defaults to `open` — the queue. `answered` and `archived` are its other two tabs. */
-    status?: InboxItemStatus;
+/** What narrows the decision view, whichever tab or action reads it. */
+export interface InboxDecisionFilterOptions {
     /** One decision kind; omitted = all three. A non-decision kind matches nothing. */
     kind?: InboxItemKind;
     agentId?: string;
@@ -97,6 +96,12 @@ export interface ListInboxDecisionsOptions {
      * count of decisions waiting past its overdue threshold through it.
      */
     createdAtOrBefore?: Date;
+}
+
+/** Filters of the decision view of the Inbox (My Decisions). */
+export interface ListInboxDecisionsOptions extends InboxDecisionFilterOptions {
+    /** Defaults to `open` — the queue. `answered` and `archived` are its other two tabs. */
+    status?: InboxItemStatus;
     /** Clamped to 1..{@link INBOX_DECISION_MAX_LIMIT}; defaults to {@link INBOX_DECISION_PAGE_SIZE}. */
     limit?: number;
     /** Rows to skip — counted from {@link after} when both are given. */
@@ -342,46 +347,13 @@ export class InboxItemRepository {
             Math.min(INBOX_DECISION_MAX_LIMIT, options.limit ?? INBOX_DECISION_PAGE_SIZE),
         );
         const offset = Math.max(0, options.offset ?? 0);
-        if (options.kind && !(INBOX_DECISION_KINDS as readonly string[]).includes(options.kind)) {
+        if (isNonDecisionKind(options.kind)) {
             // A notice is not a decision: an explicit non-decision kind
             // matches nothing rather than silently widening to all three.
             return { rows: [], total: 0, hasMore: false };
         }
 
-        const qb = this.decisionQuery(userId)
-            .andWhere('item.status = :status', { status })
-            .andWhere('item.kind IN (:...decisionKinds)', {
-                decisionKinds: options.kind ? [options.kind] : [...INBOX_DECISION_KINDS],
-            });
-        if (options.agentId) {
-            qb.andWhere('item.agentId = :agentId', { agentId: options.agentId });
-        }
-        if (options.taskId) {
-            qb.andWhere('COALESCE(item.taskId, run.taskId) = :taskId', {
-                taskId: options.taskId,
-            });
-        }
-        if (options.missionId) {
-            qb.andWhere('task.missionId = :missionId', { missionId: options.missionId });
-        }
-        if (options.createdAtOrBefore) {
-            qb.andWhere('item.createdAt <= :createdAtOrBefore', {
-                createdAtOrBefore: options.createdAtOrBefore,
-            });
-        }
-        const searchPattern = prepareCaseInsensitiveContainsPattern(options.search);
-        if (searchPattern) {
-            qb.andWhere(
-                new Brackets((sub) => {
-                    sub.where(buildCaseInsensitiveLikeClause('item.title', 'decisionSearch'), {
-                        decisionSearch: searchPattern,
-                    }).orWhere(buildCaseInsensitiveLikeClause('item.body', 'decisionSearch'), {
-                        decisionSearch: searchPattern,
-                    });
-                }),
-            );
-        }
-
+        const qb = this.filteredDecisionQuery(userId, status, options);
         qb.setParameter('unscoredRank', INBOX_DECISION_UNSCORED_RANK);
 
         // `total` is every row matching the filters — the cursor narrows
@@ -630,6 +602,145 @@ export class InboxItemRepository {
             .setParameter('decisionBlocked', 'blocked');
     }
 
+    /** {@link decisionQuery} narrowed to one tab and the caller's filters. */
+    private filteredDecisionQuery(
+        userId: string,
+        status: InboxItemStatus,
+        options: InboxDecisionFilterOptions,
+    ): SelectQueryBuilder<InboxItem> {
+        const qb = this.decisionQuery(userId)
+            .andWhere('item.status = :status', { status })
+            .andWhere('item.kind IN (:...decisionKinds)', {
+                decisionKinds: options.kind ? [options.kind] : [...INBOX_DECISION_KINDS],
+            });
+        if (options.agentId) {
+            qb.andWhere('item.agentId = :agentId', { agentId: options.agentId });
+        }
+        if (options.taskId) {
+            qb.andWhere('COALESCE(item.taskId, run.taskId) = :taskId', {
+                taskId: options.taskId,
+            });
+        }
+        if (options.missionId) {
+            qb.andWhere('task.missionId = :missionId', { missionId: options.missionId });
+        }
+        if (options.createdAtOrBefore) {
+            qb.andWhere('item.createdAt <= :createdAtOrBefore', {
+                createdAtOrBefore: options.createdAtOrBefore,
+            });
+        }
+        const searchPattern = prepareCaseInsensitiveContainsPattern(options.search);
+        if (searchPattern) {
+            qb.andWhere(
+                new Brackets((sub) => {
+                    sub.where(buildCaseInsensitiveLikeClause('item.title', 'decisionSearch'), {
+                        decisionSearch: searchPattern,
+                    }).orWhere(buildCaseInsensitiveLikeClause('item.body', 'decisionSearch'), {
+                        decisionSearch: searchPattern,
+                    });
+                }),
+            );
+        }
+        return qb;
+    }
+
+    /**
+     * "Archive all", before the owner confirms: how many open decisions match
+     * the filters, and the ids of the OLDEST `limit` of them (the queue's own
+     * order would put the most pressing ones aside first).
+     */
+    async findOldestOpenDecisionIds(
+        userId: string,
+        filters: InboxDecisionFilterOptions,
+        limit: number,
+    ): Promise<{ total: number; ids: string[] }> {
+        if (isNonDecisionKind(filters.kind)) return { total: 0, ids: [] };
+        const qb = this.filteredDecisionQuery(userId, 'open', filters);
+        const total = await qb.clone().getCount();
+        const rows = await qb
+            .select('item.id', 'id')
+            .orderBy('item.createdAt', 'ASC')
+            .addOrderBy('item.id', 'ASC')
+            .limit(limit)
+            .getRawMany<{ id: string }>();
+        return { total, ids: rows.map((row) => row.id) };
+    }
+
+    /**
+     * Put aside those of `ids` that are still OPEN decisions of this owner.
+     * Returns them as they were before the write; an id that is missing,
+     * foreign, answered or already archived is simply not in the answer.
+     */
+    async archiveOpenDecisions(userId: string, ids: string[]): Promise<InboxItem[]> {
+        if (ids.length === 0) return [];
+        const open = await this.repository.find({
+            where: {
+                id: In(ids),
+                userId,
+                status: 'open' as InboxItemStatus,
+                kind: In([...INBOX_DECISION_KINDS]),
+            },
+        });
+        return this.claimOpenAsArchived(open, 'bulk');
+    }
+
+    /**
+     * Put aside the open decisions whose work is gone: the linked run was
+     * cancelled AND the Task (the item's own link, or the run's) was deleted.
+     * One of the two is not enough: a deleted Task with a run that still
+     * waits, or a cancelled run of a Task that still exists, keeps its
+     * decision, and so does a decision that never belonged to a Task.
+     *
+     * The Task join is NOT owner-scoped, unlike {@link decisionQuery}: here an
+     * absent row means "deleted", and another owner's Task is not deleted.
+     * A row that was put aside once before is left alone (`archivedReason`).
+     */
+    async archiveSourceGoneDecisions(limit: number): Promise<InboxItem[]> {
+        const orphans = await this.repository
+            .createQueryBuilder('item')
+            .innerJoin(AgentRun, 'run', 'run.id = item.agentRunId AND run.userId = item.userId')
+            .leftJoin(Task, 'task', 'task.id = COALESCE(item.taskId, run.taskId)')
+            .where('item.status = :open', { open: 'open' })
+            .andWhere('item.kind IN (:...decisionKinds)', {
+                decisionKinds: [...INBOX_DECISION_KINDS],
+            })
+            .andWhere('item.archivedReason IS NULL')
+            .andWhere('run.status = :cancelled', { cancelled: 'cancelled' })
+            .andWhere('COALESCE(item.taskId, run.taskId) IS NOT NULL')
+            .andWhere('task.id IS NULL')
+            .orderBy('item.createdAt', 'ASC')
+            .addOrderBy('item.id', 'ASC')
+            .limit(limit)
+            .getMany();
+        return this.claimOpenAsArchived(orphans, 'source-gone');
+    }
+
+    /**
+     * One bulk update, guarded on `status = 'open'`: a decision answered
+     * between the read and the write keeps its answer. The re-read tells which
+     * rows the write really took (not every database reports them).
+     */
+    private async claimOpenAsArchived(
+        rows: InboxItem[],
+        reason: InboxArchivedReason,
+    ): Promise<InboxItem[]> {
+        if (rows.length === 0) return [];
+        const ids = rows.map((row) => row.id);
+        await this.repository
+            .createQueryBuilder()
+            .update(InboxItem)
+            .set({ status: 'archived' as InboxItemStatus, archivedReason: reason })
+            .where('id IN (:...ids)', { ids })
+            .andWhere('status = :open', { open: 'open' })
+            .execute();
+        const archived = await this.repository.find({
+            where: { id: In(ids), status: 'archived' as InboxItemStatus },
+            select: { id: true },
+        });
+        const archivedIds = new Set(archived.map((row) => row.id));
+        return rows.filter((row) => archivedIds.has(row.id));
+    }
+
     /** Unread badge count — unread AND not archived. */
     async countUnreadForUser(userId: string, pin: InboxOrganizationPin = {}): Promise<number> {
         const qb = this.repository
@@ -670,8 +781,16 @@ export class InboxItemRepository {
      * derived from `answeredAt` (answered items come back `answered`,
      * everything else `open`) — one boolean of history nobody needs a
      * column for.
+     *
+     * `reason` says who put it aside. It is recorded on the way in only, and a
+     * restore keeps it (see `InboxItem.archivedReason`).
      */
-    async setArchived(id: string, userId: string, archived: boolean): Promise<InboxItem | null> {
+    async setArchived(
+        id: string,
+        userId: string,
+        archived: boolean,
+        reason: InboxArchivedReason = 'user',
+    ): Promise<InboxItem | null> {
         const row = await this.findOwned(id, userId);
         if (!row) return null;
         const status: InboxItemStatus = archived
@@ -679,9 +798,10 @@ export class InboxItemRepository {
             : row.answeredAt
               ? 'answered'
               : 'open';
+        const archivedReason = archivedReasonAfter(row, archived, reason);
         // A column update, not `save(row)`: saving the entity read above would
         // write its (possibly stale) `version` back over a concurrent bump.
-        await this.repository.update({ id, userId }, { status });
+        await this.repository.update({ id, userId }, { status, archivedReason });
         return this.findOwned(id, userId);
     }
 
@@ -747,6 +867,27 @@ export class InboxItemRepository {
         const result = await this.repository.delete({ id, userId });
         return (result.affected ?? 0) > 0;
     }
+}
+
+/** An explicit kind that is not a decision: it matches nothing, never "all three". */
+function isNonDecisionKind(kind: InboxItemKind | undefined): boolean {
+    if (!kind) return false;
+    return !(INBOX_DECISION_KINDS as readonly string[]).includes(kind);
+}
+
+/**
+ * The reason `setArchived` writes. A restored row always carries one, so the
+ * clean-up (which takes rows without one) leaves it with the person who
+ * brought it back; an item that was never put aside stays without.
+ */
+function archivedReasonAfter(
+    row: InboxItem,
+    archived: boolean,
+    reason: InboxArchivedReason,
+): InboxArchivedReason | null {
+    const recorded = row.archivedReason ?? null;
+    if (row.status === 'archived') return recorded ?? reason;
+    return archived ? reason : recorded;
 }
 
 // ── raw-value normalisers (Postgres and SQLite hand back different shapes) ──

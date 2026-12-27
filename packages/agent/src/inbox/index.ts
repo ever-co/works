@@ -14,6 +14,7 @@ export { InboxItemRepository } from '../database/repositories/inbox-item.reposit
 export type {
     CreateInboxItemInput,
     InboxDecisionCountsRow,
+    InboxDecisionFilterOptions,
     InboxDecisionPageAfter,
     InboxDecisionRow,
     InboxOrganizationPin,
