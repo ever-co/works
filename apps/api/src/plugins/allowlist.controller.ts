@@ -1,5 +1,6 @@
 import {
     Body,
+    ConflictException,
     Controller,
     Delete,
     Get,
@@ -16,6 +17,7 @@ import { IntegrationForbiddenGuard } from '../auth/integration/integration-forbi
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { PluginAllowlistRepository } from '@ever-works/agent/plugins';
 import type { PluginAllowlistEntity } from '@ever-works/agent/plugins';
+import { isUniqueConstraintError } from '@ever-works/agent/utils';
 import { AuthSessionGuard } from '../auth';
 import { IsPlatformAdminGuard } from '../auth/guards/platform-admin.guard';
 import {
@@ -69,17 +71,23 @@ export class PluginAllowlistController {
             'Use `enabled: false` to register a row without permitting installs yet.',
     })
     @ApiResponse({ status: 201, type: PluginAllowlistEntryResponseDto })
+    @ApiResponse({ status: 409, description: 'The package is already on the allowlist' })
     async create(
         @Body() body: CreatePluginAllowlistEntryBodyDto,
     ): Promise<PluginAllowlistEntryResponseDto> {
-        const entry = await this.allowlist.create({
-            packageName: body.packageName,
-            versionRange: body.versionRange,
-            integrity: body.integrity ?? null,
-            source: body.source ?? 'npm',
-            enabled: body.enabled ?? true,
-        });
-        return toResponseDto(entry);
+        try {
+            const entry = await this.allowlist.create({
+                packageName: body.packageName,
+                versionRange: body.versionRange,
+                integrity: body.integrity ?? null,
+                source: body.source ?? 'npm',
+                enabled: body.enabled ?? true,
+            });
+            return toResponseDto(entry);
+        } catch (error) {
+            if (!isUniqueConstraintError(error)) throw error;
+            throw new ConflictException(`"${body.packageName}" is already on the allowlist.`);
+        }
     }
 
     @Patch(':id')

@@ -263,6 +263,23 @@ describe('MarkdownGeneratorService', () => {
             );
         });
 
+        it('names the new name of a repository that was renamed', async () => {
+            const gitFacade = createGitFacadeMock();
+            gitFacade.createRepository.mockResolvedValueOnce({
+                owner: 'acme',
+                name: 'handbook',
+                fullName: 'acme/handbook',
+                movedFrom: 'acme/test-work',
+            } as any);
+            const workOps = createWorkOpsMock();
+            mountDataRepoMock();
+
+            const service = new MarkdownGeneratorService(gitFacade, workOps);
+            await expect(service.initialize(createWork(), createUser())).rejects.toThrow(
+                'The markdown repository is now called acme/handbook. Rename it back to test-work, then run it again.',
+            );
+        });
+
         it('clones markdown repo via cloneFreshRepository (NOT cloneOrPull) — retry-safe path', async () => {
             const gitFacade = createGitFacadeMock();
             const workOps = createWorkOpsMock();
@@ -1508,6 +1525,50 @@ describe('MarkdownGeneratorService', () => {
             expect(gitFacade.getLocalDir).toHaveBeenCalledWith('github', 'acme', 'test-work');
             expect(cleanupSpy).toHaveBeenCalledTimes(1);
             expect(result).toBe('ok');
+        });
+    });
+
+    describe('the local folder when the data is in another account', () => {
+        const accounts: Record<string, string> = { data: 'acme', work: 'marie' };
+        const importedWork = () =>
+            createWork({
+                getRepoOwner: jest.fn((role = 'data') => accounts[role]),
+                getMainRepo: jest.fn().mockReturnValue('recipes'),
+                getDataRepo: jest.fn().mockReturnValue('recipes'),
+            });
+        const gitFacadeWithFolders = () => {
+            const gitFacade = createGitFacadeMock();
+            gitFacade.getLocalDir.mockImplementation(
+                async (_provider: string, owner: string, repo: string) => `/tmp/${owner}/${repo}`,
+            );
+            return gitFacade;
+        };
+        const removedFolders = () =>
+            cleanupSpy.mock.contexts.map((repository) => (repository as MarkdownRepository).dir);
+
+        it('removes the one of the README after its repository was deleted', async () => {
+            const gitFacade = gitFacadeWithFolders();
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+            await service.removeRepository(importedWork(), createUser());
+
+            expect(gitFacade.deleteRepository).toHaveBeenCalledWith(
+                'marie',
+                'recipes',
+                expect.objectContaining({ providerId: 'github' }),
+            );
+            expect(gitFacade.getLocalDir.mock.calls).toEqual([['github', 'marie', 'recipes']]);
+            expect(removedFolders()).toEqual(['/tmp/marie/recipes']);
+        });
+
+        it('removes the one of the README when the Work goes and the repository stays', async () => {
+            const gitFacade = gitFacadeWithFolders();
+            const service = new MarkdownGeneratorService(gitFacade, createWorkOpsMock());
+
+            await service.cleanup(importedWork());
+
+            expect(gitFacade.getLocalDir.mock.calls).toEqual([['github', 'marie', 'recipes']]);
+            expect(removedFolders()).toEqual(['/tmp/marie/recipes']);
         });
     });
 

@@ -1,5 +1,14 @@
-import { createServer, type IncomingHttpHeaders, type IncomingMessage, type Server } from 'node:http';
+import http, {
+	createServer,
+	type ClientRequest,
+	type IncomingHttpHeaders,
+	type IncomingMessage,
+	type RequestOptions,
+	type Server
+} from 'node:http';
+import https from 'node:https';
 import type { AddressInfo } from 'node:net';
+import { urlToHttpOptions } from 'node:url';
 
 /** One request the local API received, as the installed client sent it. */
 export interface LocalApiRequest {
@@ -145,16 +154,139 @@ function redirectedRequest(input: FetchInput, url: URL, base: string): FetchInpu
 	return target;
 }
 
+/** Environment variables an HTTP client reads to send through a proxy instead of to the host itself. */
+const PROXY_VARIABLES = [
+	'HTTP_PROXY',
+	'HTTPS_PROXY',
+	'ALL_PROXY',
+	'NO_PROXY',
+	'http_proxy',
+	'https_proxy',
+	'all_proxy',
+	'no_proxy'
+] as const;
+
+function takeOutProxyVariables(): () => void {
+	const saved = PROXY_VARIABLES.map((name) => [name, process.env[name]] as const);
+	for (const name of PROXY_VARIABLES) {
+		delete process.env[name];
+	}
+	return () => {
+		for (const [name, value] of saved) {
+			if (value !== undefined) {
+				process.env[name] = value;
+			}
+		}
+	};
+}
+
+type ResponseListener = (response: IncomingMessage) => void;
+type NodeRequest = (...args: unknown[]) => ClientRequest;
+
+interface NodeRequestCall {
+	options: RequestOptions;
+	callback?: ResponseListener;
+}
+
+/** Reads the three forms `node:http` takes: `(options, cb)`, `(url, cb)` and `(url, options, cb)`. */
+function nodeRequestCall(args: unknown[]): NodeRequestCall {
+	const [first, second, third] = args;
+	const callback = [second, third].find((arg) => typeof arg === 'function') as ResponseListener | undefined;
+	const startsWithUrl = typeof first === 'string' || first instanceof URL;
+	if (!startsWithUrl) {
+		return { options: (first ?? {}) as RequestOptions, callback };
+	}
+	const urlOptions = urlToHttpOptions(new URL(String(first)));
+	const hasOptions = typeof second === 'object' && second !== null;
+	if (!hasOptions) {
+		return { options: urlOptions, callback };
+	}
+	return { options: { ...urlOptions, ...(second as RequestOptions) }, callback };
+}
+
+function nodeRequestHostname(options: RequestOptions): string {
+	const hostname = options.hostname ?? options.host ?? 'localhost';
+	return hostname.replace(/^\[|\]$/g, '');
+}
+
+/** The same request, sent to the local API: its protocol, host and port, the path and the rest kept. */
+function localApiOptions(options: RequestOptions, localBase: URL): RequestOptions {
+	return {
+		...options,
+		protocol: localBase.protocol,
+		hostname: localBase.hostname,
+		host: localBase.hostname,
+		port: localBase.port,
+		agent: undefined
+	};
+}
+
+function guardNodeRequests(redirect: Record<string, string>, refused: string[]): () => void {
+	const originals = {
+		httpRequest: http.request,
+		httpGet: http.get,
+		httpsRequest: https.request,
+		httpsGet: https.get
+	};
+	function originalFor(protocol: string): NodeRequest {
+		if (protocol === 'https:') {
+			return originals.httpsRequest as NodeRequest;
+		}
+		return originals.httpRequest as NodeRequest;
+	}
+	function guarded(original: NodeRequest, defaultProtocol: string): NodeRequest {
+		return (...args: unknown[]) => {
+			const { options, callback } = nodeRequestCall(args);
+			const hostname = nodeRequestHostname(options);
+			const localBase = redirect[hostname];
+			if (localBase) {
+				const local = new URL(localBase);
+				const sendLocally = originalFor(local.protocol);
+				return sendLocally(localApiOptions(options, local), callback);
+			}
+			if (hostname !== '127.0.0.1') {
+				const origin = `${options.protocol ?? defaultProtocol}//${hostname}`;
+				refused.push(origin);
+				throw new TypeError(`refused outside host ${origin}`);
+			}
+			return original(...args);
+		};
+	}
+	function sentAtOnce(request: NodeRequest): NodeRequest {
+		return (...args: unknown[]) => {
+			const sent = request(...args);
+			sent.end();
+			return sent;
+		};
+	}
+	const httpRequest = guarded(originals.httpRequest as NodeRequest, 'http:');
+	const httpsRequest = guarded(originals.httpsRequest as NodeRequest, 'https:');
+	http.request = httpRequest as typeof http.request;
+	http.get = sentAtOnce(httpRequest) as typeof http.get;
+	https.request = httpsRequest as typeof https.request;
+	https.get = sentAtOnce(httpsRequest) as typeof https.get;
+	return () => {
+		http.request = originals.httpRequest;
+		http.get = originals.httpGet;
+		https.request = originals.httpsRequest;
+		https.get = originals.httpsGet;
+	};
+}
+
 /**
- * Makes the global `fetch` refuse every host other than 127.0.0.1 until `restore` is called, so a
- * client spec never reaches a real service through a version check, usage reporting or a wrong
- * base URL. A host listed in `redirect` goes to its local API instead. Clients that send through
- * `node:http` directly are not covered; point them at the local API instead.
+ * Makes the global `fetch` and the `request` and `get` of `node:http` and `node:https` refuse every
+ * host other than 127.0.0.1 until `restore` is called, so a client spec never reaches a real service
+ * through a version check, usage reporting or a wrong base URL. A host listed in `redirect` goes to
+ * its local API instead. The proxy variables leave the environment meanwhile, so a client that reads
+ * them still sends to the host it was given. Clients that open their own sockets, such as gRPC over
+ * HTTP/2, are not covered; point them at a local server instead.
  */
 export function refuseOutsideHosts(options: OutsideHostsOptions = {}): { refused: string[]; restore: () => void } {
 	const original = globalThis.fetch;
 	const refused: string[] = [];
 	const redirect = options.redirect ?? {};
+	const restoreProxyVariables = takeOutProxyVariables();
+	const restoreNodeRequests = guardNodeRequests(redirect, refused);
 	globalThis.fetch = (async (input: FetchInput, init?: RequestInit) => {
 		const url = requestUrl(input);
 		const localBase = redirect[url.hostname];
@@ -171,6 +303,8 @@ export function refuseOutsideHosts(options: OutsideHostsOptions = {}): { refused
 		refused,
 		restore: () => {
 			globalThis.fetch = original;
+			restoreNodeRequests();
+			restoreProxyVariables();
 		}
 	};
 }

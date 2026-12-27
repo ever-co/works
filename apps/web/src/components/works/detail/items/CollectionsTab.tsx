@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Collection, ItemData } from '@/lib/api/types-only';
+import { Collection, ItemData, TaxonomyEntryInput } from '@/lib/api/types-only';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils/cn';
@@ -121,7 +121,7 @@ export function CollectionsTab({
         }
     };
 
-    const handleSave = async (data: Partial<Collection>) => {
+    const handleSave = async (data: TaxonomyEntryInput<Collection>) => {
         try {
             if (editingCollection) {
                 const result = await updateCollection(

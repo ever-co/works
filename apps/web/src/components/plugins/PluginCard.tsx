@@ -7,6 +7,7 @@ import { ROUTES } from '@/lib/constants';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Settings, Power, PowerOff, ExternalLink } from 'lucide-react';
+import { EventSourceFailureLabel } from './EventSourceFailure';
 import { PluginIcon } from './PluginIcon';
 import { PluginEnablePanel } from './PluginEnablePanel';
 import { PluginDisableWarning } from './PluginDisableWarning';
@@ -92,6 +93,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
                             {plugin.builtIn && !plugin.systemPlugin && (
                                 <span className="ms-1">&middot; {t('builtIn')}</span>
                             )}
+                            <EventSourceFailureLabel plugin={plugin} className="ms-1.5" />
                         </p>
                     </div>
                 </div>

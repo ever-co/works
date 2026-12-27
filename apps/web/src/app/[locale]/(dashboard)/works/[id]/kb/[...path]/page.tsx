@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { kbAPI } from '@/lib/api/kb';
 import { ApiResponseError } from '@/lib/api/server-api';
+import { decodeAddressPath } from '@/lib/utils/address-part';
 import { WorkbenchShell } from '@/components/kb/workbench/WorkbenchShell';
 import { WorkbenchUploadCoordinator } from '@/components/kb/workbench/WorkbenchUploadCoordinator';
 import { KbDocumentHeader } from '@/components/kb/workbench/KbDocumentHeader';
@@ -18,22 +19,10 @@ type Params = {
     params: Promise<{ id: string; path: string[]; locale: string }>;
 };
 
-/**
- * Joins the Next.js catch-all `path` segments into the slash-separated
- * doc path the API uses. Each segment is already URL-decoded by Next.
- *
- * Security: reject empty, `.`, and `..` segments to prevent path-traversal
- * payloads reaching the KB API (defense-in-depth — backend should also
- * validate, but the web layer provides an explicit first-line guard).
- */
-function joinPath(segments: string[]): string {
-    return segments.filter((s) => s.length > 0 && s !== '.' && s !== '..').join('/');
-}
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const { id, path } = await params;
     const t = await getTranslations('dashboard.workDetail.kb');
-    const joined = joinPath(path);
+    const joined = decodeAddressPath(path);
 
     if (!joined) {
         return { title: t('workbench.metaTitle') };
@@ -70,7 +59,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
  */
 export default async function WorkKnowledgeBaseDocumentPage({ params }: Params) {
     const { id, path } = await params;
-    const joined = joinPath(path);
+    const joined = decodeAddressPath(path);
 
     if (!joined) {
         notFound();

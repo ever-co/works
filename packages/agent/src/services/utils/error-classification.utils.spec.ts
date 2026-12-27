@@ -4,6 +4,7 @@ import {
     type ErrorClassification,
     type ErrorClassificationType,
 } from './error-classification.utils';
+import { movedRepositoryMessage } from '../../utils/git-repository.utils';
 
 /**
  * `error-classification.utils.ts` is a substring-pattern dispatcher used by
@@ -207,6 +208,18 @@ describe('classifyGenerationError', () => {
         it('emits an empty provider for account-level errors', () => {
             const result = classifyGenerationError('account suspended');
             expect(result.provider).toBe('');
+        });
+
+        it.each([
+            ['renamed', { owner: 'marie', name: 'credits-data' }],
+            ['moved', { owner: 'github-unauthorized', name: 'bakery-data' }],
+        ])('keeps the sentence about a %s repository whole', (_label, current) => {
+            const expected = { owner: 'marie', name: 'bakery-data' };
+            const message = movedRepositoryMessage(current, expected, 'Data repository');
+
+            const result = classifyGenerationError(new Error(message));
+
+            expect(result).toEqual({ type: 'account_level', provider: '', message });
         });
     });
 

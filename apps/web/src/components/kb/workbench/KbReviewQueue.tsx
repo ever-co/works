@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { cn } from '@/lib/utils/cn';
 import { Archive, Check, ChevronDown, ChevronRight, Loader2, Pencil, Replace } from 'lucide-react';
 import type { KbDocumentDto } from '@ever-works/contracts';
@@ -285,7 +286,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
 
                 <div className="min-w-0 flex-1">
                     <Link
-                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                         data-testid={`kb-review-row-${doc.id}-title`}
                         dir="auto"
                         className="block truncate text-sm rtl:text-right font-medium text-text hover:underline dark:text-text-dark"
@@ -328,7 +329,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                         }
                     />
                     <Link
-                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                         data-testid={`kb-review-row-${doc.id}-edit`}
                         className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-medium text-text-secondary hover:bg-card-hover dark:border-border-dark dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40"
                     >

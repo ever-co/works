@@ -191,7 +191,7 @@ PR-based submission is controlled by:
 
 ### Item Slug Generation
 
-If no `slug` is provided, it is auto-generated from the item name using `slugifyOrHash()`: a name without a Latin letter or digit, such as `メモ`, becomes `item-<hash>`. Slugs are unique within a work. When another item already has the slug, the new item gets the next free one (`atlas-2`, `atlas-3`) and the existing item stays as it is. The same name from the same `source_url` is the same item and is written to its own place again; without a `source_url`, all of the content has to be the same. To change the name or the `source_url` of an item, send the complete item with its `slug` and `replace_existing: true`, because fields that are left out are removed; the answer says in `replaced` whether an item was written over.
+If no `slug` is provided, it is auto-generated from the item name using `slugifyOrHash()`: a name without a Latin letter or digit, such as `メモ`, becomes `item-<hash>`. Slugs are unique within a work. When another item already has the slug, the new item gets the next free one (`atlas-2`, `atlas-3`) and the existing item stays as it is. The same name from the same `source_url` is the same item and is written to its own place again; without a `source_url`, all of the content has to be the same. To change the name or the `source_url` of an item, send it again with its `slug` and `replace_existing: true`. What is left out (tags, brand, images, order, the featured mark, the article) stays as it is, and so do the fields a submission cannot carry; an empty list removes the tags or the images. The answer says in `replaced` whether an item was written over.
 
 ## Dependencies
 

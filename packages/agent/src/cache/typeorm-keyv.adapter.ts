@@ -1,7 +1,8 @@
 import { createHash } from 'crypto';
 import { EventEmitter } from 'events';
-import { LessThan, Like, Repository } from 'typeorm';
+import { And, LessThan, Like, Not, Repository } from 'typeorm';
 import { CacheEntry } from '../entities/cache.entity';
+import { LOCK_KEY_PREFIXES } from './lock-keys';
 
 export interface TypeORMKeyvOptions {
     repository: Repository<CacheEntry>;
@@ -27,7 +28,8 @@ export interface TypeORMKeyvOptions {
  *   against the raw `key` column with no namespace prefix, so it can match
  *   entries belonging to other consumers. Reserved for tenant-wide
  *   invalidation. Pass a sufficiently distinctive `likeTerm` (typically a
- *   tenant or work id, not a short common substring).
+ *   tenant or work id, not a short common substring). Locks stay, whatever
+ *   the term matches: see {@link LOCK_KEY_PREFIXES}.
  * - **Errors are swallowed and emitted.** Every method catches its DB error,
  *   emits `'error'` on the EventEmitter, and returns the "absent" answer
  *   (`undefined` / `false` / `0`). The caller never sees a thrown error.
@@ -175,7 +177,8 @@ export class TypeORMKeyvAdapter extends EventEmitter {
             return;
         }
         try {
-            await this.repository.delete({ key: Like(`%${likeTerm}%`) });
+            const isNoLock = LOCK_KEY_PREFIXES.map((prefix) => Not(Like(`${prefix}%`)));
+            await this.repository.delete({ key: And(Like(`%${likeTerm}%`), ...isNoLock) });
         } catch (error) {
             this.emit('error', error);
         }

@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { browserApiFetch } from '@/lib/api/browser-api';
 import { updateKbDocumentAction, deleteKbDocumentAction } from '@/app/actions/works/kb-document';
 import { lockKbDocumentAction, unlockKbDocumentAction } from '@/app/actions/works/kb-lock';
@@ -400,7 +401,7 @@ export function KbDocumentContextMenu({
             }
             const data = (await res.json()) as { id: string; path: string };
             router.refresh();
-            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${data.path}`);
+            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(data.path)}`);
             closeMenu();
         } catch (err) {
             console.error('Failed to duplicate the document:', err);

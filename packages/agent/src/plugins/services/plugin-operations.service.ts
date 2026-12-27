@@ -41,6 +41,10 @@ import { PluginEntity } from '../entities/plugin.entity';
 import { UserPluginEntity } from '../entities/user-plugin.entity';
 import { WorkPluginEntity } from '../entities/work-plugin.entity';
 import {
+    changeUserPluginMetadata,
+    metadataFromRequest,
+} from '../repositories/user-plugin-metadata';
+import {
     PluginRegistryService,
     type RegisteredPlugin,
     loadPluginSchema,
@@ -675,7 +679,7 @@ export class PluginOperationsService {
         // non-secret settings). Secrets are intentionally NOT written onto
         // the entity here — they go through the encrypting write path below
         // so they are never stored in plaintext at rest.
-        await this.userPluginRepository.save(userPlugin);
+        await this.saveUserPlugin(userPlugin);
 
         // D3 / C-08 — route enable-time secrets through the
         // PluginSettingsService encrypting write path so they are encrypted
@@ -726,7 +730,7 @@ export class PluginOperationsService {
 
         if (userPlugin) {
             userPlugin.enabled = false;
-            await this.userPluginRepository.save(userPlugin);
+            await this.saveUserPlugin(userPlugin);
         } else {
             // For autoEnabled plugins with no user record, create a disabled record
             const wouldBeEnabled = resolvePluginEnabled({
@@ -851,16 +855,25 @@ export class PluginOperationsService {
         }
         let cleanSecretSettings: Record<string, unknown> | undefined;
         if (secretSettings) {
-            cleanSecretSettings = this.stripMaskedValues(secretSettings);
-        }
-        if (metadata) {
-            userPlugin.metadata = { ...userPlugin.metadata, ...metadata };
+            const clean = this.stripMaskedValues(secretSettings);
+            cleanSecretSettings = clean;
+            // A cleared secret may also stand among the plain settings, where it was once stored
+            userPlugin.settings = pickBy(userPlugin.settings, (_value, key) => clean[key] !== null);
         }
 
-        // Persist the entity-level fields (non-secret settings / metadata).
+        // Persist the entity-level fields (non-secret settings).
         // The base record is saved first so the encrypting write path below
         // finds the existing row and merges + encrypts the secret bag onto it.
-        await this.userPluginRepository.save(userPlugin);
+        await this.saveUserPlugin(userPlugin);
+        if (metadata) {
+            const changes = metadataFromRequest(metadata);
+            const stored = await changeUserPluginMetadata(
+                this.userPluginRepository,
+                { userId, pluginId },
+                (current) => ({ ...current, ...changes }),
+            );
+            userPlugin.metadata = stored ?? userPlugin.metadata;
+        }
 
         // D3 / C-08 — route secret settings through the PluginSettingsService
         // encrypting write path (updateUserSettings → encryptSecrets) so they
@@ -868,7 +881,9 @@ export class PluginOperationsService {
         // Previously this method wrote `secretSettings` DIRECTLY onto the
         // user-plugin entity, bypassing C-08 envelope encryption entirely.
         if (cleanSecretSettings && Object.keys(cleanSecretSettings).length > 0) {
-            await this.settingsService.updateUserSettings(pluginId, userId, cleanSecretSettings);
+            await this.settingsService.updateUserSettings(pluginId, userId, cleanSecretSettings, {
+                isChecked: true,
+            });
             // Reflect the just-written secrets in the in-memory entity used to
             // build the response. The response masks x-secret fields, so the
             // plaintext view here is only used to produce the masked output;
@@ -1535,7 +1550,9 @@ export class PluginOperationsService {
         // Previously this method wrote `secretSettings` DIRECTLY onto the
         // work-plugin entity, bypassing C-08 envelope encryption entirely.
         if (cleanSecretSettings && Object.keys(cleanSecretSettings).length > 0) {
-            await this.settingsService.updateWorkSettings(pluginId, workId, cleanSecretSettings);
+            await this.settingsService.updateWorkSettings(pluginId, workId, cleanSecretSettings, {
+                isChecked: true,
+            });
             // Reflect the just-written secrets in the in-memory entity used to
             // build the response. The response masks x-secret fields, so the
             // plaintext view here is only used to produce the masked output;
@@ -1780,6 +1797,18 @@ export class PluginOperationsService {
                 }),
             )
             .map((g) => ({ fields: [...g.fields], message: g.message }));
+    }
+
+    /**
+     * Saves a person's plugin row without its `metadata`, which has writers of its own (the pull of an
+     * event source): the copy read when the request began would undo what they wrote since.
+     */
+    private async saveUserPlugin(userPlugin: UserPluginEntity): Promise<void> {
+        if (!userPlugin.id) {
+            await this.userPluginRepository.save(userPlugin);
+            return;
+        }
+        await this.userPluginRepository.save({ ...userPlugin, metadata: undefined });
     }
 
     /**

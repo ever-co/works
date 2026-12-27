@@ -16,7 +16,7 @@ const ROUTES = join(SOURCE, 'app', 'api');
 const CHAT_TOOLS = join(SOURCE, 'lib', 'ai', 'tools');
 
 /** Addresses without a route that were there when the check arrived. Remove one with its fix. */
-const KNOWN_MISSING = ['/api/admin/plugins/allowlist', '/api/admin/plugins/allowlist/*'];
+const KNOWN_MISSING: string[] = [];
 
 /** Stands for a value that is only known at run time. */
 const VALUE = '*';

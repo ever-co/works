@@ -123,6 +123,8 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
     const [vision, setVision] = useState('');
     const [showVision, setShowVision] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
+    /** The name of an Organization that was created but not opened: it must not be created twice. */
+    const [createdName, setCreatedName] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
     const [slugStatus, setSlugStatus] = useState<SlugStatus>({ kind: 'idle' });
     const [createdOrg, setCreatedOrg] = useState<OrganizationResponse | null>(null);
@@ -139,6 +141,8 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
      */
     const wasFirstOrgRef = useRef(false);
 
+    const isCreated = createdName !== null && createdName === name.trim();
+    const canSubmit = name.trim().length > 0 && !isCreated;
     const slugPreview = useMemo(() => normalizeSlugPreview(name.trim()), [name]);
 
     // Reset state whenever the modal is closed so reopening starts fresh.
@@ -148,6 +152,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
             setVision('');
             setShowVision(false);
             setSubmitError(null);
+            setCreatedName(null);
             setSlugStatus({ kind: 'idle' });
             setCreatedOrg(null);
             setShowUpgradeDialog(false);
@@ -254,95 +259,94 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
         } else if (trimmedVision.length > 0) {
             requestBody.vision = trimmedVision.slice(0, MAX_VISION_LENGTH);
         }
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const res = await browserApiFetch(
-                        importing ? '/api/organizations/import-company' : '/api/organizations',
-                        {
-                            method: 'POST',
-                            credentials: 'include',
-                            cache: 'no-store',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(requestBody),
-                        },
-                    );
-                    if (!res.ok) {
-                        const body: unknown = await res.json().catch(() => null);
-                        const fallback = t('errors.generic');
-                        const reason = failedAnswerText({ status: res.status, body }, { fallback });
-                        // Security: cap displayed server message length to avoid leaking
-                        // verbose internal error details (stack traces, DB constraint names).
-                        // Fall back to the generic i18n string for unexpected errors.
-                        const MAX_ERR_LEN = 200;
-                        if (reason.length > MAX_ERR_LEN) {
-                            setSubmitError(fallback);
-                            return;
-                        }
-                        setSubmitError(reason);
+        startTransition(async () => {
+            try {
+                const res = await browserApiFetch(
+                    importing ? '/api/organizations/import-company' : '/api/organizations',
+                    {
+                        method: 'POST',
+                        credentials: 'include',
+                        cache: 'no-store',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(requestBody),
+                    },
+                );
+                if (!res.ok) {
+                    const body: unknown = await res.json().catch(() => null);
+                    const fallback = t('errors.generic');
+                    const reason = failedAnswerText({ status: res.status, body }, { fallback });
+                    // Security: cap displayed server message length to avoid leaking
+                    // verbose internal error details (stack traces, DB constraint names).
+                    // Fall back to the generic i18n string for unexpected errors.
+                    const MAX_ERR_LEN = 200;
+                    if (reason.length > MAX_ERR_LEN) {
+                        setSubmitError(fallback);
                         return;
                     }
-                    const payload = (await res.json()) as
-                        OrganizationResponse | { organization: OrganizationResponse };
-                    // The importer wraps the org in a report envelope;
-                    // the plain create returns it bare.
-                    const org =
-                        'organization' in payload && payload.organization
-                            ? payload.organization
-                            : (payload as OrganizationResponse);
-                    // Refresh the org list so the switcher updates and
-                    // subsequent first-Org checks aren't fooled.
-                    //
-                    // **Best-effort**: the POST already succeeded; the Org
-                    // exists. A transient 500/401/network failure on the
-                    // follow-up GET /api/organizations must NOT surface as
-                    // a creation error — otherwise the user retries and
-                    // we end up with duplicate Orgs. (Codex P2 on PR
-                    // #1063.) The switcher will pick up the new Org on
-                    // its next natural refresh.
-                    try {
-                        await mutate();
-                    } catch {
-                        // Swallow — see comment above.
-                    }
-                    if (wasFirstOrgRef.current && !importing) {
-                        // Keep the parent modal mounted but hidden behind
-                        // the upgrade dialog so the user can't backtrack
-                        // into a half-finished form. Template imports skip
-                        // the upgrade branch: their org is already populated
-                        // and org-stamped, so pulling bare-Tenant rows in is
-                        // a separate, later decision (settings), not a
-                        // first-run fork.
-                        setCreatedOrg(org);
-                        setShowUpgradeDialog(true);
-                    } else {
-                        // Security: validate slug matches expected alphanumeric-dash
-                        // pattern before interpolating into the router path to prevent
-                        // an open redirect if the API ever returns a malformed slug.
-                        if (/^[a-z0-9-]+$/.test(org.slug)) {
-                            try {
-                                await persistActiveOrganization(org.slug);
-                            } catch (err) {
-                                console.error('Failed to open the new Organization:', err);
-                                setSubmitError(tSwitcher('createdNotOpened'));
-                                return;
-                            }
-                            onOpenChange(false);
-                            showWorkspaceSwitch(
-                                tSwitcher('switching', { name: org.displayName ?? org.slug }),
-                            );
-                            navigateToWorkspaceDashboard({
-                                kind: 'organization',
-                                slug: org.slug,
-                            });
-                        }
-                    }
-                } catch (err) {
-                    console.error('Failed to create the Organization:', err);
-                    const fallback = t('errors.generic');
-                    setSubmitError(failedAnswerText(answerOfThrownError(err), { fallback }));
+                    setSubmitError(reason);
+                    return;
                 }
-            })();
+                const payload = (await res.json()) as
+                    OrganizationResponse | { organization: OrganizationResponse };
+                // The importer wraps the org in a report envelope;
+                // the plain create returns it bare.
+                const org =
+                    'organization' in payload && payload.organization
+                        ? payload.organization
+                        : (payload as OrganizationResponse);
+                // Refresh the org list so the switcher updates and
+                // subsequent first-Org checks aren't fooled.
+                //
+                // **Best-effort**: the POST already succeeded; the Org
+                // exists. A transient 500/401/network failure on the
+                // follow-up GET /api/organizations must NOT surface as
+                // a creation error — otherwise the user retries and
+                // we end up with duplicate Orgs. (Codex P2 on PR
+                // #1063.) The switcher will pick up the new Org on
+                // its next natural refresh.
+                try {
+                    await mutate();
+                } catch {
+                    // Swallow — see comment above.
+                }
+                if (wasFirstOrgRef.current && !importing) {
+                    // Keep the parent modal mounted but hidden behind
+                    // the upgrade dialog so the user can't backtrack
+                    // into a half-finished form. Template imports skip
+                    // the upgrade branch: their org is already populated
+                    // and org-stamped, so pulling bare-Tenant rows in is
+                    // a separate, later decision (settings), not a
+                    // first-run fork.
+                    setCreatedOrg(org);
+                    setShowUpgradeDialog(true);
+                } else {
+                    // Security: validate slug matches expected alphanumeric-dash
+                    // pattern before interpolating into the router path to prevent
+                    // an open redirect if the API ever returns a malformed slug.
+                    if (/^[a-z0-9-]+$/.test(org.slug)) {
+                        try {
+                            await persistActiveOrganization(org.slug);
+                        } catch (err) {
+                            console.error('Failed to open the new Organization:', err);
+                            setSubmitError(tSwitcher('createdNotOpened'));
+                            setCreatedName(trimmed);
+                            return;
+                        }
+                        onOpenChange(false);
+                        showWorkspaceSwitch(
+                            tSwitcher('switching', { name: org.displayName ?? org.slug }),
+                        );
+                        navigateToWorkspaceDashboard({
+                            kind: 'organization',
+                            slug: org.slug,
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to create the Organization:', err);
+                const fallback = t('errors.generic');
+                setSubmitError(failedAnswerText(answerOfThrownError(err), { fallback }));
+            }
         });
     }, [
         name,
@@ -510,7 +514,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                             <Button
                                 onClick={handleSubmit}
                                 loading={pending}
-                                disabled={pending || name.trim().length === 0}
+                                disabled={pending || !canSubmit}
                                 data-testid="org-create-submit"
                             >
                                 {selectedTemplate ? t('templates.submitImport') : t('submit')}

@@ -157,6 +157,16 @@ describe('workbench KbTreePanel', () => {
         expect(row.getAttribute('href')).toBe('/works/work-1/kb/legal/terms.md');
     });
 
+    it('links to a document whose name no address can carry as it is', async () => {
+        mockFetchOnce([doc({ id: 'd1', class: 'brand', title: 'All', path: 'brand/100% Öl?.md' })]);
+
+        render(<KbTreePanel workId="work-1" currentDocPath="brand/100% Öl?.md" />);
+
+        const row = await screen.findByTestId('kb-workbench-row-d1');
+        expect(row.getAttribute('href')).toBe('/works/work-1/kb/brand/100%25%20%C3%96l%3F.md');
+        expect(row.getAttribute('aria-current')).toBe('page');
+    });
+
     it('lists the uploaded originals when the Originals tab is active', async () => {
         // Two different endpoints are involved once the tab switches: the
         // document list (KB tab) and the upload list (Originals tab). Route

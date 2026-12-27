@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { cn } from '@/lib/utils/cn';
 import { ExternalLink, ScrollText } from 'lucide-react';
 import type { DecisionConflictDto } from '@ever-works/contracts';
@@ -104,7 +105,7 @@ export function TaskDecisionConflicts({
                             <div className="min-w-0 flex-1">
                                 {conflict.workId ? (
                                     <Link
-                                        href={`${ROUTES.DASHBOARD_WORK_KB(conflict.workId)}/${conflict.path}`}
+                                        href={`${ROUTES.DASHBOARD_WORK_KB(conflict.workId)}/${encodeAddressPath(conflict.path)}`}
                                         data-testid={`task-decision-conflict-${conflict.documentId}-link`}
                                         className="inline-flex items-center gap-1 text-sm font-medium text-text hover:underline dark:text-text-dark"
                                     >

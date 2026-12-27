@@ -8,6 +8,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
 interface KbSearchPaletteProps {
@@ -25,7 +26,7 @@ type FetchState =
     | { status: 'idle' }
     | { status: 'loading' }
     | { status: 'ready'; items: KbDocumentDto[]; total: number }
-    | { status: 'error'; error: string };
+    | { status: 'error' };
 
 const DEFAULT_DEBOUNCE_MS = 250;
 const MIN_QUERY_LENGTH = 2;
@@ -124,7 +125,7 @@ export function KbSearchPalette({
                         { signal: controller.signal, cache: 'no-store' },
                     );
                     if (!response.ok) {
-                        setState({ status: 'error', error: `HTTP ${response.status}` });
+                        setState({ status: 'error' });
                         return;
                     }
                     const json = (await response.json()) as SearchResponse;
@@ -136,10 +137,7 @@ export function KbSearchPalette({
                     setActiveIndex(0);
                 } catch (error) {
                     if ((error as Error).name === 'AbortError') return;
-                    setState({
-                        status: 'error',
-                        error: error instanceof Error ? error.message : 'Search failed',
-                    });
+                    setState({ status: 'error' });
                 }
             })();
         }, debounceMs);
@@ -155,7 +153,7 @@ export function KbSearchPalette({
     const navigateToDoc = useCallback(
         (doc: KbDocumentDto) => {
             setOpen(false);
-            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`);
+            router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`);
         },
         [router, workId],
     );
@@ -263,7 +261,7 @@ export function KbSearchPalette({
                                     data-testid="kb-search-error"
                                     className="px-3 py-4 text-center text-xs text-red-600 dark:text-red-400"
                                 >
-                                    {t('error', { error: state.error })}
+                                    {t('error')}
                                 </p>
                             ) : null}
                             {state.status === 'idle' && query.trim().length < MIN_QUERY_LENGTH ? (

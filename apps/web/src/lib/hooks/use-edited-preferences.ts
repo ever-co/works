@@ -17,7 +17,7 @@ export function useEditedPreferences(preferences: WorkAgentPreferences) {
     const updatePreference = <Key extends OwnKey>(key: Key, value: WorkAgentPreferences[Key]) =>
         setChanges((current) => ({ ...current, [key]: value }));
 
-    const updateGuardrail = (key: keyof WorkAgentGuardrails, value: number | boolean) =>
+    const updateGuardrail = (key: keyof WorkAgentGuardrails, value: boolean) =>
         setGuardrailChanges((current) => ({ ...current, [key]: value }));
 
     const forgetChanges = () => {

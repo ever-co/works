@@ -37,7 +37,10 @@ import { config } from '../../config';
 import { PipelineOrchestratorService } from '../../pipeline';
 import { buildWorkChangelog } from '../../utils/work-changelog.utils';
 import { cloneFreshRepository } from '../../utils/fresh-repository-clone.utils';
-import { assertCreatedRepositoryTarget } from '../../utils/git-repository.utils';
+import {
+    assertContentRepositoryTarget,
+    movedRepositoryMessage,
+} from '../../utils/git-repository.utils';
 import { extractPipelineUsageMetrics } from '../../utils/metrics.util';
 import type {
     WorkReference,
@@ -100,6 +103,8 @@ const sanitizeMarkdownUrl = (value: string): string => {
     }
     return raw.replace(/[()<>\s]/g, encodeURIComponent);
 };
+
+const DATA_REPOSITORY_LABEL = 'Data repository';
 
 const DEFAULT_ITEM_MARKDOWN = (item: ItemData) => {
     const linkText = escapeMarkdownInline(item.source_url);
@@ -364,6 +369,39 @@ export class DataGeneratorService {
         return getWorkOwner(work);
     }
 
+    /**
+     * The sentence that stops a run whose data repository was renamed or moved, or null when the
+     * run may go on: the name is right, the repository is yet to be made, or nobody could tell.
+     */
+    private async findMovedDataRepository(work: Work): Promise<string | null> {
+        const expected = { owner: work.getRepoOwner(), name: work.getDataRepo() };
+
+        try {
+            const identity = await this.gitFacade.getRepositoryIdentity(
+                expected.owner,
+                expected.name,
+                {
+                    userId: this.getWorkOwner(work).id,
+                    providerId: work.gitProvider,
+                    workId: work.id,
+                },
+            );
+            const expectedFullName = `${expected.owner}/${expected.name}`;
+            if (!identity || identity.fullName === expectedFullName) {
+                return null;
+            }
+
+            const [owner, name] = identity.fullName.split('/');
+            return movedRepositoryMessage({ owner, name }, expected, DATA_REPOSITORY_LABEL);
+        } catch (error) {
+            const reason = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `Could not ask for the data repository of ${work.slug} before the run: ${reason}`,
+            );
+            return null;
+        }
+    }
+
     private runtimeCertificationFailure(error: unknown): InitializeError {
         const cause = error instanceof Error ? error : new Error(String(error));
 
@@ -461,6 +499,22 @@ export class DataGeneratorService {
                 worksConfigSpecSource(storedWorksConfig, options?.worksConfig, work.kind),
             );
         }
+
+        // The pipeline below is the paid part, and what it writes cannot be saved in a
+        // repository that answers under another name.
+        const movedMessage = await this.findMovedDataRepository(work);
+        if (movedMessage) {
+            return {
+                success: false,
+                error: {
+                    code: 'DATA_REPO_FAILED' as const,
+                    message: movedMessage,
+                    cause: new Error(movedMessage),
+                },
+                warnings: [],
+            };
+        }
+        throwIfCancelled();
 
         // Execute pipeline to generate items
         const pipelineResult = await this.executePipeline(
@@ -566,7 +620,7 @@ export class DataGeneratorService {
         throwIfCancelled();
 
         // Creating repository
-        const createdRepository = assertCreatedRepositoryTarget(
+        const createdRepository = assertContentRepositoryTarget(
             await this.gitFacade.createRepository(
                 {
                     name: repo,
@@ -582,7 +636,7 @@ export class DataGeneratorService {
             ),
             owner,
             repo,
-            'Data repository',
+            DATA_REPOSITORY_LABEL,
         );
 
         this.logger.log(`Successfully created repository: ${createdRepository.fullName}`);
@@ -1165,10 +1219,13 @@ export class DataGeneratorService {
 
     /**
      * Get existing items from the repository
+     *
+     * A repository that can't be read answers an empty list, unless
+     * `failWhenUnreadable` is set: then this throws.
      */
 
-    async getItems(work: Work, user: User) {
-        return (await this.getExistingData(work, user)).existingItems;
+    async getItems(work: Work, user: User, options: { failWhenUnreadable?: boolean } = {}) {
+        return (await this.getExistingData(work, user, options)).existingItems;
     }
 
     async getCategoriesTags(work: Work, user: User) {
@@ -1763,11 +1820,14 @@ export class DataGeneratorService {
      * A data repository that does not exist yet is not a failure: it is the
      * first generation of a new Work, whose repositories are created later in
      * the same run, so the answer is "no existing data".
+     *
+     * `failWhenUnreadable` throws as well, without the runtime check, so a page
+     * can tell an empty repository from one that can't be read right now.
      */
     private async getExistingData(
         work: Work,
         user: User,
-        options: { requireRuntimeCompatibility?: boolean } = {},
+        options: { requireRuntimeCompatibility?: boolean; failWhenUnreadable?: boolean } = {},
     ) {
         const workOwner = this.getWorkOwner(work);
         const committer = work.resolveCommitter(user);
@@ -1853,7 +1913,7 @@ export class DataGeneratorService {
                 hasSiteContent,
             };
         } catch (error) {
-            if (options.requireRuntimeCompatibility) {
+            if (options.requireRuntimeCompatibility || options.failWhenUnreadable) {
                 throw error;
             }
             return {
@@ -1865,6 +1925,18 @@ export class DataGeneratorService {
                 existingConfig: null,
             };
         }
+    }
+
+    /**
+     * Did reading the data repository of a Work fail because it does not exist yet? It is created
+     * at the end of the first generation, so until then there is nothing to read.
+     */
+    async isDataRepositoryAbsent(work: Work, error: unknown): Promise<boolean> {
+        return this.isAbsentRepository(error, work.getRepoOwner(), work.getDataRepo(), {
+            userId: this.getWorkOwner(work).id,
+            providerId: work.gitProvider,
+            workId: work.id,
+        });
     }
 
     /**
@@ -2228,7 +2300,7 @@ export class DataGeneratorService {
 
             this.logger.log(`Creating data repo: ${repoOwner}/${repoName}`);
 
-            const createdRepository = assertCreatedRepositoryTarget(
+            const createdRepository = assertContentRepositoryTarget(
                 await this.gitFacade.createRepository(
                     {
                         name: repoName,
@@ -2244,7 +2316,7 @@ export class DataGeneratorService {
                 ),
                 repoOwner,
                 repoName,
-                'Data repository',
+                DATA_REPOSITORY_LABEL,
             );
             await this.recordDataRepository(work, createdRepository);
 

@@ -1,4 +1,5 @@
 import type { NotificationService } from '@src/notifications/notification.service';
+import { isMovedRepositoryMessage } from '../../utils/git-repository.utils';
 import { sanitizeDescription } from '../../utils/sanitize.util';
 
 // Security: the raw `error.message` captured here originates from external,
@@ -37,6 +38,12 @@ export function classifyGenerationError(error: unknown): ErrorClassification {
     // Classification still keys off the (raw, lowercased) text so substring
     // matching is unaffected by sanitization of the returned message.
     const errorLower = rawMessage.toLowerCase();
+
+    // First, because the sentence names a repository, and a name such as "credits-data" would
+    // match one of the word lists below.
+    if (isMovedRepositoryMessage(rawMessage)) {
+        return { type: 'account_level', provider: '', message };
+    }
 
     if (isAiCreditsError(errorLower)) {
         return { type: 'ai_credits', provider: detectAiProvider(errorLower), message };

@@ -63,7 +63,11 @@ export function KbDocxViewerCanvas({
             try {
                 const fetchFn = fetchImpl ?? fetch;
                 const res = await fetchFn(url, { credentials: 'same-origin' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                if (reqId !== requestRef.current) return;
+                if (!res.ok) {
+                    setStatus('failed');
+                    return;
+                }
                 const arrayBuffer = await res.arrayBuffer();
 
                 const convert =

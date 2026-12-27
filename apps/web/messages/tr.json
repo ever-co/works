@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Planınızda boş koltuk kalmadı. Oluşturduğumuz ajanlar çalışmaya hazır. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
             "noSeatsTitle": "Planınızda boş koltuk yok",
             "noSeatsBody": "Hiçbir şey oluşturulmadı. Planınızın daha fazla koltuğa ihtiyacı var. Ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin.",
+            "heldElsewhereTitle": "Bu rollerin hepsi zaten dolu",
+            "heldElsewhereBody": "Hiç ajan oluşturulmadı. Yukarıdaki her satır, bu işi zaten hangi ajanın yaptığını gösteriyor.",
             "backToTeam": "Ekibime dön",
             "finishNow": "Kurulumu tamamla",
             "failedTitle": "Ajanlarınızı kuramadık",
@@ -714,7 +716,11 @@
                 "noSeat": "Planınızda yeterli koltuk yok",
                 "permissionDenied": "Ajan ekleme izniniz yok",
                 "timedOut": "Çok uzun sürdü, tekrar deneyin",
-                "unknown": "Bizim tarafımızda bir sorun oluştu"
+                "unknown": "Bizim tarafımızda bir sorun oluştu",
+                "filledInPersonal": "Bu işi kişisel çalışma alanınızdaki <agent>{name}</agent> zaten yapıyor",
+                "filledInOrganization": "Bu işi {organization} içindeki <agent>{name}</agent> zaten yapıyor",
+                "filledInOtherOrganization": "Bu işi başka bir kuruluştaki {name} zaten yapıyor",
+                "filledByArchivedAgent": "Bu işi arşivlenmiş <agent>{name}</agent> zaten yapıyor"
             }
         },
         "introduction": {
@@ -1014,7 +1020,9 @@
                 "hosting": "Barındırma",
                 "customize": "Bunun yerine kurulumu özelleştir ({count, plural, one {# adım} other {# adım}})",
                 "close": "Kapat",
-                "intro": "İsteminizi gözden geçirin veya düzenleyin, ardından üretimi başlatın. Work’ü soldaki kurulumla oluşturur ve içeriğini üretiriz; her adımı aşağıda izleyebilirsiniz."
+                "intro": "İsteminizi gözden geçirin veya düzenleyin, ardından üretimi başlatın. Work’ü soldaki kurulumla oluşturur ve içeriğini üretiriz; her adımı aşağıda izleyebilirsiniz.",
+                "promptShortened": "İsteminiz 5.000 karakterden uzundu, bu yüzden sonu eksik.",
+                "filesLeft": "Eklediğiniz dosyalar aktarılmadı. Oluşturulduktan sonra Work’ünüzün Bilgi Tabanı bölümüne ekleyin."
             },
             "kinds": {
                 "website": "Web sitesi",
@@ -1040,6 +1048,7 @@
                 "starting": "Work’ünüz ve deposu oluşturuluyor, ardından içerik üretimi başlayacak. Aşağıdan izleyebilirsiniz.",
                 "generating": "Work’ünüz oluşturuldu ve içeriği üretiliyor. Aşağıdan izleyin veya Work’ü açın. Üretim her iki durumda da devam eder.",
                 "generated": "Her şey tamam. Work’ünüz açılıyor…",
+                "ready": "Her şey tamam. Work’ünüzü aşağıdan açabilirsiniz.",
                 "failed": "Work’ünüz oluşturuldu, ancak içerik üretimi durdu. Nerede durduğu aşağıdaki günlükte yazıyor.",
                 "cancelled": "İçerik üretimi iptal edildi.",
                 "lost": "Bu sayfa içerik üretimini izlemeyi bıraktı. Nedeni ve ne yapmanız gerektiği aşağıdaki notta yazıyor.",
@@ -1088,8 +1097,10 @@
                     "created": "\"{name}\" adlı Work oluşturuldu",
                     "started": "İçerik üretimi başladı",
                     "waiting": "Oluşturucunun işi alması bekleniyor…",
+                    "waitingLong": "Oluşturucu henüz başlamadı. Bu sayfadan ayrılabilirsiniz: Work’ünüz sırasını korur ve üretim siz olmadan da başlar.",
                     "unreachable": "Şu anda sunucuya ulaşılamıyor, denemeye devam ediyoruz. Work’ünüzün içeriği her durumda üretilmeye devam eder.",
                     "done": "Tamamlandı: Work’ünüzün içeriği üretildi. Şimdi açılıyor…",
+                    "ready": "Tamamlandı: Work’ünüzün içeriği üretildi.",
                     "failed": "İçerik üretimi başarısız: {error}",
                     "cancelled": "İçerik üretimi iptal edildi."
                 },
@@ -1137,16 +1148,24 @@
                 "dashboardTitle": "Panonuz açılıyor…",
                 "dashboardDescription": "Hesabınız yükleniyor. İlk yükleme birkaç saniye sürebilir."
             },
+            "captcha": {
+                "ask": "Lütfen insan olduğunuzu doğrulayın. Hemen ardından devam edeceğiz."
+            },
             "guest": {
                 "starting": "Çalışma alanınız hazırlanıyor…",
                 "title": "Hadi başlayalım",
                 "retry": "Tekrar dene",
                 "signUp": "Kayıt ol",
                 "errors": {
-                    "attempted": "Misafir oturumu başlatamadık. Devam etmek için lütfen kayıt olun.",
-                    "throttled": "Çok fazla deneme yapıldı. Lütfen kısa süre sonra tekrar deneyin.",
-                    "captcha": "Tarayıcınızı doğrulayamadık. Devam etmek için lütfen kayıt olun.",
-                    "error": "Misafir oturumu başlatılamadı. Devam etmek için lütfen kayıt olun."
+                    "throttled": "Bağlantınızdan çok fazla misafir oturumu başlatıldı. Lütfen daha sonra tekrar deneyin veya şimdi devam etmek için kayıt olun.",
+                    "captcha": "İnsan olduğunuzu doğrulayamadık. Lütfen tekrar deneyin veya devam etmek için kayıt olun.",
+                    "error": "Misafir oturumu başlatılamadı. Devam etmek için lütfen kayıt olun.",
+                    "unreachable": "Şu anda sunucumuza ulaşamıyoruz. Lütfen birazdan tekrar deneyin.",
+                    "blocked": "İnsanları botlardan ayıran kontrol yüklenemedi. Bir reklam engelleyici veya ağınız onu durduruyor olabilir. Bu sayfa için engelleyiciyi kapatıp tekrar deneyin veya kayıt olun.",
+                    "unsupported": "Bu tarayıcı, insanları botlardan ayıran kontrolü çalıştıramıyor. Tarayıcıyı güncelleyin, başka birini kullanın veya kayıt olun.",
+                    "cookies": "Bu site için çerezlere izin verin, sonra tekrar deneyin.",
+                    "session": "Misafir oturumunuz başladı ama tarayıcınız onu saklamadı. Bu site için çerezlere izin verin, sonra tekrar deneyin.",
+                    "throttledFor": "Bağlantınızdan çok fazla misafir oturumu başlatıldı. Lütfen {minutes, plural, one {# dakika} other {# dakika}} sonra tekrar deneyin veya şimdi devam etmek için kayıt olun."
                 }
             }
         }
@@ -2076,7 +2095,9 @@
                 "templateStepTitle": "Bir şablonla başla (isteğe bağlı)",
                 "startFromScratch": "Sıfırdan başla",
                 "pickParentHint": "Devam etmek için yukarıdan şunu seçin: {scope}. Ya da “Çalışma alanı” kapsamını seçin.",
-                "nextDisabledReason": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri ya da “Çalışma alanı” kapsamını seçin."
+                "nextDisabledReason": "Devam etmek için ajanın ait olacağı misyonu, Work’ü veya fikri ya da “Çalışma alanı” kapsamını seçin.",
+                "freeSeats": "Planınızda {count, plural, one {# boş koltuk} other {# boş koltuk}} var. Bu Ajan bir koltuk kullanacak.",
+                "noFreeSeats": "Planınızdaki tüm koltuklar kullanımda. <billing>Faturalama</billing> bölümünden koltuk ekleyin ya da bir üyeyi kaldırarak veya bir Ajanı arşivleyerek bir koltuk boşaltın. Planın ücretini başka biri ödüyorsa ondan koltuk eklemesini isteyin."
             },
             "settings": {
                 "identity": {
@@ -2503,7 +2524,8 @@
                     "saved": "{provider} için erişim düzeyi kaydedildi",
                     "appliesNext": "Değişiklikler bu ajanın bir sonraki araç çağrısında geçerli olur. Hiçbir şey yeniden başlatılmaz.",
                     "blockedByExistingRule": "Mevcut bir kural tarafından engellendi: {rules}. Erişim düzeyleri bu ajana eklenmiş bir kuralı asla kaldırmaz. Bu düzeyi kullanmak için aracı yeniden açın."
-                }
+                },
+                "savedNotShown": "Değişiklik kaydedildi, ancak liste yüklenemedi. Görmek için sayfayı yeniden yükleyin."
             },
             "messageAgent": "Mesaj gönder: {agent}",
             "subTabsLabel": "Ajan bölümleri",
@@ -3661,7 +3683,9 @@
                     "save": "Kaydet",
                     "saving": "Kaydediliyor…",
                     "savedNote": "Kaydedildi",
-                    "saveFailed": "Kaydedilemedi"
+                    "saveFailed": "Kaydedilemedi",
+                    "commandInvalid": "Bu komutta yalnızca a ile z arasındaki harfler, rakamlar ve kısa çizgiler olabilir. Komut bir harf veya rakamla başlar.",
+                    "commandTaken": "Başka bir Yeteneğiniz zaten {command} komutunu kullanıyor. Farklı bir komut seçin."
                 },
                 "files": {
                     "title": "Dosyalar",
@@ -3776,6 +3800,7 @@
                 "create": "Yetenek oluştur",
                 "creating": "Oluşturuluyor...",
                 "titleRequired": "Başlık gerekli.",
+                "titleTaken": "Bu başlıkta bir Yetenek zaten var. Farklı bir başlık seçin.",
                 "parentRequired": "Bu kapsam için Yeteneğin ait olacağı yeri seçin.",
                 "createFailed": "Yetenek oluşturulamadı",
                 "invocationLabel": "Çağırma slug’ı (isteğe bağlı)",
@@ -10411,7 +10436,7 @@
                     "descriptionLabel": "Açıklama (isteğe bağlı)",
                     "tagsLabel": "Etiketler",
                     "tagsPlaceholder": "Aramak veya etiket eklemek için yazın, onaylamak için Enter",
-                    "tagsFetchFailed": "Mevcut etiketler yüklenemedi ({error}). Yine de yeni etiketler yazabilirsiniz.",
+                    "tagsFetchFailed": "Mevcut etiketler yüklenemedi. Yine de yeni etiketler yazabilirsiniz.",
                     "titleLabel": "Başlık",
                     "removeTag": "{tag} etiketini kaldır",
                     "cancel": "İptal",
@@ -10472,7 +10497,7 @@
                     "hint": "Aramak için en az {min} karakter yazın.",
                     "loading": "Aranıyor…",
                     "empty": "\"{query}\" ile eşleşen belge yok.",
-                    "error": "Arama başarısız oldu ({error})."
+                    "error": "Arama başarısız oldu."
                 },
                 "wikilink": {
                     "hint": "Bir Bilgi Tabanı belgesi aramak için yazın…",
@@ -10751,7 +10776,7 @@
                         "placeholder": "Bu belge için henüz commit yok.",
                         "placeholderDescription": "Git yansıtma arka plan işi, bir sonraki düzenleme kaydedildikten sonra bu listeyi dolduracak. Bu durum sürerse arka uç uç noktası hâlâ devreye alınıyor olabilir: takip için EW-732’ye bakın.",
                         "restore": "Geri yükle",
-                        "restoreQuestion": "Geçerli metin bu sürümle değiştirilsin mi? Henüz bu listede olmayan metin kaybolur.",
+                        "restoreQuestion": "Geçerli metin bu sürümle değiştirilsin mi?",
                         "restored": "Geri yüklendi",
                         "restoredNote": "Belgede artık bu sürümün metni var.",
                         "failed": "Geri yükleme başarısız",
@@ -13781,6 +13806,18 @@
             "noSettings": "Bu eklentinin yapılandırılabilir ayarı yok",
             "couldNotLoad": "Bu eklenti bu sunucuda yüklenemedi. Bu kurulumun operatörüne haber verin.",
             "notSavedCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlarınız kaydedilmedi. Bu kurulumun operatörüne haber verin.",
+            "eventSource": {
+                "notReading": "Olaylar okunmuyor",
+                "notReadingAll": "Bazı olaylar okunmuyor",
+                "sinceDate": "{date} tarihinden beri {name} üzerinden yeni olay okunmadı.",
+                "notAllSince": "{date} tarihinden beri {name} üzerinden bazı olaylar okunmadı.",
+                "never": "{name} üzerinden henüz hiç olay okunmadı.",
+                "credentialRejected": "Hizmet, anahtarı veya token değerini reddetti. Aşağıya yenisini girip kaydedin. Sonraki deneme birkaç dakika içinde yapılır.",
+                "permissionMissing": "Anahtar çalışıyor ama bu olayları okuma izni yok. Eksik izni hizmette verin veya aşağıya başka bir anahtar girin.",
+                "rateLimited": "Hizmet, ne sıklıkla sorgulanabileceğini sınırlıyor. Okuma kendiliğinden devam eder, bir şey yapmanız gerekmez.",
+                "unreachable": "Hizmete ulaşılamıyor. Yanıt verdiği anda okuma kendiliğinden devam eder. Bu durum sürerse aşağıdaki ayarları kontrol edin.",
+                "failed": "Okuma sırasında bir sorun oluştu. Aşağıdaki ayarları kontrol edip kaydedin. İşe yaramazsa bu kurulumun operatörüne haber verin."
+            },
             "builtIn": "Dahili",
             "system": "Sistem",
             "docs": "Belgeler",
@@ -14306,6 +14343,8 @@
             "resetToDefaults": "Varsayılana Sıfırla",
             "resetConfirm": "Bu, Work'e özel tüm geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
             "resetSuccess": "Ayarlar varsayılana sıfırlandı",
+            "resetError": "Ayarlar sıfırlanamadı. Lütfen tekrar deneyin.",
+            "resetCouldNotLoad": "Bu eklenti bu sunucuda yüklenemediği için ayarlar sıfırlanmadı. Bu kurulumun operatörüne haber verin.",
             "cancel": "İptal",
             "clickToConfigure": "Yapılandırmak için tıklayın",
             "changeModels": "Değiştir",
@@ -15778,7 +15817,8 @@
             "submit": "Listeye ekle",
             "required": "Paket adı ve sürüm aralığı zorunludur.",
             "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
-            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?"
+            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?",
+            "changeFailed": "İzin verilen eklentiler listesi değiştirilemedi. Lütfen yeniden deneyin."
         }
     },
     "layout": {

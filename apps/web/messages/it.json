@@ -693,6 +693,8 @@
             "noSeatsPartialBody": "Il tuo piano non ha più posti liberi. Gli agenti che abbiamo creato sono pronti a lavorare. Se è un'altra persona a pagare il piano, chiedile di aggiungere posti.",
             "noSeatsTitle": "Il tuo piano non ha posti liberi",
             "noSeatsBody": "Non è stato creato nulla. Il tuo piano ha bisogno di più posti. Se è un'altra persona a pagarlo, chiedile di aggiungere posti.",
+            "heldElsewhereTitle": "Tutti questi ruoli sono già coperti",
+            "heldElsewhereBody": "Non è stato creato alcun agente. Ogni riga qui sopra indica quale agente svolge già il lavoro.",
             "backToTeam": "Torna al mio team",
             "finishNow": "Completa la configurazione",
             "failedTitle": "Non siamo riusciti a configurare i tuoi agenti",
@@ -714,7 +716,11 @@
                 "noSeat": "Posti insufficienti nel tuo piano",
                 "permissionDenied": "Non hai l'autorizzazione ad aggiungere agenti",
                 "timedOut": "Ci è voluto troppo tempo. Riprova",
-                "unknown": "Qualcosa è andato storto da parte nostra"
+                "unknown": "Qualcosa è andato storto da parte nostra",
+                "filledInPersonal": "Già svolto da <agent>{name}</agent> nel tuo spazio di lavoro personale",
+                "filledInOrganization": "Già svolto da <agent>{name}</agent> in {organization}",
+                "filledInOtherOrganization": "Già svolto da {name} in un'altra organizzazione",
+                "filledByArchivedAgent": "Già svolto da <agent>{name}</agent>, che è archiviato"
             }
         },
         "introduction": {
@@ -1014,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Personalizza invece la configurazione ({count, plural, one {# passaggio} other {# passaggi}})",
                 "close": "Chiudi",
-                "intro": "Controlla o modifica il tuo prompt, poi avvia la generazione. Creiamo il Work con la configurazione a sinistra e ne generiamo i contenuti. Puoi seguire ogni passaggio qui sotto."
+                "intro": "Controlla o modifica il tuo prompt, poi avvia la generazione. Creiamo il Work con la configurazione a sinistra e ne generiamo i contenuti. Puoi seguire ogni passaggio qui sotto.",
+                "promptShortened": "Il tuo prompt superava i 5000 caratteri, quindi manca la parte finale.",
+                "filesLeft": "I file che hai allegato non sono stati trasferiti. Aggiungili nella Base di conoscenza del tuo Work quando sarà creato."
             },
             "kinds": {
                 "website": "Sito web",
@@ -1040,6 +1048,7 @@
                 "starting": "Stiamo creando il tuo Work e il suo repository, poi partirà la generazione. Segui l’avanzamento qui sotto.",
                 "generating": "Il tuo Work esiste e i suoi contenuti sono in fase di generazione. Segui l’avanzamento qui sotto o apri il Work: la generazione continua in entrambi i casi.",
                 "generated": "Tutto fatto. Apertura del tuo Work…",
+                "ready": "Tutto fatto. Apri il tuo Work qui sotto.",
                 "failed": "Il tuo Work esiste, ma la sua generazione si è interrotta. Il log qui sotto indica in quale punto.",
                 "cancelled": "La generazione è stata annullata.",
                 "lost": "Questa pagina non segue più la generazione. La nota qui sotto spiega perché e che cosa puoi fare.",
@@ -1088,8 +1097,10 @@
                     "created": "Work «{name}» creato",
                     "started": "Generazione avviata",
                     "waiting": "In attesa che il generatore prenda in carico il job…",
+                    "waitingLong": "Il generatore non ha ancora iniziato. Puoi lasciare questa pagina: il tuo Work mantiene il suo posto e la generazione partirà anche senza di te.",
                     "unreachable": "Al momento il server non è raggiungibile, continuiamo a provare. La generazione del tuo Work prosegue in ogni caso.",
                     "done": "Fatto: il tuo Work è stato generato. Apertura in corso…",
+                    "ready": "Fatto: il tuo Work è stato generato.",
                     "failed": "Generazione non riuscita: {error}",
                     "cancelled": "La generazione è stata annullata."
                 },
@@ -1100,7 +1111,7 @@
                 },
                 "providers": {
                     "pipeline": "Pipeline",
-                    "ai": "Fornitore AI",
+                    "ai": "Provider AI",
                     "search": "Ricerca",
                     "contentExtractor": "Estrattore di contenuto",
                     "screenshot": "Screenshot",
@@ -1137,16 +1148,24 @@
                 "dashboardTitle": "Apertura della tua dashboard…",
                 "dashboardDescription": "Caricamento del tuo account. Il primo caricamento può richiedere alcuni secondi."
             },
+            "captcha": {
+                "ask": "Conferma di essere una persona. Proseguiamo appena lo hai fatto."
+            },
             "guest": {
                 "starting": "Preparazione del tuo spazio di lavoro…",
                 "title": "Iniziamo",
                 "retry": "Riprova",
                 "signUp": "Iscriviti",
                 "errors": {
-                    "attempted": "Non siamo riusciti ad avviare una sessione ospite. Iscriviti per continuare.",
-                    "throttled": "Troppi tentativi. Riprova tra poco.",
-                    "captcha": "Non siamo riusciti a verificare il tuo browser. Iscriviti per continuare.",
-                    "error": "Impossibile avviare una sessione ospite. Iscriviti per continuare."
+                    "throttled": "Dalla tua connessione sono state avviate troppe sessioni ospite. Riprova più tardi, oppure iscriviti per continuare subito.",
+                    "captcha": "Non siamo riusciti a confermare che sei una persona. Riprova, oppure iscriviti per continuare.",
+                    "error": "Impossibile avviare una sessione ospite. Iscriviti per continuare.",
+                    "unreachable": "In questo momento non riusciamo a raggiungere il nostro server. Riprova tra un attimo.",
+                    "blocked": "Non è stato possibile caricare il controllo che distingue le persone dai bot. Forse lo ferma un ad blocker o la tua rete. Disattiva il blocco per questa pagina e riprova, oppure iscriviti.",
+                    "unsupported": "Questo browser non può eseguire il controllo che distingue le persone dai bot. Aggiornalo, usane un altro o iscriviti.",
+                    "cookies": "Consenti i cookie per questo sito e riprova.",
+                    "session": "La tua sessione ospite è stata avviata, ma il browser non l’ha conservata. Consenti i cookie per questo sito e riprova.",
+                    "throttledFor": "Dalla tua connessione sono state avviate troppe sessioni ospite. Riprova tra {minutes, plural, one {# minuto} other {# minuti}}, oppure iscriviti per continuare subito."
                 }
             }
         }
@@ -1392,7 +1411,7 @@
             "oauthConnected": {
                 "title": "Account collegato",
                 "description": "Il tuo account è stato collegato con successo a {provider}.",
-                "defaultProvider": "Fornitore Git"
+                "defaultProvider": "Provider Git"
             },
             "oauthConflict": {
                 "title": "Account del provider già collegato",
@@ -2076,7 +2095,9 @@
                 "templateStepTitle": "Parti da un modello (facoltativo)",
                 "startFromScratch": "Parti da zero",
                 "pickParentHint": "Fai una scelta qui sopra per continuare ({scope}), oppure scegli l'ambito Spazio di lavoro.",
-                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare."
+                "nextDisabledReason": "Scegli a che cosa appartiene l'agente oppure scegli l'ambito Spazio di lavoro per continuare.",
+                "freeSeats": "{count, plural, one {# posto libero} other {# posti liberi}} nel tuo piano. Questo Agente ne occuperà uno.",
+                "noFreeSeats": "Tutti i posti del tuo piano sono occupati. Aggiungi posti in <billing>Fatturazione</billing>, oppure liberane uno rimuovendo un membro o archiviando un Agente. Se è un'altra persona a pagare il piano, chiedile di aggiungere posti."
             },
             "settings": {
                 "identity": {
@@ -2478,7 +2499,7 @@
                 },
                 "accessLevels": {
                     "title": "Livelli di accesso",
-                    "description": "Scegli che cosa può fare questo agente tramite ogni fornitore che offre livelli di accesso. Parti da un accesso ristretto: potrai ampliarlo in seguito senza ricollegarti.",
+                    "description": "Scegli che cosa può fare questo agente tramite ogni provider che offre livelli di accesso. Parti da un accesso ristretto: potrai ampliarlo in seguito senza ricollegarti.",
                     "pickerLabel": "Livello di accesso per {provider}",
                     "levels": {
                         "read": "Sola lettura",
@@ -2503,7 +2524,8 @@
                     "saved": "Livello di accesso per {provider} salvato",
                     "appliesNext": "Le modifiche si applicano alla prossima chiamata a strumento di questo agente. Non viene riavviato nulla.",
                     "blockedByExistingRule": "Bloccato da una regola esistente: {rules}. I livelli di accesso non rimuovono mai una regola aggiunta a questo agente. Riattiva lo strumento per usare questo livello."
-                }
+                },
+                "savedNotShown": "La modifica è salvata, ma non è stato possibile caricare l'elenco. Ricarica la pagina per vederla."
             },
             "messageAgent": "Scrivi a {agent}",
             "subTabsLabel": "Sezioni di Agenti",
@@ -3661,7 +3683,9 @@
                     "save": "Salva",
                     "saving": "Salvataggio…",
                     "savedNote": "Salvato",
-                    "saveFailed": "Salvataggio non riuscito"
+                    "saveFailed": "Salvataggio non riuscito",
+                    "commandInvalid": "Questo comando può contenere solo le lettere dalla a alla z, cifre e trattini. Inizia con una lettera o una cifra.",
+                    "commandTaken": "Un'altra delle tue competenze usa già {command}. Scegli un altro comando."
                 },
                 "files": {
                     "title": "File",
@@ -3776,6 +3800,7 @@
                 "create": "Crea competenza",
                 "creating": "Creazione in corso...",
                 "titleRequired": "Il titolo è obbligatorio.",
+                "titleTaken": "Esiste già una competenza con questo titolo. Scegli un altro titolo.",
                 "parentRequired": "Scegli un elemento superiore per questo ambito.",
                 "createFailed": "Impossibile creare la competenza",
                 "invocationLabel": "Slug di invocazione (facoltativo)",
@@ -5312,7 +5337,7 @@
                 "data": "Dati",
                 "githubApp": "GitHub App",
                 "workAgent": "Agente Work",
-                "gitProviders": "Fornitori Git",
+                "gitProviders": "Provider Git",
                 "dangerZone": "Zona di pericolo",
                 "billing": "Fatturazione",
                 "usageCredits": "Utilizzo e crediti",
@@ -5573,7 +5598,7 @@
                 "sync": {
                     "loading": "Caricamento stato sincronizzazione...",
                     "connectGitHub": "Connetti GitHub",
-                    "connectGitHubDescription": "Connetti il tuo account GitHub nelle impostazioni Fornitori Git per abilitare la sincronizzazione.",
+                    "connectGitHubDescription": "Connetti il tuo account GitHub nelle impostazioni Provider Git per abilitare la sincronizzazione.",
                     "setupSync": "Configura sincronizzazione GitHub",
                     "createNewRepo": "Crea nuovo repository privato (ever-works-config)",
                     "or": "oppure",
@@ -5598,13 +5623,13 @@
                 }
             },
             "pluginCategories": {
-                "ai-provider": "Fornitori AI",
+                "ai-provider": "Provider AI",
                 "deployment": "Distribuzione",
                 "search": "Ricerca",
                 "screenshot": "Screenshot",
                 "content-extractor": "Estrattori di contenuto",
                 "data-source": "Fonti dati",
-                "git-provider": "Fornitori Git",
+                "git-provider": "Provider Git",
                 "pipeline": "Pipeline",
                 "form": "Moduli",
                 "integration": "Integrazioni",
@@ -5612,11 +5637,11 @@
                 "theme": "Temi",
                 "storage": "Archiviazione",
                 "database": "Database",
-                "email-provider": "Fornitori email",
+                "email-provider": "Provider email",
                 "notification-channel": "Canali di notifica",
                 "connector": "Connettori",
                 "vector-store": "Archivi vettoriali",
-                "dns": "Fornitori DNS",
+                "dns": "Provider DNS",
                 "secret-store-resolver": "Archivi dei segreti",
                 "job-runtime": "Runtime dei job",
                 "memory": "Framework di memoria",
@@ -5624,8 +5649,8 @@
                 "metrics": "Metriche",
                 "app-dependency": "Dipendenze dell’app",
                 "build": "Build",
-                "identity": "Fornitori di identità",
-                "machine-provider": "Fornitori di macchine"
+                "identity": "Provider di identità",
+                "machine-provider": "Provider di macchine"
             },
             "plugins": {
                 "configure": "Configura",
@@ -7959,7 +7984,7 @@
                     "ownerClaim": {
                         "label": "Proprietario (rivendicazione)",
                         "description": "Trasferisce la proprietà del Work all'accettazione.",
-                        "usernameLabel": "Nome utente presso il fornitore (ad es. login GitHub)",
+                        "usernameLabel": "Nome utente presso il provider (ad es. login GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Indirizzo email (facoltativo)",
                         "emailPlaceholder": "lascia vuoto per consegna manuale"
@@ -7967,7 +7992,7 @@
                     "errors": {
                         "notPermitted": "Il tuo ruolo in questo Work non ti consente di creare questo invito. Chiedi a un proprietario del Work di inviarlo.",
                         "emailRequired": "L'indirizzo email è obbligatorio.",
-                        "providerUsernameRequired": "Il nome utente presso il fornitore è obbligatorio per gli inviti di rivendicazione della proprietà.",
+                        "providerUsernameRequired": "Il nome utente presso il provider è obbligatorio per gli inviti di rivendicazione della proprietà.",
                         "failed": "Impossibile invitare il membro. Riprova."
                     }
                 },
@@ -8046,7 +8071,7 @@
                         "notConfigured": "non configurata"
                     },
                     "providers": {
-                        "title": "Fornitori attivi per prossima esecuzione",
+                        "title": "Provider attivi per la prossima esecuzione",
                         "sessionBudget": "Budget per sessione: {amount}"
                     },
                     "billing": {
@@ -8196,12 +8221,12 @@
                 },
                 "aiModel": {
                     "title": "Modello AI",
-                    "provider": "Fornitore",
+                    "provider": "Provider",
                     "model": "Modello",
                     "default": "Predefinito",
                     "defaultSuffix": "(Predefinito)",
                     "loadingModels": "Caricamento modelli...",
-                    "providerDefault": "Predefinito fornitore",
+                    "providerDefault": "Predefinito del provider",
                     "extendedAnalysisLabel": "Analisi estesa",
                     "extendedAnalysisDescription": "Genera un'analisi approfondita per ogni confronto"
                 },
@@ -8357,7 +8382,7 @@
                 "dataRepo": "Repository dati",
                 "websiteRepo": "Repository del Work",
                 "mainRepo": "Repository {provider}",
-                "gitProvider": "Fornitore Git",
+                "gitProvider": "Provider Git",
                 "organization": "Organizzazione",
                 "created": "Creato",
                 "lastUpdated": "Ultimo aggiornamento",
@@ -8587,10 +8612,10 @@
                     "failed": "Impossibile catturare screenshot",
                     "error": "Si è verificato un errore durante la cattura dello screenshot",
                     "notConfigured": "Servizio screenshot non configurato",
-                    "providerLabel": "Fornitore",
-                    "providerRequired": "Seleziona un fornitore screenshot",
-                    "selectProviderTitle": "Scegli fornitore screenshot",
-                    "selectProviderDescription": "Seleziona quale fornitore screenshot usare per questo elemento.",
+                    "providerLabel": "Provider",
+                    "providerRequired": "Seleziona un provider screenshot",
+                    "selectProviderTitle": "Scegli provider screenshot",
+                    "selectProviderDescription": "Seleziona quale provider screenshot usare per questo elemento.",
                     "selected": "Selezionato",
                     "confirmCapture": "Cattura screenshot",
                     "captureFailed": "Impossibile catturare immagine",
@@ -9472,7 +9497,7 @@
                         "initialPrompt": "Prompt iniziale",
                         "model": "Modello",
                         "schedule": "Pianificazione",
-                        "providers": "Fornitori",
+                        "providers": "Provider",
                         "websiteRepo": "Repo del Work"
                     },
                     "sourceTypes": {
@@ -10139,7 +10164,7 @@
                         "title": "Distribuisci Work",
                         "description": "Distribuisci il repository del tuo Work.",
                         "deployButton": "Distribuisci su {provider}",
-                        "unknownProvider": "fornitore",
+                        "unknownProvider": "provider",
                         "deployingButton": "Distribuzione in corso...",
                         "deployingStateButton": "Distribuzione ({state}) in corso...",
                         "successMessage": "Il tuo sito web è stato distribuito con successo!",
@@ -10411,7 +10436,7 @@
                     "descriptionLabel": "Descrizione (facoltativa)",
                     "tagsLabel": "Tag",
                     "tagsPlaceholder": "Digita per cercare o aggiungere un tag, Invio per confermare",
-                    "tagsFetchFailed": "Impossibile caricare i tag esistenti ({error}). Puoi comunque digitare nuovi tag.",
+                    "tagsFetchFailed": "Impossibile caricare i tag esistenti. Puoi comunque digitare nuovi tag.",
                     "titleLabel": "Titolo",
                     "removeTag": "Rimuovi il tag {tag}",
                     "cancel": "Annulla",
@@ -10472,7 +10497,7 @@
                     "hint": "Digita almeno {min} caratteri per cercare.",
                     "loading": "Ricerca in corso…",
                     "empty": "Nessun documento corrisponde a «{query}».",
-                    "error": "Ricerca non riuscita ({error})."
+                    "error": "Ricerca non riuscita."
                 },
                 "wikilink": {
                     "hint": "Digita per cercare un documento della base di conoscenza…",
@@ -10751,7 +10776,7 @@
                         "placeholder": "Ancora nessun commit per questo documento.",
                         "placeholderDescription": "Il processo in background di replica su Git popolerà questo elenco dopo la prossima modifica. Se il problema persiste, l'endpoint del backend potrebbe essere ancora in fase di rilascio: il seguito è tracciato in EW-732.",
                         "restore": "Ripristina",
-                        "restoreQuestion": "Sostituire il testo attuale con questa versione? Il testo che non è ancora in questo elenco andrà perso.",
+                        "restoreQuestion": "Sostituire il testo attuale con questa versione?",
                         "restored": "Ripristinato",
                         "restoredNote": "Il documento contiene ora il testo di questa versione.",
                         "failed": "Ripristino non riuscito",
@@ -10844,7 +10869,7 @@
                 "loading": "Caricamento delle pull request…",
                 "noOpen": "Nessuna pull request aperta in questo repository.",
                 "repoError": "Impossibile elencare le pull request: {message}",
-                "openExternal": "Apri la pull request #{number} sul fornitore Git",
+                "openExternal": "Apri la pull request #{number} sul provider Git",
                 "empty": {
                     "title": "Nessuna pull request aperta",
                     "body": "Le pull request aperte nei repository di questo Work compaiono qui, insieme alla revisione dell'agente."
@@ -12111,7 +12136,7 @@
             "subtitle": "Descrivi che cosa vuoi costruire, oppure passa alla configurazione manuale o importa un repository esistente.",
             "backToOptions": "Torna alle opzioni",
             "sidebar": {
-                "selectedProvider": "Fornitore Git",
+                "selectedProvider": "Provider Git",
                 "selectedDeployProvider": "Provider di distribuzione"
             },
             "deployProvider": {
@@ -12130,7 +12155,7 @@
                 "organizations": "Organizzazioni",
                 "personalHelp": "Il repository verrà creato sotto il tuo account GitHub personale",
                 "organizationHelp": "Il repository verrà creato sotto l'organizzazione {org}",
-                "connectRequired": "Collega un fornitore Git nella barra laterale per scegliere dove creare il tuo repository.",
+                "connectRequired": "Collega un provider Git nella barra laterale per scegliere dove creare il tuo repository.",
                 "managedByEverWorks": "Il repository verrà creato nell’organizzazione GitHub gestita da Ever Works."
             },
             "ai": {
@@ -12291,8 +12316,8 @@
                 "title": "Importa Esistente",
                 "subtitle": "Importa un Work da un repository GitHub esistente",
                 "importNow": "Importa ora",
-                "aiProviderSettings": "Fornitore AI",
-                "aiProviderSettingsDescription": "Scegli quale fornitore AI usare per l'analisi del README",
+                "aiProviderSettings": "Provider AI",
+                "aiProviderSettingsDescription": "Scegli quale provider AI usare per l'analisi del README",
                 "formTitle": "Importa Work da GitHub",
                 "formSubtitle": "Importa elementi da un repository GitHub esistente per creare il tuo Work",
                 "sync": {
@@ -12345,7 +12370,7 @@
                     "items": "elementi",
                     "categories": "categorie",
                     "schedule": "Pianificazione: {cadence}",
-                    "providers": "Fornitori: {providers}"
+                    "providers": "Provider: {providers}"
                 },
                 "nameLabel": "Nome del Work",
                 "namePlaceholder": "es., Il mio Work Awesome",
@@ -12841,7 +12866,7 @@
         },
         "goalsPage": {
             "title": "Obiettivi",
-            "subtitle": "Obiettivi misurabili, valutati automaticamente con i dati dei tuoi fornitori di metriche. Ogni obiettivo segue una metrica in tempo reale fino a un traguardo. Aprine uno per vederne i progressi, eseguire un controllo o impostare un esito.",
+            "subtitle": "Obiettivi misurabili, valutati automaticamente con i dati dei tuoi provider di metriche. Ogni obiettivo segue una metrica in tempo reale fino a un traguardo. Aprine uno per vederne i progressi, eseguire un controllo o impostare un esito.",
             "newGoal": "Nuovo obiettivo",
             "statuses": {
                 "draft": "Bozza",
@@ -12919,10 +12944,10 @@
                 "description": "Descrizione",
                 "descriptionPlaceholder": "Contesto facoltativo per questo obiettivo",
                 "goalKind": "Tipo di obiettivo",
-                "pluginId": "ID del plugin del fornitore",
+                "pluginId": "ID del plugin del provider",
                 "metricId": "ID della metrica",
                 "params": "Parametri (JSON)",
-                "paramsHint": "Parametri facoltativi specifici del fornitore, come oggetto JSON (es. un filtro per valuta).",
+                "paramsHint": "Parametri facoltativi specifici del provider, come oggetto JSON (es. un filtro per valuta).",
                 "paramsInvalid": "I parametri devono essere JSON valido.",
                 "paramsNotObject": "I parametri devono essere un oggetto JSON.",
                 "comparator": "Direzione",
@@ -12941,7 +12966,7 @@
                 "delivery": "Realizzazione"
             },
             "kindHints": {
-                "metric": "Legge un numero da un fornitore di metriche a intervalli programmati e si completa quando il traguardo è raggiunto.",
+                "metric": "Legge un numero da un provider di metriche a intervalli programmati e si completa quando il traguardo è raggiunto.",
                 "delivery": "Nessuna metrica. Si completa quando ogni criterio di completamento approvato è soddisfatto o non più richiesto. Per risultati come «rilasciare la funzione X in tre repository»."
             },
             "comparators": {
@@ -12957,7 +12982,7 @@
             },
             "errors": {
                 "titleRequired": "Il titolo è obbligatorio.",
-                "metricSourceRequired": "L’ID del plugin del fornitore e l’ID della metrica sono obbligatori.",
+                "metricSourceRequired": "L’ID del plugin del provider e l’ID della metrica sono obbligatori.",
                 "targetInvalid": "Il valore del traguardo deve essere un numero.",
                 "unitRequired": "L’unità è obbligatoria.",
                 "dodRequired": "Un obiettivo di realizzazione richiede almeno un criterio di completamento.",
@@ -13017,7 +13042,7 @@
             },
             "details": {
                 "kind": "Tipo",
-                "plugin": "Fornitore",
+                "plugin": "Provider",
                 "metric": "Metrica",
                 "window": "Periodo",
                 "baseline": "Valore iniziale",
@@ -13463,7 +13488,7 @@
                 "failed": "Caricamento non riuscito"
             },
             "dictation": {
-                "provider": "Fornitore vocale",
+                "provider": "Provider vocale",
                 "providerAuto": "Automatico",
                 "start": "Detta",
                 "stop": "Interrompi registrazione",
@@ -13731,7 +13756,7 @@
                     "byType": "per tipo",
                     "byCategory": "per categoria",
                     "byScope": "per ambito",
-                    "byAiProvider": "per fornitore IA",
+                    "byAiProvider": "per provider IA",
                     "byModel": "per modello",
                     "byDirection": "per direzione",
                     "byRole": "per ruolo",
@@ -13781,6 +13806,18 @@
             "noSettings": "Questo plugin non ha impostazioni configurabili",
             "couldNotLoad": "Impossibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "notSavedCouldNotLoad": "Le impostazioni non sono state salvate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
+            "eventSource": {
+                "notReading": "Lettura interrotta",
+                "notReadingAll": "Lettura incompleta",
+                "sinceDate": "Nessun nuovo evento letto da {name}. Ultima lettura riuscita: {date}.",
+                "notAllSince": "Non tutti gli eventi di {name} sono stati letti. Ultima lettura completa: {date}.",
+                "never": "Non è ancora stato letto alcun evento da {name}.",
+                "credentialRejected": "Il servizio ha rifiutato la chiave o il token. Inseriscine uno nuovo qui sotto e salva. Il prossimo tentativo avverrà tra pochi minuti.",
+                "permissionMissing": "La chiave funziona, ma non può leggere questi eventi. Assegnale l’autorizzazione mancante nel servizio oppure inserisci un’altra chiave qui sotto.",
+                "rateLimited": "Il servizio limita la frequenza delle richieste. La lettura prosegue da sola, non devi fare nulla.",
+                "unreachable": "Il servizio non è raggiungibile. La lettura prosegue da sola non appena risponde. Se la situazione persiste, controlla le impostazioni qui sotto.",
+                "failed": "Qualcosa è andato storto durante la lettura. Controlla le impostazioni qui sotto e salvale. Se non basta, avvisa l’operatore di questa installazione."
+            },
             "builtIn": "Integrato",
             "system": "Sistema",
             "docs": "Documenti",
@@ -13807,7 +13844,7 @@
                 "pipeline": "Pipeline"
             },
             "capabilities": {
-                "ai-provider": "Fornitore AI",
+                "ai-provider": "Provider AI",
                 "search": "Ricerca",
                 "search-research": "Ricerca approfondita",
                 "screenshot": "Screenshot",
@@ -13844,22 +13881,22 @@
                 "job-runtime-status": "Job: stato",
                 "job-runtime-worker-host": "Job: host del worker",
                 "secret-store-resolve": "Lettura dei segreti",
-                "skills-provider": "Fornitore di competenze",
-                "prompt-provider": "Fornitore di prompt",
+                "skills-provider": "Provider di competenze",
+                "prompt-provider": "Provider di prompt",
                 "task-tracker": "Gestione dei Task",
                 "agent-memory": "Memoria degli agenti",
-                "metrics-provider": "Fornitore di metriche",
+                "metrics-provider": "Provider di metriche",
                 "stats-sink": "Raccolta di statistiche",
                 "terminal-stream": "Flusso del terminale",
                 "workspace": "Area di lavoro",
                 "browser-automation": "Automazione del browser",
-                "playbook-provider": "Fornitore di playbook",
+                "playbook-provider": "Provider di playbook",
                 "connection-scopes": "Autorizzazioni della connessione",
                 "app-dependency": "Dipendenza dell’app",
                 "apps-tier": "Livello di hosting delle app",
                 "build": "Build",
-                "identity-provider": "Fornitore di identità",
-                "machine-provider": "Fornitore di macchine",
+                "identity-provider": "Provider di identità",
+                "machine-provider": "Provider di macchine",
                 "actions-runners": "Runner di Actions",
                 "domain-event-subscriber": "Sottoscrittore di eventi di dominio",
                 "upstream-contribution": "Contributo al repository originale",
@@ -14168,7 +14205,7 @@
                 "baseHelp": "Sono elencati solo i modelli di base personalizzabili con AI.",
                 "providerLabel": "Agente di modifica del codice",
                 "providerHelp": "Scegli uno dei tuoi plugin di modifica del codice installati. Quello predefinito è già selezionato.",
-                "aiProviderLabel": "Fornitore AI",
+                "aiProviderLabel": "Provider AI",
                 "aiProviderHelp": "{plugin} si appoggia a un LLM esterno: scegli quale usare.",
                 "targetLabel": "Destinazione GitHub",
                 "targetHelp": "Dove creare il nuovo repo. Account personale o un’organizzazione di cui fai parte.",
@@ -14202,11 +14239,11 @@
                     "nameRequired": "Il nome del modello è obbligatorio.",
                     "baseRequired": "Scegli un modello di base.",
                     "providerRequired": "Scegli un agente di modifica del codice.",
-                    "aiProviderRequired": "Scegli un fornitore AI per l’agente selezionato.",
+                    "aiProviderRequired": "Scegli un provider AI per l’agente selezionato.",
                     "promptTooShort": "Descrivi le modifiche con almeno qualche parola.",
                     "noCustomizableBases": "Nessun modello di base personalizzabile disponibile.",
                     "noProviders": "Nessun plugin per agenti di modifica del codice è installato o abilitato. Installane uno dal catalogo dei plugin (es. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} richiede un fornitore AI, ma non ce n’è nessuno installato o abilitato. Installane uno (es. openai, anthropic, google) dal catalogo dei plugin.",
+                    "noAiProviders": "{plugin} richiede un provider AI, ma non ce n’è nessuno installato o abilitato. Installane uno (es. openai, anthropic, google) dal catalogo dei plugin.",
                     "noTargets": "Collega un account GitHub per scegliere una destinazione.",
                     "browsePlugins": "Sfoglia il catalogo dei plugin",
                     "noRuns": "Ancora nessuna personalizzazione eseguita per questo modello."
@@ -14280,9 +14317,9 @@
             "noInstalledPlugins": "Nessun plugin installato. Visita le impostazioni Plugin per installare plugin.",
             "noPlugins": "Nessun plugin disponibile",
             "showAllPlugins": "Mostra tutti i plugin",
-            "capabilityProviders": "Fornitori di capacità",
+            "capabilityProviders": "Provider di capacità",
             "capabilityProvidersDescription": "Seleziona quale plugin fornisce ogni capacità per questo Work",
-            "noProvidersAvailable": "Nessun fornitore disponibile",
+            "noProvidersAvailable": "Nessun provider disponibile",
             "categories": {
                 "git": "Git",
                 "deployment": "Distribuzione",
@@ -14306,6 +14343,8 @@
             "resetToDefaults": "Reimposta sui valori predefiniti",
             "resetConfirm": "Questo cancellerà tutte le sovrascritture specifiche del Work. Le impostazioni torneranno ai valori a livello utente.",
             "resetSuccess": "Impostazioni reimpostate sui valori predefiniti",
+            "resetError": "Impossibile reimpostare le impostazioni. Riprova.",
+            "resetCouldNotLoad": "Le impostazioni non sono state reimpostate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "cancel": "Annulla",
             "clickToConfigure": "Clicca per configurare",
             "changeModels": "Cambia",
@@ -15778,7 +15817,8 @@
             "submit": "Aggiungi all'elenco",
             "required": "Il nome del pacchetto e l'intervallo di versioni sono obbligatori.",
             "empty": "L'elenco è ancora vuoto. Aggiungi un pacchetto qui sopra.",
-            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?"
+            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?",
+            "changeFailed": "Impossibile modificare l'elenco dei plugin consentiti. Riprova."
         }
     },
     "layout": {
@@ -16453,7 +16493,7 @@
             "columns": {
                 "address": "Indirizzo",
                 "direction": "Direzione",
-                "provider": "Fornitore",
+                "provider": "Provider",
                 "verified": "Verificato"
             },
             "actions": {
@@ -16531,7 +16571,7 @@
             "empty": "Ancora nessun canale. Aggiungi un webhook di Discord, un webhook in entrata di Slack, un bot di Telegram o un workflow di Novu per ricevere le notifiche anche fuori dall’app.",
             "columns": {
                 "name": "Nome",
-                "provider": "Fornitore",
+                "provider": "Provider",
                 "verified": "Verificato"
             },
             "actions": {
@@ -16556,7 +16596,7 @@
             },
             "dialog": {
                 "label": "Aggiungi canale di notifica",
-                "description": "Scegli un fornitore e inserisci i suoi dati di consegna. Dopo il salvataggio puoi inviare una prova.",
+                "description": "Scegli un provider e inserisci i suoi dati di consegna. Dopo il salvataggio puoi inviare una prova.",
                 "namePlaceholder": "Il mio canale {provider}",
                 "cancel": "Annulla",
                 "create": "Crea canale",
@@ -20307,7 +20347,7 @@
         },
         "form": {
             "accepted": "Invito accettato",
-            "transferPending": "Il trasferimento del repository è in attesa. Accettalo presso il tuo fornitore Git per completare il passaggio di consegne.",
+            "transferPending": "Il trasferimento del repository è in attesa. Accettalo presso il tuo provider Git per completare il passaggio di consegne.",
             "openTransferPage": "Apri la pagina di trasferimento →",
             "transferCompleted": "Trasferimento del repository completato.",
             "transferFailed": "Il tentativo di trasferire il repository non è riuscito. L'invito è registrato: chiedi alla persona che ti ha invitato di riprovare.",
@@ -20318,7 +20358,7 @@
             "accepting": "Accettazione in corso…",
             "acceptAndTransfer": "Accetta e avvia il trasferimento",
             "accept": "Accetta l'invito",
-            "transferNote": "Accettando, verrà avviato il trasferimento del repository. Potrebbe essere necessario confermarlo poi presso il tuo fornitore Git."
+            "transferNote": "Accettando, verrà avviato il trasferimento del repository. Potrebbe essere necessario confermarlo poi presso il tuo provider Git."
         },
         "errors": {
             "outsideOrganization": "Questo Work appartiene a un'organizzazione di cui non fai parte, quindi non può passare al tuo account. Chiedi invece alla persona che ti ha invitato di aggiungerti al Work come gestore.",

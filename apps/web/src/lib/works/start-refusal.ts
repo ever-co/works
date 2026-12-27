@@ -5,6 +5,9 @@ import { isRequestLimit } from '@/lib/api/request-limit';
 export const REQUEST_LIMIT_CODE = 'REQUEST_LIMIT';
 export const GIT_PROVIDER_CODE = 'GIT_PROVIDER_NOT_AVAILABLE';
 
+/** The code of the API for a start that was sent before and is still creating its Work. */
+export const START_RUNNING_CODE = 'quick_create_running';
+
 interface Refusal {
     statusCode: number;
     code?: string;

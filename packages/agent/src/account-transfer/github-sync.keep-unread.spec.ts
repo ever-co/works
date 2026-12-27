@@ -1,27 +1,11 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { GitHubSyncService } from './github-sync.service';
-import { ExportUnreadParts } from './export-unread-parts';
 import type { UnreadPlace } from './export-unread-parts';
-import type { AccountExportPayload, ExportedWork } from './types';
+import type { ExportedWork } from './types';
 import type { ExportedSkill, ExportedTask } from './agents-skills-tasks-types';
 import { skillRow, taskRow } from './__tests__/agents-skills-tasks.fixture';
-
-/** One part the export double fails to read, as the real export names and places it. */
-interface FailedRead {
-    owner: string;
-    part: string;
-    place: UnreadPlace;
-}
-
-interface AccountState {
-    tasks?: ExportedTask[];
-    skills?: ExportedSkill[];
-    works?: ExportedWork[];
-    failedReads?: FailedRead[];
-    emptyRepositories?: string[];
-}
+import { makeFolderSync, type FailedRead } from './__tests__/github-sync-folder.bench';
 
 /**
  * GitHub Sync over a real folder: a part the export could not read keeps the copy an
@@ -39,84 +23,7 @@ describe('GitHubSyncService keeps the last copy of a part the export could not r
         fs.rmSync(repoDir, { recursive: true, force: true });
     });
 
-    function makeSync() {
-        const gitFacade = {
-            cloneOrPull: jest.fn().mockResolvedValue(repoDir),
-            addAll: jest.fn().mockResolvedValue(undefined),
-            getStatus: jest.fn().mockResolvedValue([{ file: 'manifest.json' }]),
-            commit: jest.fn().mockResolvedValue(undefined),
-            push: jest.fn().mockResolvedValue(undefined),
-        };
-        const userRepository = {
-            findById: jest.fn().mockResolvedValue({
-                id: 'user-1',
-                username: 'octocat',
-                email: 'octocat@example.com',
-            }),
-        };
-        const syncConfigRepository = {
-            findByUser: jest.fn().mockResolvedValue({
-                repoOwner: 'octocat',
-                repoName: 'cfg',
-                includeSecrets: false,
-            }),
-            updateLastPush: jest.fn().mockResolvedValue(undefined),
-            updateError: jest.fn().mockResolvedValue(undefined),
-        };
-        const exportService = { exportAccountData: jest.fn() };
-        const importService = { previewImport: jest.fn().mockResolvedValue({ valid: true }) };
-        const sync = new GitHubSyncService(
-            gitFacade as never,
-            {} as never,
-            userRepository as never,
-            syncConfigRepository as never,
-            exportService as never,
-            importService as never,
-        );
-
-        /** Push the account as it is now, through an export that fails the reads given. */
-        async function push(account: AccountState): Promise<string> {
-            exportService.exportAccountData.mockImplementationOnce(
-                async (_userId: string, _options: unknown, given?: ExportUnreadParts) => {
-                    const unread = given ?? new ExportUnreadParts();
-                    for (const failed of account.failedReads ?? []) {
-                        unread.exportedWithout(failed.owner, failed.part, failed.place);
-                    }
-                    for (const workSlug of account.emptyRepositories ?? []) {
-                        unread.foundEmptyRepository(workSlug);
-                    }
-                    const payload: AccountExportPayload = {
-                        version: 2,
-                        exportedAt: '2026-12-24T09:00:00.000Z',
-                        includesSecrets: false,
-                        data: {
-                            profile: { username: 'octocat', email: 'octocat@example.com' },
-                            works: account.works ?? [],
-                            userPlugins: [],
-                            tasks: account.tasks,
-                            skills: account.skills,
-                        },
-                    };
-                    if (unread.lines.length > 0) {
-                        payload.notRead = unread.lines;
-                    }
-                    return payload;
-                },
-            );
-            gitFacade.commit.mockClear();
-            await sync.pushToGitHub('user-1', { includeTasks: true, includeTaskChat: true });
-            return gitFacade.commit.mock.calls[0][2] as string;
-        }
-
-        /** Read the repository back the way a restore does, and give what it would import. */
-        async function pull(): Promise<AccountExportPayload> {
-            importService.previewImport.mockClear();
-            await sync.pullFromGitHub('user-1');
-            return importService.previewImport.mock.calls[0][1] as AccountExportPayload;
-        }
-
-        return { push, pull };
-    }
+    const makeSync = () => makeFolderSync(repoDir);
 
     function readRepoFile(...parts: string[]): any {
         return JSON.parse(fs.readFileSync(path.join(repoDir, ...parts), 'utf-8'));

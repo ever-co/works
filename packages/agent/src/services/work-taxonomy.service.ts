@@ -20,6 +20,11 @@ import { buildWorkChangelog } from '@src/utils/work-changelog.utils';
 import { sanitizeSvg } from './category-icon/svg-sanitizer';
 import { findTaxonomyEntry, isNameTaken } from './taxonomy-entry';
 
+/** Lists put entries without a priority last. A stored null would count as a number and come first. */
+function storedPriority(priority: number | null | undefined): number | undefined {
+    return priority ?? undefined;
+}
+
 /**
  * Service for managing work taxonomy (categories and tags).
  * Handles CRUD operations for categories and tags stored in the data repository.
@@ -137,7 +142,7 @@ export class WorkTaxonomyService {
                 description: dto.description?.trim(),
                 icon_url: dto.icon_url?.trim(),
                 icon_svg: this.sanitizeIconSvgInput(dto.icon_svg),
-                priority: dto.priority,
+                priority: storedPriority(dto.priority),
             };
 
             return { entries: [...categories, created], result: created };
@@ -201,7 +206,7 @@ export class WorkTaxonomyService {
                     ...(dto.icon_svg !== undefined && {
                         icon_svg: this.sanitizeIconSvgInput(dto.icon_svg),
                     }),
-                    ...(dto.priority !== undefined && { priority: dto.priority }),
+                    ...(dto.priority !== undefined && { priority: storedPriority(dto.priority) }),
                 };
 
                 categories[categoryIndex] = updated;
@@ -482,7 +487,7 @@ export class WorkTaxonomyService {
                     description: dto.description?.trim(),
                     icon_url: dto.icon_url?.trim(),
                     icon_svg: this.sanitizeIconSvgInput(dto.icon_svg),
-                    priority: dto.priority,
+                    priority: storedPriority(dto.priority),
                 };
 
                 return { entries: [...collections, created], result: created };
@@ -547,7 +552,7 @@ export class WorkTaxonomyService {
                     ...(dto.icon_svg !== undefined && {
                         icon_svg: this.sanitizeIconSvgInput(dto.icon_svg),
                     }),
-                    ...(dto.priority !== undefined && { priority: dto.priority }),
+                    ...(dto.priority !== undefined && { priority: storedPriority(dto.priority) }),
                 };
 
                 collections[collectionIndex] = updated;

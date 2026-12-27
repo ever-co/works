@@ -22,15 +22,10 @@ import { describe, expect, it } from 'vitest';
 const SRC = join(__dirname, '..', '..');
 
 const KNOWN_PLACES: Record<string, number> = {
-    'app/[locale]/(dashboard)/admin/plugins/allowlist/allowlist-manager.client.tsx': 3,
     'components/goals/actions.ts': 1,
     'components/organizations/CreateOrganizationModal.tsx': 1,
     'components/plugins/form/GithubRepoWidgets.tsx': 1,
     'components/settings/notifications/NotificationMatrix.tsx': 1,
-    'components/skills/SkillDetailClient.tsx': 5,
-    'components/works/detail/kb/KbAddDocModal.tsx': 1,
-    'components/works/detail/kb/KbClassifyModal.tsx': 1,
-    'components/works/detail/kb/KbSearchPalette.tsx': 1,
     'components/works/detail/settings/actions.ts': 1,
 };
 
