@@ -111,6 +111,8 @@ The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, 
 
     Both tools reach whichever agent-memory provider the owner or Work has enabled; with none enabled they answer with a clear error and the run carries on. Turning the Agent's `memoryRecallEnabled` off removes `memory_search` and the recall block, but keeps `memory_save`: it stops the reading, not the remembering.
 
+- **Facts**: the short facts you save on the [Memory page](./memory.md#facts-in-the-runs-of-your-agents) go with every run, the pinned ones first. With `remember_fact` the Agent proposes a new one, which is used only after you accept it. `memoryRecallEnabled` off means no facts in the run.
+
 Agents cannot read each other's definition files. Shared knowledge flows through **tasks**, **KB documents**, and the **activity log**.
 
 ## Tasks, skills, and email
