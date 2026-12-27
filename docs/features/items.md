@@ -186,15 +186,32 @@ When you click **Capture Screenshot** (in the Add Item form) or **Capture screen
 
 ## Bulk operations
 
-There is exactly one work-scoped bulk operation on items today, and it is about images:
+### Several items at once
+
+An editor changes many items in one go from the list:
+
+1. Click **Select several** above the list. Every card and row shows a box in place of its menu.
+2. Tick the items, or click **Select all shown** to take everything the search and the category filter leave in the list. Changing the search or the filter clears the selection, so what is selected is always what you see.
+3. Click **Feature**, **Remove from featured** or **Delete**. Delete asks once, with the number and the names of the items.
+
+The bar counts how far the work is. Each item is still a commit of its own, so stay on the page until all of them are done: what was already changed stays changed when you leave, the rest is not touched. An item that could not be changed is listed with the reason and stays selected, so one click tries it again. **Feature** leaves alone what is featured already, and changes made here go straight to the data repository: for a pull request, use the menu of a single item.
+
+### Endpoints
+
+All of them require the editor role.
 
 | Operation                | Endpoint                                  | Body                                                                                          |
 | ------------------------ | ----------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Delete items             | `POST /api/works/:id/items/bulk-delete`   | `item_slugs`; optional `reason`                                                               |
+| Update items             | `POST /api/works/:id/items/bulk-update`   | `updates`: a list of `{ item_slug, featured }`                                                |
+| Publish items            | `POST /api/works/:id/items/bulk-publish`  | `item_slugs`; optional `published`. It sets the featured flag, items have no published state  |
 | Bulk capture item images | `POST /api/works/:id/bulk-capture-images` | `mode`: `"missing"` (only items with no images) or `"all"`; optional `itemSlugs` to narrow it |
 
-It requires the editor role, skips items without a source URL, and returns a per-item result list with `successCount` / `errorCount` and the source of each image (`screenshot`, `scraped` or `vision_selected`). If no screenshot provider is available it returns an error result rather than failing silently.
+The three `items/bulk-*` calls take up to 100 items and ten calls a minute. They answer `requested`, `succeeded`, `failed` and `errors`, a list of `{ item_slug, message }`.
 
-The platform's end-to-end suite probes the obvious neighbours — `items/bulk-delete`, `items/bulk-update`, `items/bulk-publish` — and treats their absence as expected: those endpoints are **not** exposed. To change many items at once, use [CSV / Excel import](./item-import-export.md), or run an AI update over the Work from the Generator tab.
+Image capture skips items without a source URL and returns a per-item result list with `successCount` / `errorCount` and the source of each image (`screenshot`, `scraped` or `vision_selected`). If no screenshot provider is available it returns an error result rather than failing silently.
+
+To change many fields of many items, use [CSV / Excel import](./item-import-export.md), or run an AI update over the Work from the Generator tab.
 
 Bulk image capture is also deliberately excluded from the platform chat tool registry, so an agent conversation cannot fire it off implicitly; call the endpoint, or use the Items UI.
 
