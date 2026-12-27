@@ -12,6 +12,7 @@ import { PluginSettingsService } from '../plugins/services/plugin-settings.servi
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { PluginUsageService } from '../usage/plugin-usage.service';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
+import { AccountBudgetGuardService } from '../budgets/account-budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
 import { BaseFacadeService, FacadeError } from './base.facade';
 
@@ -55,6 +56,7 @@ export class MetricsFacadeService extends BaseFacadeService {
         @Optional() workPluginRepository?: WorkPluginRepository,
         @Optional() private readonly pluginUsageService?: PluginUsageService,
         @Optional() private readonly budgetGuard?: BudgetGuardService,
+        @Optional() private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {
         super(registry, settingsService, workPluginRepository);
     }
@@ -103,6 +105,9 @@ export class MetricsFacadeService extends BaseFacadeService {
     ): Promise<MetricSample> {
         const plugin = await this.resolveProvider(pluginId, facadeOptions);
 
+        if (facadeOptions.userId) {
+            await this.accountBudgetGuard?.assertCanPayFor(facadeOptions.userId, plugin);
+        }
         if (this.budgetGuard && facadeOptions.workId && facadeOptions.userId) {
             await this.budgetGuard.checkBudget(
                 facadeOptions.workId,

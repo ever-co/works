@@ -18,6 +18,7 @@ import { PluginSettingsService } from '../plugins/services/plugin-settings.servi
 import { WorkPluginRepository } from '../plugins/repositories/work-plugin.repository';
 import { PluginUsageService } from '../usage/plugin-usage.service';
 import { BudgetGuardService } from '../budgets/budget-guard.service';
+import { AccountBudgetGuardService } from '../budgets/account-budget-guard.service';
 import { PluginUsageCapability } from '@src/entities/plugin-usage-event.entity';
 import { UsageOutcome } from '@src/entities/_types';
 import { BaseFacadeService, FacadeError } from './base.facade';
@@ -91,6 +92,7 @@ export class ScreenshotFacadeService extends BaseFacadeService implements IScree
         @Optional() private readonly pluginUsageService?: PluginUsageService,
         @Optional() private readonly budgetGuard?: BudgetGuardService,
         @Optional() imageUrlSigner?: ScreenshotImageUrlSigner,
+        @Optional() private readonly accountBudgetGuard?: AccountBudgetGuardService,
     ) {
         super(registry, settingsService, workPluginRepository);
         this.imageUrls = imageUrlSigner ?? ScreenshotImageUrlSigner.fromEnv();
@@ -344,6 +346,9 @@ export class ScreenshotFacadeService extends BaseFacadeService implements IScree
             facadeOptions.workId,
         );
 
+        if (facadeOptions.userId) {
+            await this.accountBudgetGuard?.assertCanPayFor(facadeOptions.userId, plugin);
+        }
         if (this.budgetGuard && facadeOptions.workId && facadeOptions.userId) {
             await this.budgetGuard.checkBudget(
                 facadeOptions.workId,
