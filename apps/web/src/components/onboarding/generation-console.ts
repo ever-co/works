@@ -141,6 +141,8 @@ const POLL_FAILURES_BEFORE_WARNING = 3;
 export const MAX_FAILED_POLLS = 10;
 /** The longest wait between two reads while the server does not answer. */
 const MAX_POLL_DELAY_MS = 30_000;
+/** How long the generator may take to begin before the console says the visitor need not wait. */
+const LATE_GENERATOR_MS = 60_000;
 
 /**
  * The wait before the next status read: the base rate while reads succeed (or
@@ -350,6 +352,16 @@ function applyStatus(
         });
     }
 
+    if (generatorIsLate(state, status, at)) {
+        push({
+            key: `waiting-long:${state.attempts}`,
+            at,
+            tone: 'info',
+            source: 'platform',
+            text: t('lines.waitingLong'),
+        });
+    }
+
     let phase: ConsolePhase = state.phase;
     let progress =
         typeof status.progress === 'number' ? clampPercent(status.progress) : state.progress;
@@ -405,6 +417,19 @@ function applyStatus(
         failedPolls: 0,
         lines: append(state.lines, inTimeOrder(added)),
     };
+}
+
+/** Whether a started generation still shows no sign of work after a minute: no step, no log line. */
+function generatorIsLate(
+    state: ConsoleState,
+    status: Partial<GenerateStatus>,
+    at: string,
+): boolean {
+    if (status.status !== GenerateStatusType.GENERATING || !state.startedAt) return false;
+    const hasLogs = (status.recentLogs ?? []).length > 0;
+    const hasBegun = Boolean(state.step || status.stepName || status.step || hasLogs);
+    if (hasBegun) return false;
+    return Date.parse(at) - Date.parse(state.startedAt) >= LATE_GENERATOR_MS;
 }
 
 /**

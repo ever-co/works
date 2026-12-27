@@ -1095,6 +1095,7 @@
                     "created": "Work \"{name}\" telah dibuat",
                     "started": "Pembuatan konten dimulai",
                     "waiting": "Menunggu generator mulai bekerja…",
+                    "waitingLong": "Generator belum mulai. Anda boleh meninggalkan halaman ini: Work Anda tetap dalam antrean, dan pembuatan konten akan dimulai tanpa Anda.",
                     "unreachable": "Server tidak dapat dijangkau saat ini, kami masih mencoba. Pembuatan konten Work Anda tetap berjalan.",
                     "done": "Selesai: konten Work Anda sudah dibuat. Membukanya sekarang…",
                     "ready": "Selesai: konten Work Anda sudah dibuat.",

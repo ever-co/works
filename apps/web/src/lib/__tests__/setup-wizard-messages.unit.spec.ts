@@ -20,7 +20,7 @@ describeAreaStrings({
         'console.providers.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'th', 'vi'],
         'console.providers.screenshot': ['de', 'it', 'nl'],
     },
-    leafCount: 214,
+    leafCount: 215,
     numericValues: { limit: 3, count: 3 },
     requirePluralForms: true,
 });
