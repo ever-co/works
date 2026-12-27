@@ -3114,6 +3114,24 @@ describe('StripeBillingProvider — seats (billing spec §3.6)', () => {
         },
     );
 
+    it('still knows a seat item after a repricing took the lookup key from its price', async () => {
+        const price = { lookup_key: null, metadata: { ever_unit: 'seat' } };
+        const { provider, client } = withSeatPrice({ id: 'si_seat', quantity: 5, price });
+
+        const snapshot = await provider.retrieveSubscriptionSnapshot('sub_plan');
+        expect(snapshot.seats).toBe(5);
+        expect(snapshot.seatItemId).toBe('si_seat');
+
+        await provider.updateSeatQuantity({
+            subscriptionId: 'sub_plan',
+            seatLookupKeys,
+            seatItemId: null,
+            quantity: 7,
+        });
+        expect(client.subscriptionItems.update).toHaveBeenCalledWith('si_seat', { quantity: 7 });
+        expect(client.subscriptionItems.create).not.toHaveBeenCalled();
+    });
+
     it('keeps changing the stored seat item after a repricing took the lookup key from its price', async () => {
         const repriced = { id: 'si_seat', quantity: 4, price: { lookup_key: null } };
         const { provider, client } = withSeatPrice(repriced);
