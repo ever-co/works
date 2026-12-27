@@ -3,6 +3,8 @@ export const RUN_TASK_READER = 'RUN_TASK_READER';
 export interface RunTask {
     workId?: string | null;
     parentTaskId?: string | null;
+    missionId?: string | null;
+    ideaId?: string | null;
     title?: string | null;
     description?: string | null;
 }
