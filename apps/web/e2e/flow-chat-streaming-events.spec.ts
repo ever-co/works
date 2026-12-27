@@ -6,6 +6,7 @@ import {
     chatComposer,
     chatSendButton,
     isAiProviderConfigured,
+    isChatAnswer,
 } from './helpers/chat';
 import { isSessionCookieName } from './helpers/auth';
 
@@ -336,7 +337,7 @@ test.describe('AI Chat — SSE streaming events (web tier + API tier)', () => {
             const prompt = `e2e stop ${Date.now().toString(36)} — write a long detailed multi-paragraph essay about software testing`;
 
             const respPromise = page
-                .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+                .waitForResponse(isChatAnswer, { timeout: 60_000 })
                 .catch(() => null);
 
             // DEV hydration race under workers=4: ChatInput tracks the value via an
@@ -527,7 +528,7 @@ test.describe('AI Chat — SSE streaming events (web tier + API tier)', () => {
             const prompt = `persist after stream ${stamp} reply with PONG`;
 
             const respPromise = page
-                .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+                .waitForResponse(isChatAnswer, { timeout: 60_000 })
                 .catch(() => null);
 
             // DEV hydration race under workers=4: ChatInput tracks the value via an

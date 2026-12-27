@@ -6,6 +6,7 @@ import {
     chatComposer,
     chatSendButton,
     isAiProviderConfigured,
+    isChatAnswer,
 } from './helpers/chat';
 
 /**
@@ -112,9 +113,7 @@ function lastAssistantBubble(page: Page) {
 async function sendAndCapture(page: Page, text: string): Promise<{ status: number; ok: boolean }> {
     const composer = chatComposer(page);
 
-    const respPromise = page
-        .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
-        .catch(() => null);
+    const respPromise = page.waitForResponse(isChatAnswer, { timeout: 60_000 }).catch(() => null);
 
     // ChatInput's textarea is uncontrolled: the submit handler reads `inputRef`,
     // which is only populated by React's onChange. Under workers=4 contention the
@@ -456,7 +455,7 @@ test.describe('AI Chat — round-trip adaptive (composer + reset + selector)', (
             });
 
             const respPromise = page
-                .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+                .waitForResponse(isChatAnswer, { timeout: 60_000 })
                 .catch(() => null);
 
             // Hydration race: retry the chip click until the user bubble appears.
@@ -610,7 +609,7 @@ test.describe('AI Chat — round-trip adaptive (composer + reset + selector)', (
 
         // Now Enter submits that multiline draft as a single user message.
         const respPromise = page
-            .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+            .waitForResponse(isChatAnswer, { timeout: 60_000 })
             .catch(() => null);
 
         // Under workers=4 contention the Enter keydown can fire before React's
