@@ -291,6 +291,8 @@ A `task_watchers (taskId, userId)` join table lets a user "watch" a task they do
 
 UI: a "Watch" button on the Task detail page (becomes "Unwatch" when set). The watcher count is shown next to the button.
 
+**As implemented:** `task_watchers.selfAdded` marks a person who pressed the button. Such a row brings notices and no right to read, so a Task made private later stays closed to them ([record visibility](../record-visibility/spec.md) §3). Assignees, reviewers and approvers are not watchers by themselves. "Assigned to you" and "mentioned you" notices go to that person only.
+
 ## 5.4 Task templates
 
 Optional v1 polish (can land in Phase 2 if time):

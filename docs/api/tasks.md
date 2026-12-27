@@ -81,6 +81,17 @@ answers to everybody but the owner.
 | DELETE | `/api/tasks/:id/blocks/:blockId`       | Remove a blocker.                                                     |
 | POST   | `/api/tasks/:id/relations`             | Add `{relatedTaskId, kind}` — `related` / `duplicates` / `follow-up`. |
 
+## Watching
+
+For anyone who may read the Task, always about the caller. Each answers `{watching, count, unwatchEndsAccess}`;
+`unwatchEndsAccess` is `true` when the caller can read the Task only because somebody added them as a watcher.
+
+| Method | Path                      | Description                                                            |
+| ------ | ------------------------- | ---------------------------------------------------------------------- |
+| GET    | `/api/tasks/:id/watchers` | Whether you watch the Task, and how many people do.                    |
+| POST   | `/api/tasks/:id/watch`    | Start watching: you get its notifications. Twice is the same. (60/min) |
+| DELETE | `/api/tasks/:id/watch`    | Stop watching. (60/min)                                                |
+
 ## Chat
 
 | Method | Path                                 | Description                                                                                                                  |
