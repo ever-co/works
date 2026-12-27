@@ -106,11 +106,11 @@ async function authCookieToken(page: Page): Promise<string | null> {
 }
 
 function userBubble(page: Page, text: string) {
-    return page.locator('div.justify-end').filter({ hasText: text }).first();
+    return page.locator('[data-message-role="user"]').filter({ hasText: text }).first();
 }
 
 function lastAssistantBubble(page: Page) {
-    return page.locator('div.justify-start').last();
+    return page.locator('[data-message-role="assistant"]').last();
 }
 
 async function listConversations(
@@ -345,7 +345,7 @@ test.describe('AI Chat — SSE streaming events (web tier + API tier)', () => {
             // so the send becomes a silent no-op and no bubble renders. Drive the value
             // through the native setter + dispatched 'input' (so React registers it),
             // confirm the textarea holds it, then submit — retried until the strict
-            // justify-end user bubble actually appears.
+            // user bubble actually appears.
             await expect(async () => {
                 await composer.click();
                 await composer.evaluate((el, val) => {
@@ -536,7 +536,7 @@ test.describe('AI Chat — SSE streaming events (web tier + API tier)', () => {
             // so the send becomes a silent no-op and no bubble renders. Drive the value
             // through the native setter + dispatched 'input' (so React registers it),
             // confirm the textarea holds it, then submit — retried until the strict
-            // justify-end user bubble actually appears.
+            // user bubble actually appears.
             await expect(async () => {
                 await composer.click();
                 await composer.evaluate((el, val) => {
