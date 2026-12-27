@@ -1,5 +1,8 @@
 import { Global, Module } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { DistributedTaskLockService } from '@ever-works/agent/cache';
+import { CacheEntry } from '@ever-works/agent/entities';
 import {
     InboxModule as AgentInboxModule,
     InboxService,
@@ -12,6 +15,7 @@ import {
 } from '@ever-works/agent/tasks-domain';
 import { AuthModule } from '../auth/auth.module';
 import { InboxController } from './inbox.controller';
+import { InboxDecisionSweepCronService } from './inbox-decision-sweep-cron.service';
 
 /**
  * Inbox (operator message center) — api-side module exposing
@@ -48,9 +52,12 @@ import { InboxController } from './inbox.controller';
  */
 @Global()
 @Module({
-    imports: [AgentInboxModule, AuthModule],
+    imports: [AgentInboxModule, AuthModule, TypeOrmModule.forFeature([CacheEntry])],
     controllers: [InboxController],
     providers: [
+        // The half-hourly clean-up and the lock that keeps it to one replica.
+        InboxDecisionSweepCronService,
+        DistributedTaskLockService,
         {
             provide: INBOX_PRODUCER,
             inject: [ModuleRef],
