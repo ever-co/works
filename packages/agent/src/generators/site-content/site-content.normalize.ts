@@ -154,6 +154,16 @@ const SITE_LAYOUTS: Record<SiteContentProfile, SiteLayout> = {
     },
 };
 
+/** The home sections a site of this kind never shows. */
+export function sectionsLeftOut(kind: SiteContentProfile): readonly ('pricing' | 'testimonials')[] {
+    return SITE_LAYOUTS[kind].omit ?? [];
+}
+
+/** The button a plan of this price gets on a site of this kind. */
+export function defaultPlanCta(kind: SiteContentProfile, price: string): SiteLink {
+    return SITE_LAYOUTS[kind].planCta(price);
+}
+
 /**
  * The stored {@link SiteContent} for a content kind: the model's copy,
  * clipped and de-duplicated, inside the kind's fixed {@link SiteLayout}.
