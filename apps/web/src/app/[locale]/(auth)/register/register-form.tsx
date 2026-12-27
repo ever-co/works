@@ -246,7 +246,7 @@ export default function RegisterForm({
                     </div>
                 )}
 
-                <div className="lg:grid grid-cols-2 gap-4">
+                <div className="grid gap-4 lg:grid-cols-2">
                     <Input
                         type="text"
                         label={t('form.name.label')}
