@@ -20,7 +20,13 @@ import {
     type AssembledPrompt,
     type AgentRunKind,
 } from './prompt-assembler.service';
-import { readTaskWorkIds, RUN_TASK_READER, type RunTaskReader } from './run-task-works';
+import {
+    readTaskWorkIds,
+    RUN_TASK_READER,
+    type RunTask,
+    type RunTaskReader,
+} from './run-task-works';
+import { RunScopeDescriptionService } from './run-scope-description.service';
 import { getCurrentPeriodStart, getNextPeriodStart } from './budget-period';
 import {
     AGENT_RUN_CHAT_BACK_POSTER,
@@ -384,6 +390,9 @@ export class AgentRunService {
         // AW-07 FR-19: the facts of the Memory page. Unbound: no run gets any.
         @Optional()
         private readonly memoryFacts?: MemoryFactRecallService,
+        // Unbound: a run gets the ids of its Mission, Idea or Work, not what they are about.
+        @Optional()
+        private readonly scopeDescriptions?: RunScopeDescriptionService,
     ) {}
 
     /** APW-08 T43 — the evolve-loop events over the App Works sanitizer (built on first use). */
@@ -512,14 +521,17 @@ export class AgentRunService {
         // resolution alongside the cheap inputs. Scope-description
         // loaders land in Phase 14 (Mission tab strip). PR-6 adds the
         // company-vision lookup (active-Org vision, best-effort null).
-        const [recentRuns, recentActivityRows, resolvedSkills, companyVision] = await Promise.all([
-            this.runs.findByAgent(agent.id, 5, 0).catch(() => []),
-            this.findRecentActivityForAgent(agent.userId, agent.id).catch(() => []),
-            this.resolveSkillsForRun(agent, context.runId).catch(() => []),
-            this.visionContext
-                ? this.visionContext.resolveForUser(agent.userId).catch(() => null)
-                : Promise.resolve(null),
-        ]);
+        const runTask = await this.readRunTask(context);
+        const [recentRuns, recentActivityRows, resolvedSkills, companyVision, scopeDescription] =
+            await Promise.all([
+                this.runs.findByAgent(agent.id, 5, 0).catch(() => []),
+                this.findRecentActivityForAgent(agent.userId, agent.id).catch(() => []),
+                this.resolveSkillsForRun(agent, context.runId).catch(() => []),
+                this.visionContext
+                    ? this.visionContext.resolveForUser(agent.userId).catch(() => null)
+                    : Promise.resolve(null),
+                this.scopeDescriptions?.describe(agent, runTask),
+            ]);
 
         // 2a. Priority-based drop on the skills bundle when its
         // combined token count exceeds the per-Agent budget. Skills
@@ -546,7 +558,7 @@ export class AgentRunService {
             attachedFiles: context.attachedFiles,
             conversationContext: context.conversationContext,
             skills: skillsForPrompt,
-            scopeContext: context.scopeContext ?? null,
+            scopeContext: joinScopeContext(context.scopeContext, scopeDescription),
             advancedPrompts: null, // Phase 7.5+ wires WorkAdvancedPrompts on Work-scoped Agents
             recentActivity: recentActivityRows,
             recentRuns: recentRuns.map((r: any) => ({
@@ -698,7 +710,7 @@ export class AgentRunService {
 
         // 3b'. AW-07 — the facts a person saved on the Memory page. Appended
         // after assembly for the same reasons as the blocks above.
-        const factsBlock = await this.recallMemoryFacts(context, agent);
+        const factsBlock = await this.recallMemoryFacts(context, agent, runTask);
         if (factsBlock) {
             prompt.systemMessage = `${prompt.systemMessage}\n\n${factsBlock}`;
             prompt.totalSystemTokens = estimateTokens(prompt.systemMessage);
@@ -2469,9 +2481,13 @@ export class AgentRunService {
     }
 
     /** AW-07 FR-19..24: the block of facts for this run, or `''` when there is none to add. */
-    private async recallMemoryFacts(context: AgentRunContext, agent: Agent): Promise<string> {
+    private async recallMemoryFacts(
+        context: AgentRunContext,
+        agent: Agent,
+        task: RunTask | null,
+    ): Promise<string> {
         if (!this.memoryFacts || agent.memoryRecallEnabled === false) return '';
-        const query = await this.textToMatchFactsWith(context, agent);
+        const query = this.textToMatchFactsWith(context, agent, task);
         const recall = await this.memoryFacts.recall({ agent, query });
         if (recall.factIds.length > 0 && !(await this.isRepeatedAttempt(context.runId))) {
             await this.memoryFacts.countUse(recall.factIds, agent.userId);
@@ -2491,15 +2507,14 @@ export class AgentRunService {
      * instructions that would pull the search away from the Task, so its own title and text are
      * read instead.
      */
-    private async textToMatchFactsWith(
+    private textToMatchFactsWith(
         context: AgentRunContext,
         agent: Agent,
-    ): Promise<string | null> {
+        task: RunTask | null,
+    ): string | null {
         if (context.kind === 'heartbeat') return agent.heartbeatMd ?? null;
         const message = context.immediateInput ?? null;
-        if (context.kind !== 'task' || !context.taskId || !this.runTasks) return message;
-        const task = await this.runTasks.findById(context.taskId).catch(() => null);
-        if (!task?.title) return message;
+        if (context.kind !== 'task' || !task?.title) return message;
         return [task.title, task.description].filter(Boolean).join('\n');
     }
 
@@ -2525,6 +2540,15 @@ export class AgentRunService {
                 },
             })
             .catch(() => undefined);
+    }
+
+    private async readRunTask(context: AgentRunContext): Promise<RunTask | null> {
+        if (!context.taskId || !this.runTasks) return null;
+        try {
+            return await this.runTasks.findById(context.taskId);
+        } catch {
+            return null;
+        }
     }
 
     /** `undefined` for a run without a Task, and when a Task could not be read. */
@@ -3108,6 +3132,15 @@ export class AgentRunService {
 }
 
 // ── Helpers ────────────────────────────────────────────────────────
+
+/** The line a caller sends comes first and stays as it is: the tools use its ids. */
+function joinScopeContext(
+    sent: string | null | undefined,
+    description: string | null | undefined,
+): string | null {
+    const parts = [sent, description].filter(Boolean);
+    return parts.length > 0 ? parts.join('\n\n') : null;
+}
 
 function describeMemoryFactRecall(recall: MemoryFactRecall): string {
     switch (recall.status) {
