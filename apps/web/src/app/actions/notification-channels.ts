@@ -7,7 +7,9 @@ import { ROUTES } from '@/lib/constants';
 import {
     notificationChannelsAPI,
     type NotificationChannel,
+    type NotificationChannelDelivery,
     type CreateChannelDto,
+    type UpdateChannelDto,
 } from '@/lib/api/notification-channels';
 
 /**
@@ -43,6 +45,12 @@ export interface ChannelMutationResult {
     error?: string;
 }
 
+export interface ChannelDeliveriesResult {
+    success: boolean;
+    deliveries?: NotificationChannelDelivery[];
+    error?: string;
+}
+
 export interface ChannelTestResult {
     success: boolean;
     status?: string;
@@ -65,6 +73,40 @@ export async function createNotificationChannel(
         const channel = await notificationChannelsAPI.create(input);
         revalidateChannels();
         return { success: true, channel };
+    } catch (error) {
+        return {
+            success: false,
+            error: apiErrorText(error),
+        };
+    }
+}
+
+/** Change the name or the delivery details of a channel, or pause and resume it. */
+export async function updateNotificationChannel(
+    id: string,
+    input: UpdateChannelDto,
+): Promise<ChannelMutationResult> {
+    await ensureAuth();
+    try {
+        const channel = await notificationChannelsAPI.update(id, input);
+        revalidateChannels();
+        return { success: true, channel };
+    } catch (error) {
+        return {
+            success: false,
+            error: apiErrorText(error),
+        };
+    }
+}
+
+/** The last attempts to deliver through a channel, newest first. */
+export async function listNotificationChannelDeliveries(
+    id: string,
+): Promise<ChannelDeliveriesResult> {
+    await ensureAuth();
+    try {
+        const deliveries = await notificationChannelsAPI.deliveries(id);
+        return { success: true, deliveries };
     } catch (error) {
         return {
             success: false,
