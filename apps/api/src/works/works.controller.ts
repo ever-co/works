@@ -1883,7 +1883,8 @@ export class WorksController {
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
         summary: 'Update item',
-        description: 'Update item metadata (featured status, display order, tags)',
+        description:
+            'Change an item that exists: its name, description, categories, link, brand, images, tags, page text, featured status or display order. What is left out stays as it is.',
     })
     @ApiParam({ name: 'id', description: 'Work ID' })
     @ApiResponse({ status: 200, description: 'Item updated successfully' })
@@ -1910,6 +1911,8 @@ export class WorksController {
                     featured: updateItemDto.featured,
                     order: updateItemDto.order,
                     tags: updateItemDto.tags,
+                    name: updateItemDto.name,
+                    categories: updateItemDto.categories,
                 },
             })
             .catch(() => {});
