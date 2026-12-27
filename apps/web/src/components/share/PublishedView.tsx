@@ -43,6 +43,13 @@ function useRefreshKey(feed: PublishedBoardFeed) {
     }, [feed]);
 }
 
+function problemTextKey(state: PublishedBoardState) {
+    if (!state.problem) return null;
+    if (state.problem === 'throttled') return 'throttled';
+    if (state.board) return 'refreshFailed';
+    return 'loadFailed';
+}
+
 function ProblemNotice({
     state,
     onRefresh,
@@ -52,17 +59,15 @@ function ProblemNotice({
 }) {
     const t = useTranslations('share');
 
-    if (!state.problem) return null;
-
-    const unavailableText = state.board ? t('refreshFailed') : t('loadFailed');
-    const text = state.problem === 'throttled' ? t('throttled') : unavailableText;
+    const textKey = problemTextKey(state);
+    if (!textKey) return null;
 
     return (
         <div
             role="status"
             className="mb-6 flex flex-col items-start justify-between gap-3 rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-text dark:text-text-dark sm:flex-row sm:items-center"
         >
-            <p>{text}</p>
+            <p>{t(textKey)}</p>
             <Button size="sm" loading={state.isReading} onClick={onRefresh}>
                 {t('refresh')}
             </Button>

@@ -11,7 +11,8 @@ async function tokenOf(request: NextRequest): Promise<string> {
     try {
         const body: unknown = await request.json();
         const token = (body as { token?: unknown } | null)?.token;
-        return typeof token === 'string' ? token : '';
+        if (typeof token !== 'string') return '';
+        return token;
     } catch {
         return '';
     }

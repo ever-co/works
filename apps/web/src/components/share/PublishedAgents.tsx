@@ -13,8 +13,10 @@ const STATUS_DOTS: Record<PublishedAgentStatus, string> = {
 /** Two letters for the Agent: a visitor gets no picture, and the board publishes no address of one. */
 function initialsOf(name: string): string {
     const words = name.trim().split(/\s+/).filter(Boolean);
-    const [first = '', second = ''] = words;
-    const letters = second ? [[...first][0], [...second][0]] : [...first].slice(0, 2);
+    const [first = '', second] = words;
+    if (!second) return [...first].slice(0, 2).join('').toUpperCase();
+
+    const letters = [[...first][0], [...second][0]];
     return letters.join('').toUpperCase();
 }
 

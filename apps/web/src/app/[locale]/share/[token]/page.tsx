@@ -15,15 +15,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     if (opened.kind === 'notActive') return notActiveMetadata();
 
     const t = await getTranslations('share');
-    const view = opened.kind === 'ok' ? opened.value : null;
-    const workspaceName = view?.board.kind === 'ok' ? view.board.value.workspaceName : '';
-    const isForSearch = view?.session.searchIndexable === true;
-    return {
-        title: workspaceName || t('readOnly'),
+    const metadata: Metadata = {
+        title: t('readOnly'),
         description: t('description'),
         referrer: 'no-referrer',
-        robots: isForSearch ? undefined : NOT_FOR_SEARCH,
+        robots: NOT_FOR_SEARCH,
     };
+    if (opened.kind !== 'ok') return metadata;
+
+    const { session, board } = opened.value;
+    if (session.searchIndexable) delete metadata.robots;
+    if (board.kind === 'ok') metadata.title = board.value.workspaceName;
+    return metadata;
 }
 
 /**
@@ -43,13 +46,18 @@ export default async function SharedViewPage({ params }: Params) {
     }
 
     const { session, board } = opened.value;
-    const isRead = board.kind === 'ok';
+    const { viewSession } = session;
+    if (board.kind !== 'ok') {
+        return (
+            <PublishedView
+                token={token}
+                viewSession={viewSession}
+                board={null}
+                problem={board.kind}
+            />
+        );
+    }
     return (
-        <PublishedView
-            token={token}
-            viewSession={session.viewSession}
-            board={isRead ? board.value : null}
-            problem={isRead ? null : board.kind}
-        />
+        <PublishedView token={token} viewSession={viewSession} board={board.value} problem={null} />
     );
 }

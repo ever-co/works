@@ -32,13 +32,18 @@ export interface PublishedBoardFeed {
     resume: () => Promise<void>;
 }
 
+function readTimeOf(board: PublishedBoardDto | null): number {
+    if (!board) return 0;
+    return Date.parse(board.generatedAt);
+}
+
 export function firstBoardState(
     board: PublishedBoardDto | null,
     problem: ReadProblem | null,
 ): PublishedBoardState {
     return {
         board,
-        now: board ? Date.parse(board.generatedAt) : 0,
+        now: readTimeOf(board),
         phase: 'live',
         problem,
         isReading: false,
@@ -67,7 +72,8 @@ export function createPublishedBoardFeed(
     }
 
     function waitAfterRead(): number {
-        return state.problem === 'throttled' ? THROTTLED_REFRESH_MS : REFRESH_MS;
+        if (state.problem === 'throttled') return THROTTLED_REFRESH_MS;
+        return REFRESH_MS;
     }
 
     function scheduleNextRead() {
@@ -141,7 +147,7 @@ export function createPublishedBoardFeed(
         const clockTimer = setInterval(tickClock, CLOCK_TICK_MS);
         isRunning = true;
         lastSignOfLife = startedAt;
-        clockOffset = state.board ? state.now - startedAt : 0;
+        if (state.board) clockOffset = state.now - startedAt;
         nextReadAt = startedAt + waitAfterRead();
         scheduleNextRead();
 
