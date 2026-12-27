@@ -1022,7 +1022,9 @@
                 "close": "Đóng",
                 "intro": "Xem lại hoặc điều chỉnh prompt của bạn, rồi bắt đầu tạo nội dung. Chúng tôi tạo Work theo thiết lập ở bên trái và xây dựng nội dung cho Work đó. Bạn có thể theo dõi từng bước bên dưới.",
                 "promptShortened": "Prompt của bạn dài hơn 5.000 ký tự nên phần cuối đã bị cắt.",
-                "filesLeft": "Các tệp bạn đính kèm chưa được chuyển sang. Hãy thêm chúng vào Cơ sở tri thức của Work sau khi Work được tạo."
+                "filesLeft": "Các tệp bạn đính kèm chưa được chuyển sang. Hãy thêm chúng vào Cơ sở tri thức của Work sau khi Work được tạo.",
+                "filesComing": "Các tệp bạn đính kèm được thêm vào Cơ sở tri thức của Work và được đọc ngay trong lần tạo đầu tiên.",
+                "filesNotAdded": "Không thể thêm các tệp này: {names}. Hãy thêm chúng vào Cơ sở tri thức của Work."
             },
             "kinds": {
                 "website": "Trang web",

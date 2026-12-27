@@ -1022,7 +1022,9 @@
                 "close": "Zamknij",
                 "intro": "Przejrzyj lub popraw prompt, a potem uruchom generowanie. Utworzymy Work z ustawieniami widocznymi po lewej i jego treść, a Ty możesz śledzić każdy krok poniżej.",
                 "promptShortened": "Twój prompt miał ponad 5000 znaków, dlatego brakuje jego końca.",
-                "filesLeft": "Załączone pliki nie zostały przeniesione. Dodaj je w Bazie wiedzy swojego Work, gdy już powstanie."
+                "filesLeft": "Załączone pliki nie zostały przeniesione. Dodaj je w Bazie wiedzy swojego Work, gdy już powstanie.",
+                "filesComing": "Załączone pliki trafiają do Bazy wiedzy Twojego Work i są czytane już przy pierwszym generowaniu.",
+                "filesNotAdded": "Nie udało się dodać tych plików: {names}. Dodaj je w Bazie wiedzy swojego Work."
             },
             "kinds": {
                 "website": "Strona internetowa",

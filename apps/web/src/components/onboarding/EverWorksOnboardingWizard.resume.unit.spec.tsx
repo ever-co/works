@@ -154,6 +154,19 @@ describe('EverWorksOnboardingWizard on /onboarding after a reload or Back', () =
         await waitFor(() => expect(quickCreateWorkAction).toHaveBeenCalledTimes(1));
     });
 
+    it('still brings the attached files along after a reload', async () => {
+        turnstile.ready = false;
+        window.history.replaceState({}, '', `${HANDOFF}&files=body.signature`);
+        openPage();
+        await prompt();
+        turnstile.ready = true;
+
+        reload();
+
+        await waitFor(() => expect(quickCreateWorkAction).toHaveBeenCalledTimes(1));
+        expect(quickCreateWorkAction.mock.calls[0][0].filesNote).toBe('body.signature');
+    });
+
     it('starts the prompt by itself for somebody who signed up in between', async () => {
         keepRunForNextAccount(window.location);
         window.history.replaceState({}, '', '/onboarding');

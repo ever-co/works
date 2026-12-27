@@ -1022,7 +1022,9 @@
                 "close": "Cerrar",
                 "intro": "Revisa o ajusta tu prompt y luego inicia la generación. Creamos el Work con la configuración de la izquierda y generamos su contenido. Puedes seguir cada paso abajo.",
                 "promptShortened": "Tu prompt tenía más de 5000 caracteres, así que falta el final.",
-                "filesLeft": "Los archivos que adjuntaste no se han transferido. Añádelos en la Base de conocimiento de tu Work cuando esté creado."
+                "filesLeft": "Los archivos que adjuntaste no se han transferido. Añádelos en la Base de conocimiento de tu Work cuando esté creado.",
+                "filesComing": "Los archivos que adjuntaste se guardan en la Base de conocimiento de tu Work y la primera generación ya los lee.",
+                "filesNotAdded": "No se han podido añadir estos archivos: {names}. Añádelos en la Base de conocimiento de tu Work."
             },
             "kinds": {
                 "website": "Sitio web",

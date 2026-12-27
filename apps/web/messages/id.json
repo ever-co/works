@@ -1022,7 +1022,9 @@
                 "close": "Tutup",
                 "intro": "Tinjau atau ubah sedikit prompt Anda, lalu mulai buat kontennya. Kami membuat Work dengan penyiapan di sebelah kiri dan menyusun kontennya, dan Anda dapat mengikuti setiap langkah di bawah.",
                 "promptShortened": "Prompt Anda lebih dari 5.000 karakter, jadi bagian akhirnya terpotong.",
-                "filesLeft": "File yang Anda lampirkan tidak ikut terbawa. Tambahkan di Basis Pengetahuan Work Anda setelah Work dibuat."
+                "filesLeft": "File yang Anda lampirkan tidak ikut terbawa. Tambahkan di Basis Pengetahuan Work Anda setelah Work dibuat.",
+                "filesComing": "File yang Anda lampirkan masuk ke Basis Pengetahuan Work Anda dan langsung dibaca saat pembuatan konten pertama.",
+                "filesNotAdded": "File ini tidak dapat ditambahkan: {names}. Tambahkan di Basis Pengetahuan Work Anda."
             },
             "kinds": {
                 "website": "Situs web",

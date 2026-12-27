@@ -1022,7 +1022,9 @@
                 "close": "Fermer",
                 "intro": "Relisez ou ajustez votre prompt, puis lancez la génération. Nous créons le Work avec la configuration indiquée à gauche et nous générons son contenu. Vous pouvez suivre chaque étape ci-dessous.",
                 "promptShortened": "Votre prompt dépassait 5 000 caractères, sa fin a donc été coupée.",
-                "filesLeft": "Les fichiers que vous avez joints n’ont pas été transmis. Ajoutez-les dans la Base de connaissances de votre Work une fois celui-ci créé."
+                "filesLeft": "Les fichiers que vous avez joints n’ont pas été transmis. Ajoutez-les dans la Base de connaissances de votre Work une fois celui-ci créé.",
+                "filesComing": "Les fichiers que vous avez joints sont ajoutés à la Base de connaissances de votre Work, et la première génération les lit.",
+                "filesNotAdded": "Ces fichiers n’ont pas pu être ajoutés : {names}. Ajoutez-les dans la Base de connaissances de votre Work."
             },
             "kinds": {
                 "website": "Site web",
