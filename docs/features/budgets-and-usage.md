@@ -48,7 +48,7 @@ With overage switched off, reaching the cap stops:
 - Agent runs in the cloud, also for Agents without a budget of their own. The run says why it stopped, and what a running Agent already wrote stays;
 - new generations of a Work. A scheduled update skips its slot, without counting as a failure.
 
-Everything starts again on the first day of the next month (UTC), or as soon as you raise the cap or allow overage; a scheduled Agent notices at its next try, at most about an hour later. Work already running on your own computers, and generations already started, go on to their end. The total is the one on the **Month Spend** tile, which counts work on your own computers at list price.
+Everything starts again on the first day of the next month (UTC), or as soon as you raise the cap or allow overage; a scheduled Agent notices at its next try, at most about an hour later. Work on your own computers, and generations already handed to the background worker, go on. So do voice transcription and search indexing, which the spend does not count today. The total is the one on the **Month Spend** tile, which counts work on your own computers at list price.
 
 ## Per-Mission caps
 
