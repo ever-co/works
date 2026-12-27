@@ -99,6 +99,7 @@ One list of columns drives export, the import template, and the import validator
 | `brand`          | No       | string        | Brand or vendor name.                                                         |
 | `brand_logo_url` | No       | URL           | `http(s)` only.                                                               |
 | `images`         | No       | array of URLs | `https://one.example.com/a.png;https://two.example.com/b.png`.                |
+| `price`          | No       | string        | Store Works only. `$24.00` or `Price on request`, see below.                  |
 
 Two conventions are worth committing to memory:
 
@@ -106,6 +107,14 @@ Two conventions are worth committing to memory:
 - **Only `http(s)` URLs pass.** `javascript:`, `data:` and `file:` values are rejected at import time rather than being written into your repository. Each element of `images` is validated on its own.
 
 Unparseable booleans degrade to warnings rather than errors; a negative or non-integer `order` is an error.
+
+### The price column of a store
+
+In a `store` Work the export, the sample file and the import have one more column, `price`. No other kind has it: there the export stays as it is and a `price` header is left unmapped.
+
+A price is the text the store shows, up to 40 characters: a number or a currency sign has to be in it (`$24.00`, `24 EUR`, `from €9 a month`), or it is `Price on request`. Anything else is an error on that row. Type the currency into the cell: a plain `24` is imported with a warning, because the store then shows `24` without a currency. That also happens when your spreadsheet only displays the currency sign as cell formatting.
+
+With `Update existing items`, an empty price cell keeps the price the product has. To take a price away, use **Edit price** in the row menu of the product.
 
 On export, an item with exactly one category fills `category` and leaves `categories` empty; an item with several fills `categories` and leaves `category` empty. Both round-trip.
 
@@ -132,6 +141,7 @@ You do not have to rename your spreadsheet's headers before uploading. The auto-
 | `sort order`                                         | `order`          |
 | `brand_logo_url`, `brand logo url`, `brand logo`     | `brand_logo_url` |
 | `image`, `images`, `image_url`, `image_urls`         | `images`         |
+| `price`, `cost` (Store Works only)                   | `price`          |
 | `slug`, `featured`, `order`, `brand`                 | the same field   |
 
 Headers with no match are left unmapped — map them by hand in the wizard, or leave them on `(skip)` and they are ignored.
