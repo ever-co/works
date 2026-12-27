@@ -395,14 +395,16 @@ describe('TypeORMKeyvAdapter', () => {
 
             it('leaves the lock of a running comparison alone', async () => {
                 await dataSource.getRepository(CacheEntry).insert({
-                    key: 'comparison-generation-lock:w-1',
+                    key: 'task-lock:comparison-generation:w-1',
                     value: 'token',
                     expiresAt: Date.now() + 1000,
                 });
 
                 await adapter.deleteUnscopedEntriesLike('w-1');
 
-                await expect(storedKeys()).resolves.toEqual(['comparison-generation-lock:w-1']);
+                await expect(storedKeys()).resolves.toEqual([
+                    'task-lock:comparison-generation:w-1',
+                ]);
             });
         });
 
