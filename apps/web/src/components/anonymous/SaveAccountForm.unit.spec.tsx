@@ -1,6 +1,8 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../../../messages/en.json';
 
@@ -27,17 +29,19 @@ const TERMS = [
     },
 ];
 
+const FORM = (
+    <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+        <SaveAccountForm
+            expiresAt={null}
+            termsDocuments={TERMS}
+            workNames={['Coffee shops in Lisbon']}
+            totalWorks={1}
+        />
+    </NextIntlClientProvider>
+);
+
 function renderForm() {
-    render(
-        <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
-            <SaveAccountForm
-                expiresAt={null}
-                termsDocuments={TERMS}
-                workNames={['Coffee shops in Lisbon']}
-                totalWorks={1}
-            />
-        </NextIntlClientProvider>,
-    );
+    render(FORM);
 }
 
 async function fillAndSubmit(username = '') {
@@ -66,6 +70,30 @@ describe('SaveAccountForm', () => {
                 username: 'jane-doe',
             }),
         );
+    });
+
+    it('saves what was typed before the page was ready, and not earlier', async () => {
+        const container = document.body.appendChild(document.createElement('div'));
+        container.innerHTML = renderToString(FORM);
+        expect(screen.getByTestId('save-account-submit')).toBeDisabled();
+        const typed = {
+            'Email address': 'jane@example.com',
+            Password: 'MySecure123!',
+            'Confirm password': 'MySecure123!',
+        };
+        for (const [label, text] of Object.entries(typed)) {
+            screen.getByLabelText<HTMLInputElement>(label).value = text;
+        }
+        screen.getByRole<HTMLInputElement>('checkbox').checked = true;
+
+        const root = await act(async () => hydrateRoot(container, FORM));
+        await userEvent.click(screen.getByTestId('save-account-submit'));
+
+        expect(mocks.save).toHaveBeenCalledWith(
+            expect.objectContaining({ email: 'jane@example.com', password: 'MySecure123!' }),
+        );
+        await act(async () => root.unmount());
+        container.remove();
     });
 
     it('says what a typed username will be saved as', async () => {
