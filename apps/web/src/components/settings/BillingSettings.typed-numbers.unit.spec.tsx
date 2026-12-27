@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BillingOverview, SeatsState } from '@/lib/api/billing.shared';
@@ -186,6 +186,29 @@ describe('an empty field for the seats of a new plan', () => {
         await waitFor(() =>
             expect(actions.startPlanCheckoutAction).toHaveBeenCalledWith('pro', {}),
         );
+    });
+});
+
+describe('an auto-recharge threshold above the limit of the API', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        actions.updateAutoRechargeAction.mockResolvedValue({ success: false, error: 'demo' });
+        renderPage();
+        type('billing-auto-recharge-threshold', '2.000.000');
+        fireEvent.blur(field('billing-auto-recharge-threshold'));
+    });
+
+    it('becomes the limit in the field, next to the sentence that names it', () => {
+        expect(field('billing-auto-recharge-threshold')).toHaveValue('1000000');
+        const card = within(screen.getByTestId('billing-auto-recharge'));
+        expect(card.getByText('Zwischen 0 und 1.000.000 Credits')).toBeInTheDocument();
+    });
+
+    it('does not keep the auto-recharge from being turned off', async () => {
+        press('billing-auto-recharge-toggle');
+        press('billing-auto-recharge-save');
+        const sent = { enabled: false, thresholdCredits: 1_000_000, packId: 'small' };
+        await waitFor(() => expect(actions.updateAutoRechargeAction).toHaveBeenCalledWith(sent));
     });
 });
 

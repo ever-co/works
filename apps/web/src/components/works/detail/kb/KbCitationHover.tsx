@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import type { KbDocumentBodyDto, KbDocumentClass } from '@ever-works/contracts';
 
 /**
@@ -36,7 +37,7 @@ import type { KbDocumentBodyDto, KbDocumentClass } from '@ever-works/contracts';
  *
  * Snippet length is capped at 240 chars + ellipsis so the popover
  * stays small. The full body lives one click away via the
- * `kb-citation-popover-link` to `/works/:id/kb/:cls/:slug`.
+ * `kb-citation-popover-link` to `/works/:id/kb/` and the path of the document.
  */
 
 /** Maximum snippet chars in the popover before truncating with `…`. */
@@ -123,7 +124,8 @@ export function KbCitationHover({
                     { signal: controller.signal, cache: 'no-store' },
                 );
                 if (!response.ok) {
-                    setState({ status: 'error', error: `HTTP ${response.status}` });
+                    setState({ status: 'error', error: '' });
+                    fetchedRef.current = false;
                     return;
                 }
                 const json = (await response.json()) as CitationResolveResponse;
@@ -202,7 +204,7 @@ export function KbCitationHover({
 
     const resolvedDoc = state.status === 'resolved' ? state.document : null;
     const docHref = resolvedDoc
-        ? `${routePrefix}/${encodeURIComponent(workId)}/kb/${encodeURIComponent(cls)}/${encodeURIComponent(slug)}`
+        ? `${routePrefix}/${encodeURIComponent(workId)}/kb/${encodeAddressPath(resolvedDoc.path)}`
         : null;
 
     let errorText = t('errorWithoutReason');

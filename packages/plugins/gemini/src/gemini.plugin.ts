@@ -27,7 +27,12 @@ import type {
 	AiModel,
 	ConnectionValidationResult
 } from '@ever-works/plugin';
-import { buildSuccessPipelineResult, buildDefaultCodeEditSystemPrompt, substituteVariables } from '@ever-works/plugin';
+import {
+	buildSuccessPipelineResult,
+	buildDefaultCodeEditSystemPrompt,
+	substituteVariables,
+	withBackground
+} from '@ever-works/plugin';
 import { computeWorkspaceFileChanges } from '@ever-works/plugin/code-edit';
 import * as fs from 'fs/promises';
 import * as os from 'os';
@@ -513,7 +518,8 @@ export class GeminiPlugin implements IPlugin, IPipelinePlugin, IFormSchemaProvid
 					? await promptFacade.getPrompt(PROMPT_KEYS.SYSTEM, DEFAULT_SYSTEM_PROMPT, facadeOptions)
 					: DEFAULT_SYSTEM_PROMPT
 			) as typeof DEFAULT_SYSTEM_PROMPT;
-			const systemPrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptOptions));
+			const basePrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptOptions));
+			const systemPrompt = withBackground(basePrompt, { kbPrompt: execContext?.kbPrompt });
 
 			const userTemplate = (
 				promptFacade

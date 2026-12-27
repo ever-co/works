@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
+import { ConflictException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import type { RosterProvisionRecord } from '@ever-works/contracts/api';
 import { agentTestDatabaseEngines } from '../../database/__tests__/agent-database-engines.test-helpers';
 import { OnboardingChecklistRepository } from '../../database/repositories/onboarding-checklist.repository';
+import { type Agent, AgentStatus } from '../../entities/agent.entity';
 import { OnboardingChecklist } from '../../entities/onboarding-checklist.entity';
 import {
     RosterProvisioningService,
@@ -18,6 +20,26 @@ import {
 class TestableService extends RosterProvisioningService {
     protected override async sleep(): Promise<void> {}
 }
+
+/** A point a job waits at until the test opens it, telling the test it got there. */
+function gate() {
+    let open = () => {};
+    let arrive = () => {};
+    const opened = new Promise<void>((resolve) => (open = resolve));
+    const reached = new Promise<void>((resolve) => (arrive = resolve));
+    const pass = async () => {
+        arrive();
+        await opened;
+    };
+    return { open: () => open(), reached, pass };
+}
+
+/** The person's Agent on a lane, as the repository returns it. */
+function agentOnLane(id: string, lane: string, status: AgentStatus): Agent {
+    return { id, name: id, lane, status, organizationId: null } as Agent;
+}
+
+const PERSONAL_SCOPE = { tenantId: null, organizationId: null };
 
 describe.each(agentTestDatabaseEngines())(
     'RosterProvisioningService late jobs ($name)',
@@ -48,7 +70,10 @@ describe.each(agentTestDatabaseEngines())(
                 ),
             };
             const agents = { update: jest.fn(async () => ({})), resume: jest.fn(async () => ({})) };
-            const agentRepository = { findByUserAndLanes: jest.fn(async () => []) };
+            const agentRepository = {
+                findByUserAndLanes: jest.fn(async (): Promise<Agent[]> => []),
+                findLaneHolder: jest.fn(async (): Promise<Agent | null> => null),
+            };
             const collaborators = { upsert: jest.fn(async () => ({})) };
             const service = new TestableService(
                 templates as never,
@@ -57,7 +82,7 @@ describe.each(agentTestDatabaseEngines())(
                 collaborators as never,
                 checklists,
             );
-            return { service, templates, collaborators };
+            return { service, templates, agents, agentRepository, collaborators };
         }
 
         function queued(): RosterProvisionRecord {
@@ -146,6 +171,124 @@ describe.each(agentTestDatabaseEngines())(
             expect(again.templates.createFromTemplate).not.toHaveBeenCalled();
             const row = await checklists.find(userId, null);
             expect(row?.provisioning).toEqual(done);
+        });
+
+        // A retried call that outlived its wait hands the job over again while
+        // the first delivery still works. The second one's creates lose to the
+        // first's Agents; its record must not replace the first's finished one.
+        it('keeps the finished run of the first delivery when a second one ran beside it', async () => {
+            const userId = randomUUID();
+            const run = await press(userId);
+            const first = worker();
+            const second = worker();
+            const firstGate = gate();
+            const secondGate = gate();
+            first.templates.createFromTemplate.mockImplementationOnce(
+                async (_userId: string, slug: string, created: { name?: string }) => {
+                    await firstGate.pass();
+                    return { id: 'agent-first', name: created.name ?? slug };
+                },
+            );
+            second.templates.createFromTemplate.mockImplementation(async () => {
+                await secondGate.pass();
+                throw new ConflictException('An Agent named "Ada" already exists in this scope.');
+            });
+            second.agentRepository.findLaneHolder.mockResolvedValue(
+                agentOnLane('agent-first', 'coordination', AgentStatus.ACTIVE),
+            );
+
+            const firstJob = first.service.execute(jobOf(userId, run));
+            await firstGate.reached;
+            const secondJob = second.service.execute(jobOf(userId, run));
+            await secondGate.reached;
+            firstGate.open();
+            const finished = await firstJob;
+            secondGate.open();
+            const secondResult = await secondJob;
+
+            expect(finished.state).toBe('ready');
+            expect(secondResult).toEqual(finished);
+            expect(second.agentRepository.findLaneHolder).toHaveBeenCalledWith(
+                userId,
+                'coordination',
+            );
+            expect(second.agents.resume).not.toHaveBeenCalled();
+            expect(second.collaborators.upsert).not.toHaveBeenCalled();
+            const row = await checklists.find(userId, null);
+            expect(row?.provisioning).toEqual(finished);
+        });
+
+        it('stops a delivery still going when the person started a newer run', async () => {
+            const userId = randomUUID();
+            const oldRun = await press(userId);
+            const old = worker();
+            const oldGate = gate();
+            old.templates.createFromTemplate.mockImplementationOnce(
+                async (_userId: string, slug: string, created: { name?: string }) => {
+                    await oldGate.pass();
+                    return { id: 'agent-old', name: created.name ?? slug };
+                },
+            );
+
+            const oldJob = old.service.execute(jobOf(userId, oldRun));
+            await oldGate.reached;
+            await finish(userId, oldRun);
+            const newRun = await press(userId);
+            oldGate.open();
+            const result = await oldJob;
+
+            expect(result).toEqual(newRun);
+            expect(old.templates.createFromTemplate).toHaveBeenCalledTimes(1);
+            expect(old.agents.resume).toHaveBeenCalledWith(userId, 'agent-old', PERSONAL_SCOPE);
+            const row = await checklists.find(userId, null);
+            expect(row?.provisioning).toEqual(newRun);
+        });
+
+        // The second delivery finds every Agent the first one made and ends
+        // first. It leaves them alone as Agents it did not make, so the first
+        // delivery must still start them when it stops.
+        it('starts the Agents the first delivery made when the second one ended first', async () => {
+            const userId = randomUUID();
+            const run = await press(userId);
+            const first = worker();
+            const second = worker();
+            const firstGate = gate();
+            first.templates.createFromTemplate.mockImplementationOnce(async () => ({
+                id: 'agent-ada',
+                name: 'Ada',
+            }));
+            first.templates.createFromTemplate.mockImplementationOnce(async () => {
+                await firstGate.pass();
+                return { id: 'agent-research', name: 'Research' };
+            });
+            second.agentRepository.findByUserAndLanes.mockResolvedValue([
+                agentOnLane('agent-ada', 'coordination', AgentStatus.DRAFT),
+                agentOnLane('agent-research', 'research', AgentStatus.DRAFT),
+            ]);
+
+            const firstJob = first.service.execute(jobOf(userId, run));
+            await firstGate.reached;
+            const secondResult = await second.service.execute(jobOf(userId, run));
+            firstGate.open();
+            const firstResult = await firstJob;
+
+            expect(secondResult.state).toBe('ready');
+            expect(firstResult).toEqual(secondResult);
+            expect(second.agents.resume).not.toHaveBeenCalled();
+            expect(first.agents.resume).toHaveBeenCalledWith(userId, 'agent-ada', PERSONAL_SCOPE);
+            expect(first.agents.resume).toHaveBeenCalledWith(
+                userId,
+                'agent-research',
+                PERSONAL_SCOPE,
+            );
+            expect(first.agents.update).toHaveBeenCalledWith(
+                userId,
+                'agent-research',
+                { reportsToAgentId: 'agent-ada' },
+                PERSONAL_SCOPE,
+            );
+            const row = await checklists.find(userId, null);
+            expect(row?.provisioning).toEqual(secondResult);
         });
 
         it('runs the job of the run the record names, to the end', async () => {

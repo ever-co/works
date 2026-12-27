@@ -15,25 +15,25 @@ Under `plugins` sit two more sets of non-interactive subcommands: the distributi
 
 ## Command Tree
 
-| Command                                        | Arguments and options                                                             | Interactive |
-| ---------------------------------------------- | --------------------------------------------------------------------------------- | ----------- |
-| `ever-works plugins`                           | `-c, --category <category>`                                                       | Yes         |
-| `ever-works plugins catalog`                   | none                                                                              | No          |
-| `ever-works plugins install <pluginId>`        | `--version <semver>`, `--integrity <sha512>`, `--source <source>` (default `npm`) | No          |
-| `ever-works plugins uninstall <pluginId>`      | none                                                                              | No          |
-| `ever-works plugins install-status <pluginId>` | none                                                                              | No          |
-| `ever-works plugins agent-plugins list`        | `-s, --search <text>`                                                             | No          |
-| `ever-works plugins agent-plugins findings`    | none                                                                              | No          |
-| `ever-works plugins agent-plugins catalog`     | `-s, --search <text>`                                                             | No          |
-| `ever-works plugins agent-plugins descriptor`  | `-o, --output <dir>`, `-u, --url <url>`                                           | No          |
-| `ever-works work plugins`                      | none                                                                              | Yes         |
+| Command                                   | Arguments and options                                                             | Interactive |
+| ----------------------------------------- | --------------------------------------------------------------------------------- | ----------- |
+| `works plugins`                           | `-c, --category <category>`                                                       | Yes         |
+| `works plugins catalog`                   | none                                                                              | No          |
+| `works plugins install <pluginId>`        | `--version <semver>`, `--integrity <sha512>`, `--source <source>` (default `npm`) | No          |
+| `works plugins uninstall <pluginId>`      | none                                                                              | No          |
+| `works plugins install-status <pluginId>` | none                                                                              | No          |
+| `works plugins agent-plugins list`        | `-s, --search <text>`                                                             | No          |
+| `works plugins agent-plugins findings`    | none                                                                              | No          |
+| `works plugins agent-plugins catalog`     | `-s, --search <text>`                                                             | No          |
+| `works plugins agent-plugins descriptor`  | `-o, --output <dir>`, `-u, --url <url>`                                           | No          |
+| `works work plugins`                      | none                                                                              | Yes         |
 
-Every command requires stored credentials; without them it prints `Not authenticated. Please run "ever-works auth login" first.` and exits with code `1`.
+Every command requires stored credentials; without them it prints `Not authenticated. Please run "works auth login" first.` and exits with code `1`.
 
 ## Global Plugin Management
 
 ```bash
-ever-works plugins [options]
+works plugins [options]
 ```
 
 ### Options
@@ -46,7 +46,7 @@ ever-works plugins [options]
 
 ```mermaid
 graph TD
-    A[ever-works plugins] --> B[Load plugins]
+    A[works plugins] --> B[Load plugins]
     B --> C[Search/browse plugins by category]
     C --> D{Select plugin}
     D --> E[View plugin details]
@@ -212,7 +212,7 @@ Declining the retry cancels the prompt, and nothing is saved. Settings are sanit
 ## Work Plugin Management
 
 ```bash
-ever-works work plugins
+works work plugins
 ```
 
 This command manages plugins at the Work level. Work-scoped settings override user-level settings, and plugins can be individually enabled or disabled per Work.
@@ -221,7 +221,7 @@ This command manages plugins at the Work level. Work-scoped settings override us
 
 ```mermaid
 graph TD
-    A[ever-works work plugins] --> B[Select work]
+    A[works work plugins] --> B[Select work]
     B --> C[Check edit permissions]
     C --> D[Load Work plugins]
     D --> E[Show active capability providers]
@@ -299,7 +299,7 @@ if (!canEdit(role)) {
 }
 ```
 
-`ever-works plugins` has no role check: it changes the signed-in user's own plugin settings.
+`works plugins` has no role check: it changes the signed-in user's own plugin settings.
 
 ## API Methods Used
 

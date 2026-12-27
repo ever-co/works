@@ -370,7 +370,7 @@ function TemplateCard({
                         </span>
                     )}
 
-                    <div className="flex items-center gap-1 shrink-0">
+                    <div className="flex flex-wrap items-center justify-end gap-1">
                         {/* Phase 8 PR Y — "Use this Template" button on
                             Mission Template cards. Routes the user
                             into the unified /new page (PR CC2) with
@@ -400,69 +400,70 @@ function TemplateCard({
                                 </Link>
                             </Button>
                         )}
-                        {template.sourceType === 'built_in' ? (
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                loading={forkLoading}
-                                disabled={loading || forkLoading}
-                                onClick={() => onFork(template)}
-                                className="whitespace-nowrap text-xs"
-                            >
-                                <GitFork className="h-3.5 w-3.5" />
-                                {t('card.fork')}
-                            </Button>
-                        ) : (
-                            <>
-                                {template.customizable && (
-                                    <>
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            loading={syncLoading}
-                                            disabled={loading || archiveLoading || syncLoading}
-                                            onClick={() => onSyncBase(template)}
-                                            title={t('card.syncBase')}
-                                            className="text-xs"
-                                        >
-                                            <RefreshCw className="h-3.5 w-3.5" />
-                                        </Button>
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            disabled={loading || archiveLoading || syncLoading}
-                                            onClick={() => onCustomizeAgain(template)}
-                                            title={t('card.customizeAgain')}
-                                            className="text-xs"
-                                        >
-                                            <Wand2 className="h-3.5 w-3.5" />
-                                        </Button>
-                                    </>
-                                )}
+                        <div className="flex flex-wrap items-center justify-end gap-1">
+                            {template.sourceType === 'built_in' ? (
                                 <Button
                                     variant="ghost"
                                     size="sm"
-                                    disabled={loading || archiveLoading}
-                                    onClick={() => onEdit(template)}
-                                    title={t('card.edit')}
-                                    className="text-xs"
+                                    loading={forkLoading}
+                                    disabled={loading || forkLoading}
+                                    onClick={() => onFork(template)}
+                                    className="whitespace-nowrap text-xs"
                                 >
-                                    <PencilLine className="h-3.5 w-3.5" />
+                                    <GitFork className="h-3.5 w-3.5" />
+                                    {t('card.fork')}
                                 </Button>
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    loading={archiveLoading}
-                                    disabled={loading || archiveLoading}
-                                    onClick={() => onArchive(template)}
-                                    title={t('card.archive')}
-                                    className="text-destructive hover:text-destructive text-xs"
-                                >
-                                    <Trash2 className="h-3.5 w-3.5" />
-                                </Button>
-                            </>
-                        )}
-                        {/* Owner feedback 2026-07-17 (#9) — the primary
+                            ) : (
+                                <>
+                                    {template.customizable && (
+                                        <>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                loading={syncLoading}
+                                                disabled={loading || archiveLoading || syncLoading}
+                                                onClick={() => onSyncBase(template)}
+                                                title={t('card.syncBase')}
+                                                className="text-xs"
+                                            >
+                                                <RefreshCw className="h-3.5 w-3.5" />
+                                            </Button>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                disabled={loading || archiveLoading || syncLoading}
+                                                onClick={() => onCustomizeAgain(template)}
+                                                title={t('card.customizeAgain')}
+                                                className="text-xs"
+                                            >
+                                                <Wand2 className="h-3.5 w-3.5" />
+                                            </Button>
+                                        </>
+                                    )}
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        disabled={loading || archiveLoading}
+                                        onClick={() => onEdit(template)}
+                                        title={t('card.edit')}
+                                        className="text-xs"
+                                    >
+                                        <PencilLine className="h-3.5 w-3.5" />
+                                    </Button>
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        loading={archiveLoading}
+                                        disabled={loading || archiveLoading}
+                                        onClick={() => onArchive(template)}
+                                        title={t('card.archive')}
+                                        className="text-destructive hover:text-destructive text-xs"
+                                    >
+                                        <Trash2 className="h-3.5 w-3.5" />
+                                    </Button>
+                                </>
+                            )}
+                            {/* Owner feedback 2026-07-17 (#9) — the primary
                             "Make default" action moved into a ⋮ kebab so the
                             card action row fits on one line. Reuses the shared
                             DropdownMenu (asChild + ghost Button, matching
@@ -470,31 +471,32 @@ function TemplateCard({
                             actions in the same menu. The `w-fit` wrapper pins
                             the menu root's `w-full` to the trigger width so it
                             doesn't stretch this shrink-to-fit row. */}
-                        <div className="w-fit shrink-0">
-                            <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        aria-label={t('card.moreActions')}
-                                        title={t('card.moreActions')}
-                                        className="text-xs"
-                                    >
-                                        <MoreVertical className="h-3.5 w-3.5" />
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
-                                    <DropdownMenuItem
-                                        onClick={() => onSetDefault(template.id)}
-                                        disabled={isDefault || loading}
-                                    >
-                                        <Star className="me-2 h-3.5 w-3.5" />
-                                        {isDefault
-                                            ? t('card.defaultSelected')
-                                            : t('card.makeDefault')}
-                                    </DropdownMenuItem>
-                                </DropdownMenuContent>
-                            </DropdownMenu>
+                            <div className="w-fit shrink-0">
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            aria-label={t('card.moreActions')}
+                                            title={t('card.moreActions')}
+                                            className="text-xs"
+                                        >
+                                            <MoreVertical className="h-3.5 w-3.5" />
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">
+                                        <DropdownMenuItem
+                                            onClick={() => onSetDefault(template.id)}
+                                            disabled={isDefault || loading}
+                                        >
+                                            <Star className="me-2 h-3.5 w-3.5" />
+                                            {isDefault
+                                                ? t('card.defaultSelected')
+                                                : t('card.makeDefault')}
+                                        </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </div>
                         </div>
                     </div>
                 </div>

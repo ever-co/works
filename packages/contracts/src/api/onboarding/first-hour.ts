@@ -69,10 +69,30 @@ export const LANE_OUTCOMES = ['pending', 'created', 'reused', 'skippedNoSeat', '
 
 export type LaneOutcome = (typeof LANE_OUTCOMES)[number];
 
-/** Why one lane failed. Closed vocabulary — the UI maps each to its own copy. */
-export const LANE_FAILURE_REASONS = ['nameUnavailable', 'noSeat', 'permissionDenied', 'timedOut', 'unknown'] as const;
+/**
+ * Why one lane failed. Closed vocabulary — the UI maps each to its own copy.
+ * `filledInOtherWorkspace` and `filledByArchivedAgent` name the Agent in
+ * {@link RosterLaneResult.filledBy}.
+ */
+export const LANE_FAILURE_REASONS = [
+	'nameUnavailable',
+	'noSeat',
+	'permissionDenied',
+	'timedOut',
+	'unknown',
+	'filledInOtherWorkspace',
+	'filledByArchivedAgent'
+] as const;
 
 export type LaneFailureReason = (typeof LANE_FAILURE_REASONS)[number];
+
+/** The person's Agent that already fills a lane a run could not take. */
+export interface RosterLaneHolder {
+	readonly agentId: string;
+	readonly name: string;
+	/** `null` when the Agent is in the personal workspace. */
+	readonly organizationId: string | null;
+}
 
 /** One lane's outcome inside a provisioning run. */
 export interface RosterLaneResult {
@@ -84,6 +104,12 @@ export interface RosterLaneResult {
 	/** Set when a numeric suffix was needed to find a free name (FR-18). */
 	readonly finalName?: string | null;
 	readonly failureReason?: LaneFailureReason | null;
+	/**
+	 * Set with `filledInOtherWorkspace` and `filledByArchivedAgent`. A person
+	 * has one Agent per lane across all their workspaces, archived ones
+	 * included, so this lane stays theirs until that Agent gives it up.
+	 */
+	readonly filledBy?: RosterLaneHolder | null;
 	/** Skills that could not be attached (FR-23). A warning, never a failure. */
 	readonly skillWarnings?: readonly string[];
 }

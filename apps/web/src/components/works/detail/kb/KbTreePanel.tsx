@@ -6,6 +6,7 @@
 import { Link } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { cn } from '@/lib/utils/cn';
 import { KB_DOCUMENT_CLASSES } from '@ever-works/contracts';
 import type { KbDocumentClass, KbDocumentDto } from '@ever-works/contracts';
@@ -205,7 +206,7 @@ function KbTreeGroup({ workId, kbClass, label, docs, activePath }: KbTreeGroupPr
                                     title: doc.title,
                                     locked: doc.locked,
                                 }}
-                                href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                                href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                                 isActive={isActive}
                             />
                         </li>
@@ -272,7 +273,7 @@ function KbInheritedSection({
                 {sorted.map((doc) => (
                     <li key={doc.id}>
                         <Link
-                            href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                            href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                             data-testid={`kb-tree-inherited-${doc.class}-${doc.slug}`}
                             data-doc-path={doc.path}
                             data-doc-class={doc.class}

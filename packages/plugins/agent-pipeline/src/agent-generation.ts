@@ -11,7 +11,7 @@ import type {
 	FacadeOptions,
 	ReferenceEntry
 } from '@ever-works/plugin';
-import { getDefaultReferenceTtlDays, substituteVariables } from '@ever-works/plugin';
+import { getDefaultReferenceTtlDays, substituteVariables, withBackground } from '@ever-works/plugin';
 import type { TokenUsageBreakdown } from './types.js';
 import {
 	AGENT_PIPELINE_STEP_IDS,
@@ -131,7 +131,8 @@ async function resolvePrompts(
 			? await promptFacade.getPrompt(PROMPT_KEYS.PARENT_SYSTEM, DEFAULT_PARENT_SYSTEM_PROMPT, facadeOptions)
 			: DEFAULT_PARENT_SYSTEM_PROMPT
 	) as typeof DEFAULT_PARENT_SYSTEM_PROMPT;
-	const systemPrompt = substituteVariables(sysTemplate, buildParentSystemPromptVariables(promptOptions));
+	const basePrompt = substituteVariables(sysTemplate, buildParentSystemPromptVariables(promptOptions));
+	const systemPrompt = withBackground(basePrompt, { kbPrompt: execContext.kbPrompt });
 
 	// Security: the system prompt embeds tenant-supplied work.name/work.description/
 	// request.prompt and may carry business-sensitive or personal data. Log at debug

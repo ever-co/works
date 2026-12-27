@@ -257,6 +257,15 @@ describe('PipedriveConnectorPlugin', () => {
 			expect(getRecentsMock).not.toHaveBeenCalled();
 		});
 
+		it('says why Pipedrive refused the pull, in an Error', async () => {
+			getRecentsMock.mockRejectedValueOnce({ success: false, error: 'unauthorized access', errorCode: 401 });
+
+			const pulling = plugin.pullEvents({ since: new Date(0).toISOString(), settings: SETTINGS });
+
+			await expect(pulling).rejects.toBeInstanceOf(Error);
+			await expect(pulling).rejects.toThrow('Pipedrive getRecents failed: unauthorized access');
+		});
+
 		it('first pull with backfill off uses a now-anchored window (no history)', async () => {
 			vi.useFakeTimers();
 			vi.setSystemTime(new Date('2026-07-25T12:00:00.000Z'));

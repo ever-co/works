@@ -35,10 +35,11 @@ export class CreateCategoryDto {
     @MaxLength(MAX_ICON_SVG_LENGTH)
     icon_svg?: string;
 
+    /** Null and a field that is left out both mean: no priority. */
     @IsNumber()
     @IsOptional()
     @Min(0)
-    priority?: number;
+    priority?: number | null;
 }
 
 export class UpdateCategoryDto {
@@ -64,10 +65,11 @@ export class UpdateCategoryDto {
     @MaxLength(MAX_ICON_SVG_LENGTH)
     icon_svg?: string;
 
+    /** Null removes the priority. Left out, it stays as it is. */
     @IsNumber()
     @IsOptional()
     @Min(0)
-    priority?: number;
+    priority?: number | null;
 }
 
 // Collection DTOs
@@ -94,10 +96,11 @@ export class CreateCollectionDto {
     @MaxLength(MAX_ICON_SVG_LENGTH)
     icon_svg?: string;
 
+    /** Null and a field that is left out both mean: no priority. */
     @IsNumber()
     @IsOptional()
     @Min(0)
-    priority?: number;
+    priority?: number | null;
 }
 
 export class UpdateCollectionDto {
@@ -123,10 +126,11 @@ export class UpdateCollectionDto {
     @MaxLength(MAX_ICON_SVG_LENGTH)
     icon_svg?: string;
 
+    /** Null removes the priority. Left out, it stays as it is. */
     @IsNumber()
     @IsOptional()
     @Min(0)
-    priority?: number;
+    priority?: number | null;
 }
 
 // Tag DTOs

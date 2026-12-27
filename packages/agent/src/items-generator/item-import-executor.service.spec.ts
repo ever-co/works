@@ -27,6 +27,7 @@ import { ItemImportExecutorService } from './item-import-executor.service';
 import { ItemImportService } from './item-import.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import type { ImportRowValidation } from './item-import-export.types';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
 
@@ -57,20 +58,40 @@ function makeWork(): WorkLike {
     };
 }
 
+/** A git facade whose branch moves with each commit and goes back with a take back. */
 function makeGitFacade() {
+    let head = 'sha-0';
+    let commits = 0;
     return {
         cloneOrPull: jest.fn().mockResolvedValue('/tmp/work-1/data'),
         getMainBranch: jest.fn().mockResolvedValue('main'),
         switchBranch: jest.fn((_p: string, _d: string, branch: string) => Promise.resolve(branch)),
         add: jest.fn().mockResolvedValue(undefined),
-        commit: jest.fn().mockResolvedValue('sha-1'),
+        addAll: jest.fn().mockResolvedValue(undefined),
+        commit: jest.fn(async () => {
+            commits += 1;
+            head = `sha-${commits}`;
+            return head;
+        }),
         push: jest.fn().mockResolvedValue(undefined),
         createPullRequest: jest.fn().mockResolvedValue({
             number: 42,
             url: 'https://github.com/acme/best-tools-data/pull/42',
         }),
+        resolveRef: jest.fn(async () => head),
+        getCurrentBranch: jest.fn().mockResolvedValue('main'),
+        resetBranchTo: jest.fn(async (_p: string, _d: string, _b: string, sha: string) => {
+            head = sha;
+        }),
+        isInHistoryOf: jest.fn().mockResolvedValue(null),
+        pull: jest.fn().mockResolvedValue(undefined),
+        removeLocalDir: jest.fn().mockResolvedValue(undefined),
     };
 }
+
+/** The push refusal of isomorphic-git when somebody pushed after the pull. */
+const REFUSED =
+    'Push rejected because it was not a simple fast-forward. Use "force: true" to override.';
 
 function makeDataRepo(overrides: Partial<Record<string, jest.Mock>> = {}) {
     return {
@@ -78,6 +99,9 @@ function makeDataRepo(overrides: Partial<Record<string, jest.Mock>> = {}) {
         getItems: jest.fn().mockResolvedValue([]),
         createItemDir: jest.fn().mockResolvedValue(undefined),
         writeItem: jest.fn().mockResolvedValue(undefined),
+        getItemFolder: jest.fn((slug: string) => `data/${slug}`),
+        getConfigFile: jest.fn().mockReturnValue('.works/works.yml'),
+        wroteDefaultConfig: false,
         ...overrides,
     };
 }
@@ -129,7 +153,9 @@ describe('ItemImportExecutorService', () => {
 
         expect(repo.createItemDir).toHaveBeenCalledTimes(2);
         expect(repo.writeItem).toHaveBeenCalledTimes(2);
-        expect(git.add).toHaveBeenCalledTimes(1);
+        expect(git.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+            paths: ['data/a', 'data/b'],
+        });
         expect(git.commit).toHaveBeenCalledTimes(1);
         expect(git.push).toHaveBeenCalledTimes(1);
         expect(git.createPullRequest).toHaveBeenCalledTimes(1);
@@ -165,6 +191,147 @@ describe('ItemImportExecutorService', () => {
         expect(git.createPullRequest).not.toHaveBeenCalled();
         expect(result.direct_commit).toBe(true);
         expect(result.pr_number).toBeUndefined();
+    });
+
+    it('stages the default settings that reading them wrote with the rows of a pull request', async () => {
+        const git = makeGitFacade();
+        dataRepoCreateMock.mockResolvedValue(makeDataRepo({ wroteDefaultConfig: true } as never));
+        const service = new ItemImportExecutorService(git as any, itemImportService);
+
+        await service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+            rows: [row(0, { name: 'A' })],
+            duplicate_strategy: 'skip',
+        });
+
+        expect(git.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+            paths: ['.works/works.yml', 'data/a'],
+        });
+    });
+
+    describe('an import published straight away', () => {
+        const pushedMeanwhile = {
+            slug: 'b',
+            name: 'B',
+            description: 'Pushed by a teammate',
+            source_url: 'https://teammate-b.test',
+            category: 'Tools',
+            tags: [],
+        };
+
+        function directRepo(overrides: Partial<Record<string, jest.Mock>> = {}) {
+            return makeDataRepo({
+                getConfig: jest.fn().mockResolvedValue({ autoapproval: true }),
+                ...overrides,
+            });
+        }
+
+        async function importAB(git: ReturnType<typeof makeGitFacade>) {
+            const service = new ItemImportExecutorService(git as any, itemImportService);
+            return service.executeImport(makeWork() as any, { id: 'u-1' } as any, {
+                rows: [row(0, { name: 'A' }), row(1, { name: 'B' })],
+                duplicate_strategy: 'skip',
+            });
+        }
+
+        it("waits for the Work's turn on the shared copy before it pulls it", async () => {
+            const git = makeGitFacade();
+            dataRepoCreateMock.mockResolvedValue(directRepo());
+            let endItemCall: () => void = () => undefined;
+            const itemCallMayEnd = new Promise<void>((resolve) => {
+                endItemCall = resolve;
+            });
+            const itemCall = inTurnOnSharedCheckout(
+                dataCheckoutOf(makeWork() as never),
+                () => itemCallMayEnd,
+            );
+
+            const imported = importAB(git);
+            for (let tick = 0; tick < 20; tick += 1) {
+                await Promise.resolve();
+            }
+            const pulledDuringItemCall = git.cloneOrPull.mock.calls.length;
+            endItemCall();
+            await itemCall;
+
+            expect(pulledDuringItemCall).toBe(0);
+            expect(await imported).toMatchObject({ created: 2, direct_commit: true });
+        });
+
+        it('stages the folders of its rows only', async () => {
+            const git = makeGitFacade();
+            dataRepoCreateMock.mockResolvedValue(directRepo());
+
+            await importAB(git);
+
+            expect(git.addAll).toHaveBeenCalledWith('github', '/tmp/work-1/data', {
+                paths: ['data/a', 'data/b'],
+            });
+            expect(git.add).not.toHaveBeenCalled();
+        });
+
+        it('plans the rows again against the items the pull brought when the push is refused', async () => {
+            const git = makeGitFacade();
+            git.push.mockRejectedValueOnce(new Error(REFUSED));
+            const repo = directRepo({
+                getItems: jest.fn().mockResolvedValueOnce([]).mockResolvedValue([pushedMeanwhile]),
+            });
+            dataRepoCreateMock.mockResolvedValue(repo);
+
+            const result = await importAB(git);
+
+            expect(git.resetBranchTo).toHaveBeenCalledWith(
+                'github',
+                '/tmp/work-1/data',
+                'main',
+                'sha-0',
+                ['data/a', 'data/b'],
+            );
+            expect(git.pull).toHaveBeenCalledTimes(1);
+            expect(git.push).toHaveBeenCalledTimes(2);
+            expect(git.commit).toHaveBeenLastCalledWith(
+                'github',
+                '/tmp/work-1/data',
+                'Bulk import: 1 item added',
+                { name: 'Octo', email: 'o@e.com' },
+            );
+            expect(result).toMatchObject({ created: 1, skipped: 1, direct_commit: true });
+        });
+
+        it('commits nothing more when the pull brought every row of the import', async () => {
+            const git = makeGitFacade();
+            git.push.mockRejectedValueOnce(new Error(REFUSED));
+            const pushedA = {
+                ...pushedMeanwhile,
+                slug: 'a',
+                name: 'A',
+                source_url: 'https://teammate-a.test',
+            };
+            const repo = directRepo({
+                getItems: jest
+                    .fn()
+                    .mockResolvedValueOnce([])
+                    .mockResolvedValue([pushedA, pushedMeanwhile]),
+            });
+            dataRepoCreateMock.mockResolvedValue(repo);
+
+            const result = await importAB(git);
+
+            expect(git.commit).toHaveBeenCalledTimes(1);
+            expect(git.push).toHaveBeenCalledTimes(1);
+            expect(result).toMatchObject({ created: 0, skipped: 2 });
+            expect(result.direct_commit).toBeUndefined();
+        });
+
+        it('takes the commit back without trying again when the push fails for another reason', async () => {
+            const git = makeGitFacade();
+            git.push.mockRejectedValue(new Error('HTTP Error: 403 Forbidden'));
+            dataRepoCreateMock.mockResolvedValue(directRepo());
+
+            await expect(importAB(git)).rejects.toThrow('403');
+
+            expect(git.resetBranchTo).toHaveBeenCalledTimes(1);
+            expect(git.pull).not.toHaveBeenCalled();
+        });
     });
 
     it("skips duplicates when strategy is 'skip' (matched by slug)", async () => {
@@ -322,7 +489,7 @@ describe('ItemImportExecutorService', () => {
             duplicate_strategy: 'skip',
         });
 
-        expect(git.add).not.toHaveBeenCalled();
+        expect(git.addAll).not.toHaveBeenCalled();
         expect(git.commit).not.toHaveBeenCalled();
         expect(git.push).not.toHaveBeenCalled();
         expect(git.createPullRequest).not.toHaveBeenCalled();

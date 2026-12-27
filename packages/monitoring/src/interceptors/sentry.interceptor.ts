@@ -2,25 +2,11 @@ import { Injectable, NestInterceptor, ExecutionContext, CallHandler } from '@nes
 import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import * as Sentry from '@sentry/nestjs';
+import { isSecretKey } from '../redaction/secret-key';
 import { redactSecretUrl } from '../redaction/secret-url';
 
 @Injectable()
 export class SentryInterceptor implements NestInterceptor {
-    // Keys whose values must never reach Sentry. Compared case-insensitively
-    // against lower-cased object keys, so both camelCase and snake_case match.
-    private static readonly SENSITIVE_BODY_KEYS = new Set<string>([
-        'password',
-        'token',
-        'secret',
-        'apikey',
-        'api_key',
-        'authorization',
-        'accesstoken',
-        'access_token',
-        'refreshtoken',
-        'refresh_token',
-    ]);
-
     intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
         const request = context.switchToHttp().getRequest();
         const { method, headers, body } = request;
@@ -64,10 +50,8 @@ export class SentryInterceptor implements NestInterceptor {
     }
 
     private sanitizeHeaders(headers: any): any {
-        const sanitized = { ...headers };
-        delete sanitized.authorization;
-        delete sanitized.cookie;
-        return sanitized;
+        const entries = Object.entries(headers ?? {});
+        return Object.fromEntries(entries.filter(([name]) => !isSecretKey(name)));
     }
 
     private sanitizeBody(body: any): any {
@@ -79,7 +63,7 @@ export class SentryInterceptor implements NestInterceptor {
 
         const sanitized: Record<string, any> = {};
         for (const key of Object.keys(body)) {
-            if (SentryInterceptor.SENSITIVE_BODY_KEYS.has(key.toLowerCase())) continue;
+            if (isSecretKey(key)) continue;
             sanitized[key] = this.sanitizeBody(body[key]);
         }
         return sanitized;

@@ -170,6 +170,22 @@ function providerError(status: number, message: string): Error {
                 id: WEBSITE_ID,
                 fullName: `${owner}/${repo}`,
             }),
+            // GitHub's read of a repository by its name, which a run asks for its recorded website.
+            getRepository: async (owner: string, repo: string) => {
+                const exists = await remotes.exists({ owner, repo });
+                if (!exists) {
+                    return null;
+                }
+                return {
+                    owner,
+                    name: repo,
+                    fullName: `${owner}/${repo}`,
+                    defaultBranch: 'main',
+                    isPrivate: true,
+                    url: `https://github.com/${owner}/${repo}`,
+                    cloneUrl: `https://github.com/${owner}/${repo}.git`,
+                };
+            },
             repositoryExists: async (owner: string, repo: string) =>
                 remotes.exists({ owner, repo }),
             listBranches: async (owner: string, repo: string) => {
