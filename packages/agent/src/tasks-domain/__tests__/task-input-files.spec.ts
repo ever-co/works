@@ -4,7 +4,7 @@ import { TaskAttachmentRepository } from '../../database/repositories/task-side.
 import { WorkKnowledgeUploadRepository } from '../../database/repositories/work-knowledge-upload.repository';
 import { TaskAttachment } from '../../entities/task-attachment.entity';
 import { WorkKnowledgeUpload } from '../../entities/work-knowledge-upload.entity';
-import { readTaskInputFiles } from '../task-input-files';
+import { readTaskInputFiles, readTaskInputUploads } from '../task-input-files';
 
 const TASK = { id: 'task-1', workId: 'work-1' };
 
@@ -105,17 +105,19 @@ describe('which files a Task names', () => {
         await dataSource.getRepository(TaskAttachment).save({ taskId, uploadId: stored.id });
     };
 
+    const sources = () => ({
+        attachments: new TaskAttachmentRepository(dataSource.getRepository(TaskAttachment)),
+        uploads: new WorkKnowledgeUploadRepository(dataSource.getRepository(WorkKnowledgeUpload)),
+    });
+
     const namesOf = async (taskId: string): Promise<Array<string | null | undefined>> => {
-        const files = await readTaskInputFiles(
-            { id: taskId, workId: WORK },
-            {
-                attachments: new TaskAttachmentRepository(dataSource.getRepository(TaskAttachment)),
-                uploads: new WorkKnowledgeUploadRepository(
-                    dataSource.getRepository(WorkKnowledgeUpload),
-                ),
-            },
-        );
+        const files = await readTaskInputFiles({ id: taskId, workId: WORK }, sources());
         return files.map((file) => file.filename);
+    };
+
+    const openableNamesOf = async (taskId: string): Promise<Array<string | null | undefined>> => {
+        const uploads = await readTaskInputUploads({ id: taskId, workId: WORK }, sources());
+        return uploads.map((upload) => upload.filename);
     };
 
     beforeEach(async () => {
@@ -139,11 +141,13 @@ describe('which files a Task names', () => {
         await attach(OTHER_TASK, WORK, 'salaries.txt');
 
         expect(await namesOf(OFFER_TASK)).toEqual(['offer.txt']);
+        expect(await openableNamesOf(OFFER_TASK)).toEqual(['offer.txt']);
     });
 
     it('never gives the name of a file from another Work', async () => {
         await attach(OFFER_TASK, OTHER_WORK, 'salaries.txt');
 
         expect(await namesOf(OFFER_TASK)).toEqual([null]);
+        expect(await openableNamesOf(OFFER_TASK)).toEqual([]);
     });
 });
