@@ -219,7 +219,9 @@ test.describe('Tasks board — shell & view modes (seeded UI)', () => {
     test('cards view renders a "shown / total" count badge', async ({ page }) => {
         await gotoBoard(page);
         // Cards view badge is `${filtered.length} / ${tasks.length}` — e.g. "3 / 12".
-        await expect(page.getByText(/^\d+\s*\/\s*\d+$/).first()).toBeVisible({ timeout: 15_000 });
+        await expect(page.getByText(/^\u2066?\d+\s*\/\s*\d+\u2069?$/).first()).toBeVisible({
+            timeout: 15_000,
+        });
     });
 });
 
