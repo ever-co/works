@@ -1020,7 +1020,9 @@
                 "hosting": "托管",
                 "customize": "改为自定义初始设置（{count, plural, other {# 个步骤}}）",
                 "close": "关闭",
-                "intro": "查看或调整您的提示词，然后生成。我们会按左侧的设置创建 Work 并构建其内容，您可以在下方跟踪每一步。"
+                "intro": "查看或调整您的提示词，然后生成。我们会按左侧的设置创建 Work 并构建其内容，您可以在下方跟踪每一步。",
+                "promptShortened": "您的提示词超过 5,000 个字符，末尾部分已被截去。",
+                "filesLeft": "您附加的文件没有一并带过来。Work 创建后，请在其知识库中添加这些文件。"
             },
             "kinds": {
                 "website": "网站",
@@ -1046,6 +1048,7 @@
                 "starting": "正在创建您的 Work 及其仓库，随后开始生成。请在下方查看进度。",
                 "generating": "您的 Work 已创建，正在生成内容。您可以在下方查看进度，也可以打开 Work，无论哪种方式，生成都会继续。",
                 "generated": "全部完成。正在打开您的 Work…",
+                "ready": "全部完成。请在下方打开您的 Work。",
                 "failed": "您的 Work 已创建，但生成已停止。停在哪一步，请见下方日志。",
                 "cancelled": "生成已取消。",
                 "lost": "此页面已停止跟踪生成。原因和处理方法请见下方说明。",
@@ -1094,8 +1097,10 @@
                     "created": "已创建 Work“{name}”",
                     "started": "生成已开始",
                     "waiting": "正在等待生成器接收作业…",
+                    "waitingLong": "生成器尚未开始。您可以离开此页面：您的 Work 会保留排队位置，生成会自动开始。",
                     "unreachable": "目前无法连接到服务器，仍在尝试。无论如何，您的 Work 都会继续生成。",
                     "done": "完成，您的 Work 已生成。正在打开…",
+                    "ready": "完成，您的 Work 已生成。",
                     "failed": "生成失败：{error}",
                     "cancelled": "生成已取消。"
                 },
@@ -1143,16 +1148,24 @@
                 "dashboardTitle": "正在打开您的仪表板…",
                 "dashboardDescription": "正在加载您的账户。首次加载可能需要几秒钟。"
             },
+            "captcha": {
+                "ask": "请确认您是真人。确认后我们会立即继续。"
+            },
             "guest": {
                 "starting": "正在准备您的工作区…",
                 "title": "让我们开始吧",
                 "retry": "重试",
                 "signUp": "注册",
                 "errors": {
-                    "attempted": "我们无法启动访客会话。请注册以继续。",
-                    "throttled": "尝试次数过多，请稍后重试。",
-                    "captcha": "我们无法验证您的浏览器。请注册以继续。",
-                    "error": "无法启动访客会话。请注册以继续。"
+                    "throttled": "从您的网络启动的访客会话过多。请稍后重试，或注册以立即继续。",
+                    "captcha": "我们无法确认您是真人。请重试，或注册以继续。",
+                    "error": "无法启动访客会话。请注册以继续。",
+                    "unreachable": "我们目前无法连接到服务器。请稍后重试。",
+                    "blocked": "无法加载用于区分真人与机器人的检查。可能是广告拦截器或您的网络阻止了它。请为此页面关闭拦截器后重试，或注册。",
+                    "unsupported": "此浏览器无法运行用于区分真人与机器人的检查。请更新浏览器、换用其他浏览器，或注册。",
+                    "cookies": "请允许此网站使用 Cookie，然后重试。",
+                    "session": "您的访客会话已启动，但浏览器没有保存它。请允许此网站使用 Cookie，然后重试。",
+                    "throttledFor": "从您的网络启动的访客会话过多。请在 {minutes, plural, other {# 分钟}}后重试，或注册以立即继续。"
                 }
             }
         }
@@ -2082,7 +2095,9 @@
                 "templateStepTitle": "从模板开始（可选）",
                 "startFromScratch": "从头开始",
                 "pickParentHint": "要继续，请在上方选择一个 {scope}，或选择“工作区”范围。",
-                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“工作区”范围。"
+                "nextDisabledReason": "要继续，请选择智能体所属的对象，或选择“工作区”范围。",
+                "freeSeats": "您的套餐还有 {count, plural, other {#}} 个空闲席位。此智能体将占用一个席位。",
+                "noFreeSeats": "您套餐中的所有席位都已占用。请在<billing>账单</billing>中添加席位，或移除一名成员、归档一个智能体以空出席位。如果套餐由其他人付费，请让对方添加席位。"
             },
             "settings": {
                 "identity": {
@@ -3668,7 +3683,9 @@
                     "save": "保存",
                     "saving": "保存中…",
                     "savedNote": "已保存",
-                    "saveFailed": "保存失败"
+                    "saveFailed": "保存失败",
+                    "commandInvalid": "此命令只能包含字母 a 到 z、数字和连字符，并以字母或数字开头。",
+                    "commandTaken": "您的另一个技能已在使用 {command}。请选择其他命令。"
                 },
                 "files": {
                     "title": "文件",
@@ -3783,6 +3800,7 @@
                 "create": "创建技能",
                 "creating": "正在创建...",
                 "titleRequired": "标题为必填项。",
+                "titleTaken": "已有使用此标题的技能。请选择其他标题。",
                 "parentRequired": "请为此范围选择一个上级对象。",
                 "createFailed": "创建技能失败",
                 "invocationLabel": "调用标识符（可选）",
@@ -10422,7 +10440,7 @@
                     "descriptionLabel": "描述（可选）",
                     "tagsLabel": "标签",
                     "tagsPlaceholder": "输入以搜索或添加标签，按 Enter 确认",
-                    "tagsFetchFailed": "无法加载现有标签（{error}）。您仍可输入新标签。",
+                    "tagsFetchFailed": "无法加载现有标签。您仍可输入新标签。",
                     "titleLabel": "标题",
                     "removeTag": "移除标签 {tag}",
                     "cancel": "取消",
@@ -10483,7 +10501,7 @@
                     "hint": "请至少输入 {min} 个字符进行搜索。",
                     "loading": "搜索中…",
                     "empty": "没有与“{query}”匹配的文档。",
-                    "error": "搜索失败（{error}）。"
+                    "error": "搜索失败。"
                 },
                 "wikilink": {
                     "hint": "输入以搜索知识库文档…",
@@ -10762,7 +10780,7 @@
                         "placeholder": "此文档还没有提交。",
                         "placeholderDescription": "下一次编辑生效后，Git 镜像后台任务会填充此列表。如果一直如此，可能是后端接口仍在发布中，后续进展请关注 EW-732。",
                         "restore": "恢复",
-                        "restoreQuestion": "要用此版本替换当前文本吗？尚未出现在此列表中的文本将会丢失。",
+                        "restoreQuestion": "要用此版本替换当前文本吗？",
                         "restored": "已恢复",
                         "restoredNote": "文档现在是此版本的文本。",
                         "failed": "恢复失败",
@@ -13792,6 +13810,18 @@
             "noSettings": "此插件没有可配置的设置",
             "couldNotLoad": "无法在此服务器上加载此插件。请告知此安装的运维人员。",
             "notSavedCouldNotLoad": "由于无法在此服务器上加载此插件，您的设置未保存。请告知此安装的运维人员。",
+            "eventSource": {
+                "notReading": "未读取事件",
+                "notReadingAll": "部分事件未读取",
+                "sinceDate": "自{date}起未能从 {name} 读取新事件。",
+                "notAllSince": "自{date}起未能从 {name} 读取部分事件。",
+                "never": "尚未从 {name} 读取到任何事件。",
+                "credentialRejected": "该服务拒绝了密钥或令牌。请在下方输入新的并保存。几分钟内会再次尝试。",
+                "permissionMissing": "密钥有效，但无权读取这些事件。请在该服务中授予缺少的权限，或在下方输入其他密钥。",
+                "rateLimited": "该服务限制了查询频率。读取会自动继续，您无需任何操作。",
+                "unreachable": "无法连接到该服务。服务恢复响应后，读取会自动继续。如果持续如此，请检查下方的设置。",
+                "failed": "读取时出现问题。请检查下方的设置并保存。如果仍无法解决，请告知此安装的运维人员。"
+            },
             "builtIn": "内置",
             "system": "系统",
             "docs": "文档",

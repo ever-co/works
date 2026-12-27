@@ -311,6 +311,50 @@ describe('DataGeneratorService runtime YAML certification', () => {
         expect(assertRuntimeCompatible).not.toHaveBeenCalled();
     });
 
+    describe('getItems when the clone fails', () => {
+        const unauthorized = Object.assign(new Error('HTTP Error: 401 Unauthorized'), {
+            code: 'HttpError',
+            data: { statusCode: 401 },
+        });
+
+        it('answers an empty list, and throws for a caller who has to know', async () => {
+            gitFacade.cloneOrPull.mockRejectedValue(unauthorized);
+
+            await expect(service.getItems(work, user)).resolves.toEqual([]);
+            await expect(
+                service.getItems(work, user, { failWhenUnreadable: true }),
+            ).rejects.toThrow('401');
+        });
+
+        it('answers an empty list for a repository that does not exist yet', async () => {
+            gitFacade.cloneOrPull.mockRejectedValue(new Error('HTTP Error: 404 Not Found'));
+            gitFacade.repositoryExists.mockResolvedValue(false);
+
+            await expect(
+                service.getItems(work, user, { failWhenUnreadable: true }),
+            ).resolves.toEqual([]);
+        });
+    });
+
+    describe('isDataRepositoryAbsent', () => {
+        const notFound = new Error('HTTP Error: 404 Not Found');
+
+        it('says yes only when the provider confirms that the repository does not exist', async () => {
+            gitFacade.repositoryExists.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+
+            await expect(service.isDataRepositoryAbsent(work, notFound)).resolves.toBe(true);
+            await expect(service.isDataRepositoryAbsent(work, notFound)).resolves.toBe(false);
+        });
+
+        it('says no without asking the provider when the Git account has to be reconnected', async () => {
+            gitFacade.repositoryExists.mockClear();
+            const disconnected = new Error('Please reconnect your Git account to continue.');
+
+            await expect(service.isDataRepositoryAbsent(work, disconnected)).resolves.toBe(false);
+            expect(gitFacade.repositoryExists).not.toHaveBeenCalled();
+        });
+    });
+
     it('never clones a derived data repository for a Work with no repository (EW-P2-4 Project Work)', async () => {
         const projectWork = { ...work, kind: 'project' } as unknown as Work;
         // A tolerant read answers empty; a direct repository read is refused.

@@ -1020,7 +1020,9 @@
                 "hosting": "Hospedagem",
                 "customize": "Personalizar a configuração ({count, plural, one {# passo} other {# passos}})",
                 "close": "Fechar",
-                "intro": "Revise ou ajuste seu prompt e depois inicie a geração. Criamos o Work com a configuração à esquerda e geramos o conteúdo dele. Você acompanha cada etapa abaixo."
+                "intro": "Revise ou ajuste seu prompt e depois inicie a geração. Criamos o Work com a configuração à esquerda e geramos o conteúdo dele. Você acompanha cada etapa abaixo.",
+                "promptShortened": "Seu prompt tinha mais de 5.000 caracteres, por isso o final foi cortado.",
+                "filesLeft": "Os arquivos que você anexou não foram transferidos. Adicione-os na Base de conhecimento do seu Work depois que ele for criado."
             },
             "kinds": {
                 "website": "Site",
@@ -1046,6 +1048,7 @@
                 "starting": "Criando seu Work e o repositório dele. Em seguida, a geração começa. Acompanhe abaixo.",
                 "generating": "Seu Work já existe e o conteúdo dele está sendo gerado. Acompanhe abaixo ou abra o Work: a geração continua de qualquer forma.",
                 "generated": "Tudo pronto. Abrindo seu Work…",
+                "ready": "Tudo pronto. Abra seu Work abaixo.",
                 "failed": "Seu Work existe, mas a geração dele parou. O log abaixo mostra onde.",
                 "cancelled": "A geração foi cancelada.",
                 "lost": "Esta página parou de acompanhar a geração. A nota abaixo explica o motivo e o que fazer.",
@@ -1094,8 +1097,10 @@
                     "created": "Work “{name}” criado",
                     "started": "Geração iniciada",
                     "waiting": "Aguardando o gerador assumir o job…",
+                    "waitingLong": "O gerador ainda não começou. Você pode sair desta página: seu Work mantém o lugar na fila, e a geração começará sem você.",
                     "unreachable": "Não é possível acessar o servidor no momento, mas continuamos tentando. A geração do seu Work continua de qualquer forma.",
                     "done": "Pronto: seu Work foi gerado. Abrindo agora…",
+                    "ready": "Pronto: seu Work foi gerado.",
                     "failed": "Falha na geração: {error}",
                     "cancelled": "A geração foi cancelada."
                 },
@@ -1143,16 +1148,24 @@
                 "dashboardTitle": "Abrindo seu painel…",
                 "dashboardDescription": "Carregando sua conta. O primeiro carregamento pode levar alguns segundos."
             },
+            "captcha": {
+                "ask": "Confirme que você é uma pessoa. Continuaremos assim que terminar."
+            },
             "guest": {
                 "starting": "Preparando seu espaço de trabalho…",
                 "title": "Vamos começar",
                 "retry": "Tentar novamente",
                 "signUp": "Cadastrar",
                 "errors": {
-                    "attempted": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar.",
-                    "throttled": "Muitas tentativas. Tente novamente em breve.",
-                    "captcha": "Não foi possível verificar seu navegador. Cadastre-se para continuar.",
-                    "error": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar."
+                    "throttled": "Foram iniciadas sessões de convidado demais a partir da sua conexão. Tente novamente mais tarde ou cadastre-se para continuar agora.",
+                    "captcha": "Não foi possível confirmar que você é uma pessoa. Tente novamente ou cadastre-se para continuar.",
+                    "error": "Não foi possível iniciar uma sessão de convidado. Cadastre-se para continuar.",
+                    "unreachable": "Não conseguimos acessar nosso servidor agora. Tente novamente em instantes.",
+                    "blocked": "Não foi possível carregar a verificação que distingue pessoas de bots. Talvez um bloqueador de anúncios ou sua rede a esteja impedindo. Desative o bloqueador nesta página e tente novamente, ou cadastre-se.",
+                    "unsupported": "Este navegador não consegue executar a verificação que distingue pessoas de bots. Atualize-o, use outro ou cadastre-se.",
+                    "cookies": "Permita cookies neste site e tente novamente.",
+                    "session": "Sua sessão de convidado foi iniciada, mas seu navegador não a guardou. Permita cookies neste site e tente novamente.",
+                    "throttledFor": "Foram iniciadas sessões de convidado demais a partir da sua conexão. Tente novamente em {minutes, plural, one {# minuto} other {# minutos}} ou cadastre-se para continuar agora."
                 }
             }
         }
@@ -2082,7 +2095,9 @@
                 "templateStepTitle": "Comece com um modelo (opcional)",
                 "startFromScratch": "Começar do zero",
                 "pickParentHint": "Para continuar, escolha acima um objeto do tipo {scope} ou o escopo “Espaço de trabalho”.",
-                "nextDisabledReason": "Para continuar, escolha a missão, o Work ou a ideia do agente, ou o escopo “Espaço de trabalho”."
+                "nextDisabledReason": "Para continuar, escolha a missão, o Work ou a ideia do agente, ou o escopo “Espaço de trabalho”.",
+                "freeSeats": "{count, plural, one {# assento livre} other {# assentos livres}} no seu plano. Este Agente ocupará um.",
+                "noFreeSeats": "Todos os assentos do seu plano estão em uso. Adicione assentos em <billing>Cobrança</billing> ou libere um removendo um membro ou arquivando um Agente. Se outra pessoa paga pelo plano, peça a ela para adicionar assentos."
             },
             "settings": {
                 "identity": {
@@ -3668,7 +3683,9 @@
                     "save": "Salvar",
                     "saving": "Salvando…",
                     "savedNote": "Salvo",
-                    "saveFailed": "Falha ao salvar"
+                    "saveFailed": "Falha ao salvar",
+                    "commandInvalid": "Este comando só pode ter as letras de a a z, números e hifens. Ele começa com uma letra ou um número.",
+                    "commandTaken": "Outra das suas habilidades já usa {command}. Escolha outro comando."
                 },
                 "files": {
                     "title": "Arquivos",
@@ -3783,6 +3800,7 @@
                 "create": "Criar habilidade",
                 "creating": "Criando...",
                 "titleRequired": "O título é obrigatório.",
+                "titleTaken": "Já existe uma habilidade com este título. Escolha outro título.",
                 "parentRequired": "Escolha um objeto pai para este escopo.",
                 "createFailed": "Falha ao criar a habilidade",
                 "invocationLabel": "Slug de invocação (opcional)",
@@ -10422,7 +10440,7 @@
                     "descriptionLabel": "Descrição (opcional)",
                     "tagsLabel": "Etiquetas",
                     "tagsPlaceholder": "Digite para pesquisar ou adicionar uma etiqueta, Enter para confirmar",
-                    "tagsFetchFailed": "Não foi possível carregar as etiquetas existentes ({error}). Você ainda pode digitar novas etiquetas.",
+                    "tagsFetchFailed": "Não foi possível carregar as etiquetas existentes. Você ainda pode digitar novas etiquetas.",
                     "titleLabel": "Título",
                     "removeTag": "Remover etiqueta {tag}",
                     "cancel": "Cancelar",
@@ -10483,7 +10501,7 @@
                     "hint": "Digite pelo menos {min} caracteres para pesquisar.",
                     "loading": "Pesquisando…",
                     "empty": "Nenhum documento corresponde a \"{query}\".",
-                    "error": "Falha na pesquisa ({error})."
+                    "error": "Falha na pesquisa."
                 },
                 "wikilink": {
                     "hint": "Digite para pesquisar um documento da base de conhecimento…",
@@ -10762,7 +10780,7 @@
                         "placeholder": "Ainda não há commits para este documento.",
                         "placeholderDescription": "O processo em segundo plano de espelhamento no Git preencherá esta lista após a próxima edição. Se isso persistir, o endpoint do backend talvez ainda esteja sendo implantado: acompanhe em EW-732.",
                         "restore": "Restaurar",
-                        "restoreQuestion": "Substituir o texto atual por esta versão? O texto que ainda não está nesta lista será perdido.",
+                        "restoreQuestion": "Substituir o texto atual por esta versão?",
                         "restored": "Restaurado",
                         "restoredNote": "O documento agora tem o texto desta versão.",
                         "failed": "Falha ao restaurar",
@@ -13792,6 +13810,18 @@
             "noSettings": "Este plugin não tem definições configuráveis",
             "couldNotLoad": "Não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
             "notSavedCouldNotLoad": "As suas definições não foram guardadas, porque não foi possível carregar este plugin neste servidor. Avise o operador desta instalação.",
+            "eventSource": {
+                "notReading": "Não lê eventos",
+                "notReadingAll": "Não lê todos os eventos",
+                "sinceDate": "Nenhum evento novo de {name} foi lido desde {date}.",
+                "notAllSince": "Nem todos os eventos de {name} foram lidos desde {date}.",
+                "never": "Nenhum evento de {name} foi lido ainda.",
+                "credentialRejected": "O serviço recusou a chave ou o token. Insira um novo abaixo e salve. A próxima tentativa acontece em alguns minutos.",
+                "permissionMissing": "A chave funciona, mas não pode ler estes eventos. Conceda a ela a permissão que falta no serviço ou insira outra chave abaixo.",
+                "rateLimited": "O serviço limita a frequência das consultas. A leitura continua sozinha, você não precisa fazer nada.",
+                "unreachable": "Não é possível acessar o serviço. A leitura continua sozinha assim que ele responder. Se isso persistir, verifique as configurações abaixo.",
+                "failed": "Algo deu errado durante a leitura. Verifique as configurações abaixo e salve. Se isso não ajudar, avise o operador desta instalação."
+            },
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",

@@ -69,6 +69,14 @@ export interface StartedWork {
     readonly name: string;
 }
 
+/** A run that was going on before the page was loaded again. */
+export interface ResumedRun {
+    readonly work: StartedWork;
+    readonly startedAt?: string;
+    /** The person was taken to the Work already, so it does not open by itself again. */
+    readonly opened?: boolean;
+}
+
 export interface ConsoleState {
     readonly phase: ConsolePhase;
     readonly lines: readonly ConsoleLine[];
@@ -87,6 +95,8 @@ export interface ConsoleState {
     readonly stopReason?: PollStopReason;
     /** Attempts made in this console (a retry is the second). */
     readonly attempts: number;
+    /** See {@link ResumedRun.opened}. */
+    readonly opened?: boolean;
 }
 
 export type ConsoleEvent =
@@ -114,12 +124,25 @@ export const INITIAL_CONSOLE_STATE: ConsoleState = {
     attempts: 0,
 };
 
+/** The console right after a reload or Back: it follows the Work that was started before. */
+export function resumedConsoleState(
+    { work, startedAt, opened }: ResumedRun,
+    now: string,
+    t: ConsoleTexts,
+): ConsoleState {
+    const at = startedAt ?? now;
+    const starting = reduceConsole(INITIAL_CONSOLE_STATE, { type: 'start', at }, t);
+    return { ...reduceConsole(starting, { type: 'started', work, at }, t), opened };
+}
+
 /** Polls in a row that may fail before the console says it lost contact. */
 const POLL_FAILURES_BEFORE_WARNING = 3;
 /** Polls in a row that may fail before the console stops reading altogether. */
 export const MAX_FAILED_POLLS = 10;
 /** The longest wait between two reads while the server does not answer. */
 const MAX_POLL_DELAY_MS = 30_000;
+/** How long the generator may take to begin before the console says the visitor need not wait. */
+const LATE_GENERATOR_MS = 60_000;
 
 /**
  * The wait before the next status read: the base rate while reads succeed (or
@@ -329,6 +352,16 @@ function applyStatus(
         });
     }
 
+    if (generatorIsLate(state, status, at)) {
+        push({
+            key: `waiting-long:${state.attempts}`,
+            at,
+            tone: 'info',
+            source: 'platform',
+            text: t('lines.waitingLong'),
+        });
+    }
+
     let phase: ConsolePhase = state.phase;
     let progress =
         typeof status.progress === 'number' ? clampPercent(status.progress) : state.progress;
@@ -342,7 +375,7 @@ function applyStatus(
                 at,
                 tone: 'success',
                 source: 'platform',
-                text: t('lines.done'),
+                text: state.opened ? t('lines.ready') : t('lines.done'),
             });
             break;
         case GenerateStatusType.ERROR:
@@ -384,6 +417,19 @@ function applyStatus(
         failedPolls: 0,
         lines: append(state.lines, inTimeOrder(added)),
     };
+}
+
+/** Whether a started generation still shows no sign of work after a minute: no step, no log line. */
+function generatorIsLate(
+    state: ConsoleState,
+    status: Partial<GenerateStatus>,
+    at: string,
+): boolean {
+    if (status.status !== GenerateStatusType.GENERATING || !state.startedAt) return false;
+    const hasLogs = (status.recentLogs ?? []).length > 0;
+    const hasBegun = Boolean(state.step || status.stepName || status.step || hasLogs);
+    if (hasBegun) return false;
+    return Date.parse(at) - Date.parse(state.startedAt) >= LATE_GENERATOR_MS;
 }
 
 /**

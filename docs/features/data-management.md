@@ -194,6 +194,8 @@ Once conflicts are resolved, the import creates/updates:
 3. **Repository data** — clones the data repo, writes items, categories, tags, collections, comparisons, site config, and markdown templates, then commits and pushes
 4. **User plugins** — upserts plugin configurations
 
+A new Work is created only under a slug that can name its repositories: letters, digits, dots, hyphens and underscores, other than `.` and `..` alone. A Work whose slug is empty or has spaces, slashes or other signs is left out, the warnings name it, and the rest of the file is imported. Change its slug in the file, then import the file again. An existing Work that the file overwrites keeps its slug.
+
 When you import into a new account, the data repository of a Work usually lives under your old Git login and cannot be found. When the clone answers that the repository does not exist, the import creates a private `<short name>-data` repository under the Git account you connected, the way a first generation does, and the Work moves to that account. It does so only for a Work the import makes, or for one an earlier import made whose content never arrived: a Work you already use keeps its owner and its repository, even when the connected login cannot see that repository. It never writes into a repository of that name that already exists there, and creates none for a Work whose short name another of your Works has. Any other clone failure, such as no answer or a refused connection, creates nothing. When the content of a Work stays in the file, the result says so, with what to do next, and names every repository the import created.
 
 A Work remembers the Git login an import made it from, which no API answer and no export shows. So importing the same file again, after a Git account was connected for example, updates the Work the first import moved instead of making a second one. When the push of an import fails, importing the file again sends what that import wrote. When more than one of your Works came from the same entry of the file, "Overwrite" changes none of them and the warning names them.
@@ -272,6 +274,9 @@ works/
     tags.json                    # Tags
     collections.json             # Collections
     comparisons.json             # Comparison data
+works-by-owner/
+  my-org/
+    my-work/                     # A second Work with the same short name, same files as above
 agents/
   my-agent.json                  # One file per Agent, when Agents are included
 skills/
@@ -296,7 +301,7 @@ Exports all account data, writes the structured files to the repository, commits
 
 Under **Also sync**, four boxes add **Agents**, **Skills and their bindings**, **Tasks** and **Task chat threads** to the push. They start unticked, an unticked part is left out, and Task chat threads needs Tasks. The limits are those of an export. A script that calls `POST /api/account/sync/push` can send `includeSecrets`, `includeAgents`, `includeSkills`, `includeTasks` and `includeTaskChat`. Without these fields the API pushes Agents and Skills and leaves Tasks out.
 
-When the export behind a push cannot read a part, such as a Task's chat messages, the repository keeps the copy of that part from the last push instead of an empty one. The manifest's `notRead` and the commit message name each such part, and the next push that can read it writes it again. A part you emptied yourself arrives empty. When you empty a part of a Work, such as all its tags, its comparisons, its template or its schedule, the next push removes that part's file, so a pull from the repository does not bring the part back. A Work whose data repository holds no Work data, for example one deleted and made again on GitHub, empty or with only a README, keeps the files of the last push, and the commit says so. So does a folder that two of your Works with the same short name share.
+When the export behind a push cannot read a part, such as a Task's chat messages, the repository keeps the copy of that part from the last push instead of an empty one. The manifest's `notRead` and the commit message name each such part, and the next push that can read it writes it again. A part you emptied yourself arrives empty. When you empty a part of a Work, such as all its tags, its comparisons, its template or its schedule, the next push removes that part's file, so a pull from the repository does not bring the part back. A Work whose data repository holds no Work data, for example one deleted and made again on GitHub, empty or with only a README, keeps the files of the last push, and the commit says so. When two of your Works have the same short name, for example one of yours and one of an organization, one keeps `works/<short name>/` and the other gets `works-by-owner/<owner>/<short name>/`, and a pull brings back both. The owner folder keeps small letters, digits and `-` as they are and writes any other character as a code, so `nadia.k`, `nadia k` and `Nadia.K` get three folders. Short names that differ only in capitals, such as `Recipes` and `recipes`, count as one short name there, so a disk that does not tell capitals apart never mixes their files, and a short name that is not a safe folder name is left out of the push, as before. When the Work of `works/<short name>/` is deleted or moves to another owner, the Work that takes the folder over brings its own files from its owner folder, so a part a push keeps from the last one is always its own.
 
 ### Pull
 

@@ -1020,7 +1020,9 @@
                 "hosting": "Hébergement",
                 "customize": "Personnaliser plutôt la configuration ({count, plural, one {# étape} other {# étapes}})",
                 "close": "Fermer",
-                "intro": "Relisez ou ajustez votre prompt, puis lancez la génération. Nous créons le Work avec la configuration indiquée à gauche et nous générons son contenu. Vous pouvez suivre chaque étape ci-dessous."
+                "intro": "Relisez ou ajustez votre prompt, puis lancez la génération. Nous créons le Work avec la configuration indiquée à gauche et nous générons son contenu. Vous pouvez suivre chaque étape ci-dessous.",
+                "promptShortened": "Votre prompt dépassait 5 000 caractères, sa fin a donc été coupée.",
+                "filesLeft": "Les fichiers que vous avez joints n’ont pas été transmis. Ajoutez-les dans la Base de connaissances de votre Work une fois celui-ci créé."
             },
             "kinds": {
                 "website": "Site web",
@@ -1046,6 +1048,7 @@
                 "starting": "Nous créons votre Work et son dépôt, puis la génération démarre. Suivez la progression ci-dessous.",
                 "generating": "Votre Work existe et son contenu est en cours de génération. Suivez la progression ci-dessous ou ouvrez le Work : la génération continue dans les deux cas.",
                 "generated": "C’est terminé. Ouverture de votre Work…",
+                "ready": "C’est terminé. Ouvrez votre Work ci-dessous.",
                 "failed": "Votre Work existe, mais sa génération s’est arrêtée. Le journal ci-dessous indique à quel endroit.",
                 "cancelled": "La génération a été annulée.",
                 "lost": "Cette page ne suit plus la génération. La note ci-dessous explique pourquoi et ce que vous pouvez faire.",
@@ -1094,8 +1097,10 @@
                     "created": "Work « {name} » créé",
                     "started": "Génération lancée",
                     "waiting": "En attente de la prise en charge du job par le générateur…",
+                    "waitingLong": "Le générateur n'a pas encore commencé. Vous pouvez quitter cette page : votre Work garde sa place et la génération démarrera sans vous.",
                     "unreachable": "Impossible de joindre le serveur pour le moment, nous continuons d’essayer. La génération de votre Work se poursuit dans tous les cas.",
                     "done": "Terminé : votre Work est généré. Ouverture en cours…",
+                    "ready": "Terminé : votre Work est généré.",
                     "failed": "Échec de la génération : {error}",
                     "cancelled": "La génération a été annulée."
                 },
@@ -1143,16 +1148,24 @@
                 "dashboardTitle": "Ouverture de votre tableau de bord…",
                 "dashboardDescription": "Chargement de votre compte. Le premier chargement peut prendre quelques secondes."
             },
+            "captcha": {
+                "ask": "Veuillez confirmer que vous êtes humain. Nous continuons dès que c’est fait."
+            },
             "guest": {
                 "starting": "Préparation de votre espace de travail…",
                 "title": "C’est parti",
                 "retry": "Réessayer",
                 "signUp": "S’inscrire",
                 "errors": {
-                    "attempted": "Nous n’avons pas pu démarrer une session d’invité. Veuillez vous inscrire pour continuer.",
-                    "throttled": "Trop de tentatives. Veuillez réessayer dans quelques instants.",
-                    "captcha": "Nous n’avons pas pu vérifier votre navigateur. Veuillez vous inscrire pour continuer.",
-                    "error": "Impossible de démarrer une session d’invité. Veuillez vous inscrire pour continuer."
+                    "throttled": "Trop de sessions d’invité ont été démarrées depuis votre connexion. Veuillez réessayer plus tard ou vous inscrire pour continuer maintenant.",
+                    "captcha": "Nous n’avons pas pu confirmer que vous êtes humain. Veuillez réessayer ou vous inscrire pour continuer.",
+                    "error": "Impossible de démarrer une session d’invité. Veuillez vous inscrire pour continuer.",
+                    "unreachable": "Nous n’arrivons pas à joindre notre serveur pour le moment. Veuillez réessayer dans un instant.",
+                    "blocked": "La vérification qui distingue les humains des robots n’a pas pu se charger. Un bloqueur de publicités ou votre réseau l’empêche peut-être. Désactivez le bloqueur pour cette page et réessayez, ou inscrivez-vous.",
+                    "unsupported": "Ce navigateur ne peut pas exécuter la vérification qui distingue les humains des robots. Mettez-le à jour, utilisez-en un autre ou inscrivez-vous.",
+                    "cookies": "Autorisez les cookies pour ce site, puis réessayez.",
+                    "session": "Votre session d’invité a démarré, mais votre navigateur ne l’a pas conservée. Autorisez les cookies pour ce site, puis réessayez.",
+                    "throttledFor": "Trop de sessions d’invité ont été démarrées depuis votre connexion. Veuillez réessayer dans {minutes, plural, one {# minute} other {# minutes}} ou vous inscrire pour continuer maintenant."
                 }
             }
         }
@@ -2113,7 +2126,9 @@
                 "teamLabel": "Équipe",
                 "teamNone": "Aucune équipe",
                 "reportsToLabel": "Rattaché à",
-                "reportsToNone": "Aucun manager"
+                "reportsToNone": "Aucun manager",
+                "freeSeats": "{count, plural, one {# siège libre} other {# sièges libres}} dans votre plan. Cet Agent en occupera un.",
+                "noFreeSeats": "Tous les sièges de votre plan sont utilisés. Ajoutez des sièges dans <billing>Facturation</billing>, ou libérez-en un en retirant un membre ou en archivant un Agent. Si quelqu'un d'autre paie le plan, demandez-lui d'en ajouter."
             },
             "orDivider": "Ou",
             "createManually": "Créer un Agent manuellement",
@@ -3746,7 +3761,9 @@
                     "save": "Enregistrer",
                     "saving": "Enregistrement…",
                     "savedNote": "Enregistré",
-                    "saveFailed": "Échec de l'enregistrement"
+                    "saveFailed": "Échec de l'enregistrement",
+                    "commandInvalid": "Cette commande ne peut contenir que les lettres de a à z, des chiffres et des traits d'union. Elle commence par une lettre ou un chiffre.",
+                    "commandTaken": "Une autre de vos compétences utilise déjà {command}. Choisissez une autre commande."
                 },
                 "files": {
                     "title": "Fichiers",
@@ -3814,6 +3831,7 @@
                 "create": "Créer la compétence",
                 "creating": "Création...",
                 "titleRequired": "Le titre est obligatoire.",
+                "titleTaken": "Une compétence porte déjà ce titre. Choisissez un autre titre.",
                 "parentRequired": "Choisissez un parent pour cette portée.",
                 "createFailed": "Échec de la création de la compétence",
                 "invocationLabel": "Slug d'appel (facultatif)",
@@ -10663,7 +10681,7 @@
                     "descriptionLabel": "Description (facultatif)",
                     "tagsLabel": "Étiquettes",
                     "tagsPlaceholder": "Tapez pour rechercher ou ajouter une étiquette, Entrée pour valider",
-                    "tagsFetchFailed": "Impossible de charger les étiquettes existantes ({error}). Vous pouvez quand même saisir de nouvelles étiquettes.",
+                    "tagsFetchFailed": "Impossible de charger les étiquettes existantes. Vous pouvez quand même saisir de nouvelles étiquettes.",
                     "titleLabel": "Titre",
                     "removeTag": "Retirer l'étiquette {tag}",
                     "cancel": "Annuler",
@@ -10724,7 +10742,7 @@
                     "hint": "Saisissez au moins {min} caractères pour lancer la recherche.",
                     "loading": "Recherche…",
                     "empty": "Aucun document ne correspond à « {query} ».",
-                    "error": "La recherche a échoué ({error})."
+                    "error": "La recherche a échoué."
                 },
                 "wikilink": {
                     "hint": "Tapez pour rechercher un document de la base de connaissances…",
@@ -11003,7 +11021,7 @@
                         "placeholder": "Aucun commit pour ce document pour l'instant.",
                         "placeholderDescription": "Le traitement de réplication Git en arrière-plan remplira cette liste après la prochaine modification. Si cela persiste, le point de terminaison du backend est peut-être encore en cours de déploiement : suivi sous EW-732.",
                         "restore": "Restaurer",
-                        "restoreQuestion": "Remplacer le texte actuel par cette version ? Le texte qui ne figure pas encore dans cette liste sera perdu.",
+                        "restoreQuestion": "Remplacer le texte actuel par cette version ?",
                         "restored": "Restauré",
                         "restoredNote": "Le document contient maintenant le texte de cette version.",
                         "failed": "Échec de la restauration",
@@ -14032,6 +14050,18 @@
             "noSettings": "Ce plugin n'a pas de paramètres configurables",
             "couldNotLoad": "Impossible de charger ce plugin sur ce serveur. Prévenez l’opérateur de cette installation.",
             "notSavedCouldNotLoad": "Vos paramètres n’ont pas été enregistrés, car ce plugin n’a pas pu être chargé sur ce serveur. Prévenez l’opérateur de cette installation.",
+            "eventSource": {
+                "notReading": "Lecture interrompue",
+                "notReadingAll": "Lecture incomplète",
+                "sinceDate": "Aucun nouvel événement de {name} n’a été lu depuis le {date}.",
+                "notAllSince": "Une partie des événements de {name} n’a pas été lue depuis le {date}.",
+                "never": "Aucun événement de {name} n’a encore été lu.",
+                "credentialRejected": "Le service a refusé la clé ou le jeton. Saisissez-en un nouveau ci-dessous et enregistrez. La prochaine tentative aura lieu dans quelques minutes.",
+                "permissionMissing": "La clé fonctionne, mais elle n’a pas le droit de lire ces événements. Accordez-lui l’autorisation manquante auprès du service, ou saisissez une autre clé ci-dessous.",
+                "rateLimited": "Le service limite la fréquence des requêtes. La lecture reprend toute seule, vous n’avez rien à faire.",
+                "unreachable": "Le service est injoignable. La lecture reprend toute seule dès qu’il répond. Si cela dure, vérifiez les paramètres ci-dessous.",
+                "failed": "Une erreur s’est produite pendant la lecture. Vérifiez les paramètres ci-dessous et enregistrez-les. Si cela ne suffit pas, prévenez l’opérateur de cette installation."
+            },
             "builtIn": "Intégré",
             "system": "Système",
             "docs": "Docs",
