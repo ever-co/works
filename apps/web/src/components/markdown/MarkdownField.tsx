@@ -100,6 +100,40 @@ export interface MarkdownFieldProps {
 }
 
 /**
+ * What the box shows until its editor is there: the text the field opens with. It can be read and
+ * copied but not changed, so nothing typed that early can get lost.
+ */
+function TextBeforeEditor({
+    text,
+    minHeight,
+    testId,
+}: {
+    text: string;
+    minHeight: number;
+    testId?: string;
+}) {
+    const t = useTranslations('common.markdown');
+    return (
+        <div
+            aria-busy="true"
+            data-testid={testId}
+            style={{ minHeight, maxHeight: AUTO_MAX_PX }}
+            className="space-y-1.5 overflow-y-auto px-3 py-2"
+        >
+            {text ? (
+                <p
+                    dir="auto"
+                    className="whitespace-pre-wrap break-words text-sm leading-relaxed text-text dark:text-text-dark"
+                >
+                    {text}
+                </p>
+            ) : null}
+            <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('loading')}</p>
+        </div>
+    );
+}
+
+/**
  * The one field for long Markdown text — record descriptions, a Goal's
  * Definition of Done — on every create and edit form.
  *
@@ -120,6 +154,9 @@ export interface MarkdownFieldProps {
  * The box grows with its content up to a height, then scrolls; the handle
  * under it resizes it by dragging, or from the keyboard (Arrow keys, Page
  * Up / Down, Home / End; a double click or Escape returns it to automatic).
+ *
+ * Until the page and the editor are loaded the box shows the text it opens
+ * with, read-only (`TextBeforeEditor`), also in the page the server sends.
  *
  * Accessibility: the label names the editable element in both modes; the
  * mode switch is a radio group (Arrow keys move); the hint, the counter, the
@@ -303,6 +340,14 @@ export function MarkdownField({
             ? { minHeight, height: manualHeight, maxHeight: 'none' }
             : { minHeight, maxHeight: AUTO_MAX_PX };
 
+    const textOnly = (
+        <TextBeforeEditor
+            text={value}
+            minHeight={minHeight}
+            testId={testId ? `${testId}-pending` : undefined}
+        />
+    );
+
     return (
         <div
             className={cn('space-y-1.5', className)}
@@ -379,18 +424,9 @@ export function MarkdownField({
                 )}
             >
                 {!isClient ? (
-                    <div style={{ minHeight }} aria-hidden="true" />
+                    textOnly
                 ) : mode === 'rich' ? (
-                    <Suspense
-                        fallback={
-                            <div
-                                style={{ minHeight }}
-                                className="px-3 py-2 text-xs text-text-muted dark:text-text-muted-dark"
-                            >
-                                {t('loading')}
-                            </div>
-                        }
-                    >
+                    <Suspense fallback={textOnly}>
                         <RichMarkdownEditor
                             id={id}
                             labelledBy={labelId}
