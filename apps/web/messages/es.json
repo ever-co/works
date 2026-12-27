@@ -16581,11 +16581,18 @@
                 "provider": "Proveedor",
                 "verified": "Verificado"
             },
+            "paused": "En pausa",
+            "lastFailed": "El último mensaje falló",
             "actions": {
                 "test": "Probar",
                 "testing": "Probando…",
                 "edit": "Editar",
                 "disable": "Deshabilitar",
+                "pause": "Pausar",
+                "pausing": "Pausando…",
+                "resume": "Reanudar",
+                "resuming": "Reanudando…",
+                "deliveries": "Entregas recientes",
                 "remove": "Quitar",
                 "removing": "Quitando…"
             },
@@ -16599,7 +16606,11 @@
             "errors": {
                 "fieldRequired": "Rellena el campo «{field}».",
                 "createFailed": "No se pudo crear el canal.",
-                "removeFailed": "No se pudo quitar el canal"
+                "removeFailed": "No se pudo quitar el canal",
+                "updateFailed": "No se pudo guardar el canal. Inténtalo de nuevo.",
+                "pauseFailed": "No se pudo pausar el canal. Inténtalo de nuevo.",
+                "resumeFailed": "No se pudo reanudar el canal. Inténtalo de nuevo.",
+                "nameTaken": "Otro canal de {provider} ya tiene este nombre. Elige uno distinto."
             },
             "dialog": {
                 "label": "Añadir canal de notificación",
@@ -16608,6 +16619,29 @@
                 "cancel": "Cancelar",
                 "create": "Crear canal",
                 "creating": "Creando…"
+            },
+            "editDialog": {
+                "title": "Editar canal",
+                "description": "Cambia el nombre o los datos de entrega. Después de guardar puedes enviar una prueba.",
+                "savedSecret": "Guardado. Déjalo vacío para conservarlo.",
+                "save": "Guardar cambios",
+                "saving": "Guardando…"
+            },
+            "deliveries": {
+                "title": "Entregas recientes: {channel}",
+                "loading": "Cargando…",
+                "loadFailed": "No se pudieron cargar las entregas.",
+                "tryAgain": "Reintentar",
+                "empty": "Aún no se ha enviado ningún mensaje a este canal.",
+                "failedCount": "Intentos fallidos: {failed, number} de {total, number}",
+                "advice": "Revisa los datos de entrega con «{edit}» y luego prueba el canal con «{test}».",
+                "pausedNote": "Este canal está en pausa. No recibe mensajes hasta que lo reanudes.",
+                "noReason": "El proveedor no indicó el motivo.",
+                "status": {
+                    "delivered": "Entregado",
+                    "failed": "Fallido",
+                    "waiting": "En espera"
+                }
             },
             "fields": {
                 "webhookUrl": "URL del webhook",

@@ -16582,11 +16582,18 @@
                 "provider": "Penyedia",
                 "verified": "Terverifikasi"
             },
+            "paused": "Dijeda",
+            "lastFailed": "Pesan terakhir gagal",
             "actions": {
                 "test": "Uji",
                 "testing": "Menguji…",
                 "edit": "Edit",
                 "disable": "Nonaktifkan",
+                "pause": "Jeda",
+                "pausing": "Menjeda…",
+                "resume": "Lanjutkan",
+                "resuming": "Melanjutkan…",
+                "deliveries": "Pengiriman terbaru",
                 "remove": "Hapus",
                 "removing": "Menghapus…"
             },
@@ -16600,7 +16607,11 @@
             "errors": {
                 "fieldRequired": "Isi kolom “{field}”.",
                 "createFailed": "Gagal membuat saluran.",
-                "removeFailed": "Gagal menghapus saluran"
+                "removeFailed": "Gagal menghapus saluran",
+                "updateFailed": "Saluran tidak dapat disimpan. Coba lagi.",
+                "pauseFailed": "Saluran tidak dapat dijeda. Coba lagi.",
+                "resumeFailed": "Saluran tidak dapat dilanjutkan. Coba lagi.",
+                "nameTaken": "Saluran {provider} lain sudah memakai nama ini. Pilih nama lain."
             },
             "dialog": {
                 "label": "Tambah saluran notifikasi",
@@ -16609,6 +16620,29 @@
                 "cancel": "Batal",
                 "create": "Buat saluran",
                 "creating": "Membuat…"
+            },
+            "editDialog": {
+                "title": "Edit saluran",
+                "description": "Ubah nama atau detail pengirimannya. Setelah menyimpan, Anda dapat mengirim uji coba.",
+                "savedSecret": "Tersimpan. Kosongkan untuk mempertahankannya.",
+                "save": "Simpan perubahan",
+                "saving": "Menyimpan…"
+            },
+            "deliveries": {
+                "title": "Pengiriman terbaru: {channel}",
+                "loading": "Memuat…",
+                "loadFailed": "Pengiriman tidak dapat dimuat.",
+                "tryAgain": "Coba lagi",
+                "empty": "Belum ada pesan yang dikirim ke saluran ini.",
+                "failedCount": "Percobaan gagal: {failed, number} dari {total, number}",
+                "advice": "Periksa detail pengiriman dengan “{edit}”, lalu coba salurannya dengan “{test}”.",
+                "pausedNote": "Saluran ini dijeda. Saluran tidak menerima pesan sampai Anda melanjutkannya.",
+                "noReason": "Penyedia tidak memberikan alasan.",
+                "status": {
+                    "delivered": "Terkirim",
+                    "failed": "Gagal",
+                    "waiting": "Menunggu"
+                }
             },
             "fields": {
                 "webhookUrl": "URL webhook",

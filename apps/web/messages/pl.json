@@ -16582,11 +16582,18 @@
                 "provider": "Dostawca",
                 "verified": "Zweryfikowany"
             },
+            "paused": "Wstrzymany",
+            "lastFailed": "Ostatnia wiadomość nie dotarła",
             "actions": {
                 "test": "Testuj",
                 "testing": "Testowanie…",
                 "edit": "Edytuj",
                 "disable": "Wyłącz",
+                "pause": "Wstrzymaj",
+                "pausing": "Wstrzymywanie…",
+                "resume": "Wznów",
+                "resuming": "Wznawianie…",
+                "deliveries": "Ostatnie dostarczenia",
                 "remove": "Usuń",
                 "removing": "Usuwanie…"
             },
@@ -16600,7 +16607,11 @@
             "errors": {
                 "fieldRequired": "Wypełnij pole „{field}”.",
                 "createFailed": "Nie udało się utworzyć kanału.",
-                "removeFailed": "Nie udało się usunąć kanału"
+                "removeFailed": "Nie udało się usunąć kanału",
+                "updateFailed": "Nie udało się zapisać kanału. Spróbuj ponownie.",
+                "pauseFailed": "Nie udało się wstrzymać kanału. Spróbuj ponownie.",
+                "resumeFailed": "Nie udało się wznowić kanału. Spróbuj ponownie.",
+                "nameTaken": "Inny kanał {provider} ma już tę nazwę. Wybierz inną."
             },
             "dialog": {
                 "label": "Dodaj kanał powiadomień",
@@ -16609,6 +16620,29 @@
                 "cancel": "Anuluj",
                 "create": "Utwórz kanał",
                 "creating": "Tworzenie…"
+            },
+            "editDialog": {
+                "title": "Edytuj kanał",
+                "description": "Zmień nazwę lub dane do doręczania. Po zapisaniu możesz wysłać test.",
+                "savedSecret": "Zapisano. Zostaw puste, aby zachować.",
+                "save": "Zapisz zmiany",
+                "saving": "Zapisywanie…"
+            },
+            "deliveries": {
+                "title": "Ostatnie dostarczenia: {channel}",
+                "loading": "Wczytywanie…",
+                "loadFailed": "Nie udało się wczytać dostarczeń.",
+                "tryAgain": "Spróbuj ponownie",
+                "empty": "Do tego kanału nie wysłano jeszcze żadnych wiadomości.",
+                "failedCount": "Nieudane próby: {failed, number} z {total, number}",
+                "advice": "Sprawdź dane do doręczania przyciskiem „{edit}”, a potem wypróbuj kanał przyciskiem „{test}”.",
+                "pausedNote": "Ten kanał jest wstrzymany. Nie dostaje wiadomości, dopóki go nie wznowisz.",
+                "noReason": "Dostawca nie podał przyczyny.",
+                "status": {
+                    "delivered": "Dostarczono",
+                    "failed": "Niepowodzenie",
+                    "waiting": "Oczekuje"
+                }
             },
             "fields": {
                 "webhookUrl": "Adres webhooka",

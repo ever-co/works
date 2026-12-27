@@ -16582,11 +16582,18 @@
                 "provider": "Sağlayıcı",
                 "verified": "Doğrulandı"
             },
+            "paused": "Duraklatıldı",
+            "lastFailed": "Son mesaj iletilemedi",
             "actions": {
                 "test": "Test et",
                 "testing": "Test ediliyor…",
                 "edit": "Düzenle",
                 "disable": "Devre dışı bırak",
+                "pause": "Duraklat",
+                "pausing": "Duraklatılıyor…",
+                "resume": "Sürdür",
+                "resuming": "Sürdürülüyor…",
+                "deliveries": "Son teslimatlar",
                 "remove": "Kaldır",
                 "removing": "Kaldırılıyor…"
             },
@@ -16600,7 +16607,11 @@
             "errors": {
                 "fieldRequired": "“{field}” alanını doldurun.",
                 "createFailed": "Kanal oluşturulamadı.",
-                "removeFailed": "Kanal kaldırılamadı"
+                "removeFailed": "Kanal kaldırılamadı",
+                "updateFailed": "Kanal kaydedilemedi. Tekrar deneyin.",
+                "pauseFailed": "Kanal duraklatılamadı. Tekrar deneyin.",
+                "resumeFailed": "Kanal sürdürülemedi. Tekrar deneyin.",
+                "nameTaken": "Başka bir {provider} kanalı zaten bu adı kullanıyor. Farklı bir ad seçin."
             },
             "dialog": {
                 "label": "Bildirim kanalı ekle",
@@ -16609,6 +16620,29 @@
                 "cancel": "İptal",
                 "create": "Kanal oluştur",
                 "creating": "Oluşturuluyor…"
+            },
+            "editDialog": {
+                "title": "Kanalı düzenle",
+                "description": "Adı veya teslimat bilgilerini değiştirin. Kaydettikten sonra bir test gönderebilirsiniz.",
+                "savedSecret": "Kayıtlı. Aynı kalması için boş bırakın.",
+                "save": "Değişiklikleri kaydet",
+                "saving": "Kaydediliyor…"
+            },
+            "deliveries": {
+                "title": "Son teslimatlar: {channel}",
+                "loading": "Yükleniyor…",
+                "loadFailed": "Teslimatlar yüklenemedi.",
+                "tryAgain": "Tekrar dene",
+                "empty": "Bu kanala henüz mesaj gönderilmedi.",
+                "failedCount": "Başarısız denemeler: {failed, number}/{total, number}",
+                "advice": "Teslimat bilgilerini “{edit}” ile kontrol edin, ardından kanalı “{test}” ile deneyin.",
+                "pausedNote": "Bu kanal duraklatıldı. Siz sürdürene kadar mesaj almaz.",
+                "noReason": "Sağlayıcı bir neden belirtmedi.",
+                "status": {
+                    "delivered": "Teslim edildi",
+                    "failed": "Başarısız",
+                    "waiting": "Bekliyor"
+                }
             },
             "fields": {
                 "webhookUrl": "Webhook URL’si",

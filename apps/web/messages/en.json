@@ -16759,11 +16759,18 @@
                 "provider": "Provider",
                 "verified": "Verified"
             },
+            "paused": "Paused",
+            "lastFailed": "Last message failed",
             "actions": {
                 "test": "Test",
                 "testing": "Testing…",
                 "edit": "Edit",
                 "disable": "Disable",
+                "pause": "Pause",
+                "pausing": "Pausing…",
+                "resume": "Resume",
+                "resuming": "Resuming…",
+                "deliveries": "Recent deliveries",
                 "remove": "Remove",
                 "removing": "Removing…"
             },
@@ -16777,7 +16784,11 @@
             "errors": {
                 "fieldRequired": "{field} is required.",
                 "createFailed": "Failed to create channel.",
-                "removeFailed": "Failed to remove channel"
+                "removeFailed": "Failed to remove channel",
+                "updateFailed": "The channel could not be saved. Try again.",
+                "pauseFailed": "The channel could not be paused. Try again.",
+                "resumeFailed": "The channel could not be resumed. Try again.",
+                "nameTaken": "Another {provider} channel already has this name. Choose a different one."
             },
             "dialog": {
                 "label": "Add notification channel",
@@ -16786,6 +16797,29 @@
                 "cancel": "Cancel",
                 "create": "Create channel",
                 "creating": "Creating…"
+            },
+            "editDialog": {
+                "title": "Edit channel",
+                "description": "Change the name or the delivery details. You can send a test after saving.",
+                "savedSecret": "Saved. Leave empty to keep it.",
+                "save": "Save changes",
+                "saving": "Saving…"
+            },
+            "deliveries": {
+                "title": "Recent deliveries: {channel}",
+                "loading": "Loading…",
+                "loadFailed": "The deliveries could not be loaded.",
+                "tryAgain": "Try again",
+                "empty": "No messages have been sent to this channel yet.",
+                "failedCount": "Failed attempts: {failed, number} of {total, number}",
+                "advice": "Check the delivery details with “{edit}”, then try the channel with “{test}”.",
+                "pausedNote": "This channel is paused. It gets no messages until you resume it.",
+                "noReason": "The provider gave no reason.",
+                "status": {
+                    "delivered": "Delivered",
+                    "failed": "Failed",
+                    "waiting": "Waiting"
+                }
             },
             "fields": {
                 "webhookUrl": "Webhook URL",

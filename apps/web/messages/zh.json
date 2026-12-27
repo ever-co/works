@@ -16582,11 +16582,18 @@
                 "provider": "提供商",
                 "verified": "已验证"
             },
+            "paused": "已暂停",
+            "lastFailed": "上一条消息投递失败",
             "actions": {
                 "test": "测试",
                 "testing": "正在测试…",
                 "edit": "编辑",
                 "disable": "停用",
+                "pause": "暂停",
+                "pausing": "正在暂停…",
+                "resume": "恢复",
+                "resuming": "正在恢复…",
+                "deliveries": "最近的投递",
                 "remove": "移除",
                 "removing": "正在移除…"
             },
@@ -16600,7 +16607,11 @@
             "errors": {
                 "fieldRequired": "请填写“{field}”。",
                 "createFailed": "无法创建频道。",
-                "removeFailed": "无法移除频道"
+                "removeFailed": "无法移除频道",
+                "updateFailed": "无法保存频道。请重试。",
+                "pauseFailed": "无法暂停频道。请重试。",
+                "resumeFailed": "无法恢复频道。请重试。",
+                "nameTaken": "另一个 {provider} 频道已使用此名称。请换一个名称。"
             },
             "dialog": {
                 "label": "添加通知频道",
@@ -16609,6 +16620,29 @@
                 "cancel": "取消",
                 "create": "创建频道",
                 "creating": "正在创建…"
+            },
+            "editDialog": {
+                "title": "编辑频道",
+                "description": "更改名称或投递信息。保存后可以发送测试。",
+                "savedSecret": "已保存。留空则保持不变。",
+                "save": "保存更改",
+                "saving": "正在保存…"
+            },
+            "deliveries": {
+                "title": "最近的投递：{channel}",
+                "loading": "加载中…",
+                "loadFailed": "无法加载投递记录。",
+                "tryAgain": "重试",
+                "empty": "尚未向此频道发送过消息。",
+                "failedCount": "失败的尝试：{failed, number}/{total, number}",
+                "advice": "请通过“{edit}”检查投递信息，然后通过“{test}”试用频道。",
+                "pausedNote": "此频道已暂停。在您恢复之前，它不会收到消息。",
+                "noReason": "提供商未说明原因。",
+                "status": {
+                    "delivered": "已送达",
+                    "failed": "失败",
+                    "waiting": "等待中"
+                }
             },
             "fields": {
                 "webhookUrl": "Webhook URL",
