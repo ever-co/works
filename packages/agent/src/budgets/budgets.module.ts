@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { DatabaseModule } from '@src/database/database.module';
 import { BudgetService } from './budget.service';
 import { BudgetGuardService } from './budget-guard.service';
+import { AccountBudgetGuardService } from './account-budget-guard.service';
 
 /**
  * EW-602 — Wires the per-Work budget enforcement layer.
@@ -13,7 +14,7 @@ import { BudgetGuardService } from './budget-guard.service';
  */
 @Module({
     imports: [DatabaseModule],
-    providers: [BudgetService, BudgetGuardService],
-    exports: [BudgetService, BudgetGuardService],
+    providers: [BudgetService, BudgetGuardService, AccountBudgetGuardService],
+    exports: [BudgetService, BudgetGuardService, AccountBudgetGuardService],
 })
 export class BudgetsModule {}
