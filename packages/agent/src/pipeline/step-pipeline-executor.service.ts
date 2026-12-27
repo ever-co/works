@@ -171,7 +171,13 @@ export class StepPipelineExecutorService {
         work: WorkReference,
         request: GenerationRequest,
     ): Promise<KbContextBundleData | undefined> {
-        if (!this.knowledgeBaseService || !work.id) return undefined;
+        if (!work.id) return undefined;
+        if (!this.knowledgeBaseService) {
+            this.logger.warn(
+                `No KnowledgeBaseService in this process for work=${work.id}. Continuing without kbContext.`,
+            );
+            return undefined;
+        }
         try {
             return await this.knowledgeBaseService.resolveContext(work.id, {
                 query: request.prompt,

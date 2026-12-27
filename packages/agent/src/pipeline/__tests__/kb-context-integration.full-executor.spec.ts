@@ -256,6 +256,18 @@ describe('KB context end-to-end integration — full-executor path (row 33b)', (
         expect(captured.execContexts[0].kbContext).toBeUndefined();
     });
 
+    it('says once that a run goes without the Knowledge Base when the service is missing', async () => {
+        const harness = await buildHarness(undefined);
+        const { plugin } = makeCapturingPlugin();
+
+        await harness.service.execute(plugin, WORK, REQUEST, EXISTING);
+
+        expect(Logger.prototype.warn).toHaveBeenCalledTimes(1);
+        expect(Logger.prototype.warn).toHaveBeenCalledWith(
+            `No KnowledgeBaseService in this process for work=${WORK.id}. Continuing without kbContext.`,
+        );
+    });
+
     it('degrades gracefully when resolveContext throws — kbContext stays undefined, plugin still executes', async () => {
         const resolveContext = jest.fn().mockRejectedValue(new Error('kb backend down'));
         const harness = await buildHarness(resolveContext);
