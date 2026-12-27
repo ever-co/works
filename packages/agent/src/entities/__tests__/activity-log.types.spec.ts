@@ -53,6 +53,7 @@ describe('activity-log.types', () => {
             ['SCHEDULE_PAUSED', 'schedule_paused'],
             ['SCHEDULE_RESUMED', 'schedule_resumed'],
             ['SCHEDULE_SKIPPED', 'schedule_skipped'],
+            ['SCHEDULE_AUTO_PAUSED', 'schedule_auto_paused'],
             // Import / Export
             ['IMPORT', 'import'],
             ['EXPORT', 'export'],
@@ -532,7 +533,10 @@ describe('activity-log.types', () => {
             // +1 relay_token_issued (AI-relay credential, slice a — a person's session was
             //    exchanged for a short-lived relay token), with its `feed-kind.ts` row in the
             //    same change -> 226. Nothing existing moves.
-            expect(literals).toHaveLength(226);
+            // +1 schedule_auto_paused (Failing schedules — the platform paused a recurring Task
+            //    after five failures in a row), with its `feed-kind.ts` row in the same change
+            //    -> 227. Nothing existing moves.
+            expect(literals).toHaveLength(227);
         });
 
         it('every literal fits the varchar(50) action_type column', () => {
