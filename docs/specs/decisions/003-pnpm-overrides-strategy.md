@@ -290,10 +290,9 @@ with our own `tar` 8. Two overrides move the copies nobody calls any more: `paco
   downloaded tools with it, and both calls give the same result with `tar` 8. `@electron/rebuild>node-gyp` moves the copy
   below `@electron/rebuild`, which never runs because both desktop apps set `npmRebuild: false`. Check both overrides
   when `electron-builder` 27 is released: it asks for `tar` 8 itself.
-- **`tar` 7 is left in one build tool only:** `trigger.dev` 4.9.3 (newer 4.9 releases are on `tar` 8).
-  `pnpm audit --prod` does not report it, Dependabot does. The override `tar@<7.5.24` stays for it.
 
-**Re-check trigger:** drop both overrides when `pacote` releases a version on `tar` 8.
+**Re-check trigger:** drop `pacote>tar` and `node-gyp@>=13.0.0 <13.2.0` when `pacote` releases a version on
+`tar` 8.
 
 **On `GHSA-2756-j7rr-9464` (`unzipper`, added 2026-12-08).** Published 2026-12-07, high. `unzipper`'s `Extract`
 accepts an entry when its resolved path starts with the target directory as a string, so an entry
