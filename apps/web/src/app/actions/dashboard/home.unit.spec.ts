@@ -3,6 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const summary = vi.fn();
 const createTask = vi.fn();
 const getAuth = vi.fn();
+const reply = vi.fn();
+const getInboxItem = vi.fn();
+const revalidatePath = vi.fn();
 const redirectMock = vi.fn((path: string) => {
     throw new Error(`NEXT_REDIRECT:${path}`);
 });
@@ -19,7 +22,19 @@ const { FakeApiResponseError } = vi.hoisted(() => {
     return { FakeApiResponseError };
 });
 
-vi.mock('next/navigation', () => ({ redirect: (path: string) => redirectMock(path) }));
+vi.mock('next/navigation', () => ({
+    redirect: (path: string) => redirectMock(path),
+    unstable_rethrow: (error: unknown) => {
+        if (error instanceof Error && error.message.startsWith('NEXT_REDIRECT')) throw error;
+    },
+}));
+vi.mock('next/cache', () => ({ revalidatePath: (...args: unknown[]) => revalidatePath(...args) }));
+vi.mock('@/app/actions/dashboard/inbox', () => ({
+    replyToInboxItemAction: (...args: unknown[]) => reply(...args),
+}));
+vi.mock('@/lib/api/inbox', () => ({
+    inboxAPI: { get: (...args: unknown[]) => getInboxItem(...args) },
+}));
 vi.mock('@/lib/auth', () => ({ getAuthFromCookie: () => getAuth() }));
 vi.mock('@/lib/api/server-api', () => ({ ApiResponseError: FakeApiResponseError }));
 vi.mock('@/lib/api/home', () => ({
@@ -29,7 +44,12 @@ vi.mock('@/app/actions/tasks', () => ({
     createTaskAction: (...args: unknown[]) => createTask(...args),
 }));
 
-import { createHomeTaskAction, getHomeSummaryAction, refreshHomeBlockAction } from './home';
+import {
+    answerHomeDecisionAction,
+    createHomeTaskAction,
+    getHomeSummaryAction,
+    refreshHomeBlockAction,
+} from './home';
 
 /**
  * Home (AW-19) — the server actions behind the morning read and the composer.
@@ -39,6 +59,9 @@ describe('home server actions', () => {
         summary.mockReset();
         createTask.mockReset();
         getAuth.mockReset();
+        reply.mockReset();
+        getInboxItem.mockReset();
+        revalidatePath.mockReset();
         redirectMock.mockClear();
         getAuth.mockResolvedValue({ id: 'user-1', username: 'dana' });
         vi.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -174,6 +197,43 @@ describe('home server actions', () => {
                 ok: false,
                 reason: 'failed',
             });
+        });
+    });
+
+    describe('answerHomeDecisionAction', () => {
+        it('sends the chosen option and hands back what became of it', async () => {
+            reply.mockResolvedValue({ item: { id: 'i1' }, routed: 'resumed', restart: 'queued' });
+
+            await expect(answerHomeDecisionAction('i1', 'yes')).resolves.toEqual({
+                ok: true,
+                routed: 'resumed',
+                restart: 'queued',
+            });
+            expect(reply).toHaveBeenCalledWith('i1', { optionId: 'yes' });
+        });
+
+        it('says "already decided" when somebody answered it in the meantime', async () => {
+            reply.mockRejectedValue(new FakeApiResponseError('already answered', 409));
+            getInboxItem.mockResolvedValue({ id: 'i1', status: 'answered' });
+
+            await expect(answerHomeDecisionAction('i1', 'yes')).resolves.toEqual({
+                ok: true,
+                routed: 'already-decided',
+            });
+            expect(revalidatePath).toHaveBeenCalled();
+        });
+
+        it('keeps a conflict on a decision that is still open a failure', async () => {
+            reply.mockRejectedValue(new FakeApiResponseError('run is busy', 409));
+            getInboxItem.mockResolvedValue({ id: 'i1', status: 'open' });
+
+            await expect(answerHomeDecisionAction('i1', 'yes')).resolves.toEqual({ ok: false });
+        });
+
+        it('sends a person without a session to sign in', async () => {
+            reply.mockRejectedValue(new Error('NEXT_REDIRECT:/login'));
+
+            await expect(answerHomeDecisionAction('i1', 'yes')).rejects.toThrow('NEXT_REDIRECT');
         });
     });
 });
