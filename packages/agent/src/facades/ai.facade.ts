@@ -981,6 +981,19 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                     startedAt,
                     routingHints.reasoningEffort,
                 );
+                const stated = statedCostCents(streamedUsage);
+                const costUnknown = streamedUsage?.costUnknown === true;
+                const cost =
+                    stated !== undefined || everAiFailed?.credits !== undefined
+                        ? null
+                        : costUnknown
+                          ? null
+                          : await this.calculateCost(
+                                plugin,
+                                streamedModel,
+                                streamedUsage,
+                                settings,
+                            );
                 this.pluginUsageService
                     ?.record({
                         workId: facadeOptions.workId,
@@ -996,8 +1009,10 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                         capability: PluginUsageCapability.AI,
                         units: chunkCount,
                         // A cost the provider stated for the stream (Ever AI: the credits
-                        // Ever Platform debited, also for a call that failed); otherwise none is known.
-                        costCents: statedCostCents(streamedUsage) ?? everAiFailed?.credits ?? 0,
+                        // Ever Platform debited, also for a call that failed); otherwise estimate
+                        // from the streamed token usage unless the provider marked costUnknown.
+                        costCents:
+                            stated ?? everAiFailed?.credits ?? (cost != null ? cost * 100 : 0),
                         ...(everAiFailed ? { outcome: UsageOutcome.FAILED } : {}),
                         modelId: streamedModel,
                         metadata: {
@@ -1017,6 +1032,9 @@ export class AiFacadeService extends BaseFacadeService implements IAiFacade {
                                 ? {
                                       promptTokens: streamedUsage.promptTokens,
                                       completionTokens: streamedUsage.completionTokens,
+                                      ...(costUnknown && !everAiFailed
+                                          ? { costUnknown: true }
+                                          : {}),
                                   }
                                 : {}),
                             // AW-16 — the Model Account whose credentials served the call.
