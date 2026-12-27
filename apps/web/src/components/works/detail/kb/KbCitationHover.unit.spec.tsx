@@ -141,7 +141,7 @@ describe('KbCitationHover', () => {
             'The voice is friendly',
         );
         const link = screen.getByTestId('kb-citation-popover-link') as HTMLAnchorElement;
-        expect(link.getAttribute('href')).toBe('/works/work-1/kb/brand/voice');
+        expect(link.getAttribute('href')).toBe('/works/work-1/kb/brand/voice.md');
     });
 
     it('shows missing state when the proxy returns `{ document: null }`', async () => {
@@ -170,7 +170,34 @@ describe('KbCitationHover', () => {
                 'error',
             );
         });
-        expect(screen.getByTestId('kb-citation-popover-error').textContent).toContain('HTTP 500');
+        expect(screen.getByTestId('kb-citation-popover-error').textContent).toBe(
+            'errorWithoutReason',
+        );
+    });
+
+    it('shows no browser text when the connection was lost', async () => {
+        fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+
+        render(<KbCitationHover workId={WORK_ID} cls="brand" slug="voice" debounceMs={0} />);
+        fireEvent.pointerEnter(screen.getByTestId('kb-citation-hover'));
+
+        const shown = await screen.findByTestId('kb-citation-popover-error');
+        expect(shown.textContent).toBe('errorWithoutReason');
+    });
+
+    it('asks again on the next hover after a refused answer', async () => {
+        fetchMock.mockResolvedValueOnce(jsonResponse({ message: 'boom' }, 502));
+        fetchMock.mockResolvedValueOnce(jsonResponse({ document: makeDoc() }));
+        render(<KbCitationHover workId={WORK_ID} cls="brand" slug="voice" debounceMs={0} />);
+        const citation = screen.getByTestId('kb-citation-hover');
+        fireEvent.pointerEnter(citation);
+        await screen.findByTestId('kb-citation-popover-error');
+
+        fireEvent.pointerLeave(citation);
+        fireEvent.pointerEnter(citation);
+
+        await screen.findByTestId('kb-citation-popover-title');
+        expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
     it('builds the proxy URL with multi-segment slug', async () => {

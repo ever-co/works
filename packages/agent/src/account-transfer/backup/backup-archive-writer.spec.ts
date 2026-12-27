@@ -578,6 +578,20 @@ describe('BackupArchiveWriter: a stopped archive reads nothing more', () => {
         expect(parts).toBeLessThan(PARTS);
     });
 
+    it('answers an abort that comes while the end of the archive is written', async () => {
+        const DIRECTORY_OF_THE_ZIP = Buffer.from([0x50, 0x4b, 0x01, 0x02]);
+        const writer = newWriter();
+        writer.stream.on('error', () => undefined);
+        writer.stream.on('data', (chunk: Buffer) => {
+            if (chunk.includes(DIRECTORY_OF_THE_ZIP)) {
+                writer.abort('no space left');
+            }
+        });
+        await writer.addTextEntry('README.md', 'hello');
+
+        await expect(writer.close()).rejects.toThrow('no space left');
+    });
+
     it('closes a file that is offered to a writer already stopped', async () => {
         const writer = newWriter();
         drain(writer.stream).catch(() => undefined);
@@ -590,5 +604,105 @@ describe('BackupArchiveWriter: a stopped archive reads nothing more', () => {
         await until(() => file.closed);
 
         expect(file.destroyed).toBe(true);
+    });
+});
+
+describe('BackupArchiveWriter: a file whose storage breaks', () => {
+    const PART = Buffer.alloc(20_000, 'a');
+
+    /** A file of ten parts whose storage stops answering after some of them. */
+    function breaksAfter(parts: number, stop: (file: Readable) => void): Readable {
+        let sent = 0;
+        return new Readable({
+            read() {
+                if (sent === parts) {
+                    stop(this);
+                    return;
+                }
+                sent += 1;
+                this.push(PART);
+            },
+        });
+    }
+
+    const withAnError = (file: Readable) => {
+        file.destroy(new Error('storage went away'));
+    };
+    const withoutAWord = (file: Readable) => {
+        file.destroy();
+    };
+
+    /** What a backup writes after the broken file, up to the finished archive. */
+    async function finish(writer: BackupArchiveWriter, zip: Promise<Buffer>): Promise<JSZip> {
+        await writer.addFileEntry('files/f2/whole.pdf', Readable.from([Buffer.from('pdf')]), 3);
+        await writer.addJsonlEntry('data/works/works.jsonl', rowsOf({ id: 'w1' }));
+        await writer.addChecksums();
+        await writer.close();
+        return JSZip.loadAsync(await zip);
+    }
+
+    const REST = ['files/f2/whole.pdf', 'data/works/works.jsonl', BACKUP_CHECKSUMS_ENTRY];
+
+    it.each([
+        ['with an error', withAnError],
+        ['without a word', withoutAWord],
+    ])('leaves a file out that breaks before its first byte, %s', async (_how, stop) => {
+        const writer = newWriter();
+        const zip = drain(writer.stream);
+
+        await expect(
+            writer.addFileEntry('files/f1/film.mp4', breaksAfter(0, stop), 200_000),
+        ).rejects.toThrow();
+        const archive = await finish(writer, zip);
+
+        expect(Object.keys(archive.files)).toEqual(REST);
+        expect(writer.attachmentBytes).toBe(3);
+    });
+
+    it.each([
+        ['with an error', withAnError],
+        ['without a word', withoutAWord],
+    ])('ends a file that breaks half way and says so, %s', async (_how, stop) => {
+        const writer = newWriter();
+        const zip = drain(writer.stream);
+
+        const entry = await writer.addFileEntry('files/f1/film.mp4', breaksAfter(4, stop), 200_000);
+        const archive = await finish(writer, zip);
+
+        expect(entry.error).toBeDefined();
+        expect(entry.bytes).toBe(4 * PART.length);
+        const beginning = await archive.file('files/f1/film.mp4')!.async('nodebuffer');
+        expect(beginning).toHaveLength(entry.bytes);
+        expect(createHash('sha256').update(beginning).digest('hex')).toBe(entry.sha256);
+        expect(Object.keys(archive.files)).toEqual(['files/f1/film.mp4', ...REST]);
+    });
+
+    it('does not report an error for a whole file', async () => {
+        const writer = newWriter();
+        drain(writer.stream).catch(() => undefined);
+
+        const entry = await writer.addFileEntry('files/f1/a.pdf', Readable.from([PART]), 20_000);
+
+        expect(entry).not.toHaveProperty('error');
+    });
+
+    it('answers an abort at once while the storage has not sent anything yet', async () => {
+        const writer = newWriter();
+        drain(writer.stream).catch(() => undefined);
+        let asked = false;
+        const silent = new Readable({
+            read() {
+                asked = true;
+            },
+        });
+
+        const adding = writer.addFileEntry('files/f1/film.mp4', silent, 200_000);
+        const rejected = expect(adding).rejects.toThrow('cancelled by the owner');
+        await until(() => asked);
+        writer.abort('cancelled by the owner');
+        await rejected;
+        await until(() => silent.closed);
+
+        expect(silent.destroyed).toBe(true);
     });
 });

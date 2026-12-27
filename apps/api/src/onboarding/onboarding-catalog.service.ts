@@ -175,7 +175,7 @@ export class OnboardingCatalogService {
                 choice: 'ever-works',
                 title: 'Ever Works',
                 description: everWorksDeployEnabled
-                    ? `Deploy to the Ever Works tenant cluster (up to ${config.everWorks.deploy.getMaxWorksPerUser()} active works per account).`
+                    ? `Deploy to the Ever Works tenant cluster (up to ${config.everWorks.deploy.getMaxWorksPerUser()} active Works per account).`
                     : 'Coming soon — managed deploys on the Ever Works tenant cluster.',
                 default: true,
                 available: everWorksDeployEnabled,

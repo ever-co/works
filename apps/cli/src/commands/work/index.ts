@@ -30,18 +30,18 @@ export const workCommand = new Command('work')
     .addCommand(registerCommand)
     .action(() => {
         console.log('Available work commands:');
-        console.log('  create              - Create a new work');
-        console.log('  list                - List all works');
-        console.log('  generate            - Generate data and create a repository for a work');
-        console.log('  update              - Update a work and its repository');
-        console.log('  submit-item         - Submit an item to a work');
-        console.log('  remove-item         - Remove an item from a work');
-        console.log('  regenerate-markdown - Regenerate readme markdown file for a work');
-        console.log('  update-website      - Update the website repository for a work');
-        console.log('  deploy              - Deploy the website for a work');
-        console.log('  delete              - Delete a work');
-        console.log('  status              - Check the status of a work');
-        console.log('  plugins             - Manage plugins for a work');
+        console.log('  create              - Create a new Work');
+        console.log('  list                - List all Works');
+        console.log('  generate            - Generate data and create a repository for a Work');
+        console.log('  update              - Update a Work and its repository');
+        console.log('  submit-item         - Submit an item to a Work');
+        console.log('  remove-item         - Remove an item from a Work');
+        console.log('  regenerate-markdown - Regenerate readme markdown file for a Work');
+        console.log('  update-website      - Update the website repository for a Work');
+        console.log('  deploy              - Deploy the website for a Work');
+        console.log('  delete              - Delete a Work');
+        console.log('  status              - Check the status of a Work');
+        console.log('  plugins             - Manage plugins for a Work');
         console.log(
             '  register            - Zero-friction registration from a .works/works.yml repo',
         );

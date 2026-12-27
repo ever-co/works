@@ -601,12 +601,17 @@ export class PipedriveConnectorPlugin implements IConnectorPlugin, IEventSourceP
 			typeof input.settings?.companyDomain === 'string' ? input.settings.companyDomain.trim() : undefined;
 		const client = this.createClient(apiToken);
 
-		const page = await client.getRecents({
-			since_timestamp: isoToPipedriveTime(since),
-			items: meta.recentsItem,
-			limit: PIPEDRIVE_PULL_PAGE_SIZE,
-			...(typeof start === 'number' ? { start } : {})
-		});
+		let page: PipedriveRecentsResponse;
+		try {
+			page = await client.getRecents({
+				since_timestamp: isoToPipedriveTime(since),
+				items: meta.recentsItem,
+				limit: PIPEDRIVE_PULL_PAGE_SIZE,
+				...(typeof start === 'number' ? { start } : {})
+			});
+		} catch (err) {
+			throw new Error(`Pipedrive getRecents failed: ${pipedriveErrorMessage(err)}`);
+		}
 
 		const events: IngestedEventEnvelope[] = [];
 		for (const item of page.data ?? []) {

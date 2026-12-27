@@ -46,6 +46,9 @@ export interface BackupArchiveEntry {
      * is captured here and the zip entry is closed cleanly with whatever
      * rows arrived — the manifest then marks that domain `failed` with the
      * error code, and its record count still equals the file's line count.
+     *
+     * An uploaded file whose storage broke part way through carries it too:
+     * the entry then holds only the beginning of the file.
      */
     readonly error?: unknown;
 }
@@ -315,23 +318,46 @@ export class BackupArchiveWriter {
      * An uploaded file's actual bytes. The caller has already asked
      * {@link canAcceptFile}; this charges the attachment budget as the bytes
      * go past, so a source that lied about its size still cannot overrun it.
+     *
+     * A source that breaks costs its own file, never the archive. Before the
+     * first byte this rejects and the archive has no such entry. After it the
+     * bytes already in the zip cannot be taken back, so the entry ends there
+     * and carries the `error`: the caller has to say it is not the whole file.
      */
     addFileEntry(name: string, source: Readable, sizeBytes: number): Promise<BackupArchiveEntry> {
+        // An error nobody listens to ends the process, and this one can come
+        // before the file's turn. The read below still reports it.
+        source.on('error', () => undefined);
+
         const adding = this.enqueue(name, async () => {
             const hash = createHash('sha256');
             let bytes = 0;
+            let failure: unknown;
 
-            const metered = new PassThrough();
-            source.on('error', (error) => metered.destroy(error));
-            source.on('data', (chunk: Buffer) => {
-                hash.update(chunk);
-                bytes += chunk.length;
-            });
-            source.pipe(metered);
+            const chunks: AsyncIterator<Buffer> = source[Symbol.asyncIterator]();
+            const first = await this.unlessAborted(chunks.next());
 
-            await this.appendAndDrain(metered, name);
+            const content = (async function* read() {
+                try {
+                    for (let next = first; !next.done; next = await chunks.next()) {
+                        hash.update(next.value);
+                        bytes += next.value.length;
+                        yield next.value;
+                    }
+                } catch (error) {
+                    failure = error;
+                }
+            })();
+
+            await this.appendAndDrain(Readable.from(content), name);
             this.attachmentBytesUsed += bytes || sizeBytes;
-            return { name, records: 0, sha256: hash.digest('hex'), bytes };
+            return {
+                name,
+                records: 0,
+                sha256: hash.digest('hex'),
+                bytes,
+                ...(failure === undefined ? {} : { error: failure }),
+            };
         });
         // Nobody takes the rest of a file that did not make it into the
         // archive, so its storage must not go on sending it.
@@ -359,7 +385,8 @@ export class BackupArchiveWriter {
         }
         await this.queue;
         this.closed = true;
-        await this.archive.finalize();
+        // `finalize()` never settles once the archive is stopped.
+        await this.unlessAborted(this.archive.finalize());
         await this.finished;
         if (this.aborted) {
             throw this.aborted;
@@ -413,6 +440,14 @@ export class BackupArchiveWriter {
         this.queue = next.catch(() => undefined);
         void this.queue;
         return next;
+    }
+
+    /** Wait for something outside the archive, but no longer than the archive lives. */
+    private unlessAborted<T>(waiting: Promise<T>): Promise<T> {
+        return new Promise<T>((resolve, reject) => {
+            this.pending.add(reject);
+            waiting.then(resolve, reject).finally(() => this.pending.delete(reject));
+        });
     }
 
     /**

@@ -871,7 +871,16 @@ export class AuthService {
         return demoProfile ? demoProfile.getDemoProfile(user) : null;
     }
 
-    async updateUserProfile(userId: string, updateData: UpdateProfileDto) {
+    /**
+     * `isCallerGone` answers whether the client has closed the connection. It matters for the
+     * language only: the web stops waiting for a slow save and then sends the next choice, so
+     * a language nobody waits for any more could replace a newer one.
+     */
+    async updateUserProfile(
+        userId: string,
+        updateData: UpdateProfileDto,
+        isCallerGone: () => boolean = () => false,
+    ) {
         const user = await this.userRepository.findById(userId);
         if (!user) {
             throw new BadRequestException('User not found');
@@ -921,6 +930,10 @@ export class AuthService {
         // The DTO's @IsIn already limited it to a language the e-mails are written in.
         if (typeof updateData.locale === 'string') updateFields.locale = updateData.locale;
 
+        // Asked last, with nothing to wait for between the answer and the write.
+        if (isCallerGone()) {
+            delete updateFields.locale;
+        }
         await this.userRepository.update(userId, updateFields);
 
         // Return updated profile

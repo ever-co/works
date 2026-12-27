@@ -567,6 +567,10 @@ describe('agent/dto submodule', () => {
             await expectValid(plainToInstance(UpdateCategoryDto, {}));
         });
 
+        it('UpdateCategoryDto: accepts null as "no priority"', async () => {
+            await expectValid(plainToInstance(UpdateCategoryDto, { priority: null }));
+        });
+
         it('CreateCollectionDto: same schema as CreateCategoryDto (smoke check)', async () => {
             await expectValid(plainToInstance(CreateCollectionDto, { name: 'Best of 2026' }));
             const dto = plainToInstance(CreateCollectionDto, { name: 'a'.repeat(150) });
@@ -575,6 +579,10 @@ describe('agent/dto submodule', () => {
 
         it('UpdateCollectionDto: accepts an empty payload', async () => {
             await expectValid(plainToInstance(UpdateCollectionDto, {}));
+        });
+
+        it('UpdateCollectionDto: accepts null as "no priority"', async () => {
+            await expectValid(plainToInstance(UpdateCollectionDto, { priority: null }));
         });
 
         it('CreateTagDto: Transform truncates name to 50 chars (tighter cap than category/collection)', () => {

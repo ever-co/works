@@ -88,7 +88,13 @@ export type BackupDomainStatus = 'complete' | 'trimmed' | 'partial' | 'failed' |
  */
 export type BackupRestorability = 'restorable' | 'record-only' | 'partly-restorable';
 
-/** Why an uploaded file's bytes are described but not included. */
+/**
+ * Why an uploaded file's bytes are described but not included.
+ *
+ * An `unreadable` file may still have an entry under `files/` with its
+ * beginning, so a reader has to look here before it takes an entry for a
+ * whole file.
+ */
 export type BackupOmissionReason = 'size_limit' | 'file_missing' | 'unreadable';
 
 /**

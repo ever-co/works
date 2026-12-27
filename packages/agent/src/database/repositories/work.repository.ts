@@ -19,7 +19,9 @@ import { User } from '../../entities/user.entity';
 import { WorkProposal } from '../../entities/work-proposal.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { config } from '../../config';
+import { GenerateStatusType, type StateBeforeStart } from '../../entities/types';
 import { redactGenerationText } from '../../utils/error-text-redaction';
+import { GENERATION_START_LEASE_MS, stateBeforeStart } from '../../works/generation-start';
 import { hasRepositoryRole } from '../../works/repository-work-guard';
 
 /**
@@ -1337,6 +1339,90 @@ export class WorkRepository {
         });
     }
 
+    /**
+     * Marks the work as generating, for one caller only. The UPDATE checks that no start happened or
+     * went on since the caller read `work`, so of two starts at the same moment one gets null.
+     */
+    async claimGenerationStart(work: Work): Promise<Date | null> {
+        const startedAt = new Date();
+        const result = await this.repository.update(
+            {
+                id: work.id,
+                generationStartedAt: work.generationStartedAt ?? IsNull(),
+                generationProgressedAt: work.generationProgressedAt ?? IsNull(),
+            },
+            {
+                generateStatus: {
+                    status: GenerateStatusType.GENERATING,
+                    preparing: stateBeforeStart(work),
+                },
+                generationStartedAt: startedAt,
+                generationProgressedAt: startedAt,
+                generationFinishedAt: null,
+            },
+        );
+        return (result.affected ?? 0) > 0 ? startedAt : null;
+    }
+
+    /** Says that the claimed start is still preparing. See `GENERATION_START_LEASE_MS`. */
+    async renewGenerationStart(id: string, startedAt: Date): Promise<void> {
+        await this.repository.update(
+            { id, generationStartedAt: startedAt, generationFinishedAt: IsNull() },
+            { generationProgressedAt: new Date() },
+        );
+    }
+
+    /**
+     * Ends the preparation of a claimed start: from here on it is a run. False once somebody
+     * cancelled the start, or another start took it over.
+     */
+    async confirmGenerationStart(id: string, startedAt: Date): Promise<boolean> {
+        const result = await this.repository.update(
+            { id, generationStartedAt: startedAt, generationFinishedAt: IsNull() },
+            {
+                generateStatus: { status: GenerateStatusType.GENERATING },
+                generationProgressedAt: new Date(),
+            },
+        );
+        return (result.affected ?? 0) > 0;
+    }
+
+    /** Puts back what `work` said before the claim, unless the claimed start has ended meanwhile. */
+    async releaseGenerationStart(work: Work, startedAt: Date): Promise<void> {
+        await this.repository.update(
+            { id: work.id, generationStartedAt: startedAt, generationFinishedAt: IsNull() },
+            this.columnsOf(stateBeforeStart(work)),
+        );
+    }
+
+    /** Undoes a start whose server stopped, unless another start took it over since `work` was read. */
+    async undoLostGenerationStart(work: Work): Promise<void> {
+        await this.repository.update(
+            {
+                id: work.id,
+                generationStartedAt: work.generationStartedAt,
+                generationProgressedAt: work.generationProgressedAt,
+                generationFinishedAt: IsNull(),
+            },
+            this.columnsOf(stateBeforeStart(work)),
+        );
+    }
+
+    private columnsOf(state: StateBeforeStart) {
+        const toDate = (time: number | null) => {
+            if (time === null) {
+                return null;
+            }
+            return new Date(time);
+        };
+        return {
+            generateStatus: state.generateStatus,
+            generationStartedAt: toDate(state.startedAt),
+            generationProgressedAt: toDate(state.progressedAt),
+            generationFinishedAt: toDate(state.finishedAt),
+        };
+    }
+
     async recordGenerationFinishTime(id: string, finishedAt: Date): Promise<void> {
         await this.repository.update(id, {
             generationFinishedAt: finishedAt,
@@ -1354,6 +1440,24 @@ export class WorkRepository {
             .getMany();
 
         return stalledWorks;
+    }
+
+    /** Starts whose server stopped while it prepared the run. */
+    async getLostGenerationStarts(): Promise<Work[]> {
+        return this.repository
+            .createQueryBuilder('work')
+            .select([
+                'work.id',
+                'work.generateStatus',
+                'work.generationStartedAt',
+                'work.generationProgressedAt',
+            ])
+            .where('work.generationProgressedAt < :silentSince', {
+                silentSince: Date.now() - GENERATION_START_LEASE_MS,
+            })
+            .andWhere('work.generationFinishedAt IS NULL')
+            .andWhere('work.generateStatus LIKE :preparing', { preparing: '%"preparing":{%' })
+            .getMany();
     }
 
     /**

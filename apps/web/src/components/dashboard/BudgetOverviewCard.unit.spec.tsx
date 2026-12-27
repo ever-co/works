@@ -102,6 +102,48 @@ describe('BudgetOverviewCard', () => {
         expect(bar?.getAttribute('style')).toContain('width: 100%');
     });
 
+    // The card stopped at 150%, and the summary's rounding turned $99.60 of $100 into 100%.
+    it('says how far past the cap the spending went', () => {
+        render(
+            <BudgetOverviewCard
+                totalSpendCents={25_000}
+                currency="usd"
+                periodLabel="May 2026"
+                globalBudget={{
+                    id: 'b1',
+                    monthlyCapCents: 10_000,
+                    allowOverage: true,
+                    currency: 'usd',
+                    percentUsed: 250,
+                }}
+            />,
+        );
+        const label = screen.getByText(/overviewProgressLabel/);
+        expect(label.textContent).toContain('"percent":250');
+    });
+
+    it('never says the whole cap while the spending is below it, nor paints it as reached', () => {
+        const { container } = render(
+            <BudgetOverviewCard
+                totalSpendCents={9_960}
+                currency="usd"
+                periodLabel="May 2026"
+                globalBudget={{
+                    id: 'b1',
+                    monthlyCapCents: 10_000,
+                    allowOverage: false,
+                    currency: 'usd',
+                    percentUsed: 100,
+                }}
+            />,
+        );
+        const label = screen.getByText(/overviewProgressLabel/);
+        expect(label.textContent).toContain('"percent":99');
+        const bar = container.querySelector('[style*="width"]');
+        expect(bar).toBeTruthy();
+        expect(bar?.className).not.toContain('bg-red-500');
+    });
+
     it('falls back to percent=0 when monthlyCapCents is 0 (no division by zero)', () => {
         render(
             <BudgetOverviewCard

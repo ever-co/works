@@ -7,7 +7,7 @@ import { handleCliError } from './error';
 
 @SubCommand({
     name: 'list',
-    description: 'List all works',
+    description: 'List all Works',
 })
 export class ListSubCommand extends CommandRunner {
     constructor(
@@ -41,9 +41,9 @@ export class ListSubCommand extends CommandRunner {
             });
 
             if (works.length === 0) {
-                console.log(chalk.yellow('\n⚠ No works found.'));
+                console.log(chalk.yellow('\n⚠ No Works found.'));
                 console.log(
-                    chalk.gray('Create your first work with: ') + chalk.cyan('work create'),
+                    chalk.gray('Create your first Work with: ') + chalk.cyan('work create'),
                 );
                 return;
             }
@@ -83,7 +83,7 @@ export class ListSubCommand extends CommandRunner {
             const ownedCount = works.filter((d) => d.userId === user.id).length;
             const sharedCount = works.length - ownedCount;
 
-            console.log(chalk.gray(`\nTotal: ${works.length} works`));
+            console.log(chalk.gray(`\nTotal: ${works.length} Works`));
             if (sharedCount > 0) {
                 console.log(
                     chalk.gray(`  • ${ownedCount} owned, `) +
@@ -93,10 +93,10 @@ export class ListSubCommand extends CommandRunner {
             console.log(
                 chalk.gray('\nUse ') +
                     chalk.cyan('work create') +
-                    chalk.gray(' to create a new work.'),
+                    chalk.gray(' to create a new Work.'),
             );
         } catch (error) {
-            handleCliError(error, 'Failed to list works');
+            handleCliError(error, 'Failed to list Works');
             process.exit(1);
         }
     }

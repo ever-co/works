@@ -14,6 +14,7 @@ import {
 } from '@ever-works/contracts';
 import { listNodeCheckoutsAction } from '@/app/actions/fleet-checkouts';
 import { Button } from '@/components/ui/button';
+import { NumberInput } from '@/components/ui/number-input';
 import { typedTextDirection } from '../typed-text-direction';
 import { schedulesClient } from './schedules.client';
 import {
@@ -473,17 +474,17 @@ export function NewNodeScheduleDialog({
                             </select>
                             {draft.form === 'every' ? (
                                 <label className="inline-flex items-center gap-1">
-                                    <input
-                                        type="number"
-                                        min={1}
-                                        max={59}
-                                        className="w-16 rounded border border-border bg-transparent px-2 py-1 dark:border-border-dark"
-                                        value={draft.minutes}
-                                        onChange={(event) =>
-                                            patch({ minutes: Number(event.target.value) })
-                                        }
-                                        data-testid="fleet-schedule-minutes"
-                                    />
+                                    <span className="block w-16">
+                                        <NumberInput
+                                            min={1}
+                                            max={59}
+                                            isWhole
+                                            className="rounded border-border bg-transparent px-2 py-1 pe-8 rtl:pr-2 dark:border-border-dark dark:bg-transparent"
+                                            value={draft.minutes}
+                                            onChange={(minutes) => patch({ minutes })}
+                                            data-testid="fleet-schedule-minutes"
+                                        />
+                                    </span>
                                     {tc('minutes')}
                                 </label>
                             ) : null}

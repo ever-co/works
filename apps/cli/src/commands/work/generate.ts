@@ -12,7 +12,7 @@ import { WEB_URL } from '../../utils/constants';
 import { buildSelectedProviders, findUnconfiguredProviders } from '@ever-works/plugin';
 
 export const generateCommand = new Command('generate')
-    .description('Generate data and create a repository for a work')
+    .description('Generate data and create a repository for a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nGenerate Work Content\n'));
@@ -37,7 +37,7 @@ export const generateCommand = new Command('generate')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -56,7 +56,7 @@ export const generateCommand = new Command('generate')
 
                 console.log(
                     chalk.gray('To check the status, use ') +
-                        chalk.cyan('ever-works work status') +
+                        chalk.cyan('works work status') +
                         chalk.gray(' command.'),
                 );
                 return;
@@ -273,7 +273,7 @@ export const generateCommand = new Command('generate')
                 console.log('');
                 console.log(
                     chalk.gray('  • Use ') +
-                        chalk.cyan('ever-works work status') +
+                        chalk.cyan('works work status') +
                         chalk.gray(' to check the status of your generation'),
                 );
             } catch (error) {

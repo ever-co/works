@@ -1,6 +1,6 @@
 import React from 'react';
 import { NextIntlClientProvider } from 'next-intl';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { localeMessages, rawText } from '@/lib/__tests__/locale-messages';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
@@ -157,5 +157,48 @@ describe('an Organization that was created but could not be opened', () => {
             await screen.findByText(text('organizations.switcher.createdNotOpened')),
         ).toBeInTheDocument();
         expect(openDashboard).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['org-create-submit', '/api/organizations', submitCreate],
+        ['register-company-submit', '/api/organizations/register-company', submitRegister],
+    ] as const)('is not created again under the same name (%s)', async (button, path, submit) => {
+        answerPosts({
+            [path]: () => json(ORGANIZATION, 201),
+            [SCOPE_PATH]: () => json({}, 503),
+        });
+        submit();
+        await screen.findByText(text('organizations.switcher.createdNotOpened'));
+        await waitFor(() => expect(screen.getByTestId(button)).toBeDisabled());
+
+        fireEvent.change(screen.getByDisplayValue('Nordlicht'), {
+            target: { value: 'Nordlicht Süd' },
+        });
+
+        await waitFor(() => expect(screen.getByTestId(button)).toBeEnabled());
+    });
+});
+
+describe('the button that creates an Organization', () => {
+    it('sends one request, however often it is pressed while that one runs', async () => {
+        let finish = (_answer: Response) => {};
+        const running = new Promise<Response>((resolve) => {
+            finish = resolve;
+        });
+        const request = vi.spyOn(global, 'fetch').mockImplementation(async (_url, init) => {
+            if (init?.method === 'POST') return running;
+            return json([ORGANIZATION], 200);
+        });
+        const created = () => request.mock.calls.filter(([, init]) => init?.method === 'POST');
+        submitCreate();
+        const button = screen.getByTestId('org-create-submit');
+        await waitFor(() => expect(button).toBeDisabled());
+
+        fireEvent.click(button);
+        expect(created()).toHaveLength(1);
+
+        finish(json({ message: 'Dieser Name ist gesperrt.' }, 422));
+        expect(await screen.findByText('Dieser Name ist gesperrt.')).toBeInTheDocument();
+        await waitFor(() => expect(button).toBeEnabled());
     });
 });

@@ -22,7 +22,7 @@
 | `openPullRequest` | Open a PR against the scope's repo (escalation over commit)    | `permissions.canCommitToRepo` AND `canOpenPullRequests`      | 1 PR + 1 activity row                                        |
 | `createSubAgent`  | Create a new Agent within the parent's scope                   | `permissions.canCreateAgents` AND scope cascade rules        | 1 DB write + 1 Git commit (if Git-mode) + 1 activity row     |
 | `delegateToAgent` | Hand an objective to an ENABLED collaborator and await result  | `permissions.canAssignTasks` AND collaborator allow-list     | 1 child Task + 1 child AgentRun (child cost is the child's)  |
-| `getActivity`     | Read recent activity log rows for this Agent's scope           | (none — always allowed)                                      | 1 DB read; capped output                                     |
+| `getActivity`     | Read the last activity entries of the Agent's own Work         | (none — the person of the run must be able to view the Work) | 1 DB read; capped output                                     |
 | `getMissionState` | Read state summary of a Mission the Agent has access to        | (none — must be in Agent's scope)                            | 1 DB read                                                    |
 | `getKbDocument`   | Read a document of the Agent's own Work, or list them          | (none — the person of the run must be able to view the Work) | a few DB reads                                               |
 | `getSkillBody`    | Fetch the full body of a Skill (progressive disclosure)        | (none — must be in active set for this Agent)                | 1 DB or Git read                                             |
@@ -191,19 +191,22 @@ output: { agentId: string; slug: string };
 
 ```typescript
 input: {
-    since?: string;                          // ISO datetime; default last 24h
-    types?: string[];                        // filter by ActivityActionType; default all
+    since?: string;                          // ISO datetime; left out: the last entries, however old
     limit?: number;                          // 1..100; default 20
 }
 output: {
-    rows: { id: string; actionType: string; createdAt: string; summary: string; details?: object }[];
-    truncated: boolean;
+    message: string;
+    entries: { at: string; type: string; status: string; text: string }[];
 };
 ```
 
+The entries are the sentences of the Work's Activity tab, newest first: generations, imports, exports, deployments, changes of the Work and its items, settings, schedules, data syncs and documents of the Knowledge base. The details behind an entry are not returned.
+
+Entries that tell something about a person are left out, since an email address or a name may stand in them: invitations, registrations, sign-ins, conversations, the inbox, memories and accounts. Entries of Tasks are left out too, because a member may not see the Tasks of another member.
+
 **Side-effects**: none.
 
-**Permission gate**: none. Scoped by Agent's reach automatically — only rows whose `workId`/`missionId`/`ideaId` is in the Agent's scope are returned.
+**Permission gate**: only the Work the Agent belongs to, and only while the person the run belongs to may view that Work. This is checked on every call. In the same cases as `getKbDocument` it reads nothing and says why: an Agent without a Work, a Task that is not part of the Agent's Work, and a run on an App Work. A failed read is an error, so an empty list always means that nothing is recorded.
 
 ### 3.9 `getMissionState`
 

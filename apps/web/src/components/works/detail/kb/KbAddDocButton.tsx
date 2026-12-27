@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { Button } from '@/components/ui/button';
 import { createKbDocumentAction } from '@/app/actions/works/kb-document';
 import { KbAddDocModal, type KbAddDocResult } from './KbAddDocModal';
@@ -46,7 +47,9 @@ export function KbAddDocButton({ workId }: KbAddDocButtonProps) {
                     // Land the user inside the Tiptap editor for the new
                     // doc. `useRouter` from `@/i18n/navigation` preserves
                     // the active locale prefix.
-                    router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${outcome.data.path}`);
+                    router.push(
+                        `${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(outcome.data.path)}`,
+                    );
                 } else {
                     setError(outcome.error ?? t('errorFallback'));
                 }

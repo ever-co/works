@@ -23,6 +23,7 @@ const dataRepoCreateMock = DataRepository.create as jest.Mock;
 describe('AccountExportService', () => {
     function makeData(overrides: Record<string, jest.Mock> = {}) {
         return {
+            holdsNoWorkData: jest.fn().mockResolvedValue(false),
             getItems: jest.fn().mockResolvedValue([]),
             getCategories: jest.fn().mockResolvedValue([]),
             getTags: jest.fn().mockResolvedValue([]),
@@ -817,6 +818,59 @@ describe('AccountExportService', () => {
                 { section: 'comparisons', workSlug: 'best-tools', slug: 'a-vs-b' },
             ]);
             expect(result.notRead).toEqual(unread.lines);
+        });
+
+        it("gives a Work part it could not read its place in the caller's list", async () => {
+            const { service } = setupOneWork({
+                getTags: jest.fn().mockRejectedValue(new Error('connection lost')),
+            });
+            const unread = new ExportUnreadParts();
+
+            await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'works', slug: 'best-tools', field: 'tags' },
+            ]);
+        });
+
+        it('names no part of a Work whose data repository holds no Work data, and keeps the Work for the sync', async () => {
+            const { service } = setupOneWork({
+                holdsNoWorkData: jest.fn().mockResolvedValue(true),
+            });
+            const unread = new ExportUnreadParts();
+
+            const result = await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.lines).toEqual([]);
+            expect(unread.places).toEqual([]);
+            expect(unread.worksWithEmptyRepository).toEqual(['best-tools']);
+            expect(result.notRead).toBeUndefined();
+            expect(result.data.works[0].items).toEqual([]);
+        });
+
+        it('takes a checkout removed while it is read for content it could not read', async () => {
+            const holdsNoWorkData = jest.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
+            const { service } = setupOneWork({ holdsNoWorkData });
+            const unread = new ExportUnreadParts();
+
+            await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'works', slug: 'best-tools', field: 'content' },
+            ]);
+            expect(unread.worksWithEmptyRepository).toEqual([]);
+        });
+
+        it('gives the whole content of a Work whose repository could not be read one place', async () => {
+            const { service, mocks } = setupOneWork();
+            mocks.gitFacade.cloneOrPull.mockRejectedValue(new Error('clone failed'));
+            const unread = new ExportUnreadParts();
+
+            await service.exportAccountData('user-1', {}, unread);
+
+            expect(unread.places).toEqual([
+                { section: 'works', slug: 'best-tools', field: 'content' },
+            ]);
         });
 
         it('emits markdownTemplate ONLY when at least one of header/footer is truthy', async () => {

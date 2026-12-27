@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { sanitizeDocxHtml } from './sanitize-docx-html';
 
 interface KbDocxViewerCanvasProps {
@@ -62,7 +63,11 @@ export function KbDocxViewerCanvas({
             try {
                 const fetchFn = fetchImpl ?? fetch;
                 const res = await fetchFn(url, { credentials: 'same-origin' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                if (reqId !== requestRef.current) return;
+                if (!res.ok) {
+                    setStatus('failed');
+                    return;
+                }
                 const arrayBuffer = await res.arrayBuffer();
 
                 const convert =
@@ -75,7 +80,7 @@ export function KbDocxViewerCanvas({
                 setStatus('ready');
             } catch (e: unknown) {
                 if (reqId !== requestRef.current) return;
-                setError(e instanceof Error ? e.message : 'DOCX render failed');
+                setError(readableErrorMessage(e, ''));
                 setStatus('failed');
             }
         };
@@ -99,6 +104,9 @@ export function KbDocxViewerCanvas({
     }
 
     if (status === 'failed') {
+        let failedText = t('renderFailedWithoutReason');
+        if (error) failedText = t('renderFailed', { error });
+
         return (
             <div
                 data-testid="kb-docx-error"
@@ -108,7 +116,7 @@ export function KbDocxViewerCanvas({
                     'text-red-700 dark:text-red-300',
                 )}
             >
-                {t('renderFailed', { error: error ?? 'unknown error' })}{' '}
+                {failedText}{' '}
                 <a
                     href={url}
                     download={filename}

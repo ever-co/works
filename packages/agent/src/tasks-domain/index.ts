@@ -4,6 +4,7 @@
 // — this module owns the per-Task DB entities + repositories.
 export * from './tasks.module';
 export * from './tasks.service';
+export * from './task-input-files';
 // Recurring Tasks overlap limit — the open-instance rule, its bound and the skip/refusal text.
 export * from './recurrence-overlap';
 // Schedules on computers (FL-13 P2): how one fire of an Agent-session schedule is started.

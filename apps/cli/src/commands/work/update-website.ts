@@ -2,13 +2,14 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
 import inquirer from 'inquirer';
+import { workRepositoryNames } from '@ever-works/cli-shared';
 import { requireAuth } from '../auth';
 import { getApiService } from '../../services/api.service';
 import { WorkPromptService, canEdit } from './work-prompt.service';
 import { handleCliError } from '../../utils/error';
 
 export const updateWebsiteCommand = new Command('update-website')
-    .description('Update the website repository for a work')
+    .description('Update the website repository for a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nUpdate Website\n'));
@@ -32,7 +33,7 @@ export const updateWebsiteCommand = new Command('update-website')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -49,11 +50,10 @@ export const updateWebsiteCommand = new Command('update-website')
             console.log(chalk.gray('  • Sync content from the data repository'));
             console.log(chalk.gray('  • Prepare the website for deployment'));
 
-            const websiteRepo = `${work.slug}-website`;
-            console.log(
-                chalk.gray('\nTarget repository:'),
-                chalk.white(`${work.owner}/${websiteRepo}`),
-            );
+            const { website } = workRepositoryNames(work);
+            if (website) {
+                console.log(chalk.gray('\nTarget repository:'), chalk.white(website));
+            }
 
             const confirmed = await inquirer.prompt([
                 {

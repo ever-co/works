@@ -11,7 +11,7 @@ import { handleCliError } from './error';
 
 @SubCommand({
     name: 'deploy',
-    description: 'Deploy the website for a work',
+    description: 'Deploy the website for a Work',
 })
 export class DeploySubCommand extends CommandRunner {
     private readonly logger = new Logger(DeploySubCommand.name);
@@ -45,7 +45,7 @@ export class DeploySubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -106,7 +106,7 @@ export class DeploySubCommand extends CommandRunner {
 
                 console.log(chalk.yellow('\n⚠ Direct CLI deployment is not available.'));
                 console.log(chalk.cyan('\n--- Alternative Deployment Options ---'));
-                console.log(chalk.gray('1. Use the web dashboard to deploy your work'));
+                console.log(chalk.gray('1. Use the web dashboard to deploy your Work'));
                 console.log(chalk.gray('2. Push to your repository to trigger CI/CD deployment'));
 
                 const gitProvider = work.gitProvider || 'github';

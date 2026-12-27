@@ -1,7 +1,7 @@
 import { describe, it, expect, afterAll } from 'vitest';
 import * as nodeHttp from 'isomorphic-git/http/node';
 import { createServer, type Server } from 'node:http';
-import { AddressInfo } from 'node:net';
+import type { AddressInfo, Socket } from 'node:net';
 
 import { http } from '../git-operations.js';
 
@@ -18,6 +18,7 @@ import { http } from '../git-operations.js';
 
 const SERVER_DELAY_MS = 8_000;
 const TEST_TIMEOUT_MS = 30_000;
+const ANNOUNCED_KEEP_ALIVE_SECONDS = 5;
 
 // Every started server is tracked so afterAll can close ALL of them. Tracking a single handle would
 // leak the first server (each test starts its own), which can keep the vitest process alive in CI.
@@ -49,6 +50,41 @@ function startSlowServer(): Promise<SlowServer> {
 			resolve({ url: `http://127.0.0.1:${port}/slow`, state });
 		});
 	});
+}
+
+interface TwoReplyServer {
+	readonly url: string;
+	/** Every connection the client opened: one means the second request reused the first one's. */
+	readonly connections: Set<Socket>;
+}
+
+function startServerThatIsSlowTheSecondTime(): Promise<TwoReplyServer> {
+	return new Promise((resolve) => {
+		const connections = new Set<Socket>();
+		let requests = 0;
+		const server = createServer((req, res) => {
+			requests += 1;
+			connections.add(req.socket);
+			let delay = 0;
+			if (requests > 1) {
+				delay = SERVER_DELAY_MS;
+			}
+			setTimeout(() => res.end('ok'), delay);
+		});
+		server.keepAliveTimeout = ANNOUNCED_KEEP_ALIVE_SECONDS * 1_000;
+		servers.push(server);
+		server.listen(0, '127.0.0.1', () => {
+			const { port } = server.address() as AddressInfo;
+			resolve({ url: `http://127.0.0.1:${port}/`, connections });
+		});
+	});
+}
+
+/** Reads the whole reply, which is what gives its connection back for the next request. */
+async function readBody(response: Awaited<ReturnType<typeof http.request>>): Promise<void> {
+	for await (const chunk of response.body ?? []) {
+		void chunk;
+	}
 }
 
 afterAll(async () => {
@@ -106,6 +142,25 @@ describe('git HTTP client agent timeout', () => {
 			expect(response.statusCode).toBe(200);
 			// It really did wait out the slow server rather than short-circuiting.
 			expect(Date.now() - started).toBeGreaterThanOrEqual(SERVER_DELAY_MS - 500);
+		},
+		TEST_TIMEOUT_MS
+	);
+
+	it(
+		'SUBJECT: a connection used a second time waits just as long for a slow reply',
+		async () => {
+			const { url, connections } = await startServerThatIsSlowTheSecondTime();
+			const request = { url, method: 'GET', headers: {} } as Parameters<typeof nodeHttp.request>[0];
+
+			const quickReply = await http.request(request);
+			await readBody(quickReply);
+			// The server's announcement is what shortened the wait on the next use of the connection.
+			expect(quickReply.headers?.['keep-alive']).toBe(`timeout=${ANNOUNCED_KEEP_ALIVE_SECONDS}`);
+
+			const slowReply = await http.request(request);
+
+			expect(slowReply.statusCode).toBe(200);
+			expect(connections.size).toBe(1);
 		},
 		TEST_TIMEOUT_MS
 	);

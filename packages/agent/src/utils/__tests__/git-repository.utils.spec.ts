@@ -1,5 +1,8 @@
 import type { GitRepository } from '@ever-works/plugin';
-import { assertCreatedRepositoryTarget } from '../git-repository.utils';
+import {
+    assertContentRepositoryTarget,
+    assertCreatedRepositoryTarget,
+} from '../git-repository.utils';
 
 const makeRepo = (overrides: Partial<GitRepository> = {}): GitRepository =>
     ({
@@ -94,5 +97,51 @@ describe('assertCreatedRepositoryTarget', () => {
         const repo = makeRepo();
         const result = assertCreatedRepositoryTarget(repo, 'alice', 'my-app', 'ctx');
         expect(result).toBe(repo); // toBe (identity), not toEqual
+    });
+});
+
+describe('assertContentRepositoryTarget', () => {
+    const check = (repo: GitRepository) =>
+        assertContentRepositoryTarget(repo, 'alice', 'my-app', 'Data repository');
+
+    it('returns the repository when owner and name both match', () => {
+        const repo = makeRepo();
+        expect(check(repo)).toBe(repo);
+    });
+
+    it.each([
+        ['renamed', { name: 'my-shop', movedFrom: 'alice/my-app' }, 'called alice/my-shop'],
+        [
+            'renamed when the answer has an id too',
+            { id: '42', name: 'my-shop', movedFrom: 'alice/my-app' },
+            'called alice/my-shop',
+        ],
+        ['renamed in capitals only', { name: 'My-App' }, 'called alice/My-App'],
+    ])('says that a repository was %s', (_label, answer, words) => {
+        expect(() => check(makeRepo(answer))).toThrow(
+            `The data repository is now ${words}. Rename it back to my-app, then run it again.`,
+        );
+    });
+
+    it('says that a repository was moved to another owner', () => {
+        const repo = makeRepo({ owner: 'bakers', movedFrom: 'Alice/my-app' });
+        expect(() => check(repo)).toThrow(
+            'The data repository is now at bakers/my-app. Move it back to alice/my-app, then run it again.',
+        );
+    });
+
+    it('does not call a repository renamed that the call has just made', () => {
+        const repo = makeRepo({ id: '42', name: 'my-app-1', fullName: 'alice/my-app-1' });
+        expect(() => check(repo)).toThrow('Data repository was created as alice/my-app-1');
+    });
+
+    it('still names a wrong account when the owner is another one', () => {
+        const repo = makeRepo({ owner: 'bob', fullName: 'bob/my-app' });
+        expect(() => check(repo)).toThrow('the connected Git account does not match');
+    });
+
+    it('names a wrong account when it is that account whose repository was renamed', () => {
+        const repo = makeRepo({ owner: 'bob', name: 'my-shop', movedFrom: 'bob/my-app' });
+        expect(() => check(repo)).toThrow('the connected Git account does not match');
     });
 });

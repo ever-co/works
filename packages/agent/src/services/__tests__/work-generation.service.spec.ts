@@ -164,6 +164,10 @@ describe('WorkGenerationService', () => {
         workRepository = {
             findById: jest.fn(),
             update: jest.fn().mockResolvedValue(undefined),
+            claimGenerationStart: jest.fn().mockImplementation(async () => new Date()),
+            renewGenerationStart: jest.fn().mockResolvedValue(undefined),
+            confirmGenerationStart: jest.fn().mockResolvedValue(true),
+            releaseGenerationStart: jest.fn().mockResolvedValue(undefined),
             recordGenerationStartTime: jest.fn().mockResolvedValue(undefined),
             recordGenerationFinishTime: jest.fn().mockResolvedValue(undefined),
             updateGenerateStatus: jest.fn().mockResolvedValue(undefined),
@@ -2289,7 +2293,7 @@ describe('WorkGenerationService', () => {
     // ════════════════════════════════════════════════════════════════════
     describe('generateItems', () => {
         it('throws ConflictException when work is already in GENERATING status — does NOT create history', async () => {
-            // Pinned: ensureNotAlreadyGenerating is the documented
+            // Pinned: the claim of the start is the documented
             // race-prevention guard. A second concurrent request from the
             // SAME user would otherwise blow up at the data-repo layer
             // (two clones of the same dest dir). Better to fail fast.
@@ -2305,7 +2309,7 @@ describe('WorkGenerationService', () => {
             expect(generationHistoryRepository.createEntry).not.toHaveBeenCalled();
         });
 
-        it('a start refused by the provider check leaves no run row and does not set GENERATING', async () => {
+        it('a start refused by the provider check leaves no run row and gives the Work back', async () => {
             // `createWorkWithAI` sends the user to the Work's Generator tab after a
             // refused start; the retry must find the Work exactly as it was.
             const work = buildWork({ generateStatus: null as any });
@@ -2325,6 +2329,8 @@ describe('WorkGenerationService', () => {
                 ),
             ).rejects.toThrow('not enabled');
             expect(generationHistoryRepository.createEntry).not.toHaveBeenCalled();
+            const startedAt = await workRepository.claimGenerationStart.mock.results[0].value;
+            expect(workRepository.releaseGenerationStart).toHaveBeenCalledWith(work, startedAt);
             expect(workRepository.updateGenerateStatus).not.toHaveBeenCalled();
             expect(generationDispatcher.dispatchWorkGeneration).not.toHaveBeenCalled();
         });

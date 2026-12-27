@@ -90,6 +90,7 @@ import {
     getWorkCategoriesTagsCacheKey,
     getWorkConfigCacheKey,
     getWorkCountCacheKey,
+    getWorkFreshReadsCacheKey,
     getWorkItemsCacheKey,
     WORK_CACHE_TTL_MS,
 } from './work-cache.constants';
@@ -98,7 +99,7 @@ import type { AuthenticatedUser } from '../auth/types/auth.types';
 type Mock = jest.Mock;
 
 interface Stubs {
-    cacheManager: { wrap: Mock };
+    cacheManager: { wrap: Mock; get: Mock; set: Mock };
     cacheEntryRepository: { typeormAdapter: { deleteUnscopedEntriesLike: Mock } };
     workQueryService: {
         getWorks: Mock;
@@ -118,7 +119,7 @@ interface Stubs {
     workScheduleService: Record<string, never>;
     workImportService: Record<string, never>;
     repositoryManagementService: Record<string, never>;
-    workOwnershipService: Record<string, never>;
+    workOwnershipService: { ensureCanEdit: Mock };
     workAdvancedPromptsService: Record<string, never>;
     workTaxonomyService: Record<string, never>;
     generatorFormSchemaService: Record<string, never>;
@@ -137,7 +138,7 @@ interface Stubs {
 
 function makeStubs(): Stubs {
     return {
-        cacheManager: { wrap: jest.fn() },
+        cacheManager: { wrap: jest.fn(), get: jest.fn(), set: jest.fn() },
         cacheEntryRepository: {
             typeormAdapter: { deleteUnscopedEntriesLike: jest.fn().mockResolvedValue(undefined) },
         },
@@ -163,7 +164,7 @@ function makeStubs(): Stubs {
         workScheduleService: {} as any,
         workImportService: {} as any,
         repositoryManagementService: {} as any,
-        workOwnershipService: {} as any,
+        workOwnershipService: { ensureCanEdit: jest.fn().mockResolvedValue(undefined) },
         workAdvancedPromptsService: {} as any,
         workTaxonomyService: {} as any,
         generatorFormSchemaService: {} as any,
@@ -943,6 +944,11 @@ describe('WorksController — core CRUD endpoints', () => {
             expect(
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
+            expect(s.cacheManager.set).toHaveBeenCalledWith(
+                getWorkFreshReadsCacheKey('w-1'),
+                expect.any(String),
+                WORK_CACHE_TTL_MS,
+            );
             expect(s.activityLogService.log).not.toHaveBeenCalled();
         });
 
@@ -1098,7 +1104,7 @@ describe('WorksController — core CRUD endpoints', () => {
                 actionType: 'work_deleted',
                 action: 'work.deleted',
                 status: 'completed',
-                summary: 'Deleted work',
+                summary: 'Deleted Work',
                 details: {
                     workId: 'w-1',
                     slug: 'my-work',
@@ -1139,7 +1145,7 @@ describe('WorksController — core CRUD endpoints', () => {
                 actionType: 'work_deleted',
                 action: 'work.deleted',
                 status: 'completed',
-                summary: 'Deleting work',
+                summary: 'Deleting Work',
                 details: {
                     workId: 'w-1',
                     slug: 'my-app',
@@ -1289,7 +1295,7 @@ describe('WorksController — core CRUD endpoints', () => {
                 const activities = dataSource.getRepository(activitySchema);
                 const logged = await activities.findOneByOrFail({ action: 'work.deleted' });
                 expect(logged.workId).toBe('w-1');
-                expect(logged.summary).toBe('Deleting work');
+                expect(logged.summary).toBe('Deleting Work');
 
                 // `completeAppWorkDeletion` removes the row later (APW-06); the record
                 // stays, and still names the Work in `details`.

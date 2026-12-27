@@ -42,7 +42,7 @@ function checkOrganization(
 }
 
 export const createCommand = new Command('create')
-    .description('Create a new work')
+    .description('Create a new Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nCreate New Work\n'));
@@ -187,7 +187,7 @@ export const createCommand = new Command('create')
             let increment = 1;
 
             while (!conflictResolved) {
-                const spinner = ora(`Creating work "${finalSlug}"...`).start();
+                const spinner = ora(`Creating Work "${finalSlug}"...`).start();
 
                 try {
                     const createWorkDto: CreateWorkDto = {
@@ -216,9 +216,9 @@ export const createCommand = new Command('create')
                     console.log(
                         chalk.gray('  Use ') +
                             chalk.cyan('work generate') +
-                            chalk.gray(' to generate content for your work.'),
+                            chalk.gray(' to generate content for your Work.'),
                     );
-                    console.log(chalk.gray('  Start adding content to your new work'));
+                    console.log(chalk.gray('  Start adding content to your new Work'));
                 } catch (error) {
                     spinner.stop();
 

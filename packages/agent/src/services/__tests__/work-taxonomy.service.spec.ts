@@ -201,6 +201,13 @@ describe('WorkTaxonomyService', () => {
     // Categories — create
     // ============================================================================
     describe('createCategory', () => {
+        it('stores no priority when the dto carries null', async () => {
+            await service.createCategory('w-1', { name: 'Tools', priority: null }, 'u-1');
+
+            const [, , saved] = dataGenerator.saveCategories.mock.calls[0];
+            expect(saved[0].priority).toBeUndefined();
+        });
+
         it('runs ensureCanEdit (NOT ensureAccess) before everything', async () => {
             const order: string[] = [];
             ownershipService.ensureCanEdit.mockImplementation(async () => {
@@ -505,6 +512,21 @@ describe('WorkTaxonomyService', () => {
 
             // Pinned: priority NOT touched because dto.priority is undefined.
             expect(result.category.priority).toBe(5);
+        });
+
+        it('removes the priority when the dto carries null', async () => {
+            dataGenerator.getCategoriesTags.mockResolvedValue({
+                categories: [buildCategory({ id: 'a', priority: 5 })],
+                tags: [],
+                collections: [],
+            });
+
+            await service.updateCategory('w-1', 'a', { priority: null }, 'u-1');
+
+            const [, , saved] = dataGenerator.saveCategories.mock.calls[0];
+            expect(saved[0].priority).toBeUndefined();
+            const [entry] = generationHistoryRepository.createEntry.mock.calls[0];
+            expect(entry.changelog.entries[0].fieldsChanged).toEqual(['priority']);
         });
 
         it('does NOT update name when empty-string passed (`if (dto.name)` short-circuit)', async () => {
@@ -917,6 +939,13 @@ describe('WorkTaxonomyService', () => {
     });
 
     describe('createCollection', () => {
+        it('stores no priority when the dto carries null', async () => {
+            await service.createCollection('w-1', { name: 'Picks', priority: null }, 'u-1');
+
+            const [, , saved] = dataGenerator.saveCollections.mock.calls[0];
+            expect(saved[0].priority).toBeUndefined();
+        });
+
         it('rejects on duplicate name', async () => {
             dataGenerator.getCategoriesTags.mockResolvedValue({
                 categories: [],
@@ -1054,6 +1083,31 @@ describe('WorkTaxonomyService', () => {
                 icon_url: 'old.png',
                 priority: 99,
             });
+        });
+
+        it('removes the priority when the dto carries null', async () => {
+            dataGenerator.getCategoriesTags.mockResolvedValue({
+                categories: [],
+                tags: [],
+                collections: [buildCollection({ id: 'a', priority: 5 })],
+            });
+
+            await service.updateCollection('w-1', 'a', { priority: null }, 'u-1');
+
+            const [, , saved] = dataGenerator.saveCollections.mock.calls[0];
+            expect(saved[0].priority).toBeUndefined();
+        });
+
+        it('keeps the priority when the dto leaves it out', async () => {
+            dataGenerator.getCategoriesTags.mockResolvedValue({
+                categories: [],
+                tags: [],
+                collections: [buildCollection({ id: 'a', priority: 5 })],
+            });
+
+            const result = await service.updateCollection('w-1', 'a', { name: 'New' }, 'u-1');
+
+            expect(result.collection.priority).toBe(5);
         });
 
         it('writes COLLECTION_CHANGE history with whitelist-filtered fieldsChanged', async () => {

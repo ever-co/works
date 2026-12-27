@@ -79,6 +79,49 @@ describe('research provider setup', () => {
     );
 });
 
+describe('a connection that could not be added', () => {
+    function fillInAndSave() {
+        render(<McpConnectionsClient initial={[]} />);
+        fireEvent.click(screen.getByRole('button', { name: 'addConnection' }));
+        fireEvent.change(screen.getByLabelText('form.provider'), {
+            target: { value: 'ever-pinler' },
+        });
+        fireEvent.change(screen.getByLabelText('form.url'), {
+            target: { value: 'https://research.example/mcp' },
+        });
+        fireEvent.change(screen.getByLabelText('form.accessToken'), {
+            target: { value: 'account-test' },
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'form.save' }));
+    }
+
+    function addAndFail(error: Error) {
+        vi.mocked(createMcpConnectionAction).mockRejectedValueOnce(error);
+        fillInAndSave();
+    }
+
+    it('says what to check when a production build hid the reason', async () => {
+        addAndFail(
+            new Error('An error occurred in the Server Components render. The message is hidden.'),
+        );
+        expect(await screen.findByText('addFailed')).toBeInTheDocument();
+    });
+
+    it('keeps a reason that can be read', async () => {
+        addAndFail(new Error('This address is not allowed.'));
+        expect(await screen.findByText('This address is not allowed.')).toBeInTheDocument();
+    });
+
+    it('lists an added connection even when the list could not be read again', async () => {
+        vi.mocked(createMcpConnectionAction).mockResolvedValueOnce(connection());
+        vi.mocked(listMcpConnectionsAction).mockRejectedValueOnce(new Error('Failed to fetch'));
+        fillInAndSave();
+        expect(await screen.findByText('docs')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'addConnection' }));
+        expect(screen.queryByText('addFailed')).not.toBeInTheDocument();
+    });
+});
+
 describe('McpConnectionsClient — health', () => {
     it('shows a health pill per row, "unknown" for rows from an older API', () => {
         render(

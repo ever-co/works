@@ -141,7 +141,7 @@ describe('ConfigService', () => {
         it('wraps ensureDir failures with a Failed-to-create message', async () => {
             m(fs.ensureDir).mockRejectedValue(new Error('eperm'));
             await expect(service.saveConfig({ GIT_TOKEN: 'tok' })).rejects.toThrow(
-                /Failed to save configuration: Failed to create config work: eperm/,
+                /Failed to save configuration: Failed to create the config folder: eperm/,
             );
         });
 

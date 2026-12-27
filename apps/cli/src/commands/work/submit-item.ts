@@ -8,10 +8,10 @@ import { WorkPromptService, canEdit } from './work-prompt.service';
 import { handleCliError } from '../../utils/error';
 
 export const submitItemCommand = new Command('submit-item')
-    .description('Submit an item to a work')
+    .description('Submit an item to a Work')
     .option(
         '--replace-existing',
-        'write over the whole item that already has this slug, instead of adding a second one; fields you leave out are lost',
+        'write over the item that already has this slug, instead of adding a second one; tags, brand and images you leave out stay as they are',
     )
     .action(async (options: { replaceExisting?: boolean }) => {
         try {
@@ -36,7 +36,7 @@ export const submitItemCommand = new Command('submit-item')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 

@@ -43,7 +43,7 @@ async function buildCLI() {
     const buildDir = path.join(__dirname, 'dist');
     const packageJsonPath = path.join(__dirname, 'package.json');
 
-    // Clean build works
+    // Clean build folders
     await fs.remove(buildDir);
     await fs.ensureDir(buildDir);
 
@@ -130,7 +130,10 @@ async function buildCLI() {
         },
         keywords: ['cli', 'work', 'builder', 'ever-works', 'automation', 'ai'],
         bin: {
+            works: './cli.js',
             'ever-works': './cli.js',
+            // `pnpm dlx ever-works-cli` needs a command named like the package once there is more than one.
+            'ever-works-cli': './cli.js',
         },
         main: './cli.js',
         files: ['cli.js', 'README.md', 'LICENSE'],
@@ -149,7 +152,7 @@ async function buildCLI() {
         },
         scripts: {
             postinstall:
-                'echo "Ever Works CLI installed successfully! Run \'ever-works --help\' to get started."',
+                'echo "Ever Works CLI installed successfully! Run \'works --help\' to get started."',
         },
     };
 
@@ -173,7 +176,7 @@ async function buildCLI() {
     }
 
     console.log('CLI build completed successfully!');
-    console.log(`Output work: ${buildDir}`);
+    console.log(`Output folder: ${buildDir}`);
 }
 
 buildCLI().catch((error) => {

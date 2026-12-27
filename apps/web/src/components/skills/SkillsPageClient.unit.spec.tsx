@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { AnchorHTMLAttributes, ComponentProps, ReactNode } from 'react';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 import type { Skill, SkillCatalogEntry } from '@/lib/api/skills';
 
 const routerReplace = vi.fn();
@@ -200,5 +201,21 @@ describe('SkillsPageClient', () => {
         });
         expect(installCatalogSkillAction).toHaveBeenCalledWith({ slug: 'catalog-one' });
         expect(routerRefresh).toHaveBeenCalled();
+    });
+
+    it.each([
+        ["shows the API's reason", new Error('This Skill is not available'), /not available/],
+        ['uses its own text when the reason is hidden', hiddenServerError(), /installFailed/],
+    ])('%s when a Skill of the catalog was not installed', async (_case, error, expected) => {
+        installCatalogSkillAction.mockRejectedValueOnce(error);
+        renderPage({
+            catalog: [makeCatalogEntry()],
+            catalogTotal: 1,
+            filters: { section: 'available', search: '', installedOffset: 0, catalogOffset: 0 },
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: /catalog.install/ }));
+
+        expect((await screen.findByRole('alert')).textContent).toMatch(expected);
     });
 });

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Brackets, IsNull, LessThan, Repository } from 'typeorm';
+import { Brackets, In, IsNull, LessThan, Repository } from 'typeorm';
 import { WorkKnowledgeUpload } from '../../entities/work-knowledge-upload.entity';
 import { Work } from '../../entities/work.entity';
 import { KbUploadExtractionStatus } from '../../entities/kb-types';
@@ -14,6 +14,12 @@ export class WorkKnowledgeUploadRepository {
 
     async findById(workId: string, uploadId: string): Promise<WorkKnowledgeUpload | null> {
         return this.repository.findOne({ where: { id: uploadId, workId } });
+    }
+
+    /** The uploads of one Work among the given ids, in one query. */
+    async findByIds(workId: string, uploadIds: string[]): Promise<WorkKnowledgeUpload[]> {
+        if (uploadIds.length === 0) return [];
+        return this.repository.find({ where: { id: In(uploadIds), workId } });
     }
 
     async findBySha256(workId: string, sha256: string): Promise<WorkKnowledgeUpload | null> {

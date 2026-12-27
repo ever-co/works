@@ -20,7 +20,7 @@ function getDefaultActiveCapability(plugin: WorkPluginResponse): string | undefi
 }
 
 export const pluginsCommand = new Command('plugins')
-    .description('Manage plugins for a work')
+    .description('Manage plugins for a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nWork Plugins\n'));
@@ -43,7 +43,7 @@ export const pluginsCommand = new Command('plugins')
 
             console.log(
                 chalk.green(
-                    `\nSelected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\nSelected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -53,13 +53,13 @@ export const pluginsCommand = new Command('plugins')
                 return;
             }
 
-            const spinner = ora('Loading work plugins...').start();
+            const spinner = ora('Loading Work plugins...').start();
             const response = await apiService.getWorkPlugins(work.id);
             const plugins = response.plugins;
             spinner.succeed(`Found ${plugins.length} plugins`);
 
             if (plugins.length === 0) {
-                console.log(chalk.yellow('\nNo plugins configured for this work.'));
+                console.log(chalk.yellow('\nNo plugins configured for this Work.'));
                 return;
             }
 
@@ -153,9 +153,9 @@ async function showWorkPluginActions(
 
     if (!plugin.systemPlugin) {
         if (plugin.workEnabled) {
-            actions.push({ name: 'Disable for work', value: 'disable' });
+            actions.push({ name: 'Disable for Work', value: 'disable' });
         } else {
-            actions.push({ name: 'Enable for work', value: 'enable' });
+            actions.push({ name: 'Enable for Work', value: 'enable' });
         }
     }
 
@@ -168,10 +168,10 @@ async function showWorkPluginActions(
         const visibleProps = getVisibleProperties(plugin.settingsSchema, scopes);
         if (Object.keys(visibleProps).length > 0) {
             if (plugin.workEnabled) {
-                actions.push({ name: 'Configure work settings', value: 'settings' });
+                actions.push({ name: 'Configure Work settings', value: 'settings' });
             } else {
                 actions.push({
-                    name: chalk.gray('Configure work settings (enable plugin first)'),
+                    name: chalk.gray('Configure Work settings (enable plugin first)'),
                     value: 'settings_disabled',
                 });
             }
@@ -204,7 +204,7 @@ async function showWorkPluginActions(
             break;
         case 'settings_disabled':
             console.log(
-                chalk.yellow('\nEnable this plugin for the work first to configure its settings.'),
+                chalk.yellow('\nEnable this plugin for the Work first to configure its settings.'),
             );
             break;
     }
@@ -243,10 +243,10 @@ async function handleWorkEnable(workId: string, plugin: WorkPluginResponse): Pro
         data.activeCapability = capability;
     }
 
-    const spinner = ora('Enabling plugin for work...').start();
+    const spinner = ora('Enabling plugin for Work...').start();
     try {
         await apiService.enableWorkPlugin(workId, plugin.pluginId, data);
-        spinner.succeed(chalk.green(`"${plugin.name}" enabled for work.`));
+        spinner.succeed(chalk.green(`"${plugin.name}" enabled for Work.`));
     } catch (error) {
         spinner.fail('Failed to enable plugin');
         throw error;
@@ -260,7 +260,7 @@ async function handleWorkDisable(workId: string, plugin: WorkPluginResponse): Pr
         {
             type: 'confirm',
             name: 'confirm',
-            message: `Disable "${plugin.name}" for this work?`,
+            message: `Disable "${plugin.name}" for this Work?`,
             default: false,
         },
     ]);
@@ -273,7 +273,7 @@ async function handleWorkDisable(workId: string, plugin: WorkPluginResponse): Pr
     const spinner = ora('Disabling plugin...').start();
     try {
         await apiService.disableWorkPlugin(workId, plugin.pluginId);
-        spinner.succeed(chalk.green(`"${plugin.name}" disabled for work.`));
+        spinner.succeed(chalk.green(`"${plugin.name}" disabled for Work.`));
     } catch (error) {
         spinner.fail('Failed to disable plugin');
         throw error;
@@ -316,7 +316,7 @@ async function handleWorkSettings(workId: string, plugin: WorkPluginResponse): P
     const userPlugin = await apiService.getPlugin(plugin.pluginId);
     spinner.stop();
 
-    console.log(chalk.cyan(`\nConfigure work settings for "${plugin.name}":`));
+    console.log(chalk.cyan(`\nConfigure Work settings for "${plugin.name}":`));
     console.log(chalk.gray('Leave blank to inherit from user-level settings.\n'));
 
     const scopes: SettingScopeApi[] = ['global', 'work'];
@@ -345,7 +345,7 @@ async function handleWorkSettings(workId: string, plugin: WorkPluginResponse): P
         {
             type: 'confirm',
             name: 'confirm',
-            message: 'Save work settings?',
+            message: 'Save Work settings?',
             default: true,
         },
     ]);

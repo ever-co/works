@@ -52,6 +52,28 @@ describe('InboxBudgetAlertListener', () => {
         expect(input.notify).toBe(false);
     });
 
+    it('never says the whole cap while the spend is still below it', async () => {
+        const inbox = { notice: jest.fn(async () => undefined) };
+        const listener = new InboxBudgetAlertListener(inbox as never);
+
+        await listener.handleBudgetThresholdCrossed(makeEvent({ currentSpendCents: 9960 }));
+
+        const [, input] = inbox.notice.mock.calls[0] as unknown as [string, { title: string }];
+        expect(input.title).toContain('(99% of cap)');
+    });
+
+    it('says how far past the cap the spend went', async () => {
+        const inbox = { notice: jest.fn(async () => undefined) };
+        const listener = new InboxBudgetAlertListener(inbox as never);
+
+        await listener.handleBudgetThresholdCrossed(
+            makeEvent({ currentSpendCents: 25000, threshold: 'overage' } as never),
+        );
+
+        const [, input] = inbox.notice.mock.calls[0] as unknown as [string, { title: string }];
+        expect(input.title).toContain('(250% of cap)');
+    });
+
     it('does not divide by a zero cap', async () => {
         const inbox = { notice: jest.fn(async () => undefined) };
         const listener = new InboxBudgetAlertListener(inbox as never);

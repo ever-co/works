@@ -200,6 +200,17 @@ values in force from the API rather than repeating these numbers.
 A file past either size limit is listed in the manifest with the reason `size_limit`. Its metadata row
 is still in the archive, so you can fetch the file individually.
 
+A file that cannot be read does not stop the backup either. It is listed the same way, with its name
+and size:
+
+- `file_missing`: the storage no longer has the file.
+- `unreadable`: the storage broke while the file was being read, or refused it. The archive holds
+  either nothing of this file or only its beginning, so do not treat what is under `files/` as the
+  whole file. Its line in `checksums.txt` covers the part that is there.
+
+`README.md` in the archive says how many files each reason applies to. The backup only fails, with the
+reason `storage_unavailable`, when the storage does not take the archive itself.
+
 Only one backup of a workspace runs at a time: starting a second adopts the first rather than
 doubling the work. The record is kept after the bytes are deleted so the history list stays
 legible — you can still see when a backup was taken and what it covered after its archive has

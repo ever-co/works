@@ -10,7 +10,7 @@ import { handleCliError } from './error';
 
 @SubCommand({
     name: 'regenerate-markdown',
-    description: 'Regenerate markdown files for a work',
+    description: 'Regenerate markdown files for a Work',
 })
 export class RegenerateMarkdownSubCommand extends CommandRunner {
     constructor(
@@ -43,7 +43,7 @@ export class RegenerateMarkdownSubCommand extends CommandRunner {
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${this.workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 

@@ -66,6 +66,8 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
     const [name, setName] = useState('');
     const [countryCode, setCountryCode] = useState('');
     const [submitError, setSubmitError] = useState<string | null>(null);
+    /** The name of an Organization that was created but not opened: it must not be created twice. */
+    const [createdName, setCreatedName] = useState<string | null>(null);
     // Explicit submitting flag rather than `useTransition`'s `pending`:
     // `useTransition`'s pending state only stays true synchronously inside
     // its callback, and our submit kicks off a detached async IIFE, so
@@ -81,12 +83,15 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
      * mid-flight.
      */
     const wasFirstOrgRef = useRef(false);
+    const isCreated = createdName !== null && createdName === name.trim();
+    const canSubmit = name.trim().length > 0 && !isCreated;
 
     useEffect(() => {
         if (!open) {
             setName('');
             setCountryCode('');
             setSubmitError(null);
+            setCreatedName(null);
             setCreatedOrg(null);
             setShowUpgradeDialog(false);
             setIsSubmitting(false);
@@ -172,6 +177,7 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
                 } catch (err) {
                     console.error('Failed to open the new Organization:', err);
                     setSubmitError(tSwitcher('createdNotOpened'));
+                    setCreatedName(trimmedName);
                     return;
                 }
                 onOpenChange(false);
@@ -277,7 +283,7 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
                             <Button
                                 onClick={handleSubmit}
                                 loading={isSubmitting}
-                                disabled={isSubmitting || isLoading || name.trim().length === 0}
+                                disabled={isSubmitting || isLoading || !canSubmit}
                                 data-testid="register-company-submit"
                             >
                                 {t('submit')}

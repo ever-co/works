@@ -137,7 +137,7 @@ describe('OnboardingCatalogService', () => {
             const svc = await makeSvc([]);
             const card = (await svc.getCatalog()).deploy.find((c) => c.choice === 'ever-works')!;
             expect(card.available).toBe(true);
-            expect(card.description).toMatch(/5 active works/);
+            expect(card.description).toMatch(/5 active Works/);
         });
     });
 

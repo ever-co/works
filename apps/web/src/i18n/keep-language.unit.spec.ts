@@ -38,6 +38,22 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
+function bodies(): { locale: string; waitLonger?: boolean }[] {
+    return fetchMock.mock.calls.map((call) => JSON.parse((call[1] as RequestInit).body as string));
+}
+
+function signalOfCall(index: number): AbortSignal | null | undefined {
+    return (fetchMock.mock.calls[index][1] as RequestInit).signal;
+}
+
+const TOO_SLOW = () => new Response(null, { status: 202 });
+
+function neverAnswers(_url: string, init: RequestInit): Promise<Response> {
+    return new Promise((_resolve, reject) => {
+        init.signal?.addEventListener('abort', () => reject(new Error('ended')));
+    });
+}
+
 describe('keepLanguage', () => {
     it('sends the language to the route in a request that outlives the page', async () => {
         const { KEEP_LANGUAGE_ROUTE, keepLanguage } = await loadKeepLanguage();
@@ -112,6 +128,58 @@ describe('keepLanguage', () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
         keepLanguage('he');
         await vi.waitFor(() => expect(sentLocales()).toEqual(['de', 'he']));
+    });
+
+    it('tries once more, with more time, when the API was too slow', async () => {
+        const { keepLanguage } = await loadKeepLanguage();
+        fetchMock.mockImplementation(async () => TOO_SLOW());
+        keepLanguage('de');
+        await vi.waitFor(() =>
+            expect(bodies()).toEqual([{ locale: 'de' }, { locale: 'de', waitLonger: true }]),
+        );
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+
+    it('sends the newer choice instead of trying the older one again', async () => {
+        const { keepLanguage } = await loadKeepLanguage();
+        let answer: (response: Response) => void = () => undefined;
+        fetchMock.mockReturnValueOnce(new Promise<Response>((resolve) => (answer = resolve)));
+        keepLanguage('de');
+        keepLanguage('fr');
+        answer(TOO_SLOW());
+        await vi.waitFor(() => expect(bodies()).toEqual([{ locale: 'de' }, { locale: 'fr' }]));
+    });
+
+    it('ends a second try as soon as a newer choice is made', async () => {
+        const { keepLanguage } = await loadKeepLanguage();
+        fetchMock.mockResolvedValueOnce(TOO_SLOW()).mockImplementationOnce(neverAnswers);
+        keepLanguage('de');
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+        expect(signalOfCall(1)?.aborted).toBe(false);
+        keepLanguage('fr');
+        expect(signalOfCall(1)?.aborted).toBe(true);
+        await vi.waitFor(() => expect(sentLocales()).toEqual(['de', 'de', 'fr']));
+    });
+
+    it('sends a language again when the person comes back to it after its second try was ended', async () => {
+        const { keepLanguage } = await loadKeepLanguage();
+        fetchMock.mockResolvedValueOnce(TOO_SLOW()).mockImplementationOnce(neverAnswers);
+        keepLanguage('de');
+        await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+        keepLanguage('fr');
+        keepLanguage('de');
+        await vi.waitFor(() => expect(sentLocales()).toEqual(['de', 'de', 'de']));
+    });
+
+    it('sends the choice with more time when the page goes away during its first try', async () => {
+        const { keepLanguage } = await loadKeepLanguage();
+        fetchMock.mockReturnValueOnce(answerLater().reply);
+        keepLanguage('de');
+        window.dispatchEvent(new Event('pagehide'));
+        expect(bodies()).toEqual([{ locale: 'de' }, { locale: 'de', waitLonger: true }]);
+        window.dispatchEvent(new Event('pagehide'));
+        expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
     it('goes through no Server Action, which the router would wait for before switching', () => {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Category, ItemData } from '@/lib/api/types-only';
+import { Category, ItemData, TaxonomyEntryInput } from '@/lib/api/types-only';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils/cn';
@@ -156,7 +156,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
         }
     };
 
-    const handleSave = async (data: Partial<Category>) => {
+    const handleSave = async (data: TaxonomyEntryInput<Category>) => {
         try {
             if (editingCategory) {
                 // Update existing category

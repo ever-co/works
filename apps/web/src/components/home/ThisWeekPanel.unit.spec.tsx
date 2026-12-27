@@ -81,6 +81,25 @@ describe('ThisWeekPanel', () => {
         expect(screen.getByText('0 runs · — avg per run')).toBeInTheDocument();
     });
 
+    it('never says the whole cap while the spend is below it', () => {
+        renderPanel({
+            status: 'ok',
+            data: spend({
+                accountCap: {
+                    ...spend().accountCap,
+                    periodSpendCents: 9_960,
+                    periodCapCents: 10_000,
+                    percentUsed: 99.6,
+                },
+            }),
+        });
+        expect(screen.getByTestId('home-this-week-cap')).toHaveTextContent(
+            '99% of your account-wide cap this billing period',
+        );
+        expect(screen.getByRole('meter')).toHaveAttribute('aria-valuenow', '99');
+        expect(screen.queryByText('Overage is allowed.')).not.toBeInTheDocument();
+    });
+
     it('turns amber at 80 % and danger at 100 %, with the blocked or overage line', () => {
         const { unmount } = renderPanel({
             status: 'ok',

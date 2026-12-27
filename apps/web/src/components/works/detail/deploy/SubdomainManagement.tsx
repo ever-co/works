@@ -10,6 +10,7 @@ import type { SubdomainState } from '@/lib/api/plugins-capabilities/deploy';
 import { getWorkSubdomain, setWorkSubdomain } from '@/app/actions/dashboard/deploy';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -92,7 +93,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                     recordOk: false,
                     editable: false,
                 });
-                setLoadError(err instanceof Error ? err.message : t('loadFailed'));
+                setLoadError(readableErrorMessage(err, t('loadFailed')));
             });
         return () => {
             cancelled = true;

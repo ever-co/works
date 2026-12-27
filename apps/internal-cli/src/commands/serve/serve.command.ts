@@ -57,7 +57,7 @@ export class ServeCommand extends CommandRunner {
                 );
                 console.log(
                     chalk.yellow(
-                        'Binding to a remote-reachable interface exposes the work ' +
+                        'Binding to a remote-reachable interface exposes the Work ' +
                             'API beyond this machine. Re-run with --allow-remote if ' +
                             'you really intend this, and only on a trusted network ' +
                             'behind a firewall.',
@@ -73,7 +73,7 @@ export class ServeCommand extends CommandRunner {
                 );
                 console.log(
                     chalk.yellow(
-                        'The work API is reachable from the network. Every request ' +
+                        'The Work API is reachable from the network. Every request ' +
                             'still requires the per-start CLI token, but treat that ' +
                             'token as a network secret and run behind a firewall.',
                     ),

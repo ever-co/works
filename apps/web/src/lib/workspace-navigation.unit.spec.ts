@@ -6,6 +6,7 @@ vi.mock('./leave-page', () => ({ waitForEarlierActions }));
 
 import {
     navigateToWorkspaceDashboard,
+    navigateToWorkspacePage,
     persistActiveOrganization,
     persistWorkspaceSelection,
     readWorkspaceSelection,
@@ -73,6 +74,50 @@ describe('navigateToWorkspaceDashboard', () => {
         expect(clicked[0].href).toBe(`${window.location.origin}/dashboard`);
         expect(clicked[0].rel).toBe('noreferrer');
         expect(clicked[0].isConnected).toBe(false);
+        click.mockRestore();
+    });
+});
+
+describe('navigateToWorkspacePage', () => {
+    it('opens a page of the personal workspace at its unprefixed address', async () => {
+        const assign = vi.fn();
+
+        navigateToWorkspacePage({ kind: 'personal' }, '/agents/agent-1', {
+            origin: 'https://works.example',
+            assign,
+        });
+
+        await vi.waitFor(() =>
+            expect(assign).toHaveBeenCalledWith('https://works.example/agents/agent-1'),
+        );
+    });
+
+    it('opens a page of an Organization under its prefix', async () => {
+        const assign = vi.fn();
+
+        navigateToWorkspacePage({ kind: 'organization', slug: 'ever' }, '/agents/agent-1', {
+            origin: 'https://works.example',
+            assign,
+        });
+
+        await vi.waitFor(() =>
+            expect(assign).toHaveBeenCalledWith('https://works.example/org/ever/agents/agent-1'),
+        );
+    });
+
+    it('leaves without a Referer by default', async () => {
+        const clicked: HTMLAnchorElement[] = [];
+        const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+            this: HTMLAnchorElement,
+        ) {
+            clicked.push(this);
+        });
+
+        navigateToWorkspacePage({ kind: 'personal' }, '/agents/agent-1');
+
+        await vi.waitFor(() => expect(clicked).toHaveLength(1));
+        expect(clicked[0].href).toBe(`${window.location.origin}/agents/agent-1`);
+        expect(clicked[0].rel).toBe('noreferrer');
         click.mockRestore();
     });
 });

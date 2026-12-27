@@ -8,7 +8,7 @@ import { WorkPromptService, canEdit } from './work-prompt.service';
 import { handleCliError } from '../../utils/error';
 
 export const regenerateMarkdownCommand = new Command('regenerate-markdown')
-    .description('Regenerate readme markdown file for a work')
+    .description('Regenerate readme markdown file for a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nRegenerate Markdown Files\n'));
@@ -32,7 +32,7 @@ export const regenerateMarkdownCommand = new Command('regenerate-markdown')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
@@ -45,7 +45,7 @@ export const regenerateMarkdownCommand = new Command('regenerate-markdown')
             // Show information about what will happen
             console.log('');
             console.log(chalk.gray('This will:'));
-            console.log(chalk.gray('  • Regenerate the README.md file for the work'));
+            console.log(chalk.gray('  • Regenerate the README.md file for the Work'));
             console.log(chalk.gray('  • Update the data repository with new markdown content'));
             console.log(chalk.gray('  • Preserve existing data while updating the presentation'));
 

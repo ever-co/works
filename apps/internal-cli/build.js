@@ -10,7 +10,7 @@ async function buildCLI() {
     const tempDir = path.join(__dirname, 'temp-build');
     const packageJsonPath = path.join(__dirname, 'package.json');
 
-    // Clean build works
+    // Clean build folders
     await fs.remove(buildDir);
     await fs.remove(tempDir);
     await fs.ensureDir(buildDir);

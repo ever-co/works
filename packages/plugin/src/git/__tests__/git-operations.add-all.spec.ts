@@ -145,6 +145,24 @@ describe('GitOperations.addAll', () => {
 		]);
 	});
 
+	it('stages only the changes under the paths it is given', async () => {
+		await write('README.md', '# Two\n');
+		await write('details/edited.md', 'after\n');
+		await write('details/new.md', 'new\n');
+		await fs.promises.rm(path.join(repoDir, 'details/gone.md'));
+		await write('elsewhere/draft.md', 'not finished\n');
+
+		await makeOps().addAll(repoDir, { paths: ['details'] });
+
+		expect(await changedFromHead()).toEqual({
+			'README.md': [1, 2, 1],
+			'details/edited.md': [1, 2, 2],
+			'details/gone.md': [1, 0, 0],
+			'details/new.md': [0, 2, 2],
+			'elsewhere/draft.md': [0, 2, 0]
+		});
+	});
+
 	it('does not call git.add or git.remove when nothing changed', async () => {
 		const add = vi.spyOn(git, 'add');
 		const remove = vi.spyOn(git, 'remove');

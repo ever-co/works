@@ -13,6 +13,7 @@ import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { WorkPluginSettingsModal } from './WorkPluginSettingsModal';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 interface WorkPluginCardProps {
     workId: string;
@@ -57,7 +58,7 @@ export function WorkPluginCard({ workId, plugin }: WorkPluginCardProps) {
                     throw new Error(result.error);
                 }
             } catch (error) {
-                const message = error instanceof Error ? error.message : t('toggleError');
+                const message = readableErrorMessage(error, t('toggleError'));
                 setToggleError(message);
             }
         });

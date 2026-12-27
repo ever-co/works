@@ -659,6 +659,7 @@
             "noRolesNotice": "Chúng tôi đã chọn sẵn một điểm khởi đầu. Bạn cứ thay đổi tùy ý.",
             "readOnlyNotice": "Việc này cần do người có quyền thêm Agent thực hiện.",
             "provisionFailed": "Không thể bắt đầu thiết lập các Agent của bạn. Hãy thử lại.",
+            "alreadyRunning": "Các Agent của bạn đang được thiết lập rồi. Hãy đợi khoảng một phút rồi tải lại trang.",
             "lanes": {
                 "coordination": "Điều phối",
                 "research": "Nghiên cứu",
@@ -681,12 +682,20 @@
         "provisioning": {
             "working": "Đang thiết lập các Agent của bạn…",
             "readyTitle": "Các Agent của bạn đã sẵn sàng",
+            "partialHeadline": "Một số Agent của bạn đã sẵn sàng",
             "progress": "{done}/{total}",
             "hint": "Quá trình này mất khoảng một phút. Bạn cứ tiếp tục, chúng tôi sẽ hoàn tất trong nền.",
             "meetThem": "Làm quen với các Agent",
             "renamed": "Đã đặt tên là {finalName} vì bạn đã có {requestedName}",
             "partialTitle": "Đã thiết lập {done}/{total} Agent",
-            "partialBody": "Gói của bạn còn chỗ cho {remaining} Agent nữa. Các Agent đã tạo đã sẵn sàng làm việc.",
+            "partialBody": "{count, plural, other {Chưa thiết lập được # Agent.}} Các Agent đã tạo đã sẵn sàng làm việc.",
+            "seePlans": "Xem các gói",
+            "noSeatsPartialBody": "Gói của bạn đã hết chỗ trống. Các Agent đã tạo đã sẵn sàng làm việc. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ.",
+            "noSeatsTitle": "Gói của bạn không còn chỗ trống",
+            "noSeatsBody": "Chưa có gì được tạo. Gói của bạn cần thêm chỗ. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ.",
+            "heldElsewhereTitle": "Tất cả các vai trò này đã có người đảm nhận",
+            "heldElsewhereBody": "Không có Agent nào được tạo. Mỗi dòng ở trên cho biết Agent nào đã đảm nhận việc này.",
+            "backToTeam": "Quay lại nhóm của tôi",
             "finishNow": "Hoàn tất thiết lập",
             "failedTitle": "Không thiết lập được các Agent của bạn",
             "failedBody": "Chưa có gì được tạo nên không có gì dang dở. Hãy thử lại, hoặc cứ tiếp tục và thiết lập sau trong mục Agent.",
@@ -707,7 +716,11 @@
                 "noSeat": "Gói của bạn không đủ chỗ",
                 "permissionDenied": "Bạn không có quyền thêm Agent",
                 "timedOut": "Mất quá nhiều thời gian, hãy thử lại",
-                "unknown": "Đã xảy ra lỗi ở phía chúng tôi"
+                "unknown": "Đã xảy ra lỗi ở phía chúng tôi",
+                "filledInPersonal": "<agent>{name}</agent> trong không gian làm việc cá nhân của bạn đã đảm nhận việc này",
+                "filledInOrganization": "<agent>{name}</agent> trong {organization} đã đảm nhận việc này",
+                "filledInOtherOrganization": "{name} trong một tổ chức khác đã đảm nhận việc này",
+                "filledByArchivedAgent": "<agent>{name}</agent> đã đảm nhận việc này và đã được lưu trữ"
             }
         },
         "introduction": {
@@ -1007,7 +1020,9 @@
                 "hosting": "Lưu trữ web",
                 "customize": "Chuyển sang tùy chỉnh thiết lập ({count, plural, other {# bước}})",
                 "close": "Đóng",
-                "intro": "Xem lại hoặc điều chỉnh prompt của bạn, rồi bắt đầu tạo nội dung. Chúng tôi tạo Work theo thiết lập ở bên trái và xây dựng nội dung cho Work đó. Bạn có thể theo dõi từng bước bên dưới."
+                "intro": "Xem lại hoặc điều chỉnh prompt của bạn, rồi bắt đầu tạo nội dung. Chúng tôi tạo Work theo thiết lập ở bên trái và xây dựng nội dung cho Work đó. Bạn có thể theo dõi từng bước bên dưới.",
+                "promptShortened": "Prompt của bạn dài hơn 5.000 ký tự nên phần cuối đã bị cắt.",
+                "filesLeft": "Các tệp bạn đính kèm chưa được chuyển sang. Hãy thêm chúng vào Cơ sở tri thức của Work sau khi Work được tạo."
             },
             "kinds": {
                 "website": "Trang web",
@@ -1033,6 +1048,7 @@
                 "starting": "Đang tạo Work và kho mã của Work, sau đó sẽ bắt đầu tạo nội dung. Hãy theo dõi bên dưới.",
                 "generating": "Work của bạn đã có và nội dung đang được tạo. Hãy theo dõi bên dưới hoặc mở Work. Dù chọn cách nào, quá trình tạo nội dung vẫn tiếp tục.",
                 "generated": "Đã xong tất cả. Đang mở Work của bạn…",
+                "ready": "Đã xong tất cả. Hãy mở Work của bạn ở bên dưới.",
                 "failed": "Work của bạn đã được tạo, nhưng quá trình tạo nội dung đã dừng. Nhật ký bên dưới cho biết dừng ở đâu.",
                 "cancelled": "Quá trình tạo nội dung đã bị hủy.",
                 "lost": "Trang này đã ngừng theo dõi quá trình tạo nội dung. Ghi chú bên dưới cho biết lý do và việc cần làm.",
@@ -1081,8 +1097,10 @@
                     "created": "Đã tạo Work “{name}”",
                     "started": "Đã bắt đầu tạo nội dung",
                     "waiting": "Đang chờ trình tạo nội dung nhận tác vụ…",
+                    "waitingLong": "Trình tạo nội dung chưa bắt đầu. Bạn có thể rời trang này: Work của bạn vẫn giữ chỗ và quá trình tạo nội dung sẽ bắt đầu mà không cần bạn chờ.",
                     "unreachable": "Hiện không thể kết nối với máy chủ, hệ thống vẫn đang thử lại. Dù vậy, nội dung của Work vẫn tiếp tục được tạo.",
                     "done": "Xong, nội dung của Work đã được tạo. Đang mở…",
+                    "ready": "Xong, nội dung của Work đã được tạo.",
                     "failed": "Tạo nội dung thất bại: {error}",
                     "cancelled": "Quá trình tạo nội dung đã bị hủy."
                 },
@@ -1130,16 +1148,24 @@
                 "dashboardTitle": "Đang mở bảng điều khiển của bạn…",
                 "dashboardDescription": "Đang tải tài khoản của bạn. Lần tải đầu tiên có thể mất vài giây."
             },
+            "captcha": {
+                "ask": "Vui lòng xác nhận bạn là con người. Chúng tôi sẽ tiếp tục ngay sau đó."
+            },
             "guest": {
                 "starting": "Đang chuẩn bị không gian làm việc của bạn…",
                 "title": "Cùng bắt đầu nào",
                 "retry": "Thử lại",
                 "signUp": "Đăng ký",
                 "errors": {
-                    "attempted": "Chúng tôi không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục.",
-                    "throttled": "Quá nhiều lần thử. Vui lòng thử lại sau giây lát.",
-                    "captcha": "Chúng tôi không thể xác minh trình duyệt của bạn. Vui lòng đăng ký để tiếp tục.",
-                    "error": "Không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục."
+                    "throttled": "Có quá nhiều phiên khách được bắt đầu từ kết nối của bạn. Vui lòng thử lại sau, hoặc đăng ký để tiếp tục ngay.",
+                    "captcha": "Chúng tôi không thể xác nhận bạn là con người. Vui lòng thử lại, hoặc đăng ký để tiếp tục.",
+                    "error": "Không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục.",
+                    "unreachable": "Hiện chúng tôi không kết nối được với máy chủ của mình. Vui lòng thử lại sau giây lát.",
+                    "blocked": "Không tải được bước kiểm tra phân biệt người với bot. Có thể trình chặn quảng cáo hoặc mạng của bạn đang chặn. Hãy tắt trình chặn cho trang này rồi thử lại, hoặc đăng ký.",
+                    "unsupported": "Trình duyệt này không chạy được bước kiểm tra phân biệt người với bot. Hãy cập nhật, dùng trình duyệt khác hoặc đăng ký.",
+                    "cookies": "Hãy cho phép cookie cho trang này rồi thử lại.",
+                    "session": "Phiên khách của bạn đã bắt đầu nhưng trình duyệt không lưu lại. Hãy cho phép cookie cho trang này rồi thử lại.",
+                    "throttledFor": "Có quá nhiều phiên khách được bắt đầu từ kết nối của bạn. Vui lòng thử lại sau {minutes, plural, other {# phút}}, hoặc đăng ký để tiếp tục ngay."
                 }
             }
         }
@@ -2069,7 +2095,9 @@
                 "templateStepTitle": "Bắt đầu từ mẫu (tùy chọn)",
                 "startFromScratch": "Bắt đầu từ đầu",
                 "pickParentHint": "Chọn một {scope} ở trên để tiếp tục, hoặc chọn phạm vi “Không gian làm việc”.",
-                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi “Không gian làm việc” để tiếp tục."
+                "nextDisabledReason": "Hãy chọn đối tượng mà Agent trực thuộc hoặc chọn phạm vi “Không gian làm việc” để tiếp tục.",
+                "freeSeats": "{count, plural, other {# chỗ trống}} trong gói của bạn. Agent này sẽ dùng một chỗ.",
+                "noFreeSeats": "Tất cả chỗ trong gói của bạn đều đang được dùng. Thêm chỗ trong <billing>Thanh toán</billing>, hoặc giải phóng một chỗ bằng cách xóa một thành viên hay lưu trữ một Agent. Nếu người khác trả tiền cho gói này, hãy nhờ họ thêm chỗ."
             },
             "settings": {
                 "identity": {
@@ -2496,7 +2524,8 @@
                     "saved": "Đã lưu mức truy cập cho {provider}",
                     "appliesNext": "Thay đổi được áp dụng từ lần gọi công cụ tiếp theo của Agent này. Không có gì phải khởi động lại.",
                     "blockedByExistingRule": "Bị chặn bởi một quy tắc hiện có: {rules}. Mức truy cập không bao giờ xóa quy tắc đã thêm trên Agent này. Hãy bật lại công cụ để dùng mức này."
-                }
+                },
+                "savedNotShown": "Thay đổi đã được lưu, nhưng không thể tải danh sách. Hãy tải lại trang để xem."
             },
             "messageAgent": "Nhắn tin cho {agent}",
             "subTabsLabel": "Các mục của Agent",
@@ -3654,7 +3683,9 @@
                     "save": "Lưu",
                     "saving": "Đang lưu…",
                     "savedNote": "Đã lưu",
-                    "saveFailed": "Lưu thất bại"
+                    "saveFailed": "Lưu thất bại",
+                    "commandInvalid": "Lệnh này chỉ có thể gồm các chữ cái từ a đến z, chữ số và dấu gạch nối. Lệnh bắt đầu bằng một chữ cái hoặc chữ số.",
+                    "commandTaken": "Một Skill khác của bạn đã dùng {command}. Hãy chọn lệnh khác."
                 },
                 "files": {
                     "title": "Tệp",
@@ -3769,6 +3800,7 @@
                 "create": "Tạo Skill",
                 "creating": "Đang tạo...",
                 "titleRequired": "Tiêu đề là bắt buộc.",
+                "titleTaken": "Đã có một Skill với tiêu đề này. Hãy chọn tiêu đề khác.",
                 "parentRequired": "Hãy chọn mục cấp trên cho phạm vi này.",
                 "createFailed": "Không thể tạo Skill",
                 "invocationLabel": "Slug để gọi (tùy chọn)",
@@ -6843,6 +6875,7 @@
                 "test": "Kiểm tra",
                 "testOk": "OK: {count} công cụ ({tools})",
                 "testFailed": "Kiểm tra kết nối thất bại.",
+                "addFailed": "Không thể thêm kết nối. Hãy kiểm tra địa chỉ và thông tin truy cập rồi thử lại.",
                 "delete": "Xóa",
                 "form": {
                     "provider": "Loại kết nối",
@@ -10403,7 +10436,7 @@
                     "descriptionLabel": "Mô tả (tùy chọn)",
                     "tagsLabel": "Thẻ",
                     "tagsPlaceholder": "Nhập để tìm hoặc thêm thẻ, Enter để xác nhận",
-                    "tagsFetchFailed": "Không thể tải các thẻ hiện có ({error}). Bạn vẫn có thể nhập thẻ mới.",
+                    "tagsFetchFailed": "Không thể tải các thẻ hiện có. Bạn vẫn có thể nhập thẻ mới.",
                     "titleLabel": "Tiêu đề",
                     "removeTag": "Xóa thẻ {tag}",
                     "cancel": "Hủy",
@@ -10419,6 +10452,7 @@
                     "label": "Trình xem DOCX",
                     "loading": "Đang hiển thị tài liệu Word…",
                     "renderFailed": "Không thể hiển thị trực tiếp tệp DOCX này ({error}).",
+                    "renderFailedWithoutReason": "Không thể hiển thị trực tiếp tệp DOCX này.",
                     "tooLargeTitle": "DOCX quá lớn để xem trước trực tiếp",
                     "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và mở bằng Word.",
                     "download": "Tải xuống DOCX"
@@ -10427,6 +10461,7 @@
                     "label": "Trình xem bảng tính",
                     "loading": "Đang hiển thị bảng tính…",
                     "renderFailed": "Không thể hiển thị trực tiếp tệp XLSX này ({error}).",
+                    "renderFailedWithoutReason": "Không thể hiển thị trực tiếp tệp XLSX này.",
                     "tooLargeTitle": "Bảng tính quá lớn để xem trước trực tiếp",
                     "tooLargeBody": "Tệp này có dung lượng {size}, vượt quá giới hạn hiển thị trực tiếp {cap}. Nhấp để tải xuống và mở bằng Excel.",
                     "download": "Tải xuống XLSX",
@@ -10462,7 +10497,7 @@
                     "hint": "Nhập ít nhất {min} ký tự để tìm kiếm.",
                     "loading": "Đang tìm kiếm…",
                     "empty": "Không có tài liệu nào khớp với \"{query}\".",
-                    "error": "Tìm kiếm thất bại ({error})."
+                    "error": "Tìm kiếm thất bại."
                 },
                 "wikilink": {
                     "hint": "Nhập để tìm tài liệu trong cơ sở tri thức…",
@@ -10481,6 +10516,7 @@
                     "loading": "Đang tải trích dẫn…",
                     "missing": "Không tìm thấy trích dẫn \"{raw}\" trong cơ sở tri thức này.",
                     "error": "Không thể xác định trích dẫn ({error}).",
+                    "errorWithoutReason": "Không thể xác định trích dẫn.",
                     "open": "Mở tài liệu",
                     "citedLabel": "Trích dẫn:"
                 },
@@ -10740,8 +10776,11 @@
                         "placeholder": "Chưa có commit nào cho tài liệu này.",
                         "placeholderDescription": "Tác vụ nền đồng bộ Git sẽ điền danh sách này sau khi lần chỉnh sửa tiếp theo được ghi nhận. Nếu tình trạng này kéo dài, endpoint phía backend có thể vẫn đang được triển khai: theo dõi tiếp tại EW-732.",
                         "restore": "Khôi phục",
+                        "restoreQuestion": "Thay văn bản hiện tại bằng phiên bản này?",
                         "restored": "Đã khôi phục",
+                        "restoredNote": "Tài liệu hiện có văn bản của phiên bản này.",
                         "failed": "Khôi phục thất bại",
+                        "loadFailed": "Không thể tải lịch sử. Hãy đóng cửa sổ này rồi mở lại để thử lại.",
                         "close": "Đóng"
                     }
                 },
@@ -13767,6 +13806,18 @@
             "noSettings": "Plugin này không có cài đặt có thể cấu hình",
             "couldNotLoad": "Không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
             "notSavedCouldNotLoad": "Cài đặt của bạn chưa được lưu vì không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
+            "eventSource": {
+                "notReading": "Không đọc được sự kiện",
+                "notReadingAll": "Không đọc được hết sự kiện",
+                "sinceDate": "Không có sự kiện mới nào được đọc từ {name} kể từ ngày {date}.",
+                "notAllSince": "Chưa đọc được hết sự kiện từ {name} kể từ ngày {date}.",
+                "never": "Chưa đọc được sự kiện nào từ {name}.",
+                "credentialRejected": "Dịch vụ đã từ chối khóa hoặc token. Hãy nhập giá trị mới bên dưới rồi lưu. Lần thử tiếp theo sẽ diễn ra trong vài phút.",
+                "permissionMissing": "Khóa hoạt động nhưng không được phép đọc các sự kiện này. Hãy cấp quyền còn thiếu tại dịch vụ hoặc nhập khóa khác bên dưới.",
+                "rateLimited": "Dịch vụ giới hạn tần suất truy vấn. Việc đọc sẽ tự tiếp tục, bạn không cần làm gì.",
+                "unreachable": "Không thể kết nối tới dịch vụ. Việc đọc sẽ tự tiếp tục ngay khi dịch vụ phản hồi. Nếu tình trạng này kéo dài, hãy kiểm tra cài đặt bên dưới.",
+                "failed": "Đã xảy ra lỗi khi đọc. Hãy kiểm tra cài đặt bên dưới rồi lưu. Nếu vẫn không được, hãy báo cho người vận hành bản cài đặt này."
+            },
             "builtIn": "Tích hợp sẵn",
             "system": "Hệ thống",
             "docs": "Tài liệu",
@@ -14292,6 +14343,8 @@
             "resetToDefaults": "Đặt lại mặc định",
             "resetConfirm": "Thao tác này sẽ xóa tất cả các ghi đè dành riêng cho Work. Cài đặt sẽ quay về giá trị cấp người dùng của bạn.",
             "resetSuccess": "Đã đặt lại cài đặt về mặc định",
+            "resetError": "Không thể đặt lại cài đặt. Vui lòng thử lại.",
+            "resetCouldNotLoad": "Cài đặt chưa được đặt lại vì không thể tải plugin này trên máy chủ này. Hãy báo cho người vận hành bản cài đặt này.",
             "cancel": "Hủy",
             "clickToConfigure": "Nhấp để cấu hình",
             "changeModels": "Thay đổi",
@@ -15764,7 +15817,8 @@
             "submit": "Thêm vào danh sách",
             "required": "Cần có tên gói và khoảng phiên bản.",
             "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
-            "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?"
+            "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?",
+            "changeFailed": "Không thể thay đổi danh sách plugin được phép. Vui lòng thử lại."
         }
     },
     "layout": {

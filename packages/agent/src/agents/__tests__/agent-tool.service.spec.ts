@@ -71,7 +71,7 @@ describe('AgentToolService.resolveAllowedTools', () => {
         svc = new AgentToolService(agents, agentsService, skills, bindings, files);
     });
 
-    it('always exposes the placeholder tools (getActivity + getKbDocument)', () => {
+    it('always exposes getActivity + getKbDocument', () => {
         const tools = svc.resolveAllowedTools(makeAgent());
         const names = tools.map((t) => t.name);
         expect(names).toContain('getActivity');

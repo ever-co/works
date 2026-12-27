@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils/cn';
 import { Wallet } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { formatMoneyCents } from '@/lib/utils/money';
 import type { GlobalBudgetSummary } from '@/lib/api/types-only';
 
@@ -29,7 +30,10 @@ export function BudgetOverviewCard({
     const t = useTranslations('dashboard.budgets');
     const locale = useLocale();
     const cap = globalBudget?.monthlyCapCents ?? 0;
-    const percent = globalBudget && cap > 0 ? Math.min(150, globalBudget.percentUsed) : 0;
+    let percent = 0;
+    if (globalBudget) {
+        percent = shownShareOfCap(totalSpendCents, cap);
+    }
     const visibleWidth = Math.min(100, percent);
 
     return (

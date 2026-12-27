@@ -378,6 +378,7 @@ export class ActivityLogService {
     async findByWork(options: {
         workId: string;
         actionType?: ActivityActionType | ActivityActionType[];
+        dateFrom?: Date;
         dateTo?: Date;
         limit?: number;
         offset?: number;

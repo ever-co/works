@@ -5,11 +5,7 @@
  * Mirrors the API bound (`RECURRENCE_MAX_OPEN_INSTANCES_LIMIT` in
  * `packages/agent/src/tasks-domain/recurrence-overlap.ts`); the server validates again.
  */
-import type { StepDirection } from '@/components/ui/input';
-
 export const MAX_OPEN_INSTANCES_LIMIT = 100;
-
-const SIGN_OF_A_STEP = { up: 1, down: -1 } as const;
 
 export type MaxOpenInstancesInput = { ok: true; value: number | null } | { ok: false };
 
@@ -21,13 +17,6 @@ export function parseMaxOpenInstances(text: string): MaxOpenInstancesInput {
     const value = Number(trimmed);
     if (value < 1 || value > MAX_OPEN_INSTANCES_LIMIT) return { ok: false };
     return { ok: true, value };
-}
-
-/** The field's text one step up or down. A text that is no number stays. */
-export function steppedMaxOpenInstances(text: string, direction: StepDirection): string {
-    const next = Number(text.trim()) + SIGN_OF_A_STEP[direction];
-    if (Number.isNaN(next)) return text;
-    return String(Math.min(MAX_OPEN_INSTANCES_LIMIT, Math.max(1, next)));
 }
 
 /** The field's text for a stored limit: blank for none. */

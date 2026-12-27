@@ -49,6 +49,15 @@ describe('attachedFilesBlock', () => {
         expect(block).toContain('- notes.txt');
     });
 
+    it('says whose files they are', () => {
+        const files = [{ filename: 'notes.txt' }];
+
+        expect(attachedFilesBlock(files)).toContain('sent with this message');
+        expect(attachedFilesBlock(files, 'task')).toContain('belong to this Task');
+        expect(attachedFilesBlock(files, 'task')).toContain('You cannot open them');
+        expect(attachedFilesBlock(files, 'task')).not.toContain('this message');
+    });
+
     it('marks the names as data a name cannot break out of', () => {
         const block = attachedFilesBlock([
             {

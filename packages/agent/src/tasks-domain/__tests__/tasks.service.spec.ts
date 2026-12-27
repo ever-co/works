@@ -74,6 +74,7 @@ function makeService(overrides: Record<string, any> = {}) {
         },
         workUploads: {
             findById: jest.fn(),
+            findByIds: jest.fn(),
         },
         works: {
             findById: jest.fn(),
@@ -758,6 +759,28 @@ describe('TasksService authorization guardrails', () => {
         await expect(service.removeAttachment('user-1', task.id, 'attachment-row')).rejects.toThrow(
             NotFoundException,
         );
+    });
+
+    it('describes the input files of a Task only for its owner', async () => {
+        const task = makeTask({ workId: 'work-1' });
+        const { service, repos } = makeService();
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(task);
+        repos.attachments.findByTaskId.mockResolvedValue([
+            { uploadId: 'upload-1', role: 'initial' },
+        ]);
+        repos.workUploads.findByIds.mockResolvedValue([
+            { id: 'upload-1', originalFilename: 'a.txt', mimeType: 'text/plain', fileSize: 3 },
+        ]);
+
+        await expect(service.describeInputFiles('user-1', task.id)).resolves.toEqual([
+            { filename: 'a.txt', mimeType: 'text/plain', sizeBytes: 3 },
+        ]);
+
+        repos.tasks.findByIdAndUser.mockResolvedValueOnce(null);
+        await expect(service.describeInputFiles('someone-else', task.id)).rejects.toThrow(
+            NotFoundException,
+        );
+        expect(repos.attachments.findByTaskId).toHaveBeenCalledTimes(1);
     });
 
     it('requires Work scope before attaching a KB upload', async () => {

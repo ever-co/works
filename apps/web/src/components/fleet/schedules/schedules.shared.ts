@@ -11,6 +11,7 @@ import {
     type FleetScheduleConfirmationDetails,
     type FleetScheduleView,
 } from '@ever-works/contracts';
+import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { fleetDuration } from '../fleet-duration.shared';
 
 /**
@@ -131,7 +132,7 @@ export function formatRunDuration(ms: number | null, locale: string): string {
 /** The dialog's editable cadence state: one of the six forms, with every field kept while switching. */
 export interface CadenceDraft {
     form: FleetScheduleCadenceForm['form'];
-    minutes: number;
+    minutes: FieldNumber;
     at: string;
     days: number[];
     expr: string;
@@ -159,6 +160,12 @@ export function draftFromCadence(cadence: FleetScheduleCadence): CadenceDraft {
     return draft;
 }
 
+/** A field without a whole number becomes minutes that every cadence refuses. */
+function minutesOf({ minutes }: CadenceDraft): number {
+    if (typeof minutes === 'number') return minutes;
+    return Number.NaN;
+}
+
 /** The stored cadence a draft makes, or the reason it is not one. */
 export function cadenceFromDraft(draft: CadenceDraft): {
     cadence: FleetScheduleCadence | null;
@@ -166,7 +173,7 @@ export function cadenceFromDraft(draft: CadenceDraft): {
 } {
     switch (draft.form) {
         case 'every':
-            return fleetScheduleCadenceFromForm({ form: 'every', minutes: draft.minutes });
+            return fleetScheduleCadenceFromForm({ form: 'every', minutes: minutesOf(draft) });
         case 'hourly':
             return fleetScheduleCadenceFromForm({ form: 'hourly' });
         case 'daily':

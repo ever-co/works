@@ -80,24 +80,28 @@ describe('IdlePolicyEditor (FL-17 P2)', () => {
         expect(toast.success).toHaveBeenCalled();
     });
 
-    it('says the range and disables Save outside 1–72 hours', async () => {
-        const user = userEvent.setup();
-        render(
-            <IdlePolicyEditor
-                nodeId={NODE}
-                name="fra-nina"
-                policy={{ mode: 'tell-me', afterHours: 3 }}
-            />,
-        );
-        const hours = screen.getByTestId('fleet-cloud-idle-hours-tell-me');
-        await user.clear(hours);
-        await user.type(hours, '80');
-        expect(screen.getByTestId('fleet-cloud-idle-range').textContent).toBe('range:1,72');
-        expect((screen.getByTestId('fleet-cloud-idle-save') as HTMLButtonElement).disabled).toBe(
-            true,
-        );
-        expect(actions.setFleetCloudIdlePolicyAction).not.toHaveBeenCalled();
-    });
+    it.each(['80', '1,5', '2.5'])(
+        'says the range and disables Save for "%s" hours',
+        async (typed) => {
+            const user = userEvent.setup();
+            render(
+                <IdlePolicyEditor
+                    nodeId={NODE}
+                    name="fra-nina"
+                    policy={{ mode: 'tell-me', afterHours: 3 }}
+                />,
+            );
+            const hours = screen.getByTestId('fleet-cloud-idle-hours-tell-me');
+            await user.clear(hours);
+            await user.type(hours, typed);
+            expect(hours).toHaveDisplayValue(typed);
+            expect(screen.getByTestId('fleet-cloud-idle-range').textContent).toBe('range:1,72');
+            expect(
+                (screen.getByTestId('fleet-cloud-idle-save') as HTMLButtonElement).disabled,
+            ).toBe(true);
+            expect(actions.setFleetCloudIdlePolicyAction).not.toHaveBeenCalled();
+        },
+    );
 
     it('shows the server’s refusal', async () => {
         const user = userEvent.setup();

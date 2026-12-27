@@ -104,8 +104,8 @@ They are in the tail rather than in the prompt assembler's scope-context segment
 tokens and cut tail-first (the open DoD criteria would go first), it lives in the system part the planner truncates
 first when the 160 KiB payload is full, and it does not exist when the planner runs without the assembler. In the
 tail they have their own caps, and when the tail would not fit they are left out — logged — in this order, before the
-plan would fail: the App Work's instruction files, then `# WORK IN FLIGHT`, then `# RUN CONTEXT`, then the earlier
-answers. The Task, the owner's answer, the workspace facts and the output contract are never left out.
+plan would fail: the App Work's instruction files, then `# WORK IN FLIGHT`, then `# RUN CONTEXT`, then the list of the
+Task's files (it stands right after the Task brief), then the earlier answers. The Task, the owner's answer, the workspace facts and the output contract are never left out.
 
 | Cap                                | Value                        |
 | ---------------------------------- | ---------------------------- |

@@ -18,7 +18,7 @@ describe('workDeletedActivity', () => {
             actionType: ActivityActionType.WORK_DELETED,
             action: 'work.deleted',
             status: ActivityStatus.COMPLETED,
-            summary: 'Deleted work',
+            summary: 'Deleted Work',
             details: {
                 workId: 'w1',
                 slug: 'acme',
@@ -35,7 +35,7 @@ describe('workDeletedActivity', () => {
         ]) {
             expect(workDeletedActivity('u1', 'w1', result)).toMatchObject({
                 workId: 'w1',
-                summary: 'Deleting work',
+                summary: 'Deleting Work',
             });
         }
     });

@@ -12,7 +12,7 @@ import {
 } from '@ever-works/cli-shared';
 
 export const statusCommand = new Command('status')
-    .description('Check the status of a work')
+    .description('Check the status of a Work')
     .action(async () => {
         try {
             console.log(chalk.cyan.bold('\nWork Status\n'));
@@ -33,11 +33,11 @@ export const statusCommand = new Command('status')
 
             console.log(
                 chalk.green(
-                    `\n✓ Selected work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
+                    `\n✓ Selected Work: ${workPrompt.formatSelectedWork(work, role, isShared)}`,
                 ),
             );
 
-            const spinner = ora('Fetching work status...').start();
+            const spinner = ora('Fetching Work status...').start();
 
             // Configuration
             const POLL_INTERVAL = 5000;
@@ -132,7 +132,7 @@ export const statusCommand = new Command('status')
                     console.log(chalk.yellow('\n⚠ No active generation detected.'));
                     printWorkSummary(freshWork);
                 } catch (error) {
-                    spinner.fail('Failed to fetch work status');
+                    spinner.fail('Failed to fetch Work status');
                     console.error(chalk.red('Error details:'), error);
                     pollingComplete = true;
                     cleanup();

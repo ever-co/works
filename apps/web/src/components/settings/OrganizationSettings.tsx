@@ -92,48 +92,42 @@ export function OrganizationSettings() {
         const trimmed = vision.trim().slice(0, MAX_VISION_LENGTH);
         setSaveError(null);
         setJustSaved(false);
-        startTransition(() => {
-            void (async () => {
-                try {
-                    const res = await browserApiFetch(
-                        `/api/organizations/${encodeURIComponent(orgId)}`,
-                        {
-                            method: 'PATCH',
-                            credentials: 'include',
-                            cache: 'no-store',
-                            headers: { 'Content-Type': 'application/json' },
-                            // Empty textarea = clear the vision (explicit null —
-                            // the column is nullable and NULL means "never set /
-                            // no vision context for agents").
-                            body: JSON.stringify({ vision: trimmed.length > 0 ? trimmed : null }),
-                        },
-                    );
-                    if (!res.ok) {
-                        setSaveError(t('errors.generic'));
-                        return;
-                    }
-                    const updated = (await res.json()) as OrganizationResponse;
-                    setSavedByOrg((prev) => ({
-                        ...prev,
-                        [orgId]: {
-                            vision: updated.vision ?? '',
-                            visionUpdatedAt: updated.visionUpdatedAt ?? null,
-                        },
-                    }));
-                    setVision(updated.vision ?? '');
-                    setJustSaved(true);
-                    // Best-effort refresh of the shared org store (switcher
-                    // etc.). The PATCH already succeeded — a transient
-                    // failure here must not surface as a save error.
-                    try {
-                        await mutate();
-                    } catch {
-                        // Swallow — see comment above.
-                    }
-                } catch {
+        startTransition(async () => {
+            try {
+                const res = await browserApiFetch(
+                    `/api/organizations/${encodeURIComponent(orgId)}`,
+                    {
+                        method: 'PATCH',
+                        credentials: 'include',
+                        cache: 'no-store',
+                        headers: { 'Content-Type': 'application/json' },
+                        // Empty textarea = clear the vision (explicit null —
+                        // the column is nullable and NULL means "never set /
+                        // no vision context for agents").
+                        body: JSON.stringify({ vision: trimmed.length > 0 ? trimmed : null }),
+                    },
+                );
+                if (!res.ok) {
                     setSaveError(t('errors.generic'));
+                    return;
                 }
-            })();
+                const updated = (await res.json()) as OrganizationResponse;
+                setSavedByOrg((prev) => ({
+                    ...prev,
+                    [orgId]: {
+                        vision: updated.vision ?? '',
+                        visionUpdatedAt: updated.visionUpdatedAt ?? null,
+                    },
+                }));
+                setVision(updated.vision ?? '');
+                setJustSaved(true);
+                // Best-effort refresh of the shared org store (switcher
+                // etc.). The PATCH already succeeded, so nobody waits for
+                // it and a failure must not surface as a save error.
+                void mutate().catch(() => undefined);
+            } catch {
+                setSaveError(t('errors.generic'));
+            }
         });
     }, [selectedOrg, vision, mutate, t]);
 
@@ -210,6 +204,7 @@ export function OrganizationSettings() {
                             <Select
                                 value={selectedOrgId ?? undefined}
                                 onValueChange={(value) => setSelectedOrgId(value)}
+                                disabled={saving}
                                 data-testid="organization-settings-org-select"
                             >
                                 {orgs.map((org) => (

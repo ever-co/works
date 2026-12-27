@@ -2682,19 +2682,51 @@ export class GitFacadeService implements IGitFacade {
         return impl.call(plugin, dir, ref);
     }
 
-    /** Point local `branch` at `sha` and check it out (C-10 rollback). Throws when unsupported. */
+    /**
+     * Point local `branch` at `sha` and check it out (C-10 rollback), only `paths` when they are given.
+     * Throws when unsupported.
+     */
     async resetBranchTo(
         providerId: string,
         dir: string,
         branch: string,
         sha: string,
+        paths?: readonly string[],
     ): Promise<void> {
         const plugin = await this.getPlugin(providerId);
         const impl = plugin.resetBranchTo;
         if (typeof impl !== 'function') {
             throw new GitOperationNotSupportedError('resetBranchTo', plugin.id);
         }
-        return impl.call(plugin, dir, branch, sha);
+        if (paths === undefined) {
+            return impl.call(plugin, dir, branch, sha);
+        }
+        return impl.call(plugin, dir, branch, sha, paths);
+    }
+
+    /**
+     * Whether the local commit `sha` is in the history of the commit `head` in `dir`: `false` when
+     * the checkout does not have it, `null` when the provider cannot tell.
+     */
+    async isInHistoryOf(
+        providerId: string,
+        dir: string,
+        sha: string,
+        head: string,
+    ): Promise<boolean | null> {
+        const plugin = await this.getPlugin(providerId);
+        const hasCommit = plugin.hasCommit;
+        const findMergeBase = plugin.findMergeBase;
+        const canTell = typeof hasCommit === 'function' && typeof findMergeBase === 'function';
+        if (!canTell) {
+            return null;
+        }
+        const isInCheckout = await hasCommit.call(plugin, dir, sha);
+        if (!isInCheckout) {
+            return false;
+        }
+        const base = await findMergeBase.call(plugin, dir, [sha, head]);
+        return base === sha;
     }
 
     async getStatus(providerId: string, dir: string): Promise<GitFileChange[]> {

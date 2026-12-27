@@ -286,7 +286,7 @@ async function handleEnable(plugin: UserPluginResponse): Promise<void> {
         {
             type: 'confirm',
             name: 'autoEnable',
-            message: 'Auto-enable for all works?',
+            message: 'Auto-enable for all Works?',
             default: false,
         },
     ]);

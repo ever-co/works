@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { rememberLanguage } from '@/lib/account/remember-language';
+import { rememberLanguage, rememberLanguagePatiently } from '@/lib/account/remember-language';
 import { configuredPublicOrigin } from '@/lib/public-origin';
 
 /**
@@ -7,6 +7,9 @@ import { configuredPublicOrigin } from '@/lib/public-origin';
  *
  * A route handler and not a Server Action: the router waits for a Server Action before
  * it shows the next page, so the switch itself would wait for the API.
+ *
+ * Answers 204, or 202 when the API took too long: the language is not stored then, and the
+ * page sends it once more with `waitLonger`.
  */
 export const dynamic = 'force-dynamic';
 
@@ -32,15 +35,20 @@ function comesFromThisSite(request: NextRequest): boolean {
     return sameOrigin && sendsJson;
 }
 
-async function localeOf(request: NextRequest): Promise<unknown> {
+interface LanguageChoice {
+    locale?: unknown;
+    waitLonger?: unknown;
+}
+
+async function choiceOf(request: NextRequest): Promise<LanguageChoice> {
     try {
         const body: unknown = await request.json();
         if (body && typeof body === 'object') {
-            return (body as { locale?: unknown }).locale;
+            return body;
         }
-        return null;
+        return { locale: null };
     } catch {
-        return null;
+        return { locale: null };
     }
 }
 
@@ -48,6 +56,13 @@ export async function POST(request: NextRequest) {
     if (!comesFromThisSite(request)) {
         return new NextResponse(null, { status: 403, headers: NO_STORE });
     }
-    await rememberLanguage(await localeOf(request));
-    return new NextResponse(null, { status: 204, headers: NO_STORE });
+    const { locale, waitLonger } = await choiceOf(request);
+    let wasTooSlow: boolean;
+    if (waitLonger === true) {
+        wasTooSlow = await rememberLanguagePatiently(locale, request.signal);
+    } else {
+        wasTooSlow = await rememberLanguage(locale);
+    }
+    const status = wasTooSlow ? 202 : 204;
+    return new NextResponse(null, { status, headers: NO_STORE });
 }
