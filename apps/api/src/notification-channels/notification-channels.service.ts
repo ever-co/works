@@ -1,7 +1,20 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { NotificationChannelRepository } from '@ever-works/agent/database';
+import {
+    BadRequestException,
+    ConflictException,
+    Injectable,
+    NotFoundException,
+} from '@nestjs/common';
+import {
+    NotificationChannelDeliveryLogRepository,
+    NotificationChannelRepository,
+} from '@ever-works/agent/database';
 import type { NotificationChannel } from '@ever-works/agent/entities';
 import { NotificationChannelFacadeService } from '@ever-works/agent/facades';
+import {
+    toDeliveryView,
+    type ChannelDeliveryView,
+    type ChannelWithLastDelivery,
+} from './channel-delivery-view';
 
 export interface CreateChannelInput {
     readonly pluginId: string;
@@ -21,6 +34,8 @@ export interface UpdateChannelInput {
 // 50 channels per user is well above any real use-case.
 const MAX_CHANNELS_PER_USER = 50;
 
+const RECENT_DELIVERIES = 20;
+
 /**
  * EW-663 / EW-673 — Notification channel CRUD + test-send wiring.
  * Per-user scoping enforced on every read/write.
@@ -30,10 +45,28 @@ export class NotificationChannelsService {
     constructor(
         private readonly channels: NotificationChannelRepository,
         private readonly facade: NotificationChannelFacadeService,
+        private readonly deliveries: NotificationChannelDeliveryLogRepository,
     ) {}
 
     async list(userId: string): Promise<NotificationChannel[]> {
         return this.channels.findActiveByUser(userId);
+    }
+
+    /**
+     * The settings page: paused channels too, so they can be resumed, each with its last attempt,
+     * so a channel that stopped working shows it. Every other caller keeps {@link list}.
+     */
+    async listWithPaused(userId: string): Promise<ChannelWithLastDelivery[]> {
+        const owned = await this.channels.findAllByUser(userId);
+        const oldestFirst = [...owned].reverse();
+        return Promise.all(oldestFirst.map((channel) => this.withLastDelivery(userId, channel)));
+    }
+
+    /** The last attempts of one channel, newest first. */
+    async listDeliveries(userId: string, id: string): Promise<ChannelDeliveryView[]> {
+        const channel = await this.findOwnedOrThrow(userId, id);
+        const rows = await this.deliveries.findRecentByChannel(id, userId, RECENT_DELIVERIES);
+        return rows.map((row) => toDeliveryView(row, channel));
     }
 
     async create(userId: string, input: CreateChannelInput): Promise<NotificationChannel> {
@@ -61,7 +94,10 @@ export class NotificationChannelsService {
         id: string,
         input: UpdateChannelInput,
     ): Promise<NotificationChannel> {
-        await this.findOwnedOrThrow(userId, id);
+        const channel = await this.findOwnedOrThrow(userId, id);
+        if (input.name && input.name !== channel.name) {
+            await this.assertNameIsFree(channel, input.name);
+        }
         const patch: Partial<NotificationChannel> = {};
         if (input.name) patch.name = input.name;
         if (input.targetConfig) patch.targetConfig = input.targetConfig;
@@ -98,6 +134,28 @@ export class NotificationChannelsService {
             error: result.error,
             providerMessageId: result.providerMessageId,
         };
+    }
+
+    private async withLastDelivery(
+        userId: string,
+        channel: NotificationChannel,
+    ): Promise<ChannelWithLastDelivery> {
+        const [last] = await this.deliveries.findRecentByChannel(channel.id, userId, 1);
+        if (!last) return { ...channel, lastDelivery: null };
+        return { ...channel, lastDelivery: toDeliveryView(last, channel) };
+    }
+
+    /** The database keeps one name per provider and person, and would answer with a server error. */
+    private async assertNameIsFree(channel: NotificationChannel, name: string): Promise<void> {
+        const owned = await this.channels.findAllByUser(channel.userId);
+        const isTaken = owned.some((other) => {
+            const isAnotherChannel = other.id !== channel.id;
+            const isSameProvider = other.pluginId === channel.pluginId;
+            return isAnotherChannel && isSameProvider && other.name === name;
+        });
+        if (isTaken) {
+            throw new ConflictException('You already have a channel with this name.');
+        }
     }
 
     private async findOwnedOrThrow(userId: string, id: string): Promise<NotificationChannel> {
