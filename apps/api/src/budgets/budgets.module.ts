@@ -8,6 +8,7 @@ import { User, Work } from '@ever-works/agent/entities';
 import { MailModule } from '@src/mail/mail.module';
 import { DistributedTaskLockService } from '@ever-works/agent/cache';
 import { IsPlatformAdminGuard } from '@src/auth/guards/platform-admin.guard';
+import { AccountBudgetNoticeHandler } from './account-budget-notice.handler';
 import { BudgetAlertHandler } from './budget-alert.handler';
 import { UsageController } from './usage.controller';
 import { BudgetsController } from './budgets.controller';
@@ -43,6 +44,7 @@ import { PluginUsageCleanupService } from './plugin-usage-cleanup.service';
     controllers: [UsageController, BudgetsController, AdminUsageController, AccountUsageController],
     providers: [
         BudgetAlertHandler,
+        AccountBudgetNoticeHandler,
         PluginUsageCleanupService,
         DistributedTaskLockService,
         // EW-602: AdminUsageController @UseGuards(IsPlatformAdminGuard) — the
