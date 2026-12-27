@@ -462,6 +462,27 @@ describe('CodexPlugin', () => {
 			}
 		);
 
+		it('puts the Knowledge Base text and the recalled memory between the two prompts', async () => {
+			await plugin.onLoad(createMockContext());
+
+			await plugin.execute(work, request, existing, {
+				execContext: {
+					aiFacade: {} as never,
+					searchFacade: {} as never,
+					screenshotFacade: { isAvailable: () => false } as never,
+					contentExtractorFacade: {} as never,
+					logger: { log: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
+					work,
+					user: { id: 'user1' },
+					kbPrompt: '<kb>brand voice</kb>',
+					memoryRecall: '<agent_memory>last run</agent_memory>'
+				}
+			});
+
+			const [{ prompt }] = vi.mocked(processRunner.executeCodex).mock.calls.at(-1)!;
+			expect(prompt).toContain('\n\n<kb>brand voice</kb>\n\n<agent_memory>last run</agent_memory>\n\n');
+		});
+
 		it('completes the screenshot step when a screenshot facade is available', async () => {
 			await plugin.onLoad(createMockContext());
 
