@@ -82,6 +82,8 @@ export type {
     ProviderCategoryKey,
     ProviderSelectionState,
     SelectableProviderCategory,
+    BulkItemsChange,
+    BulkItemsFailure,
 } from './items-generator';
 
 export type {

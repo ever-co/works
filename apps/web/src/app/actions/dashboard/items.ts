@@ -232,6 +232,37 @@ export async function removeItem(
     }
 }
 
+function bulkCall(workId: string, change: BulkItemsChange, itemSlugs: string[]) {
+    if (change === 'delete') {
+        return itemsGeneratorAPI.bulkDeleteItems(workId, itemSlugs);
+    }
+    return itemsGeneratorAPI.bulkFeatureItems(workId, itemSlugs, change === 'feature');
+}
+
+/** Change several items together and answer the ones that stayed as they were, with the reason. */
+export async function changeItemsTogether(
+    workId: string,
+    change: BulkItemsChange,
+    itemSlugs: string[],
+): Promise<{ failures: BulkItemsFailure[] }> {
+    const user = await getAuthFromCookie();
+    if (!user) {
+        redirect(ROUTES.AUTH_LOGIN);
+    }
+
+    try {
+        const { errors } = await bulkCall(workId, change, itemSlugs);
+        revalidatePath(`/works/${workId}/items`);
+        revalidatePath(`/works/${workId}`);
+        return { failures: errors };
+    } catch (error) {
+        console.error('Bulk item change error:', error);
+        const t = await getTranslations('dashboard.workDetail.items');
+        const message = error instanceof Error ? error.message : t('updateError');
+        return { failures: itemSlugs.map((item_slug) => ({ item_slug, message })) };
+    }
+}
+
 export async function extractItemDetails(sourceUrl: string, existingCategories?: string[]) {
     const user = await getAuthFromCookie();
     if (!user) {
