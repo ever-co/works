@@ -193,6 +193,47 @@ describe('ItemImportExecutorService', () => {
         expect(result.pr_number).toBeUndefined();
     });
 
+    describe('the price of a product', () => {
+        const MUG = {
+            slug: 'mug',
+            name: 'Mug',
+            description: 'A mug',
+            source_url: 'https://shop.test/mug',
+            category: 'Kitchen',
+            tags: [],
+            price: '$24.00',
+        };
+
+        async function importMug(kind: string, price?: string) {
+            const repo = makeDataRepo({ getItems: jest.fn().mockResolvedValue([MUG]) });
+            dataRepoCreateMock.mockResolvedValue(repo);
+            const service = new ItemImportExecutorService(
+                makeGitFacade() as any,
+                itemImportService,
+            );
+            const { name, source_url } = MUG;
+            await service.executeImport({ ...makeWork(), kind } as any, { id: 'u-1' } as any, {
+                rows: [row(0, { name, source_url, price })],
+                duplicate_strategy: 'update',
+            });
+            return repo.writeItem.mock.calls[0][0];
+        }
+
+        it('is written when the file of a store has another one', async () => {
+            expect(await importMug('store', '$26.00')).toMatchObject({ price: '$26.00' });
+        });
+
+        it('stays when the file of a store has none', async () => {
+            expect(await importMug('store')).toMatchObject({ price: '$24.00' });
+        });
+
+        it('is never written from the file of any other Work', async () => {
+            const item = await importMug('directory', '$26.00');
+
+            expect(item).not.toHaveProperty('price');
+        });
+    });
+
     it('stages the default settings that reading them wrote with the rows of a pull request', async () => {
         const git = makeGitFacade();
         dataRepoCreateMock.mockResolvedValue(makeDataRepo({ wroteDefaultConfig: true } as never));

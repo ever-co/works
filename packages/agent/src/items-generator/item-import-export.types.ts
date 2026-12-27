@@ -76,6 +76,8 @@ export interface ImportRowData {
     brand?: string;
     brand_logo_url?: string;
     images?: string[];
+    /** The price of a product; only a store has this column. */
+    price?: string;
 }
 
 /**
