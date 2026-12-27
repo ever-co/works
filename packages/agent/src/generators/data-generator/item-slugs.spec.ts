@@ -187,6 +187,16 @@ describe('assignItemSlugs', () => {
         expect(others).toEqual(['c']);
     });
 
+    it('does not give away the slug of an item that a recreate leaves in place', () => {
+        const slugs = assignItemSlugs([itemOf('C++', 'cpp')], {
+            existing: [C],
+            isRecreate: true,
+            saved: new Set(['c']),
+        });
+
+        expect(slugs).toEqual(['c-2']);
+    });
+
     it('copes with items that miss a name, an address or a slug', () => {
         const slugs = assignItemSlugs([{}, itemOf('Atlas', 'one')], { existing: [{}] });
 
