@@ -101,6 +101,47 @@ describe('MailchimpTransactionalPlugin', () => {
 		expect(result.rejected).toEqual([{ address: 'bad@example.com', reason: 'hard-bounce' }]);
 	});
 
+	it("throws Mandrill's reasons when every recipient is refused", async () => {
+		sendMock.mockResolvedValueOnce([
+			{ email: 'rosa@example.com', status: 'rejected', reject_reason: 'hard-bounce', _id: 'mand-3' },
+			{ email: 'tomas@example.com', status: 'rejected', reject_reason: 'hard-bounce', _id: 'mand-4' },
+			{ email: 'ines@example.com', status: 'invalid', _id: 'mand-5' }
+		]);
+
+		await expect(
+			plugin.sendEmail(
+				{
+					from: 'garden@example.com',
+					to: ['rosa@example.com', 'tomas@example.com'],
+					cc: ['ines@example.com'],
+					subject: 'Seed swap',
+					bodyText: 'Sunday at ten',
+					messageRef: 'r-all-refused'
+				},
+				{ userId: 'u' }
+			)
+		).rejects.toThrow('Mailchimp Transactional refused every recipient: hard-bounce, invalid');
+	});
+
+	it('sends again when the same messageRef comes back after every recipient was refused', async () => {
+		sendMock
+			.mockResolvedValueOnce([{ email: 'rosa@example.com', status: 'rejected', reject_reason: 'soft-bounce' }])
+			.mockResolvedValueOnce([{ email: 'rosa@example.com', status: 'sent', _id: 'mand-6' }]);
+		const input = {
+			from: 'garden@example.com',
+			to: ['rosa@example.com'],
+			subject: 'Seed swap',
+			bodyText: 'Sunday at ten',
+			messageRef: 'r-retry'
+		};
+
+		await expect(plugin.sendEmail(input, { userId: 'u' })).rejects.toThrow('soft-bounce');
+		const retried = await plugin.sendEmail(input, { userId: 'u' });
+
+		expect(sendMock).toHaveBeenCalledTimes(2);
+		expect(retried).toMatchObject({ providerMessageId: 'mand-6', accepted: ['rosa@example.com'], rejected: [] });
+	});
+
 	it('throws on a Mandrill error envelope (SDK resolves, does not reject)', async () => {
 		sendMock.mockResolvedValueOnce({ status: 'error', code: -1, name: 'Invalid_Key', message: 'Invalid API key' });
 
