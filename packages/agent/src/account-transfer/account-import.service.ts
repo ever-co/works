@@ -14,7 +14,7 @@ import {
 import { UserRepository } from '../database/repositories/user.repository';
 import { WorkAdvancedPromptsRepository } from '../database/repositories/work-advanced-prompts.repository';
 import { WorkScheduleRepository } from '../database/repositories/work-schedule.repository';
-import type { GitRepository } from '@ever-works/plugin';
+import type { GitCommitter, GitRepository } from '@ever-works/plugin';
 import { GitFacadeService, NoGitCredentialsError } from '../facades/git.facade';
 import {
     assertCreatedRepositoryTarget,
@@ -22,6 +22,7 @@ import {
 } from '../utils/git-repository.utils';
 import { cloneFreshRepository } from '../utils/fresh-repository-clone.utils';
 import { hasUnsentCommit } from '../utils/git-push.utils';
+import { inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { recordCreatedContentRepository } from '../works/content-repository-ownership';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { UserPluginEntity } from '../plugins/entities/user-plugin.entity';
@@ -1421,31 +1422,28 @@ export class AccountImportService {
     }
 
     /**
-     * The clone the import writes a Work's content into, or `null` when that content stays out,
-     * with the reason in `result.warnings`. A data repository that does not exist, the normal
-     * case of a move to a new account, is created the way the first generation creates it.
+     * The clone the import writes a Work's content into, or why there is none: that content stays
+     * out, with the reason in `result.warnings`, or its data repository does not exist, the normal
+     * case of a move to a new account, and is to be created.
      * Only a Work this import made, or one whose imported content never arrived, gets one: a Work
      * in use whose repository answers "not found", for example a private one the connected login
      * may not see, keeps its owner and its record.
      * Any other clone failure throws, as before.
      */
     private async openDataRepository(
-        work: any,
-        dir: ExportedWork,
-        user: any,
-        committer: any,
-        result: ImportResult,
+        content: ContentImport,
+        owner: string,
+        repo: string,
         mayCreateRepository: boolean,
-    ): Promise<string | null> {
-        const owner = work.getRepoOwner?.() || dir.owner || user.username;
-        const repo = `${work.slug || dir.slug}-data`;
-        const gitOptions = { userId: user.id || work.userId, providerId: dir.gitProvider };
+    ): Promise<OpenedRepository> {
+        const { work, dir, user, committer, gitOptions, result } = content;
         try {
-            return await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+            const clone = await this.gitFacade.cloneOrPull({ owner, repo, committer }, gitOptions);
+            return { state: 'open', clone };
         } catch (error) {
             if (error instanceof NoGitCredentialsError) {
                 leaveContentOut(result, work.slug || dir.slug, CONNECT_GIT_PROVIDER);
-                return null;
+                return { state: 'left out' };
             }
             if (!mayCreateRepository) {
                 throw error;
@@ -1465,9 +1463,9 @@ export class AccountImportService {
         const isNameShared = await this.hasOtherWorkOfName(work.userId || user.id, slug);
         if (isNameShared) {
             leaveContentOut(result, slug, sharedNameReason(slug));
-            return null;
+            return { state: 'left out' };
         }
-        return this.createDataRepository(work, dir, owner, repo, committer, gitOptions, result);
+        return { state: 'absent' };
     }
 
     /**
@@ -1707,20 +1705,19 @@ export class AccountImportService {
     }
 
     /**
-     * Creates the Work's data repository under the person's Git account, points the Work at it
-     * and clones it. A repository of that name that already exists there is never written into.
+     * Creates the Work's data repository the way the first generation does, under the person's Git
+     * account, and points the Work at it. Answers `null` when there is none to write into, with
+     * the reason in `result.warnings`: a repository of that name that already exists there is
+     * never written into.
      */
     private async createDataRepository(
-        work: any,
-        dir: ExportedWork,
+        content: ContentImport,
         owner: string,
         repo: string,
-        committer: any,
-        { userId, providerId }: { userId: string; providerId: string },
-        result: ImportResult,
-    ): Promise<string | null> {
+    ): Promise<{ owner: string; name: string } | null> {
+        const { work, dir, result } = content;
         const slug = work.slug || dir.slug;
-        const gitOptions = { userId, providerId, workId: work.id };
+        const gitOptions = { ...content.gitOptions, workId: work.id };
         let answered: GitRepository;
         try {
             answered = await this.gitFacade.createRepository(
@@ -1775,16 +1772,7 @@ export class AccountImportService {
         this.logger.log(`Created data repository ${created.fullName} for imported work "${slug}"`);
         (result.createdRepositories ??= []).push(created.fullName);
         await this.pointWorkAtOwner(work, created.owner);
-        return cloneFreshRepository(
-            this.gitFacade,
-            {
-                owner: created.owner,
-                repo: created.name,
-                committer,
-                ...gitOptions,
-            },
-            this.logger,
-        );
+        return created;
     }
 
     /**
@@ -1816,132 +1804,19 @@ export class AccountImportService {
         result: ImportResult,
         target: ContentTarget,
     ): Promise<void> {
-        const hasItems = dir.items && dir.items.length > 0;
-        const hasComparisons = dir.comparisons && dir.comparisons.length > 0;
-        const hasSiteConfig = dir.siteConfig && Object.keys(dir.siteConfig).length > 0;
-        const hasMarkdownTemplate =
-            dir.markdownTemplate && (dir.markdownTemplate.header || dir.markdownTemplate.footer);
-
         if (!hasRepositoryContent(dir)) {
             return;
         }
 
         try {
             const committer = user.asCommitter?.() || { name: user.username, email: user.email };
-            const dest = await this.openDataRepository(
-                work,
-                dir,
-                user,
-                committer,
-                result,
+            const gitOptions = { userId: user.id || work.userId, providerId: dir.gitProvider };
+            const isWritten = await this.writeIntoDataRepository(
+                { work, dir, user, committer, gitOptions, result },
                 target.mayCreateRepository,
             );
-            if (!dest) {
+            if (!isWritten) {
                 return;
-            }
-
-            const data = await DataRepository.create(dest);
-            await data.ensureWorksExist();
-
-            // Write site config
-            if (hasSiteConfig) {
-                await data.writeConfig(dir.siteConfig as any);
-            }
-
-            // Write markdown template
-            if (hasMarkdownTemplate) {
-                await data.writeMarkdownTemplate(
-                    dir.markdownTemplate!.header || '',
-                    dir.markdownTemplate!.footer || '',
-                );
-            }
-
-            // Write categories, tags, collections
-            if (dir.categories && dir.categories.length > 0) {
-                await data.writeCategories(dir.categories as any);
-            }
-            if (dir.tags && dir.tags.length > 0) {
-                await data.writeTags(dir.tags as any);
-            }
-            if (dir.collections && dir.collections.length > 0) {
-                await data.writeCollections(dir.collections as any);
-            }
-
-            // Write items
-            if (hasItems) {
-                for (const item of dir.items!) {
-                    // Security: the item slug becomes a directory/file name on
-                    // disk via path.join with no confinement, so reject any
-                    // slug with traversal/illegal chars to prevent writing
-                    // outside the cloned data repo (path traversal). Legitimate
-                    // exports always carry a canonical slug, so this is a no-op
-                    // for valid input.
-                    if (item.slug && !SLUG_PATTERN.test(item.slug)) {
-                        result.warnings.push(
-                            `Skipped item with invalid slug "${item.slug}" in work "${dir.slug}"`,
-                        );
-                        continue;
-                    }
-                    // The article goes to the yml and to <slug>.md, as the generator and
-                    // a submitted item write it.
-                    await data.createItemDir(item as any);
-                    await data.writeItem(item as any);
-                    if (item.markdown) {
-                        await data.writeItemMarkdown(item as any, item.markdown);
-                    }
-                }
-            }
-
-            // Write comparisons
-            if (hasComparisons) {
-                for (const comp of dir.comparisons!) {
-                    // Security: the comparison slug becomes a directory/file
-                    // name on disk via path.join with no confinement, so reject
-                    // any slug with traversal/illegal chars to prevent writing
-                    // outside the cloned data repo (path traversal). Legitimate
-                    // exports always carry a canonical slug, so this is a no-op
-                    // for valid input.
-                    if (!SLUG_PATTERN.test(comp.slug)) {
-                        result.warnings.push(
-                            `Skipped comparison with invalid slug "${comp.slug}" in work "${dir.slug}"`,
-                        );
-                        continue;
-                    }
-                    const { markdown, ...compData } = comp;
-                    await data.writeComparison(compData as any);
-                    if (markdown) {
-                        await data.writeComparisonMarkdown(comp.slug, markdown);
-                    }
-                }
-            }
-
-            // Stage, commit, push
-            await this.gitFacade.addAll(dir.gitProvider, dest);
-            const status = await this.gitFacade.getStatus(dir.gitProvider, dest);
-            let mustPush = status.length > 0;
-            if (mustPush) {
-                const parts: string[] = [];
-                if (hasItems) parts.push(`${dir.items!.length} items`);
-                if (hasComparisons) parts.push(`${dir.comparisons!.length} comparisons`);
-                if (hasSiteConfig) parts.push('site config');
-                if (hasMarkdownTemplate) parts.push('markdown template');
-
-                await this.gitFacade.commit(
-                    dir.gitProvider,
-                    dest,
-                    `import: restore ${parts.join(', ')} from account export`,
-                    committer,
-                );
-            } else {
-                // An earlier import whose push failed left its commit here: the files match it,
-                // and it still has to reach the repository.
-                mustPush = await hasUnsentCommit(this.gitFacade, dir.gitProvider, dest);
-            }
-            if (mustPush) {
-                await this.gitFacade.push(
-                    { dir: dest },
-                    { userId: user.id || work.userId, providerId: dir.gitProvider },
-                );
             }
             await this.forgetArrivedImport(work, target.importedFromOwner);
         } catch (error) {
@@ -1952,6 +1827,167 @@ export class AccountImportService {
                 `Repo data for work "${dir.slug}" could not be imported: ${error instanceof Error ? error.message : String(error)}`,
             );
             (result.worksWithoutContent ??= []).push(dir.slug);
+        }
+    }
+
+    /**
+     * Writes the content into the Work's data repository, which is created first when it is
+     * missing and may be. Answers `false` when the content stays out. The copy of the repository
+     * is shared with every other save of the Work, so it is pulled, written, committed and pushed
+     * in one turn on it. The repository that is created has a copy of its own, under the login it
+     * was created in, and gets a turn on that one once the first is given back: a turn asked for
+     * inside another one on the same copy would never come.
+     */
+    private async writeIntoDataRepository(
+        content: ContentImport,
+        mayCreateRepository: boolean,
+    ): Promise<boolean> {
+        const { work, dir, user, committer, gitOptions } = content;
+        const providerId = dir.gitProvider;
+        const owner = work.getRepoOwner?.() || dir.owner || user.username;
+        const repo = `${work.slug || dir.slug}-data`;
+
+        const { state } = await inTurnOnSharedCheckout({ providerId, owner, repo }, async () => {
+            const opened = await this.openDataRepository(content, owner, repo, mayCreateRepository);
+            if (opened.state === 'open') {
+                await this.writeRepositoryContent(content, opened.clone);
+            }
+            return opened;
+        });
+        if (state !== 'absent') {
+            return state === 'open';
+        }
+
+        const created = await this.createDataRepository(content, owner, repo);
+        if (!created) {
+            return false;
+        }
+        const createdCopy = { providerId, owner: created.owner, repo: created.name };
+        await inTurnOnSharedCheckout(createdCopy, async () => {
+            const clone = await cloneFreshRepository(
+                this.gitFacade,
+                {
+                    owner: created.owner,
+                    repo: created.name,
+                    committer,
+                    ...gitOptions,
+                    workId: work.id,
+                },
+                this.logger,
+            );
+            await this.writeRepositoryContent(content, clone);
+        });
+        return true;
+    }
+
+    /** Writes the content into the clone `dest`, then commits and pushes it. */
+    private async writeRepositoryContent(content: ContentImport, dest: string): Promise<void> {
+        const { dir, committer, gitOptions, result } = content;
+        const hasItems = dir.items && dir.items.length > 0;
+        const hasComparisons = dir.comparisons && dir.comparisons.length > 0;
+        const hasSiteConfig = dir.siteConfig && Object.keys(dir.siteConfig).length > 0;
+        const hasMarkdownTemplate =
+            dir.markdownTemplate && (dir.markdownTemplate.header || dir.markdownTemplate.footer);
+
+        const data = await DataRepository.create(dest);
+        await data.ensureWorksExist();
+
+        // Write site config
+        if (hasSiteConfig) {
+            await data.writeConfig(dir.siteConfig as any);
+        }
+
+        // Write markdown template
+        if (hasMarkdownTemplate) {
+            await data.writeMarkdownTemplate(
+                dir.markdownTemplate!.header || '',
+                dir.markdownTemplate!.footer || '',
+            );
+        }
+
+        // Write categories, tags, collections
+        if (dir.categories && dir.categories.length > 0) {
+            await data.writeCategories(dir.categories as any);
+        }
+        if (dir.tags && dir.tags.length > 0) {
+            await data.writeTags(dir.tags as any);
+        }
+        if (dir.collections && dir.collections.length > 0) {
+            await data.writeCollections(dir.collections as any);
+        }
+
+        // Write items
+        if (hasItems) {
+            for (const item of dir.items!) {
+                // Security: the item slug becomes a directory/file name on
+                // disk via path.join with no confinement, so reject any
+                // slug with traversal/illegal chars to prevent writing
+                // outside the cloned data repo (path traversal). Legitimate
+                // exports always carry a canonical slug, so this is a no-op
+                // for valid input.
+                if (item.slug && !SLUG_PATTERN.test(item.slug)) {
+                    result.warnings.push(
+                        `Skipped item with invalid slug "${item.slug}" in work "${dir.slug}"`,
+                    );
+                    continue;
+                }
+                // The article goes to the yml and to <slug>.md, as the generator and
+                // a submitted item write it.
+                await data.createItemDir(item as any);
+                await data.writeItem(item as any);
+                if (item.markdown) {
+                    await data.writeItemMarkdown(item as any, item.markdown);
+                }
+            }
+        }
+
+        // Write comparisons
+        if (hasComparisons) {
+            for (const comp of dir.comparisons!) {
+                // Security: the comparison slug becomes a directory/file
+                // name on disk via path.join with no confinement, so reject
+                // any slug with traversal/illegal chars to prevent writing
+                // outside the cloned data repo (path traversal). Legitimate
+                // exports always carry a canonical slug, so this is a no-op
+                // for valid input.
+                if (!SLUG_PATTERN.test(comp.slug)) {
+                    result.warnings.push(
+                        `Skipped comparison with invalid slug "${comp.slug}" in work "${dir.slug}"`,
+                    );
+                    continue;
+                }
+                const { markdown, ...compData } = comp;
+                await data.writeComparison(compData as any);
+                if (markdown) {
+                    await data.writeComparisonMarkdown(comp.slug, markdown);
+                }
+            }
+        }
+
+        // Stage, commit, push
+        await this.gitFacade.addAll(dir.gitProvider, dest);
+        const status = await this.gitFacade.getStatus(dir.gitProvider, dest);
+        let mustPush = status.length > 0;
+        if (mustPush) {
+            const parts: string[] = [];
+            if (hasItems) parts.push(`${dir.items!.length} items`);
+            if (hasComparisons) parts.push(`${dir.comparisons!.length} comparisons`);
+            if (hasSiteConfig) parts.push('site config');
+            if (hasMarkdownTemplate) parts.push('markdown template');
+
+            await this.gitFacade.commit(
+                dir.gitProvider,
+                dest,
+                `import: restore ${parts.join(', ')} from account export`,
+                committer,
+            );
+        } else {
+            // An earlier import whose push failed left its commit here: the files match it,
+            // and it still has to reach the repository.
+            mustPush = await hasUnsentCommit(this.gitFacade, dir.gitProvider, dest);
+        }
+        if (mustPush) {
+            await this.gitFacade.push({ dir: dest }, gitOptions);
         }
     }
 }
@@ -1988,6 +2024,20 @@ function countSlugs(works: Work[]): Map<string, number> {
     }
     return counts;
 }
+
+/** One Work's content on its way into its data repository. */
+interface ContentImport {
+    work: Work;
+    dir: ExportedWork;
+    user: User;
+    committer: GitCommitter;
+    gitOptions: { userId: string; providerId: string };
+    result: ImportResult;
+}
+
+/** What the import finds when it opens the data repository it writes a Work's content into. */
+type OpenedRepository =
+    { state: 'open'; clone: string } | { state: 'absent' } | { state: 'left out' };
 
 /** What the import knows about the Work whose content it writes. */
 interface ContentTarget {
