@@ -54,8 +54,10 @@ describe('attachedFilesBlock', () => {
 
         expect(attachedFilesBlock(files)).toContain('sent with this message');
         expect(attachedFilesBlock(files, 'task')).toContain('belong to this Task');
-        expect(attachedFilesBlock(files, 'task')).toContain('You cannot open them');
+        expect(attachedFilesBlock(files, 'task')).toContain('with the getAttachedFile tool');
         expect(attachedFilesBlock(files, 'task')).not.toContain('this message');
+        expect(attachedFilesBlock(files, 'taskOnComputer')).toContain('You cannot open them');
+        expect(attachedFilesBlock(files, 'taskOnComputer')).not.toContain('getAttachedFile');
     });
 
     it('marks the names as data a name cannot break out of', () => {
