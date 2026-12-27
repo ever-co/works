@@ -1,7 +1,7 @@
 import type { StepExecutionContext, MutableItemData, FacadeOptions } from '@ever-works/plugin';
 import type { MutableGenerationContext, StandardPipelineMetrics } from '../context/index.js';
 import { BasePipelineStep } from '../base-pipeline-step.js';
-import { slugifyText } from '../utils/text.utils.js';
+import { itemSlug } from '../utils/text.utils.js';
 import { getErrorStack, sanitizeErrorForUser } from '../utils/error.utils.js';
 import { appendCustomPrompt } from '../utils/prompt.utils.js';
 import { aiFacadeWithDocuments } from '../utils/documents.utils.js';
@@ -281,7 +281,7 @@ export class AiItemGenerationStep extends BasePipelineStep {
 				for (const generatedItem of result.items) {
 					try {
 						const validatedItem = parseGeneratedItem(itemDataSchema, generatedItem) as MutableItemData;
-						validatedItem.slug = slugifyText(validatedItem.name);
+						validatedItem.slug = itemSlug(validatedItem.name);
 
 						allGeneratedItems.push(validatedItem);
 					} catch {

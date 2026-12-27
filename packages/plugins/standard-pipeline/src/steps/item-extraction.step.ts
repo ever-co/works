@@ -1,9 +1,10 @@
 import { z } from 'zod';
 import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import type { StepExecutionContext, WebPageData, MutableItemData, FacadeOptions } from '@ever-works/plugin';
+import { entryNameKey } from '@ever-works/plugin/names';
 import type { MutableGenerationContext, StandardPipelineMetrics } from '../context/index.js';
 import { BasePipelineStep } from '../base-pipeline-step.js';
-import { slugifyText } from '../utils/text.utils.js';
+import { itemSlug } from '../utils/text.utils.js';
 import { getErrorStack, sanitizeErrorForUser } from '../utils/error.utils.js';
 import { appendCustomPrompt } from '../utils/prompt.utils.js';
 import { aiFacadeWithDocuments } from '../utils/documents.utils.js';
@@ -125,11 +126,6 @@ const DOCUMENT_ITEMS_TASK = `## Documents of this Work
 
 This time there is no web page. The person stored the documents in the kb-tagged block at the end of this message. Extract every item they list or describe as an entry of this Work, with what they say about it, even when an item has no link. Give an item a source_url only when the documents give one for it. What they mention for another reason (their author, a tool used to write them, an example of what does not belong here, a rule about tone, brand or law) is no item. Answer with an empty list when they name no items.`;
 
-/** The name without case and accents. Not the slug: that is the same for every name in a script other than Latin. */
-function itemKey(item: MutableItemData): string {
-	return item.name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
-}
-
 /** What a person wrote about an item wins, and a web page adds what the documents leave open, like the link. */
 function completeFromWeb(item: MutableItemData, webItem: MutableItemData | undefined): MutableItemData {
 	if (!webItem) return item;
@@ -151,10 +147,12 @@ function completeFromWeb(item: MutableItemData, webItem: MutableItemData | undef
 function mergeDocumentItems(documentItems: MutableItemData[], webItems: MutableItemData[]): MutableItemData[] {
 	if (documentItems.length === 0) return webItems;
 
-	const webItemsByKey = new Map(webItems.map((item) => [itemKey(item), item]));
-	const documentKeys = new Set(documentItems.map(itemKey));
-	const completedItems = documentItems.map((item) => completeFromWeb(item, webItemsByKey.get(itemKey(item))));
-	const otherWebItems = webItems.filter((item) => !documentKeys.has(itemKey(item)));
+	const webItemsByKey = new Map(webItems.map((item) => [entryNameKey(item.name), item]));
+	const documentKeys = new Set(documentItems.map((item) => entryNameKey(item.name)));
+	const completedItems = documentItems.map((item) =>
+		completeFromWeb(item, webItemsByKey.get(entryNameKey(item.name)))
+	);
+	const otherWebItems = webItems.filter((item) => !documentKeys.has(entryNameKey(item.name)));
 	return [...completedItems, ...otherWebItems];
 }
 
@@ -492,7 +490,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 		for (const item of items) {
 			try {
 				const validItem = parseGeneratedItem(schema, item) as MutableItemData;
-				validItem.slug = slugifyText(validItem.name);
+				validItem.slug = itemSlug(validItem.name);
 				validItems.push(validItem);
 			} catch {
 				// Skip invalid items silently

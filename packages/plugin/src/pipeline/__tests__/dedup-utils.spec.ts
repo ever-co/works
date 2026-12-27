@@ -228,6 +228,15 @@ describe('normalizeItemName', () => {
 	it('returns empty for empty input', () => {
 		expect(normalizeItemName('')).toBe('');
 	});
+
+	it('keeps the letters of a name that is not only in Latin ones', () => {
+		expect(normalizeItemName(' Новая  Заметка 2')).toBe('новая заметка 2');
+		expect(normalizeItemName('AIノート')).toBe('aiノート');
+	});
+
+	it('treats accents as before', () => {
+		expect(normalizeItemName('Café')).toBe('caf');
+	});
 });
 
 describe('createItemLookupIndex', () => {
@@ -269,6 +278,34 @@ describe('isItemDuplicate', () => {
 	it('detects duplicate by normalized URL (www vs non-www)', () => {
 		const index = createItemLookupIndex([item({ source_url: 'https://www.cursor.sh/' })]);
 		expect(isItemDuplicate(item({ slug: 'x', name: 'X', source_url: 'https://cursor.sh' }), index)).toBe(true);
+	});
+
+	it.each([
+		['Отчёт 2026', 'План 2026', '-2026'],
+		['AI翻訳', 'AIノート', 'ai']
+	])('keeps "%s" and "%s" apart, which give one slug', (stored, found, slug) => {
+		const index = createItemLookupIndex([item({ slug, name: stored, source_url: 'https://one.example' })]);
+
+		expect(isItemDuplicate(item({ slug, name: found, source_url: 'https://two.example' }), index)).toBe(false);
+		expect(isItemDuplicate(item({ slug, name: stored, source_url: 'https://two.example' }), index)).toBe(true);
+	});
+
+	it('finds an item with a name in another alphabet again by the name', () => {
+		const index = createItemLookupIndex([
+			item({ slug: '-', name: 'Старая заметка', source_url: 'https://one.example' })
+		]);
+		const found = item({ slug: 'item-0123456789', name: 'старая  заметка', source_url: 'https://two.example' });
+
+		expect(isItemDuplicate(found, index)).toBe(true);
+	});
+
+	it('finds a renamed item again by its slug', () => {
+		const index = createItemLookupIndex([
+			item({ slug: 'old-name', name: 'New Name', source_url: 'https://one.example' })
+		]);
+		const found = item({ slug: 'old-name', name: 'Old Name', source_url: 'https://two.example' });
+
+		expect(isItemDuplicate(found, index)).toBe(true);
 	});
 
 	it('returns false for non-duplicate', () => {

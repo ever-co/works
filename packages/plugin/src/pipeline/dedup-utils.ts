@@ -1,4 +1,6 @@
 import type { MutableItemData } from '../common/index.js';
+import { comparableText, isSameName } from '../names/same-name.js';
+import { losesLettersInSlug, slugifyText } from '../names/slug.js';
 
 export function deduplicateByField<T extends { [K in F]?: string | null | undefined } & object, F extends string>(
 	items: T[],
@@ -121,12 +123,16 @@ function cleanQueryString(query: string): string {
  *    erase legitimately distinct items.
  * 6. trim
  *
+ * A name with letters outside the Latin alphabet is only lowercased: the steps above would leave
+ * nothing of "Новая заметка" and make "AIノート" and "AI翻訳" the same `ai`.
+ *
  * Returns `''` for empty / falsy input. The output is never shown
  * to users — it lives only as a Map key in
  * {@link createItemLookupIndex} / {@link isItemDuplicate}.
  */
 export function normalizeItemName(name: string): string {
 	if (!name) return '';
+	if (losesLettersInSlug(name)) return comparableText(name);
 
 	return name
 		.toLowerCase()
@@ -160,8 +166,19 @@ export function createItemLookupIndex(items: MutableItemData[]): Map<string, Mut
 	return index;
 }
 
+/**
+ * Whether two different names give one slug, as "Отчёт 2026" and "План 2026" give `-2026`. An item that was renamed
+ * keeps its slug, so there the names do not count.
+ */
+function haveNamesThatShareASlug(one: MutableItemData, other: MutableItemData): boolean {
+	const oneName = one.name ?? '';
+	const otherName = other.name ?? '';
+	return slugifyText(oneName) === slugifyText(otherName) && !isSameName(oneName, otherName);
+}
+
 export function isItemDuplicate(newItem: MutableItemData, lookupIndex: Map<string, MutableItemData>): boolean {
-	if (newItem.slug && lookupIndex.has(`slug:${newItem.slug.toLowerCase()}`)) {
+	const itemWithSlug = newItem.slug && lookupIndex.get(`slug:${newItem.slug.toLowerCase()}`);
+	if (itemWithSlug && !haveNamesThatShareASlug(itemWithSlug, newItem)) {
 		return true;
 	}
 	if (newItem.source_url && lookupIndex.has(`url:${newItem.source_url.toLowerCase()}`)) {

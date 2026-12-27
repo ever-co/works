@@ -1,15 +1,10 @@
-/**
- * Convert text to URL-friendly slug
- */
-export function slugifyText(text: string): string {
-	return text
-		.toString()
-		.normalize('NFKD') // Normalize accented characters
-		.toLowerCase()
-		.trim()
-		.replace(/\s+/g, '-')
-		.replace(/[^\w-]+/g, '')
-		.replace(/--+/g, '-');
+import { slugifyOrHash, slugifyText } from '@ever-works/plugin/names';
+
+export { slugifyText };
+
+/** The slug of an item, by the rule the platform stores it under. */
+export function itemSlug(name: string): string {
+	return slugifyOrHash(name, 'item');
 }
 
 /**
