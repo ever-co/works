@@ -14028,6 +14028,18 @@
             "noSettings": "Ce plugin n'a pas de paramètres configurables",
             "couldNotLoad": "Impossible de charger ce plugin sur ce serveur. Prévenez l’opérateur de cette installation.",
             "notSavedCouldNotLoad": "Vos paramètres n’ont pas été enregistrés, car ce plugin n’a pas pu être chargé sur ce serveur. Prévenez l’opérateur de cette installation.",
+            "eventSource": {
+                "notReading": "Lecture interrompue",
+                "notReadingAll": "Lecture incomplète",
+                "sinceDate": "Aucun nouvel événement de {name} n’a été lu depuis le {date}.",
+                "notAllSince": "Une partie des événements de {name} n’a pas été lue depuis le {date}.",
+                "never": "Aucun événement de {name} n’a encore été lu.",
+                "credentialRejected": "Le service a refusé la clé ou le jeton. Saisissez-en un nouveau ci-dessous et enregistrez. La prochaine tentative aura lieu dans quelques minutes.",
+                "permissionMissing": "La clé fonctionne, mais elle n’a pas le droit de lire ces événements. Accordez-lui l’autorisation manquante auprès du service, ou saisissez une autre clé ci-dessous.",
+                "rateLimited": "Le service limite la fréquence des requêtes. La lecture reprend toute seule, vous n’avez rien à faire.",
+                "unreachable": "Le service est injoignable. La lecture reprend toute seule dès qu’il répond. Si cela dure, vérifiez les paramètres ci-dessous.",
+                "failed": "Une erreur s’est produite pendant la lecture. Vérifiez les paramètres ci-dessous et enregistrez-les. Si cela ne suffit pas, prévenez l’opérateur de cette installation."
+            },
             "builtIn": "Intégré",
             "system": "Système",
             "docs": "Docs",

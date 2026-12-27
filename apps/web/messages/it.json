@@ -13788,6 +13788,18 @@
             "noSettings": "Questo plugin non ha impostazioni configurabili",
             "couldNotLoad": "Impossibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
             "notSavedCouldNotLoad": "Le impostazioni non sono state salvate perché non è stato possibile caricare questo plugin su questo server. Avvisa l’operatore di questa installazione.",
+            "eventSource": {
+                "notReading": "Lettura interrotta",
+                "notReadingAll": "Lettura incompleta",
+                "sinceDate": "Nessun nuovo evento letto da {name}. Ultima lettura riuscita: {date}.",
+                "notAllSince": "Non tutti gli eventi di {name} sono stati letti. Ultima lettura completa: {date}.",
+                "never": "Non è ancora stato letto alcun evento da {name}.",
+                "credentialRejected": "Il servizio ha rifiutato la chiave o il token. Inseriscine uno nuovo qui sotto e salva. Il prossimo tentativo avverrà tra pochi minuti.",
+                "permissionMissing": "La chiave funziona, ma non può leggere questi eventi. Assegnale l’autorizzazione mancante nel servizio oppure inserisci un’altra chiave qui sotto.",
+                "rateLimited": "Il servizio limita la frequenza delle richieste. La lettura prosegue da sola, non devi fare nulla.",
+                "unreachable": "Il servizio non è raggiungibile. La lettura prosegue da sola non appena risponde. Se la situazione persiste, controlla le impostazioni qui sotto.",
+                "failed": "Qualcosa è andato storto durante la lettura. Controlla le impostazioni qui sotto e salvale. Se non basta, avvisa l’operatore di questa installazione."
+            },
             "builtIn": "Integrato",
             "system": "Sistema",
             "docs": "Documenti",
