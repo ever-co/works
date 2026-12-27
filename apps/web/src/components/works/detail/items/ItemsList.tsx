@@ -8,8 +8,11 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { useTranslations } from 'next-intl';
-import { Grid as GridIcon, List as ListIcon } from 'lucide-react';
-import { ItemCard } from './ItemCard';
+import { Grid as GridIcon, List as ListIcon, ListChecks } from 'lucide-react';
+import { BulkItemsBar } from './BulkItemsBar';
+import { ItemCard, type ItemPicking } from './ItemCard';
+import { useItemsContext } from './ItemsContext';
+import { useItemSelection, type ItemSelection } from './use-item-selection';
 import { getCategoryName, getCategoryNames } from '@/lib/utils/items';
 
 export type ItemsChange = (items: ItemData[]) => ItemData[];
@@ -69,6 +72,9 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
     const [scrollContainer, setScrollContainer] = useState<HTMLElement | null>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const columns = useColumnCount(viewMode);
+    const { canEdit } = useItemsContext();
+    const selection = useItemSelection();
+    const clearSelection = selection.clear;
 
     // Read ?q= from URL for AI-driven search
     const initialQuery =
@@ -145,6 +151,39 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
         });
     }, [items, searchQuery, selectedCategory]);
 
+    // What is picked is always what the list shows
+    const handleSearch = (query: string) => {
+        setSearchQuery(query);
+        clearSelection();
+    };
+
+    const handleCategory = (category: string | null) => {
+        setSelectedCategory(category);
+        clearSelection();
+    };
+
+    const handleItemsDelete = useCallback(
+        (slugs: readonly string[]) => {
+            const deleted = new Set(slugs);
+            changeItems((prev) => prev.filter((item) => !deleted.has(item.slug ?? '')));
+        },
+        [changeItems],
+    );
+
+    const handleItemsFeature = useCallback(
+        (slugs: readonly string[], featured: boolean) => {
+            const changed = new Set(slugs);
+            changeItems((prev) => {
+                const next = prev.map((item) => {
+                    const isChanged = changed.has(item.slug ?? '');
+                    return isChanged ? { ...item, featured } : item;
+                });
+                return sortItems(next);
+            });
+        },
+        [changeItems],
+    );
+
     // Memoized callback for item deletion
     const handleItemDelete = useCallback(
         (itemSlug: string) => {
@@ -176,7 +215,7 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
                         type="text"
                         placeholder={t('searchPlaceholder')}
                         value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onChange={(e) => handleSearch(e.target.value)}
                         variant="form"
                         className="w-full"
                     />
@@ -185,7 +224,7 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
                 <div className="flex gap-2 items-center border p-[3px] rounded-xl">
                     <Select
                         value={selectedCategory || '__all__'}
-                        onValueChange={(val) => setSelectedCategory(val === '__all__' ? null : val)}
+                        onValueChange={(val) => handleCategory(val === '__all__' ? null : val)}
                         size="sm"
                         className="w-auto min-w-36"
                     >
@@ -223,7 +262,23 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
                 <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
                     {t('showing', { current: filteredItems.length, total: items.length })}
                 </p>
+                {canEdit && !selection.isSelecting && (
+                    <Button variant="ghost" size="sm" onClick={selection.start}>
+                        <ListChecks className="w-4 h-4" />
+                        <span className="ms-2">{t('selectSeveral.start')}</span>
+                    </Button>
+                )}
             </div>
+
+            {canEdit && selection.isSelecting && (
+                <BulkItemsBar
+                    items={items}
+                    shownItems={filteredItems}
+                    selection={selection}
+                    onDeleted={handleItemsDelete}
+                    onFeatured={handleItemsFeature}
+                />
+            )}
 
             {/* Items Display */}
             {filteredItems.length === 0 ? (
@@ -239,6 +294,7 @@ export function ItemsList({ items: initialItems, onItemsChange, addItemRef }: It
                     columns={columns}
                     onItemDelete={handleItemDelete}
                     onItemUpdate={handleItemUpdate}
+                    selection={selection}
                     scrollContainer={scrollContainer}
                 />
             )}
@@ -255,7 +311,15 @@ interface VirtualizedItemsListProps {
     columns: number;
     onItemDelete: (itemSlug: string) => void;
     onItemUpdate: (item: Partial<ItemData> & { slug?: string }) => void;
+    selection: ItemSelection;
     scrollContainer: HTMLElement | null;
+}
+
+function pickingOf(selection: ItemSelection, slug: string | undefined): ItemPicking | undefined {
+    if (!selection.isSelecting || !slug) {
+        return undefined;
+    }
+    return { isPicked: selection.slugs.has(slug), onToggle: () => selection.toggle(slug) };
 }
 
 function VirtualizedItemsList({
@@ -264,6 +328,7 @@ function VirtualizedItemsList({
     columns,
     onItemDelete,
     onItemUpdate,
+    selection,
     scrollContainer,
 }: VirtualizedItemsListProps) {
     const listRef = useRef<HTMLDivElement>(null);
@@ -336,6 +401,7 @@ function VirtualizedItemsList({
                                 onUpdate={(updated) =>
                                     onItemUpdate({ ...updated, slug: item.slug })
                                 }
+                                picking={pickingOf(selection, item.slug)}
                             />
                         ))}
                     </div>
