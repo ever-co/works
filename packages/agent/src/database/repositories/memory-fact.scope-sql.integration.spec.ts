@@ -130,6 +130,57 @@ describe('MemoryFactRepository owner scope SQL (integration)', () => {
         });
     });
 
+    it('gives a run only the active facts of its own workspace and Agent', async () => {
+        const forAgent = (body: string, agentId: string) =>
+            facts.create({
+                userId: USER,
+                ownership: ORG_A,
+                body,
+                status: 'active',
+                origin: 'user',
+                scope: 'agent',
+                agentId,
+                pinned: true,
+            });
+        await make('for everyone', ORG_A, { pinned: true });
+        await forAgent('for this Agent', 'agent-1');
+        await forAgent('for another Agent', 'agent-2');
+        await make('not pinned', ORG_A);
+        await make('waits for a person', ORG_A, { pinned: true, status: 'proposed' });
+        await make('forgotten', ORG_A, { pinned: true, status: 'forgotten' });
+        await make('of another Organization', ORG_B, { pinned: true });
+        await make('of the personal workspace', PERSONAL, { pinned: true });
+        await make('of another person', ORG_A, { pinned: true, userId: OTHER_USER });
+
+        const pinned = await facts.listForRun(USER, ORG_A, 'agent-1', { pinned: true, limit: 20 });
+        const others = await facts.listForRun(USER, ORG_A, 'agent-1', {
+            pinned: false,
+            containing: 'NOT pin',
+            limit: 20,
+        });
+
+        expect(pinned.map((r) => r.body).sort()).toEqual(['for everyone', 'for this Agent']);
+        expect(others.map((r) => r.body)).toEqual(['not pinned']);
+    });
+
+    it('counts a run for the facts it was given without marking them as edited', async () => {
+        const used = await make('Our invoices are always in euros', ORG_A);
+        const unused = await make('unused', ORG_A);
+        const edited = new Date('2026-09-01T00:00:00Z');
+        await repo.update({ id: used.id }, { updatedAt: edited });
+        const at = new Date('2026-12-01T08:00:00Z');
+
+        await facts.countRecall([used.id], USER, at);
+        await facts.countRecall([used.id], USER, at);
+        await facts.countRecall([used.id], OTHER_USER, at);
+
+        const row = await repo.findOneByOrFail({ id: used.id });
+        expect(row.recallCount).toBe(2);
+        expect(new Date(row.lastRecalledAt).toISOString()).toBe(at.toISOString());
+        expect(new Date(row.updatedAt).toISOString()).toBe(edited.toISOString());
+        expect((await repo.findOneByOrFail({ id: unused.id })).recallCount).toBe(0);
+    });
+
     it('finds live exact duplicates case-insensitively and ignores forgotten ones', async () => {
         await make('Escalate anything over 2,000', ORG_A);
         await make('Old rule', ORG_A, { status: 'forgotten' });

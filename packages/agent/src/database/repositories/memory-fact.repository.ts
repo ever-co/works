@@ -72,6 +72,14 @@ export interface ListMemoryFactsFilter {
     offset?: number;
 }
 
+/** Which of an Agent's facts {@link MemoryFactRepository.listForRun} returns. */
+export interface ListRunFactsFilter {
+    pinned: boolean;
+    /** Only facts whose body holds this text, whatever its case. */
+    containing?: string;
+    limit: number;
+}
+
 /** Fields a new fact is created with. Scope columns come from `ownership`. */
 export interface CreateMemoryFactInput {
     userId: string;
@@ -226,6 +234,63 @@ export class MemoryFactRepository {
         });
         qb.orderBy('fact.createdAt', 'DESC').addOrderBy('fact.id', 'DESC').take(filter.limit);
         return qb.getMany();
+    }
+
+    /**
+     * Active facts one Agent may carry into a run, newest first: the facts of
+     * the whole workspace and the ones limited to this Agent. A fact limited
+     * to another Agent never comes back.
+     */
+    async listForRun(
+        userId: string,
+        ownership: OwnershipScope | undefined,
+        agentId: string,
+        filter: ListRunFactsFilter,
+    ): Promise<MemoryFact[]> {
+        const qb = this.ownedQuery(userId, ownership)
+            .andWhere('fact.status = :runFactStatus', { runFactStatus: 'active' })
+            .andWhere('fact.pinned = :runFactPinned', { runFactPinned: filter.pinned })
+            .andWhere(
+                new Brackets((audience) => {
+                    audience
+                        .where('fact.scope = :runFactWorkspace', { runFactWorkspace: 'workspace' })
+                        .orWhere('fact.agentId = :runFactAgentId', { runFactAgentId: agentId });
+                }),
+            );
+        if (filter.containing !== undefined) {
+            const pattern = prepareCaseInsensitiveContainsPattern(filter.containing);
+            if (!pattern) return [];
+            qb.andWhere(buildCaseInsensitiveLikeClause('fact.body', 'runFactPattern'), {
+                runFactPattern: pattern,
+            });
+        }
+        return qb
+            .orderBy('fact.createdAt', 'DESC')
+            .addOrderBy('fact.id', 'DESC')
+            .take(filter.limit)
+            .getMany();
+    }
+
+    /**
+     * Count one more run for each fact that was given to it. `updatedAt`
+     * stays as it is: being read by an Agent is not an edit.
+     */
+    async countRecall(ids: readonly string[], userId: string, recalledAt: Date): Promise<void> {
+        if (ids.length === 0) return;
+        const driver = this.repo.manager.connection.driver;
+        const recallCount = driver.escape('recallCount');
+        const keepUpdatedAt = driver.escape('updatedAt');
+        await this.repo
+            .createQueryBuilder()
+            .update(MemoryFact)
+            .set({
+                recallCount: () => `${recallCount} + 1`,
+                lastRecalledAt: recalledAt,
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id IN (:...recalledIds)', { recalledIds: [...ids] })
+            .andWhere('userId = :userId', { userId })
+            .execute();
     }
 
     /** Counts per status plus the active pinned count, for the rail. */

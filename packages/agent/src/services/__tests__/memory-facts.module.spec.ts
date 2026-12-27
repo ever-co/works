@@ -27,6 +27,7 @@ import { MemoryFactEmbedService } from '../memory-fact-embed.service';
 import { MemoryFactSweepService } from '../memory-fact-sweep.service';
 import { MemoryFactRepository } from '../../database/repositories/memory-fact.repository';
 import { AgentRepository } from '../../database/repositories/agent.repository';
+import { MemoryFactRecallService } from '../memory-fact-recall.service';
 import { ActivityLogModule } from '../../activity-log/activity-log.module';
 import { ActivityLogService } from '../../activity-log/activity-log.service';
 import { FacadesModule } from '../../facades/facades.module';
@@ -52,6 +53,7 @@ describe('MemoryFactsModule', () => {
             MemoryFactSearchService,
             MemoryFactEmbedService,
             MemoryFactSweepService,
+            MemoryFactRecallService,
         ]) {
             expect(providers).toContain(token);
             expect(exported).toContain(token);
