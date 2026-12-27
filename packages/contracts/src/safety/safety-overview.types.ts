@@ -33,6 +33,12 @@ export interface SafetyOverviewDto {
 	 * being treated as **Ask** (FR-18). Drives the safe-mode banner.
 	 */
 	safeMode: boolean;
+	/**
+	 * The workspace these rungs belong to. A workspace rung is written with
+	 * this id as its `scopeId`: a rung stored under any other id would be kept
+	 * and never take effect.
+	 */
+	workspaceScopeId: string;
 	/** Whether the caller may change anything here (FR-39, FR-77). */
 	canEdit: boolean;
 }
