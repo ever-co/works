@@ -13,6 +13,8 @@ export * from './github-app.utils';
 export * from './generation-cancellation.utils';
 export * from './ssrf-guard';
 export * from './redaction';
+// For the api, which hands a provider's error text on to the job worker.
+export { redactErrorText } from './error-text-redaction';
 export * from './secret-scan';
 // `isUniqueConstraintError` — services outside this package need it too. It was
 // only reachable via a deep relative import, so `apps/api` could not use it and

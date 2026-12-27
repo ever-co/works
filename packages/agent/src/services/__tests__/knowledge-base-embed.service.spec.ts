@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import {
     AiFacadeError,
     EmbeddingNotConfiguredError,
@@ -205,6 +206,21 @@ describe('KnowledgeBaseEmbedService', () => {
 
         expect(outcome).toEqual({ status: 'skipped', reason: 'embedder-not-configured' });
         expect(knowledgeBase.upsertChunks).not.toHaveBeenCalled();
+    });
+
+    it('keeps a key the provider echoes out of the log', async () => {
+        const log = jest.spyOn(Logger.prototype, 'log').mockImplementation();
+        aiFacade.embed.mockRejectedValue(
+            new EmbeddingNotConfiguredError('no embeddings for the key sk-proj-****wxyz'),
+        );
+
+        await service.embedDocument(WORK_ID, DOCUMENT_ID);
+
+        const written = log.mock.calls.flat().join('\n');
+        log.mockRestore();
+        expect(written).toContain('no embeddings for the key');
+        expect(written).not.toContain('sk-proj');
+        expect(written).not.toContain('wxyz');
     });
 
     it('skips when no vector store is installed', async () => {

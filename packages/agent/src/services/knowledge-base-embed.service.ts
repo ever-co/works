@@ -9,6 +9,7 @@ import {
     VectorStoreNotConfiguredError,
 } from '../facades/vector-store.facade';
 import type { KbEmbedDocumentOutcome, KbEmbedSkipReason } from '../tasks/kb-embed-document.types';
+import { redactErrorText } from '../utils/error-text-redaction';
 import { chunkMarkdown, type KbChunk } from './kb-chunker';
 import { KnowledgeBaseService } from './knowledge-base.service';
 
@@ -137,7 +138,7 @@ export class KnowledgeBaseEmbedService {
         documentId: string,
         error?: Error,
     ): KbEmbedDocumentOutcome {
-        const why = error ? `: ${error.message}` : '';
+        const why = error ? `: ${redactErrorText(error.message)}` : '';
         this.logger.log(`Document ${documentId} not embedded, ${reason}${why}`);
         return { status: 'skipped', reason };
     }

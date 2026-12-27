@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { CACHE_MANAGER, Cache, DistributedTaskLockService } from '@ever-works/agent/cache';
 import type { BackgroundCallState } from '@ever-works/agent/tasks';
+import { redactErrorText } from '@ever-works/agent/utils';
 
 /** How long one ask may hold the request open: well inside the worker's own deadline (45 s). */
 const ANSWER_WITHIN_MS = 20_000;
@@ -101,6 +102,8 @@ function outcomeKey(call: BackgroundCall<unknown>): string {
     return `background-call:${call.lockKey}:${call.callId}`;
 }
 
+/** For the log, the cache and the worker's own log: a provider may echo the key it refused. */
 function messageOf(error: unknown): string {
-    return error instanceof Error ? error.message : String(error);
+    const message = error instanceof Error ? error.message : String(error);
+    return redactErrorText(message);
 }

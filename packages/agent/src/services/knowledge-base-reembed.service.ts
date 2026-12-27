@@ -6,6 +6,7 @@ import { AiFacadeService } from '../facades/ai.facade';
 import { EmbeddingModeResolver, VectorStoreFacadeService } from '../facades/vector-store.facade';
 import { WorkKnowledgeChunkCoordinateRepository } from '../database/repositories/work-knowledge-chunk-coordinate.repository';
 import { WorkKnowledgeDocumentRepository } from '../database/repositories/work-knowledge-document.repository';
+import { redactErrorText } from '../utils/error-text-redaction';
 import { chunkMarkdown } from './kb-chunker';
 import type { KbReembedWorkPayload } from '../tasks/kb-reembed-work.types';
 
@@ -270,7 +271,8 @@ export class KnowledgeBaseReembedService {
                 durationMs,
             };
         } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
+            // Shown to the Work's members: a provider may echo the key it refused.
+            const message = redactErrorText(error instanceof Error ? error.message : String(error));
             await this.recordActivity({
                 actionType: ActivityActionType.KB_REEMBED_FAILED,
                 action: 'kb_reembed_failed',

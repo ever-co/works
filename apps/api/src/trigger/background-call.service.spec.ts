@@ -3,6 +3,7 @@ jest.mock('@ever-works/agent/cache', () => ({
     DistributedTaskLockService: class DistributedTaskLockService {},
 }));
 
+import { Logger } from '@nestjs/common';
 import type { Cache, DistributedTaskLockService } from '@ever-works/agent/cache';
 import { BackgroundCallService } from './background-call.service';
 
@@ -41,6 +42,10 @@ class CacheTable {
 
     async set(key: string, value: unknown): Promise<void> {
         this.rows.set(key, JSON.stringify(value));
+    }
+
+    content(): string {
+        return [...this.rows.values()].join('\n');
     }
 }
 
@@ -121,6 +126,27 @@ describe('BackgroundCallService', () => {
 
         run.mockResolvedValueOnce('embedded');
         await expect(ask('attempt-2')).resolves.toEqual({ status: 'done', result: 'embedded' });
+    });
+
+    it('keeps a key the provider echoes out of the answer, the cache and the log', async () => {
+        const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation();
+        run.mockRejectedValue(
+            new Error('Embedding call failed: Incorrect API key provided: sk-proj-****wxyz.'),
+        );
+
+        const answer = await ask();
+
+        expect(answer).toEqual({
+            status: 'failed',
+            message: expect.stringContaining('Embedding call failed: Incorrect API key provided'),
+        });
+        const written = [JSON.stringify(answer), cache.content(), ...warn.mock.calls.flat()];
+        warn.mockRestore();
+        expect(written).toHaveLength(3);
+        for (const text of written) {
+            expect(text).not.toContain('sk-proj');
+            expect(text).not.toContain('wxyz');
+        }
     });
 
     it('never runs the same thing twice at a time', async () => {

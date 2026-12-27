@@ -235,4 +235,20 @@ describe('KnowledgeBaseReembedService', () => {
         // Coordinates were NOT updated (the failed doc still on the old model).
         expect(coordinates.upsert).not.toHaveBeenCalled();
     });
+
+    it('keeps a key the provider echoes out of the activity entry', async () => {
+        coordinates.listByWork.mockResolvedValue([makeCoord(DOC_A, OLD_MODEL)] as any);
+        documents.findById.mockResolvedValue(makeDoc(DOC_A, '## hi\nbody') as any);
+        aiFacade.embed.mockRejectedValue(
+            new Error('Incorrect API key provided: sk-proj-****wxyz.'),
+        );
+
+        await expect(service.reembedWork(payload)).rejects.toThrow('Incorrect API key provided');
+
+        const entry = JSON.stringify(activityLog.log.mock.calls.at(-1)?.[0]);
+        expect(entry).toContain(ActivityActionType.KB_REEMBED_FAILED);
+        expect(entry).toContain('Incorrect API key provided');
+        expect(entry).not.toContain('sk-proj');
+        expect(entry).not.toContain('wxyz');
+    });
 });
