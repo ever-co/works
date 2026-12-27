@@ -4308,9 +4308,6 @@
                 "capped": "Keine neuen Ideen: Die Obergrenze offener Ideen ist erreicht ({outstanding} von {cap})",
                 "nothingToFile": "Keine Aufgaben angelegt"
             },
-            "spend": {
-                "empty": "Das Ausgabendiagramm erscheint hier, sobald Budgets eingerichtet sind."
-            },
             "clone": {
                 "title": "Diese Mission klonen",
                 "description": "Vollständiger Fork: kopiert die Metadaten + nicht verworfene Ideen (als Ausstehend). Works werden NICHT geklont, sie bleiben an der Quelle angehängt.",
@@ -4438,6 +4435,19 @@
                 "pageTitle": "Agenten: Mission",
                 "subtitle": "Agenten, die zu dieser Mission gehören.",
                 "empty": "Zu dieser Mission gehören noch keine Agenten."
+            },
+            "spendHistory": {
+                "loading": "Wird geladen…",
+                "tryAgain": "Erneut versuchen",
+                "month": "Monat",
+                "spend": "Ausgaben",
+                "title": "Die letzten sechs Monate",
+                "empty": "Diese Mission hat in den letzten sechs Monaten nichts ausgegeben.",
+                "unavailable": "Die Ausgaben der letzten sechs Monate konnten nicht geladen werden.",
+                "monthUnavailable": "Die Ausgaben dieses Monats konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
+                "ownerOnly": "Nur wem diese Mission gehört, kann sehen, was sie ausgegeben hat.",
+                "capToday": "Monatliches Limit heute: {amount}",
+                "stillRunning": "Der laufende Monat ist noch nicht zu Ende."
             }
         },
         "ideasPage": {

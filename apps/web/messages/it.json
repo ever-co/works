@@ -4277,9 +4277,6 @@
                 "capped": "Nessuna nuova Idea: il limite di Idee in sospeso è stato raggiunto ({outstanding} su {cap})",
                 "nothingToFile": "Nessun task registrato"
             },
-            "spend": {
-                "empty": "Il grafico della spesa apparirà qui non appena i budget saranno configurati."
-            },
             "clone": {
                 "title": "Clona questa Missione",
                 "description": "Fork completo: copia i metadati + le Idee non scartate (come In sospeso). I Works NON vengono clonati: restano allegati all’origine.",
@@ -4407,6 +4404,19 @@
                 "pageTitle": "Agenti: Missione",
                 "subtitle": "Agenti di questa Missione.",
                 "empty": "Questa Missione non ha ancora Agenti."
+            },
+            "spendHistory": {
+                "loading": "Caricamento…",
+                "tryAgain": "Riprova",
+                "month": "Mese",
+                "spend": "Spesa",
+                "title": "Ultimi sei mesi",
+                "empty": "Questa Missione non ha speso nulla negli ultimi sei mesi.",
+                "unavailable": "Impossibile caricare la spesa degli ultimi sei mesi.",
+                "monthUnavailable": "Impossibile caricare la spesa di questo mese. Ricarica la pagina per riprovare.",
+                "ownerOnly": "Solo il proprietario di questa Missione può vedere quanto ha speso.",
+                "capToday": "Limite mensile oggi: {amount}",
+                "stillRunning": "Il mese in corso non è ancora finito."
             }
         },
         "ideasPage": {

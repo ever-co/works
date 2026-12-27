@@ -4277,9 +4277,6 @@
                 "capped": "새 아이디어 없음: 미처리 아이디어 한도에 도달했습니다({cap}개 중 {outstanding}개)",
                 "nothingToFile": "등록된 작업 없음"
             },
-            "spend": {
-                "empty": "예산이 설정되면 여기에 지출 차트가 표시됩니다."
-            },
             "clone": {
                 "title": "이 미션 복제",
                 "description": "전체 포크: 메타데이터와 거절되지 않은 아이디어(대기 중 상태로)를 복사합니다. Works는 복제되지 않으며 원본에 연결된 상태로 남습니다.",
@@ -4407,6 +4404,19 @@
                 "pageTitle": "에이전트: 미션",
                 "subtitle": "이 미션에 속한 에이전트입니다.",
                 "empty": "이 미션에 속한 에이전트가 아직 없습니다."
+            },
+            "spendHistory": {
+                "loading": "불러오는 중…",
+                "tryAgain": "다시 시도",
+                "month": "월",
+                "spend": "지출",
+                "title": "최근 6개월",
+                "empty": "이 미션은 최근 6개월 동안 지출이 없습니다.",
+                "unavailable": "최근 6개월의 지출을 불러오지 못했습니다.",
+                "monthUnavailable": "이번 달 지출을 불러오지 못했습니다. 페이지를 새로고침하고 다시 시도하세요.",
+                "ownerOnly": "이 미션의 지출은 소유자만 볼 수 있습니다.",
+                "capToday": "현재 월간 한도: {amount}",
+                "stillRunning": "이번 달은 아직 끝나지 않았습니다."
             }
         },
         "ideasPage": {

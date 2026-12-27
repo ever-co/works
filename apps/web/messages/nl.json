@@ -4277,9 +4277,6 @@
                 "capped": "Geen nieuwe Ideeën: de limiet voor openstaande Ideeën is bereikt ({outstanding} van {cap})",
                 "nothingToFile": "Geen taken aangemaakt"
             },
-            "spend": {
-                "empty": "De uitgavengrafiek verschijnt hier zodra er budgetten zijn ingesteld."
-            },
             "clone": {
                 "title": "Deze Missie klonen",
                 "description": "Volledige fork: kopieert de metadata en de niet-afgewezen Ideeën (als In afwachting). Works worden NIET gekloond: ze blijven gekoppeld aan de bron.",
@@ -4407,6 +4404,19 @@
                 "pageTitle": "Agenten: Missie",
                 "subtitle": "Agenten die bij deze Missie horen.",
                 "empty": "Bij deze Missie horen nog geen Agenten."
+            },
+            "spendHistory": {
+                "loading": "Laden…",
+                "tryAgain": "Opnieuw proberen",
+                "month": "Maand",
+                "spend": "Uitgaven",
+                "title": "Afgelopen zes maanden",
+                "empty": "Deze Missie heeft de afgelopen zes maanden niets uitgegeven.",
+                "unavailable": "De uitgaven van de afgelopen zes maanden konden niet worden geladen.",
+                "monthUnavailable": "De uitgaven van deze maand konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
+                "ownerOnly": "Alleen de eigenaar van deze Missie kan zien wat die heeft uitgegeven.",
+                "capToday": "Maandlimiet vandaag: {amount}",
+                "stillRunning": "De huidige maand is nog niet voorbij."
             }
         },
         "ideasPage": {

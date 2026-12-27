@@ -4522,9 +4522,6 @@
                 "capped": "No new Ideas: the limit of open Ideas is reached ({outstanding} of {cap})",
                 "nothingToFile": "No Tasks filed"
             },
-            "spend": {
-                "empty": "Spend chart will appear here once budgets are set up."
-            },
             "clone": {
                 "title": "Clone this Mission",
                 "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
@@ -4652,6 +4649,19 @@
                 "pageTitle": "Agents — Mission",
                 "subtitle": "Agents scoped to this Mission.",
                 "empty": "No Agents scoped to this Mission yet."
+            },
+            "spendHistory": {
+                "loading": "Loading…",
+                "tryAgain": "Try again",
+                "month": "Month",
+                "spend": "Spend",
+                "title": "Last six months",
+                "empty": "This Mission spent nothing in the last six months.",
+                "unavailable": "The spend of the last six months could not be loaded.",
+                "monthUnavailable": "The spend of this month could not be loaded. Reload the page to try again.",
+                "ownerOnly": "Only the owner of this Mission can see what it spent.",
+                "capToday": "Monthly cap today: {amount}",
+                "stillRunning": "The current month is not over yet."
             }
         },
         "ideasPage": {
