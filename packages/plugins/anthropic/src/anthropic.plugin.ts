@@ -1,5 +1,6 @@
 import { BaseAiProvider } from '@ever-works/plugin/abstract';
 import { AiOperations } from '@ever-works/plugin/ai';
+import { EmbeddingsNotSupportedError } from '@ever-works/plugin';
 import type {
 	PluginContext,
 	PluginManifest,
@@ -158,7 +159,7 @@ export class AnthropicPlugin extends BaseAiProvider {
 	}
 
 	async createEmbedding(_options: EmbeddingOptions): Promise<EmbeddingResponse> {
-		throw new Error('Embeddings not supported by Anthropic');
+		throw new EmbeddingsNotSupportedError('Embeddings not supported by Anthropic');
 	}
 
 	async listModels(settings?: PluginSettings): Promise<readonly AiModel[]> {

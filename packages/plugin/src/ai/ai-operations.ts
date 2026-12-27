@@ -37,6 +37,7 @@ import type {
 	AiProviderFetch,
 	AskJsonCompletionResponse
 } from '../contracts/capabilities/ai-provider.interface.js';
+import { EmbeddingsNotSupportedError } from '../contracts/capabilities/ai-provider.interface.js';
 import { TokenUsageTracker } from './token-usage.tracker.js';
 import { getReasoningConfig } from './reasoning.utils.js';
 import {
@@ -318,7 +319,7 @@ export class AiOperations {
 		const model = options.model || config.embeddingModel;
 
 		if (!model) {
-			throw new Error('Embedding model must be specified in options or config');
+			throw new EmbeddingsNotSupportedError('Embedding model must be specified in options or config');
 		}
 
 		// Security (SSRF): same guard as createChatModel — OpenAIEmbeddings is
