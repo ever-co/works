@@ -276,6 +276,24 @@ export class AgentApprovalsService {
         return this.proposals.count({ where: { userId, agentId, status: 'pending' } });
     }
 
+    /** The same count for a whole page of agents in one query; an agent with none is absent. */
+    async countPendingForAgents(
+        userId: string,
+        agentIds: readonly string[],
+    ): Promise<Map<string, number>> {
+        if (agentIds.length === 0) return new Map();
+        const rows = await this.proposals
+            .createQueryBuilder('proposal')
+            .select('proposal.agentId', 'agentId')
+            .addSelect('COUNT(*)', 'total')
+            .where('proposal.userId = :userId', { userId })
+            .andWhere('proposal.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+            .andWhere('proposal.status = :pending', { pending: 'pending' })
+            .groupBy('proposal.agentId')
+            .getRawMany<{ agentId: string; total: string | number }>();
+        return new Map(rows.map((row) => [row.agentId, Number(row.total)]));
+    }
+
     /** Filterable list — used by the controller's `?status=` surface. */
     async list(
         userId: string,

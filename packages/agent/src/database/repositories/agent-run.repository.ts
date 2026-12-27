@@ -1883,6 +1883,25 @@ export class AgentRunRepository {
         ).getMany();
     }
 
+    /** The same list for a whole page of agents in one query, keyed by agent. */
+    async listInFlightForAgents(agentIds: readonly string[]): Promise<Map<string, AgentRun[]>> {
+        const byAgent = new Map<string, AgentRun[]>();
+        if (agentIds.length === 0) return byAgent;
+        const runs = await addInsertionOrderTieBreak(
+            this.inFlightQb()
+                .andWhere('run.agentId IN (:...agentIds)', { agentIds: [...agentIds] })
+                .orderBy('run.createdAt', 'DESC'),
+            'DESC',
+        ).getMany();
+        for (const run of runs) {
+            if (!run.agentId) continue;
+            const ofAgent = byAgent.get(run.agentId) ?? [];
+            ofAgent.push(run);
+            byAgent.set(run.agentId, ofAgent);
+        }
+        return byAgent;
+    }
+
     /**
      * Per agent, its most recent run of ANY kind that has ended.
      *
