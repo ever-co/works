@@ -170,6 +170,39 @@ describe('PipelineFacadeService', () => {
             expect(ctx.agentMemoryFacade).toBeUndefined();
         });
 
+        it('renders the kbContext as the prompt block the pipelines add', () => {
+            const voice = {
+                id: 'v',
+                slug: 'voice',
+                title: 'Voice',
+                class: 'brand',
+                body: 'Be brief.',
+            };
+            const bundle = { alwaysInjected: [voice] as any, queryRetrieved: [] };
+            const context = service.createStepExecutionContext(
+                makeWork() as any,
+                undefined,
+                undefined,
+                undefined,
+                bundle,
+            );
+            expect(context.kbPrompt).toContain('Be brief.');
+            expect(service.createStepExecutionContext(makeWork() as any).kbPrompt).toBeUndefined();
+        });
+
+        it('goes on without the block when a document cannot be rendered', () => {
+            const bundle = { alwaysInjected: [{ id: 'broken' }] as any, queryRetrieved: [] };
+            const context = service.createStepExecutionContext(
+                makeWork() as any,
+                undefined,
+                undefined,
+                undefined,
+                bundle,
+            );
+            expect(context.kbPrompt).toBeUndefined();
+            expect(context.kbContext).toBe(bundle);
+        });
+
         it('forwards the provided kbContext bundle into the StepExecutionContext', () => {
             const bundle = {
                 alwaysInjected: [{ id: 'always-doc' }] as any,

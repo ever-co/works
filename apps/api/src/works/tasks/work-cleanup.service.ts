@@ -27,6 +27,8 @@ export class WorkCleanupService {
             'works:cleanup',
             async () => {
                 try {
+                    await this.undoLostStarts();
+
                     // Milliseconds, not setHours(): the timeout may be fractional (0.5 = 30 min).
                     const staleThreshold = new Date(
                         Date.now() - config.work.staleTimeoutHours() * 3_600_000,
@@ -76,6 +78,17 @@ export class WorkCleanupService {
             .catch((err) => {
                 this.logger.error('Failed to clear cache:', err);
             });
+    }
+
+    /** A start whose server stopped made no run yet: the work goes back to what it said before. */
+    private async undoLostStarts(): Promise<void> {
+        const lostStarts = await this.repository.getLostGenerationStarts();
+        for (const work of lostStarts) {
+            await this.repository.undoLostGenerationStart(work);
+        }
+        if (lostStarts.length > 0) {
+            this.logger.log(`Undid ${lostStarts.length} lost generation start(s)`);
+        }
     }
 
     private async recoverStuckHistoryRecords(): Promise<void> {

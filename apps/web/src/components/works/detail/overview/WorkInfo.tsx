@@ -27,6 +27,7 @@ import { InfoPopover } from '@/components/ui/InfoPopover';
 import { formatGitProviderName } from '@/lib/utils/git-provider';
 import { safeWebUrl } from '@/lib/utils/safe-link';
 import { workAccount } from '@/lib/works/work-account.shared';
+import { workSiteAddress } from '@/lib/works/work-site';
 
 interface WorkInfoProps {
     work: Work;
@@ -110,6 +111,7 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
     const tKind = useTranslations('dashboard.workKind');
     const { repoLinks, oauthConnection } = useWorkDetail();
     const providerName = formatGitProviderName(work.gitProvider);
+    const siteUrl = safeWebUrl(workSiteAddress(work));
 
     const userRole = work.userRole;
     const isShared = userRole && userRole !== WorkMemberRole.OWNER;
@@ -169,9 +171,9 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
             value: work.deployProvider ? (
                 <div className="flex items-center gap-2">
                     <span className="capitalize">{work.deployProvider}</span>
-                    {safeWebUrl(work.website) && (
+                    {siteUrl && (
                         <a
-                            href={safeWebUrl(work.website) ?? undefined}
+                            href={siteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs text-primary hover:text-primary-hover flex items-center gap-1"

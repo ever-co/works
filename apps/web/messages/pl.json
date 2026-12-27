@@ -1020,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Skonfiguruj ręcznie ({count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}})",
                 "close": "Zamknij",
-                "intro": "Przejrzyj lub popraw prompt, a potem uruchom generowanie. Utworzymy Work z ustawieniami widocznymi po lewej i jego treść, a Ty możesz śledzić każdy krok poniżej."
+                "intro": "Przejrzyj lub popraw prompt, a potem uruchom generowanie. Utworzymy Work z ustawieniami widocznymi po lewej i jego treść, a Ty możesz śledzić każdy krok poniżej.",
+                "promptShortened": "Twój prompt miał ponad 5000 znaków, dlatego brakuje jego końca.",
+                "filesLeft": "Załączone pliki nie zostały przeniesione. Dodaj je w Bazie wiedzy swojego Work, gdy już powstanie."
             },
             "kinds": {
                 "website": "Strona internetowa",
@@ -1046,6 +1048,7 @@
                 "starting": "Tworzymy Twój Work i jego repozytorium, a potem uruchomimy generowanie. Śledź postęp poniżej.",
                 "generating": "Twój Work jest utworzony, a jego treść jest właśnie generowana. Śledź postęp poniżej albo otwórz Work: generowanie trwa tak czy inaczej.",
                 "generated": "Wszystko gotowe. Otwieramy Twój Work…",
+                "ready": "Wszystko gotowe. Otwórz swój Work poniżej.",
                 "failed": "Twój Work jest utworzony, ale jego generowanie się zatrzymało. Log poniżej pokazuje, w którym miejscu.",
                 "cancelled": "Generowanie zostało anulowane.",
                 "lost": "Ta strona nie śledzi już generowania. Poniżej podajemy, dlaczego i co zrobić.",
@@ -1094,8 +1097,10 @@
                     "created": "Utworzono Work „{name}”",
                     "started": "Generowanie rozpoczęte",
                     "waiting": "Czekamy, aż generator podejmie zadanie…",
+                    "waitingLong": "Generator jeszcze nie zaczął. Możesz opuścić tę stronę: Twój Work zachowuje swoje miejsce, a generowanie rozpocznie się bez Ciebie.",
                     "unreachable": "Nie ma teraz połączenia z serwerem, nadal próbujemy. Generowanie Twojego Work trwa tak czy inaczej.",
                     "done": "Gotowe: Twój Work jest wygenerowany. Otwieramy go…",
+                    "ready": "Gotowe: Twój Work jest wygenerowany.",
                     "failed": "Generowanie nie powiodło się: {error}",
                     "cancelled": "Generowanie zostało anulowane."
                 },
@@ -1143,16 +1148,24 @@
                 "dashboardTitle": "Otwieramy Twój pulpit…",
                 "dashboardDescription": "Wczytujemy Twoje konto. Pierwsze wczytanie może potrwać kilka sekund."
             },
+            "captcha": {
+                "ask": "Potwierdź, że jesteś człowiekiem. Zaraz potem przejdziemy dalej."
+            },
             "guest": {
                 "starting": "Przygotowujemy Twój obszar roboczy…",
                 "title": "Zaczynajmy",
                 "retry": "Spróbuj ponownie",
                 "signUp": "Zarejestruj się",
                 "errors": {
-                    "attempted": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować.",
-                    "throttled": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
-                    "captcha": "Nie udało się zweryfikować Twojej przeglądarki. Zarejestruj się, aby kontynuować.",
-                    "error": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować."
+                    "throttled": "Z Twojego połączenia rozpoczęto zbyt wiele sesji gościa. Spróbuj ponownie później lub zarejestruj się, aby kontynuować teraz.",
+                    "captcha": "Nie udało się potwierdzić, że jesteś człowiekiem. Spróbuj ponownie lub zarejestruj się, aby kontynuować.",
+                    "error": "Nie udało się rozpocząć sesji gościa. Zarejestruj się, aby kontynuować.",
+                    "unreachable": "Nie możemy teraz połączyć się z naszym serwerem. Spróbuj ponownie za chwilę.",
+                    "blocked": "Nie udało się wczytać testu, który odróżnia ludzi od botów. Być może zatrzymuje go bloker reklam lub Twoja sieć. Wyłącz bloker na tej stronie i spróbuj ponownie albo zarejestruj się.",
+                    "unsupported": "Ta przeglądarka nie może uruchomić testu, który odróżnia ludzi od botów. Zaktualizuj ją, użyj innej albo zarejestruj się.",
+                    "cookies": "Zezwól na pliki cookie dla tej strony i spróbuj ponownie.",
+                    "session": "Sesja gościa się rozpoczęła, ale Twoja przeglądarka jej nie zachowała. Zezwól na pliki cookie dla tej strony i spróbuj ponownie.",
+                    "throttledFor": "Z Twojego połączenia rozpoczęto zbyt wiele sesji gościa. Spróbuj ponownie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}} lub zarejestruj się, aby kontynuować teraz."
                 }
             }
         }
@@ -2082,7 +2095,9 @@
                 "templateStepTitle": "Zacznij od szablonu (opcjonalnie)",
                 "startFromScratch": "Zacznij od zera",
                 "pickParentHint": "Aby kontynuować, wybierz powyżej obiekt typu {scope} albo zasięg „Obszar roboczy”.",
-                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Obszar roboczy”."
+                "nextDisabledReason": "Aby kontynuować, wybierz misję, Work lub pomysł, do którego należy agent, albo zasięg „Obszar roboczy”.",
+                "freeSeats": "{count, plural, one {# wolne miejsce} few {# wolne miejsca} many {# wolnych miejsc} other {# wolnego miejsca}} w Twoim planie. Ten Agent zajmie jedno.",
+                "noFreeSeats": "Wszystkie miejsca w Twoim planie są zajęte. Dodaj miejsca w <billing>Rozliczeniach</billing> albo zwolnij jedno, usuwając członka lub archiwizując Agenta. Jeśli za plan płaci ktoś inny, poproś tę osobę o dodanie miejsc."
             },
             "settings": {
                 "identity": {
@@ -3668,7 +3683,9 @@
                     "save": "Zapisz",
                     "saving": "Zapisywanie…",
                     "savedNote": "Zapisano",
-                    "saveFailed": "Zapis nie powiódł się"
+                    "saveFailed": "Zapis nie powiódł się",
+                    "commandInvalid": "To polecenie może zawierać tylko litery od a do z, cyfry i łączniki. Zaczyna się od litery lub cyfry.",
+                    "commandTaken": "Inna z Twoich umiejętności używa już {command}. Wybierz inne polecenie."
                 },
                 "files": {
                     "title": "Pliki",
@@ -3783,6 +3800,7 @@
                 "create": "Utwórz umiejętność",
                 "creating": "Tworzenie...",
                 "titleRequired": "Tytuł jest wymagany.",
+                "titleTaken": "Umiejętność o tym tytule już istnieje. Wybierz inny tytuł.",
                 "parentRequired": "Wybierz obiekt nadrzędny dla tego zasięgu.",
                 "createFailed": "Nie udało się utworzyć umiejętności",
                 "invocationLabel": "Slug wywołania (opcjonalnie)",
@@ -10418,7 +10436,7 @@
                     "descriptionLabel": "Opis (opcjonalnie)",
                     "tagsLabel": "Tagi",
                     "tagsPlaceholder": "Wpisz, aby wyszukać lub dodać tag, Enter potwierdza",
-                    "tagsFetchFailed": "Nie udało się wczytać istniejących tagów ({error}). Nadal możesz wpisywać nowe tagi.",
+                    "tagsFetchFailed": "Nie udało się wczytać istniejących tagów. Nadal możesz wpisywać nowe tagi.",
                     "titleLabel": "Tytuł",
                     "removeTag": "Usuń tag {tag}",
                     "cancel": "Anuluj",
@@ -10479,7 +10497,7 @@
                     "hint": "Wpisz co najmniej {min} znaki, aby wyszukać.",
                     "loading": "Wyszukiwanie…",
                     "empty": "Brak dokumentów pasujących do „{query}”.",
-                    "error": "Wyszukiwanie nie powiodło się ({error})."
+                    "error": "Wyszukiwanie nie powiodło się."
                 },
                 "wikilink": {
                     "hint": "Wpisz, aby wyszukać dokument w bazie wiedzy…",
@@ -10758,7 +10776,7 @@
                         "placeholder": "Ten dokument nie ma jeszcze żadnych zatwierdzeń.",
                         "placeholderDescription": "Proces w tle, który odzwierciedla dokumenty w Git, wypełni tę listę po kolejnej edycji. Jeśli ten stan się utrzymuje, endpoint backendu może być jeszcze wdrażany: śledź postępy w EW-732.",
                         "restore": "Przywróć",
-                        "restoreQuestion": "Zastąpić obecny tekst tą wersją? Tekst, którego nie ma jeszcze na tej liście, przepadnie.",
+                        "restoreQuestion": "Zastąpić obecny tekst tą wersją?",
                         "restored": "Przywrócono",
                         "restoredNote": "Dokument zawiera teraz tekst tej wersji.",
                         "failed": "Przywracanie nie powiodło się",
@@ -13788,6 +13806,18 @@
             "noSettings": "Ta wtyczka nie ma konfigurowalnych ustawień",
             "couldNotLoad": "Nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
             "notSavedCouldNotLoad": "Ustawienia nie zostały zapisane, ponieważ nie udało się wczytać tej wtyczki na tym serwerze. Powiadom operatora tej instalacji.",
+            "eventSource": {
+                "notReading": "Nie odczytuje zdarzeń",
+                "notReadingAll": "Nie odczytuje wszystkich zdarzeń",
+                "sinceDate": "Od {date} nie odczytano nowych zdarzeń z {name}.",
+                "notAllSince": "Od {date} nie odczytano wszystkich zdarzeń z {name}.",
+                "never": "Nie odczytano jeszcze żadnych zdarzeń z {name}.",
+                "credentialRejected": "Usługa odrzuciła klucz lub token. Wpisz nowy poniżej i zapisz. Następna próba nastąpi w ciągu kilku minut.",
+                "permissionMissing": "Klucz działa, ale nie może odczytywać tych zdarzeń. Nadaj mu brakujące uprawnienie w usłudze lub wpisz poniżej inny klucz.",
+                "rateLimited": "Usługa ogranicza częstotliwość zapytań. Odczyt będzie kontynuowany samoczynnie, nie trzeba nic robić.",
+                "unreachable": "Usługa jest nieosiągalna. Odczyt ruszy samoczynnie, gdy tylko odpowie. Jeśli to potrwa, sprawdź ustawienia poniżej.",
+                "failed": "Coś poszło nie tak podczas odczytu. Sprawdź ustawienia poniżej i zapisz je. Jeśli to nie pomoże, powiadom operatora tej instalacji."
+            },
             "builtIn": "Wbudowane",
             "system": "System",
             "docs": "Dokumentacja",

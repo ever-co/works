@@ -97,16 +97,24 @@ export function buildKbContextBundle(
         queryRetrieved: frozenQuery,
         decisions: frozenDecisions,
         format(options?: FormatKbContextOptions): string {
-            // Group ALL decision-class docs contiguously so the formatter
-            // emits a single labelled decisions section: the bundle's
-            // accepted decisions first, then decision docs that arrived
-            // via the query (historical hits), then generic query docs.
-            const queryDecisions = frozenQuery.filter((d) => d.class === 'decision');
-            const queryGeneric = frozenQuery.filter((d) => d.class !== 'decision');
-            return formatKbContext(
-                [...frozenAlways, ...frozenDecisions, ...queryDecisions, ...queryGeneric],
-                options,
-            );
+            return formatKbContext(kbDocumentsInPromptOrder(this), options);
         },
     };
+}
+
+/**
+ * The documents of a bundle in the order a prompt shows them. ALL decision-class
+ * docs stand contiguously so the formatter emits a single labelled decisions
+ * section: the bundle's accepted decisions first, then decision docs that arrived
+ * via the query (historical hits), then generic query docs.
+ */
+export function kbDocumentsInPromptOrder(bundle: KbContextBundleData): KbDocumentBodyDto[] {
+    const queryDecisions = bundle.queryRetrieved.filter((d) => d.class === 'decision');
+    const queryGeneric = bundle.queryRetrieved.filter((d) => d.class !== 'decision');
+    return [
+        ...bundle.alwaysInjected,
+        ...(bundle.decisions ?? []),
+        ...queryDecisions,
+        ...queryGeneric,
+    ];
 }
