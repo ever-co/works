@@ -22,7 +22,8 @@ export function useAgentIdentityPolling(initial: AgentIdentityDto): AgentIdentit
     const [identity, setIdentity] = useState(initial);
     const [staleSince, setStaleSince] = useState<number | null>(null);
     const lastReadAt = useRef(0);
-    const isReading = useRef(false);
+    const startedReads = useRef(0);
+    const shownRead = useRef(0);
     const isGone = useRef(false);
 
     // The page read the Agent again (a pause, a resume, a navigation back).
@@ -45,21 +46,20 @@ export function useAgentIdentityPolling(initial: AgentIdentityDto): AgentIdentit
 
     const agentId = initial.agent.id;
     const refresh = useCallback(async () => {
-        if (isReading.current) return;
-        isReading.current = true;
-        try {
-            const next = await getAgentIdentityAction(agentId).catch(() => null);
-            if (isGone.current) return;
-            if (next === null) {
-                setStaleSince(lastReadAt.current);
-                return;
-            }
-            lastReadAt.current = Date.now();
-            setIdentity(next);
-            setStaleSince(null);
-        } finally {
-            isReading.current = false;
+        startedReads.current += 1;
+        const thisRead = startedReads.current;
+        const next = await getAgentIdentityAction(agentId).catch(() => null);
+        // A read that started before a pause may come back after the one that shows it.
+        const isOutdated = thisRead < shownRead.current;
+        if (isGone.current || isOutdated) return;
+        shownRead.current = thisRead;
+        if (next === null) {
+            setStaleSince(lastReadAt.current);
+            return;
         }
+        lastReadAt.current = Date.now();
+        setIdentity(next);
+        setStaleSince(null);
     }, [agentId]);
 
     useVisiblePoll(refresh, AGENT_STATUS_POLL_INTERVAL_MS);
