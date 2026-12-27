@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -13,6 +13,7 @@ import type { OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oauth';
 import type { GitProviderConnectionInfo } from '@/lib/api/plugins-capabilities/git-providers';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
 import { AnonymousAccountContext } from '@/lib/anonymous/anonymous-account-context';
+import { clearGuestStartMark } from '@/lib/anonymous/guest-start-mark';
 import type { SaveAccountStripProps } from '@/lib/anonymous/types';
 import type { ConnectSuggestion } from '@/lib/ever-platform/licence-suggestions';
 
@@ -29,6 +30,8 @@ interface Props {
     saveAccountStrip?: SaveAccountStripProps | null;
     /** A self-hosted installation's optional "Connect to Ever Platform" card (null: no card). */
     connectSuggestion?: ConnectSuggestion | null;
+    /** The signed-in or temporary account, whose prompt and Work a reload brings back. */
+    accountId?: string;
 }
 
 type Leaving = { readonly to: 'dashboard' } | { readonly to: 'work'; readonly name: string };
@@ -42,6 +45,9 @@ export function OnboardingPageClient(props: Props) {
     // to the dashboard auto-open logic. It closes only to leave the page, and
     // then this says where to while the next page loads.
     const [leaving, setLeaving] = useState<Leaving | null>(null);
+
+    // The session is there, so the next guest start in this tab is a new one.
+    useEffect(clearGuestStartMark, []);
 
     const handleClose = useCallback(() => {
         setLeaving({ to: 'dashboard' });
@@ -89,6 +95,7 @@ export function OnboardingPageClient(props: Props) {
                     initialConnections={props.initialConnections}
                     initialDeviceAuthStatuses={props.initialDeviceAuthStatuses}
                     connectSuggestion={props.connectSuggestion ?? null}
+                    accountId={props.accountId}
                     onClose={handleClose}
                     onOpenWork={handleOpenWork}
                 />

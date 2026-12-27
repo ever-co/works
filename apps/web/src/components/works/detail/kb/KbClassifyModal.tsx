@@ -93,7 +93,7 @@ export function KbClassifyModal({
         Object.fromEntries(files.map((f) => [f.index, f.title])),
     );
     const [allTags, setAllTags] = useState<KbTagDto[]>(initialTags ?? []);
-    const [tagsError, setTagsError] = useState<string | null>(null);
+    const [tagsFailed, setTagsFailed] = useState(false);
     const dialogRef = useRef<HTMLDivElement | null>(null);
 
     // Fetch existing Work tags for autocomplete.
@@ -110,9 +110,9 @@ export function KbClassifyModal({
                 if (cancelled) return;
                 setAllTags(rows);
             })
-            .catch((error: unknown) => {
+            .catch(() => {
                 if (cancelled) return;
-                setTagsError(error instanceof Error ? error.message : 'tags fetch failed');
+                setTagsFailed(true);
             });
         return () => {
             cancelled = true;
@@ -330,9 +330,9 @@ export function KbClassifyModal({
                                 ))}
                             </ul>
                         ) : null}
-                        {tagsError ? (
+                        {tagsFailed ? (
                             <p className="text-xs text-amber-700 dark:text-amber-300">
-                                {t('tagsFetchFailed', { error: tagsError })}
+                                {t('tagsFetchFailed')}
                             </p>
                         ) : null}
                     </div>

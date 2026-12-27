@@ -170,7 +170,9 @@ describe('KbCitationHover', () => {
                 'error',
             );
         });
-        expect(screen.getByTestId('kb-citation-popover-error').textContent).toContain('HTTP 500');
+        expect(screen.getByTestId('kb-citation-popover-error').textContent).toBe(
+            'errorWithoutReason',
+        );
     });
 
     it('shows no browser text when the connection was lost', async () => {
@@ -181,6 +183,21 @@ describe('KbCitationHover', () => {
 
         const shown = await screen.findByTestId('kb-citation-popover-error');
         expect(shown.textContent).toBe('errorWithoutReason');
+    });
+
+    it('asks again on the next hover after a refused answer', async () => {
+        fetchMock.mockResolvedValueOnce(jsonResponse({ message: 'boom' }, 502));
+        fetchMock.mockResolvedValueOnce(jsonResponse({ document: makeDoc() }));
+        render(<KbCitationHover workId={WORK_ID} cls="brand" slug="voice" debounceMs={0} />);
+        const citation = screen.getByTestId('kb-citation-hover');
+        fireEvent.pointerEnter(citation);
+        await screen.findByTestId('kb-citation-popover-error');
+
+        fireEvent.pointerLeave(citation);
+        fireEvent.pointerEnter(citation);
+
+        await screen.findByTestId('kb-citation-popover-title');
+        expect(fetchMock).toHaveBeenCalledTimes(2);
     });
 
     it('builds the proxy URL with multi-segment slug', async () => {

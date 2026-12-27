@@ -124,10 +124,19 @@ export function resolveProjectKeys(settings: PluginSettings | undefined): string
 		.filter((key) => /^[A-Z][A-Z0-9_]{0,63}$/.test(key));
 }
 
+/** Jira states a refused field in `errors` (`{ field: reason }`) and leaves `errorMessages` empty. */
+function firstFieldError(errors: Record<string, unknown> | undefined): string | undefined {
+	const reasons = Object.values(errors ?? {});
+	return reasons.find((reason): reason is string => typeof reason === 'string' && reason.length > 0);
+}
+
 /** Extract a readable message from a `jira.js` error. */
 function jiraErrorMessage(err: unknown): string {
-	const e = err as { message?: string; response?: { data?: { errorMessages?: string[] } } };
-	const apiMessage = e.response?.data?.errorMessages?.[0];
+	const e = err as {
+		message?: string;
+		response?: { data?: { errorMessages?: string[]; errors?: Record<string, unknown> } };
+	};
+	const apiMessage = e.response?.data?.errorMessages?.[0] ?? firstFieldError(e.response?.data?.errors);
 	return apiMessage ?? e.message ?? 'unknown error';
 }
 

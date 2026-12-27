@@ -17,6 +17,9 @@ vi.mock('valyu-js', () => ({
 
 const { ValyuSearchPlugin } = await import('../valyu.plugin.js');
 
+/** What the client answers, without throwing, when Valyu refuses or fails a call. */
+const refusedBy = (error: string) => ({ success: false, error, results: [] });
+
 const buildContext = (settings: Record<string, unknown> = {}): PluginContext =>
 	({
 		pluginId: 'valyu',
@@ -168,6 +171,19 @@ describe('ValyuSearchPlugin', () => {
 			expect(call.endDate).toBeUndefined();
 		});
 
+		it("logs and throws Valyu's reason when Valyu refuses the key", async () => {
+			const ctx = buildContext();
+			await plugin.onLoad(ctx);
+			searchMock.mockResolvedValueOnce(refusedBy('Invalid API key'));
+			await expect(plugin.search(opts())).rejects.toThrow('Invalid API key');
+			expect(ctx.logger.error).toHaveBeenCalledWith('Valyu search failed: Invalid API key');
+		});
+
+		it("throws Valyu's reason when Valyu is busy, so a search with another provider can move on", async () => {
+			searchMock.mockResolvedValueOnce(refusedBy('Rate limit exceeded'));
+			await expect(plugin.search(opts())).rejects.toThrow('Rate limit exceeded');
+		});
+
 		it('logs and rethrows on SDK failure', async () => {
 			const ctx = buildContext();
 			await plugin.onLoad(ctx);
@@ -204,6 +220,12 @@ describe('ValyuSearchPlugin', () => {
 			expect(r.success).toBe(true);
 		});
 
+		it("returns Valyu's reason when Valyu refuses the key", async () => {
+			searchMock.mockResolvedValueOnce(refusedBy('Invalid API key'));
+			const r = await plugin.validateConnection({ apiKey: 'k' });
+			expect(r).toEqual({ success: false, message: 'Valyu connection failed: Invalid API key' });
+		});
+
 		it('returns failure when SDK search rejects', async () => {
 			searchMock.mockRejectedValueOnce(new Error('bad key'));
 			const r = await plugin.validateConnection({ apiKey: 'k' });
@@ -234,6 +256,13 @@ describe('ValyuSearchPlugin', () => {
 			expect(r.title).toBe('Title');
 			expect(r.markdown).toBe('one two three');
 			expect(r.wordCount).toBe(3);
+		});
+
+		it("returns Valyu's reason when Valyu refuses the key", async () => {
+			contentsMock.mockResolvedValueOnce(refusedBy('Invalid API key'));
+			const r = await plugin.extract(opts());
+			expect(r.success).toBe(false);
+			expect(r.error).toBe('Invalid API key');
 		});
 
 		it('returns failure when no results are produced', async () => {
