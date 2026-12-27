@@ -39,6 +39,7 @@ import {
     type ScheduleHealthInput,
 } from './schedule-health.service';
 import { buildScheduleControls } from './schedule-controls';
+import { scheduleFailuresOf } from './recurring-task-failures';
 import { NODE_SCHEDULE_PORT, type NodeScheduleSource } from './node-schedule.port';
 import type {
     ScheduleHealthReason,
@@ -719,6 +720,7 @@ export class SchedulesService {
                     agentName: attributed?.name ?? null,
                     pausedAt: toIso(task.recurrencePausedAt),
                     nextRunReasonKey: ended ? 'ended' : paused ? 'paused' : null,
+                    failures: scheduleFailuresOf(task),
                 };
                 return {
                     view,
