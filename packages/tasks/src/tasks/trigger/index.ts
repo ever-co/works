@@ -89,6 +89,8 @@ export * from './memory-fact-gc.task';
 export * from './model-account-health.task';
 // Skills shelf — hourly readiness sweep.
 export * from './skill-readiness-sweep.task';
+// Task board: six-hourly notices for Tasks that stopped moving.
+export * from './task-stall-sweep.task';
 // AW-22 Workspace backup — build one complete archive of one workspace,
 // and the hourly sweep that expires artefacts, fails stalls and prunes
 // records so the history list stays honest.
