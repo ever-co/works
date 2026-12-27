@@ -84,6 +84,11 @@
 			"import": "./dist/ai/index.js",
 			"require": "./dist/ai/index.cjs"
 		},
+		"./names": {
+			"types": "./dist/names/index.d.ts",
+			"import": "./dist/names/index.js",
+			"require": "./dist/names/index.cjs"
+		},
 		"./keywords": {
 			"types": "./dist/keywords/index.d.ts",
 			"import": "./dist/keywords/index.js",

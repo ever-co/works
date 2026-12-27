@@ -1,5 +1,6 @@
-import { isSameName } from './same-name';
-import { hashSlug, slugifyText } from './text.utils';
+import { hashSlug, isSameEntryName } from '@ever-works/plugin/names';
+
+export { isSameEntryName };
 
 export interface NamedEntry {
     readonly id: string;
@@ -16,14 +17,6 @@ export interface FreeSlugOptions {
     readonly findHolder: (slug: string) => Promise<NamedEntry | null>;
     /** The entry that is renamed. It may keep its name and its slug. */
     readonly ownId?: string;
-}
-
-/**
- * Whether two names name one entry, whatever their capitals, spaces and signs. "Data Bot" and
- * "DataBot" have always been two, because their slugs differ.
- */
-export function isSameEntryName(one: string, other: string): boolean {
-    return slugifyText(one) === slugifyText(other) && isSameName(one, other);
 }
 
 /** The slug a name can take, or the entry that has this name already. */
