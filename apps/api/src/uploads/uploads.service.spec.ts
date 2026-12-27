@@ -398,6 +398,53 @@ describe('UploadsService', () => {
         });
     });
 
+    describe('files a start takes over', () => {
+        const directName = '0f8fad5b-d9cb-469f-a165-70867728950e.md';
+
+        async function putDirectly(name: string, bytes: Buffer): Promise<void> {
+            const folder = join(root, userId);
+            await fs.mkdir(folder, { recursive: true });
+            await fs.writeFile(join(folder, name), bytes);
+        }
+
+        it("knows an upload by its id, and nobody else's", async () => {
+            const saved = await service.saveFile(
+                userId,
+                fakeFile({ buffer: Buffer.from('# Voice'), mimetype: 'text/markdown' }),
+            );
+            const other = 'ffffffff-1111-2222-3333-444444444444';
+
+            expect(await service.ownUploadFilename(userId, saved.key ?? '')).toBe(saved.filename);
+            expect(await service.ownUploadFilename(userId, `${userId}/${directName}`)).toBe(
+                directName,
+            );
+            expect(await service.ownUploadFilename(other, saved.key ?? '')).toBeNull();
+            expect(await service.ownUploadFilename(userId, `${userId}/../secret.md`)).toBeNull();
+        });
+
+        it('reads a file the browser sent straight to the storage', async () => {
+            await putDirectly(directName, Buffer.from('# Voice'));
+
+            const buffer = await service.readCheckedUpload(userId, directName, 'text/markdown');
+
+            expect(buffer.toString()).toBe('# Voice');
+        });
+
+        it('refuses one that is not what it was declared to be', async () => {
+            await putDirectly(directName, TINY_PNG);
+
+            await expect(
+                service.readCheckedUpload(userId, directName, 'application/pdf'),
+            ).rejects.toThrow(/magic bytes/);
+            await expect(
+                service.readCheckedUpload(userId, directName, 'image/svg+xml'),
+            ).rejects.toThrow(/not accepted/);
+            await expect(
+                service.readCheckedUpload(userId, '../secret.md', 'text/markdown'),
+            ).rejects.toThrow(/Invalid filename/);
+        });
+    });
+
     describe('readFile', () => {
         it('round-trips bytes for the owner', async () => {
             const r = await service.saveImage(userId, fakeFile({}));
