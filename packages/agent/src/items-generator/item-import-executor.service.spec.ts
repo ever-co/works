@@ -227,10 +227,8 @@ describe('ItemImportExecutorService', () => {
             expect(await importMug('store')).toMatchObject({ price: '$24.00' });
         });
 
-        it('is never written from the file of any other Work', async () => {
-            const item = await importMug('directory', '$26.00');
-
-            expect(item).not.toHaveProperty('price');
+        it('is never taken from the file of any other Work', async () => {
+            expect(await importMug('directory', '$26.00')).toMatchObject({ price: '$24.00' });
         });
     });
 

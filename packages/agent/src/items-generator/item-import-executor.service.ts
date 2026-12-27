@@ -9,7 +9,6 @@ import { DataRepository } from '../generators/data-generator/data-repository';
 import { config as appConfig } from '../config';
 import { ItemImportService } from './item-import.service';
 import { ImportIdentities } from './item-import-identity';
-import { hasPrices } from './item-price';
 import { PullRequestGateService } from '../policy/pull-request-gate.service';
 import { commitAndPushChange } from '../utils/git-push.utils';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
@@ -316,14 +315,17 @@ export class ItemImportExecutorService {
         kind: string | null | undefined,
     ): Promise<ImportWrite> {
         // An import file has no relations column, so an item it updates keeps
-        // the relations its YAML has.
+        // the relations its YAML has, and its price when the row has none.
+        const pricesBySlug = new Map<string, string>();
         const relationsBySlug = new Map<string, ItemRelation[]>();
         for (const item of existingItems) {
             if (item.slug && Array.isArray(item.relations)) {
                 relationsBySlug.set(item.slug, [...item.relations]);
             }
+            if (item.slug && item.price) {
+                pricesBySlug.set(item.slug, item.price);
+            }
         }
-        const pricesBySlug = pricesOf(existingItems, kind);
 
         const validRows = input.rows.filter(
             (row): row is ImportRowValidation & { data: ImportRowData } =>
@@ -381,7 +383,6 @@ export class ItemImportExecutorService {
             if (existingRelations) {
                 itemData.relations = existingRelations;
             }
-            // A file without a price for this product leaves the price it has.
             const existingPrice = pricesBySlug.get(slug);
             if (!itemData.price && existingPrice) {
                 itemData.price = existingPrice;
@@ -443,23 +444,6 @@ export class ItemImportExecutorService {
         }
         return itemData;
     }
-}
-
-/** The price of each product by its slug; nothing for a Work whose items have no price. */
-function pricesOf(
-    items: readonly ItemData[],
-    kind: string | null | undefined,
-): ReadonlyMap<string, string> {
-    const prices = new Map<string, string>();
-    if (!hasPrices(kind)) {
-        return prices;
-    }
-    for (const item of items) {
-        if (item.slug && item.price) {
-            prices.set(item.slug, item.price);
-        }
-    }
-    return prices;
 }
 
 function resultOf(input: ExecuteImportInput, written: ImportWrite): ImportResult {
