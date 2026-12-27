@@ -13,6 +13,7 @@ import {
     removeDomain as removeDomainAction,
     verifyDomain as verifyDomainAction,
 } from '@/app/actions/dashboard/deploy';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import {
     Globe,
     Plus,
@@ -41,6 +42,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
     const t = useTranslations('dashboard.workDetail.deploy.domains');
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
+    const answerOf = useAnswerOf();
     const [domains, setDomains] = useState<DeploymentDomain[] | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [newDomain, setNewDomain] = useState('');
@@ -74,7 +76,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
         if (!domain) return;
 
         startTransition(async () => {
-            const result = await addDomainAction(work.id, domain);
+            const result = await answerOf(addDomainAction(work.id, domain));
             if (result.success && result.domain) {
                 setDomains((prev) => [...(prev ?? []), result.domain!]);
                 setNewDomain('');
@@ -93,7 +95,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
 
     const handleRemoveDomain = (domain: string) => {
         startTransition(async () => {
-            const result = await removeDomainAction(work.id, domain);
+            const result = await answerOf(removeDomainAction(work.id, domain));
             if (result.success) {
                 setDomains((prev) => (prev ?? []).filter((d) => d.name !== domain));
                 toast.success(t('removed'));
@@ -106,7 +108,9 @@ function DomainManagementContent({ work }: DomainManagementProps) {
 
     const handleVerifyDomain = (domain: string) => {
         startTransition(async () => {
-            const result = await verifyDomainAction(work.id, domain);
+            const result = await answerOf(verifyDomainAction(work.id, domain), {
+                canRepeat: true,
+            });
             if (result.success && result.domain) {
                 setDomains((prev) =>
                     (prev ?? []).map((d) => (d.name === domain ? result.domain! : d)),
