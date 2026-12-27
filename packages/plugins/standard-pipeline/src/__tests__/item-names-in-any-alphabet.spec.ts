@@ -7,7 +7,7 @@ import { slugifyText } from '../utils/text.utils.js';
 import type { MutableGenerationContext } from '../context/index.js';
 
 /** Three different things each, so a run that finds them has to end with three items. */
-const NAMES: Array<[string, string[]]> = [
+const NAMES: [string, string[]][] = [
 	['English', ['Old note', 'New note', 'Blue kettle']],
 	['Russian', ['Старая заметка', 'Новая заметка', 'Синий чайник']],
 	['Russian with a year', ['Отчёт 2026', 'План 2026', 'Смета 2026']],
@@ -39,11 +39,11 @@ const itemOf = (name: string, index: number) => ({
 
 /** Finds the three names in every page, and answers a question about duplicates with all the items it was sent. */
 function execContextFor(names: string[]): StepExecutionContext {
-	const askJson = vi.fn().mockImplementation(async (_prompt: string, _schema: unknown, options) => {
+	const askJson = vi.fn().mockImplementation((_prompt: string, _schema: unknown, options) => {
 		const { items, new: newItems } = options.variables;
 		const isAboutDuplicates = Boolean(items ?? newItems);
 		const answer = isAboutDuplicates ? JSON.parse(items ?? newItems) : names.map(itemOf);
-		return { result: { items: answer, can_proceed: true }, usage: null, cost: null };
+		return Promise.resolve({ result: { items: answer, can_proceed: true }, usage: null, cost: null });
 	});
 	const logger = { log: vi.fn(), debug: vi.fn(), warn: vi.fn(), error: vi.fn() };
 	return {
