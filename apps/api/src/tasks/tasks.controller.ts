@@ -152,6 +152,9 @@ import {
  *   POST   /api/tasks/:id/blocks               add blocker
  *   DELETE /api/tasks/:id/blocks/:blockId      remove
  *   POST   /api/tasks/:id/relations            add related/duplicates/follow-up
+ *   GET    /api/tasks/:id/watchers             does the caller watch it, and how many people do
+ *   POST   /api/tasks/:id/watch                the caller starts watching
+ *   DELETE /api/tasks/:id/watch                the caller stops watching
  *
  * Chat + attachments + spend endpoints land in Phase 13.
  *
@@ -1627,6 +1630,38 @@ export class TasksController {
             body.kind,
             this.scopeContext.getScope(),
         );
+    }
+
+    @Get(':id/watchers')
+    @ApiOperation({
+        summary:
+            'Whether you watch this Task and how many people do. For anyone who may read the Task.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async getWatchState(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ) {
+        return this.service.getWatchState(auth.userId, id, this.scopeContext.getScope());
+    }
+
+    @Post(':id/watch')
+    @ApiOperation({
+        summary:
+            'Watch this Task: you get its notices. For anyone who may read it; watching gives no right to read.',
+    })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async watch(@CurrentUser() auth: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {
+        return this.service.watch(auth.userId, id, this.scopeContext.getScope());
+    }
+
+    @Delete(':id/watch')
+    @ApiOperation({ summary: 'Stop watching this Task. Changes nothing when you do not watch it.' })
+    @HttpCode(HttpStatus.OK)
+    @Throttle({ long: { limit: 60, ttl: 60_000 } })
+    async unwatch(@CurrentUser() auth: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {
+        return this.service.unwatch(auth.userId, id, this.scopeContext.getScope());
     }
 
     private requireBoard(): TaskBoardService {
