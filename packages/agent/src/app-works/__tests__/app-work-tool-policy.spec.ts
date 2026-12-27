@@ -176,6 +176,7 @@ describe('APW-08 T47 — the App Work Task tool policy (pure decision)', () => {
             'submitTaskReview',
             'getSkillBody',
             'getKbDocument',
+            'getAttachedFile',
             'getActivity',
             'get_app_change',
             'list_escalations',
