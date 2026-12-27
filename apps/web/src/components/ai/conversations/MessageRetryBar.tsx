@@ -4,11 +4,11 @@ import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, Paperclip, RotateCw } from 'lucide-react';
 import { MAX_CONVERSATION_BODY_BYTES } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
-import { ACCOUNT_BUDGETS_HREF } from '@/lib/budgets/account-budget-stop';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { sizeText } from '@/lib/utils/size-text';
 import type { OutboxFailureCode } from '@/lib/hooks/use-conversation-outbox';
+import { ACCOUNT_BUDGETS_HREF } from '../AccountBudgetStopLine';
 
 /** Size in the unit the person reads — KB, rounded up so 16.2 KB never reads as "16 of 16". */
 export function formatKilobytes(bytes: number, locale: string): string {

@@ -1,8 +1,3 @@
-import { ROUTES } from '@/lib/constants';
-
-/** Where a person raises the account-wide monthly cap, or allows overage. */
-export const ACCOUNT_BUDGETS_HREF = `${ROUTES.DASHBOARD_SETTINGS_WORK_AGENT}#account-budgets`;
-
 const ACCOUNT_BUDGET_STOP_CODE = 'account_budget_exceeded';
 
 /** The account-wide monthly cap that refused an AI call. */
