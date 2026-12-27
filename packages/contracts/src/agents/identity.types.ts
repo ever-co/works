@@ -75,7 +75,10 @@ export interface AgentHeldWorkItemDto {
 	runId: string;
 	/** Which path the held work arrived on. */
 	kind: 'task' | 'chat' | 'email' | 'other';
+	/** The held run's own summary, or the title of the Task it belongs to. */
 	title: string | null;
+	/** The Task the held work belongs to, when the agent's owner owns that Task. */
+	taskId?: string | null;
 	heldAt: string;
 }
 

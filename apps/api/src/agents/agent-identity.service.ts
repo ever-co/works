@@ -9,6 +9,7 @@ import {
     type AgentDto,
 } from '@ever-works/agent/agents';
 import { AgentApprovalsService } from '@ever-works/agent/agent-approvals';
+import { TaskRepository } from '@ever-works/agent/tasks-domain';
 import {
     AGENT_HELD_WORK_PAGE_SIZE,
     type AgentHeldWorkDto,
@@ -38,6 +39,13 @@ export interface AgentStatusSource {
     errorCount?: number | null;
     lastRunAt?: Date | null;
     nextHeartbeatAt?: Date | null;
+    /** Set while the heartbeat alone is paused: `nextHeartbeatAt` is kept but will not fire. */
+    heartbeatPausedAt?: Date | null;
+}
+
+function nextRunOf(agent: AgentStatusSource): Date | null {
+    if (agent.heartbeatPausedAt) return null;
+    return agent.nextHeartbeatAt ?? null;
 }
 
 /**
@@ -74,6 +82,7 @@ export class AgentIdentityService {
         @Optional()
         @Inject(AGENT_NOTES_PREVIEW)
         private readonly notes?: AgentNotesPreview,
+        @Optional() private readonly tasks?: TaskRepository,
     ) {}
 
     /**
@@ -113,7 +122,7 @@ export class AgentIdentityService {
             openDecisionCount: extras.openDecisionCount ?? 0,
             lastFailedRunId: extras.lastFailedRunId ?? null,
             consecutiveFailures: agent.errorCount ?? 0,
-            nextHeartbeatAt: agent.nextHeartbeatAt ?? null,
+            nextHeartbeatAt: nextRunOf(agent),
             lastRunAt: agent.lastRunAt ?? null,
         });
     }
@@ -141,13 +150,18 @@ export class AgentIdentityService {
                       ?.id ?? null)
                 : null);
 
-        const status = this.buildStatus(agent, {
-            inFlightRun,
-            inFlightCount,
-            heldCount: held.total,
-            openDecisionCount,
-            lastFailedRunId,
-        });
+        const lastRunAt = agent.lastRunAt ?? (await this.lastEndedRunAt(agent.id));
+
+        const status = this.buildStatus(
+            { ...agent, lastRunAt },
+            {
+                inFlightRun,
+                inFlightCount,
+                heldCount: held.total,
+                openDecisionCount,
+                lastFailedRunId,
+            },
+        );
 
         return {
             agent: {
@@ -176,7 +190,7 @@ export class AgentIdentityService {
                           startedAt: (inFlightRun.startedAt ?? inFlightRun.createdAt).toISOString(),
                       }
                     : null,
-            nextRunAt: agent.nextHeartbeatAt ? agent.nextHeartbeatAt.toISOString() : null,
+            nextRunAt: nextRunOf(agent)?.toISOString() ?? null,
         };
     }
 
@@ -186,7 +200,28 @@ export class AgentIdentityService {
             () => this.runs.listQueuedForAgent(agentId, QUEUED_REASON_AGENT_PAUSED, limit),
             { total: 0, items: [] as AgentRun[] },
         );
-        return { total: held.total, items: held.items.map(toHeldItem) };
+        const titles = await this.heldTaskTitles(held.items);
+        return {
+            total: held.total,
+            items: held.items.map((run) => toHeldItem(run, titles)),
+        };
+    }
+
+    /**
+     * `agents.lastRunAt` is the heartbeat's own last run: without this, an
+     * agent that only works on assigned tasks would read "has never run".
+     */
+    private async lastEndedRunAt(agentId: string): Promise<Date | null> {
+        const latest = await this.safe(() => this.runs.findLatestEndedForAgents([agentId]), null);
+        return latest?.get(agentId)?.finishedAt ?? null;
+    }
+
+    /** A held run has no summary yet, so the list names it after its Task. */
+    private async heldTaskTitles(runs: AgentRun[]): Promise<Map<string, string>> {
+        const ownerId = runs[0]?.userId;
+        const taskIds = runs.flatMap((run) => (run.taskId ? [run.taskId] : []));
+        if (!this.tasks || !ownerId || taskIds.length === 0) return new Map();
+        return this.safe(() => this.tasks!.findTitlesByIds(ownerId, taskIds), new Map());
     }
 
     /**
@@ -231,20 +266,23 @@ export class AgentIdentityService {
 /**
  * Which path the held work arrived on, from the run's own trigger kind.
  *
- * `title` is the run's summary — never its error message, and never a
- * credential: a held run has not run, so it has neither.
+ * `title` is the run's summary, or its Task's title — never its error
+ * message, and never a credential: a held run has not run, so it has neither.
  */
-function toHeldItem(run: AgentRun): AgentHeldWorkItemDto {
+function toHeldItem(run: AgentRun, taskTitles: ReadonlyMap<string, string>): AgentHeldWorkItemDto {
     const kind: AgentHeldWorkItemDto['kind'] =
         run.triggerKind === 'chat' || run.triggerKind === 'conversation'
             ? 'chat'
             : run.triggerKind === 'task'
               ? 'task'
               : 'other';
-    return {
+    const taskTitle = run.taskId ? taskTitles.get(run.taskId) : undefined;
+    const item: AgentHeldWorkItemDto = {
         runId: run.id,
         kind,
-        title: run.summary ?? null,
+        title: run.summary ?? taskTitle ?? null,
         heldAt: run.createdAt.toISOString(),
     };
+    if (run.taskId && taskTitle !== undefined) item.taskId = run.taskId;
+    return item;
 }
