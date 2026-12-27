@@ -1623,7 +1623,8 @@ export class AccountImportService {
                 candidates.push(overwritten);
             }
             const renamedSlug = `${dir.slug}-imported`;
-            if (!slugCounts.has(renamedSlug)) {
+            const canRename = SLUG_PATTERN.test(renamedSlug) && !slugCounts.has(renamedSlug);
+            if (canRename) {
                 candidates.push({
                     dir,
                     workSlug: renamedSlug,

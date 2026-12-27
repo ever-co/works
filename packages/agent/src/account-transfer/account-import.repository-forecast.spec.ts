@@ -146,6 +146,14 @@ describe('AccountImportService preview, the repositories the import creates', ()
         ]);
     });
 
+    it('counts nothing for "Import with new slug" when the import would refuse that slug', async () => {
+        existingWorks = [{ id: 'work-1', slug: 'My.Recipes', owner: 'nadia-old', name: 'Recipes' }];
+
+        const result = await preview([work('My.Recipes', 'nadia-old')]);
+
+        expect(result.repositoriesToCreate).toBeUndefined();
+    });
+
     it('also counts "Overwrite" for a Work whose imported content never arrived', async () => {
         existingWorks = [{ id: 'work-1', slug: 'recipes', owner: 'nadia-old', name: 'Recipes' }];
         importedFromOwner = 'nadia-old';
