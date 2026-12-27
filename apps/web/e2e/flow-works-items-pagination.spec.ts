@@ -11,6 +11,7 @@
  *
  *     { status: 'success', items: [ … ] }
  *
+ * plus `unavailable: true` while the data repository can't be read, as on the CI stack,
  * and NO `total` / `limit` / `offset` / `meta` / `page` / `nextCursor` / `data`
  * wrapper. There is therefore NO server-side pagination, sort, or filter surface
  * on this route: `?limit`, `?offset`, `?sort`, `?order`, `?q`, `?search`,
@@ -32,7 +33,7 @@
  *    driver), fresh registered users, plain-created works (POST /api/works),
  *    2026-07-21. Ground truth pinned here:
  *
- *   GET  /api/works/:id/items                        -> 200 { status:'success', items:[] }
+ *   GET  /api/works/:id/items                        -> 200 { status:'success', items:[], unavailable:true }
  *        …?limit=2&offset=1&sort=name&q=foo&status=x -> 200 identical (params inert)
  *        …?sort=name;DROP TABLE                       -> 200 { items:[] } (injection inert)
  *   GET  /api/works/:id/count                        -> 200 { status:'success', items:0,
@@ -154,7 +155,13 @@ test.describe('GET /api/works/:id/items — envelope & non-pagination', () => {
         const res = await getItems(request, token, workId);
         expect(res.status()).toBe(200);
         const body = (await res.json()) as Record<string, unknown>;
-        expect(Object.keys(body).sort(), 'exactly {status, items}').toEqual(['items', 'status']);
+        // Nobody can read a repository here, and the answer says so instead of calling the Work empty.
+        expect(body.unavailable, 'the list could not be read').toBe(true);
+        expect(Object.keys(body).sort(), 'exactly {status, items, unavailable}').toEqual([
+            'items',
+            'status',
+            'unavailable',
+        ]);
         for (const forbidden of [
             'total',
             'limit',

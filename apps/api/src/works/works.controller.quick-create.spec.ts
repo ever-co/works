@@ -81,6 +81,7 @@ function makeController(overrides: {
     retryTarget?: unknown;
     requiredProvidersThrows?: Error;
     startFiles?: { addTo: jest.Mock };
+    startLocks?: unknown;
     captchaVerifier?: unknown;
 }) {
     const createWork = jest.fn().mockResolvedValue(
@@ -160,6 +161,7 @@ function makeController(overrides: {
         undefined,
         undefined,
         overrides.startFiles as any,
+        overrides.startLocks as any,
     );
 
     return {
@@ -403,6 +405,92 @@ describe('WorksController.quickCreateWork — providers, the same selection as t
         expect(generateItems).toHaveBeenCalledTimes(1);
         expect(generateItems.mock.calls[0][1].providers).toBeUndefined();
         expect(result.status).toBe('pending');
+    });
+});
+
+describe('WorksController.quickCreateWork — the same start sent twice at once', () => {
+    const start = { ...baseDto, correlationId: 'corr-1' };
+
+    /** The lock the servers share: whoever comes second gets nothing. */
+    function sharedLocks() {
+        const held = new Set<string>();
+        const runExclusive = jest.fn(async (key: string, work: () => Promise<unknown>) => {
+            if (held.has(key)) return { acquired: false };
+            held.add(key);
+            try {
+                return { acquired: true, result: await work() };
+            } finally {
+                held.delete(key);
+            }
+        });
+        return { runExclusive };
+    }
+
+    it('makes one Work, and tells the second request that it is being made', async () => {
+        const { controller, createWork } = makeController({ startLocks: sharedLocks() });
+
+        const [first, second] = await Promise.allSettled([
+            controller.quickCreateWork(auth, start as any),
+            controller.quickCreateWork(auth, start as any),
+        ]);
+
+        expect(first).toMatchObject({ status: 'fulfilled', value: { work: { id: 'w-1' } } });
+        expect(second).toMatchObject({
+            status: 'rejected',
+            reason: { status: 409, response: { code: 'quick_create_running' } },
+        });
+        expect(createWork).toHaveBeenCalledTimes(1);
+    });
+
+    it('takes a retry again once the first request has failed', async () => {
+        const { controller, createWork } = makeController({ startLocks: sharedLocks() });
+        createWork.mockRejectedValueOnce(new BadRequestException('Failed to create work'));
+
+        await expect(controller.quickCreateWork(auth, start as any)).rejects.toThrow();
+        const retry = await controller.quickCreateWork(auth, start as any);
+
+        expect(retry.work.id).toBe('w-1');
+    });
+
+    it('adds the attached files in a start that runs in its turn', async () => {
+        const outcome = { answer: { added: 1, left: [] }, documentIds: ['doc-voice'] };
+        const startFiles = { addTo: jest.fn().mockResolvedValue(outcome) };
+        const { controller } = makeController({ startLocks: sharedLocks(), startFiles });
+
+        const visitor = { ...auth, authMethod: 'session' } as const;
+        const withFiles = { ...start, filesNote: 'signed' } as any;
+        const result = await controller.quickCreateWork(visitor, withFiles);
+
+        expect(startFiles.addTo).toHaveBeenCalledWith(
+            { workId: 'w-1', userId: 'auth-1' },
+            'signed',
+        );
+        expect(result.files).toEqual({ added: 1, left: [] });
+    });
+
+    it('lets the person try again after ten minutes when the first request never ends', async () => {
+        const startLocks = sharedLocks();
+        const { controller } = makeController({ startLocks });
+
+        await controller.quickCreateWork(auth, start as any);
+
+        expect(startLocks.runExclusive).toHaveBeenCalledWith(
+            'quick-create:user-1:corr-1',
+            expect.any(Function),
+            expect.objectContaining({ maxLifetimeMs: 600_000 }),
+        );
+    });
+
+    it('holds up no other person and no other start', async () => {
+        const startLocks = sharedLocks();
+        const { controller } = makeController({ startLocks });
+
+        await controller.quickCreateWork(auth, start as any);
+        await controller.quickCreateWork(auth, baseDto as any);
+
+        expect(startLocks.runExclusive.mock.calls.map(([key]) => key)).toEqual([
+            'quick-create:user-1:corr-1',
+        ]);
     });
 });
 

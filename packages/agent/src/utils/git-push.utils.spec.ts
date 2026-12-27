@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import { commitAndPushChange, type CheckoutChange } from './git-push.utils';
+import { commitAndPushChange, hasUnsentCommit, type CheckoutChange } from './git-push.utils';
 
 const REFUSED =
     'Push rejected because it was not a simple fast-forward. Use "force: true" to override.';
@@ -243,5 +243,47 @@ describe('commitAndPushChange', () => {
         expect(facade.resetBranchTo).not.toHaveBeenCalled();
         expect(facade.pull).not.toHaveBeenCalled();
         expect(facade.push).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('hasUnsentCommit', () => {
+    /** A checkout on `branch` whose own tip and whose copy of the remote's tip are the given commits. */
+    function checkoutWith(branch: string | null, local: string | null, remote: string | null) {
+        return {
+            getCurrentBranch: jest.fn().mockResolvedValue(branch),
+            resolveRef: jest.fn(async (_provider: string, _dir: string, ref: string) => {
+                if (ref === `refs/heads/${branch}`) {
+                    return local;
+                }
+                return remote;
+            }),
+        };
+    }
+
+    it('answers yes for a commit the remote does not have', async () => {
+        const facade = checkoutWith('main', 'sha-local', 'sha-remote');
+
+        await expect(hasUnsentCommit(facade as never, 'github', '/tmp/data')).resolves.toBe(true);
+        expect(facade.resolveRef).toHaveBeenCalledWith(
+            'github',
+            '/tmp/data',
+            'refs/remotes/origin/main',
+        );
+    });
+
+    it('answers yes for the first commit of a repository the remote has none of', async () => {
+        const facade = checkoutWith('main', 'sha-local', null);
+
+        await expect(hasUnsentCommit(facade as never, 'github', '/tmp/data')).resolves.toBe(true);
+    });
+
+    it.each([
+        ['the remote has the same commit', 'main', 'sha-same', 'sha-same'],
+        ['the branch has no commit yet', 'main', null, null],
+        ['the checkout is on no branch', null, null, null],
+    ])('answers no when %s', async (_case, branch, local, remote) => {
+        const facade = checkoutWith(branch, local, remote);
+
+        await expect(hasUnsentCommit(facade as never, 'github', '/tmp/data')).resolves.toBe(false);
     });
 });

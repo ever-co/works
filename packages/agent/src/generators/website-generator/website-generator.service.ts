@@ -21,16 +21,19 @@ import {
     type SiteContentSkipReason,
 } from '../site-content/site-content-website-renderer.service';
 import {
-    decideExistingWebsiteRepository,
-    decideForwardedWebsiteName,
     GITHUB_REPOSITORY_ID,
+    provenRecordedId,
     recordedWebsiteRepositoryId,
     uniqueWebsiteRepositoryName,
+    websiteRepositoryCheckFailedError,
     websiteRepositoryNotOwnedError,
+    websiteRepositoryRenamedError,
+    websiteRepositorySharedError,
+    websiteRepositoryTakenError,
     websiteRepositoryTarget,
-    type WebsiteRepositoryOwnershipReads,
     type WebsiteRepositoryTarget,
 } from '../../works/website-repository-ownership';
+import { WebsiteRepositoryReads, type TemplateCoordinates } from './website-repository-reads';
 
 type WebsiteGenerationOptions = {
     signal?: AbortSignal;
@@ -48,10 +51,15 @@ type WebsiteRepositoryFound = 'fresh' | 'existing';
 /** What `SiteContentWebsiteRendererService.prepare` answered, or nothing without a renderer. */
 type PreparedSiteContent = SiteContentRenderPlan | { skipped: SiteContentSkipReason } | undefined;
 
-/** The website repository a create call answered, and whether that call made it. */
+/**
+ * The website repository a create call answered, and whether that call made it. `empty`: it
+ * was found holding nothing of anybody yet (GitHub's first README at most), so it is set up as
+ * a repository the run made.
+ */
 interface OwnWebsiteRepository {
     repository: GitRepository;
     created: boolean;
+    empty?: boolean;
 }
 
 /** What a website create may ask for besides the name. */
@@ -68,6 +76,8 @@ interface WebsiteCreateAnswer {
     repository: GitRepository;
     /** The website this Work recorded, found under the new name the person gave it on GitHub. */
     followed: boolean;
+    /** The name only leads on to a repository renamed away from it: the website takes its unique name. */
+    uniqueName?: boolean;
 }
 
 /**
@@ -222,6 +232,7 @@ export class WebsiteGeneratorService {
                 const ownRepository = await this.createOwnWebsiteRepository(
                     work,
                     workOwner.id,
+                    template,
                     (name, request) =>
                         this.gitFacade.createRepository(
                             {
@@ -304,6 +315,7 @@ export class WebsiteGeneratorService {
         const ownRepository = await this.createOwnWebsiteRepository(
             work,
             workOwner.id,
+            template,
             (name, request) =>
                 this.gitFacade.createRepositoryFromTemplate(
                     template.owner,
@@ -356,7 +368,8 @@ export class WebsiteGeneratorService {
         ownRepository: OwnWebsiteRepository,
         run: WebsiteSetupRun,
     ): Promise<boolean> {
-        if (ownRepository.created) {
+        const setUpAsNew = ownRepository.created || ownRepository.empty === true;
+        if (setUpAsNew) {
             run.madeRepository = true;
             return true;
         }
@@ -386,14 +399,20 @@ export class WebsiteGeneratorService {
      *   - an answer WITH an id means this call made the repository: it is recorded on the Work
      *     (the only record the Work delete accepts);
      *   - an answer WITHOUT an id means it already existed: reused only when it is provably
-     *     this Work's, or — for a Work from before the record — when no other Work names it;
-     *   - a reserved name (managed storage) another repository already carries is never reused:
-     *     the website takes this Work's `-<shortId>` name instead, once, as a data repository
-     *     does on a name collision (`EverWorksGitProvider.createRepository`).
+     *     this Work's, when it is empty, or, for a Work from before the record, when no other
+     *     Work names it and it shows it is this Work's website;
+     *   - a reserved name (managed storage) another repository already carries, or an imported
+     *     Work's name taken by somebody's own repository, is never reused: the website takes
+     *     this Work's `-<shortId>` name instead, once, as a data repository does on a name
+     *     collision (`EverWorksGitProvider.createRepository`). A Work made in the app has no
+     *     other name to take and is refused;
+     *   - a check that gets no answer fails the run before anything is pushed: the repository
+     *     is then neither missing nor free.
      */
     private async createOwnWebsiteRepository(
         work: Work,
         workOwnerId: string,
+        template: TemplateCoordinates,
         create: WebsiteCreate,
     ): Promise<OwnWebsiteRepository | null> {
         const target = websiteRepositoryTarget(work);
@@ -416,28 +435,48 @@ export class WebsiteGeneratorService {
         if (answer.followed) {
             return { repository: found, created: false };
         }
+        if (answer.uniqueName) {
+            return this.createUnderUniqueName(work, workOwnerId, create, target);
+        }
         if (found.id) {
             await this.recordWebsiteRepository(work, found, false);
             return { repository: found, created: true };
         }
 
-        const decision = await decideExistingWebsiteRepository(
-            work,
-            this.ownershipReads(work, workOwnerId),
-        );
+        const decision = await this.repositoryReads.decide(work, workOwnerId, template, found);
         if (decision.action === 'reuse') {
             if (!decision.proven) {
                 this.logger.warn(
                     `Work ${work.id}: website repository ${target.fullName}: ${decision.note}`,
                 );
             }
-            return { repository: found, created: false };
+            return { repository: found, created: false, empty: decision.empty === true };
         }
         if (decision.action === 'refuse') {
             throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
         }
+        if (decision.action === 'shared') {
+            throw websiteRepositorySharedError(target.fullName);
+        }
+        if (decision.action === 'taken') {
+            throw websiteRepositoryTakenError(target.fullName);
+        }
 
         // `rename`: the reserved name is taken by a repository this Work did not make.
+        return this.createUnderUniqueName(work, workOwnerId, create, target);
+    }
+
+    /**
+     * Create the website under this Work's `-<shortId>` name, as a data repository does on a
+     * name collision; only an imported Work can carry it. A unique name this Work already made
+     * and recorded is pointed back at instead.
+     */
+    private async createUnderUniqueName(
+        work: Work,
+        workOwnerId: string,
+        create: WebsiteCreate,
+        target: WebsiteRepositoryTarget,
+    ): Promise<OwnWebsiteRepository> {
         const fallback = uniqueWebsiteRepositoryName(target.repo, work.id);
         if (!work.sourceRepository || target.repo.toLowerCase().endsWith(fallback.slice(-8))) {
             throw websiteRepositoryNotOwnedError(
@@ -456,6 +495,14 @@ export class WebsiteGeneratorService {
         if (madeAnswer?.followed) {
             return { repository: madeAnswer.repository, created: false };
         }
+        if (made && !made.id) {
+            const recordedId = await this.recordedIdOf(work, workOwnerId, made);
+            if (recordedId) {
+                // This Work made it on an earlier run and recorded it: point the role back at it.
+                await this.recordWebsiteRepository(work, { ...made, id: recordedId }, true);
+                return { repository: made, created: false };
+            }
+        }
         if (!made?.id) {
             throw websiteRepositoryNotOwnedError(
                 `${target.owner}/${fallback}`,
@@ -473,9 +520,10 @@ export class WebsiteGeneratorService {
      * One create call, its answer checked against the name asked for. GitHub forwards the old
      * name of a repository renamed or moved away from it, so a create can answer that repository
      * instead (`decideForwardedWebsiteName`): this Work's recorded website is followed to its new
-     * name, a name this Work reserved and has not made yet takes its unique name as a taken one
-     * does, and any other repository leaves the name free, so it is made there. Any other answer
-     * under another name throws as before (a wrong account).
+     * name; another Work's website name, or a Work whose own website may have been renamed away,
+     * stops; an imported Work otherwise takes its unique name as for a taken one, and a Work made
+     * in the app makes its website under the name left free. Any other answer under another name
+     * throws as before (a wrong account).
      */
     private async createAndCheckTarget(
         work: Work,
@@ -492,11 +540,11 @@ export class WebsiteGeneratorService {
             return checkedAnswer(repository, owner, name);
         }
         const target = { owner, repo: name, fullName: `${owner}/${name}` };
-        const decision = await decideForwardedWebsiteName(
+        const decision = await this.repositoryReads.decideForwarded(
             work,
+            workOwnerId,
             target,
             repository.fullName,
-            this.ownershipReads(work, workOwnerId),
         );
         if (decision.action === 'refuse') {
             throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
@@ -506,8 +554,13 @@ export class WebsiteGeneratorService {
             return { repository, followed: true };
         }
         if (decision.action === 'rename') {
-            // Answered as found: the found-repository rule gives the reserved name its unique one.
-            return { repository, followed: false };
+            return { repository, followed: false, uniqueName: true };
+        }
+        if (decision.action === 'shared') {
+            throw websiteRepositorySharedError(target.fullName);
+        }
+        if (decision.action === 'renameBack') {
+            throw websiteRepositoryRenamedError(target.fullName, decision.reason);
         }
         this.logger.warn(
             `Work ${work.id}: GitHub leads ${target.fullName} on to ${repository.fullName}, which is not this Work's website; making ${target.fullName}`,
@@ -541,9 +594,9 @@ export class WebsiteGeneratorService {
         if (!recordedId) {
             return null;
         }
-        const identity = await this.ownershipReads(work, workOwnerId).identity(
-            target.owner,
-            target.repo,
+        const reads = this.repositoryReads.ownership(work, workOwnerId);
+        const identity = await this.readOrStop(target, () =>
+            reads.identity(target.owner, target.repo),
         );
         if (!identity) {
             return null;
@@ -552,11 +605,13 @@ export class WebsiteGeneratorService {
             return null;
         }
         // Read through the same name and credential as the id, so it answers the same repository.
-        const repository = await this.gitFacade.getRepository(target.owner, target.repo, {
-            userId: workOwnerId,
-            providerId: work.gitProvider,
-            workId: work.id,
-        });
+        const repository = await this.readOrStop(target, () =>
+            this.gitFacade.getRepository(target.owner, target.repo, {
+                userId: workOwnerId,
+                providerId: work.gitProvider,
+                workId: work.id,
+            }),
+        );
         if (!repository) {
             return null;
         }
@@ -565,6 +620,18 @@ export class WebsiteGeneratorService {
             await this.followRenamedWebsite(work, repository, recordedId);
         }
         return repository;
+    }
+
+    /** A read about the website repository; one without an answer stops the run before any write. */
+    private async readOrStop<T>(
+        target: WebsiteRepositoryTarget,
+        read: () => Promise<T>,
+    ): Promise<T> {
+        try {
+            return await read();
+        } catch (error) {
+            throw websiteRepositoryCheckFailedError(target.fullName, error);
+        }
     }
 
     /**
@@ -584,6 +651,36 @@ export class WebsiteGeneratorService {
             return;
         }
         await this.recordWebsiteRepository(work, { ...repository, id }, true);
+    }
+
+    /**
+     * The GitHub id this Work recorded for `repository` when GitHub still answers that id for
+     * that name; `null` otherwise. A read without an answer stops the run.
+     */
+    private async recordedIdOf(
+        work: Work,
+        workOwnerId: string,
+        repository: GitRepository,
+    ): Promise<string | null> {
+        const target = {
+            owner: repository.owner,
+            repo: repository.name,
+            fullName: `${repository.owner}/${repository.name}`,
+        };
+        try {
+            return await provenRecordedId(
+                work,
+                target,
+                this.repositoryReads.ownership(work, workOwnerId),
+            );
+        } catch (error) {
+            throw websiteRepositoryCheckFailedError(target.fullName, error);
+        }
+    }
+
+    /** Built on use: the Work store is optional in the constructor. */
+    private get repositoryReads(): WebsiteRepositoryReads {
+        return new WebsiteRepositoryReads(this.gitFacade, this.workRepository);
     }
 
     /**
@@ -634,20 +731,6 @@ export class WebsiteGeneratorService {
     }
 
     /** The reads the ownership decisions make, with the credential this Work's git calls use. */
-    private ownershipReads(work: Work, workOwnerId: string): WebsiteRepositoryOwnershipReads {
-        return {
-            otherWorksNaming: async (owner, repo) =>
-                this.workRepository
-                    ? this.workRepository.findOtherWorksResolvingToRepository(owner, repo, work.id)
-                    : [],
-            identity: (owner, repo) =>
-                this.gitFacade.getRepositoryIdentity(owner, repo, {
-                    userId: workOwnerId,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                }),
-        };
-    }
 
     async initialize(
         work: Work,

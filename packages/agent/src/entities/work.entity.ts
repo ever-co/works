@@ -488,6 +488,18 @@ export class Work {
     @Column({ type: 'varchar', length: 32, nullable: true })
     mainRepositoryId?: string | null;
 
+    /**
+     * The owner named in the account file an import made this Work from (migration
+     * 1798590000000-AddWorkImportedFromOwner). Written only by the account import, for a Work it
+     * made with repository content: the same as `owner` while that content has not arrived,
+     * another login once the import moved the Work to the account it created the data repository
+     * in, `NULL` once the content arrived under the owner of the file, and on every other Work.
+     *
+     * Never selected by default, so no API answer and no export carries it.
+     */
+    @Column({ type: 'varchar', length: 255, nullable: true, select: false })
+    importedFromOwner?: string | null;
+
     // Repository FIELDS
     @Column('simple-json', { nullable: true })
     lastPullRequest?: { main?: PRUpdate; data?: PRUpdate };

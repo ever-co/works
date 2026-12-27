@@ -73,6 +73,9 @@ async function buildCLI() {
             // class-transformer optional storage (used by @nestjs/mapped-types)
             'class-transformer/storage',
 
+            // Required by unzipper (below exceljs) inside its S3 reader only, which the CLI never calls
+            '@aws-sdk/client-s3',
+
             // Build Dependencies
             'fs-extra',
 

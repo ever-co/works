@@ -29,6 +29,7 @@ import { ItemHealthService } from '../item-health.service';
 import { DataRepository } from '../../generators/data-generator/data-repository';
 import type { Work } from '@src/entities/work.entity';
 import type { User } from '@src/entities/user.entity';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../../utils/shared-checkout.utils';
 
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
 
@@ -38,6 +39,12 @@ describe('ItemHealthService', () => {
         addAll: jest.Mock;
         commit: jest.Mock;
         push: jest.Mock;
+        removeLocalDir: jest.Mock;
+        resolveRef: jest.Mock;
+        getCurrentBranch: jest.Mock;
+        resetBranchTo: jest.Mock;
+        isInHistoryOf: jest.Mock;
+        pull: jest.Mock;
     };
     let aiFacade: {
         isConfigured: jest.Mock;
@@ -55,6 +62,8 @@ describe('ItemHealthService', () => {
     };
     let dataRepo: {
         getItems: jest.Mock;
+        getItem: jest.Mock;
+        getItemFolder: jest.Mock;
         updateItem: jest.Mock;
         dir: string;
     };
@@ -99,6 +108,12 @@ describe('ItemHealthService', () => {
             addAll: jest.fn().mockResolvedValue(undefined),
             commit: jest.fn().mockResolvedValue(undefined),
             push: jest.fn().mockResolvedValue(undefined),
+            removeLocalDir: jest.fn().mockResolvedValue(undefined),
+            resolveRef: jest.fn().mockResolvedValue('anchor-sha'),
+            getCurrentBranch: jest.fn().mockResolvedValue('main'),
+            resetBranchTo: jest.fn().mockResolvedValue(undefined),
+            isInHistoryOf: jest.fn().mockResolvedValue(null),
+            pull: jest.fn().mockResolvedValue(undefined),
         };
         aiFacade = {
             isConfigured: jest.fn().mockReturnValue(true),
@@ -116,6 +131,14 @@ describe('ItemHealthService', () => {
         };
         dataRepo = {
             getItems: jest.fn().mockResolvedValue([]),
+            // An item is read as the list of items holds it, without counting as a read of the list.
+            getItem: jest.fn(async (slug: string) => {
+                const readItems = dataRepo.getItems.getMockImplementation();
+                const items = (await readItems?.()) ?? [];
+                const found = items.find((item: { slug?: string } | null) => item?.slug === slug);
+                return found ?? null;
+            }),
+            getItemFolder: jest.fn((slug: string) => `data/${slug}`),
             updateItem: jest.fn(),
             dir: '/tmp/clone-dest',
         };
@@ -829,8 +852,10 @@ describe('ItemHealthService', () => {
             await service.checkItem('work-1', 'a', buildUser({ id: 'caller' }));
 
             expect(order).toEqual(['addAll', 'commit', 'push']);
-            // addAll positional: (gitProvider, dataRepo.dir).
-            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/clone-dest');
+            // addAll positional: (gitProvider, dataRepo.dir, the checked items' folders).
+            expect(gitFacade.addAll).toHaveBeenCalledWith('github', '/tmp/clone-dest', {
+                paths: ['data/a'],
+            });
             // commit positional: (gitProvider, dataRepo.dir, message, committer).
             const [provider, dir, msg, committer] = gitFacade.commit.mock.calls[0];
             expect(provider).toBe('github');
@@ -1011,6 +1036,123 @@ describe('ItemHealthService', () => {
             expect(result.checkedCount).toBe(2);
             // Only the new item changed.
             expect(result.changedCount).toBe(1);
+        });
+    });
+
+    describe('checkWorkItems on the shared copy of the data repository', () => {
+        const ITEM = {
+            slug: 'a',
+            name: 'A',
+            description: '',
+            source_url: 'https://example.com/a',
+            category: '',
+            tags: [],
+        };
+        const refused = () =>
+            new Error(
+                'Push rejected because it was not a simple fast-forward. Use "force: true" to override.',
+            );
+
+        beforeEach(() => {
+            dataRepo.getItems.mockResolvedValue([ITEM]);
+            dataRepo.getItem.mockResolvedValue(ITEM);
+            dataRepo.updateItem.mockImplementation(async (slug, patch) => ({
+                ...ITEM,
+                slug,
+                ...patch,
+            }));
+            checkLinksMock.mockResolvedValue({
+                'https://example.com/a': { status: 'alive', statusCode: 200 },
+            });
+            aiFacade.isConfigured.mockReturnValue(false);
+        });
+
+        it("lets the Work's item calls take the copy while the links are checked", async () => {
+            let checking: () => void = () => undefined;
+            const linksAreChecked = new Promise<void>((resolve) => {
+                checking = resolve;
+            });
+            let answerLinks: () => void = () => undefined;
+            const linksMayAnswer = new Promise<void>((resolve) => {
+                answerLinks = resolve;
+            });
+            checkLinksMock.mockImplementation(async () => {
+                checking();
+                await linksMayAnswer;
+                return { 'https://example.com/a': { status: 'alive', statusCode: 200 } };
+            });
+            const work = buildWork();
+            const service = buildService();
+
+            const check = service.runScheduledCheck(work, buildUser());
+            await linksAreChecked;
+            const itemCall = await inTurnOnSharedCheckout(dataCheckoutOf(work), async () => 'done');
+            answerLinks();
+            await check;
+
+            expect(itemCall).toBe('done');
+            expect(gitFacade.push).toHaveBeenCalledTimes(1);
+        });
+
+        it('writes the health again on the items the pull brought when the push is refused', async () => {
+            gitFacade.push.mockRejectedValueOnce(refused()).mockResolvedValueOnce(undefined);
+            const service = buildService();
+
+            const result = await service.runScheduledCheck(buildWork(), buildUser());
+
+            expect(gitFacade.resetBranchTo).toHaveBeenCalledWith(
+                'github',
+                '/tmp/clone-dest',
+                'main',
+                'anchor-sha',
+                ['data/a'],
+            );
+            expect(gitFacade.pull).toHaveBeenCalledTimes(1);
+            expect(gitFacade.push).toHaveBeenCalledTimes(2);
+            expect(dataRepo.updateItem).toHaveBeenCalledTimes(2);
+            expect(result.items[0].health?.status).toBe('healthy');
+        });
+
+        it('leaves an item alone whose source somebody moved meanwhile', async () => {
+            const moved = { ...ITEM, source_url: 'https://example.com/moved' };
+            dataRepo.getItem.mockResolvedValueOnce(ITEM).mockResolvedValueOnce(moved);
+            gitFacade.push.mockRejectedValueOnce(refused()).mockResolvedValueOnce(undefined);
+            const service = buildService();
+
+            const result = await service.runScheduledCheck(buildWork(), buildUser());
+
+            expect(dataRepo.updateItem).toHaveBeenCalledTimes(1);
+            expect(gitFacade.addAll).toHaveBeenCalledTimes(1);
+            expect(gitFacade.commit).toHaveBeenCalledTimes(1);
+            expect(gitFacade.push).toHaveBeenCalledTimes(1);
+            expect(result.items).toEqual([moved]);
+        });
+
+        it('writes nothing for an item somebody removed while its link was checked', async () => {
+            dataRepo.getItem.mockResolvedValue(null);
+            const service = buildService();
+
+            const result = await service.runScheduledCheck(buildWork(), buildUser());
+
+            expect(dataRepo.updateItem).not.toHaveBeenCalled();
+            expect(gitFacade.addAll).not.toHaveBeenCalled();
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+            expect(result.items[0].health?.status).toBe('healthy');
+        });
+
+        it('takes the commit back when the push fails for another reason', async () => {
+            const forbidden = new Error('HTTP Error: 403 Forbidden');
+            gitFacade.push.mockRejectedValue(forbidden);
+            const service = buildService();
+            jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
+
+            await expect(service.runScheduledCheck(buildWork(), buildUser())).rejects.toBe(
+                forbidden,
+            );
+
+            expect(gitFacade.resetBranchTo).toHaveBeenCalledTimes(1);
+            expect(gitFacade.pull).not.toHaveBeenCalled();
         });
     });
 

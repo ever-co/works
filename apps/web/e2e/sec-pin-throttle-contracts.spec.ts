@@ -31,6 +31,7 @@ import { API_BASE, authedHeaders, registerUserViaAPI } from './helpers/api';
  *        kick-off) with `{}`: DTO ValidationPipe 400 ×10 (message[] includes
  *        'slug should not be empty'), then 429 on the 11th — proving the
  *        throttler counts requests at the GUARD stage, before validation.
+ *        This 429 also names the limit (`code`) and the wait (`retryAfterSeconds`).
  *   POST /api/works/:absentId/import-items (@Throttle long 3/60s): 404 ×3
  *        `{ status:'error', message:"Work with id '<id>' not found" }`, then
  *        429 on the 4th — failed (4xx) requests still consume quota.
@@ -149,8 +150,12 @@ test.describe('Security pin — deterministic @Throttle contracts', () => {
             expect(Array.isArray(firstBody?.message)).toBe(true);
             expect(firstBody?.message).toContain('slug should not be empty');
 
-            // Canonical @nestjs/throttler rejection body.
-            expect(throttledBody).toEqual(THROTTLED_BODY);
+            // The setup page tells the visitor which limit it was and how long to wait.
+            expect(throttledBody).toEqual({
+                ...THROTTLED_BODY,
+                code: 'too_many_requests',
+                retryAfterSeconds: expect.any(Number),
+            });
         } finally {
             await ctx.dispose();
         }

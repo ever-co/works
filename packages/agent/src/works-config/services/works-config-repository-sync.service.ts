@@ -3,7 +3,7 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { GitCommitter } from '@ever-works/plugin';
 import { WorkRepository } from '@src/database/repositories/work.repository';
 import { isAppWork } from '@src/works/app-work-guard';
-import { isNonFastForwardPushError } from '@src/utils/git-push.utils';
+import { hasUnsentCommit, isNonFastForwardPushError } from '@src/utils/git-push.utils';
 import { GitFacadeService, type GitFacadeOptions } from '@src/facades/git.facade';
 import { DataRepository } from '@src/generators/data-generator/data-repository';
 import type { User } from '@src/entities/user.entity';
@@ -113,11 +113,12 @@ export class WorksConfigRepositorySyncService {
                     committer,
                 );
             } else {
-                const hasUnsentCommit = await this.hasUnsentCommit(
+                const hasUnsent = await hasUnsentCommit(
+                    this.gitFacade,
                     work.gitProvider,
                     dataRepository.dir,
                 );
-                if (!hasUnsentCommit) {
+                if (!hasUnsent) {
                     this.logger.debug(`.works/works.yml already up to date for ${owner}/${repo}`);
                     return;
                 }
@@ -149,26 +150,6 @@ export class WorksConfigRepositorySyncService {
                 ),
             );
         }
-    }
-
-    /**
-     * Whether the checkout's branch holds a commit its remote does not. A sync whose push was
-     * refused leaves its commit in the checkout, so the next sync finds the file already written
-     * and must still send that commit.
-     */
-    private async hasUnsentCommit(providerId: string, dir: string): Promise<boolean> {
-        const branch = await this.gitFacade.getCurrentBranch(providerId, dir);
-        if (!branch) {
-            return false;
-        }
-        const local = await this.gitFacade.resolveRef(providerId, dir, `refs/heads/${branch}`);
-        const remote = await this.gitFacade.resolveRef(
-            providerId,
-            dir,
-            `refs/remotes/origin/${branch}`,
-        );
-        const hasLocalCommit = local !== null;
-        return hasLocalCommit && local !== remote;
     }
 
     /**
