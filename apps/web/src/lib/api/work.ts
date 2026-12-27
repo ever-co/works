@@ -395,6 +395,8 @@ export interface Work {
     deployProvider?: string;
     readmeConfig?: MarkdownReadmeConfig;
     generateStatus?: GenerateStatus;
+    /** The start (`QuickCreateWorkRequest.correlationId`) that made this Work. */
+    lastDeployCorrelationId?: string | null;
     /** Historical terminal outcomes; never rewritten by current-health reconciliation. */
     lastRun?: WorkLastRunDto;
     /** Derived current activity and deployment availability projection. */

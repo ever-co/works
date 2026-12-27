@@ -3,25 +3,25 @@ id: commands
 title: CLI Commands
 sidebar_label: Commands
 sidebar_position: 2
-description: 'Every command group in the ever-works CLI: auth, work (including register and per-Work plugins), the account-level plugins group, fleet for your computers, completion, and the kb Knowledge Base group, with their options and exit codes.'
+description: 'Every command group in the Ever Works CLI: auth, work (including register and per-Work plugins), the account-level plugins group, fleet for your computers, completion, and the kb Knowledge Base group, with their options and exit codes.'
 ---
 
 # CLI Command Reference
 
 This page lists all available commands in the Ever Works CLI.
 
-The binary is `ever-works` (npm package `ever-works-cli`). Six command groups are registered in `apps/cli/src/main.ts`:
+The command is `works`, from the npm package `ever-works-cli`; `ever-works ...` and `ever works ...` do the same (see [Installation](./index.md#installation)). Six command groups are registered in `apps/cli/src/main.ts`:
 
-| Group        | Entry point                               | What it covers                                                                     |
-| ------------ | ----------------------------------------- | ---------------------------------------------------------------------------------- |
-| `auth`       | `ever-works auth …`                       | Browser, manual or Ever ID login, session status, logout                           |
-| `work`       | `ever-works work …`                       | The Work lifecycle, plus per-Work plugin management and repository registration    |
-| `plugins`    | `ever-works plugins …`                    | Account-level plugin enable and configure, distribution and Agent Plugins commands |
-| `fleet`      | `ever-works fleet …`                      | Your computers: sessions, commands, checkouts, machines, schedules, runners, costs |
-| `completion` | `ever-works completion <bash\|zsh\|fish>` | A shell completion script for the whole command tree                               |
-| `kb`         | `ever-works kb …`                         | Knowledge Base documents on a Work: list, read, upload, lock, unlock               |
+| Group        | Entry point                          | What it covers                                                                     |
+| ------------ | ------------------------------------ | ---------------------------------------------------------------------------------- |
+| `auth`       | `works auth …`                       | Browser, manual or Ever ID login, session status, logout                           |
+| `work`       | `works work …`                       | The Work lifecycle, plus per-Work plugin management and repository registration    |
+| `plugins`    | `works plugins …`                    | Account-level plugin enable and configure, distribution and Agent Plugins commands |
+| `fleet`      | `works fleet …`                      | Your computers: sessions, commands, checkouts, machines, schedules, runners, costs |
+| `completion` | `works completion <bash\|zsh\|fish>` | A shell completion script for the whole command tree                               |
+| `kb`         | `works kb …`                         | Knowledge Base documents on a Work: list, read, upload, lock, unlock               |
 
-Every command that talks to the API uses the session stored by `ever-works auth login`, and every such request is sent to `<api-url>/api`: the HTTP client appends `/api` to the stored API URL when it is missing (`apps/cli/src/services/http-client.ts`). The commands that need no session are `auth login`, `auth logout`, `auth status`, `work register` (it uses a GitHub token), `fleet tools` and `completion`. Dashboard routes referenced below are written without the locale prefix: the address bar shows `/en/works/:id/kb`, this page says `/works/:id/kb`.
+Every command that talks to the API uses the session stored by `works auth login`, and every such request is sent to `<api-url>/api`: the HTTP client appends `/api` to the stored API URL when it is missing (`apps/cli/src/services/http-client.ts`). The commands that need no session are `auth login`, `auth logout`, `auth status`, `work register` (it uses a GitHub token), `fleet tools` and `completion`. Dashboard routes referenced below are written without the locale prefix: the address bar shows `/en/works/:id/kb`, this page says `/works/:id/kb`.
 
 ## Authentication (`auth`)
 
@@ -32,7 +32,7 @@ Manage your session with the Ever Works Platform.
 Log in to the platform. Supports browser-based OAuth (the default), manual token entry, and an Ever ID code shown in the terminal.
 
 ```bash
-ever-works auth login [options]
+works auth login [options]
 ```
 
 **Options:**
@@ -45,16 +45,16 @@ ever-works auth login [options]
 
 ```bash
 # Standard login (opens browser)
-ever-works auth login
+works auth login
 
 # Login to a remote production server
-ever-works auth login --api-url https://api.ever.works
+works auth login --api-url https://api.ever.works
 
 # Paste a token at a prompt (a machine without a browser)
-ever-works auth login --manual
+works auth login --manual
 
 # Approve a code at Ever ID from any device
-ever-works auth login --ever-id
+works auth login --ever-id
 ```
 
 `--manual` asks for the API URL and the token at a prompt. See [CLI Authentication Commands](./auth-commands.md) for each flow.
@@ -64,7 +64,7 @@ ever-works auth login --ever-id
 Log out of the current session and remove stored credentials.
 
 ```bash
-ever-works auth logout
+works auth logout
 ```
 
 ### Status
@@ -72,19 +72,19 @@ ever-works auth logout
 Check the current authentication status and see who is logged in. It also checks the token against the API.
 
 ```bash
-ever-works auth status
+works auth status
 ```
 
 ## Work Management (`work`)
 
-Create, manage, and generate content for your Works. Running `ever-works work` without a subcommand prints the list of subcommands.
+Create, manage, and generate content for your Works. Running `works work` without a subcommand prints the list of subcommands.
 
 ### Create
 
 Create a new Work project. This command is interactive.
 
 ```bash
-ever-works work create
+works work create
 ```
 
 **What it does:**
@@ -99,7 +99,7 @@ ever-works work create
 List the Works you own or that are shared with you.
 
 ```bash
-ever-works work list [--limit <limit>]
+works work list [--limit <limit>]
 ```
 
 `--limit` defaults to `20` and must be a positive integer.
@@ -109,7 +109,7 @@ ever-works work list [--limit <limit>]
 Start the AI content generation pipeline for a Work. This is the core command to populate your Work with data.
 
 ```bash
-ever-works work generate
+works work generate
 ```
 
 **Interactive Flow:**
@@ -127,7 +127,7 @@ Use `work status` to track progress. See [CLI Generation Commands](./generation-
 Check the status of a Work, including the current state of any running generation pipeline. It polls every 5 seconds for up to 30 minutes.
 
 ```bash
-ever-works work status
+works work status
 ```
 
 ### Update
@@ -135,7 +135,7 @@ ever-works work status
 Update a Work with its saved settings and synchronize changes with its repository. It asks for the generation method and whether to use a pull request.
 
 ```bash
-ever-works work update
+works work update
 ```
 
 ### Update Website
@@ -143,7 +143,7 @@ ever-works work update
 Sync the data repository's content into the Work's website repository, without deploying it.
 
 ```bash
-ever-works work update-website
+works work update-website
 ```
 
 ### Deploy
@@ -151,7 +151,7 @@ ever-works work update-website
 Trigger a deployment of the Work's website to its deploy provider, choosing one first when the Work has none.
 
 ```bash
-ever-works work deploy
+works work deploy
 ```
 
 ### Submit Item
@@ -159,7 +159,7 @@ ever-works work deploy
 Manually submit a single item to a Work.
 
 ```bash
-ever-works work submit-item
+works work submit-item
 ```
 
 ### Remove Item
@@ -167,7 +167,7 @@ ever-works work submit-item
 Remove an item from a Work, by its slug.
 
 ```bash
-ever-works work remove-item
+works work remove-item
 ```
 
 ### Regenerate Markdown
@@ -175,7 +175,7 @@ ever-works work remove-item
 Regenerate the `README.md` file for a Work based on the latest data.
 
 ```bash
-ever-works work regenerate-markdown
+works work regenerate-markdown
 ```
 
 ### Delete
@@ -183,7 +183,7 @@ ever-works work regenerate-markdown
 Delete a Work. Only the Work owner can do it. The command asks which of the data, markdown and website repositories to delete as well (none by default) and asks you to type the Work's slug.
 
 ```bash
-ever-works work delete
+works work delete
 ```
 
 ### Plugins (per Work)
@@ -191,7 +191,7 @@ ever-works work delete
 Manage which plugins a single Work runs, and with which settings.
 
 ```bash
-ever-works work plugins
+works work plugins
 ```
 
 This is the terminal counterpart of the **Plugins** tab at `/works/:id/plugins`. The flow is fully interactive:
@@ -218,7 +218,7 @@ Each settings prompt offers the inherited value as its default, so pressing Ente
 Register a GitHub repository that carries a [`.works/works.yml`](../agent-services/works-yml-schema.md) manifest, creating an account if one does not exist yet, and queue the Work. This is the CLI front door to [zero-friction onboarding](../agent-services/zero-friction-onboarding.md), and the only non-interactive way to go from a repository to a queued Work in one call.
 
 ```bash
-ever-works work register --repo <https-github-url> [options]
+works work register --repo <https-github-url> [options]
 ```
 
 **Options:**
@@ -241,7 +241,7 @@ ever-works work register --repo <https-github-url> [options]
 ```bash
 export GITHUB_TOKEN=ghp_xxx
 
-ever-works work register \
+works work register \
   --repo https://github.com/acme/awesome-observability \
   --email ops@acme.example \
   --subdomain awesome-observability \
@@ -262,14 +262,14 @@ The webhook secret is the key you check each webhook's signature with (see [Webh
 
 A failure at the transport layer (DNS, TLS, a refused connection) never reaches step 5: the command prints `Network error` plus the underlying message and exits `1`. See [Exit Codes](#exit-codes).
 
-Unlike every other `work` command, `work register` authenticates with a **GitHub token** rather than your CLI session, and defaults to the hosted API instead of the URL compiled into the build, so it works on a fresh machine that has never run `ever-works auth login`.
+Unlike every other `work` command, `work register` authenticates with a **GitHub token** rather than your CLI session, and defaults to the hosted API instead of the URL compiled into the build, so it works on a fresh machine that has never run `works auth login`.
 
 ## Plugin Management (`plugins`)
 
 Browse, enable and configure the plugins available to your account. The dashboard equivalents are `/settings/plugins` and `/settings/plugins/:category`.
 
 ```bash
-ever-works plugins [options]
+works plugins [options]
 ```
 
 **Options:**
@@ -300,10 +300,10 @@ Deployments running with `PLUGIN_DISTRIBUTION_MODE=dynamic` install plugins from
 `--source` defaults to `npm`. `--version` pins an exact release instead of taking the latest; `--integrity` enforces a `sha512-…` hash before the package is trusted.
 
 ```bash
-ever-works plugins catalog
-ever-works plugins install notion-extractor --version 1.2.0
-ever-works plugins install-status notion-extractor
-ever-works plugins uninstall notion-extractor
+works plugins catalog
+works plugins install notion-extractor --version 1.2.0
+works plugins install-status notion-extractor
+works plugins uninstall notion-extractor
 ```
 
 Every row prints the install state, the source and the installed version:
@@ -335,11 +335,11 @@ Installs are rate-limited to **5 per minute per user**. On a bundled-mode deploy
 3. List what is installable: `GET /api/plugins/catalog`.
 4. Install it: `POST /api/plugins/notion-extractor/install`, optionally with a `{"version": "1.2.0", "integrity": "sha512-...", "source": "npm"}` body.
 5. Check the lifecycle row: `GET /api/plugins/notion-extractor/install-status`, and wait for `installState: "installed"`; read `installError` when it is `error`.
-6. Enable the plugin for your account at `/settings/plugins`, then for a Work with `ever-works work plugins` or the **Plugins** tab at `/works/:id/plugins`.
+6. Enable the plugin for your account at `/settings/plugins`, then for a Work with `works work plugins` or the **Plugins** tab at `/works/:id/plugins`.
 
 ### Agent Plugins subcommands
 
-`ever-works plugins agent-plugins` inspects packages in the open Agent Plugins format (skills and MCP servers). See [Agent Plugins](../features/agent-plugins.md).
+`works plugins agent-plugins` inspects packages in the open Agent Plugins format (skills and MCP servers). See [Agent Plugins](../features/agent-plugins.md).
 
 | Command                            | Options                                 | What it does                                                                 |
 | ---------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------- |
@@ -352,7 +352,7 @@ They are affected by the same problem as the distribution subcommands above. See
 
 ## Fleet (`fleet`)
 
-`ever-works fleet` works with the computers you enrolled in Fleet, or that are shared with you, through the same routes, answers and refusals as the Fleet pages of the web app, the Agent tools and the MCP server. What each family does is described in [Fleet](../features/fleet.md) and the pages it links to; this section lists the commands and their options as the CLI declares them (`apps/cli/src/commands/fleet/`).
+`works fleet` works with the computers you enrolled in Fleet, or that are shared with you, through the same routes, answers and refusals as the Fleet pages of the web app, the Agent tools and the MCP server. What each family does is described in [Fleet](../features/fleet.md) and the pages it links to; this section lists the commands and their options as the CLI declares them (`apps/cli/src/commands/fleet/`).
 
 Several families have a singular alias: `node`, `sessions`, `command`, `checkout`, `log`, `service`, `process`, `port`, `operation`, `schedule` and `task`.
 
@@ -423,7 +423,7 @@ Without `--agent`, `session start` uses the first Run-with-agent candidate. With
 | `fleet checkouts changes <id>`      | none                                                                                                      | Shows a checkout's uncommitted diff, read on its computer (at most 1 MiB)                            |
 | `fleet checkouts pull-request <id>` | `--title <title>` (required, at most 70 characters), `--body <body>`, `--draft`                           | Opens the pull request of a checkout's pushed branch through the GitHub App, or updates the open one |
 
-Put the command after `--`: `ever-works fleet commands run --on build-01,build-02 -- uname -a`. `--timeout` defaults to 600 seconds (at most 3600) and `--cwd` to the machine owner's home. Without `--json`, each line streams as `<computer> ▸ <line>`, followed by one end line per computer and a summary; the command exits `0` when every computer succeeded, `1` when any failed or was refused, and `124` when any timed out. `checkouts delete --clean-up` only deletes a worktree whose pull request is merged or closed and that no session uses. See [Fleet Commands](../features/fleet-commands.md) and [Fleet Checkouts](../features/fleet-checkouts.md).
+Put the command after `--`: `works fleet commands run --on build-01,build-02 -- uname -a`. `--timeout` defaults to 600 seconds (at most 3600) and `--cwd` to the machine owner's home. Without `--json`, each line streams as `<computer> ▸ <line>`, followed by one end line per computer and a summary; the command exits `0` when every computer succeeded, `1` when any failed or was refused, and `124` when any timed out. `checkouts delete --clean-up` only deletes a worktree whose pull request is merged or closed and that no session uses. See [Fleet Commands](../features/fleet-commands.md) and [Fleet Checkouts](../features/fleet-checkouts.md).
 
 ### Logs, services, processes, Docker, ports and operations
 
@@ -515,16 +515,16 @@ See [Fleet Usage](../features/fleet-usage.md) and [Actions Runners](../features/
 ## Shell completion (`completion`)
 
 ```bash
-ever-works completion bash > ~/.ever-works-completion.bash && echo 'source ~/.ever-works-completion.bash' >> ~/.bashrc
-ever-works completion zsh  > "${fpath[1]}/_ever-works"
-ever-works completion fish > ~/.config/fish/completions/ever-works.fish
+works completion bash > ~/.works-completion.bash && echo 'source ~/.works-completion.bash' >> ~/.bashrc
+works completion zsh  > "${fpath[1]}/_works"
+works completion fish > ~/.config/fish/completions/works.fish
 ```
 
-Prints a completion script for `bash`, `zsh` or `fish`, built from the commands, aliases and options this CLI registers, so it never offers a command that does not exist. It reads nothing from the platform and needs no session. Any other shell name prints an error and exits `2`.
+Prints a completion script for `bash`, `zsh` or `fish`, built from the commands, aliases and options this CLI registers, so it never offers a command that does not exist. It completes `ever-works` as well as `works`; fish loads the file by its name, so save it a second time as `ever-works.fish` when you type the long name. It reads nothing from the platform and needs no session. Any other shell name prints an error and exits `2`.
 
 ## Knowledge Base (`kb`)
 
-Drive a Work's [Knowledge Base](../features/knowledge-base.md), the curated, versioned corpus your agents read before they write, from the terminal. The group is mounted at the **top level** (`ever-works kb ...`, not under `work`), and every subcommand takes the Work's UUID as its first argument. Copy that UUID from the address bar on `/works/:id`; the browser equivalent of this group is the KB workbench at `/works/:id/kb`.
+Drive a Work's [Knowledge Base](../features/knowledge-base.md), the curated, versioned corpus your agents read before they write, from the terminal. The group is mounted at the **top level** (`works kb ...`, not under `work`), and every subcommand takes the Work's UUID as its first argument. Copy that UUID from the address bar on `/works/:id`; the browser equivalent of this group is the KB workbench at `/works/:id/kb`.
 
 | Command                         | Arguments                        | Options                                                       | Endpoint                                         |
 | ------------------------------- | -------------------------------- | ------------------------------------------------------------- | ------------------------------------------------ |
@@ -539,13 +539,13 @@ Drive a Work's [Knowledge Base](../features/knowledge-base.md), the curated, ver
 ```bash
 WORK=5b2f8b1e-7c3a-4f0d-9a11-0f2c3d4e5f6a
 
-ever-works kb list $WORK --class brand --limit 50
-ever-works kb list $WORK --q "tone of voice"
-ever-works kb get $WORK brand/voice
-ever-works kb get $WORK brand/voice --json | jq '.tags'
-ever-works kb upload $WORK ./brand-guide.md --class brand --title "Brand guide v3"
-ever-works kb lock $WORK legal/disclaimer --mode full
-ever-works kb unlock $WORK legal/disclaimer
+works kb list $WORK --class brand --limit 50
+works kb list $WORK --q "tone of voice"
+works kb get $WORK brand/voice
+works kb get $WORK brand/voice --json | jq '.tags'
+works kb upload $WORK ./brand-guide.md --class brand --title "Brand guide v3"
+works kb lock $WORK legal/disclaimer --mode full
+works kb unlock $WORK legal/disclaimer
 ```
 
 ### KB List
@@ -608,12 +608,12 @@ Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb un
 
 ### How to load a Work's Knowledge Base from your machine
 
-1. Sign in against the right platform: `ever-works auth login --api-url https://api.ever.works`.
+1. Sign in against the right platform: `works auth login --api-url https://api.ever.works`.
 2. Copy the Work's UUID from the address bar on `/works/:id` and keep it in a shell variable.
-3. Upload your source material one file at a time: `ever-works kb upload $WORK ./brand-guide.md --class brand`.
-4. Confirm what landed: `ever-works kb list $WORK --class brand`. Markdown, plain text, `.html`, `.pdf`, `.docx` and `.xlsx` files all produce a document on the upload call itself. An upload with **no** document means the MIME the CLI guessed has no extractor route: a legacy `.doc`, a `.json`, or any extension outside the sniffing table, all of which arrive as `application/octet-stream` or `application/json`. Convert it to `.docx`, `.pdf` or markdown and upload it again.
-5. Read one back to check the agents will see what you intended: `ever-works kb get $WORK brand/voice`.
-6. Freeze the wording you do not want rewritten: `ever-works kb lock $WORK legal/disclaimer --mode full`.
+3. Upload your source material one file at a time: `works kb upload $WORK ./brand-guide.md --class brand`.
+4. Confirm what landed: `works kb list $WORK --class brand`. Markdown, plain text, `.html`, `.pdf`, `.docx` and `.xlsx` files all produce a document on the upload call itself. An upload with **no** document means the MIME the CLI guessed has no extractor route: a legacy `.doc`, a `.json`, or any extension outside the sniffing table, all of which arrive as `application/octet-stream` or `application/json`. Convert it to `.docx`, `.pdf` or markdown and upload it again.
+5. Read one back to check the agents will see what you intended: `works kb get $WORK brand/voice`.
+6. Freeze the wording you do not want rewritten: `works kb lock $WORK legal/disclaimer --mode full`.
 7. Review the same corpus in the browser at `/works/:id/kb`, where the review queue lives at `/works/:id/kb/review`.
 
 ## Exit Codes
@@ -625,9 +625,9 @@ Locking freezes a document so agent runs stop rewriting it. `kb lock` and `kb un
 | `2`   | `work register`: no GitHub token, an `--api-url` that would leak the token over cleartext HTTP, or a `--webhook-url` that is not HTTPS. `fleet` and `completion`: a bad value the command checks itself, or a missing `--yes` or `--confirm-name` |
 | `124` | `fleet`: a command timed out                                                                                                                                                                                                                      |
 
-Running `ever-works` with no arguments prints the help on stdout and exits `0`, like `ever-works --help`. A group such as `ever-works auth`, `ever-works kb` or `ever-works fleet` run without a subcommand prints its help on stderr and exits `1`. `ever-works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
+Running `works` with no arguments prints the help on stdout and exits `0`, like `works --help`. A group such as `works auth`, `works kb` or `works fleet` run without a subcommand prints its help on stderr and exits `1`. `works work` alone prints its own list of subcommands and exits `0`. An unknown command or option, a missing required option and conflicting options (`auth login --manual --ever-id`) also exit `1`.
 
-When the API answers `401`, the HTTP client prints `Authentication failed. Please login again with "ever-works auth login".` and exits `1` at once. On a `404` the shared error handler adds a resource-not-found hint that names the Work when the message mentions one. Argument validation failures (`--limit`, `--mode`) print their own message and exit `1`. Every interactive command routes its catch block through the same shared handler and then exits `1`, so a failure part-way through a prompt flow is reported the same way as a failed request.
+When the API answers `401`, the HTTP client prints `Authentication failed. Please login again with "works auth login".` and exits `1` at once. On a `404` the shared error handler adds a resource-not-found hint that names the Work when the message mentions one. Argument validation failures (`--limit`, `--mode`) print their own message and exit `1`. Every interactive command routes its catch block through the same shared handler and then exits `1`, so a failure part-way through a prompt flow is reported the same way as a failed request.
 
 ## Related
 

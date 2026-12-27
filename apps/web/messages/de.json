@@ -1020,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Stattdessen Einrichtung anpassen ({count, plural, one {# Schritt} other {# Schritte}})",
                 "close": "Schließen",
-                "intro": "Prüfen Sie Ihren Prompt oder passen Sie ihn an, und starten Sie dann die Generierung. Wir erstellen das Work mit den Einstellungen links und generieren seine Inhalte. Unten können Sie jeden Schritt verfolgen."
+                "intro": "Prüfen Sie Ihren Prompt oder passen Sie ihn an, und starten Sie dann die Generierung. Wir erstellen das Work mit den Einstellungen links und generieren seine Inhalte. Unten können Sie jeden Schritt verfolgen.",
+                "promptShortened": "Ihr Prompt war länger als 5000 Zeichen, daher fehlt sein Ende.",
+                "filesLeft": "Ihre angehängten Dateien wurden nicht übernommen. Fügen Sie sie in der Wissensdatenbank Ihres Works hinzu, sobald es erstellt ist."
             },
             "kinds": {
                 "website": "Website",
@@ -1046,6 +1048,7 @@
                 "starting": "Ihr Work und sein Repository werden erstellt, danach startet die Generierung. Unten können Sie den Fortschritt verfolgen.",
                 "generating": "Ihr Work ist erstellt, und seine Inhalte werden generiert. Verfolgen Sie den Fortschritt unten, oder öffnen Sie das Work. Die Generierung läuft in beiden Fällen weiter.",
                 "generated": "Alles fertig. Ihr Work wird geöffnet…",
+                "ready": "Alles fertig. Sie können Ihr Work unten öffnen.",
                 "failed": "Ihr Work ist erstellt, aber seine Generierung wurde gestoppt. Das Protokoll unten zeigt, an welcher Stelle.",
                 "cancelled": "Die Generierung wurde abgebrochen.",
                 "lost": "Diese Seite verfolgt die Generierung nicht mehr. Der Hinweis unten erklärt, warum das so ist und was Sie tun können.",
@@ -1094,8 +1097,10 @@
                     "created": "Work „{name}“ erstellt",
                     "started": "Generierung gestartet",
                     "waiting": "Warten, bis der Generator den Job übernimmt…",
+                    "waitingLong": "Der Generator hat noch nicht begonnen. Sie können diese Seite verlassen: Ihr Work behält seinen Platz, und die Generierung beginnt auch ohne Sie.",
                     "unreachable": "Der Server ist gerade nicht erreichbar, wir versuchen es weiter. Die Generierung Ihres Works läuft trotzdem weiter.",
                     "done": "Fertig: Ihr Work ist generiert. Es wird jetzt geöffnet…",
+                    "ready": "Fertig: Ihr Work ist generiert.",
                     "failed": "Generierung fehlgeschlagen: {error}",
                     "cancelled": "Die Generierung wurde abgebrochen."
                 },
@@ -1143,16 +1148,24 @@
                 "dashboardTitle": "Ihr Dashboard wird geöffnet…",
                 "dashboardDescription": "Ihr Konto wird geladen. Das erste Laden kann einige Sekunden dauern."
             },
+            "captcha": {
+                "ask": "Bitte bestätigen Sie, dass Sie ein Mensch sind. Danach geht es sofort weiter."
+            },
             "guest": {
                 "starting": "Ihr Arbeitsbereich wird eingerichtet…",
                 "title": "Los geht’s",
                 "retry": "Erneut versuchen",
                 "signUp": "Registrieren",
                 "errors": {
-                    "attempted": "Wir konnten keine Gastsitzung starten. Bitte registrieren Sie sich, um fortzufahren.",
-                    "throttled": "Zu viele Versuche. Bitte versuchen Sie es in Kürze erneut.",
-                    "captcha": "Wir konnten Ihren Browser nicht überprüfen. Bitte registrieren Sie sich, um fortzufahren.",
-                    "error": "Es konnte keine Gastsitzung gestartet werden. Bitte registrieren Sie sich, um fortzufahren."
+                    "throttled": "Über Ihre Verbindung wurden zu viele Gastsitzungen gestartet. Bitte versuchen Sie es später erneut oder registrieren Sie sich, um jetzt fortzufahren.",
+                    "captcha": "Wir konnten nicht bestätigen, dass Sie ein Mensch sind. Bitte versuchen Sie es erneut oder registrieren Sie sich, um fortzufahren.",
+                    "error": "Es konnte keine Gastsitzung gestartet werden. Bitte registrieren Sie sich, um fortzufahren.",
+                    "unreachable": "Wir erreichen unseren Server gerade nicht. Bitte versuchen Sie es gleich noch einmal.",
+                    "blocked": "Die Prüfung, die Menschen von Bots unterscheidet, konnte nicht geladen werden. Vielleicht hält ein Werbeblocker oder Ihr Netzwerk sie auf. Schalten Sie den Blocker für diese Seite aus und versuchen Sie es erneut, oder registrieren Sie sich.",
+                    "unsupported": "Dieser Browser kann die Prüfung, die Menschen von Bots unterscheidet, nicht ausführen. Aktualisieren Sie ihn, nehmen Sie einen anderen oder registrieren Sie sich.",
+                    "cookies": "Erlauben Sie Cookies für diese Website und versuchen Sie es erneut.",
+                    "session": "Ihre Gastsitzung wurde gestartet, aber Ihr Browser hat sie nicht behalten. Erlauben Sie Cookies für diese Website und versuchen Sie es erneut.",
+                    "throttledFor": "Über Ihre Verbindung wurden zu viele Gastsitzungen gestartet. Bitte versuchen Sie es in {minutes, plural, one {# Minute} other {# Minuten}} erneut oder registrieren Sie sich, um jetzt fortzufahren."
                 }
             }
         }
@@ -2113,7 +2126,9 @@
                 "teamLabel": "Team",
                 "teamNone": "Kein Team",
                 "reportsToLabel": "Berichtet an",
-                "reportsToNone": "Kein Manager"
+                "reportsToNone": "Kein Manager",
+                "freeSeats": "{count, plural, one {# freier Platz} other {# freie Plätze}} in Ihrem Plan. Dieser Agent belegt einen Platz.",
+                "noFreeSeats": "Alle Plätze Ihres Plans sind belegt. Fügen Sie unter <billing>Abrechnung</billing> Plätze hinzu oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren. Wenn jemand anderes den Plan bezahlt, bitten Sie diese Person, Plätze hinzuzufügen."
             },
             "orDivider": "Oder",
             "createManually": "Agent manuell erstellen",
@@ -10662,7 +10677,7 @@
                     "descriptionLabel": "Beschreibung (optional)",
                     "tagsLabel": "Tags",
                     "tagsPlaceholder": "Tippen, um ein Tag zu suchen oder hinzuzufügen, Enter zum Bestätigen",
-                    "tagsFetchFailed": "Vorhandene Tags konnten nicht geladen werden ({error}). Sie können trotzdem neue Tags eingeben.",
+                    "tagsFetchFailed": "Vorhandene Tags konnten nicht geladen werden. Sie können trotzdem neue Tags eingeben.",
                     "titleLabel": "Titel",
                     "removeTag": "Tag {tag} entfernen",
                     "cancel": "Abbrechen",
@@ -10723,7 +10738,7 @@
                     "hint": "Geben Sie mindestens {min} Zeichen ein, um zu suchen.",
                     "loading": "Wird gesucht…",
                     "empty": "Keine Dokumente entsprechen „{query}“.",
-                    "error": "Suche fehlgeschlagen ({error})."
+                    "error": "Suche fehlgeschlagen."
                 },
                 "wikilink": {
                     "hint": "Tippen, um ein Dokument der Wissensdatenbank zu suchen…",
@@ -11002,7 +11017,7 @@
                         "placeholder": "Noch keine Commits für dieses Dokument.",
                         "placeholderDescription": "Der Hintergrundjob für die Git-Spiegelung füllt diese Liste nach der nächsten Änderung. Bleibt sie leer, wird der Backend-Endpunkt möglicherweise noch ausgerollt: Die Nachverfolgung läuft unter EW-732.",
                         "restore": "Wiederherstellen",
-                        "restoreQuestion": "Den aktuellen Text durch diese Version ersetzen? Text, der noch nicht in dieser Liste steht, geht verloren.",
+                        "restoreQuestion": "Den aktuellen Text durch diese Version ersetzen?",
                         "restored": "Wiederhergestellt",
                         "restoredNote": "Das Dokument enthält jetzt den Text dieser Version.",
                         "failed": "Wiederherstellung fehlgeschlagen",
@@ -14031,6 +14046,18 @@
             "noSettings": "Dieses Plugin hat keine konfigurierbaren Einstellungen",
             "couldNotLoad": "Dieses Plugin konnte auf diesem Server nicht geladen werden. Bitte informieren Sie den Betreiber dieser Installation.",
             "notSavedCouldNotLoad": "Ihre Einstellungen wurden nicht gespeichert, weil dieses Plugin auf diesem Server nicht geladen werden konnte. Bitte informieren Sie den Betreiber dieser Installation.",
+            "eventSource": {
+                "notReading": "Liest keine Ereignisse",
+                "notReadingAll": "Liest nicht alle Ereignisse",
+                "sinceDate": "Seit dem {date} wurden keine neuen Ereignisse von {name} gelesen.",
+                "notAllSince": "Seit dem {date} wurden nicht alle Ereignisse von {name} gelesen.",
+                "never": "Von {name} wurden noch keine Ereignisse gelesen.",
+                "credentialRejected": "Der Dienst hat den Schlüssel oder das Token abgelehnt. Geben Sie unten einen neuen Wert ein und speichern Sie. Der nächste Versuch folgt in wenigen Minuten.",
+                "permissionMissing": "Der Schlüssel funktioniert, darf diese Ereignisse aber nicht lesen. Geben Sie ihm beim Dienst die fehlende Berechtigung oder tragen Sie unten einen anderen Schlüssel ein.",
+                "rateLimited": "Der Dienst begrenzt, wie oft er abgefragt werden darf. Das Lesen geht von selbst weiter, Sie müssen nichts tun.",
+                "unreachable": "Der Dienst ist nicht erreichbar. Das Lesen geht von selbst weiter, sobald er antwortet. Falls das länger dauert, prüfen Sie die Einstellungen unten.",
+                "failed": "Beim Lesen ist etwas schiefgegangen. Prüfen Sie die Einstellungen unten und speichern Sie sie. Wenn das nicht hilft, informieren Sie bitte den Betreiber dieser Installation."
+            },
             "builtIn": "Eingebaut",
             "system": "System",
             "docs": "Dokumentation",

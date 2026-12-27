@@ -124,6 +124,11 @@ import { CommunityPrProcessorService } from '@ever-works/agent/community-pr';
 import { WorkRepository } from '@ever-works/agent/database';
 import { AuthService, CurrentUser, AuthSessionGuard } from '../auth';
 import { CaptchaVerifierService } from '../auth/services/captcha-verifier.service';
+import {
+    captchaRefusal,
+    captchaRefusalCode,
+    describeCaptchaRefusal,
+} from '../auth/services/captcha-refusal';
 import { MACHINE_PRINCIPAL_WORK_WRITABLE_FIELDS } from '@ever-works/contracts';
 import {
     MACHINE_REFUSED_WORK_DELETE_FIELDS,
@@ -148,17 +153,20 @@ const QUICK_CREATE_PROVIDER_GATE_MESSAGE = 'One or more selected providers are n
 
 /**
  * Whether a quick-create retry of the same funnel may reuse an earlier Work
- * with this generation status: one whose generation never started (no status)
- * or ended without content being generated (error, cancelled).
+ * with this generation status: one whose generation never started (no status),
+ * still prepares its start, or ended without content being generated (error,
+ * cancelled).
  */
-function isQuickCreateRetryTarget(status: string | null | undefined): boolean {
-    return (
-        !status || status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED
-    );
+function isQuickCreateRetryTarget(generateStatus: GenerateStatus | null | undefined): boolean {
+    const status = generateStatus?.status;
+    const hasEndedWithoutContent =
+        status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED;
+    return !status || hasEndedWithoutContent || Boolean(generateStatus?.preparing);
 }
 // EW-P2-4 — validates the works-list `kind` filter.
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
 import { trustedClientIp } from '../config/trust-proxy';
+import { ThrottleRefusal } from '../config/throttle-refusal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
 import { GenerateWorkDetailDto } from './dto/generate-detail.dto';
 import { MarketplaceInstallClaimService } from './marketplace-install-claim.service';
@@ -169,7 +177,7 @@ import { WorkScheduleStatus } from '@ever-works/agent/entities';
 import { SubscriptionService } from '@ever-works/agent/subscriptions';
 import { ActivityLogService, workDeletedActivity } from '@ever-works/agent/activity-log';
 import { ActivityActionType, ActivityStatus } from '@ever-works/agent/entities';
-import type { User } from '@ever-works/agent/entities';
+import type { GenerateStatus, User } from '@ever-works/agent/entities';
 import {
     WORK_CACHE_TTL_MS,
     getWorkCategoriesTagsCacheKey,
@@ -499,6 +507,7 @@ export class WorksController {
 
     @Post('works/quick-create')
     @HttpCode(HttpStatus.ACCEPTED)
+    @ThrottleRefusal('too_many_requests')
     // EW-617 G4: one-call combined create-Work + start-generation for the
     // wizard's "Generate now" button. Throttled because each call kicks off
     // an AI pipeline + repo provisioning — same per-IP envelope as the
@@ -510,8 +519,17 @@ export class WorksController {
             'Creates a Work using onboarding defaults and immediately kicks off AI item generation in a single request. Returns the new work id + generation history id; the client polls /works/:id/generation-history for status.',
     })
     @ApiResponse({ status: 202, description: 'Work created and generation started' })
-    @ApiResponse({ status: 400, description: 'Invalid input data' })
+    @ApiResponse({
+        status: 400,
+        description:
+            'Invalid input data, or a refused captcha with `code` as on `POST /api/auth/anonymous`',
+    })
     @ApiResponse({ status: 409, description: 'Slug already taken' })
+    @ApiResponse({
+        status: 429,
+        description:
+            'Too many requests: `code` is `too_many_requests`, `retryAfterSeconds` (and the `Retry-After` header) says how long to wait',
+    })
     async quickCreateWork(
         @CurrentUser() auth: AuthenticatedUser,
         @Body() dto: QuickCreateWorkDto,
@@ -529,7 +547,11 @@ export class WorksController {
                 remoteIp: ipAddress,
             });
             if (!result.success) {
-                throw new BadRequestException('captcha verification failed');
+                const code = captchaRefusalCode(result.errorCodes);
+                this.logger.warn(
+                    `quick create refused: ${describeCaptchaRefusal(code, result)} user=${auth.userId}`,
+                );
+                throw captchaRefusal(code);
             }
         }
 
@@ -553,14 +575,16 @@ export class WorksController {
         //    left one more Work AND one more managed repository behind per
         //    click, and after three the visitor hit the Ever Works Deploy quota
         //    (3 active Works) and could not go on. Reused: a Work whose
-        //    generation never started (a refused start sets no status) or
-        //    ended in error / was cancelled. Not reused: one generating now or
+        //    generation never started (a refused start sets no status), still
+        //    prepares its start (the answer is then a 409, or the next start
+        //    when that server stopped), or ended in error / was cancelled.
+        //    Not reused: one generating now or
         //    already generated — a new Work is a new request.
         const earlier = dto.correlationId
             ? await this.workRepository.findLatestByUserAndCorrelationId(user.id, dto.correlationId)
             : null;
         let work: { id: string; slug: string; name: string };
-        if (earlier && isQuickCreateRetryTarget(earlier.generateStatus?.status)) {
+        if (earlier && isQuickCreateRetryTarget(earlier.generateStatus)) {
             work = earlier;
         } else {
             work = await this.createQuickCreateWork(dto, user);
@@ -1493,6 +1517,14 @@ export class WorksController {
     ): Promise<ItemsGeneratorResponseDto> {
         const user = await this.authService.getUser(auth.userId);
 
+        // After the start, as in `generateItems`: a refused start records no run.
+        const started = await this.workGenerationService.updateItemsGenerator({
+            workId: id,
+            updateDto: updateItemsGeneratorDto,
+            user,
+            awaitCompletion: false,
+        });
+
         this.activityLogService
             .log({
                 userId: auth.userId,
@@ -1504,12 +1536,7 @@ export class WorksController {
             })
             .catch(() => {});
 
-        return this.workGenerationService.updateItemsGenerator({
-            workId: id,
-            updateDto: updateItemsGeneratorDto,
-            user,
-            awaitCompletion: false,
-        });
+        return started;
     }
 
     @Post('works/:id/cancel-generation')

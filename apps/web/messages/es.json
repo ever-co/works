@@ -1020,7 +1020,9 @@
                 "hosting": "Alojamiento",
                 "customize": "Prefiero personalizar la configuración ({count, plural, one {# paso} other {# pasos}})",
                 "close": "Cerrar",
-                "intro": "Revisa o ajusta tu prompt y luego inicia la generación. Creamos el Work con la configuración de la izquierda y generamos su contenido. Puedes seguir cada paso abajo."
+                "intro": "Revisa o ajusta tu prompt y luego inicia la generación. Creamos el Work con la configuración de la izquierda y generamos su contenido. Puedes seguir cada paso abajo.",
+                "promptShortened": "Tu prompt tenía más de 5000 caracteres, así que falta el final.",
+                "filesLeft": "Los archivos que adjuntaste no se han transferido. Añádelos en la Base de conocimiento de tu Work cuando esté creado."
             },
             "kinds": {
                 "website": "Sitio web",
@@ -1046,6 +1048,7 @@
                 "starting": "Estamos creando tu Work y su repositorio, y después empezará la generación. Sigue el progreso abajo.",
                 "generating": "Tu Work ya existe y su contenido se está generando. Sigue el progreso abajo o abre el Work: la generación continúa en ambos casos.",
                 "generated": "Todo listo. Abriendo tu Work…",
+                "ready": "Todo listo. Abre tu Work aquí abajo.",
                 "failed": "Tu Work ya existe, pero su generación se detuvo. El registro de abajo indica dónde.",
                 "cancelled": "La generación se canceló.",
                 "lost": "Esta página dejó de seguir la generación. La nota de abajo explica por qué y qué puedes hacer.",
@@ -1094,8 +1097,10 @@
                     "created": "Work «{name}» creado",
                     "started": "Generación iniciada",
                     "waiting": "Esperando a que el generador recoja el job…",
+                    "waitingLong": "El generador aún no ha empezado. Puedes salir de esta página: tu Work conserva su turno y la generación empezará sin ti.",
                     "unreachable": "No se puede acceder al servidor en este momento, seguimos intentándolo. La generación de tu Work continúa en cualquier caso.",
                     "done": "Listo: tu Work está generado. Abriéndolo ahora…",
+                    "ready": "Listo: tu Work está generado.",
                     "failed": "Falló la generación: {error}",
                     "cancelled": "La generación se canceló."
                 },
@@ -1143,16 +1148,24 @@
                 "dashboardTitle": "Abriendo tu panel…",
                 "dashboardDescription": "Cargando tu cuenta. La primera carga puede tardar unos segundos."
             },
+            "captcha": {
+                "ask": "Confirma que eres una persona. Seguiremos en cuanto lo hagas."
+            },
             "guest": {
                 "starting": "Preparando tu espacio de trabajo…",
                 "title": "Empecemos",
                 "retry": "Intentar de nuevo",
                 "signUp": "Regístrate",
                 "errors": {
-                    "attempted": "No pudimos iniciar una sesión de invitado. Regístrate para continuar.",
-                    "throttled": "Demasiados intentos. Inténtalo de nuevo en breve.",
-                    "captcha": "No pudimos verificar tu navegador. Regístrate para continuar.",
-                    "error": "No se pudo iniciar una sesión de invitado. Regístrate para continuar."
+                    "throttled": "Se han iniciado demasiadas sesiones de invitado desde tu conexión. Inténtalo de nuevo más tarde o regístrate para continuar ahora.",
+                    "captcha": "No pudimos confirmar que eres una persona. Inténtalo de nuevo o regístrate para continuar.",
+                    "error": "No se pudo iniciar una sesión de invitado. Regístrate para continuar.",
+                    "unreachable": "Ahora mismo no podemos conectar con nuestro servidor. Inténtalo de nuevo en un momento.",
+                    "blocked": "No se pudo cargar la comprobación que distingue a las personas de los bots. Puede que la detenga un bloqueador de anuncios o tu red. Desactiva el bloqueador en esta página e inténtalo de nuevo, o regístrate.",
+                    "unsupported": "Este navegador no puede ejecutar la comprobación que distingue a las personas de los bots. Actualízalo, usa otro o regístrate.",
+                    "cookies": "Permite las cookies en este sitio e inténtalo de nuevo.",
+                    "session": "Tu sesión de invitado se inició, pero tu navegador no la conservó. Permite las cookies en este sitio e inténtalo de nuevo.",
+                    "throttledFor": "Se han iniciado demasiadas sesiones de invitado desde tu conexión. Inténtalo de nuevo en {minutes, plural, one {# minuto} other {# minutos}} o regístrate para continuar ahora."
                 }
             }
         }
@@ -2113,7 +2126,9 @@
                 "teamLabel": "Equipo",
                 "teamNone": "Sin equipo",
                 "reportsToLabel": "Reporta a",
-                "reportsToNone": "Sin responsable"
+                "reportsToNone": "Sin responsable",
+                "freeSeats": "{count, plural, one {# asiento libre} other {# asientos libres}} en tu plan. Este Agente ocupará uno.",
+                "noFreeSeats": "Todos los asientos de tu plan están en uso. Añade asientos en <billing>Facturación</billing> o libera uno quitando a un miembro o archivando un Agente. Si otra persona paga el plan, pídele que añada asientos."
             },
             "orDivider": "O",
             "createManually": "Crear Agente Manualmente",
@@ -10662,7 +10677,7 @@
                     "descriptionLabel": "Descripción (opcional)",
                     "tagsLabel": "Etiquetas",
                     "tagsPlaceholder": "Escribe para buscar o añadir una etiqueta, Enter para confirmar",
-                    "tagsFetchFailed": "No se pudieron cargar las etiquetas existentes ({error}). Aún puedes escribir etiquetas nuevas.",
+                    "tagsFetchFailed": "No se pudieron cargar las etiquetas existentes. Aún puedes escribir etiquetas nuevas.",
                     "titleLabel": "Título",
                     "removeTag": "Quitar la etiqueta {tag}",
                     "cancel": "Cancelar",
@@ -10723,7 +10738,7 @@
                     "hint": "Escribe al menos {min} caracteres para buscar.",
                     "loading": "Buscando…",
                     "empty": "Ningún documento coincide con «{query}».",
-                    "error": "La búsqueda falló ({error})."
+                    "error": "La búsqueda falló."
                 },
                 "wikilink": {
                     "hint": "Escribe para buscar un documento de la base de conocimiento…",
@@ -11002,7 +11017,7 @@
                         "placeholder": "Aún no hay commits para este documento.",
                         "placeholderDescription": "El proceso en segundo plano de réplica en Git completará esta lista tras la próxima edición. Si esto persiste, puede que el endpoint del backend aún se esté desplegando: el seguimiento está en EW-732.",
                         "restore": "Restaurar",
-                        "restoreQuestion": "¿Reemplazar el texto actual por esta versión? El texto que aún no esté en esta lista se perderá.",
+                        "restoreQuestion": "¿Reemplazar el texto actual por esta versión?",
                         "restored": "Restaurado",
                         "restoredNote": "El documento tiene ahora el texto de esta versión.",
                         "failed": "Error al restaurar",
@@ -14031,6 +14046,18 @@
             "noSettings": "Este complemento no tiene configuración personalizable",
             "couldNotLoad": "No se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
             "notSavedCouldNotLoad": "No se guardó tu configuración porque no se pudo cargar este complemento en este servidor. Avisa al operador de esta instalación.",
+            "eventSource": {
+                "notReading": "No lee eventos",
+                "notReadingAll": "No lee todos los eventos",
+                "sinceDate": "No se han leído eventos nuevos de {name} desde el {date}.",
+                "notAllSince": "No se han leído todos los eventos de {name} desde el {date}.",
+                "never": "Todavía no se ha leído ningún evento de {name}.",
+                "credentialRejected": "El servicio rechazó la clave o el token. Introduce uno nuevo abajo y guarda. El siguiente intento será en unos minutos.",
+                "permissionMissing": "La clave funciona, pero no puede leer estos eventos. Dale en el servicio el permiso que falta o introduce otra clave abajo.",
+                "rateLimited": "El servicio limita la frecuencia de las consultas. La lectura continúa sola, no tienes que hacer nada.",
+                "unreachable": "No se puede acceder al servicio. La lectura continúa sola en cuanto responda. Si esto persiste, revisa la configuración de abajo.",
+                "failed": "Algo salió mal al leer. Revisa la configuración de abajo y guárdala. Si eso no ayuda, avisa al operador de esta instalación."
+            },
             "builtIn": "Integrado",
             "system": "Sistema",
             "docs": "Documentos",
