@@ -34,12 +34,21 @@ The same call can roll up at multiple scopes — a Mission-auto-build call count
 
 The **Month Spend** tile on the dashboard shows your current calendar-month total + the global cap (if set). Click through to the full usage breakdown under Settings.
 
-| Cap setting                  | What it does                                                                                                                                           |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `accountWideMonthlyCapCents` | Monthly cap in cents. Empty means no account-wide cap.                                                                                                 |
-| `accountWideAllowOverage`    | When true (the default), the cap is advisory: you are alerted and work continues. When false, every new AI call is refused once spend reaches the cap. |
+| Cap setting                  | What it does                                                                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `accountWideMonthlyCapCents` | Monthly cap in cents. Empty means no account-wide cap.                                                                                             |
+| `accountWideAllowOverage`    | When true (the default), the cap is advisory: you are alerted and work continues. When false, new AI calls are refused once spend reaches the cap. |
 
-Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly cap**, **Monthly spend cap (USD)**, **Allow overage past the cap (with warning)**). There is no separate alert-threshold setting for the account-wide cap.
+Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly cap**, **Monthly spend cap (USD)**, **Allow overage past the cap (with warning)**). You get one notification a month at 80% and one at 100%; there is no separate alert-threshold setting for the account-wide cap.
+
+With overage switched off, reaching the cap stops:
+
+- every AI call, with or without a Work: chat, Ideas, Missions, item tools. The chat names the cap and links to the setting;
+- searches, screenshots, page extractions and metrics from a provider that charges per call. Providers that charge nothing keep answering;
+- Agent runs in the cloud, also for Agents without a budget of their own. The run says why it stopped, and what a running Agent already wrote stays;
+- new generations of a Work. A scheduled update skips its slot, without counting as a failure.
+
+Everything starts again on the first day of the next month (UTC), or as soon as you raise the cap or allow overage; a scheduled Agent notices at its next try, at most about an hour later. Work already running on your own computers, and generations already started, go on to their end. The total is the one on the **Month Spend** tile, which counts work on your own computers at list price.
 
 ## Per-Mission caps
 
@@ -84,14 +93,14 @@ Pick at the Work-Schedule level. Mission auto-builds always run in USAGE mode (p
 Order of precedence on each call:
 
 1. **Mission `maxBudgetCentsPerRun`** — if set, refuses early in the tick.
-2. **Account-wide cap** — checked next. Refuses if `accountWideAllowOverage=false`; otherwise alerts.
+2. **Account-wide cap** — checked next. Refuses if `accountWideAllowOverage=false`; at 80% and at 100% it alerts either way.
 3. **Per-Work budget** — checked at generation-step granularity.
 
 A refusal:
 
 - Marks the parent operation as `blocked` (Mission tick → `status: blocked`; Idea build → `status: failed`).
 - Writes no usage row: the refused call never reaches the plugin.
-- Triggers the budget-alert handler (in-app notification + email + analytics event).
+- Triggers the budget-alert handler: in-app notification, email and analytics event for a Work's budget, an in-app notification for the account-wide cap.
 
 An Agent's own cap refuses its run before any AI call. The Agent keeps its schedule and its failure count, and while the cap holds, its scheduled heartbeats are tried at most once an hour: an Agent that runs every five minutes makes one refused run an hour, not twelve, and an hourly or slower Agent keeps its own slots. It never waits past the first slot of the next budget period, and saving its cap on the Agent's **Budgets** tab puts it back on its next slot.
 
