@@ -86,6 +86,7 @@ Pages are located under `app/[locale]/` and are organized into two route groups:
 | `/settings/organization`                   | The Organization's shared context                        |
 | `/settings/security`                       | Security and password                                    |
 | `/settings/security/connect-ever-id`       | Confirm connecting Ever ID to this account               |
+| `/settings/safety` | What agents may do on their own, and what was stopped |
 | `/settings/api-keys`                       | API keys for external access                             |
 | `/settings/data`                           | Export and import account data                           |
 | `/settings/github-app`                     | GitHub App installations                                 |
