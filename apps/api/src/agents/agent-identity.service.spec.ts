@@ -331,4 +331,68 @@ describe('AgentIdentityService (AW-23)', () => {
             await expect(make().listHeld(agentId)).resolves.toEqual({ total: 0, items: [] });
         });
     });
+
+    describe('the statuses of a roster page', () => {
+        const row = (id: string, over: Record<string, unknown> = {}) => ({ ...AGENT, id, ...over });
+        const reasonsOf = (statuses: Array<{ agentId: string; reason: string }>) =>
+            Object.fromEntries(statuses.map((status) => [status.agentId, status.reason]));
+
+        beforeEach(() => {
+            runs.listInFlightForAgents = jest.fn().mockResolvedValue(new Map());
+            escalations.countOpenForAgents = jest.fn().mockResolvedValue(new Map());
+            approvals.countPendingForAgents = jest.fn().mockResolvedValue(new Map());
+        });
+
+        it('says what the page of each agent says, with one query per input', async () => {
+            runs.listInFlightForAgents.mockResolvedValue(new Map([['busy', [{ id: 'run-1' }]]]));
+            escalations.countOpenForAgents.mockResolvedValue(new Map([['asking', 1]]));
+            approvals.countPendingForAgents.mockResolvedValue(new Map([['asking', 2]]));
+            runs.findLatestEndedForAgents.mockResolvedValue(
+                new Map([['tasks-only', { finishedAt: new Date('2026-09-02T09:00:00.000Z') }]]),
+            );
+
+            const statuses = await make().buildStatuses('u1', [
+                row('busy'),
+                row('asking'),
+                row('tasks-only', { lastRunAt: null }),
+                row('new', { lastRunAt: null }),
+                row('paused', { status: 'paused', haltReason: 'user' }),
+            ]);
+
+            expect(reasonsOf(statuses)).toEqual({
+                busy: 'working',
+                asking: 'waitingOnYou',
+                'tasks-only': 'idle',
+                new: 'notStarted',
+                paused: 'pausedByYou',
+            });
+            expect(statuses[1].openDecisionCount).toBe(3);
+            const undecided = ['busy', 'asking', 'tasks-only', 'new'];
+            expect(runs.listInFlightForAgents).toHaveBeenCalledTimes(1);
+            expect(runs.listInFlightForAgents).toHaveBeenCalledWith(undecided);
+            expect(escalations.countOpenForAgents).toHaveBeenCalledWith(undecided, 'u1');
+            expect(approvals.countPendingForAgents).toHaveBeenCalledWith('u1', undecided);
+            expect(runs.findLatestEndedForAgents).toHaveBeenCalledWith(['tasks-only', 'new']);
+        });
+
+        it('still answers for every agent when one of the reads fails', async () => {
+            approvals.countPendingForAgents.mockRejectedValue(new Error('db down'));
+
+            const statuses = await make().buildStatuses('u1', [row('one'), row('two')]);
+
+            expect(reasonsOf(statuses)).toEqual({ one: 'idle', two: 'idle' });
+        });
+
+        it('announces no next run while the heartbeat is paused', async () => {
+            const [status] = await make().buildStatuses('u1', [
+                row('one', {
+                    nextHeartbeatAt: new Date('2026-09-03T09:00:00.000Z'),
+                    heartbeatPausedAt: new Date('2026-09-02T09:00:00.000Z'),
+                }),
+            ]);
+
+            expect(status.reason).toBe('idle');
+            expect(status.since ?? null).toBeNull();
+        });
+    });
 });
