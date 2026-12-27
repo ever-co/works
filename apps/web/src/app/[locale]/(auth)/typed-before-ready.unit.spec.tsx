@@ -51,6 +51,7 @@ import ResetPasswordForm from './reset-password/reset-password-form';
 
 const EMAIL = 'marie@example.com';
 const PASSWORD = 'correct-horse-1';
+const MARIE = { name: 'Marie', email: EMAIL };
 const TERMS = [{ documentId: 'tos:default', version: '1', sha256: 'a', locale: 'en', url: '/tos' }];
 const COMPANY: ProvisionSummary = {
     jti: 'request-1',
@@ -172,8 +173,7 @@ describe('what is typed before the page is ready', () => {
     });
 
     it('creates the Ever ID account with the terms agreed to, and not before the page is ready', async () => {
-        const identity = { name: 'Marie', email: EMAIL };
-        const page = <EverIdCreateAccountClient identity={identity} termsDocuments={TERMS} />;
+        const page = <EverIdCreateAccountClient identity={MARIE} termsDocuments={TERMS} />;
         showServerPage(page);
         expect(submitButton().disabled).toBe(true);
         field('terms').checked = true;
@@ -182,7 +182,19 @@ describe('what is typed before the page is ready', () => {
         await pressSubmit();
 
         expect(field('terms').checked).toBe(true);
-        expect(everId.confirmEverIdSignUp).toHaveBeenCalledTimes(1);
+        expect(everId.confirmEverIdSignUp.mock.calls).toEqual([
+            [[{ documentId: 'tos:default', version: '1', sha256: 'a', locale: 'en' }]],
+        ]);
+    });
+
+    it('creates no Ever ID account when nobody agreed to the terms', async () => {
+        const page = <EverIdCreateAccountClient identity={MARIE} termsDocuments={TERMS} />;
+        showServerPage(page);
+
+        await becomeReady(page);
+        await pressSubmit();
+
+        expect(everId.confirmEverIdSignUp).not.toHaveBeenCalled();
     });
 
     it('creates the company from it, and not before the page is ready', async () => {
