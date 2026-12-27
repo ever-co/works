@@ -10,7 +10,7 @@ const onFollow = vi.fn((event: React.MouseEvent) => event.preventDefault());
 
 function plansLink() {
     return (
-        <a href="/plans" onClick={onFollow} data-testid="plans">
+        <a href="https://example.com/plans" onClick={onFollow} data-testid="plans">
             See plans
         </a>
     );

@@ -31,7 +31,7 @@ describe('DropdownMenuItem', () => {
     it('does the same for an entry that is a link', async () => {
         const entry = await openMenuWith(
             <DropdownMenuItem asChild>
-                <a href="/items">Quelle erneut prüfen</a>
+                <a href="https://example.com/items">Quelle erneut prüfen</a>
             </DropdownMenuItem>,
         );
         expect(entry.tagName).toBe('A');
