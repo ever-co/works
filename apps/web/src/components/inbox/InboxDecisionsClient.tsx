@@ -86,6 +86,13 @@ function writeLastKnownOpen(value: number): void {
     }
 }
 
+/** The decision after this one, or before it when it is the last. */
+function neighbourId(rows: readonly InboxDecision[], id: string): string | null {
+    const index = rows.findIndex((row) => row.id === id);
+    const neighbour = rows[index + 1] ?? rows[index - 1];
+    return neighbour?.id ?? null;
+}
+
 /** Keys that should not steal typing inside a form control. */
 function isTypingTarget(target: EventTarget | null): boolean {
     if (!(target instanceof HTMLElement)) return false;
@@ -157,6 +164,9 @@ export function InboxDecisionsClient({
     const [lastKnownOpen, setLastKnownOpen] = useState<number | null>(null);
     const [archivingId, setArchivingId] = useState<string | null>(null);
     const [isArchiveAllOpen, setIsArchiveAllOpen] = useState(false);
+    // What to show once the decision being archived has left the list, whether
+    // the answer or the page the server read again gets here first.
+    const nextActiveIdRef = useRef<string | null>(null);
     // A card that leaves takes the keyboard focus with it: hand it to the next.
     const refocusListRef = useRef(false);
     const sendingRef = useRef(false);
@@ -176,6 +186,8 @@ export function InboxDecisionsClient({
             if (current && (decisions.some((row) => row.id === current) || answered[current])) {
                 return current;
             }
+            const next = decisions.find((row) => row.id === nextActiveIdRef.current);
+            if (next) return next.id;
             if (selectedId && decisions.some((row) => row.id === selectedId)) return selectedId;
             return decisions[0]?.id ?? null;
         });
@@ -343,20 +355,12 @@ export function InboxDecisionsClient({
         [refreshHeaderCounts, router, rows, t],
     );
 
-    const leaveList = useCallback(
-        (id: string) => {
-            const index = rows.findIndex((row) => row.id === id);
-            const neighbour = rows[index + 1] ?? rows[index - 1];
-            refocusListRef.current = true;
-            setRows((prev) => prev.filter((row) => row.id !== id));
-            setRowTotal((prev) => Math.max(0, prev - 1));
-            setActiveId((current) => {
-                if (current !== id) return current;
-                return neighbour?.id ?? null;
-            });
-        },
-        [rows],
-    );
+    const leaveList = useCallback((id: string) => {
+        const nextId = nextActiveIdRef.current;
+        refocusListRef.current = true;
+        setRows((prev) => prev.filter((row) => row.id !== id));
+        setActiveId((current) => (current === id ? nextId : current));
+    }, []);
 
     useEffect(() => {
         if (!refocusListRef.current) return;
@@ -379,6 +383,7 @@ export function InboxDecisionsClient({
         async (row: InboxDecision, archived: boolean) => {
             if (archivingId || sendingRef.current) return;
             setArchivingId(row.id);
+            nextActiveIdRef.current = neighbourId(rows, row.id);
             try {
                 await setInboxItemArchivedAction(row.id, archived);
                 leaveList(row.id);
@@ -386,10 +391,11 @@ export function InboxDecisionsClient({
             } catch {
                 toast.error(archived ? t('archive.archiveFailed') : t('archive.restoreFailed'));
             } finally {
+                nextActiveIdRef.current = null;
                 setArchivingId(null);
             }
         },
-        [afterArchiving, archivingId, leaveList, t],
+        [afterArchiving, archivingId, leaveList, rows, t],
     );
 
     const handleArchivedAll = useCallback(

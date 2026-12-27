@@ -128,14 +128,15 @@ beforeEach(() => {
 
 describe('InboxDecisionsClient — one decision', () => {
     it('archives from the list, shows the next one and says so', async () => {
-        renderQueue([decision('a'), decision('b')]);
+        renderQueue([decision('a'), decision('b'), decision('c')]);
+        await click(screen.getAllByTestId('decision-row')[1]);
 
-        await click(screen.getAllByTestId('decision-row-archive')[0]);
+        await click(screen.getAllByTestId('decision-row-archive')[1]);
 
-        expect(actions.setArchived).toHaveBeenCalledWith('a', true);
-        expect(titlesOnScreen()).toEqual(['Decision b']);
-        expect(screen.getByTestId('decision-detail').textContent).toContain('What happened in b');
-        expect(document.activeElement).toBe(screen.getByTestId('decision-row'));
+        expect(actions.setArchived).toHaveBeenCalledWith('b', true);
+        expect(titlesOnScreen()).toEqual(['Decision a', 'Decision c']);
+        expect(screen.getByTestId('decision-detail').textContent).toContain('What happened in c');
+        expect(document.activeElement).toBe(screen.getAllByTestId('decision-row')[1]);
         expect(toasts.success).toHaveBeenCalledWith(`${T}.archive.archived`);
         expect(screen.getByTestId('decisions-live-region').textContent).toBe(
             `${T}.archive.archived`,
