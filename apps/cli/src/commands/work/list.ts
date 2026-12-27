@@ -40,7 +40,7 @@ export const listCommand = new Command('list')
 
                 if (works.length === 0) {
                     console.log(chalk.yellow('\n⚠ No Works found.'));
-                    console.log(chalk.gray('Create your first Work with: ever-works work create'));
+                    console.log(chalk.gray('Create your first Work with: works work create'));
                     return;
                 }
 

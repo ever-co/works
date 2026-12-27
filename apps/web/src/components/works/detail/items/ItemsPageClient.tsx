@@ -25,6 +25,7 @@ import { TagsTab } from './TagsTab';
 import { CollectionsTab } from './CollectionsTab';
 import { SourceValidationSettingsCard } from './SourceValidationSettingsCard';
 import { ItemsEmptyState } from './ItemsEmptyState';
+import { ItemsLoadFailed } from './ItemsLoadFailed';
 import { checkScreenshotAvailability, loadItemsForList } from '@/app/actions/dashboard/items';
 import { ItemsProvider } from './ItemsContext';
 import type { ProviderOption } from '@/lib/api/types-only';
@@ -38,7 +39,6 @@ interface ItemsPageClientProps {
 
 export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageClientProps) {
     const t = useTranslations('dashboard.workDetail.items');
-    const tUi = useTranslations('common.ui');
     const permissions = useWorkPermissions();
     const { work } = useWorkDetail();
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -64,16 +64,24 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
         categories: Category[];
         tags: Tag[];
         collections: Collection[];
-        failed: boolean;
+        itemsFailed: boolean;
+        taxonomyFailed: boolean;
+        requestFailed: boolean;
     };
     const [loaded, setLoaded] = useState<LoadedItems | null>(null);
+    const [attempt, setAttempt] = useState(0);
+
+    const loadAgain = () => {
+        setLoaded(null);
+        setAttempt((previous) => previous + 1);
+    };
 
     useEffect(() => {
         let cancelled = false;
         loadItemsForList(workId)
             .then((result) => {
                 if (cancelled) return;
-                setLoaded({ workId, ...result, failed: false });
+                setLoaded({ workId, ...result, requestFailed: false });
             })
             .catch((err) => {
                 if (cancelled) return;
@@ -87,20 +95,28 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                     categories: [],
                     tags: [],
                     collections: [],
-                    failed: true,
+                    itemsFailed: true,
+                    taxonomyFailed: true,
+                    requestFailed: true,
                 });
             });
         return () => {
             cancelled = true;
         };
-    }, [workId]);
+    }, [workId, attempt]);
 
     const isLoadingItems = loaded?.workId !== workId;
     const items: ItemData[] | null = isLoadingItems ? null : loaded!.items;
     const initialCategories: Category[] = isLoadingItems ? [] : loaded!.categories;
     const initialTags: Tag[] = isLoadingItems ? [] : loaded!.tags;
     const initialCollections: Collection[] = isLoadingItems ? [] : loaded!.collections;
-    const itemsFailed = !isLoadingItems && loaded!.failed;
+    // A Work that was never generated has nothing to load, with or without a Git account.
+    const hasContent = Boolean(work.generateStatus) || Boolean(work.itemsCount);
+    const canFail = !isLoadingItems && (hasContent || loaded!.requestFailed);
+    const itemsFailed = canFail && loaded!.itemsFailed;
+    const taxonomyFailed = canFail && loaded!.taxonomyFailed;
+    const isTaxonomyTab =
+        activeTab === 'categories' || activeTab === 'tags' || activeTab === 'collections';
 
     useLayoutEffect(() => {
         const nav = navRef.current;
@@ -261,13 +277,8 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                     <ItemsList items={items!} addItemRef={addItemRef} />
                 ))}
 
-            {activeTab === 'items' && itemsFailed && (
-                <div className="mt-4 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-4">
-                    <p className="text-sm text-red-800 dark:text-red-200">
-                        {tUi('listLoadFailed')}
-                    </p>
-                </div>
-            )}
+            {activeTab === 'items' && itemsFailed && <ItemsLoadFailed onRetry={loadAgain} />}
+            {isTaxonomyTab && taxonomyFailed && <ItemsLoadFailed onRetry={loadAgain} />}
 
             {/*
              * `key={loaded?.workId ?? 'pending'}` forces a remount of
@@ -278,7 +289,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
              * real taxonomy when it arrives, leaving the tab stuck
              * blank until the user navigated away and back.
              */}
-            {activeTab === 'categories' && (
+            {activeTab === 'categories' && !taxonomyFailed && (
                 <CategoriesTab
                     key={loaded?.workId ?? 'pending'}
                     workId={workId}
@@ -288,7 +299,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                 />
             )}
 
-            {activeTab === 'tags' && (
+            {activeTab === 'tags' && !taxonomyFailed && (
                 <TagsTab
                     key={loaded?.workId ?? 'pending'}
                     workId={workId}
@@ -298,7 +309,7 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                 />
             )}
 
-            {activeTab === 'collections' && (
+            {activeTab === 'collections' && !taxonomyFailed && (
                 <CollectionsTab
                     key={loaded?.workId ?? 'pending'}
                     workId={workId}

@@ -125,6 +125,8 @@ Credit enforcement follows the money: `CREDITS_ENFORCEMENT` unset resolves to **
 
 Seats are a separate axis from credits: a seat is a person **or** an agent, and
 the Billing page shows the allowance, what is using it, and the per-seat price.
+The form for a new Agent says how many seats are free, and says it before the
+first step when there are none. Without a seat limit it says nothing about seats.
 See [Subscription & Billing](../advanced/subscription-billing.md#seats).
 
 ## Related

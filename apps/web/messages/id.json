@@ -1020,7 +1020,9 @@
                 "hosting": "Hosting",
                 "customize": "Atur sendiri penyiapannya ({count, plural, other {# langkah}})",
                 "close": "Tutup",
-                "intro": "Tinjau atau ubah sedikit prompt Anda, lalu mulai buat kontennya. Kami membuat Work dengan penyiapan di sebelah kiri dan menyusun kontennya, dan Anda dapat mengikuti setiap langkah di bawah."
+                "intro": "Tinjau atau ubah sedikit prompt Anda, lalu mulai buat kontennya. Kami membuat Work dengan penyiapan di sebelah kiri dan menyusun kontennya, dan Anda dapat mengikuti setiap langkah di bawah.",
+                "promptShortened": "Prompt Anda lebih dari 5.000 karakter, jadi bagian akhirnya terpotong.",
+                "filesLeft": "File yang Anda lampirkan tidak ikut terbawa. Tambahkan di Basis Pengetahuan Work Anda setelah Work dibuat."
             },
             "kinds": {
                 "website": "Situs web",
@@ -1046,6 +1048,7 @@
                 "starting": "Work Anda dan repositorinya sedang dibuat, setelah itu pembuatan konten dimulai. Ikuti prosesnya di bawah.",
                 "generating": "Work Anda sudah ada dan kontennya sedang dibuat. Ikuti prosesnya di bawah, atau buka Work. Pembuatan konten tetap berjalan, apa pun yang Anda pilih.",
                 "generated": "Semua selesai. Membuka Work Anda…",
+                "ready": "Semua selesai. Buka Work Anda di bawah.",
                 "failed": "Work Anda sudah ada, tetapi pembuatan kontennya terhenti. Log di bawah menunjukkan di mana.",
                 "cancelled": "Pembuatan konten dibatalkan.",
                 "lost": "Halaman ini berhenti memantau pembuatan konten. Catatan di bawah menjelaskan alasannya dan apa yang perlu dilakukan.",
@@ -1094,8 +1097,10 @@
                     "created": "Work \"{name}\" telah dibuat",
                     "started": "Pembuatan konten dimulai",
                     "waiting": "Menunggu generator mulai bekerja…",
+                    "waitingLong": "Generator belum mulai. Anda boleh meninggalkan halaman ini: Work Anda tetap dalam antrean, dan pembuatan konten akan dimulai tanpa Anda.",
                     "unreachable": "Server tidak dapat dijangkau saat ini, kami masih mencoba. Pembuatan konten Work Anda tetap berjalan.",
                     "done": "Selesai: konten Work Anda sudah dibuat. Membukanya sekarang…",
+                    "ready": "Selesai: konten Work Anda sudah dibuat.",
                     "failed": "Pembuatan konten gagal: {error}",
                     "cancelled": "Pembuatan konten dibatalkan."
                 },
@@ -1143,16 +1148,24 @@
                 "dashboardTitle": "Membuka dasbor Anda…",
                 "dashboardDescription": "Memuat akun Anda. Pemuatan pertama bisa memakan waktu beberapa detik."
             },
+            "captcha": {
+                "ask": "Harap konfirmasi bahwa Anda manusia. Kami melanjutkan segera setelahnya."
+            },
             "guest": {
                 "starting": "Menyiapkan ruang kerja Anda…",
                 "title": "Mari kita mulai",
                 "retry": "Coba lagi",
                 "signUp": "Daftar",
                 "errors": {
-                    "attempted": "Kami tidak dapat memulai sesi tamu. Harap daftar untuk melanjutkan.",
-                    "throttled": "Terlalu banyak percobaan. Harap coba lagi sebentar lagi.",
-                    "captcha": "Kami tidak dapat memverifikasi browser Anda. Harap daftar untuk melanjutkan.",
-                    "error": "Sesi tamu tidak dapat dimulai. Harap daftar untuk melanjutkan."
+                    "throttled": "Terlalu banyak sesi tamu dimulai dari koneksi Anda. Harap coba lagi nanti, atau daftar untuk melanjutkan sekarang.",
+                    "captcha": "Kami tidak dapat memastikan bahwa Anda manusia. Harap coba lagi, atau daftar untuk melanjutkan.",
+                    "error": "Sesi tamu tidak dapat dimulai. Harap daftar untuk melanjutkan.",
+                    "unreachable": "Kami tidak dapat menghubungi server kami saat ini. Harap coba lagi sebentar lagi.",
+                    "blocked": "Pemeriksaan yang membedakan manusia dari bot tidak dapat dimuat. Mungkin pemblokir iklan atau jaringan Anda menghentikannya. Matikan pemblokir untuk halaman ini lalu coba lagi, atau daftar.",
+                    "unsupported": "Browser ini tidak dapat menjalankan pemeriksaan yang membedakan manusia dari bot. Perbarui, gunakan browser lain, atau daftar.",
+                    "cookies": "Izinkan cookie untuk situs ini, lalu coba lagi.",
+                    "session": "Sesi tamu Anda sudah dimulai, tetapi browser Anda tidak menyimpannya. Izinkan cookie untuk situs ini, lalu coba lagi.",
+                    "throttledFor": "Terlalu banyak sesi tamu dimulai dari koneksi Anda. Harap coba lagi dalam {minutes, plural, other {# menit}}, atau daftar untuk melanjutkan sekarang."
                 }
             }
         }
@@ -2082,7 +2095,9 @@
                 "templateStepTitle": "Mulai dari template (opsional)",
                 "startFromScratch": "Mulai dari nol",
                 "pickParentHint": "Untuk melanjutkan, pilih di atas: {scope}. Atau pilih cakupan “Ruang kerja”.",
-                "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”."
+                "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”.",
+                "freeSeats": "{count, plural, other {# kursi kosong}} di paket Anda. Agen ini akan memakai satu.",
+                "noFreeSeats": "Semua kursi di paket Anda sedang dipakai. Tambahkan kursi di <billing>Penagihan</billing>, atau kosongkan satu dengan mengeluarkan anggota atau mengarsipkan Agen. Jika orang lain yang membayar paket ini, minta mereka menambahkan kursi."
             },
             "settings": {
                 "identity": {
@@ -3668,7 +3683,9 @@
                     "save": "Simpan",
                     "saving": "Menyimpan…",
                     "savedNote": "Tersimpan",
-                    "saveFailed": "Gagal menyimpan"
+                    "saveFailed": "Gagal menyimpan",
+                    "commandInvalid": "Perintah ini hanya boleh berisi huruf a sampai z, angka, dan tanda hubung. Awalnya harus huruf atau angka.",
+                    "commandTaken": "Keterampilan Anda yang lain sudah memakai {command}. Pilih perintah lain."
                 },
                 "files": {
                     "title": "Berkas",
@@ -10758,7 +10775,7 @@
                         "placeholder": "Belum ada commit untuk dokumen ini.",
                         "placeholderDescription": "Tugas latar belakang pencerminan Git akan mengisi daftar ini setelah edit berikutnya masuk. Jika ini terus terjadi, endpoint backend mungkin masih diluncurkan: pantau tindak lanjutnya di EW-732.",
                         "restore": "Pulihkan",
-                        "restoreQuestion": "Ganti teks saat ini dengan versi ini? Teks yang belum ada di daftar ini akan hilang.",
+                        "restoreQuestion": "Ganti teks saat ini dengan versi ini?",
                         "restored": "Dipulihkan",
                         "restoredNote": "Dokumen kini berisi teks dari versi ini.",
                         "failed": "Gagal memulihkan",
@@ -13788,6 +13805,18 @@
             "noSettings": "Plugin ini tidak memiliki pengaturan yang dapat dikonfigurasi",
             "couldNotLoad": "Plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
             "notSavedCouldNotLoad": "Pengaturan Anda tidak disimpan karena plugin ini tidak dapat dimuat di server ini. Beri tahu operator instalasi ini.",
+            "eventSource": {
+                "notReading": "Tidak membaca peristiwa",
+                "notReadingAll": "Tidak membaca semua peristiwa",
+                "sinceDate": "Tidak ada peristiwa baru yang dibaca dari {name} sejak {date}.",
+                "notAllSince": "Tidak semua peristiwa dari {name} dibaca sejak {date}.",
+                "never": "Belum ada peristiwa yang dibaca dari {name}.",
+                "credentialRejected": "Layanan menolak kunci atau token. Masukkan yang baru di bawah, lalu simpan. Percobaan berikutnya dilakukan dalam beberapa menit.",
+                "permissionMissing": "Kunci berfungsi, tetapi tidak boleh membaca peristiwa ini. Berikan izin yang kurang di layanan tersebut, atau masukkan kunci lain di bawah.",
+                "rateLimited": "Layanan membatasi seberapa sering dapat dihubungi. Pembacaan berlanjut dengan sendirinya, Anda tidak perlu melakukan apa pun.",
+                "unreachable": "Layanan tidak dapat dijangkau. Pembacaan berlanjut dengan sendirinya begitu layanan menjawab. Jika ini berlangsung lama, periksa pengaturan di bawah.",
+                "failed": "Terjadi kesalahan saat membaca. Periksa pengaturan di bawah, lalu simpan. Jika itu tidak membantu, beri tahu operator instalasi ini."
+            },
             "builtIn": "Bawaan",
             "system": "Sistem",
             "docs": "Dokumen",
