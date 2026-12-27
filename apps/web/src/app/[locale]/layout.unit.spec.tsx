@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { act } from '@testing-library/react';
+import { hydrateRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
 import { describe, expect, it, vi } from 'vitest';
@@ -22,15 +24,15 @@ interface Visitor {
     darkDevice: boolean;
 }
 
-/** The theme when the browser starts the body, with nothing of the app's bundles loaded. */
-async function themeAtFirstPaint({ storedTheme, darkDevice }: Visitor): Promise<string> {
-    const layout = await RootLayout({
+function layoutOfPage() {
+    return RootLayout({
         children: <main>Works</main>,
         params: Promise.resolve({ locale: 'en' }),
     });
-    const html = renderToString(layout);
-    const [head] = html.split('<body');
-    const { window } = new JSDOM(`<!DOCTYPE html>${head}<body></body></html>`, {
+}
+
+function openInBrowser(html: string, { storedTheme, darkDevice }: Visitor) {
+    return new JSDOM(`<!DOCTYPE html>${html}`, {
         url: 'https://app.example.com/',
         runScripts: 'dangerously',
         beforeParse(page) {
@@ -39,9 +41,20 @@ async function themeAtFirstPaint({ storedTheme, darkDevice }: Visitor): Promise<
                 matches: darkDevice && query === '(prefers-color-scheme: dark)',
             })) as typeof page.matchMedia;
         },
-    });
-    const isDark = window.document.documentElement.classList.contains('dark');
+    }).window;
+}
+
+function themeOf(page: Document): string {
+    const isDark = page.documentElement.classList.contains('dark');
     return isDark ? 'dark' : 'light';
+}
+
+/** The theme when the browser starts the body, with nothing of the app's bundles loaded. */
+async function themeAtFirstPaint(visitor: Visitor): Promise<string> {
+    const html = renderToString(await layoutOfPage());
+    const [head] = html.split('<body');
+    const { document: page } = openInBrowser(`${head}<body></body></html>`, visitor);
+    return themeOf(page);
 }
 
 describe('RootLayout: the theme before the bundles are there', () => {
@@ -61,5 +74,24 @@ describe('RootLayout: the theme before the bundles are there', () => {
     it('stays light for somebody who picked light on a dark device', async () => {
         const theme = await themeAtFirstPaint({ storedTheme: 'light', darkDevice: true });
         expect(theme).toBe('light');
+    });
+
+    it('keeps the dark theme when React takes the page over, and React has nothing to report', async () => {
+        const reportedError = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const onRecoverableError = vi.fn();
+        const layout = await layoutOfPage();
+        const { document: page } = openInBrowser(renderToString(layout), {
+            storedTheme: 'dark',
+            darkDevice: false,
+        });
+
+        await act(async () => {
+            hydrateRoot(page, layout, { onRecoverableError });
+        });
+
+        expect(themeOf(page)).toBe('dark');
+        expect(onRecoverableError).not.toHaveBeenCalled();
+        expect(reportedError).not.toHaveBeenCalled();
+        reportedError.mockRestore();
     });
 });
