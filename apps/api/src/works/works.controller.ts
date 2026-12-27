@@ -163,6 +163,19 @@ function isQuickCreateRetryTarget(generateStatus: GenerateStatus | null | undefi
         status === GenerateStatusType.ERROR || status === GenerateStatusType.CANCELLED;
     return !status || hasEndedWithoutContent || Boolean(generateStatus?.preparing);
 }
+
+/**
+ * Whether a quick-create asks again for the start that is running now: the browser never got the
+ * answer (a lost connection, a reload) and sends the same request once more.
+ */
+function isRunningQuickCreate(
+    earlier: { name: string; generateStatus?: GenerateStatus | null },
+    requestedName: string,
+): boolean {
+    const { status, preparing } = earlier.generateStatus ?? {};
+    const isGenerating = status === GenerateStatusType.GENERATING && !preparing;
+    return isGenerating && earlier.name === requestedName;
+}
 // EW-P2-4 — validates the works-list `kind` filter.
 import { getWorkCapabilities, WORK_KINDS } from '@ever-works/contracts';
 import { trustedClientIp } from '../config/trust-proxy';
@@ -625,11 +638,18 @@ export class WorksController {
         //    generation never started (a refused start sets no status), still
         //    prepares its start (the answer is then a 409, or the next start
         //    when that server stopped), or ended in error / was cancelled.
-        //    Not reused: one generating now or
-        //    already generated — a new Work is a new request.
+        //    Not reused: one already generated, or generating under another
+        //    name — a new Work is a new request.
         const earlier = dto.correlationId
             ? await this.workRepository.findLatestByUserAndCorrelationId(user.id, dto.correlationId)
             : null;
+        if (earlier && isRunningQuickCreate(earlier, dto.name)) {
+            return {
+                status: 'pending',
+                work: { id: earlier.id, slug: earlier.slug, name: earlier.name },
+                generation: { historyId: '', message: 'Generation is already running' },
+            };
+        }
         let work: { id: string; slug: string; name: string };
         if (earlier && isQuickCreateRetryTarget(earlier.generateStatus)) {
             work = earlier;
