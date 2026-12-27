@@ -8,6 +8,7 @@ import { AccountExportService } from './account-export.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { MASKED_SECRET_PREFIX } from './types';
 import { ExportUnreadParts } from './export-unread-parts';
+import { expectPullAfterTheSave } from '../utils/__tests__/hold-turn.fixture';
 
 const dataRepoCreateMock = DataRepository.create as jest.Mock;
 
@@ -122,6 +123,16 @@ describe('AccountExportService', () => {
             ...overrides,
         };
     }
+
+    it('reads a Work only once the save that writes in its copy is done', async () => {
+        const { service, mocks } = makeService();
+
+        await expectPullAfterTheSave(
+            { providerId: 'github', owner: 'octocat', repo: 'best-tools-data' },
+            mocks.gitFacade.cloneOrPull,
+            () => service.readWorkRepoContent(makeWork()),
+        );
+    });
 
     describe('exportAccountData — top-level envelope', () => {
         it('throws when the user is not found', async () => {
