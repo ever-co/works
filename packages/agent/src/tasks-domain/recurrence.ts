@@ -428,6 +428,11 @@ export function cloneRecurringTaskAsInstance(template: Task): Partial<Task> {
         // Overlap limit — a template setting, never an instance's.
         recurrenceMaxOpenInstances: null,
         recurrenceSkippedAt: null,
+        // Failing schedules: the count belongs to the template.
+        recurrenceFailureStreak: 0,
+        recurrenceLastError: null,
+        recurrenceLastFailedFireAt: null,
+        recurrenceAutoPausedAt: null,
         parentRecurringTaskId: template.id,
         // One-shot columns — never inherited.
         scheduledAt: null,
