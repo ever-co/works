@@ -603,6 +603,32 @@ describe('PromptProcessingStep', () => {
 			expect(result.extractedUrls).toEqual(['https://www.source.example.com/list/']);
 		});
 
+		it('keeps a link of the prompt however it is written there', async () => {
+			const links = ['https://one.example/a_(b)', 'https://two.example/list', 'https://www.three.example/'];
+			const askJson = answerWith({ extractedUrls: links, documentBrief: '' });
+
+			const result = await runWithDocuments(
+				askJson,
+				'Use [this](https://one.example/a_(b)), 来源https://two.example/list的列表 and www.Three.example.'
+			);
+
+			expect(result.extractedUrls).toEqual(links);
+		});
+
+		it('leaves out a link of a document that is only a part of an address in the prompt', async () => {
+			const links = [
+				'https://art.example',
+				'https://smart.example/li',
+				'https://mail.example',
+				'https://smart.ex'
+			];
+			const askJson = answerWith({ extractedUrls: links, documentBrief: '' });
+
+			const result = await runWithDocuments(askJson, 'Cafés from smart.example/list, write to me@mail.example');
+
+			expect(result.extractedUrls).toEqual([]);
+		});
+
 		it('reads the documents even when there is no prompt', async () => {
 			const askJson = answerWith({ documentBrief: 'Vegan cafés in Lisbon.' });
 

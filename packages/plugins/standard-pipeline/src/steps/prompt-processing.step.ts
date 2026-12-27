@@ -209,10 +209,16 @@ function writtenUrl(url: string): string {
 		.replace(/\/$/, '');
 }
 
+/** Whether the address stands in the text on its own: `art.example` is not written in `smart.example/list`. */
+function isWrittenIn(text: string, address: string): boolean {
+	const literalAddress = address.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	return new RegExp(`(?<![\\w./@-])${literalAddress}(?![\\w-]|\\.\\w)`).test(text);
+}
+
 /** Every link of the prompt is read as a page of its own, so the many links a document can hold are left out. */
 function urlsOfPrompt(urls: string[], prompt: string): string[] {
-	const writtenPrompt = prompt.toLowerCase();
-	return urls.filter((url) => writtenPrompt.includes(writtenUrl(url)));
+	const promptText = prompt.toLowerCase().replace(/https?:\/\/(www\.)?|\bwww\./g, ' ');
+	return urls.filter((url) => isWrittenIn(promptText, writtenUrl(url)));
 }
 
 /**
