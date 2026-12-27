@@ -136,6 +136,8 @@ import { WorkOperationsModule } from '@ever-works/agent/work-operations';
 import { MissionsModule } from '@ever-works/agent/missions';
 import { AppDeployRequestModule } from '@ever-works/agent/app-runtime';
 import { WorkProposalsModule } from '../work-proposals/work-proposals.module';
+import { BackgroundCallService } from './background-call.service';
+import { KnowledgeBaseJobsService } from './knowledge-base-jobs.service';
 import { TriggerInternalController } from './trigger-internal.controller';
 import { TriggerInternalModule } from './trigger-internal.module';
 
@@ -168,6 +170,14 @@ describe('TriggerInternalModule', () => {
         // Without it the controller's `@Optional()` reader resolves `undefined` and a worker-run
         // generation answers `Unknown remote target: GenerationAdvancedPromptsService`.
         expect(meta('imports')).toContain(GenerationAdvancedPromptsModule);
+    });
+
+    it('provides the Knowledge Base jobs the embed task proxies', () => {
+        // Without them the controller's `@Optional()` parameter resolves `undefined` and every
+        // `kb-embed-document` run answers `Unknown remote target: KnowledgeBaseJobs`.
+        expect(meta('providers')).toEqual(
+            expect.arrayContaining([BackgroundCallService, KnowledgeBaseJobsService]),
+        );
     });
 
     it('declares the internal trigger controller', () => {
