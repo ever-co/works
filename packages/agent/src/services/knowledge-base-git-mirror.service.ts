@@ -18,7 +18,7 @@ import { Work } from '../entities/work.entity';
 import { isAppWork } from '../works/app-work-guard';
 import { User } from '../entities/user.entity';
 import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
-import { retiredPathsOf } from './kb-document-move';
+import { kbSidecarPath, retiredPathsOf } from './kb-document-move';
 import {
     KbDecisionState,
     KbDecisionStatus,
@@ -1153,10 +1153,7 @@ export class KnowledgeBaseGitMirrorService {
     }
 
     private sidecarPath(bodyPath: string): string {
-        // `brand/voice.md` -> `brand/voice.yml`
-        const ext = path.extname(bodyPath);
-        const stem = ext ? bodyPath.slice(0, -ext.length) : bodyPath;
-        return `${stem}.yml`;
+        return kbSidecarPath(bodyPath);
     }
 
     private slugFromPath(bodyPath: string): string {
