@@ -14,6 +14,8 @@ export interface ItemSlugOptions {
     readonly existing: readonly SluggedItem[];
     /** The existing items are gone, so a slug that none of the new ones takes over is free. */
     readonly isRecreate?: boolean;
+    /** The slugs of items a recreate leaves in place: these are not free. */
+    readonly saved?: ReadonlySet<string>;
 }
 
 type ItemMatch = (existing: SluggedItem, item: SluggedItem) => boolean;
@@ -125,7 +127,7 @@ class ExistingItems {
  */
 export function assignItemSlugs(
     items: readonly SluggedItem[],
-    { existing, isRecreate = false }: ItemSlugOptions,
+    { existing, isRecreate = false, saved = new Set<string>() }: ItemSlugOptions,
 ): string[] {
     const existingItems = new ExistingItems(existing);
     const slugs = new Map<number, string>();
@@ -166,7 +168,8 @@ export function assignItemSlugs(
             if (takenBy.has(slug)) {
                 return isOpenTo(slug, item);
             }
-            return isRecreate || !existingItems.has(slug);
+            const isReplaced = isRecreate && !saved.has(slug);
+            return isReplaced || !existingItems.has(slug);
         };
         let slug = base;
         for (let number = 2; !isFree(slug); number += 1) {
