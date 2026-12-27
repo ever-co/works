@@ -22,7 +22,11 @@ import { Tenant } from '../entities/tenant.entity';
 import { Work } from '../entities/work.entity';
 import { WorkMember } from '../entities/work-member.entity';
 import { WorkProposal } from '../entities/work-proposal.entity';
-import { ownershipSqlPredicate, type OwnershipScope } from '../database/ownership-scope';
+import {
+    ownershipScopeOf,
+    ownershipSqlPredicate,
+    type OwnershipScope,
+} from '../database/ownership-scope';
 import {
     buildCaseInsensitiveLikeClause,
     prepareCaseInsensitiveContainsPattern,
@@ -301,6 +305,8 @@ export class RecordAccessPolicy {
         userId: string;
         id: string;
         scope?: OwnershipScope | null;
+        /** Tasks: answer as if the user watched nothing. */
+        withoutWatching?: boolean;
     }): Promise<T | null> {
         if (!input.scope?.organizationId) return null;
         const alias = 'rec';
@@ -311,6 +317,7 @@ export class RecordAccessPolicy {
             input.userId,
             input.scope,
             'shared-or-org',
+            input.withoutWatching,
         );
         qb.andWhere(`${alias}.id = :visRecordId`, { visRecordId: input.id });
         qb.andWhere(`${alias}.userId <> :visNotOwner`, { visNotOwner: input.userId });
@@ -324,6 +331,7 @@ export class RecordAccessPolicy {
         userId: string,
         scope: OwnershipScope | null | undefined,
         view: RecordListView | 'shared-or-org',
+        withoutWatching?: boolean,
     ): Promise<SelectQueryBuilder<T>> {
         const context = await this.contextFor({ kind: 'user', userId }, scope);
         const qb = repository.createQueryBuilder(alias);
@@ -333,11 +341,39 @@ export class RecordAccessPolicy {
             context,
             view: view === 'shared-or-org' ? 'organization' : view,
             escape: (identifier) => qb.connection.driver.escape(identifier),
+            withoutWatching,
         });
         qb.where(predicate.clause, predicate.parameters);
         const scopePredicate = ownershipSqlPredicate(alias, scope ?? undefined, 'visScope');
         if (scopePredicate) qb.andWhere(scopePredicate.clause, scopePredicate.parameters);
         return qb;
+    }
+
+    /**
+     * Those of `userIds` who may read the task now, their watching left aside: who still gets a
+     * notice about a task they put themselves on. A task that is gone has no readers.
+     */
+    async taskReadersAmong(taskId: string, userIds: readonly string[]): Promise<Set<string>> {
+        const readers = new Set<string>();
+        const task = await this.taskRows.findOne({
+            where: { id: taskId },
+            select: { id: true, userId: true, tenantId: true, organizationId: true },
+        });
+        if (!task) return readers;
+        const scope = ownershipScopeOf(task);
+        for (const userId of userIds) {
+            const readable =
+                userId === task.userId ||
+                (await this.findVisibleNotOwned({
+                    aggregate: 'task',
+                    userId,
+                    id: taskId,
+                    scope,
+                    withoutWatching: true,
+                }));
+            if (readable) readers.add(userId);
+        }
+        return readers;
     }
 
     /** Whether the user takes part in the task as one of `kinds`. */
@@ -369,7 +405,7 @@ export class RecordAccessPolicy {
             );
         }
         if (kinds.includes('watcher')) {
-            checks.push(this.watchers.count({ where: { taskId, userId } }));
+            checks.push(this.watchers.count({ where: { taskId, userId, selfAdded: false } }));
         }
         const counts = await Promise.all(checks);
         return counts.some((count) => count > 0);

@@ -547,10 +547,20 @@ export class TaskWatcherRepository {
     async findByUserId(userId: string): Promise<TaskWatcher[]> {
         return this.repo.find({ where: { userId } });
     }
-    async add(taskId: string, userId: string, manager?: EntityManager): Promise<TaskWatcher> {
+    /** `selfAdded`: the person watches by themselves, which gives them no right to read the task. */
+    async add(
+        taskId: string,
+        userId: string,
+        manager?: EntityManager,
+        selfAdded = false,
+    ): Promise<TaskWatcher> {
         const repo = manager ? manager.getRepository(TaskWatcher) : this.repo;
-        const entity = repo.create({ taskId, userId });
+        const entity = repo.create({ taskId, userId, selfAdded });
         return repo.save(entity);
+    }
+    /** Somebody else adds a person who already watches by themselves. */
+    async markAddedBySomebodyElse(id: string, taskId: string): Promise<void> {
+        await this.repo.update({ id, taskId }, { selfAdded: false });
     }
     // Security (IDOR): optional `taskId` scopes the delete (see
     // TaskAssigneeRepository.remove). Behavior unchanged when omitted.
