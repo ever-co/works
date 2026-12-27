@@ -34,8 +34,8 @@ import { API_BASE, authedHeaders, registerUserViaAPI } from './helpers/api';
  *   GET    :id/attachments               own mission -> 200 [] (fresh), then
  *                                         [row] after an attach
  *   POST   :id/attachments {uploadId}    own mission, sha256 uploadId -> 201
- *       { id:<uuid>, missionId:<uuid>, uploadId:<sha256>, createdAt:<iso> }
- *       (NO upload metadata echoed — the edge stores only the hash)
+ *       { id:<uuid>, missionId:<uuid>, uploadId:<sha256>, filename:null, createdAt:<iso> }
+ *       (filename is the name sent along with the attach, never one of the upload)
  *   POST   re-attach same uploadId       -> 201 SAME row (idempotent index)
  *   POST   {uploadId:<uuid>}             -> 400 ["uploadId must match
  *                                         /^[0-9a-f]{64}$/i regular expression"]
@@ -148,7 +148,7 @@ test.describe('FLOW: mission attachments — attach / list / delete', () => {
         expect(await before.json()).toEqual([]);
 
         // Attach -> 201 with the MissionAttachment edge DTO. The edge carries
-        // ONLY the hash + ids + timestamp — no upload filename/size/mime echo.
+        // the hash + ids + timestamp + the name sent along: no size or mime of the upload.
         const attach = await request.post(`${API_BASE}/api/me/missions/${missionId}/attachments`, {
             headers,
             data: { uploadId },
@@ -159,8 +159,15 @@ test.describe('FLOW: mission attachments — attach / list / delete', () => {
         expect(edge.missionId).toBe(missionId);
         expect(edge.uploadId).toBe(uploadId);
         expect(edge.createdAt).toMatch(ISO_RE);
-        // The edge is exactly these four keys — no leaked upload metadata.
-        expect(Object.keys(edge).sort()).toEqual(['createdAt', 'id', 'missionId', 'uploadId']);
+        expect(edge.filename, 'no name was sent along').toBeNull();
+        // The edge is exactly these keys: no leaked upload metadata.
+        expect(Object.keys(edge).sort()).toEqual([
+            'createdAt',
+            'filename',
+            'id',
+            'missionId',
+            'uploadId',
+        ]);
 
         // List now reflects the single edge.
         const after = await request.get(`${API_BASE}/api/me/missions/${missionId}/attachments`, {
