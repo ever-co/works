@@ -33,6 +33,7 @@ import {
     type TaskOrigin,
 } from '../entities/task.entity';
 import type { TaskApprover } from '../entities/task-approver.entity';
+import type { TaskAssignee } from '../entities/task-assignee.entity';
 import { Mission } from '../entities/mission.entity';
 import { Team } from '../entities/team.entity';
 import { Goal } from '../entities/goal.entity';
@@ -58,12 +59,14 @@ import { ActivityActionType, ActivityStatus } from '../entities/activity-log.typ
 import { assertNoSecrets } from '../utils/secret-scan';
 import { attachmentName } from '../utils/attachment-name';
 import {
+    cloneRecurringTaskAsCopy,
     cloneRecurringTaskAsInstance,
     computeNextTemplateOccurrence,
     validateRecurrenceCron,
     validateRecurrenceRule,
 } from './recurrence';
 import {
+    AGENT_ARCHIVED,
     SCHEDULE_ALREADY_RUNNING,
     SCHEDULE_NO_AGENT,
     SCHEDULE_NOT_RECURRING,
@@ -457,6 +460,13 @@ export interface RecurringRunNowResult {
         queuedReason?: string;
         error?: string;
     }>;
+}
+
+/** What {@link TasksService.reassignRecurrence} changed: who ran the schedule, and who runs it now. */
+export interface RecurrenceReassignment {
+    changed: boolean;
+    previousAgentIds: string[];
+    agentName: string;
 }
 
 export type RunBatchItemResult =
@@ -1710,6 +1720,163 @@ export class TasksService {
             await this.updateTaskRow(id, patch);
         }
         return this.getOne(userId, id, ownershipScope);
+    }
+
+    /**
+     * AW-10 FR-20: copy a recurring template. The copy is paused, has no history and keeps the
+     * people and Agents assigned to the original.
+     */
+    async duplicateRecurrence(
+        userId: string,
+        id: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<Task> {
+        const template = await this.getRecurringTemplate(userId, id, ownershipScope);
+        const assigned = await this.assignees.findByTaskId(template.id);
+        const nextNumber = await this.counter.nextSlug(template.userId);
+        const draft: Partial<Task> = {
+            ...cloneRecurringTaskAsCopy(template, { createdById: userId, now: new Date() }),
+            slug: `T-${nextNumber}`,
+        };
+        const copy = await this.withTaskEvent(
+            async (manager) => {
+                const row = await this.tasks.create(draft, ...managerArg(manager));
+                for (const { assigneeType, assigneeId } of assigned) {
+                    await this.assignees.add(
+                        row.id,
+                        assigneeType,
+                        assigneeId,
+                        ...managerArg(manager),
+                    );
+                }
+                return row;
+            },
+            (publisher, manager, row) => publisher.created(manager, 'task', row.id, 'task.created'),
+        );
+        await this.copyExtraTeams(userId, template.id, copy.id);
+        return copy;
+    }
+
+    /** The first Team of a Task is on its row, which the copy already has; the others are not. */
+    private async copyExtraTeams(userId: string, fromId: string, toId: string): Promise<void> {
+        const state = await this.visibility?.getState('task', fromId);
+        const teamIds = state?.teamIds ?? [];
+        if (teamIds.length <= 1) return;
+        try {
+            await this.visibility?.setTeams('task', toId, teamIds, userId);
+        } catch (err) {
+            this.logger.warn(`Task ${toId}: its remaining Teams could not be attached: ${err}`);
+        }
+    }
+
+    /**
+     * AW-10 FR-21: from now on `agentId` runs this template, in place of every Agent it had. The
+     * instructions, the cadence, the options and the next fire stay as they are.
+     */
+    async reassignRecurrence(
+        userId: string,
+        id: string,
+        agentId: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<RecurrenceReassignment> {
+        const template = await this.getRecurringTemplate(userId, id, ownershipScope);
+        const agent = await this.agents?.findByIdAndUser(
+            agentId,
+            userId,
+            ownershipRelationScopeOf(template),
+        );
+        if (!agent) throw new NotFoundException('Agent not found.');
+        if (agent.status === AgentStatus.ARCHIVED) {
+            throw new ConflictException({
+                code: AGENT_ARCHIVED,
+                message: 'This agent is archived. Pick another one, or unarchive it first.',
+            });
+        }
+
+        const rows = await this.assignees.findAgentAssignees(id);
+        const boundAgentIds = template.agentId ? [template.agentId] : [];
+        const assignedAgentIds = rows.map((row) => row.assigneeId);
+        const previousAgentIds = assignedAgentIds.length > 0 ? assignedAgentIds : boundAgentIds;
+        const isOnlyAgent = previousAgentIds.length === 1 && previousAgentIds[0] === agentId;
+        if (isOnlyAgent) return { changed: false, previousAgentIds, agentName: agent.name };
+
+        await this.replaceAgentAssignees(template, rows, agentId);
+        return { changed: true, previousAgentIds, agentName: agent.name };
+    }
+
+    private async replaceAgentAssignees(
+        template: Task,
+        rows: TaskAssignee[],
+        agentId: string,
+    ): Promise<void> {
+        const taskId = template.id;
+        const removed = rows.filter((row) => row.assigneeId !== agentId);
+        const isNew = removed.length === rows.length;
+        const movesBinding = Boolean(template.agentId) && !(await this.isInTaskTree(template));
+        const patch: Partial<Task> = movesBinding ? { agentId } : {};
+        const child = { changedFields: ['assignees'] };
+
+        await this.withTaskEvent(
+            async (manager) => {
+                // Added first: without a transaction, a failure in between leaves one Agent too
+                // many instead of a schedule nobody runs.
+                if (isNew) {
+                    await this.assignees.add(taskId, 'agent', agentId, ...managerArg(manager));
+                }
+                for (const row of removed) {
+                    await this.assignees.removeForTask(taskId, row.id, ...managerArg(manager));
+                }
+                if (movesBinding) {
+                    await this.tasks.updateById(taskId, patch, ...managerArg(manager));
+                }
+            },
+            async (publisher, manager) => {
+                if (isNew) {
+                    const added = { taskId, type: 'agent', id: agentId };
+                    await publisher.child(
+                        manager,
+                        'task',
+                        taskId,
+                        'task.assignee.added',
+                        added,
+                        child,
+                    );
+                }
+                for (const row of removed) {
+                    const gone = { taskId, type: 'agent', id: row.assigneeId, deleted: true };
+                    await publisher.child(
+                        manager,
+                        'task',
+                        taskId,
+                        'task.assignee.removed',
+                        gone,
+                        child,
+                    );
+                }
+                if (movesBinding) {
+                    await publisher.changed(
+                        manager,
+                        'task',
+                        taskId,
+                        'task.updated',
+                        await describeTaskPatchIn(manager, taskId, patch, template),
+                    );
+                }
+            },
+        );
+    }
+
+    /**
+     * A sub-task and its parent must name the same owning Agent (see `update`), so the `agentId` of
+     * a Task inside a tree is left alone. Its assignee still decides who runs it.
+     */
+    private async isInTaskTree(task: Task): Promise<boolean> {
+        if (task.parentTaskId) return true;
+        const { total } = await this.tasks.findByUserIdFiltered(task.userId, {
+            parentTaskId: task.id,
+            limit: 1,
+        });
+        return total > 0;
     }
 
     /**
