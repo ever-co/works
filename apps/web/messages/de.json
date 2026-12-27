@@ -1348,7 +1348,7 @@
                     "openAgent": "Agent öffnen",
                     "pendingOne": "Beantworten Sie dies, und {agent} macht dort weiter, wo er aufgehört hat.",
                     "pendingOneUnnamed": "Beantworten Sie dies, und der Agent macht dort weiter, wo er aufgehört hat.",
-                    "archivedNote": "Diese Entscheidung wurde archiviert. Verschieben Sie sie über den Tab Archiviert zurück nach Aktiv, um sie zu beantworten.",
+                    "archivedNote": "Diese Entscheidung wurde archiviert. Stellen Sie sie wieder her, um sie zu beantworten.",
                     "keyboardHint": "Drücken Sie j oder k, um zwischen Entscheidungen zu wechseln."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Zuletzt bekannt: {count} offen."
                 },
                 "loadMore": "{count} weitere laden",
-                "loadMoreError": "Weitere Entscheidungen konnten nicht geladen werden."
+                "loadMoreError": "Weitere Entscheidungen konnten nicht geladen werden.",
+                "archive": {
+                    "archive": "Archivieren",
+                    "restore": "Wiederherstellen",
+                    "hint": "Legt diese Entscheidung ohne Antwort beiseite. Nichts wird neu gestartet und nichts genehmigt.",
+                    "archived": "Entscheidung ohne Antwort archiviert. Sie können sie unter „Archiviert“ wiederherstellen.",
+                    "restored": "Entscheidung wiederhergestellt.",
+                    "archiveFailed": "Die Entscheidung wurde nicht archiviert. Versuchen Sie es erneut.",
+                    "restoreFailed": "Die Entscheidung wurde nicht wiederhergestellt. Versuchen Sie es erneut.",
+                    "sourceGone": "Automatisch archiviert, die zugehörige Arbeit gibt es nicht mehr.",
+                    "cancel": "Abbrechen",
+                    "all": "Alle archivieren",
+                    "allTitle": "Alle Entscheidungen archivieren?",
+                    "allTitleCount": "{count, plural, one {# Entscheidung archivieren?} other {# Entscheidungen archivieren?}}",
+                    "allTitleCapped": "{count} von {total} Entscheidungen archivieren?",
+                    "allBody": "Sie werden ohne Antwort geschlossen. Nichts wird neu gestartet und nichts genehmigt. Unter „Archiviert“ können Sie jede davon wiederherstellen.",
+                    "allCounting": "Offene Entscheidungen werden gezählt…",
+                    "allCountFailed": "Die offenen Entscheidungen konnten nicht gezählt werden, deshalb wurde nichts archiviert.",
+                    "allNothing": "Es gibt keine offenen Entscheidungen mehr zu archivieren.",
+                    "allCapped": "Archiviert werden die {count} ältesten. Wiederholen Sie den Schritt für die übrigen.",
+                    "allFiltered": "Archiviert werden nur die Entscheidungen, die Ihren Filtern entsprechen.",
+                    "allConfirm": "{count} archivieren",
+                    "allArchived": "{count, plural, one {# Entscheidung archiviert.} other {# Entscheidungen archiviert.}}",
+                    "allSkipped": "{count, plural, one {# war nicht mehr offen und blieb unverändert.} other {# waren nicht mehr offen und blieben unverändert.}}",
+                    "allFailed": "Die Entscheidungen wurden nicht archiviert. Versuchen Sie es erneut."
+                }
             },
             "sessionSource": {
                 "badge": "Aus einer Sitzung",

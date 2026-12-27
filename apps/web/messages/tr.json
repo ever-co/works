@@ -1348,7 +1348,7 @@
                     "openAgent": "Ajanı aç",
                     "pendingOne": "Bunu yanıtladığınızda {agent} kaldığı yerden devam eder.",
                     "pendingOneUnnamed": "Bunu yanıtladığınızda ajan kaldığı yerden devam eder.",
-                    "archivedNote": "Bu karar arşivlendi. Yanıtlamak için Arşivlenen sekmesinden Etkin’e geri taşıyın.",
+                    "archivedNote": "Bu karar arşivlendi. Yanıtlamak için geri yükleyin.",
                     "keyboardHint": "Kararlar arasında geçiş yapmak için j veya k tuşuna basın."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Bilinen son durum: {count} açık."
                 },
                 "loadMore": "{count} tane daha yükle",
-                "loadMoreError": "Daha fazla karar yüklenemedi."
+                "loadMoreError": "Daha fazla karar yüklenemedi.",
+                "archive": {
+                    "archive": "Arşivle",
+                    "restore": "Geri yükle",
+                    "hint": "Bu kararı yanıtlamadan bir kenara koyar. Hiçbir şey yeniden başlamaz ve hiçbir şey onaylanmaz.",
+                    "archived": "Karar yanıtlanmadan arşivlendi. Arşivlenen sekmesinden geri yükleyebilirsiniz.",
+                    "restored": "Karar geri yüklendi.",
+                    "archiveFailed": "Karar arşivlenmedi. Tekrar deneyin.",
+                    "restoreFailed": "Karar geri yüklenmedi. Tekrar deneyin.",
+                    "sourceGone": "Otomatik olarak arşivlendi, ait olduğu iş artık yok.",
+                    "cancel": "İptal",
+                    "all": "Tümünü arşivle",
+                    "allTitle": "Tüm kararlar arşivlensin mi?",
+                    "allTitleCount": "{count, plural, one {# karar arşivlensin mi?} other {# karar arşivlensin mi?}}",
+                    "allTitleCapped": "{total} karardan {count} tanesi arşivlensin mi?",
+                    "allBody": "Yanıtlanmadan kapanırlar. Hiçbir şey yeniden başlamaz ve hiçbir şey onaylanmaz. Her birini Arşivlenen sekmesinden geri yükleyebilirsiniz.",
+                    "allCounting": "Açık kararlar sayılıyor…",
+                    "allCountFailed": "Açık kararlar sayılamadı, bu yüzden hiçbir şey arşivlenmedi.",
+                    "allNothing": "Arşivlenecek açık karar kalmadı.",
+                    "allCapped": "En eski {count} karar arşivlenir. Kalanlar için tekrarlayın.",
+                    "allFiltered": "Yalnızca filtrelerinizle eşleşen kararlar arşivlenir.",
+                    "allConfirm": "{count} kararı arşivle",
+                    "allArchived": "{count, plural, one {# karar arşivlendi.} other {# karar arşivlendi.}}",
+                    "allSkipped": "{count, plural, one {# karar artık açık değildi ve olduğu gibi kaldı.} other {# karar artık açık değildi ve olduğu gibi kaldı.}}",
+                    "allFailed": "Kararlar arşivlenmedi. Tekrar deneyin."
+                }
             },
             "sessionSource": {
                 "badge": "Bir oturumdan",

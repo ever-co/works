@@ -1348,7 +1348,7 @@
                     "openAgent": "エージェントを開く",
                     "pendingOne": "回答すると、{agent} が止まったところから再開します。",
                     "pendingOneUnnamed": "回答すると、エージェントが止まったところから再開します。",
-                    "archivedNote": "この判断はアーカイブされています。回答するには、「アーカイブ済み」タブからアクティブに戻してください。",
+                    "archivedNote": "この判断はアーカイブされています。回答するには復元してください。",
                     "keyboardHint": "j または k キーで判断を切り替えられます。"
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "最後に確認した時点: 未対応 {count} 件。"
                 },
                 "loadMore": "さらに {count} 件読み込む",
-                "loadMoreError": "続きの判断を読み込めませんでした。"
+                "loadMoreError": "続きの判断を読み込めませんでした。",
+                "archive": {
+                    "archive": "アーカイブ",
+                    "restore": "復元",
+                    "hint": "この判断を未回答のまま脇に置きます。何も再開されず、何も承認されません。",
+                    "archived": "判断を未回答のままアーカイブしました。「アーカイブ済み」タブから復元できます。",
+                    "restored": "判断を復元しました。",
+                    "archiveFailed": "判断をアーカイブできませんでした。もう一度お試しください。",
+                    "restoreFailed": "判断を復元できませんでした。もう一度お試しください。",
+                    "sourceGone": "元の作業がなくなったため、自動的にアーカイブされました。",
+                    "cancel": "キャンセル",
+                    "all": "すべてアーカイブ",
+                    "allTitle": "すべての判断をアーカイブしますか？",
+                    "allTitleCount": "{count, plural, other {# 件の判断をアーカイブしますか？}}",
+                    "allTitleCapped": "{total} 件中 {count} 件の判断をアーカイブしますか？",
+                    "allBody": "未回答のまま閉じられます。何も再開されず、何も承認されません。どの判断も「アーカイブ済み」タブから復元できます。",
+                    "allCounting": "未対応の判断を数えています…",
+                    "allCountFailed": "未対応の判断を数えられなかったため、何もアーカイブしていません。",
+                    "allNothing": "アーカイブする未対応の判断はもうありません。",
+                    "allCapped": "古い順に {count} 件をアーカイブします。残りはもう一度実行してください。",
+                    "allFiltered": "フィルターに一致する判断だけをアーカイブします。",
+                    "allConfirm": "{count} 件をアーカイブ",
+                    "allArchived": "{count, plural, other {# 件の判断をアーカイブしました。}}",
+                    "allSkipped": "{count, plural, other {# 件はすでに未対応ではなかったため、そのままです。}}",
+                    "allFailed": "判断をアーカイブできませんでした。もう一度お試しください。"
+                }
             },
             "sessionSource": {
                 "badge": "セッションから",

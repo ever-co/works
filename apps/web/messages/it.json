@@ -1348,7 +1348,7 @@
                     "openAgent": "Apri l'Agente",
                     "pendingOne": "Rispondi e {agent} riprende da dove si è fermato.",
                     "pendingOneUnnamed": "Rispondi e l'agente riprende da dove si è fermato.",
-                    "archivedNote": "Questa decisione è stata archiviata. Riportala in Attivi dalla scheda Archiviate per rispondere.",
+                    "archivedNote": "Questa decisione è stata archiviata. Ripristinala per rispondere.",
                     "keyboardHint": "Premi j o k per spostarti tra le decisioni."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Aperte all'ultimo controllo: {count}."
                 },
                 "loadMore": "Carica altri {count}",
-                "loadMoreError": "Impossibile caricare altre decisioni."
+                "loadMoreError": "Impossibile caricare altre decisioni.",
+                "archive": {
+                    "archive": "Archivia",
+                    "restore": "Ripristina",
+                    "hint": "Mette da parte questa decisione senza risposta. Nulla riparte e nulla viene approvato.",
+                    "archived": "Decisione archiviata senza risposta. Puoi ripristinarla dalla scheda Archiviate.",
+                    "restored": "Decisione ripristinata.",
+                    "archiveFailed": "La decisione non è stata archiviata. Riprova.",
+                    "restoreFailed": "La decisione non è stata ripristinata. Riprova.",
+                    "sourceGone": "Archiviata automaticamente: il lavoro a cui apparteneva non esiste più.",
+                    "cancel": "Annulla",
+                    "all": "Archivia tutte",
+                    "allTitle": "Archiviare tutte le decisioni?",
+                    "allTitleCount": "{count, plural, one {Archiviare # decisione?} other {Archiviare # decisioni?}}",
+                    "allTitleCapped": "Archiviare {count} decisioni su {total}?",
+                    "allBody": "Si chiudono senza risposta. Nulla riparte e nulla viene approvato. Puoi ripristinarle una per una dalla scheda Archiviate.",
+                    "allCounting": "Conteggio delle decisioni aperte…",
+                    "allCountFailed": "Impossibile contare le decisioni aperte, quindi non è stato archiviato nulla.",
+                    "allNothing": "Non ci sono più decisioni aperte da archiviare.",
+                    "allCapped": "Vengono archiviate le {count} più vecchie. Ripeti per le altre.",
+                    "allFiltered": "Vengono archiviate solo le decisioni che corrispondono ai tuoi filtri.",
+                    "allConfirm": "Archivia {count}",
+                    "allArchived": "{count, plural, one {# decisione archiviata.} other {# decisioni archiviate.}}",
+                    "allSkipped": "{count, plural, one {# non era più aperta ed è rimasta com'era.} other {# non erano più aperte e sono rimaste com'erano.}}",
+                    "allFailed": "Le decisioni non sono state archiviate. Riprova."
+                }
             },
             "sessionSource": {
                 "badge": "Da una sessione",

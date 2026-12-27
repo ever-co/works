@@ -1348,7 +1348,7 @@
                     "openAgent": "Abrir agente",
                     "pendingOne": "Responda e {agent} retoma o trabalho de onde parou.",
                     "pendingOneUnnamed": "Responda e o agente retoma o trabalho de onde parou.",
-                    "archivedNote": "Esta decisão foi arquivada. Mova-a de volta para Ativas na aba Arquivadas para respondê-la.",
+                    "archivedNote": "Esta decisão foi arquivada. Restaure-a para respondê-la.",
                     "keyboardHint": "Pressione j ou k para navegar entre as decisões."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Último valor conhecido: {count} em aberto."
                 },
                 "loadMore": "Carregar mais {count}",
-                "loadMoreError": "Não foi possível carregar mais decisões."
+                "loadMoreError": "Não foi possível carregar mais decisões.",
+                "archive": {
+                    "archive": "Arquivar",
+                    "restore": "Restaurar",
+                    "hint": "Deixa esta decisão de lado sem resposta. Nada é reiniciado e nada é aprovado.",
+                    "archived": "Decisão arquivada sem resposta. Você pode restaurá-la na aba Arquivadas.",
+                    "restored": "Decisão restaurada.",
+                    "archiveFailed": "A decisão não foi arquivada. Tente novamente.",
+                    "restoreFailed": "A decisão não foi restaurada. Tente novamente.",
+                    "sourceGone": "Arquivada automaticamente: o trabalho ao qual pertencia não existe mais.",
+                    "cancel": "Cancelar",
+                    "all": "Arquivar todas",
+                    "allTitle": "Arquivar todas as decisões?",
+                    "allTitleCount": "{count, plural, one {Arquivar # decisão?} other {Arquivar # decisões?}}",
+                    "allTitleCapped": "Arquivar {count} de {total} decisões?",
+                    "allBody": "Elas são fechadas sem resposta. Nada é reiniciado e nada é aprovado. Você pode restaurar qualquer uma na aba Arquivadas.",
+                    "allCounting": "Contando as decisões em aberto…",
+                    "allCountFailed": "Não foi possível contar as decisões em aberto, então nada foi arquivado.",
+                    "allNothing": "Não restam decisões em aberto para arquivar.",
+                    "allCapped": "As {count} mais antigas são arquivadas. Repita para as demais.",
+                    "allFiltered": "Somente as decisões que correspondem aos seus filtros são arquivadas.",
+                    "allConfirm": "Arquivar {count}",
+                    "allArchived": "{count, plural, one {# decisão arquivada.} other {# decisões arquivadas.}}",
+                    "allSkipped": "{count, plural, one {# não estava mais em aberto e ficou como estava.} other {# não estavam mais em aberto e ficaram como estavam.}}",
+                    "allFailed": "As decisões não foram arquivadas. Tente novamente."
+                }
             },
             "sessionSource": {
                 "badge": "De uma sessão",

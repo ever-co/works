@@ -1562,7 +1562,7 @@
                     "openAgent": "Open Agent",
                     "pendingOne": "Answer this and {agent} picks this up where it stopped.",
                     "pendingOneUnnamed": "Answer this and the agent picks this up where it stopped.",
-                    "archivedNote": "This decision was archived. Move it back to Active from the Archived tab to answer it.",
+                    "archivedNote": "This decision was archived. Restore it to answer it.",
                     "keyboardHint": "Press j or k to move between decisions."
                 },
                 "resolution": {
@@ -1595,7 +1595,32 @@
                     "lastKnown": "Last known: {count} open."
                 },
                 "loadMore": "Load {count} more",
-                "loadMoreError": "Could not load more decisions."
+                "loadMoreError": "Could not load more decisions.",
+                "archive": {
+                    "archive": "Archive",
+                    "restore": "Restore",
+                    "hint": "Puts this decision aside without an answer. Nothing restarts and nothing is approved.",
+                    "archived": "Decision archived without an answer. You can restore it from Archived.",
+                    "restored": "Decision restored.",
+                    "archiveFailed": "The decision was not archived. Try again.",
+                    "restoreFailed": "The decision was not restored. Try again.",
+                    "sourceGone": "Archived automatically, the work it belonged to is gone.",
+                    "cancel": "Cancel",
+                    "all": "Archive all",
+                    "allTitle": "Archive all decisions?",
+                    "allTitleCount": "{count, plural, one {Archive # decision?} other {Archive # decisions?}}",
+                    "allTitleCapped": "Archive {count} of {total} decisions?",
+                    "allBody": "They close without an answer. Nothing restarts and nothing is approved. You can restore any of them from Archived.",
+                    "allCounting": "Counting the open decisions…",
+                    "allCountFailed": "The open decisions could not be counted, so nothing was archived.",
+                    "allNothing": "No open decisions are left to archive.",
+                    "allCapped": "This archives the {count} oldest ones. Run it again for the rest.",
+                    "allFiltered": "Only the decisions that match your filters are archived.",
+                    "allConfirm": "Archive {count}",
+                    "allArchived": "{count, plural, one {# decision archived.} other {# decisions archived.}}",
+                    "allSkipped": "{count, plural, one {# was no longer open and stayed as it is.} other {# were no longer open and stayed as they are.}}",
+                    "allFailed": "The decisions were not archived. Try again."
+                }
             },
             "sessionSource": {
                 "badge": "From a session",

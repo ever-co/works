@@ -1348,7 +1348,7 @@
                     "openAgent": "Mở Agent",
                     "pendingOne": "Trả lời câu này và {agent} sẽ tiếp tục từ chỗ đã dừng.",
                     "pendingOneUnnamed": "Trả lời câu này và Agent sẽ tiếp tục từ chỗ đã dừng.",
-                    "archivedNote": "Quyết định này đã được lưu trữ. Chuyển nó về Hiện hành từ tab Đã lưu trữ để trả lời.",
+                    "archivedNote": "Quyết định này đã được lưu trữ. Khôi phục để trả lời.",
                     "keyboardHint": "Nhấn j hoặc k để di chuyển giữa các quyết định."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Lần gần nhất: {count} đang mở."
                 },
                 "loadMore": "Tải thêm {count}",
-                "loadMoreError": "Không thể tải thêm quyết định."
+                "loadMoreError": "Không thể tải thêm quyết định.",
+                "archive": {
+                    "archive": "Lưu trữ",
+                    "restore": "Khôi phục",
+                    "hint": "Gác quyết định này sang một bên mà không trả lời. Không có gì khởi động lại và không có gì được phê duyệt.",
+                    "archived": "Đã lưu trữ quyết định mà không trả lời. Bạn có thể khôi phục từ tab Đã lưu trữ.",
+                    "restored": "Đã khôi phục quyết định.",
+                    "archiveFailed": "Quyết định chưa được lưu trữ. Hãy thử lại.",
+                    "restoreFailed": "Quyết định chưa được khôi phục. Hãy thử lại.",
+                    "sourceGone": "Đã tự động lưu trữ vì công việc liên quan không còn nữa.",
+                    "cancel": "Hủy",
+                    "all": "Lưu trữ tất cả",
+                    "allTitle": "Lưu trữ tất cả quyết định?",
+                    "allTitleCount": "{count, plural, other {Lưu trữ # quyết định?}}",
+                    "allTitleCapped": "Lưu trữ {count} trong số {total} quyết định?",
+                    "allBody": "Các quyết định đóng lại mà không có câu trả lời. Không có gì khởi động lại và không có gì được phê duyệt. Bạn có thể khôi phục bất kỳ quyết định nào từ tab Đã lưu trữ.",
+                    "allCounting": "Đang đếm các quyết định đang mở…",
+                    "allCountFailed": "Không thể đếm các quyết định đang mở nên chưa lưu trữ gì.",
+                    "allNothing": "Không còn quyết định đang mở nào để lưu trữ.",
+                    "allCapped": "Thao tác này lưu trữ {count} quyết định cũ nhất. Hãy lặp lại cho phần còn lại.",
+                    "allFiltered": "Chỉ lưu trữ các quyết định khớp với bộ lọc của bạn.",
+                    "allConfirm": "Lưu trữ {count}",
+                    "allArchived": "{count, plural, other {Đã lưu trữ # quyết định.}}",
+                    "allSkipped": "{count, plural, other {# quyết định không còn mở nên được giữ nguyên.}}",
+                    "allFailed": "Các quyết định chưa được lưu trữ. Hãy thử lại."
+                }
             },
             "sessionSource": {
                 "badge": "Từ một phiên",

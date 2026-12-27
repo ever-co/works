@@ -1348,7 +1348,7 @@
                     "openAgent": "Agent openen",
                     "pendingOne": "Beantwoord dit, dan gaat {agent} verder waar het werk stopte.",
                     "pendingOneUnnamed": "Beantwoord dit, dan gaat de agent verder waar het werk stopte.",
-                    "archivedNote": "Deze beslissing is gearchiveerd. Zet haar via het tabblad Gearchiveerd terug naar Actief om haar te beantwoorden.",
+                    "archivedNote": "Deze beslissing is gearchiveerd. Herstel haar om haar te beantwoorden.",
                     "keyboardHint": "Druk op j of k om tussen beslissingen te wisselen."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Laatst bekend: {count} openstaand."
                 },
                 "loadMore": "Nog {count} laden",
-                "loadMoreError": "Kon geen extra beslissingen laden."
+                "loadMoreError": "Kon geen extra beslissingen laden.",
+                "archive": {
+                    "archive": "Archiveren",
+                    "restore": "Herstellen",
+                    "hint": "Legt deze beslissing opzij zonder antwoord. Er wordt niets herstart en niets goedgekeurd.",
+                    "archived": "Beslissing zonder antwoord gearchiveerd. Je kunt haar herstellen via het tabblad Gearchiveerd.",
+                    "restored": "Beslissing hersteld.",
+                    "archiveFailed": "De beslissing is niet gearchiveerd. Probeer het opnieuw.",
+                    "restoreFailed": "De beslissing is niet hersteld. Probeer het opnieuw.",
+                    "sourceGone": "Automatisch gearchiveerd, het werk waar deze bij hoorde bestaat niet meer.",
+                    "cancel": "Annuleren",
+                    "all": "Alles archiveren",
+                    "allTitle": "Alle beslissingen archiveren?",
+                    "allTitleCount": "{count, plural, one {# beslissing archiveren?} other {# beslissingen archiveren?}}",
+                    "allTitleCapped": "{count} van de {total} beslissingen archiveren?",
+                    "allBody": "Ze worden zonder antwoord gesloten. Er wordt niets herstart en niets goedgekeurd. Je kunt elke beslissing herstellen via het tabblad Gearchiveerd.",
+                    "allCounting": "Openstaande beslissingen tellen…",
+                    "allCountFailed": "De openstaande beslissingen konden niet worden geteld, dus er is niets gearchiveerd.",
+                    "allNothing": "Er zijn geen openstaande beslissingen meer om te archiveren.",
+                    "allCapped": "Dit archiveert de {count} oudste. Doe het nog een keer voor de rest.",
+                    "allFiltered": "Alleen de beslissingen die bij je filters passen worden gearchiveerd.",
+                    "allConfirm": "{count} archiveren",
+                    "allArchived": "{count, plural, one {# beslissing gearchiveerd.} other {# beslissingen gearchiveerd.}}",
+                    "allSkipped": "{count, plural, one {# stond niet meer open en bleef zoals hij was.} other {# stonden niet meer open en bleven zoals ze waren.}}",
+                    "allFailed": "De beslissingen zijn niet gearchiveerd. Probeer het opnieuw."
+                }
             },
             "sessionSource": {
                 "badge": "Uit een sessie",
