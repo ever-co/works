@@ -21,7 +21,12 @@ import { METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { plainToInstance } from 'class-transformer';
 import { validate, type ValidationError } from 'class-validator';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
-import { ListRunsQueryDto, RunCalendarQueryDto, RunStatsQueryDto } from './dto/run-ledger.dto';
+import {
+    ListRunsQueryDto,
+    OpenRunsQueryDto,
+    RunCalendarQueryDto,
+    RunStatsQueryDto,
+} from './dto/run-ledger.dto';
 import { RunsController } from './runs.controller';
 
 const AUTH = { userId: 'user-1' } as AuthenticatedUser;
@@ -39,13 +44,19 @@ async function validateDto<T extends object>(
 }
 
 describe('RunsController', () => {
-    let ledger: { listRuns: jest.Mock; getStats: jest.Mock; getCalendar: jest.Mock };
+    let ledger: {
+        listRuns: jest.Mock;
+        listOpenRuns: jest.Mock;
+        getStats: jest.Mock;
+        getCalendar: jest.Mock;
+    };
     let receipts: { getReceipt: jest.Mock };
     let controller: RunsController;
 
     beforeEach(() => {
         ledger = {
             listRuns: jest.fn().mockResolvedValue({ rows: [] }),
+            listOpenRuns: jest.fn().mockResolvedValue({ rows: [], total: 0, limit: 50 }),
             getStats: jest.fn().mockResolvedValue({ total: 0 }),
             getCalendar: jest.fn().mockResolvedValue({ days: [] }),
         };
@@ -81,12 +92,13 @@ describe('RunsController', () => {
             }
         });
 
-        it('declares the literal stats and calendar segments before the :runId route', () => {
+        it('declares the literal stats, calendar and open segments before the :runId route', () => {
             const order = handlers.map(path);
             const receiptIndex = order.indexOf(':runId/receipt');
             expect(receiptIndex).toBeGreaterThan(-1);
             expect(order.indexOf('stats')).toBeLessThan(receiptIndex);
             expect(order.indexOf('calendar')).toBeLessThan(receiptIndex);
+            expect(order.indexOf('open')).toBeLessThan(receiptIndex);
         });
     });
 
@@ -138,10 +150,36 @@ describe('RunsController', () => {
             );
         });
 
+        it('keys the runs going on now on the authenticated user and the request scope', async () => {
+            await controller.open(AUTH, { missionId: AGENT, limit: 20 });
+
+            expect(ledger.listOpenRuns).toHaveBeenCalledWith(
+                'user-1',
+                { filters: expect.objectContaining({ missionId: AGENT }), limit: 20 },
+                SCOPE,
+            );
+        });
+
         it('rejects any attempt to name a user, Organization or tenant in the query', async () => {
             for (const field of ['userId', 'organizationId', 'tenantId', 'ownerId']) {
                 const { properties } = await validateDto(ListRunsQueryDto, { [field]: AGENT });
                 expect(properties).toContain(field);
+            }
+        });
+    });
+
+    describe('OpenRunsQueryDto', () => {
+        it('takes the Mission and a limit, and refuses a window or a status', async () => {
+            const ok = await validateDto(OpenRunsQueryDto, { missionId: AGENT, limit: '20' });
+            expect(ok.properties).toEqual([]);
+            expect(ok.instance.limit).toBe(20);
+            for (const refused of [
+                { status: 'failed' },
+                { date: '2026-09-08' },
+                { limit: '500' },
+            ]) {
+                const { properties } = await validateDto(OpenRunsQueryDto, refused);
+                expect(properties).toEqual(Object.keys(refused));
             }
         });
     });
