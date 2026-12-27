@@ -82,6 +82,8 @@ describe('KnowledgeBaseJobsService', () => {
         ['workId', [undefined, MODELS, 'attempt-1']],
         ['newModel', ['work-coffee', undefined, 'attempt-1']],
         ['newModel', ['work-coffee', { ...MODELS, newModel: '' }, 'attempt-1']],
+        ['newDims', ['work-coffee', { ...MODELS, newDims: undefined }, 'attempt-1']],
+        ['newDims', ['work-coffee', { ...MODELS, newDims: 0 }, 'attempt-1']],
         ['callId', ['work-coffee', MODELS, undefined]],
     ])('refuses to embed anew without its %s: %p', async (name, args) => {
         const [workId, models, callId] = args as [string, typeof MODELS, string];

@@ -48,6 +48,7 @@ export class KnowledgeBaseJobsService implements KnowledgeBaseJobs {
     ): Promise<BackgroundCallState<KbReembedResult>> {
         requireId(workId, 'workId');
         requireId(models?.newModel, 'newModel');
+        requireSize(models.newDims, 'newDims');
         requireId(callId, 'callId');
         const { previousModel, newModel, newDims } = models;
 
@@ -63,4 +64,10 @@ export class KnowledgeBaseJobsService implements KnowledgeBaseJobs {
 function requireId(value: unknown, name: string): void {
     const isNamed = typeof value === 'string' && value.length > 0;
     if (!isNamed) throw new BadRequestException(`Missing ${name}`);
+}
+
+/** The size is stored after the embedding is paid for, so a missing one is refused before. */
+function requireSize(value: unknown, name: string): void {
+    const isSize = Number.isInteger(value) && Number(value) > 0;
+    if (!isSize) throw new BadRequestException(`Missing ${name}`);
 }
