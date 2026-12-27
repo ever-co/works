@@ -310,8 +310,9 @@ with our own `tar` 8. Two overrides move the copies nobody calls any more: `paco
 `unzip.Parse({ forceStream: true })`, in its streaming reader, and that reads the same files on 0.12.5.
 
 Forcing 0.12 alone broke the web production build (#3615, reverted the same day): `unzipper` 0.12 requires
-`@aws-sdk/client-s3` inside `Open.s3_v3`, which nothing here calls, and a bundler that cannot find that SDK stops. So each
-bundler that sees `exceljs` leaves the module out, and **a new one has to do the same**:
+`@aws-sdk/client-s3` inside `Open.s3_v3`, which nothing here calls. A bundler that cannot find that SDK stops, and one that
+finds it (the storage plugins bring it into a full checkout) takes all of it in. So each bundler that sees `exceljs` leaves
+the module out, and **a new one has to do the same**:
 
 - Next: `serverExternalPackages: ['exceljs']` in `apps/web/next.config.ts`. The browser bundle takes the prebuilt file of
   `exceljs`, which has no `unzipper` in it.
