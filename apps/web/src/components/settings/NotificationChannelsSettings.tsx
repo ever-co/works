@@ -68,6 +68,14 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         });
     }
 
+    function clearTestResult(id: string) {
+        setTestResults((prev) => {
+            const next = { ...prev };
+            delete next[id];
+            return next;
+        });
+    }
+
     function changeChannel(id: string, patch: Partial<NotificationChannel>) {
         setChannels((prev) =>
             prev.map((c) => {
@@ -100,11 +108,19 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
         });
     }
 
+    function pauseFailedText(isPaused: boolean): string {
+        if (isPaused) return t('errors.resumeFailed');
+        return t('errors.pauseFailed');
+    }
+
+    /** Pauses the channel or resumes it. Answers with what went wrong, if anything. */
     async function savePause(channel: NotificationChannel): Promise<string | null> {
-        const disabled = !channel.disabledAt;
-        const failedText = disabled ? t('errors.pauseFailed') : t('errors.resumeFailed');
+        const isPaused = Boolean(channel.disabledAt);
+        const failedText = pauseFailedText(isPaused);
         try {
-            const result = await updateNotificationChannel(channel.id, { disabled });
+            const result = await updateNotificationChannel(channel.id, {
+                disabled: !isPaused,
+            });
             if (!result.success || !result.channel) return result.error || failedText;
             changeChannel(channel.id, result.channel);
             return null;
@@ -136,11 +152,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
             const result = await deleteNotificationChannel(id);
             if (result.success) {
                 setChannels((prev) => prev.filter((c) => c.id !== id));
-                setTestResults((prev) => {
-                    const next = { ...prev };
-                    delete next[id];
-                    return next;
-                });
+                clearTestResult(id);
             } else {
                 setRowErrors((prev) => ({
                     ...prev,
@@ -297,6 +309,8 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                     onClose={() => setEditId(null)}
                     onSaved={(channel) => {
                         changeChannel(channel.id, channel);
+                        // The result belongs to the details that were just replaced.
+                        clearTestResult(channel.id);
                         setEditId(null);
                     }}
                 />
