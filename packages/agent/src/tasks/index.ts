@@ -30,6 +30,7 @@ export * from './kb-backfill-skeleton.types';
 export * from './kb-backfill-skeleton-dispatcher';
 export * from './kb-embed-document.types';
 export * from './kb-embed-document-dispatcher';
+export * from './knowledge-base-jobs.types';
 export * from './workflow-run.types';
 export * from './workflow-run-dispatcher';
 // AW-07 — embeds one memory fact through the AI facade + vector-store port.

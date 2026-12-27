@@ -1,0 +1,26 @@
+import type { KbEmbedDocumentOutcome } from './kb-embed-document.types';
+
+/**
+ * The answer to a call whose work goes on in the API after the answer. The
+ * worker asks again with the same call id until it is no longer `running`.
+ */
+export type BackgroundCallState<T> =
+    | { readonly status: 'running' }
+    | { readonly status: 'done'; readonly result: T }
+    | { readonly status: 'failed'; readonly message: string };
+
+/**
+ * The Knowledge Base work a job worker asks the API for, because only the API
+ * holds the documents and the chunks. Ids go in and an outcome comes back,
+ * never a text or a vector.
+ *
+ * `callId` names one attempt of one job run. The first ask starts the work, the
+ * next ones look how it stands, and a new attempt brings a new id.
+ */
+export interface KnowledgeBaseJobs {
+    embedDocument(
+        workId: string,
+        documentId: string,
+        callId: string,
+    ): Promise<BackgroundCallState<KbEmbedDocumentOutcome>>;
+}
