@@ -1,5 +1,7 @@
 import { TypeORMKeyvAdapter } from './typeorm-keyv.adapter';
-import { LessThan, Like } from 'typeorm';
+import { DataSource, LessThan, Like } from 'typeorm';
+import { CacheEntry } from '../entities/cache.entity';
+import { DistributedTaskLockService } from './distributed-task-lock.service';
 
 describe('TypeORMKeyvAdapter', () => {
     let repository: {
@@ -347,14 +349,60 @@ describe('TypeORMKeyvAdapter', () => {
     });
 
     describe('deleteUnscopedEntriesLike', () => {
-        it('deletes any entry whose key matches %term%', async () => {
-            const adapter = create();
-            repository.delete.mockResolvedValue({ affected: 0 });
+        describe('in a real cache table', () => {
+            let dataSource: DataSource;
+            let adapter: TypeORMKeyvAdapter;
 
-            await adapter.deleteUnscopedEntriesLike('item-source-validation');
+            const storedKeys = async () => {
+                const rows = await dataSource.getRepository(CacheEntry).find();
+                return rows.map((row) => row.key).sort();
+            };
 
-            expect(repository.delete).toHaveBeenCalledWith({
-                key: Like('%item-source-validation%'),
+            beforeEach(async () => {
+                dataSource = await new DataSource({
+                    type: 'better-sqlite3',
+                    database: ':memory:',
+                    entities: [CacheEntry],
+                    synchronize: true,
+                }).initialize();
+                adapter = new TypeORMKeyvAdapter({
+                    repository: dataSource.getRepository(CacheEntry),
+                });
+            });
+
+            afterEach(() => dataSource.destroy());
+
+            it('deletes any entry whose key matches %term%', async () => {
+                await adapter.set('work-items-w-1-u-1', [], 1000);
+                await adapter.set('work-items-w-2-u-1', [], 1000);
+
+                await adapter.deleteUnscopedEntriesLike('w-1');
+
+                await expect(storedKeys()).resolves.toEqual(['app-cache:work-items-w-2-u-1']);
+            });
+
+            it('leaves the lock of a running task alone, so no second one starts', async () => {
+                const locks = new DistributedTaskLockService(dataSource.getRepository(CacheEntry));
+                const second = jest.fn();
+
+                await locks.runExclusive('item-relations-fill:w-1', async () => {
+                    await adapter.deleteUnscopedEntriesLike('w-1');
+                    await locks.runExclusive('item-relations-fill:w-1', second);
+                });
+
+                expect(second).not.toHaveBeenCalled();
+            });
+
+            it('leaves the lock of a running comparison alone', async () => {
+                await dataSource.getRepository(CacheEntry).insert({
+                    key: 'comparison-generation-lock:w-1',
+                    value: 'token',
+                    expiresAt: Date.now() + 1000,
+                });
+
+                await adapter.deleteUnscopedEntriesLike('w-1');
+
+                await expect(storedKeys()).resolves.toEqual(['comparison-generation-lock:w-1']);
             });
         });
 

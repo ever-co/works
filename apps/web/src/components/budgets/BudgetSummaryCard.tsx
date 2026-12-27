@@ -1,6 +1,7 @@
 'use client';
 
 import { AlertOctagon } from 'lucide-react';
+import { shownShareOfCap } from '@ever-works/contracts';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatMoneyCents } from '@/lib/utils/money';
 import { useDateTimeText } from '@/components/ui/show-datetime';
@@ -28,6 +29,7 @@ export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
     const percent = summary.percentUsed ?? 0;
     const clampedPercent = Math.max(0, Math.min(100, percent));
     const overCap = hasCap && percent > 100;
+    const shownPercent = shownShareOfCap(summary.currentSpendCents, summary.capCents ?? 0, 1);
     const barTone = summary.blocked ? 'bg-danger' : percent >= 90 ? 'bg-warning' : 'bg-info';
 
     return (
@@ -77,7 +79,7 @@ export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
                     </div>
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] tabular-nums text-text-muted dark:text-text-muted-dark">
-                            {t('percentUsed', { percent: fixedText(percent, 1, locale) })}
+                            {t('percentUsed', { percent: fixedText(shownPercent, 1, locale) })}
                         </span>
                         <div className="flex items-center gap-1.5">
                             {summary.blocked && (

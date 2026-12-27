@@ -82,7 +82,7 @@ describe('DistributedTaskLockService', () => {
             expect(queryBuilder.delete).toHaveBeenCalled();
         });
 
-        it('runs the stale-lock cleanup (DELETE expiredAt < now OR createdAt < staleBefore) before INSERT', async () => {
+        it('runs the stale-lock cleanup (DELETE expiresAt < now) before INSERT', async () => {
             const fn = jest.fn().mockResolvedValue(1);
 
             await service.runExclusive('task-1', fn);
@@ -97,13 +97,9 @@ describe('DistributedTaskLockService', () => {
             expect(queryBuilder.where).toHaveBeenCalledWith('key = :key', {
                 key: 'task-lock:task-1',
             });
-            expect(queryBuilder.andWhere).toHaveBeenCalledWith(
-                '(expiresAt < :now OR createdAt < :staleBefore)',
-                expect.objectContaining({
-                    now: expect.any(Number),
-                    staleBefore: expect.any(Date),
-                }),
-            );
+            expect(queryBuilder.andWhere).toHaveBeenCalledWith('expiresAt < :now', {
+                now: expect.any(Number),
+            });
         });
 
         it('returns the value produced by fn even when fn returns undefined', async () => {

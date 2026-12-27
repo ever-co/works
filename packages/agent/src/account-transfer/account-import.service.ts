@@ -28,6 +28,7 @@ import type {
 import { containsMaskedSecrets, MASKED_SECRET_PREFIX } from './types';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import { AccountImportSkipCounter } from './account-import-skips';
+import { isImportableWorkSlug, unusableWorkSlugWarning } from './importable-work-slug';
 import type { AccountExportV2Tail } from './agents-skills-tasks-types';
 import {
     DEFAULT_TAIL_IMPORT_OPTIONS,
@@ -984,6 +985,15 @@ export class AccountImportService {
                 result.worksUpdated++;
                 return;
             }
+        }
+
+        // A renamed Work was checked above; a new one keeps the file's slug, which names its
+        // repositories.
+        const keepsFileSlug = !existing;
+        if (keepsFileSlug && !isImportableWorkSlug(slug)) {
+            result.worksSkipped++;
+            result.warnings.push(unusableWorkSlugWarning(dir.name, slug));
+            return;
         }
 
         // Create new work

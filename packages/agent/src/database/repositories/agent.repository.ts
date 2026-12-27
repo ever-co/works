@@ -228,6 +228,17 @@ export class AgentRepository {
         });
     }
 
+    /**
+     * AW-20 — the person's Agent on `lane`, in any of their workspaces,
+     * archived or not. `uq_agents_user_lane` lets a person hold one such
+     * row, and while it exists no other Agent of theirs can take the lane.
+     * Roster provisioning asks this when that index refuses a lane, to name
+     * the Agent that holds it.
+     */
+    async findLaneHolder(userId: string, lane: string): Promise<Agent | null> {
+        return this.repository.findOne({ where: { userId, lane } });
+    }
+
     async findByUserIdScoped(
         userId: string,
         filter: ListAgentsFilter = {},

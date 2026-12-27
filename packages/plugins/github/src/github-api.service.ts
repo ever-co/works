@@ -314,6 +314,16 @@ function createdRepository(data: CreatedRepositoryPayload): GitRepository {
 }
 
 /**
+ * Whether a create goes on although GitHub answered the name: the answer is a repository that was
+ * renamed or moved away from it (GitHub forwards the old name), and the caller asked to make the
+ * name itself. Every other create answers that repository, as before.
+ */
+function createsOverForwardedName(existing: GitRepository, options: CreateRepoOptions): boolean {
+	const forwarded = existing.movedFrom !== undefined;
+	return forwarded && options.createOverForwardedName === true;
+}
+
+/**
  * A repository's topics, as GitHub reported them (APW-03 T22 — the Blueprint
  * probe and website-template discovery read `ever-works-app-blueprint` off
  * these). A payload without a list leaves `topics` unreported: `[]` is GitHub
@@ -1155,7 +1165,7 @@ export class GitHubApiService {
 		let data;
 		if (options.organization) {
 			const existing = await this.getRepository(options.organization, options.name, token, baseUrl);
-			if (existing) return existing;
+			if (existing && !createsOverForwardedName(existing, options)) return existing;
 
 			const res = await octokit.rest.repos.createInOrg({
 				org: options.organization,
@@ -1167,7 +1177,7 @@ export class GitHubApiService {
 		} else {
 			const { data: user } = await octokit.rest.users.getAuthenticated();
 			const existing = await this.getRepository(user.login, options.name, token, baseUrl);
-			if (existing) return existing;
+			if (existing && !createsOverForwardedName(existing, options)) return existing;
 
 			const res = await octokit.rest.repos.createForAuthenticatedUser({
 				name: options.name,
@@ -1728,7 +1738,7 @@ export class GitHubApiService {
 		const targetOwner = options.organization || (await this.getUser(token, baseUrl)).login;
 
 		const existing = await this.getRepository(targetOwner, options.name, token, baseUrl);
-		if (existing) return existing;
+		if (existing && !createsOverForwardedName(existing, options)) return existing;
 
 		const { data: generated } = await octokit.rest.repos.createUsingTemplate({
 			template_owner: templateOwner,

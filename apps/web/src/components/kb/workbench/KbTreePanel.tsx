@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { encodeAddressPath } from '@/lib/utils/address-part';
 import { cn } from '@/lib/utils/cn';
 import {
     BookOpen,
@@ -177,7 +178,9 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                 prev.map((doc) => (doc.id === next.id ? { ...doc, ...next } : doc)),
             );
             if (currentDocPath && currentDocPath === previousPath) {
-                router.replace(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${next.path}`);
+                router.replace(
+                    `${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(next.path)}`,
+                );
             }
         },
         [currentDocPath, router, workId],
@@ -481,7 +484,7 @@ function KbTreeGroup({
                                     onRenamed={(next) => onDocumentRenamed(doc.path, next)}
                                 >
                                     <Link
-                                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
+                                        href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(doc.path)}`}
                                         data-testid={`kb-workbench-row-${doc.id}`}
                                         data-doc-path={doc.path}
                                         aria-current={isActive ? 'page' : undefined}

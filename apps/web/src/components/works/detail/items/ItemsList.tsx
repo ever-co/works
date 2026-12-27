@@ -59,7 +59,7 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
     const [items, setItems] = useState(() => sortItems(initialItems));
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-    const scrollContainerRef = useRef<HTMLElement | null>(null);
+    const [scrollContainer, setScrollContainer] = useState<HTMLElement | null>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const columns = useColumnCount(viewMode);
 
@@ -70,8 +70,9 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
             : '';
     const [searchQuery, setSearchQuery] = useState(initialQuery);
 
+    // State, because the virtualizer draws its first rows only on the render after it gets this element.
     useEffect(() => {
-        scrollContainerRef.current = document.getElementById('main-content');
+        setScrollContainer(document.getElementById('main-content'));
     }, []);
 
     // Handle ?q= param on mount
@@ -212,7 +213,7 @@ export function ItemsList({ items: initialItems, addItemRef }: ItemsListProps) {
                     columns={columns}
                     onItemDelete={handleItemDelete}
                     onItemUpdate={handleItemUpdate}
-                    scrollContainerRef={scrollContainerRef}
+                    scrollContainer={scrollContainer}
                 />
             )}
         </div>
@@ -228,7 +229,7 @@ interface VirtualizedItemsListProps {
     columns: number;
     onItemDelete: (itemSlug: string) => void;
     onItemUpdate: (item: Partial<ItemData> & { slug?: string }) => void;
-    scrollContainerRef: React.RefObject<HTMLElement | null>;
+    scrollContainer: HTMLElement | null;
 }
 
 function VirtualizedItemsList({
@@ -237,7 +238,7 @@ function VirtualizedItemsList({
     columns,
     onItemDelete,
     onItemUpdate,
-    scrollContainerRef,
+    scrollContainer,
 }: VirtualizedItemsListProps) {
     const listRef = useRef<HTMLDivElement>(null);
     const [scrollMargin, setScrollMargin] = useState(0);
@@ -245,12 +246,10 @@ function VirtualizedItemsList({
     // Calculate scroll margin (offset from top of scroll container to this component)
     useEffect(() => {
         const calculateScrollMargin = () => {
-            if (listRef.current && scrollContainerRef.current) {
+            if (listRef.current && scrollContainer) {
                 const listRect = listRef.current.getBoundingClientRect();
-                const containerRect = scrollContainerRef.current.getBoundingClientRect();
-                setScrollMargin(
-                    listRect.top - containerRect.top + scrollContainerRef.current.scrollTop,
-                );
+                const containerRect = scrollContainer.getBoundingClientRect();
+                setScrollMargin(listRect.top - containerRect.top + scrollContainer.scrollTop);
             }
         };
 
@@ -258,7 +257,7 @@ function VirtualizedItemsList({
         // Recalculate on resize
         window.addEventListener('resize', calculateScrollMargin);
         return () => window.removeEventListener('resize', calculateScrollMargin);
-    }, [scrollContainerRef]);
+    }, [scrollContainer]);
 
     // Calculate rows for grid view
     const rows = useMemo(() => {
@@ -275,7 +274,7 @@ function VirtualizedItemsList({
 
     const rowVirtualizer = useVirtualizer({
         count: rows.length,
-        getScrollElement: () => scrollContainerRef.current,
+        getScrollElement: () => scrollContainer,
         estimateSize: () => (viewMode === 'list' ? LIST_ITEM_HEIGHT + GAP : GRID_ROW_HEIGHT + GAP),
         overscan: 5, // Render 5 extra rows above/below viewport
         scrollMargin,

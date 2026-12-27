@@ -39,6 +39,10 @@ interface UsePluginSettingsOptions {
     scope: 'user' | 'work';
 }
 
+function joinMessages(errors: readonly { message: string }[]): string {
+    return errors.map((error) => error.message).join('. ');
+}
+
 /** Stable empty object to avoid re-renders when initialSettings is undefined */
 const EMPTY_SETTINGS: Record<string, unknown> = {};
 
@@ -155,12 +159,11 @@ export function usePluginSettings({
         setSaveMessage(null);
     }, []);
 
-    const validateConstraints = useCallback((): string[] => {
+    const validateConstraints = useCallback(() => {
         const allValues = { ...settings, ...secretSettings };
-        const errors = validateSettingsConstraints(allValues, visibleProperties, {
+        return validateSettingsConstraints(allValues, visibleProperties, {
             nameChoice: choiceLabel,
         });
-        return errors.map((e) => e.message);
     }, [settings, secretSettings, visibleProperties]);
 
     /** The fields that hold a number nobody can read yet, such as an unanswered `1.234`. */
@@ -185,8 +188,10 @@ export function usePluginSettings({
         }
 
         const constraintErrors = validateConstraints();
-        if (constraintErrors.length > 0) {
-            setValidationError(constraintErrors.join('. '));
+        // The API keeps a stored value that the schema refuses by now, so only a changed one stops the save.
+        const changedErrors = constraintErrors.filter((e) => modifiedFields.has(e.field));
+        if (changedErrors.length > 0) {
+            setValidationError(joinMessages(changedErrors));
             return;
         }
 
@@ -279,7 +284,9 @@ export function usePluginSettings({
                 setValidationError(t('notSavedCouldNotLoad'));
                 return;
             }
-            setValidationError(t('saveError'));
+            // Some plugins check their stored values too, so an unchanged one can be the reason.
+            const storedErrors = joinMessages(constraintErrors);
+            setValidationError(`${t('saveError')} ${storedErrors}`.trim());
         } finally {
             setIsSaving(false);
         }

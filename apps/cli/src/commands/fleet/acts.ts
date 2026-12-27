@@ -60,9 +60,7 @@ function done(label: string): (data: unknown) => void {
                 : null;
         if (operationId) {
             console.log(chalk.cyan(`${label} — running as operation ${operationId}`));
-            console.log(
-                chalk.gray(`Follow it with: ever-works fleet operations get ${operationId}`),
-            );
+            console.log(chalk.gray(`Follow it with: works fleet operations get ${operationId}`));
             return;
         }
         const held =
@@ -342,9 +340,7 @@ export const nodesWakeCommand = new Command('wake')
                 const via = (data as { via?: { name?: string } } | null)?.via?.name;
                 console.log(chalk.green(`✓ wake sent${via ? ` through ${via}` : ''}`));
                 console.log(
-                    chalk.gray(
-                        'Check in 20–60 seconds: ever-works fleet nodes health --on <computer>',
-                    ),
+                    chalk.gray('Check in 20–60 seconds: works fleet nodes health --on <computer>'),
                 );
             },
         );

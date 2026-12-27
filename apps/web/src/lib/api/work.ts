@@ -46,7 +46,7 @@ import type {
     AppSourceCreatedView,
     AppUpstreamSyncRequest,
 } from '@ever-works/contracts';
-import { APIResponse, ItemData, Category, Tag, Collection } from './types';
+import { APIResponse, ItemData, Category, Tag, Collection, TaxonomyEntryInput } from './types';
 import { CreateItemsGeneratorDto, ItemsGeneratorResponse } from './items-generator';
 
 // Re-export work types from contracts for convenience
@@ -395,6 +395,8 @@ export interface Work {
     deployProvider?: string;
     readmeConfig?: MarkdownReadmeConfig;
     generateStatus?: GenerateStatus;
+    /** The start (`QuickCreateWorkRequest.correlationId`) that made this Work. */
+    lastDeployCorrelationId?: string | null;
     /** Historical terminal outcomes; never rewritten by current-health reconciliation. */
     lastRun?: WorkLastRunDto;
     /** Derived current activity and deployment availability projection. */
@@ -972,7 +974,9 @@ export const workAPI = {
 
     // Get work items
     getItems: async (id: string) => {
-        return serverFetch<APIResponse<{ items: ItemData[] }>>(`/works/${id}/items`);
+        return serverFetch<APIResponse<{ items: ItemData[]; unavailable?: boolean }>>(
+            `/works/${id}/items`,
+        );
     },
 
     // Get work config
@@ -987,7 +991,9 @@ export const workAPI = {
 
     // Get work categories and tags
     getCategoriesTags: async (id: string) => {
-        return serverFetch<APIResponse<WorkCategoriesTags>>(`/works/${id}/categories-tags`);
+        return serverFetch<APIResponse<WorkCategoriesTags & { unavailable?: boolean }>>(
+            `/works/${id}/categories-tags`,
+        );
     },
 
     // Get work generation history
@@ -1303,7 +1309,7 @@ export const workAPI = {
     // ============================================
 
     // Categories
-    createCategory: async (id: string, data: Partial<Category>) => {
+    createCategory: async (id: string, data: TaxonomyEntryInput<Category>) => {
         return serverMutation<APIResponse<{ category: Category }>>({
             endpoint: `/works/${id}/categories`,
             data,
@@ -1315,7 +1321,7 @@ export const workAPI = {
     updateCategory: async (
         id: string,
         categoryId: string,
-        data: Partial<Category>,
+        data: TaxonomyEntryInput<Category>,
         currentName?: string,
     ) => {
         return serverMutation<APIResponse<{ category: Category }>>({
@@ -1364,7 +1370,7 @@ export const workAPI = {
     },
 
     // Collections
-    createCollection: async (id: string, data: Partial<Collection>) => {
+    createCollection: async (id: string, data: TaxonomyEntryInput<Collection>) => {
         return serverMutation<APIResponse<{ collection: Collection }>>({
             endpoint: `/works/${id}/collections`,
             data,
@@ -1376,7 +1382,7 @@ export const workAPI = {
     updateCollection: async (
         id: string,
         collectionId: string,
-        data: Partial<Collection>,
+        data: TaxonomyEntryInput<Collection>,
         currentName?: string,
     ) => {
         return serverMutation<APIResponse<{ collection: Collection }>>({

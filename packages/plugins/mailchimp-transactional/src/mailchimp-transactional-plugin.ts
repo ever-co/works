@@ -35,6 +35,24 @@ interface MandrillErrorResponse {
 
 const ACCEPTED = new Set(['sent', 'queued', 'scheduled']);
 
+function refusalReasons(rejected: readonly { reason: string }[]): string {
+	const reasons = new Set(rejected.map((recipient) => recipient.reason));
+	return [...reasons].join(', ');
+}
+
+/**
+ * The Mandrill envelope of a refused call. The SDK resolves with its HTTP client's error, and the
+ * envelope is the body of that error's answer; an envelope resolved as it is reads the same.
+ */
+function mandrillErrorEnvelope(resolved: unknown): MandrillErrorResponse {
+	const body = (resolved as { response?: { data?: unknown } }).response?.data;
+	const bodyIsEnvelope = typeof body === 'object' && body !== null;
+	if (bodyIsEnvelope) {
+		return body as MandrillErrorResponse;
+	}
+	return resolved as MandrillErrorResponse;
+}
+
 /**
  * Mailchimp Transactional (formerly Mandrill) outbound email plugin,
  * built on the official `@mailchimp/mailchimp_transactional` SDK.
@@ -105,9 +123,9 @@ export class MailchimpTransactionalPlugin implements IEmailOutboundPlugin {
 			}
 		})) as readonly MandrillRecipientResult[] | MandrillErrorResponse;
 
-		// The SDK resolves (not throws) with an error envelope on API errors.
+		// The SDK resolves (not throws) on API errors.
 		if (!Array.isArray(response)) {
-			const err = response as MandrillErrorResponse;
+			const err = mandrillErrorEnvelope(response);
 			throw new Error(
 				`Mailchimp Transactional send failed (${err.name ?? 'error'}): ${err.message ?? 'unknown error'}`
 			);
@@ -119,6 +137,12 @@ export class MailchimpTransactionalPlugin implements IEmailOutboundPlugin {
 			.filter((r) => !ACCEPTED.has(r.status))
 			.map((r) => ({ address: r.email, reason: r.reject_reason ?? r.status }));
 		const firstId = results.find((r) => r._id)?._id;
+
+		// Nothing went out: the message must not be reported, cached or stored as sent.
+		const everyRecipientRefused = results.length > 0 && accepted.length === 0;
+		if (everyRecipientRefused) {
+			throw new Error(`Mailchimp Transactional refused every recipient: ${refusalReasons(rejected)}`);
+		}
 
 		const result: EmailSendResult = {
 			provider: this.id,

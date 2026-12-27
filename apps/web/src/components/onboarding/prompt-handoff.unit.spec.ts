@@ -1,8 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { englishTexts } from '@/lib/__tests__/english-texts';
-import { landingTypeToWorkKind, readPromptHandoff } from './prompt-handoff';
+import { landingTypeToWorkKind, readPromptHandoff, withoutLinkLines } from './prompt-handoff';
 
 const BASE = 'https://app.ever.works/onboarding';
+
+describe('withoutLinkLines: what a Work is named after', () => {
+    it.each([
+        ['Seed swaps\nhttps://github.com/example/seeds', 'Seed swaps'],
+        ['Seed swaps\nin Ireland', 'Seed swaps\nin Ireland'],
+        ['Copy https://example.com today', 'Copy https://example.com today'],
+        ['https://example.com', 'https://example.com'],
+    ])('names %j after %j', (prompt, expected) => {
+        expect(withoutLinkLines(prompt)).toBe(expected);
+    });
+});
 
 describe('readPromptHandoff — the ever.works home-page hand-off', () => {
     it('reads the prompt and the chosen type, and removes them and the funnel id from the hash', () => {
@@ -19,9 +30,51 @@ describe('readPromptHandoff — the ever.works home-page hand-off', () => {
     });
 
     it('removes only what it consumed, so other hand-off keys survive', () => {
-        const handoff = readPromptHandoff(`${BASE}#prompt=Blog&type=blog&attachments=u1,u2`);
+        const handoff = readPromptHandoff(`${BASE}#prompt=Blog&type=blog&campaign=u1,u2`);
 
-        expect(handoff?.cleanedHref).toBe(`${BASE}#attachments=u1%2Cu2`);
+        expect(handoff?.cleanedHref).toBe(`${BASE}#campaign=u1%2Cu2`);
+    });
+
+    it('puts the repositories the visitor added below the prompt, each once', () => {
+        const repos = ['https://github.com/example/one', 'https://github.com/example/two'];
+        const hash = new URLSearchParams({
+            prompt: 'Compare these with https://github.com/example/two',
+            repos: repos.map(encodeURIComponent).join(','),
+        });
+
+        const handoff = readPromptHandoff(`${BASE}#${hash}`);
+
+        expect(handoff?.prompt).toBe(
+            'Compare these with https://github.com/example/two\nhttps://github.com/example/one',
+        );
+        expect(handoff?.cleanedHref).toBe(BASE);
+    });
+
+    it.each(['javascript%3Aalert(1)', 'http%3A%2F%2Fexample.com', 'not-a-link', '%E0%A4%A', ''])(
+        'leaves out what is no https link: "%s"',
+        (repos) => {
+            const hash = new URLSearchParams({ prompt: 'Blog', repos });
+
+            expect(readPromptHandoff(`${BASE}#${hash}`)?.prompt).toBe('Blog');
+        },
+    );
+
+    it('leaves out a repository that no longer fits, instead of cutting its link', () => {
+        const prompt = 'a'.repeat(4990);
+        const hash = new URLSearchParams({ prompt, repos: 'https://github.com/example/one' });
+
+        const handoff = readPromptHandoff(`${BASE}#${hash}`);
+
+        expect(handoff?.prompt).toBe(prompt);
+        expect(handoff?.shortened).toBeUndefined();
+    });
+
+    it('says that attached files stayed behind, and removes them from the address', () => {
+        const handoff = readPromptHandoff(`${BASE}#prompt=Blog&attachments=u1%2Cu2`);
+
+        expect(handoff?.filesLeft).toBe(true);
+        expect(handoff?.cleanedHref).toBe(BASE);
+        expect(readPromptHandoff(`${BASE}#prompt=Blog&attachments=`)?.filesLeft).toBeUndefined();
     });
 
     it('strips the type too, so the URL no longer reads #type=directory-website', () => {
@@ -46,6 +99,8 @@ describe('readPromptHandoff — the ever.works home-page hand-off', () => {
         expect(handoff?.prompt.startsWith('hi ')).toBe(true);
         expect(handoff?.prompt).not.toContain('\u0007');
         expect(handoff?.prompt.length).toBeLessThanOrEqual(5000);
+        expect(handoff?.shortened).toBe(true);
+        expect(readPromptHandoff(`${BASE}#prompt=${'a'.repeat(5000)}`)?.shortened).toBeUndefined();
     });
 
     it('answers null when there is no prompt', () => {

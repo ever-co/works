@@ -179,3 +179,102 @@ describe('GitHubApiService — the id of the repository a create made', () => {
 		expect(found).not.toHaveProperty('id');
 	});
 });
+
+// GitHub forwards the old name of a renamed or moved repository: the read a create does first
+// answers that repository under its new name, and a create that does not ask for the name itself
+// answers it as before.
+describe('GitHubApiService — a create over a name GitHub forwards', () => {
+	const MOVED = 'demo-1a2b3c4d-old-site';
+
+	beforeEach(() => {
+		for (const mock of [
+			reposGetMock,
+			createInOrgMock,
+			createForAuthenticatedUserMock,
+			createUsingTemplateMock,
+			getAuthenticatedMock
+		]) {
+			mock.mockReset();
+		}
+		getAuthenticatedMock.mockResolvedValue({ data: { id: 1, login: 'platform-bot' } });
+	});
+
+	it('answers the repository the name leads to when the caller does not ask for the name', async () => {
+		reposGetMock.mockResolvedValue({ data: payload(ORG, MOVED, 5) });
+
+		const found = await new GitHubApiService().createRepository({ name: NAME, organization: ORG }, 'tok');
+
+		expect(createInOrgMock).not.toHaveBeenCalled();
+		expect(found).toMatchObject({ fullName: `${ORG}/${MOVED}`, movedFrom: `${ORG}/${NAME}` });
+	});
+
+	it('makes the repository in an organization when the caller asks for the name', async () => {
+		reposGetMock.mockResolvedValue({ data: payload(ORG, MOVED, 5) });
+		createInOrgMock.mockResolvedValue({ data: payload(ORG, NAME, 812345690) });
+
+		const created = await new GitHubApiService().createRepository(
+			{ name: NAME, organization: ORG, createOverForwardedName: true },
+			'tok'
+		);
+
+		expect(createInOrgMock).toHaveBeenCalledWith(expect.objectContaining({ org: ORG, name: NAME }));
+		expect(created).toMatchObject({ fullName: `${ORG}/${NAME}`, id: '812345690' });
+	});
+
+	it("makes the repository in the token's own account when the caller asks for the name", async () => {
+		reposGetMock.mockResolvedValue({ data: payload('platform-bot', MOVED, 5) });
+		createForAuthenticatedUserMock.mockResolvedValue({ data: payload('platform-bot', NAME, 812345691) });
+
+		const created = await new GitHubApiService().createRepository(
+			{ name: NAME, createOverForwardedName: true },
+			'tok'
+		);
+
+		expect(createForAuthenticatedUserMock).toHaveBeenCalledWith(expect.objectContaining({ name: NAME }));
+		expect(created).toMatchObject({ fullName: `platform-bot/${NAME}`, id: '812345691' });
+	});
+
+	it('still answers a repository under the very name, capitals aside, when the caller asks for the name', async () => {
+		reposGetMock.mockResolvedValue({ data: payload(ORG.toUpperCase(), NAME.toUpperCase(), 5) });
+
+		const found = await new GitHubApiService().createRepository(
+			{ name: NAME, organization: ORG, createOverForwardedName: true },
+			'tok'
+		);
+
+		expect(createInOrgMock).not.toHaveBeenCalled();
+		expect(found).not.toHaveProperty('movedFrom');
+	});
+
+	it('makes the repository from the template when the caller asks for the name', async () => {
+		reposGetMock
+			.mockResolvedValueOnce({ data: payload(ORG, MOVED, 5) })
+			.mockResolvedValueOnce({ data: payload(ORG, NAME, 812345692) });
+		createUsingTemplateMock.mockResolvedValue({ data: payload(ORG, NAME, 812345692) });
+
+		const created = await new GitHubApiService().createRepositoryFromTemplate(
+			'ever-works',
+			'directory-template',
+			{ name: NAME, organization: ORG, createOverForwardedName: true },
+			'tok'
+		);
+
+		expect(createUsingTemplateMock).toHaveBeenCalledWith(expect.objectContaining({ owner: ORG, name: NAME }));
+		expect(created).toMatchObject({ fullName: `${ORG}/${NAME}`, id: '812345692' });
+		expect(created).not.toHaveProperty('movedFrom');
+	});
+
+	it('answers the repository the name leads to from the template path when the caller does not ask', async () => {
+		reposGetMock.mockResolvedValue({ data: payload(ORG, MOVED, 5) });
+
+		const found = await new GitHubApiService().createRepositoryFromTemplate(
+			'ever-works',
+			'directory-template',
+			{ name: NAME, organization: ORG },
+			'tok'
+		);
+
+		expect(createUsingTemplateMock).not.toHaveBeenCalled();
+		expect(found).toMatchObject({ fullName: `${ORG}/${MOVED}` });
+	});
+});

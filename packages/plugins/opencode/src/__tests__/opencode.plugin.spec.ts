@@ -282,6 +282,21 @@ describe('OpenCodePlugin', () => {
 			);
 		});
 
+		it('gives the model the Knowledge Base text of the Work', async () => {
+			await plugin.onLoad(createMockContext());
+			const { executeOpenCode } = await import('../utils/process-runner');
+
+			await plugin.execute(work, request, existing, {
+				execContext: createExecContext({ kbPrompt: '<kb>brand voice</kb>' })
+			});
+
+			expect(vi.mocked(executeOpenCode)).toHaveBeenCalledWith(
+				expect.objectContaining({
+					prompt: expect.stringContaining('default system prompt\n\n<kb>brand voice</kb>')
+				})
+			);
+		});
+
 		it('passes the resolved CLI version to the session config and the runner', async () => {
 			await plugin.onLoad(createMockContext());
 			const { executeOpenCode } = await import('../utils/process-runner');

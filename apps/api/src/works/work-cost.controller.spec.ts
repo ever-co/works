@@ -167,6 +167,24 @@ describe('WorkCostController (APW-08 T56)', () => {
         expect(at(1_500).remainingCents).toBe(0);
     });
 
+    it('never says the whole cap while the spend is below it, and says how far past it went', () => {
+        const at = (spendCents: number) =>
+            rollup({
+                workId: 'w1',
+                month: '2026-10',
+                start: new Date('2026-10-01T00:00:00Z'),
+                end: new Date('2026-11-01T00:00:00Z'),
+                currency: 'usd',
+                spendCents,
+                capCents: 10_000,
+                allowOverage: true,
+            });
+        expect(at(9_960).percentUsed).toBe(99);
+        expect(at(9_960).alert).toBe('90');
+        expect(at(10_000).percentUsed).toBe(100);
+        expect(at(12_550).percentUsed).toBe(126);
+    });
+
     it('an amount the ledger could not give as a number is UNKNOWN, never 0 (ACC-08-37)', async () => {
         // Before T56 a non-numeric total read as 0 spent and the whole cap remaining.
         for (const unreadable of [Number.NaN, Number.POSITIVE_INFINITY, undefined, null]) {

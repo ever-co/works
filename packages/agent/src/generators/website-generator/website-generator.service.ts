@@ -1,5 +1,5 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
-import type { GitRepository } from '@ever-works/plugin';
+import type { CreateRepoOptions, GitRepository } from '@ever-works/plugin';
 import { GitFacadeService } from '../../facades/git.facade';
 import { WorkRepository } from '../../database/repositories/work.repository';
 import { BranchSyncService } from './branch-sync.service';
@@ -22,11 +22,14 @@ import {
 } from '../site-content/site-content-website-renderer.service';
 import {
     decideExistingWebsiteRepository,
+    decideForwardedWebsiteName,
     GITHUB_REPOSITORY_ID,
+    recordedWebsiteRepositoryId,
     uniqueWebsiteRepositoryName,
     websiteRepositoryNotOwnedError,
     websiteRepositoryTarget,
     type WebsiteRepositoryOwnershipReads,
+    type WebsiteRepositoryTarget,
 } from '../../works/website-repository-ownership';
 
 type WebsiteGenerationOptions = {
@@ -51,6 +54,22 @@ interface OwnWebsiteRepository {
     created: boolean;
 }
 
+/** What a website create may ask for besides the name. */
+type WebsiteCreateRequest = Pick<CreateRepoOptions, 'createOverForwardedName'>;
+
+/** One create call for the website repository under `name`. */
+type WebsiteCreate = (
+    name: string,
+    request?: WebsiteCreateRequest,
+) => Promise<GitRepository | null>;
+
+/** A create's answer once checked against the name asked for. */
+interface WebsiteCreateAnswer {
+    repository: GitRepository;
+    /** The website this Work recorded, found under the new name the person gave it on GitHub. */
+    followed: boolean;
+}
+
 /**
  * One run's website step. `madeRepository` survives the fallback from create-using-template to
  * duplicate: the second create finds the repository the first one made, and that repository is
@@ -58,6 +77,22 @@ interface OwnWebsiteRepository {
  */
 interface WebsiteSetupRun {
     madeRepository: boolean;
+}
+
+/** A create that found a repository GitHub forwards the asked name to (renamed or moved). */
+function isForwardedAnswer(repository: GitRepository): boolean {
+    const found = !repository.id;
+    return found && repository.movedFrom !== undefined;
+}
+
+/** A create's answer under the very name asked for (a wrong account throws). */
+function checkedAnswer(
+    repository: GitRepository,
+    owner: string,
+    name: string,
+): WebsiteCreateAnswer {
+    const checked = assertCreatedRepositoryTarget(repository, owner, name, 'Website repository');
+    return { repository: checked, followed: false };
 }
 
 @Injectable()
@@ -187,13 +222,14 @@ export class WebsiteGeneratorService {
                 const ownRepository = await this.createOwnWebsiteRepository(
                     work,
                     workOwner.id,
-                    (name) =>
+                    (name, request) =>
                         this.gitFacade.createRepository(
                             {
                                 name,
                                 description: `Website for ${work.name}`,
                                 organization: work.organization ? websiteOwner : undefined,
                                 isPrivate: true,
+                                ...request,
                             },
                             gitOptions,
                         ),
@@ -265,21 +301,25 @@ export class WebsiteGeneratorService {
         const websiteOwner = work.getRepoOwner('website');
         const template = await this.websiteTemplateResolver.resolveForWork(work);
 
-        const ownRepository = await this.createOwnWebsiteRepository(work, workOwner.id, (name) =>
-            this.gitFacade.createRepositoryFromTemplate(
-                template.owner,
-                template.repo,
-                {
-                    name,
-                    organization: work.organization ? websiteOwner : undefined,
-                    isPrivate: true,
-                },
-                {
-                    userId: workOwner.id,
-                    providerId: work.gitProvider,
-                    workId: work.id,
-                },
-            ),
+        const ownRepository = await this.createOwnWebsiteRepository(
+            work,
+            workOwner.id,
+            (name, request) =>
+                this.gitFacade.createRepositoryFromTemplate(
+                    template.owner,
+                    template.repo,
+                    {
+                        name,
+                        organization: work.organization ? websiteOwner : undefined,
+                        isPrivate: true,
+                        ...request,
+                    },
+                    {
+                        userId: workOwner.id,
+                        providerId: work.gitProvider,
+                        workId: work.id,
+                    },
+                ),
         );
         throwIfGenerationCancelled(options.signal);
 
@@ -341,6 +381,8 @@ export class WebsiteGeneratorService {
      * org: the provider's create hands back an existing repository of the same name, and the
      * template is then force-pushed over it. So:
      *
+     *   - a website this Work recorded is read by its GitHub id first, wherever it lives now
+     *     (`readRecordedWebsite`), and only otherwise created;
      *   - an answer WITH an id means this call made the repository: it is recorded on the Work
      *     (the only record the Work delete accepts);
      *   - an answer WITHOUT an id means it already existed: reused only when it is provably
@@ -352,13 +394,27 @@ export class WebsiteGeneratorService {
     private async createOwnWebsiteRepository(
         work: Work,
         workOwnerId: string,
-        create: (name: string) => Promise<GitRepository | null>,
+        create: WebsiteCreate,
     ): Promise<OwnWebsiteRepository | null> {
         const target = websiteRepositoryTarget(work);
-        const found = await this.createAndCheckTarget(create, target.owner, target.repo);
-        if (!found) {
+        const recorded = await this.readRecordedWebsite(work, workOwnerId, target);
+        if (recorded) {
+            return { repository: recorded, created: false };
+        }
+        const answer = await this.createAndCheckTarget(
+            work,
+            workOwnerId,
+            create,
+            target.owner,
+            target.repo,
+        );
+        if (!answer) {
             // No repository answered: nothing will be pushed, the caller handles it as before.
             return null;
+        }
+        const found = answer.repository;
+        if (answer.followed) {
+            return { repository: found, created: false };
         }
         if (found.id) {
             await this.recordWebsiteRepository(work, found, false);
@@ -389,7 +445,17 @@ export class WebsiteGeneratorService {
                 'it already exists and this Work did not create it',
             );
         }
-        const made = await this.createAndCheckTarget(create, target.owner, fallback);
+        const madeAnswer = await this.createAndCheckTarget(
+            work,
+            workOwnerId,
+            create,
+            target.owner,
+            fallback,
+        );
+        const made = madeAnswer?.repository;
+        if (madeAnswer?.followed) {
+            return { repository: madeAnswer.repository, created: false };
+        }
         if (!made?.id) {
             throw websiteRepositoryNotOwnedError(
                 `${target.owner}/${fallback}`,
@@ -403,16 +469,121 @@ export class WebsiteGeneratorService {
         return { repository: made, created: true };
     }
 
-    /** One create call, its answer checked against the name asked for (wrong account → throws). */
+    /**
+     * One create call, its answer checked against the name asked for. GitHub forwards the old
+     * name of a repository renamed or moved away from it, so a create can answer that repository
+     * instead (`decideForwardedWebsiteName`): this Work's recorded website is followed to its new
+     * name, a name this Work reserved and has not made yet takes its unique name as a taken one
+     * does, and any other repository leaves the name free, so it is made there. Any other answer
+     * under another name throws as before (a wrong account).
+     */
     private async createAndCheckTarget(
-        create: (name: string) => Promise<GitRepository | null>,
+        work: Work,
+        workOwnerId: string,
+        create: WebsiteCreate,
         owner: string,
         name: string,
-    ): Promise<GitRepository | null> {
+    ): Promise<WebsiteCreateAnswer | null> {
         const repository = await create(name);
-        return repository
-            ? assertCreatedRepositoryTarget(repository, owner, name, 'Website repository')
-            : null;
+        if (!repository) {
+            return null;
+        }
+        if (!isForwardedAnswer(repository)) {
+            return checkedAnswer(repository, owner, name);
+        }
+        const target = { owner, repo: name, fullName: `${owner}/${name}` };
+        const decision = await decideForwardedWebsiteName(
+            work,
+            target,
+            repository.fullName,
+            this.ownershipReads(work, workOwnerId),
+        );
+        if (decision.action === 'refuse') {
+            throw websiteRepositoryNotOwnedError(target.fullName, decision.reason);
+        }
+        if (decision.action === 'follow') {
+            await this.followRenamedWebsite(work, repository, decision.id);
+            return { repository, followed: true };
+        }
+        if (decision.action === 'rename') {
+            // Answered as found: the found-repository rule gives the reserved name its unique one.
+            return { repository, followed: false };
+        }
+        this.logger.warn(
+            `Work ${work.id}: GitHub leads ${target.fullName} on to ${repository.fullName}, which is not this Work's website; making ${target.fullName}`,
+        );
+        const made = await create(name, { createOverForwardedName: true });
+        if (!made) {
+            return null;
+        }
+        if (isForwardedAnswer(made)) {
+            throw websiteRepositoryNotOwnedError(
+                target.fullName,
+                `GitHub still leads that name on to ${made.fullName}`,
+            );
+        }
+        return checkedAnswer(made, owner, name);
+    }
+
+    /**
+     * The website this Work recorded for the name it resolves to, read by its GitHub id before
+     * any create: a create asks under the Work's own account or organization, where a website
+     * moved to another account (renamed in the move, or with its account renamed) no longer is.
+     * Found under another name, it is followed there. `null` without a record, or when GitHub
+     * answers another repository or none: the create decides then.
+     */
+    private async readRecordedWebsite(
+        work: Work,
+        workOwnerId: string,
+        target: WebsiteRepositoryTarget,
+    ): Promise<GitRepository | null> {
+        const recordedId = recordedWebsiteRepositoryId(work);
+        if (!recordedId) {
+            return null;
+        }
+        const identity = await this.ownershipReads(work, workOwnerId).identity(
+            target.owner,
+            target.repo,
+        );
+        if (!identity) {
+            return null;
+        }
+        if (identity.id !== recordedId) {
+            return null;
+        }
+        // Read through the same name and credential as the id, so it answers the same repository.
+        const repository = await this.gitFacade.getRepository(target.owner, target.repo, {
+            userId: workOwnerId,
+            providerId: work.gitProvider,
+            workId: work.id,
+        });
+        if (!repository) {
+            return null;
+        }
+        const moved = identity.fullName.toLowerCase() !== target.fullName.toLowerCase();
+        if (moved) {
+            await this.followRenamedWebsite(work, repository, recordedId);
+        }
+        return repository;
+    }
+
+    /**
+     * Record the new name of the website this Work made, renamed or moved on GitHub, and point
+     * the Work's `website` role at it. A Work made in the app keeps that name in its slug, with
+     * no role to point: it goes on through GitHub's forwarding under the name it recorded.
+     */
+    private async followRenamedWebsite(
+        work: Work,
+        repository: GitRepository,
+        id: string,
+    ): Promise<void> {
+        if (!work.sourceRepository) {
+            this.logger.warn(
+                `Work ${work.id}: website repository ${work.websiteRepositoryFullName} is now ${repository.fullName} on GitHub; written through GitHub's forwarding`,
+            );
+            return;
+        }
+        await this.recordWebsiteRepository(work, { ...repository, id }, true);
     }
 
     /**
