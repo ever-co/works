@@ -59,27 +59,35 @@ cancelled → backlog / todo  (reopen)
 A refused move or edit carries a `code` next to `statusCode`, `error` and
 `message`:
 
-| `code`                  | Status | When                                                                                                             |
-| ----------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
-| `TASK_MOVE_NOT_ALLOWED` | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again. |
-| `TASK_NOT_PERMITTED`    | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.               |
-| `TASK_BLOCKERS_OPEN`    | 409    | The move to `in_progress` or `done` waits for open blockers.                                                     |
-| `TASK_PARENT_CYCLE`     | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                       |
+| `code`                  | Status | When                                                                                                                |
+| ----------------------- | ------ | ------------------------------------------------------------------------------------------------------------------- |
+| `TASK_MOVE_NOT_ALLOWED` | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again.    |
+| `TASK_NOT_PERMITTED`    | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.                  |
+| `TASK_BLOCKERS_OPEN`    | 409    | The move to `in_progress` or `done` waits for open blockers.                                                        |
+| `TASK_BLOCK_CYCLE`      | 409    | The blocking Task asked for in `POST /api/tasks/:id/blocks` already waits for this one, directly or through others. |
+| `TASK_PARENT_CYCLE`     | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                          |
 
 Other refusals have no `code`: a missing approval, for example, or the `404` that `PATCH /api/tasks/:id`
 answers to everybody but the owner.
 
 ## Members
 
-| Method | Path                                   | Description                                                           |
-| ------ | -------------------------------------- | --------------------------------------------------------------------- |
-| POST   | `/api/tasks/:id/assignees`             | Add `{assigneeType, assigneeId}`. (60/min)                            |
-| DELETE | `/api/tasks/:id/assignees/:assigneeId` | Remove one.                                                           |
-| POST   | `/api/tasks/:id/reviewers`             | Add a reviewer.                                                       |
-| POST   | `/api/tasks/:id/approvers`             | Add an approver.                                                      |
-| POST   | `/api/tasks/:id/blocks`                | Add `{blockedByTaskId}`.                                              |
-| DELETE | `/api/tasks/:id/blocks/:blockId`       | Remove a blocker.                                                     |
-| POST   | `/api/tasks/:id/relations`             | Add `{relatedTaskId, kind}` — `related` / `duplicates` / `follow-up`. |
+| Method | Path                                   | Description                                                                    |
+| ------ | -------------------------------------- | ------------------------------------------------------------------------------ |
+| POST   | `/api/tasks/:id/assignees`             | Add `{assigneeType, assigneeId}`. (60/min)                                     |
+| DELETE | `/api/tasks/:id/assignees/:assigneeId` | Remove one.                                                                    |
+| POST   | `/api/tasks/:id/reviewers`             | Add a reviewer.                                                                |
+| POST   | `/api/tasks/:id/approvers`             | Add an approver.                                                               |
+| POST   | `/api/tasks/:id/blocks`                | Add `{blockedByTaskId}`.                                                       |
+| DELETE | `/api/tasks/:id/blocks/:blockId`       | Remove a blocker.                                                              |
+| POST   | `/api/tasks/:id/relations`             | Add `{relatedTaskId, kind}` — `related` / `duplicates` / `follow-up`.          |
+| DELETE | `/api/tasks/:id/relations/:relationId` | Remove a relation.                                                             |
+| GET    | `/api/tasks/:id/links`                 | Blockers and relations in both directions, for everyone who may read the Task. |
+
+`GET /api/tasks/:id/links` answers `{links, hiddenBlockers, canAdd}`. A link is `{id, kind, heldByTaskId, task, canRemove}`:
+`kind` is `blocked-by`, `blocks`, `related`, `duplicates`, `duplicated-by`, `follow-up-of` or `followed-up-by`, seen from
+the Task asked for, and `heldByTaskId` is the Task whose `DELETE` route removes it. A linked Task the caller may not open
+is left out; `hiddenBlockers` counts the ones that block this Task.
 
 ## Watching
 
