@@ -15,10 +15,15 @@ const actions = vi.hoisted(() => ({
 }));
 const deletion = vi.hoisted(() => ({ request: vi.fn() }));
 const everId = vi.hoisted(() => ({ confirmEverIdSignUp: vi.fn(), cancelEverIdSignUp: vi.fn() }));
+const provision = vi.hoisted(() => ({
+    confirmProvisionCompany: vi.fn(),
+    declineProvision: vi.fn(),
+}));
 const address = vi.hoisted(() => ({ search: '' }));
 
 vi.mock('@/app/actions/auth', () => actions);
 vi.mock('@/app/actions/ever-id', () => everId);
+vi.mock('@/app/actions/ever-connect-provision', () => provision);
 vi.mock('@/lib/account-deletion-client', () => ({ accountDeletionClient: deletion }));
 vi.mock('next-intl', () => {
     const text = (key: string) => key;
@@ -36,6 +41,8 @@ vi.mock('@/components/theme-toggle', () => ({ ThemeToggle: () => null }));
 
 import { EverIdCreateAccountClient } from './auth/ever-id/create-account/create-account-client';
 import { DeleteAccountRequestForm } from './delete-account/delete-account-request-form';
+import type { ProvisionSummary } from '@/lib/api/ever-connect-provision';
+import { ProvisionConfirmClient } from './ever-connect/provision/confirm/provision-confirm-client';
 import ForgotPasswordForm from './forgot-password/forgot-password-form';
 import { LoginClient } from './login/login-client';
 import RegisterForm from './register/register-form';
@@ -45,6 +52,22 @@ import ResetPasswordForm from './reset-password/reset-password-form';
 const EMAIL = 'marie@example.com';
 const PASSWORD = 'correct-horse-1';
 const TERMS = [{ documentId: 'tos:default', version: '1', sha256: 'a', locale: 'en', url: '/tos' }];
+const COMPANY: ProvisionSummary = {
+    jti: 'request-1',
+    display: {
+        handle: 'marie-bakery',
+        displayName: 'Marie Bakery',
+        legalName: null,
+        country: null,
+        staffTemplateSlug: null,
+        firstMission: { title: 'Open the shop', goal: 'Sell bread online' },
+    },
+    capabilities: { provisionHandoff: true, provisionCompany: true },
+    existing: null,
+    returnTo: 'https://ever.example.com/back',
+    expiresAt: '2027-01-01T00:00:00.000Z',
+};
+const TEMPLATES = [{ slug: 'shop', name: 'Shop' }];
 
 let container: HTMLElement;
 let root: Root | undefined;
@@ -160,6 +183,29 @@ describe('what is typed before the page is ready', () => {
 
         expect(field('terms').checked).toBe(true);
         expect(everId.confirmEverIdSignUp).toHaveBeenCalledTimes(1);
+    });
+
+    it('creates the company from it, and not before the page is ready', async () => {
+        provision.confirmProvisionCompany.mockResolvedValue({ success: false, failure: 'failed' });
+        const page = <ProvisionConfirmClient summary={COMPANY} templates={TEMPLATES} />;
+        showServerPage(page);
+        expect(submitButton().disabled).toBe(true);
+        typeEarly({
+            name: 'Marie and Sons',
+            legalName: 'Marie and Sons Ltd',
+            template: 'shop',
+            missionTitle: 'Open two shops',
+        });
+
+        await becomeReady(page);
+        await pressSubmit();
+
+        expect(provision.confirmProvisionCompany.mock.calls[0][0]).toEqual({
+            name: 'Marie and Sons',
+            legalName: 'Marie and Sons Ltd',
+            staffTemplateSlug: 'shop',
+            firstMission: { title: 'Open two shops', goal: 'Sell bread online' },
+        });
     });
 
     it('unlocks the button for a new password', async () => {
