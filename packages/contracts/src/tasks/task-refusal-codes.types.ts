@@ -10,6 +10,10 @@ export const TASK_REFUSAL_CODES = [
 	'TASK_MOVE_NOT_ALLOWED',
 	/** The caller sees the Task but is not its owner, an assignee, an approver or a reviewer. */
 	'TASK_NOT_PERMITTED',
+	/** The caller approves or rejects a Task nobody asked them to approve. */
+	'TASK_APPROVAL_NOT_ASKED',
+	/** An approval or a rejection of a Task that is not in review. */
+	'TASK_NOT_IN_REVIEW',
 	/** The parent asked for is the Task itself or one of its sub-tasks. */
 	'TASK_PARENT_CYCLE'
 ] as const;
