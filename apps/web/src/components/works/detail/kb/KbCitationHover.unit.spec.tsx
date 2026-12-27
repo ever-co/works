@@ -170,7 +170,9 @@ describe('KbCitationHover', () => {
                 'error',
             );
         });
-        expect(screen.getByTestId('kb-citation-popover-error').textContent).toContain('HTTP 500');
+        expect(screen.getByTestId('kb-citation-popover-error').textContent).toBe(
+            'errorWithoutReason',
+        );
     });
 
     it('shows no browser text when the connection was lost', async () => {
