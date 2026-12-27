@@ -19,9 +19,10 @@ import type { AccountExportPayload, ExportedWork, ImportResult } from './types';
 const OWNER = 'marie';
 const AUTHOR = { name: 'Marie', email: 'marie@example.com' };
 
-/** Called before a step of the git layer, with the folder and the message of a commit. */
+/** Called before a step of the git layer, a commit with its folder and its message. */
 type GitStepHooks = {
     beforeCommit?: (dir: string, message: string) => Promise<void>;
+    beforePush?: () => Promise<void>;
 };
 
 /** A promise the test opens by hand. */
@@ -136,6 +137,7 @@ function exportedWork(slug: string, itemSlug: string): ExportedWork {
         const unused = {} as never;
         const made = new GitFacadeService(unused, unused, unused, unused, unused);
         const commit = made.commit.bind(made);
+        const push = made.push.bind(made);
         Object.assign(made, {
             resolvePluginAndToken: async () => ({ plugin: operations, token: 'token' }),
             getPlugin: async () => operations,
@@ -143,6 +145,10 @@ function exportedWork(slug: string, itemSlug: string): ExportedWork {
                 const [, dir, message] = args;
                 await hooks.beforeCommit?.(dir, message);
                 return commit(...args);
+            },
+            push: async (...args: Parameters<GitFacadeService['push']>) => {
+                await hooks.beforePush?.();
+                return push(...args);
             },
         });
         return made;
@@ -211,6 +217,20 @@ function exportedWork(slug: string, itemSlug: string): ExportedWork {
             entries: [...categories, { id, name: id }],
             result: undefined,
         }));
+    }
+
+    /** Another process, with a copy of its own, pushes a file to the data repository. */
+    async function pushFromElsewhere(
+        repository: typeof atlasesData,
+        file: string,
+        content: string,
+    ): Promise<void> {
+        const elsewhere = makeOperations('worker');
+        const dir = await elsewhere.cloneOrPull({ ...repository, token: 'token' });
+        await fs.writeFile(path.join(dir, file), content);
+        await elsewhere.add(dir, file);
+        await elsewhere.commit(dir, `write ${file}`, AUTHOR);
+        await elsewhere.push({ dir, token: 'token' });
     }
 
     /** A file of the data repository as its `main` holds it. */
@@ -315,5 +335,61 @@ function exportedWork(slug: string, itemSlug: string): ExportedWork {
         expect(result.worksUpdated).toBe(2);
         expect(published(atlasesData, 'categories.yml')).toContain('coasts');
         expect(published(recipesData, 'data/soup/soup.yml')).toContain('name: soup');
+    });
+
+    it('writes the content again on top of what another process pushed first', async () => {
+        let isFirstPush = true;
+        hooks.beforePush = async () => {
+            if (isFirstPush) {
+                isFirstPush = false;
+                await pushFromElsewhere(atlasesData, 'categories.yml', '- id: coasts\n');
+            }
+        };
+        const exported = exportedWork('atlases', 'atlas');
+        exported.items?.push({ ...exported.items[0], slug: '../elsewhere' });
+
+        const result = await importOver(exported);
+
+        expect(result.worksWithoutContent).toBeUndefined();
+        expect(result.warnings).toEqual([
+            'Skipped item with invalid slug "../elsewhere" in work "atlases"',
+        ]);
+        expect(published(atlasesData, 'data/atlas/atlas.yml')).toContain('name: atlas');
+        expect(published(atlasesData, 'categories.yml')).toContain('coasts');
+    });
+
+    it('leaves content it could not push out of the next save, and brings it with the next import', async () => {
+        hooks.beforePush = async () => {
+            throw new Error('HTTP Error: 403 Forbidden');
+        };
+        const failed = await importOver(exportedWork('atlases', 'atlas'));
+        hooks = {};
+        await addCategory(atlases, 'coasts');
+        const publishedBySave = filesByCommit(atlasesData);
+        const result = await importOver(exportedWork('atlases', 'atlas'));
+
+        expect(failed.worksWithoutContent).toEqual(['atlases']);
+        expect(Object.keys(publishedBySave)).not.toContain(
+            'import: restore 1 items from account export',
+        );
+        expect(publishedBySave['update categories']).toEqual(['categories.yml']);
+        expect(result.warnings).toEqual([]);
+        expect(filesByCommit(atlasesData)).toEqual(
+            expect.objectContaining(EACH_WITH_ITS_OWN_FILES),
+        );
+    });
+
+    it('leaves what another writer has not committed yet out of its own commit', async () => {
+        const dir = await makeOperations('api').cloneOrPull({ ...atlasesData, token: 'token' });
+        await fs.writeFile(path.join(dir, 'tags.yml'), '- id: half-done\n');
+
+        const result = await importOver(exportedWork('atlases', 'atlas'));
+
+        expect(result.warnings).toEqual([]);
+        expect(filesByCommit(atlasesData)['import: restore 1 items from account export']).toEqual([
+            'data/atlas/atlas.md',
+            'data/atlas/atlas.yml',
+        ]);
+        expect(await fs.readFile(path.join(dir, 'tags.yml'), 'utf8')).toBe('- id: half-done\n');
     });
 });

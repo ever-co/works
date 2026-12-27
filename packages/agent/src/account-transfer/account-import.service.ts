@@ -21,8 +21,8 @@ import {
     isRepositoryNotFoundError,
 } from '../utils/git-repository.utils';
 import { cloneFreshRepository } from '../utils/fresh-repository-clone.utils';
-import { hasUnsentCommit } from '../utils/git-push.utils';
-import { inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
+import { commitAndPushChange, hasUnsentCommit } from '../utils/git-push.utils';
+import { inTurnOnSharedCheckout, type SharedCheckout } from '../utils/shared-checkout.utils';
 import { recordCreatedContentRepository } from '../works/content-repository-ownership';
 import { DataRepository } from '../generators/data-generator/data-repository';
 import { UserPluginEntity } from '../plugins/entities/user-plugin.entity';
@@ -40,7 +40,13 @@ import { containsMaskedSecrets, MASKED_SECRET_PREFIX } from './types';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import { AccountImportSkipCounter } from './account-import-skips';
 import { isImportableWorkSlug, unusableWorkSlugWarning } from './importable-work-slug';
-import { awaitsImportedContent, fileOwnerOf, hasRepositoryContent } from './imported-work';
+import {
+    awaitsImportedContent,
+    fileOwnerOf,
+    hasMarkdownTemplate,
+    hasRepositoryContent,
+    hasSiteConfig,
+} from './imported-work';
 import type { AccountExportV2Tail } from './agents-skills-tasks-types';
 import {
     DEFAULT_TAIL_IMPORT_OPTIONS,
@@ -66,6 +72,7 @@ import {
     WORK_EXTERNAL_REF_KINDS,
     WORK_EXTERNAL_REFS_MAX_PER_KIND,
     WORK_KINDS,
+    type ItemData,
     type WorkChecksPolicy,
     type WorkExternalRefs,
 } from '@ever-works/contracts';
@@ -1847,10 +1854,11 @@ export class AccountImportService {
         const owner = work.getRepoOwner?.() || dir.owner || user.username;
         const repo = `${work.slug || dir.slug}-data`;
 
-        const { state } = await inTurnOnSharedCheckout({ providerId, owner, repo }, async () => {
+        const copy = { providerId, owner, repo };
+        const { state } = await inTurnOnSharedCheckout(copy, async () => {
             const opened = await this.openDataRepository(content, owner, repo, mayCreateRepository);
             if (opened.state === 'open') {
-                await this.writeRepositoryContent(content, opened.clone);
+                await this.writeRepositoryContent(content, copy, opened.clone);
             }
             return opened;
         });
@@ -1875,121 +1883,165 @@ export class AccountImportService {
                 },
                 this.logger,
             );
-            await this.writeRepositoryContent(content, clone);
+            await this.writeRepositoryContent(content, createdCopy, clone);
         });
         return true;
     }
 
-    /** Writes the content into the clone `dest`, then commits and pushes it. */
-    private async writeRepositoryContent(content: ContentImport, dest: string): Promise<void> {
-        const { dir, committer, gitOptions, result } = content;
-        const hasItems = dir.items && dir.items.length > 0;
-        const hasComparisons = dir.comparisons && dir.comparisons.length > 0;
-        const hasSiteConfig = dir.siteConfig && Object.keys(dir.siteConfig).length > 0;
-        const hasMarkdownTemplate =
-            dir.markdownTemplate && (dir.markdownTemplate.header || dir.markdownTemplate.footer);
+    /**
+     * Writes the content into the clone `dest`, then commits and pushes it. A push refused because
+     * somebody pushed after the pull, such as another process from a copy of its own, is tried once
+     * more with the content written again on top of theirs. Content that can't be pushed is taken
+     * back: the next save would otherwise publish what the person was told is missing.
+     */
+    private async writeRepositoryContent(
+        content: ContentImport,
+        { providerId, owner, repo }: SharedCheckout,
+        dest: string,
+    ): Promise<void> {
+        const { committer, gitOptions } = content;
+        const dir = this.withUsableSlugs(content.dir, content.result);
+        try {
+            await commitAndPushChange(this.gitFacade, {
+                provider: providerId,
+                owner,
+                repo,
+                dir: dest,
+                committer,
+                gitOptions,
+                writeAndStage: (touched) => this.writeAndStageContent(dir, dest, touched),
+                commitMessage: () => importCommitMessage(content.dir),
+            });
+        } catch (error) {
+            if (!(error instanceof NothingToImportError)) {
+                throw error;
+            }
+            // The files match a commit that never left the copy, as an import cut off before its
+            // push leaves one: it still has to reach the repository.
+            const hasUnsent = await hasUnsentCommit(this.gitFacade, providerId, dest);
+            if (hasUnsent) {
+                await this.gitFacade.push({ dir: dest }, gitOptions);
+            }
+        }
+    }
 
+    /**
+     * `dir` without the items and comparisons whose slug can't name a folder, each with a warning.
+     *
+     * Security: the slug becomes a directory/file name on disk via path.join with no confinement,
+     * so reject any slug with traversal/illegal chars to prevent writing outside the cloned data
+     * repo (path traversal). Legitimate exports always carry a canonical slug, so this is a no-op
+     * for valid input.
+     */
+    private withUsableSlugs(dir: ExportedWork, result: ImportResult): ExportedWork {
+        const items = dir.items?.filter((item) => {
+            const isUsable = !item.slug || SLUG_PATTERN.test(item.slug);
+            if (!isUsable) {
+                result.warnings.push(
+                    `Skipped item with invalid slug "${item.slug}" in work "${dir.slug}"`,
+                );
+            }
+            return isUsable;
+        });
+        const comparisons = dir.comparisons?.filter((comparison) => {
+            const isUsable = SLUG_PATTERN.test(comparison.slug);
+            if (!isUsable) {
+                result.warnings.push(
+                    `Skipped comparison with invalid slug "${comparison.slug}" in work "${dir.slug}"`,
+                );
+            }
+            return isUsable;
+        });
+        return { ...dir, items, comparisons };
+    }
+
+    /** Writes the content into the clone `dest` and stages it, each file it writes in `touched`. */
+    private async writeAndStageContent(
+        dir: ExportedWork,
+        dest: string,
+        touched: string[],
+    ): Promise<void> {
         const data = await DataRepository.create(dest);
         await data.ensureWorksExist();
 
-        // Write site config
-        if (hasSiteConfig) {
+        if (hasSiteConfig(dir)) {
+            touched.push(data.getConfigFile());
             await data.writeConfig(dir.siteConfig as any);
         }
-
-        // Write markdown template
-        if (hasMarkdownTemplate) {
+        if (hasMarkdownTemplate(dir)) {
+            touched.push(...data.getMarkdownTemplateFiles());
             await data.writeMarkdownTemplate(
-                dir.markdownTemplate!.header || '',
-                dir.markdownTemplate!.footer || '',
+                dir.markdownTemplate?.header || '',
+                dir.markdownTemplate?.footer || '',
             );
         }
 
-        // Write categories, tags, collections
         if (dir.categories && dir.categories.length > 0) {
+            touched.push(data.getListFile('categories'));
             await data.writeCategories(dir.categories as any);
         }
         if (dir.tags && dir.tags.length > 0) {
+            touched.push(data.getListFile('tags'));
             await data.writeTags(dir.tags as any);
         }
         if (dir.collections && dir.collections.length > 0) {
+            touched.push(data.getListFile('collections'));
             await data.writeCollections(dir.collections as any);
         }
 
-        // Write items
-        if (hasItems) {
-            for (const item of dir.items!) {
-                // Security: the item slug becomes a directory/file name on
-                // disk via path.join with no confinement, so reject any
-                // slug with traversal/illegal chars to prevent writing
-                // outside the cloned data repo (path traversal). Legitimate
-                // exports always carry a canonical slug, so this is a no-op
-                // for valid input.
-                if (item.slug && !SLUG_PATTERN.test(item.slug)) {
-                    result.warnings.push(
-                        `Skipped item with invalid slug "${item.slug}" in work "${dir.slug}"`,
-                    );
-                    continue;
-                }
-                // The article goes to the yml and to <slug>.md, as the generator and
-                // a submitted item write it.
-                await data.createItemDir(item as any);
-                await data.writeItem(item as any);
-                if (item.markdown) {
-                    await data.writeItemMarkdown(item as any, item.markdown);
-                }
+        for (const exported of dir.items ?? []) {
+            const item = exported as ItemData;
+            touched.push(data.getItemFolder(item.slug));
+            // The article goes to the yml and to <slug>.md, as the generator and
+            // a submitted item write it.
+            await data.createItemDir(item);
+            await data.writeItem(item);
+            if (item.markdown) {
+                await data.writeItemMarkdown(item, item.markdown);
             }
         }
 
-        // Write comparisons
-        if (hasComparisons) {
-            for (const comp of dir.comparisons!) {
-                // Security: the comparison slug becomes a directory/file
-                // name on disk via path.join with no confinement, so reject
-                // any slug with traversal/illegal chars to prevent writing
-                // outside the cloned data repo (path traversal). Legitimate
-                // exports always carry a canonical slug, so this is a no-op
-                // for valid input.
-                if (!SLUG_PATTERN.test(comp.slug)) {
-                    result.warnings.push(
-                        `Skipped comparison with invalid slug "${comp.slug}" in work "${dir.slug}"`,
-                    );
-                    continue;
-                }
-                const { markdown, ...compData } = comp;
-                await data.writeComparison(compData as any);
-                if (markdown) {
-                    await data.writeComparisonMarkdown(comp.slug, markdown);
-                }
+        for (const comparison of dir.comparisons ?? []) {
+            touched.push(data.getComparisonFolder(comparison.slug));
+            const { markdown, ...comparisonData } = comparison;
+            await data.writeComparison(comparisonData as any);
+            if (markdown) {
+                await data.writeComparisonMarkdown(comparison.slug, markdown);
             }
         }
 
-        // Stage, commit, push
-        await this.gitFacade.addAll(dir.gitProvider, dest);
-        const status = await this.gitFacade.getStatus(dir.gitProvider, dest);
-        let mustPush = status.length > 0;
-        if (mustPush) {
-            const parts: string[] = [];
-            if (hasItems) parts.push(`${dir.items!.length} items`);
-            if (hasComparisons) parts.push(`${dir.comparisons!.length} comparisons`);
-            if (hasSiteConfig) parts.push('site config');
-            if (hasMarkdownTemplate) parts.push('markdown template');
-
-            await this.gitFacade.commit(
-                dir.gitProvider,
-                dest,
-                `import: restore ${parts.join(', ')} from account export`,
-                committer,
-            );
-        } else {
-            // An earlier import whose push failed left its commit here: the files match it,
-            // and it still has to reach the repository.
-            mustPush = await hasUnsentCommit(this.gitFacade, dir.gitProvider, dest);
+        const changes = await this.gitFacade.getStatus(dir.gitProvider, dest);
+        const hasChanged = changes.some((change) => isUnderAny(change.path, touched));
+        if (!hasChanged) {
+            throw new NothingToImportError();
         }
-        if (mustPush) {
-            await this.gitFacade.push({ dir: dest }, gitOptions);
-        }
+        await this.gitFacade.addAll(dir.gitProvider, dest, { paths: touched });
     }
+}
+
+/** The repository holds the content already: there is nothing to commit. */
+class NothingToImportError extends Error {}
+
+/** Whether `file` is one of `places` or lies in one of them, all named as git names its paths. */
+function isUnderAny(file: string, places: readonly string[]): boolean {
+    return places.some((place) => file === place || file.startsWith(`${place}/`));
+}
+
+function importCommitMessage(dir: ExportedWork): string {
+    const parts: string[] = [];
+    if (dir.items && dir.items.length > 0) {
+        parts.push(`${dir.items.length} items`);
+    }
+    if (dir.comparisons && dir.comparisons.length > 0) {
+        parts.push(`${dir.comparisons.length} comparisons`);
+    }
+    if (hasSiteConfig(dir)) {
+        parts.push('site config');
+    }
+    if (hasMarkdownTemplate(dir)) {
+        parts.push('markdown template');
+    }
+    return `import: restore ${parts.join(', ')} from account export`;
 }
 
 type DataRepositoryPresence = 'absent' | 'present' | 'unknown' | 'no-git-account';
