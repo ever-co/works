@@ -55,7 +55,12 @@ export default async function MissionTasksTabPage({ params }: { params: Promise<
     // failure and must reach the dashboard error boundary (which offers a
     // retry) rather than render as an empty Tasks tab — "the API is down"
     // and "this Mission has no tasks" must never look the same.
-    const result = await tasksAPI.list({ missionId: id, limit: 100, includeRun: true });
+    const result = await tasksAPI.list({
+        missionId: id,
+        limit: 100,
+        includeRun: true,
+        includeDecisions: true,
+    });
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto">
