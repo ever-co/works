@@ -8,7 +8,7 @@ import {
     Tag,
     SourceValidationSettingsDto,
 } from '@/lib/api/types-only';
-import { ItemsList } from './ItemsList';
+import { ItemsList, type ItemsChange } from './ItemsList';
 import { ItemsListSkeleton } from './ItemsListSkeleton';
 import { AddItemModal } from './AddItemModal';
 import { ItemsExportButton } from './ItemsExportButton';
@@ -136,6 +136,15 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
             });
         }
     }, [workId, permissions.canEdit]);
+
+    const handleItemsChange = useCallback((change: ItemsChange) => {
+        setLoaded((previous) => {
+            if (!previous) {
+                return previous;
+            }
+            return { ...previous, items: change(previous.items) };
+        });
+    }, []);
 
     // Ref to imperatively add items to the list
     const addItemRef = useRef<((item: ItemData) => void) | null>(null);
@@ -274,7 +283,11 @@ export function ItemsPageClient({ workId, sourceValidationSettings }: ItemsPageC
                 (items!.length === 0 ? (
                     <ItemsEmptyState workId={workId} />
                 ) : (
-                    <ItemsList items={items!} addItemRef={addItemRef} />
+                    <ItemsList
+                        items={items!}
+                        onItemsChange={handleItemsChange}
+                        addItemRef={addItemRef}
+                    />
                 ))}
 
             {activeTab === 'items' && itemsFailed && <ItemsLoadFailed onRetry={loadAgain} />}
