@@ -626,6 +626,7 @@ export class WorkGenerationService {
                         ...(dto.featured !== undefined ? ['featured'] : []),
                         ...(dto.order !== undefined ? ['order'] : []),
                         ...(dto.source_url !== undefined ? ['source_url'] : []),
+                        ...(dto.price !== undefined ? ['price'] : []),
                     ];
 
                     await this.recordActivityHistory({

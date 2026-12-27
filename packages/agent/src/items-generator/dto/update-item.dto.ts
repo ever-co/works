@@ -61,6 +61,18 @@ export class UpdateItemDto implements IUpdateItemDto {
     tags?: string[];
 
     @ApiPropertyOptional({
+        description:
+            'Price of a product as the store shows it, for example `$24.00` or `Price on request`. Only for a store Work. `null` or an empty text takes the price away; left out, the item keeps it.',
+        nullable: true,
+        type: String,
+        maxLength: 200,
+    })
+    @IsOptional()
+    @IsString()
+    @MaxLength(200)
+    price?: string | null;
+
+    @ApiPropertyOptional({
         description: 'Whether to create a pull request for this change',
         default: false,
     })
