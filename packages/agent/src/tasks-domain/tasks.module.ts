@@ -26,6 +26,7 @@ import { WorkBuild } from '../entities/work-build.entity';
 import { WorkDeployment } from '../entities/work-deployment.entity';
 import { WorkAppRuntimeState } from '../entities/work-app-runtime-state.entity';
 import { AgentEscalation } from '../entities/agent-escalation.entity';
+import { InboxItem } from '../entities/inbox-item.entity';
 import { TaskDeliveryService } from '../app-works/task-delivery.service';
 import { DeliveryFollowUpService } from '../app-works/delivery-follow-up.service';
 import { TASK_DELIVERY_TRACKER } from './task-delivery.port';
@@ -36,6 +37,7 @@ import { TASK_APP_CHECKS } from './task-app-checks.port';
 import { TaskAppChecksService } from '../app-works/task-app-checks.service';
 import { APP_WORK_RUN_STOP_HANDLER } from './task-run-stop.port';
 import { AppWorkRunHoldsService } from '../app-works/app-work-run-holds.service';
+import { InboxItemRepository } from '../database/repositories/inbox-item.repository';
 import { TaskRepository } from '../database/repositories/task.repository';
 import { TaskCiAutoResumeAttemptRepository } from '../database/repositories/task-ci-auto-resume-attempt.repository';
 import { TaskAgentReviewRepository } from '../database/repositories/task-agent-review.repository';
@@ -167,6 +169,8 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
             WorkDeployment,
             WorkAppRuntimeState,
             AgentEscalation,
+            // Task board: what waits for a person on a Task (`InboxItemRepository` below).
+            InboxItem,
         ]),
         ActivityLogModule,
         // Phase 15 — TaskTransitionService + TaskChatService consume
@@ -244,6 +248,9 @@ import { RecordVisibilityModule } from '../record-visibility/record-visibility.m
         TaskTemplateRepository,
         TaskTransitionService,
         TasksService,
+        // Reads the open decisions of the cards for TaskBoardService. Provided here, not
+        // through InboxModule: importing that one also registers its event listener.
+        InboxItemRepository,
         // Task board read model — true per-column totals and independent
         // column paging over TasksService.list (AW-02).
         TaskBoardService,
