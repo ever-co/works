@@ -1,17 +1,34 @@
+// Packages that ship ES modules only: kysely 0.29, and domutils 4 with what it needs (the plain
+// text of our emails goes through it).
+const ESM_ONLY_PACKAGES = [
+    'kysely',
+    'domutils',
+    'domhandler',
+    'dom-serializer',
+    'domelementtype',
+    'entities',
+];
+// `[\\/]`: Jest matches `transform` against the native path, which has backslashes on Windows.
+const ESM_ONLY_FILES = `(\\.pnpm[\\\\/][^\\\\/]+[\\\\/]node_modules[\\\\/])?(${ESM_ONLY_PACKAGES.join('|')})[\\\\/]`;
+
 /** @type {import('jest').Config} */
 module.exports = {
     moduleFileExtensions: ['js', 'json', 'ts'],
     rootDir: 'src',
     testRegex: '.*\\.spec\\.ts$',
     transform: {
-        // kysely 0.29 ships ES modules only (`"type": "module"`), and Jest's CommonJS
-        // loader cannot `require` them (the app itself can: Node 26 loads ESM through
-        // `require`). Compile its files to CommonJS, transpile-only. Listed first so this
-        // rule wins over the one below; `transformIgnorePatterns` lets these files through.
-        '/node_modules/(\\.pnpm/kysely@[^/]+/node_modules/)?kysely/.+\\.js$': [
+        // Jest's CommonJS loader cannot `require` an ES module (the app itself can: Node 26
+        // loads ESM through `require`). Compile these files to CommonJS, transpile-only. Listed
+        // first so this rule wins over the one below; `transformIgnorePatterns` lets them through.
+        [`[\\\\/]node_modules[\\\\/]${ESM_ONLY_FILES}.+\\.js$`]: [
             'ts-jest',
             {
-                tsconfig: { allowJs: true, isolatedModules: true, module: 'commonjs', target: 'es2022' },
+                tsconfig: {
+                    allowJs: true,
+                    isolatedModules: true,
+                    module: 'commonjs',
+                    target: 'es2022',
+                },
                 diagnostics: false,
             },
         ],
@@ -52,8 +69,8 @@ module.exports = {
     collectCoverageFrom: ['**/*.(t|j)s'],
     coverageDirectory: '../coverage',
     testEnvironment: 'node',
-    // Jest's default skips every node_modules file; kysely (ESM only, see `transform`) must be compiled.
-    transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/kysely@[^/]+/node_modules/)?kysely/)'],
+    // Jest's default skips every node_modules file; the ESM-only ones (see `transform`) must be compiled.
+    transformIgnorePatterns: [`[\\\\/]node_modules[\\\\/](?!${ESM_ONLY_FILES})`],
     // Raise the per-test timeout from Jest's 5s default. ts-jest's first-run
     // type-checking on shared CI runners can push a fast async test past the
     // 5s budget; 30s matches the agent package and is the standard ts-jest

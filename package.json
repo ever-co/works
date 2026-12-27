@@ -76,6 +76,9 @@
 				"GHSA-vfj7-8cjw-p6xm"
 			]
 		},
+		"patchedDependencies": {
+			"domutils@4.1.2": "patches/domutils@4.1.2.patch"
+		},
 		"overrides": {
 			"protobufjs@<7.5.5": ">=8.8.1 <9.0.0",
 			"protobufjs@>=8.0.0 <8.6.6": ">=8.8.1 <9.0.0",
@@ -144,6 +147,7 @@
 			"trigger.dev>tar": ">=8.1.12 <9.0.0",
 			"giget@1>tar": ">=8.1.12 <9.0.0",
 			"exceljs>unzipper": ">=0.12.5 <0.13.0",
+			"domutils@<4.1.0": "4.1.2",
 			"pacote>tar": ">=8.1.12 <9.0.0",
 			"app-builder-lib>tar": ">=8.1.12 <9.0.0",
 			"@electron/rebuild>node-gyp": ">=13.2.0 <14.0.0",
