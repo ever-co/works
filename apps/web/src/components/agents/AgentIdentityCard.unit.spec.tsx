@@ -1,0 +1,125 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
+import type { AgentIdentityDto, AgentStatusDto } from '@ever-works/contracts';
+import messages from '../../../messages/en.json';
+import { AgentIdentityCard } from './AgentIdentityCard';
+
+const getAgentIdentityAction = vi.fn();
+const listAgentHeldAction = vi.fn();
+const pauseAgentWithNoteAction = vi.fn();
+const resumeAgentAction = vi.fn();
+const refresh = vi.fn();
+const toastSuccess = vi.fn();
+
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
+        <a href={href}>{children}</a>
+    ),
+    useRouter: () => ({ refresh: () => refresh() }),
+}));
+vi.mock('sonner', () => ({
+    toast: { success: (...args: unknown[]) => toastSuccess(...args), error: vi.fn() },
+}));
+vi.mock('@/app/actions/agents', () => ({
+    getAgentIdentityAction: (...args: unknown[]) => getAgentIdentityAction(...args),
+    listAgentHeldAction: (...args: unknown[]) => listAgentHeldAction(...args),
+    pauseAgentWithNoteAction: (...args: unknown[]) => pauseAgentWithNoteAction(...args),
+    resumeAgentAction: (...args: unknown[]) => resumeAgentAction(...args),
+    unarchiveAgentAction: vi.fn(),
+}));
+
+function identityOf(lifecycle: string, status: Partial<AgentStatusDto>): AgentIdentityDto {
+    return {
+        agent: {
+            id: 'a1',
+            name: 'Nora',
+            slug: 'nora',
+            title: 'Writer',
+            status: lifecycle,
+            avatarMode: 'initials',
+            avatarIcon: null,
+        },
+        status: { agentId: 'a1', reason: 'idle', inFlightCount: 0, heldCount: 0, ...status },
+        level: { value: null, driftCount: 0, readiness: null },
+        notesPreview: null,
+        personalityPreview: null,
+        workingOn: null,
+        nextRunAt: null,
+    };
+}
+
+function show(identity: AgentIdentityDto) {
+    render(
+        <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+            <AgentIdentityCard initial={identity} avatar={<span>N</span>}>
+                <span>nora</span>
+            </AgentIdentityCard>
+        </NextIntlClientProvider>,
+    );
+}
+
+describe('AgentIdentityCard', () => {
+    beforeEach(() => {
+        getAgentIdentityAction.mockReset().mockResolvedValue(null);
+        listAgentHeldAction.mockReset().mockResolvedValue({ total: 0, items: [] });
+        pauseAgentWithNoteAction.mockReset().mockResolvedValue({ ok: true, alreadyPaused: true });
+        resumeAgentAction.mockReset().mockResolvedValue({ releasedCount: 2 });
+        refresh.mockReset();
+        toastSuccess.mockReset();
+    });
+
+    it('opens the pause dialog for an active Agent', async () => {
+        show(identityOf('active', {}));
+
+        await userEvent.click(screen.getByTestId('agent-card-pause'));
+
+        expect(await screen.findByRole('dialog')).toBeTruthy();
+    });
+
+    it('says that Level and Personality are not set', () => {
+        show(identityOf('active', {}));
+
+        expect(screen.getByText('Level not set')).toBeTruthy();
+        expect(screen.getByText('No personality set')).toBeTruthy();
+    });
+
+    it('lists what waits while the Agent is paused, and lets it through on resume', async () => {
+        listAgentHeldAction.mockResolvedValue({
+            total: 2,
+            items: [
+                {
+                    runId: 'r1',
+                    kind: 'task',
+                    title: 'Write the price page',
+                    taskId: 't1',
+                    heldAt: '2026-12-28T10:00:00.000Z',
+                },
+                { runId: 'r2', kind: 'chat', title: null, heldAt: '2026-12-28T10:05:00.000Z' },
+            ],
+        });
+        show(identityOf('paused', { reason: 'pausedByYou', heldCount: 2 }));
+
+        const task = await screen.findByRole('link', { name: 'Write the price page' });
+        expect(task.getAttribute('href')).toContain('t1');
+        expect(screen.getByText('Chat reply')).toBeTruthy();
+
+        await userEvent.click(screen.getByTestId('agent-held-resume'));
+
+        await waitFor(() => expect(refresh).toHaveBeenCalled());
+        expect(resumeAgentAction).toHaveBeenCalledWith('a1');
+        expect(toastSuccess).toHaveBeenCalledWith('Resumed. 2 waiting runs were started.');
+    });
+
+    it('stops the run that still finishes after a pause', async () => {
+        show(identityOf('paused', { reason: 'pausedByYou', inFlightCount: 1 }));
+
+        expect(screen.getByText('1 run is still finishing.')).toBeTruthy();
+        await userEvent.click(screen.getByTestId('agent-stop-in-flight'));
+
+        await waitFor(() =>
+            expect(pauseAgentWithNoteAction).toHaveBeenCalledWith('a1', { stopInFlight: true }),
+        );
+    });
+});
