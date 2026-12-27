@@ -28,7 +28,11 @@ import {
     type MissionGuardrailsOverride,
     type MissionTemplateManifestView,
 } from '@ever-works/agent/missions';
-import { BudgetService, type OwnerBudgetSummary } from '@ever-works/agent/budgets';
+import {
+    BudgetService,
+    type OwnerBudgetSummary,
+    type OwnerSpendHistory,
+} from '@ever-works/agent/budgets';
 import { BudgetOwnerType } from '@ever-works/agent/entities';
 import { GoalsService, type MissionGoalLinkDto } from '@ever-works/agent/goals';
 import { CurrentUser } from '../auth/decorators/user.decorator';
@@ -209,6 +213,24 @@ export class MissionsController {
         // 404 response shape.
         await this.service.getForUser(auth.userId, id, this.scopeContext?.getScope());
         return this.budgetService.summarizeForOwner({
+            ownerType: BudgetOwnerType.MISSION,
+            ownerId: id,
+        });
+    }
+
+    @Get(':id/spend-history')
+    @ApiOperation({
+        summary:
+            "This Mission's spend in the running calendar month (UTC) and the five before it, oldest first, with today's monthly cap. A Mission the caller does not own answers 404.",
+    })
+    @HttpCode(HttpStatus.OK)
+    async spendHistory(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ): Promise<OwnerSpendHistory> {
+        // Security: the same owner gate as `:id/budget`, before any amount is read.
+        await this.service.getForUser(auth.userId, id, this.scopeContext?.getScope());
+        return this.budgetService.getSpendHistoryForOwner({
             ownerType: BudgetOwnerType.MISSION,
             ownerId: id,
         });
