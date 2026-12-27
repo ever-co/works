@@ -52,23 +52,27 @@ OpenRouter's API is OpenAI-compatible, so the plugin uses the same LangChain Ope
 
 ### Settings Schema
 
-| Setting                | Type      | Required | Default                        | Scope    | Widget         | Description                                                                                                                                           |
-| ---------------------- | --------- | -------- | ------------------------------ | -------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apiKey`               | `string`  | Yes      | --                             | `user`   | --             | OpenRouter API key. Secret. Env: `PLUGIN_OPENROUTER_API_KEY`                                                                                          |
-| `defaultModel`         | `string`  | Yes      | `openai/gpt-6.1-sol`           | `global` | `model-select` | Default model for all AI tasks.                                                                                                                       |
-| `simpleModel`          | `string`  | No       | `openai/gpt-6-luna`            | `global` | `model-select` | Model for tags, descriptions, classifications.                                                                                                        |
-| `mediumModel`          | `string`  | No       | `openai/gpt-6.1-sol`           | `global` | `model-select` | Model for listings, summaries, reformatting.                                                                                                          |
-| `complexModel`         | `string`  | No       | `openai/gpt-6-astra`           | `global` | `model-select` | Model for full page generation, multi-step analysis.                                                                                                  |
-| `temperature`          | `number`  | No       | `0.7`                          | --       | --             | Sampling temperature (0--2). Hidden.                                                                                                                  |
-| `maxTokens`            | `number`  | No       | `4096`                         | --       | --             | Max tokens per response. Hidden.                                                                                                                      |
-| `baseUrl`              | `string`  | No       | `https://openrouter.ai/api/v1` | --       | --             | API endpoint. Hidden.                                                                                                                                 |
-| `retiredModelFallback` | `boolean` | No       | `true`                         | `global` | --             | Retry once on the tier's built-in model when a configured model no longer exists. Admin-only, hidden. Env: `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK` |
+| Setting                | Type      | Required | Default                                                               | Scope    | Widget         | Description                                                                                                                                              |
+| ---------------------- | --------- | -------- | --------------------------------------------------------------------- | -------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apiKey`               | `string`  | Yes      | --                                                                    | `user`   | --             | OpenRouter API key. Secret. Env: `PLUGIN_OPENROUTER_API_KEY`                                                                                             |
+| `defaultModel`         | `string`  | Yes      | `openai/gpt-6.1-sol`                                                  | `global` | `model-select` | Default model for all AI tasks.                                                                                                                          |
+| `simpleModel`          | `string`  | No       | `openai/gpt-6-luna`                                                   | `global` | `model-select` | Model for tags, descriptions, classifications.                                                                                                           |
+| `mediumModel`          | `string`  | No       | `openai/gpt-6.1-sol`                                                  | `global` | `model-select` | Model for listings, summaries, reformatting.                                                                                                             |
+| `complexModel`         | `string`  | No       | `openai/gpt-6-astra`                                                  | `global` | `model-select` | Model for full page generation, multi-step analysis.                                                                                                     |
+| `temperature`          | `number`  | No       | `0.7`                                                                 | --       | --             | Sampling temperature (0--2). Hidden.                                                                                                                     |
+| `maxTokens`            | `number`  | No       | `4096`                                                                | --       | --             | Max tokens per response. Hidden.                                                                                                                         |
+| `baseUrl`              | `string`  | No       | `https://openrouter.ai/api/v1`                                        | --       | --             | API endpoint. Hidden.                                                                                                                                    |
+| `retiredModelFallback` | `boolean` | No       | `true`                                                                | `global` | --             | Retry once on the tier's built-in model when a configured model no longer exists. Admin-only, hidden. Env: `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK`    |
+| `freeModelFallback`    | `boolean` | No       | `true`                                                                | `global` | --             | Repeat a call on a free model when the installation's own account has no credit for it. Admin-only, hidden. Env: `PLUGIN_OPENROUTER_FREE_MODEL_FALLBACK` |
+| `freeFallbackModels`   | `string`  | No       | `z-ai/glm-5.3:free,nvidia/nemotron-3.5-super-vl:free,openrouter/free` | `global` | --             | The free models to try, in order, separated by commas. Admin-only, hidden. Env: `PLUGIN_OPENROUTER_FREE_FALLBACK_MODELS`                                 |
 
 Model defaults as of 2026-11-05 — source: [openrouter.ai/api/v1/models](https://openrouter.ai/api/v1/models) (each id was listed that day) and OpenAI's [model guide](https://developers.openai.com/api/docs/models). Availability depends on your account/plan/region; the picker accepts a custom model id and keeps existing saved selections. The `onLoad` bootstrap and `getDefaultModelId()` use the simple tier, `openai/gpt-6-luna`.
 
 **Default shift (2026-11-05):** configs that never saved a model use the new defaults; saved selections are kept. The defaults moved from `openai/gpt-5-mini` (default, simple, standard) and `openai/gpt-5` (complex) to `openai/gpt-6.1-sol`, `openai/gpt-6-luna`, `openai/gpt-6.1-sol` and `openai/gpt-6-astra`; OpenAI shuts the old ids down on 2026-12-11. Nothing is migrated, because Ever Works has no production users yet.
 
 **Retired-model safety net:** a saved selection can outlive its model. When OpenRouter answers that a model a tier setting configured does not exist or is no longer served (`400 <id> is not a valid model ID`, `404 No endpoints found for <id>.`), the plugin retries that call once on the tier's built-in model above and logs a warning naming both models and the setting to update. Auth, credit, rate-limit, moderation and context-length errors never switch models; neither does a model the caller named itself, a `:free` model, or a tier whose built-in model is the one that failed. Turn it off with `retiredModelFallback: false` or `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK=false`.
+
+**Free models when the credit is used up:** when OpenRouter answers `402` because the account has no credit for a call, the plugin repeats that call on the first model of `freeFallbackModels` that answers, and logs a warning naming both models. It works for chat, streams, structured answers and the agent pipeline, and the usage is booked on the free model. When no free model answers, the person gets the "no credit" error. It applies only to the installation's own key (`PLUGIN_OPENROUTER_API_KEY`) and only towards `openrouter.ai`: a person's own key never switches, because providers of free models may keep prompts. OpenRouter limits free models per minute and per day, refuses them to an account in debt, and serves some of them only when the account's privacy settings allow it. The connection test still reports the missing credit. Turn it off with `freeModelFallback: false` or `PLUGIN_OPENROUTER_FREE_MODEL_FALLBACK=false`.
 
 ### Model Naming Convention
 
@@ -99,15 +103,17 @@ Users can mix and match models from different providers across tiers. For exampl
 
 ### Environment Variables
 
-| Variable                                   | Description                                      |
-| ------------------------------------------ | ------------------------------------------------ |
-| `PLUGIN_OPENROUTER_API_KEY`                | OpenRouter API key                               |
-| `PLUGIN_OPENROUTER_DEFAULT_MODEL`          | Default model ID                                 |
-| `PLUGIN_OPENROUTER_SIMPLE_MODEL`           | Simple tier model ID                             |
-| `PLUGIN_OPENROUTER_MEDIUM_MODEL`           | Medium tier model ID                             |
-| `PLUGIN_OPENROUTER_COMPLEX_MODEL`          | Complex tier model ID                            |
-| `PLUGIN_OPENROUTER_BASE_URL`               | Custom API endpoint                              |
-| `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK` | Retired-model safety net on/off (default `true`) |
+| Variable                                   | Description                                                     |
+| ------------------------------------------ | --------------------------------------------------------------- |
+| `PLUGIN_OPENROUTER_API_KEY`                | OpenRouter API key                                              |
+| `PLUGIN_OPENROUTER_DEFAULT_MODEL`          | Default model ID                                                |
+| `PLUGIN_OPENROUTER_SIMPLE_MODEL`           | Simple tier model ID                                            |
+| `PLUGIN_OPENROUTER_MEDIUM_MODEL`           | Medium tier model ID                                            |
+| `PLUGIN_OPENROUTER_COMPLEX_MODEL`          | Complex tier model ID                                           |
+| `PLUGIN_OPENROUTER_BASE_URL`               | Custom API endpoint                                             |
+| `PLUGIN_OPENROUTER_RETIRED_MODEL_FALLBACK` | Retired-model safety net on/off (default `true`)                |
+| `PLUGIN_OPENROUTER_FREE_MODEL_FALLBACK`    | Free models when the credit is used up, on/off (default `true`) |
+| `PLUGIN_OPENROUTER_FREE_FALLBACK_MODELS`   | The free models to try, in order                                |
 
 ## Capabilities
 
