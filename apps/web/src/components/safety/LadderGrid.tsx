@@ -10,7 +10,7 @@ import {
 } from '@ever-works/contracts';
 import { localeDirection } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { nextCell, RUNG_CELL_STATES } from './ladder.shared';
+import { nextCell, RUNG_CELL_STATES, rungCellState, type RungCellState } from './ladder.shared';
 import { RUNG_CELL_STYLE, RungCell } from './RungCell';
 import { useSafetyNames } from './use-safety-names';
 
@@ -28,6 +28,8 @@ export function LadderGrid({
     label,
     disabled,
     busyCategory,
+    states = RUNG_CELL_STATES,
+    stateOf = rungCellState,
     onChoose,
     renderStatus,
     renderNote,
@@ -36,6 +38,9 @@ export function LadderGrid({
     label: string;
     disabled: boolean;
     busyCategory: string | null;
+    /** The states this ladder can show, in the order of its legend. */
+    states?: readonly RungCellState[];
+    stateOf?: (entry: ResolvedLadderEntry, rung: TrustRung) => RungCellState;
     onChoose: (entry: ResolvedLadderEntry, rung: TrustRung) => void;
     renderStatus: (entry: ResolvedLadderEntry) => ReactNode;
     /** What the last click on this row needs to be told, if anything. */
@@ -110,6 +115,7 @@ export function LadderGrid({
                                     key={rung}
                                     entry={entry}
                                     rung={rung}
+                                    state={stateOf(entry, rung)}
                                     disabled={disabled}
                                     focusable={active.row === row && active.column === column}
                                     onChoose={() => onChoose(entry, rung)}
@@ -126,7 +132,7 @@ export function LadderGrid({
                     </div>
                 ))}
             </div>
-            <LadderLegend />
+            <LadderLegend states={states} />
         </div>
     );
 }
@@ -140,11 +146,11 @@ function LadderNoteRow({ children }: { children: ReactNode }) {
     );
 }
 
-function LadderLegend() {
+function LadderLegend({ states }: { states: readonly RungCellState[] }) {
     const t = useTranslations('dashboard.settings.safety.ladder.states');
     return (
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-text-muted dark:text-text-muted-dark">
-            {RUNG_CELL_STATES.map((state) => (
+            {states.map((state) => (
                 <li key={state} className="flex items-center gap-1.5">
                     <span
                         aria-hidden

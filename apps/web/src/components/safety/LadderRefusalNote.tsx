@@ -1,10 +1,10 @@
 'use client';
 
-import { AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { TrustRung } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import type { RungChoice } from './ladder.shared';
+import { LadderNote } from './LadderNote';
 import { useSafetyNames } from './use-safety-names';
 
 /** The choices the ladder answers with a sentence instead of a change. */
@@ -31,18 +31,12 @@ export function LadderRefusalNote({
     };
 
     return (
-        <div
-            role="alert"
-            data-testid={`ladder-note-${choice.kind}`}
-            className="flex flex-wrap items-center gap-3 rounded-md border border-warning/20 bg-warning/10 px-3 py-2 text-sm text-text dark:text-text-dark"
-        >
-            <AlertTriangle className="h-4 w-4 shrink-0 text-warning" aria-hidden />
-            <p className="min-w-0 flex-1 basis-56">{sentence()}</p>
+        <LadderNote sentence={sentence()} testId={`ladder-note-${choice.kind}`}>
             {choice.kind === 'skip' && (
                 <Button size="sm" variant="secondary" onClick={() => onMoveTo(choice.first)}>
                     {t('promote.confirm', { rung: names.rung(choice.first) })}
                 </Button>
             )}
-        </div>
+        </LadderNote>
     );
 }
