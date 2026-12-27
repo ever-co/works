@@ -4,9 +4,9 @@ import type { AddressInfo } from 'node:net';
 import superjson from 'superjson';
 
 /**
- * `kb-embed-document` in the container the worker really boots, against a stub of the API's
- * internal endpoint. The worker owns no database, so a service the task asks its container for
- * and the container lacks fails every run, and a spec that mocks the container cannot see it.
+ * The Knowledge Base jobs in the container the worker really boots, against a stub of the API's
+ * internal endpoint. The worker owns no database, so a service a task asks its container for and
+ * the container lacks fails every run, and a spec that mocks the container cannot see it.
  */
 
 const h = vi.hoisted(() => ({
@@ -23,10 +23,33 @@ vi.mock('@trigger.dev/sdk', async (importOriginal) => ({
 }));
 
 import '../kb-embed-document.task';
+import '../kb-reembed-work.task';
 
 const PAYLOAD = {
     workId: '00000000-0000-4000-8000-000000000001',
     documentId: '00000000-0000-4000-8000-0000000000aa',
+};
+
+const REEMBED_PAYLOAD = {
+    workId: PAYLOAD.workId,
+    previousModel: 'small',
+    newModel: 'large',
+    newDims: 3072,
+};
+
+const REEMBEDDED = {
+    workId: PAYLOAD.workId,
+    documentsReembedded: 2,
+    documentsSkipped: 1,
+    chunksReembedded: 5,
+    fromModel: 'small',
+    toModel: 'large',
+    durationMs: 40,
+};
+
+const RESULTS: Record<string, unknown> = {
+    embedDocument: { status: 'completed', chunkCount: 2, model: 'test-embedding' },
+    reembedWork: REEMBEDDED,
 };
 
 interface RemoteCall {
@@ -41,33 +64,32 @@ async function readBody(request: IncomingMessage): Promise<string> {
     return Buffer.concat(chunks).toString('utf8');
 }
 
-describe('kb-embed-document in the real worker', () => {
+describe('the Knowledge Base jobs in the real worker', () => {
     let api: Server;
     let apiIsOlder: boolean;
     let calls: RemoteCall[];
     const savedUrl = process.env.TRIGGER_INTERNAL_API_URL;
     const savedSecret = process.env.TRIGGER_INTERNAL_SECRET;
 
-    const run = () => h.tasks.find(({ id }) => id === 'kb-embed-document')!.run(PAYLOAD);
+    const runTask = (taskId: string, payload: unknown) =>
+        h.tasks.find(({ id }) => id === taskId)!.run(payload);
+    const embed = () => runTask('kb-embed-document', PAYLOAD);
+    const reembed = () => runTask('kb-reembed-work', REEMBED_PAYLOAD);
 
     beforeAll(async () => {
         api = createServer(async (request, response) => {
             const body = JSON.parse((await readBody(request)) || '{}');
             response.setHeader('content-type', 'application/json');
 
-            const isEmbedCall =
-                body.name === 'KnowledgeBaseJobs' && body.method === 'embedDocument';
-            if (isEmbedCall && !apiIsOlder) {
+            const result = body.name === 'KnowledgeBaseJobs' ? RESULTS[body.method] : undefined;
+            if (result && !apiIsOlder) {
                 calls.push({
                     name: body.name,
                     method: body.method,
                     args: superjson.deserialize(body.args) as unknown[],
                 });
-                const answer = {
-                    status: 'done',
-                    result: { status: 'completed', chunkCount: 2, model: 'test-embedding' },
-                };
-                response.end(JSON.stringify({ result: superjson.serialize(answer) }));
+                const answer = superjson.serialize({ status: 'done', result });
+                response.end(JSON.stringify({ result: answer }));
                 return;
             }
             response.statusCode = 400;
@@ -99,7 +121,7 @@ describe('kb-embed-document in the real worker', () => {
     });
 
     it('hands the two ids to the API and gives its outcome', async () => {
-        await expect(run()).resolves.toEqual({
+        await expect(embed()).resolves.toEqual({
             status: 'completed',
             chunkCount: 2,
             model: 'test-embedding',
@@ -116,18 +138,41 @@ describe('kb-embed-document in the real worker', () => {
     }, 180_000);
 
     it('names every attempt, so a retry is not answered with the failure before it', async () => {
-        await run();
-        await run();
+        await embed();
+        await embed();
 
         const [first, second] = calls.map(({ args }) => args[2]);
         expect(first).not.toBe(second);
     }, 180_000);
 
-    it('fails at once against an older API, and says what to deploy', async () => {
-        apiIsOlder = true;
+    it('hands a Work and its models to the API to embed it anew', async () => {
+        await expect(reembed()).resolves.toEqual({ status: 'completed', ...REEMBEDDED });
 
-        await expect(run()).rejects.toThrow(
-            'The API is older than this job worker, deploy the API first',
-        );
+        expect(calls).toEqual([
+            {
+                name: 'KnowledgeBaseJobs',
+                method: 'reembedWork',
+                args: [
+                    PAYLOAD.workId,
+                    { previousModel: 'small', newModel: 'large', newDims: 3072 },
+                    expect.any(String),
+                ],
+            },
+        ]);
     }, 180_000);
+
+    it.each([
+        ['kb-embed-document', embed],
+        ['kb-reembed-work', reembed],
+    ])(
+        'fails at once against an older API, and says what to deploy: %s',
+        async (_id, run) => {
+            apiIsOlder = true;
+
+            await expect(run()).rejects.toThrow(
+                'The API is older than this job worker, deploy the API first',
+            );
+        },
+        180_000,
+    );
 });
