@@ -517,13 +517,18 @@ the client (600/hour) — and runs **before** the projection query (NFR "Through
 
 ### 4.4 Web BFF proxies
 
-Owner-side reads/writes go through server actions (§5.2). The **public** page calls the
-API directly from its server component — it must never touch a Next.js route handler
-that could accidentally read the session cookie. The server component performs the
-`POST /sessions` exchange with the token in the body, renders the first view with the
-resulting view session, and passes only `{ viewSession, expiresAt }` to the client
-components; the 20 s poll sends the view session in the `Authorization` header and never
-builds an API URL from the token.
+Owner-side reads/writes go through server actions (§5.2). The server component of the
+**public** page calls the API directly: it performs the `POST /sessions` exchange with the
+token in the body, renders the first view with the resulting view session, and passes only
+that view session to the client components.
+
+The 20 s poll goes through two same-origin route handlers, `POST /api/share/session` and
+`GET /api/share/board`. The web app knows no address of the API that a visitor's browser can
+certainly reach: `API_URL` may be an address inside the cluster, and `NEXT_PUBLIC_API_URL` is
+optional. The handlers read no cookie (the browser is asked to send none), pass on the body or
+the `Authorization` header and the visitor's address chain, and hand the API's answer back
+unchanged with `no-store` and `no-referrer`. The token is in a body there too, never in an
+address.
 
 ---
 
@@ -534,7 +539,7 @@ builds an API URL from the token.
 | Path                                                              | Kind             | Notes                                                                                                                                                                                                                                                                                                                      |
 | ----------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/web/src/app/[locale]/share/[token]/page.tsx`                | Server component | The published page. Sibling of `org-invite/`, so the static `share` segment wins over `[slug]`. Exchanges the token for a view session in a request body (§4.2, §4.4) and renders board + knowledge tabs with it; **no** client JS required for first paint (FR-85).                                                       |
-| `apps/web/src/app/[locale]/share/[token]/not-active.tsx`          | Server component | The identical "no longer active" body used by every failure (FR-11).                                                                                                                                                                                                                                                       |
+| `apps/web/src/app/[locale]/share/[token]/not-found.tsx`           | Server component | The identical "no longer active" body used by every failure (FR-11).                                                                                                                                                                                                                                                       |
 | `apps/web/src/components/share/PublishedBoard.tsx`                | Client           | Columns, cards, roster, strip; 20 s poll with visibility + idle handling (FR-43).                                                                                                                                                                                                                                          |
 | `apps/web/src/components/share/PublishedKnowledge.tsx`            | Client           | Two-pane list/reader with debounced search.                                                                                                                                                                                                                                                                                |
 | `apps/web/src/components/share/PublishedShell.tsx`                | Client           | Tabs, footer, live region, keyboard map (§6.12 of the spec).                                                                                                                                                                                                                                                               |

@@ -148,6 +148,7 @@ This ensures route strings are never duplicated across the codebase.
 Routes that do not require authentication are defined in `PUBLIC_ROUTES`:
 
 - Auth pages (login, register, forgot-password, reset-password, auth/error, email-confirmation, login/magic-link, resend-verification, auth/ever-id/create-account, auth/ever-id/account-exists)
+- The published, read-only view of a workspace (share/:token)
 - Token and hand-off landing pages (org-invite/:token, email-address/verify/:token, delete-account, delete-account/confirm, onboarding, ever-connect/provision)
 - Static pages (/about, /contact, /privacy, /terms, /help)
 
