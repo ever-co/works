@@ -25,11 +25,11 @@ WorkTaxonomyService
        |
        +-- UserRepository.findById()
        |
-       +-- DataGeneratorService.getCategoriesTags()  <-- read from git
+       +-- DataGeneratorService.getCategoriesTags()  <-- read from git (list endpoints)
        |
-       +-- [in-memory mutation: create/update/delete]
-       |
-       +-- DataGeneratorService.saveCategories/saveTags/saveCollections()  --> write to git
+       +-- DataGeneratorService.changeCategories/changeTags/changeCollections()  --> write to git
+              |
+              +-- [create/update/delete on the list the checkout holds, again after a refused push]
        |
        v
 Response DTO
@@ -122,12 +122,12 @@ All string inputs are trimmed. Names and descriptions pass through the `sanitize
 
 ## Database Interactions
 
-| Repository / Service   | Method                                          | Purpose                                  |
-| ---------------------- | ----------------------------------------------- | ---------------------------------------- |
-| `WorkOwnershipService` | `ensureAccess`, `ensureCanEdit`                 | Authorization checks                     |
-| `UserRepository`       | `findById`                                      | Load the User entity for git operations  |
-| `DataGeneratorService` | `getCategoriesTags`                             | Read current taxonomy from git data repo |
-| `DataGeneratorService` | `saveCategories`, `saveTags`, `saveCollections` | Write updated taxonomy to git data repo  |
+| Repository / Service   | Method                                                | Purpose                                                                                  |
+| ---------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `WorkOwnershipService` | `ensureAccess`, `ensureCanEdit`                       | Authorization checks                                                                     |
+| `UserRepository`       | `findById`                                            | Load the User entity for git operations                                                  |
+| `DataGeneratorService` | `getCategoriesTags`                                   | Read current taxonomy from git data repo                                                 |
+| `DataGeneratorService` | `changeCategories`, `changeTags`, `changeCollections` | Change one entry on the list the git data repo holds when it is saved, and push the list |
 
 ## Event System
 
