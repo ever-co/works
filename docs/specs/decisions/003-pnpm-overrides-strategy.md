@@ -162,6 +162,12 @@ and `css-select` 4 and 5 call on every lookup. With 4 forced, every `cheerio` se
 Docusaurus (`pretty-error`) throw `adapter.isTag is not a function`. The newest `cheerio`, `cheerio-select` and
 `renderkid` all ask for `domutils` 2 or 3. Re-check when one of them releases a version that takes `domutils` 4.
 
+Checked again on 2026-12-27. Exporting `isTag` again with a patch would not be enough: version 4 is an ES module only,
+which Jest does not load through `require`, and `html-to-text` (below the API's mailer) reaches `domutils` that way. No
+outside HTML gets to the affected functions: `html-to-text` never calls `domutils`, `scrapfly-sdk` loads `cheerio` only
+in its `selector` getter, which our plugin does not use, and the docs build parses our own pages. Check this again
+before anything else starts to use `cheerio`.
+
 ### When there is no patched version at all
 
 An override can only move a dependency to a version that exists. Some
