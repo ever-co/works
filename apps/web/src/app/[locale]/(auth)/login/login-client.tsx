@@ -325,7 +325,7 @@ export function LoginClient({
                                     <div className="w-full border-t border-border dark:border-border-dark" />
                                 </div>
                                 <div className="relative flex justify-center text-sm">
-                                    <span className="bg-background dark:bg-background-dark px-2 text-text-muted dark:text-text-muted-dark">
+                                    <span className="bg-background dark:bg-surface-dark px-2 text-text-muted dark:text-text-muted-dark">
                                         {t('socialLogin.divider')}
                                     </span>
                                 </div>
@@ -423,7 +423,7 @@ export function LoginClient({
                                     <div className="w-full border-t border-border dark:border-border-dark" />
                                 </div>
                                 <div className="relative flex justify-center text-sm">
-                                    <span className="bg-background dark:bg-background-dark px-2 text-text-muted dark:text-text-muted-dark">
+                                    <span className="bg-background dark:bg-surface-dark px-2 text-text-muted dark:text-text-muted-dark">
                                         {t('socialLogin.divider')}
                                     </span>
                                 </div>
