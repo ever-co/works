@@ -3215,7 +3215,16 @@
                 "errorOpenTable": "Abrir la vista de tabla en su lugar",
                 "columnErrorTitle": "No se pudo cargar esta columna.",
                 "transitionFailed": "No se pudo mover esta Tarea.",
-                "dropRefusedCancelled": "Una Tarea cancelada solo se puede reabrir en «Pendiente» o «Por hacer»."
+                "dropRefusedCancelled": "Una Tarea cancelada solo se puede reabrir en «Pendiente» o «Por hacer».",
+                "waitingForYou": "{count, plural, =1 {Te espera} other {Te espera (#)}}",
+                "waitingForYouTitle": "Abrir en la bandeja de entrada la decisión que lleva más tiempo esperando",
+                "stalled": "Sin movimiento desde hace {days, plural, one {# día} other {# días}}",
+                "stalledTitle": "En progreso, pero no se está ejecutando nada. Último cambio: {date}.",
+                "waitingOnYou": "{count} te esperan",
+                "waitingOnYouUnknown": "Te esperan: sin contar",
+                "waitingShowOnly": "Mostrar solo las tareas que esperan tu decisión",
+                "waitingShowAll": "Volver a mostrar todas las tareas",
+                "waitingNone": "Ninguna tarea espera tu decisión."
             },
             "runChip": {
                 "queued": "En cola",
@@ -3223,7 +3232,9 @@
                 "completed": "Completada",
                 "failed": "Fallida",
                 "cancelled": "Cancelada",
-                "tokens": "Tokens: {count}"
+                "tokens": "Tokens: {count}",
+                "awaitingInput": "En espera",
+                "awaitingInputTitle": "Esta ejecución se detuvo en una pregunta. Continúa cuando se responda."
             },
             "branch": {
                 "section": "Rama",
