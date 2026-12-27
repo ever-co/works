@@ -114,7 +114,7 @@ export interface AgentRunContext {
     kind: AgentRunKind;
     /** Task body / chat message body / null (heartbeat). */
     immediateInput?: string | null;
-    /** The files sent with `immediateInput`. The Agent is told about them, not given them. */
+    /** The files sent with `immediateInput`. The Agent is told about them and opens them itself. */
     attachedFiles?: readonly AttachedFile[];
     /** Conversation context for task / chat runs. */
     conversationContext?: Array<{
@@ -1049,6 +1049,7 @@ export class AgentRunService {
                   ownerChatTurn,
                   appWorkTask,
                   await this.readWorksOfTask(context),
+                  context.conversationMessageId,
               )
             : [];
         let baseDescriptors = resolvedDescriptors;
@@ -2560,6 +2561,7 @@ export class AgentRunService {
         ownerChatTurn = false,
         appWorkTask = false,
         taskWorkIds?: Array<string | null>,
+        conversationMessageId?: string | null,
     ): Promise<AgentToolDescriptor[]> {
         const service = this.toolService;
         if (!service) return [];
@@ -2573,6 +2575,7 @@ export class AgentRunService {
             // APW-08 T47 — platform state, never model input.
             ...(appWorkTask ? { appWorkTask: true } : {}),
             ...(taskWorkIds ? { taskWorkIds } : {}),
+            ...(conversationMessageId ? { conversationMessageId } : {}),
         };
         if (typeof service.resolveGrantedTools !== 'function') {
             return this.applyDelegationScope(

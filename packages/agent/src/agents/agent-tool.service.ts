@@ -243,7 +243,7 @@ export interface AgentToolDescriptor<TArgs = unknown, TResult = unknown> {
  *                            permissions all false)
  *   - getActivity           (activity log of the Agent's own Work)
  *   - getKbDocument         (documents of the Agent's own Work)
- *   - getAttachedFile       (files a person gave the run, like those of its Task)
+ *   - getAttachedFile       (files of the run's Task or of the Conversation it answers)
  *
  * createTask / commentOnTask / transitionTask / commitToRepo /
  * openPullRequest + the plugin pass-throughs (searchWeb /
@@ -409,6 +409,8 @@ export class AgentToolService {
              * a Work. Missing with a `taskId`: they could not be read.
              */
             taskWorkIds?: Array<string | null>;
+            /** The Conversation message the run answers, as the run service set it. */
+            conversationMessageId?: string;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),
@@ -567,6 +569,7 @@ export class AgentToolService {
                 agentId: agent.id,
                 userId: agent.userId,
                 taskId: runContext.taskId,
+                conversationMessageId: runContext.conversationMessageId,
             }) as AgentToolDescriptor,
         );
 
@@ -1144,6 +1147,8 @@ export class AgentToolService {
             appWorkTask?: boolean;
             /** See {@link resolveAllowedTools}. */
             taskWorkIds?: Array<string | null>;
+            /** See {@link resolveAllowedTools}. */
+            conversationMessageId?: string;
         } = {
             runId: 'no-run',
             editsThisRunByFile: new Set(),

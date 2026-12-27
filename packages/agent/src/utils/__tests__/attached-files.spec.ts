@@ -42,10 +42,10 @@ describe('attachedFileLines', () => {
 });
 
 describe('attachedFilesBlock', () => {
-    it('says that the Agent has the names only', () => {
+    it('says how the Agent opens them', () => {
         const block = attachedFilesBlock([{ filename: 'notes.txt' }]);
 
-        expect(block).toContain('not its content');
+        expect(block).toContain('with the getAttachedFile tool');
         expect(block).toContain('- notes.txt');
     });
 

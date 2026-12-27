@@ -16,6 +16,7 @@ export interface TaskInputUpload extends AttachedFile {
     attachmentId: string;
     uploadId: string;
     workId: string;
+    addedAt: Date;
 }
 
 interface TaskInput {
@@ -78,6 +79,14 @@ export async function readTaskInputUploads(
     return inputs.flatMap(({ attachment, upload }) => {
         if (!upload) return [];
         const file = describeInput(attachment, upload);
-        return [{ ...file, attachmentId: attachment.id, uploadId: upload.id, workId }];
+        return [
+            {
+                ...file,
+                attachmentId: attachment.id,
+                uploadId: upload.id,
+                workId,
+                addedAt: attachment.createdAt,
+            },
+        ];
     });
 }
