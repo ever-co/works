@@ -657,7 +657,7 @@ export class WorksController {
             await this.assertQuickCreateRequiredProviders(gateSelection.providers, user.id);
         }
 
-        return this.quickCreateInItsTurn(dto, user);
+        return this.quickCreateInItsTurn(dto, user, auth);
     }
 
     /**
@@ -668,8 +668,9 @@ export class WorksController {
     private async quickCreateInItsTurn(
         dto: QuickCreateWorkDto,
         user: User,
+        auth: AuthenticatedUser,
     ): Promise<QuickCreateAnswer> {
-        const start = () => this.startQuickCreate(dto, user);
+        const start = () => this.startQuickCreate(dto, user, auth);
         if (!dto.correlationId || !this.startLocks) return start();
 
         const { result } = await this.startLocks.runExclusive(
@@ -690,6 +691,7 @@ export class WorksController {
     private async startQuickCreate(
         dto: QuickCreateWorkDto,
         user: User,
+        auth: AuthenticatedUser,
     ): Promise<QuickCreateAnswer> {
         // 0b. A retry of the same funnel — another "Generate now" click after a
         //    start was refused or a run failed — reuses the Work that funnel
