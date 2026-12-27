@@ -35,6 +35,7 @@ import { WorkInvitationService } from './work-invitation.service';
 import { WorkImportService } from './work-import.service';
 import { WorkAdvancedPromptsService } from './work-advanced-prompts.service';
 import { WorkTaxonomyService } from './work-taxonomy.service';
+import { WorkSiteContentService } from './work-site-content.service';
 import { GeneratorFormSchemaService } from './generator-form-schema.service';
 import { WorkWebsiteRepositoryStateService } from './work-website-repository-state.service';
 import { WorksConfigImportApplierService } from '@src/works-config/services/works-config-import-applier.service';
@@ -136,6 +137,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WorkImportService,
         WorkAdvancedPromptsService,
         WorkTaxonomyService,
+        WorkSiteContentService,
         ItemHealthService,
         ItemSourceValidationSchedulerService,
         ItemRelationsFillService,
@@ -211,6 +213,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WorkImportService,
         WorkAdvancedPromptsService,
         WorkTaxonomyService,
+        WorkSiteContentService,
         ItemHealthService,
         ItemSourceValidationSchedulerService,
         ItemRelationsFillService,
