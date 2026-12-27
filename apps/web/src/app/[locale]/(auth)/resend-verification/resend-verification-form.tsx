@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { requestVerificationEmail } from '@/app/actions/auth';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
 
 /**
  * EW-070 — signed-out verification resend.
@@ -23,6 +24,7 @@ export default function ResendVerificationForm() {
     const [isPending, startTransition] = useTransition();
     const t = useTranslations('auth.resendVerification');
     const [email, setEmail] = useState('');
+    const formRef = useEarlyInput((textOf) => setEmail(textOf('email')));
     const [submittedEmail, setSubmittedEmail] = useState('');
     const [error, setError] = useState('');
     const [success, setSuccess] = useState(false);
@@ -102,7 +104,7 @@ export default function ResendVerificationForm() {
 
     return (
         <AuthLayout title={t('title')} subtitle={t('subtitle')}>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                 {error && (
                     <div className="bg-danger/10 border border-danger/20 text-danger px-4 py-3 rounded-lg text-sm">
                         {error}

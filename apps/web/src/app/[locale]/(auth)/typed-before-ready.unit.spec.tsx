@@ -8,11 +8,16 @@ const actions = vi.hoisted(() => ({
     register: vi.fn(),
     login: vi.fn(),
     issueMagicLink: vi.fn(),
+    forgotPassword: vi.fn(),
+    resetPassword: vi.fn(),
+    requestVerificationEmail: vi.fn(),
     connectProvider: vi.fn(),
 }));
+const deletion = vi.hoisted(() => ({ request: vi.fn() }));
 const address = vi.hoisted(() => ({ search: '' }));
 
 vi.mock('@/app/actions/auth', () => actions);
+vi.mock('@/lib/account-deletion-client', () => ({ accountDeletionClient: deletion }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(address.search),
@@ -23,8 +28,12 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/components/theme-toggle', () => ({ ThemeToggle: () => null }));
 
+import { DeleteAccountRequestForm } from './delete-account/delete-account-request-form';
+import ForgotPasswordForm from './forgot-password/forgot-password-form';
 import { LoginClient } from './login/login-client';
 import RegisterForm from './register/register-form';
+import ResendVerificationForm from './resend-verification/resend-verification-form';
+import ResetPasswordForm from './reset-password/reset-password-form';
 
 const EMAIL = 'marie@example.com';
 const PASSWORD = 'correct-horse-1';
@@ -117,5 +126,29 @@ describe('what is typed before the page is ready', () => {
         await pressSubmit();
 
         expect(actions.issueMagicLink).toHaveBeenCalledWith(EMAIL);
+    });
+
+    it.each([
+        ['a forgotten password', <ForgotPasswordForm key="forgot" />],
+        ['a new confirmation e-mail', <ResendVerificationForm key="resend" />],
+        ['the end of an account', <DeleteAccountRequestForm key="delete" />],
+    ])('unlocks the button for %s', async (_what, page) => {
+        showServerPage(page);
+        typeEarly({ email: EMAIL });
+
+        await becomeReady(page);
+
+        expect(submitButton().disabled).toBe(false);
+    });
+
+    it('unlocks the button for a new password', async () => {
+        address.search = 'token=t-1';
+        const page = <ResetPasswordForm />;
+        showServerPage(page);
+        typeEarly({ password: PASSWORD, confirmPassword: PASSWORD });
+
+        await becomeReady(page);
+
+        expect(submitButton().disabled).toBe(false);
     });
 });
