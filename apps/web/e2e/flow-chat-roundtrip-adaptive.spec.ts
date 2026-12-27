@@ -6,6 +6,7 @@ import {
     chatComposer,
     chatSendButton,
     isAiProviderConfigured,
+    isChatAnswer,
 } from './helpers/chat';
 
 /**
@@ -31,8 +32,8 @@ import {
  *      swaps to <button aria-label="Stop generating">. textarea is `disabled`
  *      while streaming, value cleared on submit (controlled via inputRef + native).
  *  ChatMessage.tsx
- *    - user bubble  : a `div.flex.justify-end`   (role === 'user')
- *    - assistant    : a `div.flex.justify-start`  (role === 'assistant')
+ *    - user bubble  : `[data-message-role="user"]`
+ *    - assistant    : `[data-message-role="assistant"]`
  *  ChatInterface.tsx
  *    - messages.length === 0 → <ChatWelcome> (suggestion chips s1..s4 + a
  *      "Suggest a Work to build" chip). Toolbar: "New chat" (resetChat) +
@@ -94,14 +95,14 @@ async function seededToken(request: APIRequestContext): Promise<string> {
     return (await res.json()).access_token;
 }
 
-/** A user bubble (justify-end) carrying the given text. */
+/** The person's own message carrying the given text. */
 function userBubble(page: Page, text: string) {
-    return page.locator('div.justify-end').filter({ hasText: text }).first();
+    return page.locator('[data-message-role="user"]').filter({ hasText: text }).first();
 }
 
-/** The last assistant bubble (justify-start). */
+/** The last message of the assistant. */
 function lastAssistantBubble(page: Page) {
-    return page.locator('div.justify-start').last();
+    return page.locator('[data-message-role="assistant"]').last();
 }
 
 /**
@@ -112,9 +113,7 @@ function lastAssistantBubble(page: Page) {
 async function sendAndCapture(page: Page, text: string): Promise<{ status: number; ok: boolean }> {
     const composer = chatComposer(page);
 
-    const respPromise = page
-        .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
-        .catch(() => null);
+    const respPromise = page.waitForResponse(isChatAnswer, { timeout: 60_000 }).catch(() => null);
 
     // ChatInput's textarea is uncontrolled: the submit handler reads `inputRef`,
     // which is only populated by React's onChange. Under workers=4 contention the
@@ -182,11 +181,11 @@ test.describe('AI Chat — round-trip adaptive (composer + reset + selector)', (
         // The plumbing must actually fire — never a silent no-op.
         expect(result.status, 'POST /api/chat reached the server').toBeGreaterThanOrEqual(200);
 
-        // The user's message is rendered specifically as a RIGHT-aligned (user)
+        // The user's message is rendered specifically as the person's own
         // bubble — not merely present somewhere in the DOM.
         await expect(
             userBubble(page, prompt),
-            'user message is a justify-end bubble',
+            "the message is shown as the person's own",
         ).toBeVisible();
 
         if (configured) {
@@ -456,7 +455,7 @@ test.describe('AI Chat — round-trip adaptive (composer + reset + selector)', (
             });
 
             const respPromise = page
-                .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+                .waitForResponse(isChatAnswer, { timeout: 60_000 })
                 .catch(() => null);
 
             // Hydration race: retry the chip click until the user bubble appears.
@@ -472,7 +471,7 @@ test.describe('AI Chat — round-trip adaptive (composer + reset + selector)', (
                 'suggestion send issued POST /api/chat',
             ).toBeGreaterThanOrEqual(200);
 
-            // The suggestion text is a genuine user (justify-end) bubble.
+            // The suggestion text is a genuine user bubble.
             await expect(
                 userBubble(page, suggestionText),
                 'suggestion renders as a user bubble',
@@ -610,7 +609,7 @@ test.describe('AI Chat — round-trip adaptive (composer + reset + selector)', (
 
         // Now Enter submits that multiline draft as a single user message.
         const respPromise = page
-            .waitForResponse((r) => r.url().includes('/api/chat'), { timeout: 60_000 })
+            .waitForResponse(isChatAnswer, { timeout: 60_000 })
             .catch(() => null);
 
         // Under workers=4 contention the Enter keydown can fire before React's
@@ -626,7 +625,7 @@ test.describe('AI Chat — round-trip adaptive (composer + reset + selector)', (
                 }
                 await composer.press('Enter');
             }
-            // The multiline content renders as ONE user (justify-end) bubble.
+            // The multiline content renders as ONE user bubble.
             await expect(
                 userBubble(page, 'line one'),
                 'multiline draft submitted as a user bubble',
