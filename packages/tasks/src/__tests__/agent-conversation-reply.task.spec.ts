@@ -240,6 +240,21 @@ describe('agentConversationReplyTask', () => {
         expect(result).toMatchObject({ status: 'budget-blocked', runId: RUN_ID });
     });
 
+    it('names the account-wide cap, not the Agent, when that is what refused the reply', async () => {
+        runner.execute.mockResolvedValue({
+            status: 'budget-blocked',
+            budgetCheck: { allowed: false, reason: 'over-cap', scope: 'account' },
+        });
+
+        await config.run(payload);
+
+        expect(messages.markReplyRefused).toHaveBeenCalledWith({
+            conversationId: CONVERSATION_ID,
+            messageId: MESSAGE_ID,
+            failureCode: 'account_budget_exceeded',
+        });
+    });
+
     it('surfaces a reply whose model call failed on the person’s message so it can be retried', async () => {
         runner.execute.mockResolvedValue({
             status: 'dispatch-failed',

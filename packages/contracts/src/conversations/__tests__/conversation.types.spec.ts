@@ -63,6 +63,7 @@ describe('conversation guards', () => {
 		expect(isConversationFailureCode('rate_limited')).toBe(true);
 		expect(isConversationFailureCode('capacity_limited')).toBe(true);
 		expect(isConversationFailureCode('budget_exceeded')).toBe(true);
+		expect(isConversationFailureCode('account_budget_exceeded')).toBe(true);
 		expect(isConversationFailureCode('500')).toBe(false);
 	});
 

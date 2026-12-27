@@ -1,12 +1,20 @@
 import { task } from '@trigger.dev/sdk';
 import { NestFactory } from '@nestjs/core';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
-import { AgentRunService } from '@ever-works/agent/agents';
+import { AgentRunService, type AgentRunExecuteResult } from '@ever-works/agent/agents';
 import { ConversationMessageService } from '@ever-works/agent/conversations';
+import type { ConversationFailureCode } from '@ever-works/contracts';
 import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-internal.module';
 import { createTriggerLogger } from '../../trigger/worker/trigger-logger';
 // Security: validate every payload id before any DB access.
 import { assertUuid } from '../../trigger/worker/utils/assert-uuid.utils';
+
+/** Why no reply came, for the line under the person's message. */
+function replyFailureCode(result: AgentRunExecuteResult): ConversationFailureCode {
+    if (result.status !== 'budget-blocked') return 'provider_unavailable';
+    const isAccountStop = result.budgetCheck?.scope === 'account';
+    return isAccountStop ? 'account_budget_exceeded' : 'budget_exceeded';
+}
 
 /** `assertUuid` as a predicate — the failure hook must never throw on a bad id. */
 function isUuid(value: unknown): value is string {
@@ -48,7 +56,8 @@ export interface AgentConversationReplyPayload {
  *     so the run and the message point at each other. The runner stores it
  *     before it marks the run completed, once per run; this job only falls
  *     back to recording it when the runner did not. When the Agent's budget
- *     refused the run (`budget_exceeded`), the model call failed, or the
+ *     refused the run (`budget_exceeded`), its owner's account-wide cap did
+ *     (`account_budget_exceeded`), the model call failed, or the
  *     reply could not be stored (`provider_unavailable`), the triggering
  *     message is marked `failed` so the failure is visible and retryable. A
  *     worker that crashes outright does the same from `onFailure`, with
@@ -245,10 +254,7 @@ export const agentConversationReplyTask = task<
                 await messages.markReplyRefused({
                     conversationId: payload.conversationId,
                     messageId: payload.triggeringMessageId,
-                    failureCode:
-                        result.status === 'budget-blocked'
-                            ? 'budget_exceeded'
-                            : 'provider_unavailable',
+                    failureCode: replyFailureCode(result),
                 });
             }
 

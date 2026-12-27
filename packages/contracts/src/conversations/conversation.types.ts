@@ -55,7 +55,8 @@ export type ConversationContextType = (typeof CONVERSATION_CONTEXT_TYPES)[number
  * (too many runs in flight, or runs are paused); nothing retries it on its
  * own, so the person can Retry once capacity frees. `budget_exceeded` — a
  * spending limit refused the reply: the Agent's budget, or the account's
- * credits.
+ * credits. `account_budget_exceeded` — the account's own monthly cap refused
+ * it (Settings, Work Agent, Account-wide budgets).
  */
 export const CONVERSATION_FAILURE_CODES = [
 	'rate_limited',
@@ -65,7 +66,8 @@ export const CONVERSATION_FAILURE_CODES = [
 	'secret_detected',
 	'forbidden',
 	'capacity_limited',
-	'budget_exceeded'
+	'budget_exceeded',
+	'account_budget_exceeded'
 ] as const;
 export type ConversationFailureCode = (typeof CONVERSATION_FAILURE_CODES)[number];
 
