@@ -43,14 +43,14 @@ Set under **Settings → Work Agent → Account-wide budgets** (**Set a monthly 
 
 ## Per-Mission caps
 
-Each Mission can carry its own budget guardrails (separate from the account-wide cap). Set them at create time, on the detail page, or inherit them from a [Mission Template's manifest](./mission-templates.md#the-worksmissionyml-manifest).
+Each Mission can carry its own guardrails (separate from the account-wide cap). Set `requireApprovalBeforeCreate` and `maxBudgetCentsPerRun` in the [**Guardrails** box](./missions.md#guardrails) of the Mission's page; those are the two its runs follow today. The others are stored when a [Mission Template's manifest](./mission-templates.md#the-worksmissionyml-manifest) or the API sets them, and have no effect on a Mission's runs yet.
 
 | Guardrail                         | What it caps                                                                     |
 | --------------------------------- | -------------------------------------------------------------------------------- |
 | `maxWorksPerRun`                  | How many Works a single Mission tick can spawn / queue.                          |
 | `maxItemsPerWork`                 | How many items each spawned Work's generation can produce.                       |
-| `maxBudgetCentsPerRun`            | Hard spend cap for one Mission tick.                                             |
-| `requireApprovalBeforeCreate`     | Hold builds until you click **Approve**.                                         |
+| `maxBudgetCentsPerRun`            | Spend cap for one run of a Mission's Task on one of your computers.              |
+| `requireApprovalBeforeCreate`     | New Tasks wait in **Backlog** until you move them to **To do**.                  |
 | `requireApprovalBeforeDelete`     | Same, for destructive ops.                                                       |
 | `requireApprovalAboveBudgetCents` | Approval kicks in only when the spend forecast crosses this threshold.           |
 | `dryRunByDefault`                 | Run the Mission tick without making real AI calls — useful for testing the loop. |
@@ -83,7 +83,7 @@ Pick at the Work-Schedule level. Mission auto-builds always run in USAGE mode (p
 
 Order of precedence on each call:
 
-1. **Mission `maxBudgetCentsPerRun`** — if set, refuses early in the tick.
+1. **Mission `maxBudgetCentsPerRun`** — if set, a run of its Task on one of your computers stops at it.
 2. **Account-wide cap** — checked next. Refuses if `accountWideAllowOverage=false`; otherwise alerts.
 3. **Per-Work budget** — checked at generation-step granularity.
 
