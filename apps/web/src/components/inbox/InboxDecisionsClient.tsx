@@ -1,7 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { AlertTriangle, CheckCircle2, Loader2, PauseCircle, Search, X } from 'lucide-react';
+import {
+    AlertTriangle,
+    Archive,
+    ArchiveRestore,
+    CheckCircle2,
+    Loader2,
+    PauseCircle,
+    Search,
+    X,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -19,6 +28,7 @@ import {
     decisionRestartKey,
     hasDecisionFilters,
     type InboxDecision,
+    type InboxDecisionArchiveResult,
     type InboxDecisionCounts,
     type InboxDecisionFilters,
     type InboxDecisionTab,
@@ -27,8 +37,10 @@ import {
 import {
     getInboxDecisionCountsAction,
     listInboxDecisionsAction,
+    setInboxItemArchivedAction,
     setInboxItemReadAction,
 } from '@/app/actions/dashboard/inbox';
+import { InboxArchiveAllDialog } from './InboxArchiveAllDialog';
 import { InboxDecisionDetail, type DecisionOutcomeKey } from './InboxDecisionDetail';
 import { InboxTabs } from './InboxTabs';
 
@@ -109,6 +121,9 @@ function isTypingTarget(target: EventTarget | null): boolean {
  * Whichever decision is on screen counts as opened (the first one, a
  * deep-linked one, or one walked to), so its unread mark clears and its
  * first view is recorded without needing a click.
+ *
+ * Archiving puts a decision aside without an answer: it leaves the list only
+ * once the server took it, and the Archived tab restores it.
  */
 export function InboxDecisionsClient({
     decisions,
@@ -140,6 +155,10 @@ export function InboxDecisionsClient({
     const [isLoadingMore, setIsLoadingMore] = useState(false);
     const [search, setSearch] = useState(filters.q ?? '');
     const [lastKnownOpen, setLastKnownOpen] = useState<number | null>(null);
+    const [archivingId, setArchivingId] = useState<string | null>(null);
+    const [isArchiveAllOpen, setIsArchiveAllOpen] = useState(false);
+    // A card that leaves takes the keyboard focus with it: hand it to the next.
+    const refocusListRef = useRef(false);
     const sendingRef = useRef(false);
     const listRef = useRef<HTMLUListElement>(null);
     // Bumped whenever the server hands down a fresh first page, so a "Load
@@ -264,6 +283,8 @@ export function InboxDecisionsClient({
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             if (event.metaKey || event.ctrlKey || event.altKey) return;
+            // The queue behind the confirmation must not move under it.
+            if (isArchiveAllOpen) return;
             if (event.key === 'Escape') {
                 listRef.current?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.focus();
                 return;
@@ -279,7 +300,7 @@ export function InboxDecisionsClient({
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [moveBy]);
+    }, [isArchiveAllOpen, moveBy]);
 
     const handleSendingChange = useCallback((sending: boolean) => {
         sendingRef.current = sending;
@@ -320,6 +341,66 @@ export function InboxDecisionsClient({
             router.refresh();
         },
         [refreshHeaderCounts, router, rows, t],
+    );
+
+    const leaveList = useCallback(
+        (id: string) => {
+            const index = rows.findIndex((row) => row.id === id);
+            const neighbour = rows[index + 1] ?? rows[index - 1];
+            refocusListRef.current = true;
+            setRows((prev) => prev.filter((row) => row.id !== id));
+            setRowTotal((prev) => Math.max(0, prev - 1));
+            setActiveId((current) => {
+                if (current !== id) return current;
+                return neighbour?.id ?? null;
+            });
+        },
+        [rows],
+    );
+
+    useEffect(() => {
+        if (!refocusListRef.current) return;
+        refocusListRef.current = false;
+        const current = listRef.current?.querySelector<HTMLButtonElement>('[aria-current="true"]');
+        current?.focus({ preventScroll: true });
+    }, [rows]);
+
+    const afterArchiving = useCallback(
+        (sentence: string) => {
+            setAnnouncement(sentence);
+            toast.success(sentence);
+            void refreshHeaderCounts();
+            router.refresh();
+        },
+        [refreshHeaderCounts, router],
+    );
+
+    const handleSetArchived = useCallback(
+        async (row: InboxDecision, archived: boolean) => {
+            if (archivingId || sendingRef.current) return;
+            setArchivingId(row.id);
+            try {
+                await setInboxItemArchivedAction(row.id, archived);
+                leaveList(row.id);
+                afterArchiving(archived ? t('archive.archived') : t('archive.restored'));
+            } catch {
+                toast.error(archived ? t('archive.archiveFailed') : t('archive.restoreFailed'));
+            } finally {
+                setArchivingId(null);
+            }
+        },
+        [afterArchiving, archivingId, leaveList, t],
+    );
+
+    const handleArchivedAll = useCallback(
+        (result: InboxDecisionArchiveResult) => {
+            const sentences = [t('archive.allArchived', { count: result.archived })];
+            if (result.skipped > 0) {
+                sentences.push(t('archive.allSkipped', { count: result.skipped }));
+            }
+            afterArchiving(sentences.join(' '));
+        },
+        [afterArchiving, t],
     );
 
     const handleLoadMore = useCallback(async () => {
@@ -367,6 +448,8 @@ export function InboxDecisionsClient({
     // With a cursor the server says whether more follows; the count only
     // labels the button (it can lag the live queue by a row or two).
     const canLoadMore = cursor === undefined ? remaining > 0 : cursor !== null;
+    const isOpenTab = filters.tab === 'open';
+    const canArchiveAll = isOpenTab && !loadError && rowTotal > 0;
 
     return (
         <div className="p-4 sm:p-6 lg:p-8" data-testid="inbox-page">
@@ -488,7 +571,28 @@ export function InboxDecisionsClient({
                         </Link>
                     )}
                 </form>
+
+                {canArchiveAll && (
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        className="ms-auto"
+                        onClick={() => setIsArchiveAllOpen(true)}
+                        data-testid="decisions-archive-all"
+                    >
+                        <Archive className="w-4 h-4" />
+                        {t('archive.all')}
+                    </Button>
+                )}
             </div>
+
+            {isArchiveAllOpen && (
+                <InboxArchiveAllDialog
+                    filters={filters}
+                    onClose={() => setIsArchiveAllOpen(false)}
+                    onArchived={handleArchivedAll}
+                />
+            )}
 
             <p aria-live="polite" className="sr-only" data-testid="decisions-live-region">
                 {announcement}
@@ -517,11 +621,16 @@ export function InboxDecisionsClient({
                                 </li>
                             )}
                             {rows.map((row) => (
-                                <li key={row.id}>
+                                <li key={row.id} className="relative">
                                     <DecisionCard
                                         decision={row}
                                         active={row.id === activeId}
                                         onSelect={select}
+                                    />
+                                    <DecisionCardAction
+                                        decision={row}
+                                        busy={row.id === archivingId}
+                                        onSetArchived={handleSetArchived}
                                     />
                                 </li>
                             ))}
@@ -577,6 +686,8 @@ export function InboxDecisionsClient({
                                 }
                                 onSendingChange={handleSendingChange}
                                 onReplied={handleReplied}
+                                archiving={active.id === archivingId}
+                                onSetArchived={handleSetArchived}
                             />
                         )}
                     </section>
@@ -610,7 +721,7 @@ function DecisionCard({
             data-testid="decision-row"
             data-blocking={context.blocking ? 'true' : 'false'}
             className={cn(
-                'w-full text-start px-4 py-3 transition-colors',
+                'w-full text-start px-4 py-3 pe-11 transition-colors',
                 active
                     ? 'bg-surface-secondary dark:bg-card-secondary-dark'
                     : 'hover:bg-surface-secondary dark:hover:bg-card-primary-dark',
@@ -661,7 +772,47 @@ function DecisionCard({
                 {context.dormant && <span>{t('card.dormant')}</span>}
                 <ShowDateTime value={decision.createdAt} />
             </div>
+            {decision.archivedReason === 'source-gone' && (
+                <p
+                    className="mt-1.5 text-[11px] text-text-secondary dark:text-text-secondary-dark"
+                    data-testid="decision-row-archived-reason"
+                >
+                    {t('archive.sourceGone')}
+                </p>
+            )}
         </button>
+    );
+}
+
+/** Archive on an open card, Restore on an archived one; an answered card has neither. */
+function DecisionCardAction({
+    decision,
+    busy,
+    onSetArchived,
+}: {
+    decision: InboxDecision;
+    busy: boolean;
+    onSetArchived: (row: InboxDecision, archived: boolean) => void;
+}) {
+    const t = useTranslations('dashboard.inbox.decisions');
+    if (decision.status === 'answered') return null;
+
+    const isArchived = decision.status === 'archived';
+    const label = isArchived ? t('archive.restore') : t('archive.archive');
+    const Icon = isArchived ? ArchiveRestore : Archive;
+    return (
+        <Button
+            variant="ghost"
+            size="icon"
+            className="absolute top-2 end-1.5 text-text-secondary dark:text-text-secondary-dark"
+            onClick={() => onSetArchived(decision, !isArchived)}
+            loading={busy}
+            title={label}
+            aria-label={`${label}: ${decision.title}`}
+            data-testid={isArchived ? 'decision-row-restore' : 'decision-row-archive'}
+        >
+            {!busy && <Icon className="w-4 h-4" />}
+        </Button>
     );
 }
 
