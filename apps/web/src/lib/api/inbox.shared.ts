@@ -174,6 +174,24 @@ export interface InboxReplyOutcome {
     restart?: InboxReplyRestart;
 }
 
+/**
+ * The API's routing verdict → the sentence the human reads. "Sent" is
+ * not good enough here: "the running agent picked it up" and "a new run
+ * is answering it" are materially different outcomes, and
+ * `already-decided` means the reply changed nothing at all. Keys of
+ * `dashboard.inbox`.
+ */
+export const INBOX_ROUTED_MESSAGE_KEY = {
+    steered: 'routed.steered',
+    resumed: 'routed.resumed',
+    approved: 'routed.approved',
+    rejected: 'routed.rejected',
+    'escalation-resolved': 'routed.escalationResolved',
+    'already-decided': 'routed.alreadyDecided',
+    'session-answered': 'routed.sessionAnswered',
+    none: 'routed.recorded',
+} as const satisfies Record<InboxReplyRouted, string>;
+
 // ── My Decisions — the decision view of the Inbox ─────────────────────
 //
 // Mirrors the contracts `InboxDecision*` types. A decision is an Inbox
