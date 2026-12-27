@@ -14,6 +14,8 @@ import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { OAuthProvider } from '@/lib/api/enums';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useMounted } from '@/lib/hooks/use-mounted';
 import type { TermsAcceptanceDocument } from '@/lib/api/types-only';
 
 interface RegisterFormProps {
@@ -69,6 +71,16 @@ export default function RegisterForm({
         // state now, and the value it carries reaches the server.
         acceptedTerms: false,
     });
+    const isPageReady = useMounted();
+    const formRef = useEarlyInput((textOf) =>
+        setFormData({
+            name: textOf('name'),
+            email: textOf('email'),
+            password: textOf('password'),
+            confirmPassword: textOf('confirmPassword'),
+            acceptedTerms: textOf('terms') !== '',
+        }),
+    );
 
     /**
      * Errors keyed by the field they belong to.
@@ -207,7 +219,7 @@ export default function RegisterForm({
             mLeft="lg:-ms-10"
         >
             <ThemeToggle variant="fixed" />
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form ref={formRef} method="post" onSubmit={handleSubmit} className="space-y-4">
                 {errors.general && (
                     <div className="bg-danger/10 border border-danger/20 text-danger px-4 py-3 rounded-lg text-sm">
                         {errors.general}
@@ -333,6 +345,7 @@ export default function RegisterForm({
                     */}
                     <input
                         id="terms"
+                        name="terms"
                         type="checkbox"
                         required
                         checked={formData.acceptedTerms}
@@ -384,7 +397,7 @@ export default function RegisterForm({
 
                 <Button
                     type="submit"
-                    disabled={isPending || termsUnavailable}
+                    disabled={!isPageReady || isPending || termsUnavailable}
                     loading={isPending}
                     fullWidth
                     className="bg-primary hover:bg-primary-hover"

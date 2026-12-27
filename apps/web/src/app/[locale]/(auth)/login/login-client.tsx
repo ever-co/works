@@ -12,6 +12,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { REDIRECT_SEARCH_PARAM, ROUTES } from '@/lib/constants';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useMounted } from '@/lib/hooks/use-mounted';
 import { OAuthProvider } from '@/lib/api/enums';
 import { DemoLoginCard } from '@/components/demo/DemoLoginCard';
 import {
@@ -160,6 +162,14 @@ export function LoginClient({
         password: '',
     });
     const [magicLinkEmail, setMagicLinkEmail] = useState('');
+    const isPageReady = useMounted();
+    const formRef = useEarlyInput((textOf) => {
+        if (tab === 'magic-link') {
+            setMagicLinkEmail(textOf('email'));
+            return;
+        }
+        setFormData({ email: textOf('email'), password: textOf('password') });
+    });
     const [magicLinkSentTo, setMagicLinkSentTo] = useState<string | null>(null);
     const [error, setError] = useState('');
     const [showResetSuccess, setShowResetSuccess] = useState(isPasswordReset);
@@ -253,7 +263,7 @@ export function LoginClient({
             )}
 
             {tab === 'password' ? (
-                <form method="post" onSubmit={handleSubmit} className="space-y-4">
+                <form ref={formRef} method="post" onSubmit={handleSubmit} className="space-y-4">
                     {showResetSuccess && <PasswordResetSuccessMessage />}
 
                     {error && (
@@ -300,7 +310,7 @@ export function LoginClient({
 
                     <Button
                         type="submit"
-                        disabled={isPending}
+                        disabled={!isPageReady || isPending}
                         loading={isPending}
                         fullWidth
                         className="bg-primary hover:bg-primary-hover"
@@ -339,6 +349,7 @@ export function LoginClient({
                 </form>
             ) : (
                 <form
+                    ref={formRef}
                     method="post"
                     onSubmit={handleMagicLinkSubmit}
                     data-testid="magic-link-form"
@@ -392,7 +403,7 @@ export function LoginClient({
 
                             <Button
                                 type="submit"
-                                disabled={isPending}
+                                disabled={!isPageReady || isPending}
                                 loading={isPending}
                                 fullWidth
                                 data-testid="magic-link-submit"
