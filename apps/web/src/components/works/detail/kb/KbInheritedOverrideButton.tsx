@@ -72,6 +72,8 @@ export function KbInheritedOverrideButton({
                 router.push(
                     `${ROUTES.DASHBOARD_WORK_KB(workId)}/${encodeAddressPath(result.data.path)}`,
                 );
+                // The copy has the address this page already shows.
+                router.refresh();
             } else if (!result.success) {
                 setError(result.error || t('inherited.overrideErrorFallback'));
             } else {

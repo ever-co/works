@@ -2,9 +2,10 @@ import React from 'react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
-const { actionMock, pushMock } = vi.hoisted(() => ({
+const { actionMock, pushMock, refreshMock } = vi.hoisted(() => ({
     actionMock: vi.fn(),
     pushMock: vi.fn(),
+    refreshMock: vi.fn(),
 }));
 
 vi.mock('@/app/actions/works/kb-document', () => ({
@@ -24,7 +25,7 @@ vi.mock('@/i18n/navigation', () => ({
         React.createElement('a', { href, ...rest }, children),
     useRouter: () => ({
         push: pushMock,
-        refresh: vi.fn(),
+        refresh: refreshMock,
         back: vi.fn(),
         replace: vi.fn(),
         forward: vi.fn(),
@@ -79,6 +80,8 @@ describe('KbInheritedOverrideButton (row 38d)', () => {
         await waitFor(() => {
             expect(pushMock).toHaveBeenCalledWith('/works/work-1/kb/legal/privacy.md');
         });
+        // The address stays the same, so the page has to be asked for again.
+        expect(refreshMock).toHaveBeenCalledTimes(1);
     });
 
     it('shows the inline error and does NOT navigate when the action fails', async () => {
