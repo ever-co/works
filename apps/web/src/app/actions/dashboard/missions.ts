@@ -6,6 +6,7 @@ import {
     missionsAPI,
     type CreateMissionInput,
     type Mission,
+    type MissionActivityPage,
     type MissionOutcome,
     type MissionTeamView,
     type UpdateMissionInput,
@@ -136,6 +137,23 @@ export async function getMissionTeamAction(missionId: string): Promise<MissionTe
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
     return missionsAPI.getTeam(missionId);
+}
+
+/** Events per page of the Mission page's Activity box, which sits in the narrow rail. */
+const MISSION_ACTIVITY_ROWS = 10;
+
+/** One page of what happened on this Mission, newest first. Rejects when the API does. */
+export async function getMissionActivityAction(
+    missionId: string,
+    offset = 0,
+): Promise<MissionActivityPage> {
+    // Security: verify session server-side before reading data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+    return missionsAPI.getActivity(missionId, {
+        limit: MISSION_ACTIVITY_ROWS,
+        offset: Math.max(0, Math.trunc(offset)),
+    });
 }
 
 /**

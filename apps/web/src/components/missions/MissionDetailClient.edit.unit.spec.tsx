@@ -41,10 +41,14 @@ vi.mock('@/app/actions/dashboard/work-proposals', () => ({
     dismissProposalAction: vi.fn(),
 }));
 
-// The "Team and agents" panel fetches its own data and has its own spec;
-// here it is only a placeholder (as in MissionDetailClient.unit.spec.tsx).
+// The "Team and agents" and "Activity" boxes fetch their own data and have their own specs;
+// here they are only placeholders (as in MissionDetailClient.unit.spec.tsx).
 vi.mock('./MissionTeamPanel', () => ({
     MissionTeamPanel: () => <div data-testid="mission-team-stub" />,
+}));
+
+vi.mock('./MissionActivityPanel', () => ({
+    MissionActivityPanel: () => <div data-testid="mission-activity-stub" />,
 }));
 
 import { MissionDetailClient } from './MissionDetailClient';

@@ -3,7 +3,6 @@
 import { RecordVisibilityPanel } from '@/components/record-visibility';
 import { useMemo, useState, useTransition } from 'react';
 import {
-    Activity,
     ArrowRight,
     BarChart3,
     CalendarClock,
@@ -63,6 +62,7 @@ import { BudgetSummaryCard } from '@/components/budgets';
 import { EntityAttachmentsSection } from '@/components/common/EntityAttachmentsSection';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
 import { MISSION_TITLE_MAX_LENGTH, MissionEditDialog } from './MissionEditDialog';
+import { MissionActivityPanel } from './MissionActivityPanel';
 import { MissionTeamPanel } from './MissionTeamPanel';
 import {
     Dialog,
@@ -214,6 +214,10 @@ export function MissionDetailClient({
     const [pendingDelete, startDelete] = useTransition();
     const [pendingClone, startClone] = useTransition();
 
+    // Counts the actions of this page that write an event, so that the Activity box reads again.
+    const [activityVersion, setActivityVersion] = useState(0);
+    const noteNewActivity = () => setActivityVersion((version) => version + 1);
+
     const [editOpen, setEditOpen] = useState(false);
     const [cloneOpen, setCloneOpen] = useState(false);
     const [cloneTitleDraft, setCloneTitleDraft] = useState('');
@@ -303,6 +307,7 @@ export function MissionDetailClient({
             try {
                 const updated = await action();
                 setMission(updated);
+                noteNewActivity();
                 toast.success(t(`toasts.${verb}d`));
             } catch (err) {
                 toast.error(readableErrorMessage(err, t(`toasts.${verb}Error`)));
@@ -329,6 +334,7 @@ export function MissionDetailClient({
                     outcomeDraft === '' ? undefined : outcomeDraft,
                 );
                 setMission(updated);
+                noteNewActivity();
                 setCompleteOpen(false);
                 setOutcomeDraft('');
                 toast.success(t('toasts.completed'));
@@ -342,6 +348,7 @@ export function MissionDetailClient({
         startRunNow(async () => {
             try {
                 const result = await runMissionNowAction(mission.id);
+                noteNewActivity();
                 // APW-08 (review of #3061) — a `both` Mission that spawned Ideas AND filed Tasks
                 // says so, instead of naming only the Ideas half.
                 const toastStatus =
@@ -781,12 +788,11 @@ export function MissionDetailClient({
                     </section>
 
                     {/* ── Activity ─────────────────────────────────────── */}
-                    <section className={sectionCard}>
-                        <SectionHeader icon={Activity} title={t('sections.activity')} />
-                        <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {t('activity.empty')}
-                        </p>
-                    </section>
+                    <MissionActivityPanel
+                        missionId={mission.id}
+                        isOwner={canEdit}
+                        version={activityVersion}
+                    />
 
                     {/* ── Guardrails ───────────────────────────────────── */}
                     <section className={sectionCard}>
