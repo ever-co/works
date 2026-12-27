@@ -1613,6 +1613,7 @@ export class TasksService {
         if (current?.recurrenceSkippedAt) {
             patch.recurrenceSkippedAt = null;
         }
+        Object.assign(patch, this.withoutRecurrenceFailures(current));
         // A template cannot hold a one-time schedule (`setRecurring` clears
         // it), but rows made recurring before that rule still carry one, and
         // the one-time scheduler skips them only while they are recurring.
@@ -1664,11 +1665,24 @@ export class TasksService {
     }
 
     /**
+     * What clears the failures in a row of a template (AW-10 FR-72). Empty when there are none, so
+     * every other write stays exactly what it was.
+     */
+    private withoutRecurrenceFailures(task: Task | null | undefined): Partial<Task> {
+        const patch: Partial<Task> = {};
+        if (task?.recurrenceFailureStreak) patch.recurrenceFailureStreak = 0;
+        if (task?.recurrenceLastError) patch.recurrenceLastError = null;
+        if (task?.recurrenceAutoPausedAt) patch.recurrenceAutoPausedAt = null;
+        return patch;
+    }
+
+    /**
      * Resume a paused recurring template. A slot that fell due while paused
      * is NOT replayed: when `nextOccurrenceAt` is already in the past it
      * moves to the first slot after now (same bounds, same occurred count),
-     * so resuming never fires a backlog of missed occurrences. Idempotent on
-     * a template that is not paused.
+     * so resuming never fires a backlog of missed occurrences. The failures
+     * in a row start again at zero. Idempotent on a template that is not
+     * paused.
      */
     async resumeRecurrence(
         userId: string,
@@ -1678,7 +1692,10 @@ export class TasksService {
         const task = await this.getRecurringTemplate(userId, id, ownershipScope);
         if (task.recurrencePausedAt) {
             const now = new Date();
-            const patch: Partial<Task> = { recurrencePausedAt: null };
+            const patch: Partial<Task> = {
+                recurrencePausedAt: null,
+                ...this.withoutRecurrenceFailures(task),
+            };
             if (task.nextOccurrenceAt && task.nextOccurrenceAt.getTime() <= now.getTime()) {
                 patch.nextOccurrenceAt = computeNextTemplateOccurrence({
                     rule: task.recurrenceRule ?? null,
