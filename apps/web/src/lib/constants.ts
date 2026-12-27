@@ -263,6 +263,7 @@ export const ROUTES = {
     DASHBOARD_AGENT_CAPABILITIES: (id: string) => `/agents/${id}/capabilities`,
     DASHBOARD_AGENT_COLLABORATORS: (id: string) => `/agents/${id}/collaborators`,
     DASHBOARD_AGENT_BUDGETS: (id: string) => `/agents/${id}/budgets`,
+    DASHBOARD_AGENT_SAFETY: (id: string) => `/agents/${id}/safety`,
     DASHBOARD_AGENT_SETTINGS: (id: string) => `/agents/${id}/settings`,
     // Agent email (AW-05) — the per-Agent inbox (list, drafts, sending policy).
     DASHBOARD_AGENT_INBOX: (id: string) => `/agents/${id}/inbox`,
