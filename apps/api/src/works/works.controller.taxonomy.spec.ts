@@ -29,7 +29,7 @@ jest.mock('../auth', () => ({
 }));
 
 import { WorksController } from './works.controller';
-import { WORK_CACHE_TTL_MS, getWorkFailedSaveCacheKey } from './work-cache.constants';
+import { WORK_CACHE_TTL_MS, getWorkFreshReadsCacheKey } from './work-cache.constants';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 
 type Mock = jest.Mock;
@@ -219,7 +219,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
             expect(s.cacheManager.set).toHaveBeenCalledWith(
-                getWorkFailedSaveCacheKey('w-1'),
+                getWorkFreshReadsCacheKey('w-1'),
                 expect.any(String),
                 WORK_CACHE_TTL_MS,
             );
@@ -278,7 +278,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
             expect(s.cacheManager.set).toHaveBeenCalledWith(
-                getWorkFailedSaveCacheKey('w-1'),
+                getWorkFreshReadsCacheKey('w-1'),
                 expect.any(String),
                 WORK_CACHE_TTL_MS,
             );
@@ -321,7 +321,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
             expect(s.cacheManager.set).toHaveBeenCalledWith(
-                getWorkFailedSaveCacheKey('w-1'),
+                getWorkFreshReadsCacheKey('w-1'),
                 expect.any(String),
                 WORK_CACHE_TTL_MS,
             );
@@ -364,7 +364,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
             expect(s.cacheManager.set).toHaveBeenCalledWith(
-                getWorkFailedSaveCacheKey('w-1'),
+                getWorkFreshReadsCacheKey('w-1'),
                 expect.any(String),
                 WORK_CACHE_TTL_MS,
             );
@@ -540,7 +540,7 @@ describe('WorksController — taxonomy CRUD endpoints', () => {
                 s.cacheEntryRepository.typeormAdapter.deleteUnscopedEntriesLike,
             ).not.toHaveBeenCalled();
             expect(s.cacheManager.set).toHaveBeenCalledWith(
-                getWorkFailedSaveCacheKey('w-1'),
+                getWorkFreshReadsCacheKey('w-1'),
                 expect.any(String),
                 WORK_CACHE_TTL_MS,
             );

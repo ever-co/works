@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { Cache } from '@ever-works/agent/cache';
 import {
     WORK_CACHE_TTL_MS,
-    getWorkFailedSaveCacheKey,
+    getWorkFreshReadsCacheKey,
     getWorkReadAgainCacheKey,
 } from './work-cache.constants';
 
@@ -24,11 +24,12 @@ class UnavailableAnswer extends Error {
 }
 
 /**
- * A save can fail after the data repository took the change. The copies stay, because they are the
- * best there is while the repository can't be read, but the next read of each one asks again.
+ * For a change that may have reached the data repository, also when a later step of the save failed.
+ * The copies stay, because they are the best there is while the repository can't be read, but the
+ * next read of each one asks again.
  */
-export async function markFailedSave(cache: Cache, workId: string): Promise<void> {
-    await cache.set(getWorkFailedSaveCacheKey(workId), randomUUID(), WORK_CACHE_TTL_MS);
+export async function askForFreshReads(cache: Cache, workId: string): Promise<void> {
+    await cache.set(getWorkFreshReadsCacheKey(workId), randomUUID(), WORK_CACHE_TTL_MS);
 }
 
 /** Keeps an answer for later reads, unless the repository could not be read for it. */
@@ -45,13 +46,13 @@ export async function readWorkThroughCache<T extends WorkAnswer>(
     cache: Cache,
     request: WorkRead<T>,
 ): Promise<T> {
-    const failedSave = await cache.get<string>(getWorkFailedSaveCacheKey(request.workId));
-    if (!failedSave) return readOnce(cache, request);
+    const changeId = await cache.get<string>(getWorkFreshReadsCacheKey(request.workId));
+    if (!changeId) return readOnce(cache, request);
 
     const readAgainAfter = await cache.get<string>(getWorkReadAgainCacheKey(request.cacheKey));
-    if (readAgainAfter === failedSave) return readOnce(cache, request);
+    if (readAgainAfter === changeId) return readOnce(cache, request);
 
-    return readAgain(cache, request, failedSave);
+    return readAgain(cache, request, changeId);
 }
 
 async function readOnce<T extends WorkAnswer>(cache: Cache, request: WorkRead<T>): Promise<T> {
@@ -75,7 +76,7 @@ async function readOnce<T extends WorkAnswer>(cache: Cache, request: WorkRead<T>
 async function readAgain<T extends WorkAnswer>(
     cache: Cache,
     request: WorkRead<T>,
-    failedSave: string,
+    changeId: string,
 ): Promise<T> {
     let answer: T;
     try {
@@ -91,6 +92,6 @@ async function readAgain<T extends WorkAnswer>(
         return copy ?? answer;
     }
     await keepWorkAnswer(cache, request.cacheKey, answer);
-    await cache.set(getWorkReadAgainCacheKey(request.cacheKey), failedSave, WORK_CACHE_TTL_MS);
+    await cache.set(getWorkReadAgainCacheKey(request.cacheKey), changeId, WORK_CACHE_TTL_MS);
     return answer;
 }
