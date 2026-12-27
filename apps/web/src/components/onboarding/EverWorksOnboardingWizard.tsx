@@ -365,12 +365,17 @@ export function EverWorksOnboardingWizard({
 
     /** Says under the prompt which of the announced files the new Work really has. */
     const noteAddedFiles = (files: QuickCreateWorkResponse['files']) => {
-        if (!files) return;
+        const comingText = t('quickStart.filesComing');
+        if (!files) {
+            // A start whose own answer got lost: nobody told the page whether a file was left out.
+            setFileNotes((notes) => notes.filter((note) => note !== comingText));
+            return;
+        }
         const names = [...leftFilesRef.current, ...files.left];
         // The API refuses the whole note when it is more than an hour old, and then names no file.
         const isNoteRefused = files.added === 0 && files.left.length === 0;
         setFileNotes([
-            ...(files.added > 0 ? [t('quickStart.filesComing')] : []),
+            ...(files.added > 0 ? [comingText] : []),
             ...(isNoteRefused ? [t('quickStart.filesLeft')] : []),
             ...(names.length > 0 ? [notAddedText(names)] : []),
         ]);
