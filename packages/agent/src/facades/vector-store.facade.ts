@@ -101,6 +101,13 @@ export class VectorStoreNotConfiguredError extends FacadeError {
     }
 }
 
+/** A store set up for one vector size takes no other. `0` means that it takes any. */
+export function takesVectorsOfSize(store: IVectorStorePlugin, size: number): boolean {
+    const { nativeDimensions } = store.vectorCapabilities;
+    const isFixed = nativeDimensions > 0;
+    return !isFixed || nativeDimensions === size;
+}
+
 /**
  * Thrown by `EmbeddingModeResolver.resolve()` when the resolved mode
  * is `'plugin'` but the chosen vector store declares

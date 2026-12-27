@@ -66,8 +66,10 @@ export type KbEmbedSkipReason =
     | 'embeddings-disabled'
     /** The AI provider of the Work creates no embeddings. Search ranks by words alone. */
     | 'embedder-not-configured'
-    /** No vector store plugin is installed. */
-    | 'vector-store-not-configured';
+    /** No vector store plugin is installed, or the database of the bundled one lacks pgvector. */
+    | 'vector-store-not-configured'
+    /** The vector store is set up for vectors of another size than the embedding model makes. */
+    | 'vector-size-not-supported';
 
 /** What became of one `kb-embed-document` run. */
 export type KbEmbedDocumentOutcome =

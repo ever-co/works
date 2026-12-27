@@ -40,7 +40,11 @@ describe('KnowledgeBaseEmbedService', () => {
     let document: { body: string; createdById: string | null } | null;
     let stored: StoredChunk[];
     let coordinate: { vectorStoreId: string; chunkCount: number } | null;
-    let store: { id: string; isAvailable: jest.Mock };
+    let store: {
+        id: string;
+        isAvailable: jest.Mock;
+        vectorCapabilities: { nativeDimensions: number };
+    };
     let knowledgeBase: {
         getDocumentBodyForEmbedding: jest.Mock;
         upsertChunks: jest.Mock;
@@ -56,7 +60,11 @@ describe('KnowledgeBaseEmbedService', () => {
         document = { body: TEXT, createdById: MARIE };
         stored = [];
         coordinate = null;
-        store = { id: 'pgvector', isAvailable: jest.fn().mockResolvedValue(true) };
+        store = {
+            id: 'pgvector',
+            isAvailable: jest.fn().mockResolvedValue(true),
+            vectorCapabilities: { nativeDimensions: 2 },
+        };
         knowledgeBase = {
             getDocumentBodyForEmbedding: jest.fn(async (workId: string, documentId: string) => {
                 const isOfThisWork = workId === WORK_ID && documentId === DOCUMENT_ID;
@@ -165,13 +173,41 @@ describe('KnowledgeBaseEmbedService', () => {
         expect(aiFacade.embed).toHaveBeenCalledTimes(2);
     });
 
-    it('fails without paying when the vector store cannot take the chunks', async () => {
+    it('fails without paying while an outside vector store is down', async () => {
+        store.id = 'qdrant';
         store.isAvailable.mockResolvedValue(false);
 
         await expect(service.embedDocument(WORK_ID, DOCUMENT_ID)).rejects.toThrow(
-            "The vector store 'pgvector' is not available, nothing was embedded",
+            "The vector store 'qdrant' is not available, nothing was embedded",
         );
         expect(aiFacade.embed).not.toHaveBeenCalled();
+    });
+
+    it('skips without paying when the database lacks pgvector', async () => {
+        store.isAvailable.mockResolvedValue(false);
+
+        const outcome = await service.embedDocument(WORK_ID, DOCUMENT_ID);
+
+        expect(outcome).toEqual({ status: 'skipped', reason: 'vector-store-not-configured' });
+        expect(aiFacade.embed).not.toHaveBeenCalled();
+    });
+
+    it('skips when the model makes vectors of a size the store refuses', async () => {
+        store.vectorCapabilities.nativeDimensions = 1536;
+
+        const outcome = await service.embedDocument(WORK_ID, DOCUMENT_ID);
+
+        expect(outcome).toEqual({ status: 'skipped', reason: 'vector-size-not-supported' });
+        expect(knowledgeBase.upsertChunks).not.toHaveBeenCalled();
+    });
+
+    it('stores vectors of any size where the store takes any', async () => {
+        store.id = 'qdrant';
+        store.vectorCapabilities.nativeDimensions = 0;
+
+        const outcome = await service.embedDocument(WORK_ID, DOCUMENT_ID);
+
+        expect(outcome.status).toBe('completed');
     });
 
     it('answers for a document of another Work as for one that is gone', async () => {

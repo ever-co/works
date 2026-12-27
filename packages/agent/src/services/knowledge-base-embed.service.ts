@@ -1,11 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable, Logger } from '@nestjs/common';
+import type { IVectorStorePlugin } from '@ever-works/plugin';
 import { config } from '../config';
 import { WorkKnowledgeChunkCoordinateRepository } from '../database/repositories/work-knowledge-chunk-coordinate.repository';
 import { WorkKnowledgeChunkRepository } from '../database/repositories/work-knowledge-chunk.repository';
 import { AiFacadeService, EmbeddingNotConfiguredError } from '../facades/ai.facade';
 import { NoProviderError } from '../facades/base.facade';
 import {
+    takesVectorsOfSize,
     VectorStoreFacadeService,
     VectorStoreNotConfiguredError,
 } from '../facades/vector-store.facade';
@@ -58,10 +60,11 @@ export class KnowledgeBaseEmbedService {
         }
 
         try {
-            const isStored = await this.isStored(workId, documentId, userId, chunks);
+            const store = await this.availableStore(workId, userId);
+            const isStored = await this.isStored(store, workId, documentId, chunks);
             if (isStored) return { status: 'unchanged', chunkCount: chunks.length };
 
-            return await this.embedAndStore(workId, documentId, userId, chunks);
+            return await this.embedAndStore(store, { workId, documentId, userId }, chunks);
         } catch (error) {
             if (error instanceof VectorStoreNotConfiguredError) {
                 return this.skipped('vector-store-not-configured', documentId, error);
@@ -73,20 +76,24 @@ export class KnowledgeBaseEmbedService {
         }
     }
 
-    /** Whether the vector store holds exactly these chunks. Throws when it cannot take any now. */
-    private async isStored(
-        workId: string,
-        documentId: string,
-        userId: string,
-        chunks: KbChunk[],
-    ): Promise<boolean> {
+    private async availableStore(workId: string, userId: string): Promise<IVectorStorePlugin> {
         const store = await this.vectorStores.select({ workId, userId });
         const canStore = await store.isAvailable();
-        if (!canStore) {
-            throw new Error(
-                `The vector store '${store.id}' is not available, nothing was embedded`,
-            );
-        }
+        if (canStore) return store;
+
+        const message = `The vector store '${store.id}' is not available, nothing was embedded`;
+        // The document came from the same database a moment ago: it is up and lacks pgvector.
+        if (store.id === BUILT_IN_VECTOR_STORE_ID) throw new VectorStoreNotConfiguredError(message);
+        throw new Error(message);
+    }
+
+    /** Whether the vector store holds exactly these chunks. */
+    private async isStored(
+        store: IVectorStorePlugin,
+        workId: string,
+        documentId: string,
+        chunks: KbChunk[],
+    ): Promise<boolean> {
         if (store.id !== BUILT_IN_VECTOR_STORE_ID) return false;
 
         // Written after the chunks. Without it a later change of the model misses this document.
@@ -104,11 +111,11 @@ export class KnowledgeBaseEmbedService {
     }
 
     private async embedAndStore(
-        workId: string,
-        documentId: string,
-        userId: string,
+        store: IVectorStorePlugin,
+        target: { workId: string; documentId: string; userId: string },
         chunks: KbChunk[],
     ): Promise<KbEmbedDocumentOutcome> {
+        const { workId, documentId, userId } = target;
         const { embeddings, model } = await this.aiFacade.embed(
             { input: chunks.map((chunk) => chunk.content) },
             { workId, userId },
@@ -117,6 +124,13 @@ export class KnowledgeBaseEmbedService {
             throw new Error(
                 `The embedder '${model}' answered ${embeddings.length} vectors for ${chunks.length} chunks`,
             );
+        }
+        const size = embeddings[0].length;
+        if (!takesVectorsOfSize(store, size)) {
+            const why = new Error(
+                `'${model}' makes vectors of ${size}, which '${store.id}' refuses`,
+            );
+            return this.skipped('vector-size-not-supported', documentId, why);
         }
 
         await this.knowledgeBase.upsertChunks({
@@ -136,7 +150,7 @@ export class KnowledgeBaseEmbedService {
                 },
             })),
             embeddingModel: model,
-            embeddingDims: embeddings[0].length,
+            embeddingDims: size,
         });
         return { status: 'completed', chunkCount: chunks.length, model };
     }
