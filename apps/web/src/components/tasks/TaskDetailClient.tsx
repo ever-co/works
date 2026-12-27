@@ -136,6 +136,7 @@ export function TaskDetailClient({
     fleetAction = null,
     fleetSection = null,
     upstreamAction = null,
+    watchAction = null,
 }: {
     task: Task;
     /**
@@ -151,6 +152,8 @@ export function TaskDetailClient({
      * page from the eligibility read (`ProposeUpstreamSlot`); null renders nothing.
      */
     upstreamAction?: ReactNode;
+    /** Watch / Unwatch (spec §5.3), with its first answer read by the page (`TaskWatchSlot`). */
+    watchAction?: ReactNode;
     initialChat: TaskChatMessage[];
     initialAttachments?: TaskAttachmentRow[];
     initialChatError?: string | null;
@@ -448,6 +451,7 @@ export function TaskDetailClient({
                                 <RunWithAgentMenu key={agentId ?? 'no-agent'} taskId={task.id} />
                                 {fleetAction}
                                 {upstreamAction}
+                                {watchAction}
                                 <TaskDeleteButton taskId={task.id} taskSlug={task.slug} />
                             </div>
                         </div>
