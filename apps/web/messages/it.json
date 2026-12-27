@@ -6265,7 +6265,8 @@
                 "tabs": {
                     "label": "Viste dell’utilizzo",
                     "overview": "Panoramica",
-                    "costs": "Costi"
+                    "costs": "Costi",
+                    "breakdown": "Ripartizione"
                 }
             },
             "fleet": {
@@ -7051,6 +7052,72 @@
                 "byModel": {
                     "units": "{units} unità",
                     "total": "{total} su tutti i modelli in questo periodo"
+                }
+            },
+            "breakdown": {
+                "title": "Ripartizione",
+                "subtitle": "A cosa è servita la spesa di questo periodo: quale strumento, quale Missione e quale account ha pagato.",
+                "loading": "Caricamento…",
+                "empty": "Nessun dato registrato in questo periodo.",
+                "total": "Totale",
+                "everythingElse": "Tutto il resto",
+                "otherCalls": "Altre chiamate",
+                "noMission": "Fuori da una Missione",
+                "deletedMission": "Missione eliminata",
+                "missionRuns": "Apri le esecuzioni di questa Missione",
+                "seeAllTools": "Vedi tutti gli strumenti",
+                "seeAllMissions": "Vedi tutte le Missioni",
+                "shareOfCredits": "Le quote sono calcolate sui crediti.",
+                "shareOfCost": "Le quote sono calcolate sul costo.",
+                "listPrice": "I crediti qui seguono il listino prezzi. Il tuo saldo viene addebitato in base al costo del provider, quindi le due cifre possono essere diverse.",
+                "beforeMeters": "{amount} sono stati registrati prima che la spesa venisse suddivisa così. Non compaiono in nessuno degli elenchi qui sopra.",
+                "columns": {
+                    "tool": "Strumento",
+                    "mission": "Missione",
+                    "meter": "Tipo di costo",
+                    "credits": "Crediti",
+                    "cost": "Costo",
+                    "share": "Quota",
+                    "calls": "Chiamate"
+                },
+                "panels": {
+                    "tool": "Per strumento",
+                    "mission": "Per Missione",
+                    "meter": "Per tipo di costo"
+                },
+                "error": {
+                    "tool": "Non è stato possibile caricare la spesa per strumento.",
+                    "mission": "Non è stato possibile caricare la spesa per Missione.",
+                    "meter": "Non è stato possibile caricare la spesa per tipo di costo.",
+                    "fullList": "Non è stato possibile caricare l’elenco completo. Le prime righe sono ancora qui.",
+                    "retry": "Riprova"
+                },
+                "tools": {
+                    "search": "Ricerca web",
+                    "page": "Lettura di pagine",
+                    "screenshot": "Screenshot",
+                    "ai": "Modelli di IA",
+                    "metrics": "Metriche",
+                    "connected": "Strumenti collegati",
+                    "email": "Email",
+                    "notification": "Notifiche"
+                },
+                "meters": {
+                    "model": {
+                        "name": "I tuoi account presso i provider",
+                        "help": "Ti fattura il provider. Non si aggiunge nulla."
+                    },
+                    "credits": {
+                        "name": "Crediti",
+                        "help": "Chiamate sugli account della piattaforma, pagate con i tuoi crediti."
+                    },
+                    "addon": {
+                        "name": "Componenti aggiuntivi",
+                        "help": "Email e notifiche inviate. Non consumano mai crediti."
+                    },
+                    "notMeasured": "Non misurato: nessuna chiamata in questo periodo.",
+                    "free": "Dalla cache: {cached, number}. Non riuscite: {failed, number}. Nessuna delle due consuma crediti.",
+                    "unconfirmed": "Chiamate per cui non è chiaro chi ha pagato: {count, number}."
                 }
             },
             "agentPlugins": {

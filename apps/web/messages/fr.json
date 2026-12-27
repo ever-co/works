@@ -6506,7 +6506,8 @@
                 "tabs": {
                     "label": "Vues de l’utilisation",
                     "overview": "Aperçu",
-                    "costs": "Coûts"
+                    "costs": "Coûts",
+                    "breakdown": "Répartition"
                 }
             },
             "fleet": {
@@ -7292,6 +7293,72 @@
                 "byModel": {
                     "units": "{units} unités",
                     "total": "{total} pour l’ensemble des modèles sur cette période"
+                }
+            },
+            "breakdown": {
+                "title": "Répartition",
+                "subtitle": "À quoi ont servi les dépenses de cette période : quel outil, quelle Mission et quel compte a payé.",
+                "loading": "Chargement…",
+                "empty": "Rien n’a été enregistré sur cette période.",
+                "total": "Total",
+                "everythingElse": "Tout le reste",
+                "otherCalls": "Autres appels",
+                "noMission": "Hors Mission",
+                "deletedMission": "Mission supprimée",
+                "missionRuns": "Ouvrir les exécutions de cette Mission",
+                "seeAllTools": "Voir tous les outils",
+                "seeAllMissions": "Voir toutes les Missions",
+                "shareOfCredits": "Les parts sont calculées sur les crédits.",
+                "shareOfCost": "Les parts sont calculées sur le coût.",
+                "listPrice": "Les crédits affichés ici suivent la grille de prix. Votre solde est débité d’après le coût du fournisseur, les deux chiffres peuvent donc différer.",
+                "beforeMeters": "{amount} ont été enregistrés avant que les dépenses soient réparties ainsi. Ils ne figurent dans aucune des listes ci-dessus.",
+                "columns": {
+                    "tool": "Outil",
+                    "mission": "Mission",
+                    "meter": "Type de coût",
+                    "credits": "Crédits",
+                    "cost": "Coût",
+                    "share": "Part",
+                    "calls": "Appels"
+                },
+                "panels": {
+                    "tool": "Par outil",
+                    "mission": "Par Mission",
+                    "meter": "Par type de coût"
+                },
+                "error": {
+                    "tool": "Les dépenses par outil n’ont pas pu être chargées.",
+                    "mission": "Les dépenses par Mission n’ont pas pu être chargées.",
+                    "meter": "Les dépenses par type de coût n’ont pas pu être chargées.",
+                    "fullList": "La liste complète n’a pas pu être chargée. Les premières lignes sont toujours là.",
+                    "retry": "Réessayer"
+                },
+                "tools": {
+                    "search": "Recherche web",
+                    "page": "Lecture de pages",
+                    "screenshot": "Captures d’écran",
+                    "ai": "Modèles d’IA",
+                    "metrics": "Métriques",
+                    "connected": "Outils connectés",
+                    "email": "E-mails",
+                    "notification": "Notifications"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Vos propres comptes fournisseurs",
+                        "help": "Le fournisseur vous facture. Rien n’est ajouté."
+                    },
+                    "credits": {
+                        "name": "Crédits",
+                        "help": "Appels sur les comptes de la plateforme, payés avec vos crédits."
+                    },
+                    "addon": {
+                        "name": "Options",
+                        "help": "E-mails et notifications envoyés. Ils n’utilisent jamais de crédits."
+                    },
+                    "notMeasured": "Non mesuré : aucun appel sur cette période.",
+                    "free": "Depuis le cache : {cached, number}. En échec : {failed, number}. Ni l’un ni l’autre n’utilise de crédits.",
+                    "unconfirmed": "Appels dont on ne sait pas qui a payé : {count, number}."
                 }
             },
             "agentPlugins": {

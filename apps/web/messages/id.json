@@ -6265,7 +6265,8 @@
                 "tabs": {
                     "label": "Tampilan penggunaan",
                     "overview": "Ringkasan",
-                    "costs": "Biaya"
+                    "costs": "Biaya",
+                    "breakdown": "Rincian"
                 }
             },
             "fleet": {
@@ -7051,6 +7052,72 @@
                 "byModel": {
                     "units": "{units} unit",
                     "total": "{total} di semua model dalam periode ini"
+                }
+            },
+            "breakdown": {
+                "title": "Rincian",
+                "subtitle": "Untuk apa pengeluaran dalam periode ini: alat mana, Misi mana, dan akun mana yang membayar.",
+                "loading": "Memuat…",
+                "empty": "Tidak ada yang tercatat dalam periode ini.",
+                "total": "Total",
+                "everythingElse": "Semua lainnya",
+                "otherCalls": "Panggilan lain",
+                "noMission": "Tidak dalam Misi",
+                "deletedMission": "Misi yang dihapus",
+                "missionRuns": "Buka eksekusi Misi ini",
+                "seeAllTools": "Lihat semua alat",
+                "seeAllMissions": "Lihat semua Misi",
+                "shareOfCredits": "Porsi dihitung dari kredit.",
+                "shareOfCost": "Porsi dihitung dari biaya.",
+                "listPrice": "Kredit di sini mengikuti daftar harga. Saldo Anda dipotong menurut biaya penyedia, jadi kedua angka bisa berbeda.",
+                "beforeMeters": "{amount} tercatat sebelum pengeluaran dipisah seperti ini. Jumlah itu tidak ada dalam daftar mana pun di atas.",
+                "columns": {
+                    "tool": "Alat",
+                    "mission": "Misi",
+                    "meter": "Jenis biaya",
+                    "credits": "Kredit",
+                    "cost": "Biaya",
+                    "share": "Porsi",
+                    "calls": "Panggilan"
+                },
+                "panels": {
+                    "tool": "Menurut alat",
+                    "mission": "Menurut Misi",
+                    "meter": "Menurut jenis biaya"
+                },
+                "error": {
+                    "tool": "Pengeluaran menurut alat tidak dapat dimuat.",
+                    "mission": "Pengeluaran menurut Misi tidak dapat dimuat.",
+                    "meter": "Pengeluaran menurut jenis biaya tidak dapat dimuat.",
+                    "fullList": "Daftar lengkap tidak dapat dimuat. Baris teratas masih ada di sini.",
+                    "retry": "Coba lagi"
+                },
+                "tools": {
+                    "search": "Pencarian web",
+                    "page": "Pembacaan halaman",
+                    "screenshot": "Tangkapan layar",
+                    "ai": "Model AI",
+                    "metrics": "Metrik",
+                    "connected": "Alat terhubung",
+                    "email": "Email",
+                    "notification": "Pemberitahuan"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Akun penyedia Anda sendiri",
+                        "help": "Penyedia menagih Anda. Tidak ada yang ditambahkan."
+                    },
+                    "credits": {
+                        "name": "Kredit",
+                        "help": "Panggilan lewat akun platform, dibayar dengan kredit Anda."
+                    },
+                    "addon": {
+                        "name": "Layanan tambahan",
+                        "help": "Email dan pemberitahuan yang dikirim. Tidak pernah memakai kredit."
+                    },
+                    "notMeasured": "Tidak diukur: tidak ada panggilan dalam periode ini.",
+                    "free": "Dari cache: {cached, number}. Gagal: {failed, number}. Keduanya tidak memakai kredit.",
+                    "unconfirmed": "Panggilan yang tidak jelas siapa pembayarnya: {count, number}."
                 }
             },
             "agentPlugins": {

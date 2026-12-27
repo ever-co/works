@@ -6506,7 +6506,8 @@
                 "tabs": {
                     "label": "Nutzungsansichten",
                     "overview": "Übersicht",
-                    "costs": "Kosten"
+                    "costs": "Kosten",
+                    "breakdown": "Aufschlüsselung"
                 }
             },
             "fleet": {
@@ -7292,6 +7293,72 @@
                 "byModel": {
                     "units": "{units} Einheiten",
                     "total": "{total} über alle Modelle in diesem Zeitraum"
+                }
+            },
+            "breakdown": {
+                "title": "Aufschlüsselung",
+                "subtitle": "Wofür in diesem Zeitraum Geld ausgegeben wurde: für welches Tool, für welche Mission und über welches Konto.",
+                "loading": "Wird geladen…",
+                "empty": "In diesem Zeitraum wurde nichts erfasst.",
+                "total": "Gesamt",
+                "everythingElse": "Alles Übrige",
+                "otherCalls": "Andere Aufrufe",
+                "noMission": "Nicht in einer Mission",
+                "deletedMission": "Gelöschte Mission",
+                "missionRuns": "Ausführungen dieser Mission öffnen",
+                "seeAllTools": "Alle Tools anzeigen",
+                "seeAllMissions": "Alle Missionen anzeigen",
+                "shareOfCredits": "Die Anteile beziehen sich auf die Credits.",
+                "shareOfCost": "Die Anteile beziehen sich auf die Kosten.",
+                "listPrice": "Die Credits hier folgen der Preisliste. Ihr Guthaben wird nach den Kosten des Anbieters belastet, deshalb können beide Zahlen abweichen.",
+                "beforeMeters": "{amount} wurden erfasst, bevor die Ausgaben so aufgeteilt wurden. Sie stehen in keiner der Listen oben.",
+                "columns": {
+                    "tool": "Tool",
+                    "mission": "Mission",
+                    "meter": "Art der Kosten",
+                    "credits": "Credits",
+                    "cost": "Kosten",
+                    "share": "Anteil",
+                    "calls": "Aufrufe"
+                },
+                "panels": {
+                    "tool": "Nach Tool",
+                    "mission": "Nach Mission",
+                    "meter": "Nach Art der Kosten"
+                },
+                "error": {
+                    "tool": "Die Ausgaben nach Tool konnten nicht geladen werden.",
+                    "mission": "Die Ausgaben nach Mission konnten nicht geladen werden.",
+                    "meter": "Die Ausgaben nach Art der Kosten konnten nicht geladen werden.",
+                    "fullList": "Die ganze Liste konnte nicht geladen werden. Die obersten Zeilen stehen noch hier.",
+                    "retry": "Erneut versuchen"
+                },
+                "tools": {
+                    "search": "Websuche",
+                    "page": "Seiten lesen",
+                    "screenshot": "Screenshots",
+                    "ai": "KI-Modelle",
+                    "metrics": "Metriken",
+                    "connected": "Verbundene Tools",
+                    "email": "E-Mails",
+                    "notification": "Benachrichtigungen"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Ihre eigenen Konten bei Anbietern",
+                        "help": "Der Anbieter rechnet mit Ihnen ab. Es kommt nichts hinzu."
+                    },
+                    "credits": {
+                        "name": "Credits",
+                        "help": "Aufrufe über die Konten der Plattform, bezahlt mit Ihren Credits."
+                    },
+                    "addon": {
+                        "name": "Zusatzleistungen",
+                        "help": "Gesendete E-Mails und Benachrichtigungen. Sie verbrauchen nie Credits."
+                    },
+                    "notMeasured": "Nicht gemessen: keine Aufrufe in diesem Zeitraum.",
+                    "free": "Aus dem Cache: {cached, number}. Fehlgeschlagen: {failed, number}. Beide verbrauchen keine Credits.",
+                    "unconfirmed": "Aufrufe, bei denen unklar ist, wer bezahlt hat: {count, number}."
                 }
             },
             "agentPlugins": {
