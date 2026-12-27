@@ -25,6 +25,7 @@
 | `getActivity`     | Read the last activity entries of the Agent's own Work         | (none — the person of the run must be able to view the Work) | 1 DB read; capped output                                     |
 | `getMissionState` | Read state summary of a Mission the Agent has access to        | (none — must be in Agent's scope)                            | 1 DB read                                                    |
 | `getKbDocument`   | Read a document of the Agent's own Work, or list them          | (none — the person of the run must be able to view the Work) | a few DB reads                                               |
+| `getAttachedFile` | Read the text of a file a person attached to the run's Task    | (none — the person of the run must be able to view the Work) | a few DB reads + 1 storage read                              |
 | `getSkillBody`    | Fetch the full body of a Skill (progressive disclosure)        | (none — must be in active set for this Agent)                | 1 DB or Git read                                             |
 | `searchWeb`       | Web search via the active search plugin                        | `permissions.canCallExternalTools` AND plugin enabled        | 1 plugin call + 1 PluginUsageEvent                           |
 | `screenshot`      | Capture a screenshot of a URL via the active screenshot plugin | same                                                         | same                                                         |
@@ -305,6 +306,24 @@ output: SubAgentDelegationResult;            // status completed|failed|refused|
 
 **Enforcement**: the allow-list is checked server-side in `SubAgentDelegationRunnerService` — the one choke point every delegation path funnels through — via the pure `evaluateCollaboratorDelegation` helper in `@ever-works/contracts`. A disallowed child is a REFUSAL with code `collaborator-not-allowed`, not a failure. With no rows configured an agent may delegate only to itself (the legacy default). An **archived** child is refused with the same code even when an enabled rule still names it: `ARCHIVED` is terminal and `unarchive` lands on `PAUSED` precisely so a restored agent does not resume running by itself, and nothing downstream of dispatch re-checks agent status. The tool drops archived agents from the roster it offers the model for the same reason.
 
+### 3.14 `getAttachedFile`
+
+```typescript
+input: {
+    file?: string;                           // name as the prompt shows it, or id from the list; left out: the list
+    part?: number;                           // 1, 2, ... of a long file; default 1
+}
+output:
+    | { file: string; text: string; note?: string }
+    | { message: string; files: { id: string; name: string; type: string | null; sizeBytes: number | null }[] };
+```
+
+The text comes from the extractor the Knowledge base uses (PDF, Word, Excel, PowerPoint, CSV, HTML, plain text); JSON, YAML and XML are read as they are. A part is 20,000 characters, and `note` says which part it is and how to read on. A file over 25 MB is not read. A picture, a scan or a damaged file gets one sentence that no text could be taken from it. Two files with the same name are listed with their ids, and nothing is read until one is chosen.
+
+**Side-effects**: none.
+
+**Permission gate**: the run decides which files may be opened, never the model: the input files of the Task the run works on. Each call looks the file up again through that Task, as the person the run belongs to, and reads the bytes only while that person may view the Work. An id is that of the attachment, so the id of a stored file opens nothing.
+
 ## 4. Tool list assembly at run time
 
 The set of tools registered with the AI call for a given run is computed by `AgentToolService.resolveAllowedTools(agent)`:
@@ -313,7 +332,7 @@ The set of tools registered with the AI call for a given run is computed by `Age
 const tools: ToolDefinition[] = [];
 
 // 1. Always-on read tools
-tools.push(getActivity, getMissionState, getKbDocument, getSkillBody);
+tools.push(getActivity, getMissionState, getKbDocument, getAttachedFile, getSkillBody);
 
 // 2. Permission-gated platform tools
 if (agent.permissions.canAssignTasks) tools.push(createTask, transitionTask);
