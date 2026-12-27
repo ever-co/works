@@ -45,6 +45,8 @@ type OptionalField = (typeof OPTIONAL_FIELDS)[number];
 
 /** An item as it was sent: a post, page or article can come without a link. */
 type SentItem = Omit<MutableItemData, 'source_url'> & { source_url?: string };
+/** An item as it is read, stored or sent. */
+type ReadItem = Omit<ItemData, 'source_url'> & { source_url?: string };
 
 /** A new item and what writing, committing and pushing it from the data repository's checkout takes. */
 type ItemPublication = {
@@ -180,7 +182,7 @@ function comparableUrl(value: string | undefined): string {
     return trimEdgeChars(new URL(url).href, '', '/');
 }
 
-function contentOf(item: SentItem & { updated_at?: string }): Record<string, unknown> {
+function contentOf(item: ReadItem & { updated_at?: string }): Record<string, unknown> {
     const { slug: _slug, updated_at: _updatedAt, ...content } = item;
     return JSON.parse(JSON.stringify(content));
 }
@@ -217,7 +219,7 @@ function isDefaultArticle(article: string, item: Pick<ItemData, 'name' | 'descri
     return !link.includes('\n');
 }
 
-function withoutDefaultArticle<T extends SentItem>(item: T): T | Omit<T, 'markdown'> {
+function withoutDefaultArticle<T extends ReadItem>(item: T): T | Omit<T, 'markdown'> {
     if (!item.markdown || !isDefaultArticle(item.markdown, item)) {
         return item;
     }
