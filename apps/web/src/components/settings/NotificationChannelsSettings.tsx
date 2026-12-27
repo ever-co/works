@@ -9,106 +9,12 @@ import {
     deleteNotificationChannel,
     type ChannelTestResult,
 } from '@/app/actions/notification-channels';
+import { NotificationChannelFields } from './NotificationChannelFields';
+import { PROVIDERS, providerLabel, type ProviderDef } from './notification-channel-providers';
 
 interface Props {
     initialChannels: NotificationChannel[];
 }
-
-/** Texts under `notifications-v2.channels.fields`. */
-type FieldLabelKey =
-    | 'webhookUrl'
-    | 'incomingWebhookUrl'
-    | 'botToken'
-    | 'chatId'
-    | 'accessToken'
-    | 'phoneNumberId'
-    | 'recipient'
-    | 'apiKey'
-    | 'workflowId'
-    | 'subscriberId';
-
-interface ProviderField {
-    key: string;
-    labelKey: FieldLabelKey;
-    type: 'text' | 'url' | 'password';
-    /** An example that reads the same in every language. */
-    placeholder?: string;
-    placeholderKey?: 'chatIdPlaceholder';
-}
-
-interface ProviderDef {
-    id: string;
-    label: string;
-    fields: ProviderField[];
-}
-
-/**
- * Add-channel wizard provider catalog. Each provider's `fields` map to the
- * `targetConfig` keys the matching channel plugin validates (see
- * `packages/plugins/<provider>-channel`).
- */
-const PROVIDERS: ProviderDef[] = [
-    {
-        id: 'discord-channel',
-        label: 'Discord',
-        fields: [
-            {
-                key: 'webhookUrl',
-                labelKey: 'webhookUrl',
-                type: 'url',
-                placeholder: 'https://discord.com/api/webhooks/…',
-            },
-        ],
-    },
-    {
-        id: 'slack-channel',
-        label: 'Slack',
-        fields: [
-            {
-                key: 'webhookUrl',
-                labelKey: 'incomingWebhookUrl',
-                type: 'url',
-                placeholder: 'https://hooks.slack.com/services/…',
-            },
-        ],
-    },
-    {
-        id: 'telegram-channel',
-        label: 'Telegram',
-        fields: [
-            {
-                key: 'botToken',
-                labelKey: 'botToken',
-                type: 'password',
-                placeholder: '123456:ABC-DEF…',
-            },
-            {
-                key: 'chatId',
-                labelKey: 'chatId',
-                type: 'text',
-                placeholderKey: 'chatIdPlaceholder',
-            },
-        ],
-    },
-    {
-        id: 'whatsapp-channel',
-        label: 'WhatsApp',
-        fields: [
-            { key: 'accessToken', labelKey: 'accessToken', type: 'password' },
-            { key: 'phoneNumberId', labelKey: 'phoneNumberId', type: 'text' },
-            { key: 'to', labelKey: 'recipient', type: 'text', placeholder: '+15551234567' },
-        ],
-    },
-    {
-        id: 'novu-channel',
-        label: 'Novu',
-        fields: [
-            { key: 'apiKey', labelKey: 'apiKey', type: 'password' },
-            { key: 'workflowId', labelKey: 'workflowId', type: 'text' },
-            { key: 'subscriberId', labelKey: 'subscriberId', type: 'text' },
-        ],
-    },
-];
 
 function buttonText(isBusy: boolean, busyText: string, restText: string): string {
     if (isBusy) return busyText;
@@ -300,10 +206,6 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
     );
 }
 
-function providerLabel(pluginId: string): string {
-    return PROVIDERS.find((p) => p.id === pluginId)?.label ?? pluginId;
-}
-
 function AddChannelWizard({
     onClose,
     onCreated,
@@ -320,18 +222,6 @@ function AddChannelWizard({
 
     function setField(key: string, value: string) {
         setValues((prev) => ({ ...prev, [key]: value }));
-    }
-
-    function fieldPlaceholder(field: ProviderField): string | undefined {
-        if (field.placeholderKey) return t(`fields.${field.placeholderKey}`);
-        return field.placeholder;
-    }
-
-    /** Addresses, tokens and numbers read left to right in every language, a translated example does not. */
-    function fieldDirection(field: ProviderField): 'ltr' | undefined {
-        const showsTranslatedExample = Boolean(field.placeholderKey) && !values[field.key];
-        if (showsTranslatedExample) return undefined;
-        return 'ltr';
     }
 
     function selectProvider(id: string) {
@@ -411,19 +301,11 @@ function AddChannelWizard({
                     />
                 </label>
 
-                {provider.fields.map((field) => (
-                    <label key={field.key} className="block space-y-1">
-                        <span className="text-sm font-medium">{t(`fields.${field.labelKey}`)}</span>
-                        <input
-                            className="w-full rounded-md border bg-background px-3 py-2 text-sm"
-                            type={field.type === 'url' ? 'text' : field.type}
-                            dir={fieldDirection(field)}
-                            value={values[field.key] ?? ''}
-                            onChange={(e) => setField(field.key, e.target.value)}
-                            placeholder={fieldPlaceholder(field)}
-                        />
-                    </label>
-                ))}
+                <NotificationChannelFields
+                    fields={provider.fields}
+                    values={values}
+                    onChange={setField}
+                />
 
                 {error && <p className="text-sm text-red-600">{error}</p>}
 
