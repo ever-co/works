@@ -8196,7 +8196,7 @@
                 },
                 "schedulePaused": {
                     "title": "Schedule paused",
-                    "subtitle": "“{name}” paused after repeated failures"
+                    "subtitle": "“{name}” is paused, and its last run failed"
                 },
                 "generationFailed": {
                     "title": "Generation failed",

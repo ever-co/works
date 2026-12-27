@@ -7866,7 +7866,7 @@
                 },
                 "schedulePaused": {
                     "title": "Zeitplan pausiert",
-                    "subtitle": "“{name}” nach wiederholten Fehlern pausiert"
+                    "subtitle": "“{name}” ist pausiert, und die letzte Ausführung ist fehlgeschlagen"
                 },
                 "generationFailed": {
                     "title": "Generierung fehlgeschlagen",

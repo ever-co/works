@@ -7866,7 +7866,7 @@
                 },
                 "schedulePaused": {
                     "title": "Planification en pause",
-                    "subtitle": "“{name}” mis en pause après des échecs répétés"
+                    "subtitle": "“{name}” est en pause et sa dernière exécution a échoué"
                 },
                 "generationFailed": {
                     "title": "Échec de la génération",

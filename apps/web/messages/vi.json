@@ -7625,7 +7625,7 @@
                 },
                 "schedulePaused": {
                     "title": "Lịch đã tạm dừng",
-                    "subtitle": "“{name}” đã tạm dừng sau nhiều lần thất bại"
+                    "subtitle": "“{name}” đang tạm dừng và lần chạy gần nhất đã thất bại"
                 },
                 "generationFailed": {
                     "title": "Tạo thất bại",
