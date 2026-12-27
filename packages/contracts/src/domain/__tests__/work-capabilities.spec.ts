@@ -84,6 +84,11 @@ describe('WORK_KIND_CAPABILITIES', () => {
 		}
 	});
 
+	it('gives a site path to the kinds whose items are pages of their own site, and to no other', () => {
+		const withSitePath = WORK_KINDS.filter((kind) => WORK_KIND_CAPABILITIES[kind].items.sitePath);
+		expect(withSitePath.toSorted()).toEqual(['blog', 'knowledge-base', 'website']);
+	});
+
 	it('only references metric ids that have a definition', () => {
 		for (const kind of WORK_KINDS) {
 			for (const metricId of WORK_KIND_CAPABILITIES[kind].metrics) {

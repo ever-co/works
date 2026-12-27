@@ -1,5 +1,6 @@
 export * from './generation-profile';
 export * from './site-content.types';
+export * from './site-path';
 export * from './site-content-generator.service';
 export * from './site-content-website-renderer.service';
 export {
