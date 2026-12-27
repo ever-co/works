@@ -224,12 +224,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 		const featuredHintsSection = this.generateFeaturedHintsSection(featuredItemHints);
 		const schema = withTags ? extractedItemsSchemaWithTags : extractedItemsSchema;
 		const validationSchema = withTags ? itemDataWithCategoriesAndTagsSchema : itemDataSchema;
-		const resolvedPrompt = (
-			promptFacade
-				? await promptFacade.getPrompt(PROMPT_KEYS.ITEM_EXTRACTION, ITEMS_EXTRACTION_PROMPT)
-				: ITEMS_EXTRACTION_PROMPT
-		) as typeof ITEMS_EXTRACTION_PROMPT;
-		const finalPrompt = appendCustomPrompt(resolvedPrompt, customPrompt);
+		const finalPrompt = await this.resolveExtractionPrompt(customPrompt, promptFacade);
 
 		// Define the item extraction function
 		const extractItemsFromPage = async (page: WebPageData): Promise<MutableItemData[]> => {
@@ -288,21 +283,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 					const allExtractedItems = chunkResults.flat();
 
 					if (allExtractedItems.length > 0) {
-						// Process and validate each extracted item
-						const validatedItems: MutableItemData[] = [];
-						for (const extractedItem of allExtractedItems) {
-							try {
-								const validatedItem = parseGeneratedItem(
-									validationSchema,
-									extractedItem
-								) as MutableItemData;
-
-								validatedItem.slug = slugifyText(validatedItem.name);
-								validatedItems.push(validatedItem);
-							} catch {
-								// Skip invalid items silently
-							}
-						}
+						const validatedItems = this.toValidItems(allExtractedItems, validationSchema);
 
 						// Deduplicate items from different chunks
 						const uniqueItems = this.deduplicateItems(validatedItems);
@@ -345,23 +326,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 					}
 
 					if (extractionResult && extractionResult.items && extractionResult.items.length > 0) {
-						// Process and validate each extracted item
-						const validatedItems: MutableItemData[] = [];
-						for (const extractedItem of extractionResult.items) {
-							try {
-								const validatedItem = parseGeneratedItem(
-									validationSchema,
-									extractedItem
-								) as MutableItemData;
-
-								validatedItem.slug = slugifyText(validatedItem.name);
-								validatedItems.push(validatedItem);
-							} catch {
-								// Skip invalid items silently
-							}
-						}
-
-						extractedItems.push(...validatedItems);
+						extractedItems.push(...this.toValidItems(extractionResult.items, validationSchema));
 					} else {
 						logger.debug(`[${workSlug}] No items extracted by LLM from ${page.source_url}`);
 					}
@@ -406,6 +371,36 @@ export class ItemExtractionStep extends BasePipelineStep {
 			`[${workSlug}] Item extraction complete. Extracted ${uniqueExtractedItems.length} unique items from ${pagesWithSufficientContent.length} pages.`
 		);
 		return uniqueExtractedItems;
+	}
+
+	private async resolveExtractionPrompt(
+		customPrompt: string | null | undefined,
+		promptFacade: StepExecutionContext['promptFacade']
+	): Promise<typeof ITEMS_EXTRACTION_PROMPT> {
+		const resolvedPrompt = (
+			promptFacade
+				? await promptFacade.getPrompt(PROMPT_KEYS.ITEM_EXTRACTION, ITEMS_EXTRACTION_PROMPT)
+				: ITEMS_EXTRACTION_PROMPT
+		) as typeof ITEMS_EXTRACTION_PROMPT;
+		return appendCustomPrompt(resolvedPrompt, customPrompt);
+	}
+
+	/** The items that fit the schema, with their slug; the others are left out silently. */
+	private toValidItems(
+		items: unknown[],
+		schema: typeof itemDataSchema | typeof itemDataWithCategoriesAndTagsSchema
+	): MutableItemData[] {
+		const validItems: MutableItemData[] = [];
+		for (const item of items) {
+			try {
+				const validItem = parseGeneratedItem(schema, item) as MutableItemData;
+				validItem.slug = slugifyText(validItem.name);
+				validItems.push(validItem);
+			} catch {
+				// Skip invalid items silently
+			}
+		}
+		return validItems;
 	}
 
 	/**
