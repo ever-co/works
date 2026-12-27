@@ -33,6 +33,15 @@ export type ScheduleStatus = 'active' | 'paused' | 'disabled' | 'error' | 'ended
  * agent-side `ScheduleView` (kept as a local interface, matching the
  * `ActivityLogEntry` convention in `lib/api/activity-log.ts`).
  */
+/** The failures in a row of a recurring Task, as the row shows them. */
+export interface ScheduleFailures {
+    streak: number;
+    lastError: string | null;
+    /** Set when the platform paused it for failing. */
+    autoPausedAt: string | null;
+    pausesAfter: number;
+}
+
 export interface ScheduleEntry {
     id: string;
     sourceType: ScheduleSourceType;
@@ -55,6 +64,7 @@ export interface ScheduleEntry {
     controls?: ScheduleControls;
     pausedAt?: string | null;
     nextRunReasonKey?: ScheduleNextRunReasonKey | null;
+    failures?: ScheduleFailures | null;
     // Schedules on computers (FL-13) — workspace reads only.
     nodeId?: string | null;
     nodeName?: string | null;
