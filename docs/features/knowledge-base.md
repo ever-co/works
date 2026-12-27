@@ -175,6 +175,8 @@ In-platform Agents reach the KB through their own tool names — `kb_search`, `k
 
 Organization-level documents are created by uploading into org-wide Memory, or by calling `POST /api/organizations/:orgId/kb/documents` directly; writes go through an organization-admin gate and only the three inheritable classes are accepted. `GET /api/works/:id/kb/inheritable` reports which organization documents a given Work actually inherits — the Work's own organization decides that, never an `orgId` supplied by the caller.
 
+In the workbench of a Work, these documents stand in the tree under **Inherited from organization**, each with an **Inherited** badge. Opening one shows it read only, with a line that says it belongs to the organization. **Override in this Work** copies it to the same path of the Work, where the copy can be edited: from then on the Work uses its own version, and deleting that version brings the organization's document back. Somebody who may only view the Work can read the document and gets no override.
+
 ### Beyond one Work: org-wide Memory
 
 The KB is per Work. **[Memory](./memory.md)** (`/memory`) is the layer above it: every Work's KB documents plus the organization-level ones, in one searchable, faceted list, alongside uploaded files, agent memory, meetings, a review queue and a consolidation pass. It adds no second copy of your knowledge — it aggregates the same rows — and the per-Work workbench keeps working exactly as it does today.
