@@ -1,5 +1,6 @@
 import { WorksConfigRepositorySyncService } from '../services/works-config-repository-sync.service';
 import { WorksConfigSyncFailedEvent } from '@src/events';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '@src/utils/shared-checkout.utils';
 
 jest.mock('@src/generators/data-generator/data-repository', () => ({
     DataRepository: { create: jest.fn().mockResolvedValue({ dir: '/tmp/data-repo' }) },
@@ -188,6 +189,33 @@ describe('WorksConfigRepositorySyncService', () => {
         expect(gitFacade.pull.mock.invocationCallOrder[0]).toBeLessThan(
             gitFacade.push.mock.invocationCallOrder[0],
         );
+    });
+
+    it("waits for the Work's turn on the shared copy before it pulls it", async () => {
+        const { service, gitFacade } = createService([
+            { path: '.works/works.yml', status: 'modified' },
+        ]);
+        let endSave: () => void = () => undefined;
+        const saveMayEnd = new Promise<void>((resolve) => {
+            endSave = resolve;
+        });
+        const save = inTurnOnSharedCheckout(dataCheckoutOf(work), () => saveMayEnd);
+
+        const synced = service.syncWork({
+            workId: 'dir-1',
+            userId: 'user-1',
+            reason: 'schedule_updated',
+        });
+        for (let tick = 0; tick < 20; tick += 1) {
+            await Promise.resolve();
+        }
+        const pulledDuringSave = gitFacade.cloneOrPull.mock.calls.length;
+        endSave();
+        await save;
+        await synced;
+
+        expect(pulledDuringSave).toBe(0);
+        expect(gitFacade.push).toHaveBeenCalledTimes(1);
     });
 
     it('pulls again and pushes again when the synced config push is rejected as non-fast-forward', async () => {
