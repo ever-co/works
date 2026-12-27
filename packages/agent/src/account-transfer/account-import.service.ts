@@ -1544,7 +1544,11 @@ export class AccountImportService {
         const forecast: RepositoryForecast = { toCreate: [], withoutGitAccount: [] };
         try {
             const user = await this.userRepository.findById(userId);
-            const withContent = works.filter((dir) => hasRepositoryContent(dir));
+            const slugsInUse = countSlugs(existingWorks);
+            // The import leaves a new Work with such a slug out.
+            const isLeftOut = (dir: ExportedWork) =>
+                !slugsInUse.has(dir.slug) && !isImportableWorkSlug(dir.slug);
+            const withContent = works.filter((dir) => hasRepositoryContent(dir) && !isLeftOut(dir));
             const logins = await this.gitLogins(userId, withContent);
             for (const dir of withContent) {
                 if (logins.withoutAccount.has(String(dir.gitProvider))) {

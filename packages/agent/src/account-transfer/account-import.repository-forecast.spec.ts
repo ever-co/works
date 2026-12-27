@@ -169,6 +169,14 @@ describe('AccountImportService preview, the repositories the import creates', ()
         ]);
     });
 
+    it('leaves out a Work whose short name cannot name a repository, as the import does', async () => {
+        const result = await preview([work('my recipes', 'nadia-old'), work('notes', 'nadia-old')]);
+
+        expect(result.repositoriesToCreate).toEqual([
+            { slug: 'notes', repository: 'nadia/notes-data' },
+        ]);
+    });
+
     it('says which content stays out when no Git account is connected', async () => {
         gitFacade.getUser.mockRejectedValue(new NoGitCredentialsError('github', 'user-2'));
 
