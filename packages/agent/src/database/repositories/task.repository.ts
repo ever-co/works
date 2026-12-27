@@ -1485,6 +1485,34 @@ export class TaskRepository {
      * EW-P2-3 — update a Task only while one planning date still holds the
      * value the caller validated against (`startAt` ≤ `dueAt` is a rule over
      * BOTH columns; a PATCH that moves one end must not race a PATCH moving the
+    /**
+     * Tasks that stopped moving: `in_progress`, nothing running, last changed inside
+     * `[since, cutoff)`. The same rule as `isTaskStalled` in contracts, which flags the
+     * card. The Task that stalled last comes first, so a capped read never misses a new
+     * standstill behind old ones already noticed. Left out: recurring templates, Tasks a
+     * trigger keeps off the board, and Tasks of a paused Work (its owner stopped them).
+     *
+     * @internal CRON-ONLY — reads across all tenants by design.
+     */
+    async findStalledTasks(limit: number, since: Date, cutoff: Date): Promise<Task[]> {
+        return this.repository
+            .createQueryBuilder('task')
+            .where('task.status = :stalledStatus', { stalledStatus: TaskStatus.IN_PROGRESS })
+            .andWhere(
+                '(task.latestRunStatus IS NULL OR task.latestRunStatus IN (:...finishedRuns))',
+                { finishedRuns: FINISHED_RUN_STATUSES },
+            )
+            .andWhere('task.updatedAt >= :since', { since })
+            .andWhere('task.updatedAt < :cutoff', { cutoff })
+            .andWhere('task.isRecurring = :recurring', { recurring: false })
+            .andWhere('task.hiddenFromBoard = :hidden', { hidden: false })
+            .andWhere(notInPausedWorkSql('task.workId'))
+            .orderBy('task.updatedAt', 'DESC')
+            .addOrderBy('task.id', 'ASC')
+            .take(limit)
+            .getMany();
+    }
+
      * other). Answers whether the row was written.
      */
     async updateByIdIfUnchanged(

@@ -16,7 +16,9 @@ export type TaskNotificationEvent =
     | 'task_recurrence_fired'
     // Schedule modes — a scheduled/recurring dispatch found NO resolvable
     // agent; the task is waiting for a human instead of silently skipped.
-    | 'task_run_no_agent';
+    | 'task_run_no_agent'
+    // Task board: in progress, nothing running, no change for days.
+    | 'task_stalled';
 
 export interface TaskNotificationContext {
     taskId: string;
@@ -41,6 +43,7 @@ const TYPE_BY_EVENT: Record<TaskNotificationEvent, NotificationType> = {
     task_due_soon: NotificationType.WARNING,
     task_recurrence_fired: NotificationType.INFO,
     task_run_no_agent: NotificationType.WARNING,
+    task_stalled: NotificationType.WARNING,
 };
 
 /**
@@ -131,6 +134,10 @@ export class TaskNotificationService {
                         ? `due:${dueAt}`
                         : new Date().toISOString().slice(0, 10);
                 }
+                case 'task_stalled':
+                    // One notice per standstill: the last change names it, so a Task that
+                    // moves and stops again is noticed again.
+                    return `since:${String(context.extra?.lastChangedAt ?? '')}`;
                 default:
                     return String(Date.now());
             }
@@ -186,6 +193,8 @@ export class TaskNotificationService {
                 return `New recurrence: ${ctx.taskSlug}`;
             case 'task_run_no_agent':
                 return `${ctx.taskSlug} needs an agent`;
+            case 'task_stalled':
+                return `${ctx.taskSlug} has not moved in ${String(ctx.extra?.days ?? '')} days`;
         }
     }
 
@@ -210,6 +219,8 @@ export class TaskNotificationService {
                 return `A new instance of recurring Task "${ctx.taskTitle}" was created.`;
             case 'task_run_no_agent':
                 return `Scheduled Task "${ctx.taskTitle}" fired but has no Agent to run it — assign one to dispatch it.`;
+            case 'task_stalled':
+                return `"${ctx.taskTitle}" is in progress, but nothing is running for it. Open it to see where it stopped.`;
         }
     }
 }
