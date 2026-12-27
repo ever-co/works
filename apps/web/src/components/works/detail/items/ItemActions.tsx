@@ -25,7 +25,6 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { NumberInput } from '@/components/ui/number-input';
 import {
@@ -45,6 +44,7 @@ import { useItemsContext } from './ItemsContext';
 import { ScreenshotProviderDialog } from './ScreenshotProviderDialog';
 import { MarkdownBodyField } from './MarkdownBodyField';
 import { TagsField, withTag } from './TagsField';
+import { ToggleRow } from './ToggleRow';
 
 type ItemActionsProps = {
     item: ItemData;
@@ -791,22 +791,3 @@ const DeleteDialog = ({ open, onOpenChange, item, workId, onDeleted }: DeleteDia
         </Dialog>
     );
 };
-
-type ToggleRowProps = {
-    label: string;
-    description: string;
-    checked: boolean;
-    onChange: (checked: boolean) => void;
-};
-
-const ToggleRow = ({ label, description, checked, onChange }: ToggleRowProps) => (
-    <div className="flex items-center justify-between">
-        <div>
-            <p className="text-sm font-medium text-text dark:text-text-dark">{label}</p>
-            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                {description}
-            </p>
-        </div>
-        <Switch checked={checked} onChange={onChange} />
-    </div>
-);
