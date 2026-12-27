@@ -1,19 +1,34 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLatestRef } from './use-latest-ref';
 
 /**
  * Calls `tick` every `intervalMs` while the tab is visible, and at once when a
- * hidden tab comes back. A hidden tab reads nothing.
+ * hidden tab comes back. A hidden tab reads nothing, and a tick waits for the
+ * one before it, so a slow server never gets a pile of requests.
  */
-export function useVisiblePoll(tick: () => void, intervalMs: number, enabled = true): void {
+export function useVisiblePoll(
+    tick: () => Promise<void>,
+    intervalMs: number,
+    enabled = true,
+): void {
     const tickRef = useLatestRef(tick);
+    const isTicking = useRef(false);
 
     useEffect(() => {
         if (!enabled) return;
         let timer: ReturnType<typeof setInterval> | null = null;
 
+        const runTick = async () => {
+            if (isTicking.current) return;
+            isTicking.current = true;
+            try {
+                await tickRef.current();
+            } finally {
+                isTicking.current = false;
+            }
+        };
         const stop = () => {
             if (timer === null) return;
             clearInterval(timer);
@@ -21,14 +36,14 @@ export function useVisiblePoll(tick: () => void, intervalMs: number, enabled = t
         };
         const start = () => {
             stop();
-            timer = setInterval(() => tickRef.current(), intervalMs);
+            timer = setInterval(() => void runTick(), intervalMs);
         };
         const onVisibility = () => {
             if (document.visibilityState !== 'visible') {
                 stop();
                 return;
             }
-            tickRef.current();
+            void runTick();
             start();
         };
 
