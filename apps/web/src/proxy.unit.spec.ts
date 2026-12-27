@@ -182,6 +182,36 @@ describe('canonical Organization workspace proxy', () => {
     );
 });
 
+describe('the published view behind a share link', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        getAuthFromRequestMock.mockResolvedValue({ isAuthenticated: false, isExpired: false });
+    });
+
+    it('opens signed out, is kept nowhere, and leaves no cookie or referrer', async () => {
+        const response = await proxy(request('/share/tok-123', 'personal'));
+
+        expect(response.status).toBe(200);
+        expect(response.headers.get('Cache-Control')).toBe('no-store');
+        expect(response.headers.get('Referrer-Policy')).toBe('no-referrer');
+        expect(response.headers.get('Set-Cookie')).toBeNull();
+    });
+
+    it('sends an address with a language in it on without storing that language', async () => {
+        const response = await proxy(request('/fr/share/tok-123', 'personal'));
+
+        expect(new URL(response.headers.get('location') as string).pathname).toBe('/share/tok-123');
+        expect(response.headers.get('Referrer-Policy')).toBe('no-referrer');
+        expect(response.headers.get('Set-Cookie')).toBeNull();
+    });
+
+    it('opens the public page for a signed-out visit under a workspace prefix', async () => {
+        const response = await proxy(request('/org/acme/share/tok-123'));
+
+        expect(new URL(response.headers.get('location') as string).pathname).toBe('/share/tok-123');
+    });
+});
+
 describe('self-serve account deletion pages', () => {
     beforeEach(() => {
         vi.clearAllMocks();
