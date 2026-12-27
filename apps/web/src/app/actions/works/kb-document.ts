@@ -80,8 +80,10 @@ export async function createKbDocumentAction(args: {
     title: string;
     description?: string | null;
     tags?: string[];
+    /** The Markdown the document opens with. Without it the document starts empty. */
+    body?: string;
 }): Promise<ActionResult<{ id: string; path: string }>> {
-    const { workId, class: docClass, title, description, tags } = args;
+    const { workId, class: docClass, title, description, tags, body = '' } = args;
     try {
         const trimmedTitle = title.trim();
         if (trimmedTitle.length === 0) {
@@ -98,7 +100,7 @@ export async function createKbDocumentAction(args: {
             path,
             title: trimmedTitle,
             class: docClass,
-            body: '',
+            body,
             description: description ?? null,
             tags: tags && tags.length > 0 ? tags : undefined,
         });
