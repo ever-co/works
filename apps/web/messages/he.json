@@ -4888,6 +4888,12 @@
             "lastNotTracked": "לא נרשם עבור המקור הזה",
             "lastSkipped": "דולג",
             "lastSkippedHint": "ההרצה המתוזמנת האחרונה דולגה: יותר מדי הרצות קודמות של התזמון הזה עדיין פתוחות.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {הושהה אחרי כשל אחד. תקנו את הסיבה ואז חדשו אותו.} two {הושהה אחרי שני כשלים ברצף. תקנו את הסיבה ואז חדשו אותו.} other {הושהה אחרי # כשלים ברצף. תקנו את הסיבה ואז חדשו אותו.}}",
+                "inARow": "{count, plural, one {נכשל פעם אחת} two {נכשל פעמיים ברצף} other {נכשל # פעמים ברצף}}",
+                "willPause": "{count, plural, one {הוא מושהה מעצמו אחרי כשל אחד.} two {הוא מושהה מעצמו אחרי שני כשלים ברצף.} other {הוא מושהה מעצמו אחרי # כשלים ברצף.}}",
+                "lastError": "השגיאה האחרונה:"
+            },
             "loadMore": "טען עוד",
             "loading": "טוען תזמונים…",
             "showingRange": "מוצגים {shown} מתוך {total}",
@@ -5093,6 +5099,7 @@
                     "scheduleUpdated": "לוח זמנים עודכן",
                     "scheduleDeleted": "לוח זמנים נמחק",
                     "schedulePaused": "לוח זמנים הושהה",
+                    "scheduleAutoPaused": "לוח זמנים הושהה אחרי כשלים",
                     "scheduleResumed": "לוח זמנים חודש",
                     "export": "ייצוא",
                     "settingsUpdated": "הגדרות עודכנו",
