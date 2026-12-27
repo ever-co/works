@@ -26,6 +26,30 @@ A backup covers exactly one workspace — the account plus the organization you 
 you started it — and only the workspace owner can produce, download or delete one.
 :::
 
+## Taking a backup
+
+Open **Settings > Data**. The **Workspace backup** card sits above the JSON export.
+
+1. Press **Create backup**. To keep up to three years of runs, logs, activity and notifications,
+   open **Options** first and tick **Include full history**.
+2. The card shows how far the backup is and which section it is writing. You can leave the page:
+   the backup goes on, and you are notified when it is ready. **Cancel** stops it and saves nothing.
+3. Press **Download**. **What's inside** lists every section with its number of records, whether it
+   came out whole, and what a restore would be able to put back.
+
+**Delete now** removes the file from the servers before its time is up. The backup stays in
+**Earlier backups**, so you can still see when it was taken and what it covered. When some sections
+or files could not be written, the card names them. When the daily allowance is used up, it says
+when the next backup can start.
+
+**Settings > Danger Zone** shows when this workspace was last backed up, above the actions that
+cannot be undone.
+
+A member who is not the owner sees the card with its buttons switched off. Where the deployment has
+no file storage, the card says so and the JSON export remains available.
+
+Restoring a backup, and checking one, are not possible in the app yet.
+
 ## The archive
 
 ### Layout
