@@ -57,7 +57,7 @@ describe('WebsiteGeneratorService', () => {
         ({
             cloneOrPull: jest.fn().mockResolvedValue('/tmp/template'),
             // A repository the create made (its id came back): a first run, which gets the full
-            // setup. A found repository with branches is never set up again.
+            // setup. What a create that finds one decides is in website-generator.ownership.spec.ts.
             createRepository: jest.fn().mockResolvedValue({
                 owner: 'acme',
                 name: 'test-work-web',
@@ -174,11 +174,14 @@ describe('WebsiteGeneratorService', () => {
 
     it('on a website that already has branches, leaves a site config it cannot read and says so', async () => {
         const gitFacade = createGitFacadeMock();
-        gitFacade.createRepository.mockResolvedValue({
+        const website = {
             owner: 'acme',
             name: 'test-work-web',
             fullName: 'acme/test-work-web',
-        } as any);
+        };
+        gitFacade.createRepository.mockResolvedValue(website as any);
+        // A run reads the website a Work recorded by its id before it creates anything.
+        gitFacade.getRepository = jest.fn().mockResolvedValue(website);
         const branchSyncService = createBranchSyncMock();
         const left =
             'apps/web/lib/site.config.ts was changed in the website repository, so it was left as it is';
@@ -197,7 +200,15 @@ describe('WebsiteGeneratorService', () => {
             createTemplateResolverMock(),
             renderer as any,
         );
-        const work = createWork();
+        // The website this Work created on an earlier run: a found repository is kept only when
+        // it is provably the Work's own (website-generator.ownership.spec.ts).
+        const work = Object.assign(createWork(), {
+            websiteRepositoryFullName: 'acme/test-work-web',
+            websiteRepositoryId: '101',
+        });
+        gitFacade.getRepositoryIdentity = jest
+            .fn()
+            .mockResolvedValue({ id: '101', fullName: 'acme/test-work-web' });
         const user = createUser();
         const warnings: string[] = [];
 

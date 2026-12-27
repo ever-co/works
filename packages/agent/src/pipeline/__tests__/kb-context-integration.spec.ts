@@ -259,6 +259,21 @@ describe('KB context end-to-end integration (rows 32a–32d)', () => {
         expect(seen.kbContext).toBeUndefined();
     });
 
+    it('says once that a run goes without the Knowledge Base when the service is missing', async () => {
+        const harness = await buildHarness(undefined);
+
+        await harness.service.execute(harness.plugin, WORK, REQUEST, EXISTING);
+
+        const aboutKnowledge = jest
+            .mocked(Logger.prototype.warn)
+            .mock.calls.filter(([message]) => String(message).includes('KnowledgeBaseService'));
+        expect(aboutKnowledge).toEqual([
+            [
+                `No KnowledgeBaseService in this process for work=${WORK.id}. Continuing without kbContext.`,
+            ],
+        ]);
+    });
+
     it('degrades gracefully when resolveContext throws — kbContext stays undefined, pipeline still runs', async () => {
         const resolveContext = jest.fn().mockRejectedValue(new Error('kb backend down'));
         const harness = await buildHarness(resolveContext);

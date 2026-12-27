@@ -14,6 +14,7 @@ COPY . .
 RUN turbo prune --scope=ever-works-api --docker
 
 # Collect ALL package.json files (turbo prune misses plugins since they're not API deps)
+# and the patches the lockfile names: the install stops when one is missing.
 RUN mkdir -p /app/pkg-jsons && \
     find . -name "package.json" \
       -not -path "*/node_modules/*" \
@@ -21,7 +22,8 @@ RUN mkdir -p /app/pkg-jsons && \
       -not -path "./out/*" \
       -not -path "./pkg-jsons/*" \
       -exec sh -c 'for f; do d=$(dirname "$f"); mkdir -p "/app/pkg-jsons/$d"; cp "$f" "/app/pkg-jsons/$d/"; done' _ {} + && \
-    cp pnpm-workspace.yaml pnpm-lock.yaml /app/pkg-jsons/
+    cp pnpm-workspace.yaml pnpm-lock.yaml /app/pkg-jsons/ && \
+    cp -r patches /app/pkg-jsons/
 
 #-- Installer
 FROM base AS installer

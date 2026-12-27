@@ -124,6 +124,9 @@ export class CreateItemsGeneratorDto implements ICreateItemsGeneratorDto {
 
     /** Per-plugin config extracted by processFormConfig(). Not part of API contract. */
     _processedPluginConfig?: Record<string, Record<string, unknown>>;
+
+    /** See `GenerationRequest.knowledgeDocumentIds`. Not part of API contract. */
+    _knowledgeDocumentIds?: string[];
 }
 
 export class UpdateItemsGeneratorDto implements IUpdateItemsGeneratorDto {

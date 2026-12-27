@@ -50,6 +50,7 @@ Dockerfile  text eol=lf
 *.json      text eol=lf
 *.md        text eol=lf
 *.css       text eol=lf
+*.patch     text eol=lf
 
 # Node scripts with a `#!/usr/bin/env node` shebang. The help-catalog
 # generator is also imported by Vitest specs, and a CRLF shebang line is a

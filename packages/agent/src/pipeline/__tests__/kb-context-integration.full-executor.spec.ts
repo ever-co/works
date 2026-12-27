@@ -224,6 +224,24 @@ describe('KB context end-to-end integration — full-executor path (row 33b)', (
         expect(seen.kbContext?.queryRetrieved.map((d) => d.id)).toEqual(['research-1']);
     });
 
+    it('asks for the documents the run names', async () => {
+        const resolveContext = jest.fn().mockResolvedValue(SAMPLE_BUNDLE);
+        const harness = await buildHarness(resolveContext);
+        const { plugin } = makeCapturingPlugin();
+
+        await harness.service.execute(
+            plugin,
+            WORK,
+            { ...REQUEST, knowledgeDocumentIds: ['attached'] },
+            EXISTING,
+        );
+
+        expect(resolveContext).toHaveBeenCalledWith(WORK.id, {
+            query: REQUEST.prompt,
+            documentIds: ['attached'],
+        });
+    });
+
     it('leaves options.execContext.kbContext undefined when KnowledgeBaseService is not provided', async () => {
         const harness = await buildHarness(undefined);
         const { plugin, captured } = makeCapturingPlugin();
@@ -236,6 +254,18 @@ describe('KB context end-to-end integration — full-executor path (row 33b)', (
         expect(harness.facadeCalls).toHaveLength(1);
         expect(harness.facadeCalls[0].kbContext).toBeUndefined();
         expect(captured.execContexts[0].kbContext).toBeUndefined();
+    });
+
+    it('says once that a run goes without the Knowledge Base when the service is missing', async () => {
+        const harness = await buildHarness(undefined);
+        const { plugin } = makeCapturingPlugin();
+
+        await harness.service.execute(plugin, WORK, REQUEST, EXISTING);
+
+        expect(Logger.prototype.warn).toHaveBeenCalledTimes(1);
+        expect(Logger.prototype.warn).toHaveBeenCalledWith(
+            `No KnowledgeBaseService in this process for work=${WORK.id}. Continuing without kbContext.`,
+        );
     });
 
     it('degrades gracefully when resolveContext throws — kbContext stays undefined, plugin still executes', async () => {

@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { UnrecognizedActionError } from 'next/dist/client/components/unrecognized-action-error';
 import { describe, expect, it } from 'vitest';
 import { hiddenServerError, hiddenServerRenderError } from './__tests__/hidden-server-error';
+import { gatewayPageError, outdatedPageError } from './__tests__/unanswered-action';
 import { isHiddenServerError, readableErrorMessage } from './readable-error-message';
 
 const FALLBACK = 'Could not save the Task.';
@@ -74,6 +75,18 @@ describe('readableErrorMessage', () => {
         ['Firefox', 'NetworkError when attempting to fetch resource.'],
     ])("gives the page's text when the connection is lost: %s", (_engine, message) => {
         expect(readableErrorMessage(new TypeError(message), FALLBACK)).toBe(FALLBACK);
+    });
+
+    it.each([
+        ['a gateway answered with its own page', gatewayPageError()],
+        ['the page is older than the web app', outdatedPageError()],
+    ])("gives the page's text when a server action got no answer: %s", (_reason, error) => {
+        expect(readableErrorMessage(error, FALLBACK)).toBe(FALLBACK);
+    });
+
+    it('keeps a message of the API that names a server action', () => {
+        const error = new Error('Server Action "deploy" is switched off for this Work');
+        expect(readableErrorMessage(error, FALLBACK)).toBe(error.message);
     });
 
     it('keeps a message of the API that only begins like a lost connection', () => {

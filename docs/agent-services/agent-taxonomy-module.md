@@ -22,7 +22,7 @@ packages/agent/src/
   generators/
     data-generator/
       data-repository.ts             # File I/O for taxonomy YAML files
-      data-generator.service.ts      # Persistence layer (saveCategories, saveTags, etc.)
+      data-generator.service.ts      # Persistence layer (changeCategories, changeTags, etc.)
   entities/
     types.ts                         # Shared type definitions
 ```
@@ -84,9 +84,9 @@ The `DataRepository` class provides file-level I/O for taxonomy data stored in t
 
 The `DataGeneratorService` provides the persistence layer that writes taxonomy changes back to the data repository and commits them via Git:
 
-- `saveCategories(work, user, categories)` -- writes `categories.yml` and commits
-- `saveTags(work, user, tags)` -- writes `tags.yml` and commits
-- `saveCollections(work, user, collections)` -- writes `collections.yml` and commits
+- `changeCategories(work, user, change)` -- changes the list read from `categories.yml` and commits
+- `changeTags(work, user, change)` -- changes the list read from `tags.yml` and commits
+- `changeCollections(work, user, change)` -- changes the list read from `collections.yml` and commits
 
 ## API Reference
 

@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib/constants';
 import { resetPassword as resetPasswordAction } from '@/app/actions/auth';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
 
 function ResetPasswordContent() {
     const [isPending, startTransition] = useTransition();
@@ -20,6 +21,12 @@ function ResetPasswordContent() {
         password: '',
         confirmPassword: '',
     });
+    const formRef = useEarlyInput((textOf) =>
+        setFormData({
+            password: textOf('password'),
+            confirmPassword: textOf('confirmPassword'),
+        }),
+    );
     const [errors, setErrors] = useState<{
         password?: string;
         confirmPassword?: string;
@@ -168,7 +175,7 @@ function ResetPasswordContent() {
 
     return (
         <AuthLayout title={t('title')} subtitle={t('subtitle')}>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                 {errors.general && (
                     <div className="bg-danger/10 border border-danger/20 text-danger px-4 py-3 rounded-lg text-sm space-y-3">
                         <p>{errors.general}</p>

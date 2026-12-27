@@ -16,11 +16,15 @@ interface BackgroundActivityState {
 
 const BackgroundActivityContext = createContext<BackgroundActivityState | null>(null);
 
+function isWorksPage(path: string): boolean {
+    const page = withoutWorkspacePrefix(path);
+    if (page === ROUTES.DASHBOARD_WORKS) return true;
+    return page?.startsWith(ROUTES.DASHBOARD_WORKS + '/') ?? false;
+}
+
 export function BackgroundActivityProvider({ children }: { children: React.ReactNode }) {
-    const pathname = withoutWorkspacePrefix(usePathname());
+    const isOnWorksPage = isWorksPage(usePathname());
     const [isGeneratingWork, setIsGeneratingWork] = useState(false);
-    const isOnWorksPage =
-        pathname === ROUTES.DASHBOARD_WORKS || pathname?.startsWith(ROUTES.DASHBOARD_WORKS + '/');
 
     const markGenerating = useCallback(() => {
         setIsGeneratingWork(true);

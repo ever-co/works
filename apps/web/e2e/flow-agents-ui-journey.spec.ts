@@ -233,7 +233,7 @@ test.describe('Agents catalog UI — prompt-first surface', () => {
 // ---------------------------------------------------------------------------
 
 test.describe('Agent detail — dashboard overview', () => {
-    test('hero shows identity defaults: name, tenant scope, slug, default model, no title', async ({
+    test('hero shows identity defaults: name, workspace scope, slug, default model, no title', async ({
         page,
         request,
     }) => {
@@ -244,7 +244,7 @@ test.describe('Agent detail — dashboard overview', () => {
         await expect(
             page.getByRole('heading', { name: agent.name, exact: true }).first(),
         ).toBeVisible({ timeout: 30_000 });
-        await expect(page.getByText('tenant scope')).toBeVisible();
+        await expect(page.getByText('Workspace scope')).toBeVisible();
         await expect(page.getByText('default model')).toBeVisible();
         await expect(page.getByText('No title set')).toBeVisible();
         await expect(page.getByText(agent.slug).first()).toBeVisible();

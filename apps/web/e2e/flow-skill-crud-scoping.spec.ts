@@ -35,7 +35,8 @@ import { loadSeededTestUser } from './helpers/seeded-test-user';
  *         when valid, stored VERBATIM (NOT re-derived from the title). Uppercase /
  *         underscores / other chars in a supplied slug → 400.
  *       · no `slug` → slugifyText(title): NFKD-strip accents/punct, spaces→'-', lowercase.
- *       · title that slugifies to '' (e.g. all-CJK) → 400 "must contain at least one alphanumeric".
+ *       · title in another alphabet (e.g. all-CJK) → 201 with the slug `skill-<hash of the title>`.
+ *       · title without a letter or a digit → 400 "must contain at least one alphanumeric".
  *       · duplicate (ownerType,ownerId,slug) → 409 "A Skill with slug … already exists at …".
  *       · instructionsMd > 64 KB (65536 bytes) → 400. The DTO @MaxLength(65536) guard
  *         fires before the service "exceeds max 64 KB" check; the surfaced message is
@@ -215,9 +216,9 @@ test.describe('Skill CRUD + scope/owner validation', () => {
     /**
      * Flow 2 — Title-derived slug (no explicit slug): slugifyText drops accents
      * (NFKD) + punctuation + lowercases + collapses spaces → hyphens. A title
-     * that reduces to the empty slug (all non-ASCII-word chars) is a 400. A
-     * second create that slugifies to the SAME derived slug at the same scope
-     * 409s.
+     * in another alphabet gets a slug of its own, one without a letter or a digit
+     * is a 400. A second create that slugifies to the SAME derived slug at the
+     * same scope 409s.
      */
     test('auto-derived slug normalizes title; empty-slug title 400; derived-slug collision 409', async ({
         request,
@@ -237,16 +238,22 @@ test.describe('Skill CRUD + scope/owner validation', () => {
         // frontmatter.name falls back to the derived slug.
         expect(derived.frontmatter.name).toBe('code-review-best-practices');
 
-        // A title that slugifies to '' (CJK / emoji are stripped by the ASCII \w
-        // class) is rejected up-front with a truthful message. NOTE: no internal
-        // whitespace — a space would survive as a hyphen (`\s+`→`-`, which `[^\w-]+`
-        // keeps), yielding the truthy slug '-' and a 201 instead of the empty-slug 400.
+        // No Latin letter survives here, so the slug is made from the whole title.
+        const japanese = await createSkill(request, token, {
+            ownerType: 'tenant',
+            ownerId: user.user.id,
+            title: '日本語🎉',
+        });
+        expect(japanese.slug).toMatch(/^skill-[0-9a-f]{10}$/);
+
+        // A title without a letter or a digit is rejected up-front with a truthful message.
+        // NOTE: no internal whitespace, a space would survive as a hyphen.
         const emptySlug = await request.post(`${API_BASE}/api/skills`, {
             headers: authedHeaders(token),
             data: {
                 ownerType: 'tenant',
                 ownerId: user.user.id,
-                title: '日本語🎉',
+                title: '🎉🎉',
                 description: 'd',
                 instructionsMd: '# x',
             },

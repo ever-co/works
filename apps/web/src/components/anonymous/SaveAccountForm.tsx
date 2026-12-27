@@ -19,6 +19,8 @@ import { SocialLoginButtons } from '@/components/auth/social-login';
 import { timeLeft } from '@/lib/anonymous/time-left';
 import type { SaveAccountOAuthError } from '@/lib/anonymous/save-account-oauth';
 import { OAuthProvider } from '@/lib/api/enums';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useMounted } from '@/lib/hooks/use-mounted';
 import type { TermsAcceptanceDocument } from '@/lib/api/types-only';
 
 export interface SaveAccountFormProps {
@@ -69,6 +71,14 @@ export function SaveAccountForm({
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [acceptedTerms, setAcceptedTerms] = useState(false);
+    const isPageReady = useMounted();
+    const formRef = useEarlyInput((textOf) => {
+        setEmail(textOf('email'));
+        setUsername(textOf('username'));
+        setPassword(textOf('password'));
+        setConfirmPassword(textOf('confirmPassword'));
+        setAcceptedTerms(textOf('terms') !== '');
+    });
     const [errors, setErrors] = useState<FieldErrors>(() => {
         if (!oauthError) return {};
         // The provider name is only shown when the callback named a known one.
@@ -239,7 +249,13 @@ export function SaveAccountForm({
                     </div>
                 </div>
             ) : (
-                <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+                <form
+                    ref={formRef}
+                    method="post"
+                    onSubmit={handleSubmit}
+                    className="mt-6 space-y-4"
+                    noValidate
+                >
                     {errors.general && (
                         <div
                             role="alert"
@@ -344,6 +360,7 @@ export function SaveAccountForm({
                         <div className="flex items-start gap-2">
                             <input
                                 id="save-account-terms"
+                                name="terms"
                                 type="checkbox"
                                 checked={acceptedTerms}
                                 onChange={(e) => {
@@ -389,7 +406,7 @@ export function SaveAccountForm({
                         type="submit"
                         fullWidth
                         loading={isPending}
-                        disabled={termsUnavailable}
+                        disabled={!isPageReady || termsUnavailable}
                         data-testid="save-account-submit"
                     >
                         {isPending ? t('submitting') : t('submit')}
