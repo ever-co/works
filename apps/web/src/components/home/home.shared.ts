@@ -3,7 +3,9 @@ import {
     HOME_COMPOSER_MIN_CHARS,
     HOME_COUNTER_MAX,
     HOME_TASK_TITLE_MAX_CHARS,
+    isHomeDecisionOverdue,
     type HomeBlock,
+    type HomeDecisions,
     type HomeGlance,
     type HomeSummaryDto,
 } from '@ever-works/contracts';
@@ -18,6 +20,7 @@ import {
 export {
     HOME_ACTIVITY_MAX,
     HOME_ALSO_BROKEN_MAX,
+    HOME_CACHE_TTL_MS,
     HOME_COMPOSER_CHIPS_MAX,
     HOME_COMPOSER_CHIP_TTL_MS,
     HOME_COMPOSER_COUNTER_FROM_CHARS,
@@ -54,6 +57,30 @@ export const GLANCE_UNAVAILABLE: HomeBlock<HomeGlance> = {
     errorKey: 'error',
     data: null,
 };
+
+/**
+ * The decisions still to answer, given the ones answered on this page.
+ *
+ * The API may serve the summary it read up to `HOME_CACHE_TTL_MS` ago, so a
+ * decision answered a second ago can still be listed. Only rows that are
+ * really in this answer are taken out of its counts: a summary read after the
+ * reply no longer lists them and is returned as it is.
+ */
+export function withoutAnsweredDecisions(
+    decisions: HomeDecisions,
+    answeredIds: ReadonlySet<string>,
+): HomeDecisions {
+    const answered = decisions.rows.filter((row) => answeredIds.has(row.id));
+    if (answered.length === 0) return decisions;
+    const overdue = answered.filter((row) => isHomeDecisionOverdue(row.waitingMs));
+    const blocking = answered.filter((row) => row.blocking);
+    return {
+        rows: decisions.rows.filter((row) => !answeredIds.has(row.id)),
+        total: Math.max(0, decisions.total - answered.length),
+        overdueCount: Math.max(0, decisions.overdueCount - overdue.length),
+        blockingCount: Math.max(0, decisions.blockingCount - blocking.length),
+    };
+}
 
 /** The Today counters to render for a given morning read (or its absence). */
 export function glanceForSummary(

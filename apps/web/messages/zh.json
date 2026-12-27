@@ -15498,6 +15498,9 @@
                 "waitingDays": "已等 {count} 天",
                 "blocking": "正在阻塞工作",
                 "open": "打开",
+                "answering": "正在发送答案…",
+                "answerGroup": "您对以下事项的答案：{title}",
+                "answerFailed": "您的答案未发送。请重试，或打开该决策。",
                 "emptyTitle": "目前没有需要您处理的事项。",
                 "emptyBody": "智能体无法自行决定的事项都会向您提出。"
             },

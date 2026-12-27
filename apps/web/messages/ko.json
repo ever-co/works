@@ -15498,6 +15498,9 @@
                 "waitingDays": "{count}일 대기",
                 "blocking": "일이 막혀 있음",
                 "open": "열기",
+                "answering": "답변을 보내는 중…",
+                "answerGroup": "다음에 대한 답변: {title}",
+                "answerFailed": "답변을 보내지 못했습니다. 다시 시도하거나 결정을 열어 보세요.",
                 "emptyTitle": "지금 조치가 필요한 항목이 없습니다.",
                 "emptyBody": "에이전트가 스스로 결정할 수 없는 일이 있으면 알려 드립니다."
             },

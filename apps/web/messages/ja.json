@@ -15498,6 +15498,9 @@
                 "waitingDays": "{count}日待ち",
                 "blocking": "作業をブロック中",
                 "open": "開く",
+                "answering": "回答を送信中…",
+                "answerGroup": "「{title}」への回答",
+                "answerFailed": "回答を送信できませんでした。もう一度試すか、判断の内容を開いてください。",
                 "emptyTitle": "現在、対応が必要なものはありません。",
                 "emptyBody": "自分で判断できないことがあれば、エージェントがお知らせします。"
             },

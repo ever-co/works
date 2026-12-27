@@ -15498,6 +15498,9 @@
                 "waitingDays": "menunggu {count}h",
                 "blocking": "menghambat pekerjaan",
                 "open": "Buka",
+                "answering": "Mengirim jawaban…",
+                "answerGroup": "Jawaban Anda untuk: {title}",
+                "answerFailed": "Jawaban Anda tidak terkirim. Coba lagi, atau buka keputusannya.",
                 "emptyTitle": "Saat ini tidak ada yang perlu tindakan Anda.",
                 "emptyBody": "Agen Anda akan menyampaikan apa pun yang tidak bisa mereka putuskan sendiri."
             },

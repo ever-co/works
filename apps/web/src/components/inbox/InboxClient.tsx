@@ -251,7 +251,9 @@ export function InboxClient({
     const handleReplied = useCallback(
         (outcome: InboxReplyOutcome) => {
             setRows((prev) => prev.map((row) => (row.id === outcome.item.id ? outcome.item : row)));
-            toast.success(t(INBOX_ROUTED_MESSAGE_KEY[outcome.routed] ?? INBOX_ROUTED_MESSAGE_KEY.none));
+            toast.success(
+                t(INBOX_ROUTED_MESSAGE_KEY[outcome.routed] ?? INBOX_ROUTED_MESSAGE_KEY.none),
+            );
             router.refresh();
         },
         [router, t],

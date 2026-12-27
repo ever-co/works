@@ -15498,6 +15498,9 @@
                 "waitingDays": "czeka {count} d",
                 "blocking": "blokuje pracę",
                 "open": "Otwórz",
+                "answering": "Wysyłanie odpowiedzi…",
+                "answerGroup": "Twoja odpowiedź na: {title}",
+                "answerFailed": "Twoja odpowiedź nie została wysłana. Spróbuj ponownie lub otwórz decyzję.",
                 "emptyTitle": "Nic teraz na Ciebie nie czeka.",
                 "emptyBody": "Twoi agenci zgłoszą Ci wszystko, o czym nie mogą zdecydować sami."
             },
