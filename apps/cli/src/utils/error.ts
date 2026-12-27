@@ -20,7 +20,7 @@ export function handleCliError(error: any) {
 
     if (status === 401) {
         console.log(chalk.yellow('\n⚠ Authentication failed. Please login again.'));
-        console.log(chalk.gray('Run: ever-works auth login'));
+        console.log(chalk.gray('Run: works auth login'));
     } else if (status === 404) {
         if (message?.toLowerCase().includes('work')) {
             console.log(chalk.yellow('\n⚠ Work not found. Please check your input and try again.'));

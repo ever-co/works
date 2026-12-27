@@ -31,7 +31,7 @@ graph LR
 ## Generate Content
 
 ```bash
-ever-works work generate
+works work generate
 ```
 
 The most complex CLI command. It guides the user through a multi-step configuration wizard, validates provider setup, and starts the generation pipeline.
@@ -51,7 +51,7 @@ sequenceDiagram
     participant CLI
     participant API
 
-    User->>CLI: ever-works work generate
+    User->>CLI: works work generate
     CLI->>CLI: requireAuth() reads the stored credentials
     CLI->>API: getWorks({ limit: 50 })
     CLI->>User: Select Work
@@ -160,7 +160,7 @@ Before sending to the API, plugin config values are sanitized:
 ## Regenerate Markdown
 
 ```bash
-ever-works work regenerate-markdown
+works work regenerate-markdown
 ```
 
 Regenerates the README.md file in the data repository without re-running the full generation pipeline. Useful for updating presentation while preserving existing data.
@@ -194,7 +194,7 @@ When the status is not `error`, the CLI suggests:
 ## Update Website
 
 ```bash
-ever-works work update-website
+works work update-website
 ```
 
 Syncs content from the data repository to the website repository. This prepares the website for deployment without triggering a deploy.
@@ -229,7 +229,7 @@ When the status is not `error`, the CLI suggests:
 ## Deploy Website
 
 ```bash
-ever-works work deploy
+works work deploy
 ```
 
 Deploys the website to the configured deployment provider (e.g. Vercel). Handles provider selection, team scoping, and deployment status polling.
@@ -325,7 +325,7 @@ All four commands share these patterns:
 await requireAuth();
 ```
 
-Every command requires stored credentials. Without them it prints `Not authenticated. Please run "ever-works auth login" first.` and exits with code `1`.
+Every command requires stored credentials. Without them it prints `Not authenticated. Please run "works auth login" first.` and exits with code `1`.
 
 ### Work Selection
 
@@ -359,17 +359,17 @@ A typical workflow using all four commands:
 
 ```bash
 # 1. Generate work content
-ever-works work generate
+works work generate
 # Select Work, configure providers, set prompt, confirm
 
 # 2. (Optional) Regenerate markdown if data format changes
-ever-works work regenerate-markdown
+works work regenerate-markdown
 
 # 3. Sync to website repository
-ever-works work update-website
+works work update-website
 
 # 4. Deploy to production
-ever-works work deploy
+works work deploy
 # Select team (if applicable), confirm, wait for READY
 ```
 

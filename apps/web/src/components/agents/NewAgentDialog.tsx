@@ -21,6 +21,7 @@ import { addTeamMemberAction } from '@/app/actions/dashboard/teams';
 // Agent creation.
 import { listAstTemplates, type AstTemplateEntry } from '@/lib/api/agent-templates';
 import { AGENT_SCOPE_KEY } from './agent-card.shared';
+import { FreeSeatsHint, NoFreeSeatsNotice } from './PlanSeatsNote';
 // Security: shared sanitizer used to strip control characters from
 // untrusted URL-derived input (mirrors use-start-from-prompt.tsx).
 import { sanitizeName } from '@/lib/utils/sanitize';
@@ -94,7 +95,11 @@ export interface NewAgentDialogProps {
     teams?: ScopeParentOption[];
     /** Existing Agents (Reports-to select candidates). */
     agentOptions?: ScopeParentOption[];
+    /** Seats left on the plan. Nothing is said about seats when there is no number. */
+    freeSeats?: number | null;
 }
+
+const FREE_SEATS_HINT_ID = 'agent-create-free-seats';
 
 /** The scope and the parent's name stand out in the line above the name field. */
 const emphasized = (chunks: ReactNode) => (
@@ -111,6 +116,7 @@ export function NewAgentDialog({
     activeOrgId,
     teams = [],
     agentOptions = [],
+    freeSeats = null,
 }: NewAgentDialogProps) {
     const t = useTranslations('dashboard.agentsPage.newDialog');
     const tCreate = useTranslations('dashboard.agentsPage.createAgent');
@@ -236,6 +242,8 @@ export function NewAgentDialog({
 
     const parentName = parentOptions.find((option) => option.id === parentId)?.label ?? '';
 
+    const hasFreeSeats = freeSeats !== null && freeSeats > 0;
+
     const canAdvance =
         scope === 'tenant' || (!!parentId && parentOptions.some((o) => o.id === parentId));
 
@@ -315,6 +323,8 @@ export function NewAgentDialog({
                     {t('title')}
                 </h1>
             </div>
+
+            {freeSeats === 0 && <NoFreeSeatsNotice />}
 
             {step === 'template' && (
                 <section>
@@ -502,8 +512,12 @@ export function NewAgentDialog({
                         placeholder={t('namePlaceholder')}
                         className="w-full rounded-md border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark px-3 h-9 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20"
                         maxLength={120}
+                        aria-describedby={hasFreeSeats ? FREE_SEATS_HINT_ID : undefined}
                         autoFocus
                     />
+                    {hasFreeSeats && (
+                        <FreeSeatsHint id={FREE_SEATS_HINT_ID} freeSeats={freeSeats} />
+                    )}
                     <input
                         type="text"
                         value={title}

@@ -395,6 +395,8 @@ export interface Work {
     deployProvider?: string;
     readmeConfig?: MarkdownReadmeConfig;
     generateStatus?: GenerateStatus;
+    /** The start (`QuickCreateWorkRequest.correlationId`) that made this Work. */
+    lastDeployCorrelationId?: string | null;
     /** Historical terminal outcomes; never rewritten by current-health reconciliation. */
     lastRun?: WorkLastRunDto;
     /** Derived current activity and deployment availability projection. */
@@ -972,7 +974,9 @@ export const workAPI = {
 
     // Get work items
     getItems: async (id: string) => {
-        return serverFetch<APIResponse<{ items: ItemData[] }>>(`/works/${id}/items`);
+        return serverFetch<APIResponse<{ items: ItemData[]; unavailable?: boolean }>>(
+            `/works/${id}/items`,
+        );
     },
 
     // Get work config
@@ -987,7 +991,9 @@ export const workAPI = {
 
     // Get work categories and tags
     getCategoriesTags: async (id: string) => {
-        return serverFetch<APIResponse<WorkCategoriesTags>>(`/works/${id}/categories-tags`);
+        return serverFetch<APIResponse<WorkCategoriesTags & { unavailable?: boolean }>>(
+            `/works/${id}/categories-tags`,
+        );
     },
 
     // Get work generation history
