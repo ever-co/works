@@ -47,6 +47,9 @@ vi.mock('./MissionTeamPanel', () => ({
     MissionTeamPanel: () => <div data-testid="mission-team-stub" />,
 }));
 
+vi.mock('./MissionSpendHistory', () => ({
+    MissionSpendHistory: () => <div data-testid="mission-spend-stub" />,
+}));
 vi.mock('./MissionLiveRunsPanel', () => ({
     MissionLiveRunsPanel: () => <div data-testid="mission-live-runs-stub" />,
 }));
