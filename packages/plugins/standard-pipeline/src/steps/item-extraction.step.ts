@@ -3,7 +3,7 @@ import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import type { StepExecutionContext, WebPageData, MutableItemData, FacadeOptions } from '@ever-works/plugin';
 import type { MutableGenerationContext, StandardPipelineMetrics } from '../context/index.js';
 import { BasePipelineStep } from '../base-pipeline-step.js';
-import { slugifyText } from '../utils/text.utils.js';
+import { itemSlug } from '../utils/text.utils.js';
 import { getErrorStack } from '../utils/error.utils.js';
 import { appendCustomPrompt } from '../utils/prompt.utils.js';
 import { PROMPT_KEYS } from '../prompt-keys.js';
@@ -297,7 +297,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 									extractedItem
 								) as MutableItemData;
 
-								validatedItem.slug = slugifyText(validatedItem.name);
+								validatedItem.slug = itemSlug(validatedItem.name);
 								validatedItems.push(validatedItem);
 							} catch {
 								// Skip invalid items silently
@@ -354,7 +354,7 @@ export class ItemExtractionStep extends BasePipelineStep {
 									extractedItem
 								) as MutableItemData;
 
-								validatedItem.slug = slugifyText(validatedItem.name);
+								validatedItem.slug = itemSlug(validatedItem.name);
 								validatedItems.push(validatedItem);
 							} catch {
 								// Skip invalid items silently

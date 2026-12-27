@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { MutableItemData, StepExecutionContext, FacadeOptions, IPromptFacade } from '@ever-works/plugin';
 import type { StandardPipelineMetrics } from '../../context/index.js';
 import { filterNewItemsManually } from '@ever-works/plugin';
-import { slugifyText } from '../../utils/text.utils.js';
+import { itemSlug } from '../../utils/text.utils.js';
 import { getErrorMessage, getErrorStack } from '../../utils/error.utils.js';
 import { extractedItemsSchema } from '../../schemas/item-extraction.schemas.js';
 import { MAX_CLUSTER_SIZE, chunkArray, groupSimilarItems, findRelevantExistingItems } from './clustering.js';
@@ -92,7 +92,7 @@ export class NewItemsExtractor {
 				(item) =>
 					({
 						...item,
-						slug: slugifyText(item.name),
+						slug: itemSlug(item.name),
 						category: '',
 						tags: [],
 						featured: item.featured ?? undefined
@@ -182,7 +182,7 @@ export class NewItemsExtractor {
 				(item) =>
 					({
 						...item,
-						slug: slugifyText(item.name),
+						slug: itemSlug(item.name),
 						category: '',
 						tags: [],
 						featured: item.featured ?? undefined

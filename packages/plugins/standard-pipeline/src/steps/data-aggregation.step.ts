@@ -8,10 +8,23 @@ import type {
 import { deduplicateByField, filterNewItemsManually } from '@ever-works/plugin';
 import type { MutableGenerationContext, StandardPipelineMetrics } from '../context/index.js';
 import { extractKeywordsFromPrompt } from '@ever-works/plugin/keywords';
+import { entryNameKey } from '@ever-works/plugin/names';
 import { z } from 'zod';
 import { BasePipelineStep } from '../base-pipeline-step.js';
 import { sanitizeErrorForUser } from '../utils/error.utils.js';
 import { NewItemsExtractor, AiDeduplicator } from './data-aggregation/index.js';
+
+/**
+ * One item for each name. The slug is not enough to tell two items apart: "Отчёт 2026" and "План 2026" both give
+ * `-2026`, "C" and "C#" both give `c`.
+ */
+function lastItemOfEachName(items: MutableItemData[]): MutableItemData[] {
+	const itemsByName = new Map<string, MutableItemData>();
+	for (const item of items) {
+		itemsByName.set(entryNameKey(item.name), item);
+	}
+	return [...itemsByName.values()];
+}
 
 export class DataAggregationStep extends BasePipelineStep {
 	readonly name = 'Deduplication and Data Aggregation';
@@ -84,7 +97,7 @@ export class DataAggregationStep extends BasePipelineStep {
 		const newItemsExtractor = new NewItemsExtractor(execContext);
 		const aiDeduplicator = new AiDeduplicator(execContext);
 
-		let deduplicated = deduplicateByField(deduplicateByField(newItems, 'slug'), 'source_url');
+		let deduplicated = deduplicateByField(lastItemOfEachName(newItems), 'source_url');
 		logger.log(`[${workSlug}] Field-based dedup: ${newItems.length} → ${deduplicated.length}`);
 
 		if (existingItems.length > 0 && deduplicated.length > 0) {
