@@ -9,6 +9,7 @@ jest.mock('../generators/data-generator/data-repository', () => {
 
 import { CommunityPrProcessorService } from './community-pr-processor.service';
 import { DataRepository } from '../generators/data-generator/data-repository';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { GenerateStatusType } from '../entities/types';
 import { WorkHistoryActivityType } from '@ever-works/contracts/api';
 import type { CommunityPrState } from '../entities/types';
@@ -1451,6 +1452,75 @@ describe('CommunityPrProcessorService', () => {
         });
     });
 
+    describe("processSinglePr — the Work's turn on the shared copy of its data repository", () => {
+        function makeServiceWithOneItem() {
+            const work = makeWork();
+            dataRepoCreateMock.mockResolvedValue(makeDataRepoMock());
+            const made = makeService({
+                aiFacade: {
+                    askJson: jest.fn().mockResolvedValue({
+                        result: {
+                            items: [
+                                {
+                                    name: 'X',
+                                    description: 'd',
+                                    source_url: 'https://x',
+                                    category: 'AI',
+                                    tags: [],
+                                },
+                            ],
+                        },
+                    }),
+                },
+            });
+            made.gitFacade.listPullRequests.mockResolvedValue([makePr({ number: 17 })]);
+            made.gitFacade.getPullRequestFiles.mockResolvedValue([
+                { filename: 'a.yml', status: 'added', patch: '+ added' },
+            ]);
+            return { ...made, work };
+        }
+
+        it('waits for the save before it, before it pulls the copy', async () => {
+            const { service, gitFacade, work } = makeServiceWithOneItem();
+            let endSave: () => void = () => undefined;
+            const saveMayEnd = new Promise<void>((resolve) => {
+                endSave = resolve;
+            });
+            const save = inTurnOnSharedCheckout(dataCheckoutOf(work), () => saveMayEnd);
+
+            const processed = service.processWork(work as any);
+            for (let tick = 0; tick < 50; tick += 1) {
+                await Promise.resolve();
+            }
+            const pulledDuringSave = gitFacade.cloneOrPull.mock.calls.length;
+            endSave();
+            await save;
+
+            expect(await processed).toBe(1);
+            expect(pulledDuringSave).toBe(0);
+        });
+
+        it('lets another save have its turn while the AI reads the pull request, then pulls again', async () => {
+            const { service, gitFacade, aiFacade, work } = makeServiceWithOneItem();
+            const answer = await aiFacade.askJson();
+            const steps: string[] = [];
+            gitFacade.cloneOrPull.mockImplementation(async () => {
+                steps.push('pull');
+                return '/tmp/repo';
+            });
+            aiFacade.askJson.mockImplementation(async () => {
+                await inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+                    steps.push('another save');
+                });
+                return answer;
+            });
+
+            expect(await service.processWork(work as any)).toBe(1);
+
+            expect(steps).toEqual(['pull', 'another save', 'pull']);
+        });
+    });
+
     describe('processSinglePr — commit + push + history + comment + close', () => {
         it('passes the right args to gitFacade.add / commit / push', async () => {
             const pr = makePr({ number: 17 });
@@ -1939,11 +2009,9 @@ describe('CommunityPrProcessorService', () => {
 
             await service.processWork(makeImportedWork() as any);
 
-            expect(gitFacade.cloneOrPull).toHaveBeenCalledTimes(1);
-            expect(gitFacade.cloneOrPull.mock.calls[0][0]).toEqual({
-                owner: 'acme',
-                repo: 'recipes',
-            });
+            const pulled = gitFacade.cloneOrPull.mock.calls.map(([repository]) => repository);
+            const dataRepository = { owner: 'acme', repo: 'recipes' };
+            expect(pulled).toEqual([dataRepository, dataRepository]);
         });
 
         it('does not take a number stored from the other repository for one of its own', async () => {

@@ -15,6 +15,7 @@ import { DataRepository } from '../generators/data-generator/data-repository';
 import { GenerateStatusType } from '../entities/types';
 import { WorkHistoryActivityType, type WorkHistoryChangeEntry } from '@ever-works/contracts/api';
 import { buildWorkChangelog } from '../utils/work-changelog.utils';
+import { dataCheckoutOf, inTurnOnSharedCheckout } from '../utils/shared-checkout.utils';
 import { assertNotRepositoryWork, isRepositoryWork } from '../works/repository-work-guard';
 import { assertNotAppWork, isAppWork } from '../works/app-work-guard';
 import { recordedContentRepositoryId } from '../works/content-repository-ownership';
@@ -187,6 +188,8 @@ const extractedItemSchema = z.object({
         )
         .max(256), // sanity ceiling — the per-PR cap below is the real limit
 });
+
+type ExtractedItem = z.infer<typeof extractedItemSchema>['items'][number];
 
 export interface CommunityPrProcessingResult {
     processed: number;
@@ -556,8 +559,6 @@ export class CommunityPrProcessorService {
 
         const mainRepoOwner = work.getRepoOwner('work');
         const mainRepo = work.getMainRepo();
-        const dataRepoOwner = work.getRepoOwner('data');
-        const dataRepo = work.getDataRepo();
 
         // Get PR file changes
         const files = await this.gitFacade.getPullRequestFiles(
@@ -582,14 +583,15 @@ export class CommunityPrProcessorService {
             return { outcome: 'ignored', itemsAdded: 0 };
         }
 
-        // Clone/pull data repo
-        const dest = await this.gitFacade.cloneOrPull(
-            { owner: dataRepoOwner, repo: dataRepo },
-            gitOptions,
-        );
-
-        const data = await DataRepository.create(dest);
-        const categories = await data.getCategories().catch((): Category[] => []);
+        // The categories are read in the Work's turn on the shared copy of its data repository, and
+        // the items written in another turn: the AI answers in between, which can take minutes,
+        // without holding up the Work's other saves.
+        const categories = await inTurnOnSharedCheckout(dataCheckoutOf(work), async () => {
+            const data = await DataRepository.create(
+                await this.pullDataRepository(work, gitOptions),
+            );
+            return data.getCategories().catch((): Category[] => []);
+        });
         const categoryNames = categories.map((c) => c.name).join(', ');
 
         // Extract items via AI
@@ -626,7 +628,82 @@ export class CommunityPrProcessorService {
             );
         }
 
-        // Write items to data repo
+        const addedEntries = await inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.addItems(work, pr, itemsToConsider, gitOptions),
+        );
+        if (addedEntries.length === 0) {
+            return { outcome: 'ignored', itemsAdded: 0 };
+        }
+
+        try {
+            await this.recordCommunityPrHistory({
+                workId: work.id,
+                userId: work.userId,
+                prNumber: pr.number,
+                entries: addedEntries,
+                triggeredBy,
+            });
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `Community PR #${pr.number} for work ${work.id} was applied but history recording failed: ${message}`,
+            );
+        }
+
+        // Comment on PR
+        const itemNames = addedEntries.map((entry) => `- ${entry.name}`).join('\n');
+        try {
+            await this.gitFacade.createPullRequestComment(
+                mainRepoOwner,
+                mainRepo,
+                pr.number,
+                `Thank you for your contribution! The following items have been added to the work:\n\n${itemNames}\n\nThe data repository has been updated automatically.`,
+                gitOptions,
+            );
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            this.logger.warn(
+                `Community PR #${pr.number} for work ${work.id} was applied but commenting failed: ${message}`,
+            );
+        }
+
+        // Optionally close the PR
+        if (autoClose) {
+            try {
+                await this.gitFacade.closePullRequest(
+                    mainRepoOwner,
+                    mainRepo,
+                    pr.number,
+                    gitOptions,
+                );
+            } catch (error) {
+                const message = error instanceof Error ? error.message : String(error);
+                this.logger.warn(
+                    `Community PR #${pr.number} for work ${work.id} was applied but auto-close failed: ${message}`,
+                );
+            }
+        }
+
+        return { outcome: 'applied', itemsAdded: addedEntries.length };
+    }
+
+    /** The folder of the shared copy of the Work's data repository, brought up to date. */
+    private pullDataRepository(work: Work, gitOptions: GitFacadeOptions): Promise<string> {
+        return this.gitFacade.cloneOrPull(
+            { owner: work.getRepoOwner('data'), repo: work.getDataRepo() },
+            gitOptions,
+        );
+    }
+
+    /** Writes the items of a pull request the Work does not have yet, then commits and pushes them. */
+    private async addItems(
+        work: Work,
+        pr: GitPullRequest,
+        itemsToConsider: ExtractedItem[],
+        gitOptions: GitFacadeOptions,
+    ): Promise<WorkHistoryChangeEntry[]> {
+        const dest = await this.pullDataRepository(work, gitOptions);
+        const data = await DataRepository.create(dest);
         const addedEntries: WorkHistoryChangeEntry[] = [];
         const seenSlugs = new Set<string>();
         // Without a readable list, a slug that is in use is still found by `itemExists` below.
@@ -684,7 +761,7 @@ export class CommunityPrProcessorService {
         }
 
         if (addedEntries.length === 0) {
-            return { outcome: 'ignored', itemsAdded: 0 };
+            return addedEntries;
         }
 
         // Commit and push
@@ -695,57 +772,7 @@ export class CommunityPrProcessorService {
             `Add ${addedEntries.length} item(s) from community PR #${pr.number}`,
         );
         await this.gitFacade.push({ dir: dest }, gitOptions);
-
-        try {
-            await this.recordCommunityPrHistory({
-                workId: work.id,
-                userId: work.userId,
-                prNumber: pr.number,
-                entries: addedEntries,
-                triggeredBy,
-            });
-        } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            this.logger.warn(
-                `Community PR #${pr.number} for work ${work.id} was applied but history recording failed: ${message}`,
-            );
-        }
-
-        // Comment on PR
-        const itemNames = addedEntries.map((entry) => `- ${entry.name}`).join('\n');
-        try {
-            await this.gitFacade.createPullRequestComment(
-                mainRepoOwner,
-                mainRepo,
-                pr.number,
-                `Thank you for your contribution! The following items have been added to the work:\n\n${itemNames}\n\nThe data repository has been updated automatically.`,
-                gitOptions,
-            );
-        } catch (error) {
-            const message = error instanceof Error ? error.message : String(error);
-            this.logger.warn(
-                `Community PR #${pr.number} for work ${work.id} was applied but commenting failed: ${message}`,
-            );
-        }
-
-        // Optionally close the PR
-        if (autoClose) {
-            try {
-                await this.gitFacade.closePullRequest(
-                    mainRepoOwner,
-                    mainRepo,
-                    pr.number,
-                    gitOptions,
-                );
-            } catch (error) {
-                const message = error instanceof Error ? error.message : String(error);
-                this.logger.warn(
-                    `Community PR #${pr.number} for work ${work.id} was applied but auto-close failed: ${message}`,
-                );
-            }
-        }
-
-        return { outcome: 'applied', itemsAdded: addedEntries.length };
+        return addedEntries;
     }
 
     private buildExtractionPrompt(vars: {

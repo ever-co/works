@@ -216,6 +216,23 @@ type WebsiteSettingsChange = {
     aiChat?: DirectoryChatConfig;
 };
 
+/** What a sync brings from its source into the data repository a Work has. */
+type ImportedDataUpdate = {
+    items: ItemData[];
+    categories: Identifiable[];
+    tags: Identifiable[];
+    collections?: Identifiable[];
+    config?: Record<string, any>;
+    worksConfig?: ResolvedWorksConfig | null;
+    /** The source's `site.yml` rebuilt for the Work (a content kind only; `readImportedDataRepositoryContent`). */
+    siteContent?: SiteContent | null;
+};
+
+type ImportedDataUpdateOptions = {
+    updateWithPullRequest: boolean;
+    commitMessage?: string;
+};
+
 /** The change was already in the data repository: there is nothing to commit. */
 class NothingToCommitError extends Error {}
 
@@ -2450,20 +2467,21 @@ export class DataGeneratorService {
     async updateWithImportedData(
         work: Work,
         user: User,
-        importedData: {
-            items: ItemData[];
-            categories: Identifiable[];
-            tags: Identifiable[];
-            collections?: Identifiable[];
-            config?: Record<string, any>;
-            worksConfig?: ResolvedWorksConfig | null;
-            /** The source's `site.yml` rebuilt for the Work (a content kind only; `readImportedDataRepositoryContent`). */
-            siteContent?: SiteContent | null;
-        },
-        options: {
-            updateWithPullRequest: boolean;
-            commitMessage?: string;
-        } = { updateWithPullRequest: true },
+        importedData: ImportedDataUpdate,
+        options: ImportedDataUpdateOptions = { updateWithPullRequest: true },
+    ): Promise<InitializeResult> {
+        // The sync switches the branch of the shared copy and writes in it: it waits for the Work's
+        // other calls on that copy, and they wait for it.
+        return inTurnOnSharedCheckout(dataCheckoutOf(work), () =>
+            this.updateInSharedCheckout(work, user, importedData, options),
+        );
+    }
+
+    private async updateInSharedCheckout(
+        work: Work,
+        user: User,
+        importedData: ImportedDataUpdate,
+        options: ImportedDataUpdateOptions,
     ): Promise<InitializeResult> {
         const committer = work.resolveCommitter(user);
         const repoName = work.getDataRepo();

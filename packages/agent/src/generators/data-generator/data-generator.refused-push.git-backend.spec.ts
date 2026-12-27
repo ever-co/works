@@ -109,12 +109,18 @@ function delay(ms: number): Promise<void> {
                     await resetBranchTo(...args);
                     hooks.afterReset?.();
                 },
+                createPullRequest: async ({ title, body }: { title: string; body: string }) => ({
+                    title,
+                    body,
+                    number: 7,
+                    url: 'https://git.example.com/acme/field-notes-data/pull/7',
+                }),
             });
             return new DataGeneratorService(
                 facade,
                 {} as never,
-                {} as never,
-                {} as never,
+                { updateWork: jest.fn(), updateLastPullRequest: jest.fn() } as never,
+                { writeToDataRepository: jest.fn() } as never,
                 {} as never,
             );
         }
@@ -181,6 +187,45 @@ function delay(ms: number): Promise<void> {
             expect(steps).toEqual(['categories committed', 'tags committed']);
             expect(published('tags.yml')).toContain('Coasts');
             expect(published('categories.yml')).toContain('Maps');
+        });
+
+        it('syncs a Work with its source on a branch of its own only once a save of categories is pushed', async () => {
+            const categoriesAdded = gate();
+            const syncEnded = gate();
+            const categoriesService = makeService({
+                beforeCommit: async () => {
+                    categoriesAdded.open();
+                    // A sync that does not wait has the time to run to its end here.
+                    await Promise.race([syncEnded.passed, delay(3000)]);
+                },
+            });
+
+            const categories = categoriesService.saveCategories(
+                work as never,
+                user as never,
+                [{ id: 'maps', name: 'Maps' }] as never,
+            );
+            await categoriesAdded.passed;
+            const synced = makeService().updateWithImportedData(work as never, user as never, {
+                items: [{ name: 'Dune', slug: 'dune', description: 'A coast', tags: [] }] as never,
+                categories: [],
+                tags: [],
+            });
+            void synced.then(syncEnded.open, syncEnded.open);
+            const [, result] = await Promise.all([categories, synced]);
+
+            expect(result).toMatchObject({ success: true, prUpdate: { number: 7 } });
+            const syncBranch = remotes.branches(DATA).find((branch) => branch.startsWith('sync-'));
+            expect(published('categories.yml')).toContain('Maps');
+            expect(
+                runGit(['ls-tree', '-r', '--name-only', 'main'], remotes.dir(DATA)),
+            ).not.toContain('dune');
+            expect(
+                runGit(['show', `${syncBranch}:data/dune/dune.yml`], remotes.dir(DATA)),
+            ).toContain('name: Dune');
+            expect(
+                runGit(['show', '--name-only', '--format=', `${syncBranch}`], remotes.dir(DATA)),
+            ).not.toContain('categories.yml');
         });
 
         it('leaves what another writer has not committed out of a save of tags', async () => {
