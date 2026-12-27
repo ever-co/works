@@ -152,6 +152,8 @@ import {
  *   POST   /api/tasks/:id/blocks               add blocker
  *   DELETE /api/tasks/:id/blocks/:blockId      remove
  *   POST   /api/tasks/:id/relations            add related/duplicates/follow-up
+ *   DELETE /api/tasks/:id/relations/:id        remove
+ *   GET    /api/tasks/:id/links                blockers and relations, both directions
  *   GET    /api/tasks/:id/watchers             does the caller watch it, and how many people do
  *   POST   /api/tasks/:id/watch                the caller starts watching
  *   DELETE /api/tasks/:id/watch                the caller stops watching
@@ -1534,6 +1536,19 @@ export class TasksController {
         );
     }
 
+    @Get(':id/links')
+    @ApiOperation({
+        summary:
+            'The Tasks this one is blocked by, blocks, or is related to, in both directions. For everyone who may read the Task; a linked Task the caller may not open is left out.',
+    })
+    @HttpCode(HttpStatus.OK)
+    async listLinks(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+    ) {
+        return this.service.listLinks(auth.userId, id, this.scopeContext.getScope());
+    }
+
     @Post(':id/blocks')
     @ApiOperation({ summary: 'Add a blocker.' })
     @HttpCode(HttpStatus.CREATED)
@@ -1628,6 +1643,22 @@ export class TasksController {
             id,
             body.relatedTaskId,
             body.kind,
+            this.scopeContext.getScope(),
+        );
+    }
+
+    @Delete(':id/relations/:relationId')
+    @ApiOperation({ summary: 'Remove a related/duplicates/follow-up edge.' })
+    @HttpCode(HttpStatus.OK)
+    async removeRelation(
+        @CurrentUser() auth: AuthenticatedUser,
+        @Param('id', ParseUUIDPipe) id: string,
+        @Param('relationId', ParseUUIDPipe) relationId: string,
+    ) {
+        return this.service.removeRelation(
+            auth.userId,
+            id,
+            relationId,
             this.scopeContext.getScope(),
         );
     }
