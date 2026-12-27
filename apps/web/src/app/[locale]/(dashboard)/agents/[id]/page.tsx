@@ -1,14 +1,15 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Bot, CalendarClock, Clock, HeartPulse, Monitor, Moon, TriangleAlert } from 'lucide-react';
-import { agentsAPI, type Agent } from '@/lib/api/agents';
+import { agentsAPI } from '@/lib/api/agents';
 import { isAgentIdleBehavior } from '@/lib/api/agents.shared';
 import { AgentAttachmentsPanel } from '@/components/agents/AgentAttachmentsPanel';
 import { AgentGuardrailsCard } from '@/components/agents/AgentGuardrailsCard';
+import { AgentIdentityCard } from '@/components/agents/AgentIdentityCard';
+import { AgentLifecycleBadge } from '@/components/agents/AgentLifecycleBadge';
 import { AgentSessionsBlock } from '@/components/agents/AgentSessionsBlock';
 import {
     AGENT_SCOPE_KEY,
-    AGENT_STATUS_KEY,
     agentLastRunStatusKey,
     hasHeartbeatCadence,
 } from '@/components/agents/agent-card.shared';
@@ -24,16 +25,11 @@ import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
  * default landing surface for `/agents/[id]`. Surfaces an overview
  * hero (avatar + status), quick stat tiles (heartbeat, idle
  * behavior, last / next run), capabilities, and attachments.
+ *
+ * The hero is the identity card: what the Agent is doing and, when it
+ * is stopped, why. Where that read fails (a shared Agent is readable,
+ * its card is the owner's) the plain hero stands in for it.
  */
-
-const STATUS_TONE: Record<Agent['status'], string> = {
-    draft: 'bg-text-muted/10 text-text-muted',
-    active: 'bg-success/10 text-success',
-    paused: 'bg-warning/10 text-warning',
-    running: 'bg-info/10 text-info',
-    error: 'bg-danger/10 text-danger',
-    archived: 'bg-text-muted/10 text-text-muted',
-};
 
 function initialsOf(name: string): string {
     return (
@@ -77,7 +73,10 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     // Server-fetch the attachment edges so the client panel can hydrate
     // with the existing list. Defensive `.catch` so a missing migration
     // on a stale env doesn't 500 the whole page.
-    const attachments = await agentsAPI.listAttachments(id).catch(() => []);
+    const [attachments, identity] = await Promise.all([
+        agentsAPI.listAttachments(id).catch(() => []),
+        agentsAPI.getIdentity(id).catch(() => null),
+    ]);
 
     const t = await getTranslations('dashboard.agentsPage.overview');
     const tCard = await getTranslations('dashboard.agentsPage.card');
@@ -112,75 +111,87 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
         idleBehaviorLabel = tIdleBehavior(agent.idleBehavior);
     }
 
+    const avatar = (
+        <div className="shrink-0 w-14 h-14 rounded-xl bg-concept-agents/10 border border-concept-agents/20 flex items-center justify-center">
+            {agent.avatarMode === 'initials' ? (
+                <span className="text-base font-semibold text-concept-agents">
+                    {initialsOf(agent.name)}
+                </span>
+            ) : (
+                <Bot className="w-6 h-6 text-concept-agents" />
+            )}
+        </div>
+    );
+    const facts = (
+        <>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+                <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 text-text-secondary dark:text-text-secondary-dark">
+                    {t('scope', { scope: tCard(AGENT_SCOPE_KEY[agent.scope]) })}
+                </span>
+                <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono text-text-secondary dark:text-text-secondary-dark">
+                    {agent.modelId ?? t('defaultModel')}
+                </span>
+                <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono text-text-muted dark:text-text-muted-dark">
+                    {agent.slug}
+                </span>
+            </div>
+            {showWatchComputer ? (
+                <div
+                    className="mt-4 flex flex-wrap items-center gap-2"
+                    data-testid="agent-hero-actions"
+                >
+                    <Button
+                        size="sm"
+                        variant="secondary"
+                        href={ROUTES.DASHBOARD_AGENT_COMPUTER(agent.id)}
+                    >
+                        <Monitor className="me-1.5 h-3.5 w-3.5" aria-hidden />
+                        {tComputer('heroAction')}
+                    </Button>
+                </div>
+            ) : null}
+        </>
+    );
+    const messageTarget = { id: agent.id, name: agent.name, status: agent.status };
+
     return (
         <div className="p-6 space-y-4 max-w-screen-2xl mx-auto">
             {/* Overview hero */}
-            <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5">
-                <div className="flex items-start gap-4">
-                    <div className="shrink-0 w-14 h-14 rounded-xl bg-concept-agents/10 border border-concept-agents/20 flex items-center justify-center">
-                        {agent.avatarMode === 'initials' ? (
-                            <span className="text-base font-semibold text-concept-agents">
-                                {initialsOf(agent.name)}
-                            </span>
-                        ) : (
-                            <Bot className="w-6 h-6 text-concept-agents" />
-                        )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                            <h2
-                                dir="auto"
-                                className="text-lg font-semibold text-text dark:text-text-dark truncate"
-                            >
-                                {agent.name}
-                            </h2>
-                            <span
-                                className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${STATUS_TONE[agent.status]}`}
-                            >
-                                <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                                {tCard(AGENT_STATUS_KEY[agent.status])}
-                            </span>
-                            {/* Opens a Conversation with this Agent in the docked panel, in place. */}
-                            <MessageAgentButton
-                                agent={{ id: agent.id, name: agent.name, status: agent.status }}
-                                className="ms-auto"
-                            />
-                        </div>
-                        <p
-                            dir="auto"
-                            className="mt-0.5 text-sm text-text-muted dark:text-text-muted-dark truncate"
-                        >
-                            {agent.title ?? t('noTitle')}
-                        </p>
-                        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-                            <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 text-text-secondary dark:text-text-secondary-dark">
-                                {t('scope', { scope: tCard(AGENT_SCOPE_KEY[agent.scope]) })}
-                            </span>
-                            <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono text-text-secondary dark:text-text-secondary-dark">
-                                {agent.modelId ?? t('defaultModel')}
-                            </span>
-                            <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono text-text-muted dark:text-text-muted-dark">
-                                {agent.slug}
-                            </span>
-                        </div>
-                        {showWatchComputer ? (
-                            <div
-                                className="mt-4 flex flex-wrap items-center gap-2"
-                                data-testid="agent-hero-actions"
-                            >
-                                <Button
-                                    size="sm"
-                                    variant="secondary"
-                                    href={ROUTES.DASHBOARD_AGENT_COMPUTER(agent.id)}
+            {identity ? (
+                <AgentIdentityCard
+                    initial={identity}
+                    avatar={avatar}
+                    actions={<MessageAgentButton agent={messageTarget} />}
+                >
+                    {facts}
+                </AgentIdentityCard>
+            ) : (
+                <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5">
+                    <div className="flex items-start gap-4">
+                        {avatar}
+                        <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h2
+                                    dir="auto"
+                                    className="text-lg font-semibold text-text dark:text-text-dark truncate"
                                 >
-                                    <Monitor className="me-1.5 h-3.5 w-3.5" aria-hidden />
-                                    {tComputer('heroAction')}
-                                </Button>
+                                    {agent.name}
+                                </h2>
+                                <AgentLifecycleBadge status={agent.status} />
+                                {/* Opens a Conversation with this Agent in the docked panel, in place. */}
+                                <MessageAgentButton agent={messageTarget} className="ms-auto" />
                             </div>
-                        ) : null}
+                            <p
+                                dir="auto"
+                                className="mt-0.5 text-sm text-text-muted dark:text-text-muted-dark truncate"
+                            >
+                                {agent.title ?? t('noTitle')}
+                            </p>
+                            {facts}
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            )}
 
             {/* Quick stats */}
             <div className="grid grid-cols-2 @lg/main:grid-cols-4 gap-3">
