@@ -182,7 +182,7 @@ Current entries. The first two rows (struck through) are `image-size`, reached v
 `apps/docs > @docusaurus/core > @docusaurus/mdx-loader`, and are kept for the record only — they
 are no longer ignored; the next two are `extract-zip`, reached via `packages/plugins/opencode`;
 then `http-cache-semantics` and `braces`; then the 21 `tar` 7 advisories of 2026-12-01/07 (struck through, no longer
-ignored); the last row is `unzipper`, reached only via `exceljs`, from `apps/web` and `packages/agent` (see below):
+ignored); the last row is `unzipper` (struck through, no longer ignored), reached via `exceljs` from `apps/web` and `packages/agent`:
 
 | GHSA                      | Issue                                                                     | Why it's ignored                                                                                                             |
 | ------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -193,7 +193,7 @@ ignored); the last row is `unzipper`, reached only via `exceljs`, from `apps/web
 | `GHSA-ch52-4w7c-c8xp`     | `http-cache-semantics` `max-stale` cross-user cache disclosure            | No fix exists (`<=4.2.0`, `patched_versions` `<0.0.0`); no shared cache serves one user's response to another — see below    |
 | `GHSA-vfj7-8cjw-p6xm`     | `braces` stack exhaustion on deeply nested patterns                       | No fix exists (`<=3.0.3`, `patched_versions` `<0.0.0`); every pattern is ours or the docs build's — see below                |
 | ~~21 `tar` GHSAs~~        | `tar` 7 extraction: symlinks, PAX framing, CPU and memory exhaustion      | **Removed 2026-12-23** (packages are unpacked with `tar` 8 now), see below                                                   |
-| `GHSA-2756-j7rr-9464`     | `unzipper` `Extract` writes outside its target (string-prefix path check) | `exceljs` (newest) needs `unzipper` 0.10; 0.12 breaks the web build; `Extract` never runs — see below                        |
+| ~~`GHSA-2756-j7rr-9464`~~ | `unzipper` `Extract` writes outside its target (string-prefix path check) | **Removed 2026-12-27** (`exceljs` runs on `unzipper` 0.12.5 now), see below                                                  |
 
 **Removed 2026-10-09:** `GHSA-w3rx-r6r6-pgpr` and `GHSA-5p2g-fcmc-qvqq` (`image-size`) came out of `ignoreGhsas` — `image-size` 2.0.3 fixed both and the lockfile now resolves 2.0.4, inside `@docusaurus/mdx-loader`'s `^2.0.2`.
 
@@ -299,29 +299,20 @@ with our own `tar` 8. Two overrides move the copies nobody calls any more: `paco
 
 **Re-check trigger:** drop `pacote>tar` and the `node-gyp` override when `pacote` releases a version on `tar` 8.
 
-**On `GHSA-2756-j7rr-9464` (`unzipper`, added 2026-12-08).** Published 2026-12-07, high. `unzipper`'s `Extract`
-accepts an entry when its resolved path starts with the target directory as a string, so an entry
-`../dest-evil/x` extracted to `/tmp/dest` lands in `/tmp/dest-evil`. Every `unzipper` up to 0.12.4 is affected, and
-0.12.5 fixes it. It reaches the production graph only through `exceljs` 4.4.0 `> unzipper` 0.10.14, from
-`apps/web` and `packages/agent`.
+**Removed 2026-12-27: `GHSA-2756-j7rr-9464` (`unzipper`).** `exceljs` 4.4.0 is the newest release and asks for `unzipper`
+`^0.10.11`; the fix is in 0.12.5, a breaking 0.x line. The override `exceljs>unzipper` takes it. `exceljs` calls only
+`unzip.Parse({ forceStream: true })`, in its streaming reader, and that reads the same files on 0.12.5.
 
-1. **No fix that `exceljs` can take.** `exceljs` 4.4.0 is the newest release and depends on `unzipper` `^0.10.11`;
-   0.12 is outside that range (a breaking 0.x line). Forcing it with `"unzipper@<0.12.4": ">=0.12.5 <0.13.0"`
-   (#3615, 2026-12-08, reverted the same day) broke the web production build. `unzipper` 0.12's `lib/Open/index.js`
-   requires `@aws-sdk/client-s3` (for `Open.s3_v3`), and webpack cannot resolve it in the knowledge-base XLSX viewer
-   bundle (`KbXlsxViewer` > `load-exceljs-workbook.ts` > `exceljs` > `unzipper`), and the build stops with
-   `Module not found: Can't resolve '@aws-sdk/client-s3'`. The `exceljs` streaming reader itself reads the same files
-   on 0.10.14 and 0.12.5. Taking 0.12 means aliasing that module away in every bundler that sees `exceljs` (Next,
-   Trigger.dev's esbuild): a follow-up, not an override.
-2. **The flawed code never runs.** The flaw is in `lib/extract.js` only. `exceljs` loads `unzipper` in one file,
-   `lib/stream/xlsx/workbook-reader.js`, and calls only `unzip.Parse({ forceStream: true })`: it reads each entry as a
-   stream and writes the worksheets it holds back to temporary files that `tmp.file()` names, never to a path from
-   the archive. No Ever Works code imports `unzipper` or uses the `exceljs` streaming reader: the web knowledge-base
-   viewer and the agent load workbooks from a buffer (`workbook.xlsx.load`), which reads the zip with JSZip.
+Forcing 0.12 alone broke the web production build (#3615, reverted the same day): `unzipper` 0.12 requires
+`@aws-sdk/client-s3` inside `Open.s3_v3`, which nothing here calls, and a bundler that cannot find that SDK stops. So each
+bundler that sees `exceljs` leaves the module out, and **a new one has to do the same**:
 
-**Re-check trigger:** drop this entry when `exceljs` releases a version on `unzipper` 0.12.5 or later (then bump it),
-or if anything starts calling `unzipper`'s `Extract`, directly or through a dependency. Review at the next dependency
-sweep and no later than **2027-02-28**.
+- Next: `serverExternalPackages: ['exceljs']` in `apps/web/next.config.ts`. The browser bundle takes the prebuilt file of
+  `exceljs`, which has no `unzipper` in it.
+- Trigger.dev: `build.external` in `packages/tasks/trigger.config.ts`.
+- The internal CLI's esbuild: `external` in `apps/internal-cli/build.js`.
+
+**Re-check trigger:** drop the override and the three entries when `exceljs` releases a version that needs neither.
 
 Ignores are a bigger hammer than overrides: they silence the advisory
 everywhere in the workspace, including a future path where the package

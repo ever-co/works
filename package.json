@@ -73,8 +73,7 @@
 				"GHSA-jmr9-qjv8-65gv",
 				"GHSA-7pqw-9j4j-h8q3",
 				"GHSA-ch52-4w7c-c8xp",
-				"GHSA-vfj7-8cjw-p6xm",
-				"GHSA-2756-j7rr-9464"
+				"GHSA-vfj7-8cjw-p6xm"
 			]
 		},
 		"overrides": {
@@ -144,6 +143,7 @@
 			"markdown-it@<14.3.3": ">=14.3.3 <15.0.0",
 			"trigger.dev>tar": ">=8.1.12 <9.0.0",
 			"giget@1>tar": ">=8.1.12 <9.0.0",
+			"exceljs>unzipper": ">=0.12.5 <0.13.0",
 			"pacote>tar": ">=8.1.12 <9.0.0",
 			"app-builder-lib>tar": ">=8.1.12 <9.0.0",
 			"@electron/rebuild>node-gyp": ">=13.2.0 <14.0.0",

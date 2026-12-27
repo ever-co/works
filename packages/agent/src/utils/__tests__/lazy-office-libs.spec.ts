@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { Readable } from 'node:stream';
 import { loadExcelJs, loadMammoth, loadPdfParse } from '../lazy-office-libs';
 
 /**
@@ -19,6 +20,29 @@ describe('lazy-office-libs', () => {
         workbook.addWorksheet('Items').addRow(['a', 'b']);
         const buffer = await workbook.xlsx.writeBuffer();
         expect(buffer.byteLength).toBeGreaterThan(0);
+    });
+
+    // The only part of exceljs that runs on `unzipper`, which the root `exceljs>unzipper` override moves to a newer line.
+    it('reads a workbook with the exceljs streaming reader', async () => {
+        const { Workbook, stream } = await loadExcelJs();
+        const workbook = new Workbook();
+        workbook.addWorksheet('Items').addRows([
+            ['first', 1],
+            ['second', 2],
+        ]);
+        const written = Buffer.from(await workbook.xlsx.writeBuffer());
+
+        const names: unknown[] = [];
+        for await (const worksheet of new stream.xlsx.WorkbookReader(
+            Readable.from([written]),
+            {},
+        )) {
+            for await (const row of worksheet) {
+                names.push(row.getCell(1).value);
+            }
+        }
+
+        expect(names).toEqual(['first', 'second']);
     });
 
     it('loads mammoth on demand and exposes convertToHtml', async () => {
