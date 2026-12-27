@@ -38,6 +38,7 @@ import type {
     KbDocumentStatus,
 } from '@ever-works/contracts';
 import { KbDocumentContextMenu } from './KbDocumentContextMenu';
+import { filterInherited, KbInheritedGroup, useInheritedDocuments } from './KbInheritedGroup';
 import { KbSourceBadge } from './KbSourceBadge';
 
 /**
@@ -196,6 +197,19 @@ export function KbTreePanel({
     );
 
     const grouped = useMemo(() => groupByClass(documents), [documents]);
+    const inherited = useInheritedDocuments(workId, `${refreshKey ?? 0}-${createdCount}`);
+    const inheritedRows = useMemo(
+        () =>
+            filterInherited(inherited.documents, {
+                classes: classFilter,
+                sources: sourceFilter,
+                search: debouncedSearch,
+                ownPaths: new Set(documents.map((doc) => doc.path)),
+            }),
+        [inherited.documents, classFilter, sourceFilter, debouncedSearch, documents],
+    );
+    // "No documents match" beside a matching document of the Organization would be wrong.
+    const onlyInheritedMatches = filtersActive && inheritedRows.length > 0;
     // Memory upgrades M8 — how many documents are waiting for review.
     // Derived from the list this panel already fetched (the KB list is
     // unfiltered, so `proposed` docs are in it) — zero extra requests.
@@ -325,24 +339,35 @@ export function KbTreePanel({
 
             <div className="flex-1 overflow-y-auto p-2">
                 {tab === 'kb' ? (
-                    <KbTab
-                        workId={workId}
-                        loading={loading}
-                        failed={loadFailed}
-                        grouped={grouped}
-                        emptyLabel={filtersActive ? t('facets.noMatches') : t('panes.tree.empty')}
-                        currentDocPath={currentDocPath ?? null}
-                        activeClass={activeClass}
-                        onDocumentRenamed={onDocumentRenamed}
-                        labels={{
-                            list: t('title'),
-                            failed: tUi('listLoadFailed'),
-                            empty: t('panes.tree.empty'),
-                            classLabel: (cls: KbDocumentClass) => t(`classes.${cls}`),
-                            statusLabel: (status: KbDocumentStatus) => t(`status.${status}`),
-                            lockedLabel: t('lock.full'),
-                        }}
-                    />
+                    <>
+                        <KbTab
+                            workId={workId}
+                            loading={loading}
+                            failed={loadFailed}
+                            grouped={grouped}
+                            emptyLabel={
+                                filtersActive ? t('facets.noMatches') : t('panes.tree.empty')
+                            }
+                            hideEmpty={onlyInheritedMatches}
+                            currentDocPath={currentDocPath ?? null}
+                            activeClass={activeClass}
+                            onDocumentRenamed={onDocumentRenamed}
+                            labels={{
+                                list: t('title'),
+                                failed: tUi('listLoadFailed'),
+                                empty: t('panes.tree.empty'),
+                                classLabel: (cls: KbDocumentClass) => t(`classes.${cls}`),
+                                statusLabel: (status: KbDocumentStatus) => t(`status.${status}`),
+                                lockedLabel: t('lock.full'),
+                            }}
+                        />
+                        <KbInheritedGroup
+                            workId={workId}
+                            documents={inheritedRows}
+                            failed={inherited.failed}
+                            currentDocPath={currentDocPath ?? null}
+                        />
+                    </>
                 ) : tab === 'originals' ? (
                     <KbOriginalsPanel workId={workId} refreshToken={refreshKey} />
                 ) : (
@@ -364,6 +389,8 @@ interface KbTabProps {
      * invites them to widen the filter.
      */
     emptyLabel: string;
+    /** The tree shows something else below, so an empty list says nothing. */
+    hideEmpty: boolean;
     currentDocPath: string | null;
     activeClass: KbDocumentClass | null;
     /** A document of the tree was renamed (moved to `next.path`). */
@@ -384,6 +411,7 @@ function KbTab({
     failed,
     grouped,
     emptyLabel,
+    hideEmpty,
     currentDocPath,
     activeClass,
     onDocumentRenamed,
@@ -410,6 +438,7 @@ function KbTab({
         );
     }
     if (grouped.size === 0) {
+        if (hideEmpty) return null;
         return (
             <p
                 data-testid="kb-workbench-tree-empty"
