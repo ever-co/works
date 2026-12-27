@@ -9,6 +9,7 @@ import {
     VectorStoreNotConfiguredError,
     type VectorStoreFacadeService,
 } from '../../facades/vector-store.facade';
+import type { WorkKnowledgeChunkCoordinateRepository } from '../../database/repositories/work-knowledge-chunk-coordinate.repository';
 import type { WorkKnowledgeChunkRepository } from '../../database/repositories/work-knowledge-chunk.repository';
 import { KnowledgeBaseEmbedService } from '../knowledge-base-embed.service';
 import type { KnowledgeBaseService } from '../knowledge-base.service';
@@ -38,6 +39,7 @@ interface StoredChunk {
 describe('KnowledgeBaseEmbedService', () => {
     let document: { body: string; createdById: string | null } | null;
     let stored: StoredChunk[];
+    let coordinate: { vectorStoreId: string; chunkCount: number } | null;
     let store: { id: string; isAvailable: jest.Mock };
     let knowledgeBase: {
         getDocumentBodyForEmbedding: jest.Mock;
@@ -53,6 +55,7 @@ describe('KnowledgeBaseEmbedService', () => {
         delete process.env.DEMO;
         document = { body: TEXT, createdById: MARIE };
         stored = [];
+        coordinate = null;
         store = { id: 'pgvector', isAvailable: jest.fn().mockResolvedValue(true) };
         knowledgeBase = {
             getDocumentBodyForEmbedding: jest.fn(async (workId: string, documentId: string) => {
@@ -61,6 +64,7 @@ describe('KnowledgeBaseEmbedService', () => {
             }),
             upsertChunks: jest.fn(async ({ chunks }: { chunks: StoredChunk[] }) => {
                 stored = chunks;
+                coordinate = { vectorStoreId: store.id, chunkCount: chunks.length };
                 return { written: chunks.length, skipped: 0 };
             }),
             deleteChunksByDocument: jest.fn(async () => {
@@ -79,6 +83,9 @@ describe('KnowledgeBaseEmbedService', () => {
             {
                 findByWorkAndDocument: async () => stored,
             } as unknown as WorkKnowledgeChunkRepository,
+            {
+                findByWorkAndDocument: async () => coordinate,
+            } as unknown as WorkKnowledgeChunkCoordinateRepository,
             vectorStores as unknown as VectorStoreFacadeService,
             aiFacade as unknown as AiFacadeService,
         );
@@ -135,6 +142,9 @@ describe('KnowledgeBaseEmbedService', () => {
         ['the text changed', () => (document!.body = TEXT.replace('2.40', '2.60'))],
         ['a section was added', () => (document!.body = `${TEXT}\n\n## Address\nMain street 1.`)],
         ['a stored chunk has no vector', () => (stored[1].embedding = null)],
+        ['the API stopped before it recorded the chunks', () => (coordinate = null)],
+        ['the record counts other chunks', () => (coordinate!.chunkCount = 1)],
+        ['the record names another vector store', () => (coordinate!.vectorStoreId = 'qdrant')],
     ])('embeds again when %s', async (_case, change) => {
         await service.embedDocument(WORK_ID, DOCUMENT_ID);
         change();

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable, Logger } from '@nestjs/common';
 import { config } from '../config';
+import { WorkKnowledgeChunkCoordinateRepository } from '../database/repositories/work-knowledge-chunk-coordinate.repository';
 import { WorkKnowledgeChunkRepository } from '../database/repositories/work-knowledge-chunk.repository';
 import { AiFacadeService, EmbeddingNotConfiguredError } from '../facades/ai.facade';
 import { NoProviderError } from '../facades/base.facade';
@@ -38,6 +39,7 @@ export class KnowledgeBaseEmbedService {
     constructor(
         private readonly knowledgeBase: KnowledgeBaseService,
         private readonly chunkRepository: WorkKnowledgeChunkRepository,
+        private readonly coordinates: WorkKnowledgeChunkCoordinateRepository,
         private readonly vectorStores: VectorStoreFacadeService,
         private readonly aiFacade: AiFacadeService,
     ) {}
@@ -86,6 +88,12 @@ export class KnowledgeBaseEmbedService {
             );
         }
         if (store.id !== BUILT_IN_VECTOR_STORE_ID) return false;
+
+        // Written after the chunks. Without it a later change of the model misses this document.
+        const coordinate = await this.coordinates.findByWorkAndDocument(workId, documentId);
+        const isRecorded =
+            coordinate?.vectorStoreId === store.id && coordinate.chunkCount === chunks.length;
+        if (!isRecorded) return false;
 
         const stored = await this.chunkRepository.findByWorkAndDocument(workId, documentId);
         if (stored.length !== chunks.length) return false;
