@@ -1964,51 +1964,10 @@ export class AccountImportService {
         const data = await DataRepository.create(dest);
         await data.ensureWorksExist();
 
-        if (hasSiteConfig(dir)) {
-            touched.push(data.getConfigFile());
-            await data.writeConfig(dir.siteConfig as any);
-        }
-        if (hasMarkdownTemplate(dir)) {
-            touched.push(...data.getMarkdownTemplateFiles());
-            await data.writeMarkdownTemplate(
-                dir.markdownTemplate?.header || '',
-                dir.markdownTemplate?.footer || '',
-            );
-        }
-
-        if (dir.categories && dir.categories.length > 0) {
-            touched.push(data.getListFile('categories'));
-            await data.writeCategories(dir.categories as any);
-        }
-        if (dir.tags && dir.tags.length > 0) {
-            touched.push(data.getListFile('tags'));
-            await data.writeTags(dir.tags as any);
-        }
-        if (dir.collections && dir.collections.length > 0) {
-            touched.push(data.getListFile('collections'));
-            await data.writeCollections(dir.collections as any);
-        }
-
-        for (const exported of dir.items ?? []) {
-            const item = exported as ItemData;
-            touched.push(data.getItemFolder(item.slug));
-            // The article goes to the yml and to <slug>.md, as the generator and
-            // a submitted item write it.
-            await data.createItemDir(item);
-            await data.writeItem(item);
-            if (item.markdown) {
-                await data.writeItemMarkdown(item, item.markdown);
-            }
-        }
-
-        for (const comparison of dir.comparisons ?? []) {
-            touched.push(data.getComparisonFolder(comparison.slug));
-            const { markdown, ...comparisonData } = comparison;
-            await data.writeComparison(comparisonData as any);
-            if (markdown) {
-                await data.writeComparisonMarkdown(comparison.slug, markdown);
-            }
-        }
+        await writeSettings(data, dir, touched);
+        await writeLists(data, dir, touched);
+        await writeItems(data, dir, touched);
+        await writeComparisons(data, dir, touched);
 
         const changes = await this.gitFacade.getStatus(dir.gitProvider, dest);
         const hasChanged = changes.some((change) => isUnderAny(change.path, touched));
@@ -2025,6 +1984,76 @@ class NothingToImportError extends Error {}
 /** Whether `file` is one of `places` or lies in one of them, all named as git names its paths. */
 function isUnderAny(file: string, places: readonly string[]): boolean {
     return places.some((place) => file === place || file.startsWith(`${place}/`));
+}
+
+async function writeSettings(
+    data: DataRepository,
+    dir: ExportedWork,
+    touched: string[],
+): Promise<void> {
+    if (hasSiteConfig(dir)) {
+        touched.push(data.getConfigFile());
+        await data.writeConfig(dir.siteConfig as any);
+    }
+    if (hasMarkdownTemplate(dir)) {
+        touched.push(...data.getMarkdownTemplateFiles());
+        await data.writeMarkdownTemplate(
+            dir.markdownTemplate?.header || '',
+            dir.markdownTemplate?.footer || '',
+        );
+    }
+}
+
+async function writeLists(
+    data: DataRepository,
+    dir: ExportedWork,
+    touched: string[],
+): Promise<void> {
+    if (dir.categories && dir.categories.length > 0) {
+        touched.push(data.getListFile('categories'));
+        await data.writeCategories(dir.categories as any);
+    }
+    if (dir.tags && dir.tags.length > 0) {
+        touched.push(data.getListFile('tags'));
+        await data.writeTags(dir.tags as any);
+    }
+    if (dir.collections && dir.collections.length > 0) {
+        touched.push(data.getListFile('collections'));
+        await data.writeCollections(dir.collections as any);
+    }
+}
+
+async function writeItems(
+    data: DataRepository,
+    dir: ExportedWork,
+    touched: string[],
+): Promise<void> {
+    for (const exported of dir.items ?? []) {
+        const item = exported as ItemData;
+        touched.push(data.getItemFolder(item.slug));
+        // The article goes to the yml and to <slug>.md, as the generator and
+        // a submitted item write it.
+        await data.createItemDir(item);
+        await data.writeItem(item);
+        if (item.markdown) {
+            await data.writeItemMarkdown(item, item.markdown);
+        }
+    }
+}
+
+async function writeComparisons(
+    data: DataRepository,
+    dir: ExportedWork,
+    touched: string[],
+): Promise<void> {
+    for (const comparison of dir.comparisons ?? []) {
+        touched.push(data.getComparisonFolder(comparison.slug));
+        const { markdown, ...comparisonData } = comparison;
+        await data.writeComparison(comparisonData as any);
+        if (markdown) {
+            await data.writeComparisonMarkdown(comparison.slug, markdown);
+        }
+    }
 }
 
 function importCommitMessage(dir: ExportedWork): string {
