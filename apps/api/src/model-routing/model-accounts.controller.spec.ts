@@ -75,11 +75,28 @@ describe('ModelAccountsController', () => {
     const orgScope = { userId: 'user-1', tenantId: 'tenant-1', organizationId: 'org-1' };
 
     it('lets a member read accounts and providers in the active organization', async () => {
-        await expect(controller.list(auth)).resolves.toEqual({ accounts: [view] });
+        membership.ensureAdmin.mockRejectedValue(new ForbiddenException());
+        await expect(controller.list(auth)).resolves.toEqual({
+            accounts: [view],
+            canManage: false,
+        });
         await expect(controller.providers(auth)).resolves.toEqual({ providers: [] });
         expect(membership.ensureMember).toHaveBeenCalledWith('org-1', 'user-1');
-        expect(membership.ensureAdmin).not.toHaveBeenCalled();
         expect(service.list).toHaveBeenCalledWith(orgScope, undefined);
+    });
+
+    it('tells an admin, and the person of a personal workspace, that they may change the accounts', async () => {
+        await expect(controller.list(auth)).resolves.toMatchObject({ canManage: true });
+
+        scope.getOrganizationId.mockReturnValue(null);
+        membership.ensureAdmin.mockClear();
+        await expect(controller.list(auth)).resolves.toMatchObject({ canManage: true });
+        expect(membership.ensureAdmin).not.toHaveBeenCalled();
+    });
+
+    it('does not report a failed permission read as "read only"', async () => {
+        membership.ensureAdmin.mockRejectedValue(new Error('database is away'));
+        await expect(controller.list(auth)).rejects.toThrow('database is away');
     });
 
     it('requires an organization admin for every change, and refuses before touching anything', async () => {

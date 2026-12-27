@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, Injectable } from '@nestjs/common';
 import type { ModelWorkspaceScope } from '@ever-works/agent/model-routing';
 import { OrganizationMembershipService } from '../organizations/organization-membership.service';
 import { ScopeContextService } from '../scope/scope-context.service';
@@ -30,5 +30,19 @@ export class ModelWorkspaceAccessService {
             }
         }
         return { userId, tenantId: tenantId ?? null, organizationId: organizationId ?? null };
+    }
+
+    /**
+     * Whether `resolve(userId, 'write')` would let this person through, so a
+     * screen can show its controls as read-only. Every change checks again.
+     */
+    async canWrite(userId: string): Promise<boolean> {
+        try {
+            await this.resolve(userId, 'write');
+            return true;
+        } catch (error) {
+            if (error instanceof HttpException) return false;
+            throw error;
+        }
     }
 }
