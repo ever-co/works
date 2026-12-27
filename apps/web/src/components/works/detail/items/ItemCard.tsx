@@ -1,6 +1,7 @@
 'use client';
 
 import { memo } from 'react';
+import { Checkbox } from '@/components/ui/checkbox';
 import { ItemData, ItemBadges } from '@/lib/api/types-only';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
@@ -17,6 +18,13 @@ interface ItemCardProps {
     viewMode: 'grid' | 'list';
     onDelete?: () => void;
     onUpdate?: (item: Partial<ItemData>) => void;
+    /** While several items are picked, the card shows a box to pick it instead of its menu. */
+    picking?: ItemPicking;
+}
+
+export interface ItemPicking {
+    isPicked: boolean;
+    onToggle: () => void;
 }
 
 /**
@@ -47,16 +55,31 @@ export const ItemCard = memo(function ItemCard({
     viewMode,
     onDelete,
     onUpdate,
+    picking,
 }: ItemCardProps) {
     const { canEdit } = useItemsContext();
 
     if (viewMode === 'list') {
         return (
-            <ItemCardList item={item} canEdit={canEdit} onDelete={onDelete} onUpdate={onUpdate} />
+            <ItemCardList
+                item={item}
+                canEdit={canEdit}
+                onDelete={onDelete}
+                onUpdate={onUpdate}
+                picking={picking}
+            />
         );
     }
 
-    return <ItemCardGrid item={item} canEdit={canEdit} onDelete={onDelete} onUpdate={onUpdate} />;
+    return (
+        <ItemCardGrid
+            item={item}
+            canEdit={canEdit}
+            onDelete={onDelete}
+            onUpdate={onUpdate}
+            picking={picking}
+        />
+    );
 });
 
 // ── List view ────────────────────────────────────────────────────
@@ -66,6 +89,28 @@ interface ItemCardViewProps {
     canEdit: boolean;
     onDelete?: () => void;
     onUpdate?: (item: Partial<ItemData>) => void;
+    picking?: ItemPicking;
+}
+
+const PICKED_CARD = 'ring-2 ring-primary dark:ring-primary-dark';
+
+/** The menu of a card, or its box while several items are picked. */
+function ItemCardControl({ item, canEdit, onDelete, onUpdate, picking }: ItemCardViewProps) {
+    const t = useTranslations('dashboard.workDetail.items.selectSeveral');
+
+    if (!canEdit || !onDelete) {
+        return null;
+    }
+    if (picking) {
+        return (
+            <Checkbox
+                checked={picking.isPicked}
+                onChange={picking.onToggle}
+                aria-label={t('selectItem', { name: item.name })}
+            />
+        );
+    }
+    return <ItemActions item={item} onDelete={onDelete} onUpdate={onUpdate} />;
 }
 
 const ItemCardList = memo(function ItemCardList({
@@ -73,6 +118,7 @@ const ItemCardList = memo(function ItemCardList({
     canEdit,
     onDelete,
     onUpdate,
+    picking,
 }: ItemCardViewProps) {
     const { workWebsite } = useItemsContext();
     const t = useTranslations('dashboard.workDetail.items');
@@ -90,6 +136,7 @@ const ItemCardList = memo(function ItemCardList({
                 isFeatured
                     ? 'border-primary/25 bg-card dark:bg-card-primary-dark/60 dark:border-primary/20 shadow-sm shadow-primary/50 dark:shadow-none'
                     : 'border-card-border dark:border-border-dark hover:border-primary/30 dark:hover:border-border-secondary-dark hover:shadow-sm',
+                picking?.isPicked && PICKED_CARD,
             )}
         >
             {/* Main content — takes remaining space, truncates */}
@@ -157,9 +204,13 @@ const ItemCardList = memo(function ItemCardList({
                         <ExternalLink className="w-3.5 h-3.5" />
                     </Link>
                 )}
-                {canEdit && onDelete && (
-                    <ItemActions item={item} onDelete={onDelete} onUpdate={onUpdate} />
-                )}
+                <ItemCardControl
+                    item={item}
+                    canEdit={canEdit}
+                    onDelete={onDelete}
+                    onUpdate={onUpdate}
+                    picking={picking}
+                />
             </div>
         </div>
     );
@@ -172,6 +223,7 @@ const ItemCardGrid = memo(function ItemCardGrid({
     canEdit,
     onDelete,
     onUpdate,
+    picking,
 }: ItemCardViewProps) {
     const { workWebsite } = useItemsContext();
     const t = useTranslations('dashboard.workDetail.items');
@@ -189,6 +241,7 @@ const ItemCardGrid = memo(function ItemCardGrid({
                 isFeatured
                     ? 'border-primary/25 dark:border-primary/20 shadow-sm shadow-primary/50 bg-card dark:bg-card-primary-dark/60 dark:shadow-none'
                     : 'border-card-border dark:border-border-dark hover:border-primary/30 dark:hover:border-border-secondary-dark hover:shadow-md hover:shadow-black/5 dark:hover:shadow-none',
+                picking?.isPicked && PICKED_CARD,
             )}
         >
             {/* Header: title + actions on same line */}
@@ -207,7 +260,13 @@ const ItemCardGrid = memo(function ItemCardGrid({
                 </div>
                 {canEdit && onDelete && (
                     <div className="shrink-0 -mt-1 -me-1">
-                        <ItemActions item={item} onDelete={onDelete} onUpdate={onUpdate} />
+                        <ItemCardControl
+                            item={item}
+                            canEdit={canEdit}
+                            onDelete={onDelete}
+                            onUpdate={onUpdate}
+                            picking={picking}
+                        />
                     </div>
                 )}
             </div>
