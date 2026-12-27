@@ -494,7 +494,7 @@ test.describe('Work account-transfer export round-trip (deep integration)', () =
     //         A's payload -> the work is RECREATED under B (worksCreated>=1,
     //         success:true) and B's own re-export now contains it — a true
     //         account-to-account migration round-trip. (b) The importer rejects
-    //         a fabricated v2 payload as an unsupported version and a missing-
+    //         a fabricated payload of an unknown version and a missing-
     //         works payload with field errors — STILL HTTP 200 structured
     //         rejections, never thrown 5xxs. (c) The whole surface is anon-locked.
     // ───────────────────────────────────────────────────────────────────────
@@ -552,9 +552,9 @@ test.describe('Work account-transfer export round-trip (deep integration)', () =
             .toContain(slug);
 
         // (b) Importer validation guards — structured rejections at HTTP 200.
-        const v2 = await (
+        const unknownVersion = await (
             await preview(request, recipient.access_token, {
-                version: 2,
+                version: 99,
                 exportedAt: new Date().toISOString(),
                 includesSecrets: false,
                 data: {
@@ -564,10 +564,10 @@ test.describe('Work account-transfer export round-trip (deep integration)', () =
                 },
             })
         ).json();
-        expect(v2.valid, 'unsupported v2 payload rejected').toBe(false);
+        expect(unknownVersion.valid, 'payload of an unknown version rejected').toBe(false);
         expect(
-            (v2.errors as string[]).some((e) => /unsupported export version/i.test(e)),
-            'v2 rejection message',
+            (unknownVersion.errors as string[]).some((e) => /unsupported export version/i.test(e)),
+            'unknown version rejection message',
         ).toBe(true);
 
         const missingWorks = await preview(request, recipient.access_token, {
