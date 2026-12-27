@@ -35,7 +35,9 @@ import {
 	normalizeItemTags,
 	PLUGIN_CAPABILITIES,
 	substituteVariables,
-	type ItemData
+	withBackground,
+	type ItemData,
+	type StepExecutionContext
 } from '@ever-works/plugin';
 import { computeWorkspaceFileChanges } from '@ever-works/plugin/code-edit';
 import * as fs from 'fs';
@@ -759,9 +761,9 @@ export class CodexPlugin
 				workspacePath,
 				promptFacade,
 				facadeOptions,
-				// Memory upgrades M3 — pre-fenced agent-memory recall block
-				// resolved once at dispatch; spliced verbatim (never re-wrapped).
-				execContext?.memoryRecall
+				// Pre-fenced Knowledge Base and agent-memory blocks, resolved
+				// once at dispatch; spliced verbatim (never re-wrapped).
+				execContext
 			);
 
 			const targetItems = ((request.config || {}).target_items as number) || DEFAULT_TARGET_ITEMS;
@@ -977,7 +979,7 @@ export class CodexPlugin
 		workspacePath: string,
 		promptFacade?: { getPrompt(key: string, defaultPrompt: string, options: FacadeOptions): Promise<string> },
 		facadeOptions?: FacadeOptions,
-		memoryRecall?: string
+		background?: Pick<StepExecutionContext, 'kbPrompt' | 'memoryRecall'>
 	): Promise<string> {
 		const promptOptions = {
 			work,
@@ -1006,16 +1008,9 @@ export class CodexPlugin
 		) as typeof DEFAULT_USER_PROMPT;
 		const userPrompt = substituteVariables(userTemplate, buildUserPromptVariables(promptOptions));
 
-		// Memory upgrades M3 — session preamble splice. The block arrives
-		// pre-fenced (`<agent_memory>…</agent_memory>`) + neutralized from
-		// the platform's shared recall helper; append AFTER template
-		// substitution so `{placeholders}` inside recalled content are
-		// never expanded, and between system + user segments so it reads
+		// The background stands between system + user segments so it reads
 		// as background context, not as the user request.
-		const segments = memoryRecall
-			? [systemPrompt, '', memoryRecall, '', userPrompt]
-			: [systemPrompt, '', userPrompt];
-		return segments.join('\n');
+		return [withBackground(systemPrompt, background), '', userPrompt].join('\n');
 	}
 
 	private async runCodexPrompt({

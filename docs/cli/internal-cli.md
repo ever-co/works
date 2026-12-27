@@ -197,7 +197,7 @@ It needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in the environment, and
 
 | Aspect             | Public CLI (`ever-works-cli`)           | Internal CLI (`@ever-works/cli`)                                     |
 | ------------------ | --------------------------------------- | -------------------------------------------------------------------- |
-| **Binary**         | `ever-works`                            | `ew` (bundled build)                                                 |
+| **Binary**         | `works`, `ever-works`                   | `ew` (bundled build)                                                 |
 | **Framework**      | Commander.js                            | nest-commander (NestJS)                                              |
 | **Data access**    | REST API via HTTP                       | Agent services and its own database, in process                      |
 | **Authentication** | Token stored by `ever-works auth login` | No sign-in: commands act as a local user built from the git settings |

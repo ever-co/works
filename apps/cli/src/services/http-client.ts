@@ -83,7 +83,7 @@ export class HttpClient {
                 if (error.response?.status === 401) {
                     console.error(
                         chalk.red(
-                            '\n✗ Authentication failed. Please login again with "ever-works auth login".',
+                            '\n✗ Authentication failed. Please login again with "works auth login".',
                         ),
                     );
                     process.exit(1);

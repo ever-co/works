@@ -16,3 +16,9 @@ export const getWorkItemsCacheKey = (workId: string, userId: string) =>
 
 export const getWorkCategoriesTagsCacheKey = (workId: string, userId: string) =>
     `${WORK_CATEGORIES_TAGS_CACHE_KEY_PREFIX}${workId}-${userId}`;
+
+/** Names the last change after which every older copy of a Work is read again. */
+export const getWorkFreshReadsCacheKey = (workId: string) => `work-fresh-reads-${workId}`;
+
+/** Names the change after which the copy under `cacheKey` was read again. */
+export const getWorkReadAgainCacheKey = (cacheKey: string) => `${cacheKey}-read-again`;

@@ -17,7 +17,11 @@ vi.mock('@/i18n/navigation', () => ({
     Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
 }));
 vi.mock('@/components/onboarding/use-turnstile', () => ({
-    useTurnstile: () => ({ getToken: mocks.getToken, ready: true }),
+    useTurnstile: () => ({
+        getToken: mocks.getToken,
+        ready: true,
+        box: { hostRef: { current: null }, asking: false },
+    }),
 }));
 
 import { DemoLoginCard } from './DemoLoginCard';

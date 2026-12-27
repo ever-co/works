@@ -11,6 +11,7 @@ jest.mock('@src/generators/website-generator/website-update.service', () => ({
     WebsiteUpdateService: class WebsiteUpdateService {},
 }));
 
+import { ConflictException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { ENTITIES } from '../../database/_entities-inventory';
 import { WorkRepository } from '../../database/repositories/work.repository';
@@ -396,12 +397,18 @@ describe('WorkGenerationService.generateItems — the seeded demo draft Work (R2
             expect(await works.countRepositoryBackedWorks(demoUser.id)).toBe(3);
         });
 
-        it('two Generates of the same draft: one repository', async () => {
+        it('two Generates of the same draft: one run, one repository', async () => {
             const { service, fetchImpl, lifecycle } = build();
             const workId = await seedDraft(lifecycle);
 
-            await Promise.all([generate(service, workId), generate(service, workId)]);
+            const results = await Promise.allSettled([
+                generate(service, workId),
+                generate(service, workId),
+            ]);
 
+            const refused = results.filter((r) => r.status === 'rejected');
+            expect(refused).toHaveLength(1);
+            expect((refused[0] as PromiseRejectedResult).reason).toBeInstanceOf(ConflictException);
             expect(fetchImpl).toHaveBeenCalledTimes(1);
             expect((await works.findById(workId))!.getDataRepo()).toBe(DEMO_REPO);
         });

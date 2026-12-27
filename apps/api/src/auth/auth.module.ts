@@ -9,6 +9,7 @@ import { ApiKeyService } from './services/api-key.service';
 import { IntegrationKeyService } from './services/integration-key.service';
 import { IntegrationForbiddenGuard } from './integration/integration-forbidden.guard';
 import { CAPTCHA_FETCH, CaptchaVerifierService } from './services/captcha-verifier.service';
+import { GuestStartLimitService } from './services/guest-start-limit.service';
 import { ZeroFrictionFunnelService } from '@ever-works/agent/services';
 import { AuthController } from './controllers/auth.controller';
 import { ApiKeysController } from './controllers/api-keys.controller';
@@ -78,6 +79,7 @@ import { RelayTokenService } from './relay-token/relay-token.service';
             useFactory: () => fetch,
         },
         CaptchaVerifierService,
+        GuestStartLimitService,
         // EW-617 G8: registered here (not imported from WorkModule) to keep
         // AuthModule free of a WorkModule dependency. The service is stateless
         // (a logger wrapper), so the duplicate instance is harmless. The

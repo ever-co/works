@@ -45,11 +45,14 @@ import {
     deleteSkillAction,
     deleteSkillFileAction,
     loadBindingTargetOptionsAction,
+    saveSkillCommandAction,
     updateSkillAction,
+    type SkillCommandRefusal,
 } from '@/app/actions/skills';
 import { useFailedAnswerText } from '@/lib/hooks/use-failed-answer-text';
 import type { FieldNumber } from '@/lib/hooks/use-number-value';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { sizeText } from '@/lib/utils/size-text';
 import { UnreadableNumber } from '@/lib/utils/unreadable-number';
 
@@ -219,8 +222,7 @@ function BodyEditor({ skill }: { skill: Skill }) {
 /**
  * Skill files feature — "Invocation Slug" section. One input with a
  * literal `/` prefix chip; saving with an empty value clears the
- * command. Per-account uniqueness conflicts surface the API's 409
- * message (it names the conflicting skill).
+ * command. The page says in its own words why a command was refused.
  */
 function InvocationSlugSection({ skill }: { skill: Skill }) {
     const t = useTranslations('dashboard.skillsPage.detail.invocation');
@@ -233,6 +235,11 @@ function InvocationSlugSection({ skill }: { skill: Skill }) {
     const normalized = value.trim().replace(/^\//, '').toLowerCase();
     const dirty = normalized !== saved;
 
+    const refusalText = (reason: SkillCommandRefusal): string => {
+        if (reason === 'invalid') return t('commandInvalid');
+        return t('commandTaken', { command: isolateLeftToRight(`/${normalized}`) });
+    };
+
     const handleSave = (e: React.FormEvent) => {
         e.preventDefault();
         if (!dirty) return;
@@ -241,10 +248,14 @@ function InvocationSlugSection({ skill }: { skill: Skill }) {
         startTransition(() => {
             void (async () => {
                 try {
-                    const updated = await updateSkillAction(skill.id, {
-                        invocationSlug: normalized === '' ? null : normalized,
-                    });
-                    const next = updated.invocationSlug ?? '';
+                    const command = normalized === '' ? null : normalized;
+                    const result = await saveSkillCommandAction(skill.id, command);
+                    if (!result.success) {
+                        setError(refusalText(result.reason));
+                        setStatus('error');
+                        return;
+                    }
+                    const next = result.invocationSlug ?? '';
                     setSaved(next);
                     setValue(next);
                     setStatus('saved');

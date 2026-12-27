@@ -29,7 +29,7 @@ import type {
 	ConnectionValidationResult,
 	PluginSettings
 } from '@ever-works/plugin';
-import { buildSuccessPipelineResult, labeledChoices, substituteVariables } from '@ever-works/plugin';
+import { buildSuccessPipelineResult, labeledChoices, substituteVariables, withBackground } from '@ever-works/plugin';
 import * as fs from 'fs/promises';
 import * as os from 'os';
 // POSIX path joins keep BASE_TEMP_DIR-derived paths stable across platforms.
@@ -615,15 +615,7 @@ export class ClaudeCodePlugin implements IPlugin, IPipelinePlugin, IFormSchemaPr
 					: DEFAULT_SYSTEM_PROMPT
 			) as typeof DEFAULT_SYSTEM_PROMPT;
 			const baseSystemPrompt = substituteVariables(sysTemplate, buildSystemPromptVariables(promptOptions));
-			// Memory upgrades M3 — session preamble splice. The block
-			// arrives pre-fenced (`<agent_memory>…</agent_memory>`) +
-			// neutralized from the platform's shared recall helper; append
-			// verbatim AFTER template substitution so `{placeholders}`
-			// inside recalled content are never expanded. Absent = nothing
-			// to splice (provider off / toggle off / older orchestrator).
-			const systemPrompt = execContext?.memoryRecall
-				? `${baseSystemPrompt}\n\n${execContext.memoryRecall}`
-				: baseSystemPrompt;
+			const systemPrompt = withBackground(baseSystemPrompt, execContext);
 
 			const userTemplate = (
 				promptFacade
