@@ -9,6 +9,7 @@ import {
     type SkillOwnerType,
     type SkillBindingTargetType,
 } from '@/lib/api/skills';
+import { ApiResponseError } from '@/lib/api/server-api';
 import { getAuthFromCookie } from '@/lib/auth';
 
 /**
@@ -93,6 +94,37 @@ export async function updateSkillAction(
     revalidatePath('/agents');
     revalidatePath(`/skills/${id}`);
     return skill;
+}
+
+export type SkillCommandRefusal = 'invalid' | 'taken';
+
+export type SaveSkillCommandResult =
+    | { success: true; invocationSlug: string | null }
+    | { success: false; reason: SkillCommandRefusal };
+
+function commandRefusalOf(error: unknown): SkillCommandRefusal | null {
+    if (!(error instanceof ApiResponseError)) return null;
+    if (error.statusCode === 400) return 'invalid';
+    if (error.statusCode === 409) return 'taken';
+    return null;
+}
+
+/**
+ * Saves only the chat command of a Skill. A refusal comes back as a value, because the text of a
+ * thrown error doesn't reach the page in a production build.
+ */
+export async function saveSkillCommandAction(
+    id: string,
+    invocationSlug: string | null,
+): Promise<SaveSkillCommandResult> {
+    try {
+        const skill = await updateSkillAction(id, { invocationSlug });
+        return { success: true, invocationSlug: skill.invocationSlug ?? null };
+    } catch (error) {
+        const reason = commandRefusalOf(error);
+        if (!reason) throw error;
+        return { success: false, reason };
+    }
 }
 
 export async function deleteSkillAction(id: string): Promise<{ deleted: true }> {
