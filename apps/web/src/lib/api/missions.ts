@@ -164,6 +164,15 @@ export interface OwnerBudgetSummary {
     blocked: boolean;
 }
 
+/** Shape of `GET /:id/spend-history`: the running calendar month (UTC) and the five before it. */
+export interface MissionSpendHistory {
+    /** Oldest first. `month` is `YYYY-MM`. */
+    months: { month: string; spendCents: number }[];
+    /** The monthly cap of today; earlier caps are not kept. */
+    capCents: number | null;
+    currency: string;
+}
+
 /** Phase 3 PR J — shape of the `POST /:id/run-now` response. */
 export interface MissionRunNowResponse {
     status:
@@ -313,6 +322,12 @@ export const missionsAPI = {
     // API doesn't 500 the page.
     async getBudget(id: string): Promise<OwnerBudgetSummary> {
         return serverFetch<OwnerBudgetSummary>(`/me/missions/${id}/budget`, {
+            method: 'GET',
+        });
+    },
+
+    async getSpendHistory(id: string): Promise<MissionSpendHistory> {
+        return serverFetch<MissionSpendHistory>(`/me/missions/${id}/spend-history`, {
             method: 'GET',
         });
     },

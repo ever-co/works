@@ -8,6 +8,7 @@ import {
     type Mission,
     type MissionActivityPage,
     type MissionOutcome,
+    type MissionSpendHistory,
     type MissionTeamView,
     type UpdateMissionInput,
 } from '@/lib/api/missions';
@@ -140,6 +141,16 @@ export async function getMissionTeamAction(missionId: string): Promise<MissionTe
     const user = await getAuthFromCookie();
     if (!user) redirect(ROUTES.AUTH_LOGIN);
     return missionsAPI.getTeam(missionId);
+}
+
+/** What this Mission spent in each of the last six calendar months. Rejects when the API does. */
+export async function getMissionSpendHistoryAction(
+    missionId: string,
+): Promise<MissionSpendHistory> {
+    // Security: verify session server-side before reading data
+    const user = await getAuthFromCookie();
+    if (!user) redirect(ROUTES.AUTH_LOGIN);
+    return missionsAPI.getSpendHistory(missionId);
 }
 
 /** Events per page of the Mission page's Activity box, which sits in the narrow rail. */
