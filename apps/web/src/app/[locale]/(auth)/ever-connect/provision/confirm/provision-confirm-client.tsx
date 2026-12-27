@@ -13,6 +13,8 @@ import { Button } from '@/components/ui/button';
 import { MarkdownField, isOverMarkdownLimit } from '@/components/markdown/MarkdownField';
 import type { ProvisionSummary } from '@/lib/api/ever-connect-provision';
 import { ROUTES } from '@/lib/constants';
+import { useEarlyInput } from '@/lib/hooks/use-early-input';
+import { useMounted } from '@/lib/hooks/use-mounted';
 import { everConnectProvisionFailureKey } from '../provision-fragment';
 
 /** The Mission description's API limit (`@MaxLength(10000)`). */
@@ -59,6 +61,14 @@ export function ProvisionConfirmClient({
     );
     const [missionTitle, setMissionTitle] = useState(display?.firstMission?.title ?? '');
     const [missionGoal, setMissionGoal] = useState(display?.firstMission?.goal ?? '');
+    const isPageReady = useMounted();
+    // Not the goal: the server's page has no field for it yet.
+    const formRef = useEarlyInput((textOf) => {
+        setName(textOf('name'));
+        setLegalName(textOf('legalName'));
+        setTemplate(textOf('template'));
+        setMissionTitle(textOf('missionTitle'));
+    });
 
     if (!summary || !display) {
         return (
@@ -157,6 +167,8 @@ export function ProvisionConfirmClient({
         >
             <ThemeToggle variant="fixed" />
             <form
+                ref={formRef}
+                method="post"
                 className="space-y-4"
                 data-testid="ever-connect-provision-confirm-form"
                 onSubmit={(event) => {
@@ -171,6 +183,7 @@ export function ProvisionConfirmClient({
                     </label>
                     <input
                         id="provision-name"
+                        name="name"
                         className={INPUT_CLASS}
                         value={name}
                         maxLength={200}
@@ -184,6 +197,7 @@ export function ProvisionConfirmClient({
                     </label>
                     <input
                         id="provision-legal-name"
+                        name="legalName"
                         className={INPUT_CLASS}
                         value={legalName}
                         maxLength={200}
@@ -199,6 +213,7 @@ export function ProvisionConfirmClient({
                             </label>
                             <select
                                 id="provision-template"
+                                name="template"
                                 className={INPUT_CLASS}
                                 value={template}
                                 onChange={(event) => setTemplate(event.target.value)}
@@ -220,6 +235,7 @@ export function ProvisionConfirmClient({
                             </label>
                             <input
                                 id="provision-mission-title"
+                                name="missionTitle"
                                 className={INPUT_CLASS}
                                 value={missionTitle}
                                 maxLength={200}
@@ -238,7 +254,11 @@ export function ProvisionConfirmClient({
                         />
                     </>
                 ) : null}
-                <Button type="submit" disabled={isSending || !name.trim()} fullWidth>
+                <Button
+                    type="submit"
+                    disabled={!isPageReady || isSending || !name.trim()}
+                    fullWidth
+                >
                     {t('create')}
                 </Button>
                 <Button
