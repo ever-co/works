@@ -19,6 +19,7 @@ const updateItems = vi.fn();
 const updateWorkTemplate = vi.fn();
 const switchWebsiteTemplate = vi.fn();
 const getWorkForStatusRefresh = vi.fn();
+const getWorkGenerationStatusAction = vi.fn();
 vi.mock('@/app/actions/dashboard/generator', () => ({
     generateItems: (...args: unknown[]) => generateItems(...args),
     updateItems: (...args: unknown[]) => updateItems(...args),
@@ -30,6 +31,9 @@ vi.mock('@/app/actions/dashboard/generator-form', () => ({
 vi.mock('@/app/actions/dashboard/works', () => ({
     updateWorkTemplate: (...args: unknown[]) => updateWorkTemplate(...args),
     getWorkForStatusRefresh: (...args: unknown[]) => getWorkForStatusRefresh(...args),
+}));
+vi.mock('@/app/actions/onboarding/generation-status', () => ({
+    getWorkGenerationStatusAction: (...args: unknown[]) => getWorkGenerationStatusAction(...args),
 }));
 vi.mock('@/app/actions/dashboard/deploy', () => ({
     switchWebsiteTemplate: (...args: unknown[]) => switchWebsiteTemplate(...args),
@@ -110,6 +114,7 @@ describe('GeneratorForm: no answer to a start', () => {
         vi.useFakeTimers();
         vi.resetAllMocks();
         getWorkForStatusRefresh.mockResolvedValue(IDLE);
+        getWorkGenerationStatusAction.mockResolvedValue({ ok: false, reason: 'error' });
         updateWorkTemplate.mockResolvedValue({ success: true });
     });
     afterEach(() => {
@@ -159,6 +164,19 @@ describe('GeneratorForm: no answer to a start', () => {
 
         expect(screen.getByText('progress')).toBeTruthy();
         expect(toast.error).not.toHaveBeenCalled();
+    });
+
+    it('asks to log in again when the session ended meanwhile', async () => {
+        generateItems.mockRejectedValueOnce(lostConnection());
+        getWorkForStatusRefresh.mockResolvedValue(null);
+        getWorkGenerationStatusAction.mockResolvedValue({ ok: false, reason: 'unauthenticated' });
+        openForm();
+        await typeAndStart();
+        await press('startGeneration');
+
+        expect(screen.getByRole('alert').textContent).toBe('unauthorizedLogin');
+        expect(generateItems).toHaveBeenCalledTimes(1);
+        expect(promptField().value).toBe(PROMPT);
     });
 
     it('starts no second generation when the first one runs', async () => {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { getWorkForStatusRefresh } from '@/app/actions/dashboard/works';
+import { getWorkGenerationStatusAction } from '@/app/actions/onboarding/generation-status';
 import { GenerateStatusType } from '@/lib/api/enums';
 import type { Work } from '@/lib/api/types-only';
 import { useAnswerOf } from '@/lib/hooks/use-answer-of';
@@ -51,6 +52,14 @@ export function useLostStart(work: Work, { onRunning, onEnded, onNoAnswer }: Los
         handler();
     };
 
+    /** Trying again never helps once the session ended, so that case has its own sentence. */
+    const textOfFailedQuestion = async (): Promise<string> => {
+        const answer = await answerOf(getWorkGenerationStatusAction(work.id));
+        const hasSessionEnded = 'reason' in answer && answer.reason === 'unauthenticated';
+        if (hasSessionEnded) return t('unauthorizedLogin');
+        return t('noAnswer');
+    };
+
     /** Asks once. True when the server answers that no generation started since the press. */
     const isMissing = async (isStopped = () => false): Promise<boolean> => {
         const current = await answerOf(getWorkForStatusRefresh(work.id), { canRepeat: true });
@@ -62,7 +71,8 @@ export function useLostStart(work: Work, { onRunning, onEnded, onNoAnswer }: Los
         }
         // The question itself failed, which says nothing about the start.
         if (current === null) {
-            onNoAnswer(t('noAnswer'));
+            const text = await textOfFailedQuestion();
+            if (!isStopped()) onNoAnswer(text);
             return false;
         }
         if (current.generateStatus?.status === GenerateStatusType.GENERATING) {
