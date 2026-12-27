@@ -223,7 +223,7 @@ test.describe('FLOW: uploads→agent attachments — first-class user_uploads sh
         // Fresh agent → empty attachment list.
         expect(await listAttachments(request, owner.access_token, agentId)).toEqual([]);
 
-        // Attach → 201 BARE edge: ids, createdAt and the name sent along (none here), no
+        // Attach → 201 BARE edge: ids, createdAt and the name of the file, no other
         // upload metadata echoed on the POST response.
         const a = await attach(request, owner.access_token, agentId, up.id);
         expect(a.status, `attach body=${JSON.stringify(a.body)}`).toBe(201);
@@ -231,7 +231,7 @@ test.describe('FLOW: uploads→agent attachments — first-class user_uploads sh
         expect(a.body.agentId).toBe(agentId);
         expect(a.body.uploadId).toBe(up.id);
         expect(String(a.body.createdAt)).toMatch(ISO_RE);
-        expect(a.body.filename, 'no name was sent along').toBeNull();
+        expect(a.body.filename, 'no name was sent along').toBe('spec-notes.md');
         expect(Object.keys(a.body).sort()).toEqual([
             'agentId',
             'createdAt',
