@@ -166,9 +166,10 @@ patch: `cheerio-select` calls its `_compileToken`, which 7 does not export.
 
 The patch belongs to one version, so the override names `4.1.2` exactly: raise the two together. An install without the
 patch file stops. `turbo prune` copies it for the images, and the API image, which installs from the whole lockfile,
-copies `patches/` itself. Version 4 is an ES module only. Node 26 loads it through `require`, Jest does not, so
-`apps/api/jest.config.js` compiles it and the packages below it. Drop the override and the patch when `cheerio-select` and
-`renderkid` release versions that take `domutils` 4.
+copies `patches/` itself. Version 4 is an ES module only. Node 26 loads it through `require`, Jest does not. No Jest suite
+needs it today: the mailer tries to load it for its mail preview, which we do not use, and goes on without it. The first
+suite that does need it has to add it to the packages `apps/api/jest.config.js` compiles, next to `kysely`. Drop the
+override and the patch when `cheerio-select` and `renderkid` release versions that take `domutils` 4.
 
 ### When there is no patched version at all
 
