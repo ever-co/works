@@ -96,6 +96,7 @@ describe('TasksController — Task board routes', () => {
                 includeTemplates: false,
                 includeHidden: false,
                 includeCancelled: false,
+                waitingOnYou: false,
                 // Record visibility (EW-P1-3): the board defaults to the Mine tab.
                 view: 'mine',
             });
@@ -107,6 +108,14 @@ describe('TasksController — Task board routes', () => {
             await controller.board(auth, { view: 'everything' });
             expect(service.getBoard.mock.calls[0][1].view).toBe('organization');
             expect(service.getBoard.mock.calls[1][1].view).toBe('mine');
+        });
+
+        it('narrows to what waits for the caller only on an exact waitingOnYou=true', async () => {
+            const { controller, service } = make();
+            await controller.board(auth, { waitingOnYou: 'true' });
+            await controller.board(auth, { waitingOnYou: 'yes' });
+            const asked = service.getBoard.mock.calls.map((call) => call[1].waitingOnYou);
+            expect(asked).toEqual([true, false]);
         });
 
         it('passes layout=focus through and falls back to status for anything else', async () => {
