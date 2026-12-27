@@ -89,6 +89,11 @@ describe('WORK_KIND_CAPABILITIES', () => {
 		expect(withSitePath.toSorted()).toEqual(['blog', 'knowledge-base', 'website']);
 	});
 
+	it('gives a price to the products of a store only', () => {
+		const withPrice = WORK_KINDS.filter((kind) => WORK_KIND_CAPABILITIES[kind].items.hasPrice);
+		expect(withPrice).toEqual(['store']);
+	});
+
 	it('only references metric ids that have a definition', () => {
 		for (const kind of WORK_KINDS) {
 			for (const metricId of WORK_KIND_CAPABILITIES[kind].metrics) {

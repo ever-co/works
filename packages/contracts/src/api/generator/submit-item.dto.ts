@@ -30,6 +30,8 @@ export interface SubmitItemDto {
 	slug?: string;
 	/** Write over the item that already has this slug. Off by default: the new item gets the next free slug. */
 	replace_existing?: boolean;
+	/** The price of a product as it is shown, for example `$24.00`, in a store only. */
+	price?: string | null;
 	/** Brand name */
 	brand?: string;
 	/** Brand logo URL */

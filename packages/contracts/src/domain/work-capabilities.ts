@@ -22,11 +22,13 @@ export interface WorkCapabilities {
 	 * "articles", a store's are "products".
 	 * `sitePath` is set when each item is a page of the Work's own site: the
 	 * path it is published under. Such an item needs no outside link.
+	 * `hasPrice` is set when each item is a product with a price.
 	 */
 	readonly items: {
 		readonly enabled: boolean;
 		readonly labelKey: 'items' | 'posts' | 'pages' | 'articles' | 'products';
 		readonly sitePath?: '/blog' | '/pages';
+		readonly hasPrice?: true;
 	};
 	/** Categories / tags / collections CRUD and their tiles. */
 	readonly taxonomy: boolean;
@@ -173,7 +175,7 @@ export const WORK_KIND_CAPABILITIES: Record<WorkKind, WorkCapabilities> = {
 	// links checked. Comparisons and community submissions are directory
 	// affordances a shop does not need.
 	store: {
-		items: { enabled: true, labelKey: 'products' },
+		items: { enabled: true, labelKey: 'products', hasPrice: true },
 		taxonomy: true,
 		comparisons: false,
 		communityPr: false,
