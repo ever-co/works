@@ -66,6 +66,8 @@ export default defineConfig({
             // installed as a real package (below) like the plugins' own deps.
             'pacote',
             'tar',
+            // Required by `unzipper` (below `exceljs`) inside its S3 reader only, which no task calls.
+            '@aws-sdk/client-s3',
         ],
         extensions: [
             // Enable TypeScript decorator metadata for TypeORM
