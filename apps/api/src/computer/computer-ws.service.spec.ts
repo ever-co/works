@@ -77,6 +77,14 @@ describe('ComputerWsService (integration)', () => {
         );
     const tick = (ms = 100) => new Promise((resolve) => setTimeout(resolve, ms));
 
+    /** Stops after the limit too, so the assertion that follows fails and Jest can still exit. */
+    const waitUntil = async (isDone: () => boolean) => {
+        const deadline = Date.now() + 10_000;
+        while (!isDone() && Date.now() < deadline) {
+            await tick(5);
+        }
+    };
+
     it('refuses an upgrade that carries a query string', async () => {
         const token = attach.mint({ userId: 'u1', sessionId: SESSION, role: 'viewer' }).token;
         await expect(connect(`/ws/computer/${SESSION}?token=${token}`)).rejects.toBeTruthy();
@@ -202,19 +210,32 @@ describe('ComputerWsService (integration)', () => {
     it('ends a view after the grace once its last viewer leaves, and not while someone is back', async () => {
         const view = '9a000000-0000-4000-8000-000000000004';
         const token = () => attach.mint({ userId: 'u1', sessionId: view, role: 'viewer' }).token;
+        const viewerCount = () => relay.getStatus(view).viewerCount;
+        const expectViewers = async (count: number) => {
+            await waitUntil(() => viewerCount() === count);
+            expect(viewerCount()).toBe(count);
+        };
+        const graceMs = (lastViewerGraceMs: number) =>
+            sessions.limits.mockReturnValue({ lastViewerGraceMs });
+        const hasEnded = () => sessions.closeById.mock.calls.some(([ended]) => ended === view);
 
+        // Long enough for the second viewer to come back on a busy machine.
+        graceMs(1_000);
         const first = await connect(`/ws/computer/${view}`);
         first.send(JSON.stringify({ kind: 'auth', token: token() }));
-        await tick();
+        await expectViewers(1);
         first.close();
-        await tick(50);
+        await expectViewers(0);
+        const graceStarted = Date.now();
         const second = await connect(`/ws/computer/${view}`);
         second.send(JSON.stringify({ kind: 'auth', token: token() }));
-        await tick(250);
-        expect(sessions.closeById).not.toHaveBeenCalledWith(view, 'no-viewer');
+        await expectViewers(1);
+        await tick(graceStarted + 1_200 - Date.now());
+        expect(hasEnded()).toBe(false);
 
+        graceMs(50);
         second.close();
-        await tick(300);
+        await waitUntil(hasEnded);
         expect(sessions.closeById).toHaveBeenCalledWith(view, 'no-viewer');
     });
 
