@@ -4226,7 +4226,14 @@
                 "inheriting": "Nessuna sostituzione impostata: si usano i tuoi guardrail globali del Work Agent."
             },
             "liveRuns": {
-                "empty": "Nessuna esecuzione in corso."
+                "empty": "Nessuna esecuzione in corso.",
+                "loading": "Caricamento…",
+                "tryAgain": "Riprova",
+                "idea": "Idea",
+                "needsAnswer": "In attesa di risposta",
+                "unavailable": "Impossibile caricare le esecuzioni di questa Missione.",
+                "ownOnly": "Qui compaiono solo le tue esecuzioni.",
+                "more": "{count, plural, one {# altra esecuzione} other {# altre esecuzioni}}"
             },
             "ideas": {
                 "empty": "Questa Missione non ha ancora generato Idee."

@@ -4226,7 +4226,14 @@
                 "inheriting": "Chưa đặt ghi đè nào: đang dùng rào chắn Work Agent chung của bạn."
             },
             "liveRuns": {
-                "empty": "Không có lượt chạy nào đang diễn ra."
+                "empty": "Không có lượt chạy nào đang diễn ra.",
+                "loading": "Đang tải…",
+                "tryAgain": "Thử lại",
+                "idea": "Ý tưởng",
+                "needsAnswer": "Đang chờ phản hồi",
+                "unavailable": "Không thể tải các lượt chạy của Sứ mệnh này.",
+                "ownOnly": "Ở đây chỉ liệt kê các lượt chạy của bạn.",
+                "more": "{count, plural, other {# lượt chạy khác}}"
             },
             "ideas": {
                 "empty": "Sứ mệnh này chưa tạo Ý tưởng nào."

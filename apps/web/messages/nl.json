@@ -4226,7 +4226,14 @@
                 "inheriting": "Geen overschrijvingen ingesteld: je globale vangrails voor Work-agenten worden gebruikt."
             },
             "liveRuns": {
-                "empty": "Geen actieve runs."
+                "empty": "Geen actieve runs.",
+                "loading": "Laden…",
+                "tryAgain": "Opnieuw proberen",
+                "idea": "Idee",
+                "needsAnswer": "Wacht op invoer",
+                "unavailable": "De runs van deze Missie konden niet worden geladen.",
+                "ownOnly": "Hier staan alleen je eigen runs.",
+                "more": "{count, plural, one {Nog # run} other {Nog # runs}}"
             },
             "ideas": {
                 "empty": "Deze Missie heeft nog geen Ideeën gegenereerd."

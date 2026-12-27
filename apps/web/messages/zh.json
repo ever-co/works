@@ -4226,7 +4226,14 @@
                 "inheriting": "未设置覆盖，正在使用您的全局 Work 智能体护栏。"
             },
             "liveRuns": {
-                "empty": "没有进行中的运行。"
+                "empty": "没有进行中的运行。",
+                "loading": "加载中…",
+                "tryAgain": "重试",
+                "idea": "想法",
+                "needsAnswer": "等待输入",
+                "unavailable": "无法加载此使命的运行。",
+                "ownOnly": "此处仅列出您自己的运行。",
+                "more": "{count, plural, other {还有 # 个运行}}"
             },
             "ideas": {
                 "empty": "此使命尚未生成任何想法。"

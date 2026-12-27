@@ -4226,7 +4226,14 @@
                 "inheriting": "Tidak ada penggantian: menggunakan pagar pengaman agen Work global Anda."
             },
             "liveRuns": {
-                "empty": "Tidak ada eksekusi aktif."
+                "empty": "Tidak ada eksekusi aktif.",
+                "loading": "Memuat…",
+                "tryAgain": "Coba lagi",
+                "idea": "Ide",
+                "needsAnswer": "Menunggu masukan",
+                "unavailable": "Eksekusi Misi ini tidak dapat dimuat.",
+                "ownOnly": "Di sini hanya tercantum eksekusi Anda sendiri.",
+                "more": "{count, plural, other {# eksekusi lainnya}}"
             },
             "ideas": {
                 "empty": "Belum ada Ide yang dihasilkan oleh Misi ini."

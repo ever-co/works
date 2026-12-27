@@ -4257,7 +4257,14 @@
                 "inheriting": "No hay anulaciones: se usan tus salvaguardas globales del Agente Work."
             },
             "liveRuns": {
-                "empty": "No hay ejecuciones en curso."
+                "empty": "No hay ejecuciones en curso.",
+                "loading": "Cargando…",
+                "tryAgain": "Intentar de nuevo",
+                "idea": "Idea",
+                "needsAnswer": "Esperando respuesta",
+                "unavailable": "No se pudieron cargar las ejecuciones de esta Misión.",
+                "ownOnly": "Aquí solo aparecen tus propias ejecuciones.",
+                "more": "{count, plural, one {# ejecución más} other {# ejecuciones más}}"
             },
             "ideas": {
                 "empty": "Esta Misión todavía no ha generado Ideas."

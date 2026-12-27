@@ -4257,7 +4257,14 @@
                 "inheriting": "Keine Überschreibungen festgelegt: Es gelten Ihre globalen Guardrails für den Work-Agenten."
             },
             "liveRuns": {
-                "empty": "Keine laufenden Ausführungen."
+                "empty": "Keine laufenden Ausführungen.",
+                "loading": "Wird geladen…",
+                "tryAgain": "Erneut versuchen",
+                "idea": "Idee",
+                "needsAnswer": "Wartet auf Eingabe",
+                "unavailable": "Die Ausführungen dieser Mission konnten nicht geladen werden.",
+                "ownOnly": "Hier stehen nur Ihre eigenen Ausführungen.",
+                "more": "{count, plural, one {# weitere Ausführung} other {# weitere Ausführungen}}"
             },
             "ideas": {
                 "empty": "Diese Mission hat noch keine Ideen erzeugt."
