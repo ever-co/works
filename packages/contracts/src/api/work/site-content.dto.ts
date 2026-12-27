@@ -146,3 +146,19 @@ export const WORK_SITE_CONTENT_ERROR_CODES = {
 
 export type WorkSiteContentErrorCode =
 	(typeof WORK_SITE_CONTENT_ERROR_CODES)[keyof typeof WORK_SITE_CONTENT_ERROR_CODES];
+
+/** Far above what a section is laid out for: a guard against a broken client, no design rule. */
+export const WORK_SITE_CONTENT_LIMITS = { line: 300, paragraph: 5000, address: 2000, entries: 50 } as const;
+
+const SAFE_LINK_SCHEMES: ReadonlySet<string> = new Set(['http:', 'https:', 'mailto:', 'tel:', 'sms:']);
+
+/** True for a page of the site itself, or an address a browser opens without running anything. */
+export function isSafeSiteHref(href: string): boolean {
+	// Browsers drop blanks and control characters from an address before they read it.
+	const address = href.replace(/[\u0000-\u0020\u007f-\u00a0]/g, '');
+	const scheme = /^[a-z][a-z0-9+.-]*:/i.exec(address);
+	if (!scheme) {
+		return true;
+	}
+	return SAFE_LINK_SCHEMES.has(scheme[0].toLowerCase());
+}

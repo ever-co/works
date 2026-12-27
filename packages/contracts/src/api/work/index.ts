@@ -46,7 +46,13 @@ export type {
 	AnalyzeRepositoryResponseDto,
 	ImportWorkDto
 } from './import-source.dto.js';
-export { WORK_SITE_CONTENT_ERROR_CODES, WORK_SITE_FEATURE_ICONS, WORK_SITE_SECTIONS } from './site-content.dto.js';
+export {
+	isSafeSiteHref,
+	WORK_SITE_CONTENT_ERROR_CODES,
+	WORK_SITE_CONTENT_LIMITS,
+	WORK_SITE_FEATURE_ICONS,
+	WORK_SITE_SECTIONS
+} from './site-content.dto.js';
 export type {
 	SaveWorkSiteContentRequest,
 	SaveWorkSiteContentResponse,
