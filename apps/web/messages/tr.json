@@ -1996,7 +1996,8 @@
                 "mcpServers": "MCP sunucuları",
                 "capabilities": "Yetkinlikler",
                 "computer": "Bilgisayar",
-                "inbox": "Gelen kutusu"
+                "inbox": "Gelen kutusu",
+                "safety": "Güvenlik"
             },
             "email": {
                 "policy": {
@@ -2813,6 +2814,25 @@
                 "title": "Ajan şablonları",
                 "back": "Ajanlar",
                 "description": "Tek tıkla oluşturabileceğiniz hazır ajanlar. Yeni ajan oluşturma akışını içeriği önceden doldurulmuş olarak açmak için “Şablonu kullan” düğmesine tıklayın."
+            },
+            "safetyTab": {
+                "title": "{agent} kendi başına neler yapabilir",
+                "subtitle": "Burada yalnızca kısıtlayabilirsiniz. Bir ajanın daha fazlasını yapması için çalışma alanı merdivenini değiştirin.",
+                "openLadder": "Çalışma alanı merdivenini aç",
+                "startingNote": "Başlangıç ayarının henüz uygulanmadığı yerlerde {agent} bu tür işleri bugünkü gibi yapmaya devam eder. Yalnızca {agent} için geçerli olması için burada bir basamak seçin.",
+                "heldNote": "Bilgisayarlarınızdan birinde durdurulan bir işlem Kararlarım bölümünde bekler ve onayladığınızda çalışır. Durdurulan diğer işlemler Ayarlar → Ajan güvenliği bölümüne yazılır ve sonradan kendiliğinden çalışmaz.",
+                "guardrails": "Bu ajanın önerileri kendi korkuluklarına da uyar. İkisi çeliştiğinde daha katı olan geçerlidir.",
+                "openGuardrails": "Korkulukları aç",
+                "count": "Bu ajan için ayarlanan: {total} iş türünden {count}",
+                "narrowed": "Burada kısıtlandı. Çalışma alanının izin verdiği: {rung}.",
+                "setHere": "Yalnızca bu ajan için ayarlandı",
+                "hold": "Sınırla: {rung}",
+                "goBack": "Çalışma alanı ayarına dön",
+                "narrowOnly": "Burada yalnızca kısıtlayabilirsiniz. Yükseltmek için çalışma alanı merdivenini değiştirin. Bu, kendi basamağı olmayan her ajanı etkiler.",
+                "goBackFirst": "{agent} burada kendi basamağına sahip. Yükseltmek için önce çalışma alanı ayarına dönün.",
+                "revertTitle": "{agent} için “{category}” basamağı geri alınsın mı?",
+                "revertBack": "Çalışma alanı ayarı ({rung}) {agent} için hemen yeniden geçerli olur.",
+                "revertFree": "{agent} bu tür işleri size sormadan yapacak."
             }
         },
         "runsPage": {
@@ -7739,7 +7759,8 @@
                         "starting": "başlangıç ayarı, henüz uygulanmıyor",
                         "available": "kullanılabilir",
                         "notOffered": "bu tür iş için sunulmuyor",
-                        "aboveLimit": "bu tür iş için sınırın üzerinde"
+                        "aboveLimit": "bu tür iş için sınırın üzerinde",
+                        "narrowOnly": "burada kullanılamaz, bir ajan yalnızca kısıtlanabilir"
                     },
                     "statusNever": "Hiçbir zaman kullanılamaz",
                     "statusStarting": "Henüz uygulanmıyor",

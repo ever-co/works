@@ -15,6 +15,7 @@ import {
     type AgentGuardrailsMode,
 } from '@/lib/api/agents.shared';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { AGENT_GUARDRAILS_ANCHOR } from '@/components/safety/safety-anchors';
 
 interface AgentGuardrailsCardProps {
     agentId: string;
@@ -124,7 +125,10 @@ export function AgentGuardrailsCard({ agentId, initial }: AgentGuardrailsCardPro
     ];
 
     return (
-        <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5 space-y-4">
+        <section
+            id={AGENT_GUARDRAILS_ANCHOR}
+            className="scroll-mt-4 rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5 space-y-4"
+        >
             <div className="flex items-start gap-3">
                 <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
                     <Shield className="w-4 h-4 text-primary" />

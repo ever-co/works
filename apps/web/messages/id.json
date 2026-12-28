@@ -1996,7 +1996,8 @@
                 "mcpServers": "Server MCP",
                 "capabilities": "Kemampuan",
                 "computer": "Komputer",
-                "inbox": "Kotak masuk"
+                "inbox": "Kotak masuk",
+                "safety": "Keamanan"
             },
             "email": {
                 "policy": {
@@ -2813,6 +2814,25 @@
                 "title": "Template agen",
                 "back": "Agen",
                 "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan template” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
+            },
+            "safetyTab": {
+                "title": "Yang boleh dilakukan {agent} sendiri",
+                "subtitle": "Di sini Anda hanya dapat membatasi. Agar agen dapat berbuat lebih, ubah tangga ruang kerja.",
+                "openLadder": "Buka tangga ruang kerja",
+                "startingNote": "Jika pengaturan awal belum diterapkan, {agent} tetap melakukan jenis pekerjaan itu seperti sekarang. Pilih tingkat di sini agar berlaku hanya untuk {agent}.",
+                "heldNote": "Tindakan yang dihentikan di salah satu komputer Anda menunggu di Keputusan Saya dan berjalan setelah Anda setujui. Tindakan lain yang dihentikan dicatat di Pengaturan → Keamanan agen dan tidak berjalan sendiri nanti.",
+                "guardrails": "Usulan agen ini juga mengikuti pagar pengamannya. Jika keduanya berbeda, yang lebih ketat yang berlaku.",
+                "openGuardrails": "Buka pagar pengaman",
+                "count": "Ditetapkan untuk agen ini: {count} dari {total} jenis pekerjaan",
+                "narrowed": "Dibatasi di sini. Ruang kerja mengizinkan {rung}.",
+                "setHere": "Ditetapkan hanya untuk agen ini",
+                "hold": "Batasi ke {rung}",
+                "goBack": "Kembali ke pengaturan ruang kerja",
+                "narrowOnly": "Di sini Anda hanya dapat membatasi. Untuk menaikkannya, ubah tangga ruang kerja. Itu berlaku untuk setiap agen yang tidak punya tingkat sendiri.",
+                "goBackFirst": "{agent} punya tingkat sendiri di sini. Untuk menaikkannya, kembali dulu ke pengaturan ruang kerja.",
+                "revertTitle": "Cabut tingkat “{category}” untuk {agent}?",
+                "revertBack": "Pengaturan ruang kerja, {rung}, langsung berlaku lagi untuk {agent}.",
+                "revertFree": "{agent} akan melakukan jenis pekerjaan ini tanpa bertanya kepada Anda."
             }
         },
         "runsPage": {
@@ -7739,7 +7759,8 @@
                         "starting": "pengaturan awal, belum diterapkan",
                         "available": "tersedia",
                         "notOffered": "tidak ditawarkan untuk jenis pekerjaan ini",
-                        "aboveLimit": "di atas batas untuk jenis pekerjaan ini"
+                        "aboveLimit": "di atas batas untuk jenis pekerjaan ini",
+                        "narrowOnly": "tidak tersedia di sini, agen hanya dapat dibatasi"
                     },
                     "statusNever": "Tidak pernah tersedia",
                     "statusStarting": "Belum diterapkan",

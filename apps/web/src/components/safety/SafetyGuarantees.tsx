@@ -2,8 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { buildDecisionsHref } from '@/lib/api/inbox.shared';
 import { ROUTES } from '@/lib/constants';
-
-export const TRUST_LADDER_ANCHOR = 'trust-ladder';
+import { TRUST_LADDER_ANCHOR } from './safety-anchors';
 
 /** What the platform holds agents to whatever they are told, each with the place that proves it. */
 const GUARANTEES = [

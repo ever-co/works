@@ -298,6 +298,7 @@ The **Agents** tab is prompt-first: describe the teammate you want, or pick one 
 | **MCP Servers**   | The MCP servers this Agent may call.                                                                         |
 | **Collaborators** | The sub-agents it is allowed to delegate to.                                                                 |
 | **Budgets**       | Its spend cap and what it has spent.                                                                         |
+| **Safety**        | How far this Agent may go with each kind of work, narrowed from the workspace trust ladder.                  |
 | **Inbox**         | The Agent's mailbox: its sending policy, its addresses and its messages.                                     |
 | **Settings**      | Heartbeat cadence, idle behaviour, pause-after-failures, scope, and archiving.                               |
 

@@ -9,8 +9,10 @@ import {
 } from '@ever-works/contracts';
 
 /** What one cell of the trust ladder says about its rung. */
-export type RungCellState = 'current' | 'starting' | 'available' | 'notOffered' | 'aboveLimit';
+export type RungCellState =
+    'current' | 'starting' | 'available' | 'notOffered' | 'aboveLimit' | 'narrowOnly';
 
+/** The states of the workspace ladder, in the order of its legend. */
 export const RUNG_CELL_STATES: readonly RungCellState[] = [
     'current',
     'starting',

@@ -103,6 +103,11 @@
 			"source": "router"
 		},
 		{
+			"path": "/:locale/agents/:id/safety",
+			"file": "apps/web/src/app/[locale]/(dashboard)/agents/[id]/safety/page.tsx",
+			"source": "router"
+		},
+		{
 			"path": "/:locale/agents/:id/settings",
 			"file": "apps/web/src/app/[locale]/(dashboard)/agents/[id]/settings/page.tsx",
 			"source": "router"

@@ -5,7 +5,7 @@ import { Check, Lock } from 'lucide-react';
 import type { ResolvedLadderEntry, TrustRung } from '@ever-works/contracts';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
-import { rungCellState, type RungCellState } from './ladder.shared';
+import type { RungCellState } from './ladder.shared';
 import { useSafetyNames } from './use-safety-names';
 
 export const RUNG_CELL_STYLE: Record<RungCellState, string> = {
@@ -16,6 +16,8 @@ export const RUNG_CELL_STYLE: Record<RungCellState, string> = {
     notOffered: 'border-transparent text-text-muted dark:text-text-muted-dark',
     aboveLimit:
         'border-transparent bg-surface-secondary text-text-muted dark:bg-surface-secondary-dark dark:text-text-muted-dark',
+    narrowOnly:
+        'border-dotted border-border text-text-muted dark:border-border-dark dark:text-text-muted-dark',
 };
 
 const CLICKABLE = 'cursor-pointer';
@@ -24,6 +26,7 @@ const READ_ONLY = 'cursor-default';
 export function RungCell({
     entry,
     rung,
+    state,
     focusable,
     disabled,
     onChoose,
@@ -33,6 +36,7 @@ export function RungCell({
 }: {
     entry: ResolvedLadderEntry;
     rung: TrustRung;
+    state: RungCellState;
     /** The ladder is one stop of the Tab key: exactly one of its cells takes it. */
     focusable: boolean;
     disabled: boolean;
@@ -43,7 +47,6 @@ export function RungCell({
 }) {
     const t = useTranslations('dashboard.settings.safety.ladder');
     const names = useSafetyNames();
-    const state = rungCellState(entry, rung);
     const isInForce = state === 'current' || state === 'starting';
     const isNotOffered = state === 'notOffered';
     const isInert = disabled || isNotOffered;

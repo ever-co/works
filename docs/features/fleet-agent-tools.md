@@ -63,7 +63,7 @@ An Agent may act on a computer only when **three things agree**:
 
 1. **its tool grants** allow the tool name (Agent → Capabilities → Agent tools);
 2. **its trust ladder** allows the kind of work: **Auto** runs, **Ask** or **Draft** holds it for you, **Off**
-   refuses it (Agent → Safety);
+   refuses it (Settings → Safety for the workspace, Agent → Safety to narrow one Agent);
 3. **the computer's owner** has let the Agent's owner into the action family (the computer's Settings → who may act),
    and the computer holds the consent the family needs (`--manage`, `--work`, `--attend`).
 

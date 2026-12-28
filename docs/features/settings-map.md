@@ -82,6 +82,10 @@ rung for that row, or press **Enforce**. **Back to the starting setting** takes 
 identical stops is one line you can open. A held action on one of your computers waits in **My Decisions** and runs once
 you approve it. Any other held action does not run later by itself: move the rung, then let the Agent do it again.
 
+To make one Agent more careful than the rest, open its **Safety** tab (`/agents/:id/safety`). It shows the same rows,
+starting from the workspace ladder, and only goes down: choose a lower rung and it holds that Agent alone, at once.
+**Back to the workspace setting** takes it away again. To let an Agent do more, change the workspace ladder.
+
 ### Adding an email address
 
 **Settings → Email Addresses** (`/settings/integrations/emails`) renders the list of registered tenant

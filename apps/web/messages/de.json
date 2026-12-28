@@ -2027,7 +2027,8 @@
                 "mcpServers": "MCP-Server",
                 "capabilities": "Funktionen",
                 "computer": "Computer",
-                "inbox": "Posteingang"
+                "inbox": "Posteingang",
+                "safety": "Sicherheit"
             },
             "email": {
                 "policy": {
@@ -2844,6 +2845,25 @@
                 "title": "Agentenvorlagen",
                 "back": "Agenten",
                 "description": "Fertige Agenten, die Sie mit einem Klick einrichten. Klicken Sie auf „Vorlage verwenden“, um die Erstellung eines neuen Agenten mit bereits ausgefülltem Inhalt zu öffnen."
+            },
+            "safetyTab": {
+                "title": "Was {agent} selbstständig tun darf",
+                "subtitle": "Hier können Sie nur einschränken. Soll ein Agent mehr dürfen, ändern Sie die Leiter des Arbeitsbereichs.",
+                "openLadder": "Leiter des Arbeitsbereichs öffnen",
+                "startingNote": "Wo eine Starteinstellung noch nicht durchgesetzt wird, erledigt {agent} diese Art von Arbeit so wie heute. Wählen Sie hier eine Stufe, damit sie nur für {agent} gilt.",
+                "heldNote": "Eine angehaltene Aktion auf einem Ihrer Computer wartet unter „Meine Entscheidungen“ und läuft, sobald Sie zustimmen. Jede andere angehaltene Aktion steht unter Einstellungen → Agentensicherheit und läuft später nicht von selbst.",
+                "guardrails": "Was dieser Agent vorschlägt, folgt auch seinen Guardrails. Widersprechen sich beide, gilt die strengere Regel.",
+                "openGuardrails": "Guardrails öffnen",
+                "count": "Für diesen Agenten festgelegt: {count} von {total} Arten von Arbeit",
+                "narrowed": "Hier eingeschränkt. Der Arbeitsbereich erlaubt {rung}.",
+                "setHere": "Nur für diesen Agenten festgelegt",
+                "hold": "Auf {rung} festlegen",
+                "goBack": "Zurück zur Einstellung des Arbeitsbereichs",
+                "narrowOnly": "Hier können Sie nur einschränken. Um das höher zu setzen, ändern Sie die Leiter des Arbeitsbereichs. Das gilt dann für jeden Agenten ohne eigene Stufe.",
+                "goBackFirst": "{agent} hat hier eine eigene Stufe. Um sie höher zu setzen, kehren Sie zuerst zur Einstellung des Arbeitsbereichs zurück.",
+                "revertTitle": "Stufe von „{category}“ für {agent} zurücknehmen?",
+                "revertBack": "Für {agent} gilt sofort wieder die Einstellung des Arbeitsbereichs: {rung}.",
+                "revertFree": "{agent} erledigt diese Art von Arbeit dann, ohne Sie zu fragen."
             }
         },
         "runsPage": {
@@ -7980,7 +8000,8 @@
                         "starting": "Starteinstellung, noch nicht durchgesetzt",
                         "available": "verfügbar",
                         "notOffered": "für diese Art von Arbeit nicht vorgesehen",
-                        "aboveLimit": "über der Grenze für diese Art von Arbeit"
+                        "aboveLimit": "über der Grenze für diese Art von Arbeit",
+                        "narrowOnly": "hier nicht verfügbar, ein Agent lässt sich nur einschränken"
                     },
                     "statusNever": "Nie verfügbar",
                     "statusStarting": "Noch nicht durchgesetzt",

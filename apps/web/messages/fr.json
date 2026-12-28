@@ -2027,7 +2027,8 @@
                 "mcpServers": "Serveurs MCP",
                 "capabilities": "Capacités",
                 "computer": "Ordinateur",
-                "inbox": "Boîte de réception"
+                "inbox": "Boîte de réception",
+                "safety": "Sécurité"
             },
             "email": {
                 "policy": {
@@ -2844,6 +2845,25 @@
                 "title": "Modèles d'agents",
                 "back": "Agents",
                 "description": "Des agents prêts à l'emploi, à mettre en place en un clic. Cliquez sur « Utiliser le modèle » pour ouvrir la création d'un agent avec le contenu déjà rempli."
+            },
+            "safetyTab": {
+                "title": "Ce que {agent} peut faire seul",
+                "subtitle": "Ici, vous pouvez seulement restreindre. Pour qu’un agent puisse en faire plus, modifiez l’échelle de l’espace de travail.",
+                "openLadder": "Ouvrir l’échelle de l’espace de travail",
+                "startingNote": "Quand un réglage de départ n’est pas encore appliqué, {agent} fait ce type de travail comme aujourd’hui. Choisissez un échelon ici pour l’appliquer seulement à {agent}.",
+                "heldNote": "Une action arrêtée sur l’un de vos ordinateurs attend dans Mes décisions et s’exécute dès que vous l’approuvez. Toute autre action arrêtée est notée dans Paramètres → Sécurité des agents et ne s’exécute pas d’elle-même plus tard.",
+                "guardrails": "Ce que propose cet agent suit aussi ses garde-fous. En cas de désaccord, la règle la plus stricte l’emporte.",
+                "openGuardrails": "Ouvrir les garde-fous",
+                "count": "Défini pour cet agent : {count} types de travail sur {total}",
+                "narrowed": "Restreint ici. L’espace de travail autorise {rung}.",
+                "setHere": "Défini pour cet agent seulement",
+                "hold": "Limiter à {rung}",
+                "goBack": "Revenir au réglage de l’espace de travail",
+                "narrowOnly": "Ici, vous pouvez seulement restreindre. Pour monter, modifiez l’échelle de l’espace de travail. Cela vaut pour chaque agent qui n’a pas son propre échelon.",
+                "goBackFirst": "{agent} a son propre échelon ici. Pour le monter, revenez d’abord au réglage de l’espace de travail.",
+                "revertTitle": "Retirer l’échelon de « {category} » pour {agent} ?",
+                "revertBack": "Le réglage de l’espace de travail, {rung}, s’applique de nouveau à {agent}, immédiatement.",
+                "revertFree": "{agent} fera ce type de travail sans vous demander."
             }
         },
         "runsPage": {
@@ -7980,7 +8000,8 @@
                         "starting": "réglage de départ, pas encore appliqué",
                         "available": "disponible",
                         "notOffered": "non proposé pour ce type de travail",
-                        "aboveLimit": "au-dessus de la limite pour ce type de travail"
+                        "aboveLimit": "au-dessus de la limite pour ce type de travail",
+                        "narrowOnly": "non disponible ici, un agent peut seulement être restreint"
                     },
                     "statusNever": "Jamais disponible",
                     "statusStarting": "Pas encore appliqué",
