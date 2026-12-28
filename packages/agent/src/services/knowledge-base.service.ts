@@ -55,6 +55,13 @@ import {
     KB_LAST_CONTENT_WRITE_KEY,
     type KbContentWrite,
 } from '../integrations-api/kb-content-provenance';
+import {
+    companyDocumentsForPrompt,
+    fitCompanyDocuments,
+    isCompanyDocument,
+    KB_COMPANY_PROMPT_CLASSES,
+    mergeInheritableDocuments,
+} from './kb-company-documents';
 import { buildKbContextBundle, type KbContextBundle } from './kb-context-bundle';
 import { whyWithheldFromModels, type KbWithheldReason } from './kb-withheld-documents';
 import type { KbConsolidationMarker } from './memory-consolidation';
@@ -1113,7 +1120,8 @@ export class KnowledgeBaseService {
      * Spec §15.4 priority:
      *   1. `alwaysInjected` — all `active` docs whose class is in the
      *      default `KB_ALWAYS_INJECTED_CLASSES` whitelist (brand /
-     *      legal / style / glossary). Per-Work `classFilters` override
+     *      legal / style / glossary), then the `legal` and `style` docs
+     *      the Work inherits from its organization. Per-Work `classFilters` override
      *      is a row 41 (budget gauge) concern; for now we use the
      *      constant whitelist directly.
      *   2. `queryRetrieved` — docs underlying the top RRF-fused chunks
@@ -1184,9 +1192,14 @@ export class KnowledgeBaseService {
         // question. Fire-and-forget by construction: `logRetrieval`
         // swallows everything, so the eval loop can never slow down or
         // fail a prompt assembly.
+        //
+        // Without the organization's documents: every prompt of every Work carries them, so one
+        // published disclaimer would make each question count as answered, and it would head the
+        // list of documents nobody cites.
+        const injected = [...alwaysInjected, ...decisions, ...queryRetrieved];
         void this.logRetrieval(workId, {
             query: trimmedQuery.length > 0 ? trimmedQuery : null,
-            documents: [...alwaysInjected, ...decisions, ...queryRetrieved],
+            documents: injected.filter((doc) => !isCompanyDocument(doc)),
             consumerKind: opts.consumerKind ?? null,
         });
 
@@ -1291,7 +1304,7 @@ export class KnowledgeBaseService {
 
     /**
      * Helper for `resolveContext` — fetch the default always-injected
-     * KB documents for a Work. Returns a materialized body DTO list so
+     * KB documents for a Work: its own, then those of its organization. Returns a materialized body DTO list so
      * `formatKbContext` can render each entry directly.
      */
     private async fetchAlwaysInjectedDocs(workId: string): Promise<KbDocumentBodyDto[]> {
@@ -1311,10 +1324,37 @@ export class KnowledgeBaseService {
         // from injection until a human accepts them: nothing an agent
         // wrote teaches other agents before review (the double-learning
         // circuit breaker).
-        return items
+        const ownDocuments = items
             .filter((d) => d.consolidation?.state !== 'superseded')
-            .filter((d) => d.reviewState !== KbReviewState.PROPOSED)
-            .map((d) => this.toBodyDto(d));
+            .filter((d) => d.reviewState !== KbReviewState.PROPOSED);
+        const companyDocuments = await this.fetchCompanyDocs(workId, ownDocuments);
+        return [
+            ...ownDocuments.map((d) => this.toBodyDto(d)),
+            ...fitCompanyDocuments(companyDocuments.map((d) => this.toBodyDto(d))),
+        ];
+    }
+
+    /**
+     * The `legal` and `style` documents the Work inherits. The organization is the one of the Work's
+     * own row, never one a caller names.
+     */
+    private async fetchCompanyDocs(
+        workId: string,
+        ownDocuments: WorkKnowledgeDocument[],
+    ): Promise<WorkKnowledgeDocument[]> {
+        const work = await this.workRepository?.findById(workId);
+        const organizationId = work?.organizationId;
+        if (!organizationId) return [];
+
+        const published = await this.documentRepository.listInheritableForOrg(organizationId, [
+            ...KB_COMPANY_PROMPT_CLASSES,
+        ]);
+        if (published.length === 0) return [];
+
+        const workVersions = await this.documentRepository.listWorkOverridesForClasses(workId, [
+            ...KB_ORG_INHERITABLE_CLASSES,
+        ]);
+        return companyDocumentsForPrompt(published, workVersions, ownDocuments);
     }
 
     /**
@@ -3971,21 +4011,7 @@ export class KnowledgeBaseService {
         // Only an explicit 'proposed' is withheld: `reviewState` is null on
         // every document predating the review gate, and the repository's own
         // accepted-filter already treats NULL as accepted.
-        const awaitingReview = (d: WorkKnowledgeDocument): boolean =>
-            (d.reviewState as string | null | undefined) === 'proposed';
-
-        // Build a map keyed by path with Work overriding org.
-        const byPath = new Map<string, WorkKnowledgeDocument>();
-        for (const d of orgDocs) {
-            if (awaitingReview(d)) continue;
-            byPath.set(d.path, d);
-        }
-        for (const d of workOverrides) {
-            if (awaitingReview(d)) continue;
-            byPath.set(d.path, d);
-        }
-
-        return [...byPath.values()].map((d) => this.toDto(d));
+        return mergeInheritableDocuments(orgDocs, workOverrides).map((d) => this.toDto(d));
     }
 
     // ─── TAGS ────────────────────────────────────────────────────────────────

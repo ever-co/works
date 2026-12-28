@@ -262,6 +262,10 @@ organization. The pattern:
 4. Locks set at the org scope cascade — a `full`-locked org doc is
    never overridable until the org admin unlocks it.
 
+The AI reads the `legal` and `style` ones whenever a Work generates
+content or a pull request of it is reviewed, after the Work's own
+documents and up to 8,000 characters.
+
 This is how a single, lawyer-approved disclaimer or a single house
 style guide spans dozens of Works without copy-paste drift. See
 [Tenants & Organizations](../advanced/multi-tenancy.md) for the
