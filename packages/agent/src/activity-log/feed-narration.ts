@@ -65,6 +65,9 @@ const metadataText = (key: string): NarrationParamSpec => ({
 const WORK_NAME: NarrationParamSpec = { source: { from: 'workName' }, kind: 'text' };
 const STATUS: NarrationParamSpec = { source: { from: 'status' }, kind: 'choice' };
 
+/** Shared by the type of today and the `action` older records of the same thing carry. */
+const MEMBER_LEFT_NARRATOR: NarratorEntry = { key: 'memberLeft', params: { work: WORK_NAME } };
+
 /**
  * The bespoke narrations. Order follows the clusters of the `dashboard.feed.narration`
  * message block (agent, mission, task, goal, idea, skill, inbox, knowledge,
@@ -172,11 +175,16 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
         params: { subject: detailsText('skillSlug') },
     },
     [ActivityActionType.SKILL_INSTALLED]: { key: 'skillInstalled' },
+    [ActivityActionType.SKILL_UPDATED]: {
+        key: 'skillUpdated',
+        params: { subject: detailsText('skillName'), version: detailsText('version') },
+    },
     [ActivityActionType.SKILL_ATTACHED_TO_AGENT]: { key: 'skillAttachedToAgent' },
 
     // Inbox
     [ActivityActionType.INBOX_ITEM_CREATED]: { key: 'inboxItemCreated' },
     [ActivityActionType.INBOX_ITEM_ANSWERED]: { key: 'inboxItemAnswered' },
+    [ActivityActionType.INBOX_ANSWER_WITHDRAWN]: { key: 'inboxAnswerWithdrawn' },
 
     // Knowledge
     [ActivityActionType.KB_DOCUMENT_CREATED]: {
@@ -225,6 +233,9 @@ export const FEED_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
         params: { subject: detailsText('path') },
     },
 
+    // Members
+    [ActivityActionType.MEMBER_LEFT]: MEMBER_LEFT_NARRATOR,
+
     // Safety
     [ActivityActionType.SAFETY_RUNG_CHANGED]: {
         key: 'safetyRungChanged',
@@ -250,6 +261,8 @@ export const FEED_ACTION_NARRATORS: Readonly<Record<string, NarratorEntry>> = {
         key: 'appSpecNewerAccepted',
         params: { version: detailsCount('appSpecVersion'), work: WORK_NAME },
     },
+    // Records of a person who left a Work, written before MEMBER_LEFT existed.
+    'member.left': MEMBER_LEFT_NARRATOR,
 };
 
 /** The fallback message key for an action type with no bespoke narration. */

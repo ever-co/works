@@ -27,6 +27,7 @@ export interface TargetResolvableActivity {
 const INBOX_ACTION_TYPES: ReadonlySet<string> = new Set<string>([
     ActivityActionType.INBOX_ITEM_CREATED,
     ActivityActionType.INBOX_ITEM_ANSWERED,
+    ActivityActionType.INBOX_ANSWER_WITHDRAWN,
 ]);
 
 function ownId(details: Record<string, unknown> | null | undefined, key: string): string | null {
