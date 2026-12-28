@@ -2565,6 +2565,7 @@
                 "loadFailed": "Não foi possível carregar as Tarefas.",
                 "noOpenTasks": "Você não tem Tarefas abertas. Digite um título para criar uma.",
                 "noMatch": "Nenhuma Tarefa aberta corresponde.",
+                "moreTasks": "Há mais Tarefas abertas do que as listadas aqui. Digite parte do título para encontrar as outras.",
                 "confirm": "Atribuir e iniciar",
                 "confirmPaused": "Atribuir",
                 "cancel": "Cancelar",

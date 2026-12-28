@@ -2565,6 +2565,7 @@
                 "loadFailed": "Không thể tải các Task.",
                 "noOpenTasks": "Bạn không có Task nào đang mở. Nhập tiêu đề để tạo.",
                 "noMatch": "Không có Task đang mở nào khớp.",
+                "moreTasks": "Còn nhiều Task đang mở hơn số hiển thị ở đây. Nhập một phần tiêu đề để tìm các Task khác.",
                 "confirm": "Giao và bắt đầu",
                 "confirmPaused": "Giao",
                 "cancel": "Hủy",

@@ -2565,6 +2565,7 @@
                 "loadFailed": "无法加载任务。",
                 "noOpenTasks": "您没有未完成的任务。输入标题即可创建。",
                 "noMatch": "没有匹配的未完成任务。",
+                "moreTasks": "未完成的任务比此处列出的更多。输入部分标题即可查找其他任务。",
                 "confirm": "分配并开始",
                 "confirmPaused": "分配",
                 "cancel": "取消",

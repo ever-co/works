@@ -2565,6 +2565,7 @@
                 "loadFailed": "De Taken konden niet worden geladen.",
                 "noOpenTasks": "Je hebt geen open Taken. Typ een titel om er een te maken.",
                 "noMatch": "Geen open Taak komt overeen.",
+                "moreTasks": "Er zijn meer open Taken dan hier staan. Typ een deel van de titel om de andere te vinden.",
                 "confirm": "Toewijzen en starten",
                 "confirmPaused": "Toewijzen",
                 "cancel": "Annuleren",

@@ -2565,6 +2565,7 @@
                 "loadFailed": "Impossibile caricare i Task.",
                 "noOpenTasks": "Non hai Task aperti. Scrivi un titolo per crearne uno.",
                 "noMatch": "Nessun Task aperto corrisponde.",
+                "moreTasks": "Ci sono più Task aperti di quelli elencati qui. Scrivi una parte del titolo per trovare gli altri.",
                 "confirm": "Assegna e avvia",
                 "confirmPaused": "Assegna",
                 "cancel": "Annulla",

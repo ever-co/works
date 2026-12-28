@@ -2565,6 +2565,7 @@
                 "loadFailed": "Görevler yüklenemedi.",
                 "noOpenTasks": "Açık Göreviniz yok. Oluşturmak için bir başlık yazın.",
                 "noMatch": "Eşleşen açık Görev yok.",
+                "moreTasks": "Burada listelenenden daha fazla açık Görev var. Diğerlerini bulmak için başlığın bir bölümünü yazın.",
                 "confirm": "Ata ve başlat",
                 "confirmPaused": "Ata",
                 "cancel": "İptal",

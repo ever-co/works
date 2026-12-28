@@ -2596,6 +2596,7 @@
                 "loadFailed": "Les Tâches n’ont pas pu être chargées.",
                 "noOpenTasks": "Vous n’avez aucune Tâche ouverte. Saisissez un titre pour en créer une.",
                 "noMatch": "Aucune Tâche ouverte ne correspond.",
+                "moreTasks": "Il y a plus de Tâches ouvertes que celles affichées ici. Saisissez une partie du titre pour trouver les autres.",
                 "confirm": "Attribuer et démarrer",
                 "confirmPaused": "Attribuer",
                 "cancel": "Annuler",

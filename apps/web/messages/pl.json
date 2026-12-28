@@ -2565,6 +2565,7 @@
                 "loadFailed": "Nie udało się załadować Zadań.",
                 "noOpenTasks": "Nie masz otwartych Zadań. Wpisz tytuł, aby utworzyć nowe.",
                 "noMatch": "Żadne otwarte Zadanie nie pasuje.",
+                "moreTasks": "Otwartych Zadań jest więcej, niż widać tutaj. Wpisz część tytułu, aby znaleźć pozostałe.",
                 "confirm": "Przydziel i uruchom",
                 "confirmPaused": "Przydziel",
                 "cancel": "Anuluj",

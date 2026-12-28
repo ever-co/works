@@ -2596,6 +2596,7 @@
                 "loadFailed": "Die Aufgaben konnten nicht geladen werden.",
                 "noOpenTasks": "Sie haben keine offenen Aufgaben. Geben Sie einen Titel ein, um eine zu erstellen.",
                 "noMatch": "Keine offene Aufgabe passt.",
+                "moreTasks": "Es gibt mehr offene Aufgaben, als hier stehen. Geben Sie einen Teil des Titels ein, um weitere zu finden.",
                 "confirm": "Zuweisen und starten",
                 "confirmPaused": "Zuweisen",
                 "cancel": "Abbrechen",

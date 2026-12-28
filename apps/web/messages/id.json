@@ -2565,6 +2565,7 @@
                 "loadFailed": "Tugas tidak dapat dimuat.",
                 "noOpenTasks": "Anda tidak punya Tugas terbuka. Ketik judul untuk membuatnya.",
                 "noMatch": "Tidak ada Tugas terbuka yang cocok.",
+                "moreTasks": "Ada lebih banyak Tugas terbuka daripada yang tampil di sini. Ketik sebagian judul untuk menemukan yang lain.",
                 "confirm": "Tugaskan dan mulai",
                 "confirmPaused": "Tugaskan",
                 "cancel": "Batal",

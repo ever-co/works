@@ -2809,6 +2809,7 @@
                 "loadFailed": "The Tasks could not be loaded.",
                 "noOpenTasks": "You have no open Tasks. Type a title to create one.",
                 "noMatch": "No open Task matches.",
+                "moreTasks": "There are more open Tasks than are listed here. Type part of a title to find the others.",
                 "confirm": "Assign and start",
                 "confirmPaused": "Assign",
                 "cancel": "Cancel",

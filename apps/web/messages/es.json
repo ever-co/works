@@ -2596,6 +2596,7 @@
                 "loadFailed": "No se pudieron cargar las Tareas.",
                 "noOpenTasks": "No tienes Tareas abiertas. Escribe un título para crear una.",
                 "noMatch": "Ninguna Tarea abierta coincide.",
+                "moreTasks": "Hay más Tareas abiertas de las que aparecen aquí. Escribe parte del título para encontrar las demás.",
                 "confirm": "Asignar e iniciar",
                 "confirmPaused": "Asignar",
                 "cancel": "Cancelar",
