@@ -5080,6 +5080,8 @@
                     "accountCreatedWith": "Conta criada com {provider}",
                     "passwordChanged": "Senha alterada",
                     "signedOutEverywhere": "Sessão encerrada em todos os dispositivos",
+                    "signedOutOtherDevices": "Sessão encerrada em todos os outros dispositivos",
+                    "signedOutOneDevice": "Um dispositivo desconectado",
                     "connected": "{provider} conectado",
                     "disconnected": "{provider} desconectado",
                     "signedOutElsewhere": "Sessão do {provider} encerrada em outro lugar",
@@ -5765,11 +5767,6 @@
                     "subtitle": "Adicione uma camada extra de segurança à sua conta",
                     "action": "Em Breve"
                 },
-                "sessions": {
-                    "title": "Sessões Ativas",
-                    "subtitle": "Gerencie suas sessões ativas em vários dispositivos",
-                    "action": "Ver Sessões (Em Breve)"
-                },
                 "connectedIdentities": {
                     "title": "Identidades conectadas",
                     "subtitle": "Entre no Ever Works com uma identidade que você já usa.",
@@ -5799,6 +5796,29 @@
                     "signInAgain": "Entrar novamente",
                     "connectedToast": "Ever ID conectado.",
                     "disconnectedToast": "Ever ID desconectado."
+                },
+                "signedInPlaces": {
+                    "title": "Onde você está conectado",
+                    "subtitle": "Estes navegadores e aplicativos estão conectados à sua conta. Desconecte os que você não usa mais.",
+                    "browserOnSystem": "{browser} no {system}",
+                    "unknownPlace": "Navegador ou aplicativo desconhecido",
+                    "thisDevice": "Este dispositivo",
+                    "signedInOn": "Conectado em {date}",
+                    "lastUsed": "Último uso {ago}",
+                    "signOut": "Desconectar",
+                    "signOutOthers": "Desconectar em todos os outros lugares",
+                    "onlyHere": "Você não está conectado em nenhum outro lugar.",
+                    "notAllListed": "A lista mostra os {shown} usados por último. No total, {total} estão abertos.",
+                    "confirmOneTitle": "Desconectar este dispositivo?",
+                    "confirmOneBody": "{place} é desconectado na hora. O trabalho já salvo é mantido. Se você perdeu o dispositivo, altere também a sua senha.",
+                    "confirmOthersTitle": "Desconectar em todos os outros lugares?",
+                    "confirmOthersBody": "Todos os outros navegadores e aplicativos são desconectados na hora. Aqui você continua conectado.",
+                    "cancel": "Cancelar",
+                    "signedOutOne": "Desconectado",
+                    "signedOutOthers": "Desconectado em todos os outros lugares",
+                    "failed": "Não foi possível desconectar. Tente novamente.",
+                    "loadFailed": "Não foi possível carregar a lista.",
+                    "tryAgain": "Tentar novamente"
                 }
             },
             "oauth": {

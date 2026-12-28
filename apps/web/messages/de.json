@@ -5321,6 +5321,8 @@
                     "accountCreatedWith": "Konto mit {provider} erstellt",
                     "passwordChanged": "Passwort geändert",
                     "signedOutEverywhere": "Auf allen Geräten abgemeldet",
+                    "signedOutOtherDevices": "Auf allen anderen Geräten abgemeldet",
+                    "signedOutOneDevice": "Ein Gerät abgemeldet",
                     "connected": "{provider} verbunden",
                     "disconnected": "Verbindung zu {provider} getrennt",
                     "signedOutElsewhere": "An anderer Stelle von {provider} abgemeldet",
@@ -6006,11 +6008,6 @@
                     "subtitle": "Fügen Sie Ihrer Konto-Sicherheit eine zusätzliche Schicht hinzu",
                     "action": "In Kürze verfügbar"
                 },
-                "sessions": {
-                    "title": "Aktive Sitzungen",
-                    "subtitle": "Verwalten Sie Ihre aktiven Sitzungen auf Geräten",
-                    "action": "Sitzungen anzeigen (In Kürze verfügbar)"
-                },
                 "connectedIdentities": {
                     "title": "Verbundene Identitäten",
                     "subtitle": "Melden Sie sich bei Ever Works mit einer Identität an, die Sie bereits verwenden.",
@@ -6040,6 +6037,29 @@
                     "signInAgain": "Erneut anmelden",
                     "connectedToast": "Ever ID verbunden.",
                     "disconnectedToast": "Ever ID getrennt."
+                },
+                "signedInPlaces": {
+                    "title": "Wo Sie angemeldet sind",
+                    "subtitle": "Diese Browser und Apps sind in Ihrem Konto angemeldet. Melden Sie die ab, die Sie nicht mehr benutzen.",
+                    "browserOnSystem": "{browser} unter {system}",
+                    "unknownPlace": "Unbekannter Browser oder unbekannte App",
+                    "thisDevice": "Dieses Gerät",
+                    "signedInOn": "Angemeldet am {date}",
+                    "lastUsed": "Zuletzt benutzt {ago}",
+                    "signOut": "Abmelden",
+                    "signOutOthers": "Überall sonst abmelden",
+                    "onlyHere": "Sie sind sonst nirgends angemeldet.",
+                    "notAllListed": "Aufgeführt sind die {shown} zuletzt benutzten. Insgesamt sind {total} offen.",
+                    "confirmOneTitle": "Dieses Gerät abmelden?",
+                    "confirmOneBody": "{place} wird sofort abgemeldet. Bereits gespeicherte Arbeit bleibt erhalten. Wenn Sie das Gerät verloren haben, ändern Sie auch Ihr Passwort.",
+                    "confirmOthersTitle": "Überall sonst abmelden?",
+                    "confirmOthersBody": "Alle anderen Browser und Apps werden sofort abgemeldet. Hier bleiben Sie angemeldet.",
+                    "cancel": "Abbrechen",
+                    "signedOutOne": "Abgemeldet",
+                    "signedOutOthers": "Überall sonst abgemeldet",
+                    "failed": "Das Abmelden hat nicht funktioniert. Versuchen Sie es noch einmal.",
+                    "loadFailed": "Die Liste konnte nicht geladen werden.",
+                    "tryAgain": "Noch einmal versuchen"
                 }
             },
             "oauth": {

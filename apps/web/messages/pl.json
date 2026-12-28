@@ -5080,6 +5080,8 @@
                     "accountCreatedWith": "Utworzono konto przez {provider}",
                     "passwordChanged": "Zmieniono hasło",
                     "signedOutEverywhere": "Wylogowano ze wszystkich urządzeń",
+                    "signedOutOtherDevices": "Wylogowano ze wszystkich innych urządzeń",
+                    "signedOutOneDevice": "Wylogowano jedno urządzenie",
                     "connected": "Połączono {provider}",
                     "disconnected": "Odłączono {provider}",
                     "signedOutElsewhere": "Wylogowano z {provider} w innym miejscu",
@@ -5765,11 +5767,6 @@
                     "subtitle": "Dodaj dodatkową warstwę bezpieczeństwa do konta",
                     "action": "Wkrótce dostępne"
                 },
-                "sessions": {
-                    "title": "Aktywne sesje",
-                    "subtitle": "Zarządzaj aktywnymi sesjami na różnych urządzeniach",
-                    "action": "Wyświetl sesje (wkrótce dostępne)"
-                },
                 "connectedIdentities": {
                     "title": "Połączone tożsamości",
                     "subtitle": "Loguj się do Ever Works tożsamością, której już używasz.",
@@ -5799,6 +5796,29 @@
                     "signInAgain": "Zaloguj się ponownie",
                     "connectedToast": "Połączono Ever ID.",
                     "disconnectedToast": "Odłączono Ever ID."
+                },
+                "signedInPlaces": {
+                    "title": "Gdzie jesteś zalogowany",
+                    "subtitle": "Te przeglądarki i aplikacje są zalogowane na Twoim koncie. Wyloguj te, których już nie używasz.",
+                    "browserOnSystem": "{browser} w systemie {system}",
+                    "unknownPlace": "Nieznana przeglądarka lub aplikacja",
+                    "thisDevice": "To urządzenie",
+                    "signedInOn": "Zalogowano {date}",
+                    "lastUsed": "Ostatnio używane {ago}",
+                    "signOut": "Wyloguj",
+                    "signOutOthers": "Wyloguj wszędzie indziej",
+                    "onlyHere": "Nie jesteś zalogowany nigdzie indziej.",
+                    "notAllListed": "Na liście są ostatnio używane ({shown}). Łącznie otwartych: {total}.",
+                    "confirmOneTitle": "Wylogować to urządzenie?",
+                    "confirmOneBody": "{place}: wylogowanie nastąpi od razu. Zapisana już praca pozostanie. Jeśli urządzenie zginęło, zmień też hasło.",
+                    "confirmOthersTitle": "Wylogować wszędzie indziej?",
+                    "confirmOthersBody": "Wszystkie inne przeglądarki i aplikacje zostaną od razu wylogowane. Tutaj pozostaniesz zalogowany.",
+                    "cancel": "Anuluj",
+                    "signedOutOne": "Wylogowano",
+                    "signedOutOthers": "Wylogowano wszędzie indziej",
+                    "failed": "Nie udało się wylogować. Spróbuj ponownie.",
+                    "loadFailed": "Nie udało się wczytać listy.",
+                    "tryAgain": "Spróbuj ponownie"
                 }
             },
             "oauth": {

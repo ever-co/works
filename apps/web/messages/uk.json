@@ -5080,6 +5080,8 @@
                     "accountCreatedWith": "Обліковий запис створено через {provider}",
                     "passwordChanged": "Пароль змінено",
                     "signedOutEverywhere": "Вихід на всіх пристроях",
+                    "signedOutOtherDevices": "Вихід на всіх інших пристроях",
+                    "signedOutOneDevice": "Вихід на одному пристрої",
                     "connected": "{provider} під'єднано",
                     "disconnected": "{provider} від'єднано",
                     "signedOutElsewhere": "Вихід з {provider} в іншому місці",
@@ -5765,11 +5767,6 @@
                     "subtitle": "Додайте додатковий рівень безпеки до вашого облікового запису",
                     "action": "Скоро"
                 },
-                "sessions": {
-                    "title": "Активні сесії",
-                    "subtitle": "Керуйте активними сесіями на різних пристроях",
-                    "action": "Переглянути сесії (скоро)"
-                },
                 "connectedIdentities": {
                     "title": "Під'єднані посвідчення",
                     "subtitle": "Входьте в Ever Works за допомогою посвідчення, яке ви вже використовуєте.",
@@ -5799,6 +5796,29 @@
                     "signInAgain": "Увійти знову",
                     "connectedToast": "Ever ID під'єднано.",
                     "disconnectedToast": "Ever ID від'єднано."
+                },
+                "signedInPlaces": {
+                    "title": "Де виконано вхід",
+                    "subtitle": "У цих браузерах і застосунках виконано вхід до вашого облікового запису. Вийдіть там, де ви ним більше не користуєтеся.",
+                    "browserOnSystem": "{browser}, {system}",
+                    "unknownPlace": "Невідомий браузер або застосунок",
+                    "thisDevice": "Цей пристрій",
+                    "signedInOn": "Вхід виконано {date}",
+                    "lastUsed": "Востаннє використано {ago}",
+                    "signOut": "Вийти",
+                    "signOutOthers": "Вийти на всіх інших",
+                    "onlyHere": "Більше ніде вхід не виконано.",
+                    "notAllListed": "Показано останні використані: {shown}. Усього відкрито: {total}.",
+                    "confirmOneTitle": "Вийти на цьому пристрої?",
+                    "confirmOneBody": "{place}: сеанс завершиться одразу. Уже збережена робота залишиться. Якщо ви загубили пристрій, змініть і пароль.",
+                    "confirmOthersTitle": "Вийти на всіх інших?",
+                    "confirmOthersBody": "У всіх інших браузерах і застосунках сеанси завершаться одразу. Тут вхід збережеться.",
+                    "cancel": "Скасувати",
+                    "signedOutOne": "Вихід виконано",
+                    "signedOutOthers": "Вихід на всіх інших виконано",
+                    "failed": "Вийти не вдалося. Спробуйте ще раз.",
+                    "loadFailed": "Не вдалося завантажити список.",
+                    "tryAgain": "Спробувати ще раз"
                 }
             },
             "oauth": {

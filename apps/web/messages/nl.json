@@ -5080,6 +5080,8 @@
                     "accountCreatedWith": "Account aangemaakt met {provider}",
                     "passwordChanged": "Wachtwoord gewijzigd",
                     "signedOutEverywhere": "Uitgelogd op alle apparaten",
+                    "signedOutOtherDevices": "Uitgelogd op alle andere apparaten",
+                    "signedOutOneDevice": "Eén apparaat uitgelogd",
                     "connected": "{provider} gekoppeld",
                     "disconnected": "{provider} ontkoppeld",
                     "signedOutElsewhere": "Elders uitgelogd bij {provider}",
@@ -5765,11 +5767,6 @@
                     "subtitle": "Voeg een extra beveiligingslaag toe aan je account",
                     "action": "Binnenkort beschikbaar"
                 },
-                "sessions": {
-                    "title": "Actieve sessies",
-                    "subtitle": "Beheer je actieve sessies op apparaten",
-                    "action": "Sessies bekijken (binnenkort beschikbaar)"
-                },
                 "connectedIdentities": {
                     "title": "Gekoppelde identiteiten",
                     "subtitle": "Log in bij Ever Works met een identiteit die je al gebruikt.",
@@ -5799,6 +5796,29 @@
                     "signInAgain": "Opnieuw inloggen",
                     "connectedToast": "Ever ID gekoppeld.",
                     "disconnectedToast": "Ever ID ontkoppeld."
+                },
+                "signedInPlaces": {
+                    "title": "Waar je bent ingelogd",
+                    "subtitle": "Deze browsers en apps zijn ingelogd op je account. Log uit op de apparaten die je niet meer gebruikt.",
+                    "browserOnSystem": "{browser} op {system}",
+                    "unknownPlace": "Onbekende browser of app",
+                    "thisDevice": "Dit apparaat",
+                    "signedInOn": "Ingelogd op {date}",
+                    "lastUsed": "Laatst gebruikt {ago}",
+                    "signOut": "Uitloggen",
+                    "signOutOthers": "Overal elders uitloggen",
+                    "onlyHere": "Je bent nergens anders ingelogd.",
+                    "notAllListed": "De {shown} laatst gebruikte staan in de lijst. In totaal zijn er {total} open.",
+                    "confirmOneTitle": "Dit apparaat uitloggen?",
+                    "confirmOneBody": "{place} wordt meteen uitgelogd. Werk dat al is opgeslagen, blijft bewaard. Ben je het apparaat kwijt, wijzig dan ook je wachtwoord.",
+                    "confirmOthersTitle": "Overal elders uitloggen?",
+                    "confirmOthersBody": "Alle andere browsers en apps worden meteen uitgelogd. Hier blijf je ingelogd.",
+                    "cancel": "Annuleren",
+                    "signedOutOne": "Uitgelogd",
+                    "signedOutOthers": "Overal elders uitgelogd",
+                    "failed": "Uitloggen is niet gelukt. Probeer het opnieuw.",
+                    "loadFailed": "De lijst kon niet worden geladen.",
+                    "tryAgain": "Opnieuw proberen"
                 }
             },
             "oauth": {

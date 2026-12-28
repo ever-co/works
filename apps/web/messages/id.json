@@ -5080,6 +5080,8 @@
                     "accountCreatedWith": "Akun dibuat dengan {provider}",
                     "passwordChanged": "Kata sandi diubah",
                     "signedOutEverywhere": "Keluar dari semua perangkat",
+                    "signedOutOtherDevices": "Keluar dari semua perangkat lain",
+                    "signedOutOneDevice": "Satu perangkat dikeluarkan",
                     "connected": "{provider} terhubung",
                     "disconnected": "{provider} diputus",
                     "signedOutElsewhere": "Keluar dari {provider} di tempat lain",
@@ -5765,11 +5767,6 @@
                     "subtitle": "Tambahkan lapisan keamanan ekstra ke akun Anda",
                     "action": "Segera Hadir"
                 },
-                "sessions": {
-                    "title": "Sesi Aktif",
-                    "subtitle": "Kelola sesi aktif Anda di berbagai perangkat",
-                    "action": "Lihat Sesi (Segera Hadir)"
-                },
                 "connectedIdentities": {
                     "title": "Identitas terhubung",
                     "subtitle": "Masuk ke Ever Works dengan identitas yang sudah Anda gunakan.",
@@ -5799,6 +5796,29 @@
                     "signInAgain": "Masuk lagi",
                     "connectedToast": "Ever ID terhubung.",
                     "disconnectedToast": "Ever ID diputus."
+                },
+                "signedInPlaces": {
+                    "title": "Tempat Anda masuk",
+                    "subtitle": "Browser dan aplikasi ini sedang masuk ke akun Anda. Keluarkan yang tidak lagi Anda pakai.",
+                    "browserOnSystem": "{browser} di {system}",
+                    "unknownPlace": "Browser atau aplikasi tidak dikenal",
+                    "thisDevice": "Perangkat ini",
+                    "signedInOn": "Masuk pada {date}",
+                    "lastUsed": "Terakhir dipakai {ago}",
+                    "signOut": "Keluarkan",
+                    "signOutOthers": "Keluarkan semua yang lain",
+                    "onlyHere": "Anda tidak masuk di tempat lain.",
+                    "notAllListed": "Yang tercantum adalah {shown} yang terakhir dipakai. Totalnya {total} yang masih masuk.",
+                    "confirmOneTitle": "Keluarkan perangkat ini?",
+                    "confirmOneBody": "{place} langsung dikeluarkan. Pekerjaan yang sudah disimpan tetap ada. Jika perangkatnya hilang, ubah juga kata sandi Anda.",
+                    "confirmOthersTitle": "Keluarkan semua yang lain?",
+                    "confirmOthersBody": "Semua browser dan aplikasi lain langsung dikeluarkan. Di sini Anda tetap masuk.",
+                    "cancel": "Batal",
+                    "signedOutOne": "Sudah dikeluarkan",
+                    "signedOutOthers": "Semua yang lain sudah dikeluarkan",
+                    "failed": "Gagal mengeluarkan. Coba lagi.",
+                    "loadFailed": "Daftar tidak dapat dimuat.",
+                    "tryAgain": "Coba lagi"
                 }
             },
             "oauth": {

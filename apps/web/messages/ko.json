@@ -5080,6 +5080,8 @@
                     "accountCreatedWith": "{provider}(으)로 계정 생성됨",
                     "passwordChanged": "비밀번호 변경됨",
                     "signedOutEverywhere": "모든 기기에서 로그아웃함",
+                    "signedOutOtherDevices": "다른 모든 기기에서 로그아웃함",
+                    "signedOutOneDevice": "기기 한 대에서 로그아웃함",
                     "connected": "{provider} 연결됨",
                     "disconnected": "{provider} 연결 해제됨",
                     "signedOutElsewhere": "다른 곳에서 {provider} 로그아웃됨",
@@ -5765,11 +5767,6 @@
                     "subtitle": "계정에 추가 보안 계층을 추가하세요",
                     "action": "곧 출시 예정"
                 },
-                "sessions": {
-                    "title": "활성 세션",
-                    "subtitle": "기기 간 활성 세션 관리",
-                    "action": "세션 보기(곧 출시 예정)"
-                },
                 "connectedIdentities": {
                     "title": "연결된 ID",
                     "subtitle": "이미 사용 중인 ID로 Ever Works에 로그인하세요.",
@@ -5799,6 +5796,29 @@
                     "signInAgain": "다시 로그인",
                     "connectedToast": "Ever ID가 연결되었습니다.",
                     "disconnectedToast": "Ever ID 연결이 해제되었습니다."
+                },
+                "signedInPlaces": {
+                    "title": "로그인된 위치",
+                    "subtitle": "다음 브라우저와 앱이 내 계정에 로그인되어 있습니다. 더 이상 사용하지 않는 곳은 로그아웃하세요.",
+                    "browserOnSystem": "{system}의 {browser}",
+                    "unknownPlace": "알 수 없는 브라우저 또는 앱",
+                    "thisDevice": "이 기기",
+                    "signedInOn": "{date}에 로그인",
+                    "lastUsed": "마지막 사용: {ago}",
+                    "signOut": "로그아웃",
+                    "signOutOthers": "다른 모든 곳에서 로그아웃",
+                    "onlyHere": "다른 곳에는 로그인되어 있지 않습니다.",
+                    "notAllListed": "최근에 사용한 {shown}개가 표시됩니다. 모두 {total}개가 로그인되어 있습니다.",
+                    "confirmOneTitle": "이 기기에서 로그아웃할까요?",
+                    "confirmOneBody": "{place}: 바로 로그아웃됩니다. 이미 저장된 작업은 그대로 남습니다. 기기를 잃어버렸다면 비밀번호도 변경하세요.",
+                    "confirmOthersTitle": "다른 모든 곳에서 로그아웃할까요?",
+                    "confirmOthersBody": "다른 모든 브라우저와 앱이 바로 로그아웃됩니다. 여기서는 로그인 상태가 유지됩니다.",
+                    "cancel": "취소",
+                    "signedOutOne": "로그아웃했습니다",
+                    "signedOutOthers": "다른 모든 곳에서 로그아웃했습니다",
+                    "failed": "로그아웃하지 못했습니다. 다시 시도하세요.",
+                    "loadFailed": "목록을 불러오지 못했습니다.",
+                    "tryAgain": "다시 시도"
                 }
             },
             "oauth": {

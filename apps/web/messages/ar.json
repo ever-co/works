@@ -5321,6 +5321,8 @@
                     "accountCreatedWith": "تم إنشاء حساب باستخدام {provider}",
                     "passwordChanged": "تم تغيير كلمة المرور",
                     "signedOutEverywhere": "تم تسجيل الخروج من جميع الأجهزة",
+                    "signedOutOtherDevices": "تم تسجيل الخروج من جميع الأجهزة الأخرى",
+                    "signedOutOneDevice": "تم تسجيل الخروج من جهاز واحد",
                     "connected": "تم ربط {provider}",
                     "disconnected": "تم فصل {provider}",
                     "signedOutElsewhere": "تم تسجيل الخروج من {provider} في مكان آخر",
@@ -6006,11 +6008,6 @@
                     "subtitle": "إضافة طبقة أمان إضافية لحسابك",
                     "action": "قريبًا"
                 },
-                "sessions": {
-                    "title": "الجلسات النشطة",
-                    "subtitle": "إدارة جلساتك النشطة عبر الأجهزة",
-                    "action": "عرض الجلسات (قريبًا)"
-                },
                 "connectedIdentities": {
                     "title": "الهويات المرتبطة",
                     "subtitle": "سجّل الدخول إلى Ever Works بهوية تستخدمها بالفعل.",
@@ -6040,6 +6037,29 @@
                     "signInAgain": "تسجيل الدخول مرة أخرى",
                     "connectedToast": "تم ربط Ever ID.",
                     "disconnectedToast": "تم إلغاء ربط Ever ID."
+                },
+                "signedInPlaces": {
+                    "title": "أماكن تسجيل دخولك",
+                    "subtitle": "هذه المتصفحات والتطبيقات مسجّلة الدخول إلى حسابك. سجّل الخروج مما لم تعد تستخدمه.",
+                    "browserOnSystem": "{browser} على {system}",
+                    "unknownPlace": "متصفح أو تطبيق غير معروف",
+                    "thisDevice": "هذا الجهاز",
+                    "signedInOn": "تم تسجيل الدخول في {date}",
+                    "lastUsed": "آخر استخدام {ago}",
+                    "signOut": "تسجيل الخروج",
+                    "signOutOthers": "تسجيل الخروج من كل الأماكن الأخرى",
+                    "onlyHere": "لست مسجّل الدخول في أي مكان آخر.",
+                    "notAllListed": "تعرض القائمة آخر ما استُخدم ({shown}). الإجمالي المفتوح: {total}.",
+                    "confirmOneTitle": "هل تريد تسجيل الخروج من هذا الجهاز؟",
+                    "confirmOneBody": "سيتم تسجيل الخروج من {place} فورًا. يبقى العمل المحفوظ كما هو. إذا فقدت الجهاز، فغيّر كلمة المرور أيضًا.",
+                    "confirmOthersTitle": "هل تريد تسجيل الخروج من كل الأماكن الأخرى؟",
+                    "confirmOthersBody": "سيتم تسجيل الخروج فورًا من كل المتصفحات والتطبيقات الأخرى. ستبقى مسجّل الدخول هنا.",
+                    "cancel": "إلغاء",
+                    "signedOutOne": "تم تسجيل الخروج",
+                    "signedOutOthers": "تم تسجيل الخروج من كل الأماكن الأخرى",
+                    "failed": "تعذّر تسجيل الخروج. حاول مرة أخرى.",
+                    "loadFailed": "تعذّر تحميل القائمة.",
+                    "tryAgain": "حاول مرة أخرى"
                 }
             },
             "oauth": {
