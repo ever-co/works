@@ -407,12 +407,25 @@ export class ProtectedResults {
     }
 
     private async recheck(row: SweepRow) {
+        const startedAt = this.clock();
         const reviewed = await this.review(row);
         if ('reason' in reviewed) return reviewed.changed;
+        // A positive snapshot may already be as old as the lookup. Never add
+        // its latency to the window or advance the row on a clock rollback.
+        const deadline = startedAt + this.checkMs;
+        const finishedAt = this.clock();
+        if (
+            !Number.isSafeInteger(startedAt) ||
+            startedAt < 0 ||
+            !Number.isSafeInteger(finishedAt) ||
+            finishedAt < startedAt ||
+            finishedAt >= deadline
+        )
+            throw denied();
         await this.db
             .createQueryBuilder()
             .update(TABLE)
-            .set({ due: stamp(this.clock() + this.checkMs) })
+            .set({ due: stamp(deadline) })
             .where(coordinates(reference(row)))
             .andWhere('notice IS NULL AND due = :due', { due: row.due })
             .execute();

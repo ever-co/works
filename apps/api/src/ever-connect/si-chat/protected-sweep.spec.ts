@@ -15,6 +15,7 @@ import {
     otherOrg,
     otherTenant,
     seedResults,
+    signal,
     two,
 } from './protected-results.helper-spec';
 
@@ -31,12 +32,12 @@ const rights = (ref = one) => {
     return value;
 };
 const current: CurrentAuthority = (member) => Promise.resolve(grants.get(key(member)) ?? null);
-const fresh = (read: CurrentAuthority = current) => {
+const fresh = (read: CurrentAuthority = current, minutes = 60) => {
     const store = ProtectedResults.create(
         db,
         secrets,
         read,
-        { EVER_WORKS_SI_CHAT_ENABLED: 'true' },
+        { EVER_WORKS_SI_CHAT_ENABLED: 'true', EVER_WORKS_SI_CHAT_REMOVAL_MAX_MIN: String(minutes) },
         () => now,
     );
     if (!store) throw new Error('Expected the enabled fixture');
@@ -179,3 +180,105 @@ it('resumes across tenants past a failed authority and keeps the original due cu
     expect(await restarted.catchUpAll(retry.next)).toEqual({ checked: 1, removed: 1, pending: 0 });
     expect(await restarted.catchUpAll()).toEqual({ checked: 0, removed: 0, pending: 0 });
 }, 30000);
+
+it.each([5, 60])(
+    'keeps the original review deadline after a slow positive check (%i minutes)',
+    async (minutes) => {
+        const half = minutes * 30000;
+        await (
+            await fresh(current, minutes).begin(one)
+        )(answer());
+        now += half;
+        const startedAt = now;
+        const slow = fresh(() => {
+            const snapshot = structuredClone(rights());
+            rights().grants = {};
+            now += half - 1;
+            return Promise.resolve(snapshot);
+        }, minutes);
+        expect(await slow.catchUpAll()).toEqual({ checked: 1, removed: 0, pending: 0 });
+        const restarted = new RemovalSweepJob(fresh(current, minutes));
+        expect(await restarted.catchUp(one)).toMatchObject({ checked: 0 });
+        now = startedAt + half;
+        expect(await restarted.catchUp(one)).toEqual({ checked: 1, removed: 1, pending: 0 });
+        expect((await rows())[0]).toMatchObject({
+            notice: 'tasks',
+            payload: null,
+            lineage: null,
+            due: null,
+        });
+    },
+);
+
+it.each([-1, 1800000, 1800001])(
+    'leaves a due check pending on clock rollback or a stale positive response (%i ms)',
+    async (elapsed) => {
+        await (
+            await results.begin(one)
+        )(answer());
+        now += 1800000;
+        const startedAt = now;
+        const [before] = await rows();
+        const slow = fresh(() => {
+            now += elapsed;
+            return Promise.resolve(structuredClone(rights()));
+        });
+        expect(await slow.catchUpAll()).toEqual({ checked: 1, removed: 0, pending: 1 });
+        expect(await rows()).toEqual([before]);
+        now = Math.max(startedAt, now);
+        grants.clear();
+        expect(await job.catchUpAll()).toEqual({ checked: 1, removed: 1, pending: 0 });
+    },
+);
+
+it('honors confirmed removal even when the lookup outlasts the next check', async () => {
+    await (
+        await results.begin(one)
+    )(answer());
+    const slow = fresh(() => {
+        now += 1800001;
+        return Promise.resolve(null);
+    });
+    expect(await new RemovalSweepJob(slow).memberLeft(one)).toEqual({
+        checked: 1,
+        removed: 1,
+        pending: 0,
+    });
+    expect((await rows())[0]).toMatchObject({ payload: null, lineage: null, due: null });
+});
+
+it.each(['retire', 'renew'])(
+    'keeps the concurrent event update when a periodic check resumes (%s)',
+    async (change) => {
+        await (
+            await results.begin(one)
+        )(answer());
+        now += 1800000;
+        const started = signal();
+        const resumed = signal();
+        const slow = fresh(async () => {
+            const snapshot = structuredClone(rights());
+            started.resolve();
+            await resumed.promise;
+            return snapshot;
+        });
+        const pending = slow.catchUpAll();
+        await started.promise;
+        try {
+            now += 1000;
+            if (change === 'retire') grants.clear();
+            expect(await job.sendChoicesChanged(one)).toEqual({
+                checked: 1,
+                removed: change === 'retire' ? 1 : 0,
+                pending: 0,
+            });
+        } finally {
+            resumed.resolve();
+        }
+        expect(await pending).toEqual({ checked: 1, removed: 0, pending: 0 });
+        now += 1799999;
+        expect(await job.catchUpAll()).toMatchObject({ checked: 0 });
+        now += 1;
+        expect(await job.catchUpAll()).toMatchObject({ checked: change === 'retire' ? 0 : 1 });
+    },
+);
