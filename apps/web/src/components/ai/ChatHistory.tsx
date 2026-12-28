@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils/cn';
 import { useChatContext } from './ChatProvider';
 import { MessageSquare, Trash2, ArrowLeft, Loader2 } from 'lucide-react';
 import { formatConversationDate } from './conversation-date';
+import { ChatsNotLoaded, OlderChats } from './OlderChats';
 
 interface ChatHistoryProps {
     onClose: () => void;
@@ -19,6 +20,8 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
     const {
         conversations,
         conversationsLoading,
+        conversationsFailed,
+        olderConversations,
         conversationId,
         loadConversation,
         deleteConv,
@@ -51,6 +54,9 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
             date: dateTimeText(dateStr, SHORT_DATE),
         });
 
+    const hasNoRows = conversations.length === 0 && !olderConversations.exist;
+    const isEmpty = hasNoRows && !conversationsFailed;
+
     return (
         <div className="flex flex-col h-full">
             {/* Header */}
@@ -74,11 +80,14 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
 
             {/* Conversation list */}
             <div className="flex-1 overflow-y-auto">
+                {conversationsFailed && (
+                    <ChatsNotLoaded onRetry={() => void refreshConversations()} />
+                )}
                 {conversationsLoading ? (
                     <div className="flex items-center justify-center py-12">
                         <Loader2 className="w-4 h-4 animate-spin text-text-muted dark:text-text-muted-dark" />
                     </div>
-                ) : conversations.length === 0 ? (
+                ) : isEmpty ? (
                     <div className="flex flex-col items-center justify-center py-12 px-6 text-center">
                         <MessageSquare className="w-8 h-8 text-text-muted/30 dark:text-text-muted-dark/30 mb-3" />
                         <p
@@ -149,6 +158,14 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
                                 </div>
                             );
                         })}
+                        {olderConversations.exist && (
+                            <OlderChats
+                                isLoading={olderConversations.loading}
+                                hasFailed={olderConversations.failed}
+                                disabled={deletingId !== null}
+                                onShow={() => void olderConversations.show()}
+                            />
+                        )}
                     </div>
                 )}
             </div>
