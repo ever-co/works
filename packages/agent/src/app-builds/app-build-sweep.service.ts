@@ -11,9 +11,11 @@ import { AppBuildRepository } from '../database/repositories/app-build.repositor
 import type { WorkBuild } from '../entities/work-build.entity';
 import { appBuildBlock } from './app-build-prepare.runner';
 import { AppBuildRunDiscoveryService } from './app-build-run-discovery.service';
+import { AppBuildWatchRunner, type AppBuildWatchSkipReason } from './app-build-watch.runner';
 import {
     APP_BUILD_SPEC_SOURCE,
     AppBuildsService,
+    isTerminalBuildStatus,
     type AppBuildSpecSource,
 } from './app-builds.service';
 
@@ -78,11 +80,18 @@ import {
  *    schema's 5–180), once per Work and commit per tick. A Build dispatched
  *    LATER than it was queued is measured from its dispatch, which is when its
  *    run could first exist.
+ * 3. **Started and never came back, `lost` (§7.4, FR-36).** An open Build whose
+ *    run started more than `timeoutMinutes + 30` minutes ago, and about which the
+ *    build service has said nothing for {@link APP_BUILD_LOST_GRACE_MINUTES}
+ *    minutes, is asked for one last time through `AppBuildWatchRunner`. A final
+ *    answer settles the Build with its real result; an answer that the run is still
+ *    going leaves it open, because nobody lost track of it; no answer fails it as
+ *    `lost` with `AppBuildRepository.markLost`. The pass runs BEFORE the silent
+ *    pass: in process, that pass's own watch would otherwise hold the lease this
+ *    question needs on every tick.
  *
- * The remaining T21 passes — the silent-Build watch dispatch, the adopted half of
- * the `lost` rule (`startedAt + timeoutMinutes + 30`), the `digestUnconfirmed`
- * recheck, the orphaned verification secrets and T21a's run discovery — belong in
- * THIS file, beside these two, so the one lock covers them all.
+ * The remaining T21 pass — the `digestUnconfirmed` recheck — belongs in THIS file,
+ * beside these, so the one lock covers them all.
  *
  * ## One lock, taken here
  *
@@ -156,7 +165,30 @@ export const APP_BUILD_TIMEOUT_MINUTES_MIN = 5;
 /** The schema's upper bound on `build.resources.timeoutMinutes` (APW-03 `schema.md` §9:179). */
 export const APP_BUILD_TIMEOUT_MINUTES_MAX = 180;
 
+/**
+ * How many last questions one tick asks. Each is a call to a build service that may
+ * be down, made while the tick holds its lock, so the rest wait for the next tick.
+ */
+export const APP_BUILD_LAST_QUESTIONS_PER_TICK = 20;
+
 const MINUTE_MS = 60_000;
+
+/** The watch did not reach the build service at all, so its silence proves nothing. */
+const NOT_ASKED_REASONS: ReadonlySet<string> = new Set<AppBuildWatchSkipReason>([
+    'invalidPayload',
+    'concurrencyLimited',
+    'buildUnavailable',
+    'leaseHeld',
+]);
+
+/** What the last question about a Build brought back. */
+type AppBuildLastAnswer = 'finished' | 'stillGoing' | 'notAsked' | 'silence';
+
+/** The counters both halves of the `lost` rule add to. */
+type AppBuildLostCounters = Pick<
+    AppBuildSweepSummary,
+    'lostCandidates' | 'lostMarked' | 'lostFinalized' | 'lostFailed'
+>;
 
 /** Why a tick ran no pass. */
 export type AppBuildSweepSkipReason = 'locked' | 'lockUnavailable';
@@ -175,14 +207,16 @@ export interface AppBuildSweepSummary {
     readonly redriveRequested: number;
     /** Re-drive: Works whose `requestPrepare` threw. */
     readonly redriveFailed: number;
-    /** Lost: never-adopted candidates read (before each Build's own deadline). */
+    /** Lost: candidates of both halves read (before each Build's own deadline). */
     readonly lostCandidates: number;
-    /** Lost: Builds this tick's `markNeverAdoptedLost` moved. */
+    /** Lost: Builds this tick failed as `lost`. */
     readonly lostMarked: number;
     /** Lost: of those, Builds `finalize` settled. */
     readonly lostFinalized: number;
-    /** Lost: Builds whose `markNeverAdoptedLost` or `finalize` threw (an unreadable spec is the default). */
+    /** Lost: Builds whose write or `finalize` threw (an unreadable spec is the default). */
     readonly lostFailed: number;
+    /** Lost: started Builds whose last question brought the real result instead. */
+    readonly lostAnswered?: number;
     /** Discovery (T21a): runs recorded through `recordProviderRun(…, 'poll')` this tick. */
     readonly discoveryRunsRecorded?: number;
     /** Discovery (T21a): Builds those runs created. */
@@ -232,6 +266,19 @@ export function appBuildTimeoutMinutes(value: unknown): number {
     );
 }
 
+/** Both halves of the `lost` rule as one set of counters. */
+function addLostCounters(
+    first: AppBuildLostCounters,
+    second: AppBuildLostCounters,
+): AppBuildLostCounters {
+    return {
+        lostCandidates: first.lostCandidates + second.lostCandidates,
+        lostMarked: first.lostMarked + second.lostMarked,
+        lostFinalized: first.lostFinalized + second.lostFinalized,
+        lostFailed: first.lostFailed + second.lostFailed,
+    };
+}
+
 @Injectable()
 export class AppBuildSweepService {
     private readonly logger = new Logger(AppBuildSweepService.name);
@@ -255,6 +302,10 @@ export class AppBuildSweepService {
         @Optional()
         @Inject(AppBuildsTelemetry)
         private readonly telemetry?: AppBuildsTelemetry,
+        // The last question before a started Build is failed as `lost`. Unbound, no
+        // started Build is ever failed: it is never closed without being asked for.
+        @Optional()
+        private readonly watch?: AppBuildWatchRunner,
     ) {}
 
     /**
@@ -302,7 +353,7 @@ export class AppBuildSweepService {
     }
 
     /**
-     * Both passes, WITHOUT the lock — {@link runSweep} is the entry point; this
+     * Every pass, WITHOUT the lock — {@link runSweep} is the entry point; this
      * is its body, public for the specs and for a caller that already holds
      * `app-builds:sweep`. It is never reachable over the internal RPC channel
      * (see {@link runSweep}).
@@ -321,15 +372,29 @@ export class AppBuildSweepService {
             this.logger.warn(`App builds: the sweep's re-drive read failed (${errorText(error)}).`);
         }
 
-        let lost: Pick<
-            AppBuildSweepSummary,
-            'lostCandidates' | 'lostMarked' | 'lostFinalized' | 'lostFailed'
-        > = { lostCandidates: 0, lostMarked: 0, lostFinalized: 0, lostFailed: 0 };
+        let lost: AppBuildLostCounters = {
+            lostCandidates: 0,
+            lostMarked: 0,
+            lostFinalized: 0,
+            lostFailed: 0,
+        };
         try {
             lost = await this.lostPass(nowMs);
         } catch (error) {
             passesFailed += 1;
             this.logger.warn(`App builds: the sweep's lost read failed (${errorText(error)}).`);
+        }
+
+        let lostAnswered = 0;
+        try {
+            const started = await this.startedLostPass(nowMs);
+            lost = addLostCounters(lost, started);
+            lostAnswered = started.lostAnswered;
+        } catch (error) {
+            passesFailed += 1;
+            this.logger.warn(
+                `App builds: the sweep's read of started builds failed (${errorText(error)}).`,
+            );
         }
 
         // T21a — discovery BEFORE the silent pass (§7.4a), so a run with no
@@ -371,7 +436,7 @@ export class AppBuildSweepService {
         }
 
         // APW-05 T38 — plan §9.1's tick: `observed` is the open Builds this tick offered an
-        // observation (the silent pass's watches), `lost` the never-adopted Builds it failed,
+        // observation (the silent pass's watches), `lost` the Builds it failed as lost,
         // `verifySecretsRemoved` the orphaned verification secrets it removed. Counters only.
         this.telemetry?.track(APP_BUILD_TELEMETRY_EVENTS.sweepTick, {
             observed: silent.silentDispatched,
@@ -384,6 +449,7 @@ export class AppBuildSweepService {
             passesFailed,
             ...redrive,
             ...lost,
+            lostAnswered,
             discoveryRunsRecorded,
             discoveryBuildsCreated,
             ...silent,
@@ -567,9 +633,120 @@ export class AppBuildSweepService {
 
     /** `5 min + timeoutMinutes + 30` — §7.4's never-adopted allowance, in ms. */
     private lostAfterMs(timeoutMinutes: number): number {
-        return (
-            APP_BUILD_ADOPT_WINDOW_MS + (timeoutMinutes + APP_BUILD_LOST_GRACE_MINUTES) * MINUTE_MS
+        return APP_BUILD_ADOPT_WINDOW_MS + this.startedLostAfterMs(timeoutMinutes);
+    }
+
+    /* ---------------------------------------------------------------------- *
+     * Pass 2b — started Builds failed as `lost` (§7.4, FR-36)
+     * ---------------------------------------------------------------------- */
+
+    private async startedLostPass(
+        nowMs: number,
+    ): Promise<AppBuildLostCounters & { readonly lostAnswered: number }> {
+        const watch = this.watch;
+        if (!watch) {
+            return {
+                lostCandidates: 0,
+                lostMarked: 0,
+                lostFinalized: 0,
+                lostFailed: 0,
+                lostAnswered: 0,
+            };
+        }
+
+        const candidates = await this.builds.findStartedUnanswered(
+            nowMs - this.startedLostAfterMs(APP_BUILD_TIMEOUT_MINUTES_MIN),
+            nowMs - APP_BUILD_LOST_GRACE_MINUTES * MINUTE_MS,
+            APP_BUILD_SWEEP_BATCH,
         );
+
+        const timeouts = new Map<string, number>();
+        let asked = 0;
+        let marked = 0;
+        let finalized = 0;
+        let failed = 0;
+        let answered = 0;
+
+        for (const build of candidates) {
+            if (asked >= APP_BUILD_LAST_QUESTIONS_PER_TICK) {
+                break;
+            }
+            try {
+                const minutes = await this.timeoutMinutes(build, timeouts);
+                const startedAt = build.startedAt ? new Date(build.startedAt).getTime() : nowMs;
+                if (nowMs <= startedAt + this.startedLostAfterMs(minutes)) {
+                    continue;
+                }
+
+                asked += 1;
+                const answer = await this.askOneLastTime(watch, build);
+                if (answer === 'finished') {
+                    answered += 1;
+                }
+                if (answer !== 'silence') {
+                    continue;
+                }
+
+                // Re-checks that the Build is still open, so a result that arrived in
+                // the meantime keeps its place and is finalised by whoever recorded it.
+                const moved = await this.builds.markLost([build.id], new Date(nowMs));
+                if (moved === 0) {
+                    continue;
+                }
+                marked += 1;
+
+                const result = await this.service.finalize(build.id);
+                if (result.finalized) {
+                    finalized += 1;
+                }
+                this.logger.debug(
+                    `App builds: build ${build.id} of work ${build.workId} started, never came back and is failed as lost.`,
+                );
+            } catch (error) {
+                failed += 1;
+                this.logger.warn(
+                    `App builds: the sweep could not settle started build ${build.id} (${errorText(error)}).`,
+                );
+            }
+        }
+
+        return {
+            lostCandidates: candidates.length,
+            lostMarked: marked,
+            lostFinalized: finalized,
+            lostFailed: failed,
+            lostAnswered: answered,
+        };
+    }
+
+    /**
+     * One observation of the Build through the watch runner, which records whatever
+     * the build service answers. A question that throws is a service that did not
+     * answer.
+     */
+    private async askOneLastTime(
+        watch: AppBuildWatchRunner,
+        build: WorkBuild,
+    ): Promise<AppBuildLastAnswer> {
+        try {
+            const result = await watch.run({ buildId: build.id, reason: 'sweep' });
+            if (result.observedStatus) {
+                const finished = isTerminalBuildStatus(result.observedStatus);
+                return finished ? 'finished' : 'stillGoing';
+            }
+            const notAsked = result.reason !== null && NOT_ASKED_REASONS.has(result.reason);
+            return notAsked ? 'notAsked' : 'silence';
+        } catch (error) {
+            this.logger.debug(
+                `App builds: the last question about build ${build.id} got no answer (${errorText(error)}).`,
+            );
+            return 'silence';
+        }
+    }
+
+    /** `timeoutMinutes + 30` — §7.4's allowance for a Build that started, in ms. */
+    private startedLostAfterMs(timeoutMinutes: number): number {
+        return (timeoutMinutes + APP_BUILD_LOST_GRACE_MINUTES) * MINUTE_MS;
     }
 
     /**
