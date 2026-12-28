@@ -29,6 +29,8 @@ export type SourceBackfillStop = EventSourceFailureReason | 'not_configured';
 export interface SourceBackfillUnreadPart {
 	/** Its name for the person, as it stands in the settings of the source. */
 	part: string;
+	/** What the service calls it, when the settings only hold its id. */
+	name?: string;
 	reason: EventSourceFailureReason;
 }
 

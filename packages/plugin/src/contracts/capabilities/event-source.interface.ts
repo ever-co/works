@@ -44,6 +44,8 @@ export interface EventSourceMissedPart {
 
 /** A part of a source that this pull could not read. */
 export interface EventSourceFailedPart extends EventSourceMissedPart {
+	/** What the service calls it, when the settings only hold its id. It may be there one time and not the next. */
+	name?: string;
 	/** What the client of the service threw. */
 	error: unknown;
 }

@@ -6,6 +6,8 @@ export const EVENT_SOURCE_FAILURE_REASONS = [
 	'credential_rejected',
 	/** The key is right, but it may not read what the pull asks for. */
 	'permission_missing',
+	/** The app is not in this channel any more, or the channel is gone. */
+	'not_a_member',
 	/** The service limits how often it can be asked. */
 	'rate_limited',
 	/** No answer, or an answer that the service itself has a problem. */
@@ -90,6 +92,8 @@ export function eventSourceFailureNeedsAttention(failure: EventSourceFailure | n
 export interface EventSourceUnreadPart {
 	/** Its name for the person, as it stands in the settings of the source. */
 	part: string;
+	/** What the service calls it, when the settings only hold its id. */
+	name?: string;
 	reason: EventSourceFailureReason;
 	/** Failed reads in a row. */
 	count: number;
@@ -109,7 +113,7 @@ export const EVENT_SOURCE_UNREAD_PARTS_METADATA_KEY = 'eventSourceUnreadParts';
 function readUnreadPart(stored: unknown): EventSourceUnreadPart | null {
 	if (!stored || typeof stored !== 'object') return null;
 
-	const { part, reason, count, firstFailedAt, lastFailedAt, start, failedInThisSweep } = stored as Record<
+	const { part, name, reason, count, firstFailedAt, lastFailedAt, start, failedInThisSweep } = stored as Record<
 		string,
 		unknown
 	>;
@@ -121,8 +125,10 @@ function readUnreadPart(stored: unknown): EventSourceUnreadPart | null {
 	const { since, backfill } = start as Record<string, unknown>;
 	if (!isDate(since)) return null;
 
+	const hasName = typeof name === 'string' && name.length > 0;
 	return {
 		part,
+		...(hasName ? { name } : {}),
 		reason: isReason(reason) ? reason : 'failed',
 		count,
 		firstFailedAt,
