@@ -17562,6 +17562,79 @@
                 "filterGroup": "Filtruj grupę",
                 "removeFilter": "Usuń filtr",
                 "close": "Zamknij"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Wstrzymaj agenta",
+                    "resumeAgent": "Wznów agenta",
+                    "runAgent": "Uruchom agenta teraz",
+                    "pauseMission": "Wstrzymaj misję",
+                    "resumeMission": "Wznów misję",
+                    "runWorkSchedule": "Uruchom teraz harmonogram Worka",
+                    "runTask": "Uruchom zadanie"
+                },
+                "aliases": {
+                    "pauseAgent": "zatrzymaj agenta, pauza agenta, zawieś agenta",
+                    "resumeAgent": "kontynuuj agenta, przywróć agenta, zakończ pauzę agenta",
+                    "runAgent": "włącz agenta, startuj agenta, odpal agenta",
+                    "pauseMission": "zatrzymaj misję, pauza misji, zawieś misję",
+                    "resumeMission": "kontynuuj misję, przywróć misję, zakończ pauzę misji",
+                    "runWorkSchedule": "zaktualizuj work, zacznij aktualizację, automatyzacja",
+                    "runTask": "zacznij zadanie, wykonaj zadanie, odpal zadanie"
+                },
+                "questions": {
+                    "agent": "Który agent?",
+                    "mission": "Która misja?",
+                    "work": "Który Work?",
+                    "task": "Które zadanie?"
+                },
+                "reasons": {
+                    "ownerOnly": "Wymaga dostępu właściciela",
+                    "editorOnly": "Wymaga dostępu edytora",
+                    "alreadyPaused": "Już na pauzie",
+                    "notPaused": "Nie na pauzie",
+                    "notActivated": "Jeszcze nieaktywowany",
+                    "alreadyRunning": "Już działa",
+                    "resumeFirst": "Najpierw wznów",
+                    "notActive": "Nie działa",
+                    "completed": "Już zakończona",
+                    "noSchedule": "Brak harmonogramu",
+                    "schedulePaused": "Harmonogram na pauzie",
+                    "workPaused": "Work na pauzie",
+                    "offline": "Jesteś offline"
+                },
+                "titles": {
+                    "pause": "Wstrzymać: {name}?",
+                    "resume": "Wznowić: {name}?",
+                    "run": "Uruchomić teraz: {name}?",
+                    "runSchedule": "Uruchomić teraz harmonogram: {name}?"
+                },
+                "effects": {
+                    "pauseAgent": "Trwające uruchomienie najpierw się zakończy. Potem agent nie zacznie niczego nowego, dopóki go nie wznowisz.",
+                    "resumeAgent": "Agent znów przyjmuje pracę. To, co czekało podczas pauzy, zaczyna się teraz, od najstarszego.",
+                    "runAgent": "Agent od razu zaczyna jedno uruchomienie, niezależnie od harmonogramu. Uruchomienie może kosztować.",
+                    "pauseMission": "Misja nie zacznie niczego nowego, dopóki jej nie wznowisz. Jej pomysły i Worki pozostają bez zmian.",
+                    "resumeMission": "Misja znów jest aktywna i działa dalej od miejsca, w którym się zatrzymała.",
+                    "runWorkSchedule": "Zaplanowana aktualizacja tego Worka zaczyna się od razu. Może kosztować.",
+                    "runTask": "Agent tego zadania od razu zaczyna nad nim pracę. Uruchomienie może kosztować."
+                },
+                "actions": {
+                    "pause": "Wstrzymaj",
+                    "resume": "Wznów",
+                    "run": "Uruchom teraz",
+                    "cancel": "Anuluj"
+                },
+                "done": {
+                    "pause": "Wstrzymano: {name}.",
+                    "resume": "Znów działa: {name}.",
+                    "run": "Rozpoczęto uruchomienie: {name}.",
+                    "runSchedule": "Rozpoczęto aktualizację: {name}."
+                },
+                "refused": "Nic się nie zmieniło: {name}",
+                "back": "Wstecz",
+                "choose": "Wybierz",
+                "tryAgain": "Spróbuj ponownie",
+                "typeToFindMore": "Nie widać wszystkich. Wpisz nazwę, aby znaleźć pozostałe."
             }
         },
         "licenceNotice": {

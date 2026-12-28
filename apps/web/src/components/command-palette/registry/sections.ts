@@ -15,6 +15,7 @@ import type {
     WorkspaceSearchResponse,
 } from '@ever-works/contracts/api';
 import { otherScreenNames } from '@/lib/palette/former-screen-names';
+import type { PaletteTarget } from '@/lib/palette/command-targets';
 import type { PaletteRecentEntry } from '../hooks/use-palette-recents';
 import { localMatchScore } from './local-match';
 import { isRecordKind, PALETTE_KINDS, statusBadge } from './kinds';
@@ -63,7 +64,8 @@ export type PaletteRowAction =
     | { type: 'openList'; href: string }
     | { type: 'askChat' }
     | { type: 'createTask' }
-    | { type: 'openHelp' };
+    | { type: 'openHelp' }
+    | { type: 'target'; target: PaletteTarget };
 
 export interface PaletteRow {
     /** Unique across the whole palette; also the cmdk item value. */
@@ -74,6 +76,8 @@ export interface PaletteRow {
     name?: string;
     subtitle: string | null;
     badge: string | null;
+    /** Why the row cannot be chosen: it is shown dimmed with this text, and the keys skip it. */
+    disabledReason?: string | null;
     action: PaletteRowAction;
     /** The group `Tab` narrows to from this row, or null when it cannot narrow. */
     filter: PaletteFilter | null;
@@ -203,6 +207,7 @@ function commandRow(ctx: PaletteCommandContext, command: PaletteCommand): Palett
         title: command.label(ctx),
         subtitle: null,
         badge: null,
+        disabledReason: command.blockedReason?.(ctx) ?? null,
         action: { type: 'command', command },
         filter: 'command',
     };
@@ -531,6 +536,11 @@ export function buildPaletteSections(input: BuildPaletteSectionsInput): PaletteS
 /** Every row in render order — what arrow keys and `Ctrl/Cmd+1..9` walk. */
 export function flattenRows(sections: readonly PaletteSection[]): PaletteRow[] {
     return sections.flatMap((section) => section.rows);
+}
+
+/** The row the selection falls back to: the first one that can be chosen. */
+export function firstSelectableRow(rows: readonly PaletteRow[]): PaletteRow | null {
+    return rows.find((row) => !row.disabledReason) ?? null;
 }
 
 /** The filter a section narrows to, for the chip label. */

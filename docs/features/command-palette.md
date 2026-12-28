@@ -7,7 +7,7 @@ description: One search box for the whole dashboard. Find records in your worksp
 
 # Search and Command Palette
 
-The palette is one search box for the whole dashboard. It finds Missions, Tasks, Agents, Works and other records of your workspace, opens any dashboard screen, and runs commands such as **New Task** or **Toggle dark mode**.
+The palette is one search box for the whole dashboard. It finds Missions, Tasks, Agents, Works and other records of your workspace, opens any dashboard screen, and runs commands such as **New Task**, **Pause Agent** or **Toggle dark mode**.
 
 ## Opening it
 
@@ -57,6 +57,27 @@ The empty palette shows, in this order:
 
 Commands also answer to other words: "dark mode" finds **Toggle dark mode**, and "log out" finds **Sign out**.
 
+### Commands that pause, resume or run something
+
+| Command                   | What it does                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Pause Agent**           | The run in progress finishes first, then the Agent starts nothing new                             |
+| **Resume Agent**          | The Agent takes on work again, and what waited during the pause starts, oldest first              |
+| **Run Agent now**         | Starts one run, whatever the Agent's schedule. A run can cost money                               |
+| **Pause Mission**         | The Mission starts nothing new. Its Ideas and Works stay as they are                              |
+| **Resume Mission**        | The Mission goes on from where it stopped. This also starts a failed Mission again                |
+| **Run Work schedule now** | Starts the scheduled update of a Work without waiting for its next time. An update can cost money |
+| **Run Task**              | The Task's Agent starts working on it. A run can cost money                                       |
+
+Each of these commands ends in dots, because it asks two questions before it acts:
+
+1. **Which one?** Type part of the name and press `Enter` on the row you want.
+2. **Are you sure?** The palette says what will happen, for example "Pause Wren? A run in progress finishes first." `Enter` or the button says yes, `Esc` or **Cancel** goes back to the list.
+
+A row that cannot be chosen stays in the list, dimmed, with the reason at its end: **Already paused**, **No schedule**, or **Needs owner access** for a record that belongs to a colleague. The arrow keys skip it. Without a connection the commands themselves are dimmed with **You're offline**.
+
+When it is done, a short notice says so, with an **Open** link to the record. When it is refused, the notice says why, and nothing has changed.
+
 ## Keys
 
 | Key                         | Action                                        |
@@ -69,6 +90,8 @@ Commands also answer to other words: "dark mode" finds **Toggle dark mode**, and
 | `Ctrl`/`⌘` + `1` to `9`     | Open the first to ninth visible row           |
 | `Backspace` in an empty box | Remove the group filter, or close the palette |
 | `Esc`                       | Remove the group filter, or close the palette |
+
+While a command asks its questions, `Esc` and `Backspace` in an empty box go one step back.
 
 When a search fails, the palette says so in a banner, and `Enter` tries again.
 

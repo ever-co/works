@@ -17562,6 +17562,79 @@
                 "filterGroup": "Filtrar grupo",
                 "removeFilter": "Remover filtro",
                 "close": "Fechar"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Pausar agente",
+                    "resumeAgent": "Retomar agente",
+                    "runAgent": "Executar agente agora",
+                    "pauseMission": "Pausar missão",
+                    "resumeMission": "Retomar missão",
+                    "runWorkSchedule": "Executar agora o agendamento de um Work",
+                    "runTask": "Executar tarefa"
+                },
+                "aliases": {
+                    "pauseAgent": "parar agente, suspender agente, interromper agente",
+                    "resumeAgent": "continuar agente, reativar agente, tirar agente da pausa",
+                    "runAgent": "iniciar agente, disparar agente, rodar agente",
+                    "pauseMission": "parar missão, suspender missão, interromper missão",
+                    "resumeMission": "continuar missão, reativar missão, tirar missão da pausa",
+                    "runWorkSchedule": "atualizar work agora, iniciar atualização, automação",
+                    "runTask": "iniciar tarefa, disparar tarefa, rodar tarefa"
+                },
+                "questions": {
+                    "agent": "Qual agente?",
+                    "mission": "Qual missão?",
+                    "work": "Qual Work?",
+                    "task": "Qual tarefa?"
+                },
+                "reasons": {
+                    "ownerOnly": "Requer acesso de proprietário",
+                    "editorOnly": "Requer acesso de editor",
+                    "alreadyPaused": "Já está em pausa",
+                    "notPaused": "Não está em pausa",
+                    "notActivated": "Ainda não ativado",
+                    "alreadyRunning": "Já está em execução",
+                    "resumeFirst": "Retome primeiro",
+                    "notActive": "Não está em atividade",
+                    "completed": "Já concluída",
+                    "noSchedule": "Sem agendamento",
+                    "schedulePaused": "Agendamento em pausa",
+                    "workPaused": "Work em pausa",
+                    "offline": "Você está sem conexão"
+                },
+                "titles": {
+                    "pause": "Pausar {name}?",
+                    "resume": "Retomar {name}?",
+                    "run": "Executar {name} agora?",
+                    "runSchedule": "Executar agora o agendamento de {name}?"
+                },
+                "effects": {
+                    "pauseAgent": "A execução em andamento termina primeiro. Depois, o agente não começa nada novo até você retomá-lo.",
+                    "resumeAgent": "O agente volta a aceitar trabalho. O que esperava durante a pausa começa agora, do mais antigo para o mais novo.",
+                    "runAgent": "O agente inicia uma execução imediatamente, seja qual for o agendamento. Uma execução pode custar dinheiro.",
+                    "pauseMission": "A missão não começa nada novo até você retomá-la. As ideias e os Works dela ficam como estão.",
+                    "resumeMission": "A missão volta a ficar ativa e continua de onde parou.",
+                    "runWorkSchedule": "A atualização agendada deste Work começa imediatamente. Ela pode custar dinheiro.",
+                    "runTask": "O agente desta tarefa começa a trabalhar nela imediatamente. Uma execução pode custar dinheiro."
+                },
+                "actions": {
+                    "pause": "Pausar",
+                    "resume": "Retomar",
+                    "run": "Executar agora",
+                    "cancel": "Cancelar"
+                },
+                "done": {
+                    "pause": "{name} está em pausa.",
+                    "resume": "{name} voltou à atividade.",
+                    "run": "A execução de {name} começou.",
+                    "runSchedule": "A atualização de {name} começou."
+                },
+                "refused": "Nada mudou em {name}",
+                "back": "Voltar",
+                "choose": "Escolher",
+                "tryAgain": "Tentar novamente",
+                "typeToFindMore": "Nem todos são mostrados. Digite um nome para encontrar os outros."
             }
         },
         "licenceNotice": {

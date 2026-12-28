@@ -17562,6 +17562,79 @@
                 "filterGroup": "グループで絞り込み",
                 "removeFilter": "フィルターを解除",
                 "close": "閉じる"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "エージェントを一時停止",
+                    "resumeAgent": "エージェントを再開",
+                    "runAgent": "エージェントを今すぐ実行",
+                    "pauseMission": "ミッションを一時停止",
+                    "resumeMission": "ミッションを再開",
+                    "runWorkSchedule": "Work のスケジュールを今すぐ実行",
+                    "runTask": "タスクを実行"
+                },
+                "aliases": {
+                    "pauseAgent": "エージェント停止, エージェントを止める, エージェント休止",
+                    "resumeAgent": "エージェント再開, エージェントを続ける, 一時停止を解除",
+                    "runAgent": "エージェント起動, エージェントを開始, エージェントを動かす",
+                    "pauseMission": "ミッション停止, ミッションを止める, ミッション休止",
+                    "resumeMission": "ミッション再開, ミッションを続ける, 一時停止を解除",
+                    "runWorkSchedule": "work を更新, 更新を開始, 自動化を実行",
+                    "runTask": "タスク開始, タスクを始める, タスク起動"
+                },
+                "questions": {
+                    "agent": "どのエージェントですか？",
+                    "mission": "どのミッションですか？",
+                    "work": "どの Work ですか？",
+                    "task": "どのタスクですか？"
+                },
+                "reasons": {
+                    "ownerOnly": "所有者の権限が必要です",
+                    "editorOnly": "編集者の権限が必要です",
+                    "alreadyPaused": "すでに一時停止中です",
+                    "notPaused": "一時停止していません",
+                    "notActivated": "まだ有効化されていません",
+                    "alreadyRunning": "すでに実行中です",
+                    "resumeFirst": "先に再開してください",
+                    "notActive": "稼働していません",
+                    "completed": "すでに完了しています",
+                    "noSchedule": "スケジュールがありません",
+                    "schedulePaused": "スケジュールは一時停止中です",
+                    "workPaused": "Work は一時停止中です",
+                    "offline": "オフラインです"
+                },
+                "titles": {
+                    "pause": "{name} を一時停止しますか？",
+                    "resume": "{name} を再開しますか？",
+                    "run": "{name} を今すぐ実行しますか？",
+                    "runSchedule": "{name} のスケジュールを今すぐ実行しますか？"
+                },
+                "effects": {
+                    "pauseAgent": "進行中の実行は最後まで続きます。その後、再開するまでエージェントは新しいことを始めません。",
+                    "resumeAgent": "エージェントは再び作業を受け付けます。一時停止中に待っていた作業が、古いものから順に今始まります。",
+                    "runAgent": "スケジュールに関係なく、エージェントがすぐに 1 回実行します。実行には費用がかかることがあります。",
+                    "pauseMission": "再開するまで、ミッションは新しいことを始めません。アイデアと Work はそのまま残ります。",
+                    "resumeMission": "ミッションは再び有効になり、止まったところから続きます。",
+                    "runWorkSchedule": "この Work の予定された更新がすぐに始まります。費用がかかることがあります。",
+                    "runTask": "このタスクのエージェントがすぐに作業を始めます。実行には費用がかかることがあります。"
+                },
+                "actions": {
+                    "pause": "一時停止",
+                    "resume": "再開",
+                    "run": "今すぐ実行",
+                    "cancel": "キャンセル"
+                },
+                "done": {
+                    "pause": "{name} を一時停止しました。",
+                    "resume": "{name} を再開しました。",
+                    "run": "{name} の実行を開始しました。",
+                    "runSchedule": "{name} の更新を開始しました。"
+                },
+                "refused": "{name} は変更されていません",
+                "back": "戻る",
+                "choose": "選択",
+                "tryAgain": "もう一度試す",
+                "typeToFindMore": "すべては表示されていません。名前を入力すると残りを探せます。"
             }
         },
         "licenceNotice": {

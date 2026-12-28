@@ -31,6 +31,7 @@ vi.mock('next-intl', async () => {
 });
 
 vi.mock('@/i18n/navigation', () => ({
+    Link: 'a',
     useRouter: () => ({ push: mocks.push, replace: vi.fn(), prefetch: vi.fn() }),
     usePathname: () => mocks.pathname,
 }));
@@ -38,6 +39,8 @@ vi.mock('@/i18n/navigation-client', () => ({
     withWorkspaceHref: (href: string) => href,
 }));
 vi.mock('@/app/actions/auth', () => ({ logout: vi.fn() }));
+vi.mock('@/app/actions/dashboard/palette-commands', () => ({}));
+vi.mock('./registry/perform-stateful', () => ({ PERFORM_COMMAND: {} }));
 vi.mock('@/components/ai/ChatProvider', () => ({
     useChatContextOptional: () => ({ sendMessage: mocks.sendMessage }),
 }));

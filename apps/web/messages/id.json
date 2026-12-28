@@ -17562,6 +17562,79 @@
                 "filterGroup": "Filter grup",
                 "removeFilter": "Hapus filter",
                 "close": "Tutup"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Jeda Agen",
+                    "resumeAgent": "Lanjutkan Agen",
+                    "runAgent": "Jalankan Agen sekarang",
+                    "pauseMission": "Jeda Misi",
+                    "resumeMission": "Lanjutkan Misi",
+                    "runWorkSchedule": "Jalankan jadwal Work sekarang",
+                    "runTask": "Jalankan Tugas"
+                },
+                "aliases": {
+                    "pauseAgent": "hentikan agen, tahan agen, stop agen",
+                    "resumeAgent": "teruskan agen, aktifkan lagi agen, batalkan jeda agen",
+                    "runAgent": "mulai agen, luncurkan agen, picu agen",
+                    "pauseMission": "hentikan misi, tahan misi, stop misi",
+                    "resumeMission": "teruskan misi, aktifkan lagi misi, batalkan jeda misi",
+                    "runWorkSchedule": "perbarui work sekarang, mulai pembaruan, otomatisasi",
+                    "runTask": "mulai tugas, kerjakan tugas, luncurkan tugas"
+                },
+                "questions": {
+                    "agent": "Agen yang mana?",
+                    "mission": "Misi yang mana?",
+                    "work": "Work yang mana?",
+                    "task": "Tugas yang mana?"
+                },
+                "reasons": {
+                    "ownerOnly": "Perlu akses pemilik",
+                    "editorOnly": "Perlu akses editor",
+                    "alreadyPaused": "Sudah dijeda",
+                    "notPaused": "Tidak dijeda",
+                    "notActivated": "Belum diaktifkan",
+                    "alreadyRunning": "Sudah berjalan",
+                    "resumeFirst": "Lanjutkan dulu",
+                    "notActive": "Tidak aktif",
+                    "completed": "Sudah selesai",
+                    "noSchedule": "Tidak ada jadwal",
+                    "schedulePaused": "Jadwal dijeda",
+                    "workPaused": "Work dijeda",
+                    "offline": "Anda sedang offline"
+                },
+                "titles": {
+                    "pause": "Jeda {name}?",
+                    "resume": "Lanjutkan {name}?",
+                    "run": "Jalankan {name} sekarang?",
+                    "runSchedule": "Jalankan jadwal {name} sekarang?"
+                },
+                "effects": {
+                    "pauseAgent": "Proses yang sedang berjalan selesai dulu. Setelah itu Agen tidak memulai hal baru sampai Anda melanjutkannya.",
+                    "resumeAgent": "Agen menerima pekerjaan lagi. Yang menunggu selama jeda dimulai sekarang, dari yang paling lama.",
+                    "runAgent": "Agen langsung memulai satu proses, apa pun jadwalnya. Satu proses dapat menimbulkan biaya.",
+                    "pauseMission": "Misi tidak memulai hal baru sampai Anda melanjutkannya. Ide dan Work-nya tetap seperti semula.",
+                    "resumeMission": "Misi aktif lagi dan melanjutkan dari titik berhentinya.",
+                    "runWorkSchedule": "Pembaruan terjadwal Work ini langsung dimulai. Ini dapat menimbulkan biaya.",
+                    "runTask": "Agen Tugas ini langsung mulai mengerjakannya. Satu proses dapat menimbulkan biaya."
+                },
+                "actions": {
+                    "pause": "Jeda",
+                    "resume": "Lanjutkan",
+                    "run": "Jalankan sekarang",
+                    "cancel": "Batal"
+                },
+                "done": {
+                    "pause": "{name} dijeda.",
+                    "resume": "{name} aktif lagi.",
+                    "run": "Proses {name} telah dimulai.",
+                    "runSchedule": "Pembaruan {name} telah dimulai."
+                },
+                "refused": "Tidak ada yang berubah pada {name}",
+                "back": "Kembali",
+                "choose": "Pilih",
+                "tryAgain": "Coba lagi",
+                "typeToFindMore": "Tidak semua ditampilkan. Ketik nama untuk menemukan yang lain."
             }
         },
         "licenceNotice": {

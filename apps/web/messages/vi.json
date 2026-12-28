@@ -17562,6 +17562,79 @@
                 "filterGroup": "Lọc theo nhóm",
                 "removeFilter": "Bỏ bộ lọc",
                 "close": "Đóng"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "Tạm dừng Agent",
+                    "resumeAgent": "Tiếp tục Agent",
+                    "runAgent": "Chạy Agent ngay",
+                    "pauseMission": "Tạm dừng Sứ mệnh",
+                    "resumeMission": "Tiếp tục Sứ mệnh",
+                    "runWorkSchedule": "Chạy lịch trình của Work ngay",
+                    "runTask": "Chạy Task"
+                },
+                "aliases": {
+                    "pauseAgent": "dừng agent, ngưng agent, treo agent",
+                    "resumeAgent": "mở lại agent, cho agent chạy tiếp, bỏ tạm dừng agent",
+                    "runAgent": "khởi động agent, bắt đầu agent, kích hoạt lần chạy agent",
+                    "pauseMission": "dừng sứ mệnh, ngưng sứ mệnh, treo sứ mệnh",
+                    "resumeMission": "mở lại sứ mệnh, cho sứ mệnh chạy tiếp, bỏ tạm dừng sứ mệnh",
+                    "runWorkSchedule": "cập nhật work ngay, bắt đầu cập nhật, tự động hóa",
+                    "runTask": "bắt đầu task, khởi động task, thực hiện task"
+                },
+                "questions": {
+                    "agent": "Agent nào?",
+                    "mission": "Sứ mệnh nào?",
+                    "work": "Work nào?",
+                    "task": "Task nào?"
+                },
+                "reasons": {
+                    "ownerOnly": "Cần quyền chủ sở hữu",
+                    "editorOnly": "Cần quyền biên tập",
+                    "alreadyPaused": "Đã tạm dừng",
+                    "notPaused": "Không tạm dừng",
+                    "notActivated": "Chưa được kích hoạt",
+                    "alreadyRunning": "Đang chạy",
+                    "resumeFirst": "Hãy tiếp tục trước",
+                    "notActive": "Không hoạt động",
+                    "completed": "Đã hoàn thành",
+                    "noSchedule": "Chưa có lịch trình",
+                    "schedulePaused": "Lịch trình đang tạm dừng",
+                    "workPaused": "Work đang tạm dừng",
+                    "offline": "Bạn đang ngoại tuyến"
+                },
+                "titles": {
+                    "pause": "Tạm dừng {name}?",
+                    "resume": "Tiếp tục {name}?",
+                    "run": "Chạy {name} ngay?",
+                    "runSchedule": "Chạy lịch trình của {name} ngay?"
+                },
+                "effects": {
+                    "pauseAgent": "Lần chạy đang diễn ra sẽ hoàn tất trước. Sau đó Agent không bắt đầu việc gì mới cho đến khi bạn cho tiếp tục.",
+                    "resumeAgent": "Agent nhận việc trở lại. Những việc đã chờ trong lúc tạm dừng sẽ bắt đầu ngay, từ việc cũ nhất.",
+                    "runAgent": "Agent bắt đầu một lần chạy ngay, bất kể lịch trình của nó. Một lần chạy có thể tốn tiền.",
+                    "pauseMission": "Sứ mệnh không bắt đầu việc gì mới cho đến khi bạn cho tiếp tục. Các Ý tưởng và Work của nó vẫn giữ nguyên.",
+                    "resumeMission": "Sứ mệnh hoạt động trở lại và tiếp tục từ chỗ đã dừng.",
+                    "runWorkSchedule": "Lần cập nhật theo lịch của Work này bắt đầu ngay. Việc này có thể tốn tiền.",
+                    "runTask": "Agent của Task này bắt đầu làm ngay. Một lần chạy có thể tốn tiền."
+                },
+                "actions": {
+                    "pause": "Tạm dừng",
+                    "resume": "Tiếp tục",
+                    "run": "Chạy ngay",
+                    "cancel": "Hủy"
+                },
+                "done": {
+                    "pause": "{name} đã tạm dừng.",
+                    "resume": "{name} đã hoạt động trở lại.",
+                    "run": "Đã bắt đầu chạy {name}.",
+                    "runSchedule": "Đã bắt đầu cập nhật {name}."
+                },
+                "refused": "Không có gì thay đổi với {name}",
+                "back": "Quay lại",
+                "choose": "Chọn",
+                "tryAgain": "Thử lại",
+                "typeToFindMore": "Chưa hiển thị hết. Nhập tên để tìm các mục còn lại."
             }
         },
         "licenceNotice": {

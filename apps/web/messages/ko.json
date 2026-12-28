@@ -17562,6 +17562,79 @@
                 "filterGroup": "그룹 필터",
                 "removeFilter": "필터 제거",
                 "close": "닫기"
+            },
+            "stateful": {
+                "commands": {
+                    "pauseAgent": "에이전트 일시중지",
+                    "resumeAgent": "에이전트 재개",
+                    "runAgent": "에이전트 지금 실행",
+                    "pauseMission": "미션 일시중지",
+                    "resumeMission": "미션 재개",
+                    "runWorkSchedule": "Work 스케줄 지금 실행",
+                    "runTask": "작업 실행"
+                },
+                "aliases": {
+                    "pauseAgent": "에이전트 멈추기, 에이전트 정지, 에이전트 중단",
+                    "resumeAgent": "에이전트 계속, 에이전트 다시 시작, 일시중지 해제",
+                    "runAgent": "에이전트 시작, 에이전트 돌리기, 에이전트 가동",
+                    "pauseMission": "미션 멈추기, 미션 정지, 미션 중단",
+                    "resumeMission": "미션 계속, 미션 다시 시작, 일시중지 해제",
+                    "runWorkSchedule": "work 업데이트, 업데이트 시작, 자동화 실행",
+                    "runTask": "작업 시작, 작업 돌리기, 태스크 실행"
+                },
+                "questions": {
+                    "agent": "어떤 에이전트인가요?",
+                    "mission": "어떤 미션인가요?",
+                    "work": "어떤 Work인가요?",
+                    "task": "어떤 작업인가요?"
+                },
+                "reasons": {
+                    "ownerOnly": "소유자 권한 필요",
+                    "editorOnly": "편집자 권한 필요",
+                    "alreadyPaused": "이미 일시중지됨",
+                    "notPaused": "일시중지 상태가 아님",
+                    "notActivated": "아직 활성화되지 않음",
+                    "alreadyRunning": "이미 실행 중",
+                    "resumeFirst": "먼저 재개하세요",
+                    "notActive": "활성 상태가 아님",
+                    "completed": "이미 완료됨",
+                    "noSchedule": "스케줄 없음",
+                    "schedulePaused": "스케줄이 일시중지됨",
+                    "workPaused": "Work가 일시중지됨",
+                    "offline": "오프라인 상태입니다"
+                },
+                "titles": {
+                    "pause": "{name}: 일시중지할까요?",
+                    "resume": "{name}: 재개할까요?",
+                    "run": "{name}: 지금 실행할까요?",
+                    "runSchedule": "{name}: 스케줄을 지금 실행할까요?"
+                },
+                "effects": {
+                    "pauseAgent": "진행 중인 실행은 먼저 끝납니다. 그 후에는 재개할 때까지 에이전트가 새로운 일을 시작하지 않습니다.",
+                    "resumeAgent": "에이전트가 다시 일을 받습니다. 일시중지 동안 기다리던 일이 오래된 것부터 지금 시작됩니다.",
+                    "runAgent": "스케줄과 관계없이 에이전트가 바로 한 번 실행됩니다. 실행에는 비용이 들 수 있습니다.",
+                    "pauseMission": "재개할 때까지 미션이 새로운 일을 시작하지 않습니다. 아이디어와 Work는 그대로 유지됩니다.",
+                    "resumeMission": "미션이 다시 활성화되어 멈춘 곳부터 이어집니다.",
+                    "runWorkSchedule": "이 Work의 예정된 업데이트가 바로 시작됩니다. 비용이 들 수 있습니다.",
+                    "runTask": "이 작업의 에이전트가 바로 일을 시작합니다. 실행에는 비용이 들 수 있습니다."
+                },
+                "actions": {
+                    "pause": "일시중지",
+                    "resume": "재개",
+                    "run": "지금 실행",
+                    "cancel": "취소"
+                },
+                "done": {
+                    "pause": "{name}: 일시중지되었습니다.",
+                    "resume": "{name}: 다시 활성화되었습니다.",
+                    "run": "{name}: 실행이 시작되었습니다.",
+                    "runSchedule": "{name}: 업데이트가 시작되었습니다."
+                },
+                "refused": "{name}: 바뀐 것이 없습니다",
+                "back": "뒤로",
+                "choose": "선택",
+                "tryAgain": "다시 시도",
+                "typeToFindMore": "전부 표시된 것은 아닙니다. 이름을 입력하면 나머지를 찾을 수 있습니다."
             }
         },
         "licenceNotice": {
