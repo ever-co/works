@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { workAPI, pluginsAPI } from '@/lib/api';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import { WorkPluginsList } from '@/components/works/detail/plugins/WorkPluginsList';
 import { canAccessSettings } from '@/lib/permissions';
 import { notFound } from 'next/navigation';
@@ -27,8 +28,8 @@ export default async function WorkPluginsPage({ params }: Params) {
 
         work = res.work;
         pluginsData = pluginsResult;
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     // Server-side permission check: only managers and owners can access settings

@@ -100,6 +100,7 @@ describe('record visibility matrix (visibleTo, better-sqlite3)', () => {
             } as Partial<Tenant>),
         );
         ids.tenant = tenant.id;
+        await repo(User).createQueryBuilder().update().set({ tenantId: tenant.id }).execute();
         const org = await repo(Organization).save(
             repo(Organization).create({
                 tenantId: tenant.id,
@@ -400,6 +401,19 @@ describe('record visibility matrix (visibleTo, better-sqlite3)', () => {
                 [ids.teamMember, ids.workMember].sort(),
             );
             expect(await search({ search: '%' })).toEqual([]);
+        });
+
+        it('leave out somebody of another Tenant who works on the same Work', async () => {
+            const guest = await makeUser('guest');
+            await repo(WorkMember).save(
+                repo(WorkMember).create({ workId: ids.work, userId: guest } as Partial<WorkMember>),
+            );
+
+            const readers = await policy.findTaskReaders(await taskWith('team'), { limit: 50 });
+
+            const readerIds = readers.map((person) => person.id);
+            expect(readerIds).not.toContain(guest);
+            expect(readerIds).toContain(ids.workMember);
         });
 
         it('leave out a closed account and one named by its e-mail address', async () => {

@@ -226,7 +226,7 @@ A message detail view renders an HTML body inside a **sandboxed iframe** and oth
 2. Click **Compose** (`/agents/:id/inbox/compose`).
 3. Fill **To** — one or more addresses separated by commas, semicolons or newlines. Each is format-checked, so bare hostnames like `user@localhost` are rejected before anything reaches the mail stack.
 4. Optionally fill **Cc**, then **Subject** and **Message**. All three of recipient, subject and body are required.
-5. Press **Send**. On success the form clears and shows _"Sent ✓ (provider id: …)"_; on failure it shows a short, non-leaking error.
+5. Press **Send**. On success the form clears and shows _"Sent ✓ (provider id: …)"_; on failure it shows a short, non-leaking error. If the connection is lost while it sends, your message stays in the form: check whether it was sent before you press **Send** again.
 
 The composer is plain text: **To / Cc / Subject / Message**. The rich editor, live preview and React-Email template picker are a follow-up — the templates themselves exist and are reachable from the API and the `sendEmail` tool, just not from this form.
 

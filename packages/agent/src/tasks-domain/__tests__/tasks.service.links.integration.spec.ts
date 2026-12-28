@@ -11,7 +11,7 @@ import { Goal } from '../../entities/goal.entity';
 import { Mission } from '../../entities/mission.entity';
 import { Organization } from '../../entities/organization.entity';
 import { OrganizationMember } from '../../entities/organization-member.entity';
-import { Task } from '../../entities/task.entity';
+import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskApprover } from '../../entities/task-approver.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
 import { TaskBlock } from '../../entities/task-block.entity';
@@ -167,6 +167,16 @@ describe('the links of a Task', () => {
         expect(forPaul.hiddenBlockers).toBe(1);
         expect(JSON.stringify(forPaul)).not.toContain(contract.id);
     });
+
+    it.each([TaskStatus.DONE, TaskStatus.CANCELLED])(
+        'no longer counts a hidden blocking Task that is %s',
+        async (status) => {
+            await repo(Task).update(contract.id, { visibility: 'private', status });
+
+            const forPaul = await tasks.listLinks(paul, prices.id, scope);
+            expect(forPaul.hiddenBlockers).toBe(0);
+        },
+    );
 
     it('refuses a link that would make the Tasks wait for each other', async () => {
         await expect(tasks.addBlocker(marie, contract.id, launch.id, scope)).rejects.toMatchObject({

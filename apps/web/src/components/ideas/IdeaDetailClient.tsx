@@ -3,7 +3,7 @@
 import { AGENT_STATUS_KEYS } from '@/components/agents/agent-status-keys';
 import { RecordVisibilityPanel } from '@/components/record-visibility';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import {
     AlertTriangle,
     ArrowRight,
@@ -59,7 +59,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { ShowDateTime } from '@/components/ui/show-datetime';
+import { SHORT_DATE, ShowDateTime, useDateTimeText } from '@/components/ui/show-datetime';
 import { BUILT_BADGE_STYLE, STATUS_STYLES, deriveIdeaBadge } from './idea-status';
 import { deriveIdeaBuiltState } from './idea-built';
 import { AssignIdeaAgentDialog } from './AssignIdeaAgentDialog';
@@ -352,7 +352,7 @@ export function IdeaDetailClient({
     const tPage = useTranslations('dashboard.ideasPage');
     const tDetail = useTranslations('dashboard.ideasPage.detail');
     const tAgent = useTranslations('dashboard.agentsPage.card');
-    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
     const router = useRouter();
 
     const [idea, setIdea] = useState<WorkProposal>(initialIdea);
@@ -862,14 +862,7 @@ export function IdeaDetailClient({
                                             </span>
                                             {row.createdAt && (
                                                 <span className="shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
-                                                    {new Date(row.createdAt).toLocaleDateString(
-                                                        locale,
-                                                        {
-                                                            year: 'numeric',
-                                                            month: 'short',
-                                                            day: 'numeric',
-                                                        },
-                                                    )}
+                                                    {dateTimeText(row.createdAt, SHORT_DATE)}
                                                 </span>
                                             )}
                                             <ArrowRight className="w-3.5 h-3.5 shrink-0 text-text-muted rtl:rotate-180" />

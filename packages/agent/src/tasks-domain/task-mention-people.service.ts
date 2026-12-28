@@ -8,6 +8,7 @@ import type { Task } from '../entities/task.entity';
 import type { User } from '../entities/user.entity';
 import {
     RecordAccessPolicy,
+    sharesTenantOf,
     type TaskReader,
 } from '../record-visibility/record-access-policy.service';
 import { personDisplayName } from './task-chat-author-names';
@@ -126,6 +127,7 @@ export class TaskMentionPeopleService {
     private async readerNamed(name: string, task: Task): Promise<User | null> {
         const person = await this.users.findBySlug(name);
         if (!person?.isActive) return null;
+        if (!sharesTenantOf(task, person)) return null;
         const mayRead = await this.mayRead(person.id, task);
         if (!mayRead) return null;
         return person;

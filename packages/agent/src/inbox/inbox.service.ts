@@ -8,10 +8,14 @@ import {
     Optional,
 } from '@nestjs/common';
 import {
+    INBOX_DECISION_ARCHIVE_ALL_MAX,
+    INBOX_DECISION_SWEEP_MAX,
     INBOX_MAX_BODY_CHARS,
     INBOX_MAX_REPLY_CHARS,
     inboxDecisionNeedsReason,
     normalizeInboxOptions,
+    type InboxDecisionArchivePreview,
+    type InboxDecisionArchiveResult,
     type InboxDecisionCounts,
     type InboxDecisionDto,
     type InboxItemDto,
@@ -22,6 +26,7 @@ import {
 } from '@ever-works/contracts';
 import {
     InboxItemRepository,
+    type InboxDecisionFilterOptions,
     type InboxOrganizationPin,
     type ListInboxDecisionsOptions,
 } from '../database/repositories/inbox-item.repository';
@@ -178,7 +183,8 @@ export function parseFleetAnswerMessage(
  *                note; a parked linked run is additionally resumed.
  *   notice     → just marked answered.
  *
- * Archiving or deleting an OPEN `fleet-run` question un-parks its run
+ * Archiving (one by one, all at once or by the clean-up) or deleting an
+ * OPEN `fleet-run` question un-parks its run
  * (un-archiving re-parks it): a run parked on a fleet question has no
  * other exit — cancel refuses terminal rows and the sweeper never reaps
  * an awaiting row — so dismissing the question IS "drop this run".
@@ -349,6 +355,63 @@ export class InboxService implements InboxProducer {
             }
         }
         return toInboxItemDto(row);
+    }
+
+    /**
+     * "Archive all", first half: what it would put aside with these filters.
+     * The owner sees `total`, and confirms exactly the `ids`.
+     */
+    async previewArchiveAll(
+        userId: string,
+        filters: InboxDecisionFilterOptions = {},
+    ): Promise<InboxDecisionArchivePreview> {
+        return this.items.findOldestOpenDecisionIds(
+            userId,
+            filters,
+            INBOX_DECISION_ARCHIVE_ALL_MAX,
+        );
+    }
+
+    /**
+     * "Archive all", second half: put aside the decisions the owner confirmed.
+     * Nothing is answered, approved or restarted. A decision that is no longer
+     * open (answered meanwhile, or put aside in another tab) is left as it is
+     * and counted in `skipped`.
+     */
+    async archiveDecisions(
+        userId: string,
+        ids: readonly string[],
+    ): Promise<InboxDecisionArchiveResult> {
+        const requested = [...new Set(ids)].slice(0, INBOX_DECISION_ARCHIVE_ALL_MAX);
+        const archived = await this.items.archiveOpenDecisions(userId, requested);
+        await this.afterArchived(archived);
+        return { archived: archived.length, skipped: requested.length - archived.length };
+    }
+
+    /**
+     * The half-hourly clean-up (AW-03 FR-49): put aside the open decisions
+     * whose run was cancelled and whose Task was deleted. Returns how many.
+     */
+    async archiveSourceGoneDecisions(): Promise<number> {
+        const archived = await this.items.archiveSourceGoneDecisions(INBOX_DECISION_SWEEP_MAX);
+        await this.afterArchived(archived);
+        return archived.length;
+    }
+
+    /**
+     * What {@link setArchived} does after its write, for several items at once
+     * (`rows` as they were while still open): the change is recorded, and a
+     * fleet run parked on the question stops waiting for it.
+     */
+    private async afterArchived(rows: readonly InboxItem[]): Promise<void> {
+        for (const row of rows) {
+            await this.recordChanged(row.id, 'inbox.item.state_changed', ['status'], {
+                status: 'open',
+            });
+            if (row.agentRunId && isOpenFleetQuestion(row)) {
+                await this.setFleetRunParked(row.agentRunId, false, `archive of item ${row.id}`);
+            }
+        }
     }
 
     async delete(id: string, userId: string): Promise<void> {
@@ -596,7 +659,7 @@ export class InboxService implements InboxProducer {
         );
         if (!row || row.status !== 'open') return;
         if (input.reason === 'expired') {
-            await this.items.setArchived(row.id, row.userId, true);
+            await this.items.setArchived(row.id, row.userId, true, 'source-gone');
             await this.recordChanged(row.id, 'inbox.item.state_changed', ['status'], {
                 status: 'open',
             });

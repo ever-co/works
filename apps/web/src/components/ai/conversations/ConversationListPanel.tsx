@@ -1,24 +1,30 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import { Plus } from 'lucide-react';
 import type { ConversationSummaryView } from '@ever-works/contracts';
 import { listNamedConversations } from '@/app/actions/dashboard/conversations';
 import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { isOnlyStorageNames } from '@/lib/ai/attachments';
 import { cn } from '@/lib/utils/cn';
+import { dateInputOf } from '@/lib/zoned-input';
 import { useChatContext } from '../ChatProvider';
+import { ChatsNotLoaded, OlderChats } from '../OlderChats';
+import { CHATS_PAGE_SIZE, usePagedChats } from '../use-paged-chats';
 
 /** "09:14" today, "Mon" this week, "12 Aug" before that, in the page's language. */
 export function useActivityTimeText() {
     const dateTimeText = useDateTimeText();
+    const timeZone = usePageTimeZone();
 
     return (value: string, now: Date = new Date()): string => {
         const date = new Date(value);
         if (Number.isNaN(date.getTime())) return '';
-        const sameDay = date.toDateString() === now.toDateString();
-        if (sameDay) return dateTimeText(value, CLOCK_TIME);
+        const today = dateInputOf(now.toISOString(), timeZone);
+        const isToday = dateInputOf(value, timeZone) === today;
+        if (isToday) return dateTimeText(value, CLOCK_TIME);
         const days = (now.getTime() - date.getTime()) / 86_400_000;
         if (days < 7) return dateTimeText(value, { weekday: 'short' });
         return dateTimeText(value, { day: 'numeric', month: 'short' });
@@ -41,11 +47,16 @@ export function conversationRowText(
     return { name, preview: isOnlyFiles ? fileWord : preview };
 }
 
+const NO_CHATS: { conversations: ConversationSummaryView[]; total: number } = {
+    conversations: [],
+    total: 0,
+};
+
 /**
  * One Agent's Conversations in the docked panel (spec §6.2): "New
  * conversation", then the rows by most recent activity with unread dots, and
- * the loading, empty and error states. The flat all-conversations History
- * (`ChatHistory`) stays exactly as it is for the assistant.
+ * the loading, empty and error states, and the older ones a page at a time.
+ * The assistant's chats have their own list (`ChatHistory`).
  */
 export function ConversationListPanel() {
     const activityTimeText = useActivityTimeText();
@@ -54,26 +65,29 @@ export function ConversationListPanel() {
     const { panel, openAgentConversation } = useChatContext();
     const participant = panel.participant.kind === 'agent' ? panel.participant : null;
     const agentId = participant?.agentId ?? null;
-    const [rows, setRows] = useState<ConversationSummaryView[] | null>(null);
-    const [failed, setFailed] = useState(false);
 
-    const load = useCallback(async () => {
-        if (!agentId) return;
-        setFailed(false);
-        try {
-            const result = await listNamedConversations({ kind: 'direct', agentId, limit: 50 });
-            if (result.ok) setRows(result.data.conversations);
-            else setFailed(true);
-        } catch {
-            setFailed(true);
-        }
-    }, [agentId]);
+    const readPage = useCallback(
+        async (offset: number) => {
+            if (!agentId) return NO_CHATS;
+            const result = await listNamedConversations({
+                kind: 'direct',
+                agentId,
+                limit: CHATS_PAGE_SIZE,
+                offset,
+            });
+            if (!result.ok) throw new Error('The conversations could not be read');
+            return result.data;
+        },
+        [agentId],
+    );
+    const { rows, latestRead, olderRead, hasOlder, clear, showLatest, showOlder } =
+        usePagedChats<ConversationSummaryView>(readPage);
 
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- one fetch per Agent the list opens for.
-        setRows(null);
-        void load();
-    }, [load]);
+        clear();
+        void showLatest();
+    }, [clear, showLatest]);
 
     if (!participant) return null;
 
@@ -97,17 +111,8 @@ export function ConversationListPanel() {
             </button>
 
             <div className="min-h-0 flex-1 overflow-y-auto">
-                {failed ? (
-                    <div role="alert" className="px-4 py-6 text-center text-xs">
-                        <p className="text-text dark:text-text-dark">{t('loadError')}</p>
-                        <button
-                            type="button"
-                            onClick={() => void load()}
-                            className="mt-2 rounded-md border border-border px-2.5 py-1 font-medium hover:bg-surface-secondary dark:border-white/15 dark:hover:bg-white/5"
-                        >
-                            {t('tryAgain')}
-                        </button>
-                    </div>
+                {latestRead === 'failed' ? (
+                    <ChatsNotLoaded onRetry={() => void showLatest()} />
                 ) : rows === null ? (
                     <div className="space-y-3 px-4 py-4" aria-hidden="true">
                         {['w-3/4', 'w-1/2', 'w-2/3'].map((width) => (
@@ -216,6 +221,13 @@ export function ConversationListPanel() {
                             );
                         })}
                     </ul>
+                )}
+                {hasOlder && (
+                    <OlderChats
+                        isLoading={olderRead === 'loading'}
+                        hasFailed={olderRead === 'failed'}
+                        onShow={() => void showOlder()}
+                    />
                 )}
             </div>
         </div>

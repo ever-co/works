@@ -5,4 +5,8 @@ export { DeleteAgentDialog } from './DeleteAgentDialog';
 export { AgentTemplateChips } from './AgentTemplateChips';
 export { AgentDetailTabs } from './AgentDetailTabs';
 export { AgentGuardrailsCard } from './AgentGuardrailsCard';
+export { AgentHeldWorkPanel } from './AgentHeldWorkPanel';
+export { AgentIdentityCard } from './AgentIdentityCard';
+export { AgentPauseDialog } from './AgentPauseDialog';
+export { AgentStatusDot } from './AgentStatusDot';
 export { NewAgentDialog } from './NewAgentDialog';

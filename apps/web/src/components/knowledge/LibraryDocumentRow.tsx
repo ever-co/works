@@ -15,8 +15,7 @@ import {
 import { Link } from '@/i18n/navigation';
 import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
-import { ROUTES } from '@/lib/constants';
-import { encodeAddressPath } from '@/lib/utils/address-part';
+import { libraryDocumentHref } from '@/lib/kb/document-href';
 import { cn } from '@/lib/utils/cn';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
 
@@ -31,15 +30,8 @@ export interface LibraryDocumentRowProps {
     busy?: boolean;
 }
 
-/** Workbench route of a Work document; organization documents have none. */
-export function libraryDocumentHref(document: KbLibraryDocumentDto): string | null {
-    return document.workId
-        ? `${ROUTES.DASHBOARD_WORK_KB(document.workId)}/${encodeAddressPath(document.path)}`
-        : null;
-}
-
 /**
- * One document on the shelf: selection box, title (linked to its workbench),
+ * One document on the shelf: selection box, title (linked to where it opens),
  * class, folder breadcrumb, Work, a one-line description and when it last
  * changed substantively. The File button and the overflow menu (Open, Export
  * as Markdown, Archive) sit at the end of the row.
@@ -95,7 +87,7 @@ export function LibraryDocumentRow({
         } else if (event.key === 'a' && !archiveBlocked && !busy) {
             event.preventDefault();
             onArchive(document);
-        } else if (event.key === 'Enter' && href) {
+        } else if (event.key === 'Enter') {
             const link = event.currentTarget.querySelector<HTMLAnchorElement>('a[data-row-link]');
             link?.click();
         }
@@ -132,25 +124,15 @@ export function LibraryDocumentRow({
             </span>
             <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                    {href ? (
-                        <Link
-                            dir="auto"
-                            href={href}
-                            data-row-link
-                            data-testid={`library-doc-title-${document.id}`}
-                            className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
-                        >
-                            {document.title}
-                        </Link>
-                    ) : (
-                        <span
-                            dir="auto"
-                            data-testid={`library-doc-title-${document.id}`}
-                            className="truncate text-sm font-medium text-text dark:text-text-dark"
-                        >
-                            {document.title}
-                        </span>
-                    )}
+                    <Link
+                        dir="auto"
+                        href={href}
+                        data-row-link
+                        data-testid={`library-doc-title-${document.id}`}
+                        className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
+                    >
+                        {document.title}
+                    </Link>
                     <span className="inline-flex items-center rounded border border-card-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:border-white/9 dark:text-text-muted-dark">
                         {valueLabel('type', document.class)}
                     </span>
@@ -218,17 +200,15 @@ export function LibraryDocumentRow({
                             data-testid={`library-doc-menu-panel-${document.id}`}
                             className="absolute end-0 top-9 z-20 min-w-[13rem] rounded-md border border-border bg-surface p-1 text-sm shadow-lg dark:border-border-dark dark:bg-surface-dark"
                         >
-                            {href ? (
-                                <Link
-                                    href={href}
-                                    role="menuitem"
-                                    data-testid={`library-doc-open-${document.id}`}
-                                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-text hover:bg-surface-hover dark:text-text-dark dark:hover:bg-surface-hover-dark"
-                                >
-                                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                                    {t('open')}
-                                </Link>
-                            ) : null}
+                            <Link
+                                href={href}
+                                role="menuitem"
+                                data-testid={`library-doc-open-${document.id}`}
+                                className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-text hover:bg-surface-hover dark:text-text-dark dark:hover:bg-surface-hover-dark"
+                            >
+                                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                {t('open')}
+                            </Link>
                             <RowMenuItem
                                 testId={`library-doc-export-${document.id}`}
                                 icon={<Download className="h-3.5 w-3.5" aria-hidden="true" />}

@@ -245,6 +245,11 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
         events: ['kb.document.created'],
     },
     'POST /api/organizations/:orgId/kb/documents': { events: ['kb.document.created'] },
+    // A `status` that archives or restores the document records that instead.
+    'PATCH /api/organizations/:orgId/kb/documents/:docId': {
+        events: ['kb.document.updated', 'kb.document.archived', 'kb.document.unarchived'],
+    },
+    'DELETE /api/organizations/:orgId/kb/documents/:docId': { events: ['kb.document.deleted'] },
     'PATCH /api/knowledge/documents/file': { events: ['kb.document.moved'] },
     'POST /api/knowledge/documents/:docId/archive': { events: ['kb.document.archived'] },
     'POST /api/knowledge/documents/:docId/unarchive': { events: ['kb.document.unarchived'] },
@@ -390,6 +395,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/works/:id/import-items/validate': { exempt: WORK_CONTENT },
     'POST /api/works/:id/import-items': { exempt: WORK_CONTENT },
     'PUT /api/works/:id/website-settings': { exempt: WORK_CONTENT },
+    'PUT /api/works/:id/site-content': { exempt: WORK_CONTENT },
     'POST /api/works/generate-details': { exempt: WORK_CONTENT },
     'POST /api/works/:id/generate': { exempt: WORK_CONTENT },
     'POST /api/works/:id/update': { exempt: WORK_CONTENT },
@@ -438,6 +444,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'PATCH /api/inbox/:id/read': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/archive': { events: ['inbox.item.state_changed'] },
     'POST /api/inbox/:id/unarchive': { events: ['inbox.item.state_changed'] },
+    'POST /api/inbox/decisions/archive-all': { events: ['inbox.item.state_changed'] },
     'DELETE /api/inbox/:id': { events: ['inbox.item.deleted'] },
     // A decision taken through another door closes the Inbox mirror (`escalationResolved` /
     // `proposalDecided`).

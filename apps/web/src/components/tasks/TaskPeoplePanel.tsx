@@ -82,6 +82,7 @@ export function TaskPeoplePanel({
     inReview,
     meId,
     canChange,
+    approvalRequired,
     people,
 }: {
     taskId: string;
@@ -89,6 +90,8 @@ export function TaskPeoplePanel({
     inReview: boolean;
     meId: string | null;
     canChange: boolean;
+    /** The Task cannot move to Done before every approver approved it. */
+    approvalRequired: boolean;
     people: TaskPeople | null;
 }) {
     const t = useTranslations('dashboard.tasksPage.people');
@@ -208,6 +211,7 @@ export function TaskPeoplePanel({
                     taskId={taskId}
                     organizationId={organizationId}
                     role={addingTo}
+                    approvalRequired={approvalRequired}
                     present={people[addingTo]}
                     onClose={() => setAddingTo(null)}
                     onAdded={reload}

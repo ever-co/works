@@ -56,7 +56,7 @@ export const STORE_DATA_CONFIG: Readonly<Pick<IDataConfig, 'item_name' | 'items_
 };
 
 /** The longest price text kept: the directory template cuts a longer one too. */
-const STORE_PRICE_MAX_LENGTH = 40;
+export const STORE_PRICE_MAX_LENGTH = 40;
 
 /** How much of a description's last line is read: the price is at its very end. */
 const PRICE_TAIL_LENGTH = 200;

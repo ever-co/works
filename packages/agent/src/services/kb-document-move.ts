@@ -1,3 +1,5 @@
+import { extname } from 'node:path';
+
 /**
  * Moving (renaming) a Work's Knowledge Base document — the pure parts.
  *
@@ -298,4 +300,19 @@ export function kbPathParents(path: string): string[] {
         parents.push(segments.slice(0, i).join('/'));
     }
     return parents;
+}
+
+/** `brand/voice` for `brand/voice.md`: the path without its extension. */
+export function kbPathStem(path: string): string {
+    const extension = extname(path);
+    if (!extension) return path;
+    return path.slice(0, -extension.length);
+}
+
+/**
+ * The file the git mirror writes a document's metadata to, beside its text:
+ * `brand/voice.yml` for `brand/voice.md`, and for `brand/voice.txt` as well.
+ */
+export function kbSidecarPath(path: string): string {
+    return `${kbPathStem(path)}.yml`;
 }

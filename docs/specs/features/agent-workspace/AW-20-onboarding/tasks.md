@@ -659,6 +659,8 @@ run, and `down()` leaves no orphan index.
 ### T-28 · Checklist DTOs and the starter catalogues
 
 **Phase:** P2
+**Built so far:** `SkipMilestoneDto` and the response DTOs. The starter catalogue
+and its two DTOs come with the starter tasks.
 **Create:**
 
 - `apps/api/src/onboarding/dto/onboarding-checklist.dto.ts` —
@@ -684,6 +686,11 @@ characters when resolved against `en.json`, and each `laneKey` in
 ### T-29 · The checklist service
 
 **Phase:** P2
+**Built so far:** everything but `startStarterTask` and `armStarterSchedule`. A
+decision counts only when the person made it, so one a guardrail approved or the
+platform closed does not. The provider check runs through
+`onboarding-provider-check.service.ts`: never again once it worked, and at most
+every ten minutes while it fails.
 **Create:** `apps/api/src/onboarding/onboarding-checklist.service.ts`
 
 - `getOrCreate(userId, organizationId)` — lazy creation on first read (FR-43).
@@ -709,6 +716,7 @@ Never write a milestone to `done` from a client-supplied value (FR-36).
 ### T-30 · The checklist controller
 
 **Phase:** P2
+**Built so far:** the read, `skip`, `unskip`, `hide`, `show` and `dismiss`.
 **Create:** `apps/api/src/onboarding/onboarding-checklist.controller.ts`
 
 `@ApiTags('onboarding') @Controller('api/onboarding/checklist')` with the eight
@@ -726,6 +734,8 @@ controller and the service.
 ### T-31 · Checklist specs
 
 **Phase:** P2
+**Built so far:** the specs of the parts above, plus
+`onboarding-facts.integration.spec.ts` for the reads against a real database.
 **Create:**
 
 - `apps/api/src/onboarding/onboarding-checklist.controller.spec.ts` — lazy row
@@ -767,6 +777,9 @@ absent from the tuple.
 ### T-33 · Route constant and layout wiring
 
 **Phase:** P2
+**Built so far:** the Help-drawer entry. It opens Home, because the
+`/get-started` page (T-36) does not exist yet. The checklist is read by the Home
+page itself, not by the layout, so the other pages do not wait for it.
 **Modify:**
 
 - `apps/web/src/lib/constants.ts` — `DASHBOARD_GET_STARTED: '/get-started'` in the
@@ -789,6 +802,8 @@ checklist read leaves every other block on the dashboard untouched.
 ### T-34 · Server actions and API client for the checklist
 
 **Phase:** P2
+**Built so far:** the six routes that T-30 has. Reset and the starter briefs
+come with T-36.
 **Create:** `apps/web/src/app/actions/onboarding/checklist.ts`
 
 `'use server'` wrappers for all eight routes, returning
@@ -801,6 +816,10 @@ checklist read leaves every other block on the dashboard untouched.
 ### T-35 · The Home card
 
 **Phase:** P2
+**Built so far:** all of it, in the frame of the other Home blocks. **Not for
+me** is a button on the row instead of a menu with one entry. The first task and
+the first schedule open the screens that exist today, until T-36 brings the
+starter briefs.
 **Create:**
 
 - `apps/web/src/components/get-started/SetupChecklistCard.tsx`
@@ -846,6 +865,8 @@ message, and the no-provider warning still allows sending.
 ### T-37 · The standalone roster dialog
 
 **Phase:** P2
+**Built so far:** the dialog, opened from the card. It has one button, **Close**,
+before and after the team is created: nothing has to be skipped here.
 **Create:** `apps/web/src/components/get-started/RosterSetupDialog.tsx`
 
 Hosts `RosterStep` and `RosterProvisionProgress` outside the wizard (spec §6.6):
@@ -860,6 +881,8 @@ card and the page, and the wizard step's own spec still passes unchanged.
 ### T-38 · i18n — P2 keys
 
 **Phase:** P2
+**Built so far:** the keys of the card and of the Help entry
+(`dashboard.header.help.setUp`), translated in every language.
 **Modify:** `apps/web/messages/en.json`, then all 20 sibling locales
 
 Add `dashboard.getSetUp.*` (including `milestones.*` and `briefs.*`) exactly as

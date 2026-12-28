@@ -64,6 +64,8 @@ export function resetMentionCandidateCache(): void {
 export interface MentionCandidatesState {
     candidates: ConversationMentionCandidate[];
     loading: boolean;
+    /** The last lookup got no answer, which says nothing about who matches. */
+    failed: boolean;
     /** Bumps whenever a new answer lands, so a highlight layer can re-match. */
     version: number;
 }
@@ -85,6 +87,7 @@ export function useMentionCandidates(
     const [state, setState] = useState<MentionCandidatesState>({
         candidates: [],
         loading: false,
+        failed: false,
         version: 0,
     });
 
@@ -95,7 +98,12 @@ export function useMentionCandidates(
         const cached = hasSource ? undefined : answers.get(key);
         if (cached) {
             // eslint-disable-next-line react-hooks/set-state-in-effect -- a cache hit answers synchronously; there is no external system to subscribe to.
-            setState((prev) => ({ candidates: cached, loading: false, version: prev.version }));
+            setState((prev) => ({
+                candidates: cached,
+                loading: false,
+                failed: false,
+                version: prev.version,
+            }));
             return;
         }
 
@@ -112,12 +120,13 @@ export function useMentionCandidates(
                     setState((prev) => ({
                         candidates: candidates ?? [],
                         loading: false,
+                        failed: candidates === null,
                         version: prev.version + 1,
                     }));
                 })
                 .catch(() => {
-                    if (!cancelled)
-                        setState((prev) => ({ ...prev, candidates: [], loading: false }));
+                    if (cancelled) return;
+                    setState((prev) => ({ ...prev, candidates: [], loading: false, failed: true }));
                 });
         }, MENTION_PICKER_DEBOUNCE_MS);
 

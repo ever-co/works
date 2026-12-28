@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { getAuthFromCookie } from '@/lib/auth';
 import { DashboardLayoutClient } from './layout-client';
+import { SavedTimeZone } from '@/components/time-zone/SavedTimeZone';
 import { isAppLauncherEnabled } from '@/lib/feature-flags/app-launcher';
 import { authAPI, versionAPI } from '@/lib/api';
 import { healthAPI } from '@/lib/api/health';
@@ -170,6 +171,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             fleetUsageEnabled={isFleetUsageScanEnabled()}
             fleetActionsRunnersEnabled={isFleetActionsRunnersEnabled()}
         >
+            <SavedTimeZone timeZone={profile?.timezone} />
             {children}
         </DashboardLayoutClient>
     );

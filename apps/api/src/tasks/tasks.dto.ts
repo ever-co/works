@@ -925,6 +925,13 @@ export class TaskBoardQueryDto {
     @IsOptional()
     @IsString()
     includeCancelled?: string;
+
+    @ApiPropertyOptional({
+        description: "'true' keeps only Tasks with an open decision of the caller (My Decisions)",
+    })
+    @IsOptional()
+    @IsString()
+    waitingOnYou?: string;
 }
 
 /** Query for `GET /api/tasks/board/column` — one column, for "show more". */

@@ -152,6 +152,8 @@ There are three ways a Task ends up under a scope:
 
 Each per-row overflow menu on a scoped Tasks tab also offers a detach, behind a confirmation dialog. It clears just that one owner and leaves the others alone; the Task itself survives and returns to the global list.
 
+A scoped Tasks tab starts with the 100 most recently updated Tasks. When there are more, the end of the list says so (**100 of 240 Tasks**) and **Show more** adds the next 100. The open count, the done count and the progress at the top always cover every Task of the scope; the status pills filter the Tasks that are on the page.
+
 :::caution A Task with sub-tasks cannot be re-filed
 Changing the owners of a Task that has sub-tasks is refused: _"Task … has N sub-task(s); re-file or detach them before changing its owners so parent and child scopes cannot diverge."_ Move or detach the children first.
 :::
@@ -225,6 +227,9 @@ Columns read **Backlog · To do · In progress · In review · Blocked · Done �
 - **A refused move** puts the card back in its column and says why on the card, for example that the Task still has open blockers. The Task detail page says it too.
 - **Run** dispatches the Task to an Agent (see below). With a card focused, pressing **`r`** does the same thing, except while its **Move →** menu is open.
 - **Run all** appears in the Backlog, Todo and In Progress column headers only, and only while that column holds at least one card. It runs at most **20** Tasks from the top of that column. Each one reports its own outcome — one failing never stops the others — and the column prints a `started/total` summary underneath its header.
+- **Waiting for you** on a card means that a question, an approval or an escalation about that Task is open in your Inbox. Click it to answer the one that has waited longest. A run that stopped on a question reads **Waiting** on its chip instead of Completed.
+- **N waiting on you** above the `/tasks` board counts the Tasks with such an open decision, across all columns and under your filters. Click it to see only those, and again to see all of them. Only your own decisions count, on the Shared and Organization tabs too.
+- **No movement for N days** marks a Task that is In progress while nothing is running for it and nothing about it changed for two days. The owner, the people assigned to it and its watchers also get one notification for each standstill.
 - Cards carrying a branch, a pull request or a change count show a **± diff** affordance that opens a preview of the branch's changes.
 
 ## The Triggers tab
@@ -394,7 +399,7 @@ The Task's owner adds somebody with the **+** next to a list and takes them off 
 
 - **A person** can open the Task from then on, also when it is private, and can [move it](#who-can-move-a-task). Removing them ends that, unless its visibility still lets them in. An assignee is notified at once, an approver when the Task moves to **In review**.
 - **An Agent assignee** starts when the Task [moves to In progress](#moving-to-in-progress), in place of the Task's own **Agent** in the Details panel.
-- **An approver** holds the Task: it cannot move to **Done** until every approver has approved.
+- **An approver** holds the Task: it cannot move to **Done** until every approver has approved. An Agent approves only a Task that has a pull request, and never its own work, so choose a person for any other Task.
 
 When you are asked for your approval and the Task is **In review**, the panel opens with **Approve** and **Reject**. You can change your answer for as long as the Task stays in review. Nobody sees these buttons for somebody else.
 

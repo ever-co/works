@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { usePageTimeZone } from '@/components/time-zone/PageTimeZone';
 import {
     FLEET_AGENT_SESSION_PROVIDERS,
     FLEET_SCHEDULE_NAME_MAX_LENGTH,
@@ -89,7 +90,7 @@ export function NewNodeScheduleDialog({
     const nodeCadenceText = useNodeCadenceText();
 
     const target = nodes.find((candidate) => candidate.id === nodeId) ?? node;
-    const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const viewerZone = usePageTimeZone() ?? viewerTimeZone();
     const computerZone = target.timeZone ?? null;
     const built = cadenceFromDraft(draft);
     const preview = previewFires(built.cadence, computerZone, viewerZone, Date.now(), locale);

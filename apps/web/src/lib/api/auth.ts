@@ -211,6 +211,8 @@ export interface UserProfile {
     anonymousExpiresAt?: string | null;
     /** How the account was made: `local`, `github`, `google`, `anonymous`, `demo`, … */
     registrationProvider?: string;
+    /** `GET /auth/profile/fresh` only: the zone chosen in Settings, null when none was chosen. */
+    timezone?: string | null;
     /**
      * Platform demo mode: set on a demo sandbox account of a demo instance (the strip's data);
      * null for everyone else and whenever the demo is off.

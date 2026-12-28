@@ -3,6 +3,12 @@ import { getTranslations } from 'next-intl/server';
 import { agentsAPI } from '@/lib/api/agents';
 import { ArchivedAgentsList } from '@/components/agents/ArchivedAgentsList';
 import { AgentsPageTabs } from '@/components/agents/AgentsPageTabs';
+import {
+    ARCHIVED_AGENTS_STEP,
+    parseShownRows,
+    readShownRows,
+    type ShownRowsParam,
+} from '@/lib/shown-rows';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.agentsPage.archived');
@@ -22,13 +28,21 @@ export async function generateMetadata(): Promise<Metadata> {
  * indication they are only temporarily unavailable. A rejection falls
  * through to the dashboard error boundary, which offers a retry.
  */
-export default async function ArchivedAgentsPage() {
-    const result = await agentsAPI.list({ status: 'archived', limit: 50 });
+export default async function ArchivedAgentsPage({
+    searchParams,
+}: {
+    searchParams?: Promise<{ shown?: ShownRowsParam }>;
+}) {
+    const query = (await searchParams) ?? {};
+    const shown = parseShownRows(query.shown, ARCHIVED_AGENTS_STEP);
+    const { rows: agents, total } = await readShownRows(shown, (page) =>
+        agentsAPI.list({ status: 'archived', ...page }),
+    );
 
     return (
         <div className="w-full">
             <AgentsPageTabs active="archived" />
-            <ArchivedAgentsList agents={result.data} />
+            <ArchivedAgentsList agents={agents} total={total} />
         </div>
     );
 }

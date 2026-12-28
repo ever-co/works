@@ -27,6 +27,8 @@ The rail is mounted once in the dashboard layout, so it follows you across pages
 | **Dictate**              | Composer                             | Push-to-talk. Live speech recognition where the browser supports it, otherwise the clip is recorded and transcribed by your AI-provider plugin. Dictated text is appended to the draft — it is never sent on its own.              |
 | Welcome suggestions      | Empty conversation                   | One-click prompts: _Show my Works_, _Build a Work for AI tools_, _Check my git connection_, _Show my stats_, and _Suggest a Work to build_.                                                                                        |
 
+The list of all chats starts with the latest 50. **Show older chats** at its end adds the next 50, down to the first one you ever wrote. The list of conversations with one Agent works the same way. If a list cannot be read, it says so and offers **Try again**.
+
 :::note On small screens
 Below 768px the rail stops being a side panel and opens as a full-screen overlay titled **Chat**, with a **Close chat** button in its header.
 :::

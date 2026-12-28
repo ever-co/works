@@ -99,8 +99,9 @@ const COLUMNS: ColumnDef[] = [
 
 // ─── Date formatter ────────────────────────────────────────────────────────
 
-const formatDate = (date: string, locale: string) =>
+const formatDate = (date: string, locale: string, timeZone: string | undefined) =>
     new Intl.DateTimeFormat(locale, {
+        timeZone,
         month: 'short',
         day: 'numeric',
         hour: 'numeric',

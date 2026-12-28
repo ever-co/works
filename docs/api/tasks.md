@@ -64,9 +64,9 @@ A refused move or edit carries a `code` next to `statusCode`, `error` and
 | `TASK_MOVE_NOT_ALLOWED`   | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again.    |
 | `TASK_NOT_PERMITTED`      | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.                  |
 | `TASK_BLOCKERS_OPEN`      | 409    | The move to `in_progress` or `done` waits for open blockers.                                                        |
-| `TASK_BLOCK_CYCLE`        | 409    | The blocking Task asked for in `POST /api/tasks/:id/blocks` already waits for this one, directly or through others. |
 | `TASK_APPROVAL_NOT_ASKED` | 403    | Approvals only. Nobody asked the caller to approve the Task.                                                        |
 | `TASK_NOT_IN_REVIEW`      | 409    | Approvals only. The Task is not `in_review`.                                                                        |
+| `TASK_BLOCK_CYCLE`        | 409    | The blocking Task asked for in `POST /api/tasks/:id/blocks` already waits for this one, directly or through others. |
 | `TASK_PARENT_CYCLE`       | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                          |
 
 Other refusals have no `code`: a missing approval, for example, or the `404` that `PATCH /api/tasks/:id`
@@ -100,7 +100,7 @@ key, an integration, a fleet run or an assistant is refused. The answer can be c
 `GET /api/tasks/:id/links` answers `{links, hiddenBlockers, canAdd}`. A link is `{id, kind, heldByTaskId, task, canRemove}`:
 `kind` is `blocked-by`, `blocks`, `related`, `duplicates`, `duplicated-by`, `follow-up-of` or `followed-up-by`, seen from
 the Task asked for, and `heldByTaskId` is the Task whose `DELETE` route removes it. A linked Task the caller may not open
-is left out; `hiddenBlockers` counts the ones that block this Task.
+is left out; `hiddenBlockers` counts the unfinished ones this Task waits for.
 
 ## Watching
 

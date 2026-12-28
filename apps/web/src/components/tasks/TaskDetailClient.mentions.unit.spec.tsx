@@ -167,6 +167,16 @@ describe('TaskDetailClient: mentioning somebody in the chat', () => {
         expect(box.value).toBe('Ask @pa');
     });
 
+    it('says so when the names could not be read', async () => {
+        actions.listTaskMentionCandidatesAction.mockResolvedValue(null);
+        const box = renderChat();
+
+        await type(box, '@pa');
+
+        expect(screen.getByText('dashboard.aiChat.mentions.loadFailed')).toBeInTheDocument();
+        expect(screen.queryByRole('option')).toBeNull();
+    });
+
     it('asks again each time, and keeps its names out of the AI chat', async () => {
         const box = renderChat();
 

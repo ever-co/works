@@ -2,7 +2,9 @@ import 'server-only';
 import { serverFetch } from './server-api';
 import {
     buildCostsQuery,
+    type CostsBreakdown,
     type CostsByAgent,
+    type CostsByMeter,
     type CostsByModel,
     type CostsDaily,
     type CostsSummary,
@@ -44,6 +46,27 @@ export const costsAPI = {
     /** Per-model spend with each model's share of the window total. */
     async byModel(params: { windowDays?: CostsWindowDays } = {}): Promise<CostsByModel> {
         return serverFetch<CostsByModel>(`/usage/costs/by-model${buildCostsQuery(params)}`, {
+            method: 'GET',
+        });
+    },
+
+    /** Spend by kind of call, the top ones and the exact rest. */
+    async byTool(params: { windowDays?: CostsWindowDays } = {}): Promise<CostsBreakdown> {
+        return serverFetch<CostsBreakdown>(`/usage/costs/by-tool${buildCostsQuery(params)}`, {
+            method: 'GET',
+        });
+    },
+
+    /** Spend by the Mission of each Task, the top ones and the exact rest. */
+    async byMission(params: { windowDays?: CostsWindowDays } = {}): Promise<CostsBreakdown> {
+        return serverFetch<CostsBreakdown>(`/usage/costs/by-mission${buildCostsQuery(params)}`, {
+            method: 'GET',
+        });
+    },
+
+    /** The three kinds of cost, and what was recorded before they existed. */
+    async byMeter(params: { windowDays?: CostsWindowDays } = {}): Promise<CostsByMeter> {
+        return serverFetch<CostsByMeter>(`/usage/costs/by-meter${buildCostsQuery(params)}`, {
             method: 'GET',
         });
     },

@@ -21,7 +21,9 @@ export type TaskNotificationEvent =
     | 'task_recurrence_fired'
     // Schedule modes — a scheduled/recurring dispatch found NO resolvable
     // agent; the task is waiting for a human instead of silently skipped.
-    | 'task_run_no_agent';
+    | 'task_run_no_agent'
+    // Task board: in progress, nothing running, no change for days.
+    | 'task_stalled';
 
 export interface TaskNotificationContext {
     taskId: string;
@@ -31,6 +33,11 @@ export interface TaskNotificationContext {
     actorAgentSlug?: string;
     fromStatus?: string;
     toStatus?: string;
+    /**
+     * When the Task moved, in milliseconds. It tells the same move made twice apart, for example
+     * a Task sent back from review and handed in again.
+     */
+    movedAt?: number;
     /** Review-fix C7 dedup discriminator for `task_blocked` events. */
     blockerTaskId?: string;
     /** Review-fix C7 dedup discriminator for `task_recurrence_fired` events. */
@@ -47,9 +54,13 @@ const TYPE_BY_EVENT: Record<TaskNotificationEvent, NotificationType> = {
     task_due_soon: NotificationType.WARNING,
     task_recurrence_fired: NotificationType.INFO,
     task_run_no_agent: NotificationType.WARNING,
+    task_stalled: NotificationType.WARNING,
 };
 
-/** These notices say "you" to one person, so the people who watch the Task don't get them. */
+/**
+ * These notices say "you" to one person or ask something of the people named, so the people who
+ * watch the Task don't get them.
+ */
 const EVENTS_FOR_ONE_PERSON: ReadonlySet<TaskNotificationEvent> = new Set([
     'task_assigned',
     'task_mentioned',
@@ -125,15 +136,17 @@ export class TaskNotificationService {
         // shape, NotificationService.create's existing-row dedup would
         // silently swallow every status-change after the first, every
         // assignment after the first, etc. We now include the most
-        // distinguishing context per event type (from→to for status,
-        // blockerTaskId for blocked, occurrenceCount for recurrence,
+        // distinguishing context per event type (the moment of the move for
+        // status and blocked, or from→to and blockerTaskId when the caller
+        // does not give it, occurrenceCount for recurrence,
         // fallback to a millisecond timestamp so each emit is unique).
+        const moment = context.movedAt?.toString();
         const discriminator = (() => {
             switch (event) {
                 case 'task_status_changed':
-                    return `${context.fromStatus ?? ''}->${context.toStatus ?? ''}`;
+                    return moment ?? `${context.fromStatus ?? ''}->${context.toStatus ?? ''}`;
                 case 'task_blocked':
-                    return context.blockerTaskId ?? context.toStatus ?? '';
+                    return moment ?? context.blockerTaskId ?? context.toStatus ?? '';
                 case 'task_recurrence_fired':
                     return String(context.occurrenceCount ?? '');
                 case 'task_mentioned':
@@ -153,6 +166,10 @@ export class TaskNotificationService {
                         ? `due:${dueAt}`
                         : new Date().toISOString().slice(0, 10);
                 }
+                case 'task_stalled':
+                    // One notice per standstill: the last change names it, so a Task that
+                    // moves and stops again is noticed again.
+                    return `since:${String(context.extra?.lastChangedAt ?? '')}`;
                 default:
                     return String(Date.now());
             }
@@ -247,6 +264,8 @@ export class TaskNotificationService {
                 return `New recurrence: ${ctx.taskSlug}`;
             case 'task_run_no_agent':
                 return `${ctx.taskSlug} needs an agent`;
+            case 'task_stalled':
+                return `${ctx.taskSlug} has not moved in ${String(ctx.extra?.days ?? '')} days`;
         }
     }
 
@@ -272,6 +291,8 @@ export class TaskNotificationService {
                 return `A new instance of recurring Task "${ctx.taskTitle}" was created.`;
             case 'task_run_no_agent':
                 return `Scheduled Task "${ctx.taskTitle}" fired but has no Agent to run it — assign one to dispatch it.`;
+            case 'task_stalled':
+                return `"${ctx.taskTitle}" is in progress, but nothing is running for it. Open it to see where it stopped.`;
         }
     }
 }

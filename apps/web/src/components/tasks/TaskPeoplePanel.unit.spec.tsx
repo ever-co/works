@@ -33,6 +33,7 @@ function show(given: {
     meId?: string;
     inReview?: boolean;
     canChange?: boolean;
+    approvalRequired?: boolean;
 }) {
     const { people = PEOPLE, meId = 'marie', inReview = true, canChange = false } = given;
     render(
@@ -43,6 +44,7 @@ function show(given: {
                 inReview={inReview}
                 meId={meId}
                 canChange={canChange}
+                approvalRequired={given.approvalRequired ?? true}
                 people={people}
             />
         </NextIntlClientProvider>,
@@ -133,6 +135,20 @@ describe('TaskPeoplePanel', () => {
         expect(addTaskPersonAction).toHaveBeenCalledWith('t-1', 'approvers', 'user', 'lena');
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         expect(refresh).toHaveBeenCalled();
+    });
+
+    it.each([
+        [true, 'This Task waits for their approval before it can move to Done.'],
+        [false, 'A person you add can open and move this Task, even when it is private.'],
+    ])('says what an approver does when approval required is %s', async (required, hint) => {
+        show({ meId: 'owner', canChange: true, approvalRequired: required });
+        listPeopleToAddAction.mockResolvedValue({ ok: true, people: [] });
+
+        await click(screen.getByRole('button', { name: 'Add an approver' }));
+
+        const dialog = within(screen.getByRole('dialog'));
+        expect(dialog.getByText(hint, { exact: false })).toBeInTheDocument();
+        expect(dialog.getByText(/^An Agent can approve only/)).toBeInTheDocument();
     });
 
     it('lets the owner remove an entry', async () => {

@@ -385,7 +385,7 @@ pnpm test && pnpm build`.
       The existing `packages/agent/src/agents/__tests__/agent-file.service.spec.ts`
       must stay green unmodified.
 
-- [ ] **T35. Facts recall into the run.**
+- [x] **T35. Facts recall into the run.**
       Create `packages/agent/src/services/memory-fact-recall.service.ts` and wire
       it into `packages/agent/src/agents/agent-run.service.ts` as the
       `memory-facts` segment input (the provider-backed `resolveMemoryRecall`
@@ -433,7 +433,7 @@ pnpm test && pnpm build`.
       `updateContextFile({ slug, body })` gated on
       `AgentPermissions.canEditAgentFiles` — not offered at all without the
       grant. Add a `rememberFact` run-time tool that writes **proposed** facts
-      only.
+      only (done as `remember_fact`; the two context-file tools are still open).
       **Test**: extend the agent-tool suite under
       `packages/agent/src/agents/__tests__/` — unknown slug returns a typed
       refusal rather than throwing; the write tool is absent without the grant;

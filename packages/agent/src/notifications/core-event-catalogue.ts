@@ -148,6 +148,15 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         defaultChannels: IN_APP,
     },
     {
+        key: 'task_schedule_failing',
+        category: 'agent',
+        title: 'Recurring Task keeps failing',
+        description:
+            'A recurring Task failed twice in a row, or was paused after five failures in a row.',
+        urgent: false,
+        defaultChannels: IN_APP,
+    },
+    {
         key: 'agent_run_escalated',
         category: 'agent',
         title: 'Agent needs a decision',
@@ -278,7 +287,8 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         key: 'budget_threshold_warning',
         category: 'ai_credits',
         title: 'Budget cap approaching',
-        description: 'A Work budget crossed 75% or 90% of its cap for this period.',
+        description:
+            'A Work budget crossed 75% or 90% of its cap for this period, or your account-wide cap crossed 80%.',
         urgent: false,
         defaultChannels: IN_APP,
         emailGovernedByProfile: true,
@@ -287,7 +297,8 @@ export const CORE_NOTIFICATION_EVENTS: readonly CoreNotificationEvent[] = [
         key: 'budget_threshold_reached',
         category: 'ai_credits',
         title: 'Budget cap reached',
-        description: 'A Work budget reached its cap for this period, or is running in overage.',
+        description:
+            'A Work budget or your account-wide cap was reached for this period, or is running in overage.',
         urgent: true,
         quietHoursBypassNeedsOptIn: true,
         defaultChannels: IN_APP,

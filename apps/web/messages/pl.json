@@ -1348,7 +1348,7 @@
                     "openAgent": "Otwórz agenta",
                     "pendingOne": "Odpowiedz, a {agent} wznowi pracę od miejsca, w którym została przerwana.",
                     "pendingOneUnnamed": "Odpowiedz, a agent wznowi pracę od miejsca, w którym została przerwana.",
-                    "archivedNote": "Ta decyzja została zarchiwizowana. Aby na nią odpowiedzieć, przenieś ją z powrotem do Aktywnych na karcie Zarchiwizowane.",
+                    "archivedNote": "Ta decyzja została zarchiwizowana. Przywróć ją, aby odpowiedzieć.",
                     "keyboardHint": "Naciśnij j lub k, aby przechodzić między decyzjami."
                 },
                 "resolution": {
@@ -1381,7 +1381,32 @@
                     "lastKnown": "Ostatnio znana liczba otwartych: {count}."
                 },
                 "loadMore": "Wczytaj jeszcze {count}",
-                "loadMoreError": "Nie udało się wczytać kolejnych decyzji."
+                "loadMoreError": "Nie udało się wczytać kolejnych decyzji.",
+                "archive": {
+                    "archive": "Archiwizuj",
+                    "restore": "Przywróć",
+                    "hint": "Odkłada tę decyzję bez odpowiedzi. Nic nie zostanie wznowione ani zatwierdzone.",
+                    "archived": "Decyzja zarchiwizowana bez odpowiedzi. Możesz ją przywrócić z karty Zarchiwizowane.",
+                    "restored": "Decyzja przywrócona.",
+                    "archiveFailed": "Decyzja nie została zarchiwizowana. Spróbuj ponownie.",
+                    "restoreFailed": "Decyzja nie została przywrócona. Spróbuj ponownie.",
+                    "sourceGone": "Zarchiwizowano automatycznie, bo praca, której dotyczyła, już nie istnieje.",
+                    "cancel": "Anuluj",
+                    "all": "Archiwizuj wszystkie",
+                    "allTitle": "Zarchiwizować wszystkie decyzje?",
+                    "allTitleCount": "{count, plural, one {Zarchiwizować # decyzję?} few {Zarchiwizować # decyzje?} many {Zarchiwizować # decyzji?} other {Zarchiwizować # decyzji?}}",
+                    "allTitleCapped": "Zarchiwizować {count} z {total} decyzji?",
+                    "allBody": "Zostaną zamknięte bez odpowiedzi. Nic nie zostanie wznowione ani zatwierdzone. Każdą z nich możesz przywrócić z karty Zarchiwizowane.",
+                    "allCounting": "Liczenie otwartych decyzji…",
+                    "allCountFailed": "Nie udało się policzyć otwartych decyzji, więc nic nie zostało zarchiwizowane.",
+                    "allNothing": "Nie ma już otwartych decyzji do zarchiwizowania.",
+                    "allCapped": "Liczba archiwizowanych najstarszych decyzji: {count}. Powtórz dla pozostałych.",
+                    "allFiltered": "Archiwizowane są tylko decyzje pasujące do Twoich filtrów.",
+                    "allConfirm": "Archiwizuj {count}",
+                    "allArchived": "{count, plural, one {Zarchiwizowano # decyzję.} few {Zarchiwizowano # decyzje.} many {Zarchiwizowano # decyzji.} other {Zarchiwizowano # decyzji.}}",
+                    "allSkipped": "{count, plural, one {# nie była już otwarta i pozostała bez zmian.} few {# nie były już otwarte i pozostały bez zmian.} many {# nie było już otwartych i pozostało bez zmian.} other {# nie było już otwartych i pozostało bez zmian.}}",
+                    "allFailed": "Decyzje nie zostały zarchiwizowane. Spróbuj ponownie."
+                }
             },
             "sessionSource": {
                 "badge": "Z sesji",
@@ -1708,6 +1733,8 @@
                 "unavailableHint": "Aby go użyć, włącz wtyczkę pamięci agentów na stronie {plugins}."
             },
             "review": {
+                "loadFailed": "Nie udało się wczytać dokumentów oczekujących na przegląd.",
+                "loadFailedHint": "Niektóre mogą czekać na Twoją odpowiedź. Spróbuj ponownie za chwilę.",
                 "accept": "Akceptuj",
                 "acceptFailed": "Nie udało się zaakceptować — spróbuj ponownie",
                 "reject": "Odrzuć",
@@ -1922,6 +1949,44 @@
             },
             "meetings": {
                 "hint": "Spotkania to jedno z najbogatszych źródeł wiedzy dla platformy: każda transkrypcja i każde podsumowanie trafiają prosto do Pamięci."
+            },
+            "companyDocument": {
+                "heading": "Dokument firmy",
+                "back": "Wróć do Memory",
+                "new": "Nowy dokument firmy",
+                "newIntro": "Jeden tekst dla całej firmy. Zaczyna jako szkic i żaden Work go nie czyta, dopóki go nie opublikujesz.",
+                "create": "Utwórz szkic",
+                "cancel": "Anuluj",
+                "typeLabel": "Typ",
+                "titleLabel": "Tytuł",
+                "descriptionLabel": "Opis (opcjonalnie)",
+                "textLabel": "Tekst",
+                "textPlaceholder": "Wpisz tutaj tekst",
+                "save": "Zapisz",
+                "publish": "Opublikuj",
+                "archive": "Archiwizuj",
+                "restore": "Przywróć",
+                "delete": "Usuń",
+                "saved": "Zapisano",
+                "stateActive": "Każdy Work firmy dziedziczy ten dokument. Work z własną wersją zachowuje swoją wersję.",
+                "stateDraft": "Szkic. Żaden Work go nie czyta, dopóki nie zostanie opublikowany.",
+                "stateArchived": "Zarchiwizowany. Żaden Work go nie czyta, dopóki nie zostanie przywrócony.",
+                "stateProposed": "Ten dokument czeka na sprawdzenie. Żaden Work go nie czyta, dopóki ktoś nie zaakceptuje go w Memory.",
+                "stateMemoryOnly": "Worki nie dziedziczą tego dokumentu. Pozostaje w Memory.",
+                "archiveTitle": "Zarchiwizować ten dokument?",
+                "archiveBody": "Żaden Work nie czyta już dokumentu {title}. Możesz go później przywrócić.",
+                "deleteTitle": "Usunąć ten dokument?",
+                "deleteBody": "Dokument {title} zostanie usunięty na zawsze, w każdym Worku, który go dziedziczy. Work z własną wersją zachowuje swoją wersję.",
+                "conflict": "Ktoś zmienił tekst, gdy go pisano. Twój tekst nie jest jeszcze zapisany.",
+                "useTheirs": "Pokaż tamten tekst",
+                "saveMine": "Zapisz mój tekst",
+                "kept": "To Twój wcześniejszy, niezapisany tekst.",
+                "discardKept": "Odrzuć go",
+                "errorForbidden": "Nie możesz zmienić tego dokumentu. Jest zablokowany albo może go zmienić tylko administrator firmy.",
+                "errorMissing": "Ten dokument już nie istnieje. Skopiuj swój tekst i utwórz nowy dokument.",
+                "errorInvalid": "Nie zapisano. Sprawdź tytuł i tekst, a potem spróbuj ponownie.",
+                "errorFailed": "Nie udało się. Spróbuj ponownie za chwilę.",
+                "typeInherited": "Każdy Work firmy dziedziczy dokumenty tego typu, gdy tylko zostaną opublikowane."
             }
         },
         "agentsPage": {
@@ -1971,7 +2036,8 @@
                 "mcpServers": "Serwery MCP",
                 "capabilities": "Możliwości",
                 "computer": "Komputer",
-                "inbox": "Skrzynka odbiorcza"
+                "inbox": "Skrzynka odbiorcza",
+                "safety": "Bezpieczeństwo"
             },
             "email": {
                 "policy": {
@@ -2553,6 +2619,95 @@
                 "capabilities": "Możliwości",
                 "capabilitiesEmpty": "Nie określono jeszcze możliwości."
             },
+            "identity": {
+                "workingOn": "Pracuje nad",
+                "notes": "Notatki",
+                "personality": "Osobowość",
+                "level": "Poziom",
+                "noPersonality": "Nie ustawiono osobowości",
+                "noLevel": "Nie ustawiono poziomu",
+                "nothing": "Teraz niczym",
+                "nothingHeld": "{count, plural, one {Niczym. # uruchomienie czeka na jego wznowienie.} few {Niczym. # uruchomienia czekają na jego wznowienie.} many {Niczym. # uruchomień czeka na jego wznowienie.} other {Niczym. # uruchomienia czeka na jego wznowienie.}}",
+                "stillFinishing": "{count, plural, one {# uruchomienie jeszcze się kończy.} few {# uruchomienia jeszcze się kończą.} many {# uruchomień jeszcze się kończy.} other {# uruchomienia jeszcze się kończy.}}",
+                "stopItNow": "Zatrzymaj teraz",
+                "stopRequested": "Wysłano prośbę o zatrzymanie. Uruchomienie skończy się na następnym kroku.",
+                "stopFailed": "Prośba o zatrzymanie nie dotarła. Spróbuj ponownie.",
+                "resumed": "{count, plural, one {Wznowiono. Rozpoczęto # oczekujące uruchomienie.} few {Wznowiono. Rozpoczęto # oczekujące uruchomienia.} many {Wznowiono. Rozpoczęto # oczekujących uruchomień.} other {Wznowiono. Rozpoczęto # oczekującego uruchomienia.}}",
+                "changeFailed": "To się nie udało. Odśwież stronę i spróbuj ponownie."
+            },
+            "status": {
+                "working": "Pracuje",
+                "idle": "Bezczynny",
+                "waitingOnYou": "Czeka na Ciebie",
+                "pausedByYou": "Wstrzymany przez Ciebie",
+                "blockedOnCredential": "Zablokowany przez dane dostępowe",
+                "stoppedByFailures": "Napotkał błąd",
+                "stoppedAtACap": "Zatrzymany na limicie wydatków",
+                "stoppedByThePlatform": "Zatrzymany przez platformę",
+                "blockedOnSchedule": "Zatrzymany przez swój harmonogram",
+                "notStarted": "Nieuruchomiony",
+                "archived": "Zarchiwizowany",
+                "workingSince": "Rozpoczęto {time}.",
+                "workingNow": "Trwa uruchomienie.",
+                "idleNext": "Następne uruchomienie {time}.",
+                "idleDue": "Następne uruchomienie przypada teraz.",
+                "idleNoSchedule": "Działa, gdy dasz mu pracę.",
+                "waitingOnYouHint": "{count, plural, one {# decyzja czeka na Twoją odpowiedź.} few {# decyzje czekają na Twoją odpowiedź.} many {# decyzji czeka na Twoją odpowiedź.} other {# decyzji czeka na Twoją odpowiedź.}}",
+                "pausedSince": "Wstrzymano {time}. Nie podejmie niczego nowego, dopóki go nie wznowisz.",
+                "pausedHint": "Nie podejmie niczego nowego, dopóki go nie wznowisz.",
+                "blockedOnCredentialBy": "{subject} odrzuca konto tego agenta.",
+                "blockedOnCredentialHint": "Usługa odrzuciła konto tego agenta.",
+                "stoppedByFailuresHint": "{count, plural, one {# uruchomienie nie powiodło się.} few {# uruchomienia z rzędu nie powiodły się.} many {# uruchomień z rzędu nie powiodło się.} other {# uruchomienia z rzędu nie powiodło się.}}",
+                "stoppedAtACapHint": "Wyczerpał swój budżet.",
+                "stoppedByThePlatformHint": "Operator tej platformy zatrzymał wszystkich agentów.",
+                "blockedOnScheduleHint": "Jego harmonogram nie ma żadnego nadchodzącego terminu.",
+                "notStartedHint": "Ten agent nigdy nie był uruchomiony.",
+                "archivedHint": "Przywróć go, aby znów go używać.",
+                "repeated": "Zatrzymany z tego powodu {count} razy z rzędu.",
+                "lastChecked": "Stan sprawdzono ostatnio {time}.",
+                "openTheRun": "Otwórz uruchomienie",
+                "seeTheRun": "Zobacz uruchomienie",
+                "seeTheFailingRun": "Zobacz nieudane uruchomienie",
+                "openTheDecisions": "Otwórz swoje decyzje",
+                "fixTheConnection": "Napraw połączenie",
+                "openTheBudget": "Otwórz budżet",
+                "changeTheSchedule": "Zmień harmonogram",
+                "paused": "Wstrzymany"
+            },
+            "pause": {
+                "title": "Wstrzymaj: {name}",
+                "explainer": "Nie zaczyna niczego nowego: zaplanowanych uruchomień, zadań, odpowiedzi na czacie ani zleconej pracy. Zadania i odpowiedzi, które nadejdą w tym czasie, czekają i ruszą po wznowieniu.",
+                "noteLabel": "Dlaczego? (opcjonalnie)",
+                "notePlaceholder": "Na przykład: czeka na nowy cennik",
+                "inFlight": "{count, plural, one {Trwa # uruchomienie. Zostanie dokończone.} few {Trwają # uruchomienia. Zostaną dokończone.} many {Trwa # uruchomień. Zostaną dokończone.} other {Trwa # uruchomienia. Zostaną dokończone.}}",
+                "stopInFlight": "Zatrzymaj też to, co teraz trwa",
+                "alreadyPaused": "Był już wstrzymany. Tamto wstrzymanie pozostaje bez zmian.",
+                "noteLooksSecret": "To wygląda na sekret. Usuń go z notatki i spróbuj ponownie.",
+                "failed": "Nie udało się wstrzymać agenta. Odśwież stronę i spróbuj ponownie.",
+                "confirm": "Wstrzymaj agenta",
+                "cancel": "Anuluj",
+                "noteCounter": "{used}/{max}"
+            },
+            "held": {
+                "title": "Czeka, dopóki {name} jest zatrzymany",
+                "count": "{count, plural, one {# pozycja} few {# pozycje} many {# pozycji} other {# pozycji}}",
+                "explainer": "Po wznowieniu ruszą w tej kolejności. Nic nie przepada.",
+                "limit": "Jedno wznowienie rozpoczyna {count} najstarszych. Reszta czeka na następne.",
+                "leftTitle": "Nadal czeka po ostatnim wznowieniu",
+                "leftExplainer": "Wznowienie rozpoczyna tylko tyle, ile może działać jednocześnie. Wstrzymaj agenta {name} i wznów go, aby rozpocząć następne.",
+                "kindTask": "Zadanie",
+                "kindChat": "Odpowiedź na czacie",
+                "kindEmail": "E-mail",
+                "kindOther": "Uruchomienie",
+                "untitled": "Bez tytułu",
+                "heldSince": "nadeszło {time}",
+                "more": "i jeszcze {count}",
+                "empty": "Nic nie czeka.",
+                "loading": "Wczytywanie tego, co czeka…",
+                "loadFailed": "Nie udało się wczytać tego, co czeka.",
+                "retry": "Spróbuj ponownie",
+                "resume": "Wznów"
+            },
             "permissions": {
                 "canCreateAgents": "Tworzenie agentów",
                 "canAssignTasks": "Przypisywanie zadań",
@@ -2699,6 +2854,70 @@
                 "title": "Szablony agentów",
                 "back": "Agenci",
                 "description": "Gotowe wzorce agentów, które utworzysz jednym kliknięciem. Kliknij „Użyj szablonu”, aby otworzyć tworzenie nowego agenta z już wypełnioną treścią."
+            },
+            "readyMade": {
+                "title": "Gotowi agenci",
+                "description": "Jedno kliknięcie tworzy Twoją własną kopię. Zaczyna jako szkic, pyta o zgodę, zanim coś zrobi, i możesz w niej wszystko zmienić.",
+                "moreTemplates": "Więcej szablonów",
+                "create": "Utwórz",
+                "createNamed": "Utwórz: {name}",
+                "created": "Utworzono szkic agenta {name}. Aktywuj go, gdy zechcesz.",
+                "nameTaken": "Masz już agenta o nazwie {name}. Najpierw zmień jego nazwę, aby utworzyć kolejnego. Jeśli nie ma go na liście, jest zarchiwizowany lub w innym obszarze roboczym.",
+                "seeYourAgents": "Zobacz swoich agentów",
+                "createFailed": "Nie udało się utworzyć agenta {name}. Spróbuj ponownie.",
+                "loadFailed": "Nie udało się wczytać gotowych agentów.",
+                "retry": "Spróbuj ponownie",
+                "empty": "Nie ma tu jeszcze gotowych agentów.",
+                "loading": "Wczytywanie gotowych agentów…",
+                "agents": {
+                    "content-marketer": {
+                        "title": "Newslettery i treści",
+                        "description": "Zamienia pomysły, notatki i opisy kampanii w wydania newslettera i długie artykuły dla Twoich Works z treściami. Zawsze jako szkice do Twojej oceny."
+                    },
+                    "seo-auditor": {
+                        "title": "Widoczność Twoich stron w wyszukiwarkach",
+                        "description": "Sprawdza strukturę, metadane, linki wewnętrzne i brakujące treści w Works ze stronami i blogami, a potem proponuje poprawki w kolejności ważności."
+                    },
+                    "lead-researcher": {
+                        "title": "Listy potencjalnych klientów",
+                        "description": "Tworzy i aktualizuje listy sprawdzonych potencjalnych klientów na podstawie Twoich danych i źródeł publicznych. Nigdy nie wymyśla danych kontaktowych."
+                    },
+                    "outreach-drafter": {
+                        "title": "Osobiste wiadomości do klientów",
+                        "description": "Pisze osobistą wiadomość na 80 do 120 słów dla każdego potencjalnego klienta i kanału. Bez Twojej zgody nic nie zostaje wysłane."
+                    },
+                    "social-scheduler": {
+                        "title": "Planowanie mediów społecznościowych",
+                        "description": "Planuje kalendarz mediów społecznościowych, pisze posty pasujące do każdego kanału i przekazuje je do sprawdzenia. Są publikowane dopiero po Twojej akceptacji."
+                    },
+                    "competitive-analyst": {
+                        "title": "Przeglądy rynku i konkurencji",
+                        "description": "Obserwuje wybrane przez Ciebie firmy i rynki w źródłach publicznych i regularnie podsumowuje trendy oraz ustalenia, z linkami."
+                    },
+                    "workspace-coordinator": {
+                        "title": "Kieruje pracę we właściwe miejsce",
+                        "description": "Przyjmuje to, co mu przekażesz, ustala, która część zespołu się tym zajmuje, i przekazuje dalej. Gdy nie jest to jasne, najpierw pyta Ciebie."
+                    }
+                }
+            },
+            "safetyTab": {
+                "title": "Co {agent} może robić bez pytania",
+                "subtitle": "Tutaj można tylko ograniczać. Aby agent mógł więcej, zmień drabinę obszaru roboczego.",
+                "openLadder": "Otwórz drabinę obszaru roboczego",
+                "startingNote": "Tam, gdzie ustawienie początkowe nie jest jeszcze egzekwowane, {agent} wykonuje tę pracę tak jak dziś. Wybierz tutaj szczebel, aby obowiązywał tylko tego agenta.",
+                "heldNote": "Zatrzymana akcja na jednym z Twoich komputerów czeka w widoku Moje decyzje i wykonuje się, gdy ją zatwierdzisz. Każda inna zatrzymana akcja jest zapisana w Ustawienia → Bezpieczeństwo agentów i nie wykona się później sama.",
+                "guardrails": "Propozycje tego agenta podlegają też jego barierom ochronnym. Gdy się różnią, obowiązuje surowsza reguła.",
+                "openGuardrails": "Otwórz bariery ochronne",
+                "count": "Ustawione dla tego agenta: {count} z {total} rodzajów pracy",
+                "narrowed": "Ograniczone tutaj. Obszar roboczy pozwala na: {rung}.",
+                "setHere": "Ustawione tylko dla tego agenta",
+                "hold": "Ogranicz do: {rung}",
+                "goBack": "Wróć do ustawienia obszaru roboczego",
+                "narrowOnly": "Tutaj można tylko ograniczać. Aby podnieść szczebel, zmień drabinę obszaru roboczego. Zmieni się to dla każdego agenta bez własnego szczebla.",
+                "goBackFirst": "{agent} ma tutaj własny szczebel. Aby go podnieść, najpierw wróć do ustawienia obszaru roboczego.",
+                "revertTitle": "Cofnąć szczebel dla „{category}” (agent: {agent})?",
+                "revertBack": "Ustawienie obszaru roboczego ({rung}) od razu znów obowiązuje agenta {agent}.",
+                "revertFree": "{agent} będzie wykonywać tę pracę bez pytania Cię o zgodę."
             }
         },
         "runsPage": {
@@ -2861,11 +3080,17 @@
                 "help": "Ta lista"
             }
         },
+        "shownRows": {
+            "tasks": "Wyświetlono zadań: {shown, number} z {total, number}",
+            "agents": "Wyświetlono zarchiwizowanych agentów: {shown, number} z {total, number}",
+            "showMore": "Pokaż więcej"
+        },
         "tasksPage": {
             "title": "Zadania",
             "subtitle": "Śledalne elementy pracy przypisane do osób lub Agentów.",
             "empty": {
                 "title": "Brak Zadań.",
+                "noneLoaded": "{status}: brak wśród wczytanych dotąd Zadań ({count, number}).",
                 "subtitle": "Zadania będą dostępne w późniejszej fazie wdrożenia Agentów/Umiejętności/Zadań. Strona jest zarezerwowana, aby trasa nawigacji paska bocznego była dostępna."
             },
             "scopedSection": {
@@ -3223,7 +3448,16 @@
                 "errorOpenTable": "Otwórz zamiast tego widok tabeli",
                 "columnErrorTitle": "Nie udało się wczytać tej kolumny.",
                 "transitionFailed": "Nie udało się przenieść tego zadania.",
-                "dropRefusedCancelled": "Anulowane zadanie można otworzyć ponownie tylko w kolumnie „Backlog” lub „Do zrobienia”."
+                "dropRefusedCancelled": "Anulowane zadanie można otworzyć ponownie tylko w kolumnie „Backlog” lub „Do zrobienia”.",
+                "waitingForYou": "{count, plural, =1 {Czeka na Ciebie} other {Czeka na Ciebie (#)}}",
+                "waitingForYouTitle": "Otwórz w skrzynce odbiorczej decyzję, która czeka najdłużej",
+                "stalled": "Bez ruchu od {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
+                "stalledTitle": "W toku, ale nic nie jest uruchomione. Ostatnia zmiana: {date}.",
+                "waitingOnYou": "{count, plural, one {# czeka na Ciebie} few {# czekają na Ciebie} many {# czeka na Ciebie} other {# czeka na Ciebie}}",
+                "waitingOnYouUnknown": "Czeka na Ciebie: nie policzono",
+                "waitingShowOnly": "Pokaż tylko zadania, które czekają na Twoją decyzję",
+                "waitingShowAll": "Pokaż znowu wszystkie zadania",
+                "waitingNone": "Żadne zadanie nie czeka na Twoją decyzję."
             },
             "runChip": {
                 "queued": "W kolejce",
@@ -3231,7 +3465,9 @@
                 "completed": "Ukończone",
                 "failed": "Nieudane",
                 "cancelled": "Anulowane",
-                "tokens": "Tokeny: {count}"
+                "tokens": "Tokeny: {count}",
+                "awaitingInput": "Czeka",
+                "awaitingInputTitle": "To uruchomienie zatrzymało się na pytaniu. Ruszy dalej, gdy pojawi się odpowiedź."
             },
             "branch": {
                 "section": "Gałąź",
@@ -3443,7 +3679,8 @@
                 "hints": {
                     "assignees": "Dodana osoba dostaje powiadomienie i może otwierać oraz przenosić to zadanie, nawet gdy jest prywatne.",
                     "reviewers": "Dodana osoba może otwierać i przenosić to zadanie, nawet gdy jest prywatne.",
-                    "approvers": "To zadanie czeka na ich zatwierdzenie, zanim będzie mogło przejść do kolumny Zrobione. Dodana osoba może je otwierać, nawet gdy jest prywatne."
+                    "approvers": "To zadanie czeka na ich zatwierdzenie, zanim będzie mogło przejść do kolumny Zrobione. Dodana osoba może je otwierać, nawet gdy jest prywatne.",
+                    "agentApprovers": "Agent może zatwierdzić tylko zadanie, które ma pull request, i nigdy własnej pracy."
                 },
                 "states": {
                     "waiting": "Oczekuje",
@@ -3707,6 +3944,9 @@
                 "answerSent": "Wysłano do @{slug} jako odpowiedź na zadane pytanie.",
                 "answerSentUnnamed": "Wysłano do agenta jako odpowiedź na jego pytanie.",
                 "answerRecorded": "Zapisano jako Twoją odpowiedź na pytanie, ale nie dotarła ona do żadnego uruchomienia. Wznów uruchomienie, aby kontynuować.",
+                "runBudgetReachedSaved": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Dotychczasowe zmiany są zapisane w gałęzi tego Zadania. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
+                "runBudgetReached": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
+                "runBudgetReachedNotSaved": "Zatrzymano na limicie {cap} dla jednego uruchomienia. Nie udało się zapisać zmian z tego uruchomienia w gałęzi tego Zadania. Wznów uruchomienie, aby kontynuować z tym samym limitem.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej."
             },
@@ -4327,7 +4567,6 @@
             },
             "sections": {
                 "settings": "Ustawienia Misji",
-                "guardrails": "Nadpisanie barier ochronnych",
                 "liveRuns": "Trwające uruchomienia",
                 "ideas": "Pomysły",
                 "relatedWorks": "Powiązane Works",
@@ -4365,11 +4604,33 @@
                 "saved": "Misja zaktualizowana"
             },
             "guardrails": {
-                "activeOverride": "W tej Misji obowiązują niestandardowe nadpisania barier ochronnych.",
-                "inheriting": "Brak nadpisań: używane są Twoje globalne bariery ochronne dla agentów Work."
+                "title": "Bariery ochronne",
+                "approvalOn": "Nowe zadania czekają w Backlogu na Twoją akceptację.",
+                "budgetLabel": "Maks. budżet na uruchomienie",
+                "amountNeeded": "{field}: wpisz wartość od {min} do {max}",
+                "save": "Zapisz",
+                "cancel": "Anuluj",
+                "remove": "Usuń",
+                "edit": "Edytuj bariery ochronne",
+                "saved": "Bariery ochronne zapisane",
+                "saveError": "Nie udało się zapisać barier ochronnych. Spróbuj ponownie.",
+                "none": "Nie ustawiono barier ochronnych: nowe zadania zaczynają się od razu, a ta Misja nie ogranicza wydatków uruchomienia.",
+                "othersKept": "Ta Misja przechowuje też inne bariery ochronne. Pozostają zapisane, ale nie wpływają na jej uruchomienia.",
+                "approvalLabel": "Wymagaj akceptacji przed rozpoczęciem nowych zadań",
+                "approvalNeedsTasks": "Działa tylko wtedy, gdy ta Misja zapisuje zadania. Wybierasz to w sekcji „{section}”.",
+                "budgetOn": "Uruchomienie może wydać najwyżej {amount}.",
+                "budgetHint": "Każde uruchomienie Zadań tej Misji rozpoczęte od teraz zatrzyma się na tej kwocie. Zostaw pole puste, jeśli nie chcesz limitu."
             },
             "liveRuns": {
-                "empty": "Brak trwających uruchomień."
+                "empty": "Brak trwających uruchomień.",
+                "loading": "Ładowanie…",
+                "tryAgain": "Spróbuj ponownie",
+                "idea": "Pomysł",
+                "needsAnswer": "Czeka na odpowiedź",
+                "unavailable": "Nie udało się wczytać uruchomień tej Misji.",
+                "ownOnly": "Widać tu tylko Twoje uruchomienia.",
+                "more": "{count, plural, one {Jeszcze # uruchomienie} few {Jeszcze # uruchomienia} many {Jeszcze # uruchomień} other {Jeszcze # uruchomienia}}",
+                "moreIdeas": "Więcej Pomysłów czeka w kolejce lub jest budowanych. Wszystkie są w sekcji „{section}” na tej stronie."
             },
             "ideas": {
                 "empty": "Ta Misja nie wygenerowała jeszcze żadnych Pomysłów."
@@ -4382,10 +4643,23 @@
                 "empty": "Źródłowa Misja nie ma Works do odziedziczenia."
             },
             "activity": {
-                "empty": "Oś czasu aktywności pojawi się tutaj, gdy takty Misji zaczną się wykonywać."
-            },
-            "spend": {
-                "empty": "Wykres wydatków pojawi się tutaj, gdy budżety zostaną skonfigurowane."
+                "empty": "Oś czasu aktywności pojawi się tutaj, gdy takty Misji zaczną się wykonywać.",
+                "loading": "Ładowanie…",
+                "tryAgain": "Spróbuj ponownie",
+                "showMore": "Pokaż więcej",
+                "created": "Misja utworzona",
+                "unavailable": "Nie udało się wczytać aktywności tej Misji.",
+                "ownerOnly": "Aktywność tej Misji widzi tylko jej właściciel.",
+                "completedAs": "Misja zakończona: {outcome}",
+                "failed": "Przebieg nie powiódł się i Misja została zatrzymana",
+                "ran": "Wykonano zgodnie z harmonogramem",
+                "ranNoIdeas": "Wykonano zgodnie z harmonogramem, brak nowych Pomysłów",
+                "ranNoTasks": "Wykonano zgodnie z harmonogramem, brak nowych zadań",
+                "ideasQueued": "{count, plural, one {Do budowy wysłano # Pomysł} few {Do budowy wysłano # Pomysły} many {Do budowy wysłano # Pomysłów} other {Do budowy wysłano # Pomysłu}}",
+                "tasksFiled": "{count, plural, one {Zapisano # zadanie} few {Zapisano # zadania} many {Zapisano # zadań} other {Zapisano # zadania}}",
+                "ideasAdded": "{count, plural, one {# nowy Pomysł} few {# nowe Pomysły} many {# nowych Pomysłów} other {# nowego Pomysłu}}",
+                "capped": "Brak nowych Pomysłów: osiągnięto limit oczekujących Pomysłów ({outstanding} z {cap})",
+                "nothingToFile": "Nie zapisano żadnych zadań"
             },
             "clone": {
                 "title": "Sklonuj tę Misję",
@@ -4514,6 +4788,19 @@
                 "pageTitle": "Agenci: Misja",
                 "subtitle": "Agenci przypisani do tej Misji.",
                 "empty": "Do tej Misji nie przypisano jeszcze Agentów."
+            },
+            "spendHistory": {
+                "loading": "Ładowanie…",
+                "tryAgain": "Spróbuj ponownie",
+                "month": "Miesiąc",
+                "spend": "Wydatki",
+                "title": "Ostatnie sześć miesięcy",
+                "empty": "Ta Misja nic nie wydała w ostatnich sześciu miesiącach.",
+                "unavailable": "Nie udało się wczytać wydatków z ostatnich sześciu miesięcy.",
+                "monthUnavailable": "Nie udało się wczytać wydatków z tego miesiąca. Odśwież stronę, aby spróbować ponownie.",
+                "ownerOnly": "Ile wydała ta Misja, widzi tylko jej właściciel.",
+                "capToday": "Limit miesięczny dzisiaj: {amount}",
+                "stillRunning": "Bieżący miesiąc jeszcze się nie skończył."
             }
         },
         "ideasPage": {
@@ -4827,6 +5114,11 @@
                     "title": "System",
                     "operational": "Wszystkie systemy działają",
                     "environment": "Środowisko"
+                },
+                "setUp": {
+                    "action": "Skonfiguruj Ever Works",
+                    "description": "Pokazuje pierwsze kroki znów na stronie głównej, także po ich ukryciu.",
+                    "failed": "Nie udało się przywrócić pierwszych kroków. Spróbuj ponownie."
                 }
             }
         },
@@ -4999,6 +5291,9 @@
                     "scheduleUpdated": "Harmonogram zaktualizowany",
                     "scheduleDeleted": "Harmonogram usunięty",
                     "schedulePaused": "Harmonogram wstrzymany",
+                    "scheduleAutoPaused": "Harmonogram wstrzymany po niepowodzeniach",
+                    "scheduleDuplicated": "Harmonogram zduplikowany",
+                    "scheduleReassigned": "Harmonogram przypisany ponownie",
                     "scheduleResumed": "Harmonogram wznowiony",
                     "export": "Eksport",
                     "settingsUpdated": "Ustawienia zaktualizowane",
@@ -5483,6 +5778,7 @@
                 "profile": "Profil",
                 "preferences": "Preferencje",
                 "organization": "Organizacja",
+                "sharing": "Udostępnianie",
                 "security": "Bezpieczeństwo",
                 "apiKeys": "Klucze API",
                 "data": "Dane",
@@ -5505,7 +5801,9 @@
                 "connections": "Połączenia",
                 "repositories": "Repozytoria",
                 "agentPlugins": "Wtyczki agenta",
-                "everPlatform": "Ever Platform"
+                "everPlatform": "Ever Platform",
+                "models": "Modele",
+                "safety": "Bezpieczeństwo agentów"
             },
             "appLauncher": {
                 "intro": "Wybierz, co pokazuje Ci program uruchamiający aplikacje. Te wybory widzisz tylko Ty.",
@@ -5597,7 +5895,7 @@
                     },
                     "accountBudgets": {
                         "title": "Budżety dla całego konta",
-                        "description": "Opcjonalny pułap łącznych wydatków na wszystkie Works, Pomysły i Misje na Twoim koncie w każdym miesiącu kalendarzowym. Gdy jest włączony i zostanie osiągnięty, platforma wstrzymuje generowanie Pomysłów i automatyczne budowanie do następnego cyklu (lub przechodzi w przekroczenie limitu, jeśli jest dozwolone)."
+                        "description": "Opcjonalny pułap łącznych wydatków na wszystkie Works, Pomysły i Misje na Twoim koncie w każdym miesiącu kalendarzowym. Otrzymujesz powiadomienie przy 80% i przy 100%. Jeśli przekroczenie nie jest dozwolone, po osiągnięciu limitu wywołania AI, generowanie Pomysłów, automatyczne budowanie i uruchomienia agentów w chmurze zatrzymują się do następnego miesiąca lub do podniesienia limitu."
                     }
                 },
                 "fields": {
@@ -5748,7 +6046,19 @@
                     "tasksImported": "Zadania zaimportowane",
                     "tasksSkipped": "Zadania pominięte",
                     "warnings": "Ostrzeżenia",
-                    "errors": "Błędy"
+                    "errors": "Błędy",
+                    "rename": {
+                        "label": "Nowy slug",
+                        "empty": "Wpisz slug dla nowego Work.",
+                        "checking": "Sprawdzanie dostępności…",
+                        "available": "{slug} jest dostępny",
+                        "taken": "{slug} już istnieje w Twoich Works",
+                        "useSuggestion": "Użyj {suggestion}",
+                        "repeated": "{slug} jest już używany przez inny Work z tego importu. Wybierz inny.",
+                        "tooLong": "Slug może mieć najwyżej {max} znaków. Skróć go.",
+                        "unknown": "Nie udało się sprawdzić sluga. Mimo to możesz importować: jeśli jest zajęty, ten Work zostanie pominięty.",
+                        "blocked": "Nadaj wolny slug każdemu Work, który dostaje nowy, a potem zastosuj import."
+                    }
                 },
                 "sync": {
                     "loading": "Ładowanie statusu synchronizacji...",
@@ -5775,6 +6085,137 @@
                     "disconnectError": "Nie udało się rozłączyć",
                     "includeSecrets": "Dołącz klucze API i tajemnice (zamaskowane)",
                     "secretsWarning": "Wartości tajne zostaną zapisane jako zamaskowane symbole zastępcze w repozytorium GitHub. Prawdziwe poświadczenia nigdy nie są wysyłane do GitHub."
+                },
+                "backup": {
+                    "title": "Kopia zapasowa obszaru roboczego",
+                    "subtitle": "Kopia zapasowa tego obszaru roboczego z datą.",
+                    "loading": "Wczytywanie kopii zapasowych",
+                    "loadError": "Nie udało się wczytać kopii zapasowych.",
+                    "tryAgainButton": "Spróbuj ponownie",
+                    "createButton": "Utwórz kopię zapasową",
+                    "creating": "Przygotowywanie…",
+                    "optionsToggle": "Opcje",
+                    "includeFullHistory": "Dołącz pełną historię",
+                    "includeFullHistoryHelp": "Zachowuje do trzech lat uruchomień, dzienników, aktywności i powiadomień zamiast zwykłego, niedawnego okresu. Większy plik, dłuższe tworzenie.",
+                    "emptyState": "Nie masz jeszcze żadnej kopii zapasowej.",
+                    "nearlyEmpty": "Twój obszar roboczy jest prawie pusty, więc ta kopia zawiera głównie ustawienia.",
+                    "queuedHeadline": "Oczekiwanie na rozpoczęcie…",
+                    "runningHeadline": "Przygotowywanie kopii zapasowej…",
+                    "runningDetail": "{section} · sekcja {done} z {total} · rozpoczęto {relativeTime}",
+                    "runningReassurance": "Możesz opuścić tę stronę. Damy znać, gdy kopia będzie gotowa.",
+                    "progressAnnouncement": "Kopia gotowa w {percent}, bieżąca sekcja: {section}",
+                    "readyAnnouncement": "Kopia zapasowa obszaru roboczego jest gotowa.",
+                    "failedAnnouncement": "Tworzenie kopii zapasowej obszaru roboczego nie zostało ukończone.",
+                    "cancelButton": "Anuluj",
+                    "cancelled": "Tworzenie kopii zapasowej z {date} zostało anulowane. Nic nie zapisano.",
+                    "allSections": "Wszystkie sekcje: {total}",
+                    "someSections": "Sekcje: {done} z {total}",
+                    "partialHeadline": "Gotowe, ale niektóre rzeczy pominięto",
+                    "sectionFailed": "{section}: nie udało się zapisać sekcji (błąd {code}).",
+                    "sectionPartial": "{section}: sekcja jest niepełna (błąd {code}).",
+                    "filesLeftOut": "Pominięte pliki, zbyt duże lub nieczytelne: {count, number}",
+                    "partialRest": "Cała reszta jest kompletna. Pełną listę znajdziesz pod przyciskiem „Zobacz zawartość”.",
+                    "availableUntil": "Dostępna do {date}",
+                    "encryptionNotice": "Ten plik nie jest zaszyfrowany. Zawiera treść Twojego obszaru roboczego, ale nigdy haseł, kluczy API ani danych logowania do połączeń.",
+                    "retentionNotice": "Kopie obejmują wszystkie sekcje obszaru roboczego (łącznie {total}). Każdy plik przechowujemy przez {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
+                    "downloadButton": "Pobierz",
+                    "coverageLink": "Zobacz zawartość",
+                    "deleteButton": "Usuń teraz",
+                    "deleteConfirmTitle": "Usunąć tę kopię zapasową?",
+                    "deleteConfirmBody": "Plik zostanie od razu usunięty z naszych serwerów i nie da się go odzyskać. Wpis o tej kopii pozostanie w historii.",
+                    "deleteConfirmAction": "Usuń kopię zapasową",
+                    "deleted": "Plik został usunięty. Wpis o tej kopii pozostanie w historii.",
+                    "rateLimited": "Kopie zapasowe na dzień: {limit}. Następną można utworzyć od: {time}.",
+                    "rateLimitedSoon": "Kopie zapasowe na dzień: {limit}. Następną można utworzyć od: {time} ({relativeTime}).",
+                    "alreadyRunning": "Tworzenie kopii zapasowej już trwa, więc pokazujemy właśnie ją.",
+                    "unavailable": "Kopie zapasowe są niedostępne w tej instalacji, ponieważ nie skonfigurowano magazynu plików. Nadal możesz użyć poniższej opcji „Eksportuj dane”.",
+                    "notOwner": "Tylko właściciel obszaru roboczego może utworzyć lub pobrać kopię zapasową.",
+                    "earlierBackupsHeading": "Wcześniejsze kopie",
+                    "showAllHistory": "Pokaż wszystkie ({count, number})",
+                    "onlyNewestShown": "Tutaj widać tylko najnowsze kopie: {count, number}.",
+                    "expiredRow": "Wygasła {date}",
+                    "deletedRow": "Usunięta {date}",
+                    "cancelledRow": "Anulowana",
+                    "failedRow": "Niepowodzenie: {reason}",
+                    "failureShort": {
+                        "stalled": "brak odpowiedzi",
+                        "timeout": "trwało zbyt długo",
+                        "tooLarge": "zbyt duża",
+                        "storage": "nie udało się zapisać",
+                        "internal": "nieoczekiwany błąd"
+                    },
+                    "failure": {
+                        "stalled": "Tworzenie tej kopii przestało odpowiadać, więc je zakończyliśmy. Nic nie zapisano. Spróbuj ponownie.",
+                        "timeout": "Tworzenie tej kopii trwało zbyt długo i zostało zatrzymane. Spróbuj ponownie albo wyłącz opcję „Dołącz pełną historię”.",
+                        "tooLarge": "Ten obszar roboczy jest większy, niż mieści jeden plik kopii. Skontaktuj się z pomocą techniczną, a przygotujemy ją w częściach.",
+                        "storage": "Nie udało się nam zapisać kopii zapasowej. Problem jest po naszej stronie; spróbuj ponownie za chwilę.",
+                        "internal": "Tworzenie tej kopii nie zostało ukończone z powodu błędu po naszej stronie. Nic nie zapisano. Spróbuj ponownie."
+                    },
+                    "errors": {
+                        "createFailed": "Nie udało się rozpocząć tworzenia kopii. Spróbuj ponownie za minutę.",
+                        "cancelFailed": "Nie udało się anulować tworzenia kopii. Spróbuj ponownie.",
+                        "deleteFailed": "Nie udało się usunąć pliku. Spróbuj ponownie.",
+                        "downloadFailed": "Nie udało się rozpocząć pobierania. Spróbuj ponownie.",
+                        "fileGone": "Tego pliku nie ma już na naszych serwerach. Utwórz nową kopię zapasową."
+                    },
+                    "domain": {
+                        "account": "Konto i profil",
+                        "organizations": "Organizacje i zespoły",
+                        "agents": "Agenci i umiejętności",
+                        "missions": "Misje, cele i pomysły",
+                        "tasks": "Zadania i przepływy pracy",
+                        "works": "Works i ich zawartość",
+                        "knowledge": "Wiedza i Memory",
+                        "schedules": "Harmonogramy i wyzwalacze",
+                        "runs": "Uruchomienia i potwierdzenia",
+                        "decisions": "Decyzje",
+                        "communication": "Komunikacja",
+                        "connections": "Połączenia i środowiska",
+                        "fleet": "Fleet",
+                        "billing": "Rozliczenia i użycie",
+                        "activity": "Aktywność"
+                    },
+                    "coverage": {
+                        "title": "Zawartość tej kopii zapasowej",
+                        "file": "{name}, format {version}, {size}",
+                        "columnSection": "Sekcja",
+                        "columnRecords": "Rekordy",
+                        "columnStatus": "Stan",
+                        "columnRestorable": "Do przywrócenia",
+                        "status": {
+                            "complete": "Kompletna",
+                            "trimmed": "Skrócona",
+                            "partial": "Niepełna",
+                            "failed": "Niepowodzenie",
+                            "empty": "Pusta"
+                        },
+                        "restorable": {
+                            "restorable": "Tak",
+                            "record-only": "Tylko do wglądu",
+                            "partly-restorable": "Częściowo"
+                        },
+                        "restoreLater": "W aplikacji nie można jeszcze przywrócić kopii zapasowej. Ostatnia kolumna mówi, co będzie można odtworzyć.",
+                        "trimNote": "Starsze niż {date}, pominięte: {count, number}",
+                        "filesIncluded": "Dołączone pliki: {count, number} ({size})",
+                        "filesOmitted": "Pominięte pliki, zbyt duże lub nieczytelne: {count, number}",
+                        "neverIncluded": "Nigdy w kopii zapasowej",
+                        "formatReference": "O formacie kopii zapasowej",
+                        "exclusion": {
+                            "auth_tokens": "Hasła oraz linki do logowania, resetowania i weryfikacji",
+                            "sessions": "Sesje i tokeny logowania",
+                            "api_key_material": "Klucze API (tylko nazwa, prefiks i data)",
+                            "stored_credentials": "Dane logowania do połączeń i inne zapisane sekrety (tylko nazwy pól)",
+                            "node_enrolment_secrets": "Sekrety łączące komputer z Fleet",
+                            "payment_identifiers": "Numery klienta, subskrypcji i metody płatności u dostawcy płatności",
+                            "platform_admin_flag": "Oznaczenie administratora platformy",
+                            "vector_embeddings": "Indeksy wyszukiwania, odbudowywane w razie potrzeby",
+                            "internal_caches": "Wewnętrzne pamięci podręczne i wiadomości oczekujące na wysłanie",
+                            "protected_conversations": "Tytuły chronionych rozmów",
+                            "chat_messages": "Wiadomości z czatów z AI (tylko tytuł, właściciel, model i daty)",
+                            "working_records": "Zapamiętane fakty, sesje Fleet, automatyczne przeglądy, postęp czytania i wdrożenia oraz historia kopii",
+                            "workspace_settings": "Konta modeli, autonomia i limity kosztów, reguły scalania, udostępnione widoki, własne szablony, wtyczki agentów oraz ustawienia Job Runtime i GitHub Sync"
+                        }
+                    }
                 }
             },
             "pluginCategories": {
@@ -5878,7 +6319,7 @@
                     "local": "Mój czas lokalny",
                     "utc": "UTC",
                     "current": "Godziny są pokazywane w strefie {zone}.",
-                    "unset": "Nie wybrano jeszcze strefy czasowej: godziny są pokazywane w UTC.",
+                    "unset": "Nie wybrano jeszcze strefy czasowej: godziny są pokazywane w strefie tej przeglądarki.",
                     "saveFailed": "Nie udało się zapisać strefy czasowej."
                 }
             },
@@ -6414,7 +6855,8 @@
                 "tabs": {
                     "label": "Widoki użycia",
                     "overview": "Przegląd",
-                    "costs": "Koszty"
+                    "costs": "Koszty",
+                    "breakdown": "Podział"
                 }
             },
             "fleet": {
@@ -7070,6 +7512,114 @@
                     "httpsRequiredHint": "Te poświadczenia są wysyłane tylko na adres https:// (zawsze w przypadku odwołań do poświadczeń, a w przypadku każdego poświadczenia, gdy Twoja organizacja wymaga https). Zmień adres URL serwera na https://."
                 }
             },
+            "models": {
+                "title": "Modele",
+                "subtitle": "Twoje konta u dostawców AI i kolejność, w jakiej używają ich Twoi agenci.",
+                "readOnly": "Te konta mogą zmieniać tylko administratorzy obszaru roboczego.",
+                "orderHint": "U każdego dostawcy agenci używają pierwszego konta, które działa. Gdy jest wstrzymane, wygasło albo jego klucz został odrzucony, następne wywołania używają konta poniżej.",
+                "providersError": "Nie udało się odczytać listy dostawców AI, więc teraz nie można dodać ani sprawdzić żadnego konta.",
+                "providerMissing": "Ten dostawca nie jest już zainstalowany. Jego konta pozostają zapisane, ale żadne wywołanie ich nie używa.",
+                "secretHelp": "Przechowywany w postaci zaszyfrowanej. Nikt nie może go ponownie odczytać, nawet Ty.",
+                "actions": {
+                    "add": "Dodaj konto",
+                    "check": "Sprawdź teraz",
+                    "rename": "Zmień nazwę",
+                    "replaceKey": "Wymień klucz",
+                    "moveUp": "Przenieś w górę",
+                    "moveDown": "Przenieś w dół",
+                    "pause": "Wstrzymaj",
+                    "resume": "Wznów",
+                    "remove": "Usuń",
+                    "cancel": "Anuluj"
+                },
+                "empty": {
+                    "title": "Nie ma jeszcze kont u dostawców",
+                    "body": "Dodaj konto, a będą mogli go używać wszyscy Twoi agenci. Dostawca rozlicza się bezpośrednio z Tobą.",
+                    "action": "Dodaj pierwsze konto",
+                    "noProviders": "Żaden zainstalowany dostawca AI nie obsługuje kont."
+                },
+                "loadError": {
+                    "title": "Nie udało się wczytać Twoich kont u dostawców",
+                    "body": "Nie ma to wpływu na Twoich agentów: nadal używają kont, które mają.",
+                    "retry": "Spróbuj ponownie"
+                },
+                "limit": {
+                    "provider": "{provider} ma tu już największą dozwoloną liczbę kont: {limit, number}. Usuń jedno, zanim dodasz następne.",
+                    "workspace": "Ten obszar roboczy ma już największą dozwoloną liczbę kont u dostawców: {limit, number}. Usuń jedno, zanim dodasz następne."
+                },
+                "row": {
+                    "inUse": "Używane jako pierwsze",
+                    "checked": "Sprawdzono {when}",
+                    "used": "Ostatnio użyto {when}",
+                    "neverUsed": "Nigdy nie użyto",
+                    "menu": "Działania dla {name}"
+                },
+                "health": {
+                    "working": "Działa",
+                    "expiring": "Wygasa: {date}",
+                    "expiringSoon": "Wkrótce wygaśnie",
+                    "expired": "Wygasło",
+                    "invalid": "Klucz odrzucony",
+                    "paused": "Wstrzymane",
+                    "unknown": "Nie udało się sprawdzić",
+                    "notChecked": "Jeszcze nie sprawdzono"
+                },
+                "fields": {
+                    "name": "Nazwa konta",
+                    "nameHelp": "Dzięki niej odróżnisz swoje konta, na przykład „Klucz firmowy”."
+                },
+                "add": {
+                    "title": "Dodaj konto",
+                    "titleFor": "Dodaj konto dla {provider}",
+                    "provider": "Dostawca AI",
+                    "position": "Pozycja",
+                    "first": "Pierwsze: używane przed pozostałymi",
+                    "last": "Ostatnie: używane, gdy żadne z pozostałych nie działa",
+                    "billing": "Za to, co agenci zużyją na tym koncie, rachunek wystawi Ci {provider}.",
+                    "submit": "Sprawdź i dodaj",
+                    "checking": "Sprawdzanie w {provider}…"
+                },
+                "rename": {
+                    "title": "Zmień nazwę konta",
+                    "submit": "Zapisz nazwę"
+                },
+                "replace": {
+                    "title": "Wymień klucz konta {name}",
+                    "help": "Konto zachowuje nazwę, miejsce i historię. Jeśli {provider} odrzuci nowy klucz, zostanie stary.",
+                    "submit": "Sprawdź i wymień"
+                },
+                "remove": {
+                    "title": "Usunąć {name}?",
+                    "next": "Wywołania do {provider} będą używać konta {next}.",
+                    "none": "Żadne inne konto dla {provider} nie działa. Wywołania użyją klucza z ustawień dostawcy w sekcji Wtyczki, jeśli tam jest.",
+                    "unchanged": "Agenci nie używają teraz tego konta, więc ich wywołania się nie zmienią.",
+                    "key": "Zapisany klucz zostanie usunięty i nie da się go przywrócić.",
+                    "submit": "Usuń konto"
+                },
+                "messages": {
+                    "added": "Dodano {name}. {provider} przyjmuje ten klucz.",
+                    "renamed": "Zapisano nazwę.",
+                    "replaced": "Klucz wymieniony. {provider} go przyjmuje.",
+                    "moved": "Zapisano kolejność.",
+                    "paused": "{name}: konto wstrzymane. Agenci pomijają je, dopóki go nie wznowisz.",
+                    "resumed": "{name}: konto jest znowu używane.",
+                    "removed": "Usunięto {name}.",
+                    "checkWorking": "{name} działa.",
+                    "checkRefused": "{provider} odrzuca klucz konta {name}. Wymień klucz, aby znowu używać tego konta.",
+                    "checkExpired": "Klucz konta {name} wygasł. Wymień klucz, aby znowu używać tego konta.",
+                    "checkUnknown": "Nie udało się teraz sprawdzić {provider}. Spróbuj ponownie za kilka minut."
+                },
+                "errors": {
+                    "keyRefused": "{provider} nie przyjmuje tego klucza albo nie odpowiada. Nic nie zapisano. Sprawdź klucz i spróbuj ponownie.",
+                    "duplicateName": "Masz już konto o nazwie {name}. Wybierz inną nazwę.",
+                    "staleOrder": "Ktoś w międzyczasie zmienił kolejność. Lista jest znowu aktualna, więc powtórz swoją zmianę.",
+                    "accountGone": "To konto zostało w międzyczasie usunięte.",
+                    "missingKey": "Wpisz klucz.",
+                    "missingName": "Nadaj kontu nazwę.",
+                    "providerGone": "Ten dostawca nie jest już zainstalowany.",
+                    "generic": "Nie udało się. Spróbuj ponownie."
+                }
+            },
             "repositories": {
                 "title": "Repozytoria",
                 "subtitle": "Globalny rejestr repozytoriów, do których Twoi agenci mogą otrzymać dostęp, niezależnie od Works.",
@@ -7200,6 +7750,72 @@
                 "byModel": {
                     "units": "{units} jedn.",
                     "total": "{total} łącznie dla wszystkich modeli w tym okresie"
+                }
+            },
+            "breakdown": {
+                "title": "Podział",
+                "subtitle": "Na co poszły wydatki w tym okresie: jakie narzędzie, jaka misja i z którego konta zapłacono.",
+                "loading": "Wczytywanie…",
+                "empty": "W tym okresie nic nie zapisano.",
+                "total": "Razem",
+                "everythingElse": "Cała reszta",
+                "otherCalls": "Inne wywołania",
+                "noMission": "Poza misją",
+                "deletedMission": "Usunięta misja",
+                "missionRuns": "Otwórz uruchomienia tej misji",
+                "seeAllTools": "Pokaż wszystkie narzędzia",
+                "seeAllMissions": "Pokaż wszystkie misje",
+                "shareOfCredits": "Udziały dotyczą kredytów.",
+                "shareOfCost": "Udziały dotyczą kosztu.",
+                "listPrice": "Kredyty są tu liczone według cennika. Twoje saldo jest obciążane według kosztu u dostawcy, więc te liczby mogą się różnić.",
+                "beforeMeters": "{amount} zapisano, zanim wydatki zaczęto tak dzielić. Tej kwoty nie ma na żadnej z list powyżej.",
+                "columns": {
+                    "tool": "Narzędzie",
+                    "mission": "Misja",
+                    "meter": "Rodzaj kosztu",
+                    "credits": "Kredyty",
+                    "cost": "Koszt",
+                    "share": "Udział",
+                    "calls": "Wywołania"
+                },
+                "panels": {
+                    "tool": "Według narzędzia",
+                    "mission": "Według misji",
+                    "meter": "Według rodzaju kosztu"
+                },
+                "error": {
+                    "tool": "Nie udało się wczytać wydatków według narzędzia.",
+                    "mission": "Nie udało się wczytać wydatków według misji.",
+                    "meter": "Nie udało się wczytać wydatków według rodzaju kosztu.",
+                    "fullList": "Nie udało się wczytać pełnej listy. Najwyższe pozycje nadal tu są.",
+                    "retry": "Spróbuj ponownie"
+                },
+                "tools": {
+                    "search": "Wyszukiwanie w sieci",
+                    "page": "Czytanie stron",
+                    "screenshot": "Zrzuty ekranu",
+                    "ai": "Modele AI",
+                    "metrics": "Metryki",
+                    "connected": "Połączone narzędzia",
+                    "email": "E-maile",
+                    "notification": "Powiadomienia"
+                },
+                "meters": {
+                    "model": {
+                        "name": "Twoje własne konta u dostawców",
+                        "help": "Rachunek wystawia Ci dostawca. Nic nie doliczamy."
+                    },
+                    "credits": {
+                        "name": "Kredyty",
+                        "help": "Wywołania na kontach platformy, opłacone Twoimi kredytami."
+                    },
+                    "addon": {
+                        "name": "Dodatki",
+                        "help": "Wysłane e-maile i powiadomienia. Nigdy nie zużywają kredytów."
+                    },
+                    "notMeasured": "Nie zmierzono: brak wywołań w tym okresie.",
+                    "free": "Z pamięci podręcznej: {cached, number}. Nieudane: {failed, number}. Ani jedne, ani drugie nie zużywają kredytów.",
+                    "unconfirmed": "Wywołania, przy których nie wiadomo, kto zapłacił: {count, number}."
                 }
             },
             "agentPlugins": {
@@ -7744,6 +8360,172 @@
                 "product": "Ever Works",
                 "integrations": "Integracje",
                 "plugins": "Wtyczki"
+            },
+            "safety": {
+                "title": "Bezpieczeństwo agentów",
+                "subtitle": "Co Twoi agenci mogą robić sami, a co zawsze czeka na Ciebie.",
+                "ownerOnly": "Tylko właściciel obszaru roboczego może to zmienić.",
+                "retry": "Spróbuj ponownie",
+                "safeMode": "Tryb bezpieczny: nie udało się odczytać Twoich ustawień bezpieczeństwa, więc do tego czasu wszystko, co coś zmienia, zatrzymuje się i czeka na Ciebie. Odczyt działa bez zmian.",
+                "guarantees": {
+                    "title": "Czego pilnuje platforma",
+                    "showMe": "Pokaż",
+                    "caps": "Gdy limit wydatków zostanie osiągnięty, platforma odmawia wydatku.",
+                    "rungs": "Nic, co robi agent, nie przekracza szczebla, który ustawisz.",
+                    "decisions": "Gdy agent potrzebuje Twojej decyzji, zatrzymuje się i pyta.",
+                    "pause": "Wstrzymany agent nie zaczyna kolejnego uruchomienia, niezależnie od swoich instrukcji.",
+                    "secrets": "Tajne wartości Twoich połączeń są zapisywane w postaci zaszyfrowanej i nigdy więcej nie są pokazywane."
+                },
+                "ladder": {
+                    "title": "Drabina zaufania",
+                    "subtitle": "Jeden szczebel naraz. Nic nie awansuje samo.",
+                    "notEnforcedNote": "Ustawienie początkowe nie jest jeszcze egzekwowane. Dopóki nie wybierzesz szczebla, Twoi agenci wykonują tę pracę tak jak dziś.",
+                    "heldNote": "Zatrzymana akcja na jednym z Twoich komputerów czeka w widoku Moje decyzje i wykonuje się, gdy ją zatwierdzisz. Każda inna zatrzymana akcja jest zapisana poniżej i nie wykona się później sama.",
+                    "loadError": "Nie udało się wczytać drabiny zaufania.",
+                    "columnWork": "Co agent chce zrobić",
+                    "columnStatus": "Status",
+                    "states": {
+                        "current": "obecny szczebel",
+                        "starting": "ustawienie początkowe, jeszcze nieegzekwowane",
+                        "available": "dostępny",
+                        "notOffered": "niedostępny dla tego rodzaju pracy",
+                        "aboveLimit": "powyżej granicy dla tego rodzaju pracy",
+                        "narrowOnly": "tutaj niedostępny, agenta można tylko ograniczyć"
+                    },
+                    "statusNever": "Nigdy nie jest dostępne",
+                    "statusStarting": "Jeszcze nieegzekwowane",
+                    "statusWorkspace": "Ustawione dla tego obszaru roboczego",
+                    "statusDefault": "Ustawienie początkowe",
+                    "enforce": "Egzekwuj: {rung}",
+                    "goBack": "Wróć do ustawienia początkowego",
+                    "ready": "Gotowe na wyższy szczebel",
+                    "cellLabel": "{category}: {rung}, {state}"
+                },
+                "category": {
+                    "readInternal": "Czytanie w obszarze roboczym",
+                    "readExternal": "Przeglądanie internetu",
+                    "writeInternal": "Pisanie w obszarze roboczym",
+                    "writeDestructive": "Usuwanie bez kopii",
+                    "messageInternal": "Wiadomości do mojego zespołu",
+                    "messageExternal": "E-maile do osób z zewnątrz",
+                    "publishExternal": "Publikowanie lub scalanie",
+                    "spendMetered": "Wydawanie kredytów",
+                    "spendCommitment": "Zakupy, zwroty, przelewy pieniędzy",
+                    "accessGrant": "Poszerzanie własnego dostępu",
+                    "machineRun": "Uruchamianie poleceń na komputerze",
+                    "machineAdmin": "Zmiana na komputerze",
+                    "agentFanout": "Zatrudnianie agentów, harmonogramy"
+                },
+                "categoryHelp": {
+                    "readExternal": "Wyszukiwanie, otwieranie stron, zrzuty ekranu.",
+                    "writeInternal": "Tworzenie i zmienianie zadań, plików i notatek.",
+                    "writeDestructive": "Usunięcie czegoś, czego nie da się odzyskać.",
+                    "messageInternal": "Pisanie do osób i agentów w tym obszarze roboczym.",
+                    "messageExternal": "Wysyłanie e-maili i wiadomości na kanałach.",
+                    "publishExternal": "Commity, pull requesty, wdrożenia, scalanie.",
+                    "spendMetered": "Korzystanie z kredytów i płatnych usług w ramach Twoich limitów.",
+                    "spendCommitment": "Prawdziwe pieniądze opuszczają Twoje konto.",
+                    "accessGrant": "Przyznawanie sobie kolejnych narzędzi, połączeń lub uprawnień.",
+                    "machineRun": "Sesje i polecenia na Twoich komputerach.",
+                    "machineAdmin": "Instalowanie, uruchamianie, zatrzymywanie lub konfigurowanie na Twoich komputerach.",
+                    "agentFanout": "Tworzenie agentów i planowanie powtarzalnej pracy."
+                },
+                "rung": {
+                    "off": "Wyłączone",
+                    "draft": "Szkic",
+                    "ask": "Pytaj",
+                    "auto": "Automatycznie"
+                },
+                "rungHelp": {
+                    "off": "Agent dostaje odmowę. To nigdy się nie dzieje.",
+                    "draft": "Zatrzymuje się, a Ty widzisz, co by się stało.",
+                    "ask": "Zatrzymuje się, dopóki tego nie zatwierdzisz.",
+                    "auto": "Dzieje się bez pytania Cię o zgodę."
+                },
+                "promote": {
+                    "title": "Podnieś „{category}” o jeden szczebel",
+                    "now": "Teraz",
+                    "next": "Potem",
+                    "record": "Ostatnie {days} dni",
+                    "recordCounts": "Podjęte decyzje: {answered}. Zatwierdzone: {approved}. Odrzucone: {rejected}. Wycofane: {withdrawn}.",
+                    "recordOther": "Zatrzymane przez inne reguły: {count}.",
+                    "recordMissing": "Nie udało się wczytać historii tego rodzaju pracy.",
+                    "looksReady": "Wygląda na gotowe. O podniesieniu decydujesz Ty.",
+                    "notReady": "Historia nie pokazuje jeszcze gotowości. Mimo to możesz podnieść szczebel.",
+                    "nothingGraduates": "Nic nie awansuje samo. W każdej chwili możesz od razu obniżyć szczebel.",
+                    "typeName": "Wpisz {name}, aby potwierdzić:",
+                    "cancel": "Anuluj",
+                    "confirm": "Ustaw: {rung}"
+                },
+                "goBack": {
+                    "title": "Cofnąć szczebel dla „{category}”?",
+                    "body": "Ustawienie początkowe to {rung} i nie jest jeszcze egzekwowane. Twoi agenci będą wykonywać tę pracę bez pytania Cię o zgodę.",
+                    "confirm": "Cofnij"
+                },
+                "refuse": {
+                    "skip": "Jeden szczebel naraz. Najpierw ustaw {rung}, a potem {next}, gdy zobaczysz, jak to działa.",
+                    "ceiling": "Ten rodzaj pracy zawsze zatrzymuje się i czeka na człowieka. Żadne ustawienie tego nie zmienia.",
+                    "money": "Agenci nigdy nie kupują, nie zwracają i nie przelewają pieniędzy. Gdy agent potrzebuje zakupu, pyta Cię, a Ty dokonujesz go osobiście."
+                },
+                "toast": {
+                    "saved": "„{category}” ma teraz szczebel {rung}.",
+                    "failed": "Szczebel nie został zmieniony. Spróbuj ponownie."
+                },
+                "refusals": {
+                    "title": "Co zostało zatrzymane",
+                    "count": "Zatrzymane w tym okresie: {count}",
+                    "loading": "Wczytywanie zatrzymanych akcji…",
+                    "loadError": "Nie udało się wczytać zatrzymanych akcji. Twoje szczeble nadal obowiązują.",
+                    "older": "Pokaż starsze",
+                    "filterPeriod": "Okres",
+                    "lastDays": "Ostatnie {days} dni",
+                    "filterRail": "Zatrzymane przez",
+                    "allRails": "Wszystkie reguły",
+                    "filterCategory": "Rodzaj pracy",
+                    "allCategories": "Wszystkie rodzaje pracy",
+                    "filterAgent": "Agent",
+                    "allAgents": "Wszyscy agenci",
+                    "held": "Czeka na Ciebie",
+                    "refused": "Odmowa",
+                    "openRun": "Otwórz uruchomienie",
+                    "openAgent": "Otwórz agenta",
+                    "many": "Liczba zatrzymań {day}: {count}",
+                    "manyHint": "To wygląda na błędne ustawienie lub instrukcję.",
+                    "showStops": "Pokaż je",
+                    "hideStops": "Ukryj je",
+                    "newestStops": "Tutaj widać tylko najnowsze: {shown} z {count}.",
+                    "noMatch": "Żadna zatrzymana akcja nie pasuje do tych filtrów.",
+                    "clearFilters": "Wyczyść filtry",
+                    "empty": "W ciągu ostatnich {days} dni nic nie zostało zatrzymane.",
+                    "emptyHint": "Zwykle oznacza to, że Twoje szczeble pasują do Twojego sposobu pracy. Może też oznaczać, że Twoi agenci są bezczynni.",
+                    "openRuns": "Otwórz uruchomienia"
+                },
+                "rail": {
+                    "platformStop": "Zatrzymanie platformy",
+                    "workspacePause": "Wstrzymanie obszaru roboczego",
+                    "scopePause": "Wstrzymanie agenta lub misji",
+                    "grants": "Dostęp do narzędzi",
+                    "ladder": "Drabina zaufania",
+                    "caps": "Limit wydatków",
+                    "rules": "Twoje reguły",
+                    "taxonomy": "Nieznany rodzaj pracy"
+                },
+                "reason": {
+                    "platformStopped": "Operator platformy zatrzymał wszystkich agentów.",
+                    "workspacePaused": "Obszar roboczy jest wstrzymany.",
+                    "scopePaused": "Ten agent lub jego misja są wstrzymane.",
+                    "rungOff": "Ten rodzaj pracy jest wyłączony.",
+                    "rungHeld": "Ten rodzaj pracy najpierw czeka na Ciebie.",
+                    "ceilingRefused": "Ten rodzaj pracy zawsze wymaga człowieka.",
+                    "capReached": "Osiągnięto limit wydatków.",
+                    "grantDenied": "Agent nie ma dostępu do tego narzędzia.",
+                    "ruleBlocked": "Zablokowała to jedna z Twoich reguł.",
+                    "policyRefused": "Odmówiły tego zasady obszaru roboczego.",
+                    "unclassifiedAction": "Nie udało się ustalić, jaki to rodzaj pracy.",
+                    "instructionWideningAttempt": "Instrukcja twierdziła, że ma stałe pozwolenie. To niczego nie zmieniło.",
+                    "nonHumanActor": "Klucz API lub automatyzacja próbowały zmienić te ustawienia. Może to zrobić tylko zalogowana osoba.",
+                    "safeMode": "Tryb bezpieczny był włączony, więc akcja zatrzymała się i czekała na Ciebie."
+                }
             }
         },
         "stats": {
@@ -7774,7 +8556,7 @@
                 },
                 "schedulePaused": {
                     "title": "Harmonogram wstrzymany",
-                    "subtitle": "“{name}” wstrzymany po powtarzających się błędach"
+                    "subtitle": "“{name}” jest wstrzymany, a ostatnie uruchomienie nie powiodło się"
                 },
                 "generationFailed": {
                     "title": "Generowanie nie powiodło się",
@@ -8083,7 +8865,8 @@
                     "deploy": "Wdróż Work",
                     "tasks": "Zadania dla tego Work",
                     "pullRequests": "Otwarte Pull Requesty w repozytoriach tego Work, z recenzją agenta",
-                    "builds": "Obrazy kontenerów zbudowane z Twojego repozytorium"
+                    "builds": "Obrazy kontenerów zbudowane z Twojego repozytorium",
+                    "homePage": "Edytuj tekst strony głównej"
                 },
                 "tasks": "Zadania",
                 "posts": "Wpisy",
@@ -8091,7 +8874,8 @@
                 "articles": "Artykuły",
                 "products": "Produkty",
                 "pullRequests": "Pull Requesty",
-                "builds": "Kompilacje"
+                "builds": "Kompilacje",
+                "homePage": "Strona główna"
             },
             "members": {
                 "title": "Członkowie zespołu",
@@ -8170,6 +8954,20 @@
                 "errors": {
                     "updateFailed": "Nie udało się zaktualizować roli członka.",
                     "removeFailed": "Nie udało się usunąć członka."
+                }
+            },
+            "leave": {
+                "menu": "Więcej działań dla tego Work",
+                "action": "Opuść ten Work",
+                "title": "Opuścić {name}?",
+                "description": "Stracisz dostęp do tego Work i zniknie on z Twojej listy. Nic w nim nie zostanie usunięte. Wrócić możesz tylko po nowym zaproszeniu od właściciela lub menedżera.",
+                "confirm": "Opuść Work",
+                "cancel": "Anuluj",
+                "success": "Opuszczono {name}.",
+                "errors": {
+                    "owner": "Jesteś właścicielem tego Work, więc nie możesz go opuścić. Najpierw przekaż go innej osobie.",
+                    "notMember": "Nie jesteś już członkiem tego Work. Otwórz swoją listę Works, aby zobaczyć, do których masz jeszcze dostęp.",
+                    "failed": "Nie udało się opuścić tego Work. Spróbuj ponownie."
                 }
             },
             "schedule": {
@@ -8682,6 +9480,36 @@
                 "updateFailed": "Nie udało się zaktualizować elementu",
                 "updateError": "Wystąpił błąd podczas aktualizacji elementu",
                 "updateItem": "Aktualizuj element",
+                "selectSeveral": {
+                    "start": "Zaznacz kilka",
+                    "stop": "Zakończ zaznaczanie",
+                    "selected": "Zaznaczone: {count}",
+                    "selectShown": "Zaznacz wszystkie pokazane ({count})",
+                    "clear": "Wyczyść zaznaczenie",
+                    "selectItem": "Zaznacz {name}",
+                    "feature": "Poleć",
+                    "unfeature": "Usuń z polecanych",
+                    "running": "Gotowe: {done} z {total}. Zostań na tej stronie, aż wszystkie będą gotowe.",
+                    "deleteTitle": "Usuń zaznaczone elementy ({count})",
+                    "deleteDescription": "Te elementy zostaną usunięte z repozytorium danych, każdy w osobnym commicie.",
+                    "deleteConfirm": "Usuń elementy ({count})",
+                    "deleted": "Usunięte elementy: {count}",
+                    "featured": "Polecane elementy: {count}",
+                    "unfeatured": "Elementy, które nie są już polecane: {count}",
+                    "failed": "Nie udało się zmienić: {count}. Nadal są zaznaczone, więc możesz spróbować ponownie.",
+                    "notChanged": "Elementy, których nie udało się zmienić: {count}"
+                },
+                "editDetails": {
+                    "title": "Edytuj szczegóły",
+                    "description": "Popraw nazwę, tekst, kategorie, link, markę lub obrazy. Adres strony się nie zmienia, więc linki do niej nadal działają.",
+                    "required": "Wypełnij to pole.",
+                    "addImage": "Dodaj obraz",
+                    "removeImage": "Usuń obraz {url}"
+                },
+                "collectionField": {
+                    "label": "Kolekcja",
+                    "none": "Bez kolekcji"
+                },
                 "loadingMore": "Ładowanie więcej... ({current} z {total})",
                 "addModal": {
                     "title": "Dodaj nowy element",
@@ -8744,6 +9572,36 @@
                         "invalidImageUrl": "Wprowadź poprawny URL obrazu",
                         "requiredFields": "Wypełnij wszystkie wymagane pola"
                     }
+                },
+                "addEntry": {
+                    "titleLabel": "Tytuł",
+                    "shortDescription": "Krótki opis",
+                    "shortDescriptionPlaceholder": "Jedno lub dwa zdania do list i wyników wyszukiwania",
+                    "link": "Link do źródła (opcjonalnie)",
+                    "linkHelp": "Zostaw puste, aby użyć adresu strony w Twojej własnej witrynie. Z linkiem możesz też pobrać szczegóły i zrobić zrzut ekranu.",
+                    "bodyHelp": "Gdy jest pusty, strona pokazuje tytuł i krótki opis. Obsługuje GitHub-Flavoured Markdown.",
+                    "posts": {
+                        "title": "Dodaj nowy wpis",
+                        "submit": "Dodaj wpis",
+                        "titlePlaceholder": "Wpisz tytuł wpisu"
+                    },
+                    "pages": {
+                        "title": "Dodaj nową stronę",
+                        "submit": "Dodaj stronę",
+                        "titlePlaceholder": "Wpisz tytuł strony"
+                    },
+                    "articles": {
+                        "title": "Dodaj nowy artykuł",
+                        "submit": "Dodaj artykuł",
+                        "titlePlaceholder": "Wpisz tytuł artykułu"
+                    }
+                },
+                "price": {
+                    "label": "Cena (opcjonalnie)",
+                    "placeholder": "{amount}",
+                    "help": "Wyświetlana tak, jak ją wpiszesz, na przykład {amount}. Można też wpisać „Price on request”. Do 40 znaków.",
+                    "edit": "Edytuj cenę",
+                    "editDescription": "Sklep pokazuje tę cenę przy produkcie. Zostaw puste, aby usunąć cenę."
                 },
                 "editDisplay": "Edytuj wyświetlanie",
                 "editDisplayDescription": "Przełącz status polecanego i ustaw kolejność wyświetlania.",
@@ -9019,6 +9877,7 @@
                         "update": "Zaktualizuj istniejące elementy",
                         "skipHint": "Zduplikowane wiersze do pominięcia: {count}",
                         "updateHint": "Istniejące elementy do nadpisania: {count}",
+                        "updateKeeps": "To, co nie ma kolumny w pliku, pozostaje bez zmian. Pusta komórka usuwa wartość.",
                         "status": "Domyślny status nowych elementów",
                         "pending": "Oczekujący",
                         "published": "Opublikowany",
@@ -10539,11 +11398,14 @@
                 "inherited": {
                     "bannerLabel": "Powiadomienie o odziedziczonym dokumencie",
                     "bannerTitle": "Odziedziczony z organizacji",
-                    "bannerDescription": "Ten dokument jest własnością Twojej organizacji i jest tutaj tylko do odczytu. Zastąp lokalnie, aby rozwidlić edytowalną kopię w tym Work.",
-                    "overrideCta": "Zastąp lokalnie",
-                    "overrideCtaBusy": "Forkowanie…",
+                    "bannerDescription": "Ten dokument należy do Twojej organizacji i tutaj można go tylko czytać. Zastąp go, aby napisać własną wersję dla tego Work.",
+                    "overrideCta": "Zastąp w tym Work",
+                    "overrideCtaBusy": "Kopiowanie…",
                     "overrideCtaPendingTooltip": "Dostępne po wydaniu akcji zastąpienia w wierszu 38d",
-                    "overrideErrorFallback": "Nie udało się sforkować odziedziczonego dokumentu. Spróbuj ponownie lub odśwież stronę."
+                    "overrideErrorFallback": "Nie udało się skopiować dokumentu do tego Work. Spróbuj ponownie lub odśwież stronę.",
+                    "viewerDescription": "Ten dokument należy do Twojej organizacji i tutaj można go tylko czytać.",
+                    "badge": "Odziedziczony",
+                    "loadFailed": "Nie udało się wczytać dokumentów Twojej organizacji. Odśwież stronę, aby spróbować ponownie."
                 },
                 "status": {
                     "draft": "Szkic",
@@ -10716,7 +11578,7 @@
                     "historyComingSoon": "Widok historii Git pojawi się w następnym wydaniu bazy wiedzy."
                 },
                 "addDoc": {
-                    "button": "+ Dodaj",
+                    "button": "Nowy dokument",
                     "title": "Utwórz nowy dokument",
                     "subtitle": "Wybierz klasę, nazwij dokument, dodaj opcjonalny opis i tagi. Edytor otworzy się po utworzeniu.",
                     "classLabel": "Klasa",
@@ -11011,6 +11873,40 @@
                     "citations": "Liczba cytowań: {count}",
                     "total": "Pobrania z ostatnich {days} dni: {count}",
                     "close": "Zamknij"
+                },
+                "starters": {
+                    "heading": "Zapisz, co ten Work powinien wiedzieć",
+                    "lead": "Wybierz temat. Dokument otworzy się z krótkim konspektem do uzupełnienia.",
+                    "brand": {
+                        "title": "Określ głos marki",
+                        "text": "Jak chcesz brzmieć: kilka zasad i przykładów.",
+                        "documentTitle": "Głos marki",
+                        "outline": "## Jak mówimy\n\n## Słowa, których używamy\n\n## Słowa, których unikamy\n"
+                    },
+                    "legal": {
+                        "title": "Dodaj tekst prawny",
+                        "text": "Sformułowania, które muszą pojawić się dokładnie tak, jak je zapisano, na przykład zastrzeżenie prawne.",
+                        "documentTitle": "Tekst prawny",
+                        "outline": "## Zastrzeżenie prawne\n\n## Dane firmy\n"
+                    },
+                    "personas": {
+                        "title": "Opisz swoich kupujących",
+                        "text": "Dla kogo piszesz i co te osoby chcą wiedzieć.",
+                        "documentTitle": "Nasi kupujący",
+                        "outline": "## Kim są\n\n## Czego potrzebują\n\n## Co powstrzymuje ich przed zakupem\n"
+                    },
+                    "glossary": {
+                        "title": "Spisz swoje terminy",
+                        "text": "Nazwy i terminy, które zawsze trzeba zapisywać tak samo.",
+                        "documentTitle": "Słownik",
+                        "outline": "## Terminy, których używamy\n\n## Terminy, których unikamy\n"
+                    },
+                    "style": {
+                        "title": "Ustal styl pisania",
+                        "text": "Zasady gramatyki, czasów i formatowania dla każdego tekstu.",
+                        "documentTitle": "Styl pisania",
+                        "outline": "## Gramatyka i czasy\n\n## Formatowanie\n"
+                    }
                 }
             },
             "runsSummary": {
@@ -12121,6 +13017,139 @@
                 "bodyNoAgent": "Zajmie się tym agent. Rozpocznie się uruchomienie agenta; uruchomienia są rozliczane w twoim obszarze roboczym.",
                 "start": "Rozpocznij",
                 "cancel": "Anuluj"
+            },
+            "homePage": {
+                "title": "Strona główna",
+                "subtitle": "Tekst strony głównej i strony „O nas” w tej witrynie.",
+                "loading": "Wczytywanie tekstu strony głównej…",
+                "readOnly": "Możesz przeczytać ten tekst, ale nie możesz go zmienić. Poproś menedżera tego Work o rolę Edytor.",
+                "createPullRequest": "Utwórz Pull Request",
+                "createPullRequestHelp": "Zmiana czeka w pull requeście. Witryna pozostaje bez zmian, dopóki go nie scalisz.",
+                "save": "Zapisz",
+                "propose": "Zapisz jako pull request",
+                "saved": "Zapisano. Opublikowana witryna pokaże nowy tekst po następnym buildzie.",
+                "pullRequest": {
+                    "opened": "Twoja zmiana jest w pull requeście #{number}. Ta strona pokazuje opublikowany tekst, dopóki go nie scalisz.",
+                    "view": "Otwórz pull request"
+                },
+                "sections": {
+                    "site": "Witryna",
+                    "hero": "Góra strony",
+                    "features": "Funkcje",
+                    "steps": "Kroki",
+                    "testimonials": "Opinie",
+                    "pricing": "Plany",
+                    "faq": "Pytania i odpowiedzi",
+                    "finalCta": "Końcowe wezwanie do działania",
+                    "about": "Strona „O nas”"
+                },
+                "entries": {
+                    "feature": "Funkcja {number}",
+                    "step": "Krok {number}",
+                    "testimonial": "Opinia {number}",
+                    "plan": "Plan {number}",
+                    "question": "Pytanie {number}",
+                    "value": "Wartość {number}"
+                },
+                "actions": {
+                    "moveUp": "Przesuń w górę: {name}",
+                    "moveDown": "Przesuń w dół: {name}",
+                    "remove": "Usuń: {name}",
+                    "add": {
+                        "feature": "Dodaj funkcję",
+                        "step": "Dodaj krok",
+                        "testimonial": "Dodaj opinię",
+                        "plan": "Dodaj plan",
+                        "question": "Dodaj pytanie",
+                        "value": "Dodaj wartość"
+                    }
+                },
+                "fields": {
+                    "siteName": "Nazwa witryny",
+                    "tagline": "Hasło",
+                    "siteDescription": "Opis",
+                    "siteAuthor": "Autor",
+                    "badge": "Etykieta",
+                    "headline": "Nagłówek",
+                    "highlight": "Wyróżniona część",
+                    "subtitle": "Podtytuł",
+                    "primaryButton": "Główny przycisk",
+                    "secondaryButton": "Drugi przycisk",
+                    "buttonLabel": "Tekst przycisku",
+                    "buttonLink": "Link",
+                    "eyebrow": "Mały nagłówek",
+                    "title": "Tytuł",
+                    "description": "Opis",
+                    "icon": "Ikona",
+                    "quote": "Cytat",
+                    "quoteAuthor": "Imię i nazwisko",
+                    "role": "Stanowisko",
+                    "planName": "Nazwa planu",
+                    "price": "Cena",
+                    "period": "Okres rozliczeniowy",
+                    "planFeatures": "Co zawiera",
+                    "planButton": "Przycisk",
+                    "highlighted": "Wyróżnij ten plan",
+                    "question": "Pytanie",
+                    "answer": "Odpowiedź",
+                    "aboutText": "Tekst"
+                },
+                "help": {
+                    "siteDescription": "Jedno lub dwa zdania o witrynie, dla wyszukiwarek i udostępnianych linków.",
+                    "badge": "Krótki wiersz nad nagłówkiem. Pozostaw pusty, aby go ukryć.",
+                    "highlight": "Część nagłówka, która się wyróżnia.",
+                    "secondaryButton": "Pozostaw oba pola puste, aby pokazać tylko jeden przycisk.",
+                    "eyebrow": "Krótki wiersz nad tytułem.",
+                    "period": "Na przykład: miesięcznie.",
+                    "planFeatures": "Po jednym w wierszu.",
+                    "planButton": "Pozostaw oba pola puste, aby użyć zwykłego przycisku witryny.",
+                    "aboutText": "Oddzielaj akapity pustym wierszem."
+                },
+                "icons": {
+                    "none": "Bez ikony",
+                    "Zap": "Błyskawica",
+                    "ShieldCheck": "Tarcza",
+                    "Sparkles": "Iskry",
+                    "BarChart3": "Wykres",
+                    "Puzzle": "Element układanki",
+                    "Headphones": "Słuchawki"
+                },
+                "problems": {
+                    "required": "Wypełnij to pole.",
+                    "buttonIncomplete": "Podaj zarówno tekst przycisku, jak i link.",
+                    "unsafeLink": "Podaj stronę witryny, na przykład /contact, albo adres zaczynający się od https://."
+                },
+                "empty": {
+                    "title": "Nie ma jeszcze tekstu strony głównej",
+                    "body": "Najpierw wygeneruj witrynę. Jej tekst pojawi się tutaj, gotowy do edycji.",
+                    "generate": "Przejdź do karty Worker"
+                },
+                "failed": {
+                    "title": "Nie udało się wczytać tekstu strony głównej",
+                    "retry": "Spróbuj ponownie"
+                },
+                "leave": {
+                    "title": "Wyjść bez zapisywania?",
+                    "body": "Zmiany w tekście strony głównej nie zostały zapisane.",
+                    "stay": "Zostań na tej stronie",
+                    "leave": "Wyjdź bez zapisywania"
+                },
+                "conflict": {
+                    "title": "Tekst zmienił się od czasu, gdy go otwarto",
+                    "body": "Ktoś inny go zapisał albo uruchomienie napisało go od nowa. Nic z Twojego tekstu nie zostało zapisane. Skopiuj swój tekst, aby go zachować, a potem wczytaj drugą wersję i dodaj do niej swoje zmiany.",
+                    "keepEditing": "Edytuj dalej",
+                    "copyMine": "Kopiuj mój tekst",
+                    "copied": "Tekst został skopiowany.",
+                    "copyFailed": "Nie udało się skopiować tekstu. Zaznacz go w formularzu i skopiuj stamtąd.",
+                    "loadTheirs": "Wczytaj drugą wersję"
+                },
+                "errors": {
+                    "unreadable": "Plik site.yml w repozytorium danych nie jest poprawnym plikiem YAML. Popraw plik i spróbuj ponownie.",
+                    "notGenerated": "Nie ma jeszcze tekstu strony głównej. Najpierw wygeneruj witrynę.",
+                    "invalid": "Jeden z tekstów jest za długi albo link jest niedozwolony. Popraw to i zapisz ponownie.",
+                    "withheld": "Nie otwarto pull requestu, ponieważ kontrole tego Work nie zakończyły się powodzeniem. Twoja zmiana jest w gałęzi {branch} repozytorium danych.",
+                    "noAnswer": "Nie nadeszła odpowiedź, więc tekst mógł nie zostać zapisany. Zapisz go ponownie."
+                }
             }
         },
         "newPage": {
@@ -13473,8 +14502,8 @@
             "subtitle": "Nieodwracalne i destrukcyjne działania",
             "export": {
                 "title": "Eksportuj swoje dane",
-                "subtitle": "Pobierz wszystkie swoje Works, elementy i ustawienia",
-                "action": "Eksportuj dane (Wkrótce)"
+                "subtitle": "Pobierz dane konta, w tym Works, ustawienia wtyczek i informacje profilu, jako plik JSON.",
+                "action": "Eksportuj dane"
             },
             "delete": {
                 "title": "Usuń konto",
@@ -13494,7 +14523,9 @@
                 "deleting": "Usuwanie...",
                 "cancel": "Anuluj",
                 "emailLinkHint": "Wolisz potwierdzić e-mailem albo nie masz dostępu do konta?",
-                "emailLinkAction": "Uzyskaj link do usunięcia konta e-mailem"
+                "emailLinkAction": "Uzyskaj link do usunięcia konta e-mailem",
+                "exportHint": "Chcesz najpierw mieć kopię?",
+                "exportAction": "Wyeksportuj swoje dane"
             },
             "messages": {
                 "confirmEmail": "Wpisz poprawnie swój e-mail, aby potwierdzić",
@@ -13503,6 +14534,15 @@
                 "unexpectedError": "Wystąpił nieoczekiwany błąd",
                 "previewFailed": "Nie udało się wczytać informacji o tym, co zostanie usunięte. Nadal możesz usunąć konto.",
                 "billingCancelFailed": "Nie udało się anulować Twojej subskrypcji u dostawcy płatności, więc nic nie zostało usunięte. Spróbuj ponownie za kilka minut."
+            },
+            "backupBanner": {
+                "loading": "Sprawdzanie ostatniej kopii zapasowej…",
+                "loadError": "Nie udało się sprawdzić, kiedy powstała ostatnia kopia zapasowa.",
+                "lastBackup": "Ostatnia kopia zapasowa: {relativeTime}",
+                "fileGone": "Pliku tej kopii nie ma już na naszych serwerach.",
+                "takeOneFirst": "Wszystko poniżej jest nieodwracalne. Najpierw utwórz kopię zapasową.",
+                "noBackup": "Ten obszar roboczy nie ma jeszcze żadnej kopii zapasowej. Wszystko poniżej jest nieodwracalne.",
+                "action": "Utwórz kopię zapasową"
             }
         },
         "aiChat": {
@@ -13728,6 +14768,11 @@
                 "budgetRefused": "{agent} nie odpowiedział: osiągnięto limit wydatków agenta na ten okres.",
                 "openCaps": "Otwórz limity"
             },
+            "accountBudget": {
+                "stopped": "Twoje konto osiągnęło miesięczny limit wydatków {cap}, więc wywołania AI są wstrzymane do następnego miesiąca. Aby kontynuować teraz, podnieś limit lub zezwól na jego przekroczenie.",
+                "openSetting": "Otwórz budżety konta",
+                "noReply": "{agent} nie odpowiedział: Twoje konto osiągnęło miesięczny limit wydatków."
+            },
             "panel": {
                 "back": "Wstecz",
                 "switch": "Przełącz",
@@ -13747,6 +14792,7 @@
             "mentions": {
                 "noMatch": "Żaden agent ani członek zespołu nie pasuje do „{query}”.",
                 "noMatchHint": "Pisz dalej albo naciśnij Esc, aby zostawić to jako tekst.",
+                "loadFailed": "Nie udało się wczytać nazw.",
                 "pickerHint": "↑↓ przesuń · ↵ wstaw · Esc ✕",
                 "pickerLabel": "Agenci i członkowie zespołu do wspomnienia",
                 "loading": "Szukanie…",
@@ -13938,6 +14984,10 @@
                     "noData": "Nie ma jeszcze danych do tego raportu.",
                     "needsWork": "Dla którego Work ma być ten raport?"
                 }
+            },
+            "olderChats": {
+                "show": "Pokaż starsze rozmowy",
+                "failed": "Nie udało się wczytać starszych rozmów."
             }
         },
         "plugins": {
@@ -14609,6 +15659,14 @@
                 "resourceDetachFailed": "Nie udało się usunąć zasobu"
             }
         },
+        "listLoadFailed": {
+            "works": "Nie udało się wczytać Twoich Works.",
+            "agents": "Nie udało się wczytać Twoich Agentów.",
+            "teams": "Nie udało się wczytać Twoich zespołów.",
+            "orgChart": "Nie udało się wczytać schematu organizacyjnego.",
+            "templates": "Nie udało się wczytać szablonów.",
+            "hint": "Nic nie zostało utracone. Spróbuj ponownie za chwilę."
+        },
         "orgChartPage": {
             "title": "Schemat organizacyjny",
             "subtitle": "Zespoły, Agenci i członkowie tej organizacji.",
@@ -14699,6 +15757,12 @@
             "lastNotTracked": "Nie jest zapisywane dla tego źródła",
             "lastSkipped": "Pominięte",
             "lastSkippedHint": "Ostatnie zaplanowane uruchomienie zostało pominięte: zbyt wiele wcześniejszych uruchomień tego harmonogramu jest nadal otwartych.",
+            "failures": {
+                "pausedAfter": "{count, plural, one {Wstrzymany po # niepowodzeniu. Usuń przyczynę, a potem go wznów.} few {Wstrzymany po # niepowodzeniach z rzędu. Usuń przyczynę, a potem go wznów.} many {Wstrzymany po # niepowodzeniach z rzędu. Usuń przyczynę, a potem go wznów.} other {Wstrzymany po # niepowodzeniach z rzędu. Usuń przyczynę, a potem go wznów.}}",
+                "inARow": "{count, plural, one {Nie powiódł się # raz} few {Nie powiódł się # razy z rzędu} many {Nie powiódł się # razy z rzędu} other {Nie powiódł się # razy z rzędu}}",
+                "willPause": "{count, plural, one {Wstrzymuje się sam po # niepowodzeniu.} few {Wstrzymuje się sam po # niepowodzeniach z rzędu.} many {Wstrzymuje się sam po # niepowodzeniach z rzędu.} other {Wstrzymuje się sam po # niepowodzeniach z rzędu.}}",
+                "lastError": "Ostatni błąd:"
+            },
             "loadMore": "Załaduj więcej",
             "loading": "Ładowanie harmonogramów…",
             "showingRange": "Wyświetlono {shown} z {total}",
@@ -14711,6 +15775,7 @@
                 "edit": "Edytuj",
                 "duplicate": "Duplikuj",
                 "reassign": "Przypisz innemu agentowi…",
+                "moveToComputer": "Przenieś na inny komputer…",
                 "openTask": "Otwórz zadanie",
                 "openAgent": "Otwórz agenta",
                 "openMission": "Otwórz misję",
@@ -14732,7 +15797,8 @@
                 "noAuthoredForm": "Ten harmonogram nie ma własnego opisu, który można skopiować lub przenieść",
                 "notAvailableYet": "Jeszcze niedostępne dla tego harmonogramu",
                 "nodeOffline": "Komputer jest rozłączony",
-                "consentMissing": "Komputer uruchomiono bez --manage"
+                "consentMissing": "Komputer uruchomiono bez --manage",
+                "runsOnComputer": "Działa jako sesja na komputerze, więc pozostaje przy agencie tego komputera"
             },
             "nextReasons": {
                 "paused": "Wstrzymany: interwał jest zachowany",
@@ -14753,6 +15819,7 @@
             "health": {
                 "ok": "W porządku",
                 "neverRuns": "NIE URUCHOMI SIĘ",
+                "failing": "Z BŁĘDAMI",
                 "badgeLabel": "Kondycja: {status}",
                 "bannerCount": "{count, plural, one {# harmonogram nigdy się nie uruchomi.} few {# harmonogramy nigdy się nie uruchomią.} many {# harmonogramów nigdy się nie uruchomi.} other {# harmonogramu nigdy się nie uruchomi.}}",
                 "reviewAndFix": "Przejrzyj",
@@ -14803,6 +15870,7 @@
             "resumeToast": "Wznowiono. Uruchamia się w swoim zwykłym interwale.",
             "pauseFailed": "Nie udało się wstrzymać tego harmonogramu. Nic się nie zmieniło.",
             "resumeFailed": "Nie udało się wznowić tego harmonogramu. Nic się nie zmieniło.",
+            "noAnswer": "Brak odpowiedzi. Odśwież stronę, aby sprawdzić, czy się udało.",
             "missionPause": {
                 "confirmTitle": "Wstrzymać całą misję „{name}”?",
                 "confirmBody": "Ten interwał należy do misji, więc jego wstrzymanie wstrzymuje samą misję. Misja przestaje zgłaszać nowe pomysły, a tym samym tworzyć nową pracę.",
@@ -14810,6 +15878,23 @@
                 "openMissionInstead": "Otwórz misję",
                 "confirm": "Wstrzymaj misję",
                 "cancel": "Anuluj"
+            },
+            "duplicateCopy": {
+                "done": "Skopiowano jako „{name}”. Kopia jest wstrzymana, dopóki jej nie wznowisz.",
+                "open": "Otwórz kopię",
+                "failed": "Nie udało się skopiować tego harmonogramu. Nic się nie zmieniło."
+            },
+            "reassignDialog": {
+                "title": "Przypisz ponownie „{name}”",
+                "body": "Wybrany agent od teraz wykonuje ten harmonogram i zastępuje dotychczasowego. Instrukcje, interwał i następne uruchomienie pozostają bez zmian.",
+                "current": "Obecny agent: {agent}",
+                "label": "Nowy agent",
+                "choose": "Wybierz agenta",
+                "confirm": "Przypisz ponownie",
+                "cancel": "Anuluj",
+                "done": "Przypisano ponownie. Interwał i instrukcje są zachowane.",
+                "failed": "Nie udało się ponownie przypisać tego harmonogramu. Nic się nie zmieniło.",
+                "archived": "Ten agent jest zarchiwizowany. Wybierz innego."
             },
             "degraded": {
                 "sourceFailed": "Nie udało się załadować niektórych harmonogramów: {sources}. Wszystko inne jest wyświetlone.",
@@ -15647,6 +16732,9 @@
                 "waitingDays": "czeka {count} d",
                 "blocking": "blokuje pracę",
                 "open": "Otwórz",
+                "answering": "Wysyłanie odpowiedzi…",
+                "answerGroup": "Twoja odpowiedź na: {title}",
+                "answerFailed": "Twoja odpowiedź nie została wysłana. Spróbuj ponownie lub otwórz decyzję.",
                 "emptyTitle": "Nic teraz na Ciebie nie czeka.",
                 "emptyBody": "Twoi agenci zgłoszą Ci wszystko, o czym nie mogą zdecydować sami."
             },
@@ -15975,6 +17063,189 @@
             "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
             "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?",
             "changeFailed": "Nie udało się zmienić listy dozwolonych wtyczek. Spróbuj ponownie."
+        },
+        "notificationsPage": {
+            "title": "Powiadomienia",
+            "subtitle": "Wszystkie Twoje powiadomienia, od najnowszych.",
+            "openAll": "Wszystkie powiadomienia",
+            "filter": {
+                "label": "Pokaż",
+                "all": "Wszystkie",
+                "unread": "Nieprzeczytane"
+            },
+            "category": {
+                "label": "Kategoria",
+                "all": "Wszystkie kategorie",
+                "generation": "Generowanie",
+                "agent": "Agenci",
+                "task": "Zadania",
+                "ai_credits": "Kredyty AI",
+                "subscription": "Subskrypcja",
+                "security": "Bezpieczeństwo",
+                "digest": "Podsumowania aktywności",
+                "system": "System"
+            },
+            "markRead": "Oznacz jako przeczytane",
+            "showOlder": "Pokaż starsze",
+            "loadFailed": "Nie udało się załadować powiadomień. Sprawdź połączenie i spróbuj ponownie.",
+            "olderFailed": "Nie udało się załadować starszych powiadomień. Spróbuj ponownie.",
+            "tryAgain": "Spróbuj ponownie",
+            "markReadFailed": "Nie udało się oznaczyć powiadomienia jako przeczytanego. Spróbuj ponownie.",
+            "markAllReadFailed": "Nie udało się oznaczyć powiadomień jako przeczytanych. Spróbuj ponownie.",
+            "empty": {
+                "all": "Nie ma jeszcze powiadomień.",
+                "filtered": "Żadne powiadomienie nie pasuje do tego filtra.",
+                "showAll": "Pokaż wszystkie powiadomienia"
+            }
+        },
+        "getSetUp": {
+            "title": "Pierwsze kroki",
+            "done": "Gotowe",
+            "notForMe": "To nie dla mnie",
+            "undo": "Cofnij",
+            "couldNotCheck": "Nie udało się sprawdzić",
+            "waitingOnAdmin": "Czeka na administratora",
+            "nothingToApprove": "Nie ma jeszcze nic do zatwierdzenia",
+            "close": "Zamknij",
+            "hide": "Ukryj",
+            "hidden": "Ukryto. Możesz to przywrócić z Pomocy.",
+            "actionFailed": "Nie udało się. Spróbuj ponownie.",
+            "counter": "{done} z {total}",
+            "counterSkipped": "{done} z {total} · pominięte: {skipped}",
+            "allDone": "Wszystko gotowe",
+            "completedLine": "Świetnie, wszystko jest skonfigurowane.",
+            "dismiss": "Zamknij",
+            "failedLabel": "postępu konfiguracji",
+            "milestones": {
+                "connectProvider": {
+                    "title": "Połącz dostawcę AI",
+                    "sub": "Aby Twoi agenci mogli myśleć.",
+                    "action": "Połącz dostawcę"
+                },
+                "meetAgents": {
+                    "title": "Poznaj swoich agentów",
+                    "sub": "Mały zespół dobrany do tego, co robisz.",
+                    "action": "Skonfiguruj moich agentów"
+                },
+                "shipTask": {
+                    "title": "Ukończ pierwsze zadanie",
+                    "sub": "Daj agentowi coś małego i zobacz gotowy wynik.",
+                    "action": "Utwórz zadanie"
+                },
+                "resolveDecision": {
+                    "title": "Odpowiedz na pierwszą decyzję",
+                    "sub": "Twoi agenci pytają, zanim zrobią coś ryzykownego.",
+                    "action": "Otwórz decyzje"
+                },
+                "scheduleJob": {
+                    "title": "Zaplanuj jedną pracę",
+                    "sub": "Aby coś działało bez Ciebie.",
+                    "action": "Otwórz harmonogramy"
+                }
+            }
+        },
+        "sharing": {
+            "title": "Udostępnianie",
+            "subtitle": "Opublikuj widok tego obszaru roboczego tylko do odczytu. Do czytania nie trzeba mieć konta.",
+            "live": "Na żywo",
+            "noOrganization": "Utwórz organizację w przełączniku obszarów roboczych, a potem udostępnisz jej tablicę.",
+            "preview": "Podgląd jako gość",
+            "turnOn": "Włącz udostępnianie",
+            "turnOff": "Wyłącz udostępnianie",
+            "regenerate": "Wygeneruj link ponownie",
+            "cancel": "Anuluj",
+            "retry": "Spróbuj ponownie",
+            "off": {
+                "title": "Udostępnianie jest wyłączone",
+                "body": "Włącz je, a otrzymasz jeden link. Każdy, kto go otworzy, zobaczy Twoją tablicę zadań aktualizowaną na żywo i nic więcej, dopóki nie zdecydujesz inaczej.",
+                "olderLink": "Twój link jest zachowany. Zacznie znów działać, gdy włączysz udostępnianie."
+            },
+            "seen": {
+                "title": "Goście zobaczą",
+                "board": "Tablica zadań",
+                "agents": "Agenci i ich stan",
+                "recent": "Ostatnia aktywność"
+            },
+            "neverSeen": {
+                "title": "Goście nigdy nie zobaczą",
+                "chat": "Czat i wiadomości",
+                "decisions": "Moje decyzje",
+                "runs": "Uruchomienia, potwierdzenia i koszty",
+                "memory": "E-maile, Memory i ustawienia",
+                "names": "Niczyje nazwisko"
+            },
+            "link": {
+                "label": "Link do udostępniania",
+                "copy": "Kopiuj",
+                "copied": "Skopiowano link",
+                "copyFailed": "Nie udało się skopiować linku. Zaznacz go i skopiuj samodzielnie.",
+                "replaced": "Nowy link jest gotowy. Stary już nie działa.",
+                "unreadable": "Nie udało się odczytać linku. Wygeneruj go ponownie, aby otrzymać nowy.",
+                "created": "Utworzono {date}",
+                "regenerated": "Wygenerowano ponownie {date}",
+                "notOpened": "Jeszcze nie otwarto",
+                "opened": "{count, plural, one {Otwarto # raz} few {Otwarto # razy} many {Otwarto # razy} other {Otwarto # raza}}",
+                "lastOpened": "Ostatnie otwarcie: {time}"
+            },
+            "published": {
+                "title": "Co jest opublikowane",
+                "board": "Tablica zadań",
+                "boardHelp": "Kolumny, karty, agenci, ostatnia aktywność",
+                "knowledge": "Biblioteka wiedzy",
+                "knowledgeHelp": "Wybrane przez Ciebie dokumenty, na liście i z wyszukiwaniem",
+                "nothing": "Obecnie nic nie jest opublikowane, więc link informuje, że nie jest już aktywny."
+            },
+            "search": {
+                "title": "Wyszukiwarki",
+                "blocked": "Zablokowane",
+                "blockedHelp": "Prosimy wyszukiwarki, aby tu nie zaglądały.",
+                "allowed": "Dozwolone",
+                "allowedHelp": "Ta strona może pojawiać się w wynikach wyszukiwania."
+            },
+            "readOnly": {
+                "notice": "Tylko właściciel obszaru roboczego może zmieniać udostępnianie.",
+                "on": "Udostępnianie jest włączone.",
+                "off": "Udostępnianie jest wyłączone.",
+                "boardPublished": "Tablica zadań jest opublikowana, a biblioteka wiedzy nie.",
+                "nothingPublished": "Obecnie nic nie jest opublikowane.",
+                "searchAllowed": "Wyszukiwarki są dozwolone.",
+                "searchBlocked": "Wyszukiwarki są zablokowane."
+            },
+            "questions": {
+                "turnOn": {
+                    "title": "Włączyć udostępnianie?",
+                    "body": "Każdy, kto ma link, może bez konta czytać tytuły i etykiety Twoich zadań, nazwy Twoich agentów i Twoją ostatnią aktywność.",
+                    "olderLink": "Link udostępniony wcześniej znów zacznie działać."
+                },
+                "turnOff": {
+                    "title": "Wyłączyć udostępnianie?",
+                    "body": "Link natychmiast przestanie działać. Zostanie zachowany i zacznie znów działać, gdy włączysz udostępnianie."
+                },
+                "regenerate": {
+                    "title": "Wygenerować ponownie link do udostępniania?",
+                    "body": "Obecny link natychmiast przestanie działać. Każdy, kto go dostał w wiadomości, dokumencie lub e-mailu, zobaczy, że nie jest już aktywny. Tego nie można cofnąć."
+                },
+                "allowSearch": {
+                    "title": "Pozwolić wyszukiwarkom indeksować tę stronę?",
+                    "body": "Twoja tablica zadań może zacząć pojawiać się w wynikach wyszukiwania, widoczna dla każdego.",
+                    "action": "Zezwól wyszukiwarkom"
+                },
+                "blockSearch": {
+                    "title": "Zablokować wyszukiwarki?",
+                    "body": "Mogą zachować kopię tego, co już widziały. Wygeneruj link ponownie, jeśli chcesz zacząć od nowa.",
+                    "action": "Zablokuj wyszukiwarki"
+                }
+            },
+            "previewBanner": {
+                "on": "Podgląd: to widzi gość.",
+                "off": "Podgląd: to zobaczy gość. Udostępnianie jest wyłączone."
+            },
+            "errors": {
+                "load": "Nie udało się wczytać ustawień udostępniania.",
+                "save": "Nie udało się zapisać zmiany. Spróbuj ponownie.",
+                "preview": "Nie udało się wczytać podglądu.",
+                "outOfDate": "Link został już zastąpiony w innym oknie. To jest aktualny link."
+            }
         }
     },
     "layout": {
@@ -16546,6 +17817,15 @@
                 "revoke": "Cofnij",
                 "memberRemoved": "Członek został usunięty.",
                 "invitationRevoked": "Zaproszenie zostało cofnięte.",
+                "roles": {
+                    "admin": "Administrator",
+                    "member": "Członek"
+                },
+                "roleOf": "Rola: {name}",
+                "roleSaved": "{name} ma teraz rolę „{role}”.",
+                "rolesNote": "Administrator może wszystko to, co członek, a dodatkowo może tworzyć klucze integracji dla tej organizacji, łączyć ją z Ever Platform i sterować komputerami udostępnionymi jej administratorom.",
+                "rolesOwnerNote": "Jeśli administrator znów zostanie członkiem, jego klucze integracji dla tej organizacji przestaną działać.",
+                "rolesReaderNote": "Role może zmieniać tylko właściciel obszaru roboczego.",
                 "errors": {
                     "invitation_already_pending": "Na ten adres wysłano już zaproszenie, które wciąż oczekuje. Najpierw je cofnij, aby wysłać nowe.",
                     "user_already_a_member": "Ta osoba już należy do tej organizacji.",
@@ -16555,7 +17835,10 @@
                     "forbidden": "Tylko administrator tej organizacji może zapraszać osoby. Poproś administratora o wysłanie zaproszenia.",
                     "unknown": "Nie udało się wysłać zaproszenia. Spróbuj ponownie.",
                     "removeFailed": "Nie udało się usunąć tego członka. Spróbuj ponownie.",
-                    "revokeFailed": "Nie udało się cofnąć tego zaproszenia. Spróbuj ponownie."
+                    "revokeFailed": "Nie udało się cofnąć tego zaproszenia. Spróbuj ponownie.",
+                    "roleForbidden": "Role może zmieniać tylko właściciel obszaru roboczego. Poproś go o to.",
+                    "roleMemberGone": "Ta osoba nie jest już członkiem tej organizacji, więc nie ma roli do zmiany.",
+                    "roleFailed": "Nie udało się zmienić tej roli. Spróbuj ponownie."
                 }
             }
         },
@@ -16738,11 +18021,18 @@
                 "provider": "Dostawca",
                 "verified": "Zweryfikowany"
             },
+            "paused": "Wstrzymany",
+            "lastFailed": "Ostatnia wiadomość nie dotarła",
             "actions": {
                 "test": "Testuj",
                 "testing": "Testowanie…",
                 "edit": "Edytuj",
                 "disable": "Wyłącz",
+                "pause": "Wstrzymaj",
+                "pausing": "Wstrzymywanie…",
+                "resume": "Wznów",
+                "resuming": "Wznawianie…",
+                "deliveries": "Ostatnie dostarczenia",
                 "remove": "Usuń",
                 "removing": "Usuwanie…"
             },
@@ -16756,7 +18046,11 @@
             "errors": {
                 "fieldRequired": "Wypełnij pole „{field}”.",
                 "createFailed": "Nie udało się utworzyć kanału.",
-                "removeFailed": "Nie udało się usunąć kanału"
+                "removeFailed": "Nie udało się usunąć kanału",
+                "updateFailed": "Nie udało się zapisać kanału. Spróbuj ponownie.",
+                "pauseFailed": "Nie udało się wstrzymać kanału. Spróbuj ponownie.",
+                "resumeFailed": "Nie udało się wznowić kanału. Spróbuj ponownie.",
+                "nameTaken": "Inny kanał {provider} ma już tę nazwę. Wybierz inną."
             },
             "dialog": {
                 "label": "Dodaj kanał powiadomień",
@@ -16765,6 +18059,29 @@
                 "cancel": "Anuluj",
                 "create": "Utwórz kanał",
                 "creating": "Tworzenie…"
+            },
+            "editDialog": {
+                "title": "Edytuj kanał",
+                "description": "Zmień nazwę lub dane do doręczania. Po zapisaniu możesz wysłać test.",
+                "savedSecret": "Zapisano. Zostaw puste, aby zachować.",
+                "save": "Zapisz zmiany",
+                "saving": "Zapisywanie…"
+            },
+            "deliveries": {
+                "title": "Ostatnie dostarczenia: {channel}",
+                "loading": "Wczytywanie…",
+                "loadFailed": "Nie udało się wczytać dostarczeń.",
+                "tryAgain": "Spróbuj ponownie",
+                "empty": "Do tego kanału nie wysłano jeszcze żadnych wiadomości.",
+                "failedCount": "Nieudane próby: {failed, number} z {total, number}",
+                "advice": "Sprawdź dane do doręczania przyciskiem „{edit}”, a potem wypróbuj kanał przyciskiem „{test}”.",
+                "pausedNote": "Ten kanał jest wstrzymany. Nie dostaje wiadomości, dopóki go nie wznowisz.",
+                "noReason": "Dostawca nie podał przyczyny.",
+                "status": {
+                    "delivered": "Dostarczono",
+                    "failed": "Niepowodzenie",
+                    "waiting": "Oczekuje"
+                }
             },
             "fields": {
                 "webhookUrl": "Adres webhooka",
@@ -20594,5 +21911,42 @@
         "confirming": "Potwierdzanie…",
         "confirmed": "Adres potwierdzony. Agenci mogą teraz wysyłać z niego wiadomości.",
         "invalid": "Ten link jest nieprawidłowy lub wygasł (linki działają przez 24 godziny). Wyślij nowy w: {settings} → {integrations} → {emails}."
+    },
+    "share": {
+        "readOnly": "Widok tylko do odczytu",
+        "description": "Widok obszaru roboczego tylko do odczytu: tablica zadań, agenci i to, co ostatnio zrobili.",
+        "justNow": "przed chwilą",
+        "updated": "Zaktualizowano {time}",
+        "paused": "Wstrzymano",
+        "resume": "Wznów",
+        "refresh": "Odśwież teraz",
+        "throttled": "Zbyt wiele żądań. Ten widok odświeży się ponownie za minutę.",
+        "loadFailed": "Nie udało się wczytać tego widoku. Kolejna próba nastąpi automatycznie.",
+        "refreshFailed": "Nie udało się odświeżyć tego widoku. Widzisz ostatnią aktualizację; kolejna próba nastąpi automatycznie.",
+        "empty": "Na tablicy jeszcze nic nie ma.",
+        "emptyColumn": "Nic tu nie ma",
+        "more": "+{count} więcej",
+        "stale": "Brak postępów w ostatnim czasie",
+        "waitingOnPerson": "Czeka na człowieka",
+        "columns": {
+            "backlog": "Backlog",
+            "inFlight": "W toku",
+            "needsYou": "Czeka na Ciebie",
+            "done": "Zrobione"
+        },
+        "agents": {
+            "title": "Agenci",
+            "working": "Pracuje",
+            "idle": "Bezczynny",
+            "paused": "Wstrzymany",
+            "inFlight": "{count} w toku"
+        },
+        "recently": "Ostatnio",
+        "someone": "Ktoś",
+        "moved": "<b>{actor}</b>: przeniesiono zadanie do {to, select, backlog {„Backlog”} in_flight {„W toku”} needs_you {„Czeka na Ciebie”} done {„Zrobione”} other {innej kolumny}}",
+        "notActive": {
+            "title": "Ten link nie jest już aktywny",
+            "body": "Jeśli ktoś Ci go udostępnił, poproś o nowy."
+        }
     }
 }

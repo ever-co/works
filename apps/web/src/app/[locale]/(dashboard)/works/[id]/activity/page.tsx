@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
 import { workAPI } from '@/lib/api';
 import { ActivityFeedClient } from '@/components/works/detail/activity/ActivityFeedClient';
 import { IngestedEventsPanel } from '@/components/works/detail/activity/IngestedEventsPanel';
 import type { FeedCategory } from '@/lib/api/works/activity-feed.types';
 import { FEED_CATEGORIES } from '@/lib/api/works/activity-feed.types';
+import { notFoundOrThrow } from '@/lib/api/not-found-or-throw';
 import {
     FEED_STATUS_FILTERS,
     type FeedStatusFilter,
@@ -41,8 +41,8 @@ export default async function WorkActivityPage({ params, searchParams }: Params)
 
     try {
         await workAPI.get(id);
-    } catch {
-        notFound();
+    } catch (error) {
+        notFoundOrThrow(error);
     }
 
     return (

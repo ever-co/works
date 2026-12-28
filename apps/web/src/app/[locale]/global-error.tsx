@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { applyStoredTheme } from '@/lib/hooks/use-theme';
 import { themeInitScript } from '@/lib/theme-init';
 
 export default function GlobalError({
@@ -12,6 +13,9 @@ export default function GlobalError({
     retry: () => void;
 }) {
     const t = useTranslations('errors.global');
+
+    // React draws this page itself, and then the script below never runs.
+    useLayoutEffect(applyStoredTheme, []);
 
     useEffect(() => {
         console.error('Global error:', error);

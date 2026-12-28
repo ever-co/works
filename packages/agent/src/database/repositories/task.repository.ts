@@ -4,13 +4,16 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
     Brackets,
     type EntityManager,
+    In,
     LessThanOrEqual,
+    Not,
     Repository,
     type SelectQueryBuilder,
 } from 'typeorm';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import { AgentRun } from '../../entities/agent-run.entity';
 import { ExternalRecordLink } from '../../entities/external-record-link.entity';
+import { InboxItem } from '../../entities/inbox-item.entity';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import {
     buildCaseInsensitiveLikeClause,
@@ -37,6 +40,11 @@ import {
 import { TASK_PR_READ_RETRY_CAP_MS } from '../../tasks-domain/task-pr-read-retry';
 import { visibleToPredicate } from '../../record-visibility/visible-to';
 import { withoutNulCharacters } from '../../utils/sanitize.util';
+import {
+    OPEN_TASK_DECISION_ALIAS,
+    OPEN_TASK_DECISION_TASK_ID,
+    withOpenTaskDecisions,
+} from './open-task-decisions.query';
 
 export interface ListTasksFilter {
     /**
@@ -91,6 +99,12 @@ export interface ListTasksFilter {
      * predicate.
      */
     terminalUpdatedSince?: Date;
+    /**
+     * Task board: only Tasks with at least one open decision of this user (My Decisions).
+     * Applied after the owner / visibility predicate like every other filter, so it only
+     * ever narrows. Omitted = no predicate.
+     */
+    waitingOnUserId?: string;
     /**
      * Row order. Omitted and `'updatedAt'` both emit today's
      * `updatedAt DESC`, so every existing caller is unchanged. Every order
@@ -191,6 +205,17 @@ export class TaskRepository {
         return this.repository.findOne({
             where: ownershipWhereWith<Task>(userId, scope, { id }),
         });
+    }
+
+    /** The titles of a user's own Tasks, by id; an id that is not theirs is absent. */
+    async findTitlesByIds(userId: string, ids: readonly string[]): Promise<Map<string, string>> {
+        const unique = [...new Set(ids)];
+        if (unique.length === 0) return new Map();
+        const tasks = await this.repository.find({
+            select: { id: true, title: true },
+            where: { userId, id: In(unique) },
+        });
+        return new Map(tasks.map((task) => [task.id, task.title]));
     }
 
     async findBySlug(slug: string): Promise<Task | null> {
@@ -463,6 +488,16 @@ export class TaskRepository {
         return qb.getMany();
     }
 
+    /** Those of the Tasks that are neither done nor cancelled. */
+    async findUnfinishedIds(ids: readonly string[]): Promise<string[]> {
+        if (ids.length === 0) return [];
+        const rows = await this.repository.find({
+            select: { id: true },
+            where: { id: In([...ids]), status: Not(In(TERMINAL_TASK_STATUSES)) },
+        });
+        return rows.map((row) => row.id);
+    }
+
     /** The shared filter / count / order / page tail of the two list reads. */
     private async readFilteredPage(
         qb: SelectQueryBuilder<Task>,
@@ -533,6 +568,14 @@ export class TaskRepository {
                         });
                 }),
             );
+        }
+
+        if (filter.waitingOnUserId) {
+            const waiting = qb.subQuery().from(InboxItem, OPEN_TASK_DECISION_ALIAS);
+            const waitingTaskIds = withOpenTaskDecisions(waiting, filter.waitingOnUserId)
+                .select(OPEN_TASK_DECISION_TASK_ID)
+                .getQuery();
+            qb.andWhere(`task.id IN ${waitingTaskIds}`);
         }
 
         // Board visibility: trigger-spawned Tasks whose trigger opted out
@@ -1247,6 +1290,84 @@ export class TaskRepository {
     }
 
     /**
+     * Failing schedules — count one failed fire of a recurring template. Only a fire spawned after
+     * the last counted one raises the streak, so a second run of the same fire (another assignee,
+     * a retry) and a repeated event count once. Returns the template as it stands after the write,
+     * or null when nothing was counted. `updatedAt` is kept: this is bookkeeping, not an edit.
+     *
+     * @internal Unscoped — for the run listener, which reads the template id from the instance.
+     */
+    async recordRecurrenceFailure(
+        templateId: string,
+        failure: { firedAt: Date; error: string | null },
+    ): Promise<Task | null> {
+        const escape = (name: string) => this.repository.manager.connection.driver.escape(name);
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({
+                recurrenceFailureStreak: () => `${escape('recurrenceFailureStreak')} + 1`,
+                recurrenceLastError: failure.error,
+                recurrenceLastFailedFireAt: failure.firedAt,
+                updatedAt: () => escape('updatedAt'),
+            })
+            .where('id = :id', { id: templateId })
+            .andWhere('isRecurring = :rec', { rec: true })
+            .andWhere(
+                '(recurrenceLastFailedFireAt IS NULL OR recurrenceLastFailedFireAt < :firedAt)',
+                { firedAt: failure.firedAt },
+            )
+            .execute();
+        if ((result.affected ?? 0) === 0) return null;
+        return this.findById(templateId);
+    }
+
+    /** Failing schedules — a fire worked: the failures in a row end. Writes only when there were any. */
+    async clearRecurrenceFailures(templateId: string): Promise<boolean> {
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({
+                recurrenceFailureStreak: 0,
+                recurrenceLastError: null,
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id = :id', { id: templateId })
+            .andWhere('recurrenceFailureStreak > 0')
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
+     * Failing schedules — pause a template that reached `minStreak` failures in a row. Leaves a
+     * template alone that is already paused, or that has no fire left to stop. Returns true iff
+     * this caller paused it.
+     */
+    async casAutoPauseRecurrence(
+        templateId: string,
+        minStreak: number,
+        now: Date,
+    ): Promise<boolean> {
+        const keepUpdatedAt = this.repository.manager.connection.driver.escape('updatedAt');
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Task)
+            .set({
+                recurrencePausedAt: now,
+                recurrenceAutoPausedAt: now,
+                updatedAt: () => keepUpdatedAt,
+            })
+            .where('id = :id', { id: templateId })
+            .andWhere('isRecurring = :rec', { rec: true })
+            .andWhere('recurrencePausedAt IS NULL')
+            .andWhere('nextOccurrenceAt IS NOT NULL')
+            .andWhere('recurrenceFailureStreak >= :minStreak', { minStreak })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * Recurring Tasks overlap limit — how many instances of `template` are still OPEN by
      * `recurrenceOpenInstancesWhere` (a run in flight that started in the last week, an open pull
      * request the PR-status sweep still reads on the template's Work or that changed in the last
@@ -1472,6 +1593,34 @@ export class TaskRepository {
             .andWhere('task.status NOT IN (:...closed)', { closed: ['done', 'cancelled'] })
             .andWhere('task.isRecurring = :recurring', { recurring: false })
             .orderBy('task.dueAt', 'ASC')
+            .take(limit)
+            .getMany();
+    }
+
+    /**
+     * Tasks that stopped moving: `in_progress`, nothing running, last changed inside
+     * `[since, cutoff)`. The same rule as `isTaskStalled` in contracts, which flags the
+     * card. The Task that stalled last comes first, so a capped read never misses a new
+     * standstill behind old ones already noticed. Left out: recurring templates, Tasks a
+     * trigger keeps off the board, and Tasks of a paused Work (its owner stopped them).
+     *
+     * @internal CRON-ONLY — reads across all tenants by design.
+     */
+    async findStalledTasks(limit: number, since: Date, cutoff: Date): Promise<Task[]> {
+        return this.repository
+            .createQueryBuilder('task')
+            .where('task.status = :stalledStatus', { stalledStatus: TaskStatus.IN_PROGRESS })
+            .andWhere(
+                '(task.latestRunStatus IS NULL OR task.latestRunStatus IN (:...finishedRuns))',
+                { finishedRuns: FINISHED_RUN_STATUSES },
+            )
+            .andWhere('task.updatedAt >= :since', { since })
+            .andWhere('task.updatedAt < :cutoff', { cutoff })
+            .andWhere('task.isRecurring = :recurring', { recurring: false })
+            .andWhere('task.hiddenFromBoard = :hidden', { hidden: false })
+            .andWhere(notInPausedWorkSql('task.workId'))
+            .orderBy('task.updatedAt', 'DESC')
+            .addOrderBy('task.id', 'ASC')
             .take(limit)
             .getMany();
     }

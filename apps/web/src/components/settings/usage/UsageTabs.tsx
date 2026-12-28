@@ -2,7 +2,12 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
-import { USAGE_TAB_COSTS, USAGE_TAB_OVERVIEW, type UsageTab } from '@/lib/api/usage-tabs.shared';
+import {
+    USAGE_TAB_BREAKDOWN,
+    USAGE_TAB_COSTS,
+    USAGE_TAB_OVERVIEW,
+    type UsageTab,
+} from '@/lib/api/usage-tabs.shared';
 
 interface UsageTabsProps {
     active: UsageTab;
@@ -36,6 +41,11 @@ export async function UsageTabs({ active, children }: UsageTabsProps) {
             // destination — re-interpolating it here would give the
             // constant no caller and let the two drift apart.
             href: ROUTES.DASHBOARD_USAGE_COSTS,
+        },
+        {
+            id: USAGE_TAB_BREAKDOWN,
+            label: t('breakdown'),
+            href: ROUTES.DASHBOARD_USAGE_BREAKDOWN,
         },
     ];
 

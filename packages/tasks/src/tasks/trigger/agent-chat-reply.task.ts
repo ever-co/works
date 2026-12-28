@@ -240,6 +240,9 @@ export const agentChatReplyTask = task<'agent-chat-reply', AgentChatReplyPayload
                 // agent's full tool surface. An ordinary row has no scope
                 // and the call is unchanged.
                 ...(run.delegationScope ? { delegationScope: run.delegationScope } : {}),
+                ...(typeof run.budgetCapCents === 'number'
+                    ? { budgetCapCents: run.budgetCapCents }
+                    : {}),
             });
 
             if (result.status === 'assembled') {

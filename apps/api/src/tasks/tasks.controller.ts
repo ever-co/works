@@ -43,6 +43,7 @@ import {
     RUN_BATCH_MAX_TASKS,
     TaskPrStatusService,
     TaskBoardService,
+    type TaskWithOpenDecisions,
     TaskDeliveryService,
     type TaskAuthorType,
     type ListTasksFilter,
@@ -529,6 +530,12 @@ export class TasksController {
         description:
             "Row order: 'updatedAt' (default) = most recently updated first; 'createdAt' = newest first. Unknown = default.",
     })
+    @ApiQuery({
+        name: 'includeDecisions',
+        required: false,
+        description:
+            "'true' attaches each row's `openDecisions: { count, firstId }`, the caller's own open decisions on the Task (`firstId` = the Inbox item that waits longest), null when nothing waits. The field is absent when they could not be read.",
+    })
     @HttpCode(HttpStatus.OK)
     async list(
         @CurrentUser() auth: AuthenticatedUser,
@@ -561,6 +568,8 @@ export class TasksController {
         // APW-08 T36 (FR-55, review of #3061) — `createdAt` = newest first, for a list whose
         // rows agents keep updating. Appended LAST (positional specs); anything else = default.
         @Query('orderBy') orderBy?: string,
+        // Task board: the "Waiting for you" chip of lists that are drawn as a board.
+        @Query('includeDecisions') includeDecisions?: string,
     ) {
         const deliveryStates = this.parseDeliveryStateList(deliveryState);
         const filter: ListTasksFilter = {
@@ -590,8 +599,21 @@ export class TasksController {
             },
             this.scopeContext.getScope(),
         );
-        const data = includeDelivery === 'true' ? await this.withDeliveryEmbeds(rows) : rows;
+        const tracked = includeDelivery === 'true' ? await this.withDeliveryEmbeds(rows) : rows;
+        const data =
+            includeDecisions === 'true'
+                ? await this.withOpenDecisions(auth.userId, tracked)
+                : tracked;
         return { data, meta: { total, limit: filter.limit, offset: filter.offset } };
+    }
+
+    /** `?includeDecisions=true`: the caller's own open decisions, read for the rows `list` returned. */
+    private async withOpenDecisions<T extends { id: string }>(
+        userId: string,
+        rows: T[],
+    ): Promise<Array<TaskWithOpenDecisions<T>>> {
+        if (!this.boardReadModel) return rows;
+        return this.boardReadModel.attachOpenDecisions(userId, rows);
     }
 
     /**
@@ -757,7 +779,7 @@ export class TasksController {
     @Get('board')
     @ApiOperation({
         summary:
-            "Task board: each column with its TRUE total under the filters and its first page of cards. Order: sort=priority (default; stalled first, then p0 → p4, then oldest update) or sort=updated (most recently updated first). Done / Cancelled: terminalWindowDays (default 7, clamped 1..90) or 'all' for every completed Task.",
+            "Task board: each column with its TRUE total under the filters and its first page of cards. Order: sort=priority (default; stalled first, then p0 → p4, then oldest update) or sort=updated (most recently updated first). Done / Cancelled: terminalWindowDays (default 7, clamped 1..90) or 'all' for every completed Task. Each card carries `openDecisions` (the caller's own open decisions on it) and `counters.waitingOnYou` is the number of Tasks that have any, null when it could not be counted.",
     })
     @HttpCode(HttpStatus.OK)
     async board(@CurrentUser() auth: AuthenticatedUser, @Query() query: TaskBoardQueryDto) {
@@ -1832,6 +1854,7 @@ export class TasksController {
             includeTemplates: query.includeTemplates === 'true',
             includeHidden: query.includeHidden === 'true',
             includeCancelled: query.includeCancelled === 'true',
+            waitingOnYou: query.waitingOnYou === 'true',
             view: normalizeRecordListView(query.view),
         };
     }

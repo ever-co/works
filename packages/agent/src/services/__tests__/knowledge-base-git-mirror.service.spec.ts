@@ -571,6 +571,20 @@ describe('KnowledgeBaseGitMirrorService', () => {
             );
         });
 
+        it('writes nothing for a document that is archived by now', async () => {
+            const archived = buildOrgDoc({ status: KbDocumentStatus.ARCHIVED });
+            documentRepository.findOrgById = jest.fn().mockResolvedValue(archived);
+            await service.materializeOrgDocument(WORK_ID, ORG_ID, ORG_DOC_ID);
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+        });
+
+        it('writes nothing for a document that waits for a review', async () => {
+            const proposed = buildOrgDoc({ reviewState: KbReviewState.PROPOSED });
+            documentRepository.findOrgById = jest.fn().mockResolvedValue(proposed);
+            await service.materializeOrgDocument(WORK_ID, ORG_ID, ORG_DOC_ID);
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+        });
+
         it('throws NotFoundException when the org doc no longer exists', async () => {
             documentRepository.findOrgById = jest.fn().mockResolvedValue(null);
 
@@ -663,6 +677,31 @@ describe('KnowledgeBaseGitMirrorService', () => {
                 expect.stringContaining('[kb] delete org overlay brand/voice'),
                 expect.any(Object),
             );
+        });
+
+        it('leaves the text of another document of the organization at the same path', async () => {
+            const organizationId = '00000000-0000-0000-0000-000000000003';
+            workRepository.findById.mockResolvedValue(buildWork({ organizationId }));
+            const remaining = buildDoc({
+                id: '00000000-0000-0000-0000-000000000021',
+                workId: null,
+                organizationId,
+                path: 'legal/terms.md',
+                metadata: { body: 'The other terms.' },
+            });
+            documentRepository.listInheritableForOrg = jest.fn().mockResolvedValue([remaining]);
+
+            await service.removeOrgDocument(WORK_ID, {
+                documentId: '00000000-0000-0000-0000-000000000020',
+                path: 'legal/terms.md',
+                class: 'legal',
+            });
+
+            const body = await fs.readFile(
+                path.join(tempDir, '.content/kb/.org/legal/terms.md'),
+                'utf-8',
+            );
+            expect(body).toBe('The other terms.');
         });
 
         it('is idempotent when the overlay files are already gone', async () => {

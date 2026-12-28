@@ -53,7 +53,7 @@ interface Stubs {
     workScheduleService: Record<string, never>;
     workImportService: Record<string, never>;
     repositoryManagementService: Record<string, never>;
-    workOwnershipService: { ensureCanEdit: Mock };
+    workOwnershipService: { ensureCanEdit: Mock; ensureCanView: Mock };
     workAdvancedPromptsService: Record<string, never>;
     workTaxonomyService: Record<string, never>;
     generatorFormSchemaService: Record<string, never>;
@@ -93,6 +93,7 @@ function makeStubs(): Stubs {
         repositoryManagementService: {} as any,
         workOwnershipService: {
             ensureCanEdit: jest.fn().mockResolvedValue({ work: { id: 'w-1', slug: 'demo' } }),
+            ensureCanView: jest.fn().mockResolvedValue({ work: { id: 'w-1', kind: 'store' } }),
         },
         workAdvancedPromptsService: {} as any,
         workTaxonomyService: {} as any,
@@ -251,7 +252,7 @@ describe('WorksController — item export endpoints (EW-533 Phase 1)', () => {
             const res = makeResponse();
             await controller.exportWorkItems(auth, 'w-1', 'csv', res);
 
-            expect(s.itemExportService.exportItems).toHaveBeenCalledWith(items, 'csv');
+            expect(s.itemExportService.exportItems).toHaveBeenCalledWith(items, 'csv', 'store');
             expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'text/csv; charset=utf-8');
             expect(res.setHeader).toHaveBeenCalledWith(
                 'Content-Disposition',
@@ -281,7 +282,7 @@ describe('WorksController — item export endpoints (EW-533 Phase 1)', () => {
             });
             const res = makeResponse();
             await controller.exportWorkItems(auth, 'w-1', 'csv', res);
-            expect(s.itemExportService.exportItems).toHaveBeenCalledWith([], 'csv');
+            expect(s.itemExportService.exportItems).toHaveBeenCalledWith([], 'csv', 'store');
         });
     });
 
@@ -358,6 +359,8 @@ describe('WorksController — item export endpoints (EW-533 Phase 1)', () => {
                 'attachment; filename="items-import-template.csv"',
             );
             expect(res.send).toHaveBeenCalledWith('name,description\r\n');
+            const { generateSample } = s.itemExportService as unknown as { generateSample: Mock };
+            expect(generateSample).toHaveBeenCalledWith('csv', 'store');
         });
     });
 
@@ -484,9 +487,12 @@ describe('WorksController — item export endpoints (EW-533 Phase 1)', () => {
 
             const result = await controller.validateImportItems(auth, 'w-1', csvFile(), undefined);
             expect(s.itemImportService.parseCSV).toHaveBeenCalled();
-            expect(s.itemImportService.validateRows).toHaveBeenCalledWith(expect.any(Object), {}, [
-                { slug: 'existing', source_url: 'https://existing.test' },
-            ]);
+            expect(s.itemImportService.validateRows).toHaveBeenCalledWith(
+                expect.any(Object),
+                {},
+                [{ slug: 'existing', source_url: 'https://existing.test' }],
+                'store',
+            );
             expect(result).toBe(validationResponse);
         });
 
@@ -509,6 +515,7 @@ describe('WorksController — item export endpoints (EW-533 Phase 1)', () => {
                 expect.any(Object),
                 { 'Item Name': 'name', URL: 'source_url' },
                 [],
+                'store',
             );
         });
 
@@ -530,6 +537,7 @@ describe('WorksController — item export endpoints (EW-533 Phase 1)', () => {
                 expect.any(Object),
                 {},
                 [],
+                'store',
             );
         });
     });

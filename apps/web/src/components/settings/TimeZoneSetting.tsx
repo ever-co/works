@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, useTransition } from 'react';
 import { Globe } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { setProfileTimezone } from '@/app/actions/notification-preferences';
+import { useAnswerOf } from '@/lib/hooks/use-answer-of';
 import { cn } from '@/lib/utils/cn';
 
 /** UTC and its alias — the two spellings the API accepts for a fixed clock. */
@@ -25,7 +26,7 @@ export function browserTimeZone(): string {
 interface TimeZoneSettingProps {
     /**
      * The account's stored profile time zone, or `null` when it has never been
-     * set — in which case the product falls back to UTC and says so.
+     * set: the pages follow the browser then, and the setting says so.
      */
     timezone: string | null;
 }
@@ -48,9 +49,9 @@ function modeOf(timezone: string | null): Mode | null {
  * landed on UTC. The owner asked for the footnote gone and a real setting in
  * its place: this is it. Two choices, because that is the decision a person
  * actually makes — "my local time" or "UTC" — and the choice is stored as the
- * profile time zone the whole product already reads (the morning read's day
- * window, the runs ledger, quiet hours), so nothing else had to grow a second
- * notion of what time it is.
+ * profile time zone the whole product already reads (the times on every page,
+ * the morning read's day window, the runs ledger, quiet hours), so nothing else
+ * had to grow a second notion of what time it is.
  *
  * "My local time" records the zone the browser reports AT THE MOMENT OF
  * CHOOSING. That is deliberate and stated in the copy: the stored value is a
@@ -58,6 +59,7 @@ function modeOf(timezone: string | null): Mode | null {
  */
 export function TimeZoneSetting({ timezone }: TimeZoneSettingProps) {
     const t = useTranslations('dashboard.settings.profile.timeZone');
+    const answerOf = useAnswerOf();
     const [stored, setStored] = useState<string | null>(timezone);
     const [error, setError] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
@@ -75,7 +77,7 @@ export function TimeZoneSetting({ timezone }: TimeZoneSettingProps) {
         if (zone === stored) return;
         setError(null);
         startTransition(async () => {
-            const result = await setProfileTimezone(zone);
+            const result = await answerOf(setProfileTimezone(zone), { canRepeat: true });
             if (result.success) setStored(zone);
             else setError(result.error ?? t('saveFailed'));
         });
