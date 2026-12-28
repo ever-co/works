@@ -4,6 +4,7 @@ import type {
     CreateItemsGeneratorDto,
     UpdateItemsGeneratorDto,
     ProvidersDto,
+    SubmitItemDto,
 } from '@ever-works/contracts/api';
 import { GenerationMethod, WebsiteRepositoryCreationMethod } from '@ever-works/contracts/api';
 import type {
@@ -26,6 +27,7 @@ export type {
     CreateItemsGeneratorDto,
     UpdateItemsGeneratorDto,
     ProvidersDto,
+    SubmitItemDto,
     GeneratorFormSchema,
     ProviderOption,
     GitProviderInfo,
@@ -84,19 +86,6 @@ export interface ItemResponse {
 export type ApiResponse<T> = {
     status: 'success' | 'error' | 'pending';
 } & T;
-
-export interface SubmitItemDto {
-    name: string;
-    description: string;
-    source_url: string;
-    category: string;
-    tags?: string[];
-    featured?: boolean;
-    pay_and_publish_now?: boolean;
-    slug?: string;
-    replace_existing?: boolean;
-    create_pull_request?: boolean;
-}
 
 export interface UpdateWebsiteRepositoryResponse {
     status: 'success' | 'error';
