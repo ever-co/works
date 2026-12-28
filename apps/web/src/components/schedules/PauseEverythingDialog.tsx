@@ -23,6 +23,7 @@ import {
     type PausableAgent,
 } from './pause-everything.shared';
 import { PausePreviewText } from './PausePreviewText';
+import { answerOrNone, NO_ANSWER_CODE } from './schedule-answer';
 import { usePausePreview } from './use-pause-preview';
 
 /** The question was answered with old numbers: count again instead of telling a failure. */
@@ -43,6 +44,7 @@ export function PauseEverythingDialog({
     onPaused: (paused: ScheduleBulkPauseResult) => void;
 }) {
     const t = useTranslations('dashboard.schedules.pauseAll');
+    const tSchedules = useTranslations('dashboard.schedules');
     const wordId = useId();
     const [pending, startTransition] = useTransition();
     /** Chosen here when the workspace has too many schedules for one pause. */
@@ -62,10 +64,14 @@ export function PauseEverythingDialog({
     const pause = () =>
         startTransition(async () => {
             const scope = breakerScopeOf(agentId);
-            const response = await pauseAllSchedules(scope, confirmationFor(agentId));
+            const response = await answerOrNone(pauseAllSchedules(scope, confirmationFor(agentId)));
             if (response.ok) {
                 onPaused(response.paused);
                 onClose();
+                return;
+            }
+            if (response.code === NO_ANSWER_CODE) {
+                toast.error(tSchedules('noAnswer'));
                 return;
             }
             if (COUNT_AGAIN_CODES.has(response.code)) {

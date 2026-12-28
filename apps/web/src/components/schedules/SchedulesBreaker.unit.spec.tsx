@@ -172,6 +172,17 @@ describe('SchedulesBreaker: the question', () => {
         expect(onChanged).toHaveBeenCalled();
     });
 
+    it('keeps the question open and says so when the connection drops', async () => {
+        vi.mocked(pauseAllSchedules).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+        const { onCloseQuestion } = show({ agent: NORA });
+        await count();
+        fireEvent.click(confirmButton());
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswer'));
+        expect(onCloseQuestion).not.toHaveBeenCalled();
+        expect(confirmButton()).toBeInTheDocument();
+    });
+
     it('says that nothing was changed when the schedules cannot be counted', async () => {
         vi.mocked(previewPauseAllSchedules).mockResolvedValueOnce({ ok: false });
         show(EVERYTHING);
@@ -227,6 +238,18 @@ describe('SchedulesBreaker: the way back', () => {
             ),
         );
         expect(toast.success).not.toHaveBeenCalled();
+    });
+
+    it('keeps Undo when the connection drops', async () => {
+        vi.mocked(getUndoableSchedulePause).mockResolvedValue({ ok: true, batch: batch() });
+        vi.mocked(undoSchedulePause).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+        const { onChanged } = show(null);
+
+        fireEvent.click(await screen.findByTestId('schedules-paused-together-undo'));
+
+        await waitFor(() => expect(toast.error).toHaveBeenCalledWith('noAnswer'));
+        expect(screen.getByTestId('schedules-paused-together-undo')).toBeInTheDocument();
+        expect(onChanged).not.toHaveBeenCalled();
     });
 
     it('takes Undo away when its time is over, and shows the way to the paused ones', async () => {

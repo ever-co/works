@@ -8,6 +8,7 @@ import { undoSchedulePause } from '@/app/actions/dashboard/schedules';
 import { ACCOUNT_REQUIRED_CODE } from '@/lib/anonymous/account-required';
 import type { ScheduleBulkPause } from '@/lib/api/schedules';
 import { undoText } from './pause-everything.shared';
+import { answerOrNone, NO_ANSWER_CODE } from './schedule-answer';
 import { useCalendarTimeText } from './use-calendar-time-text';
 import type { PausedTogether } from './use-paused-together';
 
@@ -29,12 +30,14 @@ export function PausedTogetherNotice({
 }) {
     const t = useTranslations('dashboard.schedules.pauseAll');
     const tRequired = useTranslations('anonymousAccount.required');
+    const tSchedules = useTranslations('dashboard.schedules');
     const { time } = useCalendarTimeText();
     const [pending, startTransition] = useTransition();
     const { batch, isOver } = paused;
 
     const refused = (code: string) => {
-        if (code === ACCOUNT_REQUIRED_CODE) toast.error(tRequired('schedule'));
+        if (code === NO_ANSWER_CODE) toast.error(tSchedules('noAnswer'));
+        else if (code === ACCOUNT_REQUIRED_CODE) toast.error(tRequired('schedule'));
         else if (code === 'UNDO_WINDOW_CLOSED') onUndoOver();
         else if (code === 'SCHEDULE_SOURCES_UNAVAILABLE') toast.error(t('undoLater'));
         else if (code === 'RATE_LIMITED') toast.error(t('rateLimited'));
@@ -46,7 +49,7 @@ export function PausedTogetherNotice({
 
     const undo = () =>
         startTransition(async () => {
-            const response = await undoSchedulePause(batch.bulkActionId);
+            const response = await answerOrNone(undoSchedulePause(batch.bulkActionId));
             if (!response.ok) {
                 refused(response.code);
                 return;
