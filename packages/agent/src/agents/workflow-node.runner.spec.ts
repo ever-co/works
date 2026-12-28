@@ -401,4 +401,30 @@ describe('WorkflowNodeRunnerService', () => {
         expect(result.failureCode).toBe('bad-node-config');
         expect(kb.listDocuments).not.toHaveBeenCalled();
     });
+
+    it('does not search when the run may not read the documents of the Work', async () => {
+        const documentsRefusal = 'This run helps with a Task outside your Work.';
+
+        const result = await runner.run(
+            { id: 'n1', kind: 'kb.search', config: { query: 'voice' } },
+            {},
+            ctx({ documentsRefusal }) as never,
+        );
+
+        expect(result).toEqual({ ok: false, failureCode: 'kb-not-read', error: documentsRefusal });
+        expect(kb.listDocuments).not.toHaveBeenCalled();
+    });
+
+    it('keeps the failure code of kb.search for an Agent without a Work', async () => {
+        const documentsRefusal =
+            'This Agent belongs to no Work, so there are no documents to read.';
+
+        const result = await runner.run(
+            { id: 'n1', kind: 'kb.search', config: { query: 'voice' } },
+            {},
+            ctx({ workId: undefined, documentsRefusal }) as never,
+        );
+
+        expect(result.failureCode).toBe('bad-node-config');
+    });
 });

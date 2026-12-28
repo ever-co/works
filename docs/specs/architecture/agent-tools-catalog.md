@@ -262,6 +262,8 @@ It reads the documents that may also be added to a prompt: accepted, active, and
 - when the Work of the Task could not be read,
 - in a run on an App Work.
 
+The `kb.search` step of a workflow that such a run starts reads nothing either. It fails with the code `kb-not-read` and the same sentence, so an `on_failure` edge can catch it. A workflow a person starts is not affected.
+
 Documents a Work inherits from its organization are not included.
 
 A document is text written by people. Like every tool result, it reaches the model inside a fenced block that is marked as data, see [`security-agents-skills-tasks.md` §3](./security-agents-skills-tasks.md).

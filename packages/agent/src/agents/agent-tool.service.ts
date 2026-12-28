@@ -30,8 +30,9 @@ import {
     createGetKbDocumentTool,
     KB_DOCUMENT_READER,
     type KbDocumentReader,
+    KB_DOCUMENT_WORDS,
 } from './agent-tools-kb-document';
-import type { OwnWorkRun } from './own-work-run';
+import { ownWorkOf, type OwnWorkRun } from './own-work-run';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import {
     AGENT_GIT_FACADE,
@@ -557,7 +558,7 @@ export class AgentToolService {
         // requires every new entity to ship with. Appended LAST so the
         // built-in tool ordering (and every existing index-based
         // assertion) is unchanged.
-        tools.push(...this.buildDomainTools(agent, runContext));
+        tools.push(...this.buildDomainTools(agent, ownWorkRun, runContext));
 
         // `{{cred.key}}` interpolation (audit item G14). A no-op unless a
         // CredentialResolver is bound, and even then a no-op for every
@@ -609,6 +610,7 @@ export class AgentToolService {
      */
     private buildDomainTools(
         agent: Agent,
+        ownWorkRun: OwnWorkRun,
         runContext?: { runId: string; ownerChatTurn?: boolean },
     ): AgentToolDescriptor[] {
         const sources = this.domainToolSources;
@@ -1080,6 +1082,7 @@ export class AgentToolService {
                     resolveParentToolNames: () =>
                         this.resolveAllowedTools(agent).map((tool) => tool.name),
                     networkAccess: Boolean(agent.permissions?.canCallExternalTools),
+                    documentsRefusal: ownWorkOf(ownWorkRun, KB_DOCUMENT_WORDS).refusal,
                     executor: workflow.executor,
                 }),
             );
