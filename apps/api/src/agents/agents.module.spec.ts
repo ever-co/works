@@ -626,6 +626,8 @@ describe('api-side AgentsModule — domain chat-tool wiring', () => {
             'meetings',
             // Agent memory — `memory_search` / `memory_save`.
             'memory',
+            // AW-07 — `remember_fact`, present because the optional service is bound.
+            'memoryFacts',
             'fleet',
             // Audit G22 — headless browsing. Bound with only `read`, so the
             // capability's page-driving `act` is unreachable from chat.
